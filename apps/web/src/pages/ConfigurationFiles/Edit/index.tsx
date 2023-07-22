@@ -1,7 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
+import { Redirect } from '@reach/router'
+import type { NavigateFn } from '@reach/router'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import {
@@ -12,232 +15,215 @@ import {
   TextArea,
   Button,
   Alert,
+  Loading,
 } from 'src/components/Forms'
+import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
+import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
-import useFormError from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
-import useConfigFile from 'src/services/hooks/configFile'
-import useEnvironment from 'src/services/hooks/environment'
-import int from 'src/utils/int'
+import useUserPermissions from 'src/hooks/useUserPermissions'
+import useVariable from 'src/services/hooks/variable'
+import { isValidResourceType } from 'src/utils/resourceType'
+import { isDefined } from 'src/utils/type-guards'
 
 interface ConfigFileFormData {
   key: string
   value: string
-  hidden: {
-    label: string
-    value: boolean
-  }
 }
 
 interface EditConfigFileProps {
   configFileId: string
-  environmentId: string
+  navigate: NavigateFn
 }
 
-const EditConfigFile = ({
+const VALID_RESOURCE_TYPES_TO_ROUTE = [
+  'applications',
+  'services',
+] as ResourceTypesInApp[]
+
+const SUCCESS_MESSAGES = {
+  applications:
+    'Configuration file updated. A new deployment is required for your changes to take effect',
+  services:
+    'Configuration file updated. You need to restart or reload the service for your changes to take effect',
+} as Record<ResourceTypesInApp, string>
+
+export default function EditConfigFile({
   configFileId,
-  environmentId,
-}: EditConfigFileProps) => {
-  const { navigate, location } = useLocation()
-  const [resource, setResource] = useState<string>('')
+  navigate,
+}: EditConfigFileProps) {
+  const configFileDetailsPath = '..'
+  const isValidRoute = VALID_RESOURCE_TYPES_TO_ROUTE.map((resourceType) =>
+    location.pathname.includes(resourceType)
+  ).some(Boolean)
+
+  const { notifySuccess, notifyError } = useNotifications()
+  const { isUserAllowedTo, isLoading: isLoadingPermissions } =
+    useUserPermissions()
+
   const {
     data: configFile,
     isLoading: isLoadingConfigFile,
+    isError: isErrorConfigFile,
     update,
     isUpdating,
-  } = useConfigFile(Number(configFileId), { revalidateOnFocus: false })
-  const { formState, handleSubmit, register, setError, setValue, getValues } =
-    useForm()
-  const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
-    int(environmentId),
-    { revalidateOnFocus: false }
-  )
-  const { notifySuccess } = useNotifications()
+  } = useVariable(Number(configFileId), { revalidateOnFocus: false })
+  const resourceType = configFile?.resource_type
+  const isLoading = isLoadingConfigFile || isLoadingPermissions
+  const resourceHumanReadable =
+    isDefined(configFile) &&
+    isValidResourceType(VALID_RESOURCE_TYPES_TO_ROUTE)(configFile.resource_type)
+      ? resourceTypeHumanReadable[configFile.resource_type]
+      : 'resource'
 
-  const [alertError, setAlertError] = useState<string | null>(null)
+  const { formState, handleSubmit, register, setValue, watch } =
+    useForm<ConfigFileFormData>()
 
-  const [formError, setFormError] = useState<
-    SdkExceptions.ErrorResponseData | null | undefined
-  >(null)
+  useEffect(() => {
+    if (!isDefined(configFile)) return
 
-  const parsedResource = () =>
-    resource.slice(0, resource.length - 1) ?? 'resource'
+    setValue('key', configFile.key)
+    setValue('value', configFile.value)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [configFile])
 
-  const isFirstRender = useRef(true)
+  useEffect(() => {
+    register('key')
+    register('value')
+  }, [register])
 
-  const fieldList: string[] = Object.keys(getValues())
-  useFormError(formError, setError, fieldList)
-  const handleFormValues = (configFileData: SdkModels.Variable) => {
-    setValue('key', configFileData.key)
-    setValue('value', configFileData.value)
-    if (configFileData.hidden) {
-      setValue('hidden', { label: 'Hidden', value: true })
-    } else {
-      setValue('hidden', { label: 'Display', value: false })
+  if (!isValidRoute) {
+    return (
+      <Alert
+        type="error"
+        alertDescription={'Resource does not support configuration files'}
+      />
+    )
+  }
+
+  if (isLoading) {
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
+  }
+
+  if (isDefined(resourceType) && !isUserAllowedTo(`${resourceType}:update`)) {
+    return <Redirect noThrow replace to={configFileDetailsPath} />
+  }
+
+  if (isErrorConfigFile || (!isLoadingConfigFile && !configFile)) {
+    return <Alert type="error" alertDescription={'404 Not found'} />
+  }
+
+  const onSubmit: SubmitHandler<ConfigFileFormData> = (newData) => {
+    if (!configFile?.id) return
+    const configFileUpdateData: SdkModels.VariableUpdate = {
+      id: configFile.id,
+      target: SdkModels.VariableTarget.ResourceConfigFile,
+      type: SdkModels.VariableType.File,
+      hidden: false,
+      key: newData.key,
+      value: newData.value,
     }
-  }
 
-  const backToConfigFileDetails = () => {
-    navigate(`../${configFileId}`)
-  }
-
-  const onSubmit = (newData: ConfigFileFormData) => {
-    if (configFile?.id) {
-      const configFileUpdateData: SdkModels.VariableUpdate = {
-        id: configFile.id,
-        target: SdkModels.VariableTarget.ResourceConfigFile,
-        type: SdkModels.VariableType.File,
-        hidden: false,
-        key: newData.key,
-        value: newData.value,
+    update(
+      {
+        variableId: configFile.id,
+        variableUpdate: configFileUpdateData,
+      },
+      () => {
+        const successMessage =
+          isDefined(resourceType) &&
+          isValidResourceType(VALID_RESOURCE_TYPES_TO_ROUTE)(resourceType)
+            ? SUCCESS_MESSAGES[resourceType]
+            : SUCCESS_MESSAGES['services']
+        notifySuccess(successMessage)
+        navigate(configFileDetailsPath)
+      },
+      (error) => {
+        notifyError(error.message)
       }
-
-      update(
-        {
-          variableId: configFile.id,
-          variableUpdate: configFileUpdateData,
-        },
-        () => {
-          notifySuccess(
-            resource === 'applications'
-              ? 'Configuration file updated. A new deployment is required for your changes to take effect.'
-              : 'Configuration file updated. You need to restart or reload the service for your changes to take effect.'
-          )
-          backToConfigFileDetails()
-        },
-        (error) => {
-          setFormError(error)
-        }
-      )
-    }
+    )
   }
 
-  const onCancel = (): void => {
-    backToConfigFileDetails()
+  const onCancel = () => {
+    navigate(configFileDetailsPath)
   }
-
-  useEffect(() => {
-    if (location.pathname.includes('applications')) {
-      setResource('applications')
-    }
-    if (location.pathname.includes('services')) {
-      setResource('services')
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location])
-
-  useEffect(() => {
-    configFile && handleFormValues(configFile)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [useConfigFile])
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
-
-    if (resource !== 'services' && resource !== 'applications') {
-      setAlertError(`Resource does not support configuration files.`)
-    } else if (!configFile) {
-      setAlertError('404 Not found.')
-    } else {
-      setAlertError(null)
-    }
-  }, [resource, configFile, configFile])
-
-  useEffect(() => {
-    if (!isLoadingEnvironment && resource) {
-      if (
-        !environment?.current_user_permissions?.includes(
-          `${resource.slice(0, resource.length - 1)}:update`
-        )
-      ) {
-        backToConfigFileDetails()
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [environment, isLoadingEnvironment])
 
   return (
     <Container>
-      {alertError ? (
-        <Alert type="error" alertDescription={alertError} />
-      ) : (
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Text
-            title={`Copy and paste multiple environment variables from a configuration file`}
-            subTitle={`
-            Your file will be registered from the ${parsedResource()} root directory,
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Text
+          title={`Copy and paste multiple environment variables from a configuration file`}
+          subTitle={`
+            Your file will be registered from the ${resourceHumanReadable} root directory,
             and a new deployment is required for your changes to take effect.
             You can paste the contents of a configuration file (e.g.: ".cnf", ".env", ".toml", ".yaml")
-            or any other file that you want to be deployed to your ${parsedResource()} directory.
+            or any other file that you want to be deployed to your ${resourceHumanReadable} directory.
           `}
-          />
+        />
 
-          <Label
-            value="File"
-            help
-            helpValue={`
-            The file will be deployed to its relative path under the ${parsedResource()} root directory.
+        <Label
+          value="File"
+          help
+          helpValue={`
+            The file will be deployed to its relative path under the ${resourceHumanReadable} root directory.
             If an existing file with the exact same path and name already exists in your
-            ${parsedResource()} repository, its content will be replaced by the value defined here.
+            ${resourceHumanReadable} repository, its content will be replaced by the value defined here.
           `}
-          />
-          <Input
-            type="text"
-            key="key"
-            name="key"
-            error={formState.errors?.key}
-            inputref={register({ required: true })}
-          />
+        />
+        <Input
+          type="text"
+          key="key"
+          name="key"
+          error={formState.errors?.key}
+          inputref={register({ required: true })}
+          defaultValue={watch('key')}
+        />
 
-          <Label
-            value="Content"
-            help
-            helpValue={`
+        <Label
+          value="Content"
+          help
+          helpValue={`
             Before submitting, make sure the data you enter follows
             the exact formatting of your file. If you need to edit them,
             we recommend that you do so in your source file, and then paste
             the updated content back into the field.
           `}
-          />
-          <TextArea
-            type="text"
-            key="value"
-            name="value"
-            placeholder={`var_1: "example1"
-              sub_var_2: "example2"\nvar_3: "example3"\nvar_4: "example4"`}
-            error={formState.errors?.value}
-            disabled={configFile ? Boolean(configFile?.hidden) : false}
-            inputref={register({ required: true })}
-          />
+        />
+        <TextArea
+          type="text"
+          key="value"
+          name="value"
+          placeholder={`var_1: "example1"\nsub_var_2: "example2"\nvar_3: "example3"\nvar_4: "example4"`}
+          error={formState.errors?.value}
+          disabled={configFile?.hidden ?? false}
+          inputref={register({ required: true })}
+          defaultValue={watch('value')}
+        />
 
-          <GridButtons>
-            <CancelButton>
-              <Button
-                type="button"
-                disabled={isLoadingConfigFile}
-                buttonType="outlinedSecondary"
-                onClick={onCancel}
-              >
-                CANCEL
-              </Button>
-            </CancelButton>
-            <ConfirmButton>
-              <Button
-                type="submit"
-                disabled={isUpdating || configFile?.hidden}
-                loading={isUpdating}
-              >
-                CONFIRM
-              </Button>
-            </ConfirmButton>
-          </GridButtons>
-        </form>
-      )}
+        <GridButtons>
+          <CancelButton>
+            <Button
+              type="button"
+              buttonType="outlinedSecondary"
+              onClick={onCancel}
+            >
+              CANCEL
+            </Button>
+          </CancelButton>
+          <ConfirmButton>
+            <Button
+              type="submit"
+              disabled={isUpdating || configFile?.hidden}
+              loading={isUpdating}
+            >
+              CONFIRM
+            </Button>
+          </ConfirmButton>
+        </GridButtons>
+      </form>
     </Container>
   )
 }
-
-export default EditConfigFile

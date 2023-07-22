@@ -3,29 +3,29 @@ import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import { HistoryLocationProps } from '../useLocation'
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route } from './'
 import {
   breadcrumbFetchOptions,
-  Route,
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
-import useConfigFile from 'src/services/hooks/configFile'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
 
 const getApplicationSslState = (application?: SdkModels.Application) => {
   if (application) {
@@ -2948,30 +2948,50 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
   ]
 }
 
+function getVariableIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    'variableId' | 'configFileId' | 'subResourceType' | 'subResourceId'
+  >
+}) {
+  const { subResourceType } = params
+  if (!isDefined(subResourceType))
+    return params.variableId || params.configFileId
+  if (['variables', 'files'].includes(subResourceType))
+    return params.subResourceId
+  return undefined
+}
+
+function getPipelineIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    | 'pipelineId'
+    | 'childSubResourceType'
+    | 'childSubResourceId'
+    | 'subResourceType'
+    | 'subResourceId'
+  >
+}) {
+  const { pipelineId } = params
+  if (!isDefined(pipelineId)) return pipelineId
+  if (params.childSubResourceType === 'pipelines')
+    return params.childSubResourceId
+  if (params.subResourceType === 'pipelines') return params.subResourceId
+  return undefined
+}
+
 export const useApplicationBreadcrumb = (
   { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const pipelineId =
-    urlParams.pipelineId ||
-    (urlParams.childSubResourceType === 'pipelines'
-      ? urlParams.childSubResourceId
-      : undefined) ||
-    (urlParams.subResourceType === 'pipelines'
-      ? urlParams.subResourceId
-      : undefined)
-  const variableId =
-    urlParams.subResourceType &&
-    urlParams.subResourceType !== 'ssl-certificates'
-      ? urlParams.variableId || urlParams.subResourceId
-      : undefined
-  const configFileId =
-    urlParams.subResourceType &&
-    urlParams.subResourceType !== 'ssl-certificates'
-      ? urlParams.configFileId || urlParams.subResourceId
-      : undefined
+  const pipelineId = getPipelineIdFromParams({ params: urlParams })
+  const variableId = getVariableIdFromParams({ params: urlParams })
   const applicationId = urlParams.applicationId || urlParams.resourceId
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
@@ -2983,9 +3003,8 @@ export const useApplicationBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: variableData } = useVariable(int(variableId))
-  const { data: configFileData } = useConfigFile(int(configFileId))
-  const variable = variableData || configFileData
+
+  const { data: variable } = useVariable(int(variableId))
 
   const { data: application } = useApplication(
     int(applicationId),
@@ -3027,7 +3046,7 @@ export const useApplicationBreadcrumb = (
         applicationId: applicationId ? String(applicationId) : '',
         pipelineId: pipelineId ? String(pipelineId) : '',
         variableId: variableId ? String(variableId) : '',
-        configFileId: configFileId ? String(configFileId) : '',
+        configFileId: variableId ? String(variableId) : '',
         sslCertificateId: sslCertificateId ?? '',
         applicationName: application?.name ?? 'Application',
         pipelineName: pipeline?.name ?? 'Pipeline',
@@ -3054,12 +3073,6 @@ export const useApplicationBreadcrumb = (
     applicationId,
     variable,
     variableId,
-    configFileId,
-    pipeline,
-    pipelineId,
-    variable,
-    variableId,
-    configFileId,
     sslCertificateId,
   ])
   return {}

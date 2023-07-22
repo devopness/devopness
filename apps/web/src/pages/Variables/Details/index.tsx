@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import useConfigFile from 'src/services/hooks/configFile'
+import useVariable from 'src/services/hooks/variable'
 
 interface ConfigurationFileDetailProps {
   variableId: string
@@ -20,7 +18,7 @@ const ConfigurationFileDetails = ({
     Details[]
   >([])
 
-  const { data: configFile, isLoading } = useConfigFile(Number(variableId))
+  const { data: configFile, isLoading } = useVariable(Number(variableId))
 
   const formatDetailsToComponent = (configFile: SdkModels.Variable) => {
     const detailsToComponent: Details[] = [

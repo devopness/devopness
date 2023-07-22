@@ -1,20 +1,21 @@
 import React from 'react'
 
-import { NavigateFn } from '@reach/router'
+import type { NavigateFn } from '@reach/router'
 
 import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading } from 'src/components/Forms'
+import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import {
   resourceTypeHumanReadable,
   ResourceTypeInAppToResourceTypeInApiMapper,
-  ResourceTypesInApp,
 } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
 import useUnlinkResource from 'src/services/hooks/unlinkResources'
+import { getResourceName } from 'src/utils/resourceType'
 
 type RemoveFormProps = {
   parentResourceType: ResourceTypesInApp
@@ -42,7 +43,7 @@ const UnlinkResourceForm = ({
   const { location } = useLocation()
   const previous_pathname = location.state?.previous_pathname ?? '../../..'
 
-  const resourceName = resourceData?.name
+  const resourceName = getResourceName(resourceData)
   const resourceHumanReadable = resourceTypeHumanReadable[resourceType]
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {

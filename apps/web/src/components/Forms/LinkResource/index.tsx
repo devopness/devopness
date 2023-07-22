@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 
-import { NavigateFn } from '@reach/router'
+import type { NavigateFn } from '@reach/router'
 
 import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Select } from 'src/components/Forms'
-import { OptionProps } from 'src/components/Forms/Select'
+import type { OptionProps } from 'src/components/Forms/Select'
+import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import {
   resourceTypeHumanReadable,
   ResourceTypeInAppToResourceTypeInApiMapper,
-  ResourceTypesInApp,
 } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -18,6 +19,7 @@ import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
 import { useEnvironments } from 'src/redux/environments'
 import useLinkResource from 'src/services/hooks/linkResources'
+import { getResourceName } from 'src/utils/resourceType'
 
 type RemoveFormProps = {
   resourceType: ResourceTypesInApp
@@ -67,7 +69,7 @@ const LinkResourceForm = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openedEnvironment.data])
 
-  const resourceName = resourceData?.name
+  const resourceName = getResourceName(resourceData)
   const resourceHumanReadable = resourceTypeHumanReadable[resourceType]
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {

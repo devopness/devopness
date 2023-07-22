@@ -8,6 +8,7 @@ import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
 import { RowVariation } from 'src/components/Table/Loading'
+import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
@@ -16,6 +17,8 @@ import NotFound from 'src/pages/404'
 import { ResourceLinksTable } from 'src/pages/Resources/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
+import { isResourceType, getResourceName } from 'src/utils/resourceType'
+import { isDefined } from 'src/utils/type-guards'
 
 type RemoveFormProps = {
   projectId: string
@@ -38,6 +41,24 @@ type RemoveFormProps = {
   subChildSubResourceType?: 'steps'
   subChildSubResourceId?: number
   navigate: NavigateFn
+}
+
+function getPipelineStep({
+  stepId,
+  resources,
+  resourceType,
+}: {
+  stepId: number | undefined
+  resourceType: ResourceTypesInApp | 'steps'
+  resources: ReturnType<typeof useResource>
+}) {
+  if (!isDefined(stepId)) return undefined
+  if (!isResourceType('pipelines')(resourceType)) return undefined
+  if (!isDefined(resources)) return undefined
+
+  return resources['pipelines'].data.steps.find(
+    (step: SdkModels.Step) => step.id === stepId
+  )
 }
 
 export default function RemoveForm({
@@ -75,34 +96,33 @@ export default function RemoveForm({
       linkType: 'child',
       page: 1,
     })
+  const resourceTypeFromParams =
+    subChildSubResourceType || childSubResourceType || currentResourceType
   const {
     data: resourceData,
     remove,
     isError,
     isLoading: isLoadingResourceType,
-  } = resources[
-    subChildSubResourceType || childSubResourceType || currentResourceType
-  ]
+  } = resources[resourceTypeFromParams]
 
   const { notifySuccess, notifyError } = useNotifications()
   const { handleSubmit, register, errors, setError, clearErrors, watch } =
     useForm()
   const isLoading = isLoadingResourceType || isLoadingResourceLinks
 
-  const pipelineStep: SdkModels.Step = resourceData?.steps?.find(
-    (step: SdkModels.Step) =>
-      step.id === int(subChildSubResourceId || childSubResourceId)
+  const pipelineStepIdFromParams = int(
+    subChildSubResourceId || childSubResourceId
   )
-  const resourceName =
-    pipelineStep?.name ||
-    resourceData?.name ||
-    resourceData?.key ||
-    resourceData?.data.name
+
+  const pipelineStep = getPipelineStep({
+    resources,
+    resourceType: resourceTypeFromParams,
+    stepId: pipelineStepIdFromParams,
+  })
+  const resourceName = pipelineStep?.name || getResourceName(resourceData)
 
   const resourceHumanReadable =
-    resourceTypeHumanReadable[
-      subChildSubResourceType || childSubResourceType || currentResourceType
-    ]
+    resourceTypeHumanReadable[resourceTypeFromParams]
 
   const onSubmit = () => {
     type OnSuccess = NonNullable<Parameters<typeof remove>['1']>
@@ -123,7 +143,7 @@ export default function RemoveForm({
       if (actionId) navigate(`/actions/${actionId}`)
       else navigate('../..')
     }
-    const onError: OnError = (response) => {
+    const onError: OnError = (response: any) => {
       notifyError(response.message)
     }
 

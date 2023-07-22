@@ -1,50 +1,109 @@
-import { useState } from 'react'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import devopnessApi from '../devopness/api'
+import { useHandleApiMutate } from './handleApiMutate'
+import { useNotifications } from 'src/hooks/notification'
+import { isDefined } from 'src/utils/type-guards'
 
-import devopnessApi from 'src/services/devopness/api'
+const fetcher = async (variableId: number) =>
+  await devopnessApi.variables.getVariable(variableId)
 
-const fetcher = async (variableId: number) => {
-  return devopnessApi.variables.getVariable(variableId)
-}
+export default function useVariable(
+  variableId?: number,
+  options: SWRConfiguration = {}
+) {
+  const { apiMutate, isMutating } = useHandleApiMutate()
 
-const useVariable = (variableId?: number, options: SWRConfiguration = {}) => {
-  const [isRemoving, setIsRemoving] = useState(false)
-  const { data, error, isValidating, mutate } = useSWR(
-    variableId ? [variableId, `/variable/${variableId}`] : undefined,
+  const { notifyError } = useNotifications()
+  const { data, error, isValidating, mutate } = useSWR<
+    ApiResponse<SdkModels.Variable>
+  >(
+    variableId ? [variableId, `/variables/${variableId}`] : undefined,
     fetcher,
     options
   )
 
+  const callbackErrorDefault = (response: SdkExceptions.ApiError<void>) => {
+    notifyError(response.message)
+  }
+
   const remove = async (
-    data: { resourceId: number },
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+    data: { resourceId: number | undefined },
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<void>) => void
   ) => {
-    try {
-      const { resourceId: variableId } = data
-      setIsRemoving(true)
-      const response = await devopnessApi.variables.deleteVariable(variableId)
-      setIsRemoving(false)
-      mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-      setIsRemoving(false)
-      errorCallback && errorCallback(error)
+    const { resourceId: variableId } = data
+    variableId &&
+      apiMutate(
+        () => devopnessApi.variables.deleteVariable(variableId),
+        callbackSuccess,
+        callbackError || callbackErrorDefault
+      )
+  }
+
+  const update = async (
+    data: {
+      variableId: number | undefined
+      variableUpdate: SdkModels.VariableUpdate
+    },
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<void>) => void
+  ) => {
+    const { variableId, variableUpdate } = data
+
+    variableId &&
+      apiMutate(
+        () => devopnessApi.variables.updateVariable(variableId, variableUpdate),
+        callbackSuccess,
+        callbackError || callbackErrorDefault
+      )
+  }
+
+  interface createVariableProps extends SdkModels.VariableApplicationCreate {
+    resourceId: number | undefined
+    resourceType: 'applications' | 'services' | 'application' | 'service'
+  }
+
+  const create = async (
+    data: createVariableProps,
+    callbackSuccess: (response: ApiResponse<SdkModels.Variable>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<void>) => void
+  ) => {
+    const { resourceId, resourceType } = data
+    if (!isDefined(resourceId)) return
+
+    const getFetcher = {
+      applications: () =>
+        devopnessApi.applications.addApplicationVariable(resourceId, data),
+      services: () =>
+        devopnessApi.services.variables.addServiceVariable(resourceId, data),
+      application: () =>
+        devopnessApi.applications.addApplicationVariable(resourceId, data),
+      service: () =>
+        devopnessApi.services.variables.addServiceVariable(resourceId, data),
     }
+
+    apiMutate(
+      getFetcher[resourceType],
+      callbackSuccess,
+      callbackError || callbackErrorDefault
+    )
   }
 
   return {
-    data: data?.data as SdkModels.Variable,
-    pageCount: data?.pageCount,
+    variable: data,
+    data: data?.data,
     isLoading: !error && !data,
-    isError: error,
     isValidating,
-    isRemoving,
+    isError: error,
+    mutate,
     remove,
+    isRemoving: isMutating,
+    create,
+    isCreating: isMutating,
+    update,
+    isUpdating: isMutating,
   }
 }
-
-export default useVariable

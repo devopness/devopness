@@ -1,20 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
 import TargetStep from './TargetStep'
 import VariableStep from './VariableStep'
-import { Alert, Container, OptionProps } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { OptionProps } from 'src/components/Forms'
+import { Alert, Container } from 'src/components/Forms'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useApplication from 'src/services/hooks/application'
-import useConfigFile from 'src/services/hooks/configFile'
 import useEnvironment from 'src/services/hooks/environment'
 import useService from 'src/services/hooks/service'
 import useStaticApplications from 'src/services/hooks/staticApplications'
 import useStaticServices from 'src/services/hooks/staticServices'
+import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
 
 interface RemoveVariableFormProps {
@@ -30,11 +33,11 @@ interface VariableProps {
   value: string
 }
 
-const CreateVariableForm = ({
+export default function CreateVariableForm({
   environmentId,
   applicationId,
   serviceId,
-}: RemoveVariableFormProps) => {
+}: RemoveVariableFormProps) {
   const { navigate, location } = useLocation()
   const [error, setError] = useState<string | null>(null)
   const [parsedResource, setParsedResource] = useState<
@@ -45,7 +48,7 @@ const CreateVariableForm = ({
   >(null)
   const [targetOptions, setTargetOptions] = useState<OptionProps[]>([])
   const [configFileOptions, setConfigFileOptions] = useState<OptionProps[]>([])
-  const { isCreating, addConfigFile } = useConfigFile()
+  const { isCreating, create: createVariable } = useVariable()
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
     int(environmentId)
   )
@@ -92,10 +95,10 @@ const CreateVariableForm = ({
       service: serviceId,
     }
     if (parsedResource)
-      addConfigFile(
+      createVariable(
         {
-          resourceId: int(resourceId[parsedResource]) as number,
-          resource: parsedResource,
+          resourceId: int(resourceId[parsedResource]),
+          resourceType: parsedResource,
           target: handleTargetValue(
             newData.target?.value,
             newData.configuration_file?.value
@@ -242,5 +245,3 @@ const CreateVariableForm = ({
     </Container>
   )
 }
-
-export default CreateVariableForm

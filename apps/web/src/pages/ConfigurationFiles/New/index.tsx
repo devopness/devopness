@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import {
@@ -16,8 +17,7 @@ import {
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
-import { services } from 'src/services/devopness'
-import useConfigFile from 'src/services/hooks/configFile'
+import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
 
 interface ConfigFileFormProps {
@@ -34,7 +34,7 @@ const ConfigFileForm = ({
   serviceId,
 }: ConfigFileFormProps) => {
   const { navigate, location } = useLocation()
-  const { addConfigFile, isCreating } = useConfigFile(undefined)
+  const { create: createVariable, isCreating } = useVariable(undefined)
   const [alertError, setAlertError] = useState<string | null>(null)
   const [formError, setFormError] = useState<
     SdkExceptions.ErrorResponseData | null | undefined
@@ -64,10 +64,10 @@ const ConfigFileForm = ({
         'Configuration file added. You need to restart or reload the service for your changes to take effect.',
     }
     if (resource)
-      addConfigFile(
+      createVariable(
         {
-          resource,
-          resourceId: int(resourceId) as number,
+          resourceType: resource,
+          resourceId: int(resourceId),
           target: SdkModels.VariableTarget.ResourceConfigFile,
           type: SdkModels.VariableType.File,
           key: newData.key,

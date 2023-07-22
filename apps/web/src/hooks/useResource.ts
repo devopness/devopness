@@ -1,6 +1,5 @@
 import { ResourceTypes } from 'src/constants/resourceTypes'
 import useApplication from 'src/services/hooks/application'
-import useConfigFile from 'src/services/hooks/configFile'
 import useCronJob from 'src/services/hooks/cronJob'
 import useDaemon from 'src/services/hooks/daemon'
 import useEnvironment from 'src/services/hooks/environment'
@@ -22,6 +21,10 @@ export type UseResourceProps = {
   teamId?: number
 }
 
+type ResourceHooks<SdkModel> = { [key in ResourceTypes]: { data: SdkModel } }
+export type UseResourceData<T = ReturnType<typeof useResource>> =
+  T extends ResourceHooks<infer DataType> ? DataType : never
+
 export const useResource = ({
   resourceType,
   resourceId,
@@ -31,9 +34,7 @@ export const useResource = ({
     resourceName: StringUnion<keyof typeof ResourceTypes>,
     expectedResource: keyof typeof ResourceTypes,
     resourceId?: number
-  ) => {
-    return resourceName === expectedResource ? resourceId : undefined
-  }
+  ) => (resourceName === expectedResource ? resourceId : undefined)
 
   const applicationHook = useApplication(
     checkResourceId(resourceType, ResourceTypes.applications, resourceId)
@@ -47,7 +48,7 @@ export const useResource = ({
   const environmentsHook = useEnvironment(
     checkResourceId(resourceType, ResourceTypes.environments, resourceId)
   )
-  const filesHook = useConfigFile(
+  const filesHook = useVariable(
     checkResourceId(resourceType, ResourceTypes.files, resourceId)
   )
   const membersHook = useTeamMember(

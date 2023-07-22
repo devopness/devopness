@@ -1,20 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
 import TargetStep from './TargetStep'
 import VariableStep from './VariableStep'
-import { Alert, Container, OptionProps, Loading } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { OptionProps } from 'src/components/Forms'
+import { Alert, Container, Loading } from 'src/components/Forms'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useApplication from 'src/services/hooks/application'
-import useConfigFile from 'src/services/hooks/configFile'
 import useEnvironment from 'src/services/hooks/environment'
 import useService from 'src/services/hooks/service'
 import useStaticApplications from 'src/services/hooks/staticApplications'
 import useStaticServices from 'src/services/hooks/staticServices'
+import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
 
 interface RemoveVariableFormProps {
@@ -54,7 +57,7 @@ const CreateVariableForm = ({
     isLoading: isLoadingVariable,
     update,
     data: variable,
-  } = useConfigFile(Number(variableId), { revalidateOnFocus: false })
+  } = useVariable(Number(variableId), { revalidateOnFocus: false })
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
     int(environmentId),
     { revalidateOnFocus: false }
