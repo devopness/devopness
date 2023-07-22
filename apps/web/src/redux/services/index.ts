@@ -41,36 +41,6 @@ export const useServices = () => {
         })
       )
     },
-    reloadServiceById: (
-      serviceId: number,
-      serviceReload: SdkModels.ServiceReload
-    ) => {
-      return dispatch(
-        actionCreators.reloadServiceById({
-          params: { serviceId, serviceReload },
-        })
-      )
-    },
-    restartServiceById: (
-      serviceId: number,
-      serviceRestart: SdkModels.ServiceRestart
-    ) => {
-      return dispatch(
-        actionCreators.restartServiceById({
-          params: { serviceId, serviceRestart },
-        })
-      )
-    },
-    updateStatusServiceById: (
-      serviceId: number,
-      serviceStatusUpdate: SdkModels.ServiceUpdateStatus
-    ) => {
-      return dispatch(
-        actionCreators.updateStatusServiceById({
-          params: { serviceId, serviceStatusUpdate },
-        })
-      )
-    },
     updateServiceById: (
       serviceId: number,
       serviceUpdate: SdkModels.ServiceUpdate

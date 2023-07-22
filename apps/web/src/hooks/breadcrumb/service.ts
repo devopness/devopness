@@ -20,11 +20,11 @@ import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { Params } from 'src/redux/routes/reducer'
-import { useServices } from 'src/redux/services'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
+import type { ServiceActions } from 'src/services/hooks/service'
 import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
 
@@ -81,18 +81,7 @@ interface dataProps {
   variableKey: string
   configFileId: string
   configFileKey: string
-  restartServiceById: (
-    serviceId: number,
-    serviceRestart: SdkModels.ServiceRestart
-  ) => void
-  reloadServiceById: (
-    serviceId: number,
-    serviceReload: SdkModels.ServiceReload
-  ) => void
-  updateStatusServiceById: (
-    serviceId: number,
-    serviceStatusUpdate: SdkModels.ServiceUpdateStatus
-  ) => void
+  serviceActions: ServiceActions
 }
 
 interface BreadcrumbList {
@@ -208,9 +197,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         data,
         serviceTypeHumanReadable,
         userPermissions,
-        restartServiceById,
-        reloadServiceById,
-        updateStatusServiceById,
+        serviceActions,
       }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
         meta: {
@@ -267,9 +254,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Status',
                   active: !!serviceId,
                   onClick: () => {
-                    if (!serviceId || !environmentId) return
-                    updateStatusServiceById(parseInt(serviceId), {
-                      environment_id: Number(environmentId),
+                    serviceActions.updateStatus({
+                      serviceId: int(serviceId),
+                      environmentId: int(environmentId),
                     })
                   },
                 },
@@ -277,9 +264,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Reload',
                   active: !!serviceId,
                   onClick: () => {
-                    if (!serviceId || !environmentId) return
-                    reloadServiceById(parseInt(serviceId), {
-                      environment_id: Number(environmentId),
+                    serviceActions.reload({
+                      serviceId: int(serviceId),
+                      environmentId: int(environmentId),
                     })
                   },
                 },
@@ -287,9 +274,9 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Restart',
                   active: !!serviceId,
                   onClick: () => {
-                    if (!serviceId || !environmentId) return
-                    restartServiceById(parseInt(serviceId), {
-                      environment_id: Number(environmentId),
+                    serviceActions.restart({
+                      serviceId: int(serviceId),
+                      environmentId: int(environmentId),
                     })
                   },
                 },
@@ -1822,14 +1809,15 @@ export const useServiceBreadcrumb = (
     revalidateOnFocus: false,
   })
 
-  const { data: service } = useService(int(serviceId), breadcrumbFetchOptions)
+  const { data: service, serviceActions } = useService(
+    int(serviceId),
+    breadcrumbFetchOptions
+  )
   const { data: pipeline } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
-  const { updateStatusServiceById, reloadServiceById, restartServiceById } =
-    useServices()
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -1867,9 +1855,7 @@ export const useServiceBreadcrumb = (
         pipelineName: pipeline?.name ?? 'Pipeline',
         pipeline,
         userPermissions: environment?.current_user_permissions ?? [],
-        restartServiceById: restartServiceById,
-        reloadServiceById: reloadServiceById,
-        updateStatusServiceById: updateStatusServiceById,
+        serviceActions,
       }),
       path: location.pathname,
     })

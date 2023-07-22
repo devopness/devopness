@@ -14,12 +14,6 @@ import {
   fetchServiceByIdError,
   deleteServiceByIdDone,
   deleteServiceByIdError,
-  reloadServiceByIdError,
-  reloadServiceByIdDone,
-  restartServiceByIdError,
-  restartServiceByIdDone,
-  updateStatusServiceByIdDone,
-  updateStatusServiceByIdError,
   addServiceDone,
   addServiceError,
   updateServiceDone,
@@ -76,51 +70,6 @@ export const addService = (action$: ActionsObservable<CreateActionProps>) =>
     )
   )
 
-export const reloadServiceById = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(RELOAD_SERVICE_BY_ID),
-    mergeMap<CreateActionProps, any>((action) =>
-      services.reloadServiceById(
-        action.payload.params.serviceId,
-        action.payload.params.serviceReload,
-        reloadServiceByIdDone,
-        reloadServiceByIdError
-      )
-    )
-  )
-
-export const restartServiceById = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(RESTART_SERVICE_BY_ID),
-    mergeMap<CreateActionProps, any>((action) =>
-      services.restartServiceById(
-        action.payload.params.serviceId,
-        action.payload.params.serviceRestart,
-        restartServiceByIdDone,
-        restartServiceByIdError
-      )
-    )
-  )
-
-export const updateStatusServiceById = (
-  action$: ActionsObservable<CreateActionProps>
-) =>
-  action$.pipe(
-    ofType(UPDATE_STATUS_SERVICE_BY_ID),
-    mergeMap<CreateActionProps, any>((action) =>
-      services.updateStatusServiceById(
-        action.payload.params.serviceId,
-        action.payload.params.serviceStatusUpdate,
-        updateStatusServiceByIdDone,
-        updateStatusServiceByIdError
-      )
-    )
-  )
-
 export const updateServiceById = (
   action$: ActionsObservable<CreateActionProps>
 ) =>
@@ -140,8 +89,5 @@ export default combineEpics(
   fetchServiceById,
   deleteServiceById,
   addService,
-  reloadServiceById,
-  restartServiceById,
-  updateStatusServiceById,
   updateServiceById
 )

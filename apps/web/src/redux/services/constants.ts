@@ -50,22 +50,6 @@ export const addService = createAction(ADD_SERVICE)
 export const addServiceError = createAction(ADD_SERVICE_ERROR)
 export const addServiceDone = createAction(ADD_SERVICE_DONE)
 
-export const reloadServiceById = createAction(RELOAD_SERVICE_BY_ID)
-export const reloadServiceByIdError = createAction(RELOAD_SERVICE_BY_ID_ERROR)
-export const reloadServiceByIdDone = createAction(RELOAD_SERVICE_BY_ID_DONE)
-
-export const restartServiceById = createAction(RESTART_SERVICE_BY_ID)
-export const restartServiceByIdError = createAction(RESTART_SERVICE_BY_ID_ERROR)
-export const restartServiceByIdDone = createAction(RESTART_SERVICE_BY_ID_DONE)
-
-export const updateStatusServiceById = createAction(UPDATE_STATUS_SERVICE_BY_ID)
-export const updateStatusServiceByIdDone = createAction(
-  UPDATE_STATUS_SERVICE_BY_ID_DONE
-)
-export const updateStatusServiceByIdError = createAction(
-  UPDATE_STATUS_SERVICE_BY_ID_ERROR
-)
-
 export const updateService = createAction(UPDATE_SERVICE)
 export const updateServiceDone = createAction(UPDATE_SERVICE_DONE)
 export const updateServiceError = createAction(UPDATE_SERVICE_ERROR)

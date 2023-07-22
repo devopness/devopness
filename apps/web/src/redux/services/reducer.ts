@@ -132,42 +132,6 @@ export default (
         },
       }
 
-    case actions.RELOAD_SERVICE_BY_ID:
-    case actions.RESTART_SERVICE_BY_ID:
-    case actions.UPDATE_STATUS_SERVICE_BY_ID:
-      return {
-        ...state,
-        actions: {
-          ...state.actions,
-          loading: true,
-        },
-      }
-
-    case actions.RELOAD_SERVICE_BY_ID_DONE:
-    case actions.RESTART_SERVICE_BY_ID_DONE:
-    case actions.UPDATE_STATUS_SERVICE_BY_ID_DONE:
-      return {
-        ...state,
-        actions: {
-          ...state.actions,
-          actionId: action.payload.actionId,
-          success: 'Action running, please wait.',
-          loading: false,
-        },
-      }
-
-    case actions.RELOAD_SERVICE_BY_ID_ERROR:
-    case actions.RESTART_SERVICE_BY_ID_ERROR:
-    case actions.UPDATE_STATUS_SERVICE_BY_ID_ERROR:
-      return {
-        ...state,
-        actions: {
-          ...state.actions,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
     case actions.UPDATE_SERVICE:
       return {
         ...state,
