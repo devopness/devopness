@@ -1,8 +1,8 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 
 import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
@@ -68,17 +68,18 @@ export default function RemoveForm({
     resourceId: currentResourceId,
     teamId: collectionId,
   })
-  const { data: resourceLinkData } = useResourceLinksByLinkType({
-    resourceType,
-    resourceId: int(currentResourceId),
-    linkType: 'child',
-    page: 1,
-  })
+  const { data: resourceLinkData, isLoading: isLoadingResourceLinks } =
+    useResourceLinksByLinkType({
+      resourceType,
+      resourceId: int(currentResourceId),
+      linkType: 'child',
+      page: 1,
+    })
   const {
     data: resourceData,
     remove,
     isError,
-    isLoading,
+    isLoading: isLoadingResourceType,
   } = resources[
     subChildSubResourceType || childSubResourceType || currentResourceType
   ]
@@ -86,6 +87,7 @@ export default function RemoveForm({
   const { notifySuccess, notifyError } = useNotifications()
   const { handleSubmit, register, errors, setError, clearErrors, watch } =
     useForm()
+  const isLoading = isLoadingResourceType || isLoadingResourceLinks
 
   const pipelineStep: SdkModels.Step = resourceData?.steps?.find(
     (step: SdkModels.Step) =>
