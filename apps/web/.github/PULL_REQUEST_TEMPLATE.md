@@ -12,7 +12,9 @@
 
 <!-- Please complete this checklist before requesting a review of your pull request. -->
 
-<!-- Short description of how this PR's makes the world a better place for Devopness users or team members: -->
+<!-- Short description of how this PR's makes the world a better place for Devopness users or team members:
+Example: Click on element <X> on page/route <Y> will <some new behavior> [instead of <some old behavior>]
+-->
 
 - Once this change is deployed, success criteria is:
 
