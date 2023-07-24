@@ -118,7 +118,13 @@ const theme = {
     provider_bitbucket: '#0747A6',
 
     counterColors: ['#786efd', '#fcc139', '#fd6ef3', '#8fbeff'],
-    v2: {
+    // NOTE: the object below follows a token syntax like TailwindCSS,
+    // and will be migrated to it in the future
+    //
+    // If tailwind was added, this object is deprecated
+    //
+    // Read more @ https://devopness.slab.com/posts/colors-vk528bbn
+    tailwind: {
       blue: {
         600: '#016ee9',
         500: '#0496f5',
@@ -223,6 +229,7 @@ export const propsFilter =
   (props: any) =>
     <Component {...omit(props, propsList)} />
 
-export type Colors = keyof typeof theme.colors
+type Theme = typeof theme
+export type Color = keyof Theme['colors'] | Omit<string, keyof Theme['colors']>
 
 export default theme

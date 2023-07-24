@@ -1,12 +1,12 @@
 import styled, { css } from 'styled-components'
-import { Colors, getColor, getFont } from 'src/helpers/theme'
+import { Color, getColor, getFont } from 'src/helpers/theme'
 import { Link as LinkReachRouter } from '@reach/router'
 import React from 'react'
 
 export interface ILink {
   href?: string
   children: React.ReactNode
-  color: Colors
+  color: Color
   fontSize: '13px' | '14px'
   fontWeight: 'normal' | 'bold'
 }

@@ -5,7 +5,7 @@ import React, {
   useMemo,
   useState,
 } from 'react'
-import { Row, Column, RowOriginalProps } from 'react-table'
+import type { Row, Column, RowOriginalProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -86,19 +86,19 @@ const lineColorByStatus = {
       case SdkModels.ActionStatus.Failed:
       case SdkModels.ActionStatus.Skipped:
         return {
-          background: getColor('v2.red.100'),
-          hover: getColor('v2.red.200'),
+          background: getColor('tailwind.red.100'),
+          hover: getColor('tailwind.red.200'),
         }
       case SdkModels.ActionStatus.Queued:
       case SdkModels.ActionStatus.InProgress:
         return {
-          background: getColor('v2.blue.100'),
-          hover: getColor('v2.blue.300'),
+          background: getColor('tailwind.blue.100'),
+          hover: getColor('tailwind.blue.300'),
         }
       case SdkModels.ActionStatus.Completed:
         return {
           background: 'transparent',
-          hover: getColor('v2.green.100'),
+          hover: getColor('tailwind.green.100'),
         }
       default:
         return {
@@ -119,18 +119,18 @@ const lineColorByStatus = {
       case SdkModels.ActionStatus.Skipped:
         return {
           background: 'transparent',
-          hover: getColor('v2.red.100'),
+          hover: getColor('tailwind.red.100'),
         }
       case SdkModels.ActionStatus.Queued:
       case SdkModels.ActionStatus.InProgress:
         return {
-          background: getColor('v2.blue.100'),
-          hover: getColor('v2.blue.300'),
+          background: getColor('tailwind.blue.100'),
+          hover: getColor('tailwind.blue.300'),
         }
       case SdkModels.ActionStatus.Completed:
         return {
           background: 'transparent',
-          hover: getColor('v2.green.100'),
+          hover: getColor('tailwind.green.100'),
         }
       case SdkModels.ActionStatus.Queued:
         return {

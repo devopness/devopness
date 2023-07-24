@@ -8,7 +8,8 @@ import {
   DrawerBody,
   DrawerTitle,
 } from './styled'
-import Card, { CardProps } from 'src/components/Card'
+import type { CardProps } from 'src/components/Card'
+import Card from 'src/components/Card'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
@@ -77,31 +78,31 @@ const getStatusColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Completed:
       return {
-        background: getColor('v2.green.100'),
-        borderLine: getColor('v2.green.600'),
+        background: getColor('tailwind.green.100'),
+        borderLine: getColor('tailwind.green.600'),
       }
     case SdkModels.ActionStatus.Failed:
     case SdkModels.ActionStatus.Skipped:
       return {
-        background: getColor('v2.red.100'),
-        borderLine: getColor('v2.red.500'),
+        background: getColor('tailwind.red.100'),
+        borderLine: getColor('tailwind.red.500'),
       }
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
       return {
-        background: getColor('v2.blue.100'),
-        borderLine: getColor('v2.blue.600'),
+        background: getColor('tailwind.blue.100'),
+        borderLine: getColor('tailwind.blue.600'),
       }
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
       return {
-        background: getColor('v2.white'),
-        borderLine: getColor('v2.gray.300'),
+        background: getColor('tailwind.white'),
+        borderLine: getColor('tailwind.gray.300'),
       }
     default:
       return {
-        background: getColor('v2.white'),
-        borderLine: getColor('v2.gray.300'),
+        background: getColor('tailwind.white'),
+        borderLine: getColor('tailwind.gray.300'),
       }
   }
 }

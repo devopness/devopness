@@ -13,10 +13,13 @@ import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertific
 import useTeam from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import useVariable from 'src/services/hooks/variable'
-import type { StringUnion } from 'src/utils/type-guards'
+
+type ResourceType =
+  | keyof typeof ResourceTypes
+  | Omit<string, keyof typeof ResourceTypes>
 
 export type UseResourceProps = {
-  resourceType: StringUnion<keyof typeof ResourceTypes>
+  resourceType: ResourceType
   resourceId?: number
   teamId?: number
 }
@@ -31,7 +34,7 @@ export const useResource = ({
   teamId,
 }: UseResourceProps) => {
   const checkResourceId = (
-    resourceName: StringUnion<keyof typeof ResourceTypes>,
+    resourceName: ResourceType,
     expectedResource: keyof typeof ResourceTypes,
     resourceId?: number
   ) => (resourceName === expectedResource ? resourceId : undefined)

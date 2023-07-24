@@ -24,18 +24,18 @@ export const getStatusTabColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('v2.blue.300')
+      return getColor('tailwind.blue.300')
     case SdkModels.ActionStatus.Completed:
-      return getColor('v2.green.200')
+      return getColor('tailwind.green.200')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('v2.yellow.200')
+      return getColor('tailwind.yellow.200')
     case SdkModels.ActionStatus.Failed:
-      return getColor('v2.red.200')
+      return getColor('tailwind.red.200')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('v2.gray.200')
+      return getColor('tailwind.gray.200')
     default:
-      return getColor('v2.gray.200')
+      return getColor('tailwind.gray.200')
   }
 }
 
@@ -43,18 +43,18 @@ export const getBorderColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('v2.blue.400')
+      return getColor('tailwind.blue.400')
     case SdkModels.ActionStatus.Completed:
-      return getColor('v2.green.300')
+      return getColor('tailwind.green.300')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('v2.yellow.300')
+      return getColor('tailwind.yellow.300')
     case SdkModels.ActionStatus.Failed:
-      return getColor('v2.red.300')
+      return getColor('tailwind.red.300')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('v2.gray.300')
+      return getColor('tailwind.gray.300')
     default:
-      return getColor('v2.gray.200')
+      return getColor('tailwind.gray.200')
   }
 }
 
@@ -62,18 +62,18 @@ export const getIconColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('v2.blue.600')
+      return getColor('tailwind.blue.600')
     case SdkModels.ActionStatus.Completed:
-      return getColor('v2.green.600')
+      return getColor('tailwind.green.600')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('v2.yellow.600')
+      return getColor('tailwind.yellow.600')
     case SdkModels.ActionStatus.Failed:
-      return getColor('v2.red.500')
+      return getColor('tailwind.red.500')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('v2.gray.600')
+      return getColor('tailwind.gray.600')
     default:
-      return getColor('v2.gray.200')
+      return getColor('tailwind.gray.200')
   }
 }
 

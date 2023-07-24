@@ -1,11 +1,11 @@
 import React from 'react'
 
 import { StyledLink, ReachLink } from './styled'
-import { Colors } from 'src/helpers/theme'
+import type { Color } from 'src/helpers/theme'
 
 export interface LinkProps {
   children?: React.ReactNode
-  color?: Colors
+  color?: Color
   fontSize?: '13px' | '14px'
   fontWeight?: 'normal' | 'bold'
   style?: React.CSSProperties
@@ -38,7 +38,7 @@ export default function Link({
         href={to || undefined}
         fontSize={fontSize}
         fontWeight={fontWeight}
-        color={color}
+        color={color as string}
         rel={rel || 'noopener noreferrer'}
       >
         {children ?? to}
@@ -54,7 +54,7 @@ export default function Link({
       style={style}
       fontSize={fontSize}
       fontWeight={fontWeight}
-      color={color}
+      color={color as string}
       target={target}
       rel={rel}
     >

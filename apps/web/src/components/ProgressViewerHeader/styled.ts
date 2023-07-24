@@ -20,18 +20,18 @@ const getCellColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('v2.blue.100')
+      return getColor('tailwind.blue.100')
     case SdkModels.ActionStatus.Completed:
-      return getColor('v2.green.100')
+      return getColor('tailwind.green.100')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('v2.yellow.100')
+      return getColor('tailwind.yellow.100')
     case SdkModels.ActionStatus.Failed:
-      return getColor('v2.red.100')
+      return getColor('tailwind.red.100')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('v2.white')
+      return getColor('tailwind.white')
     default:
-      return getColor('v2.white')
+      return getColor('tailwind.white')
   }
 }
 

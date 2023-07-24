@@ -3,40 +3,51 @@ import React, { memo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 
 import { IconContent, StatusContent } from './styled'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
-import { Colors } from 'src/helpers/theme'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
+import type { Color } from 'src/helpers/theme'
 
 interface StatusItem {
   icon: IconType
   status: SdkModels.ActionStatus
-  color: Colors
+  color: Color
 }
 
 const STATUS_LIST: StatusItem[] = [
   {
     icon: 'checkCircle',
     status: SdkModels.ActionStatus.Completed,
-    color: 'success50',
+    color: 'tailwind.green.600',
   },
   {
     icon: 'error',
     status: SdkModels.ActionStatus.Failed,
-    color: 'failed50',
+    color: 'tailwind.red.500',
   },
   {
     icon: 'loading',
     status: SdkModels.ActionStatus.Pending,
-    color: 'gray50',
+    color: 'tailwind.yellow.600',
+  },
+  {
+    icon: 'pending',
+    status: SdkModels.ActionStatus.Waiting,
+    color: 'tailwind.yellow.600',
   },
   {
     icon: 'lens',
     status: SdkModels.ActionStatus.InProgress,
-    color: 'progress50',
+    color: 'tailwind.blue.600',
   },
   {
     icon: 'snooze',
     status: SdkModels.ActionStatus.Queued,
-    color: 'queued50',
+    color: 'tailwind.blue.600',
+  },
+  {
+    icon: 'skip',
+    status: SdkModels.ActionStatus.Skipped,
+    color: 'tailwind.gray.600',
   },
 ]
 
@@ -45,7 +56,7 @@ export const getStatusColor = (
 ): StatusItem => {
   const defaultStatusObject = {
     icon: 'more',
-    color: 'gray50',
+    color: 'tailwind.gray.200',
   }
   const statusObject = STATUS_LIST.find(
     ({ status }) => status === statusName
@@ -58,6 +69,7 @@ interface StatusProps {
   status: SdkModels.ActionStatus
   statusHumanReadable: string
 }
+
 export const Status = ({ status, statusHumanReadable }: StatusProps) => {
   const { icon, color } = getStatusColor(status)
   // Check if status is waiting to fix icon size
@@ -65,7 +77,7 @@ export const Status = ({ status, statusHumanReadable }: StatusProps) => {
 
   return (
     <StatusContent>
-      <IconContent color={color}>
+      <IconContent color={color as string}>
         {iconLoader(icon, isStatusWaiting ? 2 : 13)}
       </IconContent>
       <span>{statusHumanReadable}</span>

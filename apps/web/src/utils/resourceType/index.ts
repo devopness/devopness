@@ -1,14 +1,13 @@
 import { resourceTypeMapper } from 'src/constants/resourceTypes'
 import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import type { UseResourceData } from 'src/hooks/useResource'
-import type { StringUnion } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 export function isValidResourceType(resourceOptions: ResourceTypesInApp[]) {
   const validResourceTypes: string[] =
     resourceOptions || Object.keys(resourceTypeMapper)
   return (
-    resourceType: StringUnion<ResourceTypesInApp>
+    resourceType: ResourceTypesInApp | Omit<string, ResourceTypesInApp>
   ): resourceType is ResourceTypesInApp =>
     validResourceTypes.includes(resourceType as string)
 }

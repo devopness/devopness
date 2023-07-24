@@ -1,14 +1,16 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { resourceTypeMapper } from 'src/constants/resourceTypes'
 import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { isDefined } from 'src/utils/type-guards'
-import type { StringUnion } from 'src/utils/type-guards'
+
+type ResourceType = ResourceTypesInApp | Omit<string, ResourceTypesInApp>
 
 export interface UseResourceLinksByLinkTypeDataProps {
-  resourceType: StringUnion<ResourceTypesInApp> | undefined
+  resourceType: ResourceType | undefined
   resourceId: number | undefined
   linkType: 'child' | 'parent' | null
   page: number | null
@@ -17,7 +19,7 @@ export interface UseResourceLinksByLinkTypeDataProps {
 type ValidApiResourceType = keyof typeof resourceTypeMapper
 
 function isResourceType(
-  resourceType: StringUnion<ResourceTypesInApp>
+  resourceType: ResourceType
 ): resourceType is ValidApiResourceType {
   const validResourceTypes = Object.keys(resourceTypeMapper)
   return validResourceTypes.includes(resourceType as string)
