@@ -2,8 +2,10 @@ name: "PR - Lint"
 
 on:
   pull_request:
-    branches:
-      - main
+    types:
+      - opened
+      - edited
+      - synchronize
 
 jobs:
   validate_pr_title:
@@ -17,6 +19,7 @@ jobs:
   validate_pr_description:
     name: Validate PR description
     runs-on: ubuntu-latest
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
     steps:
       - name: Convert PR description markdown to JSON
         uses: kkurno/action-markdown-reader@v0.1.0

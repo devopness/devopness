@@ -7,13 +7,13 @@ let prDescription = JSON.parse(inputData)
 
 validateQaSection(prDescription.Quality_Assurance)
 
-function fail(message) {
-  console.log(`❌ ${message}`)
+function fail(fieldName, message) {
+  console.log(`❌ ${fieldName}:\n  > ${message}`)
   process.exitCode = 1
 }
 
-function pass(message) {
-  console.log(`✅ ${message}`)
+function pass(fieldName, message) {
+  console.log(`✅ ${fieldName}:\n  > ${message}`)
 }
 
 function validateQaSection(qaSection) {
@@ -28,10 +28,18 @@ function validateQaSection(qaSection) {
   let successCriteria = qaCheckList.items[0]
   if (successCriteria.raw.trim() == SUCCESS_CRITERIA_TITLE) {
     fail(
-      `Success criteria:\n  Pull requests must have a short description of success criteria, in field "${successCriteria.raw}"`
+      'Success criteria',
+      `Pull requests must have a short description of success criteria, in field "${successCriteria.raw}"`
     )
   } else {
-    pass(successCriteria.raw)
+    pass('Success criteria', successCriteria.raw)
+  }
+
+  if (!qaTestedYes.checked && !qaTestedNo.checked) {
+    fail(
+      'Tested in remote instance',
+      `Pull request description must answer YES or NO to question "${qaCheckList.items[1].raw}"`
+    )
   }
 
   if (qaTestedYes.checked) {
@@ -40,10 +48,11 @@ function validateQaSection(qaSection) {
     )[0]
     if (url.raw.trim() == URL_TITLE) {
       fail(
-        `URL of remote instance used for testing:\n  Pull requests that were tested must specify the URL of web app instance used for testing, in field "${url.raw}"`
+        'URL of remote instance used for testing',
+        `Pull requests that were tested must specify the URL of web app instance used for testing, in field "${url.raw}"`
       )
     } else {
-      pass(url.raw)
+      pass('URL of remote instance used for testing', url.raw)
     }
   } else {
     if (qaTestedNo.checked) {
@@ -53,15 +62,12 @@ function validateQaSection(qaSection) {
       )[0]
       if (reason.raw.trim() == REASON_NOT_TESTED_TITLE) {
         fail(
+          'Reason for not testing remotely',
           `Pull requests that cannot be tested remotely must answer the reason why it couldn't be tested, in field "${reason.raw}"`
         )
       } else {
-        pass(reason.raw)
+        pass('Reason for not testing remotely', reason.raw)
       }
-    } else {
-      fail(
-        `Pull request description must answer YES or NO to question "${qaCheckList.items[1].raw}"`
-      )
     }
   }
 }
