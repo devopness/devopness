@@ -2,10 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 
 import moment from 'moment'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 
@@ -22,7 +20,10 @@ const TeamMemberDetails = ({
     parseInt(teamId),
     parseInt(teamMemberId)
   )
-  const [teamMemberDetails, setTeamMemberDetails] = useState<Details[]>([])
+  const [
+    teamMemberDetails,
+    setTeamMemberDetails,
+  ] = useState<Details[]>([])
 
   const formattedDetailsToComponent = useMemo(
     () => [
@@ -80,12 +81,17 @@ const TeamMemberDetails = ({
         ],
       },
     ],
-    [teamMember]
+    [
+      teamMember,
+    ]
   )
 
   useEffect(() => {
     setTeamMemberDetails(formattedDetailsToComponent)
-  }, [formattedDetailsToComponent, teamMember])
+  }, [
+    formattedDetailsToComponent,
+    teamMember,
+  ])
 
   if (isLoading) return <Loading />
 

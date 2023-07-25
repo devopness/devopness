@@ -3,9 +3,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
 
-import ProgressViewerHeaderComponent, {
-  ProgressViewerHeaderData,
-} from 'src/components/ProgressViewerHeader'
+import type { ProgressViewerHeaderData } from 'src/components/ProgressViewerHeader'
+import ProgressViewerHeaderComponent from 'src/components/ProgressViewerHeader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
@@ -70,7 +69,10 @@ interface ProgressViewerHeaderProps {
 }
 
 const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
-  const [pollData, setPollData] = useState(true)
+  const [
+    pollData,
+    setPollData,
+  ] = useState(true)
   const { navigate, location } = useLocation()
   const { notifyError403 } = useNotifications()
   const { openedAction, isLoading } = useBreadcrumbState(
@@ -90,9 +92,14 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
   const { Failed, Completed } = SdkModels.ActionStatus
 
   useEffect(() => {
-    const isActionFinished = [Failed, Completed].includes(openedAction?.status)
+    const isActionFinished = [
+      Failed,
+      Completed,
+    ].includes(openedAction?.status)
     setPollData(!isActionFinished)
-  }, [openedAction?.status])
+  }, [
+    openedAction?.status,
+  ])
 
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
@@ -110,7 +117,9 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       failedCounter: openedAction?.summary?.servers.failed || 0,
       isLoading,
     }),
-    [openedAction]
+    [
+      openedAction,
+    ]
   )
 
   return (

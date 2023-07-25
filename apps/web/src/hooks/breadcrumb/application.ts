@@ -148,9 +148,10 @@ const getStaticData = ({
   const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
 
   const applicationSslState = getApplicationSslState(application)
-  const isSslInactiveOrInaccessible = ['inaccessible', 'inactive'].includes(
-    applicationSslState
-  )
+  const isSslInactiveOrInaccessible = [
+    'inaccessible',
+    'inactive',
+  ].includes(applicationSslState)
 
   const applicationActionOptions = [
     {
@@ -2959,7 +2960,12 @@ function getVariableIdFromParams({
   const { subResourceType } = params
   if (!isDefined(subResourceType))
     return params.variableId || params.configFileId
-  if (['variables', 'files'].includes(subResourceType))
+  if (
+    [
+      'variables',
+      'files',
+    ].includes(subResourceType)
+  )
     return params.subResourceId
   return undefined
 }

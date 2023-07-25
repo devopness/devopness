@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 
 import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import type { StepperDataProps } from '../../../components/Forms/Steppers'
+import Steppers from '../../../components/Forms/Steppers'
 import BuildingStep from './BuildingStep'
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
 
@@ -37,7 +39,10 @@ const SSHKeyForm = ({ navigate }: SSHKeyProps) => {
   const { sshKeys, updateSSHKeys, resetSSHKeysData, openedSSHKey } =
     useSSHKeys()
 
-  const [listSelectedServers, setListSelectedServers] = useState<number[]>([])
+  const [
+    listSelectedServers,
+    setListSelectedServers,
+  ] = useState<number[]>([])
   const returnToSshKey = () => navigate('../')
 
   const onSubmit: SubmitHandler<SSHKeyFormProps> = (data) => {
@@ -62,7 +67,9 @@ const SSHKeyForm = ({ navigate }: SSHKeyProps) => {
 
   useEffect(() => {
     openedSSHKey.data && handleSelectedServers(openedSSHKey.data)
-  }, [openedSSHKey.data])
+  }, [
+    openedSSHKey.data,
+  ])
 
   useEffect(() => {
     if (sshKeys.success) {
@@ -73,13 +80,17 @@ const SSHKeyForm = ({ navigate }: SSHKeyProps) => {
       resetSSHKeysData()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sshKeys.success])
+  }, [
+    sshKeys.success,
+  ])
 
   const steppers: StepperDataProps<SSHKeyFormProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep />,
-      validateFields: ['name'],
+      validateFields: [
+        'name',
+      ],
     },
   ]
 

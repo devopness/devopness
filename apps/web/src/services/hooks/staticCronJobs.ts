@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -12,7 +13,15 @@ export default function useStaticCronJobs(
 ) {
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.CronJobOptions>
-  >(fetch ? [`static/cronjobs`] : undefined, fetcher, options)
+  >(
+    fetch
+      ? [
+          `static/cronjobs`,
+        ]
+      : undefined,
+    fetcher,
+    options
+  )
 
   return {
     staticCronJobs: data,

@@ -1,13 +1,6 @@
-import React, {
-  Fragment,
-  useEffect,
-  useRef,
-  useState,
-  ReactElement,
-} from 'react'
-import {
-  useTable,
-  useExpanded,
+import type { ReactElement } from 'react'
+import React, { Fragment, useEffect, useRef, useState } from 'react'
+import type {
   TableInstance,
   TableOptions,
   Cell,
@@ -15,6 +8,7 @@ import {
   HeaderGroup,
   Row,
 } from 'react-table'
+import { useTable, useExpanded } from 'react-table'
 
 import {
   TableWrapper,
@@ -26,7 +20,10 @@ import {
 } from './styled'
 
 function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
-  const [dataTable, setDataTable] = useState<T[]>([])
+  const [
+    dataTable,
+    setDataTable,
+  ] = useState<T[]>([])
 
   const skipPageRef = useRef<any>({
     autoReset: false,
@@ -39,7 +36,9 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
       skipPageRef.current.autoReset = true
       setDataTable(props.data)
     }
-  }, [props.data])
+  }, [
+    props.data,
+  ])
 
   useEffect(() => {
     // After the table has updated, always remove the flag
@@ -64,7 +63,9 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
 
   useEffect(() => {
     tableInstance.toggleAllRowsExpanded(false)
-  }, [tableInstance?.data[0]?.tableId])
+  }, [
+    tableInstance?.data[0]?.tableId,
+  ])
 
   return (
     <TableWrapper smallContainer>

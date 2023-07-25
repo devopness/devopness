@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { Grid } from '@material-ui/core'
 import { navigate, useLocation } from '@reach/router'
 import queryString from 'query-string'
@@ -47,18 +47,26 @@ const defaultInitialAlertState: AlertStateProps = {
 }
 
 const AccessCredentials = () => {
-  const [isLoading, setIsLoading] = useState<boolean>(false)
-  const [isDisableForm, setIsDisableForm] = useState<boolean>(true)
-  const [displayAlert, setDisplayAlert] = useState<AlertStateProps>(
-    defaultInitialAlertState
-  )
+  const [
+    isLoading,
+    setIsLoading,
+  ] = useState<boolean>(false)
+  const [
+    isDisableForm,
+    setIsDisableForm,
+  ] = useState<boolean>(true)
+  const [
+    displayAlert,
+    setDisplayAlert,
+  ] = useState<AlertStateProps>(defaultInitialAlertState)
 
-  const [credentialsLogin, setCredentialsLogin] = useState<SdkModels.UserLogin>(
-    {
-      email: '',
-      password: '',
-    }
-  )
+  const [
+    credentialsLogin,
+    setCredentialsLogin,
+  ] = useState<SdkModels.UserLogin>({
+    email: '',
+    password: '',
+  })
 
   const {
     // LOGIN
@@ -133,7 +141,11 @@ const AccessCredentials = () => {
 
     return <React.Fragment />
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayAlert.warning, displayAlert.error, displayAlert.message])
+  }, [
+    displayAlert.warning,
+    displayAlert.error,
+    displayAlert.message,
+  ])
 
   useEffect(() => {
     if (activeUserAccount?.error) {
@@ -151,7 +163,9 @@ const AccessCredentials = () => {
       resetActivateUserAccountData()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeUserAccount?.error])
+  }, [
+    activeUserAccount?.error,
+  ])
 
   useEffect(() => {
     if (errorResponse) {
@@ -169,7 +183,9 @@ const AccessCredentials = () => {
       handleDisableForm(false)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [errorResponse])
+  }, [
+    errorResponse,
+  ])
 
   useEffect(() => {
     if (activeUserAccount.success) {
@@ -179,7 +195,9 @@ const AccessCredentials = () => {
       !isLogged && login(credentialsLogin)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeUserAccount.success])
+  }, [
+    activeUserAccount.success,
+  ])
 
   useEffect(() => {
     if (!isLogged && activeUserAccount.success) {
@@ -201,7 +219,9 @@ const AccessCredentials = () => {
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLogged])
+  }, [
+    isLogged,
+  ])
 
   useEffect(() => {
     handleFormDefaultValues()

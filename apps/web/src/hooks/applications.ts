@@ -39,7 +39,9 @@ export const useApplicationsHook = () => {
     const { language, framework, deploymentSettings } =
       data.languageAndFramework.value
 
-    const [newDeploymentSettings] = deploymentSettings
+    const [
+      newDeploymentSettings,
+    ] = deploymentSettings
 
     if (newDeploymentSettings) {
       newDeploymentSettings.environment_id = data?.environment?.value
@@ -53,7 +55,9 @@ export const useApplicationsHook = () => {
       root_directory: data?.root_directory,
       source_provider_id: openedProvider?.id,
       repository: openedRepository?.data?.full_name,
-      deployment_settings: [newDeploymentSettings],
+      deployment_settings: [
+        newDeploymentSettings,
+      ],
       entrypoint: data?.entrypoint,
       environments: [
         {

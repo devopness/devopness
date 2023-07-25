@@ -1,11 +1,14 @@
 import React, { useState } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
+import type { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
 
 import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
-import BuildingStep, { SelectOption } from './BuildingStep'
+import type { StepperDataProps } from '../../../components/Forms/Steppers'
+import Steppers from '../../../components/Forms/Steppers'
+import type { SelectOption } from './BuildingStep'
+import BuildingStep from './BuildingStep'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
@@ -30,7 +33,10 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
   const { navigate } = useLocation()
   const { create, isCreating } = useDaemon()
   const { notifySuccess } = useNotifications()
-  const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
+  const [
+    errors,
+    setErrors,
+  ] = useState<ErrorResponseData | undefined>(undefined)
   const useFormMethods = useForm<DaemonFormProps>({ mode: 'onBlur' })
   const returnToDaemons = () =>
     navigate(`/projects/${projectId}/environments/${environmentId}/daemons/`)

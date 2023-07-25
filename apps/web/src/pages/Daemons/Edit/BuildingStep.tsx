@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Row, RowItem } from './styled'
 import { useDaemons } from 'src/app/redux/daemons'
@@ -14,7 +14,10 @@ export interface SelectOption {
 }
 
 const BuildingStep = () => {
-  const [userOptions, setUserOptions] = useState<SelectOption[]>([])
+  const [
+    userOptions,
+    setUserOptions,
+  ] = useState<SelectOption[]>([])
 
   const { openedProject } = useProjects()
   const { openedDaemon } = useDaemons()
@@ -51,13 +54,17 @@ const BuildingStep = () => {
     if (openedProject.data !== null) {
       handleSetProjectUserOptions()
     }
-  }, [openedProject.data])
+  }, [
+    openedProject.data,
+  ])
 
   useEffect(() => {
     if (openedDaemon.data !== null) {
       handleSetDefaultValues(openedDaemon.data)
     }
-  }, [openedDaemon.data])
+  }, [
+    openedDaemon.data,
+  ])
 
   return (
     <>

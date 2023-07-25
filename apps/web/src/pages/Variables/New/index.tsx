@@ -39,15 +39,26 @@ export default function CreateVariableForm({
   serviceId,
 }: RemoveVariableFormProps) {
   const { navigate, location } = useLocation()
-  const [error, setError] = useState<string | null>(null)
-  const [parsedResource, setParsedResource] = useState<
-    'application' | 'service' | null
-  >(null)
-  const [formError, setFormError] = useState<
-    SdkExceptions.ErrorResponseData | null | undefined
-  >(null)
-  const [targetOptions, setTargetOptions] = useState<OptionProps[]>([])
-  const [configFileOptions, setConfigFileOptions] = useState<OptionProps[]>([])
+  const [
+    error,
+    setError,
+  ] = useState<string | null>(null)
+  const [
+    parsedResource,
+    setParsedResource,
+  ] = useState<'application' | 'service' | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [
+    targetOptions,
+    setTargetOptions,
+  ] = useState<OptionProps[]>([])
+  const [
+    configFileOptions,
+    setConfigFileOptions,
+  ] = useState<OptionProps[]>([])
   const { isCreating, create: createVariable } = useVariable()
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
     int(environmentId)
@@ -130,7 +141,9 @@ export default function CreateVariableForm({
           }
         />
       ),
-      validateFields: ['target'],
+      validateFields: [
+        'target',
+      ],
     },
     {
       label: 'Variable',
@@ -142,8 +155,15 @@ export default function CreateVariableForm({
       ),
       validateFields:
         watchTarget === SdkModels.VariableTarget.ResourceConfigFile
-          ? ['configuration_file', 'key', 'value']
-          : ['key', 'value'],
+          ? [
+              'configuration_file',
+              'key',
+              'value',
+            ]
+          : [
+              'key',
+              'value',
+            ],
     },
   ]
 
@@ -158,7 +178,11 @@ export default function CreateVariableForm({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [environment, isLoadingEnvironment, parsedResource])
+  }, [
+    environment,
+    isLoadingEnvironment,
+    parsedResource,
+  ])
 
   useEffect(() => {
     if (location.pathname.includes('applications')) {
@@ -167,7 +191,9 @@ export default function CreateVariableForm({
     if (location.pathname.includes('services')) {
       setParsedResource('service')
     }
-  }, [location])
+  }, [
+    location,
+  ])
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -180,7 +206,9 @@ export default function CreateVariableForm({
     } else {
       setError(null)
     }
-  }, [parsedResource])
+  }, [
+    parsedResource,
+  ])
 
   useEffect(() => {
     const tempTargetOptions: OptionProps[] = []
@@ -224,7 +252,12 @@ export default function CreateVariableForm({
     })
 
     setTargetOptions(tempTargetOptions)
-  }, [staticApplications, staticServices, service, application])
+  }, [
+    staticApplications,
+    staticServices,
+    service,
+    application,
+  ])
 
   return (
     <Container noTopMargin>

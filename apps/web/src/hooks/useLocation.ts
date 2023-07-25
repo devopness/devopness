@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
 
-import {
-  globalHistory,
-  navigate,
+import type {
   HistoryListenerParameter,
   HistoryLocation,
   NavigateOptions,
 } from '@reach/router'
+import { globalHistory, navigate } from '@reach/router'
 
 export type HistoryLocationProps<T extends {} = {}> = Omit<
   HistoryLocation,
@@ -49,7 +48,10 @@ const useLocation = <T extends {}>() => {
     },
   }
 
-  const [state, setState] = useState(initialState)
+  const [
+    state,
+    setState,
+  ] = useState(initialState)
 
   useEffect(() => {
     const removeListener = globalHistory.listen(

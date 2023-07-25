@@ -2,19 +2,20 @@ import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { HistoryLocationProps } from '../useLocation'
-import { breadcrumbFetchOptions, Route, navigateTo } from './'
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route } from './'
+import { breadcrumbFetchOptions, navigateTo } from './'
 import { useUI } from 'src/app/redux/ui'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import { useSourceProviders } from 'src/redux/source-providers'
-import { ProvidersData } from 'src/redux/source-providers/reducer'
+import type { ProvidersData } from 'src/redux/source-providers/reducer'
 import useSourceProvider from 'src/services/hooks/sourceProvider'
 import int from 'src/utils/int'
 
@@ -115,7 +116,9 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
             data.breadcrumbSourceProvider,
             { label: 'Source Providers', list: [], onClick: () => {} },
           ],
-          subcrumbs: [{ label: 'All source providers', list: [] }],
+          subcrumbs: [
+            { label: 'All source providers', list: [] },
+          ],
           submenuButtons: [
             {
               label: 'ADD SOURCE PROVIDER',
@@ -272,6 +275,12 @@ export const useSourceProviderBreadcrumb = (
         path: location.pathname,
       })
     }
-  }, [profile?.id, location, sourceProvider, sourceProviderId, providers])
+  }, [
+    profile?.id,
+    location,
+    sourceProvider,
+    sourceProviderId,
+    providers,
+  ])
   return {}
 }

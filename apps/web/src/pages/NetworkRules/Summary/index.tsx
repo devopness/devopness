@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Column, Cell } from 'react-table'
+import type { Column } from 'react-table'
+import { Cell } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { RouteComponentProps } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { RouteComponentProps } from '@reach/router'
 
 import Button, { ButtonType } from '../../../components/Button'
 import Table from '../../../components/Table'
@@ -35,7 +36,10 @@ const setTooltipOfText = (value: string) => (
 )
 
 const NetworkRule = ({ uri, path, environmentId }: NetworkRuleProps) => {
-  const [tableData, setTableData] = useState<NetworkRuleData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<NetworkRuleData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { networkRules, isLoading } = useBreadcrumbState(
@@ -79,13 +83,17 @@ const NetworkRule = ({ uri, path, environmentId }: NetworkRuleProps) => {
     if (Array.isArray(networkRules?.data)) {
       setTableData(networkRules?.data)
     }
-  }, [networkRules?.data])
+  }, [
+    networkRules?.data,
+  ])
 
   useEffect(() => {
     if (networkRules?.pageCount) {
       setPageCount(networkRules?.pageCount)
     }
-  }, [networkRules?.pageCount])
+  }, [
+    networkRules?.pageCount,
+  ])
 
   return (
     <TableWrapper

@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkExceptions } from '@devopness/sdk-js'
-import { WindowLocation, NavigateFn, useLocation } from '@reach/router'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import type { WindowLocation, NavigateFn } from '@reach/router'
+import { useLocation } from '@reach/router'
 import path from 'path'
 
 import PrepareStep from './PrepareStep'
@@ -12,8 +14,9 @@ import RunStep from './RunStep'
 import type { PipelineOptionData } from './utils'
 import { formatPipelineToFormOption } from './utils'
 import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
-import { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
+import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import usePipeline from 'src/services/hooks/pipeline'
 
 export * from './utils'
@@ -52,8 +55,10 @@ export default function RunPipeline({
     pipelineResourceType,
     pipelineResourceId
   )
-  const [errorData, setErrorData] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    errorData,
+    setErrorData,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { addPipelineAction, isAddingPipelineAction } = usePipeline(null)
   const location = useLocation() as WindowLocation<{
     pipeline?: string
@@ -89,7 +94,9 @@ export default function RunPipeline({
           resourceId={pipelineResourceId}
         />
       ),
-      validateFields: ['pipeline'],
+      validateFields: [
+        'pipeline',
+      ],
     },
     {
       label: 'Run',

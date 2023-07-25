@@ -6,11 +6,12 @@
  */
 import { navigate } from '@reach/router'
 import pick from 'lodash/pick'
-import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
+import type { ActionsObservable } from 'redux-observable'
+import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
+import type { Actions } from './constants'
 import {
-  Actions,
   // Actions
   setIsLogged,
   setRequestErrors,
@@ -32,7 +33,7 @@ import {
 import type { LogoutType } from './reducer'
 import { Analytics } from 'src/helpers/Analytics'
 import { cookieHandler, deleteCookies } from 'src/helpers/cookie'
-import { CreateActionProps } from 'src/helpers/redux'
+import type { CreateActionProps } from 'src/helpers/redux'
 import { users } from 'src/services/devopness'
 
 const loginHandler = (response: any) => {
@@ -66,7 +67,10 @@ export const login = (action$: ActionsObservable<Actions>) =>
     ofType(LOGIN),
     mergeMap<CreateActionProps, any>((action) =>
       users.login(
-        pick(action.payload, ['email', 'password']),
+        pick(action.payload, [
+          'email',
+          'password',
+        ]),
         loginHandler,
         setRequestErrors
       )
@@ -86,7 +90,11 @@ export const signup = (action$: ActionsObservable<Actions>) =>
     ofType(SIGN_UP),
     mergeMap<CreateActionProps, any>((action) =>
       users.signUp(
-        pick(action.payload, ['email', 'name', 'password']),
+        pick(action.payload, [
+          'email',
+          'name',
+          'password',
+        ]),
         () => setSignupDone(true),
         setRequestErrors
       )

@@ -1,4 +1,5 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 
@@ -8,7 +9,12 @@ const fetcher = async (key: string, page: number) => {
 
 const useProjects = (page: number | null, options: SWRConfiguration = {}) => {
   const { data, error, isValidating } = useSWR(
-    page ? [`/projects/?page=${page}`, page] : undefined,
+    page
+      ? [
+          `/projects/?page=${page}`,
+          page,
+        ]
+      : undefined,
     fetcher,
     options
   )

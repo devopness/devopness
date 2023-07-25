@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import ViewDetails, { DetailsItemTypes } from '.'
 import Loading from './Loading'
@@ -64,7 +64,11 @@ LoadingComponent.args = {
   data,
 }
 LoadingComponent.parameters = {
-  controls: { exclude: ['hasSslCertificate'] },
+  controls: {
+    exclude: [
+      'hasSslCertificate',
+    ],
+  },
 }
 
 Default.args = {

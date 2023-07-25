@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import { StepDetails } from '../New.types'
+import type { StepDetails } from '../New.types'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Select, Text } from 'src/components/Forms'
-import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
+import type { OptionProps } from 'src/components/Forms/SelectCustom'
+import SelectCustom from 'src/components/Forms/SelectCustom'
 import { convertBytesToGB } from 'src/helpers/format'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useEnvironments } from 'src/redux/environments'
@@ -20,17 +21,28 @@ interface ProviderFormProps {
 
 export const digitalOceanStepDetails: StepDetails = {
   label: 'DigitalOcean',
-  validateFields: ['region', 'instance'],
+  validateFields: [
+    'region',
+    'instance',
+  ],
 }
 
 export const awsStepDetails: StepDetails = {
   label: 'Amazon Web Services',
-  validateFields: ['region', 'instance', 'storage_size'],
+  validateFields: [
+    'region',
+    'instance',
+    'storage_size',
+  ],
 }
 
 export const gcpStepDetails: StepDetails = {
   label: 'Google Cloud Platform',
-  validateFields: ['region', 'instance', 'storage_size'],
+  validateFields: [
+    'region',
+    'instance',
+    'storage_size',
+  ],
 }
 
 const ProviderForm = ({
@@ -58,7 +70,10 @@ const ProviderForm = ({
     if (Array.isArray(providers)) {
       return providers.find((provider) => provider.code === providerName)
     }
-  }, [staticData.cloudProviders.providers, providerName])
+  }, [
+    staticData.cloudProviders.providers,
+    providerName,
+  ])
 
   const handleSetValue = (fieldName: string, value: string | number) => {
     setValue(fieldName, value, { shouldValidate: true })
@@ -92,7 +107,9 @@ const ProviderForm = ({
     }
 
     return []
-  }, [staticData.cloudProviders.service])
+  }, [
+    staticData.cloudProviders.service,
+  ])
 
   const instanceOptions = useMemo(() => {
     setValue('instance', '')
@@ -121,7 +138,10 @@ const ProviderForm = ({
       )
     }
     return []
-  }, [staticData.cloudProviders.regions, watchRegion])
+  }, [
+    staticData.cloudProviders.regions,
+    watchRegion,
+  ])
 
   const minStorageSize = useMemo<number>(() => {
     const { regions } = staticData.cloudProviders
@@ -137,19 +157,28 @@ const ProviderForm = ({
     }
 
     return 0
-  }, [watchCloudService, watchRegion, watchInstance])
+  }, [
+    watchCloudService,
+    watchRegion,
+    watchInstance,
+  ])
 
   useEffect(() => {
     if (watchServername !== null) {
       handleChangeHostName(watchServername)
     }
-  }, [watchServername])
+  }, [
+    watchServername,
+  ])
 
   useEffect(() => {
     if (openedProject.data?.name && openedEnvironment.data?.name) {
       handleServerNameGenerator()
     }
-  }, [openedProject.data, openedEnvironment.data])
+  }, [
+    openedProject.data,
+    openedEnvironment.data,
+  ])
 
   useEffect(() => {
     if (
@@ -163,7 +192,9 @@ const ProviderForm = ({
         value: availableCloudService.code,
       })
     }
-  }, [providerSettings])
+  }, [
+    providerSettings,
+  ])
 
   useEffect(() => {
     register('cloud_service')
@@ -173,7 +204,9 @@ const ProviderForm = ({
     if (watchCloudService?.value) {
       fetchCloudProviderService(watchCloudService.value)
     }
-  }, [watchCloudService])
+  }, [
+    watchCloudService,
+  ])
 
   useEffect(() => {
     if (watchCloudService?.value && watchRegion?.value) {
@@ -182,7 +215,9 @@ const ProviderForm = ({
         watchRegion.value
       )
     }
-  }, [watchRegion])
+  }, [
+    watchRegion,
+  ])
 
   return (
     <>

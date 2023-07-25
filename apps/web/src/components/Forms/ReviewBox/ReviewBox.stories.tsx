@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import ReviewBoxComponent from '.'
 import Container from '../Container'
@@ -11,7 +11,10 @@ export default {
   component: ReviewBoxComponent,
   argTypes: {
     type: {
-      options: ['default', 'warning'],
+      options: [
+        'default',
+        'warning',
+      ],
       control: { type: 'radio' },
     },
   },

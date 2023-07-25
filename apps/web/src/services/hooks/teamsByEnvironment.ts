@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
 
-import { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
@@ -21,7 +22,11 @@ const useTeamsByEnvironment = (
     SdkExceptions.ApiError<SdkModels.TeamRelation>
   >(
     page && environmentId
-      ? [environmentId, page, `/teams/?page=${page}`]
+      ? [
+          environmentId,
+          page,
+          `/teams/?page=${page}`,
+        ]
       : null,
     fetcher,
     options
@@ -48,7 +53,9 @@ const useTeamsByEnvironment = (
       )
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mutate]
+    [
+      mutate,
+    ]
   )
 
   return {

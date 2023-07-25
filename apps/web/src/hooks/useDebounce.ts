@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react'
 
 function useDebounce<T>(value: T, delay: number) {
   // State and setters for debounced value
-  const [debouncedValue, setDebouncedValue] = useState(value)
+  const [
+    debouncedValue,
+    setDebouncedValue,
+  ] = useState(value)
   useEffect(
     () => {
       // Update debounced value after delay
@@ -16,7 +19,10 @@ function useDebounce<T>(value: T, delay: number) {
         clearTimeout(handler)
       }
     },
-    [value, delay] // Only re-call effect if value or delay changes
+    [
+      value,
+      delay,
+    ] // Only re-call effect if value or delay changes
   )
   return debouncedValue
 }

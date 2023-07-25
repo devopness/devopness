@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { ComponentStory } from '@storybook/react'
+import type { ComponentStory } from '@storybook/react'
 import moment from 'moment'
 
 import ProgressViewerHeader from '.'
@@ -65,7 +65,9 @@ export default {
   component: ProgressViewerHeader,
   argTypes: {
     icon: {
-      options: [...Object.keys(moduleIconOptions)],
+      options: [
+        ...Object.keys(moduleIconOptions),
+      ],
       control: {
         type: 'select',
       },

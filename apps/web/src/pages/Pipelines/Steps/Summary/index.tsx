@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
 import path from 'path'
 
@@ -8,9 +8,8 @@ import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-import TableRowDragDrop, {
-  MovingDataParams,
-} from 'src/components/Table/TableRowDragDrop'
+import type { MovingDataParams } from 'src/components/Table/TableRowDragDrop'
+import TableRowDragDrop from 'src/components/Table/TableRowDragDrop'
 import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
@@ -36,9 +35,18 @@ interface StepData {
 
 const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
   const { notifyError } = useNotifications()
-  const [isDragging, setIsDragging] = useState(false)
-  const [stepsData, setStepsData] = useState<StepData[]>([])
-  const [pendingUpdate, setPendingUpdate] = useState<number>(0)
+  const [
+    isDragging,
+    setIsDragging,
+  ] = useState(false)
+  const [
+    stepsData,
+    setStepsData,
+  ] = useState<StepData[]>([])
+  const [
+    pendingUpdate,
+    setPendingUpdate,
+  ] = useState<number>(0)
   const { navigate, location } = useLocation()
   const {
     isLoading,
@@ -120,7 +128,9 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isDragging]
+    [
+      isDragging,
+    ]
   )
 
   const orderData = (
@@ -173,7 +183,9 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
         }))
       )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pipeline?.steps])
+  }, [
+    pipeline?.steps,
+  ])
 
   return (
     <>

@@ -1,5 +1,6 @@
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
@@ -13,7 +14,12 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
   const { data, error, isValidating, mutate } = useSWR<
     ApiResponse<SdkModels.CronJob>
   >(
-    cronJobId ? [cronJobId, `/cronjob/${cronJobId}`] : undefined,
+    cronJobId
+      ? [
+          cronJobId,
+          `/cronjob/${cronJobId}`,
+        ]
+      : undefined,
     fetcher,
     options
   )

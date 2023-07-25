@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import {
+import type {
   UseFormMethods,
   SubmitHandler,
   UnpackNestedValue,
@@ -7,7 +7,7 @@ import {
   FieldValues,
 } from 'react-hook-form'
 
-import { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import Step from '@material-ui/core/Step'
 import Typography from '@material-ui/core/Typography'
 import clsx from 'clsx'
@@ -167,18 +167,32 @@ function StepForm<T extends FieldValues>({
   const classesMain = useStylesMain()
   const classesStep = useStylesStep()
   /** Step controls */
-  const [stepCurrent, setStepCurrent] = useState<number>(0)
-  const [formErrors, setFormErrors] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
-  const [fieldList, setFieldList] = useState<string[]>([])
-  const [stepWithError, setStepWithError] = useState<boolean>(false)
+  const [
+    stepCurrent,
+    setStepCurrent,
+  ] = useState<number>(0)
+  const [
+    formErrors,
+    setFormErrors,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    fieldList,
+    setFieldList,
+  ] = useState<string[]>([])
+  const [
+    stepWithError,
+    setStepWithError,
+  ] = useState<boolean>(false)
 
   useFormError(error, useFormMethods.setError, fieldList)
 
   useEffect(() => {
     Analytics.trackActionEvent(`Step ${steppersData[stepCurrent].label} Showed`)
     updateCurrentStep && updateCurrentStep(stepCurrent)
-  }, [stepCurrent, updateCurrentStep])
+  }, [
+    stepCurrent,
+    updateCurrentStep,
+  ])
 
   const getStepFields = () => {
     const { validateFields }: StepperDataProps<T> = steppersData[stepCurrent]
@@ -341,7 +355,10 @@ function StepForm<T extends FieldValues>({
 
   useEffect(() => {
     handleActionButtonInErrorStep()
-  }, [useFormMethods.formState, stepCurrent])
+  }, [
+    useFormMethods.formState,
+    stepCurrent,
+  ])
 
   useEffect(() => {
     if (error !== null) {
@@ -350,7 +367,10 @@ function StepForm<T extends FieldValues>({
     } else if (success !== null) {
       setFormErrors(null)
     }
-  }, [error, success])
+  }, [
+    error,
+    success,
+  ])
 
   useEffect(() => {
     if (steppersData.length > 6) {
@@ -359,7 +379,9 @@ function StepForm<T extends FieldValues>({
       const fieldList: string[] = Object.keys(useFormMethods.getValues())
       setFieldList(fieldList)
     }
-  }, [steppersData])
+  }, [
+    steppersData,
+  ])
 
   return (
     <div className={classesMain.root}>

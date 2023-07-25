@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
-import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 
 import type { FormValues } from '../types'
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
+import type { OptionProps } from 'src/components/Forms'
 import {
   Container,
   Alert,
@@ -14,11 +16,10 @@ import {
   Button,
   Text,
   Select,
-  OptionProps,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
+import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import {
-  PipelineResourceTypes,
   PIPELINE_RESOURCE_TYPES,
   resourceTypeMapper,
 } from 'src/constants/resourceTypes'
@@ -60,7 +61,10 @@ const EditPipelineForm = ({
     isLoading,
     isUpdating,
   } = usePipeline(Number(pipelineId))
-  const [formError, setFormError] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
   const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
   )

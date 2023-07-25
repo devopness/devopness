@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { NavigateFn } from '@reach/router'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 import {
@@ -30,7 +30,10 @@ const NewPipelineStepForm = ({
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { modify, mutate, isUpdating } = usePipeline(null)
-  const [formError, setFormError] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
 
   const backToPipelineStepList = () => navigate(`../`)
 

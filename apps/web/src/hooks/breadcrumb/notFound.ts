@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { Route } from './'
+import type { Route } from './'
 import useLocation from 'src/hooks/useLocation'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 
@@ -31,6 +31,8 @@ export const useNotFoundBreadcrumb = () => {
     if (currentOptions) {
       setBreadcrumb({ ...routeOptions, path: location.pathname })
     }
-  }, [location])
+  }, [
+    location,
+  ])
   return null
 }

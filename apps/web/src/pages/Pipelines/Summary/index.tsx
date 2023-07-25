@@ -1,8 +1,8 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import type { PipelineOptionData } from '../Run'
@@ -12,7 +12,7 @@ import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
-import { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import { useNotificationWithEffect } from 'src/hooks/notification'
@@ -73,9 +73,15 @@ const PipelinesSummary = ({
           pipelineResourceId
         )
       : path.join(basePath, pipelineResourceType, pipelineResourceId)
-  const [tableData, setTableData] = useState<PipelineData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<PipelineData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
-  const [notification, setNotification] = useState<string | null>(null)
+  const [
+    notification,
+    setNotification,
+  ] = useState<string | null>(null)
 
   const { pipelines, isLoading } = usePipelinesByResource(
     pipelineResourceType,
@@ -146,7 +152,10 @@ const PipelinesSummary = ({
 
   useEffect(() => {
     setPageCount(pipelines?.pageCount ?? 1)
-  }, [pipelines?.pageCount, setPageCount])
+  }, [
+    pipelines?.pageCount,
+    setPageCount,
+  ])
 
   const handleTableData = (pipelines: SdkModels.PipelineRelation[]) => {
     const tableListData = pipelines.map((data) => {
@@ -174,7 +183,9 @@ const PipelinesSummary = ({
     if (pipelines && Array.isArray(pipelines?.data)) {
       handleTableData(pipelines?.data)
     }
-  }, [pipelines])
+  }, [
+    pipelines,
+  ])
 
   return (
     <Fragment>

@@ -1,4 +1,5 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -7,7 +8,12 @@ const fetcher = async (page: number) =>
 
 function useCredentials(page: number | null, options: SWRConfiguration = {}) {
   const { data, error, isValidating } = useSWR(
-    page ? [page, `/credentials/?page=${page}`] : undefined,
+    page
+      ? [
+          page,
+          `/credentials/?page=${page}`,
+        ]
+      : undefined,
     fetcher,
     options
   )

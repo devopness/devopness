@@ -2,7 +2,8 @@ import '@testing-library/jest-dom'
 
 import { useState } from 'react'
 
-import useSWR, { SWRHook } from 'swr'
+import type { SWRHook } from 'swr'
+import useSWR from 'swr'
 
 import { usePipeline } from './pipeline'
 import devopnessApi from 'src/services/devopness/api'
@@ -33,7 +34,10 @@ describe('Pipeline', () => {
         },
       },
     })
-    useStateMock.mockReturnValue([true, () => null])
+    useStateMock.mockReturnValue([
+      true,
+      () => null,
+    ])
 
     const pipeline = usePipeline(1)
 
@@ -54,7 +58,10 @@ describe('Pipeline', () => {
       },
       data: undefined,
     })
-    useStateMock.mockReturnValue([true, () => null])
+    useStateMock.mockReturnValue([
+      true,
+      () => null,
+    ])
 
     const pipeline = usePipeline(1)
 
@@ -72,7 +79,10 @@ describe('Pipeline', () => {
       error: undefined,
       data: undefined,
     })
-    useStateMock.mockReturnValue([true, () => null])
+    useStateMock.mockReturnValue([
+      true,
+      () => null,
+    ])
 
     const pipeline = usePipeline(1)
 
@@ -107,7 +117,10 @@ describe('Pipeline', () => {
       status: 204,
       success: true,
     })
-    useStateMock.mockReturnValue([false, () => null])
+    useStateMock.mockReturnValue([
+      false,
+      () => null,
+    ])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 
@@ -147,7 +160,10 @@ describe('Pipeline', () => {
       success: false,
       message: 'Internal server error',
     })
-    useStateMock.mockReturnValue([false, () => null])
+    useStateMock.mockReturnValue([
+      false,
+      () => null,
+    ])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 

@@ -77,7 +77,10 @@ export default function AddServer({
   projectId,
   environmentId,
 }: AddServerPageProps) {
-  const [provider, setProvider] = useState<ProvidersAcronym | undefined>()
+  const [
+    provider,
+    setProvider,
+  ] = useState<ProvidersAcronym | undefined>()
 
   const { navigate } = useLocation()
 
@@ -188,7 +191,9 @@ export default function AddServer({
       label: 'Cloud provider',
       validateFields: [],
     }
-  }, [provider])
+  }, [
+    provider,
+  ])
 
   useEffect(() => {
     fetchCloudProviders()
@@ -204,7 +209,12 @@ export default function AddServer({
       resetOpenedServerData()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedServer.success, openedServer.actionId, openedServer.data, provider])
+  }, [
+    openedServer.success,
+    openedServer.actionId,
+    openedServer.data,
+    provider,
+  ])
 
   const validCloudProviders = cloudProviders.providers || []
 
@@ -227,7 +237,10 @@ export default function AddServer({
           loadingProviders={loadingProviders}
         />
       ),
-      validateFields: ['provision_settings', 'credential_id'],
+      validateFields: [
+        'provision_settings',
+        'credential_id',
+      ],
     },
     {
       label: specificationsStepDetails.label,

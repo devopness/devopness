@@ -11,7 +11,10 @@ export interface SelectOption {
 }
 
 const BuildingStep = () => {
-  const [userOptions, setUserOptions] = useState<SelectOption[]>([])
+  const [
+    userOptions,
+    setUserOptions,
+  ] = useState<SelectOption[]>([])
 
   const { openedProject } = useProjects()
   const { setValue, register, control, formState } = useFormContext()
@@ -42,15 +45,21 @@ const BuildingStep = () => {
     if (openedProject.data !== null) {
       handleSetProjectUserOptions()
     }
-  }, [openedProject.data])
+  }, [
+    openedProject.data,
+  ])
 
   useEffect(() => {
-    const [firstOption] = userOptions
+    const [
+      firstOption,
+    ] = userOptions
 
     if (firstOption) {
       handleSetOptionDefault('run_as_user', firstOption)
     }
-  }, [userOptions])
+  }, [
+    userOptions,
+  ])
 
   return (
     <>

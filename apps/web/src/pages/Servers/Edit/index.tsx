@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
 import {
   Input,
@@ -74,13 +74,18 @@ const Edit = () => {
       notifySuccess(openedServer.success)
       navigate(-1)
     }
-  }, [openedServer.success, openedServer.error])
+  }, [
+    openedServer.success,
+    openedServer.error,
+  ])
 
   useEffect(() => {
     if (openedServer.data !== null) {
       handleSetFormValues(openedServer.data)
     }
-  }, [openedServer.data])
+  }, [
+    openedServer.data,
+  ])
 
   return (
     <Container noTopMargin>

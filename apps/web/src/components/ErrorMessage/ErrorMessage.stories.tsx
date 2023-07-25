@@ -1,9 +1,10 @@
 import React from 'react'
 
-import { Meta, Story } from '@storybook/react'
+import type { Meta, Story } from '@storybook/react'
 
 import Container from '../Forms/Container'
-import Input, { InputProps } from '../Forms/Input'
+import type { InputProps } from '../Forms/Input'
+import Input from '../Forms/Input'
 import Label from '../Forms/Label'
 
 export default {
@@ -43,6 +44,9 @@ Default.args = {
 
 Default.parameters = {
   controls: {
-    include: ['hasError', 'error'],
+    include: [
+      'hasError',
+      'error',
+    ],
   },
 }

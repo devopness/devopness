@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { RouteComponentProps } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { RouteComponentProps } from '@reach/router'
 
 import Button, { ButtonType } from '../../../components/Button'
 import Table from '../../../components/Table'
@@ -38,7 +38,10 @@ const setTooltipOfText = (value: string) => (
 )
 
 const Role = ({ uri, path, projectId }: RoleProps) => {
-  const [tableData, setTableData] = useState<RoleData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<RoleData[]>([])
   const { navigate } = useLocation()
   const { pagination, setPageCount } = usePagination()
   const { roles, isLoading } = useBreadcrumbState(useRoles(parseInt(projectId)))
@@ -58,7 +61,12 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   const columns: Column<RoleData>[] = [
     {
@@ -104,13 +112,18 @@ const Role = ({ uri, path, projectId }: RoleProps) => {
     if (Array.isArray(roles?.data) && roles?.data !== undefined) {
       setTableData(roles?.data)
     }
-  }, [roles?.data])
+  }, [
+    roles?.data,
+  ])
 
   useEffect(() => {
     if (roles?.pageCount) {
       setPageCount(roles?.pageCount)
     }
-  }, [roles?.pageCount, setPageCount])
+  }, [
+    roles?.pageCount,
+    setPageCount,
+  ])
 
   return (
     <TableWrapper

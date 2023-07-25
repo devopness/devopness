@@ -1,12 +1,10 @@
 import React, { memo, useEffect } from 'react'
 
 import type { SslCertificate } from '@devopness/sdk-js/dist/api/generated/models'
-import { NavigateFn } from '@reach/router'
+import type { NavigateFn } from '@reach/router'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useEnvironment from 'src/services/hooks/environment'
 import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
@@ -41,7 +39,12 @@ const SSLCertificateDetails = ({
     if ((!sslCertificate || !hasReadAccess) && !loading) {
       navigate(`../..`)
     }
-  }, [hasReadAccess, loading, navigate, sslCertificate])
+  }, [
+    hasReadAccess,
+    loading,
+    navigate,
+    sslCertificate,
+  ])
 
   if (loading) return <Loading />
 

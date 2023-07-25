@@ -13,7 +13,11 @@ function useServers(
 ) {
   const { data, error, isValidating } = useSWR(
     page && environmentId
-      ? [environmentId, page, `${environmentId}/servers/?page=${page}`]
+      ? [
+          environmentId,
+          page,
+          `${environmentId}/servers/?page=${page}`,
+        ]
       : undefined,
     fetcher,
     options

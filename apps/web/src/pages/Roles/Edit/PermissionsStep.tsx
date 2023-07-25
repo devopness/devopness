@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text } from '../../../components/Forms'
-import { listPermissionsProps } from '../New/PermissionsStep'
+import type { listPermissionsProps } from '../New/PermissionsStep'
 import { useStaticData } from 'src/app/redux/static-data'
 import TableWrapper from 'src/common/TableWrapper'
 import Loading from 'src/components/Forms/Loading'
@@ -17,7 +17,10 @@ interface PermissionsStepProps {
 }
 
 const PermissionsStep = ({ defaultPermissions }: PermissionsStepProps) => {
-  const [tableData, setTableData] = useState<Array<listPermissionsProps[]>>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<Array<listPermissionsProps[]>>([])
 
   const {
     staticData: { permissions, loading },
@@ -53,7 +56,9 @@ const PermissionsStep = ({ defaultPermissions }: PermissionsStepProps) => {
       setTableData(permissionsOptions)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [permissions])
+  }, [
+    permissions,
+  ])
 
   return (
     <>

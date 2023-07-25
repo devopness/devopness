@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { useDaemons } from 'src/app/redux/daemons'
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 
 interface Daemon extends SdkModels.Daemon {
@@ -17,7 +15,10 @@ interface Daemon extends SdkModels.Daemon {
 }
 
 const DaemonDetails = () => {
-  const [daemonDetails, setDaemonDetails] = useState<Details[]>([])
+  const [
+    daemonDetails,
+    setDaemonDetails,
+  ] = useState<Details[]>([])
 
   const { openedDaemon } = useDaemons()
 
@@ -89,7 +90,9 @@ const DaemonDetails = () => {
 
   useEffect(() => {
     openedDaemon.data && formatDetailsToComponent(openedDaemon.data)
-  }, [openedDaemon.data])
+  }, [
+    openedDaemon.data,
+  ])
 
   return (
     <>

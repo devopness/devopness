@@ -1,4 +1,5 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -12,7 +13,11 @@ function useSshKeys(
 ) {
   const { data, error, isValidating } = useSWR(
     page && environmentId
-      ? [environmentId, page, `${environmentId}/sshKeys/?page=${page}`]
+      ? [
+          environmentId,
+          page,
+          `${environmentId}/sshKeys/?page=${page}`,
+        ]
       : undefined,
     fetcher,
     options

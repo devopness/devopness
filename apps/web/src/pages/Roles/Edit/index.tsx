@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { Redirect } from '@reach/router'
 import path from 'path'
 import queryString from 'query-string'
@@ -10,7 +10,8 @@ import BuildingStep from './BuildingStep'
 import PermissionsStep from './PermissionsStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
@@ -37,8 +38,10 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
     data: role,
     isLoading: isLoadingRole,
   } = useRole(parseInt(roleId), {})
-  const [formError, setFormError] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { data: isProjectOwner, isLoading: isLoadingProjectOwner } =
     useIsProjectOwner()
   const isLoading = isLoadingProjectOwner || isLoadingRole
@@ -56,7 +59,10 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
 
   const searchParams = queryString.parse(location.search)
 
-  const [editing, setEditing] = useState<boolean>(false)
+  const [
+    editing,
+    setEditing,
+  ] = useState<boolean>(false)
 
   const backToRoleDetails = () => navigate(`../`)
 
@@ -129,7 +135,10 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
       component: (
         <BuildingStep name={role.name} description={role.description} />
       ),
-      validateFields: ['name', 'description'],
+      validateFields: [
+        'name',
+        'description',
+      ],
     },
     {
       label: 'Permissions',

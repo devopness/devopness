@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
@@ -34,11 +34,14 @@ export default function StackStep({
   headerTitle,
   headerSubTitle,
 }: StackStepProps) {
-  const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState<
-    OptionProps[]
-  >([])
-  const [programmingLanguageSelected, setProgrammingLanguageSelected] =
-    useState<ProgrammingLanguage | null>(null)
+  const [
+    languagesAndFrameworks,
+    setLanguagesAndFrameworks,
+  ] = useState<OptionProps[]>([])
+  const [
+    programmingLanguageSelected,
+    setProgrammingLanguageSelected,
+  ] = useState<ProgrammingLanguage | null>(null)
 
   const { formState, control, watch, setValue } = useFormContext()
 
@@ -55,7 +58,9 @@ export default function StackStep({
         value: engine.version,
       }))
     } else {
-      return [{ label: 'None', value: 'none' }]
+      return [
+        { label: 'None', value: 'none' },
+      ]
     }
   }
 
@@ -117,7 +122,10 @@ export default function StackStep({
         .map((item) => item.frameworks)
         .flat(1)
 
-      const languagesAndFrameworks = [...languages, ...frameworkList]
+      const languagesAndFrameworks = [
+        ...languages,
+        ...frameworkList,
+      ]
       return languagesAndFrameworks
     }
 
@@ -143,7 +151,9 @@ export default function StackStep({
       setProgrammingLanguageSelected(watchProgrammingLanguage.value)
       handleChangeOptionLanguage(watchProgrammingLanguage)
     }
-  }, [watchProgrammingLanguage])
+  }, [
+    watchProgrammingLanguage,
+  ])
 
   useEffect(() => {
     if (applications && applications.language_runtimes) {
@@ -159,7 +169,9 @@ export default function StackStep({
 
       setLanguagesAndFrameworks(stackList)
     }
-  }, [applications?.language_runtimes])
+  }, [
+    applications?.language_runtimes,
+  ])
 
   useEffect(() => {
     setValue('install_dependencies', defaultInstallDependence)

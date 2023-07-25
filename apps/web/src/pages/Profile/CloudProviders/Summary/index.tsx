@@ -1,7 +1,7 @@
 import React, { useEffect, useState, Fragment } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { ActionsContainer } from './styled'
 import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
@@ -11,7 +11,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
-import { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
@@ -29,7 +29,10 @@ const setTooltipOfText = (value: any) => (
 )
 
 const CloudProvidersSummary = () => {
-  const [tableData, setTableData] = useState<CloudProviderData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<CloudProviderData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { credentials, isLoading } = useBreadcrumbState(
@@ -84,13 +87,17 @@ const CloudProvidersSummary = () => {
     if (credentials?.data !== null) {
       setTableData(credentials?.data)
     }
-  }, [credentials?.data])
+  }, [
+    credentials?.data,
+  ])
 
   useEffect(() => {
     if (credentials?.pageCount) {
       setPageCount(credentials?.pageCount)
     }
-  }, [credentials?.pageCount])
+  }, [
+    credentials?.pageCount,
+  ])
 
   return (
     <TableWrapper

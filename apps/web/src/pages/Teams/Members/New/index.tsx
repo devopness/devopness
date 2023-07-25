@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import {
@@ -32,7 +33,10 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
   const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
-  const [formError, setFormError] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
     {
@@ -49,7 +53,12 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   const backToMembersList = () => navigate(`../members`)
   const backToInvitationsList = () => navigate(`./invitations`)
@@ -75,7 +84,10 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
         if (error?.errors) {
           const parsedError = parseApiError(error as Error)
           setFormError(parsedError.formError.apiMessage)
-          const [field, options] = parsedError.fieldError
+          const [
+            field,
+            options,
+          ] = parsedError.fieldError
           if (field === 'email') {
             setError('email', options)
           }

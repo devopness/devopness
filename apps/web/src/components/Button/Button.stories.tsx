@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import Button, { ButtonType } from '.'
 import { iconList } from 'src/helpers/iconLoader'
@@ -20,7 +20,11 @@ export default {
     loading: { control: 'boolean' },
     children: { control: 'text', if: { arg: 'iconOnly', truthy: false } },
     typeSize: {
-      options: ['default', 'medium', undefined],
+      options: [
+        'default',
+        'medium',
+        undefined,
+      ],
       control: {
         type: 'select',
         labels: {
@@ -32,7 +36,10 @@ export default {
     },
     onClick: { action: 'Clicked', control: false },
     icon: {
-      options: [...availableIcons, undefined],
+      options: [
+        ...availableIcons,
+        undefined,
+      ],
       control: {
         type: 'select',
         labels: {
@@ -41,7 +48,10 @@ export default {
       },
     },
     buttonType: {
-      options: [...Object.values(ButtonType), undefined],
+      options: [
+        ...Object.values(ButtonType),
+        undefined,
+      ],
       control: {
         type: 'select',
         labels: {
@@ -80,7 +90,11 @@ Primary.args = {
 
 Primary.parameters = {
   controls: {
-    include: ['typeSize', 'disabled', 'children'],
+    include: [
+      'typeSize',
+      'disabled',
+      'children',
+    ],
   },
 }
 export const Secondary = Template.bind({})
@@ -95,7 +109,11 @@ Secondary.args = {
 
 Secondary.parameters = {
   controls: {
-    include: ['typeSize', 'disabled', 'children'],
+    include: [
+      'typeSize',
+      'disabled',
+      'children',
+    ],
   },
 }
 export const Borderless = Template.bind({})
@@ -110,7 +128,11 @@ Borderless.args = {
 
 Borderless.parameters = {
   controls: {
-    include: ['typeSize', 'disabled', 'children'],
+    include: [
+      'typeSize',
+      'disabled',
+      'children',
+    ],
   },
 }
 export const OutlinedAuxiliary = Template.bind({})
@@ -125,7 +147,10 @@ OutlinedAuxiliary.args = {
 
 OutlinedAuxiliary.parameters = {
   controls: {
-    include: ['typeSize', 'disabled'],
+    include: [
+      'typeSize',
+      'disabled',
+    ],
   },
 }
 

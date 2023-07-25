@@ -28,7 +28,12 @@ const Dashboard = ({ projectId }: DashboardProjectsProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   return (
     <>

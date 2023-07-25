@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Column, RowOriginalProps } from 'react-table'
+import type { Column, RowOriginalProps } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -31,7 +31,10 @@ interface CronJobProps {
 }
 
 const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
-  const [tableData, setTableData] = useState<CronJobData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<CronJobData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
@@ -141,13 +144,17 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
     if (Array.isArray(cronJobs?.data)) {
       setTableData(cronJobs?.data)
     }
-  }, [cronJobs?.data])
+  }, [
+    cronJobs?.data,
+  ])
 
   useEffect(() => {
     if (cronJobs?.pageCount) {
       setPageCount(cronJobs?.pageCount)
     }
-  }, [cronJobs?.pageCount])
+  }, [
+    cronJobs?.pageCount,
+  ])
 
   return (
     <TableWrapper

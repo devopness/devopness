@@ -1,18 +1,14 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import { OriginStepProps, ProvidersAcronym } from './New.types'
+import type { OriginStepProps } from './New.types'
+import { ProvidersAcronym } from './New.types'
 import { Img } from './styled'
 import addServerImage from 'src/assets/images/add-server-image.png'
-import {
-  Text,
-  Label,
-  Select,
-  OptionProps,
-  Illustration,
-} from 'src/components/Forms'
+import type { OptionProps } from 'src/components/Forms'
+import { Text, Label, Select, Illustration } from 'src/components/Forms'
 import useLocation from 'src/hooks/useLocation'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 
@@ -34,7 +30,10 @@ const OriginStep = ({
   cloudProviderOptions,
   loadingProviders,
 }: OriginStepProps) => {
-  const [credentialOptions, setCredentialOptions] = useState<OptionProps[]>([])
+  const [
+    credentialOptions,
+    setCredentialOptions,
+  ] = useState<OptionProps[]>([])
 
   const { formState, control, watch, setValue } = useFormContext()
 
@@ -51,7 +50,9 @@ const OriginStep = ({
     }
 
     return []
-  }, [credentials.data])
+  }, [
+    credentials.data,
+  ])
 
   const getCredentialsOptions = (selectedProvider: string) => {
     const options: OptionProps[] = credentialsActive
@@ -71,7 +72,9 @@ const OriginStep = ({
     if (provisionSettings === 'add-cloud-provider') {
       navigate('/profile/cloud-providers/add')
     }
-  }, [watchCredentialId])
+  }, [
+    watchCredentialId,
+  ])
 
   useEffect(() => {
     const provisionSettings = watchProvisionSettings?.value as ProvidersAcronym
@@ -82,13 +85,18 @@ const OriginStep = ({
         const credentialsOptions = getCredentialsOptions(provisionSettings)
 
         setValue('credential_id', null)
-        setCredentialOptions([...credentialsOptions, connectCloudProvider])
+        setCredentialOptions([
+          ...credentialsOptions,
+          connectCloudProvider,
+        ])
       }
       if (provisionSettings === ProvidersAcronym.SELF_HOSTED) {
         setCredentialOptions([])
       }
     }
-  }, [watchProvisionSettings])
+  }, [
+    watchProvisionSettings,
+  ])
 
   useEffect(() => {
     fetchCredentials()

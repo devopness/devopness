@@ -30,7 +30,10 @@ interface EditTeamProps {
 const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   const { navigate } = useLocation()
   const { notifySuccess } = useNotifications()
-  const [formError, setFormError] = useState<null | {
+  const [
+    formError,
+    setFormError,
+  ] = useState<null | {
     field: string
     apiMessage: string
   }>(null)
@@ -50,7 +53,12 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   const {
     data: team,
@@ -62,10 +70,9 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   } = useTeam(int(teamId), {
     revalidateOnFocus: false,
   })
-  const [persistedProjectOnboarding] = usePersistedLocalStorage(
-    '@project_on_boarding',
-    'false'
-  )
+  const [
+    persistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
   const { setValue, setError, register, handleSubmit, formState } =
     useForm<FormData>()
 
@@ -98,7 +105,10 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
 
   useEffect(() => {
     setValue('name', team?.data.name)
-  }, [setValue, team])
+  }, [
+    setValue,
+    team,
+  ])
 
   return (
     <Container>

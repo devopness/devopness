@@ -150,9 +150,16 @@ export const counterComponent = (
   actionStep: SdkModels.ActionStep | SdkModels.Action
 ) => {
   const { Failed, Pending, Completed, InProgress } = SdkModels.ActionStatus
-  const resetTimer = [Pending].includes(actionStep.status)
-  const stopTimer = [Failed, Completed].includes(actionStep.status)
-  const startTimer = [InProgress].includes(actionStep.status)
+  const resetTimer = [
+    Pending,
+  ].includes(actionStep.status)
+  const stopTimer = [
+    Failed,
+    Completed,
+  ].includes(actionStep.status)
+  const startTimer = [
+    InProgress,
+  ].includes(actionStep.status)
 
   return (
     <TimerCounter
@@ -167,8 +174,14 @@ export const counterComponent = (
 }
 
 const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
-  const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
-  const [actionStatus, setActionStatus] = useState<SdkModels.ActionStatus>()
+  const [
+    actionLogStorage,
+    setActionLogStorage,
+  ] = useState<ActionLog[]>([])
+  const [
+    actionStatus,
+    setActionStatus,
+  ] = useState<SdkModels.ActionStatus>()
 
   const { openedAction } = useActions(actionId)
 
@@ -191,7 +204,10 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
 
       return actionLog || null
     },
-    [actionLogStorage, actionId]
+    [
+      actionLogStorage,
+      actionId,
+    ]
   )
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -329,7 +345,9 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
         return tableData
       }
       return []
-    }, [openedAction])
+    }, [
+      openedAction,
+    ])
 
   const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
     const { server_id, order } = row.original
@@ -480,7 +498,11 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     if (openedAction?.status && !actionStatus) {
       setActionStatus(openedAction?.status)
     }
-  }, [setActionStatus, actionStatus, openedAction?.status])
+  }, [
+    setActionStatus,
+    actionStatus,
+    openedAction?.status,
+  ])
 
   useEffect(() => {
     if (openedActionStepLog.data !== null) {
@@ -490,7 +512,9 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     return () => {
       resetOpenedActionStepLog()
     }
-  }, [openedActionStepLog.data])
+  }, [
+    openedActionStepLog.data,
+  ])
 
   const layout =
     progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0

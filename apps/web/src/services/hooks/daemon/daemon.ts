@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
@@ -13,7 +14,12 @@ export const useDaemon = (
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error } = useSWR<ApiResponse<SdkModels.Daemon>>(
-    daemonId ? [daemonId, `daemons/${daemonId}`] : undefined,
+    daemonId
+      ? [
+          daemonId,
+          `daemons/${daemonId}`,
+        ]
+      : undefined,
     fetcher,
     options
   )

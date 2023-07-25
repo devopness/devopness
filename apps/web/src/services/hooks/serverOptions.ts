@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -19,7 +20,10 @@ function useServerOptions(
     ApiResponse<SdkModels.CloudProviderService>
   >(
     cloudProviderService
-      ? [cloudProviderService, `cloud-provider-options/${cloudProviderService}`]
+      ? [
+          cloudProviderService,
+          `cloud-provider-options/${cloudProviderService}`,
+        ]
       : undefined,
     fetcher,
     {

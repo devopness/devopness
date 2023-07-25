@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState, Fragment } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { ResourceType } from '@devopness/sdk-js/dist/api/generated/models'
 import branchStepImage from 'assets/images/deploy_application.png'
 
@@ -9,7 +9,8 @@ import { Img } from './styled'
 import { useApplications } from 'src/app/redux/applications'
 import { useRepositories } from 'src/app/redux/repositories'
 import { Text, Label, Illustration } from 'src/components/Forms'
-import SelectCustom, { OptionProps } from 'src/components/Forms/SelectCustom'
+import type { OptionProps } from 'src/components/Forms/SelectCustom'
+import SelectCustom from 'src/components/Forms/SelectCustom'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
 
@@ -58,8 +59,14 @@ const handleFormatPipelineSelectData = (
 }
 
 const BranchStep = ({ applicationId }: BranchStepProps) => {
-  const [branchOptions, setBranchOptions] = useState<OptionProps[]>([])
-  const [pipelineOptions, setPipelineOptions] = useState<OptionProps[]>([])
+  const [
+    branchOptions,
+    setBranchOptions,
+  ] = useState<OptionProps[]>([])
+  const [
+    pipelineOptions,
+    setPipelineOptions,
+  ] = useState<OptionProps[]>([])
 
   const { openedApplication } = useApplications()
   const { fetchRepository, openedRepository, resetOpenedRepository } =
@@ -96,7 +103,10 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedRepository?.error, isError])
+  }, [
+    openedRepository?.error,
+    isError,
+  ])
 
   const handleFetchRepository = useCallback(
     (application: SdkModels.Application) => {
@@ -140,7 +150,9 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
 
       return null
     },
-    [openedApplication.data]
+    [
+      openedApplication.data,
+    ]
   )
 
   const handleBranchSelectOptions = (repository: SdkModels.Repository) => {
@@ -201,7 +213,9 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
       handleBranchSelectOptions(openedRepository.data)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedRepository.data])
+  }, [
+    openedRepository.data,
+  ])
 
   useEffect(() => {
     if (openedApplication.data) {
@@ -216,13 +230,17 @@ const BranchStep = ({ applicationId }: BranchStepProps) => {
       resetOpenedRepository()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedApplication.data])
+  }, [
+    openedApplication.data,
+  ])
 
   useEffect(() => {
     if (pipelines && Array.isArray(pipelines?.data)) {
       handlePipelineSelectOptions(pipelines.data)
     }
-  }, [pipelines])
+  }, [
+    pipelines,
+  ])
 
   return (
     <Fragment>

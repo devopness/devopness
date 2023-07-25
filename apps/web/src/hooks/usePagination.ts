@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { HLocation } from '@reach/router'
+import type { HLocation } from '@reach/router'
 
 import useLocation from 'src/hooks/useLocation'
 
@@ -18,9 +18,15 @@ export interface UsePaginationProps {
 
 export const usePagination = (props?: UsePaginationProps) => {
   const shouldUpdatePageUrlParam = !props?.ignoreUrlParams
-  const [pageCount, setPageCount] = useState<number | null>(null)
+  const [
+    pageCount,
+    setPageCount,
+  ] = useState<number | null>(null)
   const { navigate, location: search } = useLocation()
-  const [currentPage, setCurrentPage] = useState<number | null>(
+  const [
+    currentPage,
+    setCurrentPage,
+  ] = useState<number | null>(
     parseInt(getUrlParam('page', search as UrlParamProps) || '') || null
   )
   const getPageParams = (page: number | null) => `?page=${page}`
@@ -36,7 +42,9 @@ export const usePagination = (props?: UsePaginationProps) => {
       }
     }
     setCurrentPage(urlPageParam ? parseInt(urlPageParam) : 1)
-  }, [search])
+  }, [
+    search,
+  ])
 
   const onPrevious = () => {
     if (typeof currentPage === 'number') {
@@ -81,7 +89,9 @@ export const usePagination = (props?: UsePaginationProps) => {
           navigate(getPathNameWithoutTheLastSlash(location.pathname))
       }
     }
-  }, [pageCount])
+  }, [
+    pageCount,
+  ])
   return {
     currentPage,
     setPageCount: (pageCount: number) => setPageCount(pageCount),

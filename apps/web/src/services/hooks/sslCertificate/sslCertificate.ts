@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 import { useNotifications } from 'src/hooks/notification'
@@ -16,7 +17,10 @@ export const useSslCertificate = (
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const useSWRKey = sslCertificateId
-    ? [sslCertificateId, `ssl-certificate/${sslCertificateId}`]
+    ? [
+        sslCertificateId,
+        `ssl-certificate/${sslCertificateId}`,
+      ]
     : undefined
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.SslCertificate>

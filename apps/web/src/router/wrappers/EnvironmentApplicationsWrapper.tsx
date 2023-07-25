@@ -1,7 +1,9 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
 import { useApplications } from 'src/app/redux/applications'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 
 interface EnvironmentApplicationsWrapperProps {
   environmentId: string
@@ -23,7 +25,10 @@ const EnvironmentApplicationsWrapper = ({
         resetApplicationsData()
       }
     },
-    [hookLocation, environmentId]
+    [
+      hookLocation,
+      environmentId,
+    ]
   )
 
   return children

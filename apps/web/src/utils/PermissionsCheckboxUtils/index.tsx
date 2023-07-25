@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Column, Row } from 'react-table'
+import type { Column, Row } from 'react-table'
 
 import { GenericText, Grid } from './styled'
 import MaterialCheckbox from 'src/components/MaterialCheckbox'
@@ -8,7 +8,7 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 import { getColor } from 'src/helpers/theme'
-import { listPermissionsProps } from 'src/pages/Roles/New/PermissionsStep'
+import type { listPermissionsProps } from 'src/pages/Roles/New/PermissionsStep'
 
 interface CheckboxTableProps {
   data: listPermissionsProps[]
@@ -25,7 +25,10 @@ const PermissionsCheckboxUtils = ({
   data,
   checkDefaults = false,
 }: CheckboxTableProps) => {
-  const [selectedPermissions, setSelected] = useState<string[]>(() => {
+  const [
+    selectedPermissions,
+    setSelected,
+  ] = useState<string[]>(() => {
     if (checkDefaults) {
       return data
         .filter((permission) => permission.isChecked)
@@ -34,7 +37,10 @@ const PermissionsCheckboxUtils = ({
 
     return []
   })
-  const [allChecked, setAllSelected] = useState<boolean>(false)
+  const [
+    allChecked,
+    setAllSelected,
+  ] = useState<boolean>(false)
 
   const { formState, setValue, register, clearErrors } = useFormContext()
 
@@ -46,7 +52,10 @@ const PermissionsCheckboxUtils = ({
     if (selectedPermissions.includes(value)) {
       setSelected((prev) => prev.filter((permission) => permission !== value))
     } else {
-      setSelected((prev) => [...prev, value])
+      setSelected((prev) => [
+        ...prev,
+        value,
+      ])
     }
   }
 
@@ -127,12 +136,17 @@ const PermissionsCheckboxUtils = ({
     } else {
       setAllSelected(false)
     }
-  }, [data.length, selectedPermissions])
+  }, [
+    data.length,
+    selectedPermissions,
+  ])
 
   useEffect(() => {
     setValue(data[0].resource_type, selectedPermissions)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedPermissions])
+  }, [
+    selectedPermissions,
+  ])
 
   return (
     <Table<listPermissionsProps>

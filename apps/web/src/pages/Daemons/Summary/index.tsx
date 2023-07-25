@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -37,7 +37,10 @@ const setTooltipOfText = (value: any) => (
 )
 
 const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
-  const [tableData, setTableData] = useState<DaemonData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<DaemonData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage } = usePagination()
 
@@ -125,7 +128,9 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
     if (Array.isArray(daemonList)) {
       setTableData(daemonList)
     }
-  }, [daemonList])
+  }, [
+    daemonList,
+  ])
 
   return (
     <TableWrapper

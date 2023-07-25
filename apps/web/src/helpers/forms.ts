@@ -27,11 +27,19 @@ export const isSubmitDisabled = (form: any) =>
 export const parseFetchErrors = (error: ErrorData) => {
   const { errors, message } = error
   const parsedErrors = errors
-    ? Object.entries(errors).map(([key, value]) => value[0])
+    ? Object.entries(errors).map(
+        ([
+          key,
+          value,
+        ]) => value[0]
+      )
     : []
   const parsedMessage = message
 
-  const errorMessages = [parsedMessage, ...parsedErrors].filter((x) => x)
+  const errorMessages = [
+    parsedMessage,
+    ...parsedErrors,
+  ].filter((x) => x)
 
   return errorMessages
 }

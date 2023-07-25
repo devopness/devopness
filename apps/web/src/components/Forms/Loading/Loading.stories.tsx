@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import LoadingStepper from '.'
 import Container from '../Container'
@@ -20,6 +20,8 @@ export const Default = Template.bind({})
 
 Default.parameters = {
   controls: {
-    exclude: ['ariaLabel'],
+    exclude: [
+      'ariaLabel',
+    ],
   },
 }

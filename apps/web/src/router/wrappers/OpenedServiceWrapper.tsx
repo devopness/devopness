@@ -1,7 +1,9 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import { useServices } from 'src/redux/services'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface OpenedServiceWrapperProps {
   serviceId: string
@@ -31,7 +33,10 @@ const OpenedServiceWrapper = ({
         resetOpenedServiceData()
       }
     },
-    [hookLocation, serviceId]
+    [
+      hookLocation,
+      serviceId,
+    ]
   )
 
   return children

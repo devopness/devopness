@@ -1,4 +1,5 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -10,7 +11,12 @@ function useSourceProviders(
   options: SWRConfiguration = {}
 ) {
   const { data, error, isValidating } = useSWR(
-    page ? [page, `/sourceProviders/?page=${page}`] : undefined,
+    page
+      ? [
+          page,
+          `/sourceProviders/?page=${page}`,
+        ]
+      : undefined,
     fetcher,
     options
   )

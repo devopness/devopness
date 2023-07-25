@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { useProfile } from 'src/app/redux/profile'
 import Card from 'src/components/Card'
@@ -9,7 +9,8 @@ import CardContainer from 'src/components/Container/Card'
 import Pagination from 'src/components/Pagination'
 import { getMiniCardBackground } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProjects from 'src/services/hooks/projects'
@@ -55,14 +56,18 @@ const Summary = () => {
   )
   const { navigate }: NavigateHistoryProps = useLocation()
 
-  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
-    usePersistedLocalStorage('@project_on_boarding', 'false')
+  const [
+    persistedProjectOnboarding,
+    setPersistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
   useEffect(() => {
     if (pageCount) {
       setPageCount(pageCount)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageCount])
+  }, [
+    pageCount,
+  ])
   useEffect(() => {
     const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
@@ -76,7 +81,10 @@ const Summary = () => {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoading, projects])
+  }, [
+    isLoading,
+    projects,
+  ])
 
   useEffect(() => {
     window.scrollTo(0, 0)

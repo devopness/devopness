@@ -1,26 +1,25 @@
 import React, { useState } from 'react'
-import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
 
 import type { FormValues } from '../types'
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
+import type { OptionProps } from 'src/components/Forms'
 import {
   Alert,
   Button,
   Container,
   Input,
   Label,
-  OptionProps,
   Select,
   Text,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import {
-  PipelineResourceTypes,
-  resourceTypeMapper,
-} from 'src/constants/resourceTypes'
+import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import { resourceTypeMapper } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { useResource } from 'src/hooks/useResource'
@@ -56,7 +55,10 @@ const NewPipelineForm = ({
     null,
     null
   )
-  const [formError, setFormError] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
   const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
   )

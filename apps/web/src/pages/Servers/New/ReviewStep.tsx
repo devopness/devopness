@@ -1,8 +1,9 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { ProvidersAcronym, SpecificationsStepProps } from './New.types'
+import type { SpecificationsStepProps } from './New.types'
+import { ProvidersAcronym } from './New.types'
 import { Grid } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
 import { Text } from 'src/components/Forms'
@@ -102,9 +103,10 @@ const defaultProviderListActions: ProviderListActionProps[] = [
 ]
 
 const ReviewStep = ({ provider }: SpecificationsStepProps) => {
-  const [providerListActions, setProviderListActions] = useState<
-    ProviderListActionProps[]
-  >([])
+  const [
+    providerListActions,
+    setProviderListActions,
+  ] = useState<ProviderListActionProps[]>([])
 
   const { openedEnvironment } = useEnvironments()
 
@@ -124,11 +126,16 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
       hostname: hostname || '-',
       environment: openedEnvironment.data?.name || '-',
     }
-  }, [hostname, openedEnvironment.data])
+  }, [
+    hostname,
+    openedEnvironment.data,
+  ])
 
   const serverOs = useMemo(() => {
     return watchServerOs?.value || '-'
-  }, [watchServerOs])
+  }, [
+    watchServerOs,
+  ])
 
   const providers = useMemo(() => {
     return {
@@ -136,13 +143,18 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
       instance: instance?.label || '-',
       details: instance?.labelDescription || '-',
     }
-  }, [instance, region])
+  }, [
+    instance,
+    region,
+  ])
 
   const nameIconProvider = useMemo(() => {
     if (provider === ProvidersAcronym.SELF_HOSTED) return 'server'
     if (provider === ProvidersAcronym.AWS) return 'aws'
     if (provider === ProvidersAcronym.DIGITAL_OCEAN) return 'digitalocean'
-  }, [provider])
+  }, [
+    provider,
+  ])
 
   const columns: Column<ProviderListActionProps>[] = [
     {
@@ -199,7 +211,9 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
       : defaultProviderListActions
 
     setProviderListActions(listActions)
-  }, [provider])
+  }, [
+    provider,
+  ])
 
   return (
     <>

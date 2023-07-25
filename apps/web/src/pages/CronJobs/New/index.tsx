@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
-import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
@@ -39,11 +41,14 @@ export default function NewCronJob({
   cronJobId,
 }: NewCronJobPageProps) {
   const { notifySuccess } = useNotifications()
-  const [errorData, setErrorData] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
-  const [loadPageError, setLoadPageError] = useState<string | undefined>(
-    undefined
-  )
+  const [
+    errorData,
+    setErrorData,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    loadPageError,
+    setLoadPageError,
+  ] = useState<string | undefined>(undefined)
 
   const { data: openedProject } = useProject(int(projectId))
   const {
@@ -109,7 +114,12 @@ export default function NewCronJob({
           loadPageError={loadPageError}
         />
       ),
-      validateFields: ['name', 'command', 'pattern', 'run_as_user'],
+      validateFields: [
+        'name',
+        'command',
+        'pattern',
+        'run_as_user',
+      ],
     },
   ]
 

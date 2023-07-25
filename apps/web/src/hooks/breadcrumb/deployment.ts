@@ -9,13 +9,13 @@ import {
   navigateTo,
   getCrumbConfigurationOption,
 } from './'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { DropdownOption } from 'src/components/Dropdown'
+import type { DropdownOption } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
 import useProfile from 'src/services/hooks/profile'
@@ -252,7 +252,13 @@ export const useDeploymentBreadcrumb = ({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project, profile, environment, application, location.pathname])
+  }, [
+    project,
+    profile,
+    environment,
+    application,
+    location.pathname,
+  ])
   return null
 }
 

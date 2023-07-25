@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
@@ -15,7 +16,10 @@ const useEnvironment = (
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const useSWRKey = environmentId
-    ? [environmentId, `environment/${environmentId}`]
+    ? [
+        environmentId,
+        `environment/${environmentId}`,
+      ]
     : undefined
   const { data, error, isValidating, mutate } =
     useSWR<ApiGetEnvironmentRespose>(useSWRKey, fetcher, options)

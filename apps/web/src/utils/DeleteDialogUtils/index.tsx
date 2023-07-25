@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useState } from 'react'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
 import { useApplications } from '../../app/redux/applications'
 import { useDaemons } from '../../app/redux/daemons'
@@ -38,7 +38,10 @@ interface DeleteDialogUtilsProps {
 }
 
 const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
-  const [moduleData, setModuleData] = useState<any>({})
+  const [
+    moduleData,
+    setModuleData,
+  ] = useState<any>({})
   const { navigate } = useLocation()
   const { notifySuccess, notifyError } = useNotifications()
 

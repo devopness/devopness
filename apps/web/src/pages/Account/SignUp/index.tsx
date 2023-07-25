@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 
 import 'animate.css/animate.min.css'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { Grid } from '@material-ui/core'
 
 import {
@@ -45,10 +45,14 @@ const defaultInitialAlertState: AlertStateProps = {
 }
 
 const SignUp = () => {
-  const [displayAlert, setDisplayAlert] = useState<AlertStateProps>(
-    defaultInitialAlertState
-  )
-  const [registeredEmail, setRegisteredEmail] = useState<string>('')
+  const [
+    displayAlert,
+    setDisplayAlert,
+  ] = useState<AlertStateProps>(defaultInitialAlertState)
+  const [
+    registeredEmail,
+    setRegisteredEmail,
+  ] = useState<string>('')
   const checkboxRef = React.useRef({ checked: false })
 
   const { register, handleSubmit, errors, setError, getValues, clearErrors } =
@@ -109,7 +113,11 @@ const SignUp = () => {
     }
 
     return <Fragment />
-  }, [displayAlert.warning, displayAlert.error, displayAlert.message])
+  }, [
+    displayAlert.warning,
+    displayAlert.error,
+    displayAlert.message,
+  ])
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(errorResponse, setError, fieldList)
@@ -135,7 +143,9 @@ const SignUp = () => {
       })
       setRegisteredEmail('')
     }
-  }, [signupDone])
+  }, [
+    signupDone,
+  ])
 
   useEffect(() => {
     if (errorResponse?.message) {
@@ -150,7 +160,9 @@ const SignUp = () => {
       })
       resetErrors()
     }
-  }, [errorResponse?.message])
+  }, [
+    errorResponse?.message,
+  ])
 
   useEffect(() => willUnmountComponent, [])
 

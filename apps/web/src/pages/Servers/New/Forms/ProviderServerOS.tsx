@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react'
-import { Controller, Validate, useFormContext } from 'react-hook-form'
+import type { Validate } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 import { useProjects } from 'src/app/redux/projects'
@@ -29,7 +30,9 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
     if (Array.isArray(providers)) {
       return providers.find((provider) => provider.code === providerName)
     }
-  }, [staticData.cloudProviders.providers])
+  }, [
+    staticData.cloudProviders.providers,
+  ])
 
   const handleSetValue = (fieldName: string, value: string | number) => {
     setValue(fieldName, value, { shouldValidate: true })
@@ -74,19 +77,26 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
 
   useEffect(() => {
     setValue('osVersion', '')
-  }, [watchServerOs])
+  }, [
+    watchServerOs,
+  ])
 
   useEffect(() => {
     if (watchServername !== null) {
       handleChangeHostName(watchServername)
     }
-  }, [watchServername])
+  }, [
+    watchServername,
+  ])
 
   useEffect(() => {
     if (openedProject.data?.name && openedEnvironment.data?.name) {
       handleServerNameGenerator()
     }
-  }, [openedProject.data, openedEnvironment.data])
+  }, [
+    openedProject.data,
+    openedEnvironment.data,
+  ])
 
   useEffect(() => {
     if (
@@ -100,7 +110,9 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
         value: availableCloudService.code,
       })
     }
-  }, [providerSettings])
+  }, [
+    providerSettings,
+  ])
 
   useEffect(() => {
     register('cloud_service')

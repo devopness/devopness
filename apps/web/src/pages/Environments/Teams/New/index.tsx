@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Alert, Text, Label, Container, Button } from 'src/components/Forms'
@@ -44,8 +44,10 @@ const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
   const { teams, isLoading, isError } = useTeamList(int(projectId))
   const { linkTeam } = useTeamsByEnvironment()
   const { roles } = useRoles(int(projectId))
-  const [formErrors, setFormErrors] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    formErrors,
+    setFormErrors,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { handleSubmit, formState, getValues, setError, control, watch } =
     useForm<FormData>()
 
@@ -78,7 +80,10 @@ const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
     )
   }
 
-  const formValues = watch(['team_id', 'role_id'])
+  const formValues = watch([
+    'team_id',
+    'role_id',
+  ])
   useEffect(() => {
     if (formValues.team_id?.value === ADD_NEW_ID) {
       navigate(`/projects/${projectId}/teams/add/?returnPage=true`)
@@ -86,7 +91,11 @@ const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
     if (formValues.role_id?.value === ADD_NEW_ID) {
       navigate(`/projects/${projectId}/roles/add/?returnPage=true`)
     }
-  }, [formValues, projectId, navigate])
+  }, [
+    formValues,
+    projectId,
+    navigate,
+  ])
 
   const teamOptions = useMemo(
     () => [
@@ -96,7 +105,9 @@ const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
       })) || []),
       getAddNewOption('Add team'),
     ],
-    [teams?.data]
+    [
+      teams?.data,
+    ]
   )
   const roleOptions = useMemo(
     () => [
@@ -107,7 +118,9 @@ const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
       })) || []),
       getAddNewOption('Add role'),
     ],
-    [roles?.data]
+    [
+      roles?.data,
+    ]
   )
 
   return (

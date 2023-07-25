@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
-import { FormProvider, SubmitHandler, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
-import BuildingStep, { SelectOption } from './BuildingStep'
+import type { SelectOption } from './BuildingStep'
+import BuildingStep from './BuildingStep'
 import { Container, Steppers } from 'src/components/Forms'
-import { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
@@ -33,8 +35,10 @@ export default function EditCronJob({
   cronJobId,
   navigate,
 }: EditCronJobPageProps) {
-  const [errorData, setErrorData] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    errorData,
+    setErrorData,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { notifySuccess } = useNotifications()
   const { data: openedProject } = useProject(int(projectId))
   const {
@@ -111,7 +115,12 @@ export default function EditCronJob({
     {
       label: 'Building',
       component: <BuildingStep userOptions={userOptions} />,
-      validateFields: ['name', 'command', 'pattern', 'run_as_user'],
+      validateFields: [
+        'name',
+        'command',
+        'pattern',
+        'run_as_user',
+      ],
     },
   ]
 

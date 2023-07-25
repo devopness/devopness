@@ -1,7 +1,9 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import { useNetwork } from 'src/redux/network'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface EnvironmentNetworkRulesWrapperProps {
   environmentId: string
@@ -23,7 +25,10 @@ const EnvironmentNetworkRulesWrapper = ({
         resetNetworkData()
       }
     },
-    [hookLocation, environmentId]
+    [
+      hookLocation,
+      environmentId,
+    ]
   )
 
   return children

@@ -6,7 +6,8 @@ import { find } from 'lodash'
 
 import { useActions } from '../../../app/redux/actions'
 import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import type { StepperDataProps } from '../../../components/Forms/Steppers'
+import Steppers from '../../../components/Forms/Steppers'
 import { useServers } from '../../../redux/servers'
 import ConnectionStep from './ConnectionStep'
 import InstructionStep from './InstructionStep'
@@ -31,7 +32,10 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
 
   const filterAction = (action: SdkModels.Action) => {
     const { InProgress, Pending } = SdkModels.ActionStatus
-    const statusOfSetupLoader = [InProgress, Pending]
+    const statusOfSetupLoader = [
+      InProgress,
+      Pending,
+    ]
 
     if (statusOfSetupLoader.includes(action.status)) {
       const actionServers = action.servers || []
@@ -53,7 +57,11 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
 
   const handleRedirectToActionViewer = (action: SdkModels.Action) => {
     const { InProgress, Completed, Failed } = SdkModels.ActionStatus
-    const statusOfSetupLoader = [InProgress, Completed, Failed]
+    const statusOfSetupLoader = [
+      InProgress,
+      Completed,
+      Failed,
+    ]
 
     if (statusOfSetupLoader.includes(action.status)) {
       navigate(`/actions/${action.id}/`)
@@ -64,14 +72,18 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
     if (openedServer.data !== null) {
       fetchConnectionCommand(openedServer.data.id)
     }
-  }, [openedServer.data])
+  }, [
+    openedServer.data,
+  ])
 
   useEffect(() => {
     if (openedServerAction) {
       Analytics.trackActionEvent('Server Setup Connection Successful')
       handleRedirectToActionViewer(openedServerAction)
     }
-  }, [openedServerAction])
+  }, [
+    openedServerAction,
+  ])
 
   const steppers: StepperDataProps<SetupFormProps>[] = [
     {
@@ -90,7 +102,9 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
           }
         />
       ),
-      validateFields: ['connect_command'],
+      validateFields: [
+        'connect_command',
+      ],
     },
   ]
 

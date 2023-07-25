@@ -117,7 +117,12 @@ const theme = {
     provider_gitLab: '#694DBF',
     provider_bitbucket: '#0747A6',
 
-    counterColors: ['#786efd', '#fcc139', '#fd6ef3', '#8fbeff'],
+    counterColors: [
+      '#786efd',
+      '#fcc139',
+      '#fd6ef3',
+      '#8fbeff',
+    ],
     // NOTE: the object below follows a token syntax like TailwindCSS,
     // and will be migrated to it in the future
     //

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Input, Text, Label, Select } from 'src/components/Forms'
 
@@ -12,13 +12,19 @@ interface BuildAndDeployStepPageProps {
 export default function BuildAndDeployStep({
   application,
 }: BuildAndDeployStepPageProps) {
-  const [isRequiredListeningAddress, setIsRequiredListeningAddress] =
-    useState<boolean>(false)
+  const [
+    isRequiredListeningAddress,
+    setIsRequiredListeningAddress,
+  ] = useState<boolean>(false)
 
   const { formState, control, register, watch, setValue } = useFormContext()
 
-  const watchFieldsStackForm = watch(['programming_language'])
-  const watchFieldsBuildForm = watch(['run_type'])
+  const watchFieldsStackForm = watch([
+    'programming_language',
+  ])
+  const watchFieldsBuildForm = watch([
+    'run_type',
+  ])
 
   const handleFillingInData = (application: SdkModels.Application) => {
     const { entrypoint, listening_address, requires_daemon } = application
@@ -43,21 +49,27 @@ export default function BuildAndDeployStep({
       const programmingLanguage = watchFieldsStackForm?.programming_language
       setIsRequiredListeningAddress(programmingLanguage.value.requires_daemon)
     }
-  }, [watchFieldsStackForm])
+  }, [
+    watchFieldsStackForm,
+  ])
 
   useEffect(() => {
     if (watchFieldsBuildForm?.run_type) {
       const runType = watchFieldsBuildForm.run_type
       setIsRequiredListeningAddress(runType.value)
     }
-  }, [watchFieldsBuildForm])
+  }, [
+    watchFieldsBuildForm,
+  ])
 
   useEffect(() => {
     if (application) {
       handleFillingInData(application)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [application])
+  }, [
+    application,
+  ])
 
   return (
     <>

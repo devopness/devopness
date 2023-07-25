@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 
 import { Container } from '../../../components/Forms'
-import Steppers, { StepperDataProps } from '../../../components/Forms/Steppers'
+import type { StepperDataProps } from '../../../components/Forms/Steppers'
+import Steppers from '../../../components/Forms/Steppers'
 import BuildingStep from './BuildingStep'
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
 
@@ -55,13 +57,19 @@ const SSHKeyForm = ({ environmentId, navigate }: SSHKeyProps) => {
     return () => {
       resetSSHKeysData()
     }
-  }, [sshKeys.success])
+  }, [
+    sshKeys.success,
+  ])
 
   const steppers: StepperDataProps<SSHKeyFormProps>[] = [
     {
       label: 'Building',
       component: <BuildingStep />,
-      validateFields: ['name', 'public_key', 'to_os_user'],
+      validateFields: [
+        'name',
+        'public_key',
+        'to_os_user',
+      ],
     },
   ]
 

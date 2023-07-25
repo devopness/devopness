@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { Column, CellProps } from 'react-table'
+import type { Column, CellProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -32,7 +32,10 @@ interface DeploymentsProps {
 }
 
 const Deployments = ({ applicationId }: DeploymentsProps) => {
-  const [tableData, setTableData] = useState<DeploymentData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<DeploymentData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { applicationDeployments, isLoading } = useBreadcrumbState(
@@ -45,7 +48,9 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
 
   useEffect(() => {
     setPageCount(applicationDeployments?.pageCount)
-  }, [applicationDeployments?.pageCount])
+  }, [
+    applicationDeployments?.pageCount,
+  ])
 
   const handleSortDeploymentList = (
     unorderedDeploymentList: DeploymentData[],
@@ -95,8 +100,13 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
     const deploy = data.row.original
 
     const { Failed, Pending, Completed } = SdkModels.ActionStatus
-    const resetTimer = [Pending].includes(deploy.status)
-    const stopTimer = [Failed, Completed].includes(deploy.status)
+    const resetTimer = [
+      Pending,
+    ].includes(deploy.status)
+    const stopTimer = [
+      Failed,
+      Completed,
+    ].includes(deploy.status)
 
     return (
       <TimerCounter
@@ -186,14 +196,18 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
         },
       },
     ],
-    [applicationDeployments?.data]
+    [
+      applicationDeployments?.data,
+    ]
   )
 
   useEffect(() => {
     if (Array.isArray(applicationDeployments?.data)) {
       handleTableData(applicationDeployments?.data)
     }
-  }, [applicationDeployments?.data])
+  }, [
+    applicationDeployments?.data,
+  ])
 
   return (
     <TableWrapper

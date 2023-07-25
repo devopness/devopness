@@ -1,5 +1,6 @@
-import { SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useProfile } from 'src/app/redux/profile'
 import devopnessApi from 'src/services/devopness/api'
@@ -14,7 +15,10 @@ const useAction = (
 ) => {
   const { profile } = useProfile()
   const profileId = profile?.data?.id
-  const fetchId = actionId && [actionId.toString(), profileId]
+  const fetchId = actionId && [
+    actionId.toString(),
+    profileId,
+  ]
   const { data, error, isValidating } = useSWR(fetchId, fetcher, options)
   return {
     openedAction: data?.data as SdkModels.Action,

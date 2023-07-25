@@ -1,4 +1,5 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 
@@ -11,7 +12,13 @@ const useTeamList = (
   options: SWRConfiguration = {}
 ) => {
   const { data, error, isValidating, mutate } = useSWR(
-    page && projectId ? [projectId, page, `/teams/?page=${page}`] : null,
+    page && projectId
+      ? [
+          projectId,
+          page,
+          `/teams/?page=${page}`,
+        ]
+      : null,
     fetcher,
     options
   )

@@ -9,7 +9,10 @@ import { useEnvironments } from '../redux/environments'
 import { useServers } from '../redux/servers'
 
 export const useLoading = () => {
-  const [loading, setLoading] = useState(true)
+  const [
+    loading,
+    setLoading,
+  ] = useState(true)
   const profile = useProfile()
   const projects = useProjects()
   const servers = useServers()
@@ -40,7 +43,13 @@ export const useLoading = () => {
     } else {
       setLoading(!!isLoading)
     }
-  }, [projects, profile, servers, daemons, environments])
+  }, [
+    projects,
+    profile,
+    servers,
+    daemons,
+    environments,
+  ])
 
   return {
     loading,

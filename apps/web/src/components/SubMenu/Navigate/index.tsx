@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { PopoverOrigin } from '@material-ui/core'
-import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
+import type { PopoverOrigin } from '@material-ui/core'
+import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import Tooltip from '../../../components/Tooltip'
 import iconLoader from '../../../helpers/iconLoader'
-import Dropdown, { DropdownOption, Variation } from '../../Dropdown'
+import type { DropdownOption } from '../../Dropdown'
+import Dropdown, { Variation } from '../../Dropdown'
 import { NavigateContent, NavigateText, NavigateIcon } from './styled'
 import Link from 'src/components/Link'
 
@@ -33,15 +34,29 @@ const ANCHOR_ORIGIN: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
 const BUTTON_PROPS = { revertOrientation: true }
 
 const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
-  const [optionSelected, setOptionSelected] = useState<string>('')
-  const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
-  const [hasOptions, setHasOptions] = useState<boolean>(false)
-  const [isTooltipOpen, setIsTooltipOpen] = useState<boolean>(false)
+  const [
+    optionSelected,
+    setOptionSelected,
+  ] = useState<string>('')
+  const [
+    isOpenedDropdown,
+    setIsOpenedDropdown,
+  ] = useState<boolean>(false)
+  const [
+    hasOptions,
+    setHasOptions,
+  ] = useState<boolean>(false)
+  const [
+    isTooltipOpen,
+    setIsTooltipOpen,
+  ] = useState<boolean>(false)
 
   const IconArrowPositionMemoized = useMemo(() => {
     const icon = isOpenedDropdown ? 'upArrow' : 'downArrow'
     return iconLoader(icon, 15)
-  }, [isOpenedDropdown])
+  }, [
+    isOpenedDropdown,
+  ])
 
   const handleOptionClicked = useCallback((itemClicked: DropdownOption) => {
     setOptionSelected(itemClicked?.label || '')
@@ -58,16 +73,24 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
     if (isTooltipOpen && isOpenedDropdown) {
       setIsTooltipOpen(false)
     }
-  }, [isTooltipOpen, setIsTooltipOpen, isOpenedDropdown])
+  }, [
+    isTooltipOpen,
+    setIsTooltipOpen,
+    isOpenedDropdown,
+  ])
 
   useEffect((): void => {
     setOptionSelected(navigateOption.label)
     setHasOptions(navigateOption.list.length > 0)
-  }, [navigateOption])
+  }, [
+    navigateOption,
+  ])
 
   useEffect((): void => {
     isOpenedDropdown && setIsTooltipOpen(false)
-  }, [isOpenedDropdown])
+  }, [
+    isOpenedDropdown,
+  ])
   return (
     <NavigateContent
       breakNavigate={!isLastNavigate}

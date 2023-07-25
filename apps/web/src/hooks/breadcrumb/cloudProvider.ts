@@ -1,18 +1,19 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import { HistoryLocationProps } from '../useLocation'
-import { breadcrumbFetchOptions, Route, navigateTo } from './'
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route } from './'
+import { breadcrumbFetchOptions, navigateTo } from './'
 import { useUI } from 'src/app/redux/ui'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useCredential from 'src/services/hooks/credential'
 import int from 'src/utils/int'
 
@@ -250,6 +251,11 @@ export const useCloudProviderBreadcrumb = (
         path: location.pathname,
       })
     }
-  }, [profile?.id, location, credential, credentialId])
+  }, [
+    profile?.id,
+    location,
+    credential,
+    credentialId,
+  ])
   return {}
 }

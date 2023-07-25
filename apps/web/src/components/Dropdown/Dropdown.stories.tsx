@@ -1,9 +1,10 @@
 import React from 'react'
 
 import { action } from '@storybook/addon-actions'
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
-import Dropdown, { Colors, Variation, DropdownOption, DropdownProps } from '.'
+import type { DropdownOption } from '.'
+import Dropdown, { Colors, Variation, DropdownProps } from '.'
 
 const DEFAULT_ITEMS: DropdownOption[] = [
   {
@@ -87,6 +88,11 @@ Default.args = {
 
 Default.parameters = {
   controls: {
-    include: ['items', 'label', 'hideDropdownIcon', 'color'],
+    include: [
+      'items',
+      'label',
+      'hideDropdownIcon',
+      'color',
+    ],
   },
 }

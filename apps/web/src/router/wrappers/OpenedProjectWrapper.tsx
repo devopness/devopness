@@ -1,8 +1,11 @@
-import { PropsWithChildren, useEffect } from 'react'
-import { RouteComponentProps } from '@reach/router'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
+
+import type { RouteComponentProps } from '@reach/router'
 
 import { useProjects } from 'src/app/redux/projects'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 
 interface OpenedProjectWrapperProps extends RouteComponentProps {
   projectId?: string
@@ -28,7 +31,11 @@ const OpenedProjectWrapper = ({
         }
       }
     },
-    [location, navigate, projectId]
+    [
+      location,
+      navigate,
+      projectId,
+    ]
   )
 
   return children

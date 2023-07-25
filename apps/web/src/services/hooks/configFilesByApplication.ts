@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration, SWRResponse } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration, SWRResponse } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -28,7 +29,13 @@ function useConfigFilesByApplication(
   options: SWRConfiguration = {}
 ): UseConfigFilesReturn {
   const { data, error, isValidating, mutate } = useSWR(
-    id && pagination ? [`variables-${pagination}`, id, pagination] : undefined,
+    id && pagination
+      ? [
+          `variables-${pagination}`,
+          id,
+          pagination,
+        ]
+      : undefined,
     fetcher,
     options
   )

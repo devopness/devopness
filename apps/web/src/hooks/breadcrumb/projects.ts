@@ -1,23 +1,18 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import { HistoryLocationProps } from '../useLocation'
-import {
-  breadcrumbFetchOptions,
-  Route,
-  navigateTo,
-  BreadcrumbsStyleType,
-  getProfileBreadcrumb,
-} from './'
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route, BreadcrumbsStyleType } from './'
+import { breadcrumbFetchOptions, navigateTo, getProfileBreadcrumb } from './'
 import { useUI } from 'src/app/redux/ui'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
@@ -204,7 +199,11 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
                   },
                 ]
               : [],
-          subcrumbs: project ? [{ label: 'Project resources', list: [] }] : [],
+          subcrumbs: project
+            ? [
+                { label: 'Project resources', list: [] },
+              ]
+            : [],
           submenuButtons: project
             ? [
                 {
@@ -265,6 +264,10 @@ export const useProjectsBreadcrumb = (
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project, projectId, location])
+  }, [
+    project,
+    projectId,
+    location,
+  ])
   return {}
 }

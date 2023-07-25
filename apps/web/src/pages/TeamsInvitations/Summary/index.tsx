@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -34,7 +34,10 @@ const TeamsInvitationsSummary = () => {
   const { pagination, currentPage } = usePagination()
   const { notifySuccess } = useNotifications()
   const { navigate } = useLocation()
-  const [formError, setFormError] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
   const { teamsInvitations, isLoading } = useBreadcrumbState(
     useTeamInvitationList(currentPage)
   )

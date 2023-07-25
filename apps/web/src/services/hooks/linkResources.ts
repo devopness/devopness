@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-import { ApiResponse } from '@devopness/sdk-js'
+import type { ApiResponse } from '@devopness/sdk-js'
 
 import devopnessApi, { handleApiMutate } from '../devopness/api'
-import { ResourceTypesInApi } from 'src/constants/resourceTypes'
+import type { ResourceTypesInApi } from 'src/constants/resourceTypes'
 
 interface CreateLinkBetweenResourcesDataProps {
   childId: number
@@ -13,7 +13,10 @@ interface CreateLinkBetweenResourcesDataProps {
 }
 
 const useLinkResource = () => {
-  const [isCreating, setIsCreating] = useState(false)
+  const [
+    isCreating,
+    setIsCreating,
+  ] = useState(false)
 
   const create = async (
     {

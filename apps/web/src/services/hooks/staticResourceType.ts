@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -20,7 +21,11 @@ function useStaticResourceType(
     error,
     isValidating,
   } = useSWR<ApiStaticResourceTypeResponse>(
-    fetch ? [`static/resource-types`] : undefined,
+    fetch
+      ? [
+          `static/resource-types`,
+        ]
+      : undefined,
     fetcher,
     options
   )

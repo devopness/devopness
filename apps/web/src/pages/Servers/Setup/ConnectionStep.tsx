@@ -43,7 +43,9 @@ const ConnectionStep = (props: ConnectionStepProps) => {
     if (props.connectCommand) {
       setValue('connect_command', props.connectCommand)
     }
-  }, [props.connectCommand])
+  }, [
+    props.connectCommand,
+  ])
 
   return (
     <>

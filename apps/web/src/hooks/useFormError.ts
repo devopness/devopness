@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 
 type ErrorOption = {
   type: 'api'
@@ -21,7 +21,10 @@ export const parseApiError: ParseApiError = (error) => {
   if (error.status === 403) {
     return {
       formError: { field: '', apiMessage: error.message },
-      fieldError: [error.message, { type: 'api', message: error.message }],
+      fieldError: [
+        error.message,
+        { type: 'api', message: error.message },
+      ],
     }
   } else {
     const parsedError: SdkExceptions.ErrorResponseData['errors'] = JSON.parse(
@@ -31,18 +34,27 @@ export const parseApiError: ParseApiError = (error) => {
     if (!parsedError || !Object.keys(parsedError).length)
       return {
         formError: { field: '', apiMessage: error.message },
-        fieldError: [error.message, { type: 'api', message: error.message }],
+        fieldError: [
+          error.message,
+          { type: 'api', message: error.message },
+        ],
       }
 
     const apiMessage = error.message
     const firstError = Object.entries(parsedError)[0]
-    const [name, message] = firstError
+    const [
+      name,
+      message,
+    ] = firstError
     const splitedName = name.split('.')
     const parsedName = splitedName[splitedName.length - 1]
 
     return {
       formError: { field: name, apiMessage },
-      fieldError: [parsedName, { type: 'api', message: message[0] }],
+      fieldError: [
+        parsedName,
+        { type: 'api', message: message[0] },
+      ],
     }
   }
 }
@@ -66,15 +78,20 @@ const useFormError = (
   cleanResourceError?: Function
 ) => {
   const handleSetFormErrors = (errors: Record<string, string>[]) => {
-    Object.entries(errors).map(([name, message]) => {
-      const splitedName = name.split('.')
+    Object.entries(errors).map(
+      ([
+        name,
+        message,
+      ]) => {
+        const splitedName = name.split('.')
 
-      const parsedName = splitedName[splitedName.length - 1]
+        const parsedName = splitedName[splitedName.length - 1]
 
-      if (validateFields.includes(parsedName)) {
-        setError(parsedName, { type: 'api', message: message[0] })
+        if (validateFields.includes(parsedName)) {
+          setError(parsedName, { type: 'api', message: message[0] })
+        }
       }
-    })
+    )
   }
 
   useEffect(
@@ -92,7 +109,9 @@ const useFormError = (
         }
       }
     },
-    [resourceError]
+    [
+      resourceError,
+    ]
   )
 }
 

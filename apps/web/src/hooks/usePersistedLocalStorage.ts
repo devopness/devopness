@@ -1,4 +1,5 @@
-import { useState, useEffect, Dispatch, SetStateAction } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
+import { useState, useEffect } from 'react'
 
 type Response<T> = [T, Dispatch<SetStateAction<T>>]
 
@@ -6,7 +7,10 @@ function usePersistedLocalStorage<T>(
   key: string,
   initialValue: T
 ): Response<T> {
-  const [state, setState] = useState(() => {
+  const [
+    state,
+    setState,
+  ] = useState(() => {
     const storageValue = localStorage.getItem(key)
 
     if (storageValue) {
@@ -17,9 +21,15 @@ function usePersistedLocalStorage<T>(
 
   useEffect(() => {
     localStorage.setItem(key, JSON.stringify(state))
-  }, [key, state])
+  }, [
+    key,
+    state,
+  ])
 
-  return [state, setState]
+  return [
+    state,
+    setState,
+  ]
 }
 
 export default usePersistedLocalStorage

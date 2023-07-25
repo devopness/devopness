@@ -1,7 +1,9 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
 import { useDaemons } from 'src/app/redux/daemons'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 
 interface OpenedDaemonWrapperProps {
   daemonId: string
@@ -31,7 +33,10 @@ const OpenedDaemonWrapper = ({
         resetOpenedDaemonData()
       }
     },
-    [hookLocation, daemonId]
+    [
+      hookLocation,
+      daemonId,
+    ]
   )
 
   return children

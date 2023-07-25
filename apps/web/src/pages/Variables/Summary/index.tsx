@@ -1,7 +1,7 @@
 import React, { useEffect, useState, Fragment, useMemo } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -17,9 +17,8 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useConfigFilesByApplication, {
-  UseConfigFilesReturn,
-} from 'src/services/hooks/configFilesByApplication'
+import type { UseConfigFilesReturn } from 'src/services/hooks/configFilesByApplication'
+import useConfigFilesByApplication from 'src/services/hooks/configFilesByApplication'
 import useConfigFilesByService from 'src/services/hooks/configFilesByService'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -42,11 +41,26 @@ const ConfigurationFiles = ({
   applicationId,
   serviceId,
 }: ConfigFilesProps) => {
-  const [tableData, setTableData] = useState<ConfigFilesData[]>([])
-  const [notification, setNotification] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [resourceId, setResourceId] = useState<string>('')
-  const [resource, setResource] = useState<string>('')
+  const [
+    tableData,
+    setTableData,
+  ] = useState<ConfigFilesData[]>([])
+  const [
+    notification,
+    setNotification,
+  ] = useState<string | null>(null)
+  const [
+    error,
+    setError,
+  ] = useState<string | null>(null)
+  const [
+    resourceId,
+    setResourceId,
+  ] = useState<string>('')
+  const [
+    resource,
+    setResource,
+  ] = useState<string>('')
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
@@ -85,27 +99,35 @@ const ConfigurationFiles = ({
     configFilesbyApplication?.data &&
       mountConfigFilesData(configFilesbyApplication.data)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [configFilesbyApplication?.data])
+  }, [
+    configFilesbyApplication?.data,
+  ])
 
   useEffect(() => {
     if (configFilesbyApplication?.pageCount) {
       setPageCount(configFilesbyApplication?.pageCount)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [configFilesbyApplication?.pageCount])
+  }, [
+    configFilesbyApplication?.pageCount,
+  ])
 
   useEffect(() => {
     configFilesbyService?.data &&
       mountConfigFilesData(configFilesbyService.data)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [configFilesbyService?.data])
+  }, [
+    configFilesbyService?.data,
+  ])
 
   useEffect(() => {
     if (configFilesbyService?.pageCount) {
       setPageCount(configFilesbyService?.pageCount)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [configFilesbyApplication?.pageCount])
+  }, [
+    configFilesbyApplication?.pageCount,
+  ])
 
   useEffect(() => {
     if (applicationId) {
@@ -116,7 +138,10 @@ const ConfigurationFiles = ({
       setResourceId(serviceId)
       setResource('services')
     }
-  }, [applicationId, serviceId])
+  }, [
+    applicationId,
+    serviceId,
+  ])
 
   useEffect(() => {
     const isValidRoute =
@@ -128,7 +153,9 @@ const ConfigurationFiles = ({
     } else {
       setError(null)
     }
-  }, [location])
+  }, [
+    location,
+  ])
 
   const columns = useMemo<Column<ConfigFilesData>[]>(
     () => [
@@ -207,7 +234,10 @@ const ConfigurationFiles = ({
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [configFilesbyApplication?.data, configFilesbyService?.data]
+    [
+      configFilesbyApplication?.data,
+      configFilesbyService?.data,
+    ]
   )
 
   return (

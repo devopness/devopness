@@ -84,12 +84,16 @@ export default function EditConfigFile({
     setValue('key', configFile.key)
     setValue('value', configFile.value)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [configFile])
+  }, [
+    configFile,
+  ])
 
   useEffect(() => {
     register('key')
     register('value')
-  }, [register])
+  }, [
+    register,
+  ])
 
   if (!isValidRoute) {
     return (

@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 
@@ -12,7 +13,10 @@ export const useApplication = (
 ) => {
   const { data, error } = useSWR<ApiResponse<SdkModels.Application>>(
     applicationId
-      ? [applicationId, `applications/${applicationId}`]
+      ? [
+          applicationId,
+          `applications/${applicationId}`,
+        ]
       : undefined,
     fetcher,
     options

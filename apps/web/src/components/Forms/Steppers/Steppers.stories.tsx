@@ -1,7 +1,7 @@
 import React, { Fragment, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import Steppers from '.'
 import Container from '../Container'
@@ -21,7 +21,10 @@ const Template: ComponentStory<typeof Steppers> = ({
   forwardButton,
   ...args
 }) => {
-  const [currentStep, setCurrentStep] = useState<number>(0)
+  const [
+    currentStep,
+    setCurrentStep,
+  ] = useState<number>(0)
   const useFormMethods = useForm()
 
   const updateStep = (step: number) => {
@@ -54,7 +57,12 @@ Default.args = {
   disabledConfirm: false,
   submitting: false,
 
-  error: { message: 'error message', errors: [{ validate: 'not possible' }] },
+  error: {
+    message: 'error message',
+    errors: [
+      { validate: 'not possible' },
+    ],
+  },
 }
 export const CustomConfirmationButton = Template.bind({})
 
@@ -74,6 +82,8 @@ CustomConfirmationButton.args = {
   },
   error: {
     message: 'it is a error message',
-    errors: [{ validate: 'not possible' }],
+    errors: [
+      { validate: 'not possible' },
+    ],
   },
 }

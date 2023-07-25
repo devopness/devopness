@@ -21,12 +21,18 @@ export type FormCheckboxProps = {
 
 export const FormCheckbox = forwardRef(
   ({ content, error = '' }: FormCheckboxProps, ref) => {
-    const [checkboxState, setCheckboxState] = useState(false)
+    const [
+      checkboxState,
+      setCheckboxState,
+    ] = useState(false)
     const handleCheckboxError = useMemo(() => {
       if (checkboxState && error) return false
       else if (!checkboxState && error) return true
       return false
-    }, [checkboxState, error])
+    }, [
+      checkboxState,
+      error,
+    ])
 
     useImperativeHandle(ref, () => ({
       checked: checkboxState,

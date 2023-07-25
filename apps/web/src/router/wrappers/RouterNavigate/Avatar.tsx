@@ -1,10 +1,8 @@
 import React, { memo } from 'react'
 
 import { useProfile } from '../../../app/redux/profile'
-import Dropdown, {
-  Variation,
-  DropdownOption,
-} from '../../../components/Dropdown'
+import type { DropdownOption } from '../../../components/Dropdown'
+import Dropdown, { Variation } from '../../../components/Dropdown'
 import { useAuth } from '../../../redux/auth'
 import { LogoutType } from '../../../redux/auth/reducer'
 import { ContentAvatar, InitialLetter } from './styled'
@@ -49,7 +47,9 @@ const Avatar = () => {
     if (profile.data && profile.data?.name) {
       const nameList: string[] = profile.data.name.split(' ')
 
-      const [firstName] = nameList
+      const [
+        firstName,
+      ] = nameList
 
       if (nameList.length >= 2) {
         const lastName = nameList[nameList.length - 1]

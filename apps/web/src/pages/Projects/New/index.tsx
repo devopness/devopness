@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels, SdkExceptions } from '@devopness/sdk-js'
+import type { SdkModels, SdkExceptions } from '@devopness/sdk-js'
 
 import FormStep from './FormStep'
 import ProjectHearder from './ProjectHearder'
@@ -9,7 +9,8 @@ import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import WelcomeProjectStep from './WelcomeProjectStep'
 import { useProjects } from 'src/app/redux/projects'
 import { Label, Input, Container, Button, Alert } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -20,15 +21,19 @@ export interface ProjectFormProps {
 }
 
 const ProjectForm = () => {
-  const [submitting, setSubmitting] = useState<boolean>(false)
+  const [
+    submitting,
+    setSubmitting,
+  ] = useState<boolean>(false)
   const { navigate } = useLocation()
-  const [formErrors, setFormErrors] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    formErrors,
+    setFormErrors,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const [persistedProjectOnboarding] = usePersistedLocalStorage(
-    '@project_on_boarding',
-    'false'
-  )
+  const [
+    persistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const useFormMethods = useForm<ProjectFormProps>({ mode: 'onChange' })
 
@@ -74,12 +79,17 @@ const ProjectForm = () => {
     } else if (openedProject.error !== null) {
       setFormErrors(null)
     }
-  }, [openedProject.error, openedProject.success])
+  }, [
+    openedProject.error,
+    openedProject.success,
+  ])
 
   useEffect(() => {
     if (openedProject.data && openedProject.success) {
       const project = openedProject.data
-      const [firstEnvironment] = project.environments
+      const [
+        firstEnvironment,
+      ] = project.environments
 
       Analytics.trackActionEvent('Project Created', {
         project_id: openedProject.data.id,
@@ -91,7 +101,11 @@ const ProjectForm = () => {
       navigateToTheProjectEnvironments(project.id, firstEnvironment.id)
     }
     setSubmitting(false)
-  }, [openedProject.data, openedProject.success, openedProject.error])
+  }, [
+    openedProject.data,
+    openedProject.success,
+    openedProject.error,
+  ])
 
   useEffect(() => unmountComponent, [])
 
@@ -104,7 +118,9 @@ const ProjectForm = () => {
     {
       label: 'Project',
       component: <FormStep />,
-      validateFields: ['name'],
+      validateFields: [
+        'name',
+      ],
     },
   ]
 

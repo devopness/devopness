@@ -1,23 +1,20 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import { BreadcrumbsStyleType } from '../breadcrumb'
-import { HistoryLocationProps } from '../useLocation'
-import {
-  breadcrumbFetchOptions,
-  Route,
-  getProfileBreadcrumb,
-  navigateTo,
-} from './'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { BreadcrumbsStyleType } from '../breadcrumb'
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route } from './'
+import { breadcrumbFetchOptions, getProfileBreadcrumb, navigateTo } from './'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
-import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+import type { SubMenuButtonProps } from 'src/components/SubMenu'
+import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
@@ -153,7 +150,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
                 : [],
             },
           ],
-          submenuButtons: [data.submenuButtons],
+          submenuButtons: [
+            data.submenuButtons,
+          ],
         },
       }),
     },
@@ -238,7 +237,9 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
           ],
-          subcrumbs: [{ label: 'Environment resources', list: [] }],
+          subcrumbs: [
+            { label: 'Environment resources', list: [] },
+          ],
           submenuButtons: [
             {
               label: 'TEAM MEMBERSHIPS',
@@ -638,6 +639,13 @@ export const useEnvironmentBreadcrumb = (
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project, profile?.id, environmentId, environment, projectId, location])
+  }, [
+    project,
+    profile?.id,
+    environmentId,
+    environment,
+    projectId,
+    location,
+  ])
   return {}
 }

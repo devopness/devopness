@@ -1,4 +1,5 @@
-import React, { ReactNode, useState } from 'react'
+import type { ReactNode } from 'react'
+import React, { useState } from 'react'
 
 import Tooltip from '../../components/Tooltip'
 import iconLoader from '../../helpers/iconLoader'
@@ -21,8 +22,14 @@ interface CopyToClipboardProps {
 }
 
 const CopyToClipboard = (props: CopyToClipboardProps) => {
-  const [copyMessage, setCopyMessage] = useState<string>('Copy to clipboard')
-  const [isCopied, setIsCopied] = useState<boolean>(false)
+  const [
+    copyMessage,
+    setCopyMessage,
+  ] = useState<string>('Copy to clipboard')
+  const [
+    isCopied,
+    setIsCopied,
+  ] = useState<boolean>(false)
 
   const handleClearActions = () => {
     setTimeout(() => {

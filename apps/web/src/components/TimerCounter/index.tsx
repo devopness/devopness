@@ -19,8 +19,14 @@ const Counter = ({
   stopTimer,
   startTimer,
 }: CounterProps): JSX.Element => {
-  const [intervalEventCounter, setIntervalEventCounter] = useState<number>(0)
-  const [timerState, setTimerState] = useState<string>('—')
+  const [
+    intervalEventCounter,
+    setIntervalEventCounter,
+  ] = useState<number>(0)
+  const [
+    timerState,
+    setTimerState,
+  ] = useState<string>('—')
 
   const handleStopTimer = (): void => {
     clearInterval(intervalEventCounter)
@@ -37,12 +43,20 @@ const Counter = ({
         <div>Finished at: {formatDateTime(timerFinalDate)} </div>
       </div>
     ),
-    [timerStartDate, timerFinalDate]
+    [
+      timerStartDate,
+      timerFinalDate,
+    ]
   )
 
   useEffect(() => {
     handleTimerState()
-  }, [intervalEventCounter, timerFinalDate, resetTimer, stopTimer])
+  }, [
+    intervalEventCounter,
+    timerFinalDate,
+    resetTimer,
+    stopTimer,
+  ])
 
   useEffect(() => {
     if (!startTimer) setTimerState('00:00')
@@ -65,7 +79,9 @@ const Counter = ({
     return () => {
       handleStopTimer()
     }
-  }, [startTimer])
+  }, [
+    startTimer,
+  ])
 
   return (
     <Container>

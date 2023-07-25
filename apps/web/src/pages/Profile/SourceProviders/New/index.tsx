@@ -17,7 +17,9 @@ const NewSourceProvider = () => {
 
   const navigateToSourceProviders = useCallback(() => {
     navigate('/profile/source-providers/')
-  }, [navigate])
+  }, [
+    navigate,
+  ])
 
   const handleAddSourceProvider = useCallback(() => {
     if (query.has('error')) {
@@ -60,7 +62,9 @@ const NewSourceProvider = () => {
 
       navigateToSourceProviders()
     }
-  }, [links.success])
+  }, [
+    links.success,
+  ])
 
   useEffect(() => {
     if (links.error !== null) {
@@ -76,7 +80,9 @@ const NewSourceProvider = () => {
 
       navigateToSourceProviders()
     }
-  }, [links.error])
+  }, [
+    links.error,
+  ])
 
   return <Loader />
 }

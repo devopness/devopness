@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { SdkModels } from '@devopness/sdk-js'
 
-import { useNetwork } from 'src/redux/network'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Input, Select, Text, Label } from '../../../components/Forms'
+import { useNetwork } from 'src/redux/network'
 
 const BuildingStep = () => {
   const { setValue, register, control, formState } = useFormContext()
@@ -37,7 +37,9 @@ const BuildingStep = () => {
     if (openedNetworkRule.data !== null) {
       handleSetFormValues(openedNetworkRule.data)
     }
-  }, [openedNetworkRule.data])
+  }, [
+    openedNetworkRule.data,
+  ])
 
   return (
     <>

@@ -57,7 +57,9 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
 
   const onSubmit = (formData: FormData): void => {
     const sslCertificateCreate: SdkModels.SslCertificateApplicationCreate = {
-      domains: [formData.domain],
+      domains: [
+        formData.domain,
+      ],
       issuer: formData.issuer.value,
       type: SdkModels.SslCertificateType.SingleDomain,
       validation_level: SdkModels.SslCertificateValidationLevel.DV,
@@ -86,7 +88,10 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
     return () => {
       resetSSLData()
     }
-  }, [ssl.success, ssl.actionId])
+  }, [
+    ssl.success,
+    ssl.actionId,
+  ])
 
   useEffect(() => {
     if (application) {
@@ -94,14 +99,18 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
         setValue('domain', application.domain_name)
       }
     }
-  }, [application])
+  }, [
+    application,
+  ])
 
   useEffect(() => {
     if (environment && !userPermissions?.includes('application:update'))
       navigate(
         `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/`
       )
-  }, [environment])
+  }, [
+    environment,
+  ])
 
   return (
     <Container noTopMargin>

@@ -40,18 +40,35 @@ const CreateVariableForm = ({
   serviceId,
   variableId,
 }: RemoveVariableFormProps) => {
-  const [parsedResource, setParsedResource] = useState<string>('')
-  const [readOnlyInformation, setReadOnlyInformation] = useState<boolean>(false)
+  const [
+    parsedResource,
+    setParsedResource,
+  ] = useState<string>('')
+  const [
+    readOnlyInformation,
+    setReadOnlyInformation,
+  ] = useState<boolean>(false)
   const { navigate, location } = useLocation()
-  const [error, setError] = useState<string | null>(null)
-  const [formError, setFormError] = useState<
-    SdkExceptions.ErrorResponseData | null | undefined
-  >(null)
-  const [targetOptions, setTargetOptions] = useState<OptionProps[]>([])
-  const [configFileOptions, setConfigFileOptions] = useState<OptionProps[]>([])
-  const [configFileDefault, setConfigFileDefault] = useState<
-    OptionProps | undefined | null
-  >(undefined)
+  const [
+    error,
+    setError,
+  ] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [
+    targetOptions,
+    setTargetOptions,
+  ] = useState<OptionProps[]>([])
+  const [
+    configFileOptions,
+    setConfigFileOptions,
+  ] = useState<OptionProps[]>([])
+  const [
+    configFileDefault,
+    setConfigFileDefault,
+  ] = useState<OptionProps | undefined | null>(undefined)
   const {
     isUpdating,
     isLoading: isLoadingVariable,
@@ -142,7 +159,9 @@ const CreateVariableForm = ({
           readOnlyInformation={readOnlyInformation}
         />
       ),
-      validateFields: ['target'],
+      validateFields: [
+        'target',
+      ],
     },
     {
       label: 'Variable',
@@ -156,8 +175,15 @@ const CreateVariableForm = ({
       ),
       validateFields:
         watchTarget?.value !== SdkModels.VariableTarget.OsEnvVar
-          ? ['configuration_file', 'key', 'value']
-          : ['key', 'value'],
+          ? [
+              'configuration_file',
+              'key',
+              'value',
+            ]
+          : [
+              'key',
+              'value',
+            ],
     },
   ]
 
@@ -168,7 +194,9 @@ const CreateVariableForm = ({
     if (location.pathname.includes('services')) {
       setParsedResource('service')
     }
-  }, [location])
+  }, [
+    location,
+  ])
 
   useEffect(() => {
     if (!isLoadingEnvironment && parsedResource) {
@@ -181,7 +209,10 @@ const CreateVariableForm = ({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [environment, isLoadingEnvironment])
+  }, [
+    environment,
+    isLoadingEnvironment,
+  ])
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -194,7 +225,9 @@ const CreateVariableForm = ({
     } else {
       setError(null)
     }
-  }, [parsedResource])
+  }, [
+    parsedResource,
+  ])
 
   useEffect(() => {
     const tempTargetOptions: OptionProps[] = []
@@ -239,7 +272,12 @@ const CreateVariableForm = ({
 
     setTargetOptions(tempTargetOptions)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [staticApplications, staticServices, service, application])
+  }, [
+    staticApplications,
+    staticServices,
+    service,
+    application,
+  ])
 
   useEffect(() => {
     if (variable) {
@@ -263,7 +301,10 @@ const CreateVariableForm = ({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variable, targetOptions])
+  }, [
+    variable,
+    targetOptions,
+  ])
 
   useEffect(() => {
     if (variable) {
@@ -278,7 +319,10 @@ const CreateVariableForm = ({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variable?.target, configFileOptions])
+  }, [
+    variable?.target,
+    configFileOptions,
+  ])
 
   if (isLoadingVariable) {
     return (

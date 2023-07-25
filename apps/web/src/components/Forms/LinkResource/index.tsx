@@ -49,9 +49,10 @@ const LinkResourceForm = ({
   const { handleSubmit, control, formState } = useForm<FormValues>({
     mode: 'onBlur',
   })
-  const [serverOptions, setServerSelectData] = useState<
-    OptionProps[] | undefined
-  >(undefined)
+  const [
+    serverOptions,
+    setServerSelectData,
+  ] = useState<OptionProps[] | undefined>(undefined)
   const { openedEnvironment } = useEnvironments()
   const { create: createLinkBetweenResources, isCreating } = useLinkResource()
   const { location } = useLocation()
@@ -67,7 +68,9 @@ const LinkResourceForm = ({
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedEnvironment.data])
+  }, [
+    openedEnvironment.data,
+  ])
 
   const resourceName = getResourceName(resourceData)
   const resourceHumanReadable = resourceTypeHumanReadable[resourceType]

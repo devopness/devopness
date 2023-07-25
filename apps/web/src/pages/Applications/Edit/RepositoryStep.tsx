@@ -58,7 +58,9 @@ export default function RepositoryStep({
 
   useEffect(() => {
     application && handleSetDefaultValues(application)
-  }, [application])
+  }, [
+    application,
+  ])
 
   return (
     <>

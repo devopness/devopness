@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from 'src/app/redux/static-data'
 import { Label, Select, Text } from 'src/components/Forms'
@@ -16,8 +16,14 @@ interface ServiceType extends SdkModels.StaticServiceType {
 }
 
 const BuildingStep = () => {
-  const [typeOptions, setTypeOptions] = useState<ServiceType[]>([])
-  const [supportedVersions, setSupportedVersions] = useState<SelectOption[]>([])
+  const [
+    typeOptions,
+    setTypeOptions,
+  ] = useState<ServiceType[]>([])
+  const [
+    supportedVersions,
+    setSupportedVersions,
+  ] = useState<SelectOption[]>([])
 
   const { control, formState, watch, setValue } = useFormContext()
 
@@ -58,13 +64,17 @@ const BuildingStep = () => {
       handleSupportedVersions(watchFieldType)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watchFieldType])
+  }, [
+    watchFieldType,
+  ])
 
   useEffect(() => {
     if (staticData.services.types !== null) {
       handleSetServiceOptions(staticData.services.types)
     }
-  }, [staticData.services.types])
+  }, [
+    staticData.services.types,
+  ])
 
   useEffect(() => {
     fetchServiceOptions()

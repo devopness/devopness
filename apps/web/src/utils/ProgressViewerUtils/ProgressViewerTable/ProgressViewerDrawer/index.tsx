@@ -190,7 +190,11 @@ const ListCards = ({ relatedActions }: ListCardsProps) => {
 
 const ProgressViewerDrawer = ({ active, actionData }: DrawerContainerProps) => {
   const childrenRelatedActions = actionData?.children || []
-  const parentRelatedActions = actionData?.parent ? [actionData.parent] : []
+  const parentRelatedActions = actionData?.parent
+    ? [
+        actionData.parent,
+      ]
+    : []
   const relatedActions = [
     ...mountListRelatedActions(parentRelatedActions, 'parent'),
     ...mountListRelatedActions(childrenRelatedActions, 'children'),

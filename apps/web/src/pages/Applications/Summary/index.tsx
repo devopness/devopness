@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 import moment from 'moment'
@@ -14,7 +14,7 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
@@ -48,7 +48,10 @@ const formatUrl = (value: string, hasSslCertificate: boolean) => {
 }
 
 const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
-  const [tableData, setTableData] = useState<ApplicationTableData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<ApplicationTableData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
@@ -83,13 +86,18 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
     if (applications?.pageCount) {
       setPageCount(applications?.pageCount)
     }
-  }, [setPageCount, applications?.pageCount])
+  }, [
+    setPageCount,
+    applications?.pageCount,
+  ])
 
   useEffect(() => {
     if (Array.isArray(applications?.data)) {
       handleTableData(applications?.data)
     }
-  }, [applications?.data])
+  }, [
+    applications?.data,
+  ])
 
   const columns: Column<ApplicationTableData>[] = [
     {

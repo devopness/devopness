@@ -1,11 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useCredential from 'src/services/hooks/credential'
 import int from 'src/utils/int'
@@ -14,7 +12,10 @@ interface CloudProviderDetailsParams {
   credentialId: string
 }
 const CloudProviderDetails = ({ credentialId }: CloudProviderDetailsParams) => {
-  const [credentialDetails, setCredentialDetails] = useState<Details[]>([])
+  const [
+    credentialDetails,
+    setCredentialDetails,
+  ] = useState<Details[]>([])
 
   const { credential, isLoading } = useCredential(int(credentialId))
   const formatDetailsToComponent = useCallback(
@@ -60,7 +61,10 @@ const CloudProviderDetails = ({ credentialId }: CloudProviderDetailsParams) => {
     if (credential) {
       formatDetailsToComponent(credential)
     }
-  }, [credential, formatDetailsToComponent])
+  }, [
+    credential,
+    formatDetailsToComponent,
+  ])
 
   return isLoading ? <Loading /> : <ViewDetails data={credentialDetails} />
 }

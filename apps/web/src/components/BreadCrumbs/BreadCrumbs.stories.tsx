@@ -1,10 +1,11 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
-import BreadCrumbs, { CrumbProps } from '.'
+import type { CrumbProps } from '.'
+import BreadCrumbs from '.'
 import { getColor } from '../../helpers/theme'
-import { DropdownOption } from '../Dropdown'
+import type { DropdownOption } from '../Dropdown'
 import { ImageThemes } from './CrumbImage'
 
 const moduleOptions: DropdownOption[] = [
@@ -108,7 +109,11 @@ export default {
     isLoading: { control: 'boolean' },
     optionsSize: {
       control: 'select',
-      options: ['Default', 'Avatar icon', 'Avatar card'],
+      options: [
+        'Default',
+        'Avatar icon',
+        'Avatar card',
+      ],
     },
   },
 } as ComponentMeta<typeof BreadCrumbs>
@@ -120,7 +125,10 @@ const Template: ComponentStory<typeof BreadCrumbs> = (args) => {
 export const Default = Template.bind({})
 
 Default.args = {
-  navigateCrumbs: [newCrumb, modules],
+  navigateCrumbs: [
+    newCrumb,
+    modules,
+  ],
   borderColor: '#dfe6ff',
   backgroundColor: '#FFF',
   animationHideAndResizeImage: false,

@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, memo, Fragment } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Column, RowOriginalProps } from 'react-table'
+import type { Column, RowOriginalProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -23,7 +23,8 @@ import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -53,27 +54,42 @@ interface ServerTableDataProps {
 }
 
 const DeployStep = () => {
-  const [confirmInformation, setConfirmInformations] =
-    useState<ConfirmInformations>({
-      applicationWeb: false,
-      applicationDomainName: '',
-      applicationName: '-',
-      environmentName: '-',
-      branch: '-',
-      commit: '-',
-      commitHash: '-',
-      commitUrl: '-',
-      commitedAt: '-',
-      responsibleByCommit: '-',
-      pipeline: '-',
-    })
-  const [tableData, setTableData] = useState<ServerTableDataProps[]>([])
-  const [allChecked, setAllChecked] = useState<boolean>(false)
-  const [loadingTable, setLoadingTable] = useState<boolean>(false)
-  const [applicationLinkedServers, setApplicationLinkedServers] = useState<
-    number[]
-  >([])
-  const [commitHash, setCommitHash] = useState({
+  const [
+    confirmInformation,
+    setConfirmInformations,
+  ] = useState<ConfirmInformations>({
+    applicationWeb: false,
+    applicationDomainName: '',
+    applicationName: '-',
+    environmentName: '-',
+    branch: '-',
+    commit: '-',
+    commitHash: '-',
+    commitUrl: '-',
+    commitedAt: '-',
+    responsibleByCommit: '-',
+    pipeline: '-',
+  })
+  const [
+    tableData,
+    setTableData,
+  ] = useState<ServerTableDataProps[]>([])
+  const [
+    allChecked,
+    setAllChecked,
+  ] = useState<boolean>(false)
+  const [
+    loadingTable,
+    setLoadingTable,
+  ] = useState<boolean>(false)
+  const [
+    applicationLinkedServers,
+    setApplicationLinkedServers,
+  ] = useState<number[]>([])
+  const [
+    commitHash,
+    setCommitHash,
+  ] = useState({
     liveApplicationCommitHash: null,
     requestedCommitHash: null,
   })
@@ -102,7 +118,12 @@ const DeployStep = () => {
       setApplicationLinkedServers(applicationLinkedServers)
       setLoadingTable(false)
     },
-    [setAllChecked, setTableData, setApplicationLinkedServers, setLoadingTable]
+    [
+      setAllChecked,
+      setTableData,
+      setApplicationLinkedServers,
+      setLoadingTable,
+    ]
   )
 
   const handleMountInformations = useCallback(
@@ -141,7 +162,10 @@ const DeployStep = () => {
         })
       }
     },
-    [watchBranchField, watchPipelineField]
+    [
+      watchBranchField,
+      watchPipelineField,
+    ]
   )
 
   const isCommitHashesEquals = (
@@ -206,7 +230,9 @@ const DeployStep = () => {
       handleTableRows(openedApplication.data.servers)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedApplication.data])
+  }, [
+    openedApplication.data,
+  ])
 
   useEffect(() => {
     if (openedApplication.data && watchBranchField) {
@@ -227,7 +253,11 @@ const DeployStep = () => {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedApplication.data, watchBranchField, watchPipelineField])
+  }, [
+    openedApplication.data,
+    watchBranchField,
+    watchPipelineField,
+  ])
 
   return (
     <Fragment>

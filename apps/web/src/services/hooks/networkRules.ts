@@ -1,4 +1,5 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
@@ -15,7 +16,11 @@ function useNetworkRules(
 ) {
   const { data, error, isValidating } = useSWR(
     page
-      ? [environmentId, page, `${environmentId}/networkRules/?page=${page}`]
+      ? [
+          environmentId,
+          page,
+          `${environmentId}/networkRules/?page=${page}`,
+        ]
       : undefined,
     fetcher,
     options

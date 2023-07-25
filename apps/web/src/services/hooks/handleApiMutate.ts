@@ -4,7 +4,10 @@ import { useAuth } from 'src/redux/auth'
 
 export const useHandleApiMutate = () => {
   const { requireUserPayment } = useAuth()
-  const [isMutating, setIsMutating] = useState(false)
+  const [
+    isMutating,
+    setIsMutating,
+  ] = useState(false)
   return {
     isMutating,
     apiMutate: async <Success, Error>(

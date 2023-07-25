@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react'
+import type React from 'react'
+import { useEffect } from 'react'
 
 import { isArray } from 'lodash'
 import { useSnackbar } from 'notistack'
@@ -25,7 +26,9 @@ export const useNotifications = () => {
     })
 
   const notifyResponseErrors = (errorResponse: any) => {
-    const errorList = [{ ...errorResponse.errors }]
+    const errorList = [
+      { ...errorResponse.errors },
+    ]
 
     errorList.map((values) =>
       Object.values(values)
@@ -83,5 +86,7 @@ export const useNotificationWithEffect = (
         notifiedList.push(notification)
       }
     }
-  }, [notification])
+  }, [
+    notification,
+  ])
 }

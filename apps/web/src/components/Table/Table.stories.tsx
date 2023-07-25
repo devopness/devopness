@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Column, RowOriginalProps } from 'react-table'
+import type { Column, RowOriginalProps } from 'react-table'
 
 import styled from 'styled-components'
 
@@ -7,7 +7,8 @@ import Button, { ButtonType } from '../../components/Button'
 import Container from '../../components/Forms/Container'
 import Tooltip from '../../components/Tooltip'
 import { getImageAssetURLFor } from '../../helpers/assets'
-import iconLoader, { IconType } from '../../helpers/iconLoader'
+import type { IconType } from '../../helpers/iconLoader'
+import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
 import LoggerUtils from '../../utils/LoggerUtils'
 import Table from './'
@@ -257,7 +258,10 @@ export const Empty = () => {
 }
 
 export const WithCheckbox = () => {
-  const [checkedRows, setCheckedRows] = useState([])
+  const [
+    checkedRows,
+    setCheckedRows,
+  ] = useState([])
 
   const columnsWithCheckbox: Column<RowData>[] = [
     {
@@ -346,7 +350,11 @@ const rowsWithTooltip: RowTooltipTable[] = [
     framework: 'none',
     lang: 'nodejs',
     directory: '/public',
-    servers: ['server 01 [test]', 'server 02 [test]', 'server 03 [test]'],
+    servers: [
+      'server 01 [test]',
+      'server 02 [test]',
+      'server 03 [test]',
+    ],
   },
   {
     name: 'domain.com.br',
@@ -354,7 +362,11 @@ const rowsWithTooltip: RowTooltipTable[] = [
     framework: 'none',
     lang: 'golang',
     directory: '/public',
-    servers: ['server 01 [test]', 'server 02 [test]', 'server 03 [test]'],
+    servers: [
+      'server 01 [test]',
+      'server 02 [test]',
+      'server 03 [test]',
+    ],
   },
   {
     name: 'address.org',
@@ -362,7 +374,10 @@ const rowsWithTooltip: RowTooltipTable[] = [
     framework: 'none',
     lang: 'ruby',
     directory: '/public',
-    servers: ['server [test]', 'server [test]'],
+    servers: [
+      'server [test]',
+      'server [test]',
+    ],
   },
   {
     name: 'reference.gov.uk',
@@ -716,7 +731,10 @@ export const WithActionStates = () => (
 )
 
 export const MediumSizeTableDefaultWithCheckbox = () => {
-  const [checkedRows, setCheckedRows] = useState([])
+  const [
+    checkedRows,
+    setCheckedRows,
+  ] = useState([])
 
   const columnsMinimumTableDefalt: Column<MediumSizeTableRowData>[] = [
     {
@@ -827,7 +845,10 @@ export const MediumSizeTableLoading = () => {
 }
 
 export const MediumSizeTableEmpty = () => {
-  const [checkedRows, setCheckedRows] = useState([])
+  const [
+    checkedRows,
+    setCheckedRows,
+  ] = useState([])
 
   return (
     <Container>

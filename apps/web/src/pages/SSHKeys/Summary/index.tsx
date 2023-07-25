@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Column, Cell } from 'react-table'
+import type { Column } from 'react-table'
+import { Cell } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -31,7 +32,10 @@ interface SshKeysProps {
 }
 
 const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
-  const [tableData, setTableData] = useState<SshKeyData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<SshKeyData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
 
@@ -90,13 +94,17 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
     if (sshKeys?.pageCount) {
       setPageCount(sshKeys?.pageCount)
     }
-  }, [sshKeys?.pageCount])
+  }, [
+    sshKeys?.pageCount,
+  ])
 
   useEffect(() => {
     if (Array.isArray(sshKeys?.data)) {
       setTableData(sshKeys?.data)
     }
-  }, [sshKeys?.data])
+  }, [
+    sshKeys?.data,
+  ])
 
   return (
     <TableWrapper

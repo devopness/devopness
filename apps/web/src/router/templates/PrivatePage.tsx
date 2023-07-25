@@ -1,10 +1,5 @@
-import React, {
-  Suspense,
-  Fragment,
-  PropsWithChildren,
-  useEffect,
-  useMemo,
-} from 'react'
+import type { PropsWithChildren } from 'react'
+import React, { Suspense, Fragment, useEffect, useMemo } from 'react'
 
 import { navigate } from '@reach/router'
 
@@ -60,7 +55,9 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
       )
     }
     return <Fragment />
-  }, [currentBreadcrumb])
+  }, [
+    currentBreadcrumb,
+  ])
 
   return (
     <GridPrivatePages>

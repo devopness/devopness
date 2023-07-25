@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
 import path from 'path'
 
@@ -10,8 +10,8 @@ import Button, { ButtonType } from 'src/components/Button'
 import { Container, Text, Loading } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import { CellProps } from 'src/components/Table/Loading'
-import { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
+import type { CellProps } from 'src/components/Table/Loading'
+import type { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
 import {
   resourceTypeHumanReadable,
   resourceTypeToIconColorMapper,
@@ -119,7 +119,10 @@ export function ResourceLinksTable({
     if (pageCount) {
       setPageCount(pageCount)
     }
-  }, [setPageCount, pageCount])
+  }, [
+    setPageCount,
+    pageCount,
+  ])
   const tableData =
     data?.map((resource) => ({
       id: resource.linked_resource_data.id,
@@ -228,7 +231,10 @@ const ResourcesSummary = ({
   const formatResourceUrlCallback = useCallback(
     (args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>) =>
       formatResourceUrl({ projectId, environmentId, ...args }),
-    [projectId, environmentId]
+    [
+      projectId,
+      environmentId,
+    ]
   )
 
   if (isLoading)

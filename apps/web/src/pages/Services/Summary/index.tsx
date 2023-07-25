@@ -1,7 +1,8 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Column, Cell } from 'react-table'
+import type { Column } from 'react-table'
+import { Cell } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -29,7 +30,10 @@ interface ServiceProps {
 }
 
 const Services = ({ projectId, environmentId }: ServiceProps) => {
-  const [tableData, setTableData] = useState<ServiceData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<ServiceData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { services, isLoading } = useBreadcrumbState(
@@ -85,13 +89,17 @@ const Services = ({ projectId, environmentId }: ServiceProps) => {
     if (Array.isArray(services?.data)) {
       setTableData(services?.data)
     }
-  }, [services?.data])
+  }, [
+    services?.data,
+  ])
 
   useEffect(() => {
     if (services?.pageCount) {
       setPageCount(services?.pageCount)
     }
-  }, [services?.pageCount])
+  }, [
+    services?.pageCount,
+  ])
 
   return (
     <TableWrapper

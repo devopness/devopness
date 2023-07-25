@@ -1,8 +1,8 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { RouteComponentProps } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { RouteComponentProps } from '@reach/router'
 
 import Table from '../../../../components/Table'
 import CellWrapper from '../../../../components/Table/CellWrapper'
@@ -43,7 +43,10 @@ const setTooltipOfText = (value: string) => (
 
 const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
   const { navigate } = useLocation()
-  const [tableData, setTableData] = useState<TeamInvitationData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<TeamInvitationData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const { data: teamInvitations, isLoading } = useBreadcrumbState(
     useTeam(Number(teamId), {}, currentPage)
@@ -100,7 +103,12 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   useEffect(() => {
     if (
@@ -109,13 +117,18 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
     ) {
       setTableData(teamInvitations?.invitations.data)
     }
-  }, [teamInvitations?.invitations.data])
+  }, [
+    teamInvitations?.invitations.data,
+  ])
 
   useEffect(() => {
     if (teamInvitations?.invitations.pageCount) {
       setPageCount(teamInvitations?.invitations.pageCount)
     }
-  }, [setPageCount, teamInvitations?.invitations.pageCount])
+  }, [
+    setPageCount,
+    teamInvitations?.invitations.pageCount,
+  ])
 
   return (
     <Fragment>

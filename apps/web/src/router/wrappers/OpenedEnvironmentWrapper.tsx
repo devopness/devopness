@@ -1,8 +1,10 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
 import { useProfile } from '../../app/redux/profile'
 import { useEnvironments } from '../../redux/environments'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 
 interface OpenedEnvironmentWrapperProps {
   projectId: number
@@ -37,7 +39,10 @@ const OpenedEnvironmentWrapper = ({
         hookLocation.navigate('/projects')
       }
     }
-  }, [openedEnvironment.data, profile.data])
+  }, [
+    openedEnvironment.data,
+    profile.data,
+  ])
 
   useEffect(
     function loadEnvironment() {
@@ -53,7 +58,10 @@ const OpenedEnvironmentWrapper = ({
         }
       }
     },
-    [hookLocation, environmentId]
+    [
+      hookLocation,
+      environmentId,
+    ]
   )
 
   return children

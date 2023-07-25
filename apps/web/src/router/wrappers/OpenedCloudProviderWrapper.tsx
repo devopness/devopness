@@ -1,8 +1,10 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
 import { navigate } from '@reach/router'
 
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 
 interface OpenedCloudProviderWrapperProps {
@@ -29,7 +31,10 @@ const OpenedCloudProviderWrapper = ({
         resetOpenedCredentialData()
       }
     },
-    [hookLocation, credentialId]
+    [
+      hookLocation,
+      credentialId,
+    ]
   )
 
   return children

@@ -1,18 +1,24 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import * as actionCreators from './constants'
+import type { SdkModels } from '@devopness/sdk-js'
+
 import { useNotificationWithEffect } from '../../hooks/notification'
+import type { InitialStateRoot } from '../type'
+import * as actionCreators from './constants'
 
 // Make easy to import all important ducks information
-import reducer, { initialState, InitialStateProviders } from './reducer'
 import epics from './epics'
-import { SdkModels } from '@devopness/sdk-js'
-import { InitialStateRoot } from '../type'
+import type { InitialStateProviders } from './reducer'
+import reducer, { initialState } from './reducer'
 
 export { epics, reducer, initialState }
 
 // NOTE Increment when more providers are available
-const providersList = ['github', 'bitbucket', 'gitlab']
+const providersList = [
+  'github',
+  'bitbucket',
+  'gitlab',
+]
 
 // Setup redux hook
 export const useSourceProviders = () => {

@@ -1,19 +1,18 @@
 import React, { useEffect } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from 'src/app/redux/static-data'
 import { Container, Steppers } from 'src/components/Forms'
-import { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import CredentialsStep from 'src/pages/Profile/CloudProviders/New/CredentialStep'
-import ProviderStep, {
-  CloudProviderOptions,
-} from 'src/pages/Profile/CloudProviders/New/ProviderStep'
+import type { CloudProviderOptions } from 'src/pages/Profile/CloudProviders/New/ProviderStep'
+import ProviderStep from 'src/pages/Profile/CloudProviders/New/ProviderStep'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 
 interface CloudProviderForm {
@@ -78,12 +77,17 @@ const NewCloudProvider = () => {
           loadingProviders={loading}
         />
       ),
-      validateFields: ['provider_code'],
+      validateFields: [
+        'provider_code',
+      ],
     },
     {
       label: 'Credentials',
       component: <CredentialsStep credentials={credentials} />,
-      validateFields: ['name', ...credentialsKeys],
+      validateFields: [
+        'name',
+        ...credentialsKeys,
+      ],
     },
   ]
 
@@ -123,7 +127,9 @@ const NewCloudProvider = () => {
         navigate('/profile/cloud-providers')
       }
     }
-  }, [openedCredential.success])
+  }, [
+    openedCredential.success,
+  ])
 
   return (
     <Container noTopMargin>

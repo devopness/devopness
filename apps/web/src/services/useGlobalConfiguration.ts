@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
-import { SWRConfiguration, useSWRConfig } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import { useSWRConfig } from 'swr'
 
 import devopnessApi from './devopness/api'
 import { useProfile } from 'src/app/redux/profile'
@@ -60,7 +61,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     if (!profile.data?.id) {
       callCache.clear()
     }
-  }, [!!profile.data?.id])
+  }, [
+    !!profile.data?.id,
+  ])
 
   const clearGlobalCache = () => mutate(() => true, undefined, false)
   const paymentRequiredAction = () => {

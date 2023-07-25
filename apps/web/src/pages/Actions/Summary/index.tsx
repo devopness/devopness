@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -9,7 +9,7 @@ import Button from 'src/components/Button'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
-import { ActionResourceTypes } from 'src/constants/resourceTypes'
+import type { ActionResourceTypes } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -41,7 +41,10 @@ const ApplicationSummary = ({
   environmentId,
   resource,
 }: ApplicationSummaryProps) => {
-  const [tableData, setTableData] = useState<ActionsTableData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<ActionsTableData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const { navigate } = useLocation()
   const { actions, isLoading } = useBreadcrumbState(
@@ -49,7 +52,9 @@ const ApplicationSummary = ({
   )
   useEffect(() => {
     setPageCount(actions?.pageCount)
-  }, [actions?.pageCount])
+  }, [
+    actions?.pageCount,
+  ])
   const columns = useMemo<Column<ActionsTableData>[]>(
     () => [
       { accessor: 'name', Header: 'NAME' },
@@ -59,7 +64,9 @@ const ApplicationSummary = ({
       { accessor: 'duration', Header: 'DURATION' },
       { accessor: 'logs', Header: '' },
     ],
-    [actions?.data]
+    [
+      actions?.data,
+    ]
   )
 
   const handleTableData = (actions: SdkModels.Action[]) => {
@@ -112,7 +119,9 @@ const ApplicationSummary = ({
     if (Array.isArray(actions?.data)) {
       handleTableData(actions?.data)
     }
-  }, [actions])
+  }, [
+    actions,
+  ])
 
   return (
     <TableWrapper

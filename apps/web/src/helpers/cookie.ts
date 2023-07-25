@@ -1,9 +1,12 @@
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 export const COOKIE_KEY = 'access_token'
 export const COOKIE_REFRESH_KEY = 'refresh_token'
 
-const cookies = [COOKIE_KEY, COOKIE_REFRESH_KEY]
+const cookies = [
+  COOKIE_KEY,
+  COOKIE_REFRESH_KEY,
+]
 
 const getExpireDate = (expiresDays: number | undefined) => {
   if (!expiresDays) return ''

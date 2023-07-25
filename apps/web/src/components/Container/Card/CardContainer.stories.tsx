@@ -1,8 +1,9 @@
 import React from 'react'
 
-import { Meta, Story } from '@storybook/react'
+import type { Meta, Story } from '@storybook/react'
 
-import ContainerCard, { CardContainerProps } from '.'
+import type { CardContainerProps } from '.'
+import ContainerCard from '.'
 import Card from 'src/components/Card'
 
 export default {
@@ -20,7 +21,9 @@ interface TemplateArgs extends CardContainerProps {
 const Template: Story<TemplateArgs> = ({ amount }) => {
   return (
     <ContainerCard>
-      {[...Array(amount)].map(() => (
+      {[
+        ...Array(amount),
+      ].map(() => (
         <Card
           onClickView={() => {}}
           onClickAction={() => {}}

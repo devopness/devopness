@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { RouteComponentProps } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { RouteComponentProps } from '@reach/router'
 
 import { ActionsContainer, ActionButtonWrapper } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -43,8 +43,14 @@ const TeamMembership = ({
   const { data: project } = useProject(int(projectId))
   const { profile } = useProfile()
   const { navigate } = useLocation()
-  const [isProjectOwner, setIsProjectOwner] = useState(false)
-  const [tableData, setTableData] = useState<ApplicationTableData[]>([])
+  const [
+    isProjectOwner,
+    setIsProjectOwner,
+  ] = useState(false)
+  const [
+    tableData,
+    setTableData,
+  ] = useState<ApplicationTableData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const { data: teams, isLoading } = useBreadcrumbState(
     useTeamsByEnvironment(int(environmentId), currentPage)
@@ -55,7 +61,9 @@ const TeamMembership = ({
       setPageCount(teams?.pageCount)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [teams?.pageCount])
+  }, [
+    teams?.pageCount,
+  ])
 
   useEffect(() => {
     // remover any quando o sdk for atualizado passando a existir o campo role
@@ -90,13 +98,23 @@ const TeamMembership = ({
       ),
     }))
     setTableData(value || [])
-  }, [teams, isProjectOwner, navigate, path, uri])
+  }, [
+    teams,
+    isProjectOwner,
+    navigate,
+    path,
+    uri,
+  ])
 
   useEffect(() => {
     if (!project || !profile) setIsProjectOwner(false)
     const isProjectOwnerVar = project?.created_by_user?.id === profile?.id
     setIsProjectOwner(isProjectOwnerVar)
-  }, [project, profile, setIsProjectOwner])
+  }, [
+    project,
+    profile,
+    setIsProjectOwner,
+  ])
   const columns: Column<ApplicationTableData>[] = [
     {
       accessor: 'name',

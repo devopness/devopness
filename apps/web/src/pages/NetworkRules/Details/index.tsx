@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useNetwork } from 'src/redux/network'
 
 const NetworkDetails = () => {
-  const [networkRuleDetails, setNetworkRuleDetails] = useState<Details[]>([])
+  const [
+    networkRuleDetails,
+    setNetworkRuleDetails,
+  ] = useState<Details[]>([])
 
   const { openedNetworkRule } = useNetwork()
 
@@ -71,7 +72,9 @@ const NetworkDetails = () => {
     if (openedNetworkRule.data) {
       formatDetailsToComponent(openedNetworkRule.data)
     }
-  }, [openedNetworkRule.data])
+  }, [
+    openedNetworkRule.data,
+  ])
 
   return (
     <>

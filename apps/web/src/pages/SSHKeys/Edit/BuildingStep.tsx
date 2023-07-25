@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import connectStepImage from '../../../assets/images/ssh-key_devopness_connect.png'
 import {
@@ -27,7 +27,9 @@ const BuildingStep = () => {
       handleSetFormValues(openedSSHKey.data)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedSSHKey.data])
+  }, [
+    openedSSHKey.data,
+  ])
 
   return (
     <>

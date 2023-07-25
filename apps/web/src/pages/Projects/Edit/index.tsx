@@ -17,7 +17,10 @@ export interface EditProjectsProps {
 
 const EditProjects = ({ projectId }: EditProjectsProps) => {
   const { navigate } = useLocation()
-  const [formError, setFormError] = useState<null | {
+  const [
+    formError,
+    setFormError,
+  ] = useState<null | {
     field: string
     apiMessage: string
   }>(null)
@@ -59,7 +62,9 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
     if (project) {
       setValue('name', project?.name)
     }
-  }, [project])
+  }, [
+    project,
+  ])
 
   return (
     <Container>

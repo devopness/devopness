@@ -1,8 +1,9 @@
 import React from 'react'
 
-import { Meta, Story } from '@storybook/react'
+import type { Meta, Story } from '@storybook/react'
 
-import TextArea, { TextAreaProps } from '.'
+import type { TextAreaProps } from '.'
+import TextArea from '.'
 import Container from '../Container'
 import Label from '../Label'
 
@@ -42,6 +43,12 @@ Default.args = {
 
 Default.parameters = {
   controls: {
-    include: ['hasError', 'error', 'readOnly', 'placeholder', 'noResize'],
+    include: [
+      'hasError',
+      'error',
+      'readOnly',
+      'placeholder',
+      'noResize',
+    ],
   },
 }

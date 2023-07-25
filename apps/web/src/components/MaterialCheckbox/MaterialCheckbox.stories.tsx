@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+
 import styled from 'styled-components'
 
 import MaterialCheckbox from 'src/components/MaterialCheckbox'
@@ -15,9 +16,18 @@ const Grid = styled.div`
 `
 
 export const Default = () => {
-  const [isActiveFirst, setActiveFirst] = useState(false)
-  const [isActiveSecond, setActiveSecond] = useState(false)
-  const [isActiveError, setActiveError] = useState(false)
+  const [
+    isActiveFirst,
+    setActiveFirst,
+  ] = useState(false)
+  const [
+    isActiveSecond,
+    setActiveSecond,
+  ] = useState(false)
+  const [
+    isActiveError,
+    setActiveError,
+  ] = useState(false)
 
   return (
     <Grid>

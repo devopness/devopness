@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { Column, Cell, CellProps } from 'react-table'
+import type { Column, CellProps } from 'react-table'
+import { Cell } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import Button, { ButtonType } from '../../../../components/Button'
 import Table from '../../../../components/Table'
@@ -51,7 +52,10 @@ const handleColorsAndIconToProvider = (data: CellProps<SourceProviderData>) => {
 }
 
 const SourceProviders = () => {
-  const [tableData, setTableData] = useState<SourceProviderData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<SourceProviderData[]>([])
   const { navigate } = useLocation()
 
   const { fetchProviderLink } = useSourceProviders()
@@ -111,13 +115,17 @@ const SourceProviders = () => {
     if (sourceProviders?.data) {
       setTableData(sourceProviders?.data)
     }
-  }, [sourceProviders?.data])
+  }, [
+    sourceProviders?.data,
+  ])
 
   useEffect(() => {
     if (sourceProviders?.pageCount) {
       setPageCount(sourceProviders?.pageCount)
     }
-  }, [sourceProviders?.pageCount])
+  }, [
+    sourceProviders?.pageCount,
+  ])
 
   useEffect(() => {
     fetchProviderLink()

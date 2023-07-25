@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { Grid } from '@material-ui/core'
 import { useLocation } from '@reach/router'
 import queryString from 'query-string'
@@ -52,9 +52,10 @@ const handleGetMessage = (message: string | (string | null)[]) => {
 }
 
 const Login = () => {
-  const [displayAlert, setDisplayAlert] = useState<AlertStateProps>(
-    defaultInitialAlertState
-  )
+  const [
+    displayAlert,
+    setDisplayAlert,
+  ] = useState<AlertStateProps>(defaultInitialAlertState)
 
   const location = useLocation()
   const searchParams = queryString.parse(location.search)
@@ -114,7 +115,9 @@ const Login = () => {
       handleSetDisplayAlertError(message)
       setRequestErrors(null)
     }
-  }, [errorResponse])
+  }, [
+    errorResponse,
+  ])
 
   useEffect(() => {
     if (searchParams.send_password_reset_link) {

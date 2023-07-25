@@ -1,7 +1,8 @@
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import path from 'path'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 import { useNotifications } from 'src/hooks/notification'
@@ -31,7 +32,12 @@ export default function useService(
   const { data, error, isValidating, mutate } = useSWR<
     ApiResponse<SdkModels.Service>
   >(
-    serviceId ? [serviceId, `/service/${serviceId}`] : undefined,
+    serviceId
+      ? [
+          serviceId,
+          `/service/${serviceId}`,
+        ]
+      : undefined,
     fetcher,
     options
   )

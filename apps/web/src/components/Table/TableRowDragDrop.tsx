@@ -1,6 +1,6 @@
+import type { ReactElement } from 'react'
 import React, {
   Fragment,
-  ReactElement,
   useCallback,
   useEffect,
   useRef,
@@ -8,14 +8,14 @@ import React, {
 } from 'react'
 import { DndProvider, useDrag, useDrop } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
-import {
-  useTable,
+import type {
   TableOptions,
   Cell,
   TableRowProps,
   Row,
   ColumnInstance,
 } from 'react-table'
+import { useTable } from 'react-table'
 
 import { TableWrapper, BaseTable, TableTr } from './styled'
 import iconLoader from 'src/helpers/iconLoader'
@@ -33,15 +33,23 @@ function TableRowDragDrop<T extends object = {}>({
   onDrop,
   onDrag,
 }: TableOptions<T>): ReactElement {
-  const [sortedData, setSortedData] = useState<T[]>([])
+  const [
+    sortedData,
+    setSortedData,
+  ] = useState<T[]>([])
 
   useEffect(() => {
     if (Array.isArray(data)) {
       setSortedData(data)
     }
-  }, [data])
+  }, [
+    data,
+  ])
 
-  const [moving, setMoving] = useState<MovingDataParams | null>(null)
+  const [
+    moving,
+    setMoving,
+  ] = useState<MovingDataParams | null>(null)
   const getRowId = useCallback((row: any) => {
     return row.id
   }, [])
@@ -130,7 +138,10 @@ function TableRow<T extends {}>({
 }: TableRowParams<T>) {
   const dropRef = useRef<HTMLTableRowElement>(null)
   const dragRef = useRef<HTMLTableCellElement>(null)
-  const [_, drop] = useDrop({
+  const [
+    _,
+    drop,
+  ] = useDrop({
     accept: DND_ITEM_TYPE,
     hover(item: any, monitor) {
       if (!dropRef.current) {
@@ -177,7 +188,11 @@ function TableRow<T extends {}>({
       item.index = hoverIndex
     },
   })
-  const [{ isDragging }, drag, preview] = useDrag({
+  const [
+    { isDragging },
+    drag,
+    preview,
+  ] = useDrag({
     type: DND_ITEM_TYPE,
     item: { type: DND_ITEM_TYPE, index },
     collect: (monitor) => ({
@@ -188,7 +203,10 @@ function TableRow<T extends {}>({
 
   useEffect(() => {
     onDrag(isDragging)
-  }, [isDragging, onDrag])
+  }, [
+    isDragging,
+    onDrag,
+  ])
 
   const opacity = isDragging ? 0 : 1
   preview(drop(dropRef))

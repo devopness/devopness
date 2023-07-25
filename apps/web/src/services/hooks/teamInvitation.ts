@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
@@ -12,9 +13,17 @@ const useTeamInvitation = (
   page: number | null = 1,
   options: SWRConfiguration = {}
 ) => {
-  const [isAccepting, setIsAccepting] = useState(false)
+  const [
+    isAccepting,
+    setIsAccepting,
+  ] = useState(false)
   const { data, error, isValidating, mutate } = useSWR(
-    page ? [page, `/teams/invitations?page=${page}`] : '/teams/invitations/',
+    page
+      ? [
+          page,
+          `/teams/invitations?page=${page}`,
+        ]
+      : '/teams/invitations/',
     fetcher,
     options
   )

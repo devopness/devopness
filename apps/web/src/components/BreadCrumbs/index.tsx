@@ -4,11 +4,12 @@ import React, { useEffect, useState } from 'react'
 // https://github.com/framer/motion/issues/1525
 import { AnimatePresence } from 'framer-motion/dist/framer-motion'
 
-import { DropdownOption } from '../Dropdown'
+import type { DropdownOption } from '../Dropdown'
 import Crumb from './Crumb'
-import CrumbImage, { ImageThemes } from './CrumbImage'
+import type { ImageThemes } from './CrumbImage'
+import CrumbImage from './CrumbImage'
 import { Container, Crumbs, Border, LoadingLine, Background } from './styled'
-import { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
 
 export interface CrumbAvatar {
   /**
@@ -130,7 +131,10 @@ const bottleLineVariants = {
   loading: {
     initial: { left: 0, width: '15%', transform: '0%' },
     animate: {
-      translateX: ['-80%', '650%'],
+      translateX: [
+        '-80%',
+        '650%',
+      ],
     },
   },
 }
@@ -144,9 +148,10 @@ export const BreadCrumbs = ({
   isLoading = false,
   imageOnClick,
 }: BreadCrumbProps) => {
-  const [renderedNavigateCrumbs, setRenderedNavigateCrumbs] = useState(
-    [] as RenderedCrumbProps[]
-  )
+  const [
+    renderedNavigateCrumbs,
+    setRenderedNavigateCrumbs,
+  ] = useState([] as RenderedCrumbProps[])
 
   useEffect(() => {
     if (navigateCrumbs.length === renderedNavigateCrumbs.length) {
@@ -175,7 +180,9 @@ export const BreadCrumbs = ({
 
       setRenderedNavigateCrumbs(crumbs)
     }
-  }, [navigateCrumbs])
+  }, [
+    navigateCrumbs,
+  ])
 
   return (
     <>

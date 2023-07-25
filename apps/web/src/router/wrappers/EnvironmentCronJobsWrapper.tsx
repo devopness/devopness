@@ -1,6 +1,8 @@
-import { PropsWithChildren, useEffect } from 'react'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import { useCronJobs } from 'src/redux/cron-jobs'
 
 interface EnvironmentCronJobsWrapperProps {
@@ -23,7 +25,10 @@ const EnvironmentCronJobsWrapper = ({
         resetCronJobData()
       }
     },
-    [hookLocation, environmentId]
+    [
+      hookLocation,
+      environmentId,
+    ]
   )
 
   return children

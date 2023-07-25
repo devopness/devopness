@@ -1,6 +1,7 @@
 import React, { memo } from 'react'
 
-import CheckboxBase, { CheckboxProps } from '@material-ui/core/Checkbox'
+import type { CheckboxProps } from '@material-ui/core/Checkbox'
+import CheckboxBase from '@material-ui/core/Checkbox'
 import { makeStyles } from '@material-ui/core/styles'
 import PropTypes from 'prop-types'
 
@@ -93,7 +94,10 @@ MaterialCheckbox.propTypes = {
   onClick: PropTypes.func,
   stroke: PropTypes.bool,
   disabled: PropTypes.bool,
-  size: PropTypes.oneOf(['small', 'medium']),
+  size: PropTypes.oneOf([
+    'small',
+    'medium',
+  ]),
   error: PropTypes.any,
 }
 

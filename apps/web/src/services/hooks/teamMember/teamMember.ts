@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 
@@ -13,11 +14,18 @@ export const useTeamMember = (
   teamMemberId?: number,
   options: SWRConfiguration = {}
 ) => {
-  const [isRemoving, setIsRemoving] = useState(false)
+  const [
+    isRemoving,
+    setIsRemoving,
+  ] = useState(false)
 
   const { data, error } = useSWR<ApiResponse<SdkModels.Member>>(
     teamId && teamMemberId
-      ? [teamId, teamMemberId, `teams/${teamId}/member/${teamMemberId}`]
+      ? [
+          teamId,
+          teamMemberId,
+          `teams/${teamId}/member/${teamMemberId}`,
+        ]
       : undefined,
     fetcher,
     options

@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
+
+import type { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useCredential from 'src/services/hooks/sourceProvider'
 import int from 'src/utils/int'
 
 const SourceProviderDetails = () => {
-  const [sourceProviderDetails, setSourceProviderDetails] = useState<Details[]>(
-    []
-  )
+  const [
+    sourceProviderDetails,
+    setSourceProviderDetails,
+  ] = useState<Details[]>([])
   const { sourceProviderId } = useParams()
   const { sourceProvider, isLoading } = useCredential(int(sourceProviderId))
 
@@ -60,7 +60,9 @@ const SourceProviderDetails = () => {
     if (sourceProvider) {
       formatDetailsToComponent(sourceProvider)
     }
-  }, [sourceProvider])
+  }, [
+    sourceProvider,
+  ])
 
   return isLoading ? <Loading /> : <ViewDetails data={sourceProviderDetails} />
 }

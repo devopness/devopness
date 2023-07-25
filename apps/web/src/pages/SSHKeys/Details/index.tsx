@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 
 const SSHKeys = () => {
-  const [sshKeysDetails, setSSHKeysDetails] = useState<Details[]>([])
+  const [
+    sshKeysDetails,
+    setSSHKeysDetails,
+  ] = useState<Details[]>([])
 
   const { openedSSHKey } = useSSHKeys()
 
@@ -56,7 +57,9 @@ const SSHKeys = () => {
     if (openedSSHKey.data) {
       formatDetailsToComponent(openedSSHKey.data)
     }
-  }, [openedSSHKey.data])
+  }, [
+    openedSSHKey.data,
+  ])
 
   return (
     <>

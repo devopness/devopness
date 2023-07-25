@@ -153,7 +153,7 @@
     "parcel-plugin-bundle-visualiser": "^1.2.0",
     "parcel-plugin-compress": "^1.1.0",
     "prettier": "^2.7.1",
-    "prettier-plugin-multiline-arrays": "^1.1.0",
+    "prettier-plugin-multiline-arrays": "^2.0.0",
     "pug": "^3.0.1",
     "punycode": "^1.4.1",
     "react-docgen-typescript": "^2.2.2",

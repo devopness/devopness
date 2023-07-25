@@ -1,12 +1,14 @@
 import React, { useEffect } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 
 import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useServices } from 'src/redux/services'
 
@@ -84,7 +86,10 @@ const ServiceEditForm = ({ navigate }: ServiceProps) => {
     {
       label: 'Building',
       component: <BuildingStep />,
-      validateFields: ['type', 'version'],
+      validateFields: [
+        'type',
+        'version',
+      ],
     },
   ]
 
@@ -98,7 +103,9 @@ const ServiceEditForm = ({ navigate }: ServiceProps) => {
       resetOpenedServiceData()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openedService.success])
+  }, [
+    openedService.success,
+  ])
 
   return (
     <Container noTopMargin>

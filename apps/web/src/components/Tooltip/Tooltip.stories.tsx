@@ -2,7 +2,8 @@ import React from 'react'
 
 import Button from '@material-ui/core/Button'
 import Grid from '@material-ui/core/Grid'
-import { ComponentMeta, ComponentStory, storiesOf } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
+import { storiesOf } from '@storybook/react'
 import styled from 'styled-components'
 
 import { getColor } from '../../helpers/theme'
@@ -71,7 +72,11 @@ Default.args = {
 
 Default.parameters = {
   controls: {
-    exclude: ['ref', 'children', 'enableOnlyWithEllipsisPoints'],
+    exclude: [
+      'ref',
+      'children',
+      'enableOnlyWithEllipsisPoints',
+    ],
   },
 }
 
@@ -146,7 +151,11 @@ Positions.args = {
 }
 Positions.parameters = {
   controls: {
-    exclude: ['ref', 'children', 'enableOnlyWithEllipsisPoints'],
+    exclude: [
+      'ref',
+      'children',
+      'enableOnlyWithEllipsisPoints',
+    ],
   },
 }
 
@@ -201,6 +210,10 @@ export const CustomTooltip = () => (
 
 CustomTooltip.parameters = {
   controls: {
-    exclude: ['ref', 'children', 'enableOnlyWithEllipsisPoints'],
+    exclude: [
+      'ref',
+      'children',
+      'enableOnlyWithEllipsisPoints',
+    ],
   },
 }

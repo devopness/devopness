@@ -1,8 +1,8 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
-import { RouteComponentProps } from '@reach/router'
+import type { SdkModels } from '@devopness/sdk-js'
+import type { RouteComponentProps } from '@reach/router'
 
 import Button, { ButtonType } from '../../../../components/Button'
 import Table from '../../../../components/Table'
@@ -44,9 +44,15 @@ const setTooltipOfText = (value: string) => (
 
 const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
   const { navigate } = useLocation()
-  const [tableData, setTableData] = useState<TeamMemberData[]>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<TeamMemberData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
-  const [notification, setNotification] = useState<string | null>(null)
+  const [
+    notification,
+    setNotification,
+  ] = useState<string | null>(null)
   const { data: teamMembers, isLoading } = useBreadcrumbState(
     useTeam(Number(teamId), {}, currentPage)
   )
@@ -66,7 +72,12 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   const columns: Column<TeamMemberData>[] = [
     {
@@ -114,13 +125,17 @@ const TeamMember = ({ teamId, projectId }: TeamMemberProps) => {
     if (Array.isArray(teamMembers?.members.data) && teamMembers?.members.data) {
       setTableData(teamMembers?.members.data)
     }
-  }, [teamMembers?.members.data])
+  }, [
+    teamMembers?.members.data,
+  ])
 
   useEffect(() => {
     if (teamMembers?.members.pageCount) {
       setPageCount(teamMembers?.members.pageCount)
     }
-  }, [teamMembers?.members.pageCount])
+  }, [
+    teamMembers?.members.pageCount,
+  ])
 
   useNotificationWithEffect(
     () => setNotification(null),

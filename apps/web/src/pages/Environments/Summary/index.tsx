@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { Redirect } from '@reach/router'
 import path from 'path'
 
@@ -65,9 +65,10 @@ const ListCards = ({ environmentsCardData }: ListCardsProps) => {
 }
 
 const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
-  const [environmentsCardData, setEnvironmentCardData] = useState<
-    EnvironmentCardData[]
-  >([])
+  const [
+    environmentsCardData,
+    setEnvironmentCardData,
+  ] = useState<EnvironmentCardData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
 
   const { location } = useLocation()
@@ -101,10 +102,14 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
     if (environments.pageCount) {
       setPageCount(environments.pageCount)
     }
-  }, [environments.pageCount])
+  }, [
+    environments.pageCount,
+  ])
 
-  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
-    usePersistedLocalStorage('@project_on_boarding', 'false')
+  const [
+    persistedProjectOnboarding,
+    setPersistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const mountEnvironmentCardData = useCallback(
     (environments: SdkModels.EnvironmentRelation[] | undefined) => {
@@ -118,7 +123,9 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
 
       setEnvironmentCardData(newEnvironmentsCardData)
     },
-    [setEnvironmentCardData]
+    [
+      setEnvironmentCardData,
+    ]
   )
 
   const handleEnvironmentsData = (
@@ -133,13 +140,17 @@ const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
     if (environments.data) {
       handleEnvironmentsData(environments?.data)
     }
-  }, [environments.data])
+  }, [
+    environments.data,
+  ])
 
   useEffect(() => {
     if (projectOnBoarding) {
       setPersistedProjectOnboarding('false')
     }
-  }, [projectOnBoarding])
+  }, [
+    projectOnBoarding,
+  ])
 
   if (shouldRedirectUser) {
     return (

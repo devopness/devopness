@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentStory } from '@storybook/react'
+import type { ComponentStory } from '@storybook/react'
 
 import Container from '../Forms/Container'
 import Card from './'
@@ -21,10 +21,16 @@ export default {
     indicator: { control: 'number' },
     actionButton: {
       control: 'radio',
-      options: ['add', 'edit'],
+      options: [
+        'add',
+        'edit',
+      ],
     },
     icon: {
-      options: [...availableIcons, undefined],
+      options: [
+        ...availableIcons,
+        undefined,
+      ],
       control: {
         type: 'select',
         labels: {

@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import queryString from 'query-string'
 
 import BuildingStep from './BuildingStep'
 import PermissionsStep from './PermissionsStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -31,8 +32,10 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
   const { navigate } = useLocation()
   const { notifySuccess } = useNotifications()
   const { create, mutate, isCreating } = useRoles(int(projectId), {})
-  const [formError, setFormError] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
     {
@@ -49,7 +52,12 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   const useFormMethods = useForm<RolesProps>({
     defaultValues: {
@@ -108,7 +116,10 @@ const NewRoleForm = ({ projectId }: RolesFormProps) => {
     {
       label: 'Role',
       component: <BuildingStep />,
-      validateFields: ['name', 'description'],
+      validateFields: [
+        'name',
+        'description',
+      ],
     },
     {
       label: 'Permissions',

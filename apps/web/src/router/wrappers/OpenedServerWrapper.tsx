@@ -1,7 +1,9 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import { useServers } from 'src/redux/servers'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 interface OpenedServerWrapperProps {
   serverId: string
@@ -31,7 +33,10 @@ const OpenedServerWrapper = ({
         resetOpenedServerData()
       }
     },
-    [hookLocation, serverId]
+    [
+      hookLocation,
+      serverId,
+    ]
   )
 
   return children

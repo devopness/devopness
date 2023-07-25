@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
@@ -13,11 +14,17 @@ export const useNetworkRule = (
   networkRuleId: number,
   options: SWRConfiguration = {}
 ) => {
-  const [isRemoving, setIsRemoving] = useState(false)
+  const [
+    isRemoving,
+    setIsRemoving,
+  ] = useState(false)
   const { notifyError } = useNotifications()
   const { data, error } = useSWR<ApiResponse<SdkModels.NetworkRule>>(
     networkRuleId
-      ? [networkRuleId, `network-rules/${networkRuleId}`]
+      ? [
+          networkRuleId,
+          `network-rules/${networkRuleId}`,
+        ]
       : undefined,
     fetcher,
     options

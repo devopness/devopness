@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
@@ -16,7 +17,12 @@ function useNetworkRule(
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR(
-    networkRuleId ? [networkRuleId, `/cronjob/${networkRuleId}`] : undefined,
+    networkRuleId
+      ? [
+          networkRuleId,
+          `/cronjob/${networkRuleId}`,
+        ]
+      : undefined,
     fetcher,
     options
   )

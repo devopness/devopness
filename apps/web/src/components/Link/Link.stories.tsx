@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import Link from '.'
 
@@ -10,11 +10,17 @@ export default {
 
   argTypes: {
     fontSize: {
-      options: ['13px', '14px'],
+      options: [
+        '13px',
+        '14px',
+      ],
       control: { type: 'radio' },
     },
     fontWeight: {
-      options: ['normal', 'bold'],
+      options: [
+        'normal',
+        'bold',
+      ],
       control: { type: 'radio' },
     },
     rel: {

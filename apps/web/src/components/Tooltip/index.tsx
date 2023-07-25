@@ -1,7 +1,8 @@
 import React, { useRef, useState, useEffect, memo } from 'react'
 
 import { makeStyles } from '@material-ui/core/styles'
-import TooltipCore, { TooltipProps } from '@material-ui/core/Tooltip'
+import type { TooltipProps } from '@material-ui/core/Tooltip'
+import TooltipCore from '@material-ui/core/Tooltip'
 
 import useWindowSize from '../../hooks/useWindowSize'
 import { ContentChildren } from './styled'
@@ -54,8 +55,14 @@ const Tooltip = ({
   open,
   ...restProps
 }: TooltipComponentProps) => {
-  const [isOverflowed, setIsOverflow] = useState(false)
-  const [width, height] = useWindowSize()
+  const [
+    isOverflowed,
+    setIsOverflow,
+  ] = useState(false)
+  const [
+    width,
+    height,
+  ] = useWindowSize()
   const isControlled = open !== undefined
   const contentChildrenRef = useRef<HTMLSpanElement>(null)
 
@@ -82,7 +89,10 @@ const Tooltip = ({
       const containedElementWidth = contentChildrenRef.current.scrollWidth
       setIsOverflow(containedElementWidth > elementWidth)
     }
-  }, [width, height])
+  }, [
+    width,
+    height,
+  ])
   return (
     <TooltipCore
       placement="bottom-start"

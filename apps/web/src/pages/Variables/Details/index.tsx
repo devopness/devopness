@@ -14,9 +14,10 @@ interface ConfigurationFileDetailProps {
 const ConfigurationFileDetails = ({
   variableId,
 }: ConfigurationFileDetailProps) => {
-  const [ConfigurationFileDetails, setConfigurationFileDetails] = useState<
-    Details[]
-  >([])
+  const [
+    ConfigurationFileDetails,
+    setConfigurationFileDetails,
+  ] = useState<Details[]>([])
 
   const { data: configFile, isLoading } = useVariable(Number(variableId))
 
@@ -70,7 +71,9 @@ const ConfigurationFileDetails = ({
 
   useEffect(() => {
     configFile && formatDetailsToComponent(configFile)
-  }, [configFile])
+  }, [
+    configFile,
+  ])
 
   return (
     <>

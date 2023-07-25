@@ -14,7 +14,9 @@ export function isValidResourceType(resourceOptions: ResourceTypesInApp[]) {
 
 export function isResourceType<T extends ResourceTypesInApp>(resourceName: T) {
   return (resourceType: string): resourceType is T =>
-    isValidResourceType([resourceName])(resourceType)
+    isValidResourceType([
+      resourceName,
+    ])(resourceType)
 }
 
 export function getResourceName(resourceData: UseResourceData) {

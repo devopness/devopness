@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text } from '../../../components/Forms'
 import { useStaticData } from 'src/app/redux/static-data'
@@ -20,7 +20,10 @@ export interface listPermissionsProps {
 }
 
 const PermissionsStep = () => {
-  const [tableData, setTableData] = useState<Array<listPermissionsProps[]>>([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState<Array<listPermissionsProps[]>>([])
 
   const {
     staticData: { permissions, loading },
@@ -52,7 +55,9 @@ const PermissionsStep = () => {
       const permissionsOptions = mountTableData(permissions)
       setTableData(permissionsOptions)
     }
-  }, [permissions])
+  }, [
+    permissions,
+  ])
 
   return (
     <>

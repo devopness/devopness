@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentStory } from '@storybook/react'
+import type { ComponentStory } from '@storybook/react'
 import { SnackbarProvider, useSnackbar } from 'notistack'
 
 import { IconContainer } from './styled'
@@ -12,7 +12,11 @@ export default {
   argTypes: {
     variant: {
       control: 'radio',
-      options: ['warning', 'success', 'error'],
+      options: [
+        'warning',
+        'success',
+        'error',
+      ],
     },
   },
 }
@@ -30,7 +34,9 @@ const Template: ComponentStory<any> = (args: any) => {
       snackbar.enqueueSnackbar(args.message, {
         variant: args.variant,
       })
-    }, [snackbar])
+    }, [
+      snackbar,
+    ])
 
     return <Button onClick={handleShowSnackbar}>Show toast notification</Button>
   }

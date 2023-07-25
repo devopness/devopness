@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Label, Input } from 'src/components/Forms'
 
@@ -26,7 +26,9 @@ export default function StructureStep({ application }: StructureStepPageProps) {
 
   useEffect(() => {
     application && handleSetDefaultValues(application)
-  }, [application])
+  }, [
+    application,
+  ])
 
   return (
     <>

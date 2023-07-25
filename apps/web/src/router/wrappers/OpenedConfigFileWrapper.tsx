@@ -1,8 +1,9 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import { useConfigFiles } from 'src/redux/configuration-files'
-
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
 
 export interface ConfigFileWrapperProps {
   configFileId: string
@@ -33,7 +34,10 @@ const ConfigFileWrapper = ({
         resetOpenedConfigFileData()
       }
     },
-    [hookLocation, configFileId]
+    [
+      hookLocation,
+      configFileId,
+    ]
   )
 
   return children

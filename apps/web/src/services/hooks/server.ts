@@ -1,7 +1,8 @@
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@reach/router'
 import path from 'path'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 import { useNotifications } from 'src/hooks/notification'
@@ -30,7 +31,12 @@ export default function useServer(
   const { notifyError } = useNotifications()
   const navigate = useNavigate()
   const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Server>>(
-    serverId ? [serverId, `server/${serverId}`] : undefined,
+    serverId
+      ? [
+          serverId,
+          `server/${serverId}`,
+        ]
+      : undefined,
     fetcher,
     options
   )
@@ -57,7 +63,11 @@ export default function useServer(
 
   const serverActions = {
     getServerStatus(...args: ServerActionsArgs) {
-      const [serverId, callbackSuccess, callbackError] = args
+      const [
+        serverId,
+        callbackSuccess,
+        callbackError,
+      ] = args
       serverId &&
         apiMutate(
           () => devopnessApi.servers.getStatusServer(serverId),
@@ -66,7 +76,11 @@ export default function useServer(
         )
     },
     restartServer(...args: ServerActionsArgs) {
-      const [serverId, callbackSuccess, callbackError] = args
+      const [
+        serverId,
+        callbackSuccess,
+        callbackError,
+      ] = args
       serverId &&
         apiMutate(
           () => devopnessApi.servers.restartServer(serverId),
@@ -75,7 +89,11 @@ export default function useServer(
         )
     },
     stopServer(...args: ServerActionsArgs) {
-      const [serverId, callbackSuccess, callbackError] = args
+      const [
+        serverId,
+        callbackSuccess,
+        callbackError,
+      ] = args
       serverId &&
         apiMutate(
           () => devopnessApi.servers.stopServer(serverId),
@@ -84,7 +102,11 @@ export default function useServer(
         )
     },
     startServer(...args: ServerActionsArgs) {
-      const [serverId, callbackSuccess, callbackError] = args
+      const [
+        serverId,
+        callbackSuccess,
+        callbackError,
+      ] = args
       serverId &&
         apiMutate(
           () => devopnessApi.servers.startServer(serverId),

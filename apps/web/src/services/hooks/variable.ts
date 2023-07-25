@@ -20,7 +20,12 @@ export default function useVariable(
   const { data, error, isValidating, mutate } = useSWR<
     ApiResponse<SdkModels.Variable>
   >(
-    variableId ? [variableId, `/variables/${variableId}`] : undefined,
+    variableId
+      ? [
+          variableId,
+          `/variables/${variableId}`,
+        ]
+      : undefined,
     fetcher,
     options
   )

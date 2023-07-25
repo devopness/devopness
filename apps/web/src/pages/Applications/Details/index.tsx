@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useApplication from 'src/services/hooks/application'
 
@@ -14,7 +12,10 @@ interface ApplicationDetailsProps {
 }
 
 const ApplicationDetails = ({ applicationId }: ApplicationDetailsProps) => {
-  const [applicationDetails, setApplicationDetails] = useState<Details[]>([])
+  const [
+    applicationDetails,
+    setApplicationDetails,
+  ] = useState<Details[]>([])
 
   const { data: application, isLoading } = useApplication(
     parseInt(applicationId || '')
@@ -189,7 +190,9 @@ const ApplicationDetails = ({ applicationId }: ApplicationDetailsProps) => {
 
   useEffect(() => {
     application && formatDetailsToComponent(application)
-  }, [application])
+  }, [
+    application,
+  ])
 
   return (
     <>

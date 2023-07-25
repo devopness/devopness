@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 
+import type { Route } from './'
 import {
   breadcrumbFetchOptions,
-  Route,
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
@@ -12,7 +12,7 @@ import {
 } from './'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useAction from 'src/services/hooks/action'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
@@ -24,7 +24,12 @@ const handleGetActionLabel = (action: SdkModels.Action) => {
   const actionResource = action.resource
 
   if (action.type === SdkModels.ActionType.Remove) {
-    if ([InProgress, Pending].includes(action.status)) {
+    if (
+      [
+        InProgress,
+        Pending,
+      ].includes(action.status)
+    ) {
       return 'Removing action'
     } else if (actionResource.type_human_readable) {
       return `${actionResource.type_human_readable} removed`
@@ -32,7 +37,12 @@ const handleGetActionLabel = (action: SdkModels.Action) => {
   } else if (actionResource.data) {
     return actionResource.data.name
   } else if (actionResource.data === null && actionResource.type) {
-    if ([Deployment, SslCertificate].includes(actionResource.type)) {
+    if (
+      [
+        Deployment,
+        SslCertificate,
+      ].includes(actionResource.type)
+    ) {
       return 'Application removed'
     }
 
@@ -205,6 +215,11 @@ export const useActionBreadcrumb = ({ actionId }: Params) => {
         setBreadcrumb({ ...currentOptions, path: location.pathname })
       }
     }
-  }, [openedAction, actionId, project, profile?.id])
+  }, [
+    openedAction,
+    actionId,
+    project,
+    profile?.id,
+  ])
   return null
 }

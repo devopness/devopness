@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Label } from 'src/components/Forms'
-import Select, { OptionProps } from 'src/components/Forms/Select'
+import type { OptionProps } from 'src/components/Forms/Select'
+import Select from 'src/components/Forms/Select'
 import useStaticApplications from 'src/services/hooks/staticApplications'
 
 interface InstallDependenceOptions
@@ -17,11 +18,14 @@ interface StackStepPageProps {
 }
 
 export default function StackStep({ application }: StackStepPageProps) {
-  const [languagesAndFrameworks, setLanguagesAndFrameworks] = useState<
-    OptionProps[]
-  >([])
-  const [programmingLanguageSelected, setProgrammingLanguageSelected] =
-    useState<Record<string, any>>({})
+  const [
+    languagesAndFrameworks,
+    setLanguagesAndFrameworks,
+  ] = useState<OptionProps[]>([])
+  const [
+    programmingLanguageSelected,
+    setProgrammingLanguageSelected,
+  ] = useState<Record<string, any>>({})
 
   const { formState, control, watch, setValue } = useFormContext()
 
@@ -55,7 +59,9 @@ export default function StackStep({ application }: StackStepPageProps) {
       }))
     }
 
-    return [{ label: 'None', value: 'none' }]
+    return [
+      { label: 'None', value: 'none' },
+    ]
   }
 
   const handleInformationModel = (
@@ -237,13 +243,18 @@ export default function StackStep({ application }: StackStepPageProps) {
     if (watchProgrammingLanguage) {
       setProgrammingLanguageSelected(watchProgrammingLanguage.value)
     }
-  }, [watchProgrammingLanguage])
+  }, [
+    watchProgrammingLanguage,
+  ])
 
   useEffect(() => {
     if (application && applications?.language_runtimes) {
       handleLanguageAndFrameworkOptions()
     }
-  }, [application, applications?.language_runtimes])
+  }, [
+    application,
+    applications?.language_runtimes,
+  ])
 
   return (
     <>

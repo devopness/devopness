@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { ProvidersAcronym, StepDetails } from '../New.types'
+import type { StepDetails } from '../New.types'
+import { ProvidersAcronym } from '../New.types'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Text } from 'src/components/Forms'
@@ -11,7 +12,10 @@ import { servers } from 'src/services/devopness'
 
 export const selfHostedStepDetails: StepDetails = {
   label: 'Custom',
-  validateFields: ['ip_address', 'ssh_port'],
+  validateFields: [
+    'ip_address',
+    'ssh_port',
+  ],
 }
 
 const SelfHostedForm = () => {
@@ -31,7 +35,10 @@ const SelfHostedForm = () => {
     if (Array.isArray(providers)) {
       return providers.find((provider) => provider.code === providerName)
     }
-  }, [staticData.cloudProviders.providers, providerName])
+  }, [
+    staticData.cloudProviders.providers,
+    providerName,
+  ])
 
   const handleSetValue = (fieldName: string, value: string | number) => {
     setValue(fieldName, value, { shouldValidate: true })
@@ -54,19 +61,26 @@ const SelfHostedForm = () => {
     if (watchCloudService?.value) {
       fetchCloudProviderService(watchCloudService.value)
     }
-  }, [watchCloudService])
+  }, [
+    watchCloudService,
+  ])
 
   useEffect(() => {
     if (watchServername !== null) {
       handleChangeHostName(watchServername)
     }
-  }, [watchServername])
+  }, [
+    watchServername,
+  ])
 
   useEffect(() => {
     if (openedProject.data?.name && openedEnvironment.data?.name) {
       handleServerNameGenerator()
     }
-  }, [openedProject.data, openedEnvironment.data])
+  }, [
+    openedProject.data,
+    openedEnvironment.data,
+  ])
 
   useEffect(() => {
     if (
@@ -80,7 +94,9 @@ const SelfHostedForm = () => {
         value: availableCloudService.code,
       })
     }
-  }, [providerSettings])
+  }, [
+    providerSettings,
+  ])
 
   useEffect(() => {
     register('cloud_service')

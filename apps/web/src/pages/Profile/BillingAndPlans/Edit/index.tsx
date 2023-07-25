@@ -55,7 +55,9 @@ const Edit = (props: BillingAndPlansEditProps) => {
       window.location.href = userUrls.billing_management_url
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userUrls])
+  }, [
+    userUrls,
+  ])
 
   if (isLoadingUserUrls || isLoadingSubscription) {
     return (

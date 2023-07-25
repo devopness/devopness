@@ -1,7 +1,8 @@
 import { useCallback } from 'react'
 
-import { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
@@ -15,7 +16,10 @@ const useCredential = (
 ) => {
   const { data, error, isValidating, mutate } = useSWR(
     credentialId
-      ? [credentialId, `/cloud-provider/${credentialId}`]
+      ? [
+          credentialId,
+          `/cloud-provider/${credentialId}`,
+        ]
       : undefined,
     fetcher,
     options
@@ -37,7 +41,9 @@ const useCredential = (
       )
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mutate]
+    [
+      mutate,
+    ]
   )
 
   return {

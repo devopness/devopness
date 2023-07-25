@@ -1,24 +1,21 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import {
-  breadcrumbFetchOptions,
-  BreadcrumbsStyleType,
-  getProfileBreadcrumb,
-  navigateTo,
-  Route,
-} from '.'
+import type { BreadcrumbsStyleType, Route } from '.'
+import { breadcrumbFetchOptions, getProfileBreadcrumb, navigateTo } from '.'
 import useIsProjectOwner from '../useIsProjectOwner'
-import { HistoryLocationProps } from '../useLocation'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { HistoryLocationProps } from '../useLocation'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { Colors, DropdownOption } from 'src/components/Dropdown'
-import { SubMenuButtonProps, SubMenuButtonType } from 'src/components/SubMenu'
+import type { DropdownOption } from 'src/components/Dropdown'
+import { Colors } from 'src/components/Dropdown'
+import type { SubMenuButtonProps } from 'src/components/SubMenu'
+import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
 import int from 'src/utils/int'
@@ -176,7 +173,9 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [data.submenuButtons],
+          submenuButtons: [
+            data.submenuButtons,
+          ],
         },
       }),
     },
@@ -408,7 +407,14 @@ export const useRoleBreadcrumb = (
       path: location.pathname,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project, profile?.id, projectId, location, role, roleId])
+  }, [
+    project,
+    profile?.id,
+    projectId,
+    location,
+    role,
+    roleId,
+  ])
 
   return {}
 }

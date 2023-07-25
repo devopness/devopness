@@ -1,5 +1,6 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
@@ -10,7 +11,12 @@ const fetcher = async (projectId: number) =>
 function useRoles(projectId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
-    projectId ? [projectId, `projects/${projectId}/roles/`] : undefined,
+    projectId
+      ? [
+          projectId,
+          `projects/${projectId}/roles/`,
+        ]
+      : undefined,
     fetcher,
     options
   )

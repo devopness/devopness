@@ -57,7 +57,9 @@ const DeployForm = ({ applicationId }: DeployProps) => {
       notifySuccess('Deployment triggered, please wait.')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [applicationDeployments.success])
+  }, [
+    applicationDeployments.success,
+  ])
 
   const onCancel = () => {
     const previous_pathname = location.state?.previous_pathname
@@ -73,7 +75,10 @@ const DeployForm = ({ applicationId }: DeployProps) => {
     {
       label: 'Branch and pipeline',
       component: <BranchStep key="branch_step" applicationId={applicationId} />,
-      validateFields: ['branch', 'pipeline'],
+      validateFields: [
+        'branch',
+        'pipeline',
+      ],
     },
     {
       label: 'Deploy',
@@ -94,7 +99,10 @@ const DeployForm = ({ applicationId }: DeployProps) => {
       resetApplicationDeployments()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [applicationDeployments.success, applicationDeployments.error])
+  }, [
+    applicationDeployments.success,
+    applicationDeployments.error,
+  ])
 
   return (
     <Container noTopMargin>

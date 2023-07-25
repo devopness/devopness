@@ -1,14 +1,17 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import { BreadcrumbsStyleType, navigateTo, Route } from '.'
-import { HistoryLocationProps } from '../useLocation'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { BreadcrumbsStyleType, Route } from '.'
+import { navigateTo } from '.'
+import type { HistoryLocationProps } from '../useLocation'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { getColor } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 
-const ROUTES = ['/profile/billing[/]?$']
+const ROUTES = [
+  '/profile/billing[/]?$',
+]
 
 interface GetStaticData {
   navigateBasePath: string
@@ -101,7 +104,10 @@ export const useBillingBreadcrumb = (
       })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location, profile])
+  }, [
+    location,
+    profile,
+  ])
 
   return {}
 }

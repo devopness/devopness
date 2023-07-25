@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
-import { TeamMemberData } from 'src/pages/Teams/Members/Summary'
+import type { TeamMemberData } from 'src/pages/Teams/Members/Summary'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import int from 'src/utils/int'
@@ -51,11 +52,19 @@ const useTeam = (
   options: SWRConfiguration = {},
   membersPage: number | null = 1
 ) => {
-  const [isRemoving, setIsRemoving] = useState(false)
+  const [
+    isRemoving,
+    setIsRemoving,
+  ] = useState(false)
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR(
-    int(teamId) ? [int(teamId), membersPage] : undefined,
+    int(teamId)
+      ? [
+          int(teamId),
+          membersPage,
+        ]
+      : undefined,
     fetcher,
     options
   )

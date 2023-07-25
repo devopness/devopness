@@ -40,7 +40,10 @@ const ForgotPassword = (): JSX.Element => {
   } = useAuth()
 
   const { success, error, loading } = passwordResetLink
-  const [finish, setFinish] = useState(false)
+  const [
+    finish,
+    setFinish,
+  ] = useState(false)
 
   const onSubmit = (data: FormInputs) => {
     sendPasswordResetLink(data.email)
@@ -52,13 +55,19 @@ const ForgotPassword = (): JSX.Element => {
       setFinish(false)
       navigate(`/signin/?send_password_reset_link=${success.message}`)
     }
-  }, [success, finish])
+  }, [
+    success,
+    finish,
+  ])
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(error, setError, fieldList, resetPasswordResetLinkError)
 
   useEffect(() => {
-    return () => clearErrors(['email'])
+    return () =>
+      clearErrors([
+        'email',
+      ])
   }, [])
 
   return (

@@ -1,8 +1,10 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentStory } from '@storybook/react'
+import { ComponentMeta } from '@storybook/react'
 
-import SelectCustom, { OptionProps } from '.'
+import type { OptionProps } from '.'
+import SelectCustom from '.'
 import Container from '../Container'
 import Label from '../Label'
 
@@ -66,7 +68,12 @@ Default.args = {
 
 Default.parameters = {
   controls: {
-    include: ['hideFirstIcon', 'hideSecondIcon', 'disabled', 'readOnly'],
+    include: [
+      'hideFirstIcon',
+      'hideSecondIcon',
+      'disabled',
+      'readOnly',
+    ],
   },
 }
 

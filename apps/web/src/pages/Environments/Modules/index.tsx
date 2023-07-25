@@ -7,7 +7,7 @@ import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import { Analytics } from 'src/helpers/Analytics'
 import { IF } from 'src/helpers/conditions'
-import { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
@@ -93,9 +93,14 @@ const ListCards = ({ environmentModules }: ListCardsProps) => {
 
 const Modules = ({ projectId, environmentId }: ModulesProps) => {
   const { notifyWarning } = useNotifications()
-  const [shouldNotify, setShouldNotify] = useState(true)
-  const [moduleData, setModuleData] =
-    useState<ModuleCountProps>(defaultModuleData)
+  const [
+    shouldNotify,
+    setShouldNotify,
+  ] = useState(true)
+  const [
+    moduleData,
+    setModuleData,
+  ] = useState<ModuleCountProps>(defaultModuleData)
   const {
     data: environment,
     isLoading,
@@ -190,7 +195,9 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
   const hasActiveServers = useMemo(() => {
     const activeServers = environment?.servers?.find((server) => server.active)
     return Boolean(activeServers)
-  }, [environment])
+  }, [
+    environment,
+  ])
 
   useEffect(() => {
     if (shouldNotify && !isValidating && environment?.is_archived) {
@@ -199,7 +206,9 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       )
       setShouldNotify(false)
     }
-  }, [environment])
+  }, [
+    environment,
+  ])
 
   useEffect(() => {
     if (environment) {
@@ -218,7 +227,9 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
     return () => {
       setModuleData(defaultModuleData)
     }
-  }, [environment])
+  }, [
+    environment,
+  ])
 
   const showData = environment?.id === parseInt(environmentId)
 
@@ -228,7 +239,9 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
         environment_type: environment?.type,
       })
     }
-  }, [hasActiveServers])
+  }, [
+    hasActiveServers,
+  ])
 
   if (hasActiveServers || isLoading) {
     return (

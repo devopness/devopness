@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { SdkModels, SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from '../../../app/redux/static-data'
 import useFormError from '../../../hooks/useFormError'
@@ -16,7 +17,8 @@ import {
   Button,
   Alert,
 } from 'src/components/Forms'
-import Select, { OptionProps } from 'src/components/Forms/Select'
+import type { OptionProps } from 'src/components/Forms/Select'
+import Select from 'src/components/Forms/Select'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -36,10 +38,15 @@ interface NewEnvironmentProps {
 }
 
 const NewEnvironment = ({ projectId }: NewEnvironmentProps) => {
-  const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
+  const [
+    typeOptions,
+    setTypeOptions,
+  ] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
-  const [formErrors, setFormErrors] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    formErrors,
+    setFormErrors,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
   const { notifySuccess } = useNotifications()
 
@@ -91,14 +98,19 @@ const NewEnvironment = ({ projectId }: NewEnvironmentProps) => {
     } else if (openedEnvironment.error !== null) {
       setFormErrors(null)
     }
-  }, [openedEnvironment.error, openedEnvironment.success])
+  }, [
+    openedEnvironment.error,
+    openedEnvironment.success,
+  ])
 
   useEffect(() => {
     if (staticData.environments.types) {
       handleTypeOptions()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [staticData.environments.types])
+  }, [
+    staticData.environments.types,
+  ])
 
   useEffect(() => {
     fetchEnvironmentOptions()

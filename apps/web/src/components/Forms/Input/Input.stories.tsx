@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import Input from '.'
 import Container from '../Container'
@@ -43,7 +43,10 @@ Default.args = {
 
 Default.parameters = {
   controls: {
-    exclude: ['publicStyle', 'error'],
+    exclude: [
+      'publicStyle',
+      'error',
+    ],
   },
 }
 export const Error = Template.bind({})
@@ -65,7 +68,9 @@ Error.args = {
 
 Error.parameters = {
   controls: {
-    exclude: ['publicStyle'],
+    exclude: [
+      'publicStyle',
+    ],
   },
 }
 export const Number = Template.bind({})
@@ -85,6 +90,9 @@ Number.args = {
 
 Error.parameters = {
   controls: {
-    exclude: ['publicStyle', 'error'],
+    exclude: [
+      'publicStyle',
+      'error',
+    ],
   },
 }

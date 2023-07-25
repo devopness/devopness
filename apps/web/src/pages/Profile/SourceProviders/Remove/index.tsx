@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 
 import RemoveStep from './RemoveStep'
 import ReviewStep from './ReviewStep'
@@ -10,7 +10,7 @@ import {
   Loading as LoadingForm,
   Steppers,
 } from 'src/components/Forms'
-import { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
@@ -35,11 +35,18 @@ const forwardButton = {
 const SourceProviderRemove = ({
   sourceProviderId,
 }: SourceProviderRemoveProps) => {
-  const [allowNext, setAllowNext] = useState<boolean>(false)
-  const [errors, setErrors] = useState<
-    SdkExceptions.ErrorResponseData | undefined
-  >(undefined)
-  const [currentStep, setCurrentStep] = useState<number>(0)
+  const [
+    allowNext,
+    setAllowNext,
+  ] = useState<boolean>(false)
+  const [
+    errors,
+    setErrors,
+  ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
+  const [
+    currentStep,
+    setCurrentStep,
+  ] = useState<number>(0)
   const { isLoading, sourceProvider, removeSourceProvider } = useSourceProvider(
     int(sourceProviderId)
   )
@@ -65,7 +72,10 @@ const SourceProviderRemove = ({
     {
       label: 'Remove',
       component: <RemoveStep />,
-      validateFields: ['sourceProviderName', 'sourceProviderConfirmName'],
+      validateFields: [
+        'sourceProviderName',
+        'sourceProviderConfirmName',
+      ],
     },
     {
       label: 'Review',
@@ -98,11 +108,16 @@ const SourceProviderRemove = ({
       )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sourceProvider])
+  }, [
+    sourceProvider,
+  ])
 
   useEffect(() => {
     setAllowNext(watcSourceProviderConfirmName === watchSourceProviderName)
-  }, [watcSourceProviderConfirmName, watchSourceProviderName])
+  }, [
+    watcSourceProviderConfirmName,
+    watchSourceProviderName,
+  ])
 
   if (isLoading) {
     return (

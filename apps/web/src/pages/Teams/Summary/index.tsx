@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
@@ -11,7 +11,8 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
@@ -62,7 +63,10 @@ const ListCards = ({ teamsCardData }: ListCardsProps) => {
 
 const TeamSummary = ({ projectId }: TeamProps) => {
   const { navigate } = useLocation()
-  const [teamsCardData, setTeamCardData] = useState<TeamCardData[]>([])
+  const [
+    teamsCardData,
+    setTeamCardData,
+  ] = useState<TeamCardData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
   const { teams, isLoading: isTeamsLoading } = useBreadcrumbState(
     useTeamList(int(projectId), currentPage)
@@ -83,15 +87,25 @@ const TeamSummary = ({ projectId }: TeamProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
   useEffect(() => {
     if (teams?.pageCount) {
       setPageCount(teams.pageCount)
     }
-  }, [setPageCount, teams?.pageCount])
+  }, [
+    setPageCount,
+    teams?.pageCount,
+  ])
 
-  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
-    usePersistedLocalStorage('@project_on_boarding', 'false')
+  const [
+    persistedProjectOnboarding,
+    setPersistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const mountTeamCardData = useCallback(
     (teams: SdkModels.Team[] | undefined) => {
@@ -103,7 +117,9 @@ const TeamSummary = ({ projectId }: TeamProps) => {
 
       setTeamCardData(newTeamsCardData)
     },
-    [projectId]
+    [
+      projectId,
+    ]
   )
 
   const handleTeamsData = (teams: SdkModels.Team[] | undefined) => {
@@ -116,13 +132,17 @@ const TeamSummary = ({ projectId }: TeamProps) => {
     if (teams?.data) {
       handleTeamsData(teams?.data)
     }
-  }, [teams?.data])
+  }, [
+    teams?.data,
+  ])
 
   useEffect(() => {
     if (projectOnBoarding) {
       setPersistedProjectOnboarding('false')
     }
-  }, [projectOnBoarding])
+  }, [
+    projectOnBoarding,
+  ])
 
   return (
     <>

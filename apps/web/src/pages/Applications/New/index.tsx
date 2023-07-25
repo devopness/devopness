@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
-import { EditApplicationFormProps } from '../Edit'
+import type { EditApplicationFormProps } from '../Edit'
 import BuildAndDeployStep from './BuildAndDeployStep'
 import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
@@ -41,8 +42,10 @@ export default function ApplicationForm({
   navigate,
 }: ApplicationFormPageProps) {
   const { notifySuccess } = useNotifications()
-  const [errorData, setErrorData] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    errorData,
+    setErrorData,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<NewApplicationFormData>({ mode: 'onBlur' })
 
@@ -158,7 +161,10 @@ export default function ApplicationForm({
           `}
         />
       ),
-      validateFields: ['root_directory', 'public_directory'],
+      validateFields: [
+        'root_directory',
+        'public_directory',
+      ],
     },
     {
       label: 'Build and deploy',
@@ -168,7 +174,11 @@ export default function ApplicationForm({
           headerSubTitle="Inform how to gather and build the resources into your application to start it in the way you want it."
         />
       ),
-      validateFields: ['run_type', 'entrypoint', 'listening_address'],
+      validateFields: [
+        'run_type',
+        'entrypoint',
+        'listening_address',
+      ],
     },
   ]
 

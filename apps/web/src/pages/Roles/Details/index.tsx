@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from 'src/app/redux/static-data'
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useNavigate from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
@@ -22,7 +20,10 @@ interface RoleDetailProps {
 const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
   const { navigate } = useNavigate()
   const { isLoading: loadingRoles, data: role } = useRole(Number(roleId))
-  const [roleDetails, setRoleDetails] = useState<Details[]>([])
+  const [
+    roleDetails,
+    setRoleDetails,
+  ] = useState<Details[]>([])
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
     {
@@ -39,7 +40,12 @@ const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   const {
     fetchPermissions,
@@ -109,7 +115,10 @@ const RoleDetails = ({ roleId, projectId }: RoleDetailProps) => {
     if (role && permissions) {
       formatDetailsToComponents(role, permissions)
     }
-  }, [role, permissions])
+  }, [
+    role,
+    permissions,
+  ])
 
   return loadingRoles ||
     loadingPermissions ||

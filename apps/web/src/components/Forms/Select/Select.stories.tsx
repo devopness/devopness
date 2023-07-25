@@ -87,7 +87,13 @@ export const SelectHelp = () => (
   </Container>
 )
 
-const createLinkIcons = ['add', 'connect', 'launch', 'edit', 'settings']
+const createLinkIcons = [
+  'add',
+  'connect',
+  'launch',
+  'edit',
+  'settings',
+]
 
 export const SelectCreateLink = (args: any) => (
   <Container>

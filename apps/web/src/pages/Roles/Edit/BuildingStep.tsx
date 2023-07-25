@@ -14,12 +14,16 @@ const BuildingStep = ({ name, description }: BuildingStepProps) => {
   useEffect(() => {
     setValue('name', name)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name])
+  }, [
+    name,
+  ])
 
   useEffect(() => {
     setValue('description', description)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [description])
+  }, [
+    description,
+  ])
 
   return (
     <>

@@ -7,7 +7,9 @@ const BuildingStep = () => {
   const { setValue, register, control, formState, clearErrors, watch } =
     useFormContext()
 
-  const watchFieldPortFrom = watch(['port_from'])
+  const watchFieldPortFrom = watch([
+    'port_from',
+  ])
 
   const protocolOptions = [
     {
@@ -30,10 +32,14 @@ const BuildingStep = () => {
   useEffect(
     function clearErrorPortTo() {
       if (formState.errors?.port_to) {
-        clearErrors(['port_to'])
+        clearErrors([
+          'port_to',
+        ])
       }
     },
-    [watchFieldPortFrom]
+    [
+      watchFieldPortFrom,
+    ]
   )
 
   useEffect(() => {

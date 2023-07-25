@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
@@ -14,7 +15,10 @@ const useSourceProvider = (
 ) => {
   const { data, error, isValidating } = useSWR(
     sourceProviderId
-      ? [sourceProviderId, `/source-provider/${sourceProviderId}`]
+      ? [
+          sourceProviderId,
+          `/source-provider/${sourceProviderId}`,
+        ]
       : undefined,
     fetcher,
     options

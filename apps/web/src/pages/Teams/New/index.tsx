@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import queryString from 'query-string'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
@@ -32,7 +32,10 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
   const { navigate, location } = useLocation()
   const searchParams = queryString.parse(location.search)
   const { create, isCreating } = useTeam()
-  const [formError, setFormError] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
     {
@@ -49,7 +52,12 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
         navigate(`/projects/${projectId}/environments/`)
       }
     }
-  }, [navigate, profile, project, projectId])
+  }, [
+    navigate,
+    profile,
+    project,
+    projectId,
+  ])
 
   const backToTeamsList = () => navigate(`../`)
 

@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 
 import RemoveStep from './RemoveStep'
 import ReviewStep from './ReviewStep'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { getColor } from 'src/helpers/theme'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
@@ -34,17 +35,24 @@ const RemoveCloudProviderForm = ({
   credentialId,
 }: RemoveTeamMembershipFormProps) => {
   const { navigate } = useLocation()
-  const [allowNext, setAllowNext] = useState<boolean>(false)
-  const [errors, setErrors] = useState<
-    SdkExceptions.ErrorResponseData | undefined
-  >(undefined)
+  const [
+    allowNext,
+    setAllowNext,
+  ] = useState<boolean>(false)
+  const [
+    errors,
+    setErrors,
+  ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
 
   const { notifySuccess } = useNotifications()
 
   const { credential, isLoading, deleteCredential } = useCredential(
     int(credentialId)
   )
-  const [currentStep, setCurrentStep] = useState<number>(0)
+  const [
+    currentStep,
+    setCurrentStep,
+  ] = useState<number>(0)
 
   const useFormMethods = useForm<TeamsMembershipProps>({
     defaultValues: {
@@ -68,11 +76,16 @@ const RemoveCloudProviderForm = ({
       useFormMethods.setValue('name', credential.name)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [credential])
+  }, [
+    credential,
+  ])
 
   useEffect(() => {
     setAllowNext(watchConfirmName === watchName)
-  }, [watchConfirmName, watchName])
+  }, [
+    watchConfirmName,
+    watchName,
+  ])
 
   const backToTeamMembersList = navigateTo(`../`)
 
@@ -93,7 +106,10 @@ const RemoveCloudProviderForm = ({
     {
       label: 'Remove',
       component: <RemoveStep />,
-      validateFields: ['name', 'confirmName'],
+      validateFields: [
+        'name',
+        'confirmName',
+      ],
     },
     {
       label: 'Review',

@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
+import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import BuildAndDeployStep from './BuildAndDeployStep'
@@ -10,7 +11,8 @@ import RepositoryStep from './RepositoryStep'
 import StackStep from './StackStep'
 import StructureStep from './StructureStep'
 import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useApplication from 'src/services/hooks/application'
 import int from 'src/utils/int'
@@ -85,8 +87,10 @@ export default function EditApplication({
     applicationId
   )
   const { notifySuccess } = useNotifications()
-  const [errorData, setErrorData] =
-    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    errorData,
+    setErrorData,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const {
     data: application,
     update: updateApplication,
@@ -172,12 +176,19 @@ export default function EditApplication({
     {
       label: 'Structure',
       component: <StructureStep application={application} />,
-      validateFields: ['root_directory', 'public_directory'],
+      validateFields: [
+        'root_directory',
+        'public_directory',
+      ],
     },
     {
       label: 'Build and deploy',
       component: <BuildAndDeployStep application={application} />,
-      validateFields: ['run_type', 'entrypoint', 'listening_address'],
+      validateFields: [
+        'run_type',
+        'entrypoint',
+        'listening_address',
+      ],
     },
   ]
 

@@ -1,7 +1,11 @@
 {
+  "plugins": [
+    "prettier-plugin-multiline-arrays"
+  ],
   "tabWidth": 2,
   "semi": false,
   "singleQuote": true,
   "printWidth": 80,
-  "trailingComma": "es5"
+  "trailingComma": "es5",
+  "multilineArraysWrapThreshold": 0
 }

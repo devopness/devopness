@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, Fragment } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Cell, Column } from 'react-table'
+import type { Column } from 'react-table'
+import { Cell } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -47,11 +48,18 @@ const EnvironmentServerStepUtils = ({
   openedEnvironment,
   listSelectedServers,
 }: EnvironmentServerStepUtilsProps) => {
-  const [tableData, setTableData] = useState<ListEnvironmentServersProps[]>([])
-  const [indexListSelectedServers, setIndexListSelectedServers] = useState<
-    number[]
-  >([])
-  const [allChecked, setAllChecked] = useState<boolean>(false)
+  const [
+    tableData,
+    setTableData,
+  ] = useState<ListEnvironmentServersProps[]>([])
+  const [
+    indexListSelectedServers,
+    setIndexListSelectedServers,
+  ] = useState<number[]>([])
+  const [
+    allChecked,
+    setAllChecked,
+  ] = useState<boolean>(false)
 
   const { setValue, control, formState, clearErrors } = useFormContext()
 
@@ -119,7 +127,10 @@ const EnvironmentServerStepUtils = ({
       )
       indexListSelectedServersCurrent = removeIndexServer
     } else {
-      indexListSelectedServersCurrent = [...indexListSelectedServers, serverId]
+      indexListSelectedServersCurrent = [
+        ...indexListSelectedServers,
+        serverId,
+      ]
     }
 
     const numberServersSelected = indexListEnvironmentServers.length
@@ -137,7 +148,10 @@ const EnvironmentServerStepUtils = ({
     serverId?: number
   ): void => {
     if (formState.errors?.environment || formState.errors?.servers) {
-      clearErrors(['environment', 'servers'])
+      clearErrors([
+        'environment',
+        'servers',
+      ])
     }
 
     if (selectAllServers) {
@@ -164,7 +178,10 @@ const EnvironmentServerStepUtils = ({
     if (formState.errors?.servers && tableData.length) {
       return <ErrorMessage className="" error={formState.errors?.servers} />
     }
-  }, [formState.errors, tableData])
+  }, [
+    formState.errors,
+    tableData,
+  ])
 
   const columns: Column<ListEnvironmentServersProps>[] = [
     {
@@ -226,7 +243,10 @@ const EnvironmentServerStepUtils = ({
         handleServersLinkedToTheEnvironment(listSelectedServers)
       }
     }
-  }, [openedEnvironment, listSelectedServers])
+  }, [
+    openedEnvironment,
+    listSelectedServers,
+  ])
 
   return (
     <Fragment>

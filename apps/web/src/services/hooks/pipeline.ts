@@ -1,9 +1,10 @@
 import { useCallback } from 'react'
 
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@reach/router'
 import path from 'path'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
@@ -58,7 +59,12 @@ const usePipeline = (
   const { notifyError } = useNotifications()
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR(
-    pipelineId ? [`pipelines/${pipelineId}/`, pipelineId] : null,
+    pipelineId
+      ? [
+          `pipelines/${pipelineId}/`,
+          pipelineId,
+        ]
+      : null,
     fetcher,
     options
   )

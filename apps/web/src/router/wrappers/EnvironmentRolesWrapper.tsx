@@ -1,6 +1,8 @@
-import { PropsWithChildren, useEffect } from 'react'
+import type { PropsWithChildren } from 'react'
+import { useEffect } from 'react'
 
-import useLocation, { NavigateHistoryProps } from 'src/hooks/useLocation'
+import type { NavigateHistoryProps } from 'src/hooks/useLocation'
+import useLocation from 'src/hooks/useLocation'
 
 interface EnvironmentRolesWrapperProps {
   projectId: string
@@ -18,7 +20,10 @@ const EnvironmentRolesWrapper = ({
         hookLocation.navigate('/404')
       }
     },
-    [hookLocation, projectId]
+    [
+      hookLocation,
+      projectId,
+    ]
   )
 
   return children

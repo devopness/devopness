@@ -7,9 +7,9 @@ import {
   AnimatePresence,
   useIsPresent,
 } from 'framer-motion/dist/framer-motion'
-import { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
+import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
-import { RenderedCrumbProps } from '../index'
+import type { RenderedCrumbProps } from '../index'
 import {
   Container,
   NodeContent,
@@ -19,7 +19,8 @@ import {
   ContentIconArrow,
   Wrapper,
 } from './styled'
-import Dropdown, { Variation, DropdownOption } from 'src/components/Dropdown'
+import type { DropdownOption } from 'src/components/Dropdown'
+import Dropdown, { Variation } from 'src/components/Dropdown'
 import ArrowFletching from 'src/components/Shared/Arrow/Fletching'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
 import Tooltip from 'src/components/Tooltip'
@@ -42,8 +43,14 @@ interface Crumb {
 }
 
 const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
-  const [crumb, setCrumb] = useState<DropdownOption | RenderedCrumbProps>()
-  const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
+  const [
+    crumb,
+    setCrumb,
+  ] = useState<DropdownOption | RenderedCrumbProps>()
+  const [
+    isOpenedDropdown,
+    setIsOpenedDropdown,
+  ] = useState<boolean>(false)
   const isPresent = useIsPresent()
 
   const handleClick = () => {
@@ -58,12 +65,16 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
     (crumbClicked: DropdownOption) => {
       setCrumb(crumbClicked)
     },
-    [crumb]
+    [
+      crumb,
+    ]
   )
 
   useEffect(() => {
     setCrumb(crumbValue)
-  }, [crumbValue])
+  }, [
+    crumbValue,
+  ])
 
   const containerAnimationVariants = {
     hidden: {

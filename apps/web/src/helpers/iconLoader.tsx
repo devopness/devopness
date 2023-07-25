@@ -174,7 +174,9 @@ const iconLoader = (
   opacity: number = 1,
   label: string = ''
 ): JSX.Element => {
-  const [Icon] = iconList.filter(({ accessor }) => accessor === accessorName)
+  const [
+    Icon,
+  ] = iconList.filter(({ accessor }) => accessor === accessorName)
 
   switch (Icon?.type) {
     case 'icon':

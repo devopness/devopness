@@ -2,10 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 
 import moment from 'moment'
 
-import ViewDetails, {
-  Details,
-  DetailsItemTypes,
-} from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
 
@@ -15,7 +13,10 @@ interface PipelineDetailsProps {
 
 const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
   const { pipeline, isLoading } = usePipeline(parseInt(pipelineId))
-  const [pipelineDetails, setPipelineDetails] = useState<Details[]>([])
+  const [
+    pipelineDetails,
+    setPipelineDetails,
+  ] = useState<Details[]>([])
 
   const formattedDetailsToComponent = useMemo(
     () => [
@@ -68,12 +69,17 @@ const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
         ],
       },
     ],
-    [pipeline]
+    [
+      pipeline,
+    ]
   )
 
   useEffect(() => {
     setPipelineDetails(formattedDetailsToComponent)
-  }, [formattedDetailsToComponent, pipeline])
+  }, [
+    formattedDetailsToComponent,
+    pipeline,
+  ])
 
   if (isLoading) return <Loading />
 

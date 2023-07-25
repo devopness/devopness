@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
 import { useStaticData } from 'src/app/redux/static-data'
@@ -14,7 +14,8 @@ import {
   Button,
 } from 'src/components/Forms'
 import Alert from 'src/components/Forms/Alert'
-import Select, { OptionProps } from 'src/components/Forms/Select'
+import type { OptionProps } from 'src/components/Forms/Select'
+import Select from 'src/components/Forms/Select'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
@@ -43,10 +44,16 @@ const EditEnvironment = ({
   environmentId,
   projectId,
 }: EditEnvironmentProps) => {
-  const [typeOptions, setTypeOptions] = useState<OptionProps[]>([])
+  const [
+    typeOptions,
+    setTypeOptions,
+  ] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
   const { notifySuccess } = useNotifications()
-  const [formError, setFormError] = useState<null | {
+  const [
+    formError,
+    setFormError,
+  ] = useState<null | {
     field: string
     apiMessage: string
   }>(null)
@@ -62,8 +69,10 @@ const EditEnvironment = ({
   } = useEnvironment(int(environmentId), {
     revalidateOnFocus: false,
   })
-  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
-    usePersistedLocalStorage('@project_on_boarding', 'false')
+  const [
+    persistedProjectOnboarding,
+    setPersistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
   const {
     setValue,
     setError,
@@ -156,7 +165,10 @@ const EditEnvironment = ({
     if (openedEnvironment && staticData.environments.types) {
       handleTypeOptions(openedEnvironment)
     }
-  }, [openedEnvironment, staticData.environments.types])
+  }, [
+    openedEnvironment,
+    staticData.environments.types,
+  ])
 
   useEffect(() => {
     fetchEnvironmentOptions()

@@ -1,11 +1,14 @@
 import React, { useState } from 'react'
-import { useForm, FormProvider, SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm, FormProvider } from 'react-hook-form'
 
-import { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
+import type { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
 
-import BuildingStep, { SelectOption } from './BuildingStep'
+import type { SelectOption } from './BuildingStep'
+import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
-import Steppers, { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
@@ -34,7 +37,10 @@ const EditDaemon = ({
 }: EditDaemonProps) => {
   const { navigate } = useLocation()
   const { update, isUpdating } = useDaemon(daemonId)
-  const [errors, setErrors] = useState<ErrorResponseData | undefined>(undefined)
+  const [
+    errors,
+    setErrors,
+  ] = useState<ErrorResponseData | undefined>(undefined)
   const { notifySuccess } = useNotifications()
   const useFormMethods = useForm<EditDaemonFormProps>({ mode: 'onBlur' })
   const returnToDaemon = () =>

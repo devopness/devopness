@@ -35,14 +35,22 @@ const ConfigFileForm = ({
 }: ConfigFileFormProps) => {
   const { navigate, location } = useLocation()
   const { create: createVariable, isCreating } = useVariable(undefined)
-  const [alertError, setAlertError] = useState<string | null>(null)
-  const [formError, setFormError] = useState<
-    SdkExceptions.ErrorResponseData | null | undefined
-  >(null)
-  const [resourceId, setResourceId] = useState<string>('')
-  const [resource, setResource] = useState<'applications' | 'services' | null>(
-    null
-  )
+  const [
+    alertError,
+    setAlertError,
+  ] = useState<string | null>(null)
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [
+    resourceId,
+    setResourceId,
+  ] = useState<string>('')
+  const [
+    resource,
+    setResource,
+  ] = useState<'applications' | 'services' | null>(null)
   const isFirstRender = useRef(true)
   const { notifySuccess, notifyError } = useNotifications()
 
@@ -99,7 +107,9 @@ const ConfigFileForm = ({
       setResourceId(serviceId)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location])
+  }, [
+    location,
+  ])
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -111,7 +121,9 @@ const ConfigFileForm = ({
     } else {
       setAlertError(null)
     }
-  }, [resource])
+  }, [
+    resource,
+  ])
 
   return (
     <Container>
