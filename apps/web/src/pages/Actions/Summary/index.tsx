@@ -16,6 +16,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useActionsByResource from 'src/services/hooks/actionsByResource'
+import int from 'src/utils/int'
 import { counterComponent } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
 import { formatDateTime } from 'src/utils/timeFormatters'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -33,14 +34,20 @@ type ActionsTableData = Modify<
   }
 >
 
-interface ApplicationSummaryProps {
+interface ActionsSummaryProps {
   environmentId: string
-  resource: keyof ActionResourceTypes
+  resourceType: keyof ActionResourceTypes
+  resourceId?: string
+  pipelineId?: string
 }
-const ApplicationSummary = ({
+const ActionsSummary = ({
   environmentId,
-  resource,
-}: ApplicationSummaryProps) => {
+  resourceType,
+  resourceId,
+  pipelineId,
+}: ActionsSummaryProps) => {
+  const currentResourceType = pipelineId ? 'pipelines' : resourceType
+  const currentResourceId = pipelineId ? pipelineId : resourceId
   const [
     tableData,
     setTableData,
@@ -48,17 +55,35 @@ const ApplicationSummary = ({
   const { pagination, currentPage, setPageCount } = usePagination()
   const { navigate } = useLocation()
   const { actions, isLoading } = useBreadcrumbState(
-    useActionsByResource(resource, parseInt(environmentId), currentPage)
+    useActionsByResource(
+      currentResourceType,
+      int(currentResourceId) ?? null,
+      parseInt(environmentId),
+      currentPage
+    )
   )
   useEffect(() => {
     setPageCount(actions?.pageCount)
   }, [
     actions?.pageCount,
   ])
-  const columns = useMemo<Column<ActionsTableData>[]>(
+
+  const columnsByResourceType = useMemo<Column<ActionsTableData>[]>(
     () => [
       { accessor: 'name', Header: 'NAME' },
-      { accessor: 'type_human_readable', Header: 'ACTION TYPE' },
+      { accessor: 'type_human_readable', Header: 'OPERATION' },
+      { accessor: 'status', Header: 'STATUS' },
+      { accessor: 'started_at', Header: 'START TIME' },
+      { accessor: 'duration', Header: 'DURATION' },
+      { accessor: 'logs', Header: '' },
+    ],
+    [
+      actions?.data,
+    ]
+  )
+  const columnsByResourceId = useMemo<Column<ActionsTableData>[]>(
+    () => [
+      { accessor: 'type_human_readable', Header: 'OPERATION' },
       { accessor: 'status', Header: 'STATUS' },
       { accessor: 'started_at', Header: 'START TIME' },
       { accessor: 'duration', Header: 'DURATION' },
@@ -138,11 +163,11 @@ const ApplicationSummary = ({
     >
       <Table<ActionsTableData>
         data={tableData}
-        columns={columns}
+        columns={resourceId ? columnsByResourceId : columnsByResourceType}
         hoverColor={getColor('lightApplications')}
       />
     </TableWrapper>
   )
 }
 
-export default ApplicationSummary
+export default ActionsSummary

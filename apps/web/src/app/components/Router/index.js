@@ -530,11 +530,6 @@ const Router = () => {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resource/actions"
-                    Component={Actions.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
                     path=":resourceType/:resourceId/pipelines"
                     Component={Pipelines.Summary}
                     fallback={<ViewDetailsLoading />}
@@ -605,6 +600,21 @@ const Router = () => {
                   <RouteWrapper
                     path=":resource/:resourceId/pipelines/:pipelineId"
                     Component={Pipelines.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resourceType/actions"
+                    Component={Actions.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resourceType/:resourceId/actions"
+                    Component={Actions.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path=":resourceType/:resourceId/pipelines/:pipelineId/actions"
+                    Component={Actions.Summary}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper

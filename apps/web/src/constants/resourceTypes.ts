@@ -9,6 +9,7 @@ export interface ActionResourceTypes {
   servers: string
   services: string
   'ssl-certificates': string
+  pipelines: string
 }
 
 export const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
@@ -20,6 +21,7 @@ export const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
   servers: 'server',
   services: 'service',
   'ssl-certificates': 'ssl-certificate',
+  pipelines: 'pipeline',
 }
 
 export enum ResourceTypes {

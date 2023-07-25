@@ -1,38 +1,53 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
-import {
-  ACTION_RESOURCE_TYPES,
-  ActionResourceTypes,
-} from 'src/constants/resourceTypes'
+import type { ActionResourceTypes } from 'src/constants/resourceTypes'
+import { ACTION_RESOURCE_TYPES } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (
   key: string,
-  resource: string,
+  resourceType: string,
+  resourceId: number | null,
   environmentId: number,
   page: number | undefined
 ) => {
-  const response =
-    await devopnessApi.environments.actions.listEnvironmentActionsByResourceType(
-      environmentId,
-      resource,
+  if (resourceType === 'pipeline' && resourceId)
+    return await devopnessApi.pipelines.actions.listPipelineActions(
+      resourceId,
       page
     )
-  return response
+
+  if (resourceId)
+    return await devopnessApi.actions.listActionsByResourceType(
+      resourceId,
+      resourceType,
+      page
+    )
+
+  return await devopnessApi.environments.actions.listEnvironmentActionsByResourceType(
+    environmentId,
+    resourceType,
+    page
+  )
 }
 
 const useActionsByResource = (
-  resource: keyof ActionResourceTypes,
+  resourceType: keyof ActionResourceTypes,
+  resourceId: number | null,
   environmentId: number,
   page: number | null,
   options: SWRConfiguration = {}
 ) => {
-  const resourceKey = ACTION_RESOURCE_TYPES[resource]
+  const resourceKey = ACTION_RESOURCE_TYPES[resourceType]
   const { data, error, isValidating } = useSWR(
     resourceKey && environmentId && page
       ? [
-          `actions/${resourceKey}/?page=${page}`,
+          resourceId
+            ? `actions/${resourceKey}/${resourceId}?page=${page}`
+            : `actions/${resourceKey}?page=${page}`,
           resourceKey,
+          resourceId,
           environmentId,
           page,
         ]
