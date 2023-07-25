@@ -38,6 +38,11 @@ const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
             value: pipeline?.operation_human_readable,
             type: DetailsItemTypes.Text,
           },
+          {
+            label: 'Max parallel actions',
+            value: pipeline?.max_parallel_actions || 'Unlimited',
+            type: DetailsItemTypes.Text,
+          },
         ],
       },
       {

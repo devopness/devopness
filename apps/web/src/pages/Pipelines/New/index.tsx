@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler, Validate } from 'react-hook-form'
 import { Controller, useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
@@ -79,10 +79,32 @@ const NewPipelineForm = ({
     resourceId: int(pipelineResourceId),
   })[pipelineResourceType]?.data
 
-  const submitForm: SubmitHandler<FormValues> = async ({ name, operation }) => {
+  const validateMaxParallelActions: Validate = (value) => {
+    const minValue = 0
+    const maxValue = 65535
+    const parsedValue = Number(value || 0)
+    const notInteger = !Number.isInteger(parsedValue)
+
+    if (parsedValue < minValue) {
+      return `Value must be greater than or equal to ${minValue}`
+    }
+    if (parsedValue > maxValue) {
+      return `Value must be less than or equal to ${maxValue}`
+    }
+    if (notInteger) {
+      return 'Value must be an integer'
+    }
+    return true
+  }
+  const submitForm: SubmitHandler<FormValues> = async ({
+    name,
+    operation,
+    maxParallelActions,
+  }) => {
     const newPipeline: SdkModels.PipelineCreate = {
       name,
       operation: operation.value,
+      max_parallel_actions: int(maxParallelActions),
     }
 
     try {
@@ -156,6 +178,23 @@ const NewPipelineForm = ({
           placeholder="Select..."
           rules={{ required: true }}
           defaultValue={null}
+        />
+        <Label
+          value="Max parallel actions"
+          helpValue="Maximum number of actions that can run in parallel for this pipeline.
+        '0' means no limit of simultaneous actions.
+        '1' means just a single action will be started at a time to run this pipeline.
+        Must be between 0 and 65535."
+          help
+        />
+        <Input
+          type="number"
+          name="maxParallelActions"
+          min={0}
+          max={65535}
+          placeholder="0 (Unlimited), 1 (an action at a time) ... "
+          error={formState.errors?.maxParallelActions}
+          inputref={register({ validate: validateMaxParallelActions })}
         />
         <GridButtons>
           <CancelButton>

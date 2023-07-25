@@ -21,7 +21,7 @@ type DeleteStepParams = {
 
 type Modify = {
   update: (
-    pipeline: SdkModels.Pipeline,
+    pipeline: SdkModels.PipelineUpdate,
     callbackSuccess: (response: ApiResponse<void>) => void,
     callbackError?: (error: Error) => void
   ) => any
@@ -133,7 +133,7 @@ const usePipeline = (
 
   const modify: Modify = {
     update: async (
-      pipeline: SdkModels.Pipeline,
+      pipeline: SdkModels.PipelineUpdate,
       callbackSuccess: (response: ApiResponse<void>) => void,
       callbackError?: (error: Error) => void
     ) => {
