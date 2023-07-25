@@ -215,7 +215,8 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
         name="maxParallelActions"
         min={0}
         max={65535}
-        placeholder="0 (Unlimited)"
+        defaultValue={1}
+        placeholder="0 (Unlimited), 1 (an action at a time) ... "
         error={formState.errors?.maxParallelActions}
         inputref={register({ validate: validateMaxParallelActions })}
       />

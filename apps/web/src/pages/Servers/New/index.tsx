@@ -35,7 +35,10 @@ const makeServerCreateDataForSelfHosted = (
   hostname: formData.hostname,
   ip_address: formData.ip_address,
   ssh_port: formData.ssh_port,
-  max_parallel_actions: Number(formData.maxParallelActions),
+  max_parallel_actions:
+    formData.maxParallelActions === ''
+      ? undefined
+      : Number(formData.maxParallelActions),
   blueprint: [],
   provision_settings: {
     self_hosted: true,
@@ -52,7 +55,10 @@ const makeServerCreateDataForCSP = (
 ): SdkModels.ServerEnvironmentCreate => ({
   hostname: formData.hostname,
   blueprint: [],
-  max_parallel_actions: Number(formData.maxParallelActions),
+  max_parallel_actions:
+    formData.maxParallelActions === ''
+      ? undefined
+      : Number(formData.maxParallelActions),
   provision_settings: {
     self_hosted: false,
     credential_id: formData.credential_id.value as number,

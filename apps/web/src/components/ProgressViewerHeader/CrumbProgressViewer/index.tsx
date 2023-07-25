@@ -16,7 +16,8 @@ import {
 import Link from 'src/components/Link'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
 import Tooltip from 'src/components/Tooltip'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader';
+import iconLoader from 'src/helpers/iconLoader'
 
 interface IconData {
   iconName: IconType

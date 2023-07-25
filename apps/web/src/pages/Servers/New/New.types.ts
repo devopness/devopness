@@ -32,7 +32,7 @@ export interface CreateServerProps {
   ip_address: string
   ssh_port: number
   validate_web_public_access: SelectOption<boolean>
-  cloud_service: SelectOption<string>
+  cloud_service: SelectOption<SdkModels.ServerCloudServiceName>
   instance: SelectOption<string>
   region: SelectOption<string>
   self_hosted: boolean

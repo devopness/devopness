@@ -5,7 +5,8 @@ import { SdkModels } from '@devopness/sdk-js'
 import { render } from '@testing-library/react'
 import moment from 'moment'
 
-import ProgressViewerHeader, { ProgressViewerHeaderData } from '.'
+import type { ProgressViewerHeaderData } from '.';
+import ProgressViewerHeader from '.'
 
 const progressViewerHeaderProps: ProgressViewerHeaderData = {
   actionTypeHumanReadable: 'Add',

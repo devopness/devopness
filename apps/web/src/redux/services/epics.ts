@@ -4,10 +4,11 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
+import type { ActionsObservable } from 'redux-observable';
+import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
-import { CreateActionProps } from '../../helpers/redux'
+import type { CreateActionProps } from '../../helpers/redux'
 import { services } from '../../services/devopness'
 import {
   fetchServiceByIdDone,

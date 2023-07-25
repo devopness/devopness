@@ -1,11 +1,12 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import { InitialStateRoot } from '../type'
+import type { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
 import epics from './epics'
-import reducer, { initialState, InitialStateServices } from './reducer'
+import type { InitialStateServices } from './reducer';
+import reducer, { initialState } from './reducer'
 
 export { epics, reducer, initialState }
 

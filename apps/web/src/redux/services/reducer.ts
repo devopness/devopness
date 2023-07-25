@@ -2,10 +2,10 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import { CreateActionProps } from '../../helpers/redux'
-import { GenericData, GenericDataList } from '../type'
+import type { CreateActionProps } from '../../helpers/redux'
+import type { GenericData, GenericDataList } from '../type'
 import * as actions from './constants'
 
 export interface InitialStateServices {
