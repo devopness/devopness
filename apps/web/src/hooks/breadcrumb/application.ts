@@ -2983,7 +2983,7 @@ function getPipelineIdFromParams({
   >
 }) {
   const { pipelineId } = params
-  if (!isDefined(pipelineId)) return pipelineId
+  if (isDefined(pipelineId)) return pipelineId
   if (params.childSubResourceType === 'pipelines')
     return params.childSubResourceId
   if (params.subResourceType === 'pipelines') return params.subResourceId
