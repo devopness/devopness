@@ -1,15 +1,18 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import type { SdkModels } from '@devopness/sdk-js'
 import branchStepImage from 'assets/images/deploy_application.png'
 
 import { Img } from './styled'
 import { formatPipelineToFormOption } from './utils'
-import { Illustration, Label, Select, Text } from 'src/components/Forms'
-import { PipelineResourceTypes } from 'src/constants/resourceTypes'
-import usePagination from 'src/hooks/usePagination'
-import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
-import int from 'src/utils/int'
+import {
+  Illustration,
+  Label,
+  Select,
+  SelectCustom,
+  Text,
+} from 'src/components/Forms'
 
 export type PrepareStepFormData = {
   pipeline: {
@@ -20,23 +23,53 @@ export type PrepareStepFormData = {
       operation: string
     }
   }
+  branch: {
+    label: string
+    value: SdkModels.RepositoryBranch
+  }
 }
 
 type PrepareStepProps = {
-  resourceType: keyof PipelineResourceTypes
-  resourceId: string | undefined
+  pipelines: SdkModels.PipelineRelation[] | undefined
+  variables: SdkModels.PipelineSettingsVariable[] | undefined
+  loading: {
+    pipelines: boolean
+    variables: boolean
+  }
+  branches?: SdkModels.RepositoryBranch[]
+}
+
+const handleFormatBranchSelectData = (branch: SdkModels.RepositoryBranch) => {
+  const option = {
+    label: '',
+    iconNameLabel: 'branch',
+    labelDescription: '-',
+    iconNameLabelDescription: 'commit',
+    value: branch,
+  }
+
+  if (branch.name) {
+    option.label = branch.name
+  }
+
+  if (branch.commit && branch.commit.hash && branch.commit.message) {
+    option.labelDescription = `(${branch.commit.hash.slice(0, 8)}) ${
+      branch.commit.message
+    }`
+  }
+
+  return option
 }
 
 export default function PrepareStep<FormData extends PrepareStepFormData>({
-  resourceType,
-  resourceId,
+  pipelines,
+  variables,
+  loading,
+  branches,
 }: PrepareStepProps) {
-  const { formState, control } = useFormContext<FormData>()
-  const { currentPage } = usePagination()
-  const { data: resourcePipelines, isLoading: isResourcePipelinesLoading } =
-    usePipelinesByResource(resourceType, int(resourceId), currentPage)
-  const pipelineOptions =
-    resourcePipelines?.map(formatPipelineToFormOption) ?? []
+  const { formState, control, clearErrors } = useFormContext<FormData>()
+  const pipelineOptions = pipelines?.map(formatPipelineToFormOption) ?? []
+  const branchOptions = branches?.map(handleFormatBranchSelectData) ?? []
 
   return (
     <>
@@ -54,8 +87,8 @@ export default function PrepareStep<FormData extends PrepareStepFormData>({
           <Select
             inputref={ref}
             options={pipelineOptions}
-            isLoading={isResourcePipelinesLoading}
             error={formState.errors?.pipeline}
+            isLoading={loading?.pipelines}
             {...controllerProps}
           />
         )}
@@ -66,6 +99,32 @@ export default function PrepareStep<FormData extends PrepareStepFormData>({
         rules={{ required: true }}
         defaultValue={null}
       />
+      {variables?.map(({ hint, human_readable, name, required }) => (
+        <>
+          <Label
+            value={human_readable}
+            role="label"
+            help={hint !== undefined}
+            helpValue={hint}
+          />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <SelectCustom
+                inputref={ref}
+                options={branchOptions}
+                error={formState.errors?.branch}
+                isLoading={loading?.variables}
+                {...controllerProps}
+              />
+            )}
+            key={name}
+            name={name || ''}
+            rules={{ required: required }}
+            defaultValue={null}
+          />
+        </>
+      ))}
     </>
   )
 }

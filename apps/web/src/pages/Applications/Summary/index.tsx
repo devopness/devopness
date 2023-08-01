@@ -241,11 +241,11 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
             typeSize="medium"
             onClick={() => {
               navigate(
-                `${basePath}/applications/${data.row.original.id}/deploy/`
+                `${basePath}/applications/${data.row.original.id}/run-pipeline/`
               )
             }}
           >
-            Deploy
+            RUN PIPELINE
           </Button>
         </ActionsContainer>
       ),

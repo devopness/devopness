@@ -22,7 +22,6 @@ import NotFound from 'src/pages/404'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
-import Deploy from 'src/pages/Applications/Deploy'
 import Deployments from 'src/pages/Applications/Deployments'
 import SSL from 'src/pages/Applications/SSL'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
@@ -71,8 +70,14 @@ import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
 
 const RouteWrapperProps = {
-  as: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
-  fallback: PropTypes.oneOfType([PropTypes.func, PropTypes.node]),
+  as: PropTypes.oneOfType([
+    PropTypes.func,
+    PropTypes.node,
+  ]),
+  fallback: PropTypes.oneOfType([
+    PropTypes.func,
+    PropTypes.node,
+  ]),
 }
 
 const PUBLIC_ROUTES = [
@@ -120,7 +125,9 @@ function App({ children, location }) {
       }
     }
     return () => requireUserPayment({ isPaymentRequired: false })
-  }, [paymentRequired.isPaymentRequired])
+  }, [
+    paymentRequired.isPaymentRequired,
+  ])
 
   return (
     <SWRConfig value={values}>
@@ -173,7 +180,9 @@ function RouteWrapper({ Component, fallback, ...props }) {
   useEffect(() => {
     setPath(params)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [Component])
+  }, [
+    Component,
+  ])
 
   const fallbackComponent = fallback || <LoadStarship />
   return (
@@ -1125,16 +1134,6 @@ const Router = () => {
                           }
                         />
                       </OpenedApplicationWrapper>
-
-                      <RouteWrapper
-                        path="deploy"
-                        Component={Deploy.New}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
 
                       <PrivateRouteWrapper
                         as={ProjectsWrapper}

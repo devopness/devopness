@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import type { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { WindowLocation, NavigateFn } from '@reach/router'
 import { useLocation } from '@reach/router'
 import path from 'path'
@@ -16,8 +16,16 @@ import { formatPipelineToFormOption } from './utils'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
-import usePipeline from 'src/services/hooks/pipeline'
+import {
+  ResourceTypes,
+  type PipelineResourceTypes,
+  PIPELINE_RESOURCE_TYPES,
+} from 'src/constants/resourceTypes'
+import usePagination from 'src/hooks/usePagination'
+import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import useRepository from 'src/services/hooks/repository'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
+import int from 'src/utils/int'
 
 export * from './utils'
 
@@ -44,22 +52,6 @@ export default function RunPipeline({
   subResourceId,
   subResourceType,
 }: RunPipelinePageProps) {
-  const pipelineResourceId = subResourceId ?? resourceId
-  const pipelineResourceType = subResourceType ?? resourceType
-  const resourceDetailsPath = path.join(
-    '/',
-    'projects',
-    projectId,
-    'environments',
-    environmentId,
-    pipelineResourceType,
-    pipelineResourceId
-  )
-  const [
-    errorData,
-    setErrorData,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const { addPipelineAction, isAddingPipelineAction } = usePipeline(null)
   const location = useLocation() as WindowLocation<{
     pipeline?: string
   }>
@@ -74,11 +66,72 @@ export default function RunPipeline({
     mode: 'onBlur',
     defaultValues: formDefaultValues,
   })
+  const pipelineResourceId = subResourceId ?? resourceId
+  const pipelineResourceType = subResourceType ?? resourceType
+  const resourceDetailsPath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    pipelineResourceType,
+    pipelineResourceId
+  )
+  const selectedOperation = useFormMethods.watch('pipeline')?.value?.operation
+  const [
+    errorData,
+    setErrorData,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const isApplication = pipelineResourceType === ResourceTypes.applications
+  const { currentPage } = usePagination()
+  const { data: resourceTypeStatic, isLoading: isLoadingStaticResourceType } =
+    useStaticResourceType(
+      PIPELINE_RESOURCE_TYPES[pipelineResourceType] as SdkModels.ResourceType
+    )
+  const operationStatic = resourceTypeStatic?.supported_operations?.find(
+    ({ operation }) => operation === selectedOperation
+  )
+  const branchVariable = operationStatic?.pipeline_settings?.variables?.find(
+    ({ name }) => name === 'branch'
+  )
+  const { data: repository, isLoading: isLoadingRepository } = useRepository(
+    isApplication && branchVariable ? int(pipelineResourceId) : undefined,
+    currentPage,
+    {
+      onError: (error) => {
+        useFormMethods.setError('branch', {
+          type: 'manual',
+          message: error.message,
+        })
+      },
+    }
+  )
 
-  const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({ pipeline }) => {
-    addPipelineAction(pipeline.value.id, {}, undefined, (error) => {
-      setErrorData(error)
-    })
+  const {
+    data: resourcePipelines,
+    isLoading: isLoadingResourcePipelines,
+    isCreating,
+    addPipelineAction,
+  } = usePipelinesByResource(
+    pipelineResourceType,
+    int(pipelineResourceId),
+    currentPage
+  )
+
+  const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({
+    pipeline,
+    branch,
+  }) => {
+    addPipelineAction(
+      pipeline.value.id,
+      {
+        branch: branch?.value?.name,
+      },
+      undefined,
+      (error) => {
+        setErrorData(error)
+      }
+    )
   }
 
   const onFormCancel = () => {
@@ -90,12 +143,18 @@ export default function RunPipeline({
       label: 'Prepare',
       component: (
         <PrepareStep
-          resourceType={pipelineResourceType}
-          resourceId={pipelineResourceId}
+          pipelines={resourcePipelines}
+          variables={operationStatic?.pipeline_settings?.variables ?? []}
+          branches={repository?.branches}
+          loading={{
+            pipelines: isLoadingResourcePipelines,
+            variables: isLoadingStaticResourceType || isLoadingRepository,
+          }}
         />
       ),
       validateFields: [
         'pipeline',
+        'branch',
       ],
     },
     {
@@ -115,7 +174,7 @@ export default function RunPipeline({
           steppersData={formSteps}
           onSubmit={onFormSubmit}
           onCancel={onFormCancel}
-          submitting={isAddingPipelineAction}
+          submitting={isCreating}
           error={errorData}
           confirmButton={{
             backgroundColor: '',

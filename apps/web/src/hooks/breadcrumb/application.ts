@@ -46,7 +46,7 @@ const getApplicationSslState = (application?: SdkModels.Application) => {
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/deploy[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
@@ -430,9 +430,9 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
+              label: 'RUN PIPELINE',
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
             {
@@ -484,6 +484,61 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/run-pipeline[/]?$',
+      data: ({ applicationId, data, applicationName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/run-pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: 'Pipelines',
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'pipelines'
+                ),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Run Pipeline', list: [] },
+          ],
+          submenuButtons: [],
         },
       }),
     },
