@@ -2,3 +2,6 @@ package-lock.json
 yarn.lock
 node_modules
 *.yml
+.eslintignore
+.prettierignore
+.gitignore

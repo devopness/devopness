@@ -23,14 +23,55 @@
     "allowImportExportEverywhere": true
   },
   "plugins": [
+    "prefer-arrow",
     "react",
     "react-hooks",
     "@typescript-eslint",
+    "import",
     "eslint-plugin-import-helpers"
   ],
   "rules": {
     "@typescript-eslint/consistent-type-imports": "warn",
+    "arrow-spacing": "warn",
+    "no-confusing-arrow": [
+      "warn",
+      {
+        "allowParens": true
+      }
+    ],
+    "arrow-body-style": "warn",
+    "prefer-arrow-callback": [
+      "warn",
+      {
+        "allowNamedFunctions": true
+      }
+    ],
+    "prefer-arrow/prefer-arrow-functions": [
+      "warn",
+      {
+        "disallowPrototype": true,
+        "singleReturnOnly": false,
+        "classPropertiesAllowed": false,
+        "allowStandaloneDeclarations": true
+      }
+    ],
     "array-element-newline": "error",
+    "react/function-component-definition": [
+      "warn",
+      {
+        "namedComponents": "function-declaration",
+        "unnamedComponents": "arrow-function"
+      }
+    ],
+    "import/exports-last": "warn",
+    "import/group-exports": "warn",
+    "import/no-default-export": "warn",
+    "import/named": "warn",
+    "import/no-duplicates": "warn",
+    "import/consistent-type-specifier-style": [
+      "warn",
+      "prefer-top-level"
+    ],
     "react/prop-types": "off",
     "space-before-function-paren": "off",
     "no-unused-vars": "off",
@@ -45,7 +86,7 @@
     "jsx-quotes": "off",
     "comma-dangle": "off",
     "@typescript-eslint/comma-dangle": "off",
-    "camelcase": 0,
+    "camelcase": "off",
     "no-use-before-define": "off",
     "@typescript-eslint/no-use-before-define": "off",
     "react/react-in-jsx-scope": "off",
@@ -60,6 +101,7 @@
     ],
     "react-hooks/rules-of-hooks": "warn",
     "react-hooks/exhaustive-deps": "warn",
+    "import/first": "warn",
     "import-helpers/order-imports": [
       "warn",
       {

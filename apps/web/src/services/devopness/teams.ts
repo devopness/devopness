@@ -1,4 +1,4 @@
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import devopnessApi, { handleApiResponse } from './api'
 
@@ -8,16 +8,13 @@ export default {
     teamCreate: SdkModels.TeamProjectCreate,
     callbackSuccess: Function,
     callbackError: Function
-  ) => {
-    return handleApiResponse(
-      () => {
-        return devopnessApi.projects.teams.addProjectTeam(projectId, teamCreate)
-      },
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.projects.teams.addProjectTeam(projectId, teamCreate),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
-    )
-  },
+    ),
   // listEnvironmentTeams: (
   //   environmentId: number,
   //   callbackSuccess: Function,
@@ -38,58 +35,46 @@ export default {
     teamId: number,
     callbackSuccess: Function,
     callbackError: Function
-  ) => {
-    return handleApiResponse(
-      () => {
-        return devopnessApi.teams.invitations.listTeamInvitations(teamId)
-      },
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.teams.invitations.listTeamInvitations(teamId),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
-    )
-  },
+    ),
   listTeamMembers: (
     teamId: number,
     callbackSuccess: Function,
     callbackError: Function
-  ) => {
-    return handleApiResponse(
-      () => {
-        return devopnessApi.teams.members.listTeamMembers(teamId)
-      },
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.teams.members.listTeamMembers(teamId),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
-    )
-  },
+    ),
   getTeamMember: (
     teamId: number,
     memberId: number,
     callbackSuccess: Function,
     callbackError: Function
-  ) => {
-    return handleApiResponse(
-      () => {
-        return devopnessApi.teams.members.getTeamMember(teamId, memberId)
-      },
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.teams.members.getTeamMember(teamId, memberId),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
-    )
-  },
+    ),
   deleteTeamMember: (
     teamId: number,
     memberId: number,
     callbackSuccess: Function,
     callbackError: Function
-  ) => {
-    return handleApiResponse(
-      () => {
-        return devopnessApi.teams.members.deleteTeamMember(teamId, memberId)
-      },
+  ) =>
+    handleApiResponse(
+      () => devopnessApi.teams.members.deleteTeamMember(teamId, memberId),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
-    )
-  },
+    ),
 }

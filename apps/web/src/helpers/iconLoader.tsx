@@ -82,7 +82,7 @@ const typeHierarchySuperSVG = getImageAssetURLFor(
   'icons_svgs/type-hierarchy-super.svg'
 )
 
-export const iconList = [
+const iconList = [
   { type: 'icon', accessor: 'key', component: GoKey },
   { type: 'icon', accessor: 'skip', component: GoSkip },
   { type: 'icon', accessor: 'pending', component: MdPending },
@@ -165,7 +165,7 @@ export const iconList = [
   { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
 ] as const
 
-export type IconType = (typeof iconList)[number]['accessor'] | ''
+type IconType = (typeof iconList)[number]['accessor'] | ''
 
 const iconLoader = (
   accessorName: IconType = '',
@@ -218,14 +218,15 @@ type IconLoaderProps = {
   label?: string
   text?: string
 }
-export const IconLoader = ({
+
+function IconLoader({
   accessorName = '',
   size = 13,
   color = '',
   opacity = 1,
   label = '',
   text = '',
-}: IconLoaderProps) => {
+}: IconLoaderProps) {
   return (
     <FlexContainer direction="row" gap="5px">
       <>{iconLoader(accessorName, size, color, opacity, label)}</>
@@ -235,3 +236,5 @@ export const IconLoader = ({
 }
 
 export default iconLoader
+export type { IconType }
+export { iconList, IconLoader }

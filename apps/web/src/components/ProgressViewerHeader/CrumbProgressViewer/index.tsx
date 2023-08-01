@@ -16,7 +16,7 @@ import {
 import Link from 'src/components/Link'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
 import Tooltip from 'src/components/Tooltip'
-import type { IconType } from 'src/helpers/iconLoader';
+import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 
 interface IconData {
@@ -134,7 +134,7 @@ const iconSwitcher = (status: SdkModels.ActionStatus) => {
   }
 }
 
-export default memo(function CrumbProgressViewer({
+function CrumbProgressViewer({
   maxWidth,
   status,
   focusInCrumb,
@@ -216,4 +216,6 @@ export default memo(function CrumbProgressViewer({
       )}
     </Fragment>
   )
-})
+}
+
+export default memo(CrumbProgressViewer)

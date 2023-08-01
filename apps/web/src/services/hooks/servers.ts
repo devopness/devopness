@@ -6,7 +6,7 @@ import devopnessApi from '../devopness/api'
 const fetcher = async (environmentId: number, page: number) =>
   devopnessApi.environments.servers.listEnvironmentServers(environmentId, page)
 
-function useServers(
+export default function useServers(
   environmentId: number,
   page: number | null,
   options: SWRConfiguration = {}
@@ -29,5 +29,3 @@ function useServers(
     isValidating,
   }
 }
-
-export default useServers
