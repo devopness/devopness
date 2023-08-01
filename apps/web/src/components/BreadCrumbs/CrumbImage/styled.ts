@@ -54,7 +54,7 @@ export const NodeContent = styled.div`
   display: flex;
   align-items: center;
   width: max-content;
-  height: 63px;
+  height: 65px;
   background-color: white;
 
   ${Container}:hover & {
