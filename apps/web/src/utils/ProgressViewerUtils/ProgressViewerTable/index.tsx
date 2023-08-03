@@ -297,7 +297,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
 
             const serverRow: ProgressViewerTableData = {
               expanded: isExpandedDefault,
-              name: `${server?.server_name}`,
+              name: server?.server_data?.hostname ?? 'Server Name',
               duration: {
                 id: server.server_id,
                 status: {
