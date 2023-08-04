@@ -17,10 +17,9 @@ const isNumber = (a: string) => {
   return Number(a) === +a
 }
 
-const isResourceId = (a: string) => {
+const isResourceId = (a: string) =>
   // TO DO: add support for resource ids of type UUID, as not only digits are used by Devopness
-  return isNumber(a)
-}
+  isNumber(a)
 
 const singularizeResourceType = (resourceType: string) => {
   let result = resourceType
@@ -30,7 +29,7 @@ const singularizeResourceType = (resourceType: string) => {
   return result
 }
 
-export const buildPageTitleFromUrl = (pageUrl: string): string => {
+const buildPageTitleFromUrl = (pageUrl: string): string => {
   let routeParts = (pageUrl + '/').split('/')
   while (routeParts[routeParts.length - 1] === '') {
     routeParts.pop()
@@ -112,10 +111,13 @@ export const buildPageTitleFromUrl = (pageUrl: string): string => {
   return result.trim() + ' - Devopness'
 }
 
-export const setPageTitle = (newTitle: string): void => {
+const setPageTitle = (newTitle: string): void => {
   document.title = newTitle
 }
 
-export const setPageTitleFromUrl = (pageUrl: string): void => {
-  return setPageTitle(buildPageTitleFromUrl(pageUrl))
+export {
+  isResourceId,
+  singularizeResourceType,
+  buildPageTitleFromUrl,
+  setPageTitle,
 }

@@ -5,8 +5,7 @@ import path from 'path'
 
 import type { BreadcrumbsStyleType } from '../breadcrumb'
 import type { HistoryLocationProps } from '../useLocation'
-import type {
-  Route} from './';
+import type { Route } from './'
 import {
   breadcrumbFetchOptions,
   getProfileBreadcrumb,

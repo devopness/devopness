@@ -3,7 +3,7 @@ import React from 'react'
 import { get, omit } from 'lodash'
 import { css } from 'styled-components'
 
-export const breakpoints = {
+const breakpoints = {
   xxSmall: 380,
   xSmall: 576,
   small: 768,
@@ -13,9 +13,9 @@ export const breakpoints = {
   xxLarge: 1920,
 }
 
-export const isMobile = () => window.innerWidth < breakpoints.medium
+const isMobile = () => window.innerWidth < breakpoints.medium
 
-export const mediaQueryUpTo = (breakpoint: string, styles: string) =>
+const mediaQueryUpTo = (breakpoint: string, styles: string) =>
   css`
     @media (max-width: ${get(breakpoints, breakpoint, 'small')}px) {
       ${styles}
@@ -150,6 +150,9 @@ const theme = {
         200: '#b6f2cc',
         100: '#edf9ee',
       },
+      purple: {
+        DEFAULT: '#786efd',
+      },
       red: {
         500: '#fd595c',
         400: '#f67771',
@@ -191,50 +194,67 @@ const theme = {
   },
 } as const
 
-export const getColor = (color: string) =>
+const getColor = (color: string) =>
   get(theme, `colors.${color}`, theme.colors.primary)
 
-export const getBgColor = (color: string) =>
+const getBgColor = (color: string) =>
   get(theme, `colors.${color}`, theme.colors.background)
 
-export const getCounterColor = (index: number) => {
+const getCounterColor = (index: number) => {
   const colors = theme.colors.counterColors
   return index + 1 <= colors.length
     ? colors[index]
     : colors[(index + 1) % colors.length]
 }
 
-export const getPropsColor =
+const getPropsColor =
   (defaultColor = 'primary') =>
   ({ color = defaultColor }) =>
     getColor(color)
 
-export const getMiniCardBackground = (index: number) => {
+const getMiniCardBackground = (index: number) => {
   const bgColors = theme.miniCardBg
   return index + 1 <= bgColors.length
     ? bgColors[index]
     : bgColors[(index + 1) % bgColors.length]
 }
 
-export const getPropsBackground =
+const getPropsBackground =
   (defaultColor = 'background') =>
   ({ background = defaultColor }) =>
     getBgColor(background)
 
-export const getFont = (font = 'robotoMontserrat') =>
+const getFont = (font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
 
 // Opacity: float (0-1)
-export const getOpacity = (color: string, opacity: number) =>
+const getOpacity = (color: string, opacity: number) =>
   `${color}${(opacity * 255).toString(16)}`
 
 // Filter props used only on styles
-export const propsFilter =
+const propsFilter =
   (Component: typeof React.Component, propsList = []) =>
   (props: any) =>
     <Component {...omit(props, propsList)} />
 
 type Theme = typeof theme
-export type Color = keyof Theme['colors'] | Omit<string, keyof Theme['colors']>
+type Color = keyof Theme['colors'] | Omit<string, keyof Theme['colors']>
 
 export default theme
+
+export type { Color }
+
+export {
+  breakpoints,
+  isMobile,
+  mediaQueryUpTo,
+  getColor,
+  getBgColor,
+  getCounterColor,
+  getPropsColor,
+  getMiniCardBackground,
+  getPropsBackground,
+  getFont,
+  getOpacity,
+  propsFilter,
+}

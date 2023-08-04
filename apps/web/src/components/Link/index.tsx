@@ -1,9 +1,11 @@
+import type { HTMLProps } from 'react'
 import React from 'react'
 
 import { StyledLink, ReachLink } from './styled'
 import type { Color } from 'src/helpers/theme'
 
-export interface LinkProps {
+export interface LinkProps
+  extends Omit<HTMLProps<HTMLAnchorElement>, 'color' | 'ref' | 'as'> {
   children?: React.ReactNode
   color?: Color
   fontSize?: '13px' | '14px'
@@ -29,6 +31,7 @@ export default function Link({
   className,
   tabIndex = undefined,
   isExternalUrl,
+  ...props
 }: LinkProps) {
   if (isExternalUrl) {
     return (
@@ -40,6 +43,7 @@ export default function Link({
         fontWeight={fontWeight}
         color={color as string}
         rel={rel || 'noopener noreferrer'}
+        {...props}
       >
         {children ?? to}
       </StyledLink>
@@ -57,6 +61,7 @@ export default function Link({
       color={color as string}
       target={target}
       rel={rel}
+      {...props}
     >
       {children}
     </ReachLink>

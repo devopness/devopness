@@ -6,6 +6,7 @@ import { AiOutlineDeploymentUnit } from '@react-icons/all-files/ai/AiOutlineDepl
 import { AiOutlineDollarCircle } from '@react-icons/all-files/ai/AiOutlineDollarCircle'
 import { AiOutlineSafety } from '@react-icons/all-files/ai/AiOutlineSafety'
 import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
+import { BsQuestionCircleFill } from '@react-icons/all-files/bs/BsQuestionCircleFill'
 import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
 import { FaCog } from '@react-icons/all-files/fa/FaCog'
 import { FaCopy } from '@react-icons/all-files/fa/FaCopy'
@@ -83,6 +84,7 @@ const typeHierarchySuperSVG = getImageAssetURLFor(
 )
 
 const iconList = [
+  { type: 'icon', accessor: 'help', component: BsQuestionCircleFill },
   { type: 'icon', accessor: 'key', component: GoKey },
   { type: 'icon', accessor: 'skip', component: GoSkip },
   { type: 'icon', accessor: 'pending', component: MdPending },

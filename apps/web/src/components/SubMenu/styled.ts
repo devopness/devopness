@@ -40,3 +40,7 @@ export const TooltipButtonWrapper = styled.div<TooltipButtonWrapperProps>`
   cursor: ${({ cursor }) => cursor};
   margin: ${({ margin }) => margin};
 `
+
+export const HelpButtonWrapper = styled.div`
+  padding-left: 0.9375rem; /* 0.9375rem => 15px */
+`

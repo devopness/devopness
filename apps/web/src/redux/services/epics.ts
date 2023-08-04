@@ -4,7 +4,7 @@
  *
  * Refs: [rxjs, redux-observable]
  */
-import type { ActionsObservable } from 'redux-observable';
+import type { ActionsObservable } from 'redux-observable'
 import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
