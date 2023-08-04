@@ -45,7 +45,7 @@ const EditProjects = ({ projectId }: EditProjectsProps) => {
   const onSubmit = async ({ name }: onSubmitProps) => {
     setFormError(null)
     await modify.update(
-      { projectId: 1, name },
+      { projectId, name },
       () => {
         notifySuccess('Project successfully updated')
         backToProjects()
