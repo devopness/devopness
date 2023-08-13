@@ -128,8 +128,10 @@ function urlResolve(from: string, to: string) {
 }
 
 function buildHelpLinkFromUrl(pageUrl: string = location.pathname) {
-  const docsBaseUrl = urlResolve(process.env.SITE_URL, '/docs')
-  return urlResolve(docsBaseUrl, buildHelpPathname(pageUrl))
+  return urlResolve(
+    process.env.SITE_URL,
+    path.join('docs', buildHelpPathname(pageUrl))
+  )
 }
 
 function buildHelpPathname(pageUrl: string = location.pathname) {
@@ -207,4 +209,4 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
   )
 }
 
-export { urlResolve, buildHelpLinkFromUrl }
+export { buildHelpLinkFromUrl }

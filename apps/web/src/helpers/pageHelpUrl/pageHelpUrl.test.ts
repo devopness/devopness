@@ -1,8 +1,6 @@
-import path from 'path'
+import { buildHelpLinkFromUrl } from '.'
 
-import { urlResolve, buildHelpLinkFromUrl } from '.'
-
-const DOCS_HOMEPAGE = urlResolve(process.env.SITE_URL, '/docs')
+const DOCS_HOMEPAGE = `${process.env.SITE_URL}/docs`
 
 const routeVariations = [
   {
@@ -19,254 +17,170 @@ const routeVariations = [
   },
   {
     route: '/actions',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('actions', 'list-actions')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/actions/list-actions`,
   },
   {
     route: '/projects/123/environments/123/applications/actions',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('actions', 'list-actions')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/actions/list-actions`,
   },
   {
     route: '/actions/456',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('actions', 'view-action')),
+    expectedUrl: `${DOCS_HOMEPAGE}/actions/view-action`,
   },
   {
     route: '/projects',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('projects', 'list-projects')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/list-projects`,
   },
   {
     route: '/projects/add',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('projects', 'add-project')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/add-project`,
   },
   {
     route: '/projects/123',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('projects', 'view-project')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/view-project`,
   },
   {
     route: '/projects/123/edit',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('projects', 'edit-project')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/edit-project`,
   },
   {
     route: '/projects/123/roles',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('roles', 'list-roles')),
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/list-roles`,
   },
   {
     route: '/projects/123/roles/add',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('roles', 'add-role')),
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/add-role`,
   },
   {
     route: '/projects/123/roles/123',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('roles', 'view-role')),
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/view-role`,
   },
   {
     route: '/projects/123/roles/123/edit',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('roles', 'edit-role')),
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/edit-role`,
   },
   {
     route: '/projects/123/roles/123/remove',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('roles', 'remove-role')),
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/remove-role`,
   },
   {
     route: '/projects/123/teams',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('teams', 'list-teams')),
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/list-teams`,
   },
   {
     route: '/projects/101/teams/add',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('teams', 'add-team')),
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/add-team`,
   },
   {
     route: '/projects/1/teams/2/members',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('teams', 'members', 'list-members')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/members/list-members`,
   },
   {
     route: '/projects/1/teams/2/members/invitations',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('teams', 'members', 'invitations', 'list-invitations')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/members/invitations/list-invitations`,
   },
   {
     route: '/projects/1793/environments/archived',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('environments', 'list-environments')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/environments/list-environments`,
   },
   {
     route: '/projects/1793/environments/3396/archive',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('environments', 'archive-environment')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/environments/archive-environment`,
   },
   {
     route: '/projects/1793/environments/3769/unarchive',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('environments', 'unarchive-environment')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/environments/unarchive-environment`,
   },
   {
     route: '/projects/1793/environments/3396/team-memberships/2000/remove',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('team-memberships', 'remove-team-membership')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/team-memberships/remove-team-membership`,
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('pipelines', 'steps', 'list-steps')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps/list-steps`,
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps/add',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('pipelines', 'steps', 'add-step')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps/add-step`,
   },
   {
     route:
       '/projects/1793/environments/3396/applications/2239/linked-resources',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('linked-resources', 'list-linked-resources')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/list-linked-resources`,
   },
   {
     route:
       '/projects/1793/environments/3396/applications/2239/linked-resources/link',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('linked-resources', 'add-linked-resource')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/add-linked-resource`,
   },
   {
     route:
       '/projects/1793/environments/3396/applications/2239/linked-resources/unlink',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('linked-resources', 'remove-linked-resource')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/remove-linked-resource`,
   },
   {
     route: '/projects/239/environments/490/servers/add',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('servers', 'add-server')),
+    expectedUrl: `${DOCS_HOMEPAGE}/servers/add-server`,
   },
   {
     route: '/projects/1/environments/2/daemons/3/edit',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('daemons', 'edit-daemon')),
+    expectedUrl: `${DOCS_HOMEPAGE}/daemons/edit-daemon`,
   },
   {
     route: '/projects/2/environments/2/applications/55/files',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('files', 'list-files')),
+    expectedUrl: `${DOCS_HOMEPAGE}/files/list-files`,
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('files', 'view-file')),
+    expectedUrl: `${DOCS_HOMEPAGE}/files/view-file`,
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60/edit',
-    expectedUrl: urlResolve(DOCS_HOMEPAGE, path.join('files', 'edit-file')),
+    expectedUrl: `${DOCS_HOMEPAGE}/files/edit-file`,
   },
   {
     route: '/profile/teams/invitations',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'teams', 'invitations', 'list-invitations')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/teams/invitations/list-invitations`,
   },
   {
     route: '/profile/credentials',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'credentials', 'list-credentials')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/list-credentials`,
   },
   {
     route: '/profile/credentials/add',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'credentials', 'add-credential')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/add-credential`,
   },
   {
     route: '/profile/credentials/123',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'credentials', 'view-credential')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/view-credential`,
   },
   {
     route: '/profile/credentials/123/edit',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'credentials', 'edit-credential')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/edit-credential`,
   },
   {
     route: '/profile/credentials/123/remove',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'credentials', 'remove-credential')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/remove-credential`,
   },
   {
     route: '/profile/subscriptions',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'subscriptions', 'list-subscriptions')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/list-subscriptions`,
   },
   {
     route: '/profile/subscriptions/123',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'subscriptions', 'view-subscription')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/view-subscription`,
   },
   {
     route: '/profile/subscriptions/add',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'subscriptions', 'add-subscription')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/add-subscription`,
   },
   {
     route: '/profile/subscriptions/123/edit',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'subscriptions', 'edit-subscription')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/edit-subscription`,
   },
   {
     route: '/profile/subscriptions/123/remove',
-    expectedUrl: urlResolve(
-      DOCS_HOMEPAGE,
-      path.join('users', 'subscriptions', 'remove-subscription')
-    ),
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/remove-subscription`,
   },
 ]
 
