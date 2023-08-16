@@ -1,7 +1,15 @@
 import { lazy } from 'react'
 
-const New = lazy(() => import('./New'))
-const Edit = lazy(() => import('./Edit'))
+const New = lazy(() =>
+  import('./New').then(({ NetworkRulesForm }) => ({
+    default: NetworkRulesForm,
+  }))
+)
+const Edit = lazy(() =>
+  import('./Edit').then(({ NetworkRulesForm }) => ({
+    default: NetworkRulesForm,
+  }))
+)
 const Summary = lazy(() => import('./Summary'))
 const Details = lazy(() => import('./Details'))
 

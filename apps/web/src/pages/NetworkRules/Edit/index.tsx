@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
@@ -9,11 +9,10 @@ import BuildingStep from './BuildingStep'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import useLocation from 'src/hooks/useLocation'
 import { useEnvironments } from 'src/redux/environments'
-import { useNetwork } from 'src/redux/network'
+import useNetworkRule from 'src/services/hooks/networkRule'
 
-export interface NetworkRulesProps {
+interface NetworkRulesProps {
   name: string
   type: string
   protocol: {
@@ -38,17 +37,9 @@ interface NetworkRulesFormProps {
   navigate: NavigateFn
 }
 
-const NetworkRulesForm = ({
-  networkRuleId,
-  navigate,
-}: NetworkRulesFormProps) => {
+function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
   const { openedEnvironment } = useEnvironments()
-  const { network, updateNetworkRule, resetNetworkData, openedNetworkRule } =
-    useNetwork()
-  const [
-    listSelectedServers,
-    setListSelectedServers,
-  ] = useState<number[]>([])
+  const { update: updateNetworkRule, isSubmitting } = useNetworkRule()
   const returnToNetworkRule = () => navigate('../')
 
   const useFormMethods = useForm<NetworkRulesProps>({
@@ -79,41 +70,6 @@ const NetworkRulesForm = ({
   }
 
   const onCancel = () => returnToNetworkRule()
-
-  const handleSelectedServers = (
-    openedNetworkRuleData: SdkModels.NetworkRule
-  ) => {
-    const openedNetworkRuleServers = openedNetworkRuleData.servers
-
-    if (
-      Array.isArray(openedNetworkRuleServers) &&
-      openedNetworkRuleServers.length > 0
-    ) {
-      const listIndexServers = openedNetworkRuleServers.map(
-        (server) => server.id
-      )
-      setListSelectedServers(listIndexServers)
-    }
-  }
-
-  useEffect(() => {
-    openedNetworkRule.data && handleSelectedServers(openedNetworkRule.data)
-  }, [
-    openedNetworkRule.data,
-  ])
-
-  useEffect(() => {
-    if (network.success) {
-      returnToNetworkRule()
-    }
-    return function clearErrors() {
-      resetNetworkData()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    network.success,
-    network.actionId,
-  ])
 
   const steppers: StepperDataProps<NetworkRulesProps>[] = [
     {
@@ -159,9 +115,7 @@ const NetworkRulesForm = ({
           onSubmit={onSubmit}
           onCancel={onCancel}
           disabledConfirm={openedEnvironment.data?.servers?.length === 0}
-          submitting={network.loading}
-          error={network.error}
-          success={network.success}
+          submitting={isSubmitting}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>
@@ -169,4 +123,5 @@ const NetworkRulesForm = ({
   )
 }
 
-export default NetworkRulesForm
+export { NetworkRulesForm }
+export type { NetworkRulesFormProps }

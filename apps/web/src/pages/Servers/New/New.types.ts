@@ -1,6 +1,6 @@
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
-import { OptionProps } from 'src/components/Forms'
+import type { OptionProps } from 'src/components/Forms'
 
 export enum ProvidersAcronym {
   SELF_HOSTED = 'self-hosted',

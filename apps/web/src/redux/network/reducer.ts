@@ -3,9 +3,9 @@
  * redux state.
  */
 import { SdkModels } from '@devopness/sdk-js'
+
 import { CreateActionProps } from '../../helpers/redux'
 import { GenericData, GenericDataList } from '../type'
-
 import * as actions from './constants'
 
 export interface InitialStateNetwork {
@@ -88,110 +88,6 @@ export default (
         openedNetworkRule: {
           ...state.openedNetworkRule,
           error: action.payload.data,
-          loading: false,
-        },
-      }
-
-    case actions.ADD_NETWORK_RULE:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          loading: true,
-        },
-      }
-
-    case actions.ADD_NETWORK_RULE_DONE:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          actionId: action.payload.actionId,
-          success: 'Adding network rule, please wait',
-          loading: false,
-        },
-      }
-
-    case actions.ADD_NETWORK_RULE_ERROR:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          error: action.payload,
-          loading: false,
-        },
-      }
-
-    case actions.DELETE_NETWORK_RULE:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          loading: true,
-        },
-        openedNetworkRule: {
-          ...state.openedNetworkRule,
-          loading: true,
-        },
-      }
-
-    case actions.DELETE_NETWORK_RULE_DONE:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          loading: false,
-          success: 'Removing network rule, please wait',
-          actionId: action.payload.actionId,
-        },
-        openedNetworkRule: {
-          ...state.openedNetworkRule,
-          data: null,
-          loading: false,
-        },
-      }
-
-    case actions.DELETE_NETWORK_RULE_ERROR:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          error: action.payload.data,
-          loading: false,
-        },
-        openedNetworkRule: {
-          ...state.openedNetworkRule,
-          error: action.payload.data,
-          loading: false,
-        },
-      }
-
-    case actions.UPDATE_NETWORK_RULE:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          loading: true,
-        },
-      }
-
-    case actions.UPDATE_NETWORK_RULE_DONE:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          actionId: action.payload.actionId,
-          success: 'Updating network rule, please wait',
-          loading: false,
-        },
-      }
-
-    case actions.UPDATE_NETWORK_RULE_ERROR:
-      return {
-        ...state,
-        network: {
-          ...state.network,
-          error: action.payload,
           loading: false,
         },
       }

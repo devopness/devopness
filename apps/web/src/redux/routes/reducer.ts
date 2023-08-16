@@ -1,5 +1,5 @@
 import * as actions from './constants'
-import { CreateActionProps } from 'src/helpers/redux'
+import type { CreateActionProps } from 'src/helpers/redux'
 
 export interface Params {
   actionId?: string

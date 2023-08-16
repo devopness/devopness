@@ -1,7 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
 
-import { SdkModels } from '@devopness/sdk-js'
-
 import { useNotificationWithEffect } from '../../hooks/notification'
 import { InitialStateRoot } from '../type'
 import * as actionCreators from './constants'
@@ -18,30 +16,10 @@ export const useNetwork = () => {
   const dispatch = useDispatch()
 
   const actions = {
-    addNetworkRule: (
-      projectId: number,
-      data: SdkModels.NetworkRuleEnvironmentCreate
-    ) => {
-      return dispatch(
-        actionCreators.addNetworkRule({ params: { data, projectId } })
-      )
-    },
     fetchNetworkRuleById: (ruleId: number) => {
       return dispatch(
         actionCreators.fetchNetworkRuleById({ params: { ruleId } })
       )
-    },
-    deleteNetworkRule: (ruleId: number) => {
-      return dispatch(actionCreators.deleteNetworkRule({ params: { ruleId } }))
-    },
-    updateNetworkRule: (ruleId: number, data: SdkModels.NetworkRuleUpdate) => {
-      if (ruleId && data) {
-        return dispatch(
-          actionCreators.updateNetworkRule({
-            params: { ruleId, data },
-          })
-        )
-      }
     },
     resetNetworkRulesError: () =>
       dispatch(actionCreators.resetNetworkRulesError()),

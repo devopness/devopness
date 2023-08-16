@@ -30,22 +30,27 @@ const handleGetProviderIcon = (providerName) => {
 }
 
 const ServerSummary = ({ projectId, environmentId }) => {
-  const [tableData, setTableData] = useState([])
+  const [
+    tableData,
+    setTableData,
+  ] = useState([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { servers, isLoading } = useBreadcrumbState(
     useServers(environmentId, currentPage)
   )
-  const [, setPersistedLocalStorage] = usePersistedLocalStorage(
-    '@project_on_boarding',
-    'false'
-  )
+  const [
+    ,
+    setPersistedLocalStorage,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
   useEffect(() => {
     if (servers?.pageCount) {
       setPageCount(servers?.pageCount)
     }
-  }, [servers?.pageCount])
+  }, [
+    servers?.pageCount,
+  ])
 
   const detailNavigation = (serverId) => {
     const server = tableData.find((server) => server.id === serverId)
@@ -143,7 +148,9 @@ const ServerSummary = ({ projectId, environmentId }) => {
       handleMountTableData(servers?.data)
     }
     setPersistedLocalStorage('false')
-  }, [servers?.data])
+  }, [
+    servers?.data,
+  ])
 
   return (
     <TableWrapper

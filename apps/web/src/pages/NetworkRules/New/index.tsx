@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
@@ -10,9 +10,9 @@ import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useEnvironments } from 'src/redux/environments'
-import { useNetwork } from 'src/redux/network'
+import useNetworkRule from 'src/services/hooks/networkRule'
 
-export interface NetworkRulesProps {
+interface NetworkRulesProps {
   name: string
   type: string
   protocol: {
@@ -35,13 +35,10 @@ interface NetworkRulesFormProps {
   navigate: NavigateFn
 }
 
-const NetworkRulesForm = ({
-  environmentId,
-  navigate,
-}: NetworkRulesFormProps) => {
+function NetworkRulesForm({ environmentId, navigate }: NetworkRulesFormProps) {
   const { openedEnvironment } = useEnvironments()
 
-  const { network, addNetworkRule, resetNetworkData } = useNetwork()
+  const { add: addNetworkRule, isSubmitting } = useNetworkRule()
 
   const returnToNetworkRules = () => navigate('../')
 
@@ -74,19 +71,6 @@ const NetworkRulesForm = ({
   }
 
   const onCancel = () => returnToNetworkRules()
-
-  useEffect(() => {
-    if (network.success) {
-      returnToNetworkRules()
-    }
-    return function clearErrors() {
-      resetNetworkData()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    network.success,
-    network.actionId,
-  ])
 
   const steppers: StepperDataProps<NetworkRulesProps>[] = [
     {
@@ -132,9 +116,7 @@ const NetworkRulesForm = ({
           onSubmit={onSubmit}
           onCancel={onCancel}
           disabledConfirm={openedEnvironment.data?.servers?.length === 0}
-          submitting={network.loading}
-          error={network.error}
-          success={network.success}
+          submitting={isSubmitting}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>
@@ -142,4 +124,5 @@ const NetworkRulesForm = ({
   )
 }
 
-export default NetworkRulesForm
+export { NetworkRulesForm }
+export type { NetworkRulesProps }

@@ -13,13 +13,16 @@ import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useServer from 'src/services/hooks/server'
 
 const Server = ({ projectId, environmentId, serverId }) => {
-  const [serverDetails, setServerDetails] = useState([])
+  const [
+    serverDetails,
+    setServerDetails,
+  ] = useState([])
   const { server, isLoading } = useBreadcrumbState(useServer(serverId))
   const { navigate } = useLocation()
-  const [, setPersistedProjectOnboarding] = usePersistedLocalStorage(
-    '@project_on_boarding',
-    'false'
-  )
+  const [
+    ,
+    setPersistedProjectOnboarding,
+  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
   const formatDetailsToComponent = (server) => {
     const osInfos = server?.os_version_code?.split('_')
@@ -105,7 +108,9 @@ const Server = ({ projectId, environmentId, serverId }) => {
       formatDetailsToComponent(server?.data)
     }
     setPersistedProjectOnboarding('false')
-  }, [server?.data])
+  }, [
+    server?.data,
+  ])
 
   return isLoading ? <Loading /> : <ViewDetails data={serverDetails} />
 }

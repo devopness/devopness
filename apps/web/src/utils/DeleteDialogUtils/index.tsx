@@ -76,8 +76,7 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
   const { deleteSSHKeys, sshKeys, openedSSHKey, resetSSHKeysData } =
     useSSHKeys()
   const { daemons, openedDaemon, deleteDaemon, resetDaemonsData } = useDaemons()
-  const { deleteNetworkRule, network, openedNetworkRule, resetNetworkData } =
-    useNetwork()
+  const { network, openedNetworkRule, resetNetworkData } = useNetwork()
   const { openedService, services, deleteServiceById, resetServicesData } =
     useServices()
   const { deleteSSL, ssl, resetSSLData } = useSSL()
@@ -93,9 +92,6 @@ const DeleteDialogUtils = ({ deleteDialog }: DeleteDialogUtilsProps) => {
         break
       case 'daemons':
         deleteDaemon(moduleData.id)
-        break
-      case 'network-rules':
-        deleteNetworkRule(moduleData.id)
         break
       case 'source-providers':
         try {
