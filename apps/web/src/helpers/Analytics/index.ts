@@ -1,4 +1,5 @@
 import { AnalyticsBrowser } from '@segment/analytics-next'
+import has from 'lodash/has'
 
 /**
 Documentation and examples for each tracking method can be found at:
@@ -13,7 +14,7 @@ In the future we might want to set up a separate writeKey for testing purposes
 const segmentWriteKey = process.env.ANALYTICS_SEGMENT_WRITE_KEY ?? ''
 const segmentAnalytics = AnalyticsBrowser.load({ writeKey: segmentWriteKey })
 
-export class Analytics {
+class Analytics {
   public static resetUserIdentity() {
     segmentAnalytics.reset()
   }
@@ -22,7 +23,14 @@ export class Analytics {
     eventName: string,
     eventProperties?: Record<string, any>
   ) {
-    segmentAnalytics.track(eventName, eventProperties)
+    if (has(eventProperties, 'page_name'))
+      segmentAnalytics.track(eventName, {
+        ...eventProperties,
+        page_name: String(eventProperties?.page_name)
+          .replace(/ - Devopness/g, '')
+          .trim(),
+      })
+    else segmentAnalytics.track(eventName, eventProperties)
   }
 
   public static trackGroupCall(groupId: string) {
@@ -71,3 +79,5 @@ export class Analytics {
     })
   }
 }
+
+export { Analytics, segmentAnalytics }

@@ -1,8 +1,10 @@
-import React, { ButtonHTMLAttributes, memo } from 'react'
+import type { ButtonHTMLAttributes } from 'react'
+import React, { memo } from 'react'
 
 import { BaseButton, ContentLoading, ContentIcon, Label } from './styled'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 export enum ButtonType {
   Borderless = 'borderless',
@@ -51,6 +53,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * */
   noMargin?: boolean
   /**
+   * The button component has a 15px padding on its sides, to remove activate the "noPadding" property
+   * */
+  noPadding?: boolean
+  /**
    * It should be true if the button is wrapped in a tooltip
    * */
   noPointerEvents?: boolean
@@ -67,7 +73,7 @@ const getTextColor = (buttonType?: string) => {
   }
 }
 
-const Button = ({
+function Button({
   type,
   typeSize,
   buttonType,
@@ -83,7 +89,8 @@ const Button = ({
   revertOrientation = false,
   noMargin,
   noPointerEvents,
-}: ButtonProps) => {
+  ...props
+}: ButtonProps) {
   const handleLoadingAndIcons = (revertOrientation: boolean = false) => {
     if (loading) {
       return (
@@ -130,6 +137,7 @@ const Button = ({
         }
       }}
       tabIndex={tabIndex}
+      {...props}
     >
       {(loading || icon) && handleLoadingAndIcons(revertOrientation)}
       {children && (

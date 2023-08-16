@@ -27,6 +27,7 @@ import { FiServer } from '@react-icons/all-files/fi/FiServer'
 import { GoGitCommit } from '@react-icons/all-files/go/GoGitCommit'
 import { GoKey } from '@react-icons/all-files/go/GoKey'
 import { GoSkip } from '@react-icons/all-files/go/GoSkip'
+import { GrClose } from '@react-icons/all-files/gr/GrClose'
 import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
 import { GrLaunch } from '@react-icons/all-files/gr/GrLaunch'
 import { MdAdd } from '@react-icons/all-files/md/MdAdd'
@@ -58,6 +59,8 @@ import { RiTeamLine } from '@react-icons/all-files/ri/RiTeamLine'
 
 import { getImageAssetURLFor } from './assets'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
+import type { ButtonType } from 'src/components/Button'
+import Button from 'src/components/Button'
 import FlexContainer from 'src/components/Container/Flex'
 
 const bitbucketSVG = getImageAssetURLFor('icons_svgs/bitbucket.svg')
@@ -165,6 +168,7 @@ const iconList = [
   { type: 'image', accessor: 'digitalocean', component: digitaloceanSVG },
   { type: 'image', accessor: 'parent', component: typeHierarchySubSVG },
   { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
+  { type: 'icon', accessor: 'close', component: GrClose },
 ] as const
 
 type IconType = (typeof iconList)[number]['accessor'] | ''
@@ -213,12 +217,17 @@ const iconLoader = (
 }
 
 type IconLoaderProps = {
+  id?: string
   accessorName?: IconType
   size?: number
   color?: string
   opacity?: number
   label?: string
   text?: string
+  children?: React.ReactNode
+  asButton?: boolean
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
+  buttonType?: ButtonType
 }
 
 function IconLoader({
@@ -228,11 +237,26 @@ function IconLoader({
   opacity = 1,
   label = '',
   text = '',
+  children,
+  asButton,
+  onClick,
+  id,
+  buttonType,
 }: IconLoaderProps) {
+  if (asButton) {
+    return (
+      <Button id={id} buttonType={buttonType} onClick={onClick} noPadding>
+        <>{iconLoader(accessorName, size, color, opacity, label)}</>
+        {text && <span>{text}</span>}
+        {children}
+      </Button>
+    )
+  }
   return (
     <FlexContainer direction="row" gap="5px">
       <>{iconLoader(accessorName, size, color, opacity, label)}</>
       {text && <span>{text}</span>}
+      {children}
     </FlexContainer>
   )
 }

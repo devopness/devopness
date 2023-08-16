@@ -173,7 +173,7 @@ export const counterComponent = (
   )
 }
 
-const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
+function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
   const [
     actionLogStorage,
     setActionLogStorage,
@@ -193,13 +193,11 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
   const findActionLogStep = useCallback(
     (serverId: number, stepOrder: number): ActionLog | null => {
       const actionLog = actionLogStorage.find(
-        ({ actionServerId, actionStepOrder, actionLogActionId }) => {
-          return (
+        ({ actionServerId, actionStepOrder, actionLogActionId }) => (
             actionServerId === serverId &&
             actionStepOrder === stepOrder &&
             actionLogActionId === Number(actionId)
           )
-        }
       )
 
       return actionLog || null
@@ -258,8 +256,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
               SdkModels.ActionStatus
 
             const subRowsStepsServer: ProgressViewerTableData[] =
-              stepsServer.map((step) => {
-                return {
+              stepsServer.map((step) => ({
                   name: step.name,
                   duration: {
                     id: step.id,
@@ -287,8 +284,7 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
                   rowType: RowTypes.SubRow,
                   server_id: server.server_id || 0,
                   order: step.order,
-                }
-              })
+                }))
 
             const hasManyStep = stepsServer.length > 1
             const noPending = server.status !== Pending
@@ -383,16 +379,14 @@ const ProgressViewerTable = ({ actionId }: ProgressViewerTableProps) => {
     {
       accessor: 'duration',
       Header: 'Duration',
-      Cell: (data) => {
-        return data.row.values?.duration ? (
+      Cell: (data) => (data.row.values?.duration ? (
           counterComponent({
             ...data.row.values.duration,
             status: data.row.values.duration.status.key,
           })
         ) : (
           <CellWrapper value={'-'} />
-        )
-      },
+        )),
     },
     {
       accessor: 'status',

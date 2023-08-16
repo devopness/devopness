@@ -11,6 +11,7 @@ interface CustomButton {
 
 interface StyledProps {
   noMargin?: boolean
+  noPadding?: boolean
   typeSize?: string
   buttonType?: string
   custom?: CustomButton
@@ -126,6 +127,7 @@ export const BaseButton = styled.button<StyledProps>`
     noMargin,
     revertOrientation,
     noPointerEvents,
+    noPadding,
   }) => css`
     display: flex;
     justify-content: center;
@@ -135,7 +137,7 @@ export const BaseButton = styled.button<StyledProps>`
     border-radius: 25px;
     font-family: ${getFont('robotoDefault')};
     text-transform: uppercase;
-    padding: 5px 15px;
+    padding: ${noPadding ? '0' : '5px 15px'};
     nomargin: ${noMargin ? '0' : '0 15px'};
     font-size: 13px;
     flex-direction: ${revertOrientation ? 'row-reverse' : 'row'};

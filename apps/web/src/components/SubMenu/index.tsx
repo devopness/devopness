@@ -1,9 +1,10 @@
 import React, { Fragment, useMemo } from 'react'
 
 import type { ButtonProps } from '../Button'
-import Button from '../Button'
+import Button, { ButtonType } from '../Button'
 import type { DropdownOption } from '../Dropdown'
 import Dropdown, { Variation } from '../Dropdown'
+import { Popover } from '../Popover'
 import Tooltip from '../Tooltip'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
@@ -15,10 +16,9 @@ import {
   HelpButtonWrapper,
 } from './styled'
 import FlexContainer from 'src/components/Container/Flex'
-import Link from 'src/components/Link'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import iconLoader from 'src/helpers/iconLoader'
+import { IconLoader } from 'src/helpers/iconLoader'
 import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
@@ -151,8 +151,30 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 }
 
 function SubMenu({ navigateCrumbs, navigateButtons }: SubMenuProps) {
+  const [
+    anchorEl,
+    setAnchorEl,
+  ] = React.useState<HTMLDivElement | null>(null)
+  const anchorRef = React.useRef<HTMLDivElement>(null)
+
+  const handleClick = () => {
+    Analytics.trackActionEvent('Help button clicked', {
+      page_name: document.title,
+    })
+    setAnchorEl(anchorRef.current)
+  }
+
+  const handleClose = () => {
+    setAnchorEl(null)
+  }
+
+  const open = Boolean(anchorEl)
+
   return (
     <Container>
+      <Popover anchorEl={anchorEl} onClose={handleClose} open={open}>
+        <iframe src={buildHelpLinkFromUrl()} width={'100%'} height={440} />
+      </Popover>
       <NavigateWrapper>
         {navigateCrumbs &&
           navigateCrumbs.map(
@@ -167,21 +189,18 @@ function SubMenu({ navigateCrumbs, navigateButtons }: SubMenuProps) {
       </NavigateWrapper>
       <ButtonsWrapper>
         <SubMenuButtons data={navigateButtons} />
-        <HelpButtonWrapper>
+        <HelpButtonWrapper id="simple-popover" ref={anchorRef}>
           <FlexContainer justify="center" align="center">
-            <Link
-              target="_blank"
-              isExternalUrl
-              to={buildHelpLinkFromUrl()}
-              onClick={() =>
-                Analytics.trackActionEvent('Help button clicked', {
-                  page_name: document.title.replace(' - Devopness', ''),
-                })
-              }
-              style={{ margin: '0', fontSize: '0' }}
-            >
-              {iconLoader('help', 28, getColor('tailwind.purple.DEFAULT'))}
-            </Link>
+            <Tooltip title="Help">
+              <IconLoader
+                accessorName="help"
+                size={28}
+                color={getColor('tailwind.purple.DEFAULT')}
+                asButton
+                onClick={handleClick}
+                buttonType={ButtonType.Borderless}
+              />
+            </Tooltip>
           </FlexContainer>
         </HelpButtonWrapper>
       </ButtonsWrapper>

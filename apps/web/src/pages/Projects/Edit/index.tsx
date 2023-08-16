@@ -15,7 +15,7 @@ export interface EditProjectsProps {
   projectId: number
 }
 
-const EditProjects = ({ projectId }: EditProjectsProps) => {
+function EditProjects({ projectId }: EditProjectsProps) {
   const { navigate } = useLocation()
   const [
     formError,
