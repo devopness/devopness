@@ -1793,10 +1793,8 @@ export const useServiceBreadcrumb = (
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const variableId =
     urlParams.subResourceType && urlParams.subResourceType !== 'pipelines'
-      ? urlParams.configFileId ||
-        urlParams.variableId ||
-        urlParams.subResourceId
-      : undefined
+      ? urlParams.subResourceId
+      : urlParams.configFileId || urlParams.variableId
   const serviceId = urlParams.serviceId || urlParams.resourceId
   const pipelineId = urlParams.pipelineId || urlParams.subResourceId
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
