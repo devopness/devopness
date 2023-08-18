@@ -182,6 +182,10 @@ const routeVariations = [
     route: '/profile/subscriptions/123/remove',
     expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/remove-subscription`,
   },
+  {
+    route: '/projects/123/environments/123/servers/123/setup',
+    expectedUrl: `${DOCS_HOMEPAGE}/servers/setup-server`,
+  },
 ]
 
 describe('Page Title Helper', () => {

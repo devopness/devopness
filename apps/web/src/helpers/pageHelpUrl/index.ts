@@ -50,6 +50,7 @@ const SUPPORTED_OPERATIONS = [
   'unarchive',
   'link',
   'unlink',
+  'setup',
 ] as const
 
 type MODEL_OPERATIONS = (typeof SUPPORTED_OPERATIONS)[number]
@@ -61,6 +62,7 @@ const OPERATIONS_ON_EXISTING_INSTANCE: readonly MODEL_OPERATIONS[] = [
   'remove',
   'archive',
   'unarchive',
+  'setup',
 ] as const
 
 const MODEL_TO_DOC_SECTION_MAPPER = {
