@@ -1,11 +1,11 @@
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useNavigate } from '@reach/router'
 import path from 'path'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (serverId: number) => {
@@ -28,8 +28,8 @@ export default function useServer(
   options: SWRConfiguration = {}
 ) {
   const { apiMutate } = useHandleApiMutate()
-  const { notifyError } = useNotifications()
-  const navigate = useNavigate()
+  const { notifyError, notifySuccess } = useNotifications()
+  const { navigate } = useLocation()
   const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Server>>(
     serverId
       ? [
@@ -116,12 +116,32 @@ export default function useServer(
     },
   } as const
 
+  const update = async (
+    serverId: number,
+    data: SdkModels.ServerUpdate,
+    callbackSuccess?: apiMutateParameters[1],
+    callbackError?: apiMutateParameters[2]
+  ) => {
+    const callbackSuccessDefault = () => {
+      notifySuccess('Operation completed successfully.')
+      navigate('../')
+    }
+
+    apiMutate(
+      () => devopnessApi.servers.updateServer(serverId, data),
+      callbackSuccessDefault || callbackSuccess,
+      callbackErrorDefault || callbackError
+    )
+  }
+
   return {
     server: data,
     data: data?.data,
     isLoading: !error && !data,
     isValidating,
     isError: error,
+    error,
+    update,
     remove,
     serverActions,
   }

@@ -11,12 +11,12 @@ import {
   Button,
   Alert,
 } from '../../../components/Forms'
-import { useNotifications } from '../../../hooks/notification'
 import useFormError from '../../../hooks/useFormError'
-import { useServers } from '../../../redux/servers'
 import { ProvidersAcronym } from '../New/New.types'
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import useLocation from 'src/hooks/useLocation'
+import useServer from 'src/services/hooks/server'
+import int from 'src/utils/int'
 
 interface FormProps {
   hostname: string
@@ -24,24 +24,27 @@ interface FormProps {
   ssh_port: number
   maxParallelActions: number
 }
-
-const Edit = () => {
+type EditProps = {
+  serverId: string
+}
+function Edit({ serverId }: EditProps) {
   const { navigate } = useLocation()
-  const { openedServer, updateServer } = useServers()
-  const notSelfHosted = !(
-    openedServer.data?.provider_name === ProvidersAcronym.SELF_HOSTED
-  )
+  const {
+    data,
+    error: serverError,
+    isLoading: loading,
+    update,
+  } = useServer(int(serverId))
+  const notSelfHosted = !(data?.provider_name === ProvidersAcronym.SELF_HOSTED)
 
   const { register, handleSubmit, errors, setValue, setError, getValues } =
     useForm()
 
-  const { notifySuccess } = useNotifications()
-
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(openedServer.error, setError, fieldList)
+  useFormError(serverError, setError, fieldList)
 
   const handleDisplayAlertError = (error: SdkExceptions.ErrorResponseData) => {
-    if (error.message) {
+    if (error && error.message) {
       return <Alert type="error" alertDescription={error.message} />
     }
   }
@@ -54,43 +57,32 @@ const Edit = () => {
   }
 
   const onSubmit = (newData: FormProps) => {
-    if (openedServer.data !== null) {
+    if (data) {
       const serverUpdate: SdkModels.ServerUpdate = {
-        id: openedServer.data.id,
+        id: data.id,
         ip_address: notSelfHosted ? undefined : newData.ip_address,
         ssh_port: notSelfHosted ? undefined : Number(newData.ssh_port),
         max_parallel_actions: Number(newData.maxParallelActions),
       }
-      updateServer(openedServer.data.id, serverUpdate)
+      update(data.id, serverUpdate)
     }
   }
 
   const onCancel = () => {
-    navigate(-1)
+    navigate('../')
   }
 
   useEffect(() => {
-    if (openedServer.success) {
-      notifySuccess(openedServer.success)
-      navigate(-1)
+    if (data !== undefined) {
+      handleSetFormValues(data)
     }
   }, [
-    openedServer.success,
-    openedServer.error,
-  ])
-
-  useEffect(() => {
-    if (openedServer.data !== null) {
-      handleSetFormValues(openedServer.data)
-    }
-  }, [
-    openedServer.data,
+    data,
   ])
 
   return (
     <Container noTopMargin>
-      {openedServer.error !== null &&
-        handleDisplayAlertError(openedServer.error)}
+      {serverError && handleDisplayAlertError(serverError)}
       <form onSubmit={handleSubmit(onSubmit)}>
         <Text
           title="Edit the settings of this server"
@@ -147,7 +139,7 @@ const Edit = () => {
           <CancelButton>
             <Button
               type="button"
-              disabled={openedServer.loading}
+              disabled={loading}
               buttonType="outlinedSecondary"
               onClick={onCancel}
             >
@@ -155,11 +147,7 @@ const Edit = () => {
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button
-              type="submit"
-              disabled={openedServer.loading}
-              loading={openedServer.loading}
-            >
+            <Button type="submit" disabled={loading} loading={loading}>
               CONFIRM
             </Button>
           </ConfirmButton>
