@@ -185,7 +185,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -563,7 +563,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
                 path.join(data.navigateBasePath, networkRuleId, 'run-pipeline')
@@ -767,7 +767,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(

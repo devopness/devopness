@@ -180,7 +180,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -424,7 +424,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -601,7 +601,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
                 path.join(data.navigateBasePath, daemonId, 'run-pipeline'),

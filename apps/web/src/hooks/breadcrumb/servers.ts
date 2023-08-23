@@ -216,7 +216,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -444,7 +444,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -549,7 +549,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
                 path.join(data.navigateBasePath, serverId, 'run-pipeline')

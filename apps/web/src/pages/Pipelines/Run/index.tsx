@@ -18,16 +18,14 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import {
   ResourceTypes,
-  type PipelineResourceTypes,
   PIPELINE_RESOURCE_TYPES,
 } from 'src/constants/resourceTypes'
+import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 import useRepository from 'src/services/hooks/repository'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
-
-export * from './utils'
 
 type RunPipelinePageProps = {
   projectId: string
@@ -59,8 +57,8 @@ export default function RunPipeline({
     location.state?.pipeline && JSON.parse(location.state?.pipeline)
   const formDefaultValues = pipelineDefaultData?.id
     ? {
-        pipeline: formatPipelineToFormOption(pipelineDefaultData),
-      }
+      pipeline: formatPipelineToFormOption(pipelineDefaultData),
+    }
     : undefined
   const useFormMethods = useForm<RunPipelineFormData>({
     mode: 'onBlur',
@@ -77,7 +75,11 @@ export default function RunPipeline({
     pipelineResourceType,
     pipelineResourceId
   )
-  const selectedOperation = useFormMethods.watch('pipeline')?.value?.operation
+  const selectedOperation = (
+    useFormMethods.watch('pipeline') as
+    | RunPipelineFormData['pipeline']
+    | undefined
+  )?.value.operation
   const [
     errorData,
     setErrorData,
@@ -178,7 +180,7 @@ export default function RunPipeline({
           error={errorData}
           confirmButton={{
             backgroundColor: '',
-            value: 'Run Pipeline',
+            value: selectedOperation ?? '',
             borderColor: '',
           }}
         />
@@ -186,3 +188,5 @@ export default function RunPipeline({
     </Container>
   )
 }
+
+export * from './utils'

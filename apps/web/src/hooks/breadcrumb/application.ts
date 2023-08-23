@@ -170,7 +170,7 @@ const getStaticData = ({
     },
     {
       label: 'Deploy',
-      onClick: navigateTo(path.join(navigateBasePath, applicationId, 'deploy')),
+      onClick: navigateTo(path.join(navigateBasePath, applicationId, 'run-pipeline')),
       active: window.location.pathname.includes('deploy'),
       activeColor: getColor('navigationActivePage'),
     },
@@ -430,7 +430,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               typeAction: SubMenuButtonType.Link,
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               onClick: navigateTo(
                 path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
@@ -662,7 +662,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
             {
@@ -953,7 +953,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
             {
@@ -1062,7 +1062,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Link,
               label: 'DEPLOY',
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
             {
@@ -1293,7 +1293,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
           ],
@@ -1359,7 +1359,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -1732,7 +1732,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -2387,7 +2387,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
             {
@@ -2500,7 +2500,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               borderColor: getColor('primary'),
               label: 'DEPLOY',
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
             {
@@ -2727,7 +2727,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deploy')
+                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
             {

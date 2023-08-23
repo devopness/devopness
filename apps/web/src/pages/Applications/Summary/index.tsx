@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import type { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -20,6 +19,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useApplications from 'src/services/hooks/applications'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -34,10 +34,6 @@ interface ApplicationProps {
   environmentId: number
 }
 
-const formatDate = (dateToFormat: string) => {
-  return moment.utc(dateToFormat).local().format('MMMM DD, YYYY, HH:mm:ss')
-}
-
 const formatUrl = (value: string, hasSslCertificate: boolean) => {
   if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
     const protocol: string = hasSslCertificate ? 'https' : 'http'
@@ -47,7 +43,7 @@ const formatUrl = (value: string, hasSslCertificate: boolean) => {
   return value
 }
 
-const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
+function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
   const [
     tableData,
     setTableData,
@@ -209,7 +205,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
           return <CellWrapper value={'-'} />
         }
 
-        const deployedAt = `Deployed at: ${formatDate(completedAt)}`
+        const deployedAt = `Deployed at: ${formatDateTime(completedAt)}`
 
         return (
           <BranchAndHash
@@ -245,7 +241,7 @@ const ApplicationSummary = ({ projectId, environmentId }: ApplicationProps) => {
               )
             }}
           >
-            RUN PIPELINE
+            DEPLOY
           </Button>
         </ActionsContainer>
       ),

@@ -45,7 +45,7 @@ interface PipelinesSummaryProps {
   navigate: NavigateFn
 }
 
-const PipelinesSummary = ({
+function PipelinesSummary({
   projectId,
   environmentId,
   resourceId,
@@ -53,7 +53,7 @@ const PipelinesSummary = ({
   subResourceId,
   subResourceType,
   navigate,
-}: PipelinesSummaryProps) => {
+}: PipelinesSummaryProps) {
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
   const basePath = path.join(
@@ -101,8 +101,7 @@ const PipelinesSummary = ({
     {
       accessor: 'actions',
       Header: '',
-      Cell: ({ row }) => {
-        return (
+      Cell: ({ row }) => (
           <ActionsContainer key={row.id}>
             <Button
               type="button"
@@ -125,7 +124,7 @@ const PipelinesSummary = ({
                 )
               }}
             >
-              RUN PIPELINE
+              DEPLOY
             </Button>
             <Button
               type="button"
@@ -145,8 +144,7 @@ const PipelinesSummary = ({
               Details
             </Button>
           </ActionsContainer>
-        )
-      },
+        ),
     },
   ]
 

@@ -216,7 +216,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -455,7 +455,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -694,7 +694,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
-              label: 'RUN PIPELINE',
+              label: 'DEPLOY',
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
                 path.join(data.navigateBasePath, cronJobId, 'run-pipeline'),
