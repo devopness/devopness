@@ -1,6 +1,7 @@
 name: "Deploy to staging-app"
 
 on:
+  workflow_dispatch: # allows workflow to be manually triggered from GitHub Action UI
   push:
     branches:
       - main
