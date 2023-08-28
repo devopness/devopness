@@ -42,7 +42,7 @@ interface Crumb {
   crumbValue: RenderedCrumbProps
 }
 
-const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
+function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
   const [
     crumb,
     setCrumb,
@@ -220,7 +220,7 @@ const CrumbContent = ({ totalCrumbs, index, crumbValue }: Crumb) => {
                       className="content-icon"
                       badgeBgColor={crumb.icon?.bgColor}
                     >
-                      {iconLoader(crumb.icon.name, 14)}
+                      {iconLoader(crumb.icon.name, crumb.icon.iconSize || 14)}
                     </ContentBadge>
                   )}
                 </motion.div>

@@ -23,7 +23,7 @@ interface SetupProps {
   environmentId: number
 }
 
-const SetupForm = ({ projectId, environmentId }: SetupProps) => {
+function SetupForm({ projectId, environmentId }: SetupProps) {
   const { navigate } = useLocation()
   const { openedServer, fetchConnectionCommand } = useServers()
   const { getActionsByResourceType } = useActions()
@@ -38,9 +38,9 @@ const SetupForm = ({ projectId, environmentId }: SetupProps) => {
     ]
 
     if (statusOfSetupLoader.includes(action.status)) {
-      const actionServers = action.servers || []
+      const actionServers = action.targets || []
       if (actionServers.length > 0 && openedServer.data !== null) {
-        return actionServers[0].server_id === openedServer.data.id
+        return actionServers[0].resource_id === openedServer.data.id
       }
     }
     return false

@@ -20,6 +20,7 @@ import CellWrapper from 'src/components/Table/CellWrapper'
 import TimerCounter from 'src/components/TimerCounter'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import currentRoute from 'src/helpers/currentRoute'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useLog } from 'src/redux/log'
 import useActions from 'src/services/hooks/action'
@@ -38,6 +39,7 @@ enum RowTypes {
 
 interface ProgressViewerTableData {
   name: string
+  actionTargetId: number | undefined
   duration: {
     id: number | undefined
     status: {
@@ -49,11 +51,12 @@ interface ProgressViewerTableData {
     created_at: string | undefined
     updated_at: string | undefined
   }
+  resourceType?: string
   status: {
     key: SdkModels.ActionStatus | undefined
     statusHumanReadable: string | undefined
   }
-  server_id: number | null
+  resource_id: number | null
   order: number | null
   disabled: boolean
   fixedLine?: {
@@ -69,7 +72,7 @@ interface ProgressViewerTableData {
 
 interface ActionLog {
   actionLogActionId: number
-  actionServerId: number
+  actionTargetId: number
   actionStepOrder: number
   actionLogOutput: string
 }
@@ -191,13 +194,12 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
   const { openedActionStepLog, fetchActionStepLog, resetOpenedActionStepLog } =
     useLog()
   const findActionLogStep = useCallback(
-    (serverId: number, stepOrder: number): ActionLog | null => {
+    (targetId: number, stepOrder: number): ActionLog | null => {
       const actionLog = actionLogStorage.find(
-        ({ actionServerId, actionStepOrder, actionLogActionId }) => (
-            actionServerId === serverId &&
-            actionStepOrder === stepOrder &&
-            actionLogActionId === Number(actionId)
-          )
+        ({ actionTargetId, actionStepOrder, actionLogActionId }) =>
+          actionTargetId === targetId &&
+          actionStepOrder === stepOrder &&
+          actionLogActionId === Number(actionId)
       )
 
       return actionLog || null
@@ -210,29 +212,29 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleFetchActionStepLog = (
-    serverId: number,
+    targetId: number,
     actionStepOrder: number
   ): void => {
     const actionLogStep: ActionLog | null = findActionLogStep(
-      serverId,
+      targetId,
       actionStepOrder
     )
     if (actionLogStep === null && !openedActionStepLog.loading) {
-      fetchActionStepLog(parseInt(actionId), serverId, actionStepOrder)
+      fetchActionStepLog(parseInt(actionId), targetId, actionStepOrder)
     }
   }
 
   const handleActionLogStorage = () => {
     if (openedActionStepLog.data) {
-      const { server, step } = openedActionStepLog.data
+      const { target, step } = openedActionStepLog.data
 
       setActionLogStorage((actionLogStorage: ActionLog[]) => {
-        if (server?.id && step?.order) {
+        if (target?.id && step?.order) {
           return [
             ...actionLogStorage,
             {
               actionLogActionId: Number(actionId),
-              actionServerId: server.id,
+              actionTargetId: target.id,
               actionStepOrder: step.order,
               actionLogOutput: step?.output || '',
             },
@@ -245,97 +247,106 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
 
   const progressViewerTableData: ProgressViewerTableData[] | undefined =
     useMemo(() => {
-      if (openedAction !== null && Array.isArray(openedAction?.servers)) {
-        const servers = openedAction?.servers
-        const hasOneServer = servers?.length === 1
+      if (openedAction !== null && Array.isArray(openedAction?.targets)) {
+        const targets = openedAction?.targets
+        const hasOneTarget = targets?.length === 1
 
-        const tableData: ProgressViewerTableData[] | undefined = servers?.map(
-          (server: SdkModels.ServerAction) => {
-            const stepsServer: SdkModels.ActionStep[] = server.steps || []
+        const tableData: ProgressViewerTableData[] | undefined = targets?.map(
+          (target) => {
+            const stepsTarget: SdkModels.ActionStep[] = target.steps || []
             const { Pending, InProgress, Failed, Queued } =
               SdkModels.ActionStatus
 
-            const subRowsStepsServer: ProgressViewerTableData[] =
-              stepsServer.map((step) => ({
-                  name: step.name,
-                  duration: {
-                    id: step.id,
-                    status: {
-                      key: step.status,
-                      statusHumanReadable: step.status_human_readable || '',
-                    },
-                    started_at: step.started_at,
-                    completed_at: step.completed_at,
-                    created_at: step.created_at,
-                    updated_at: step.updated_at,
-                  },
+            const subRowsTargetSteps: ProgressViewerTableData[] =
+              stepsTarget.map((step) => ({
+                name: step.name,
+                actionTargetId: step.action_target_id,
+                duration: {
+                  id: step.id,
                   status: {
                     key: step.status,
                     statusHumanReadable: step.status_human_readable || '',
                   },
-                  subRows: [],
-                  disabled: step.status === Pending || step.status === Queued,
-                  fixedLine: {
-                    activated: step.status === InProgress,
-                    lineBackgroundColor: lineColorByStatus.subRow(step.status)
-                      .background,
-                    lineHoverColor: lineColorByStatus.subRow(step.status).hover,
-                  },
-                  rowType: RowTypes.SubRow,
-                  server_id: server.server_id || 0,
-                  order: step.order,
-                }))
-
-            const hasManyStep = stepsServer.length > 1
-            const noPending = server.status !== Pending
-
-            const isExpandedDefault = hasOneServer && hasManyStep && noPending
-
-            const serverRow: ProgressViewerTableData = {
-              expanded: isExpandedDefault,
-              name: server?.server_data?.hostname ?? 'Server Name',
-              duration: {
-                id: server.server_id,
-                status: {
-                  key: server.status,
-                  statusHumanReadable: server.status_human_readable || '',
+                  started_at: step.started_at,
+                  completed_at: step.completed_at,
+                  created_at: step.created_at,
+                  updated_at: step.updated_at,
                 },
-                started_at: server.started_at,
-                completed_at: server.completed_at,
-                created_at: server.created_at,
-                updated_at: server.updated_at,
+                status: {
+                  key: step.status,
+                  statusHumanReadable: step.status_human_readable || '',
+                },
+                subRows: [],
+                disabled: step.status === Pending || step.status === Queued,
+                fixedLine: {
+                  activated: step.status === InProgress,
+                  lineBackgroundColor: lineColorByStatus.subRow(step.status)
+                    .background,
+                  lineHoverColor: lineColorByStatus.subRow(step.status).hover,
+                },
+                rowType: RowTypes.SubRow,
+                resource_id: target.resource_id || 0,
+                order: step.order,
+              }))
+
+            const hasManyStep = stepsTarget.length > 1
+            const noPending = target.status !== Pending
+
+            const isExpandedDefault = hasOneTarget && hasManyStep && noPending
+
+            const targetRow: ProgressViewerTableData = {
+              expanded: isExpandedDefault,
+              actionTargetId: target?.current_step?.action_target_id,
+              name:
+                // TODO: Once the SdkModels is updated, we can remove the @ts-ignore
+                // @ts-ignore
+                target?.resource_data?.hostname ||
+                // @ts-ignore
+                target?.resource_data?.name ||
+                'Target Name',
+              resourceType: target?.resource_type,
+              duration: {
+                id: target.resource_id,
+                status: {
+                  key: target.status,
+                  statusHumanReadable: target.status_human_readable || '',
+                },
+                started_at: target.started_at,
+                completed_at: target.completed_at,
+                created_at: target.created_at,
+                updated_at: target.updated_at,
               },
               status: {
-                key: server.status,
-                statusHumanReadable: server.status_human_readable || '',
+                key: target.status,
+                statusHumanReadable: target.status_human_readable || '',
               },
-              subRows: subRowsStepsServer,
-              disabled: server.status === Pending || server.status === Queued,
+              subRows: subRowsTargetSteps,
+              disabled: target.status === Pending || target.status === Queued,
               fixedLine: {
                 activated:
-                  server.status === Failed || server.status === InProgress,
+                  target.status === Failed || target.status === InProgress,
                 lineBackgroundColor: lineColorByStatus.row(
-                  server.status || Pending
+                  target.status || Pending
                 ).background,
-                lineHoverColor: lineColorByStatus.row(server.status || Pending)
+                lineHoverColor: lineColorByStatus.row(target.status || Pending)
                   .hover,
               },
               rowType: RowTypes.Row,
-              server_id: null,
+              resource_id: null,
               order: null,
               tableId: actionId,
             }
 
-            if (stepsServer.length === 1) {
+            if (stepsTarget.length === 1) {
               return {
-                ...serverRow,
+                ...targetRow,
                 subRows: [],
-                server_id: subRowsStepsServer[0].server_id,
-                order: subRowsStepsServer[0].order,
+                resource_id: subRowsTargetSteps[0].resource_id,
+                order: subRowsTargetSteps[0].order,
               }
             }
 
-            return serverRow
+            return targetRow
           }
         )
         return tableData
@@ -346,26 +357,29 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
     ])
 
   const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
-    const { server_id, order } = row.original
-    if (server_id && order) {
-      const stepLog: ActionLog | null = findActionLogStep(server_id, order)
+    const { resource_id, order } = row.original
+    if (resource_id && order) {
+      const stepLog: ActionLog | null = findActionLogStep(resource_id, order)
       const logOutput = stepLog !== null ? stepLog.actionLogOutput : ''
       return <LoggerUtils text={logOutput} />
     }
     return <div />
   }
 
+  const targetColumnName = progressViewerTableData[0]?.resourceType
   const columns: Column<ProgressViewerTableData>[] = [
     {
       accessor: 'name',
-      Header: 'Servers',
+      Header: targetColumnName || 'Target',
       Cell: (data) => {
         if (data.value) {
           if (data.row.original.rowType === RowTypes.Row) {
             return (
               <CellWrapper
-                iconBackgroundColor={getColor('server')}
-                icon="server"
+                iconBackgroundColor={getColor(
+                  data.row.original.resourceType || 'primary'
+                )}
+                icon={data.row.original.resourceType as IconType}
                 value={data.value}
               />
             )
@@ -379,7 +393,8 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
     {
       accessor: 'duration',
       Header: 'Duration',
-      Cell: (data) => (data.row.values?.duration ? (
+      Cell: (data) =>
+        (data.row.values?.duration ? (
           counterComponent({
             ...data.row.values.duration,
             status: data.row.values.duration.status.key,
@@ -430,18 +445,18 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
             rowType,
             subRows,
             status,
-            server_id,
             order,
           }: RowOriginalProps<ProgressViewerTableData> = data.row.original
           const { Pending, InProgress } = SdkModels.ActionStatus
           const { Row, SubRow } = RowTypes
 
-          const serverIsWaiting = rowType === Row && status.key === Pending
-          const serverWithoutSubRows = rowType === Row && subRows.length === 0
-          const showLogButton = serverWithoutSubRows || rowType === SubRow
+          const targetIsWaiting = rowType === Row && status.key === Pending
+          const targetWithoutSubRows = rowType === Row && subRows.length === 0
+          const showLogButton = targetWithoutSubRows || rowType === SubRow
           const rowIsExpanded = data.row.original.expanded
+          const actionTargetId = data.row.original.actionTargetId
 
-          if (serverIsWaiting || data.row.canExpand) {
+          if (targetIsWaiting || data.row.canExpand) {
             return (
               <Button
                 type="button"
@@ -452,8 +467,8 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                 onClick={() => {
                   data.row.toggleRowExpanded()
                 }}
-                disabled={serverIsWaiting || rowIsExpanded}
-                loading={serverIsWaiting}
+                disabled={targetIsWaiting || rowIsExpanded}
+                loading={targetIsWaiting}
               >
                 STEPS
               </Button>
@@ -468,8 +483,8 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                 typeSize="medium"
                 icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
                 onClick={() => {
-                  if (server_id && order) {
-                    handleFetchActionStepLog(server_id, order)
+                  if (actionTargetId && order) {
+                    handleFetchActionStepLog(actionTargetId, order)
                   }
                   data.row.toggleRowExpanded()
                 }}

@@ -57,8 +57,8 @@ export default function RunPipeline({
     location.state?.pipeline && JSON.parse(location.state?.pipeline)
   const formDefaultValues = pipelineDefaultData?.id
     ? {
-      pipeline: formatPipelineToFormOption(pipelineDefaultData),
-    }
+        pipeline: formatPipelineToFormOption(pipelineDefaultData),
+      }
     : undefined
   const useFormMethods = useForm<RunPipelineFormData>({
     mode: 'onBlur',
@@ -77,8 +77,8 @@ export default function RunPipeline({
   )
   const selectedOperation = (
     useFormMethods.watch('pipeline') as
-    | RunPipelineFormData['pipeline']
-    | undefined
+      | RunPipelineFormData['pipeline']
+      | undefined
   )?.value.operation
   const [
     errorData,

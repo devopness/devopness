@@ -3,6 +3,7 @@ import useApplication from 'src/services/hooks/application'
 import useCronJob from 'src/services/hooks/cronJob'
 import useDaemon from 'src/services/hooks/daemon'
 import useEnvironment from 'src/services/hooks/environment'
+import { useNetwork } from 'src/services/hooks/network/network'
 import useNetworkRule from 'src/services/hooks/networkRule'
 import usePipeline from 'src/services/hooks/pipeline'
 import useRole from 'src/services/hooks/role'
@@ -88,6 +89,9 @@ export const useResource = ({
   const teamsByEnvironmentHook = useTeam(
     checkResourceId(resourceType, ResourceTypes['team-memberships'], resourceId)
   )
+  const networksHook = useNetwork(
+    checkResourceId(resourceType, ResourceTypes.networks, resourceId)
+  )
 
   return {
     [ResourceTypes.applications]: applicationHook,
@@ -113,5 +117,6 @@ export const useResource = ({
       ...teamsByEnvironmentHook,
       remove: teamsByEnvironmentHook.unlinkTeam,
     },
+    [ResourceTypes.networks]: networksHook,
   }
 }

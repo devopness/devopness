@@ -1,3 +1,4 @@
+import { useNetworkBreadcrumb } from './breadcrumb/networks'
 import { ResourceTypes } from 'src/constants/resourceTypes'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
@@ -20,7 +21,7 @@ import { useTeamMemberBreadcrumb } from 'src/hooks/breadcrumb/teamMember'
 import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
 import useLocation from 'src/hooks/useLocation'
 import { useRoutes } from 'src/redux/routes'
-import { Params } from 'src/redux/routes/reducer'
+import type { Params } from 'src/redux/routes/reducer'
 import useProfile from 'src/services/hooks/profile'
 
 const useBreadcrumbGeneration = () => {
@@ -94,6 +95,15 @@ const useBreadcrumbGeneration = () => {
     filterParams(params, {
       collection: ResourceTypes.environments,
       resourceType: ResourceTypes['network-rules'],
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useNetworkBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.networks,
       subResourceType: params?.subResourceType,
     }),
     profile,

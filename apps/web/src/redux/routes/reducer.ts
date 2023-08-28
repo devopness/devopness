@@ -28,6 +28,7 @@ export interface Params {
   subResourceId?: string
   childSubResourceType?: string
   childSubResourceId?: string
+  networkId?: string
 }
 export interface InitialStateRoutes {
   routes: {

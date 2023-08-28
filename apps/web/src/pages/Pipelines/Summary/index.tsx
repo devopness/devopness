@@ -102,49 +102,48 @@ function PipelinesSummary({
       accessor: 'actions',
       Header: '',
       Cell: ({ row }) => (
-          <ActionsContainer key={row.id}>
-            <Button
-              type="button"
-              typeSize="medium"
-              onClick={() => {
-                const pipeline: PipelineOptionData = {
-                  id: row.original.id,
-                  operation_human_readable:
-                    row.original.operation_human_readable,
-                  operation: row.original.operation,
-                  name: row.original.name,
+        <ActionsContainer key={row.id}>
+          <Button
+            type="button"
+            typeSize="medium"
+            onClick={() => {
+              const pipeline: PipelineOptionData = {
+                id: row.original.id,
+                operation_human_readable: row.original.operation_human_readable,
+                operation: row.original.operation,
+                name: row.original.name,
+              }
+              navigate(
+                path.join(pipelinesResourceDetailsPath, 'run-pipeline'),
+                {
+                  state: {
+                    pipeline: JSON.stringify(pipeline),
+                  },
                 }
-                navigate(
-                  path.join(pipelinesResourceDetailsPath, 'run-pipeline'),
-                  {
-                    state: {
-                      pipeline: JSON.stringify(pipeline),
-                    },
-                  }
+              )
+            }}
+          >
+            DEPLOY
+          </Button>
+          <Button
+            type="button"
+            typeSize="medium"
+            color={getColor('primary')}
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => {
+              navigate(
+                path.join(
+                  pipelinesResourceDetailsPath,
+                  'pipelines',
+                  String(row.original.id)
                 )
-              }}
-            >
-              DEPLOY
-            </Button>
-            <Button
-              type="button"
-              typeSize="medium"
-              color={getColor('primary')}
-              buttonType={ButtonType.OutlinedSecondary}
-              onClick={() => {
-                navigate(
-                  path.join(
-                    pipelinesResourceDetailsPath,
-                    'pipelines',
-                    String(row.original.id)
-                  )
-                )
-              }}
-            >
-              Details
-            </Button>
-          </ActionsContainer>
-        ),
+              )
+            }}
+          >
+            Details
+          </Button>
+        </ActionsContainer>
+      ),
     },
   ]
 

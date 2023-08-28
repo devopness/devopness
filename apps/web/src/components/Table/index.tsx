@@ -79,17 +79,15 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
         <thead>
           {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => (
             <tr {...headerGroup.getHeaderGroupProps()}>
-              {headerGroup.headers.map((headerGroup: HeaderGroup<T>, i) => {
-                return (
-                  <th
-                    className="translate"
-                    {...headerGroup.getHeaderProps()}
-                    {...(isIndented && i === 0 ? { colSpan: 2 } : {})}
-                  >
-                    {headerGroup.render('Header')}
-                  </th>
-                )
-              })}
+              {headerGroup.headers.map((headerGroup: HeaderGroup<T>, i) => (
+                <th
+                  className="translate"
+                  {...headerGroup.getHeaderProps()}
+                  {...(isIndented && i === 0 ? { colSpan: 2 } : {})}
+                >
+                  {headerGroup.render('Header')}
+                </th>
+              ))}
             </tr>
           ))}
         </thead>

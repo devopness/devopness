@@ -31,6 +31,7 @@ export enum ResourceTypes {
   environments = 'environments',
   files = 'files',
   members = 'members',
+  networks = 'networks',
   'network-rules' = 'network-rules',
   pipelines = 'pipelines',
   pipelineSteps = 'steps',

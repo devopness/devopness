@@ -5,7 +5,7 @@ import useSWR from 'swr'
 import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
 
-type ApiGetEnvironmentRespose = ApiResponse<SdkModels.Environment>
+type ApiGetEnvironmentResponse = ApiResponse<SdkModels.Environment>
 
 const fetcher = async (environmentId: number) =>
   devopnessApi.environments.getEnvironment(environmentId)
@@ -22,11 +22,11 @@ const useEnvironment = (
       ]
     : undefined
   const { data, error, isValidating, mutate } =
-    useSWR<ApiGetEnvironmentRespose>(useSWRKey, fetcher, options)
+    useSWR<ApiGetEnvironmentResponse>(useSWRKey, fetcher, options)
 
   const update = async (
     data: SdkModels.EnvironmentUpdate,
-    callbackSuccess: (response: ApiGetEnvironmentRespose) => void,
+    callbackSuccess: (response: ApiGetEnvironmentResponse) => void,
     callbackError?: (error: Error) => void
   ) => {
     apiMutate(

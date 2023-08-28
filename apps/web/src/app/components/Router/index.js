@@ -30,6 +30,7 @@ import Daemons from 'src/pages/Daemons'
 import Environments from 'src/pages/Environments'
 import EnvironmentTeams from 'src/pages/Environments/Teams'
 import NetworkRules from 'src/pages/NetworkRules'
+import { Networks } from 'src/pages/Networks'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import BillingAndPlans from 'src/pages/Profile/BillingAndPlans'
@@ -232,7 +233,7 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
 PrivateRouteWrapper.propTypes = RouteWrapperProps
 
 // INFO Routes
-const Router = () => {
+function Router() {
   return (
     <Suspense fallback={<LoadStarship fullContainer />}>
       <ReachRouter>
@@ -675,6 +676,20 @@ const Router = () => {
                       </Container>
                     }
                   />
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="networks">
+                    <RouteWrapper
+                      path="/"
+                      Component={Networks.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.networks} />
+                      }
+                    />
+                    <RouteWrapper
+                      path=":networkId"
+                      Component={Networks.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
                     path="team-memberships"

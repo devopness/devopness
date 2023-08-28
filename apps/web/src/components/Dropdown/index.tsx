@@ -1,15 +1,14 @@
 import React, { memo } from 'react'
 
-import Popover, { PopoverOrigin } from '@material-ui/core/Popover'
-import PopupState, {
-  bindTrigger,
-  bindPopover,
-  InjectedProps as PopupStateProps,
-} from 'material-ui-popup-state'
+import type { PopoverOrigin } from '@material-ui/core/Popover'
+import Popover from '@material-ui/core/Popover'
+import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
+import PopupState, { bindTrigger, bindPopover } from 'material-ui-popup-state'
 
 import iconLoader from '../../helpers/iconLoader'
-import { CrumbAvatar } from '../BreadCrumbs'
-import Button, { ButtonProps } from '../Button'
+import type { CrumbAvatar } from '../BreadCrumbs'
+import type { ButtonProps } from '../Button'
+import Button from '../Button'
 import {
   MenuContainer,
   MenuOption,
@@ -123,13 +122,13 @@ export interface DropdownProps {
   tooltip?: { value: string }
 }
 
-const Dropdown = ({
+function Dropdown({
   handleGetPopupState,
   handleOptionClicked,
   buttonProps,
   content,
   ...props
-}: DropdownProps) => {
+}: DropdownProps) {
   const handleElementAnchor = (
     popupTrigger: any,
     popupState: PopupStateProps
@@ -194,43 +193,44 @@ const Dropdown = ({
             >
               {props.items && (
                 <MenuContainer>
-                  {props.items?.map((option: DropdownOption, index: number) => {
-                    return (
-                      <Tooltip title={option.tooltip || ''} key={index}>
-                        <MenuOption
-                          disabled={option.disabled}
-                          key={`option${index}`}
-                          active={option.active}
-                          activeColor={option.activeColor}
-                          brokenSequence={option?.brokenSequence}
-                          onClick={(event) => {
-                            event.stopPropagation()
-                            handleOptionClicked && handleOptionClicked(option)
-                            if (option?.onClick) {
-                              option.onClick()
-                              popupState.close()
-                            }
-                          }}
-                        >
-                          {option?.badge && (
-                            <ContentBadge bgColor={option?.badge?.bgColor}>
-                              {option.label && option.label[0]}
-                            </ContentBadge>
-                          )}
-                          {option?.icon?.name && (
-                            <ContentBadge bgColor={option.icon?.bgColor}>
-                              {iconLoader(option.icon.name, 12)}
-                            </ContentBadge>
-                          )}
-                          {option?.label &&
-                            setTooltipOfText(
-                              option?.label,
-                              option.color || Colors.gray40
+                  {props.items?.map((option: DropdownOption, index: number) => (
+                    <Tooltip title={option.tooltip || ''} key={index}>
+                      <MenuOption
+                        disabled={option.disabled}
+                        key={`option${index}`}
+                        active={option.active}
+                        activeColor={option.activeColor}
+                        brokenSequence={option?.brokenSequence}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          handleOptionClicked && handleOptionClicked(option)
+                          if (option?.onClick) {
+                            option.onClick()
+                            popupState.close()
+                          }
+                        }}
+                      >
+                        {option?.badge && (
+                          <ContentBadge bgColor={option?.badge?.bgColor}>
+                            {option.label && option.label[0]}
+                          </ContentBadge>
+                        )}
+                        {option?.icon?.name && (
+                          <ContentBadge bgColor={option.icon?.bgColor}>
+                            {iconLoader(
+                              option.icon.name,
+                              option?.icon?.iconSize || 12
                             )}
-                        </MenuOption>
-                      </Tooltip>
-                    )
-                  })}
+                          </ContentBadge>
+                        )}
+                        {option?.label &&
+                          setTooltipOfText(
+                            option?.label,
+                            option.color || Colors.gray40
+                          )}
+                      </MenuOption>
+                    </Tooltip>
+                  ))}
                 </MenuContainer>
               )}
             </Popover>

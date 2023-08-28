@@ -170,7 +170,9 @@ const getStaticData = ({
     },
     {
       label: 'Deploy',
-      onClick: navigateTo(path.join(navigateBasePath, applicationId, 'run-pipeline')),
+      onClick: navigateTo(
+        path.join(navigateBasePath, applicationId, 'run-pipeline')
+      ),
       active: window.location.pathname.includes('deploy'),
       activeColor: getColor('navigationActivePage'),
     },

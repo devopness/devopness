@@ -1,13 +1,14 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { navigate, NavigateOptions } from '@reach/router'
+import type { NavigateOptions } from '@reach/router'
+import { navigate } from '@reach/router'
 import path from 'path'
 
-import { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
-import { DropdownOption } from 'src/components/Dropdown'
-import { SubMenuButtonProps } from 'src/components/SubMenu'
-import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
+import type { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
+import type { DropdownOption } from 'src/components/Dropdown'
+import type { SubMenuButtonProps } from 'src/components/SubMenu'
+import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import { getColor } from 'src/helpers/theme'
-import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
+import type { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 
 export const breadcrumbFetchOptions = {
   revalidateIfStale: false,
@@ -199,6 +200,16 @@ export const getCrumbConfigurationOption = (
       },
       navigationPath: 'ssl-certificates',
     },
+    {
+      label: 'Networks',
+      icon: { name: 'network', bgColor: getColor('network'), iconSize: 18 },
+      resourceType: SdkModels.ResourceType.Network,
+      breadcrumbsStyle: {
+        borderColor: getColor('network'),
+        backgroundColor: getColor('lightNetwork'),
+      },
+      navigationPath: 'networks',
+    },
   ]
 
   return (
@@ -279,6 +290,13 @@ export const navigationModuleOptions = (
       brokenSequence: false,
       onClick: navigateTo(path.join(navigateBasePathEnvironment, 'services')),
       active: window.location.pathname.includes('services'),
+      activeColor: getColor('navigationActiveSection'),
+    },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.Network),
+      brokenSequence: false,
+      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'networks')),
+      active: window.location.pathname.includes('networks'),
       activeColor: getColor('navigationActiveSection'),
     },
   ]

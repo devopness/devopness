@@ -1,0 +1,321 @@
+import { useEffect } from 'react'
+
+import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
+
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route } from './'
+import {
+  breadcrumbFetchOptions,
+  getProfileBreadcrumb,
+  navigateTo,
+  getCrumbConfigurationOption,
+  navigationModuleOptions,
+} from './'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { Colors } from 'src/components/Dropdown'
+import { SubMenuButtonType } from 'src/components/SubMenu'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { useBreadcrumb } from 'src/redux/breadcrumb'
+import type { Params } from 'src/redux/routes/reducer'
+import useEnvironment from 'src/services/hooks/environment'
+import { useNetwork } from 'src/services/hooks/network/network'
+import type { PipelineActions } from 'src/services/hooks/pipeline'
+import usePipeline from 'src/services/hooks/pipeline'
+import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
+
+const ROUTES = [
+  '/projects/[0-9]+/environments/[0-9]+/networks[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+[/]?$',
+]
+
+interface GetStaticDataType {
+  navigateBasePath: string
+  breadcrumbNetworks: CrumbProps[]
+}
+
+interface DataProps {
+  data: GetStaticDataType
+  pipelineId: string
+  pipelineName: string
+  pipeline:
+    | (ReturnType<typeof usePipeline>['data'] & {
+        actions: PipelineActions
+      })
+    | undefined
+  network: SdkModels.Network | undefined
+  environment: SdkModels.Environment | undefined
+  userPermissions: string[]
+  networkId: string
+  networkName: string
+}
+
+interface BreadcrumbList {
+  regex: string
+  data(props: DataProps): Route
+}
+
+interface GetStaticDataProps {
+  project: SdkModels.Project | undefined
+  environment: SdkModels.Environment | undefined
+  projectId: string
+  environmentId: string
+  isProjectOwner: boolean
+}
+
+const getStaticData = ({
+  project,
+  environment,
+  projectId,
+  environmentId,
+  isProjectOwner,
+}: GetStaticDataProps): GetStaticDataType => {
+  const navigateBasePath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    'networks'
+  )
+  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+
+  const breadcrumbNetworks: CrumbProps[] = [
+    profileBreadcrumb,
+    {
+      badge: {
+        bgColor: getMiniCardBackground(Number(projectId)),
+      },
+      label: project?.name ?? 'Project',
+      onClick: isProjectOwner
+        ? navigateTo(path.join('/', 'projects', projectId))
+        : navigateTo(path.join('/', 'projects', projectId, 'environments')),
+      list: [],
+    },
+    {
+      label: environment?.name ?? 'Environment',
+      onClick: navigateTo(
+        path.join('/', 'projects', projectId, 'environments', environmentId)
+      ),
+      list: [],
+      icon: {
+        name: 'cubes',
+        bgColor: getColor('environment'),
+      },
+    },
+    {
+      label: 'Networks',
+      icon: {
+        name: 'network',
+        bgColor: getColor('network'),
+        iconSize: 20,
+      },
+      onClick: navigateTo(navigateBasePath),
+      list: navigationModuleOptions(projectId, environmentId),
+    },
+  ]
+
+  return { navigateBasePath, breadcrumbNetworks }
+}
+
+const getNetworkBreadcrumb = (): BreadcrumbList[] => {
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(
+    SdkModels.ResourceType.Network
+  )
+
+  return [
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/networks[/]?$',
+      data: ({ data }) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/networks[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: 'All networks',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'Actions',
+              borderColor: getColor(''),
+              color: getColor(''),
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
+              disabled: true,
+            },
+            {
+              label: 'ADD NETWORK',
+              backgroundColor: getColor(''),
+              borderColor: getColor(''),
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              disabled: true,
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+[/]?$',
+      data: ({ networkId, data, networkName }) => ({
+        regex: '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle: {
+            borderColor: '#786efd',
+            backgroundColor: '#f2f2fa',
+          },
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'VIEW ACTIONS',
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: undefined, // navigateTo(path.join(data.navigateBasePath, networkId, 'actions'))
+              disabled: true,
+            },
+            {
+              label: 'SETTINGS',
+              color: getColor('gray30'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              disabled: true,
+              list: [],
+            },
+            {
+              label: 'SUBNETS',
+              color: getColor('gray30'),
+              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedAuxiliary,
+              onClick: undefined, // navigateTo(path.join(data.navigateBasePath, networkId, 'subnets'))
+              disabled: true,
+            },
+            {
+              label: 'DEPLOY',
+              typeAction: SubMenuButtonType.Link,
+              onClick: undefined, // navigateTo(path.join(data.navigateBasePath, networkId, 'run-pipeline'))
+              disabled: true,
+            },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, networkId, 'edit')),
+                  disabled: true,
+                },
+                {
+                  label: 'Remove',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, networkId, 'remove')),
+                  color: Colors.failed,
+                  disabled: true,
+                },
+                {
+                  label: 'Linked resources',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath,networkId,'linked-resources')),
+                  disabled: true,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+  ]
+}
+
+export const useNetworkBreadcrumb = (
+  { projectId, ...urlParams }: Params,
+  profile: SdkModels.User | undefined,
+  location: HistoryLocationProps
+) => {
+  const environmentId = urlParams.environmentId || urlParams.collectionId
+  const networkId = urlParams.networkId || urlParams.resourceId
+  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
+
+  const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
+  const { data: environment } = useEnvironment(
+    int(environmentId),
+    breadcrumbFetchOptions
+  )
+  const { data: network } = useNetwork(int(networkId), breadcrumbFetchOptions)
+  const { setBreadcrumb } = useBreadcrumb()
+  const { data: pipeline, addPipelineAction } = usePipeline(
+    int(pipelineId),
+    breadcrumbFetchOptions
+  )
+
+  useEffect(() => {
+    const isCurrentRoute = ROUTES.some((route) =>
+      location.pathname.match(route)
+    )
+    if (!isCurrentRoute) return
+
+    const routeOptions = getNetworkBreadcrumb()
+    const currentOptions = routeOptions.find(({ regex }) =>
+      location.pathname.match(regex)
+    )
+    if (!currentOptions) return
+
+    const genericData = getStaticData({
+      project,
+      environment,
+      isProjectOwner:
+        !!project && !!profile && project.created_by_user?.id === profile.id,
+      projectId: projectId ? String(projectId) : '',
+      environmentId: environmentId ? String(environmentId) : '',
+    })
+    setBreadcrumb({
+      ...currentOptions.data({
+        data: genericData,
+        environment,
+        network: network?.data,
+        userPermissions: environment?.current_user_permissions ?? [],
+        networkId: networkId ? String(networkId) : '',
+        networkName: network?.data?.name ?? 'Network',
+        pipelineId: pipelineId ? String(pipelineId) : '',
+        pipelineName: pipeline?.name ?? 'Pipeline',
+        pipeline: { ...pipeline, actions: { addPipelineAction } },
+      }),
+      path: location.pathname,
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    location.pathname,
+    project,
+    projectId,
+    profile,
+    environment,
+    environmentId,
+    network,
+    networkId,
+    pipeline,
+    pipelineId,
+  ])
+  return {}
+}

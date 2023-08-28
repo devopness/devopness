@@ -38,7 +38,7 @@ interface ListCardsProps {
   environmentsCardData: EnvironmentCardData[]
 }
 
-const ListCards = ({ environmentsCardData }: ListCardsProps) => {
+function ListCards({ environmentsCardData }: ListCardsProps) {
   const { navigate } = useLocation()
 
   const navigateTo = (modulePath: string) => () => {
@@ -64,7 +64,7 @@ const ListCards = ({ environmentsCardData }: ListCardsProps) => {
   )
 }
 
-const EnvironmentSummary = ({ projectId }: EnvironmentProps) => {
+function EnvironmentSummary({ projectId }: EnvironmentProps) {
   const [
     environmentsCardData,
     setEnvironmentCardData,

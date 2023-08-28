@@ -48,6 +48,10 @@ const MODULE_ICONS = {
     iconName: 'key',
     bgColorIcon: getColor('sshKey'),
   },
+  [SdkModels.ResourceType.Network]: {
+    iconName: 'network',
+    bgColorIcon: getColor('network'),
+  },
 }
 
 const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) => {
@@ -68,7 +72,7 @@ interface ProgressViewerHeaderProps {
   actionId: string
 }
 
-const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
+function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
   const [
     pollData,
     setPollData,
@@ -113,8 +117,8 @@ const ProgressViewerHeader = ({ actionId }: ProgressViewerHeaderProps) => {
       statusHumanReadable: openedAction?.status_human_readable || 'Pending',
       startedAt: getFormattedDate(openedAction?.started_at),
       triggeredBy: openedAction?.triggered_from?.name || '',
-      successCounter: openedAction?.summary?.servers.completed || 0,
-      failedCounter: openedAction?.summary?.servers.failed || 0,
+      successCounter: openedAction?.summary?.targets.completed || 0,
+      failedCounter: openedAction?.summary?.targets.failed || 0,
       isLoading,
     }),
     [

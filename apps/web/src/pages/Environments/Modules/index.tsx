@@ -24,6 +24,7 @@ interface ModuleCountProps {
   daemons: number
   network_rules: number
   ssh_keys: number
+  networks: number
 }
 
 interface ModulesProps {
@@ -58,9 +59,10 @@ const defaultModuleData: ModuleCountProps = {
   daemons: 0,
   network_rules: 0,
   ssh_keys: 0,
+  networks: 0,
 }
 
-const ListCards = ({ environmentModules }: ListCardsProps) => {
+function ListCards({ environmentModules }: ListCardsProps) {
   const { navigate } = useLocation()
 
   const handleNavigateTo = (modulePath: string) => () => {
@@ -91,7 +93,7 @@ const ListCards = ({ environmentModules }: ListCardsProps) => {
   )
 }
 
-const Modules = ({ projectId, environmentId }: ModulesProps) => {
+function Modules({ projectId, environmentId }: ModulesProps) {
   const { notifyWarning } = useNotifications()
   const [
     shouldNotify,
@@ -190,6 +192,15 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       ),
       indicator: moduleData.network_rules,
     },
+    {
+      icon: 'network',
+      color: getColor('network'),
+      backgroundColor: getColor('lightNetwork'),
+      label: 'Networks',
+      pathRight: path.join(navigationBase.projectEnvironment, 'networks'),
+      pathLeft: path.join(navigationBase.projectEnvironment, 'networks', 'add'),
+      indicator: moduleData.networks,
+    },
   ]
 
   const hasActiveServers = useMemo(() => {
@@ -206,6 +217,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
       )
       setShouldNotify(false)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     environment,
   ])
@@ -221,12 +233,14 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
         cron_jobs: handleCountModuleList(environmentData.cron_jobs),
         daemons: handleCountModuleList(environmentData.daemons),
         network_rules: handleCountModuleList(environmentData.network_rules),
+        networks: handleCountModuleList(environmentData.networks),
       })
     }
 
     return () => {
       setModuleData(defaultModuleData)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     environment,
   ])
@@ -239,6 +253,7 @@ const Modules = ({ projectId, environmentId }: ModulesProps) => {
         environment_type: environment?.type,
       })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     hasActiveServers,
   ])

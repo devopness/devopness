@@ -1,22 +1,26 @@
-import React, { PropsWithChildren, memo } from 'react'
+import type { PropsWithChildren } from 'react'
+import React, { memo } from 'react'
 
 import { TableCellWrapper, TableCellIcon, TableCellValue } from './styled'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 
 interface CellWrapperProps {
   icon?: IconType
   value: any
+  iconSize?: number
   iconColor?: string
   iconBackgroundColor?: string
 }
 
-const CellWrapper = ({
+function CellWrapper({
   icon,
+  iconSize,
   value,
   iconBackgroundColor = 'transparent',
   iconColor = 'white',
   children,
-}: PropsWithChildren<CellWrapperProps>) => {
+}: PropsWithChildren<CellWrapperProps>) {
   return (
     <TableCellWrapper>
       {children ? (
@@ -26,7 +30,7 @@ const CellWrapper = ({
       ) : (
         icon && (
           <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
-            {iconLoader(icon, 12, iconColor)}
+            {iconLoader(icon, iconSize || 12, iconColor)}
           </TableCellIcon>
         )
       )}

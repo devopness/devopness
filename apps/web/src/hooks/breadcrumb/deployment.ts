@@ -211,7 +211,11 @@ const getDeploymentBreadcrumb = (
             buttonType: ButtonType.OutlinedSecondary,
             label: 'DEPLOY',
             onClick: navigateTo(
-              path.join(navigateBasePath, String(application.id), 'run-pipeline')
+              path.join(
+                navigateBasePath,
+                String(application.id),
+                'run-pipeline'
+              )
             ),
           },
         ],

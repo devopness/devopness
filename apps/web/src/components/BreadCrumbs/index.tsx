@@ -24,6 +24,10 @@ export interface CrumbAvatar {
    * Style text color
    */
   textColor?: string
+  /**
+   * Style icon size
+   */
+  iconSize?: number
 }
 
 export interface CrumbProps {
@@ -92,8 +96,8 @@ export interface BreadCrumbProps {
   isLoading?: boolean
 }
 
-const handleCrumbList = (navigateCrumbs: RenderedCrumbProps[]) => {
-  return navigateCrumbs.map((crumb, index) => (
+const handleCrumbList = (navigateCrumbs: RenderedCrumbProps[]) =>
+  navigateCrumbs.map((crumb, index) => (
     <Crumb
       key={`crumb${index + 1}`}
       index={index + 1}
@@ -101,7 +105,6 @@ const handleCrumbList = (navigateCrumbs: RenderedCrumbProps[]) => {
       crumbValue={crumb}
     />
   ))
-}
 
 const borderVariants = {
   hidden: { x: '-100%' },
@@ -139,7 +142,7 @@ const bottleLineVariants = {
   },
 }
 
-export const BreadCrumbs = ({
+export function BreadCrumbs({
   navigateCrumbs,
   borderColor,
   backgroundColor,
@@ -147,7 +150,7 @@ export const BreadCrumbs = ({
   theme,
   isLoading = false,
   imageOnClick,
-}: BreadCrumbProps) => {
+}: BreadCrumbProps) {
   const [
     renderedNavigateCrumbs,
     setRenderedNavigateCrumbs,
