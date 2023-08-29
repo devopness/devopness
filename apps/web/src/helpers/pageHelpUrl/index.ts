@@ -105,35 +105,13 @@ function formatDocFilename({
   return `${operation}-${singularizeModelName(model as string)}`
 }
 
-/**
- * The `urlResolve()` method resolves a target URL relative to a base URL in a
- * manner similar to that of a web browser resolving an anchor tag.
- *
- * Examples:
- *
- * urlResolve('http://example.com/', '/one');    // 'http://example.com/one'
- * urlResolve('http://example.com/one', '/two'); // 'http://example.com/two'
- *
- * Code obtained from NodeJS documentation @ GitHub: https://github.com/nodejs/node/blob/48345d0f6212d0c21922b5119c43c035013b7c5e/doc/api/url.md?plain=1#L1695-LL1711
- *
- * @param from The base URL to use if `to` is a relative URL
- * @param to The target URL to resolve
- */
-function urlResolve(from: string, to: string) {
-  const resolvedUrl = new URL(to, new URL(from, 'resolve://'))
-  if (resolvedUrl.protocol === 'resolve:') {
-    // `from` is a relative URL.
-    const { pathname, search, hash } = resolvedUrl
-    return pathname + search + hash
-  }
-  return resolvedUrl.toString()
-}
-
 function buildHelpLinkFromUrl(pageUrl: string = location.pathname) {
-  return urlResolve(
-    process.env.SITE_URL,
-    path.join('docs', buildHelpPathname(pageUrl))
+  const docsUrl = new URL(process.env.DEVOPNESS_URL_DOCS)
+  const postUrl = new URL(
+    path.join(docsUrl.pathname, buildHelpPathname(pageUrl)),
+    docsUrl.origin
   )
+  return postUrl.href + '/'
 }
 
 function buildHelpPathname(pageUrl: string = location.pathname) {

@@ -2,10 +2,10 @@ import React from 'react'
 
 import ProviderForm from './Forms/ProviderForm'
 import SelfHostedForm from './Forms/SelfHostedForm'
-import type { SpecificationsStepProps} from './New.types';
+import type { SpecificationsStepProps } from './New.types'
 import { ProvidersAcronym } from './New.types'
 
-const SpecificationsStep2 = ({ provider }: SpecificationsStepProps) => {
+function SpecificationsStep2({ provider }: SpecificationsStepProps) {
   if (
     [
       ProvidersAcronym.AWS,

@@ -1,10 +1,7 @@
-import {
-  DevopnessApiClient,
-  ApiResponse,
-  SdkExceptions,
-  SdkModels,
-} from '@devopness/sdk-js'
-import { of, from, EMPTY, Observable } from 'rxjs'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { DevopnessApiClient } from '@devopness/sdk-js'
+import type { Observable } from 'rxjs'
+import { of, from, EMPTY } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
 
 import { users } from '.'
@@ -19,13 +16,11 @@ import {
 import { setIsLogged, setPaymentRequired } from 'src/redux/auth/constants'
 import { resetState } from 'src/redux/constants'
 
-const BASE_URL = process.env.API_BASE_URL
+const BASE_URL = process.env.DEVOPNESS_URL_API
 
 const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
 
-export default devopnessApi
-
-export const handleApiMutate = async <Success, Error>(
+const handleApiMutate = async <Success, Error>(
   fetcher: () => Promise<Success> | Promise<Error>,
   callbackSuccess?: (response: Awaited<Success> | any) => void,
   callbackError?: (response: Error) => void
@@ -53,7 +48,7 @@ const refreshHandler = () => {
   return from(promise).pipe(map((item) => cookieHandler(item.data)))
 }
 
-export interface HandleApiResponseOptions<T> {
+interface HandleApiResponseOptions<T> {
   handleResponse: (response: ApiResponse<T>) => ApiResponse<T> | T
 }
 
@@ -74,18 +69,12 @@ function handleApiResponse<T>(
     return from(promise())
   } else {
     return from(promise()).pipe(
-      map((response: ApiResponse<T>) => {
-        return callbackSuccess(options.handleResponse(response))
-      }),
-      catchError((error: SdkExceptions.ApiError<T>) => {
-        return errorControl(
-          error,
-          promise,
-          callbackSuccess,
-          callbackError,
-          options
-        )
-      })
+      map((response: ApiResponse<T>) =>
+        callbackSuccess(options.handleResponse(response))
+      ),
+      catchError((error: SdkExceptions.ApiError<T>) =>
+        errorControl(error, promise, callbackSuccess, callbackError, options)
+      )
     )
   }
 }
@@ -160,4 +149,6 @@ function errorControl<T>(
   }
 }
 
-export { setApiAccessToken, handleApiResponse, refreshHandler }
+export type { HandleApiResponseOptions }
+export { setApiAccessToken, handleApiResponse, refreshHandler, handleApiMutate }
+export default devopnessApi

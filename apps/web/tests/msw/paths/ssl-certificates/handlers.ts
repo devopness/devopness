@@ -3,7 +3,7 @@ import { rest } from 'msw'
 import { sslCertificateResponseMock } from './responseMocks'
 
 export const getSslCertificateById = rest.get(
-  `${process.env.API_BASE_URL}/ssl-certificates/:sslCertificateId`,
+  `${process.env.DEVOPNESS_URL_API}/ssl-certificates/:sslCertificateId`,
   (req, res, ctx) => {
     switch (req.params.sslCertificateId) {
       case '1':

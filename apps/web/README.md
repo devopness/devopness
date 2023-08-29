@@ -9,7 +9,9 @@ By streamlining essential DevOps practices we're making first-class software dep
 This project is the `Devopness` frontend web application.
 
 # Development & Testing - Docker, recommended
+
 ## Prerequisites
+
 - [Docker](https://www.docker.com/products/docker-desktop/)
 - [make](https://www.gnu.org/software/make/)
   - `make` is pre-installed in most Linux systems.
@@ -21,7 +23,9 @@ This project is the `Devopness` frontend web application.
   - [nvm](https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating) is recommended, as it makes it easier to switch between `Node.js` versions
 
 ## Setup local environment
+
 Build dev image with development tools similar to tech stack used in CI/CD:
+
 ```bash
 # just build the dev image. Once this succeeds an image will be available
 # with dependencies already installed in `node_modules` folder
@@ -35,11 +39,13 @@ make build
 
 Make sure you have a valid `.env` file and adjust its variable values, if needed.
 If a `.env` file is not present in your local environment, just copy `.env.example` to create a `.env`:
+
 ```bash
 cp .env.example .env
 ```
 
 ## Run tests in local environment
+
 ```bash
 # run tests, using image built with `make build-dev`
 # if image is not built, this command will build it
@@ -47,6 +53,7 @@ make test
 ```
 
 ## Run the application in dev mode
+
 ```bash
 # start the application in dev mode with hot reload enabled
 make dev
@@ -70,7 +77,7 @@ make dev
 **Example:**
 
 ```
-API_BASE_URL="https://staging-api.devopness.com"
+DEVOPNESS_URL_API="https://staging-api.devopness.com"
 ```
 
 > Note: The application needs to be rebuilt and restarted in order to have the changes reloaded from the `.env` file. Please, check out the next section for commands for that.

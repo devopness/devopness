@@ -21,12 +21,12 @@ import { useUserBilling } from 'src/services/hooks/user/userBilling'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-export interface CloudProviderOptions {
+interface CloudProviderOptions {
   label: string
   value: string
 }
 
-export type BillingAndPlansEditProps = Omit<RouteComponentProps, 'location'> & {
+type BillingAndPlansEditProps = Omit<RouteComponentProps, 'location'> & {
   location?: HistoryLocationProps & { state?: { failed_operation?: boolean } }
 }
 
@@ -34,7 +34,7 @@ function parsePreviousTitle(title: string) {
   return title.replaceAll('- Devopness', '').trim()
 }
 
-const Edit = (props: BillingAndPlansEditProps) => {
+function Edit(props: BillingAndPlansEditProps) {
   const urlSearchParams = new URLSearchParams(location.search)
   const { data: userBilling, isLoading: isLoadingSubscription } =
     useUserBilling()
@@ -89,7 +89,7 @@ const Edit = (props: BillingAndPlansEditProps) => {
         )}
         <Text
           title="Subscription plan"
-          subTitle={`Find the perfect plan by reviewing the features and options available on our <a href="${process.env.SITE_URL}/pricing" target="_blank">pricing page</a>`}
+          subTitle={`Find the perfect plan by reviewing the features and options available on our <a href="${process.env.DEVOPNESS_URL_SITE}/pricing" target="_blank">pricing page</a>`}
         />
         <MultipleFieldWrapper>
           <FieldWrapper size={48}>
@@ -164,4 +164,5 @@ const Edit = (props: BillingAndPlansEditProps) => {
   )
 }
 
+export type { CloudProviderOptions, BillingAndPlansEditProps }
 export default Edit

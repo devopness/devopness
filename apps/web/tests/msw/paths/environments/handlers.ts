@@ -3,7 +3,7 @@ import { rest } from 'msw'
 import { environmentResponseMock } from './responseMocks'
 
 export const getEnvironmentById = rest.get(
-  `${process.env.API_BASE_URL}/environments/:environmentId`,
+  `${process.env.DEVOPNESS_URL_API}/environments/:environmentId`,
   (req, res, ctx) => {
     switch (req.params.environmentId) {
       case '1':

@@ -8,7 +8,6 @@ import { Grid } from '@material-ui/core'
 
 import {
   MainContainer,
-  Switch,
   ContainerForm,
   GridButtons,
   RightButton,
@@ -44,7 +43,7 @@ const defaultInitialAlertState: AlertStateProps = {
   message: '',
 }
 
-const SignUp = () => {
+function SignUp() {
   const [
     displayAlert,
     setDisplayAlert,
@@ -193,13 +192,13 @@ const SignUp = () => {
                     { text: 'I agree to the ' },
                     {
                       text: 'Terms of Service',
-                      link: process.env.TERMS_OF_SERVICE_URL,
+                      link: process.env.DEVOPNESS_URL_TERMS_OF_SERVICE,
                       isExternalUrl: true,
                     },
                     { text: ' and ' },
                     {
                       text: 'Privacy Policy',
-                      link: process.env.PRIVACY_POLICY_URL,
+                      link: process.env.DEVOPNESS_URL_PRIVACY_POLICY,
                       isExternalUrl: true,
                     },
                   ]}

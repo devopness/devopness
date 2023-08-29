@@ -72,13 +72,13 @@ function NetworkRule({ environmentId }: NetworkProps) {
       accessor: 'cidr_block',
       Header: 'CIDR Block',
       Cell: ({ row }) =>
-        ('cidr_block' in row.original.provision_input.settings ? (
+        'cidr_block' in row.original.provision_input.settings ? (
           <CopyToClipboard index={`command${row.index}`}>
             {row.original.provision_input.settings.cidr_block}
           </CopyToClipboard>
         ) : (
           <></>
-        )),
+        ),
     },
     {
       accessor: 'actions',

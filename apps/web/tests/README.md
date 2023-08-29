@@ -21,6 +21,7 @@ On this directory has all configurations for `MSW`, `Custom Render` and all `Int
 The [MSW (Mock Service Worker)](https://mswjs.io/) is a tooling to help with mocking of API's, it intercept the request and returns a response with mocked data, this is helpful because isn't necessary mock `axios`, `fetcher` or another libs that handle with requests. Also is possible to add some business logics to handle with requests.
 
 ### How to create a new handler to MSW
+
 #### 1. Create a new folder in `/msw/paths` directory
 
 To create a new handler, create a new folder in [`/msw/paths`](./msw/paths/) directory, the name of the folder must be the path of the request, for example, if the request is `https://api.devopness.com/users`, the folder name must be `users`.
@@ -38,7 +39,7 @@ import { makeUrl } from 'src/helpers/makeUrl'
 
 export const getUserById = rest.get(
   // The `makeUrl` function is used to safely concatenate urls
-  `${process.env.API_BASE_URL}/users/:userId`,
+  `${process.env.DEVOPNESS_URL_API}/users/:userId`,
   (req, res, ctx) => {
     switch (req.params.userId) {
       case '1':
@@ -160,8 +161,6 @@ describe('MyComponent', () => {
 - src/pages/Applications/SSL/Details/index.tsx
 
 - tests/integration/Applications/SSL/Details/index.test.tsx
-
-
 
 ## How run the tests
 

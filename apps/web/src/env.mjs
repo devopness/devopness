@@ -1,25 +1,30 @@
-import { z } from "zod";
+import { z } from 'zod'
 
-export const envVariables = z.object({
-  API_BASE_URL: z.string().url(),
-  SITE_URL: z.string().url(),
-  PRIVACY_POLICY_URL: z.string().url(),
-  TERMS_OF_SERVICE_URL: z.string().url(),
+const envVariables = z.object({
+  DEVOPNESS_URL_API: z.string().url(),
+  DEVOPNESS_URL_SITE: z.string().url(),
+  DEVOPNESS_URL_DOCS: z.string().url(),
+  DEVOPNESS_URL_PRICING: z.string().url(),
+  DEVOPNESS_URL_PRIVACY_POLICY: z.string().url(),
+  DEVOPNESS_URL_TERMS_OF_SERVICE: z.string().url(),
+  DEVOPNESS_URL_ASSETS: z.string().url().optional(),
   ANALYTICS_SEGMENT_WRITE_KEY: z.string().optional(),
-  ASSETS_BASE_URL: z.string().url().optional()
-});
+})
 
-const shouldSkipValidation = !!process.env.SKIP_ENV_VALIDATION &&
-  process.env.SKIP_ENV_VALIDATION !== "false" &&
-  process.env.SKIP_ENV_VALIDATION !== "0"
+const shouldSkipValidation =
+  !!process.env.SKIP_ENV_VALIDATION &&
+  process.env.SKIP_ENV_VALIDATION !== 'false' &&
+  process.env.SKIP_ENV_VALIDATION !== '0'
 
 if (!shouldSkipValidation) {
-  const parsed = envVariables.safeParse(process.env);
+  const parsed = envVariables.safeParse(process.env)
   if (parsed.success === false) {
     console.error(
-      "❌ Invalid environment variables:",
+      '❌ Invalid environment variables:',
       parsed.error.flatten().fieldErrors
-    );
-    throw new Error("Invalid environment variables");
+    )
+    throw new Error('Invalid environment variables')
   }
 }
+
+export { envVariables }
