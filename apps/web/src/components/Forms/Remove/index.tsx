@@ -33,6 +33,7 @@ type RemoveFormProps = {
     | 'ssh-keys'
     | 'members'
     | 'team-memberships'
+    | 'networks'
   resourceId?: number
   subResourceType?: 'variables' | 'ssl-certificates' | 'pipelines' | 'files'
   subResourceId?: number

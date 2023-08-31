@@ -29,6 +29,7 @@ import int from 'src/utils/int'
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/remove[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -166,10 +167,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
       data: ({ networkId, data, networkName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+[/]?$',
         meta: {
-          breadcrumbsStyle: {
-            borderColor: '#786efd',
-            backgroundColor: '#f2f2fa',
-          },
+          breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
           subcrumbs: [
             {
@@ -231,9 +229,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 },
                 {
                   label: 'Remove',
-                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, networkId, 'remove')),
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkId, 'remove')
+                  ),
                   color: Colors.failed,
-                  disabled: true,
                 },
                 {
                   label: 'Linked resources',
@@ -243,6 +242,39 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/remove[/]?$',
+      data: ({ networkId, data, networkName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            { label: 'Remove', list: [] },
+          ],
+          submenuButtons: [],
         },
       }),
     },
@@ -294,10 +326,10 @@ export const useNetworkBreadcrumb = (
       ...currentOptions.data({
         data: genericData,
         environment,
-        network: network?.data,
+        network: network,
         userPermissions: environment?.current_user_permissions ?? [],
         networkId: networkId ? String(networkId) : '',
-        networkName: network?.data?.name ?? 'Network',
+        networkName: network?.name ?? 'Network',
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         pipeline: { ...pipeline, actions: { addPipelineAction } },

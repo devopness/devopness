@@ -1,13 +1,13 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Input } from 'src/components/Forms'
 import DynamicField from 'src/components/Forms/DynamicField'
 
 interface CredentialStepProps {
-  credentials: SdkModels.CloudProviderCredentialSettings[]
+  credentials: SdkModels.CloudProviderInputSettings[]
 }
 
 enum FieldType {
@@ -17,7 +17,7 @@ enum FieldType {
   text = 'text',
 }
 
-const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
+function CredentialStep({ credentials: settings }: CredentialStepProps) {
   const normalizedSettings = settings.map(
     ({ name, validation, default_value, name_human_readable, sensitive }) => ({
       name,
@@ -88,20 +88,18 @@ const CredentialStep = ({ credentials: settings }: CredentialStepProps) => {
           validation,
           name_human_readable,
           sensitive,
-        }) => {
-          return (
-            <DynamicField
-              defaultValue={defaultValue}
-              validation={validation}
-              key={name}
-              name={name}
-              sensitive={sensitive}
-              form={form}
-              error={form.errors[name]}
-              label={{ value: name_human_readable }}
-            />
-          )
-        }
+        }) => (
+          <DynamicField
+            defaultValue={defaultValue}
+            validation={validation}
+            key={name}
+            name={name}
+            sensitive={sensitive}
+            form={form}
+            error={form.errors[name]}
+            label={{ value: name_human_readable }}
+          />
+        )
       )}
     </>
   )

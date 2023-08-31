@@ -72,7 +72,7 @@ function NetworkDetails({ networkId }: NetworkProps) {
 
   return (
     <>
-      <ViewDetails data={formatDetailsToComponent(network?.data)} />
+      <ViewDetails data={formatDetailsToComponent(network)} />
     </>
   )
 }

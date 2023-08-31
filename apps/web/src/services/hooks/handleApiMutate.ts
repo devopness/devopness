@@ -1,5 +1,9 @@
 import { useState } from 'react'
 
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
+
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import { useAuth } from 'src/redux/auth'
 
 export const useHandleApiMutate = () => {
@@ -8,22 +12,39 @@ export const useHandleApiMutate = () => {
     isMutating,
     setIsMutating,
   ] = useState(false)
+  const { notifyError, notifySuccess } = useNotifications()
+  const { navigate } = useLocation()
+
+  const callbackSuccessDefault = (response: ApiResponse<void>) => {
+    if (response?.actionId) return navigate(`/actions/${response.actionId}`)
+
+    notifySuccess('Operation completed successfully')
+    navigate('../')
+  }
+  const callbackErrorDefault = (response: SdkExceptions.ApiError<any>) => {
+    notifyError(response.message)
+  }
+
   return {
     isMutating,
     apiMutate: async <Success, Error>(
       fetcher: () => Promise<Success> | Promise<Error>,
-      callbackSuccess?: (response: Awaited<Success> | any) => void,
-      callbackError?: (response: Error) => void
+      callbackSuccess: (
+        response: Awaited<Success> | any
+      ) => void = callbackSuccessDefault,
+      callbackError: (
+        response: SdkExceptions.ApiError<any>
+      ) => void = callbackErrorDefault
     ) => {
       try {
         setIsMutating(true)
         const response = await fetcher()
-        return callbackSuccess && callbackSuccess(response as Awaited<Success>)
+        return callbackSuccess(response as Awaited<Success>)
       } catch (error) {
         if ((error as any)?.status === 402) {
           return requireUserPayment({ isPaymentRequired: true })
         }
-        return callbackError && callbackError(error as Error)
+        return callbackError(error as SdkExceptions.ApiError<any>)
       } finally {
         setIsMutating(false)
       }

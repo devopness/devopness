@@ -52,6 +52,11 @@ const MODULE_ICONS = {
     iconName: 'network',
     bgColorIcon: getColor('network'),
   },
+  // TODO: Fix 'iconName' and 'bgColorIcon' once 'Subnet' is implemented in front-end
+  [SdkModels.ResourceType.Subnet]: {
+    iconName: 'network',
+    bgColorIcon: getColor('network'),
+  },
 }
 
 const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) => {

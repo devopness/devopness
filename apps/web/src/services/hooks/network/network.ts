@@ -1,8 +1,9 @@
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from '../../devopness/api'
+import { useHandleApiMutate } from '../handleApiMutate'
 
 const fetcher = async (networkId: number) =>
   devopnessApi.networks.getNetwork(networkId)
@@ -11,6 +12,7 @@ function useNetwork(
   networkId: number | null | undefined,
   options: SWRConfiguration = {}
 ) {
+  const { apiMutate } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Network>>(
     networkId
       ? [
@@ -22,9 +24,20 @@ function useNetwork(
     options
   )
 
+  const remove = async (
+    data: { resourceId: number },
+    callbackSuccess?: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+  ) => {
+    const { resourceId: networkId } = data
+
+    apiMutate(() => devopnessApi.networks.deleteNetwork(networkId))
+  }
+
   return {
-    data: data,
+    data: data?.data,
     isLoading: !error && !data,
+    remove,
     isError: error,
     isValidating,
   }

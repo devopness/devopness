@@ -62,6 +62,7 @@ export const ResourceTypeInAppToResourceTypeInApiMapper = {
   teams: 'team',
   'team-memberships': 'team',
   variables: 'variable',
+  networks: 'network',
 } as const
 
 export type ResourceTypesInApp =
@@ -112,6 +113,7 @@ export const resourceTypeHumanReadable = {
   steps: 'Pipeline Step',
   servers: 'Server',
   'team-memberships': 'Team membership',
+  networks: 'Network',
 } as const
 
 export const resourceTypeToIconMapper = {
