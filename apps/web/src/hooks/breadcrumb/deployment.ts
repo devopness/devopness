@@ -122,7 +122,7 @@ const getDeploymentBreadcrumb = (
     {
       label: 'Deploy',
       onClick: navigateTo(
-        path.join(navigateBasePath, String(application.id), 'deploy')
+        path.join(navigateBasePath, String(application.id), 'run-pipeline')
       ),
     },
     {
