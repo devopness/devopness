@@ -906,7 +906,7 @@ function Router() {
                         Component={ConfigurationFiles.Summary}
                         fallback={
                           <LoadingTable
-                            cells={loadingTableCells.application_config_files}
+                            cells={loadingTableCells.config_files}
                           />
                         }
                       />
@@ -937,9 +937,7 @@ function Router() {
                         path="/variables"
                         Component={Variables.Summary}
                         fallback={
-                          <LoadingTable
-                            cells={loadingTableCells.application_config_files}
-                          />
+                          <LoadingTable cells={loadingTableCells.variables} />
                         }
                       />
                       <RouteWrapper
@@ -1086,7 +1084,7 @@ function Router() {
                           Component={ConfigurationFiles.Summary}
                           fallback={
                             <LoadingTable
-                              cells={loadingTableCells.application_config_files}
+                              cells={loadingTableCells.config_files}
                             />
                           }
                         />
@@ -1120,9 +1118,7 @@ function Router() {
                           path="/"
                           Component={Variables.Summary}
                           fallback={
-                            <LoadingTable
-                              cells={loadingTableCells.application_config_files}
-                            />
+                            <LoadingTable cells={loadingTableCells.variables} />
                           }
                         />
                         <RouteWrapper
@@ -1162,7 +1158,7 @@ function Router() {
                             fallback={
                               <LoadingTable
                                 cells={
-                                  loadingTableCells.application_deploymnets
+                                  loadingTableCells.application_deployments
                                 }
                               />
                             }

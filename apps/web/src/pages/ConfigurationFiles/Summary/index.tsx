@@ -35,12 +35,12 @@ interface ConfigFilesProps {
   serviceId: string
 }
 
-const ConfigurationFiles = ({
+function ConfigurationFiles({
   projectId,
   environmentId,
   applicationId,
   serviceId,
-}: ConfigFilesProps) => {
+}: ConfigFilesProps) {
   const [
     tableData,
     setTableData,
@@ -163,13 +163,11 @@ const ConfigurationFiles = ({
       {
         accessor: 'key',
         Header: 'File',
-        Cell: (data) => {
-          return (
-            <CopyToClipboard index={`file${data.row.index}`}>
-              {data.row.original.key}
-            </CopyToClipboard>
-          )
-        },
+        Cell: (data) => (
+          <CopyToClipboard index={`file${data.row.index}`}>
+            {data.row.original.key}
+          </CopyToClipboard>
+        ),
       },
       {
         accessor: 'created_at',
@@ -190,24 +188,22 @@ const ConfigurationFiles = ({
       {
         accessor: 'actions',
         Header: '',
-        Cell: (data) => {
-          return (
-            <ActionsContainer key={data.row.id}>
-              <Button
-                type="button"
-                typeSize="medium"
-                buttonType={ButtonType.OutlinedSecondary}
-                onClick={() => {
-                  navigate(
-                    `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/files/${data.row.original.id}/`
-                  )
-                }}
-              >
-                DETAILS
-              </Button>
-            </ActionsContainer>
-          )
-        },
+        Cell: (data) => (
+          <ActionsContainer key={data.row.id}>
+            <Button
+              type="button"
+              typeSize="medium"
+              buttonType={ButtonType.OutlinedSecondary}
+              onClick={() => {
+                navigate(
+                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/files/${data.row.original.id}/`
+                )
+              }}
+            >
+              DETAILS
+            </Button>
+          </ActionsContainer>
+        ),
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -228,7 +224,7 @@ const ConfigurationFiles = ({
           isLoading={
             isLoadingConfigFilesByApplication && isLoadingConfigFilesByService
           }
-          loadingTableCells={loadingTableCells.application_config_files}
+          loadingTableCells={loadingTableCells.config_files}
           isEmpty={
             !configFilesbyApplication?.data?.length &&
             !configFilesbyService?.data?.length

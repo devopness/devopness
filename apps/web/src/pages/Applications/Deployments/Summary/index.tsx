@@ -31,7 +31,7 @@ interface DeploymentsProps {
   applicationId: string
 }
 
-const Deployments = ({ applicationId }: DeploymentsProps) => {
+function Deployments({ applicationId }: DeploymentsProps) {
   const [
     tableData,
     setTableData,
@@ -177,23 +177,21 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
       {
         accessor: 'actions',
         Header: '',
-        Cell: (data) => {
-          return (
-            <ActionsContainer key={data.row.id}>
-              <Button
-                type="button"
-                typeSize="medium"
-                onClick={() => {
-                  if (data.row.original.id) {
-                    navigate(`/actions/${data.row.original.id}/`)
-                  }
-                }}
-              >
-                LOGS
-              </Button>
-            </ActionsContainer>
-          )
-        },
+        Cell: (data) => (
+          <ActionsContainer key={data.row.id}>
+            <Button
+              type="button"
+              typeSize="medium"
+              onClick={() => {
+                if (data.row.original.id) {
+                  navigate(`/actions/${data.row.original.id}/`)
+                }
+              }}
+            >
+              LOGS
+            </Button>
+          </ActionsContainer>
+        ),
       },
     ],
     [
@@ -212,7 +210,7 @@ const Deployments = ({ applicationId }: DeploymentsProps) => {
   return (
     <TableWrapper
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.application_deploymnets}
+      loadingTableCells={loadingTableCells.application_deployments}
       isEmpty={!applicationDeployments?.data?.length}
       emptyData={{
         image: EMPTY_APPLICATIONS,

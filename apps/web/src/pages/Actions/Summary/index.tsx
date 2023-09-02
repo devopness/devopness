@@ -40,12 +40,13 @@ interface ActionsSummaryProps {
   resourceId?: string
   pipelineId?: string
 }
-const ActionsSummary = ({
+
+function ActionsSummary({
   environmentId,
   resourceType,
   resourceId,
   pipelineId,
-}: ActionsSummaryProps) => {
+}: ActionsSummaryProps) {
   const currentResourceType = pipelineId ? 'pipelines' : resourceType
   const currentResourceId = pipelineId ? pipelineId : resourceId
   const [
@@ -151,7 +152,11 @@ const ActionsSummary = ({
   return (
     <TableWrapper
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.actions}
+      loadingTableCells={
+        resourceId
+          ? loadingTableCells.actions_by_resource_id
+          : loadingTableCells.actions
+      }
       isEmpty={!actions?.data?.length}
       emptyData={{
         image: EMPTY_APPLICATIONS,

@@ -2,15 +2,28 @@ import { HeaderVariation, RowVariation } from 'src/components/Table/Loading'
 
 const loadingTableCells = {
   actions: [
-    { name: `NAME`, rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: `NAME`, rowVariation: RowVariation.BAR_EFFECT },
     {
-      name: 'ACTION TYPE',
-      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+      name: 'OPERATION',
+      rowVariation: RowVariation.BAR_EFFECT,
     },
     { name: 'STATUS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
-    { name: 'START TIME', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
-    { name: 'DURATION', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
-    { name: '', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'START TIME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'DURATION', rowVariation: RowVariation.ONE_BUTTON_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  actions_by_resource_id: [
+    {
+      name: 'OPERATION',
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
+    { name: 'STATUS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'START TIME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'DURATION', rowVariation: RowVariation.ONE_BUTTON_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,
@@ -37,7 +50,7 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
-  application_deploymnets: [
+  application_deployments: [
     { name: 'STATUS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'START TIME', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'DURATION', rowVariation: RowVariation.ONE_BUTTON_EFFECT },
@@ -48,10 +61,21 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
-  application_pipelines: [
-    { name: 'STEPS', rowVariation: RowVariation.BAR_EFFECT },
+  variables: [
+    { name: 'KEY', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'TARGET', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'VALUE', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: '',
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      alignEnd: true,
+    },
+  ],
+  pipeline_steps: [
+    { name: 'STEPS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'COMMAND', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'UPDATED AT', rowVariation: RowVariation.BAR_EFFECT },
+    { name: '', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,
@@ -59,21 +83,21 @@ const loadingTableCells = {
     },
   ],
   pipelines: [
-    { name: 'STEPS', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'COMMAND', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'NAME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'OPERATION TYPE', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'UPDATED AT', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
-      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
       alignEnd: true,
     },
   ],
-  application_config_files: [
+  config_files: [
     { name: 'FILE', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
-      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
+      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
       alignEnd: true,
     },
   ],

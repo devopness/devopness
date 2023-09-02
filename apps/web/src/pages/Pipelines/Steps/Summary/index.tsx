@@ -33,7 +33,7 @@ interface StepData {
   trigger_order: number
 }
 
-const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
+function PipelineSteps({ pipelineId }: PipelineStepsProps) {
   const { notifyError } = useNotifications()
   const [
     isDragging,
@@ -191,7 +191,7 @@ const PipelineSteps = ({ pipelineId }: PipelineStepsProps) => {
     <>
       <TableWrapper
         isLoading={isLoading}
-        loadingTableCells={loadingTableCells.application_pipelines}
+        loadingTableCells={loadingTableCells.pipeline_steps}
         isEmpty={!pipeline?.steps?.length}
         emptyData={{
           image: EMPTY_APPLICATIONS,
