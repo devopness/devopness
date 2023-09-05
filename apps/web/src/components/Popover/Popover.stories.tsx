@@ -66,8 +66,9 @@ function Default(args: any) {
           open={open}
           anchorOrigin={anchorOrigin}
           transformOrigin={transformOrigin}
+          title={args.title}
         >
-          <iframe src={args.link} width={339} height={440} />
+          <iframe src={args.link} />
         </Popover>
       </>
       <div ref={boxRef}>
@@ -169,7 +170,8 @@ function Default(args: any) {
 }
 
 Default.args = {
-  link: 'https://www.devopness.com/',
+  link: process.env.DEVOPNESS_URL_SITE,
+  title: 'Help Documentation',
 }
 
 export { Default }

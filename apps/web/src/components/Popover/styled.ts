@@ -1,23 +1,45 @@
-import { Popover, styled } from '@material-ui/core'
+import { Popover } from '@material-ui/core'
+import { getColor, getFont } from 'src/helpers/theme'
+import styled from 'styled-components'
 
-const Container = styled(Popover)({
-  '& .MuiPopover-paper': {
-    background: '#ffffff',
-    marginTop: '10px',
-    padding: '15px 24px 15px 24px',
-    height: '494px',
-    width: '359px',
-    'border-radius': '8px',
-    'box-shadow': 'rgba(0, 0, 0, 0.15) 0px 0px 30px 0px',
-  },
-})
+const Container = styled(Popover)`
+  & .MuiPopover-paper {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    margin-top: 10px;
+    height: 510px;
+    width: 359px;
+    border-radius: 0.625rem; /* 0.625rem => 10px */
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 30px 0px;
+  }
 
-const Header = styled('div')({
-  display: 'flex',
-  width: '100%',
-  'justify-content': 'end',
-  'align-items': 'center',
-  'margin-bottom': '5px',
-})
+  & iframe {
+    border: none;
+    flex: 1;
+  }
+`
 
-export { Container, Header }
+const Header = styled.div<{ justifyContent: 'space-between' | 'end' }>`
+  display: flex;
+  width: 100%;
+  justify-content: ${({ justifyContent }) => justifyContent};
+  align-items: center;
+  padding: 15px;
+  box-sizing: border-box;
+  gap: 15px;
+
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-color: ${getColor('tailwind.gray.100')};
+`
+
+const Title = styled.span`
+  font-family: ${getFont('robotoMontserrat')};
+  font-size: 1rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: ${getColor('tailwind.gray.700')};
+`
+
+export { Container, Header, Title }

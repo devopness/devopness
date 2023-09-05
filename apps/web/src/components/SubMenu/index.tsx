@@ -172,8 +172,13 @@ function SubMenu({ navigateCrumbs, navigateButtons }: SubMenuProps) {
 
   return (
     <Container>
-      <Popover anchorEl={anchorEl} onClose={handleClose} open={open}>
-        <iframe src={buildHelpLinkFromUrl()} width={'100%'} height={440} />
+      <Popover
+        title="Help Documentation"
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        open={open}
+      >
+        <iframe src={buildHelpLinkFromUrl()} />
       </Popover>
       <NavigateWrapper>
         {navigateCrumbs &&
