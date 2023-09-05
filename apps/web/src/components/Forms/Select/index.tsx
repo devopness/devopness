@@ -1,9 +1,7 @@
-import React, { memo, useCallback } from 'react'
-import {
-  createFilter,
-  OptionTypeBase,
-  Props as SelectProps,
-} from 'react-select'
+import React, { memo, useCallback, useEffect } from 'react'
+import { useFormContext } from 'react-hook-form'
+import type { OptionTypeBase, Props as SelectProps } from 'react-select'
+import { createFilter } from 'react-select'
 
 import {
   Option,
@@ -15,8 +13,9 @@ import {
 } from './CustomComponents'
 import { ReactSelect, Container } from './styled'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
+import { isDefined } from 'src/utils/type-guards'
 
-export interface OptionProps {
+interface OptionProps {
   icon?: string
   iconSize?: number
   value: any
@@ -25,18 +24,37 @@ export interface OptionProps {
 }
 
 interface SelectComponentProps extends SelectProps<OptionTypeBase> {
+  inputref?: React.RefObject<HTMLSelectElement>
   options: OptionProps[]
   className?: string
-  placeholder?: string
   name: string
   isLoading?: boolean
-  error?: any
+  /** Renders the following error formats, by first match:
+   *
+   * 1. { type: 'required' }
+   *
+   * 2. { message: string  }
+   *
+   * 3. { errors: { message: string } } [1]
+   *
+   * [1] API Error response
+   */
+  error?:
+    | { type: 'required' }
+    | { message: string }
+    | { errors: { message: string } }
+    | Record<string, any>
+    | null
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string
   }
   disabled?: boolean
   readOnly?: boolean
+  /** When enabled, will set defaultValue if a single option is available */
+  shouldAutoSelectSingleOption?: boolean
+  /** Whether the menu should remain open/closed */
+  openMenu?: boolean
 }
 
 const reactSelectCustomComponents = {
@@ -49,19 +67,20 @@ const reactSelectCustomComponents = {
   LoadingIndicator: () => null,
 }
 
-const Select = ({
+function Select({
   inputref,
   className,
   readOnly,
   disabled,
-  options,
-  name,
-  isLoading,
-  placeholder,
   error,
-  publicStyle,
+  shouldAutoSelectSingleOption = true,
+  defaultValue,
+  options,
+  openMenu,
+  placeholder,
   ...restProps
-}: SelectComponentProps) => {
+}: SelectComponentProps) {
+  const { setValue, getValues, clearErrors } = useFormContext()
   const customStyles = {
     control: (base: any) => ({
       ...base,
@@ -80,7 +99,7 @@ const Select = ({
       height: '13px',
       fontFamily: 'Roboto',
       fontSize: '13px',
-      fontStyle: publicStyle?.fontStylePlaceholder,
+      fontStyle: restProps.publicStyle?.fontStylePlaceholder,
     }),
   }
 
@@ -103,6 +122,28 @@ const Select = ({
     matchFrom: 'any',
   })
 
+  const shouldGetFirstOption =
+    shouldAutoSelectSingleOption &&
+    !readOnly &&
+    (options.length === 1 || options.at(1)?.isCreateLink)
+
+  useEffect(() => {
+    if (!shouldGetFirstOption) return
+    const option = options.at(0)
+
+    if (!isDefined(option)) return
+    if (option?.isCreateLink) return
+
+    const value = getValues()[restProps.name]
+    if (Boolean(value)) return
+
+    clearErrors(restProps.name)
+    setValue(restProps.name, option)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    options,
+  ])
+
   return (
     <Container>
       <ReactSelect
@@ -112,24 +153,23 @@ const Select = ({
         theme={customTheme}
         components={reactSelectCustomComponents}
         isSearchable={!readOnly}
-        menuIsOpen={readOnly ? false : undefined}
+        menuIsOpen={readOnly ? false : openMenu}
         styles={customStyles}
-        options={options}
-        name={name}
-        isLoading={isLoading}
-        placeholder={placeholder}
         isDisabled={disabled}
         readOnly={readOnly}
         hasError={Boolean(error)}
-        publicStyle={publicStyle}
         filterOption={customFilter}
         blurInputOnSelect
+        defaultValue={shouldGetFirstOption ? options.at(0) : defaultValue}
+        options={restProps.isLoading ? [] : options}
+        placeholder={placeholder ?? 'Select...'}
         {...restProps}
       />
 
-      {Boolean(error) && <ErrorMessageComponent error={error} />}
+      {Boolean(error) && <ErrorMessageComponent error={error as object} />}
     </Container>
   )
 }
 
+export type { OptionProps }
 export default memo(Select)

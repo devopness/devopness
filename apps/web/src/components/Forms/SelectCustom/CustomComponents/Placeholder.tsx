@@ -1,19 +1,16 @@
 import React from 'react'
-import {
-  components,
-  PlaceholderProps,
-  OptionsType,
-  GroupTypeBase,
-} from 'react-select'
-import { OptionProps } from '../index'
+import type { PlaceholderProps, OptionsType, GroupTypeBase } from 'react-select'
+import { components } from 'react-select'
 
-export default (
+import type { OptionProps } from '../index'
+
+export function Placeholder(
   args: PlaceholderProps<
     OptionsType<OptionProps>,
     boolean,
     GroupTypeBase<OptionsType<OptionProps>>
   >
-) => {
+) {
   const hasError = Boolean(Object.keys(args.selectProps).includes('error'))
   if (hasError && args.selectProps.error) {
     const error = args.selectProps.error
@@ -29,5 +26,5 @@ export default (
     }
   }
 
-  return <components.Placeholder {...args}>Select...</components.Placeholder>
+  return <components.Placeholder {...args} />
 }

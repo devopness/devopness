@@ -1,9 +1,9 @@
-import Option from './Option'
-import SingleValue from './SingleValue'
 import DropdownIndicator from './DropdownIndicator'
 import LoadingMessage from './LoadingMessage'
 import NoOptionsMessage from './NoOptionsMessage'
-import Placeholder from './Placeholder'
+import Option from './Option'
+import { Placeholder } from './Placeholder'
+import SingleValue from './SingleValue'
 
 export {
   Option,

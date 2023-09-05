@@ -1,91 +1,72 @@
 import React from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
+
+import type { Meta } from '@storybook/react'
 
 import Select from '.'
 import Container from '../Container'
 import Label from '../Label'
 
-export default {
-  title: 'Form/Selects',
-  component: Select,
-  argTypes: {
-    name: { control: 'string' },
-    placeholder: { control: 'string' },
-    disabled: { control: 'boolean' },
-    readOnly: { control: 'boolean' },
-  },
-}
-
-export const Default = (args: any) => {
+function Default({ error, help, helpValue, ...args }: any) {
+  const useFormMethods = useForm()
   return (
-    <Container>
-      <Label value="Providers" />
-      <Select
-        {...args}
-        name="select-name"
-        publicStyle={{
-          fontStyleValue: 'normal',
-          fontStylePlaceholder: 'normal',
-        }}
-        options={[
-          { value: 'GitHub', label: 'GitHub' },
-          { value: 'Gitlab', label: 'Gitlab' },
-          { value: 'Bitbucket', label: 'Bitbucket' },
-        ]}
-      />
-    </Container>
+    <FormProvider {...useFormMethods}>
+      <Container>
+        <Label
+          value="Providers"
+          help={help}
+          helpValue={helpValue as string | undefined}
+        />
+        <Select
+          name="select-name"
+          error={error ? JSON.parse(error) : undefined}
+          {...args}
+        />
+      </Container>
+    </FormProvider>
   )
 }
 
-export const SelectError = (args: any) => {
-  const defaultError = {
-    type: 'required',
-    message: '*You need to fill this field',
-  }
-
-  return (
-    <Container>
-      <Label value="Providers" />
-      <Select
-        {...args}
-        name="select-name"
-        options={[]}
-        placeholder="Select..."
-        error={defaultError}
-      />
-    </Container>
-  )
+function SelectError(args: any) {
+  return Default(args)
 }
 
-export const SelectIcon = (args: any) => (
-  <Container>
-    <Label value="Providers" />
-    <Select
-      {...args}
-      name="select-name"
-      options={[
-        { icon: 'github', value: 'GitHub', label: 'GitHub' },
-        { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
-        { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
-      ]}
-    />
-  </Container>
-)
-
-export const SelectLoading = (args: any) => {
-  return (
-    <Container>
-      <Label value="Providers" />
-      <Select {...args} name="select-name" options={[]} isLoading />
-    </Container>
-  )
+SelectError.args = {
+  error: '{ "type": "required" }',
 }
 
-export const SelectHelp = () => (
-  <Container>
-    <Label value="Providers" help helpValue="Help here!" />
-    <Select name="select-name" options={[]} placeholder="Select..." />
-  </Container>
-)
+function SelectIcon(args: any) {
+  return Default(args)
+}
+
+SelectIcon.args = {
+  options: [
+    { icon: 'github', value: 'GitHub', label: 'GitHub' },
+    { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
+    { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
+  ],
+}
+
+function SelectLoading(args: any) {
+  return Default(args)
+}
+
+SelectLoading.args = {
+  isLoading: true,
+}
+
+function SelectHelp({ error, ...args }: any) {
+  return Default(args)
+}
+
+SelectHelp.args = {
+  help: true,
+  helpValue: 'Help here!',
+}
+
+function SelectCreateLink(args: any) {
+  return Default(args)
+}
 
 const createLinkIcons = [
   'add',
@@ -95,23 +76,75 @@ const createLinkIcons = [
   'settings',
 ]
 
-export const SelectCreateLink = (args: any) => (
-  <Container>
-    <Label value="Providers" />
-    <Select
-      {...args}
-      name="select-name"
-      options={[
-        { icon: 'github', value: 'GitHub', label: 'GitHub' },
-        { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
-        { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
-        {
-          icon: createLinkIcons[0],
-          value: 'Connect a new source provider account',
-          label: 'Connect a new source provider account',
-          isCreateLink: true,
-        },
-      ]}
-    />
-  </Container>
-)
+SelectCreateLink.args = {
+  options: [
+    { icon: 'github', value: 'GitHub', label: 'GitHub' },
+    { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
+    { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
+    {
+      icon: createLinkIcons[0],
+      value: 'Connect a new source provider account',
+      label: 'Connect a new source provider account',
+      isCreateLink: true,
+    },
+  ],
+}
+
+export {
+  Default,
+  SelectError,
+  SelectIcon,
+  SelectLoading,
+  SelectHelp,
+  SelectCreateLink,
+}
+// eslint-disable-next-line import/no-default-export
+export default {
+  title: 'Form/Selects',
+  component: Select,
+  argTypes: {
+    placeholder: { control: 'text' },
+    className: { control: 'text' },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    shouldAutoSelectSingleOption: { control: 'boolean' },
+    openMenu: { control: 'boolean' },
+    error: {
+      control: 'radio',
+      options: [
+        '{ "type": "required" }',
+        '{ "message": "*This is an error message" }',
+        '{ "errors": { "message": "*This is an API error message" } }',
+      ],
+    },
+  },
+  args: {
+    placeholder: 'Select...',
+    options: [
+      { value: 'GitHub', label: 'GitHub' },
+      { value: 'Gitlab', label: 'Gitlab' },
+      { value: 'Bitbucket', label: 'Bitbucket' },
+    ],
+    publicStyle: {
+      fontStyleValue: 'normal',
+      fontStylePlaceholder: 'normal',
+    },
+    disabled: false,
+    isLoading: false,
+    readOnly: false,
+    shouldAutoSelectSingleOption: true,
+    openMenu: undefined,
+    error: '',
+  },
+  parameters: {
+    controls: {
+      sort: 'requiredFirst',
+      exclude: [
+        'name',
+        'publicStyle',
+      ],
+      expanded: true,
+    },
+  },
+} as Meta

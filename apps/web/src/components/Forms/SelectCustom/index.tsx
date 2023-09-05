@@ -1,5 +1,7 @@
-import React, { memo, useCallback } from 'react'
-import { createFilter, NamedProps } from 'react-select'
+import React, { memo, useCallback, useEffect } from 'react'
+import { useFormContext } from 'react-hook-form'
+import type { NamedProps } from 'react-select'
+import { createFilter } from 'react-select'
 
 import {
   Option,
@@ -11,8 +13,9 @@ import {
 } from './CustomComponents'
 import { Container, ReactSelect } from './styled'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
+import { isDefined } from 'src/utils/type-guards'
 
-export interface OptionProps {
+interface OptionProps {
   label: string
   iconNameLabel?: string
   labelDescription: string
@@ -20,10 +23,26 @@ export interface OptionProps {
   value: any
 }
 
-interface SelectProps extends NamedProps {
+interface SelectProps extends NamedProps<OptionProps> {
   name: string
   isLoading?: boolean
-  error?: any
+  className?: string
+  /** Renders the following error formats, by first match:
+   *
+   * 1. { type: 'required' }
+   *
+   * 2. { message: string  }
+   *
+   * 3. { errors: { message: string } } [1]
+   *
+   * [1] API Error response
+   */
+  error?:
+    | { type: 'required' }
+    | { message: string }
+    | { errors: { message: string } }
+    | Record<string, any>
+    | null
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string
@@ -34,6 +53,10 @@ interface SelectProps extends NamedProps {
   hideFirstIcon?: boolean
   hideSecondIcon?: boolean
   options: OptionProps[]
+  /** When enabled, will set defaultValue if a single option is available */
+  shouldAutoSelectSingleOption?: boolean
+  /** Whether the menu should remain open/closed */
+  openMenu?: boolean
 }
 
 const reactSelectCustomComponents = {
@@ -46,7 +69,7 @@ const reactSelectCustomComponents = {
   LoadingIndicator: () => null,
 }
 
-const SelectCustom = ({
+function SelectCustom({
   className,
   publicStyle,
   error,
@@ -54,8 +77,14 @@ const SelectCustom = ({
   readOnly,
   disabled,
   hideFirstIcon,
+  shouldAutoSelectSingleOption = true,
+  defaultValue,
+  options,
+  openMenu,
+  placeholder,
   ...restProps
-}: SelectProps) => {
+}: SelectProps) {
+  const { setValue, getValues, clearErrors } = useFormContext()
   const customStyles = {
     control: (base: any) => ({
       ...base,
@@ -113,11 +142,31 @@ const SelectCustom = ({
     ignoreCase: true,
     ignoreAccents: true,
     trim: true,
-    stringify: (option) => {
-      return `${option.data.label} ${option.data.labelDescription}`
-    },
+    stringify: (option) =>
+      `${option.data.label} ${option.data.labelDescription}`,
     matchFrom: 'any',
   })
+
+  const shouldGetFirstOption =
+    shouldAutoSelectSingleOption && !readOnly && options.length === 1
+
+  useEffect(() => {
+    if (!shouldGetFirstOption) return
+    const option = options.at(0)
+
+    if (!isDefined(option)) return
+
+    const value = getValues()[restProps.name]
+    if (Boolean(value)) return
+
+    clearErrors(restProps.name)
+    setValue(restProps.name, option)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    restProps.name,
+    shouldGetFirstOption,
+    options,
+  ])
 
   return (
     <Container>
@@ -132,15 +181,19 @@ const SelectCustom = ({
         hasError={Boolean(error)}
         blurInputOnSelect
         isSearchable={!readOnly}
-        menuIsOpen={readOnly ? false : undefined}
+        menuIsOpen={readOnly ? false : openMenu}
         isDisabled={disabled}
         hideFirstIcon={Boolean(hideFirstIcon)}
+        defaultValue={shouldGetFirstOption ? options.at(0) : defaultValue}
+        options={restProps.isLoading ? [] : options}
+        placeholder={placeholder ?? 'Select...'}
         {...restProps}
       />
 
-      {Boolean(error) && <ErrorMessageComponent error={error} />}
+      {Boolean(error) && <ErrorMessageComponent error={error as object} />}
     </Container>
   )
 }
 
+export type { OptionProps }
 export default memo(SelectCustom)

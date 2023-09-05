@@ -1,7 +1,7 @@
 import React from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 
-import type { ComponentStory } from '@storybook/react'
-import { ComponentMeta } from '@storybook/react'
+import type { Meta } from '@storybook/react'
 
 import type { OptionProps } from '.'
 import SelectCustom from '.'
@@ -34,81 +34,95 @@ const options: OptionProps[] = [
   },
 ]
 
+function Default({ error, help, helpValue, ...args }: any) {
+  const useFormMethods = useForm()
+  return (
+    <FormProvider {...useFormMethods}>
+      <Container>
+        <Label
+          value="Select a Branch"
+          help={help}
+          helpValue={helpValue as string | undefined}
+        />
+        <SelectCustom
+          name="select-custom-name"
+          error={error ? JSON.parse(error) : undefined}
+          {...args}
+        />
+      </Container>
+    </FormProvider>
+  )
+}
+
+function SelectError(args: any) {
+  return Default(args)
+}
+
+SelectError.args = {
+  error: '{ "type": "required" }',
+}
+
+function SelectLoading(args: any) {
+  return Default(args)
+}
+
+SelectLoading.args = {
+  isLoading: true,
+}
+
+function SelectHelp({ error, ...args }: any) {
+  return Default(args)
+}
+
+SelectHelp.args = {
+  help: true,
+  helpValue: 'Help here!',
+}
+
+export { Default, SelectError, SelectLoading, SelectHelp }
+// eslint-disable-next-line import/no-default-export
 export default {
   title: 'Form/Select-Custom',
   component: SelectCustom,
   argTypes: {
+    placeholder: { control: 'text' },
+    className: { control: 'text' },
     isLoading: { control: 'boolean' },
     hideFirstIcon: { control: 'boolean' },
     hideSecondIcon: { control: 'boolean' },
     disabled: { control: 'boolean' },
     readOnly: { control: 'boolean' },
+    shouldAutoSelectSingleOption: { control: 'boolean' },
+    openMenu: { control: 'boolean' },
+    error: {
+      control: 'radio',
+      options: [
+        '{ "type": "required" }',
+        '{ "message": "*This is an error message" }',
+        '{ "errors": { "message": "*This is an API error message" } }',
+      ],
+    },
   },
-}
-
-const Template: ComponentStory<typeof SelectCustom> = (args) => {
-  return (
-    <Container>
-      <Label value="Select a Branch" />
-      <SelectCustom {...args} />
-    </Container>
-  )
-}
-
-export const Default = Template.bind({})
-
-Default.args = {
-  hideFirstIcon: false,
-  hideSecondIcon: false,
-  disabled: false,
-  readOnly: false,
-  name: 'select-custom-name',
-  options,
-}
-
-Default.parameters = {
-  controls: {
-    include: [
-      'hideFirstIcon',
-      'hideSecondIcon',
-      'disabled',
-      'readOnly',
-    ],
+  args: {
+    placeholder: 'Select...',
+    hideFirstIcon: false,
+    hideSecondIcon: false,
+    disabled: false,
+    readOnly: false,
+    isLoading: false,
+    shouldAutoSelectSingleOption: true,
+    openMenu: undefined,
+    options,
   },
-}
-
-export const SelectError = () => {
-  const withErrorState = true
-  const defaultError = {
-    type: 'required',
-    message: '*You need to fill thes field',
-  }
-
-  return (
-    <Container>
-      <Label value="Select a Branch" />
-      <SelectCustom
-        name="select-custom-name"
-        options={[]}
-        placeholder="Select..."
-        error={withErrorState ? defaultError : undefined}
-      />
-    </Container>
-  )
-}
-
-export const SelectLoading = () => {
-  return (
-    <Container>
-      <Label value="Select a Branch" />
-      <SelectCustom name="select-custom-name" options={[]} isLoading />
-    </Container>
-  )
-}
-
-export const SelectHelp = () => (
-  <Container>
-    <Label value="Select a Branch" help helpValue="Help here!" />
-    <SelectCustom name="select-custom-name" options={[]} />
-  </Container>
-)
+  parameters: {
+    controls: {
+      sort: 'requiredFirst',
+      exclude: [
+        'name',
+        'inputref',
+        'publicStyle',
+      ],
+      expanded: true,
+    },
+  },
+} as Meta
