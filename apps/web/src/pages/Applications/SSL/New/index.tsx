@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, Controller, FormProvider } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -34,7 +34,7 @@ interface SSLFormProps {
   applicationId: string
 }
 
-const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
+function SSLForm({ projectId, environmentId, applicationId }: SSLFormProps) {
   const { navigate } = useLocation()
   const { data: application } = useApplication(int(applicationId))
   const { data: environment } = useEnvironment(int(environmentId))
@@ -42,6 +42,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
 
   const { addSSL, ssl, resetSSLError, resetSSLData } = useSSL()
 
+  const useFormMethods = useForm<FormData>()
   const {
     handleSubmit,
     control,
@@ -50,7 +51,7 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
     setValue,
     getValues,
     register,
-  } = useForm<FormData>()
+  } = useFormMethods
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(ssl.error, setError, fieldList, resetSSLError)
@@ -113,79 +114,85 @@ const SSLForm = ({ projectId, environmentId, applicationId }: SSLFormProps) => {
   ])
 
   return (
-    <Container noTopMargin>
-      <Alert
-        type={'warning'}
-        alertDescription={`
+    <FormProvider {...useFormMethods}>
+      <Container noTopMargin>
+        <Alert
+          type={'warning'}
+          alertDescription={`
           DNS records must be properly configured for your domain when enabling
           the SSL certificate, otherwise the certificate will not work. A Cron Job
           will be automatically created to renew the license when its necessary.
         `}
-      />
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Text
-          title="Increase the security of your application with a SSL Certificate"
-          subTitle={`
+        />
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Text
+            title="Increase the security of your application with a SSL Certificate"
+            subTitle={`
             Secure the communication between your users and the website ensuring that
             data including usernames, passwords, and credit card information is sent without
             the risk of interception.
           `}
-        />
+          />
 
-        <Label value="Domain" />
-        <Input
-          type="text"
-          key="domain"
-          name="domain"
-          error={formState.errors?.domain}
-          inputref={register({ required: true })}
-          readOnly
-        />
-        <Label
-          key="issuer_label"
-          value="Certificate Authority"
-          help
-          helpValue={`
+          <Label value="Domain" />
+          <Input
+            type="text"
+            key="domain"
+            name="domain"
+            error={formState.errors?.domain}
+            inputref={register({ required: true })}
+            readOnly
+          />
+          <Label
+            key="issuer_label"
+            value="Certificate Authority"
+            help
+            helpValue={`
             Let's Encrypt is a free, automated, and open certificate authority brought to you
             by the nonprofit Internet Security Research Group (ISRG). With this certificate you
             can have temporary SSL, but renewable, certificate in your domain without cost.
           `}
-        />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select
-              inputref={ref}
-              options={SSL_CERTIFICATE_ISSUERS}
-              error={formState.errors?.issuer}
-              {...controllerProps}
-            />
-          )}
-          key="issuer"
-          name="issuer"
-          rules={{ required: true }}
-          defaultValue={SSL_CERTIFICATE_ISSUERS[0]}
-        />
+          />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={SSL_CERTIFICATE_ISSUERS}
+                error={formState.errors?.issuer}
+                {...controllerProps}
+              />
+            )}
+            key="issuer"
+            name="issuer"
+            rules={{ required: true }}
+            defaultValue={SSL_CERTIFICATE_ISSUERS[0]}
+          />
 
-        <GridButtons>
-          <CancelButton>
-            <Button
-              type="button"
-              disabled={ssl.loading}
-              buttonType="outlinedSecondary"
-              onClick={onCancel}
-            >
-              CANCEL
-            </Button>
-          </CancelButton>
-          <ConfirmButton>
-            <Button type="submit" disabled={ssl.loading} loading={ssl.loading}>
-              CONFIRM
-            </Button>
-          </ConfirmButton>
-        </GridButtons>
-      </form>
-    </Container>
+          <GridButtons>
+            <CancelButton>
+              <Button
+                type="button"
+                disabled={ssl.loading}
+                buttonType="outlinedSecondary"
+                onClick={onCancel}
+              >
+                CANCEL
+              </Button>
+            </CancelButton>
+            <ConfirmButton>
+              <Button
+                type="submit"
+                disabled={ssl.loading}
+                loading={ssl.loading}
+              >
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+        </form>
+      </Container>
+    </FormProvider>
   )
 }
 

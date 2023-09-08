@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { SubmitHandler, Validate } from 'react-hook-form'
-import { Controller, useForm } from 'react-hook-form'
+import { FormProvider, Controller, useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
@@ -41,7 +41,7 @@ interface EditPipelineFormProps {
   navigate: NavigateFn
 }
 
-const EditPipelineForm = ({
+function EditPipelineForm({
   pipelineId,
   resourceType,
   environmentId,
@@ -49,10 +49,12 @@ const EditPipelineForm = ({
   subResourceId,
   subResourceType,
   navigate,
-}: EditPipelineFormProps) => {
+}: EditPipelineFormProps) {
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
-  const { register, formState, handleSubmit, setError, control } = useForm()
+  const useFormMethods = useForm()
+  const { register, formState, handleSubmit, setError, control } =
+    useFormMethods
   const { notifySuccess } = useNotifications()
   const {
     data: pipeline,
@@ -140,80 +142,82 @@ const EditPipelineForm = ({
   }
 
   return (
-    <Container>
-      {formError && <Alert type="error" alertDescription={formError} />}
-      <form onSubmit={handleSubmit(submitForm)}>
-        <Text
-          title="Edit Pipeline"
-          subTitle={`Edit the pipeline of your ${PIPELINE_RESOURCE_TYPES[pipelineResourceType]}.`}
-        />
+    <FormProvider {...useFormMethods}>
+      <Container>
+        {formError && <Alert type="error" alertDescription={formError} />}
+        <form onSubmit={handleSubmit(submitForm)}>
+          <Text
+            title="Edit Pipeline"
+            subTitle={`Edit the pipeline of your ${PIPELINE_RESOURCE_TYPES[pipelineResourceType]}.`}
+          />
 
-        <Label value="Name" />
-        <Input
-          type="text"
-          name="name"
-          error={formState.errors?.name}
-          inputref={register({ required: true })}
-          defaultValue={pipeline?.name}
-          placeholder={`deploy ${environment?.name} ${resource?.name}`}
-        />
-        <Label value="Operation" />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select
-              inputref={ref}
-              options={operationOptions}
-              error={formState.errors?.operation}
-              readOnly
-              {...controllerProps}
-            />
-          )}
-          key="operation"
-          name="operation"
-          placeholder="Select..."
-          rules={{ required: true }}
-          defaultValue={operationOptions.find(
-            (option) => option.value === pipeline?.operation
-          )}
-        />
-        <Label
-          value="Max parallel actions"
-          helpValue="Maximum number of actions that can run in parallel for this pipeline.
+          <Label value="Name" />
+          <Input
+            type="text"
+            name="name"
+            error={formState.errors?.name}
+            inputref={register({ required: true })}
+            defaultValue={pipeline?.name}
+            placeholder={`deploy ${environment?.name} ${resource?.name}`}
+          />
+          <Label value="Operation" />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={operationOptions}
+                error={formState.errors?.operation}
+                readOnly
+                {...controllerProps}
+              />
+            )}
+            key="operation"
+            name="operation"
+            placeholder="Select..."
+            rules={{ required: true }}
+            defaultValue={operationOptions.find(
+              (option) => option.value === pipeline?.operation
+            )}
+          />
+          <Label
+            value="Max parallel actions"
+            helpValue="Maximum number of actions that can run in parallel for this pipeline.
         '0' means no limit of simultaneous actions.
         '1' means just a single action will be started at a time to run this pipeline.
         Must be between 0 and 65535."
-          help
-        />
-        <Input
-          type="number"
-          name="maxParallelActions"
-          min={0}
-          max={65535}
-          placeholder="0 (Unlimited), 1 (an action at a time) ... "
-          error={formState.errors?.maxParallelActions}
-          defaultValue={pipeline?.max_parallel_actions}
-          inputref={register({ validate: validateMaxParallelActions })}
-        />
-        <GridButtons>
-          <CancelButton>
-            <Button
-              type="button"
-              buttonType="outlinedSecondary"
-              onClick={backToPipelinesList}
-              disabled={isLoading}
-            >
-              CANCEL
-            </Button>
-          </CancelButton>
-          <ConfirmButton>
-            <Button type="submit" loading={isUpdating} disabled={isLoading}>
-              CONFIRM
-            </Button>
-          </ConfirmButton>
-        </GridButtons>
-      </form>
-    </Container>
+            help
+          />
+          <Input
+            type="number"
+            name="maxParallelActions"
+            min={0}
+            max={65535}
+            placeholder="0 (Unlimited), 1 (an action at a time) ... "
+            error={formState.errors?.maxParallelActions}
+            defaultValue={pipeline?.max_parallel_actions}
+            inputref={register({ validate: validateMaxParallelActions })}
+          />
+          <GridButtons>
+            <CancelButton>
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={backToPipelinesList}
+                disabled={isLoading}
+              >
+                CANCEL
+              </Button>
+            </CancelButton>
+            <ConfirmButton>
+              <Button type="submit" loading={isUpdating} disabled={isLoading}>
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+        </form>
+      </Container>
+    </FormProvider>
   )
 }
 

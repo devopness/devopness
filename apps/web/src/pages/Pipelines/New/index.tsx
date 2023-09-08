@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { SubmitHandler, Validate } from 'react-hook-form'
-import { Controller, useForm } from 'react-hook-form'
+import { FormProvider, Controller, useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
@@ -37,18 +37,19 @@ interface NewPipelineFormProps {
   navigate: NavigateFn
 }
 
-const NewPipelineForm = ({
+function NewPipelineForm({
   resourceType,
   resourceId,
   environmentId,
   subResourceId,
   subResourceType,
   navigate,
-}: NewPipelineFormProps) => {
+}: NewPipelineFormProps) {
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
+  const useFormMethods = useForm<FormValues>()
   const { register, formState, handleSubmit, setError, control } =
-    useForm<FormValues>()
+    useFormMethods
   const { notifySuccess } = useNotifications()
   const { create, mutate, isCreating } = usePipelinesByResource(
     pipelineResourceType,
@@ -145,75 +146,77 @@ const NewPipelineForm = ({
   }
 
   return (
-    <Container>
-      {formError && <Alert type="error" alertDescription={formError} />}
-      <form onSubmit={handleSubmit(submitForm)}>
-        <Text
-          title="Customize your pipeline with scripts"
-          subTitle={`Include custom steps to run your own scripts, set the execution order and the user account under
+    <FormProvider {...useFormMethods}>
+      <Container>
+        {formError && <Alert type="error" alertDescription={formError} />}
+        <form onSubmit={handleSubmit(submitForm)}>
+          <Text
+            title="Customize your pipeline with scripts"
+            subTitle={`Include custom steps to run your own scripts, set the execution order and the user account under
           which the pipeline step will run, so you can fully automate your ${pipelineResourceType} deploy process.`}
-        />
+          />
 
-        <Label value="Name" />
-        <Input
-          type="text"
-          name="name"
-          error={formState.errors?.name}
-          inputref={register({ required: true })}
-          placeholder={`deploy ${environment?.name} ${resource?.name}`}
-        />
-        <Label value="Operation" />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select
-              inputref={ref}
-              options={operationOptions}
-              error={formState.errors?.operation}
-              {...controllerProps}
-            />
-          )}
-          key="operation"
-          name="operation"
-          placeholder="Select..."
-          rules={{ required: true }}
-          defaultValue={null}
-        />
-        <Label
-          value="Max parallel actions"
-          helpValue="Maximum number of actions that can run in parallel for this pipeline.
+          <Label value="Name" />
+          <Input
+            type="text"
+            name="name"
+            error={formState.errors?.name}
+            inputref={register({ required: true })}
+            placeholder={`deploy ${environment?.name} ${resource?.name}`}
+          />
+          <Label value="Operation" />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={operationOptions}
+                error={formState.errors?.operation}
+                {...controllerProps}
+              />
+            )}
+            key="operation"
+            name="operation"
+            placeholder="Select..."
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+          <Label
+            value="Max parallel actions"
+            helpValue="Maximum number of actions that can run in parallel for this pipeline.
         '0' means no limit of simultaneous actions.
         '1' means just a single action will be started at a time to run this pipeline.
         Must be between 0 and 65535."
-          help
-        />
-        <Input
-          type="number"
-          name="maxParallelActions"
-          min={0}
-          max={65535}
-          placeholder="0 (Unlimited), 1 (an action at a time) ... "
-          error={formState.errors?.maxParallelActions}
-          inputref={register({ validate: validateMaxParallelActions })}
-        />
-        <GridButtons>
-          <CancelButton>
-            <Button
-              type="button"
-              buttonType="outlinedSecondary"
-              onClick={backToPipelinesList}
-            >
-              CANCEL
-            </Button>
-          </CancelButton>
-          <ConfirmButton>
-            <Button type="submit" loading={isCreating}>
-              CONFIRM
-            </Button>
-          </ConfirmButton>
-        </GridButtons>
-      </form>
-    </Container>
+            help
+          />
+          <Input
+            type="number"
+            name="maxParallelActions"
+            min={0}
+            max={65535}
+            placeholder="0 (Unlimited), 1 (an action at a time) ... "
+            error={formState.errors?.maxParallelActions}
+            inputref={register({ validate: validateMaxParallelActions })}
+          />
+          <GridButtons>
+            <CancelButton>
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={backToPipelinesList}
+              >
+                CANCEL
+              </Button>
+            </CancelButton>
+            <ConfirmButton>
+              <Button type="submit" loading={isCreating}>
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+        </form>
+      </Container>
+    </FormProvider>
   )
 }
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, Controller, FormProvider } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
@@ -40,10 +40,7 @@ interface EditEnvironmentProps {
 
 const environmentImage = getImageAssetURLFor('add-environment-image.png')
 
-const EditEnvironment = ({
-  environmentId,
-  projectId,
-}: EditEnvironmentProps) => {
+function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
   const [
     typeOptions,
     setTypeOptions,
@@ -73,6 +70,7 @@ const EditEnvironment = ({
     persistedProjectOnboarding,
     setPersistedProjectOnboarding,
   ] = usePersistedLocalStorage('@project_on_boarding', 'false')
+  const useFormMethods = useForm<FormData>()
   const {
     setValue,
     setError,
@@ -81,7 +79,7 @@ const EditEnvironment = ({
     control,
     formState,
     getValues,
-  } = useForm<FormData>()
+  } = useFormMethods
 
   const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
 
@@ -133,9 +131,9 @@ const EditEnvironment = ({
     typeOptionsData: OptionProps[],
     environment: SdkModels.Environment
   ) => {
-    const typeOption: any = typeOptionsData.find((typeOption) => {
-      return typeOption.value === environment.type
-    })
+    const typeOption: any = typeOptionsData.find(
+      (typeOption) => typeOption.value === environment.type
+    )
 
     typeOption && setValue('type', typeOption)
     setValue('name', environment.name)
@@ -178,79 +176,81 @@ const EditEnvironment = ({
   }, [])
 
   return (
-    <Container>
-      {formError && (
-        <Alert type="error" alertDescription={formError.apiMessage} />
-      )}
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Text
-          title="Ease your project management by gathering its resources by environments"
-          subTitle={`
+    <FormProvider {...useFormMethods}>
+      <Container>
+        {formError && (
+          <Alert type="error" alertDescription={formError.apiMessage} />
+        )}
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Text
+            title="Ease your project management by gathering its resources by environments"
+            subTitle={`
             With Devopness, you can organize project resources
             by as many environments as you wish, possibiliting a
             reduction of mean time to repair and better organizational
             control and migration.
           `}
-        />
-        <Illustration>
-          <Img src={environmentImage} />
-        </Illustration>
-        <Label value="Name" />
-        <Input
-          type="text"
-          name="name"
-          placeholder="Environment name"
-          error={formState.errors?.name}
-          inputref={register({ required: true })}
-        />
-        <Label
-          value="Type"
-          help
-          helpValue={`
+          />
+          <Illustration>
+            <Img src={environmentImage} />
+          </Illustration>
+          <Label value="Name" />
+          <Input
+            type="text"
+            name="name"
+            placeholder="Environment name"
+            error={formState.errors?.name}
+            inputref={register({ required: true })}
+          />
+          <Label
+            value="Type"
+            help
+            helpValue={`
             The environment type doesn't apply any changes in your configuration,
             it's just a tag that will help in organizing
           `}
-        />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select
-              inputref={ref}
-              options={typeOptions}
-              error={formState.errors?.type}
-              {...controllerProps}
-            />
-          )}
-          key="type"
-          name="type"
-          rules={{ required: true }}
-          defaultValue={null}
-        />
-        <GridButtons>
-          <CancelButton>
-            {!projectOnBoarding && (
-              <Button
-                type="button"
-                buttonType="outlinedSecondary"
-                onClick={backToEnvironmentsList}
-                disabled={isLoading}
-              >
-                CANCEL
-              </Button>
+          />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={typeOptions}
+                error={formState.errors?.type}
+                {...controllerProps}
+              />
             )}
-          </CancelButton>
-          <ConfirmButton>
-            <Button
-              type="submit"
-              disabled={isUpdating || isValidating}
-              loading={isUpdating}
-            >
-              CONFIRM
-            </Button>
-          </ConfirmButton>
-        </GridButtons>
-      </form>
-    </Container>
+            key="type"
+            name="type"
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+          <GridButtons>
+            <CancelButton>
+              {!projectOnBoarding && (
+                <Button
+                  type="button"
+                  buttonType="outlinedSecondary"
+                  onClick={backToEnvironmentsList}
+                  disabled={isLoading}
+                >
+                  CANCEL
+                </Button>
+              )}
+            </CancelButton>
+            <ConfirmButton>
+              <Button
+                type="submit"
+                disabled={isUpdating || isValidating}
+                loading={isUpdating}
+              >
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+        </form>
+      </Container>
+    </FormProvider>
   )
 }
 

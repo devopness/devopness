@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, Controller, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 
@@ -38,7 +38,7 @@ const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
   }
 }
 
-const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
+function NewMember({ projectId, environmentId }: NewMemberProps) {
   const { navigate } = useLocation()
   const { notifySuccess, notifyError } = useNotifications()
   const { teams, isLoading, isError } = useTeamList(int(projectId))
@@ -48,8 +48,9 @@ const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
     formErrors,
     setFormErrors,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const useFormMethods = useForm<FormData>()
   const { handleSubmit, formState, getValues, setError, control, watch } =
-    useForm<FormData>()
+    useFormMethods
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(isError, setError, fieldList)
@@ -124,68 +125,70 @@ const NewMember = ({ projectId, environmentId }: NewMemberProps) => {
   )
 
   return (
-    <Container>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Text
-          title="Add a team and manage its role in the environment"
-          subTitle={
-            'Make sure your project has teams added, invited team members and roles configured to link to the environment you want.'
-          }
-        />
-        {formErrors !== null && handleDisplayAlertError(formErrors)}
-        <Label value="Team" />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select
-              inputref={ref}
-              options={teamOptions}
-              error={formState.errors?.team_id}
-              isLoading={false}
-              {...controllerProps}
-            />
-          )}
-          key="team_id"
-          name="team_id"
-          rules={{ required: true }}
-          defaultValue={null}
-        />
-        <Label value="Role" />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select
-              inputref={ref}
-              options={roleOptions}
-              error={formState.errors?.role_id}
-              isLoading={false}
-              {...controllerProps}
-            />
-          )}
-          key="role_id"
-          name="role_id"
-          rules={{ required: true }}
-          defaultValue={null}
-        />
-        <GridButtons>
-          <CancelButton>
-            <Button
-              type="button"
-              buttonType="outlinedSecondary"
-              onClick={backToMembershipList}
-              disabled={isLoading}
-            >
-              CANCEL
-            </Button>
-          </CancelButton>
-          <ConfirmButton>
-            <Button type="submit" disabled={isLoading} loading={isLoading}>
-              CONFIRM
-            </Button>
-          </ConfirmButton>
-        </GridButtons>
-      </form>
-    </Container>
+    <FormProvider {...useFormMethods}>
+      <Container>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Text
+            title="Add a team and manage its role in the environment"
+            subTitle={
+              'Make sure your project has teams added, invited team members and roles configured to link to the environment you want.'
+            }
+          />
+          {formErrors !== null && handleDisplayAlertError(formErrors)}
+          <Label value="Team" />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={teamOptions}
+                error={formState.errors?.team_id}
+                isLoading={false}
+                {...controllerProps}
+              />
+            )}
+            key="team_id"
+            name="team_id"
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+          <Label value="Role" />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={roleOptions}
+                error={formState.errors?.role_id}
+                isLoading={false}
+                {...controllerProps}
+              />
+            )}
+            key="role_id"
+            name="role_id"
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+          <GridButtons>
+            <CancelButton>
+              <Button
+                type="button"
+                buttonType="outlinedSecondary"
+                onClick={backToMembershipList}
+                disabled={isLoading}
+              >
+                CANCEL
+              </Button>
+            </CancelButton>
+            <ConfirmButton>
+              <Button type="submit" disabled={isLoading} loading={isLoading}>
+                CONFIRM
+              </Button>
+            </ConfirmButton>
+          </GridButtons>
+        </form>
+      </Container>
+    </FormProvider>
   )
 }
 
