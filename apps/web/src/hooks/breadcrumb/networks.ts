@@ -30,6 +30,15 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/run-pipeline[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/add[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -198,8 +207,14 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               color: getColor('gray30'),
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
-              disabled: true,
-              list: [],
+              list: [
+                {
+                  label: 'Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkId, 'pipelines')
+                  ),
+                },
+              ],
             },
             {
               label: 'SUBNETS',
@@ -212,8 +227,9 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'DEPLOY',
               typeAction: SubMenuButtonType.Link,
-              onClick: undefined, // navigateTo(path.join(data.navigateBasePath, networkId, 'run-pipeline'))
-              disabled: true,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, networkId, 'run-pipeline')
+              ),
             },
             {
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -273,6 +289,576 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             { label: 'Remove', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/run-pipeline[/]?$',
+      data: ({ networkId, data, networkName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/run-pipeline[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: 'Pipelines',
+              link: {
+                url: path.join(data.navigateBasePath, networkId, 'pipelines'),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Run Pipeline', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines[/]?$',
+      data: ({ networkId, data, networkName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            { label: 'Pipelines', list: [] },
+          ],
+          submenuButtons: [
+            {
+              label: 'ADD PIPELINE',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, networkId, 'pipelines', 'add')
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/add[/]?$',
+      data: ({ networkId, data, networkName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: 'Pipelines',
+              list: [],
+              link: {
+                url: path.join(data.navigateBasePath, networkId, 'pipelines'),
+              },
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
+      data: ({
+        data,
+        pipelineId,
+        pipelineName,
+        networkId,
+        networkName,
+        pipeline,
+      }) => ({
+        regex:
+          'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+          ],
+          submenuButtons: [
+            {
+              label: 'DEPLOY',
+              buttonType: ButtonType.Primary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, networkId, 'run-pipeline'),
+                { state: { pipeline: JSON.stringify(pipeline) } }
+              ),
+            },
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'STEPS',
+              onClick: navigateTo(
+                path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'pipelines',
+                  pipelineId,
+                  'steps'
+                )
+              ),
+            },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'pipelines',
+                      pipelineId,
+                      'edit'
+                    )
+                  ),
+                },
+                {
+                  label: 'Remove',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'pipelines',
+                      pipelineId,
+                      'remove'
+                    )
+                  ),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+      data: ({ data, pipelineName, pipelineId, networkId, networkName }) => ({
+        regex:
+          'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+      data: ({
+        networkId,
+        pipelineId,
+        data,
+        networkName,
+        pipelineName,
+        pipeline,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: data.breadcrumbNetworks,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Steps',
+              list: [],
+            },
+          ],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, networkId, 'run-pipeline'),
+                {
+                  state: { pipeline: JSON.stringify(pipeline) },
+                }
+              ),
+            },
+            {
+              label: 'ADD STEP',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(path.join(location.pathname, 'add')),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+      data: ({ networkId, pipelineId, data, networkName, pipelineName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: data.breadcrumbNetworks,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Steps',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'pipelines',
+                  pipelineId,
+                  'steps'
+                ),
+              },
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+      data: ({ pipelineId, networkId, data, networkName, pipelineName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: data.breadcrumbNetworks,
+              link: {
+                url: path.join(data.navigateBasePath, networkId, 'pipelines'),
+              },
+            },
+            {
+              label: 'Steps',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'pipelines',
+                  pipelineId,
+                  'steps'
+                ),
+              },
+            },
+            {
+              label: 'Add',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+      data: ({ networkId, data, pipelineId, pipelineName, networkName }) => ({
+        regex:
+          'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add network',
+                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath, 'add'))
+                  disabled: true,
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: pipelineName,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+            },
+            { label: 'Edit', list: [] },
           ],
           submenuButtons: [],
         },
