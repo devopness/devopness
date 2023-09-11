@@ -79,18 +79,22 @@ export const getActionBreadcrumb = (
             ),
           },
           {
-            label: `Add ${navigateCrumbSettings.label.toLowerCase()}`,
+            label: `Add ${navigateCrumbSettings.label
+              .slice(0, -1)
+              // Remove last character ('s' character from label. e.g: 'Applications' -> 'Application', 'Services' -> 'Service')
+              // TODO: set values dynamically using `resource_type_human_readable_plural`
+              // returned by API endpoint `GET /static/resource-types`
+              // See: https://devopness.atlassian.net/browse/DVN-10088
+              .toLocaleLowerCase()}`,
             onClick: navigateTo(
               `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/add/`
             ),
           },
         ]
 
-        const handleBreadCrumbNavigateTo = () => {
-          return navigateTo(
+        const handleBreadCrumbNavigateTo = () => navigateTo(
             `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
           )
-        }
 
         const handleSubcrumbNavigateTo = () => {
           if (!actionTypeRemove && openedAction.resource.data !== null) {

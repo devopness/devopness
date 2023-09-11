@@ -40,13 +40,11 @@ const makeServerCreateDataForSelfHosted = (
       ? undefined
       : Number(formData.maxParallelActions),
   blueprint: [],
-  provision_settings: {
-    self_hosted: true,
-    cloud_service: {
-      name: formData.cloud_service.value as SdkModels.ServerCloudServiceName,
-      settings: {
-        os_version_code: formData.osVersion.value,
-      },
+  provision_input: {
+    cloud_service_code: formData.cloud_service
+      .value as SdkModels.ServerCloudServiceCode.SelfHostedCustom,
+    settings: {
+      os_version_code: formData.osVersion.value,
     },
   },
 })
@@ -59,17 +57,15 @@ const makeServerCreateDataForCSP = (
     formData.maxParallelActions === ''
       ? undefined
       : Number(formData.maxParallelActions),
-  provision_settings: {
-    self_hosted: false,
+  provision_input: {
     credential_id: formData.credential_id.value as number,
-    cloud_service: {
-      name: formData.cloud_service.value as SdkModels.ServerCloudServiceName,
-      settings: {
-        storage_size: formData.storage_size ?? 0,
-        instance_type: formData.instance.value,
-        region: formData.region.value,
-        os_version_code: formData.osVersion.value,
-      },
+    cloud_service_code: formData.cloud_service
+      .value as SdkModels.ServerCloudServiceCode,
+    settings: {
+      storage_size: formData.storage_size ?? 0,
+      instance_type: formData.instance.value,
+      region: formData.region.value,
+      os_version_code: formData.osVersion.value,
     },
   },
 })

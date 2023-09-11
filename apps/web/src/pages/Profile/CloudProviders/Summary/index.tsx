@@ -28,15 +28,15 @@ const setTooltipOfText = (value: any) => (
   </Tooltip>
 )
 
-const CloudProvidersSummary = () => {
+function CloudProvidersSummary() {
   const [
     tableData,
     setTableData,
   ] = useState<CloudProviderData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { credentials, isLoading } = useBreadcrumbState(
-    useCredentials(currentPage || 1)
+  const { data: credentials, isLoading } = useBreadcrumbState(
+    useCredentials(true, currentPage || 1)
   )
 
   const columns: Column<CloudProviderData>[] = [
@@ -55,14 +55,14 @@ const CloudProvidersSummary = () => {
       accessor: 'cloud_provider',
       Header: 'Provider',
       Cell: (data) =>
-        data.value ? (
+        (data.value ? (
           <CellWrapper
             icon={data.row.original.cloud_provider?.code as IconType}
             value={data.value.name}
           />
         ) : (
           <Fragment>-</Fragment>
-        ),
+        )),
     },
     {
       accessor: 'actions',
@@ -85,7 +85,7 @@ const CloudProvidersSummary = () => {
 
   useEffect(() => {
     if (credentials?.data !== null) {
-      setTableData(credentials?.data)
+      setTableData(credentials?.data || [])
     }
   }, [
     credentials?.data,

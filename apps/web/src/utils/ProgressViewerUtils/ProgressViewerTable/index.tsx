@@ -394,14 +394,14 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
       accessor: 'duration',
       Header: 'Duration',
       Cell: (data) =>
-        data.row.values?.duration ? (
+        (data.row.values?.duration ? (
           counterComponent({
             ...data.row.values.duration,
             status: data.row.values.duration.status.key,
           })
         ) : (
           <CellWrapper value={'-'} />
-        ),
+        )),
     },
     {
       accessor: 'status',

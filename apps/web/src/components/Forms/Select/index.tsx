@@ -15,10 +15,10 @@ import { ReactSelect, Container } from './styled'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
 import { isDefined } from 'src/utils/type-guards'
 
-interface OptionProps {
+interface OptionProps<T = any> {
   icon?: string
   iconSize?: number
-  value: any
+  value: T
   label: string
   isCreateLink?: boolean
 }

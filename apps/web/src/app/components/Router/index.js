@@ -689,6 +689,11 @@ function Router() {
                       Component={Networks.Details}
                       fallback={<ViewDetailsLoading />}
                     />
+                    <RouteWrapper
+                      path="add"
+                      Component={Networks.New}
+                      fallback={<ViewDetailsLoading />}
+                    />
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}

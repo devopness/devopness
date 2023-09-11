@@ -12,6 +12,7 @@ import { FaCog } from '@react-icons/all-files/fa/FaCog'
 import { FaCopy } from '@react-icons/all-files/fa/FaCopy'
 import { FaCubes } from '@react-icons/all-files/fa/FaCubes'
 import { FaDatabase } from '@react-icons/all-files/fa/FaDatabase'
+import { FaGlobe } from '@react-icons/all-files/fa/FaGlobe'
 import { FaLock } from '@react-icons/all-files/fa/FaLock'
 import { FaLockOpen } from '@react-icons/all-files/fa/FaLockOpen'
 import { FaRegCopy } from '@react-icons/all-files/fa/FaRegCopy'
@@ -152,6 +153,7 @@ const iconList = [
   },
   { type: 'icon', accessor: 'network', component: LiaNetworkWiredSolid },
   { type: 'icon', accessor: 'mdGroup', component: MdGroup },
+  { type: 'icon', accessor: 'faGlobe', component: FaGlobe },
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
   { type: 'image', accessor: 'gitlab', component: gitlabSVG },

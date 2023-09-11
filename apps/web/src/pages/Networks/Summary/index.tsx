@@ -3,6 +3,7 @@ import type { Column } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import type { RouteComponentProps } from '@reach/router'
+import path from 'path'
 
 import Button, { ButtonType } from '../../../components/Button'
 import Table from '../../../components/Table'
@@ -23,6 +24,7 @@ const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
 
 interface NetworkProps extends RouteComponentProps {
   environmentId: string
+  projectId: string
 }
 
 type NetworkData = {
@@ -31,7 +33,7 @@ type NetworkData = {
   actions: string
 } & SdkModels.NetworkRelation
 
-function NetworkRule({ environmentId }: NetworkProps) {
+function NetworkRule({ environmentId, projectId }: NetworkProps) {
   const { pagination, currentPage } = usePagination()
   const { data: networks, isLoading } = useNetworks(
     int(environmentId),
@@ -72,13 +74,13 @@ function NetworkRule({ environmentId }: NetworkProps) {
       accessor: 'cidr_block',
       Header: 'CIDR Block',
       Cell: ({ row }) =>
-        'cidr_block' in row.original.provision_input.settings ? (
+        ('cidr_block' in row.original.provision_input.settings ? (
           <CopyToClipboard index={`command${row.index}`}>
             {row.original.provision_input.settings.cidr_block}
           </CopyToClipboard>
         ) : (
           <></>
-        ),
+        )),
     },
     {
       accessor: 'actions',
@@ -89,7 +91,18 @@ function NetworkRule({ environmentId }: NetworkProps) {
             type="button"
             typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`networks/${row.original.id}`)}
+            onClick={() =>
+              navigate(
+                path.join(
+                  '/projects',
+                  projectId,
+                  'environments',
+                  environmentId,
+                  'networks',
+                  String(row.original.id)
+                )
+              )
+            }
           >
             Details
           </Button>

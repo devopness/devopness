@@ -40,7 +40,6 @@ interface ActionsSummaryProps {
   resourceId?: string
   pipelineId?: string
 }
-
 function ActionsSummary({
   environmentId,
   resourceType,
@@ -175,4 +174,4 @@ function ActionsSummary({
   )
 }
 
-export default ActionsSummary
+export { ActionsSummary }
