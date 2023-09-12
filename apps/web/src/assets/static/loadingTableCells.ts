@@ -158,6 +158,13 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  subnets: [
+    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    { name: 'Type', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'Region/Zone', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'CIDR Block', rowVariation: RowVariation.BAR_EFFECT },
+    { name: '', rowVariation: RowVariation.ONE_BUTTON_EFFECT, alignEnd: true },
+  ],
   teams_members: [
     { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'Email', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },

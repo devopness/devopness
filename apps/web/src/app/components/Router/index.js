@@ -42,6 +42,7 @@ import Roles from 'src/pages/Roles'
 import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
+import { Subnet } from 'src/pages/Subnets'
 import Teams from 'src/pages/Teams'
 import TeamsInvitations from 'src/pages/TeamsInvitations'
 import Variables from 'src/pages/Variables'
@@ -628,6 +629,20 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/actions"
+                    Component={Actions.Summary}
+                    fallback={
+                      <LoadingTable cells={loadingTableCells.actions} />
+                    }
+                  />
+                  <RouteWrapper
+                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/actions"
+                    Component={Actions.Summary}
+                    fallback={
+                      <LoadingTable cells={loadingTableCells.actions} />
+                    }
+                  />
+                  <RouteWrapper
                     path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId"
                     Component={Pipelines.Details}
                     fallback={<ViewDetailsLoading />}
@@ -687,6 +702,23 @@ function Router() {
                     <RouteWrapper
                       path=":networkId"
                       Component={Networks.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                    <RouteWrapper
+                      path=":networkId/subnets"
+                      Component={Subnet.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.subnets} />
+                      }
+                    />
+                    <RouteWrapper
+                      path=":networkId/subnets/:subnetId"
+                      Component={Subnet.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                    <RouteWrapper
+                      path=":networkId/subnets/add"
+                      Component={Subnet.New}
                       fallback={<ViewDetailsLoading />}
                     />
                     <RouteWrapper

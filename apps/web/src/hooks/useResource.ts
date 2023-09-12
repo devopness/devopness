@@ -11,6 +11,7 @@ import useServer from 'src/services/hooks/server'
 import useService from 'src/services/hooks/service'
 import useSshKey from 'src/services/hooks/sshKey'
 import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
+import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import useTeam from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import useVariable from 'src/services/hooks/variable'
@@ -92,6 +93,9 @@ export const useResource = ({
   const networksHook = useNetwork(
     checkResourceId(resourceType, ResourceTypes.networks, resourceId)
   )
+  const subnetsHook = useSubnet(
+    checkResourceId(resourceType, ResourceTypes.subnets, resourceId)
+  )
 
   return {
     [ResourceTypes.applications]: applicationHook,
@@ -118,5 +122,6 @@ export const useResource = ({
       remove: teamsByEnvironmentHook.unlinkTeam,
     },
     [ResourceTypes.networks]: networksHook,
+    [ResourceTypes.subnets]: subnetsHook,
   }
 }

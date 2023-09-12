@@ -15,7 +15,7 @@ interface ProviderServerOSProps {
   providerName: string
 }
 
-const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
+function ProviderServerOS({ providerName }: ProviderServerOSProps) {
   const { formState, register, control, setValue, watch, getValues } =
     useFormContext()
   const { openedProject } = useProjects()
@@ -71,9 +71,10 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
 
   const watchServername = watch('servername', '')
   const watchServerOs = watch('serverOs')
-  const supportedVersions = serverOptions?.data?.os?.find((item) => {
-    return watchServerOs.value === item.code
-  })?.supported_versions
+  const serverResourceData = serverOptions?.data?.resource_types?.find(
+    ({ devopness_resource_type }) => 'server'
+  )
+  const supportedVersions = serverResourceData?.os?.find((item) => watchServerOs.value === item.code)?.supported_versions
 
   useEffect(() => {
     setValue('osVersion', '')
@@ -140,7 +141,7 @@ const ProviderServerOS = ({ providerName }: ProviderServerOSProps) => {
               <Select
                 inputref={ref}
                 options={
-                  serverOptions?.data?.os?.map(({ code, name }) => ({
+                  serverResourceData?.os?.map(({ code, name }) => ({
                     label: name,
                     value: code,
                     icon: code,

@@ -38,16 +38,29 @@ interface ActionsSummaryProps {
   environmentId: string
   resourceType: keyof ActionResourceTypes
   resourceId?: string
+  subResourceType?: keyof ActionResourceTypes
+  subResourceId?: string
   pipelineId?: string
 }
 function ActionsSummary({
   environmentId,
   resourceType,
   resourceId,
+  subResourceType,
+  subResourceId,
   pipelineId,
 }: ActionsSummaryProps) {
-  const currentResourceType = pipelineId ? 'pipelines' : resourceType
-  const currentResourceId = pipelineId ? pipelineId : resourceId
+  const currentResourceType = pipelineId
+    ? 'pipelines'
+    : subResourceType || resourceType
+  const hasSubResource = !!subResourceType
+  const currentIsResourceType = !!resourceType && !hasSubResource
+  const currentIsSubResourceType = hasSubResource
+  const currentResourceId = pipelineId
+    ? pipelineId
+    : (currentIsSubResourceType && subResourceId) ||
+      (currentIsResourceType && resourceId) ||
+      undefined
   const [
     tableData,
     setTableData,

@@ -6,11 +6,10 @@ import devopnessApi from '../devopness/api'
 
 const fetcher = async (
   cloudProviderService: string
-): Promise<ApiResponse<SdkModels.CloudProviderService>> => {
-  return devopnessApi.static.cloudProviderServices.getStaticCloudProviderService(
+): Promise<ApiResponse<SdkModels.CloudProviderService>> =>
+  devopnessApi.static.cloudProviderServices.getStaticCloudProviderService(
     cloudProviderService
   )
-}
 
 function useServerOptions(
   cloudProviderService: string,

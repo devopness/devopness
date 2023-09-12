@@ -152,6 +152,7 @@ const iconList = [
     component: AiOutlineDollarCircle,
   },
   { type: 'icon', accessor: 'network', component: LiaNetworkWiredSolid },
+  { type: 'icon', accessor: 'subnet', component: LiaNetworkWiredSolid },
   { type: 'icon', accessor: 'mdGroup', component: MdGroup },
   { type: 'icon', accessor: 'faGlobe', component: FaGlobe },
   { type: 'image', accessor: 'github', component: githubSVG },

@@ -11,6 +11,7 @@ export interface ActionResourceTypes {
   'ssl-certificates': string
   pipelines: string
   networks: string
+  subnets: string
 }
 
 export const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
@@ -24,6 +25,7 @@ export const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
   'ssl-certificates': 'ssl-certificate',
   pipelines: 'pipeline',
   networks: 'network',
+  subnets: 'subnet',
 }
 
 export enum ResourceTypes {
@@ -34,6 +36,7 @@ export enum ResourceTypes {
   files = 'files',
   members = 'members',
   networks = 'networks',
+  subnets = 'subnets',
   'network-rules' = 'network-rules',
   pipelines = 'pipelines',
   pipelineSteps = 'steps',
@@ -65,6 +68,7 @@ export const ResourceTypeInAppToResourceTypeInApiMapper = {
   'team-memberships': 'team',
   variables: 'variable',
   networks: 'network',
+  subnets: 'subnet',
 } as const
 
 export type ResourceTypesInApp =
@@ -118,6 +122,7 @@ export const resourceTypeHumanReadable = {
   servers: 'Server',
   'team-memberships': 'Team membership',
   networks: 'Network',
+  subnets: 'Subnet',
 } as const
 
 export const resourceTypeToIconMapper = {

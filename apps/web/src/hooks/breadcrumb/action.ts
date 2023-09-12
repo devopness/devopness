@@ -50,6 +50,7 @@ const handleGetActionLabel = (action: SdkModels.Action) => {
   }
   return 'Undefined'
 }
+// eslint-disable-next-line import/group-exports
 export const getActionBreadcrumb = (
   openedAction: SdkModels.Action,
   profileId: number | undefined,
@@ -62,7 +63,8 @@ export const getActionBreadcrumb = (
 
     if (action && openedAction.project) {
       const navigateCrumbSettings = getCrumbConfigurationOption(
-        openedAction.resource.type
+        openedAction.resource.type,
+        openedAction.resource
       )
 
       if (openedAction.environment) {
@@ -73,26 +75,25 @@ export const getActionBreadcrumb = (
 
         const handleGetDropdownOptions = () => [
           {
-            label: `All ${navigateCrumbSettings.label.toLowerCase()}`,
+            // Add 's' to resource type to make it plural
+            // TODO: set values dynamically using `resource_type_human_readable_plural`
+            // returned by API endpoint `GET /static/resource-types`
+            // See: https://devopness.atlassian.net/browse/DVN-10088
+            label: `All ${openedAction.resource.type_human_readable.toLowerCase()}s`,
             onClick: navigateTo(
               `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
             ),
           },
           {
-            label: `Add ${navigateCrumbSettings.label
-              .slice(0, -1)
-              // Remove last character ('s' character from label. e.g: 'Applications' -> 'Application', 'Services' -> 'Service')
-              // TODO: set values dynamically using `resource_type_human_readable_plural`
-              // returned by API endpoint `GET /static/resource-types`
-              // See: https://devopness.atlassian.net/browse/DVN-10088
-              .toLocaleLowerCase()}`,
+            label: `Add ${openedAction.resource.type_human_readable?.toLocaleLowerCase()}`,
             onClick: navigateTo(
               `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/add/`
             ),
           },
         ]
 
-        const handleBreadCrumbNavigateTo = () => navigateTo(
+        const handleBreadCrumbNavigateTo = () =>
+          navigateTo(
             `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
           )
 

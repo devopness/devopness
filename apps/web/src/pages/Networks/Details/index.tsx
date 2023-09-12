@@ -68,7 +68,7 @@ function NetworkDetails({ networkId }: NetworkProps) {
     return detailsToComponent
   }
 
-  if (isLoading) return <Loading />
+  if (isLoading || !network) return <Loading />
 
   return (
     <>

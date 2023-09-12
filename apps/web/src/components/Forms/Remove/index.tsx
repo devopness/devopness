@@ -35,7 +35,12 @@ type RemoveFormProps = {
     | 'team-memberships'
     | 'networks'
   resourceId?: number
-  subResourceType?: 'variables' | 'ssl-certificates' | 'pipelines' | 'files'
+  subResourceType?:
+    | 'variables'
+    | 'ssl-certificates'
+    | 'pipelines'
+    | 'files'
+    | 'subnets'
   subResourceId?: number
   childSubResourceType?: 'pipelines' | 'steps'
   childSubResourceId?: number

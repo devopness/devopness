@@ -15,7 +15,6 @@ import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useCredentials from 'src/services/hooks/credentials'
 import { useNetworks } from 'src/services/hooks/network/networkList'
@@ -72,7 +71,6 @@ function NetworkAddForm({ environmentId }: NetworkFormProps) {
     staticCloudProviderServices?.data?.resource_types?.find(
       ({ devopness_resource_type }) => devopness_resource_type === 'network'
     )
-
   const returnToNetworks = () => navigate('../')
 
   const onSubmit: SubmitHandler<NetworkForm> = ({

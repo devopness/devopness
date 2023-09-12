@@ -112,6 +112,8 @@ const theme = {
     roles: '#00d7d7',
     network: '#02E0D1',
     lightNetwork: '#F6FFFE',
+    subnet: '#02E0D1',
+    lightSubnet: '#F6FFFE',
 
     loadingSkeleton: '#DFE4FD',
 

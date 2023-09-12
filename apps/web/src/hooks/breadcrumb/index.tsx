@@ -93,9 +93,10 @@ interface CrumbConfigurationOptionProps {
   badge?: CrumbAvatar
 }
 
-export const getCrumbConfigurationOption = (
-  resourceType?: SdkModels.ResourceType
-) => {
+const getCrumbConfigurationOption = (
+  resourceType?: SdkModels.ResourceType,
+  resourceData?: SdkModels.ActionResource
+): CrumbConfigurationOptionProps => {
   const crumbDefault: CrumbConfigurationOptionProps = {
     label: 'Not Found',
     breadcrumbsStyle: {
@@ -105,118 +106,132 @@ export const getCrumbConfigurationOption = (
     navigationPath: '',
   }
 
-  if (!resourceType) {
-    return crumbDefault
+  switch (resourceType) {
+    case SdkModels.ResourceType.Server:
+      return {
+        label: 'Servers',
+        icon: { name: 'server', bgColor: getColor('server') },
+        resourceType: SdkModels.ResourceType.Server,
+        breadcrumbsStyle: {
+          borderColor: '#0496F5',
+          backgroundColor: '#EBFAFB',
+        },
+        navigationPath: 'servers',
+      }
+    case SdkModels.ResourceType.Application:
+      return {
+        label: 'Applications',
+        icon: { name: 'devices', bgColor: getColor('applications') },
+        resourceType: SdkModels.ResourceType.Application,
+        breadcrumbsStyle: {
+          borderColor: '#786efd',
+          backgroundColor: '#f2f2fa',
+        },
+        navigationPath: 'applications',
+      }
+    case SdkModels.ResourceType.Service:
+      return {
+        label: 'Services',
+        icon: { name: 'fillGearFill', bgColor: getColor('service') },
+        resourceType: SdkModels.ResourceType.Service,
+        breadcrumbsStyle: {
+          borderColor: '#B5A7A2',
+          backgroundColor: '#FAF8F1',
+        },
+        navigationPath: 'services',
+      }
+    case SdkModels.ResourceType.SshKey:
+      return {
+        label: 'SSH keys',
+        icon: { name: 'key', bgColor: getColor('sshKey') },
+        resourceType: SdkModels.ResourceType.SshKey,
+        breadcrumbsStyle: {
+          borderColor: '#F67771',
+          backgroundColor: '#FFF3F3',
+        },
+        navigationPath: 'ssh-keys',
+      }
+    case SdkModels.ResourceType.Cronjob:
+      return {
+        label: 'Cron jobs',
+        icon: { name: 'alarmOn', bgColor: getColor('cronJob') },
+        resourceType: SdkModels.ResourceType.Cronjob,
+        breadcrumbsStyle: {
+          borderColor: '#A39015',
+          backgroundColor: '#F6F4E7',
+        },
+        navigationPath: 'cronjobs',
+      }
+    case SdkModels.ResourceType.Daemon:
+      return {
+        label: 'Daemons',
+        icon: { name: 'eye2Line', bgColor: getColor('daemon') },
+        resourceType: SdkModels.ResourceType.Daemon,
+        breadcrumbsStyle: {
+          borderColor: '#537E8C',
+          backgroundColor: '#EDF2F3',
+        },
+        navigationPath: 'daemons',
+      }
+    case SdkModels.ResourceType.NetworkRule:
+      return {
+        label: 'Network rules',
+        icon: { name: 'security', bgColor: getColor('networkRule') },
+        resourceType: SdkModels.ResourceType.NetworkRule,
+        breadcrumbsStyle: {
+          borderColor: '#F8BF4D',
+          backgroundColor: '#FFF9F0',
+        },
+        navigationPath: 'network-rules',
+      }
+    case SdkModels.ResourceType.Deployment:
+      return {
+        label: 'Applications',
+        icon: { name: 'devices', bgColor: getColor('applications') },
+        resourceType: SdkModels.ResourceType.Deployment,
+        breadcrumbsStyle: {
+          borderColor: '#786efd',
+          backgroundColor: '#f2f2fa',
+        },
+        navigationPath: 'applications',
+      }
+    case SdkModels.ResourceType.SslCertificate:
+      return {
+        label: 'Applications',
+        icon: { name: 'devices', bgColor: getColor('applications') },
+        resourceType: SdkModels.ResourceType.SslCertificate,
+        breadcrumbsStyle: {
+          borderColor: '#dfe6ff',
+          backgroundColor: '#FFF',
+        },
+        navigationPath: 'ssl-certificates',
+      }
+    case SdkModels.ResourceType.Network:
+      return {
+        label: 'Networks',
+        icon: { name: 'network', bgColor: getColor('network'), iconSize: 18 },
+        resourceType: SdkModels.ResourceType.Network,
+        breadcrumbsStyle: {
+          borderColor: getColor('network'),
+          backgroundColor: getColor('lightNetwork'),
+        },
+        navigationPath: 'networks',
+      }
+    case SdkModels.ResourceType.Subnet:
+      const data = resourceData?.data as SdkModels.SubnetRelation
+      return {
+        label: 'Networks',
+        icon: { name: 'subnet', bgColor: getColor('subnet'), iconSize: 18 },
+        resourceType: SdkModels.ResourceType.Subnet,
+        breadcrumbsStyle: {
+          borderColor: getColor('subnet'),
+          backgroundColor: getColor('lightSubnet'),
+        },
+        navigationPath: `networks/${data?.network_id}/subnets`,
+      }
+    default:
+      return crumbDefault
   }
-
-  const crumbsByModuleResource: CrumbConfigurationOptionProps[] = [
-    {
-      label: 'Servers',
-      icon: { name: 'server', bgColor: getColor('server') },
-      resourceType: SdkModels.ResourceType.Server,
-      breadcrumbsStyle: {
-        borderColor: '#0496F5',
-        backgroundColor: '#EBFAFB',
-      },
-      navigationPath: 'servers',
-    },
-    {
-      label: 'Applications',
-      icon: { name: 'devices', bgColor: getColor('applications') },
-      resourceType: SdkModels.ResourceType.Application,
-      breadcrumbsStyle: {
-        borderColor: '#786efd',
-        backgroundColor: '#f2f2fa',
-      },
-      navigationPath: 'applications',
-    },
-    {
-      label: 'Services',
-      icon: { name: 'fillGearFill', bgColor: getColor('service') },
-      resourceType: SdkModels.ResourceType.Service,
-      breadcrumbsStyle: {
-        borderColor: '#B5A7A2',
-        backgroundColor: '#FAF8F1',
-      },
-      navigationPath: 'services',
-    },
-    {
-      label: 'SSH keys',
-      icon: { name: 'key', bgColor: getColor('sshKey') },
-      resourceType: SdkModels.ResourceType.SshKey,
-      breadcrumbsStyle: {
-        borderColor: '#F67771',
-        backgroundColor: '#FFF3F3',
-      },
-      navigationPath: 'ssh-keys',
-    },
-    {
-      label: 'Cron jobs',
-      icon: { name: 'alarmOn', bgColor: getColor('cronJob') },
-      resourceType: SdkModels.ResourceType.Cronjob,
-      breadcrumbsStyle: {
-        borderColor: '#A39015',
-        backgroundColor: '#F6F4E7',
-      },
-      navigationPath: 'cronjobs',
-    },
-    {
-      label: 'Daemons',
-      icon: { name: 'eye2Line', bgColor: getColor('daemon') },
-      resourceType: SdkModels.ResourceType.Daemon,
-      breadcrumbsStyle: {
-        borderColor: '#537E8C',
-        backgroundColor: '#EDF2F3',
-      },
-      navigationPath: 'daemons',
-    },
-    {
-      label: 'Network rules',
-      icon: { name: 'security', bgColor: getColor('networkRule') },
-      resourceType: SdkModels.ResourceType.NetworkRule,
-      breadcrumbsStyle: {
-        borderColor: '#F8BF4D',
-        backgroundColor: '#FFF9F0',
-      },
-      navigationPath: 'network-rules',
-    },
-    {
-      label: 'Applications',
-      icon: { name: 'devices', bgColor: getColor('applications') },
-      resourceType: SdkModels.ResourceType.Deployment,
-      breadcrumbsStyle: {
-        borderColor: '#786efd',
-        backgroundColor: '#f2f2fa',
-      },
-      navigationPath: 'applications',
-    },
-    {
-      label: 'Applications',
-      icon: { name: 'devices', bgColor: getColor('applications') },
-      resourceType: SdkModels.ResourceType.SslCertificate,
-      breadcrumbsStyle: {
-        borderColor: '#dfe6ff',
-        backgroundColor: '#FFF',
-      },
-      navigationPath: 'ssl-certificates',
-    },
-    {
-      label: 'Networks',
-      icon: { name: 'network', bgColor: getColor('network'), iconSize: 18 },
-      resourceType: SdkModels.ResourceType.Network,
-      breadcrumbsStyle: {
-        borderColor: getColor('network'),
-        backgroundColor: getColor('lightNetwork'),
-      },
-      navigationPath: 'networks',
-    },
-  ]
-
-  return (
-    crumbsByModuleResource.find(
-      (crumb) => crumb.resourceType === resourceType
-    ) || crumbDefault
-  )
 }
 
 export const navigationModuleOptions = (
@@ -303,3 +318,5 @@ export const navigationModuleOptions = (
 
   return moduleOptions
 }
+
+export { getCrumbConfigurationOption }
