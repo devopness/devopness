@@ -25,6 +25,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import type { PipelineActions } from 'src/services/hooks/pipeline'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
 
 const ROUTES = [
@@ -41,7 +42,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/actions[/]?$',
@@ -67,6 +68,10 @@ interface DataProps {
   userPermissions: string[]
   daemonId: string
   daemonName: string
+  resourcesCanBeParentOf: {
+    resourceTypePlural: string
+    resourceTypeHumanReadablePlural: string
+  }[]
 }
 
 interface BreadcrumbList {
@@ -828,10 +833,10 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z]+[/]?$',
       data: ({ daemonName, data, daemonId }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbDaemons,
@@ -863,7 +868,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            { label: 'Link to a server', list: [] },
+            { label: 'Link', list: [] },
           ],
           submenuButtons: [],
         },
@@ -872,7 +877,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
-      data: ({ daemonId, data, daemonName }) => ({
+      data: ({ daemonId, data, daemonName, resourcesCanBeParentOf }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
         meta: {
@@ -899,15 +904,29 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              typeAction: SubMenuButtonType.Link,
-              label: 'LINK TO A SERVER',
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  daemonId,
-                  'linked-resources',
-                  'link'
-                )
+              label: 'LINK TO',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              disabled: resourcesCanBeParentOf.length === 0,
+              tooltip:
+                resourcesCanBeParentOf.length === 0
+                  ? {
+                      value: 'This resource does not support linking resources',
+                    }
+                  : undefined,
+              list: resourcesCanBeParentOf.map(
+                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
+                  label: resourceTypeHumanReadablePlural,
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      daemonId,
+                      'linked-resources',
+                      'link',
+                      resourceTypePlural
+                    )
+                  ),
+                })
               ),
             },
           ],
@@ -1085,6 +1104,7 @@ export const useDaemonsBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
+  const { data: staticDaemonData } = useStaticResourceType('daemon')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -1116,6 +1136,27 @@ export const useDaemonsBreadcrumb = (
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         pipeline: { ...pipeline, actions: { addPipelineAction } },
+        resourcesCanBeParentOf:
+          staticDaemonData?.can_be_parent_of
+            .filter(({ can_be_linked }) => can_be_linked)
+            /**
+             * TODO: remove this filter when API is able to list ssl certificates from environment
+             *
+             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
+             */
+            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
+            .map(
+              ({
+                resource_type,
+                resource_type_human_readable,
+                resource_type_human_readable_plural,
+              }) => ({
+                resourceTypePlural: `${resource_type}s`,
+                resourceTypeHumanReadablePlural:
+                  resource_type_human_readable_plural ??
+                  `${resource_type_human_readable}s`,
+              })
+            ) ?? [],
       }),
       path: location.pathname,
     })

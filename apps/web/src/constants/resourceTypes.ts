@@ -1,6 +1,8 @@
 import { SdkModels } from '@devopness/sdk-js'
 
-export interface ActionResourceTypes {
+import type { IconType } from 'src/helpers/iconLoader'
+
+interface ActionResourceTypes {
   applications: string
   cronjobs: string
   daemons: string
@@ -14,7 +16,7 @@ export interface ActionResourceTypes {
   subnets: string
 }
 
-export const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
+const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
   applications: 'application',
   cronjobs: 'cronjob',
   daemons: 'daemon',
@@ -28,7 +30,7 @@ export const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
   subnets: 'subnet',
 }
 
-export enum ResourceTypes {
+enum ResourceTypes {
   applications = 'applications',
   cronjobs = 'cronjobs',
   daemons = 'daemons',
@@ -50,7 +52,7 @@ export enum ResourceTypes {
   'team-memberships' = 'team-memberships',
 }
 
-export const ResourceTypeInAppToResourceTypeInApiMapper = {
+const ResourceTypeInAppToResourceTypeInApiMapper = {
   applications: 'application',
   cronjobs: 'cronjob',
   daemons: 'daemon',
@@ -71,12 +73,12 @@ export const ResourceTypeInAppToResourceTypeInApiMapper = {
   subnets: 'subnet',
 } as const
 
-export type ResourceTypesInApp =
+type ResourceTypesInApp =
   keyof typeof ResourceTypeInAppToResourceTypeInApiMapper
-export type ResourceTypesInApi =
+type ResourceTypesInApi =
   (typeof ResourceTypeInAppToResourceTypeInApiMapper)[ResourceTypesInApp]
 
-export interface PipelineResourceTypes {
+interface PipelineResourceTypes {
   applications: string
   cronjobs: string
   daemons: string
@@ -89,7 +91,7 @@ export interface PipelineResourceTypes {
   subnets: string
 }
 
-export const PIPELINE_RESOURCE_TYPES: PipelineResourceTypes = {
+const PIPELINE_RESOURCE_TYPES: PipelineResourceTypes = {
   applications: 'application',
   cronjobs: 'cronjob',
   daemons: 'daemon',
@@ -105,7 +107,7 @@ export const PIPELINE_RESOURCE_TYPES: PipelineResourceTypes = {
 // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
 // API responses. See https://devopness.atlassian.net/browse/DVN-10013
 // and https://staging-api-docs.devopness.com/#tag/Static-Data-Resource-Types/operation/listStaticResourceTypes
-export const resourceTypeHumanReadable = {
+const resourceTypeHumanReadable = {
   applications: 'Application',
   cronjobs: 'Cron Job',
   daemons: 'Daemon',
@@ -127,29 +129,50 @@ export const resourceTypeHumanReadable = {
   subnets: 'Subnet',
 } as const
 
-export const resourceTypeToIconMapper = {
-  application: 'devices',
-  cronjob: 'alarmOn',
-  daemon: 'eye2Line',
-  'network-rule': 'security',
-  service: 'fillGearFill',
-  'ssh-key': 'key',
-  server: 'server',
-  'ssl-certificate': 'lock',
-} as const
+const resourceTypeToIconMapper: Readonly<Record<ResourceTypesInApi, IconType>> =
+  {
+    application: 'devices',
+    cronjob: 'alarmOn',
+    daemon: 'eye2Line',
+    environment: '',
+    file: '',
+    member: '',
+    network: 'network',
+    'network-rule': 'security',
+    pipeline: '',
+    role: '',
+    service: 'fillGearFill',
+    'ssh-key': 'key',
+    server: 'server',
+    'ssl-certificate': 'lock',
+    team: '',
+    variable: '',
+    subnet: 'network',
+  }
 
-export const resourceTypeToIconColorMapper = {
+const resourceTypeToIconColorMapper: Readonly<
+  Record<ResourceTypesInApi, string>
+> = {
   application: 'applications',
   cronjob: 'cronJob',
   daemon: 'daemon',
+  environment: 'environment',
+  file: 'primary',
+  member: 'teams',
+  network: 'network',
   'network-rule': 'networkRule',
+  pipeline: 'primary',
+  role: 'roles',
   service: 'service',
   'ssh-key': 'sshKey',
   server: 'server',
   'ssl-certificate': 'applications',
-} as const
+  team: 'teams',
+  variable: 'primary',
+  subnet: 'network',
+}
 
-export interface ResourceTypeMapper {
+interface ResourceTypeMapper {
   applications: SdkModels.ResourceType.Application
   cronjobs: SdkModels.ResourceType.Cronjob
   daemons: SdkModels.ResourceType.Daemon
@@ -162,7 +185,7 @@ export interface ResourceTypeMapper {
   subnets: SdkModels.ResourceType.Subnet
 }
 
-export const resourceTypeMapper: ResourceTypeMapper = {
+const resourceTypeMapper: ResourceTypeMapper = {
   applications: SdkModels.ResourceType.Application,
   'network-rules': SdkModels.ResourceType.NetworkRule,
   'ssh-keys': SdkModels.ResourceType.SshKey,
@@ -173,4 +196,23 @@ export const resourceTypeMapper: ResourceTypeMapper = {
   services: SdkModels.ResourceType.Service,
   networks: SdkModels.ResourceType.Network,
   subnets: SdkModels.ResourceType.Subnet,
+}
+
+export type {
+  ActionResourceTypes,
+  ResourceTypesInApp,
+  ResourceTypesInApi,
+  PipelineResourceTypes,
+  ResourceTypeMapper,
+}
+
+export {
+  ACTION_RESOURCE_TYPES,
+  ResourceTypes,
+  ResourceTypeInAppToResourceTypeInApiMapper,
+  PIPELINE_RESOURCE_TYPES,
+  resourceTypeHumanReadable,
+  resourceTypeToIconMapper,
+  resourceTypeMapper,
+  resourceTypeToIconColorMapper,
 }

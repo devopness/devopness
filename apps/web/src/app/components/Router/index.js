@@ -584,7 +584,7 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resourceType/:resourceId/linked-resources/link"
+                    path=":resourceType/:resourceId/linked-resources/link/:resourceTypeToBeLinked"
                     Component={Forms.LinkResource}
                     fallback={<ViewDetailsLoading />}
                   />

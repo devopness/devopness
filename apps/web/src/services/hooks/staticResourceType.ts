@@ -1,18 +1,16 @@
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async () =>
   devopnessApi.static.resourceTypes.listStaticResourceTypes()
 
-type ApiStaticResourceTypeResponse = ApiResponse<
-  SdkModels.ResourceTypeRelation[]
->
-
 function useStaticResourceType(
-  resourceType: SdkModels.ResourceTypeRelation['resource_type'],
+  resourceType:
+    | `${SdkModels.ResourceTypeRelation['resource_type']}`
+    | Omit<string, `${SdkModels.ResourceTypeRelation['resource_type']}`>,
   fetch: boolean = true,
   options: SWRConfiguration = {}
 ) {
@@ -20,7 +18,7 @@ function useStaticResourceType(
     data: apiResponseData,
     error,
     isValidating,
-  } = useSWR<ApiStaticResourceTypeResponse>(
+  } = useSWR<Awaited<ReturnType<typeof fetcher>>>(
     fetch
       ? [
           `static/resource-types`,

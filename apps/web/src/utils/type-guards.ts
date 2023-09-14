@@ -3,10 +3,8 @@ function isDefined<T>(data: T | undefined): data is T {
 }
 
 function isObjectKeyValidator<T extends Record<string, any>>(object: T) {
-  return <K extends string>(key: K | Omit<string, K>): key is K => {
-    const validKeys = Object.keys(object)
-    return validKeys.includes(key as string)
-  }
+  return <K extends string>(key: K | Omit<string, K>): key is K =>
+    (key as string) in object
 }
 
 /**

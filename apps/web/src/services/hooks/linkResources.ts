@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import type { ApiResponse } from '@devopness/sdk-js'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
 
 import devopnessApi, { handleApiMutate } from '../devopness/api'
 import type { ResourceTypesInApi } from 'src/constants/resourceTypes'
@@ -26,7 +26,7 @@ const useLinkResource = () => {
       resourceType,
     }: CreateLinkBetweenResourcesDataProps,
     callbackSuccess?: (response: ApiResponse<{}>) => void,
-    callbackError?: (error: Error) => void
+    callbackError?: (error: SdkModels.ApiError) => void
   ) => {
     setIsCreating(true)
 

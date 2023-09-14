@@ -55,14 +55,14 @@ function CloudProvidersSummary() {
       accessor: 'cloud_provider',
       Header: 'Provider',
       Cell: (data) =>
-        (data.value ? (
+        data.value ? (
           <CellWrapper
             icon={data.row.original.cloud_provider?.code as IconType}
             value={data.value.name}
           />
         ) : (
           <Fragment>-</Fragment>
-        )),
+        ),
     },
     {
       accessor: 'actions',

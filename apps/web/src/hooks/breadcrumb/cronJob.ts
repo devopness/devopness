@@ -24,6 +24,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import type { PipelineActions } from 'src/services/hooks/pipeline'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
 
 const ROUTES = [
@@ -43,7 +44,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
 ]
 
@@ -66,6 +67,10 @@ interface DataProps {
   cronJobId: string
   pipelineName: string
   pipelineId: string
+  resourcesCanBeParentOf: {
+    resourceTypePlural: string
+    resourceTypeHumanReadablePlural: string
+  }[]
 }
 
 interface BreadcrumbList {
@@ -889,7 +894,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
-      data: ({ cronJobId, data, cronJobName }) => ({
+      data: ({ cronJobId, data, cronJobName, resourcesCanBeParentOf }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
         meta: {
@@ -916,15 +921,29 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              typeAction: SubMenuButtonType.Link,
-              label: 'LINK TO A SERVER',
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  cronJobId,
-                  'linked-resources',
-                  'link'
-                )
+              label: 'LINK TO',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              disabled: resourcesCanBeParentOf.length === 0,
+              tooltip:
+                resourcesCanBeParentOf.length === 0
+                  ? {
+                      value: 'This resource does not support linking resources',
+                    }
+                  : undefined,
+              list: resourcesCanBeParentOf.map(
+                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
+                  label: resourceTypeHumanReadablePlural,
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      cronJobId,
+                      'linked-resources',
+                      'link',
+                      resourceTypePlural
+                    )
+                  ),
+                })
               ),
             },
           ],
@@ -933,10 +952,10 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z]+[/]?$',
       data: ({ cronJobId, data, cronJobName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
@@ -968,7 +987,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            { label: 'Link to a server', list: [] },
+            { label: 'Link', list: [] },
           ],
           submenuButtons: [],
         },
@@ -1140,6 +1159,7 @@ export const useCronJobBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
+  const { data: staticCronjobData } = useStaticResourceType('cronjob')
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {
@@ -1172,6 +1192,27 @@ export const useCronJobBreadcrumb = (
         cronJobName: cronJob?.name ?? 'Cron Job',
         cronJobId: cronJobId ? String(cronJobId) : '',
         pipelineId: pipelineId ? String(pipelineId) : '',
+        resourcesCanBeParentOf:
+          staticCronjobData?.can_be_parent_of
+            .filter(({ can_be_linked }) => can_be_linked)
+            /**
+             * TODO: remove this filter when API is able to list ssl certificates from environment
+             *
+             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
+             */
+            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
+            .map(
+              ({
+                resource_type,
+                resource_type_human_readable,
+                resource_type_human_readable_plural,
+              }) => ({
+                resourceTypePlural: `${resource_type}s`,
+                resourceTypeHumanReadablePlural:
+                  resource_type_human_readable_plural ??
+                  `${resource_type_human_readable}s`,
+              })
+            ) ?? [],
       }),
       path: location.pathname,
     })

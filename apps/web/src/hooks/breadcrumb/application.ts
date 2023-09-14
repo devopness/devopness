@@ -23,6 +23,7 @@ import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import useVariable from 'src/services/hooks/variable'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
@@ -81,7 +82,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link/[a-z]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
@@ -111,6 +112,10 @@ interface DataProps {
   pipelineId: string
   variableId: string
   configFileId: string
+  resourcesCanBeParentOf: {
+    resourceTypePlural: string
+    resourceTypeHumanReadablePlural: string
+  }[]
 }
 
 interface BreadcrumbList {
@@ -2874,10 +2879,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link/[a-z]+[/]?$',
       data: ({ applicationId, data, applicationName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link/[a-z]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,
@@ -2909,7 +2914,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            { label: 'Link to a server', list: [] },
+            { label: 'Link', list: [] },
           ],
           submenuButtons: [],
         },
@@ -2961,7 +2966,12 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
-      data: ({ applicationId, data, applicationName }) => ({
+      data: ({
+        applicationId,
+        data,
+        applicationName,
+        resourcesCanBeParentOf,
+      }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
         meta: {
@@ -2988,15 +2998,29 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              typeAction: SubMenuButtonType.Link,
-              label: 'LINK TO A SERVER',
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'linked-resources',
-                  'link'
-                )
+              label: 'LINK TO',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              disabled: resourcesCanBeParentOf.length === 0,
+              tooltip:
+                resourcesCanBeParentOf.length === 0
+                  ? {
+                      value: 'This resource does not support linking resources',
+                    }
+                  : undefined,
+              list: resourcesCanBeParentOf.map(
+                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
+                  label: resourceTypeHumanReadablePlural,
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'linked-resources',
+                      'link',
+                      resourceTypePlural
+                    )
+                  ),
+                })
               ),
             },
           ],
@@ -3073,6 +3097,8 @@ export const useApplicationBreadcrumb = (
     int(applicationId),
     breadcrumbFetchOptions
   )
+  const { data: staticApplicationData } = useStaticResourceType('application')
+
   const sslCertificate = application?.ssl_certificates?.at(0)
   const sslCertificateId = sslCertificate
     ? String(sslCertificate.id)
@@ -3119,6 +3145,27 @@ export const useApplicationBreadcrumb = (
         variable,
         userPermissions: environment?.current_user_permissions ?? [],
         pipeline,
+        resourcesCanBeParentOf:
+          staticApplicationData?.can_be_parent_of
+            .filter(({ can_be_linked }) => can_be_linked)
+            /**
+             * TODO: remove this filter when API is able to list ssl certificates from environment
+             *
+             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
+             */
+            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
+            .map(
+              ({
+                resource_type,
+                resource_type_human_readable,
+                resource_type_human_readable_plural,
+              }) => ({
+                resourceTypePlural: `${resource_type}s`,
+                resourceTypeHumanReadablePlural:
+                  resource_type_human_readable_plural ??
+                  `${resource_type_human_readable}s`,
+              })
+            ) ?? [],
       }),
       path: location.pathname,
     })
