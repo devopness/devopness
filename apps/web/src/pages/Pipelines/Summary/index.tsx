@@ -56,13 +56,18 @@ function PipelinesSummary({
 }: PipelinesSummaryProps) {
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
-  const basePath = path.join(
-    '/',
-    'projects',
-    projectId,
-    'environments',
-    environmentId
-  )
+  const hasSubResource = !!subResourceType
+  const basePath = hasSubResource
+    ? path.join(
+        '/',
+        'projects',
+        projectId,
+        'environments',
+        environmentId,
+        resourceType,
+        resourceId
+      )
+    : path.join('/', 'projects', projectId, 'environments', environmentId)
   const pipelinesResourceDetailsPath =
     pipelineResourceType === 'ssl-certificates'
       ? path.join(
@@ -106,6 +111,23 @@ function PipelinesSummary({
           <Button
             type="button"
             typeSize="medium"
+            color={getColor('primary')}
+            buttonType={ButtonType.OutlinedSecondary}
+            onClick={() => {
+              navigate(
+                path.join(
+                  pipelinesResourceDetailsPath,
+                  'pipelines',
+                  String(row.original.id)
+                )
+              )
+            }}
+          >
+            Details
+          </Button>
+          <Button
+            type="button"
+            typeSize="medium"
             onClick={() => {
               const pipeline: PipelineOptionData = {
                 id: row.original.id,
@@ -124,23 +146,6 @@ function PipelinesSummary({
             }}
           >
             DEPLOY
-          </Button>
-          <Button
-            type="button"
-            typeSize="medium"
-            color={getColor('primary')}
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => {
-              navigate(
-                path.join(
-                  pipelinesResourceDetailsPath,
-                  'pipelines',
-                  String(row.original.id)
-                )
-              )
-            }}
-          >
-            Details
           </Button>
         </ActionsContainer>
       ),

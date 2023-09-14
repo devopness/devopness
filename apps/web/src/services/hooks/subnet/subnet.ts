@@ -51,7 +51,7 @@ function useSubnet(
     )
 
   return {
-    data: data,
+    data: data?.data,
     isLoading: !error && !data,
     remove,
     add,

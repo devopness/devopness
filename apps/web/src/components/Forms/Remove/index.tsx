@@ -62,7 +62,7 @@ function getPipelineStep({
   if (!isResourceType('pipelines')(resourceType)) return undefined
   if (!isDefined(resources)) return undefined
 
-  return resources['pipelines'].data.steps.find(
+  return resources['pipelines']?.data?.steps.find(
     (step: SdkModels.Step) => step.id === stepId
   )
 }

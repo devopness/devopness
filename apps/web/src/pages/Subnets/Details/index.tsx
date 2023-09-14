@@ -71,7 +71,7 @@ function SubnetDetails({ subnetId }: SubnetProps) {
 
   return (
     <>
-      <ViewDetails data={formatDetailsToComponent(subnet?.data)} />
+      <ViewDetails data={formatDetailsToComponent(subnet)} />
     </>
   )
 }

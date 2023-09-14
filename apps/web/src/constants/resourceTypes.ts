@@ -86,6 +86,7 @@ export interface PipelineResourceTypes {
   services: string
   'ssl-certificates': string
   networks: string
+  subnets: string
 }
 
 export const PIPELINE_RESOURCE_TYPES: PipelineResourceTypes = {
@@ -98,6 +99,7 @@ export const PIPELINE_RESOURCE_TYPES: PipelineResourceTypes = {
   services: 'service',
   'ssl-certificates': 'ssl-certificate',
   networks: 'network',
+  subnets: 'subnet',
 }
 
 // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
@@ -157,6 +159,7 @@ export interface ResourceTypeMapper {
   servers: SdkModels.ResourceType.Server
   'ssl-certificates': SdkModels.ResourceType.SslCertificate
   networks: SdkModels.ResourceType.Network
+  subnets: SdkModels.ResourceType.Subnet
 }
 
 export const resourceTypeMapper: ResourceTypeMapper = {
@@ -169,4 +172,5 @@ export const resourceTypeMapper: ResourceTypeMapper = {
   servers: SdkModels.ResourceType.Server,
   services: SdkModels.ResourceType.Service,
   networks: SdkModels.ResourceType.Network,
+  subnets: SdkModels.ResourceType.Subnet,
 }

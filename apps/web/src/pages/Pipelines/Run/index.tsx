@@ -66,15 +66,28 @@ export default function RunPipeline({
   })
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
-  const resourceDetailsPath = path.join(
-    '/',
-    'projects',
-    projectId,
-    'environments',
-    environmentId,
-    pipelineResourceType,
-    pipelineResourceId
-  )
+  const hasSubResource = subResourceType
+  const resourceDetailsPath = hasSubResource
+    ? path.join(
+        '/',
+        'projects',
+        projectId,
+        'environments',
+        environmentId,
+        resourceType,
+        resourceId,
+        pipelineResourceType,
+        pipelineResourceId
+      )
+    : path.join(
+        '/',
+        'projects',
+        projectId,
+        'environments',
+        environmentId,
+        pipelineResourceType,
+        pipelineResourceId
+      )
   const selectedOperation = (
     useFormMethods.watch('pipeline') as
       | RunPipelineFormData['pipeline']
