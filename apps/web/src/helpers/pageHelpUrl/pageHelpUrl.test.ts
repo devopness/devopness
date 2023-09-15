@@ -115,7 +115,7 @@ const routeVariations = [
   },
   {
     route:
-      '/projects/1793/environments/3396/applications/2239/linked-resources/unlink',
+      '/projects/123/environments/456/applications/789/linked-resources/servers/123/unlink',
     expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/remove-linked-resource/`,
   },
   {
