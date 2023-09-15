@@ -43,7 +43,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
 ]
@@ -67,7 +67,7 @@ interface DataProps {
   userPermissions: string[]
   networkRuleId: string
   networkRuleName: string
-  resourcesCanBeParentOf: {
+  resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
   }[]
@@ -1026,10 +1026,10 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
       data: ({ networkRuleId, data, networkRuleName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
@@ -1075,7 +1075,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
         networkRuleId,
         data,
         networkRuleName,
-        resourcesCanBeParentOf,
+        resourcesCanBeLinkedTo,
       }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
@@ -1107,14 +1107,14 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               label: 'LINK TO',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeParentOf.length === 0,
+              disabled: resourcesCanBeLinkedTo.length === 0,
               tooltip:
-                resourcesCanBeParentOf.length === 0
+                resourcesCanBeLinkedTo.length === 0
                   ? {
                       value: 'This resource does not support linking resources',
                     }
                   : undefined,
-              list: resourcesCanBeParentOf.map(
+              list: resourcesCanBeLinkedTo.map(
                 ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
                   label: resourceTypeHumanReadablePlural,
                   onClick: navigateTo(
@@ -1290,8 +1290,9 @@ export const useNetworkRuleBreadcrumb = (
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         pipeline: { ...pipeline, actions: { addPipelineAction } },
-        resourcesCanBeParentOf:
+        resourcesCanBeLinkedTo:
           staticNetworkRuleData?.can_be_parent_of
+            .concat(staticNetworkRuleData.can_be_child_of)
             .filter(({ can_be_linked }) => can_be_linked)
             /**
              * TODO: remove this filter when API is able to list ssl certificates from environment
@@ -1310,6 +1311,16 @@ export const useNetworkRuleBreadcrumb = (
                   resource_type_human_readable_plural ??
                   `${resource_type_human_readable}s`,
               })
+            )
+            .sort(
+              (
+                { resourceTypeHumanReadablePlural: left },
+                { resourceTypeHumanReadablePlural: right }
+              ) => {
+                if (left < right) return -1
+                if (left > right) return 1
+                return 0
+              }
             ) ?? [],
       }),
       path: location.pathname,

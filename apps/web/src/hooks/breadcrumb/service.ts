@@ -34,7 +34,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
@@ -83,7 +83,7 @@ interface dataProps {
   configFileId: string
   configFileKey: string
   serviceActions: ServiceActions
-  resourcesCanBeParentOf: {
+  resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
   }[]
@@ -985,10 +985,10 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
       data: ({ data, serviceTypeHumanReadable, serviceId }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServices,
@@ -1033,7 +1033,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         serviceId,
         data,
         serviceTypeHumanReadable,
-        resourcesCanBeParentOf,
+        resourcesCanBeLinkedTo,
       }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
@@ -1064,14 +1064,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'LINK TO',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeParentOf.length === 0,
+              disabled: resourcesCanBeLinkedTo.length === 0,
               tooltip:
-                resourcesCanBeParentOf.length === 0
+                resourcesCanBeLinkedTo.length === 0
                   ? {
                       value: 'This resource does not support linking resources',
                     }
                   : undefined,
-              list: resourcesCanBeParentOf.map(
+              list: resourcesCanBeLinkedTo.map(
                 ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
                   label: resourceTypeHumanReadablePlural,
                   onClick: navigateTo(
@@ -1879,8 +1879,9 @@ export const useServiceBreadcrumb = (
         pipeline,
         userPermissions: environment?.current_user_permissions ?? [],
         serviceActions,
-        resourcesCanBeParentOf:
+        resourcesCanBeLinkedTo:
           staticServiceData?.can_be_parent_of
+            .concat(staticServiceData.can_be_child_of)
             .filter(({ can_be_linked }) => can_be_linked)
             /**
              * TODO: remove this filter when API is able to list ssl certificates from environment
@@ -1899,6 +1900,16 @@ export const useServiceBreadcrumb = (
                   resource_type_human_readable_plural ??
                   `${resource_type_human_readable}s`,
               })
+            )
+            .sort(
+              (
+                { resourceTypeHumanReadablePlural: left },
+                { resourceTypeHumanReadablePlural: right }
+              ) => {
+                if (left < right) return -1
+                if (left > right) return 1
+                return 0
+              }
             ) ?? [],
       }),
       path: location.pathname,

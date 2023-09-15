@@ -73,6 +73,16 @@ const ResourceTypeInAppToResourceTypeInApiMapper = {
   subnets: 'subnet',
 } as const
 
+/**
+ * Type of an infrastructure resource managed through a Devopness environment
+ */
+type ResourceType = Exclude<`${SdkModels.ResourceType}`, 'deployment'>
+
+/**
+ * Type of an infrastructure resource managed through a Devopness environment, in plural form
+ */
+type ResourceTypePlural = `${ResourceType}s`
+
 type ResourceTypesInApp =
   keyof typeof ResourceTypeInAppToResourceTypeInApiMapper
 type ResourceTypesInApi =
@@ -172,20 +182,7 @@ const resourceTypeToIconColorMapper: Readonly<
   subnet: 'network',
 }
 
-interface ResourceTypeMapper {
-  applications: SdkModels.ResourceType.Application
-  cronjobs: SdkModels.ResourceType.Cronjob
-  daemons: SdkModels.ResourceType.Daemon
-  'network-rules': SdkModels.ResourceType.NetworkRule
-  services: SdkModels.ResourceType.Service
-  'ssh-keys': SdkModels.ResourceType.SshKey
-  servers: SdkModels.ResourceType.Server
-  'ssl-certificates': SdkModels.ResourceType.SslCertificate
-  networks: SdkModels.ResourceType.Network
-  subnets: SdkModels.ResourceType.Subnet
-}
-
-const resourceTypeMapper: ResourceTypeMapper = {
+const resourceTypeMapper: Readonly<Record<ResourceTypePlural, ResourceType>> = {
   applications: SdkModels.ResourceType.Application,
   'network-rules': SdkModels.ResourceType.NetworkRule,
   'ssh-keys': SdkModels.ResourceType.SshKey,
@@ -196,14 +193,15 @@ const resourceTypeMapper: ResourceTypeMapper = {
   services: SdkModels.ResourceType.Service,
   networks: SdkModels.ResourceType.Network,
   subnets: SdkModels.ResourceType.Subnet,
-}
+} as const
 
 export type {
   ActionResourceTypes,
   ResourceTypesInApp,
   ResourceTypesInApi,
   PipelineResourceTypes,
-  ResourceTypeMapper,
+  ResourceType,
+  ResourceTypePlural,
 }
 
 export {

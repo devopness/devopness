@@ -42,7 +42,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/actions[/]?$',
@@ -68,7 +68,7 @@ interface DataProps {
   userPermissions: string[]
   daemonId: string
   daemonName: string
-  resourcesCanBeParentOf: {
+  resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
   }[]
@@ -887,10 +887,10 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
       data: ({ daemonName, data, daemonId }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbDaemons,
@@ -931,7 +931,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
-      data: ({ daemonId, data, daemonName, resourcesCanBeParentOf }) => ({
+      data: ({ daemonId, data, daemonName, resourcesCanBeLinkedTo }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
         meta: {
@@ -961,14 +961,14 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               label: 'LINK TO',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeParentOf.length === 0,
+              disabled: resourcesCanBeLinkedTo.length === 0,
               tooltip:
-                resourcesCanBeParentOf.length === 0
+                resourcesCanBeLinkedTo.length === 0
                   ? {
                       value: 'This resource does not support linking resources',
                     }
                   : undefined,
-              list: resourcesCanBeParentOf.map(
+              list: resourcesCanBeLinkedTo.map(
                 ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
                   label: resourceTypeHumanReadablePlural,
                   onClick: navigateTo(
@@ -1190,8 +1190,9 @@ export const useDaemonsBreadcrumb = (
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         pipeline: { ...pipeline, actions: { addPipelineAction } },
-        resourcesCanBeParentOf:
+        resourcesCanBeLinkedTo:
           staticDaemonData?.can_be_parent_of
+            .concat(staticDaemonData.can_be_child_of)
             .filter(({ can_be_linked }) => can_be_linked)
             /**
              * TODO: remove this filter when API is able to list ssl certificates from environment
@@ -1210,6 +1211,16 @@ export const useDaemonsBreadcrumb = (
                   resource_type_human_readable_plural ??
                   `${resource_type_human_readable}s`,
               })
+            )
+            .sort(
+              (
+                { resourceTypeHumanReadablePlural: left },
+                { resourceTypeHumanReadablePlural: right }
+              ) => {
+                if (left < right) return -1
+                if (left > right) return 1
+                return 0
+              }
             ) ?? [],
       }),
       path: location.pathname,

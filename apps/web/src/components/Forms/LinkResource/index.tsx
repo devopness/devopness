@@ -10,6 +10,7 @@ import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   resourceTypeHumanReadable,
   ResourceTypeInAppToResourceTypeInApiMapper,
@@ -107,13 +108,28 @@ export function LinkResourceForm({
     return <Redirect noThrow to={previous_pathname} />
   }
 
+  if (isError) return <NotFound subject="resource not found" />
+
+  if (
+    isLoading ||
+    !isDefined(staticResourceTypeData) ||
+    !isDefined(openedEnvironment) ||
+    openedEnvironment.data === null
+  )
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
+
   if (isDefined(staticResourceTypeData)) {
-    const supportedChildResources = staticResourceTypeData.can_be_parent_of
+    const supportedLinkedResources = staticResourceTypeData.can_be_parent_of
+      .concat(staticResourceTypeData.can_be_child_of)
       .filter(({ can_be_linked }) => can_be_linked)
-      .map(({ resource_type }) => resource_type)
+      .map(({ resource_type }) => resource_type as ResourceType | undefined)
       .filter(isDefined)
     if (
-      !supportedChildResources.includes(
+      !supportedLinkedResources.includes(
         resourceTypeMapper[resourceTypeToBeLinked]
       )
     ) {
@@ -128,14 +144,26 @@ export function LinkResourceForm({
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {
     const { value: childId } = data.resource
+    const linkChildArgs = {
+      resourceType: ResourceTypeInAppToResourceTypeInApiMapper[resourceType],
+      resourceId,
+      childType:
+        ResourceTypeInAppToResourceTypeInApiMapper[resourceTypeToBeLinked],
+      childId,
+    }
+    const linkParentArgs = {
+      resourceType: linkChildArgs.childType,
+      resourceId: linkChildArgs.childId,
+      childType: linkChildArgs.resourceType,
+      childId: linkChildArgs.resourceId,
+    }
+    const isChildLink = staticResourceTypeData.can_be_parent_of
+      .map(({ resource_type }) => resource_type as ResourceType | undefined)
+      .filter(isDefined)
+      .includes(linkChildArgs.childType)
+
     createLinkBetweenResources(
-      {
-        resourceType: ResourceTypeInAppToResourceTypeInApiMapper[resourceType],
-        resourceId,
-        childType:
-          ResourceTypeInAppToResourceTypeInApiMapper[resourceTypeToBeLinked],
-        childId,
-      },
+      isChildLink ? linkChildArgs : linkParentArgs,
       () => {
         notifySuccess(`Resource successfully linked`)
         navigate(previous_pathname)
@@ -145,19 +173,6 @@ export function LinkResourceForm({
       }
     )
   }
-
-  if (isError) return <NotFound subject="resource not found" />
-
-  if (
-    isLoading ||
-    !isDefined(openedEnvironment) ||
-    openedEnvironment.data === null
-  )
-    return (
-      <Container>
-        <Loading />
-      </Container>
-    )
 
   const resourceOptions: OptionProps[] = openedEnvironment.data[
     ENVIRONMENT_DATA_KEY_MAPPER[resourceTypeToBeLinked]

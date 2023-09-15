@@ -44,7 +44,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
 ]
 
@@ -67,7 +67,7 @@ interface DataProps {
   cronJobId: string
   pipelineName: string
   pipelineId: string
-  resourcesCanBeParentOf: {
+  resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
   }[]
@@ -948,7 +948,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
-      data: ({ cronJobId, data, cronJobName, resourcesCanBeParentOf }) => ({
+      data: ({ cronJobId, data, cronJobName, resourcesCanBeLinkedTo }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
         meta: {
@@ -978,14 +978,14 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               label: 'LINK TO',
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeParentOf.length === 0,
+              disabled: resourcesCanBeLinkedTo.length === 0,
               tooltip:
-                resourcesCanBeParentOf.length === 0
+                resourcesCanBeLinkedTo.length === 0
                   ? {
                       value: 'This resource does not support linking resources',
                     }
                   : undefined,
-              list: resourcesCanBeParentOf.map(
+              list: resourcesCanBeLinkedTo.map(
                 ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
                   label: resourceTypeHumanReadablePlural,
                   onClick: navigateTo(
@@ -1006,10 +1006,10 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
       data: ({ cronJobId, data, cronJobName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z]+[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,
@@ -1246,8 +1246,9 @@ export const useCronJobBreadcrumb = (
         cronJobName: cronJob?.name ?? 'Cron Job',
         cronJobId: cronJobId ? String(cronJobId) : '',
         pipelineId: pipelineId ? String(pipelineId) : '',
-        resourcesCanBeParentOf:
+        resourcesCanBeLinkedTo:
           staticCronjobData?.can_be_parent_of
+            .concat(staticCronjobData.can_be_child_of)
             .filter(({ can_be_linked }) => can_be_linked)
             /**
              * TODO: remove this filter when API is able to list ssl certificates from environment
@@ -1266,6 +1267,16 @@ export const useCronJobBreadcrumb = (
                   resource_type_human_readable_plural ??
                   `${resource_type_human_readable}s`,
               })
+            )
+            .sort(
+              (
+                { resourceTypeHumanReadablePlural: left },
+                { resourceTypeHumanReadablePlural: right }
+              ) => {
+                if (left < right) return -1
+                if (left > right) return 1
+                return 0
+              }
             ) ?? [],
       }),
       path: location.pathname,
