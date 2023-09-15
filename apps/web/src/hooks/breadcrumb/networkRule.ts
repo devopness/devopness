@@ -550,7 +550,25 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbNetworks,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkRuleId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -617,7 +635,25 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbNetworks,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkRuleId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -683,7 +719,25 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbNetworks,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkRuleId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,

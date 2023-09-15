@@ -681,7 +681,25 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbCronJob,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      cronJobId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -747,7 +765,25 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbCronJob,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      cronJobId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -807,7 +843,25 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbCronJob,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      cronJobId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(data.navigateBasePath, cronJobId, 'pipelines'),
               },

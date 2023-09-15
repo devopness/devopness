@@ -588,7 +588,25 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbDaemons,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, daemonId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      daemonId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -652,7 +670,25 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbDaemons,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, daemonId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      daemonId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -712,7 +748,25 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: pipelineName,
-              list: data.breadcrumbDaemons,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, daemonId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      daemonId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(data.navigateBasePath, daemonId, 'pipelines'),
               },
