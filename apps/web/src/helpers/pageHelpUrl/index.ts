@@ -30,7 +30,7 @@ const ROUTES_REDIRECT_TO_DOCS_HOME = PUBLIC_ROUTES.concat([
 
 const MODEL_TO_FIXED_ROUTE_MAPPER = {
   actions: path.join('actions', 'list-actions'),
-  unlink: path.join('linked-resources', 'remove-linked-resource')
+  unlink: path.join('linked-resources', 'remove-linked-resource'),
 } as const
 
 const MODELS_TO_INCLUDE_PARENT_MODEL: readonly MODEL_TYPES[] = [

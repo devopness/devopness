@@ -83,7 +83,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
 ]
@@ -3034,10 +3034,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
       data: ({ applicationId, data, applicationName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbApplications,

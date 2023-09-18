@@ -35,7 +35,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
@@ -1092,10 +1092,10 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
       data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: data.breadcrumbServices,

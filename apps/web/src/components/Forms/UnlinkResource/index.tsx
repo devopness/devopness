@@ -5,7 +5,10 @@ import type { NavigateFn } from '@reach/router'
 import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading } from 'src/components/Forms'
-import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
+import type {
+  ResourceType,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import {
   resourceTypeHumanReadable,
   ResourceTypeInAppToResourceTypeInApiMapper,
@@ -14,48 +17,83 @@ import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import useUnlinkResource from 'src/services/hooks/unlinkResources'
 import { getResourceName } from 'src/utils/resourceType'
+import { isDefined } from 'src/utils/type-guards'
 
 type RemoveFormProps = {
-  parentResourceType: ResourceTypesInApp
+  parentResourceType: ResourceTypePlural
   parentResourceId: number
-  resourceType: ResourceTypesInApp
+  resourceType: ResourceTypePlural
   resourceId: number
   navigate: NavigateFn
 }
 
-const UnlinkResourceForm = ({
+function UnlinkResourceForm({
   resourceType: childResourceType,
   resourceId: childResourceId,
   parentResourceType: resourceType,
   parentResourceId: resourceId,
   navigate,
-}: RemoveFormProps) => {
+}: RemoveFormProps) {
   const resources = useResource({
     resourceType,
     resourceId,
   })
-  const { data: resourceData, isError, isLoading } = resources[resourceType]
+  const {
+    data: resourceData,
+    isError: hasResourceError,
+    isLoading: isLoadingResource,
+  } = resources[resourceType]
 
   const { notifySuccess, notifyError } = useNotifications()
   const { remove: removeLinkBetweenResources, isRemoving } = useUnlinkResource()
   const { location } = useLocation()
   const previous_pathname = location.state?.previous_pathname ?? '../../..'
+  const {
+    data: staticResourceData,
+    isError: hasStaticResourceError,
+    isLoading: isLoadingStaticResource,
+  } = useStaticResourceType(
+    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
+  )
+  const hasError = hasResourceError || hasStaticResourceError
+  const isLoading = isLoadingResource || isLoadingStaticResource
 
   const resourceName = getResourceName(resourceData)
   const resourceHumanReadable = resourceTypeHumanReadable[resourceType]
 
+  if (hasError) return <NotFound subject="resource not found" />
+
+  if (isLoading || !isDefined(staticResourceData))
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
+
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const unlinkChildArgs = {
+      resourceType: ResourceTypeInAppToResourceTypeInApiMapper[resourceType],
+      resourceId,
+      childType: ResourceTypeInAppToResourceTypeInApiMapper[childResourceType],
+      childId: childResourceId,
+    }
+    const unlinkParentArgs = {
+      resourceType: unlinkChildArgs.childType,
+      resourceId: unlinkChildArgs.childId,
+      childType: unlinkChildArgs.resourceType,
+      childId: unlinkChildArgs.resourceId,
+    }
+    const isChildLink = staticResourceData.can_be_parent_of
+      .map(({ resource_type }) => resource_type as ResourceType | undefined)
+      .filter(isDefined)
+      .includes(unlinkChildArgs.childType)
+
     removeLinkBetweenResources(
-      {
-        resourceType: ResourceTypeInAppToResourceTypeInApiMapper[resourceType],
-        resourceId,
-        childType:
-          ResourceTypeInAppToResourceTypeInApiMapper[childResourceType],
-        childId: childResourceId,
-      },
+      isChildLink ? unlinkChildArgs : unlinkParentArgs,
       () => {
         notifySuccess(`${resourceHumanReadable}: ${resourceName} unlinked`)
         navigate(previous_pathname)
@@ -65,15 +103,6 @@ const UnlinkResourceForm = ({
       }
     )
   }
-
-  if (isError) return <NotFound subject="resource not found" />
-
-  if (isLoading)
-    return (
-      <Container>
-        <Loading />
-      </Container>
-    )
 
   return (
     <Container>

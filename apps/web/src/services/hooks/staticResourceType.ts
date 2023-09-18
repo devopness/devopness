@@ -1,16 +1,14 @@
-import type { SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from 'src/services/devopness/api'
+import devopnessApi from '../devopness/api'
+import type { ResourceType } from 'src/constants/resourceTypes'
 
 const fetcher = async () =>
   devopnessApi.static.resourceTypes.listStaticResourceTypes()
 
 function useStaticResourceType(
-  resourceType:
-    | `${SdkModels.ResourceTypeRelation['resource_type']}`
-    | Omit<string, `${SdkModels.ResourceTypeRelation['resource_type']}`>,
+  resourceType: ResourceType | Omit<string, ResourceType>,
   fetch: boolean = true,
   options: SWRConfiguration = {}
 ) {

@@ -2,7 +2,6 @@ import React from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, Controller, useForm } from 'react-hook-form'
 
-import type { SdkModels } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
 import { Redirect } from '@reach/router'
 
@@ -10,7 +9,10 @@ import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
-import type { ResourceType } from 'src/constants/resourceTypes'
+import type {
+  ResourceType,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import {
   resourceTypeHumanReadable,
   ResourceTypeInAppToResourceTypeInApiMapper,
@@ -32,8 +34,8 @@ import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
  * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
  */
 type LinkableResourceType = Exclude<
-  `${SdkModels.ResourceType}s`,
-  'deployments' | 'subnets' | 'ssl-certificates'
+  ResourceTypePlural,
+  'subnets' | 'ssl-certificates'
 >
 
 /**

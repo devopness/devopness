@@ -32,6 +32,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines[/]?$',
@@ -1082,6 +1083,49 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             { label: 'Link', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+      data: ({ data, serverName, serverId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  serverId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Unlink', list: [] },
           ],
           submenuButtons: [],
         },

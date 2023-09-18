@@ -45,7 +45,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/servers/[0-9]/unlink[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
 ]
 
 interface GetStaticData {
@@ -1045,10 +1045,10 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
       data: ({ data, sshKeyId, sshKeyName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbSshKey,

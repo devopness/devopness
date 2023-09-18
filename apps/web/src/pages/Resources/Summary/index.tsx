@@ -11,7 +11,11 @@ import { Container, Text, Loading } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import type { CellProps } from 'src/components/Table/Loading'
-import type { PipelineResourceTypes } from 'src/constants/pipelinesResourceTypes'
+import Tooltip from 'src/components/Tooltip'
+import type {
+  ResourceType,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import {
   resourceTypeHumanReadable,
   resourceTypeToIconColorMapper,
@@ -26,38 +30,30 @@ import { useResource } from 'src/hooks/useResource'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
+import { getResourceName } from 'src/utils/resourceType'
 
 interface ResourcesSummaryProps {
   projectId: string
   environmentId: string
   resourceId: string
-  resourceType: keyof PipelineResourceTypes
+  resourceType: ResourceTypePlural
 }
-
-type ResourceTypeFromAPI =
-  | 'application'
-  | 'cronjob'
-  | 'daemon'
-  | 'network-rule'
-  | 'ssh-key'
-  | 'server'
-  | 'service'
-  | 'ssl-certificate'
 
 interface RowData {
   id: number
   icon: IconType
   name: string
-  type: ResourceTypeFromAPI
+  type: ResourceType
   typeHumanReadable: string
   actions?: React.ReactNode
+  canBeUnlinked: boolean
 }
 
 interface formatResourceUrlProps {
   projectId: string
   environmentId: string
   resourceId: string
-  resourceType: ResourceTypeFromAPI
+  resourceType: ResourceType
 }
 
 function formatResourceUrl({
@@ -84,7 +80,7 @@ type ResourceLinksTableProps = {
   resourceId: UseResourceLinksByLinkTypeDataProps['resourceId']
 }
 
-export function ResourceLinksTable({
+function ResourceLinksTable({
   linkType,
   label: columnLabel,
   loadingTableSkeleton,
@@ -123,31 +119,29 @@ export function ResourceLinksTable({
     setPageCount,
     pageCount,
   ])
-  const tableData =
-    data?.map((resource) => ({
-      id: resource.linked_resource_data.id,
-      icon: resourceTypeToIconMapper[
-        resource.resource_type as keyof typeof resourceTypeToIconMapper
-      ],
-      name: resource.linked_resource_data.name,
-      typeHumanReadable: resource.resource_type_human_readable,
-      type: resource.resource_type as ResourceTypeFromAPI,
-    })) ?? []
+  const tableData = data.map((resource) => ({
+    id: resource.linked_resource_data.id,
+    icon: resourceTypeToIconMapper[
+      resource.resource_type as keyof typeof resourceTypeToIconMapper
+    ],
+    name: resource.linked_resource_data.name,
+    typeHumanReadable: resource.resource_type_human_readable,
+    type: resource.resource_type as ResourceType,
+    canBeUnlinked: resource.can_be_unlinked,
+  }))
   const tableColumns: Column<RowData>[] = [
     {
       accessor: 'name',
       Header: columnLabel || headerTitle[linkType],
-      Cell: ({ row }) => {
-        return (
-          <CellWrapper
-            icon={row.original.icon}
-            value={row.original.name}
-            iconBackgroundColor={getColor(
-              resourceTypeToIconColorMapper[row.original.type]
-            )}
-          />
-        )
-      },
+      Cell: ({ row }) => (
+        <CellWrapper
+          icon={row.original.icon}
+          value={row.original.name}
+          iconBackgroundColor={getColor(
+            resourceTypeToIconColorMapper[row.original.type]
+          )}
+        />
+      ),
     },
     {
       accessor: 'typeHumanReadable',
@@ -173,20 +167,30 @@ export function ResourceLinksTable({
           >
             Details
           </Button>
-          <Button
-            onClick={() =>
-              navigate(
-                path.join(
-                  pathname ?? location.pathname,
-                  `servers/${row.original.id}/unlink`
-                )
-              )
-            }
-            typeSize="medium"
-            disabled={row.original.type !== 'server'}
+          <Tooltip
+            title="This link can not be undone"
+            disableHover={row.original.canBeUnlinked}
+            disableFocusListener={row.original.canBeUnlinked}
+            disableTouchListener={row.original.canBeUnlinked}
+            disableHoverListener={row.original.canBeUnlinked}
           >
-            Unlink
-          </Button>
+            <Button
+              onClick={() =>
+                navigate(
+                  path.join(
+                    pathname ?? location.pathname,
+                    `${row.original.type}s`,
+                    String(row.original.id),
+                    'unlink'
+                  )
+                )
+              }
+              typeSize="medium"
+              disabled={!row.original.canBeUnlinked}
+            >
+              Unlink
+            </Button>
+          </Tooltip>
         </ActionsContainer>
       ),
     },
@@ -218,12 +222,12 @@ export function ResourceLinksTable({
   )
 }
 
-const ResourcesSummary = ({
+function ResourcesSummary({
   projectId,
   environmentId,
   resourceType,
   resourceId,
-}: ResourcesSummaryProps) => {
+}: ResourcesSummaryProps) {
   const resources = useResource({ resourceType, resourceId: int(resourceId) })
   const { data: resourceData, isLoading } = useBreadcrumbState(
     resources[resourceType]
@@ -251,7 +255,8 @@ const ResourcesSummary = ({
         subTitle={`List of resources linked to ${
           resourceTypeHumanReadable[resourceType]
         }: ${
-          resourceData?.name ?? resourceTypeHumanReadable[resourceType]
+          getResourceName(resourceData) ??
+          resourceTypeHumanReadable[resourceType]
         }. This list includes resources that this ${
           resourceTypeHumanReadable[resourceType]
         } depends on and also resources that depend on this ${
@@ -274,4 +279,5 @@ const ResourcesSummary = ({
   )
 }
 
+export { ResourceLinksTable }
 export default ResourcesSummary

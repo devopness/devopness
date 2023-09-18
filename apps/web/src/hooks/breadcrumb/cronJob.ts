@@ -45,7 +45,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -1049,10 +1049,10 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
       data: ({ cronJobId, data, cronJobName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbCronJob,

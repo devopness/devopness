@@ -44,7 +44,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
 ]
 
@@ -1135,10 +1135,10 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
       data: ({ networkRuleId, data, networkRuleName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/servers/[0-9]+/unlink[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,

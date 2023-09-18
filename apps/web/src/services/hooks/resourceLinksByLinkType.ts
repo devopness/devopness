@@ -1,28 +1,19 @@
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { resourceTypeMapper } from 'src/constants/resourceTypes'
-import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-type ResourceType = ResourceTypesInApp | Omit<string, ResourceTypesInApp>
-
-export interface UseResourceLinksByLinkTypeDataProps {
-  resourceType: ResourceType | undefined
+interface UseResourceLinksByLinkTypeDataProps {
+  resourceType:
+    | ResourceTypePlural
+    | Omit<string, ResourceTypePlural>
+    | undefined
   resourceId: number | undefined
   linkType: 'child' | 'parent' | null
   page: number | null
-}
-
-type ValidApiResourceType = keyof typeof resourceTypeMapper
-
-function isResourceType(
-  resourceType: ResourceType
-): resourceType is ValidApiResourceType {
-  const validResourceTypes = Object.keys(resourceTypeMapper)
-  return validResourceTypes.includes(resourceType as string)
 }
 
 const fetcher = async (
@@ -57,10 +48,10 @@ const useResourceLinksByLinkType = (
   const pageSize = 50
   const resourceKey =
     isDefined(resourceType) &&
-    isResourceType(resourceType) &&
+    isObjectKeyValidator(resourceTypeMapper)(resourceType) &&
     resourceTypeMapper[resourceType]
   const { data, error, isValidating } = useSWR<
-    ApiResponse<SdkModels.ResourceLinkRelation[]>
+    Awaited<ReturnType<typeof fetcher>>
   >(
     resourceKey && resourceId && linkType && page
       ? [
@@ -85,4 +76,5 @@ const useResourceLinksByLinkType = (
   }
 }
 
+export type { UseResourceLinksByLinkTypeDataProps }
 export default useResourceLinksByLinkType
