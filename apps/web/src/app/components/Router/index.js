@@ -594,8 +594,23 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path="networks/:networkId/:resourceType/:resourceId/linked-resources/:parentResourceType/:parentResourceId/unlink"
+                    Component={Forms.UnlinkResource}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path="applications/:applicationId/:resourceType/:resourceId/linked-resources"
                     Component={Resources.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path="networks/:networkId/:resourceType/:resourceId/linked-resources"
+                    Component={Resources.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path="networks/:networkId/:resourceType/:resourceId/linked-resources/link/:resourceTypeToBeLinked"
+                    Component={Forms.LinkResource}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper

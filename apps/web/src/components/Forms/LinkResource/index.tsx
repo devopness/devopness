@@ -188,8 +188,8 @@ export function LinkResourceForm({
       <FormProvider {...useFormMethods}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Text
-            title={`Link a ${resourceToBeLinkedHumanReadable} as a dependency`}
-            subTitle={`Choose a ${resourceToBeLinkedHumanReadable} to link as a dependency of ${resourceHumanReadable} - ${resourceName}`}
+            title={`Link a ${resourceToBeLinkedHumanReadable}`}
+            subTitle={`Choose a ${resourceToBeLinkedHumanReadable} to link to ${resourceHumanReadable} - ${resourceName}`}
           />
           <Label value={resourceToBeLinkedHumanReadable} />
           <Controller

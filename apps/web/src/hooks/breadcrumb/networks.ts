@@ -24,8 +24,10 @@ import { useNetwork } from 'src/services/hooks/network/network'
 import type { PipelineActions } from 'src/services/hooks/pipeline'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
+import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks[/]?$',
@@ -43,21 +45,27 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/add[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/add[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/edit[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
 ]
 
 interface GetStaticDataType {
@@ -79,6 +87,14 @@ interface DataProps {
   userPermissions: string[]
   networkId: string
   networkName: string
+  resourcesNetworkCanBeLinkedTo: {
+    resourceTypePlural: string
+    resourceTypeHumanReadablePlural: string
+  }[]
+  resourcesSubnetCanBeLinkedTo: {
+    resourceTypePlural: string
+    resourceTypeHumanReadablePlural: string
+  }[]
   subnetId: string
   subnetName: string
   subnet: SdkModels.Subnet | undefined
@@ -289,8 +305,13 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 },
                 {
                   label: 'Linked resources',
-                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath,networkId,'linked-resources')),
-                  disabled: true,
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'linked-resources'
+                    )
+                  ),
                 },
               ],
             },
@@ -518,7 +539,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
       data: ({
         data,
         pipelineId,
@@ -528,7 +549,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
         pipeline,
       }) => ({
         regex:
-          'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
@@ -635,10 +656,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
       data: ({ data, pipelineName, pipelineId, networkId, networkName }) => ({
         regex:
-          'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
@@ -945,10 +966,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
       data: ({ networkId, data, pipelineId, pipelineName, networkName }) => ({
         regex:
-          'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
@@ -1000,6 +1021,156 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
             { label: 'Edit', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources[/]?$',
+      data: ({
+        data,
+        networkName,
+        networkId,
+        resourcesNetworkCanBeLinkedTo,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            { label: 'Linked resources', list: [] },
+          ],
+          submenuButtons: [
+            {
+              label: 'LINK TO',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              disabled: resourcesNetworkCanBeLinkedTo.length === 0,
+              tooltip:
+                resourcesNetworkCanBeLinkedTo.length === 0
+                  ? {
+                      value: 'This resource does not support linking resources',
+                    }
+                  : undefined,
+              list: resourcesNetworkCanBeLinkedTo.map(
+                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
+                  label: resourceTypeHumanReadablePlural,
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'linked-resources',
+                      'link',
+                      resourceTypePlural
+                    )
+                  ),
+                })
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/link/[a-z-][/]?$',
+      data: ({ data, networkName, networkId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/link/[a-z-][/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Link', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+      data: ({ data, networkName, networkId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Unlink', list: [] },
           ],
           submenuButtons: [],
         },
@@ -1278,8 +1449,15 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 },
                 {
                   label: 'Linked resources',
-                  onClick: undefined, // navigateTo(path.join(data.navigateBasePath,networkId,'linked-resources')),
-                  disabled: true,
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'subnets',
+                      subnetId,
+                      'linked-resources'
+                    )
+                  ),
                 },
               ],
             },
@@ -2478,7 +2656,269 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
         },
       }),
     },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources[/]?$',
+      data: ({
+        data,
+        networkName,
+        networkId,
+        resourcesSubnetCanBeLinkedTo,
+        subnetName,
+        subnetId,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: subnetName,
+              list: [
+                {
+                  label: 'All subnets',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, 'subnets')
+                  ),
+                },
+                {
+                  label: 'Add subnet',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, 'subnets', 'add')
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'subnets',
+                  subnetId
+                ),
+              },
+            },
+            { label: 'Linked resources', list: [] },
+          ],
+          submenuButtons: [
+            {
+              label: 'LINK TO',
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Dropdown,
+              disabled: resourcesSubnetCanBeLinkedTo.length === 0,
+              tooltip:
+                resourcesSubnetCanBeLinkedTo.length === 0
+                  ? {
+                      value: 'This resource does not support linking resources',
+                    }
+                  : undefined,
+              list: resourcesSubnetCanBeLinkedTo.map(
+                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
+                  label: resourceTypeHumanReadablePlural,
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'subnets',
+                      subnetId,
+                      'linked-resources',
+                      'link',
+                      resourceTypePlural
+                    )
+                  ),
+                })
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
+      data: ({ data, networkName, networkId, subnetName, subnetId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: subnetName,
+              list: [
+                {
+                  label: 'All subnets',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, 'subnets')
+                  ),
+                },
+                {
+                  label: 'Add subnet',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, 'subnets', 'add')
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'subnets',
+                  subnetId
+                ),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'subnets',
+                  subnetId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Link', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+      data: ({ data, networkName, networkId, subnetName, subnetId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: subnetName,
+              list: [
+                {
+                  label: 'All subnets',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, 'subnets')
+                  ),
+                },
+                {
+                  label: 'Add subnet',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, 'subnets', 'add')
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'subnets',
+                  subnetId
+                ),
+              },
+            },
+            {
+              label: 'Linked resources',
+              list: [],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'subnets',
+                  subnetId,
+                  'linked-resources'
+                ),
+              },
+            },
+            { label: 'Unlink', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
   ]
+}
+
+function getSubnetIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    | 'subnetId'
+    | 'resourceId'
+    | 'resourceType'
+    | 'subResourceType'
+    | 'subResourceId'
+  >
+}) {
+  const subnetResourceTypesPlural = [
+    'subnets',
+  ]
+  const { subResourceType, resourceType } = params
+  if (
+    isDefined(resourceType) &&
+    subnetResourceTypesPlural.includes(resourceType)
+  )
+    return params.resourceId
+  if (
+    isDefined(subResourceType) &&
+    subnetResourceTypesPlural.includes(subResourceType)
+  )
+    return params.subResourceId
+  return params.subnetId
 }
 
 export const useNetworkBreadcrumb = (
@@ -2492,7 +2932,7 @@ export const useNetworkBreadcrumb = (
     urlParams.pipelineId ||
     urlParams.childSubResourceId ||
     urlParams.subResourceId
-  const subnetId = urlParams.subnetId || urlParams.subResourceId
+  const subnetId = getSubnetIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
@@ -2506,6 +2946,8 @@ export const useNetworkBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
+  const { data: staticNetworkData } = useStaticResourceType('network')
+  const { data: staticSubnetData } = useStaticResourceType('subnet')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -2538,6 +2980,70 @@ export const useNetworkBreadcrumb = (
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         pipeline: { ...pipeline, actions: { addPipelineAction } },
+        resourcesNetworkCanBeLinkedTo:
+          staticNetworkData?.can_be_parent_of
+            .concat(staticNetworkData.can_be_child_of)
+            .filter(({ can_be_linked }) => can_be_linked)
+            /**
+             * TODO: remove this filter when API is able to list ssl certificates from environment
+             *
+             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
+             */
+            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
+            .map(
+              ({
+                resource_type,
+                resource_type_human_readable,
+                resource_type_human_readable_plural,
+              }) => ({
+                resourceTypePlural: `${resource_type}s`,
+                resourceTypeHumanReadablePlural:
+                  resource_type_human_readable_plural ??
+                  `${resource_type_human_readable}s`,
+              })
+            )
+            .sort(
+              (
+                { resourceTypeHumanReadablePlural: left },
+                { resourceTypeHumanReadablePlural: right }
+              ) => {
+                if (left < right) return -1
+                if (left > right) return 1
+                return 0
+              }
+            ) ?? [],
+        resourcesSubnetCanBeLinkedTo:
+          staticSubnetData?.can_be_parent_of
+            .concat(staticSubnetData.can_be_child_of)
+            .filter(({ can_be_linked }) => can_be_linked)
+            /**
+             * TODO: remove this filter when API is able to list ssl certificates from environment
+             *
+             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
+             */
+            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
+            .map(
+              ({
+                resource_type,
+                resource_type_human_readable,
+                resource_type_human_readable_plural,
+              }) => ({
+                resourceTypePlural: `${resource_type}s`,
+                resourceTypeHumanReadablePlural:
+                  resource_type_human_readable_plural ??
+                  `${resource_type_human_readable}s`,
+              })
+            )
+            .sort(
+              (
+                { resourceTypeHumanReadablePlural: left },
+                { resourceTypeHumanReadablePlural: right }
+              ) => {
+                if (left < right) return -1
+                if (left > right) return 1
+                return 0
+              }
+            ) ?? [],
         subnet: subnet,
         subnetId: subnetId ? String(subnetId) : '',
         subnetName: subnet?.name ?? 'Subnet',
