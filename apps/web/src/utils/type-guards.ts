@@ -1,5 +1,5 @@
-function isDefined<T>(data: T | undefined): data is T {
-  return typeof data !== 'undefined'
+function isDefined<T>(data: T | null | undefined): data is T {
+  return typeof data !== 'undefined' && data !== null
 }
 
 function isObjectKeyValidator<T extends Record<string, any>>(object: T) {

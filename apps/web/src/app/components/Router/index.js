@@ -706,6 +706,14 @@ function Router() {
                       </Container>
                     }
                   />
+                  <PrivateRouteWrapper as={ProjectsWrapper} path="subnets">
+                    <NotFound default subject="subnets" />
+                    <RouteWrapper
+                      path=":subnetId"
+                      Component={Subnet.RedirectToDetails}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  </PrivateRouteWrapper>
                   <PrivateRouteWrapper as={ProjectsWrapper} path="networks">
                     <RouteWrapper
                       path="/"
