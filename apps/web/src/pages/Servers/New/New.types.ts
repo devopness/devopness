@@ -39,6 +39,7 @@ export interface CreateServerProps {
   storage_size: number
   osVersion: SelectOption<SdkModels.CloudOsVersionCode>
   maxParallelActions: string
+  subnet: SelectOption<SdkModels.SubnetRelation>
 }
 
 export interface SelectOption<T> {

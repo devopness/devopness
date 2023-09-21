@@ -2,6 +2,7 @@ import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
+import type { OptionProps } from 'src/components/Forms'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
@@ -16,7 +17,7 @@ function useSubnets(
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.SubnetRelation[]>
   >(
-    networkId && page
+    networkId
       ? [
           networkId,
           page,
@@ -27,6 +28,12 @@ function useSubnets(
     options
   )
   const { apiMutate, isMutating } = useHandleApiMutate()
+
+  const subnetOptions: OptionProps<SdkModels.SubnetRelation>[] =
+    data?.data.map((subnet) => ({
+      value: { ...subnet },
+      label: subnet.name,
+    })) || []
 
   const add = async (
     networkId: number,
@@ -43,6 +50,7 @@ function useSubnets(
     isError: error,
     isSubmitting: isMutating,
     isValidating,
+    subnetOptionsAsFormOptions: subnetOptions,
     add,
   }
 }

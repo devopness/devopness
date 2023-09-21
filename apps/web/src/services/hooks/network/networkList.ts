@@ -4,6 +4,7 @@ import useSWR from 'swr'
 
 import devopnessApi from '../../devopness/api'
 import { useHandleApiMutate } from '../handleApiMutate'
+import type { OptionProps } from 'src/components/Forms'
 
 const fetcher = async (environmentId: number, page: number | undefined) =>
   devopnessApi.environments.networks.listEnvironmentNetworks(
@@ -19,7 +20,7 @@ function useNetworks(
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.NetworkRelation[]>
   >(
-    environmentId && page
+    environmentId
       ? [
           environmentId,
           page,
@@ -30,6 +31,12 @@ function useNetworks(
     options
   )
   const { apiMutate, isMutating } = useHandleApiMutate()
+
+  const networkOptions: OptionProps<SdkModels.NetworkRelation>[] =
+    data?.data.map((network) => ({
+      value: { ...network },
+      label: network.name,
+    })) || []
 
   const add = async (
     environmentId: number,
@@ -55,6 +62,7 @@ function useNetworks(
     isSubmitting: isMutating,
     isValidating,
     add,
+    networkAsFormOptions: networkOptions,
   }
 }
 

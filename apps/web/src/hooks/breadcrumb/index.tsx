@@ -221,7 +221,7 @@ const getCrumbConfigurationOption = (
       const data = resourceData?.data as SdkModels.SubnetRelation
       return {
         label: 'Networks',
-        icon: { name: 'subnet', bgColor: getColor('subnet'), iconSize: 18 },
+        icon: { name: 'network', bgColor: getColor('network'), iconSize: 18 },
         resourceType: SdkModels.ResourceType.Subnet,
         breadcrumbsStyle: {
           borderColor: getColor('subnet'),

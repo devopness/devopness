@@ -59,6 +59,7 @@ const makeServerCreateDataForCSP = (
       : Number(formData.maxParallelActions),
   provision_input: {
     credential_id: formData.credential_id.value as number,
+    subnet_id: formData.subnet?.value?.id,
     cloud_service_code: formData.cloud_service
       .value as SdkModels.ServerCloudServiceCode,
     settings: {

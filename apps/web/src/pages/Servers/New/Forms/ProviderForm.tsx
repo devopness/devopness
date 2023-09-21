@@ -1,23 +1,46 @@
 import React, { useEffect, useMemo } from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useForm, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
 
 import type { StepDetails } from '../New.types'
+import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Select, Text } from 'src/components/Forms'
-import type { OptionProps } from 'src/components/Forms/SelectCustom'
+import type { OptionProps } from 'src/components/Forms'
+import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
 import SelectCustom from 'src/components/Forms/SelectCustom'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { convertBytesToGB } from 'src/helpers/format'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useEnvironments } from 'src/redux/environments'
 import { servers } from 'src/services/devopness'
+import { useNetworks } from 'src/services/hooks/network/networkList'
+import { useSubnets } from 'src/services/hooks/subnet/subnetList'
+import int from 'src/utils/int'
 
 interface ProviderFormProps {
   providerName: string
   showDiskSizeInput?: boolean | false
 }
+
+const addNetwork: OptionProps = {
+  icon: 'network',
+  label: 'Add network',
+  value: 'add-network',
+  iconSize: 14,
+  isCreateLink: true,
+} as const
+
+const addSubnet: OptionProps = {
+  icon: 'subnet',
+  label: 'Add subnet',
+  value: 'add-subnet',
+  iconSize: 14,
+  isCreateLink: true,
+} as const
 
 export const digitalOceanStepDetails: StepDetails = {
   label: 'DigitalOcean',
@@ -45,17 +68,15 @@ export const gcpStepDetails: StepDetails = {
   ],
 }
 
-const ProviderForm = ({
-  providerName,
-  showDiskSizeInput,
-}: ProviderFormProps) => {
-  const { openedProject } = useProjects()
-  const { openedEnvironment } = useEnvironments()
-  const {
-    fetchCloudProviderService,
-    fetchCloudProviderServiceRegions,
-    staticData,
-  } = useStaticData()
+function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
+  const defaultNetwork: OptionProps = {
+    label: 'default',
+    value: null,
+  }
+  const defaultSubnet: OptionProps = {
+    label: 'default',
+    value: null,
+  }
 
   const { formState, register, control, setValue, watch, errors } =
     useFormContext()
@@ -63,6 +84,39 @@ const ProviderForm = ({
   const watchCloudService = watch('cloud_service')
   const watchRegion = watch('region')
   const watchInstance = watch('instance')
+  const watchNetwork = watch('network')
+  const watchSubnet = watch('subnet')
+
+  const { openedProject } = useProjects()
+  const { openedEnvironment } = useEnvironments()
+  const { networkAsFormOptions } = useNetworks(int(openedEnvironment?.data?.id))
+  const {
+    fetchCloudProviderService,
+    fetchCloudProviderServiceRegions,
+    staticData,
+  } = useStaticData()
+  const { subnetOptionsAsFormOptions } = useSubnets(
+    int(watchNetwork?.value?.id)
+  )
+
+  const subnetInputAsReadOnly =
+    !formState?.dirtyFields?.network || !Boolean(watchNetwork?.value)
+  const networkAsFormOptionsFilteredByRegion = useMemo(() => {
+    const filteredByCSP = networkAsFormOptions.filter(
+      (network) =>
+        network.value?.provision_input?.cloud_service_code ===
+        watchCloudService?.value
+    )
+
+    if (watchCloudService?.value === 'gcp-gce') return filteredByCSP
+    return filteredByCSP.filter(
+      (network) =>
+        network.value?.provision_input?.settings?.region === watchRegion?.value
+    )
+  }, [
+    watchRegion,
+    networkAsFormOptions,
+  ])
 
   const providerSettings = useMemo(() => {
     const { providers } = staticData.cloudProviders
@@ -118,14 +172,16 @@ const ProviderForm = ({
 
     if (regions) {
       return regions.map(
-        (availableInstance: SdkModels.CloudInstanceRelation): OptionProps => {
+        (
+          availableInstance: SdkModels.CloudInstanceRelation
+        ): OptionPropsSelectCustom => {
           const { name, family, vcpus, memory, default_disk_size } =
             availableInstance
           const vcpusStr = `vCPUs: ${vcpus}`
           const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
           const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
 
-          const option: OptionProps = {
+          const option: OptionPropsSelectCustom = {
             label: `${name} (${family})`,
             iconNameLabel: 'server',
             labelDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
@@ -219,10 +275,48 @@ const ProviderForm = ({
     watchRegion,
   ])
 
+  useEffect(() => {
+    const network = watchNetwork?.value
+    const subnet = watchSubnet?.value
+
+    if (network === 'add-network') {
+      navigate(
+        `/projects/${openedProject?.data?.id}/environments/${openedEnvironment?.data?.id}/networks/add`
+      )
+    }
+
+    if (subnet === 'add-subnet') {
+      navigate(
+        `/projects/${openedProject?.data?.id}/environments/${openedEnvironment?.data?.id}/networks/${network.id}/subnets/add`
+      )
+    }
+  }, [
+    openedEnvironment?.data,
+    openedProject?.data,
+    watchNetwork,
+    watchSubnet,
+  ])
+
+  useEffect(() => {
+    setValue('network', defaultNetwork)
+    setValue('subnet', defaultSubnet)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    watchRegion,
+    watchCloudService,
+  ])
+
+  useEffect(() => {
+    setValue('subnet', defaultSubnet)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    watchNetwork,
+  ])
+
   return (
     <>
       <Text
-        title="Choose an instance type"
+        title="Network and resource configuration"
         subTitle={`
           We suggest choosing servers closer to who will access your data, to
           reduce the response time between click and the action to be performed
@@ -247,46 +341,102 @@ const ProviderForm = ({
         defaultValue={null}
       />
 
-      <Label value="Instance type" />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <SelectCustom
-            inputref={ref}
-            options={instanceOptions}
-            error={formState.errors?.instance}
-            {...controllerProps}
-          />
-        )}
-        key="instance"
-        name="instance"
-        rules={{ required: true }}
-        defaultValue={null}
-      />
-      {showDiskSizeInput && minStorageSize ? (
-        <>
-          <Label
-            value={`Disk size (GB)`}
-            help
-            helpValue={`Volume size must be at least ${minStorageSize} GB.`}
-          />
-          <Input
-            type="number"
-            name="storage_size"
-            defaultValue={minStorageSize}
-            error={errors?.storage_size}
-            inputref={register({
-              required: true,
-              min: {
-                value: minStorageSize,
-                message: `Volume size must be at least ${minStorageSize} GB`,
-              },
-            })}
-          />
-        </>
-      ) : (
-        <React.Fragment />
-      )}
+      <ConditionalComponent condition={Boolean(watchRegion?.value)}>
+        <MultipleFieldWrapper>
+          <FieldWrapper size={40}>
+            <Label
+              value="Network"
+              helpValue="Network is a isolated infrastructure where you'll deploy and manage your cloud resources."
+              help
+            />
+            <Controller
+              control={control}
+              render={({ ref, ...controllerProps }) => (
+                <Select
+                  inputref={ref}
+                  options={[
+                    defaultNetwork,
+                    ...networkAsFormOptionsFilteredByRegion,
+                    addNetwork,
+                  ]}
+                  error={formState.errors?.network}
+                  {...controllerProps}
+                />
+              )}
+              key="network"
+              name="network"
+              rules={{ required: true }}
+            />
+          </FieldWrapper>
+
+          <FieldWrapper size={50}>
+            <Label
+              value="Subnet"
+              helpValue="Subnets allows you to segment your network into smaller parts. To configure your subnet, first choose a Network."
+              help
+            />
+            <Controller
+              control={control}
+              render={({ ref, ...controllerProps }) => (
+                <Select
+                  inputref={ref}
+                  options={[
+                    defaultSubnet,
+                    ...subnetOptionsAsFormOptions,
+                    addSubnet,
+                  ]}
+                  error={formState.errors?.subnet}
+                  readOnly={subnetInputAsReadOnly}
+                  {...controllerProps}
+                />
+              )}
+              key="subnet"
+              name="subnet"
+              rules={{ required: !subnetInputAsReadOnly }}
+            />
+          </FieldWrapper>
+        </MultipleFieldWrapper>
+
+        <Label value="Instance type" />
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <SelectCustom
+              inputref={ref}
+              options={instanceOptions}
+              error={formState.errors?.instance}
+              {...controllerProps}
+            />
+          )}
+          key="instance"
+          name="instance"
+          rules={{ required: true }}
+          defaultValue={null}
+        />
+      </ConditionalComponent>
+
+      <ConditionalComponent
+        condition={Boolean(showDiskSizeInput) && Boolean(minStorageSize)}
+      >
+        <Label
+          value={`Disk size (GB)`}
+          help
+          helpValue={`Volume size must be at least ${minStorageSize} GB.`}
+        />
+        <Input
+          type="number"
+          name="storage_size"
+          defaultValue={minStorageSize}
+          error={errors?.storage_size}
+          inputref={register({
+            required: true,
+            min: {
+              value: minStorageSize,
+              message: `Volume size must be at least ${minStorageSize} GB`,
+            },
+          })}
+        />
+      </ConditionalComponent>
     </>
   )
 }

@@ -102,7 +102,7 @@ const defaultProviderListActions: ProviderListActionProps[] = [
   },
 ]
 
-const ReviewStep = ({ provider }: SpecificationsStepProps) => {
+function ReviewStep({ provider }: SpecificationsStepProps) {
   const [
     providerListActions,
     setProviderListActions,
@@ -121,32 +121,37 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
   const region = watch('region')
   const hostname = watch('hostname')
   const storageSize = watch('storage_size')
-  const headerInformation = useMemo(() => {
-    return {
+  const network = watch('network')
+  const subnet = watch('subnet')
+  const headerInformation = useMemo(
+    () => ({
       hostname: hostname || '-',
       environment: openedEnvironment.data?.name || '-',
-    }
-  }, [
-    hostname,
-    openedEnvironment.data,
-  ])
+    }),
+    [
+      hostname,
+      openedEnvironment.data,
+    ]
+  )
 
-  const serverOs = useMemo(() => {
-    return watchServerOs?.value || '-'
-  }, [
-    watchServerOs,
-  ])
+  const serverOs = useMemo(
+    () => watchServerOs?.value || '-',
+    [
+      watchServerOs,
+    ]
+  )
 
-  const providers = useMemo(() => {
-    return {
+  const providers = useMemo(
+    () => ({
       region: region?.label || '-',
       instance: instance?.label || '-',
       details: instance?.labelDescription || '-',
-    }
-  }, [
-    instance,
-    region,
-  ])
+    }),
+    [
+      instance,
+      region,
+    ]
+  )
 
   const nameIconProvider = useMemo(() => {
     if (provider === ProvidersAcronym.SELF_HOSTED) return 'server'
@@ -187,20 +192,18 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
           />
         </Grid>
       ),
-      Cell: (data) => {
-        return (
-          <Grid key={data.row.index}>
-            <MaterialCheckbox
-              id={`server${data.row.original.id}`}
-              onClick={() => {}}
-              isChecked
-              disabled
-              error={false}
-              size="medium"
-            />
-          </Grid>
-        )
-      },
+      Cell: (data) => (
+        <Grid key={data.row.index}>
+          <MaterialCheckbox
+            id={`server${data.row.original.id}`}
+            onClick={() => {}}
+            isChecked
+            disabled
+            error={false}
+            size="medium"
+          />
+        </Grid>
+      ),
     },
   ]
 
@@ -241,15 +244,6 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
-        <ReviewContentComponent
-          content={`Cloud provider: ${provisionSettings?.label || '-'}`}
-          icon={nameIconProvider}
-          iconColor="gray"
-        />
-        <ReviewContentComponent
-          content={`Server OS: ${watchServerOs?.label} ${watchOsVersion?.label}`}
-          icon={watchServerOs?.icon}
-        />
         <ConditionalComponent
           condition={
             provider === ProvidersAcronym.DIGITAL_OCEAN ||
@@ -257,49 +251,62 @@ const ReviewStep = ({ provider }: SpecificationsStepProps) => {
             provider === ProvidersAcronym.GCP
           }
         >
-          <>
-            <ReviewContentComponent
-              content={`Region: ${providers.region}`}
-              icon="mapPinLine"
-              iconColor="gray"
-            />
-            <ReviewContentComponent
-              content={`Instance: ${providers.instance}`}
-              icon="server"
-              iconColor="gray"
-            />
-            <ReviewContentComponent
-              content={`Details: ${providers.details}`}
-              icon="storage"
-              iconColor="gray"
-            />
-          </>
-        </ConditionalComponent>
-        <ConditionalComponent condition={provider === ProvidersAcronym.AWS}>
-          <>
+          <ReviewContentComponent
+            content={`Cloud provider: ${provisionSettings?.label || '-'}`}
+            icon={nameIconProvider}
+            iconColor="gray"
+          />
+          <ReviewContentComponent
+            content={`Region: ${providers.region}`}
+            icon="mapPinLine"
+            iconColor="gray"
+          />
+          <ReviewContentComponent
+            content={`Network: ${network?.value?.name || 'default'}`}
+            icon="network"
+            iconColor="gray"
+          />
+          <ReviewContentComponent
+            content={`Subnet: ${subnet?.value?.name || 'default'}`}
+            icon="subnet"
+            iconColor="gray"
+          />
+          <ReviewContentComponent
+            content={`Instance: ${providers.instance}`}
+            icon="server"
+            iconColor="gray"
+          />
+          <ReviewContentComponent
+            content={`Details: ${providers.details}`}
+            icon="storage"
+            iconColor="gray"
+          />
+          <ConditionalComponent condition={provider === ProvidersAcronym.AWS}>
             <ReviewContentComponent
               content={`Disk size EBS: ${storageSize}GB`}
               icon="plusCircle"
               iconColor="gray"
             />
-          </>
+          </ConditionalComponent>
         </ConditionalComponent>
         <ConditionalComponent
           condition={provider === ProvidersAcronym.SELF_HOSTED}
         >
-          <>
-            <ReviewContentComponent
-              content={`Public IP Address: ${ipAddress}`}
-              icon="mapPinLine"
-              iconColor="gray"
-            />
-            <ReviewContentComponent
-              content={`SSH Port: ${sshPort}`}
-              icon="outlineSafety"
-              iconColor="gray"
-            />
-          </>
+          <ReviewContentComponent
+            content={`Public IP Address: ${ipAddress}`}
+            icon="mapPinLine"
+            iconColor="gray"
+          />
+          <ReviewContentComponent
+            content={`SSH Port: ${sshPort}`}
+            icon="outlineSafety"
+            iconColor="gray"
+          />
         </ConditionalComponent>
+        <ReviewContentComponent
+          content={`Server OS: ${watchServerOs?.label} ${watchOsVersion?.label}`}
+          icon={watchServerOs?.icon}
+        />
       </ReviewBoxComponent>
 
       <TableWrapper>

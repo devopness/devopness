@@ -31,6 +31,7 @@ import { GoSkip } from '@react-icons/all-files/go/GoSkip'
 import { GrClose } from '@react-icons/all-files/gr/GrClose'
 import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
 import { GrLaunch } from '@react-icons/all-files/gr/GrLaunch'
+import { ImTree } from '@react-icons/all-files/im/ImTree'
 import { LiaNetworkWiredSolid } from '@react-icons/all-files/lia/LiaNetworkWiredSolid'
 import { MdAdd } from '@react-icons/all-files/md/MdAdd'
 import { MdAlarmOn } from '@react-icons/all-files/md/MdAlarmOn'
@@ -152,7 +153,7 @@ const iconList = [
     component: AiOutlineDollarCircle,
   },
   { type: 'icon', accessor: 'network', component: LiaNetworkWiredSolid },
-  { type: 'icon', accessor: 'subnet', component: LiaNetworkWiredSolid },
+  { type: 'icon', accessor: 'subnet', component: ImTree },
   { type: 'icon', accessor: 'mdGroup', component: MdGroup },
   { type: 'icon', accessor: 'faGlobe', component: FaGlobe },
   { type: 'image', accessor: 'github', component: githubSVG },
