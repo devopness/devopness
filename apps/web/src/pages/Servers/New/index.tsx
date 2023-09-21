@@ -257,6 +257,7 @@ export default function AddServer({
         'servername',
         'hostname',
         'maxParallelActions',
+        'osVersion',
       ],
     },
     {

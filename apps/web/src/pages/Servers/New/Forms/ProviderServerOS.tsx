@@ -160,7 +160,11 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
           />
         </FieldWrapper>
         <FieldWrapper size={60}>
-          <Label help helpValue="TODO" value="OS version" />
+          <Label
+            help
+            helpValue="The Operation System distribution version used in the server/virtual machine instance"
+            value="OS version"
+          />
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
