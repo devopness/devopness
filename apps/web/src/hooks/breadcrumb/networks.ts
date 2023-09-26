@@ -2695,13 +2695,18 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, 'subnets')
+                    path.join(data.navigateBasePath, networkId, 'subnets')
                   ),
                 },
                 {
                   label: 'Add subnet',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, 'subnets', 'add')
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'subnets',
+                      'add'
+                    )
                   ),
                 },
               ],
@@ -2781,13 +2786,18 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, 'subnets')
+                    path.join(data.navigateBasePath, networkId, 'subnets')
                   ),
                 },
                 {
                   label: 'Add subnet',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, 'subnets', 'add')
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'subnets',
+                      'add'
+                    )
                   ),
                 },
               ],
@@ -2851,13 +2861,18 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, 'subnets')
+                    path.join(data.navigateBasePath, networkId, 'subnets')
                   ),
                 },
                 {
                   label: 'Add subnet',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, 'subnets', 'add')
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'subnets',
+                      'add'
+                    )
                   ),
                 },
               ],
