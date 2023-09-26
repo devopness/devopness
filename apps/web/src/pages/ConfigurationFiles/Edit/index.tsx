@@ -20,7 +20,7 @@ import {
 import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
-import useUserPermissions from 'src/hooks/useUserPermissions'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import useVariable from 'src/services/hooks/variable'
 import { isValidResourceType } from 'src/utils/resourceType'
 import { isDefined } from 'src/utils/type-guards'

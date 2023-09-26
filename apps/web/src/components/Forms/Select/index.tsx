@@ -51,7 +51,11 @@ interface SelectComponentProps extends SelectProps<OptionTypeBase> {
   }
   disabled?: boolean
   readOnly?: boolean
-  /** When enabled, will set defaultValue if a single option is available */
+  /** When enabled, will set defaultValue if a single option is available
+   *
+   * Note that if using a default value, in useForm hook, it needs to be
+   * a falsy value; otherwise the auto select behavior will not be applied
+   */
   shouldAutoSelectSingleOption?: boolean
   /** Whether the menu should remain open/closed */
   openMenu?: boolean

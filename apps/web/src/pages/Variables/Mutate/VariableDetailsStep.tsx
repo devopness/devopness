@@ -3,48 +3,65 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { Input, Label, OptionProps, Select, Text } from 'src/components/Forms'
+import type { OptionProps } from 'src/components/Forms'
+import { TextArea, Input, Label, Select, Text } from 'src/components/Forms'
 
-interface TargetStepProps {
-  resource: string | undefined
+interface VariableDetailsStepProps {
+  targetOptions: OptionProps[]
   configFileOptions: OptionProps[]
+  loadingOptions: boolean
   configFileDefault?: OptionProps | null | undefined
   readOnlyInformation: boolean
 }
 
-const VariableStep = ({
-  resource,
+interface VariableDetailsStepFormData {
+  target: OptionProps<SdkModels.VariableTarget>
+  configurationFile?: OptionProps<SdkModels.VariableTarget>
+  key: string
+  value: string
+}
+
+function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
+  targetOptions,
+  loadingOptions,
   configFileOptions,
   configFileDefault,
   readOnlyInformation,
-}: TargetStepProps) => {
-  const { formState, control, watch, register } = useFormContext()
+}: VariableDetailsStepProps) {
+  const { formState, control, watch, register } = useFormContext<FormData>()
 
-  const watchTarget = watch('target')
-
-  const handleTitle = () => {
-    if (watchTarget === SdkModels.VariableTarget.ResourceConfigFile) {
-      return `Configuration file variable management`
-    }
-
-    return 'Operating system environment variable'
-  }
-
-  const handleSubTitle = () => {
-    if (watchTarget === SdkModels.VariableTarget.ResourceConfigFile) {
-      return `Define a single variable from a configuration file of your ${
-        resource ?? 'resource'
-      }.`
-    }
-
-    return `Set a variable for limited use during the deploy runtime of your ${
-      resource ?? 'resource'
-    }.`
-  }
+  const watchTarget = watch('target') as
+    | VariableDetailsStepFormData['target']
+    | undefined
 
   return (
     <>
-      <Text title={handleTitle()} subTitle={handleSubTitle()} />
+      <Text
+        title="Variable details"
+        subTitle="Provide details for your variable"
+      />
+
+      <Label value="Target" role="label" />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <Select
+            inputref={ref}
+            options={targetOptions}
+            isLoading={loadingOptions}
+            error={formState.errors?.target}
+            {...controllerProps}
+            value={watchTarget}
+            readOnly={readOnlyInformation}
+          />
+        )}
+        aria-label="target"
+        key="target"
+        name="target"
+        placeholder="Select..."
+        rules={{ required: true }}
+        defaultValue={null}
+      />
 
       {watchTarget?.value === SdkModels.VariableTarget.ResourceConfigFile && (
         <>
@@ -83,16 +100,18 @@ const VariableStep = ({
       />
 
       <Label value="Value" role="label" />
-      <Input
+      <TextArea
         type="text"
         aria-label="value"
         key="value"
         name="value"
         error={formState.errors?.value}
         inputref={register({ required: true })}
+        placeholder={`var_1: "example1"\nvar_2: "example2"\nvar_3: "example3"`}
       />
     </>
   )
 }
 
-export default VariableStep
+export type { VariableDetailsStepFormData }
+export { VariableDetailsStep }

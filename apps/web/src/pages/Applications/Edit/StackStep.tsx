@@ -6,7 +6,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Text, Label } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
-import useStaticApplications from 'src/services/hooks/staticApplications'
+import { useStaticApplications } from 'src/services/hooks/staticApplications'
 
 interface InstallDependenceOptions
   extends SdkModels.LanguageRuntimeFrameworkDefaults {
@@ -29,7 +29,7 @@ export default function StackStep({ application }: StackStepPageProps) {
 
   const { formState, control, watch, setValue } = useFormContext()
 
-  const { staticApplications: applications } = useStaticApplications()
+  const { data: applications } = useStaticApplications()
 
   const watchProgrammingLanguage = watch('programming_language')
 

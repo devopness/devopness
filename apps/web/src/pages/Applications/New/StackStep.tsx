@@ -5,7 +5,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
-import useStaticApplications from 'src/services/hooks/staticApplications'
+import { useStaticApplications } from 'src/services/hooks/staticApplications'
 
 const defaultInstallDependence = {
   label: 'Production',
@@ -45,7 +45,7 @@ export default function StackStep({
 
   const { formState, control, watch, setValue } = useFormContext()
 
-  const { staticApplications: applications } = useStaticApplications()
+  const { data: applications } = useStaticApplications()
 
   const watchProgrammingLanguage = watch('programming_language')
 

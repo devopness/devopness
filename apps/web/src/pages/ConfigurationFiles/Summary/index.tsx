@@ -17,9 +17,9 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import type { UseConfigFilesReturn } from 'src/services/hooks/configFilesByApplication'
 import useConfigFilesByApplication from 'src/services/hooks/configFilesByApplication'
 import useConfigFilesByService from 'src/services/hooks/configFilesByService'
+import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -73,15 +73,15 @@ function ConfigurationFiles({
   const {
     data: configFilesbyApplication,
     isLoading: isLoadingConfigFilesByApplication,
-  } = useBreadcrumbState<UseConfigFilesReturn>(
-    useConfigFilesByApplication(applicationId ?? undefined, currentPage)
+    pageCount: applicationsPageCount,
+  } = useBreadcrumbState(
+    useConfigFilesByApplication(int(applicationId), currentPage)
   )
   const {
     data: configFilesbyService,
     isLoading: isLoadingConfigFilesByService,
-  } = useBreadcrumbState<UseConfigFilesReturn>(
-    useConfigFilesByService(serviceId ?? undefined, currentPage)
-  )
+    pageCount: servicesPageCount,
+  } = useBreadcrumbState(useConfigFilesByService(int(serviceId), currentPage))
 
   const mountConfigFilesData = (configFiles: SdkModels.Variable[]) => {
     if (projectId && resourceId) {
@@ -96,37 +96,35 @@ function ConfigurationFiles({
   }
 
   useEffect(() => {
-    configFilesbyApplication?.data &&
-      mountConfigFilesData(configFilesbyApplication.data)
+    configFilesbyApplication && mountConfigFilesData(configFilesbyApplication)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    configFilesbyApplication?.data,
+    configFilesbyApplication,
   ])
 
   useEffect(() => {
-    if (configFilesbyApplication?.pageCount) {
-      setPageCount(configFilesbyApplication?.pageCount)
+    if (applicationsPageCount) {
+      setPageCount(applicationsPageCount)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    configFilesbyApplication?.pageCount,
+    applicationsPageCount,
   ])
 
   useEffect(() => {
-    configFilesbyService?.data &&
-      mountConfigFilesData(configFilesbyService.data)
+    configFilesbyService && mountConfigFilesData(configFilesbyService)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    configFilesbyService?.data,
+    configFilesbyService,
   ])
 
   useEffect(() => {
-    if (configFilesbyService?.pageCount) {
-      setPageCount(configFilesbyService?.pageCount)
+    if (servicesPageCount) {
+      setPageCount(servicesPageCount)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    configFilesbyApplication?.pageCount,
+    servicesPageCount,
   ])
 
   useEffect(() => {
@@ -208,8 +206,8 @@ function ConfigurationFiles({
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
-      configFilesbyApplication?.data,
-      configFilesbyService?.data,
+      configFilesbyApplication,
+      configFilesbyService,
     ]
   )
 
@@ -226,17 +224,13 @@ function ConfigurationFiles({
           }
           loadingTableCells={loadingTableCells.config_files}
           isEmpty={
-            !configFilesbyApplication?.data?.length &&
-            !configFilesbyService?.data?.length
+            !configFilesbyApplication?.length && !configFilesbyService?.length
           }
           emptyData={{
             image: EMPTY_APPLICATIONS,
           }}
           paginationData={{
-            pageCount:
-              configFilesbyApplication?.pageCount ||
-              configFilesbyService?.pageCount ||
-              0,
+            pageCount: applicationsPageCount || servicesPageCount || 0,
             paginationProps: pagination,
           }}
         >

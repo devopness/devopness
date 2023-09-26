@@ -1,4 +1,4 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
 import path from 'path'
 import type { SWRConfiguration } from 'swr'
@@ -8,9 +8,8 @@ import { useHandleApiMutate } from './handleApiMutate'
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (serviceId: number) => {
-  return devopnessApi.services.getService(serviceId)
-}
+const fetcher = async (serviceId: number) =>
+  devopnessApi.services.getService(serviceId)
 
 type apiMutateType = ReturnType<typeof useHandleApiMutate>['apiMutate']
 type apiMutateParameters = Parameters<apiMutateType>
@@ -30,7 +29,7 @@ export default function useService(
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR<
-    ApiResponse<SdkModels.Service>
+    Awaited<ReturnType<typeof fetcher>>
   >(
     serviceId
       ? [

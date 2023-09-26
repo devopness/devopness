@@ -62,8 +62,8 @@ const loadingTableCells = {
     },
   ],
   variables: [
-    { name: 'KEY', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'TARGET', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'KEY', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'VALUE', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
     {

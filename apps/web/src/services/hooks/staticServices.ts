@@ -10,7 +10,9 @@ function useStaticServices(
   fetch: boolean = true,
   options: SWRConfiguration = {}
 ) {
-  const { data, error, isValidating } = useSWR(
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
     fetch
       ? [
           `static/services`,
@@ -21,11 +23,11 @@ function useStaticServices(
   )
 
   return {
-    staticServices: data?.data,
+    data: data?.data,
     isLoading: !error && !data,
     isError: error,
     isValidating,
   }
 }
 
-export default useStaticServices
+export { useStaticServices }

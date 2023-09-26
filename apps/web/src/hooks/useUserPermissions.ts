@@ -1,9 +1,33 @@
+import type { ResourceType } from 'src/constants/resourceTypes'
 import { useRoutes } from 'src/redux/routes'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
 import { failWhenUndefined } from 'src/utils/type-guards'
 
-export default function useUserPermissions() {
+/**
+ * Type of a Operation a Role can receive to operate on a given a Resource
+ */
+type Operation =
+  | 'create'
+  | 'read'
+  | 'update'
+  | 'delete'
+  | 'restart'
+  | 'reload'
+  | 'start'
+  | 'stop'
+  | 'get_status'
+  | 'deploy'
+  | 'custom'
+  | 'provision'
+  | 'check_provisioned'
+  | 'pipeline_change_step_user'
+/**
+ * Type of a Permission granted for a Role
+ */
+export type Permission = `${ResourceType}:${Operation}`
+
+export function useUserPermissions() {
   const { routes } = useRoutes()
   const environmentId =
     routes.params?.environmentId || routes.params?.collectionId
@@ -14,10 +38,12 @@ export default function useUserPermissions() {
 
   const userPermissions = environment?.current_user_permissions ?? []
 
-  const isUserAllowedTo = (permission: string) =>
-    userPermissions.includes(permission)
+  const isUserAllowedTo = (permission: Permission | Omit<string, Permission>) =>
+    userPermissions.includes(permission as string)
 
-  const formatPermissionToHumanReadable = (permission: string) => {
+  const formatPermissionToHumanReadable = (
+    permission: Permission | Omit<string, Permission>
+  ) => {
     const splittedPermission = permission.split(':')
     if (splittedPermission.length < 2) return undefined
     const [
@@ -35,7 +61,7 @@ export default function useUserPermissions() {
     permission,
     callbackSucess,
   }: {
-    permission: string
+    permission: Permission | Omit<string, Permission>
     callbackSucess: Function
   }) => {
     const permissionHumanReadable =

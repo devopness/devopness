@@ -1,35 +1,27 @@
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import type { SWRConfiguration, SWRResponse } from 'swr'
+import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
-export type UseConfigFilesReturn = SWRResponse<
-  ApiResponse<SdkModels.Variable[]>
-> & {
-  isLoading: boolean
-  isError: boolean
-}
-
-const fetcher = async (key: string, serviceId: string, currentPage: number) => {
-  const response = await devopnessApi.services.variables.listServiceVariables(
-    parseInt(serviceId),
+const fetcher = async (_key: string, serviceId: number, currentPage: number) =>
+  await devopnessApi.services.variables.listServiceVariables(
+    serviceId,
     currentPage
   )
-  return response
-}
 
 function useConfigFilesByService(
-  id: string | undefined,
-  pagination: number | null,
+  serviceId: number | undefined,
+  currentPage: number | null | undefined,
   options: SWRConfiguration = {}
-): UseConfigFilesReturn {
-  const { data, error, isValidating, mutate } = useSWR(
-    id && pagination
+) {
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    serviceId && currentPage
       ? [
-          `services/${id}/variables?page=${pagination}`,
-          id,
-          pagination,
+          `services/${serviceId}/variables?page=${currentPage}`,
+          serviceId,
+          currentPage,
         ]
       : undefined,
     fetcher,
@@ -37,7 +29,8 @@ function useConfigFilesByService(
   )
 
   return {
-    data,
+    data: data?.data,
+    pageCount: data?.pageCount,
     isLoading: !error && !data,
     isValidating,
     isError: error,

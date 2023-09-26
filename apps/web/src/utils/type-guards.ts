@@ -1,3 +1,7 @@
+interface TypeGuardReadonlyArray<T> extends ReadonlyArray<T> {
+  includes(searchElement: unknown, fromIndex?: number): searchElement is T
+}
+
 function isDefined<T>(data: T | null | undefined): data is T {
   return typeof data !== 'undefined' && data !== null
 }
@@ -21,4 +25,5 @@ function failWhenUndefined(value: any, message?: string) {
   }
 }
 
+export type { TypeGuardReadonlyArray }
 export { isDefined, isObjectKeyValidator, failWhenUndefined }
