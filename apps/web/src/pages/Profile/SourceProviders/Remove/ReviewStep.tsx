@@ -11,7 +11,10 @@ const ReviewStep: React.FC = () => {
 
   return (
     <>
-      <Alert alertDescription="This will permanently remove." type="warning" />
+      <Alert
+        alertDescription="This will permanently remove."
+        type="warning"
+      />
       <Text
         title="This action cannot be undone"
         subTitle="Are you sure you would like to permanently remove this item? This process removes all resources linked to that record."

@@ -16,7 +16,10 @@ interface CheckboxTableProps {
 }
 
 const setTooltipInTextTable = (value: string) => (
-  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+  <Tooltip
+    title={value}
+    enableOnlyWithEllipsisPoints
+  >
     {value}
   </Tooltip>
 )
@@ -94,7 +97,10 @@ const PermissionsCheckboxUtils = ({
       Header: (data) => {
         const { rows: permissions } = data
         return (
-          <Grid key="gridHeader" header>
+          <Grid
+            key="gridHeader"
+            header
+          >
             <MaterialCheckbox
               id="header"
               onClick={() => handleHeaderCheckboxClick(permissions)}

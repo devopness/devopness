@@ -68,7 +68,12 @@ const NewPipelineStepForm = ({
 
   return (
     <Container>
-      {formError && <Alert type="error" alertDescription={formError} />}
+      {formError && (
+        <Alert
+          type="error"
+          alertDescription={formError}
+        />
+      )}
       <form onSubmit={handleSubmit(submitForm)}>
         <Text
           title="Customize your pipeline with scripts"
@@ -103,7 +108,10 @@ const NewPipelineStepForm = ({
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type="submit" loading={isUpdating}>
+            <Button
+              type="submit"
+              loading={isUpdating}
+            >
               CONFIRM
             </Button>
           </ConfirmButton>

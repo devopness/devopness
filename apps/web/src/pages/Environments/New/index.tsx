@@ -120,7 +120,12 @@ function NewEnvironment({ projectId }: NewEnvironmentProps) {
   }, [])
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
     if (errors.message) {
-      return <Alert type="error" alertDescription={errors.message} />
+      return (
+        <Alert
+          type="error"
+          alertDescription={errors.message}
+        />
+      )
     }
   }
 

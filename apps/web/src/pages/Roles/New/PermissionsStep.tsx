@@ -81,7 +81,10 @@ const PermissionsStep = () => {
             }}
           >
             {tableData.map((permissionTable, index) => (
-              <PermissionsCheckboxUtils key={index} data={permissionTable} />
+              <PermissionsCheckboxUtils
+                key={index}
+                data={permissionTable}
+              />
             ))}
           </TableWrapper>
         </>

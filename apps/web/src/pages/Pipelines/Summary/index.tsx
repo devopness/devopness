@@ -164,7 +164,10 @@ function PipelinesSummary({
       const getUpdateDate = () => {
         const updatedAtTooltip = formatDateTime(String(data.updated_at))
         return (
-          <Tooltip title={updatedAtTooltip} enableOnlyWithEllipsisPoints>
+          <Tooltip
+            title={updatedAtTooltip}
+            enableOnlyWithEllipsisPoints
+          >
             {updatedAtTooltip}
           </Tooltip>
         )

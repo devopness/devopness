@@ -29,7 +29,10 @@ function ReviewStep() {
 
   return (
     <>
-      <Text title="Review network details" subTitle="Check your settings" />
+      <Text
+        title="Review network details"
+        subTitle="Check your settings"
+      />
       <ReviewBoxComponent>
         <ReviewContentComponent
           content={`Network name: ${headerInformation.name}`}

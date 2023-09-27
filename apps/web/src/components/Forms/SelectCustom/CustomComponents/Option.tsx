@@ -72,7 +72,10 @@ const Option = ({
   }
 
   return (
-    <components.Option {...args} data={data}>
+    <components.Option
+      {...args}
+      data={data}
+    >
       <OptionBody optionConfiguration={optionConfiguration} />
     </components.Option>
   )

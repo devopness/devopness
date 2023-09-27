@@ -34,8 +34,15 @@ export function BranchAndHash(props: BranchAndHashProps) {
       : commit.branch
 
   return (
-    <Tooltip key={toolTipKey} title={<>{toolTipTitle}</>}>
-      <Link target="_blank" isExternalUrl to={commit.url}>
+    <Tooltip
+      key={toolTipKey}
+      title={<>{toolTipTitle}</>}
+    >
+      <Link
+        target="_blank"
+        isExternalUrl
+        to={commit.url}
+      >
         <BranchAndHashSpan withEllipsis>{branch}</BranchAndHashSpan>
         <BranchAndHashSpan>({hash})</BranchAndHashSpan>
       </Link>

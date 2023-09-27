@@ -244,9 +244,16 @@ export function BreadCrumbs({
         </AnimatePresence>
       </Container>
 
-      <svg width="0" height="0" style={{ display: 'inherit' }}>
+      <svg
+        width="0"
+        height="0"
+        style={{ display: 'inherit' }}
+      >
         <defs>
-          <clipPath id="crumb-image-clip" clipPathUnits="objectBoundingBox">
+          <clipPath
+            id="crumb-image-clip"
+            clipPathUnits="objectBoundingBox"
+          >
             <path d="M 0 0 L 0 1 L 0.79 1 Q 0.82 1 0.84 0.94 L 0.96 0.6 Q 1 0.5 0.96 0.4 L 0.84 0.06 Q 0.82 0 0.79 0 Z" />
           </clipPath>
         </defs>

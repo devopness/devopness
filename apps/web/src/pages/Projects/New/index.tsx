@@ -126,7 +126,12 @@ const ProjectForm = () => {
 
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
     if (errors.message) {
-      return <Alert type="error" alertDescription={errors.message} />
+      return (
+        <Alert
+          type="error"
+          alertDescription={errors.message}
+        />
+      )
     }
   }
 
@@ -172,7 +177,11 @@ const ProjectForm = () => {
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type="submit" disabled={submitting} loading={submitting}>
+              <Button
+                type="submit"
+                disabled={submitting}
+                loading={submitting}
+              >
                 CONFIRM
               </Button>
             </ConfirmButton>

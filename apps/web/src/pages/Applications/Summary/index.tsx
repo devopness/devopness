@@ -144,7 +144,10 @@ function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
           <CellWrapper
             icon={icon}
             value={
-              <Tooltip title={value} enableOnlyWithEllipsisPoints>
+              <Tooltip
+                title={value}
+                enableOnlyWithEllipsisPoints
+              >
                 {value}
               </Tooltip>
             }

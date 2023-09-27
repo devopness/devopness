@@ -133,7 +133,10 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
     {
       label: 'Role',
       component: (
-        <BuildingStep name={role.name} description={role.description} />
+        <BuildingStep
+          name={role.name}
+          description={role.description}
+        />
       ),
       validateFields: [
         'name',

@@ -14,7 +14,10 @@ export default {
 const JSXComponentTest = () => (
   <span>
     this is a link for{' '}
-    <a href="https://www.devopness.com/" target="__blank">
+    <a
+      href="https://www.devopness.com/"
+      target="__blank"
+    >
       Devopness
     </a>
   </span>

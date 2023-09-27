@@ -31,7 +31,10 @@ Default.args = {
   type: 'default',
   children: (
     <Container>
-      <ReviewContentComponent content="This is a test" icon="error" />
+      <ReviewContentComponent
+        content="This is a test"
+        icon="error"
+      />
     </Container>
   ),
 }
@@ -40,7 +43,10 @@ Warning.args = {
   type: 'warning',
   children: (
     <Container>
-      <ReviewContentComponent content="This is a test" icon="error" />
+      <ReviewContentComponent
+        content="This is a test"
+        icon="error"
+      />
     </Container>
   ),
 }

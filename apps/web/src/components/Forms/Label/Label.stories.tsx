@@ -17,7 +17,12 @@ export default {
 const Template: ComponentStory<typeof Label> = (args) => (
   <Container>
     <Label {...args} />
-    <Input name="name" type="text" placeholder="Ex:" disabled />
+    <Input
+      name="name"
+      type="text"
+      placeholder="Ex:"
+      disabled
+    />
   </Container>
 )
 

@@ -26,7 +26,11 @@ const EmptyData = ({ smallContainer, image, message }: EmptyDataProps) => (
   <EmptyDataContainer>
     {image && (
       <ImgContainer smallContainer={Boolean(smallContainer)}>
-        <Img src={image} alt="Empty data logo" loading="lazy" />
+        <Img
+          src={image}
+          alt="Empty data logo"
+          loading="lazy"
+        />
       </ImgContainer>
     )}
     <EmptyDataText>{message || defaultMessageEmptyTable}</EmptyDataText>

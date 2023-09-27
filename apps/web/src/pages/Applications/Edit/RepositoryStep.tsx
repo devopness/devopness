@@ -72,7 +72,10 @@ export default function RepositoryStep({
       `}
       />
 
-      <Label key="source_provider_label" value="Source provider" />
+      <Label
+        key="source_provider_label"
+        value="Source provider"
+      />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
@@ -90,7 +93,10 @@ export default function RepositoryStep({
         defaultValue={null}
       />
 
-      <Label key="repository_label" value="Repository" />
+      <Label
+        key="repository_label"
+        value="Repository"
+      />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
@@ -136,7 +142,10 @@ export default function RepositoryStep({
         defaultValue={null}
       />
 
-      <Label key="domain_name_label" value={isWeb ? 'Domain-name' : 'Name'} />
+      <Label
+        key="domain_name_label"
+        value={isWeb ? 'Domain-name' : 'Name'}
+      />
       {isWeb ? (
         <Input
           type="text"

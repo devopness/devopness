@@ -194,8 +194,14 @@ function SubMenu({ navigateCrumbs, navigateButtons }: SubMenuProps) {
       </NavigateWrapper>
       <ButtonsWrapper>
         <SubMenuButtons data={navigateButtons} />
-        <HelpButtonWrapper id="simple-popover" ref={anchorRef}>
-          <FlexContainer justify="center" align="center">
+        <HelpButtonWrapper
+          id="simple-popover"
+          ref={anchorRef}
+        >
+          <FlexContainer
+            justify="center"
+            align="center"
+          >
             <Tooltip title="Help">
               <IconLoader
                 accessorName="help"

@@ -26,7 +26,10 @@ const handleLoadingAndIcons = (
   if (loading) {
     return (
       <SmallWrapper>
-        <CircleBubble color={color} size={2} />
+        <CircleBubble
+          color={color}
+          size={2}
+        />
       </SmallWrapper>
     )
   }

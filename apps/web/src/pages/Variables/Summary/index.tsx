@@ -156,7 +156,10 @@ function VariablesSummary({
             targetToHumanReadable.find(({ name }) => name === target)
               ?.name_human_readable ?? target
           return (
-            <Tooltip title={targetHumanReadable} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={targetHumanReadable}
+              enableOnlyWithEllipsisPoints
+            >
               {targetHumanReadable}
             </Tooltip>
           )
@@ -177,7 +180,10 @@ function VariablesSummary({
         Cell: (data) => {
           const { value } = data.row.original
           return (
-            <Tooltip title={value} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={value}
+              enableOnlyWithEllipsisPoints
+            >
               {value}
             </Tooltip>
           )
@@ -191,7 +197,10 @@ function VariablesSummary({
           if (created_at) {
             const formatedDate = formatDateTime(created_at)
             return (
-              <Tooltip title={formatedDate} enableOnlyWithEllipsisPoints>
+              <Tooltip
+                title={formatedDate}
+                enableOnlyWithEllipsisPoints
+              >
                 {formatedDate}
               </Tooltip>
             )
@@ -238,7 +247,13 @@ function VariablesSummary({
   )
 
   if (!isLoadingUserPermissions && !isUserAllowedTo(`${resourceType}:read`)) {
-    return <Redirect noThrow replace to={resourceDetailsPath} />
+    return (
+      <Redirect
+        noThrow
+        replace
+        to={resourceDetailsPath}
+      />
+    )
   }
 
   if (!SUPPORTED_RESOURCE_TYPES.includes(resourceType)) {

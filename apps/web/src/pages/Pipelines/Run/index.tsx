@@ -175,7 +175,10 @@ export default function RunPipeline({
     {
       label: 'Run',
       component: (
-        <RunStep environmentId={environmentId} basePath={resourceDetailsPath} />
+        <RunStep
+          environmentId={environmentId}
+          basePath={resourceDetailsPath}
+        />
       ),
       validateFields: [],
     },

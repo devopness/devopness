@@ -102,7 +102,12 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
 
   return (
     <Container>
-      {formError && <Alert type="error" alertDescription={formError} />}
+      {formError && (
+        <Alert
+          type="error"
+          alertDescription={formError}
+        />
+      )}
 
       {isLoadingProfile || isLoadingProject ? (
         <Container>

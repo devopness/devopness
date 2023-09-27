@@ -144,7 +144,10 @@ function Deployments({ applicationId }: DeploymentsProps) {
             data.row.original.triggered_from?.name
           })`
           return (
-            <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={createAtTooltip}
+              enableOnlyWithEllipsisPoints
+            >
               {createAtTooltip}
             </Tooltip>
           )

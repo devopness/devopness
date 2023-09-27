@@ -41,7 +41,10 @@ function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
         subTitle="Provide details for your variable"
       />
 
-      <Label value="Target" role="label" />
+      <Label
+        value="Target"
+        role="label"
+      />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
@@ -65,7 +68,10 @@ function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
 
       {watchTarget?.value === SdkModels.VariableTarget.ResourceConfigFile && (
         <>
-          <Label value="Configuration file" role="label" />
+          <Label
+            value="Configuration file"
+            role="label"
+          />
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
@@ -88,7 +94,10 @@ function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
         </>
       )}
 
-      <Label value="Key" role="label" />
+      <Label
+        value="Key"
+        role="label"
+      />
       <Input
         type="text"
         aria-label="key"
@@ -99,7 +108,10 @@ function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
         readOnly={readOnlyInformation}
       />
 
-      <Label value="Value" role="label" />
+      <Label
+        value="Value"
+        role="label"
+      />
       <TextArea
         type="text"
         aria-label="value"

@@ -76,7 +76,10 @@ const Tooltip = ({
   const disableHoverListener = enableOnlyWithEllipsisPoints && !isOverflowed
 
   const elementChildren = (
-    <ContentChildren ref={contentChildrenRef} className="translate">
+    <ContentChildren
+      ref={contentChildrenRef}
+      className="translate"
+    >
       {children}
     </ContentChildren>
   )

@@ -14,7 +14,12 @@ describe('BranchAndHash', () => {
   }
 
   it('render branch correctly with marginRight', () => {
-    render(<BranchAndHashComponent toolTipKey={'teste'} commit={MockCommit} />)
+    render(
+      <BranchAndHashComponent
+        toolTipKey={'teste'}
+        commit={MockCommit}
+      />
+    )
 
     const expectedText = screen.getByText('devel')
     const expectedEllipsis = getComputedStyle(expectedText)
@@ -24,7 +29,12 @@ describe('BranchAndHash', () => {
   })
 
   it('render hash correctly without maxDisplayCharacters (default is 8 characters)', () => {
-    render(<BranchAndHashComponent toolTipKey={'teste'} commit={MockCommit} />)
+    render(
+      <BranchAndHashComponent
+        toolTipKey={'teste'}
+        commit={MockCommit}
+      />
+    )
 
     const expectedText = screen.getByText('(f414c5ca)')
     const expectedEllipsis = getComputedStyle(expectedText)

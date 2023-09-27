@@ -8,7 +8,10 @@ const RemoveStep: React.FC = () => {
 
   return (
     <>
-      <Alert alertDescription="This will permanently remove." type="warning" />
+      <Alert
+        alertDescription="This will permanently remove."
+        type="warning"
+      />
       <Text
         title="Are you absolutely sure?"
         subTitle="Unexpected bad things will happen if you remove this item, all links it contains will be deleted."

@@ -34,7 +34,12 @@ const getAddNewOption = (label: string) => ({
 
 const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
   if (errors.message) {
-    return <Alert type="error" alertDescription={errors.message} />
+    return (
+      <Alert
+        type="error"
+        alertDescription={errors.message}
+      />
+    )
   }
 }
 
@@ -181,7 +186,11 @@ function NewMember({ projectId, environmentId }: NewMemberProps) {
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type="submit" disabled={isLoading} loading={isLoading}>
+              <Button
+                type="submit"
+                disabled={isLoading}
+                loading={isLoading}
+              >
                 CONFIRM
               </Button>
             </ConfirmButton>

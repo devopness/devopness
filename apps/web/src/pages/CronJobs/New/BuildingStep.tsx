@@ -32,7 +32,12 @@ const BuildingStep = ({ userOptions, loadPageError }: BuildingStepProps) => {
 
   return (
     <>
-      {loadPageError && <Alert type="error" alertDescription={loadPageError} />}
+      {loadPageError && (
+        <Alert
+          type="error"
+          alertDescription={loadPageError}
+        />
+      )}
       <Text
         title="Schedule Tasks to automate your routine"
         subTitle="A cron job is a task scheduled to run automatically at a specified frequency. You can set the interval and under which user account a command will be executed."

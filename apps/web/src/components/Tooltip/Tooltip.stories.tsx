@@ -50,7 +50,11 @@ export default {
 export const Default: ComponentStory<typeof Tooltip> = (props) => {
   return (
     <TooltipGridCenter>
-      <Grid container justify="center" alignItems="flex-end" />
+      <Grid
+        container
+        justify="center"
+        alignItems="flex-end"
+      />
       <Grid item>
         <Tooltip {...props}>
           <Button>Tooltip button</Button>
@@ -82,60 +86,114 @@ Default.parameters = {
 
 const Template: ComponentStory<typeof Tooltip> = ({ title }) => (
   <TooltipGridCenter>
-    <Grid container justify="center">
+    <Grid
+      container
+      justify="center"
+    >
       <Grid item>
-        <Tooltip title={title} placement="top-start">
+        <Tooltip
+          title={title}
+          placement="top-start"
+        >
           <Button>top-start</Button>
         </Tooltip>
-        <Tooltip title={title} placement="top">
+        <Tooltip
+          title={title}
+          placement="top"
+        >
           <Button>top</Button>
         </Tooltip>
-        <Tooltip title={title} placement="top-end">
+        <Tooltip
+          title={title}
+          placement="top-end"
+        >
           <Button>top-end</Button>
         </Tooltip>
       </Grid>
     </Grid>
-    <Grid container justify="center">
-      <Grid item xs={6}>
-        <Tooltip title={title} placement="left-start">
+    <Grid
+      container
+      justify="center"
+    >
+      <Grid
+        item
+        xs={6}
+      >
+        <Tooltip
+          title={title}
+          placement="left-start"
+        >
           <Button>left-start</Button>
         </Tooltip>
         <br />
-        <Tooltip title={title} placement="left">
+        <Tooltip
+          title={title}
+          placement="left"
+        >
           <Button>left</Button>
         </Tooltip>
         <br />
-        <Tooltip title={title} placement="left-end">
+        <Tooltip
+          title={title}
+          placement="left-end"
+        >
           <Button>left-end</Button>
         </Tooltip>
       </Grid>
-      <Grid item container xs={6} alignItems="flex-end" direction="column">
+      <Grid
+        item
+        container
+        xs={6}
+        alignItems="flex-end"
+        direction="column"
+      >
         <Grid item>
-          <Tooltip title={title} placement="right-start">
+          <Tooltip
+            title={title}
+            placement="right-start"
+          >
             <Button>right-start</Button>
           </Tooltip>
         </Grid>
         <Grid item>
-          <Tooltip title={title} placement="right">
+          <Tooltip
+            title={title}
+            placement="right"
+          >
             <Button>right</Button>
           </Tooltip>
         </Grid>
         <Grid item>
-          <Tooltip title={title} placement="right-end">
+          <Tooltip
+            title={title}
+            placement="right-end"
+          >
             <Button>right-end</Button>
           </Tooltip>
         </Grid>
       </Grid>
     </Grid>
-    <Grid container justify="center">
+    <Grid
+      container
+      justify="center"
+    >
       <Grid item>
-        <Tooltip title={title} placement="bottom-start">
+        <Tooltip
+          title={title}
+          placement="bottom-start"
+        >
           <Button>bottom-start</Button>
         </Tooltip>
-        <Tooltip title={title} placement="bottom">
+        <Tooltip
+          title={title}
+          placement="bottom"
+        >
           <Button>bottom</Button>
         </Tooltip>
-        <Tooltip title={title} placement="bottom-end">
+        <Tooltip
+          title={title}
+          placement="bottom-end"
+        >
           <Button>bottom-end</Button>
         </Tooltip>
       </Grid>

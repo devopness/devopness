@@ -48,9 +48,24 @@ export interface DynamicFieldProps {
 
 const MapField = ({ type, ...props }: MapFieldProps) =>
   ({
-    string: <Input {...props} type={props.sensitive ? 'password' : 'text'} />,
-    text: <TextArea {...props} type={type} />,
-    number: <Input {...props} type={type} />,
+    string: (
+      <Input
+        {...props}
+        type={props.sensitive ? 'password' : 'text'}
+      />
+    ),
+    text: (
+      <TextArea
+        {...props}
+        type={type}
+      />
+    ),
+    number: (
+      <Input
+        {...props}
+        type={type}
+      />
+    ),
     boolean: (
       <Select
         {...props}

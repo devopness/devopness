@@ -143,7 +143,11 @@ const ViewDetails = ({ data, hasSslCertificate }: ViewDetailsProps) => {
     let formattedValue = formatValueByType(value, type)
 
     return (
-      <DetailsContent type="default" label={label} value={formattedValue} />
+      <DetailsContent
+        type="default"
+        label={label}
+        value={formattedValue}
+      />
     )
   }
 
@@ -155,7 +159,10 @@ const ViewDetails = ({ data, hasSslCertificate }: ViewDetailsProps) => {
             <Title className="translate">{detail.category}</Title>
           </LineWrapper>
           {detail.items.map((item) => (
-            <LineWrapper key={`row${item.label}`} className="translate">
+            <LineWrapper
+              key={`row${item.label}`}
+              className="translate"
+            >
               {handleDetailsContent(item)}
             </LineWrapper>
           ))}

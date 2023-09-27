@@ -127,7 +127,10 @@ const ProgressViewerHeader = ({
 }: ProgressViewerHeaderData) => {
   return (
     <GridWrapper>
-      <FirstLine status={status} data-testid="progress-viewer-header">
+      <FirstLine
+        status={status}
+        data-testid="progress-viewer-header"
+      >
         <CrumbProgressViewer
           key="1"
           maxWidth={'max-content'}
@@ -192,7 +195,10 @@ const ProgressViewerHeader = ({
           {isLoading ? (
             <CrumbLoading widthLoadingBar={240} />
           ) : (
-            <Tooltip title={`${startedAt}`} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={`${startedAt}`}
+              enableOnlyWithEllipsisPoints
+            >
               Started at: {startedAt || '—'}
             </Tooltip>
           )}
@@ -205,7 +211,10 @@ const ProgressViewerHeader = ({
           {isLoading ? (
             <CrumbLoading widthLoadingBar={240} />
           ) : (
-            <Tooltip title={`${triggeredBy}`} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={`${triggeredBy}`}
+              enableOnlyWithEllipsisPoints
+            >
               By: {triggeredBy || '—'}
             </Tooltip>
           )}
@@ -215,7 +224,10 @@ const ProgressViewerHeader = ({
             <CrumbLoading widthLoadingBar={240} />
           ) : (
             <Fragment>
-              <Status key="success" isDisabled={successCounter === 0}>
+              <Status
+                key="success"
+                isDisabled={successCounter === 0}
+              >
                 <RoundIconWrapper>
                   {iconLoader(
                     'checkCircle',
@@ -227,7 +239,10 @@ const ProgressViewerHeader = ({
                 </RoundIconWrapper>
                 {`Success: ${successCounter > 0 ? successCounter : '—'}`}
               </Status>
-              <Status key="failed" isDisabled={failedCounter === 0}>
+              <Status
+                key="failed"
+                isDisabled={failedCounter === 0}
+              >
                 <RoundIconWrapper>
                   {iconLoader(
                     'error',

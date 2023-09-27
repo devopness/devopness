@@ -32,8 +32,14 @@ const Cover = ({
   return (
     <Fragment>
       {viewPortCurrentBreakpoint > viewPortMobile && (
-        <Container className={className} backgroundColor={backgroundColor}>
-          <img src={variants[logo]} alt="devopness" />
+        <Container
+          className={className}
+          backgroundColor={backgroundColor}
+        >
+          <img
+            src={variants[logo]}
+            alt="devopness"
+          />
           {children}
         </Container>
       )}

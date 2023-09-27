@@ -46,7 +46,10 @@ const Option = ({
   }
 
   return (
-    <components.Option {...args} data={data}>
+    <components.Option
+      {...args}
+      data={data}
+    >
       <OptionWrapper isCreateLink={data.isCreateLink}>
         <OptionBody optionConfiguration={optionConfiguration} />
       </OptionWrapper>

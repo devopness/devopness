@@ -136,7 +136,12 @@ const AccessCredentials = () => {
     const alertType = (warning && 'warning') || (error && 'error')
 
     if (alertType) {
-      return <Alert type={alertType} alertDescription={message} />
+      return (
+        <Alert
+          type={alertType}
+          alertDescription={message}
+        />
+      )
     }
 
     return <React.Fragment />
@@ -238,13 +243,35 @@ const AccessCredentials = () => {
 
   return (
     <MainContainer>
-      <Grid container spacing={0}>
-        <Grid item lg={4} md={4} xs={12} sm={12}>
-          <Cover backgroundColor="primary" logo="white">
-            <img src={LOGIN_STARSHIP} className="starship" alt="" />
+      <Grid
+        container
+        spacing={0}
+      >
+        <Grid
+          item
+          lg={4}
+          md={4}
+          xs={12}
+          sm={12}
+        >
+          <Cover
+            backgroundColor="primary"
+            logo="white"
+          >
+            <img
+              src={LOGIN_STARSHIP}
+              className="starship"
+              alt=""
+            />
           </Cover>
         </Grid>
-        <Grid item lg={8} md={8} xs={12} sm={12}>
+        <Grid
+          item
+          lg={8}
+          md={8}
+          xs={12}
+          sm={12}
+        >
           <ContainerForm>
             <Container>
               {feedbackAlert}

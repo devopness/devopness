@@ -31,7 +31,10 @@ interface DaemonProps {
 }
 
 const setTooltipOfText = (value: any) => (
-  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+  <Tooltip
+    title={value}
+    enableOnlyWithEllipsisPoints
+  >
     {value}
   </Tooltip>
 )
@@ -86,7 +89,10 @@ const DaemonsSummary = ({ projectId, environmentId }: DaemonProps) => {
               icon="devices"
               iconBackgroundColor={getColor('applications')}
               value={
-                <Tooltip title={application.name} enableOnlyWithEllipsisPoints>
+                <Tooltip
+                  title={application.name}
+                  enableOnlyWithEllipsisPoints
+                >
                   <Link
                     isExternalUrl={false}
                     to={`../applications/${application.id}/`}

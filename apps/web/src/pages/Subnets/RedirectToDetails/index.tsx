@@ -20,7 +20,12 @@ function RedirectToDetails({
   if (isLoading) return <Loading />
 
   if (isError || !isDefined(subnetData) || !isDefined(subnetData.network))
-    return <Redirect noThrow to="/404" />
+    return (
+      <Redirect
+        noThrow
+        to="/404"
+      />
+    )
 
   const redirectTo = path.join(
     location.pathname,
@@ -31,7 +36,12 @@ function RedirectToDetails({
     String(subnetData.id)
   )
 
-  return <Redirect noThrow to={redirectTo} />
+  return (
+    <Redirect
+      noThrow
+      to={redirectTo}
+    />
+  )
 }
 
 const SubnetRedirectToDetails = memo(RedirectToDetails)

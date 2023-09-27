@@ -179,7 +179,10 @@ export default function StackStep({
 
   return (
     <>
-      <Text title={headerTitle} subTitle={headerSubTitle} />
+      <Text
+        title={headerTitle}
+        subTitle={headerSubTitle}
+      />
 
       <Label
         key="programming_language_label"

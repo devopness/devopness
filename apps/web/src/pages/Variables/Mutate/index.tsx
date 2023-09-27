@@ -180,7 +180,13 @@ function MutateVariableForm({
   }
 
   if (!isUserAllowedTo(permission)) {
-    return <Redirect noThrow replace to={variableDetailsPath} />
+    return (
+      <Redirect
+        noThrow
+        replace
+        to={variableDetailsPath}
+      />
+    )
   }
 
   if (!SUPPORTED_RESOURCE_TYPES.includes(resourceType)) {

@@ -43,7 +43,12 @@ describe('ErrorMessage', () => {
 
   it('render correctly a new class passed as prop', () => {
     const className = 'test'
-    render(<ErrorMessageComponent error={{}} className={className} />)
+    render(
+      <ErrorMessageComponent
+        error={{}}
+        className={className}
+      />
+    )
 
     const element = screen.getByTestId('error-message')
     expect(element.classList.contains(className)).toBeTruthy()

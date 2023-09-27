@@ -52,7 +52,10 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
           icon="key"
           iconBackgroundColor={getColor('sshKey')}
           value={
-            <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={data.value}
+              enableOnlyWithEllipsisPoints
+            >
               {data.value}
             </Tooltip>
           }
@@ -63,7 +66,10 @@ const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
       accessor: 'fingerprint',
       Header: 'Fingerprint',
       Cell: (data) => (
-        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+        <Tooltip
+          title={data.value}
+          enableOnlyWithEllipsisPoints
+        >
           {data.value}
         </Tooltip>
       ),

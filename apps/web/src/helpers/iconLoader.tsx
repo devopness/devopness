@@ -251,7 +251,12 @@ function IconLoader({
 }: IconLoaderProps) {
   if (asButton) {
     return (
-      <Button id={id} buttonType={buttonType} onClick={onClick} noPadding>
+      <Button
+        id={id}
+        buttonType={buttonType}
+        onClick={onClick}
+        noPadding
+      >
         <>{iconLoader(accessorName, size, color, opacity, label)}</>
         {text && <span>{text}</span>}
         {children}
@@ -259,7 +264,10 @@ function IconLoader({
     )
   }
   return (
-    <FlexContainer direction="row" gap="5px">
+    <FlexContainer
+      direction="row"
+      gap="5px"
+    >
       <>{iconLoader(accessorName, size, color, opacity, label)}</>
       {text && <span>{text}</span>}
       {children}

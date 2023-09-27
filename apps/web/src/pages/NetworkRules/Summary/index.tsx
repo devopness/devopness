@@ -30,7 +30,10 @@ interface NetworkRuleProps extends RouteComponentProps {
 }
 
 const setTooltipOfText = (value: string) => (
-  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+  <Tooltip
+    title={value}
+    enableOnlyWithEllipsisPoints
+  >
     {value}
   </Tooltip>
 )

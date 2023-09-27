@@ -128,7 +128,10 @@ const ConfigFileForm = ({
   return (
     <Container>
       {alertError ? (
-        <Alert alertDescription={alertError} type="error" />
+        <Alert
+          alertDescription={alertError}
+          type="error"
+        />
       ) : (
         <form onSubmit={handleSubmit(onSubmit)}>
           <Text
@@ -191,7 +194,11 @@ const ConfigFileForm = ({
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type="submit" disabled={isCreating} loading={isCreating}>
+              <Button
+                type="submit"
+                disabled={isCreating}
+                loading={isCreating}
+              >
                 CONFIRM
               </Button>
             </ConfirmButton>

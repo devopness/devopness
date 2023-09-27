@@ -113,11 +113,22 @@ export default function EditConfigFile({
   }
 
   if (isDefined(resourceType) && !isUserAllowedTo(`${resourceType}:update`)) {
-    return <Redirect noThrow replace to={configFileDetailsPath} />
+    return (
+      <Redirect
+        noThrow
+        replace
+        to={configFileDetailsPath}
+      />
+    )
   }
 
   if (isErrorConfigFile || (!isLoadingConfigFile && !configFile)) {
-    return <Alert type="error" alertDescription={'404 Not found'} />
+    return (
+      <Alert
+        type="error"
+        alertDescription={'404 Not found'}
+      />
+    )
   }
 
   const onSubmit: SubmitHandler<ConfigFileFormData> = (newData) => {

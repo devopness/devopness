@@ -165,7 +165,10 @@ function ActionsSummary({
       const getStartDate = () => {
         const createAtTooltip = formatDateTime(data.started_at)
         return (
-          <Tooltip title={createAtTooltip} enableOnlyWithEllipsisPoints>
+          <Tooltip
+            title={createAtTooltip}
+            enableOnlyWithEllipsisPoints
+          >
             {createAtTooltip}
           </Tooltip>
         )

@@ -40,7 +40,10 @@ export default function StructureStep({ application }: StructureStepPageProps) {
       `}
       />
 
-      <Label key="root_directory_label" value="Root directory (Optional)" />
+      <Label
+        key="root_directory_label"
+        value="Root directory (Optional)"
+      />
       <Input
         type="text"
         key="root_directory"
@@ -50,7 +53,10 @@ export default function StructureStep({ application }: StructureStepPageProps) {
         inputref={register({ required: false })}
       />
 
-      <Label key="public_directory_label" value="Public directory" />
+      <Label
+        key="public_directory_label"
+        value="Public directory"
+      />
       <Input
         type="text"
         key="public_directory"

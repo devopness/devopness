@@ -13,7 +13,10 @@ const MockLink = {
 describe('Link', () => {
   it('render correctly', () => {
     render(
-      <LinkComponent isExternalUrl to={MockLink.href}>
+      <LinkComponent
+        isExternalUrl
+        to={MockLink.href}
+      >
         LinkComponent
       </LinkComponent>
     )
@@ -23,14 +26,25 @@ describe('Link', () => {
   })
 
   it('render correctly without props.children', () => {
-    render(<LinkComponent isExternalUrl to={MockLink.href} />)
+    render(
+      <LinkComponent
+        isExternalUrl
+        to={MockLink.href}
+      />
+    )
 
     const expectedText = screen.getByText('https://www.devopness.com')
     expect(expectedText).toBeInTheDocument()
   })
 
   it('render correctly with primary color', () => {
-    render(<LinkComponent color="primary" isExternalUrl to={MockLink.href} />)
+    render(
+      <LinkComponent
+        color="primary"
+        isExternalUrl
+        to={MockLink.href}
+      />
+    )
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
@@ -41,7 +55,13 @@ describe('Link', () => {
   })
 
   it('render correctly with secondary color', () => {
-    render(<LinkComponent color="secondary" isExternalUrl to={MockLink.href} />)
+    render(
+      <LinkComponent
+        color="secondary"
+        isExternalUrl
+        to={MockLink.href}
+      />
+    )
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
@@ -52,7 +72,13 @@ describe('Link', () => {
   })
 
   it('render correctly with 13px font-size', () => {
-    render(<LinkComponent fontSize="13px" isExternalUrl to={MockLink.href} />)
+    render(
+      <LinkComponent
+        fontSize="13px"
+        isExternalUrl
+        to={MockLink.href}
+      />
+    )
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
@@ -63,7 +89,13 @@ describe('Link', () => {
   })
 
   it('render correctly with 14px font-size', () => {
-    render(<LinkComponent fontSize="14px" isExternalUrl to={MockLink.href} />)
+    render(
+      <LinkComponent
+        fontSize="14px"
+        isExternalUrl
+        to={MockLink.href}
+      />
+    )
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
@@ -75,7 +107,11 @@ describe('Link', () => {
 
   it('render correctly with fontWeight normal', () => {
     render(
-      <LinkComponent fontWeight="normal" isExternalUrl to={MockLink.href} />
+      <LinkComponent
+        fontWeight="normal"
+        isExternalUrl
+        to={MockLink.href}
+      />
     )
 
     const expectedText = screen.getByText('https://www.devopness.com')
@@ -86,7 +122,13 @@ describe('Link', () => {
     expect(expectedStyle.fontWeight).toBe('normal')
   })
   it('render correctly with fontWeight bold', () => {
-    render(<LinkComponent fontWeight="bold" isExternalUrl to={MockLink.href} />)
+    render(
+      <LinkComponent
+        fontWeight="bold"
+        isExternalUrl
+        to={MockLink.href}
+      />
+    )
 
     const expectedText = screen.getByText('https://www.devopness.com')
 

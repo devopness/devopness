@@ -177,7 +177,10 @@ function CrumbProgressViewer({
         ) : (
           <ElipsisColor>
             <WrapperIcon />
-            <Tooltip title={moduleName} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={moduleName}
+              enableOnlyWithEllipsisPoints
+            >
               <ModuleText>
                 {registeredModuleNameLink ? (
                   <Fragment>

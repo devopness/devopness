@@ -53,7 +53,10 @@ const Card = (props: CardProps) => (
           )}
         </AvatarWrapper>
         <EllipsisColor>
-          <Tooltip title={props.title} enableOnlyWithEllipsisPoints>
+          <Tooltip
+            title={props.title}
+            enableOnlyWithEllipsisPoints
+          >
             <Title>{props.title}</Title>
           </Tooltip>
         </EllipsisColor>
@@ -62,7 +65,10 @@ const Card = (props: CardProps) => (
             ? props.indicator
             : '+99'}
         </Indicator>
-        <Tooltip title={`${props.subtitle}`} enableOnlyWithEllipsisPoints>
+        <Tooltip
+          title={`${props.subtitle}`}
+          enableOnlyWithEllipsisPoints
+        >
           <Subtitle>{props.subtitle}</Subtitle>
         </Tooltip>
       </Grid>

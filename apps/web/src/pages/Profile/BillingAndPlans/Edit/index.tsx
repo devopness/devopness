@@ -151,8 +151,14 @@ function Edit(props: BillingAndPlansEditProps) {
           <ConfirmButton>
             <LinkButton href={`${userUrls?.billing_management_url}`}>
               {urlSearchParams.get('subscription_action') === 'manage' && (
-                <ContentLoading data-testid="loading" revertOrientation={false}>
-                  <CircleBubble color={getColor('white')} size={2} />
+                <ContentLoading
+                  data-testid="loading"
+                  revertOrientation={false}
+                >
+                  <CircleBubble
+                    color={getColor('white')}
+                    size={2}
+                  />
                 </ContentLoading>
               )}
               MANAGE YOUR PLAN

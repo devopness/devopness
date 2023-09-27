@@ -58,7 +58,10 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
   })
 
   const handleAddTooltipCell = (value: string) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    <Tooltip
+      title={value}
+      enableOnlyWithEllipsisPoints
+    >
       {value}
     </Tooltip>
   )

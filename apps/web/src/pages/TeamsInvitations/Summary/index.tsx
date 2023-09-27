@@ -123,7 +123,12 @@ const TeamsInvitationsSummary = () => {
 
   return (
     <Fragment>
-      {formError && <Alert type="error" alertDescription={formError} />}
+      {formError && (
+        <Alert
+          type="error"
+          alertDescription={formError}
+        />
+      )}
 
       <TableWrapper
         loadingTableCells={loadingTableCells.profile_teams_invitations}

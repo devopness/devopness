@@ -22,7 +22,12 @@ describe('Team member details', () => {
       data: undefined,
     })
 
-    render(<TeamMemberDetails teamId="1" teamMemberId="1" />)
+    render(
+      <TeamMemberDetails
+        teamId="1"
+        teamMemberId="1"
+      />
+    )
 
     const loading = screen.getByLabelText(/loading/i)
 
@@ -71,7 +76,12 @@ describe('Team member details', () => {
       },
     })
 
-    render(<TeamMemberDetails teamId="1" teamMemberId="1" />)
+    render(
+      <TeamMemberDetails
+        teamId="1"
+        teamMemberId="1"
+      />
+    )
 
     const teamHeader = screen.getByText(/^team$/i)
     const teamNameLabel = screen.getAllByText(/^name:$/i)

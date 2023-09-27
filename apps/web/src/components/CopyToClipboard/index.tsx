@@ -73,7 +73,10 @@ const CopyToClipboard = (props: CopyToClipboardProps) => {
         {props.children}
       </ContentChildren>
       <ContentCopyAction>
-        <Tooltip title={copyMessage} placement="top-start">
+        <Tooltip
+          title={copyMessage}
+          placement="top-start"
+        >
           <CopyAction
             className="copyaction"
             onClick={() => handleCopyToClipboard(props.index)}

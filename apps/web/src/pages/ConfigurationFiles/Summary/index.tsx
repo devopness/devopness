@@ -175,7 +175,10 @@ function ConfigurationFiles({
           if (created_at) {
             const formatedDate = formatDateTime(created_at)
             return (
-              <Tooltip title={formatedDate} enableOnlyWithEllipsisPoints>
+              <Tooltip
+                title={formatedDate}
+                enableOnlyWithEllipsisPoints
+              >
                 {formatedDate}
               </Tooltip>
             )
@@ -215,7 +218,10 @@ function ConfigurationFiles({
     <Fragment>
       {error ? (
         <Container>
-          <Alert alertDescription={error} type="error" />
+          <Alert
+            alertDescription={error}
+            type="error"
+          />
         </Container>
       ) : (
         <TableWrapper

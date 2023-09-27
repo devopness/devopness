@@ -109,7 +109,10 @@ const ConnectionStep = (props: ConnectionStepProps) => {
           />
         </Fragment>
       ) : (
-        <Loader variant="circle" text="Loading..." />
+        <Loader
+          variant="circle"
+          text="Loading..."
+        />
       )}
     </>
   )

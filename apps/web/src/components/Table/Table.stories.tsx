@@ -399,7 +399,10 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
         <CellWrapper
           icon={data.row.original.icon}
           value={
-            <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={data.value}
+              enableOnlyWithEllipsisPoints
+            >
               {data.value}
             </Tooltip>
           }
@@ -413,7 +416,10 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
     Header: 'Framework',
     Cell: (data) => {
       return (
-        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+        <Tooltip
+          title={data.value}
+          enableOnlyWithEllipsisPoints
+        >
           {data.value}
         </Tooltip>
       )
@@ -424,7 +430,10 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
     Header: 'Language',
     Cell: (data) => {
       return (
-        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+        <Tooltip
+          title={data.value}
+          enableOnlyWithEllipsisPoints
+        >
           {data.value}
         </Tooltip>
       )
@@ -435,7 +444,10 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
     Header: 'Public Directory',
     Cell: (data) => {
       return (
-        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+        <Tooltip
+          title={data.value}
+          enableOnlyWithEllipsisPoints
+        >
           {data.value}
         </Tooltip>
       )
@@ -839,7 +851,11 @@ export const MediumSizeTableLoading = () => {
 
   return (
     <Container>
-      <LoadingTable cells={headers} lines={3} smallContainer />
+      <LoadingTable
+        cells={headers}
+        lines={3}
+        smallContainer
+      />
     </Container>
   )
 }

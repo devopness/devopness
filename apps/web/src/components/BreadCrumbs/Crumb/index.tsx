@@ -234,7 +234,10 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
                   exit="hide"
                 >
                   {crumb?.label && (
-                    <Text id="content-text" className="content-text">
+                    <Text
+                      id="content-text"
+                      className="content-text"
+                    >
                       {crumb.label}
                     </Text>
                   )}

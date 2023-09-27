@@ -144,7 +144,12 @@ function EditPipelineForm({
   return (
     <FormProvider {...useFormMethods}>
       <Container>
-        {formError && <Alert type="error" alertDescription={formError} />}
+        {formError && (
+          <Alert
+            type="error"
+            alertDescription={formError}
+          />
+        )}
         <form onSubmit={handleSubmit(submitForm)}>
           <Text
             title="Edit Pipeline"
@@ -210,7 +215,11 @@ function EditPipelineForm({
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type="submit" loading={isUpdating} disabled={isLoading}>
+              <Button
+                type="submit"
+                loading={isUpdating}
+                disabled={isLoading}
+              >
                 CONFIRM
               </Button>
             </ConfirmButton>

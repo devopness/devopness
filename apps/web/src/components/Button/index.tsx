@@ -98,7 +98,10 @@ function Button({
           data-testid="loading"
           revertOrientation={revertOrientation}
         >
-          <CircleBubble color={getTextColor(buttonType)} size={2} />
+          <CircleBubble
+            color={getTextColor(buttonType)}
+            size={2}
+          />
         </ContentLoading>
       )
     }

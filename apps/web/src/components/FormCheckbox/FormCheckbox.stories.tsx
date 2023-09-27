@@ -42,7 +42,12 @@ export default {
 } as Meta<FormCheckboxProps>
 
 const Template: Story<FormCheckboxProps> = ({ content, error }) => {
-  return <FormCheckbox content={content} error={error} />
+  return (
+    <FormCheckbox
+      content={content}
+      error={error}
+    />
+  )
 }
 
 export const Default = Template.bind({})

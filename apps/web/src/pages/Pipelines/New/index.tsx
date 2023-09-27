@@ -148,7 +148,12 @@ function NewPipelineForm({
   return (
     <FormProvider {...useFormMethods}>
       <Container>
-        {formError && <Alert type="error" alertDescription={formError} />}
+        {formError && (
+          <Alert
+            type="error"
+            alertDescription={formError}
+          />
+        )}
         <form onSubmit={handleSubmit(submitForm)}>
           <Text
             title="Customize your pipeline with scripts"
@@ -209,7 +214,10 @@ function NewPipelineForm({
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type="submit" loading={isCreating}>
+              <Button
+                type="submit"
+                loading={isCreating}
+              >
                 CONFIRM
               </Button>
             </ConfirmButton>

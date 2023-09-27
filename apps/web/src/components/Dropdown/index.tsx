@@ -161,13 +161,19 @@ function Dropdown({
   }
 
   const setTooltipOfText = (value: string, color: Colors) => (
-    <Tooltip title={value} enableOnlyWithEllipsisPoints>
+    <Tooltip
+      title={value}
+      enableOnlyWithEllipsisPoints
+    >
       <Text color={color}>{value}</Text>
     </Tooltip>
   )
 
   return (
-    <PopupState variant="popover" popupId="demo-popup-popover">
+    <PopupState
+      variant="popover"
+      popupId="demo-popup-popover"
+    >
       {(popupState: PopupStateProps) => {
         const popupTrigger = { ...bindTrigger(popupState) }
 
@@ -194,7 +200,10 @@ function Dropdown({
               {props.items && (
                 <MenuContainer>
                   {props.items?.map((option: DropdownOption, index: number) => (
-                    <Tooltip title={option.tooltip || ''} key={index}>
+                    <Tooltip
+                      title={option.tooltip || ''}
+                      key={index}
+                    >
                       <MenuOption
                         disabled={option.disabled}
                         key={`option${index}`}

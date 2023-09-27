@@ -5,5 +5,11 @@ import path from 'path'
 
 export default memo(function PipelineStepDetails() {
   const redirectToSummary = path.join(location.pathname, '..')
-  return <Redirect noThrow replace to={redirectToSummary} />
+  return (
+    <Redirect
+      noThrow
+      replace
+      to={redirectToSummary}
+    />
+  )
 })

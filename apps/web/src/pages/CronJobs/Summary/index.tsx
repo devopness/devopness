@@ -51,7 +51,10 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
           iconBackgroundColor={getColor('cronJob')}
           icon="alarmOn"
           value={
-            <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+            <Tooltip
+              title={data.value}
+              enableOnlyWithEllipsisPoints
+            >
               {data.value}
             </Tooltip>
           }
@@ -63,7 +66,10 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
       Header: 'Command',
       Cell: (data) => (
         <CopyToClipboard index={`command${data.row.index}`}>
-          <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+          <Tooltip
+            title={data.value}
+            enableOnlyWithEllipsisPoints
+          >
             {data.value}
           </Tooltip>
         </CopyToClipboard>
@@ -73,7 +79,10 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
       accessor: 'pattern_human_readable',
       Header: 'Frequency',
       Cell: (data) => (
-        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+        <Tooltip
+          title={data.value}
+          enableOnlyWithEllipsisPoints
+        >
           {data.value}
         </Tooltip>
       ),
@@ -82,7 +91,10 @@ const CronJobs = ({ projectId, environmentId }: CronJobProps) => {
       accessor: 'run_as_user',
       Header: 'Run as',
       Cell: (data) => (
-        <Tooltip title={data.value} enableOnlyWithEllipsisPoints>
+        <Tooltip
+          title={data.value}
+          enableOnlyWithEllipsisPoints
+        >
           {data.value}
         </Tooltip>
       ),

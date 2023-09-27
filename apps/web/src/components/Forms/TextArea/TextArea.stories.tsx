@@ -25,8 +25,15 @@ interface TemplateArgs extends TextAreaProps {
 
 const Template: Story<TemplateArgs> = ({ hasError, error, ...props }) => (
   <Container>
-    <Label value="Example" help helpValue="Help here!" />
-    <TextArea {...props} error={hasError ? error : null} />
+    <Label
+      value="Example"
+      help
+      helpValue="Help here!"
+    />
+    <TextArea
+      {...props}
+      error={hasError ? error : null}
+    />
   </Container>
 )
 

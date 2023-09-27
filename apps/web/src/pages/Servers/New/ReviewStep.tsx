@@ -181,7 +181,10 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
     {
       accessor: 'actions',
       Header: () => (
-        <Grid key="gridHeader" header>
+        <Grid
+          key="gridHeader"
+          header
+        >
           <MaterialCheckbox
             id="header"
             onClick={() => {}}

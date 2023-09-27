@@ -8,12 +8,18 @@ const RemoveStep: React.FC = () => {
 
   return (
     <>
-      <Alert alertDescription="This will permanently remove." type="warning" />
+      <Alert
+        alertDescription="This will permanently remove."
+        type="warning"
+      />
       <Text
         title="Are you absolutely sure?"
         subTitle="Unexpected bad things will happen if you remove this item, all links it contains will be deleted."
       />
-      <Label value="Remove this item" role={'label'} />
+      <Label
+        value="Remove this item"
+        role={'label'}
+      />
       <Input
         aria-label="sourceProviderName"
         inputref={register()}
@@ -23,7 +29,10 @@ const RemoveStep: React.FC = () => {
         role="input"
         type="text"
       />
-      <Label value="Enter the name of this item" role={'label'} />
+      <Label
+        value="Enter the name of this item"
+        role={'label'}
+      />
       <Input
         aria-label="sourceProviderConfirmName"
         error={formState.errors?.confirmName}

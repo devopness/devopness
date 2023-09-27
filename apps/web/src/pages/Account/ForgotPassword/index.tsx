@@ -72,13 +72,35 @@ const ForgotPassword = (): JSX.Element => {
 
   return (
     <MainContainer>
-      <Grid container spacing={0}>
-        <Grid item lg={4} md={4} xs={12} sm={12}>
-          <Cover backgroundColor="primary" logo="white">
-            <img src={LOGIN_STARSHIP} alt="" className="starship" />
+      <Grid
+        container
+        spacing={0}
+      >
+        <Grid
+          item
+          lg={4}
+          md={4}
+          xs={12}
+          sm={12}
+        >
+          <Cover
+            backgroundColor="primary"
+            logo="white"
+          >
+            <img
+              src={LOGIN_STARSHIP}
+              alt=""
+              className="starship"
+            />
           </Cover>
         </Grid>
-        <Grid item lg={8} md={8} xs={12} sm={12}>
+        <Grid
+          item
+          lg={8}
+          md={8}
+          xs={12}
+          sm={12}
+        >
           <ContainerForm>
             <Container>
               <form
@@ -105,7 +127,11 @@ const ForgotPassword = (): JSX.Element => {
                 />
                 <GridButtons>
                   <RightButton>
-                    <Button type="submit" loading={loading} disabled={loading}>
+                    <Button
+                      type="submit"
+                      loading={loading}
+                      disabled={loading}
+                    >
                       Send recovery link
                     </Button>
                   </RightButton>

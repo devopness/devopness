@@ -45,7 +45,12 @@ function Edit({ serverId }: EditProps) {
 
   const handleDisplayAlertError = (error: SdkExceptions.ErrorResponseData) => {
     if (error && error.message) {
-      return <Alert type="error" alertDescription={error.message} />
+      return (
+        <Alert
+          type="error"
+          alertDescription={error.message}
+        />
+      )
     }
   }
 
@@ -147,7 +152,11 @@ function Edit({ serverId }: EditProps) {
             </Button>
           </CancelButton>
           <ConfirmButton>
-            <Button type="submit" disabled={loading} loading={loading}>
+            <Button
+              type="submit"
+              disabled={loading}
+              loading={loading}
+            >
               CONFIRM
             </Button>
           </ConfirmButton>

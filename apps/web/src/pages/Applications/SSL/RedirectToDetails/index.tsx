@@ -22,11 +22,21 @@ const SslCertificateRedirectToDetails = ({
   if (isLoading) return <Loading />
 
   if (isError || !sslCertificate || !sslCertificate.application)
-    return <Redirect noThrow to="/404" />
+    return (
+      <Redirect
+        noThrow
+        to="/404"
+      />
+    )
 
   const redirectTo = `${location.pathname}/../../applications/${sslCertificate.application.id}/ssl-certificates/${sslCertificate.id}`
 
-  return <Redirect noThrow to={redirectTo} />
+  return (
+    <Redirect
+      noThrow
+      to={redirectTo}
+    />
+  )
 }
 
 export default memo(SslCertificateRedirectToDetails)

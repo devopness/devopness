@@ -69,7 +69,10 @@ function EditProjects({ projectId }: EditProjectsProps) {
   return (
     <Container>
       {formError && (
-        <Alert type="error" alertDescription={formError.apiMessage} />
+        <Alert
+          type="error"
+          alertDescription={formError.apiMessage}
+        />
       )}
       <form onSubmit={handleSubmit(onSubmit)}>
         <ProjectHearder />

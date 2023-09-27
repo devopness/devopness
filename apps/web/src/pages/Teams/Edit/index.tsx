@@ -113,7 +113,10 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   return (
     <Container>
       {formError && (
-        <Alert type="error" alertDescription={formError.apiMessage} />
+        <Alert
+          type="error"
+          alertDescription={formError.apiMessage}
+        />
       )}
 
       {isLoadingProfile || isLoadingProject ? (

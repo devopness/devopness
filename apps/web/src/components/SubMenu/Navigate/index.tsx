@@ -96,7 +96,10 @@ const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
       breakNavigate={!isLastNavigate}
       cursorPointer={!!navigateOption.onClick}
     >
-      <Tooltip title={optionSelected} enableOnlyWithEllipsisPoints>
+      <Tooltip
+        title={optionSelected}
+        enableOnlyWithEllipsisPoints
+      >
         {navigateOption?.link ? (
           <>
             <Link

@@ -279,7 +279,10 @@ function StepForm<T extends FieldValues>({
   const handleDisplaySteps = (stepCurrent: number) => {
     if (steppersData[stepCurrent]) {
       return steppersData.map((step, index) => (
-        <DisplayStep key={`step${index}`} disabled={index !== stepCurrent}>
+        <DisplayStep
+          key={`step${index}`}
+          disabled={index !== stepCurrent}
+        >
           {step.component}
         </DisplayStep>
       ))
@@ -307,7 +310,13 @@ function StepForm<T extends FieldValues>({
       </Button>
     )
     const waitingButton = (
-      <Button key="waiting" alignEnd type="button" disabled loading>
+      <Button
+        key="waiting"
+        alignEnd
+        type="button"
+        disabled
+        loading
+      >
         Waiting
       </Button>
     )
@@ -340,7 +349,12 @@ function StepForm<T extends FieldValues>({
           error_message: errors.message || 'An error occurred!',
         })
       }
-      return <Alert type="error" alertDescription={errors.message} />
+      return (
+        <Alert
+          type="error"
+          alertDescription={errors.message}
+        />
+      )
     }
   }
 

@@ -43,7 +43,11 @@ const BuildingStep = () => {
       />
 
       <Illustration>
-        <Img src={connectStepImage} alt="SSH keys connect" loading="lazy" />
+        <Img
+          src={connectStepImage}
+          alt="SSH keys connect"
+          loading="lazy"
+        />
       </Illustration>
 
       <Label value="Name" />

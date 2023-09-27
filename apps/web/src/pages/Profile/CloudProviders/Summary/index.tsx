@@ -23,7 +23,10 @@ interface CloudProviderData extends SdkModels.Credential {
 }
 
 const setTooltipOfText = (value: any) => (
-  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+  <Tooltip
+    title={value}
+    enableOnlyWithEllipsisPoints
+  >
     {value}
   </Tooltip>
 )

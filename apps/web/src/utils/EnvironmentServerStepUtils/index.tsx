@@ -38,7 +38,10 @@ interface ListEnvironmentServersProps {
 }
 
 const setTooltipInTextTable = (value: string) => (
-  <Tooltip title={value} enableOnlyWithEllipsisPoints>
+  <Tooltip
+    title={value}
+    enableOnlyWithEllipsisPoints
+  >
     {value}
   </Tooltip>
 )
@@ -176,7 +179,12 @@ const EnvironmentServerStepUtils = ({
 
   const noServerCheckedError = useCallback(() => {
     if (formState.errors?.servers && tableData.length) {
-      return <ErrorMessage className="" error={formState.errors?.servers} />
+      return (
+        <ErrorMessage
+          className=""
+          error={formState.errors?.servers}
+        />
+      )
     }
   }, [
     formState.errors,
@@ -198,7 +206,10 @@ const EnvironmentServerStepUtils = ({
     {
       accessor: 'actions',
       Header: () => (
-        <Grid key="gridHeader" header>
+        <Grid
+          key="gridHeader"
+          header
+        >
           <MaterialCheckbox
             id="header"
             onClick={() => toggleServerSelection(true)}

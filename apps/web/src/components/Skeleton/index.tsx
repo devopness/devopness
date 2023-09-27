@@ -12,7 +12,12 @@ interface SkeletonProps {
 }
 
 const Skeleton = (props: SkeletonProps) => {
-  return <SkeletonEffect className={props.className} {...props} />
+  return (
+    <SkeletonEffect
+      className={props.className}
+      {...props}
+    />
+  )
 }
 
 export default Skeleton

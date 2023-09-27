@@ -80,7 +80,10 @@ export default function PrepareStep<FormData extends PrepareStepFormData>({
       <Illustration>
         <Img src={branchStepImage} />
       </Illustration>
-      <Label value="Pipeline" role="label" />
+      <Label
+        value="Pipeline"
+        role="label"
+      />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (

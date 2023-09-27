@@ -107,7 +107,12 @@ export function LinkResourceForm({
   if (
     !isObjectKeyValidator(ENVIRONMENT_DATA_KEY_MAPPER)(resourceTypeToBeLinked)
   ) {
-    return <Redirect noThrow to={previous_pathname} />
+    return (
+      <Redirect
+        noThrow
+        to={previous_pathname}
+      />
+    )
   }
 
   if (isError) return <NotFound subject="resource not found" />
@@ -135,7 +140,12 @@ export function LinkResourceForm({
         resourceTypeMapper[resourceTypeToBeLinked]
       )
     ) {
-      return <Redirect noThrow to={previous_pathname} />
+      return (
+        <Redirect
+          noThrow
+          to={previous_pathname}
+        />
+      )
     }
   }
 

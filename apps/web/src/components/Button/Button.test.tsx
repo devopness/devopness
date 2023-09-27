@@ -34,7 +34,10 @@ describe('Button', () => {
       'with primary type (typeSize: $typeSize)',
       ({ typeSize, height }) => {
         render(
-          <Button type="button" typeSize={typeSize}>
+          <Button
+            type="button"
+            typeSize={typeSize}
+          >
             Click me!
           </Button>
         )
@@ -138,7 +141,11 @@ describe('Button', () => {
       'with loading (typeSize: $typeSize)',
       ({ typeSize, height }) => {
         render(
-          <Button type="button" typeSize={typeSize} loading>
+          <Button
+            type="button"
+            typeSize={typeSize}
+            loading
+          >
             Click me!
           </Button>
         )
@@ -159,7 +166,11 @@ describe('Button', () => {
       'with icon (typeSize: $typeSize)',
       ({ typeSize, height }) => {
         render(
-          <Button type="button" typeSize={typeSize} icon="html">
+          <Button
+            type="button"
+            typeSize={typeSize}
+            icon="html"
+          >
             Click me!
           </Button>
         )

@@ -72,7 +72,10 @@ function Default(args: any) {
         </Popover>
       </>
       <div ref={boxRef}>
-        <Grid container justifyContent="center">
+        <Grid
+          container
+          justifyContent="center"
+        >
           <Grid item>
             <Button
               onClick={handleClick(
@@ -118,7 +121,10 @@ function Default(args: any) {
             </Button>
           </Grid>
         </Grid>
-        <Grid container justifyContent="center">
+        <Grid
+          container
+          justifyContent="center"
+        >
           <Grid item>
             <Button
               onClick={handleClick(

@@ -89,7 +89,12 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
 
   return (
     <Container>
-      {formError && <Alert type="error" alertDescription={formError} />}
+      {formError && (
+        <Alert
+          type="error"
+          alertDescription={formError}
+        />
+      )}
 
       {isLoadingProfile || isLoadingProject ? (
         <Container>
@@ -120,7 +125,10 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
               </Button>
             </CancelButton>
             <ConfirmButton>
-              <Button type="submit" loading={isCreating}>
+              <Button
+                type="submit"
+                loading={isCreating}
+              >
                 CONFIRM
               </Button>
             </ConfirmButton>
