@@ -33,12 +33,6 @@
   "rules": {
     "@typescript-eslint/consistent-type-imports": "warn",
     "arrow-spacing": "warn",
-    "no-confusing-arrow": [
-      "warn",
-      {
-        "allowParens": true
-      }
-    ],
     "arrow-body-style": "warn",
     "prefer-arrow-callback": [
       "warn",
