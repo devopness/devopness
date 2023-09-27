@@ -6,6 +6,7 @@ let inputData = Buffer.from(process.env.PR_DESCRIPTION_JSON, 'base64').toString(
 let prDescription = JSON.parse(inputData)
 
 validateQaSection(prDescription.Quality_Assurance)
+validateResolvedIssuesSection(prDescription.Issues_resolved_by_this_PR)
 
 function fail(fieldName, message) {
   console.log(`❌ ${fieldName}:\n  > ${message}`)
@@ -69,5 +70,20 @@ function validateQaSection(qaSection) {
         pass('Reason for not testing remotely', reason.raw)
       }
     }
+  }
+}
+
+function validateResolvedIssuesSection(resolvedIssues) {
+  const JIRA_ISSUE_FORMAT = /DVN-[0-9]+/g
+  const issuesCheckList = resolvedIssues.bodies.filter((item) => item.type === 'list').at(0)
+  const issueList = issuesCheckList?.raw.match(JIRA_ISSUE_FORMAT) ?? []
+
+  if (issueList.length === 0) {
+    fail(
+      'Missing resolved issues list',
+      `Pull requests must specify at least one resolved issue, in field "${issuesCheckList.raw}"`
+    )
+  } else {
+    pass('Issues resolved by this pull request', issueList)
   }
 }
