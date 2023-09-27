@@ -97,6 +97,10 @@ const routeVariations = [
     route: '/projects/239/environments/419/ssh-keys/actions/',
     expectedPageName: 'Ssh Key Action List',
   },
+  {
+    route: '/projects/239/environments/419/ssh-keys/123/actions/targets',
+    expectedPageName: 'Ssh Key Action Target List',
+  },
 ]
 
 describe('Page Title Helper', () => {

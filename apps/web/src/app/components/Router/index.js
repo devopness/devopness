@@ -639,6 +639,11 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
+                    path=":resourceType/:resourceId/actions/targets"
+                    Component={Actions.Summary}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
                     path=":resourceType/:resourceId/pipelines/:pipelineId/actions"
                     Component={Actions.Summary}
                     fallback={<ViewDetailsLoading />}

@@ -10,11 +10,19 @@ const fetcher = async (
   resourceType: string,
   resourceId: number | null,
   environmentId: number,
-  page: number | undefined
+  page: number | undefined,
+  getTargets: boolean
 ) => {
   if (resourceType === 'pipeline' && resourceId)
     return await devopnessApi.pipelines.actions.listPipelineActions(
       resourceId,
+      page
+    )
+
+  if (getTargets && resourceId)
+    return await devopnessApi.actions.listActionsByTargetResourceType(
+      resourceId,
+      resourceType,
       page
     )
 
@@ -36,6 +44,7 @@ const useActionsByResource = (
   resourceType: keyof ActionResourceTypes,
   resourceId: number | null,
   environmentId: number,
+  getTargets: boolean,
   page: number | null,
   options: SWRConfiguration = {}
 ) => {
@@ -50,6 +59,7 @@ const useActionsByResource = (
           resourceId,
           environmentId,
           page,
+          getTargets,
         ]
       : undefined,
     fetcher,

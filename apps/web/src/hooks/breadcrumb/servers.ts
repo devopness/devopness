@@ -50,6 +50,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/actions+/targets[/]?$',
 ]
 
 interface GetStaticData {
@@ -177,7 +178,17 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'VIEW ACTIONS',
+              label: 'TARGET ACTIONS',
+              borderColor: getColor('primary'),
+              color: getColor('primary'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serverId, 'actions', 'targets')
+              ),
+            },
+            {
+              label: 'ACTIONS',
               borderColor: getColor('primary'),
               color: getColor('primary'),
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -435,7 +446,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'VIEW ACTIONS',
+              label: 'ACTIONS',
               borderColor: getColor('primary'),
               color: getColor('primary'),
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -1241,6 +1252,39 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/actions+/targets[/]?$',
+      data: ({ data, serverName, serverId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/actions+/targets[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: { url: `${data.navigateBasePath}/${serverId}` },
+            },
+            {
+              label: 'Targets',
               list: [],
             },
           ],

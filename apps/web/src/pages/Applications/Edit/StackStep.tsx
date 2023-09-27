@@ -121,9 +121,7 @@ export default function StackStep({ application }: StackStepPageProps) {
           )
 
         const frameworkNone = frameworksList.find(
-          (framework: SdkModels.LanguageRuntimeFramework) => {
-            return framework.name === 'none'
-          }
+          (framework: SdkModels.LanguageRuntimeFramework) => framework.name === 'none'
         )
 
         const language =
@@ -183,12 +181,10 @@ export default function StackStep({ application }: StackStepPageProps) {
     } = application
 
     const languageOrFrameworkCurrent = languagesAndFrameworks.find(
-      (item: Record<string, any>) => {
-        return (
+      (item: Record<string, any>) => (
           item.value.language === programming_language &&
           item.value.framework === framework
         )
-      }
     )
 
     if (languageOrFrameworkCurrent) {
@@ -197,23 +193,19 @@ export default function StackStep({ application }: StackStepPageProps) {
       if (engine_version) {
         const versionCurrent =
           languageOrFrameworkCurrent.value.engine_versions.find(
-            (version: InstallDependenceOptions) => {
-              return version.value === engine_version
-            }
+            (version: InstallDependenceOptions) => version.value === engine_version
           )
         versionCurrent && setValue('engine_version', versionCurrent)
       }
     }
 
     const installDependenceCurrent = installDependencesOptions.find(
-      (installDependence: InstallDependenceOptions) => {
-        return (
+      (installDependence: InstallDependenceOptions) => (
           installDependence.install_dependencies_dev ===
             install_dependencies_dev &&
           installDependence.install_dependencies_prod ===
             install_dependencies_prod
         )
-      }
     )
     installDependenceCurrent &&
       setValue('install_dependencies', installDependenceCurrent)

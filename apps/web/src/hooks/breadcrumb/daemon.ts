@@ -46,6 +46,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/add[/]?$',
 ]
 
@@ -170,6 +171,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [
+            {
+              label: 'ACTIONS',
+              borderColor: getColor('primary'),
+              color: getColor('primary'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, daemonId, 'actions')
+              ),
+            },
             {
               color: getColor('gray30'),
               label: 'SETTINGS',
@@ -1106,6 +1117,38 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               label: 'All daemons',
               list: [],
               link: { url: data.navigateBasePath },
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex: '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/actions[/]?$',
+      data: ({ data, daemonName, daemonId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbDaemons,
+          subcrumbs: [
+            {
+              label: daemonName,
+              list: [
+                {
+                  label: 'All daemons',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add daemon',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: { url: `${data.navigateBasePath}/${daemonId}` },
             },
             {
               label: 'Actions',

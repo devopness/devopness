@@ -39,6 +39,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/run-pipeline[/]?$',
@@ -224,6 +225,16 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [
+            {
+              label: 'ACTIONS',
+              borderColor: getColor('primary'),
+              color: getColor('primary'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serviceId, 'actions')
+              ),
+            },
             {
               color: getColor('gray30'),
               label: 'SETTINGS',
@@ -1212,6 +1223,39 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               label: 'All services',
               list: [],
               link: { url: data.navigateBasePath },
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/actions[/]?$',
+      data: ({ data, serviceTypeHumanReadable, serviceId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: [
+            {
+              label: serviceTypeHumanReadable,
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: { url: `${data.navigateBasePath}/${serviceId}` },
             },
             {
               label: 'Actions',

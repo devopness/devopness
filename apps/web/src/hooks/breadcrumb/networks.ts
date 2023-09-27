@@ -252,7 +252,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'VIEW ACTIONS',
+              label: 'ACTIONS',
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
@@ -1381,7 +1381,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'VIEW ACTIONS',
+              label: 'ACTIONS',
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(

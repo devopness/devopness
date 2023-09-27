@@ -30,6 +30,7 @@ import int from 'src/utils/int'
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/run-pipeline[/]?$',
@@ -202,6 +203,39 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/actions[/]?$',
+      data: ({ data, sshKeyName, sshKeyId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: [
+            {
+              label: sshKeyName,
+              list: [
+                {
+                  label: 'All SSH keys',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add SSH key',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: { url: `${data.navigateBasePath}/${sshKeyId}` },
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
       regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
       data: ({ sshKeyId, data, sshKeyName, userPermissions }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
@@ -224,6 +258,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [
+            {
+              label: 'ACTIONS',
+              borderColor: getColor('primary'),
+              color: getColor('primary'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, sshKeyId, 'actions')
+              ),
+            },
             {
               color: getColor('gray30'),
               label: 'SETTINGS',

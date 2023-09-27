@@ -2,13 +2,19 @@ import React, { useEffect, useMemo, useState } from 'react'
 import type { Column } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import type { RouteComponentProps } from '@reach/router'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button from 'src/components/Button'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
+import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
+import {
+  resourceTypeToIconMapper,
+  resourceTypeToIconColorMapper,
+} from 'src/constants/resourceTypes'
 import type { ActionResourceTypes } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
@@ -34,7 +40,7 @@ type ActionsTableData = Modify<
   }
 >
 
-interface ActionsSummaryProps {
+interface ActionsSummaryProps extends RouteComponentProps {
   environmentId: string
   resourceType: keyof ActionResourceTypes
   resourceId?: string
@@ -49,7 +55,9 @@ function ActionsSummary({
   subResourceType,
   subResourceId,
   pipelineId,
+  path,
 }: ActionsSummaryProps) {
+  const isToGetByTarget = path?.includes('targets') ?? false
   const currentResourceType = pipelineId
     ? 'pipelines'
     : subResourceType || resourceType
@@ -72,6 +80,7 @@ function ActionsSummary({
       currentResourceType,
       int(currentResourceId) ?? null,
       parseInt(environmentId),
+      isToGetByTarget,
       currentPage
     )
   )
@@ -83,8 +92,36 @@ function ActionsSummary({
 
   const columnsByResourceType = useMemo<Column<ActionsTableData>[]>(
     () => [
-      { accessor: 'name', Header: 'NAME' },
-      { accessor: 'type_human_readable', Header: 'OPERATION' },
+      {
+        accessor: 'name',
+        Header: 'NAME',
+        Cell: ({ row }) => (
+          <CellWrapper
+            icon={
+              resourceTypeToIconMapper[
+                row.original.resource
+                  .type as keyof typeof resourceTypeToIconMapper
+              ]
+            }
+            iconBackgroundColor={getColor(
+              resourceTypeToIconColorMapper[
+                row.original.resource
+                  .type as keyof typeof resourceTypeToIconColorMapper
+              ]
+            )}
+            value={row.original.name}
+          />
+        ),
+      },
+      {
+        accessor: 'type_human_readable',
+        Header: 'OPERATION',
+        Cell: ({ row }) => (
+          <CellWrapper
+            value={`${row.original.resource.type_human_readable}:${row.original.type_human_readable}`}
+          />
+        ),
+      },
       { accessor: 'status', Header: 'STATUS' },
       { accessor: 'started_at', Header: 'START TIME' },
       { accessor: 'duration', Header: 'DURATION' },
@@ -106,6 +143,22 @@ function ActionsSummary({
       actions?.data,
     ]
   )
+
+  const handleTableColumns = () => {
+    const byResourceType = {
+      columns: columnsByResourceType,
+      loadingColumns: loadingTableCells.actions,
+    }
+    const byResourceId = {
+      columns: columnsByResourceId,
+      loadingColumns: loadingTableCells.actions_by_resource_id,
+    }
+
+    if (isToGetByTarget) {
+      return byResourceType
+    }
+    return resourceId ? byResourceId : byResourceType
+  }
 
   const handleTableData = (actions: SdkModels.Action[]) => {
     const tableListData = actions.map((data) => {
@@ -164,11 +217,7 @@ function ActionsSummary({
   return (
     <TableWrapper
       isLoading={isLoading}
-      loadingTableCells={
-        resourceId
-          ? loadingTableCells.actions_by_resource_id
-          : loadingTableCells.actions
-      }
+      loadingTableCells={handleTableColumns().loadingColumns}
       isEmpty={!actions?.data?.length}
       emptyData={{
         image: EMPTY_APPLICATIONS,
@@ -180,7 +229,7 @@ function ActionsSummary({
     >
       <Table<ActionsTableData>
         data={tableData}
-        columns={resourceId ? columnsByResourceId : columnsByResourceType}
+        columns={handleTableColumns().columns}
         hoverColor={getColor('lightApplications')}
       />
     </TableWrapper>

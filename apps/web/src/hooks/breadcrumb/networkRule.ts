@@ -31,6 +31,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines[/]?$',
@@ -176,6 +177,16 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
+              label: 'ACTIONS',
+              borderColor: getColor('primary'),
+              color: getColor('primary'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, networkRuleId, 'actions')
+              ),
+            },
+            {
               color: getColor('gray30'),
               label: 'SETTINGS',
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -298,6 +309,39 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               link: { url: data.navigateBasePath },
             },
             { label: 'Actions', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/actions[/]?$',
+      data: ({ data, networkRuleName, networkRuleId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkRuleName,
+              list: [
+                {
+                  label: 'All network rules',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network rule',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: { url: `${data.navigateBasePath}/${networkRuleId}` },
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
           ],
           submenuButtons: [],
         },

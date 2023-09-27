@@ -81,10 +81,12 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/add[/]?$',
 ]
 
@@ -271,6 +273,39 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'All applications',
               list: [],
               link: { url: data.navigateBasePath },
+            },
+            {
+              label: 'Actions',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/actions[/]?$',
+      data: ({ data, applicationName, applicationId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: { url: `${data.navigateBasePath}/${applicationId}` },
             },
             {
               label: 'Actions',
@@ -1346,6 +1381,22 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
+              label: 'ACTIONS',
+              borderColor: getColor('primary'),
+              color: getColor('primary'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId,
+                  'actions'
+                )
+              ),
+            },
+            {
               color: getColor('gray30'),
               label: 'SETTINGS',
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -2239,6 +2290,46 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Remove',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/actions[/]?$',
+      data: ({ data, applicationName, applicationId, sslCertificateId }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: { url: `${data.navigateBasePath}/${applicationId}` },
+            },
+            {
+              label: 'SSL Certificate',
+              list: data.applicationActionOptions,
+              link: {
+                url: `${data.navigateBasePath}/${applicationId}/ssl-certificates/${sslCertificateId}`,
+              },
+            },
+            {
+              label: 'Actions',
               list: [],
             },
           ],

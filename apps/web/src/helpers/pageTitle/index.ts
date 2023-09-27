@@ -60,6 +60,13 @@ const buildPageTitleFromUrl = (pageUrl: string): string => {
       baseResourceType = routeParts[resourceIdPositions[0] + 1]
       operation = 'List'
       break
+    case 'targets':
+      subResourceType = lastUrlSegment
+      baseResourceType = `${capitalize(
+        singularizeResourceType(routeParts[resourceIdPositions[0] - 1])
+      )} Action`
+      operation = 'List'
+      break
     case 'add':
       subResourceType =
         routeParts[resourceIdPositions[0] + 1] ??
