@@ -1,6 +1,7 @@
 import { SdkModels } from '@devopness/sdk-js'
 
 import type { IconType } from 'src/helpers/iconLoader'
+import type { Color } from 'src/helpers/theme'
 
 interface ActionResourceTypes {
   applications: string
@@ -161,7 +162,7 @@ const resourceTypeToIconMapper: Readonly<Record<ResourceTypesInApi, IconType>> =
   }
 
 const resourceTypeToIconColorMapper: Readonly<
-  Record<ResourceTypesInApi, string>
+  Record<ResourceTypesInApi, Color>
 > = {
   application: 'applications',
   cronjob: 'cronJob',

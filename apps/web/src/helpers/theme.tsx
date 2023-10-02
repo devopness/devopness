@@ -121,12 +121,6 @@ const theme = {
     provider_gitLab: '#694DBF',
     provider_bitbucket: '#0747A6',
 
-    counterColors: [
-      '#786efd',
-      '#fcc139',
-      '#fd6ef3',
-      '#8fbeff',
-    ],
     // NOTE: the object below follows a token syntax like TailwindCSS,
     // and will be migrated to it in the future
     //
@@ -177,6 +171,13 @@ const theme = {
     },
   },
 
+  counterColors: [
+    '#786efd',
+    '#fcc139',
+    '#fd6ef3',
+    '#8fbeff',
+  ],
+
   miniCardBg: [
     '#b388ff',
     '#fcc139',
@@ -200,22 +201,52 @@ const theme = {
   },
 } as const
 
-const getColor = (color: string) =>
+/**
+ * Valid path for theme color object [1]
+ *
+ * [1] Expects format similar to colors configuration from TailwindCSS
+ *
+ * Examples:
+ *
+ * ThemeColor<{ red: 'red', green: { 50: 'light-green' }}>
+ * // ^? 'red' | 'green.50'
+ *
+ * @see {@link https://github.com/tailwindlabs/tailwindcss/blob/91e91e067d581082d6672fe1cace61aadc892023/src/public/colors.js#L10-L28 TailwindCSS - colors.js}
+ */
+type ThemeColor<T extends object> = {
+  [K in keyof T]: T[K] extends object
+    ? K extends string | number
+      ? `${K}.${ThemeColor<T[K]>}`
+      : never
+    : K extends symbol
+    ? never
+    : K
+}[keyof T]
+/**
+ * Type of a Color, managed through theme helper
+ */
+type Color = ThemeColor<typeof theme.colors>
+/**
+ * Type of a Font, managed through theme helper
+ */
+type Font = keyof typeof theme.fonts
+
+const getColor = (color: Color | Omit<string, Color>) =>
   get(theme, `colors.${color}`, theme.colors.primary)
 
-const getBgColor = (color: string) =>
+const getBgColor = (color: Color | Omit<string, Color>) =>
   get(theme, `colors.${color}`, theme.colors.background)
 
 const getCounterColor = (index: number) => {
-  const colors = theme.colors.counterColors
+  const colors = theme.counterColors
   return index + 1 <= colors.length
     ? colors[index]
     : colors[(index + 1) % colors.length]
 }
 
 const getPropsColor =
-  (defaultColor = 'primary') =>
-  ({ color = defaultColor }) =>
+  (defaultColor: Color = 'primary') =>
+  ({ color = defaultColor }: { color?: Color | Omit<string, Color> }) =>
     getColor(color)
 
 const getMiniCardBackground = (index: number) => {
@@ -226,25 +257,26 @@ const getMiniCardBackground = (index: number) => {
 }
 
 const getPropsBackground =
-  (defaultColor = 'background') =>
-  ({ background = defaultColor }) =>
+  (defaultColor: Color = 'background') =>
+  ({
+    background = defaultColor,
+  }: {
+    background?: Color | Omit<string, Color>
+  }) =>
     getBgColor(background)
 
-const getFont = (font = 'robotoMontserrat') =>
+const getFont = (font: Font = 'robotoMontserrat') =>
   get(theme, `fonts.${font}`, 'fallback')
 
-// Opacity: float (0-1)
+/** @param opacity {number} Float (0-1) */
 const getOpacity = (color: string, opacity: number) =>
   `${color}${(opacity * 255).toString(16)}`
 
-// Filter props used only on styles
+/** Filter props used only on styles */
 const propsFilter =
   (Component: typeof React.Component, propsList = []) =>
   (props: any) =>
     <Component {...omit(props, propsList)} />
-
-type Theme = typeof theme
-type Color = keyof Theme['colors'] | Omit<string, keyof Theme['colors']>
 
 export default theme
 

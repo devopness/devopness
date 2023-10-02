@@ -41,7 +41,7 @@ export default function Link({
         href={to || undefined}
         fontSize={fontSize}
         fontWeight={fontWeight}
-        color={color as string}
+        color={color}
         rel={rel || 'noopener noreferrer'}
         {...props}
       >
@@ -58,7 +58,7 @@ export default function Link({
       style={style}
       fontSize={fontSize}
       fontWeight={fontWeight}
-      color={color as string}
+      color={color}
       target={target}
       rel={rel}
       {...props}

@@ -3,7 +3,7 @@ import { makeStyles, withStyles } from '@material-ui/core/styles'
 import StepperCore from '@material-ui/core/Stepper'
 import StepLabelCore from '@material-ui/core/StepLabel'
 
-import { getColor, getPropsColor } from '../../../helpers/theme'
+import { Color, getColor, getPropsColor } from 'src/helpers/theme'
 
 interface PropsStyled {
   key?: string
@@ -15,7 +15,7 @@ interface PropsStyled {
   }
   btnForm?: boolean
   small?: boolean
-  color?: string
+  color?: Color
   icon?: any
   alternativeLabel?: boolean
   children?: JSX.Element
