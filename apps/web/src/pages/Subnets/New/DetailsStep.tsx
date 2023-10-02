@@ -6,18 +6,11 @@ import { Img } from './styled'
 import type { OptionProps } from 'src/components/Forms'
 import { Input, Text, Label, Illustration, Select } from 'src/components/Forms'
 
-function DetailsStep() {
+type DetailsStepProps = {
+  typeOptions: OptionProps[]
+}
+function DetailsStep({ typeOptions }: DetailsStepProps) {
   const { register, formState, control } = useFormContext()
-  const typeOptions: OptionProps[] = [
-    {
-      label: 'Public',
-      value: 'public',
-    },
-    {
-      label: 'Private',
-      value: 'private',
-    },
-  ]
   return (
     <>
       <Text

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react'
-import { Controller, useForm, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import { navigate } from '@reach/router'
@@ -69,15 +69,6 @@ export const gcpStepDetails: StepDetails = {
 }
 
 function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
-  const defaultNetwork: OptionProps = {
-    label: 'default',
-    value: null,
-  }
-  const defaultSubnet: OptionProps = {
-    label: 'default',
-    value: null,
-  }
-
   const { formState, register, control, setValue, watch, errors } =
     useFormContext()
 
@@ -89,34 +80,37 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
 
   const { openedProject } = useProjects()
   const { openedEnvironment } = useEnvironments()
-  const { networkAsFormOptions } = useNetworks(int(openedEnvironment?.data?.id))
+  const isGCP = providerName === 'gcp'
+
+  const { networkAsFormOptions, isLoading: isLoadingNetwork } = useNetworks(
+    int(openedEnvironment?.data?.id),
+    undefined,
+    undefined,
+    true,
+    providerName,
+    isGCP ? 'global' : watchRegion?.value,
+    'provider-region'
+  )
   const {
     fetchCloudProviderService,
     fetchCloudProviderServiceRegions,
     staticData,
   } = useStaticData()
-  const { subnetOptionsAsFormOptions } = useSubnets(
+  const { subnetOptionsAsFormOptions, isLoading: isLoadingSubnet } = useSubnets(
     int(watchNetwork?.value?.id)
   )
 
+  const defaultNetwork = networkAsFormOptions.find(
+    ({ label }) => label === 'default'
+  )
+  const defaultSubnet: OptionProps = {
+    label: 'default',
+    value: null,
+  }
   const subnetInputAsReadOnly =
-    !formState?.dirtyFields?.network || !Boolean(watchNetwork?.value)
-  const networkAsFormOptionsFilteredByRegion = useMemo(() => {
-    const filteredByCSP = networkAsFormOptions.filter(
-      (network) =>
-        network.value?.provision_input?.cloud_service_code ===
-        watchCloudService?.value
-    )
-
-    if (watchCloudService?.value === 'gcp-gce') return filteredByCSP
-    return filteredByCSP.filter(
-      (network) =>
-        network.value?.provision_input?.settings?.region === watchRegion?.value
-    )
-  }, [
-    watchRegion,
-    networkAsFormOptions,
-  ])
+    !formState?.dirtyFields?.network ||
+    !Boolean(watchNetwork?.value) ||
+    watchNetwork?.label === 'default'
 
   const providerSettings = useMemo(() => {
     const { providers } = staticData.cloudProviders
@@ -298,16 +292,18 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
   ])
 
   useEffect(() => {
-    setValue('network', defaultNetwork)
-    setValue('subnet', defaultSubnet)
+    if (!isLoadingNetwork) setValue('network', defaultNetwork)
+    if (!isLoadingSubnet) setValue('subnet', defaultSubnet)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     watchRegion,
     watchCloudService,
+    isLoadingNetwork,
   ])
 
   useEffect(() => {
-    setValue('subnet', defaultSubnet)
+    if (subnetInputAsReadOnly) setValue('subnet', defaultSubnet)
+    else setValue('subnet', null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     watchNetwork,
@@ -354,12 +350,16 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
               render={({ ref, ...controllerProps }) => (
                 <Select
                   inputref={ref}
-                  options={[
-                    defaultNetwork,
-                    ...networkAsFormOptionsFilteredByRegion,
-                    addNetwork,
-                  ]}
+                  options={
+                    isLoadingNetwork
+                      ? []
+                      : [
+                          ...networkAsFormOptions,
+                          addNetwork,
+                        ]
+                  }
                   error={formState.errors?.network}
+                  isLoading={isLoadingNetwork}
                   {...controllerProps}
                 />
               )}
@@ -380,13 +380,17 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
               render={({ ref, ...controllerProps }) => (
                 <Select
                   inputref={ref}
-                  options={[
-                    defaultSubnet,
-                    ...subnetOptionsAsFormOptions,
-                    addSubnet,
-                  ]}
+                  options={
+                    isLoadingSubnet
+                      ? []
+                      : [
+                          ...subnetOptionsAsFormOptions,
+                          addSubnet,
+                        ]
+                  }
                   error={formState.errors?.subnet}
                   readOnly={subnetInputAsReadOnly}
+                  isLoading={isLoadingSubnet}
                   {...controllerProps}
                 />
               )}

@@ -71,6 +71,17 @@ function SubnetNew({ networkId }: SubnetNewProps) {
         value: zone,
       })) ?? []
 
+  const networkRegion = network?.provision_input?.settings?.region
+  const typeOptions: OptionProps[] = [
+    {
+      label: 'Public',
+      value: 'public',
+    },
+    {
+      label: 'Private',
+      value: 'private',
+    },
+  ]
   const returnToSubnets = () => navigate('../')
 
   const onSubmit: SubmitHandler<SubnetNewForm> = ({
@@ -108,8 +119,7 @@ function SubnetNew({ networkId }: SubnetNewProps) {
             id: `scope_${scope}_input_region`,
             label: 'Region',
             key: 'region',
-            initialValue: { label: 'Global', value: 'global' },
-            options: [],
+            options: regionAsFormOptions,
           },
         ]
       case SdkModels.CloudProviderServiceResourceTypeScope.Region:
@@ -119,6 +129,9 @@ function SubnetNew({ networkId }: SubnetNewProps) {
             label: 'Region',
             key: 'region',
             options: regionAsFormOptions,
+            initialValue: regionAsFormOptions.find(
+              ({ value }) => value === networkRegion
+            ),
           },
         ]
       case SdkModels.CloudProviderServiceResourceTypeScope.Zone:
@@ -128,6 +141,9 @@ function SubnetNew({ networkId }: SubnetNewProps) {
             label: 'Region',
             key: 'region',
             options: regionAsFormOptions,
+            initialValue: regionAsFormOptions.find(
+              ({ value }) => value === networkRegion
+            ),
           },
           {
             id: `scope_${scope}_input_zone`,
@@ -158,7 +174,7 @@ function SubnetNew({ networkId }: SubnetNewProps) {
       },
       {
         label: 'Details',
-        component: <DetailsStep />,
+        component: <DetailsStep typeOptions={typeOptions} />,
         validateFields: [
           'name',
           'type',
@@ -191,6 +207,8 @@ function SubnetNew({ networkId }: SubnetNewProps) {
     return steps
   }
 
+  const steppers: StepperDataProps<SubnetNewForm>[] = buildSteps()
+
   useEffect(() => {
     useFormMethods.setValue('cloudProvider', {
       label: network?.provider_name_human_readable,
@@ -207,7 +225,23 @@ function SubnetNew({ networkId }: SubnetNewProps) {
     credential,
   ])
 
-  const steppers: StepperDataProps<SubnetNewForm>[] = buildSteps()
+  useEffect(() => {
+    useFormMethods.setValue(
+      'type',
+      typeOptions.find(({ value }) => value === 'public')
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    useFormMethods.setValue(
+      'region',
+      regionAsFormOptions.find(({ value }) => value === networkRegion)
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    subnetResourceType?.scope,
+  ])
 
   return (
     <Container noTopMargin>

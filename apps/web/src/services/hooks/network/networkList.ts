@@ -6,24 +6,61 @@ import devopnessApi from '../../devopness/api'
 import { useHandleApiMutate } from '../handleApiMutate'
 import type { OptionProps } from 'src/components/Forms'
 
-const fetcher = async (environmentId: number, page: number | undefined) =>
+const fetcher = async (
+  environmentId: number,
+  page: number | undefined,
+  perPage: number | undefined,
+  includeDefaultNetwork: boolean | undefined,
+  providerName: string | undefined,
+  regionName: string | undefined
+) =>
   devopnessApi.environments.networks.listEnvironmentNetworks(
     environmentId,
-    page
+    page,
+    perPage,
+    includeDefaultNetwork,
+    providerName,
+    regionName
   )
 
 function useNetworks(
   environmentId: number | null | undefined,
   page?: number | null,
+  perPage?: number | null,
+  includeDefaultNetwork?: boolean | null,
+  providerName?: string | null,
+  regionName?: string | null,
+  fetchMode:
+    | 'environment'
+    | 'provider'
+    | 'region'
+    | 'provider-region' = 'environment',
   options: SWRConfiguration = {}
 ) {
+  const handleFetchMode = () => {
+    switch (fetchMode) {
+      case 'environment':
+        return !!environmentId
+      case 'provider':
+        return !!providerName
+      case 'region':
+        return !!regionName
+      case 'provider-region':
+        return !!providerName && !!regionName
+    }
+  }
+
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.NetworkRelation[]>
   >(
-    environmentId
+    handleFetchMode()
       ? [
           environmentId,
           page,
+          perPage,
+          includeDefaultNetwork,
+          providerName,
+          regionName,
           `/environments/${environmentId}?page=${page}`,
         ]
       : null,
