@@ -47,7 +47,7 @@ cp .env.example .env
 ## Run tests in local environment
 
 ```bash
-# run tests, using image built with `make build-dev`
+# run tests, using image built with `make build`
 # if image is not built, this command will build it
 make test
 ```
