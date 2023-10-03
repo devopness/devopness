@@ -1,0 +1,14 @@
+{
+  "name": "parcel-builder-storybook",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@storybook/core-common": "6.5.12",
+    "http-proxy-middleware": "^2.0.6"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}

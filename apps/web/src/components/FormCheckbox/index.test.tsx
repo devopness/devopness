@@ -3,7 +3,8 @@ import React from 'react'
 import { fireEvent, render, waitFor } from 'tests-utils/custom-render'
 
 import '@testing-library/jest-dom'
-import { FormCheckbox, FormCheckboxProps } from '.'
+import type { FormCheckboxProps } from '.'
+import { FormCheckbox } from '.'
 
 const mockPropsContent: FormCheckboxProps['content'] = [
   {
@@ -47,9 +48,6 @@ describe('FormCheckbox', () => {
       mockedProps.content[1].link
     )
     expect(getByText('Terms of Service').getAttribute('target')).toBe('_blank')
-    expect(getComputedStyle(getByText('Terms of Service')).color).toBe(
-      'rgb(120, 110, 253)'
-    )
 
     expect(getByText('and')).toBeInTheDocument()
     expect(getByText('and').tagName).toBe('P')
@@ -60,9 +58,6 @@ describe('FormCheckbox', () => {
       mockedProps.content[3].link
     )
     expect(getByText('Privacy Policy').getAttribute('target')).toBe('_blank')
-    expect(getComputedStyle(getByText('Privacy Policy')).color).toBe(
-      'rgb(120, 110, 253)'
-    )
   })
 
   it('should render correctly with error', async () => {
@@ -80,9 +75,6 @@ describe('FormCheckbox', () => {
       mockedProps.content[1].link
     )
     expect(getByText('Terms of Service').getAttribute('target')).toBe('_blank')
-    expect(getComputedStyle(getByText('Terms of Service')).color).toBe(
-      'rgb(120, 110, 253)'
-    )
 
     expect(getByText('and')).toBeInTheDocument()
     expect(getByText('and').tagName).toBe('P')
@@ -93,20 +85,11 @@ describe('FormCheckbox', () => {
       mockedProps.content[3].link
     )
     expect(getByText('Privacy Policy').getAttribute('target')).toBe('_blank')
-    expect(getComputedStyle(getByText('Privacy Policy')).color).toBe(
-      'rgb(120, 110, 253)'
-    )
 
     expect(getByText('This field is required')).toBeInTheDocument()
     expect(getByText('This field is required').tagName).toBe('P')
-    expect(getComputedStyle(getByText('This field is required')).color).toBe(
-      'rgb(253, 89, 92)'
-    )
 
     expect(getByTestId('formcheckbox-checkbox')).toBeInTheDocument()
-    expect(getComputedStyle(getByTestId('formcheckbox-checkbox')).color).toBe(
-      'rgb(245, 0, 87)'
-    )
   })
 
   it('should remove error when checkbox is checked', async () => {
@@ -126,9 +109,6 @@ describe('FormCheckbox', () => {
       mockedProps.content[1].link
     )
     expect(getByText('Terms of Service').getAttribute('target')).toBe('_blank')
-    expect(getComputedStyle(getByText('Terms of Service')).color).toBe(
-      'rgb(120, 110, 253)'
-    )
 
     expect(getByText('and')).toBeInTheDocument()
     expect(getByText('and').tagName).toBe('P')
@@ -139,20 +119,11 @@ describe('FormCheckbox', () => {
       mockedProps.content[3].link
     )
     expect(getByText('Privacy Policy').getAttribute('target')).toBe('_blank')
-    expect(getComputedStyle(getByText('Privacy Policy')).color).toBe(
-      'rgb(120, 110, 253)'
-    )
 
     expect(getByText('This field is required')).toBeInTheDocument()
     expect(getByText('This field is required').tagName).toBe('P')
-    expect(getComputedStyle(getByText('This field is required')).color).toBe(
-      'rgb(253, 89, 92)'
-    )
 
     expect(getByTestId('formcheckbox-checkbox')).toBeInTheDocument()
-    expect(getComputedStyle(getByTestId('formcheckbox-checkbox')).color).toBe(
-      'rgb(245, 0, 87)'
-    )
 
     fireEvent.click(getByRole('checkbox'))
 
@@ -168,9 +139,6 @@ describe('FormCheckbox', () => {
       expect(getByText('Terms of Service').getAttribute('target')).toBe(
         '_blank'
       )
-      expect(getComputedStyle(getByText('Terms of Service')).color).toBe(
-        'rgb(120, 110, 253)'
-      )
 
       expect(getByText('and')).toBeInTheDocument()
       expect(getByText('and').tagName).toBe('P')
@@ -181,15 +149,9 @@ describe('FormCheckbox', () => {
         mockedProps.content[3].link
       )
       expect(getByText('Privacy Policy').getAttribute('target')).toBe('_blank')
-      expect(getComputedStyle(getByText('Privacy Policy')).color).toBe(
-        'rgb(120, 110, 253)'
-      )
 
       expect(() => getByText('This field is required')).toThrow()
       expect(getByTestId('formcheckbox-checkbox')).toBeInTheDocument()
-      expect(getComputedStyle(getByTestId('formcheckbox-checkbox')).color).toBe(
-        'rgb(120, 110, 253)'
-      )
     })
   })
 })

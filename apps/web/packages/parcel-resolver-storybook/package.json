@@ -1,0 +1,13 @@
+{
+  "name": "parcel-resolver-storybook",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "parcel": "^2.9.2"
+  },
+  "dependencies": {
+    "@parcel/plugin": "^2.9.2"
+  }
+}

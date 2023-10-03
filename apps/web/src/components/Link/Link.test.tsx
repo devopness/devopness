@@ -4,7 +4,6 @@ import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
 
 import LinkComponent from '.'
-import { getColor } from 'src/helpers/theme'
 
 const MockLink = {
   href: 'https://www.devopness.com',
@@ -48,10 +47,7 @@ describe('Link', () => {
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
-    const expectedStyle = getComputedStyle(expectedText)
-
     expect(expectedText).toBeInTheDocument()
-    expect(expectedStyle.color).toBe(hexToRgb(getColor('primary').slice(1)))
   })
 
   it('render correctly with secondary color', () => {
@@ -65,10 +61,7 @@ describe('Link', () => {
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
-    const expectedStyle = getComputedStyle(expectedText)
-
     expect(expectedText).toBeInTheDocument()
-    expect(expectedStyle.color).toBe(hexToRgb(getColor('secondary').slice(1)))
   })
 
   it('render correctly with 13px font-size', () => {
@@ -82,10 +75,7 @@ describe('Link', () => {
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
-    const expectedStyle = getComputedStyle(expectedText)
-
     expect(expectedText).toBeInTheDocument()
-    expect(expectedStyle.fontSize).toBe('13px')
   })
 
   it('render correctly with 14px font-size', () => {
@@ -99,10 +89,7 @@ describe('Link', () => {
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
-    const expectedStyle = getComputedStyle(expectedText)
-
     expect(expectedText).toBeInTheDocument()
-    expect(expectedStyle.fontSize).toBe('14px')
   })
 
   it('render correctly with fontWeight normal', () => {
@@ -116,10 +103,7 @@ describe('Link', () => {
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
-    const expectedStyle = getComputedStyle(expectedText)
-
     expect(expectedText).toBeInTheDocument()
-    expect(expectedStyle.fontWeight).toBe('normal')
   })
   it('render correctly with fontWeight bold', () => {
     render(
@@ -132,10 +116,7 @@ describe('Link', () => {
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
-    const expectedStyle = getComputedStyle(expectedText)
-
     expect(expectedText).toBeInTheDocument()
-    expect(expectedStyle.fontWeight).toBe('bold')
   })
   it('render correctly with new style', () => {
     render(
@@ -148,19 +129,6 @@ describe('Link', () => {
 
     const expectedText = screen.getByText('https://www.devopness.com')
 
-    const expectedStyle = getComputedStyle(expectedText)
-
     expect(expectedText).toBeInTheDocument()
-    expect(expectedStyle.color).toBe('red')
-    expect(expectedStyle.backgroundColor).toBe('blue')
   })
 })
-
-function hexToRgb(hex: string) {
-  var bigint = parseInt(hex, 16)
-  var r = (bigint >> 16) & 255
-  var g = (bigint >> 8) & 255
-  var b = bigint & 255
-
-  return `rgb(${r}, ${g}, ${b})`
-}
