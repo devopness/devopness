@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect, useMemo } from 'react'
+import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
@@ -6,6 +7,7 @@ import branchStepImage from 'assets/images/deploy_application.png'
 
 import { Img } from './styled'
 import { formatPipelineToFormOption } from './utils'
+import type { OptionProps } from 'src/components/Forms'
 import {
   Illustration,
   Label,
@@ -13,20 +15,17 @@ import {
   SelectCustom,
   Text,
 } from 'src/components/Forms'
+import { isDefined } from 'src/utils/type-guards'
 
-export type PrepareStepFormData = {
-  pipeline: {
-    label: string
-    value: {
+type PrepareStepFormData = {
+  pipeline: NestedValue<
+    OptionProps<{
       name: string
       id: number
       operation: string
-    }
-  }
-  branch: {
-    label: string
-    value: SdkModels.RepositoryBranch
-  }
+    }>
+  >
+  branch: NestedValue<OptionProps<SdkModels.RepositoryBranch>>
 }
 
 type PrepareStepProps = {
@@ -37,6 +36,7 @@ type PrepareStepProps = {
     variables: boolean
   }
   branches?: SdkModels.RepositoryBranch[]
+  lastDeployedBranch?: SdkModels.RepositoryBranch
 }
 
 const handleFormatBranchSelectData = (branch: SdkModels.RepositoryBranch) => {
@@ -61,15 +61,40 @@ const handleFormatBranchSelectData = (branch: SdkModels.RepositoryBranch) => {
   return option
 }
 
-export default function PrepareStep<FormData extends PrepareStepFormData>({
+function PrepareStep({
   pipelines,
   variables,
   loading,
   branches,
+  lastDeployedBranch,
 }: PrepareStepProps) {
-  const { formState, control, clearErrors } = useFormContext<FormData>()
+  const { formState, control, setValue, getValues } =
+    useFormContext<PrepareStepFormData>()
   const pipelineOptions = pipelines?.map(formatPipelineToFormOption) ?? []
   const branchOptions = branches?.map(handleFormatBranchSelectData) ?? []
+
+  const hasBranchSelect = useMemo(
+    () =>
+      variables?.filter(({ name }) => isDefined(name) && name === 'branch')
+        .length === 1,
+    [
+      variables,
+    ]
+  )
+
+  useEffect(() => {
+    if (!hasBranchSelect) return
+    if (!isDefined(lastDeployedBranch)) return
+
+    const branch = getValues()['branch']
+    if (Boolean(branch)) return
+
+    setValue('branch', handleFormatBranchSelectData(lastDeployedBranch))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    hasBranchSelect,
+    lastDeployedBranch,
+  ])
 
   return (
     <>
@@ -118,6 +143,7 @@ export default function PrepareStep<FormData extends PrepareStepFormData>({
                 options={branchOptions}
                 error={formState.errors?.branch}
                 isLoading={loading?.variables}
+                shouldAutoSelectSingleOption={lastDeployedBranch === undefined}
                 {...controllerProps}
               />
             )}
@@ -131,3 +157,6 @@ export default function PrepareStep<FormData extends PrepareStepFormData>({
     </>
   )
 }
+
+export type { PrepareStepFormData }
+export { PrepareStep }

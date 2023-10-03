@@ -24,8 +24,8 @@ import int from 'src/utils/int'
 
 interface NetworkForm {
   cloudProvider: OptionProps<SdkModels.CloudProviderOptionsRelation>
-  credential: OptionProps
-  region: OptionProps
+  credential: OptionProps<{ id: number }>
+  region: OptionProps<string>
   name: string
   cidr_block: string
 }

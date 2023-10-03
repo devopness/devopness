@@ -1,10 +1,77 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
+import { getColor } from 'src/helpers/theme'
 
-export const ContentValue = styled.div``
+interface StyledProps {
+  backgroundColor?: string
+  color?: string
+}
 
-export const Img = styled.img`
+const gridInformations = css`
+  display: grid;
+  grid-template-columns: 20px auto;
+  grid-column-gap: 8px;
+  align-items: center;
+  padding-left: 5px;
+  padding-right: 15px;
+`
+
+const ContentValue = styled.div``
+
+const ContentIcon = styled.div<StyledProps>`
+  max-width: 20px;
+  width: 100%;
+  max-height: 20px;
+  height: 100%;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: ${(props) =>
+    props?.backgroundColor && props?.backgroundColor};
+  color: white;
+
+  > svg {
+    color: ${(props) => props?.color && props?.color};
+    fill: ${(props) => props?.color && props?.color};
+  }
+`
+
+const BranchInformation = styled.article`
+  ${gridInformations}
+  min-height: 42px;
+`
+
+const BranchInformationAlert = styled(BranchInformation)`
+  border-top: 1px solid ${getColor('gray20')};
+  border-bottom: 1px solid ${getColor('gray20')};
+`
+
+const CommitDescription = styled.span`
+  color: #2e364e;
+  font-family: Roboto;
+  font-size: 13px;
+  line-height: 18px;
+`
+
+const CommitedAtDescription = styled.span`
+  color: #9198a5;
+  font-family: Roboto;
+  font-size: 13px;
+`
+
+const Img = styled.img`
   margin: 0;
   padding: 0;
   max-width: 100%;
   max-height: 100%;
 `
+
+export {
+  BranchInformation,
+  BranchInformationAlert,
+  CommitedAtDescription,
+  CommitDescription,
+  ContentIcon,
+  ContentValue,
+  Img,
+}

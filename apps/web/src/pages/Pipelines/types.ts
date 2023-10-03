@@ -2,6 +2,6 @@ import type { OptionProps } from 'src/components/Forms'
 
 export type FormValues = {
   name: string
-  operation: OptionProps
+  operation: OptionProps<string>
   maxParallelActions: string
 }

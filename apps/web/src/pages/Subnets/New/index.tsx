@@ -25,11 +25,11 @@ import int from 'src/utils/int'
 
 interface SubnetNewForm {
   cloudProvider: OptionProps<SdkModels.CloudProviderOptionsRelation>
-  credential: OptionProps
+  credential: OptionProps<number>
   name: string
-  type: OptionProps
-  region: OptionProps
-  zone: OptionProps
+  type: OptionProps<SdkModels.SubnetType>
+  region: OptionProps<string>
+  zone: OptionProps<string | undefined>
   cidr_block: string
 }
 

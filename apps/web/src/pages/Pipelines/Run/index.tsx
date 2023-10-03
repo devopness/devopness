@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
@@ -7,10 +7,10 @@ import type { WindowLocation, NavigateFn } from '@reach/router'
 import { useLocation } from '@reach/router'
 import path from 'path'
 
-import PrepareStep from './PrepareStep'
+import { PrepareStep } from './PrepareStep'
 import type { PrepareStepFormData } from './PrepareStep'
 import type { RunStepFormData } from './RunStep'
-import RunStep from './RunStep'
+import { RunStep } from './RunStep'
 import type { PipelineOptionData } from './utils'
 import { formatPipelineToFormOption } from './utils'
 import { Container } from 'src/components/Forms'
@@ -22,10 +22,12 @@ import {
 } from 'src/constants/resourceTypes'
 import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import usePagination from 'src/hooks/usePagination'
+import { useResource } from 'src/hooks/useResource'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 import useRepository from 'src/services/hooks/repository'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
 
 type RunPipelinePageProps = {
   projectId: string
@@ -41,7 +43,7 @@ type RunPipelineFormData = PrepareStepFormData & RunStepFormData
 
 type FormStepsData<T extends {}> = StepperDataProps<T>[]
 
-export default function RunPipeline({
+function RunPipeline({
   navigate,
   projectId,
   environmentId,
@@ -121,6 +123,24 @@ export default function RunPipeline({
       },
     }
   )
+  const resources = useResource({
+    resourceId: int(pipelineResourceId),
+    resourceType: pipelineResourceType,
+  })
+  const { data: resourceData, isLoading: isLoadingResourceData } =
+    resources[pipelineResourceType]
+  const lastCommit =
+    isDefined(resourceData) && 'last_deployments' in resourceData
+      ? resourceData.last_deployments.live?.action_data.commit
+      : undefined
+  const lastDeploy = isDefined(lastCommit) ? lastCommit.branch : undefined
+  const lastDeployedBranch = useMemo(
+    () => repository?.branches.find((branch) => branch.name === lastDeploy),
+    [
+      repository,
+      lastDeploy,
+    ]
+  )
 
   const {
     data: resourcePipelines,
@@ -163,8 +183,12 @@ export default function RunPipeline({
           branches={repository?.branches}
           loading={{
             pipelines: isLoadingResourcePipelines,
-            variables: isLoadingStaticResourceType || isLoadingRepository,
+            variables:
+              isLoadingStaticResourceType ||
+              isLoadingRepository ||
+              isLoadingResourceData,
           }}
+          lastDeployedBranch={lastDeployedBranch}
         />
       ),
       validateFields: [
@@ -178,6 +202,7 @@ export default function RunPipeline({
         <RunStep
           environmentId={environmentId}
           basePath={resourceDetailsPath}
+          lastCommit={lastCommit}
         />
       ),
       validateFields: [],
@@ -186,7 +211,7 @@ export default function RunPipeline({
 
   return (
     <Container noTopMargin>
-      <FormProvider {...useFormMethods}>
+      <FormProvider<RunPipelineFormData> {...useFormMethods}>
         <Steppers<RunPipelineFormData>
           useFormMethods={useFormMethods}
           steppersData={formSteps}
@@ -206,3 +231,4 @@ export default function RunPipeline({
 }
 
 export * from './utils'
+export { RunPipeline }

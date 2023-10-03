@@ -15,7 +15,7 @@ import { ReactSelect, Container } from './styled'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
 import { isDefined } from 'src/utils/type-guards'
 
-interface OptionProps<T = any> {
+type OptionProps<T = unknown> = {
   icon?: string
   iconSize?: number
   value: T

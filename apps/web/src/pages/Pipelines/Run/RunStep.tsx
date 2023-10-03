@@ -1,38 +1,46 @@
 import React from 'react'
-import { useFormContext, useWatch } from 'react-hook-form'
 
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
 import type { PrepareStepFormData } from './PrepareStep'
-import { ContentValue } from './styled'
+import {
+  BranchInformationAlert,
+  CommitDescription,
+  CommitedAtDescription,
+  ContentIcon,
+  ContentValue,
+} from './styled'
 import { Text } from 'src/components/Forms'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import Link from 'src/components/Link'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import { useFormValues } from 'src/hooks/useFormValues'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined } from 'src/utils/type-guards'
 
-export type RunStepFormData = PrepareStepFormData
+type RunStepFormData = PrepareStepFormData
 
-export default function RunStep<FormData extends RunStepFormData>({
-  basePath,
-  environmentId,
-}: {
+type RunStepProps = {
   basePath: string
   environmentId: string
-}) {
-  const { control } = useFormContext<FormData>()
-  const pipeline = useWatch<FormData['pipeline']>({
-    control,
-    name: 'pipeline',
-  })
+  lastCommit?: SdkModels.ActionDeploymentCommit
+}
+
+function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
+  const { pipeline: pipelineField, branch: branchField } =
+    useFormValues<RunStepFormData>()
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
     int(environmentId)
   )
 
-  const isLoading = !pipeline || isLoadingEnvironment || !environment
+  const isLoading = !pipelineField || isLoadingEnvironment || !environment
 
   if (isLoading) {
     return (
@@ -41,6 +49,9 @@ export default function RunStep<FormData extends RunStepFormData>({
       </Container>
     )
   }
+
+  const pipeline = pipelineField.value
+  const branch = isDefined(branchField) ? branchField.value : undefined
 
   return (
     <>
@@ -62,9 +73,9 @@ export default function RunStep<FormData extends RunStepFormData>({
               {`Pipeline: `}
               <Link
                 isExternalUrl={false}
-                to={path.join(basePath, 'pipelines', String(pipeline.value.id))}
+                to={path.join(basePath, 'pipelines', String(pipeline.id))}
               >
-                {pipeline.value.name}
+                {pipeline.name}
               </Link>
             </ContentValue>
           }
@@ -77,7 +88,7 @@ export default function RunStep<FormData extends RunStepFormData>({
           content={
             <ContentValue>
               {`Operation: `}
-              {pipeline.value.operation}
+              {pipeline.operation}
             </ContentValue>
           }
           icon="devices"
@@ -85,7 +96,72 @@ export default function RunStep<FormData extends RunStepFormData>({
           iconColor="white"
           fontWeightBold
         />
+        {branch && (
+          <>
+            <ReviewBoxComponent type="default">
+              <ReviewContentComponent
+                content={
+                  <ContentValue>
+                    {`Branch: `}
+                    {branch.name}
+                  </ContentValue>
+                }
+                icon="branch"
+                iconColor="gray"
+                fontWeightBold
+              />
+              <ReviewContentComponent
+                content={
+                  <CommitDescription>
+                    {`Commit: `}
+                    <Link
+                      isExternalUrl
+                      target="_blank"
+                      to={branch.commit.url}
+                      rel="noreferrer noopener"
+                    >
+                      ({branch.commit.hash.slice(0, 8)})
+                    </Link>
+                    {branch.commit.message}
+                  </CommitDescription>
+                }
+                icon="commit"
+                iconBackgroundColor="transparent"
+                iconColor="gray"
+              />
+              <ReviewContentComponent
+                content={
+                  <CommitedAtDescription>
+                    {`Commited at: ${formatDateTime(
+                      branch.commit.committed_at
+                    )}, By: ${branch.commit.author_name}`}
+                  </CommitedAtDescription>
+                }
+                icon="user"
+                iconBackgroundColor="transparent"
+                iconColor="gray"
+              />
+            </ReviewBoxComponent>
+            {isDefined(lastCommit) && lastCommit.hash == branch.commit.hash && (
+              <BranchInformationAlert>
+                <ContentIcon
+                  backgroundColor={getColor('transparent')}
+                  color={getColor('progress50')}
+                >
+                  {iconLoader('warning', 13)}
+                </ContentIcon>
+                <CommitDescription>
+                  This commit is already included in your last successful
+                  deploy.
+                </CommitDescription>
+              </BranchInformationAlert>
+            )}
+          </>
+        )}
       </ReviewBoxComponent>
     </>
   )
 }
+
+export type { RunStepFormData }
+export { RunStep }
