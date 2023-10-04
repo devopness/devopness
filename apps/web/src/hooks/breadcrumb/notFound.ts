@@ -27,7 +27,7 @@ export const useNotFoundBreadcrumb = () => {
 
   const { setBreadcrumb } = useBreadcrumb()
   useEffect(() => {
-    const currentOptions = location.pathname.match(routeOptions.regex)
+    const currentOptions = location.pathname.match(routeOptions.regex!)
     if (currentOptions) {
       setBreadcrumb({ ...routeOptions, path: location.pathname })
     }

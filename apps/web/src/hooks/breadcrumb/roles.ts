@@ -60,7 +60,7 @@ const getStaticData = ({
   isProjectOwner,
   projectId,
 }: GetStaticDataProps): GetStaticData => {
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const navigateBasePath = path.join('/', 'projects', projectId, 'roles')
   const breadcrumbsStyle = {

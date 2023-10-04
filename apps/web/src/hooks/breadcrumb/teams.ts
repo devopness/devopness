@@ -47,7 +47,7 @@ const getStaticData = (
 ): GetStaticData => {
   const isProjectOwner =
     !!profileId && project.created_by_user?.id === profileId
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const navigateBasePath = `/projects/${project.id}/teams`
   const breadcrumbsStyle = {

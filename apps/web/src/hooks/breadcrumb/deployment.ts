@@ -103,7 +103,7 @@ const getDeploymentBreadcrumb = (
   }
   if (!application || !project?.id || !environment?.id) return []
 
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
   const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/applications`
 
   const applicationActionOptions = [

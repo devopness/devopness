@@ -110,7 +110,7 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticData => {
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const navigateBasePath = path.join(
     '/',

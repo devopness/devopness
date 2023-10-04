@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect } from 'react'
 import type { Column, CellProps } from 'react-table'
-import { Cell } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
@@ -10,13 +9,13 @@ import CellWrapper from '../../../../components/Table/CellWrapper'
 import { getImageAssetURLFor } from '../../../../helpers/assets'
 import { getColor } from '../../../../helpers/theme'
 import { useSourceProviders } from '../../../../redux/source-providers'
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useSourceProvidersSwr from 'src/services/hooks/sourceProviders'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor(
   'source_providers_module.svg'
@@ -51,7 +50,7 @@ const handleColorsAndIconToProvider = (data: CellProps<SourceProviderData>) => {
   return modelResponse
 }
 
-const SourceProviders = () => {
+function SourceProviders() {
   const [
     tableData,
     setTableData,
@@ -68,15 +67,13 @@ const SourceProviders = () => {
     {
       accessor: 'provider_user_nickname',
       Header: 'Account',
-      Cell: (data) => {
-        return (
-          <CellWrapper
-            iconBackgroundColor={getColor('gray40')}
-            icon="gitBranch"
-            value={data.value}
-          />
-        )
-      },
+      Cell: (data) => (
+        <CellWrapper
+          iconBackgroundColor={getColor('gray40')}
+          icon="gitBranch"
+          value={data.value}
+        />
+      ),
     },
     {
       accessor: 'provider_human_readable',

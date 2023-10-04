@@ -3,7 +3,6 @@ import type { Column } from 'react-table'
 
 import path from 'path'
 
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -29,6 +28,7 @@ import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { getResourceName } from 'src/utils/resourceType'
 

@@ -3,7 +3,6 @@ import type { Column } from 'react-table'
 
 import path from 'path'
 
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -16,6 +15,7 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePipeline from 'src/services/hooks/pipeline'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import { int } from 'src/utils/int'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')

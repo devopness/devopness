@@ -6,7 +6,6 @@ import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import type { PipelineOptionData } from '../Run'
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -18,6 +17,7 @@ import { getColor } from 'src/helpers/theme'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')

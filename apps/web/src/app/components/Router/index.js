@@ -356,7 +356,7 @@ function Router() {
 
               <RouteWrapper
                 path="/"
-                Component={BillingAndPlans.Edit}
+                Component={BillingAndPlans.Summary}
                 fallback={
                   <Container>
                     <LoadingForm />

@@ -128,7 +128,10 @@ export const getActionBreadcrumb = (
             }
           }
         }
-        const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+        const profileBreadcrumb = getProfileBreadcrumb({
+          project,
+          isProjectOwner,
+        })
 
         return [
           {
@@ -213,8 +216,8 @@ export const useActionBreadcrumb = ({ actionId }: Params) => {
         project
       )
 
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
+      const currentOptions = routeOptions.find(
+        ({ regex }) => regex && location.pathname.match(regex)
       )
       if (currentOptions) {
         setBreadcrumb({ ...currentOptions, path: location.pathname })

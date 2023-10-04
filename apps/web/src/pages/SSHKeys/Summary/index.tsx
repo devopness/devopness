@@ -4,7 +4,6 @@ import { Cell } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -17,6 +16,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useSSHKeys from 'src/services/hooks/sshKeys'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 const EMPTY_SSH_KEYS = getImageAssetURLFor('servers_module.svg')
 
@@ -31,7 +31,7 @@ interface SshKeysProps {
   environmentId: string
 }
 
-const SSHKeys = ({ projectId, environmentId }: SshKeysProps) => {
+function SSHKeys({ projectId, environmentId }: SshKeysProps) {
   const [
     tableData,
     setTableData,

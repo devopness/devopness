@@ -1,5 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
-import type { NavigateOptions } from '@reach/router'
+import type { NavigateOptions, NavigateFn } from '@reach/router'
 import { navigate } from '@reach/router'
 import path from 'path'
 
@@ -7,19 +7,24 @@ import type { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import type { DropdownOption } from 'src/components/Dropdown'
 import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
+import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import type { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 
-export const breadcrumbFetchOptions = {
-  revalidateIfStale: false,
-  revalidateOnFocus: false,
+interface BreadcrumbsStyleType {
+  borderColor: string
+  backgroundColor: string
 }
 
-export interface Route {
+interface Route {
   /**
    * Route regex
+   *
+   * @deprecated use BreadcrumbGenerator.regex field instead
    */
-  regex: string
+  regex?: string
   /**
    * Navigate settings
    */
@@ -47,14 +52,40 @@ export interface Route {
     /**
      * Breadcrumb style manually
      */
-    breadcrumbsStyle: {
-      borderColor: string
-      backgroundColor: string
-    }
+    breadcrumbsStyle: BreadcrumbsStyleType
   }
 }
 
-export const navigateTo =
+interface BreadcrumbGenerateProps {
+  staticData: ReturnType<typeof getStaticData>
+  userUrls: ReturnType<typeof useUserUrls>['data']
+  project: SdkModels.Project | undefined
+  projectId: string
+  projectName: string
+  navigate: NavigateFn
+}
+
+interface BreadcrumbGenerator {
+  regex: string
+  generate(props: BreadcrumbGenerateProps): Route
+}
+
+type BreadcrumbType = ResourceType | 'project' | 'billing' | 'deployment'
+type BreadcrumbTypePlural = `${BreadcrumbType}s`
+
+interface BreadcrumbStaticDataProps {
+  resourceType: BreadcrumbTypePlural
+  project: SdkModels.Project | undefined
+  user: SdkModels.User | undefined
+  isProjectOwner: boolean
+}
+
+const breadcrumbFetchOptions = {
+  revalidateIfStale: false,
+  revalidateOnFocus: false,
+} as const
+
+const navigateTo =
   <T extends {} = {}>(to: string, options?: NavigateOptions<T>) =>
   () => {
     navigate(to, {
@@ -66,27 +97,29 @@ export const navigateTo =
     })
   }
 
-export const getProfileBreadcrumb = (
-  project: SdkModels.ProjectRelation | undefined,
-  isProjectOwner: boolean
-): CrumbProps => ({
+interface GetProfileBreadcrumbProps {
+  project?: SdkModels.ProjectRelation
+  user?: SdkModels.User
+  isProjectOwner?: boolean
+}
+
+const getProfileBreadcrumb = ({
+  project,
+  user,
+  isProjectOwner,
+}: GetProfileBreadcrumbProps): CrumbProps => ({
   badge: {
     bgColor: isProjectOwner ? '#4a526a' : '#fdba62',
     textColor: isProjectOwner ? '#FFF' : '#4a526a',
   },
-  label: project?.created_by_user?.name ?? 'Username',
+  label: project?.created_by_user?.name ?? user?.name ?? 'Username',
   onClick: navigateTo('/projects'),
   list: [],
 })
 
-export interface BreadcrumbsStyleType {
-  borderColor: string
-  backgroundColor: string
-}
-
 interface CrumbConfigurationOptionProps {
   label: string
-  resourceType?: SdkModels.ResourceType
+  resourceType: BreadcrumbType | undefined
   breadcrumbsStyle: BreadcrumbsStyleType
   navigationPath: string
   icon?: CrumbAvatar
@@ -94,7 +127,7 @@ interface CrumbConfigurationOptionProps {
 }
 
 const getCrumbConfigurationOption = (
-  resourceType?: SdkModels.ResourceType,
+  resourceType?: BreadcrumbType,
   resourceData?: SdkModels.ActionResource
 ): CrumbConfigurationOptionProps => {
   const crumbDefault: CrumbConfigurationOptionProps = {
@@ -104,6 +137,7 @@ const getCrumbConfigurationOption = (
       backgroundColor: '#FFF',
     },
     navigationPath: '',
+    resourceType: undefined,
   }
 
   switch (resourceType) {
@@ -229,12 +263,22 @@ const getCrumbConfigurationOption = (
         },
         navigationPath: `networks/${data?.network_id}/subnets`,
       }
+    case 'billing':
+      return {
+        label: 'Billing',
+        navigationPath: 'billing',
+        resourceType: 'billing',
+        breadcrumbsStyle: {
+          borderColor: getColor('teams'),
+          backgroundColor: getColor('lightTeams'),
+        },
+      }
     default:
       return crumbDefault
   }
 }
 
-export const navigationModuleOptions = (
+const navigationModuleOptions = (
   projectId: string,
   environmentId: string
 ): DropdownOption[] => {
@@ -319,4 +363,53 @@ export const navigationModuleOptions = (
   return moduleOptions
 }
 
-export { getCrumbConfigurationOption }
+const GET_BASE_PATH = {
+  project: () => '/projects',
+  billing: () => '/profile/billing',
+} as const
+
+function getBaseNavigationPath(
+  resourceType: BreadcrumbTypePlural | Omit<string, BreadcrumbTypePlural>
+) {
+  const keys = Object.keys(GET_BASE_PATH) as unknown as TypeGuardReadonlyArray<
+    keyof typeof GET_BASE_PATH
+  >
+  if (keys.includes(resourceType)) return GET_BASE_PATH[resourceType]
+
+  return () => ''
+}
+
+function getStaticData({
+  resourceType,
+  project,
+  user,
+  isProjectOwner,
+}: BreadcrumbStaticDataProps) {
+  const resourceTypeMapped = resourceType.slice(0, -1) as BreadcrumbType
+
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypeMapped)
+  const profileBreadcrumb = getProfileBreadcrumb({
+    project,
+    isProjectOwner,
+    user,
+  })
+  const navigateBasePath = getBaseNavigationPath(resourceTypeMapped)()
+
+  return {
+    navigateBasePath,
+    breadcrumbsStyle,
+    isProjectOwner,
+    profileBreadcrumb,
+  }
+}
+
+export type { BreadcrumbGenerator, Route, BreadcrumbsStyleType }
+
+export {
+  breadcrumbFetchOptions,
+  navigateTo,
+  getProfileBreadcrumb,
+  getCrumbConfigurationOption,
+  navigationModuleOptions,
+  getStaticData,
+}

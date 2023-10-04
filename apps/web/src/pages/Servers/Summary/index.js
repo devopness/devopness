@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 
 import PropTypes from 'prop-types'
 
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -17,6 +16,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useServers from 'src/services/hooks/servers'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
@@ -29,7 +29,7 @@ const handleGetProviderIcon = (providerName) => {
   }
 }
 
-const ServerSummary = ({ projectId, environmentId }) => {
+function ServerSummary({ projectId, environmentId }) {
   const [
     tableData,
     setTableData,
@@ -92,15 +92,13 @@ const ServerSummary = ({ projectId, environmentId }) => {
     {
       accessor: 'hostname',
       Header: 'Hostname',
-      Cell: (data) => {
-        return (
-          <CellWrapper
-            iconBackgroundColor={getColor('server')}
-            icon="server"
-            value={data.value}
-          />
-        )
-      },
+      Cell: (data) => (
+        <CellWrapper
+          iconBackgroundColor={getColor('server')}
+          icon="server"
+          value={data.value}
+        />
+      ),
     },
     {
       accessor: 'provider_name_human_readable',

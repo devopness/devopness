@@ -3,7 +3,6 @@ import type { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import BranchAndHash from 'src/components/BranchAndHash'
@@ -19,6 +18,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useApplications from 'src/services/hooks/applications'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')

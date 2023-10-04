@@ -103,7 +103,7 @@ const getStaticData = ({
     environmentId,
     'daemons'
   )
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbDaemons: CrumbProps[] = [
     profileBreadcrumb,

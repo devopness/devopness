@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import type { Column } from 'react-table'
-import { Cell } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import type { RouteComponentProps } from '@reach/router'
@@ -11,13 +10,13 @@ import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import { getImageAssetURLFor } from '../../../helpers/assets'
 import { getColor } from '../../../helpers/theme'
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useNetworkRules from 'src/services/hooks/networkRules'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
 
@@ -38,7 +37,7 @@ const setTooltipOfText = (value: string) => (
   </Tooltip>
 )
 
-const NetworkRule = ({ uri, path, environmentId }: NetworkRuleProps) => {
+function NetworkRule({ uri, path, environmentId }: NetworkRuleProps) {
   const [
     tableData,
     setTableData,

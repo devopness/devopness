@@ -4,7 +4,6 @@ import type { Column } from 'react-table'
 import type { SdkModels } from '@devopness/sdk-js'
 import type { RouteComponentProps } from '@reach/router'
 
-import { ActionsContainer, ActionButtonWrapper } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -20,6 +19,10 @@ import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeamsByEnvironment from 'src/services/hooks/teamsByEnvironment'
+import {
+  ActionsContainer,
+  ActionButtonWrapper,
+} from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -34,12 +37,12 @@ interface TeamMembershipProps extends RouteComponentProps {
   projectId: string
 }
 
-const TeamMembership = ({
+function TeamMembership({
   environmentId,
   projectId,
   uri,
   path,
-}: TeamMembershipProps) => {
+}: TeamMembershipProps) {
   const { data: project } = useProject(int(projectId))
   const { profile } = useProfile()
   const { navigate } = useLocation()

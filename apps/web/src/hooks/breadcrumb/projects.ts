@@ -53,7 +53,7 @@ const getStaticData = (
 
   if (project && profileId) {
     const isProjectOwner = project.created_by_user?.id === profileId
-    const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+    const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
     return {
       navigateBasePath,

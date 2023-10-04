@@ -1,112 +1,93 @@
 import { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { navigate } from '@reach/router'
 
-import type { BreadcrumbsStyleType, Route } from '.'
-import { navigateTo } from '.'
+import type { BreadcrumbGenerator } from '.'
+import { breadcrumbFetchOptions, getStaticData } from '.'
 import type { HistoryLocationProps } from '../useLocation'
-import type { CrumbProps } from 'src/components/BreadCrumbs'
+import { ButtonType } from 'src/components/Button'
+import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
+import { useUserUrls } from 'src/services/hooks/user/userUrls'
+import { isDefined } from 'src/utils/type-guards'
 
-const ROUTES = [
-  '/profile/billing[/]?$',
-]
-
-interface GetStaticData {
-  navigateBasePath: string
-  breadcrumbsStyle: BreadcrumbsStyleType
-  profileBreadcrumb: CrumbProps
-}
-
-interface BreadcrumbList {
-  regex: string
-  data(data: GetStaticData): Route
-}
-
-const getStaticData = (profile: SdkModels.User): GetStaticData => {
-  const navigateBasePath = `/profile/billing/`
-  const breadcrumbsStyle = {
-    borderColor: getColor('teams'),
-    backgroundColor: getColor('lightTeams'),
-  }
-  const profileBreadcrumb = {
-    badge: {
-      bgColor: '#4a526a',
-      textColor: '#FFF',
-    },
-    label: profile ? profile.name : '',
-    onClick: navigateTo('/projects'),
-    list: [],
-  }
-
-  return {
-    navigateBasePath,
-    breadcrumbsStyle,
-    profileBreadcrumb,
-  }
-}
-
-const getBillingBreadcrumb = (): BreadcrumbList[] => {
-  return [
-    {
-      regex: '/profile/billing[/]?$',
-      data: (data) => ({
-        regex: '/profile/billing[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.profileBreadcrumb,
-            {
-              label: 'Billing',
-              onClick: navigateTo(`${data.navigateBasePath}`),
-              list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
+const breadcrumb: readonly BreadcrumbGenerator[] = [
+  {
+    regex: '/profile/billing[/]?$',
+    generate: ({ staticData, navigate, userUrls }) => ({
+      meta: {
+        breadcrumbsStyle: staticData.breadcrumbsStyle,
+        breadcrumbs: [
+          staticData.profileBreadcrumb,
+          {
+            label: 'Billing',
+            onClick: () => navigate(staticData.navigateBasePath),
+            list: [],
+            icon: {
+              name: 'mdGroup',
+              bgColor: getColor('teams'),
             },
-          ],
-          subcrumbs: [
-            {
-              label: 'Subscription plan',
-              list: [],
-            },
-          ],
-          submenuButtons: [],
-        },
-      }),
-    },
-  ]
-}
+          },
+        ],
+        subcrumbs: [
+          {
+            label: 'Subscription plan',
+            list: [],
+          },
+        ],
+        submenuButtons: [
+          {
+            label: 'MANAGE YOUR PLAN',
+            buttonType: ButtonType.Primary,
+            typeAction: SubMenuButtonType.Link,
+            onClick: () =>
+              isDefined(userUrls) && navigate(userUrls.billing_management_url),
+          },
+        ],
+      },
+    }),
+  },
+] as const
 
 export const useBillingBreadcrumb = (
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const { setBreadcrumb } = useBreadcrumb()
+  const { data: userUrls } = useUserUrls(breadcrumbFetchOptions)
 
   useEffect(() => {
-    const isCurrentRoute = ROUTES.some((route) =>
+    const currentOptions = breadcrumb.find(({ regex: route }) =>
       location.pathname.match(route)
     )
+    if (!isDefined(currentOptions)) return
 
-    if (profile && isCurrentRoute) {
-      const routeOptions = getBillingBreadcrumb()
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
-      const genericData = getStaticData(profile)
+    if (!profile) return
+    const staticData = getStaticData({
+      resourceType: 'billings',
+      user: profile,
+      project: undefined,
+      isProjectOwner: false,
+    })
 
-      setBreadcrumb({
-        ...currentOptions.data(genericData),
-        path: location.pathname,
-      })
-    }
+    setBreadcrumb({
+      ...currentOptions.generate({
+        staticData,
+        userUrls,
+        navigate,
+        project: undefined,
+        projectId: '',
+        projectName: '',
+      }),
+      path: location.pathname,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     location,
     profile,
+    userUrls,
   ])
 
   return {}

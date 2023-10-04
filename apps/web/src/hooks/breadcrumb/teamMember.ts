@@ -62,7 +62,7 @@ const getStaticData = (
     borderColor: getColor('teams'),
     backgroundColor: getColor('lightTeams'),
   }
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   return {
     navigateBasePath,

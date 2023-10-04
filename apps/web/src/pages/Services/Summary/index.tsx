@@ -4,7 +4,6 @@ import { Cell } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -17,6 +16,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useServices from 'src/services/hooks/services'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 
@@ -29,7 +29,7 @@ interface ServiceProps {
   environmentId: number
 }
 
-const Services = ({ projectId, environmentId }: ServiceProps) => {
+function Services({ projectId, environmentId }: ServiceProps) {
   const [
     tableData,
     setTableData,

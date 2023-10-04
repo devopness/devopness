@@ -102,7 +102,7 @@ const getStaticData = ({
     environmentId,
     'cronjobs'
   )
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbCronJob: CrumbProps[] = [
     profileBreadcrumb,

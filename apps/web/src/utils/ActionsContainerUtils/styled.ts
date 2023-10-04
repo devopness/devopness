@@ -9,3 +9,8 @@ export const ActionsContainer = styled.div`
     margin: 0 5px;
   }
 `
+
+export const ActionButtonWrapper = styled.div`
+  border-radius: 15px;
+  cursor: not-allowed;
+`

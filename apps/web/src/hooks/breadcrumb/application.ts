@@ -152,7 +152,7 @@ const getStaticData = ({
     environmentId,
     'applications'
   )
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const applicationSslState = getApplicationSslState(application)
   const isSslInactiveOrInaccessible = [

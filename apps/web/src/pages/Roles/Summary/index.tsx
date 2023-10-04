@@ -10,7 +10,6 @@ import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import { getImageAssetURLFor } from '../../../helpers/assets'
 import { getColor } from '../../../helpers/theme'
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -19,6 +18,7 @@ import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useRoles from 'src/services/hooks/roles'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 
 const EMPTY_ROLES = getImageAssetURLFor('empty-teams.svg')
@@ -40,7 +40,7 @@ const setTooltipOfText = (value: string) => (
   </Tooltip>
 )
 
-const Role = ({ uri, path, projectId }: RoleProps) => {
+function Role({ uri, path, projectId }: RoleProps) {
   const [
     tableData,
     setTableData,

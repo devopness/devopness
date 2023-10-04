@@ -1436,7 +1436,7 @@
   dependencies:
     "@jridgewell/trace-mapping" "0.3.9"
 
-"@devopness/sdk-js@^2.94.0":
+"@devopness/sdk-js@^2.96.0":
   version "2.96.0"
   resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.96.0.tgz#f101627ee14b25070e1639af0cccddb949e57d01"
   integrity sha512-zmWyEAo3isXG0Zx8BnSQpdS7G4vuZ1+S2QVJ45Fni3SPPUgJfft+Pt1KdhqWL91eQqbMI4AonLwHs85QD115Yw==

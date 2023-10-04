@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom'
 import { renderHook } from '@testing-library/react-hooks'
-import useSWR, { SWRHook } from 'swr'
+import type { SWRHook } from 'swr'
+import useSWR from 'swr'
 
 import { useUserUrls } from './userUrls'
 
@@ -27,7 +28,7 @@ describe('User urls', () => {
     expect(userUrls.current.error).toBeUndefined()
     expect(userUrls.current.isError).toBeFalsy()
     expect(userUrls.current.isLoading).toBeFalsy()
-    expect(userUrls?.current?.userUrls?.billing_management_url).toBe(
+    expect(userUrls?.current?.data?.billing_management_url).toBe(
       'https://devopness.com'
     )
   })
@@ -49,7 +50,7 @@ describe('User urls', () => {
     expect(userUrls.current.error.status).toBe(404)
     expect(userUrls.current.isError).toBeTruthy()
     expect(userUrls.current.isLoading).toBeFalsy()
-    expect(userUrls.current.userUrls).toBeUndefined()
+    expect(userUrls.current.data).toBeUndefined()
   })
 
   it('should be able to return is loading true', () => {
@@ -65,6 +66,6 @@ describe('User urls', () => {
     expect(userUrls.current.error).toBeUndefined()
     expect(userUrls.current.isError).toBeFalsy()
     expect(userUrls.current.isLoading).toBeTruthy()
-    expect(userUrls.current.userUrls).toBeUndefined()
+    expect(userUrls.current.data).toBeUndefined()
   })
 })

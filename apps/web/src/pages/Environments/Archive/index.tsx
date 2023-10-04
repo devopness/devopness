@@ -1,12 +1,13 @@
 import React from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
-import { Column } from 'react-table'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
+import type { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { NavigateFn } from '@reach/router'
+import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
-import { ActionsContainer, ButtonsGrid } from './styled'
+import { ButtonsGrid } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -18,7 +19,7 @@ import {
   resourceTypeToIconMapper,
 } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import { IconType } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
@@ -27,6 +28,7 @@ import NotFound from 'src/pages/404'
 import { useEnvironments } from 'src/redux/environments'
 import useEnvironment from 'src/services/hooks/environment'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 
 type ArchiveFormProps = {
@@ -78,17 +80,15 @@ export function EnvironmentServersTable({
     {
       accessor: 'name',
       Header: 'NAME',
-      Cell: ({ row }) => {
-        return (
-          <CellWrapper
-            icon={row.original.icon}
-            value={row.original.name}
-            iconBackgroundColor={getColor(
-              resourceTypeToIconColorMapper[row.original.type]
-            )}
-          />
-        )
-      },
+      Cell: ({ row }) => (
+        <CellWrapper
+          icon={row.original.icon}
+          value={row.original.name}
+          iconBackgroundColor={getColor(
+            resourceTypeToIconColorMapper[row.original.type]
+          )}
+        />
+      ),
     },
     {
       accessor: 'typeHumanReadable',
@@ -156,7 +156,7 @@ export function EnvironmentServersTable({
   )
 }
 
-const ArchiveForm = ({ navigate }: ArchiveFormProps) => {
+function ArchiveForm({ navigate }: ArchiveFormProps) {
   const { notifySuccess, notifyError } = useNotifications()
   const { handleSubmit, register, errors, setError } =
     useForm<ArchiveFormFields>()

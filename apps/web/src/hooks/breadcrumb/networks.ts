@@ -128,7 +128,7 @@ const getStaticData = ({
     environmentId,
     'networks'
   )
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbNetworks: CrumbProps[] = [
     profileBreadcrumb,

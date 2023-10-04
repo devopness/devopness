@@ -11,15 +11,6 @@ const withEllipsis = css`
   white-space: nowrap;
 `
 
-export const ActionsContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-
-  > button {
-    margin: 0 5px;
-  }
-`
-
 export const StatusContent = styled.div`
   display: flex;
   align-items: center;

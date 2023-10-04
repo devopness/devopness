@@ -1,7 +1,11 @@
 import { lazy } from 'react'
 
-const Edit = lazy(() => import('./Edit'))
+const Summary = lazy(() =>
+  import('./Summary').then((module) => ({
+    default: module.BillingAndPlansSummary,
+  }))
+)
 
 export default {
-  Edit,
+  Summary,
 }

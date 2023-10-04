@@ -102,7 +102,7 @@ const getStaticData = ({
     environmentId,
     'ssh-keys'
   )
-  const profileBreadcrumb = getProfileBreadcrumb(project, isProjectOwner)
+  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbSshKey: CrumbProps[] = [
     profileBreadcrumb,

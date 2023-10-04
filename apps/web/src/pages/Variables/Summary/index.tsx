@@ -6,7 +6,6 @@ import type { NavigateFn } from '@reach/router'
 import { Redirect } from '@reach/router'
 import path from 'path'
 
-import { ActionsContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -27,6 +26,7 @@ import {
   getTargetOption,
   SUPPORTED_RESOURCE_TYPES,
 } from 'src/pages/Variables/utils'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'

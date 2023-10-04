@@ -3,7 +3,6 @@ import type { Column } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import { ActionsContainer } from './styled'
 import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -17,6 +16,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useCredentials from 'src/services/hooks/credentials'
+import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 interface CloudProviderData extends SdkModels.Credential {
   actions?: any
