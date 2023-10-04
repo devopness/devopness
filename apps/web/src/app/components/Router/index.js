@@ -240,11 +240,21 @@ function Router() {
       <ReachRouter>
         <App path="/">
           {PUBLIC_ROUTES.map(({ component, path }) => (
-            <PublicRouteWrapper as={component} path={path} key={path} />
+            <PublicRouteWrapper
+              as={component}
+              path={path}
+              key={path}
+            />
           ))}
 
-          <PrivateRouteWrapper as={PublicWrapper} path="profile">
-            <PrivateRouteWrapper as={PublicWrapper} path="source-providers">
+          <PrivateRouteWrapper
+            as={PublicWrapper}
+            path="profile"
+          >
+            <PrivateRouteWrapper
+              as={PublicWrapper}
+              path="source-providers"
+            >
               <RouteWrapper
                 path="/"
                 Component={SourceProviders.Summary}
@@ -278,7 +288,10 @@ function Router() {
             </PrivateRouteWrapper>
 
             <PublicWrapper path="cloud-providers">
-              <NotFound default subject="cloud provider" />
+              <NotFound
+                default
+                subject="cloud provider"
+              />
               <RouteWrapper
                 path="/"
                 Component={CloudProviders.Summary}
@@ -313,8 +326,14 @@ function Router() {
               />
             </PublicWrapper>
 
-            <PrivateRouteWrapper as={PublicWrapper} path="teams">
-              <NotFound default subject="cloud provider" />
+            <PrivateRouteWrapper
+              as={PublicWrapper}
+              path="teams"
+            >
+              <NotFound
+                default
+                subject="cloud provider"
+              />
               <RouteWrapper
                 path="/invitations"
                 Component={TeamsInvitations.Summary}
@@ -326,8 +345,14 @@ function Router() {
               />
             </PrivateRouteWrapper>
 
-            <PrivateRouteWrapper as={PublicWrapper} path="billing">
-              <NotFound default subject="billing" />
+            <PrivateRouteWrapper
+              as={PublicWrapper}
+              path="billing"
+            >
+              <NotFound
+                default
+                subject="billing"
+              />
 
               <RouteWrapper
                 path="/"
@@ -341,8 +366,14 @@ function Router() {
             </PrivateRouteWrapper>
           </PrivateRouteWrapper>
 
-          <PrivateRouteWrapper as={PublicWrapper} path="/actions">
-            <NotFound default subject="action" />
+          <PrivateRouteWrapper
+            as={PublicWrapper}
+            path="/actions"
+          >
+            <NotFound
+              default
+              subject="action"
+            />
 
             <RouteWrapper
               path=":actionId"
@@ -358,8 +389,14 @@ function Router() {
           {/* [!] The projects/add is outside the /projects route wrapper because
           ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
         being redirected back to /projects */}
-          <PrivateRouteWrapper as={PublicWrapper} path="/projects/add">
-            <NotFound default subject="projects" />
+          <PrivateRouteWrapper
+            as={PublicWrapper}
+            path="/projects/add"
+          >
+            <NotFound
+              default
+              subject="projects"
+            />
             <RouteWrapper
               path="/"
               Component={Projects.New}
@@ -371,8 +408,14 @@ function Router() {
             />
           </PrivateRouteWrapper>
 
-          <PrivateRouteWrapper as={ProjectsWrapper} path="projects">
-            <NotFound default subject="projects" />
+          <PrivateRouteWrapper
+            as={ProjectsWrapper}
+            path="projects"
+          >
+            <NotFound
+              default
+              subject="projects"
+            />
             <RouteWrapper
               path="/"
               Component={Projects.Summary}
@@ -380,7 +423,10 @@ function Router() {
             />
 
             <OpenedProjectWrapper path=":projectId">
-              <NotFound default subject="project" />
+              <NotFound
+                default
+                subject="project"
+              />
               <RouteWrapper
                 path="edit"
                 Component={Projects.Edit}
@@ -428,8 +474,14 @@ function Router() {
                 fallback={<CardLoadEffectGenerator numberOfCards={3} />}
               />
 
-              <PrivateRouteWrapper as={PublicWrapper} path="teams/add">
-                <NotFound default subject="teams" />
+              <PrivateRouteWrapper
+                as={PublicWrapper}
+                path="teams/add"
+              >
+                <NotFound
+                  default
+                  subject="teams"
+                />
 
                 <RouteWrapper
                   path="/"
@@ -438,8 +490,14 @@ function Router() {
                 />
               </PrivateRouteWrapper>
 
-              <PrivateRouteWrapper as={ProjectsWrapper} path="teams">
-                <NotFound default subject="teams" />
+              <PrivateRouteWrapper
+                as={ProjectsWrapper}
+                path="teams"
+              >
+                <NotFound
+                  default
+                  subject="teams"
+                />
 
                 <RouteWrapper
                   path="/"
@@ -447,8 +505,14 @@ function Router() {
                   fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
 
-                <PrivateRouteWrapper as={ProjectsWrapper} path=":teamId">
-                  <NotFound default subject="teams" />
+                <PrivateRouteWrapper
+                  as={ProjectsWrapper}
+                  path=":teamId"
+                >
+                  <NotFound
+                    default
+                    subject="teams"
+                  />
 
                   <RouteWrapper
                     path="/edit"
@@ -456,7 +520,10 @@ function Router() {
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                   />
 
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="members">
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="members"
+                  >
                     <RouteWrapper
                       path="/"
                       Component={Teams.MembersSummary}
@@ -497,16 +564,40 @@ function Router() {
                 </PrivateRouteWrapper>
               </PrivateRouteWrapper>
 
-              <PrivateRouteWrapper as={ProjectsWrapper} path="roles">
-                <NotFound default subject="roles" />
-                <RouteWrapper path="/" Component={Roles.Summary} />
-                <RouteWrapper path="/:roleId" Component={Roles.Details} />
-                <RouteWrapper path="/add" Component={Roles.New} />
-                <RouteWrapper path="/:roleId/edit" Component={Roles.Edit} />
+              <PrivateRouteWrapper
+                as={ProjectsWrapper}
+                path="roles"
+              >
+                <NotFound
+                  default
+                  subject="roles"
+                />
+                <RouteWrapper
+                  path="/"
+                  Component={Roles.Summary}
+                />
+                <RouteWrapper
+                  path="/:roleId"
+                  Component={Roles.Details}
+                />
+                <RouteWrapper
+                  path="/add"
+                  Component={Roles.New}
+                />
+                <RouteWrapper
+                  path="/:roleId/edit"
+                  Component={Roles.Edit}
+                />
               </PrivateRouteWrapper>
 
-              <PrivateRouteWrapper as={ProjectsWrapper} path="environments">
-                <NotFound default subject="environments" />
+              <PrivateRouteWrapper
+                as={ProjectsWrapper}
+                path="environments"
+              >
+                <NotFound
+                  default
+                  subject="environments"
+                />
                 <RouteWrapper
                   path="/"
                   Component={Environments.Summary}
@@ -528,7 +619,10 @@ function Router() {
                 />
 
                 <OpenedEnvironmentWrapper path=":environmentId">
-                  <NotFound default subject="environment" />
+                  <NotFound
+                    default
+                    subject="environment"
+                  />
 
                   <RouteWrapper
                     path="unarchive"
@@ -599,17 +693,17 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path="applications/:applicationId/:resourceType/:resourceId/linked-resources"
+                    path="applications/:applicationId/:subResourceType/:subResourceId/linked-resources"
                     Component={Resources.Summary}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path="networks/:networkId/:resourceType/:resourceId/linked-resources"
+                    path="networks/:networkId/:subResourceType/:subResourceId/linked-resources"
                     Component={Resources.Summary}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path="networks/:networkId/:resourceType/:resourceId/linked-resources/link/:resourceTypeToBeLinked"
+                    path="networks/:networkId/:subResourceType/:subResourceId/linked-resources/link/:resourceTypeToBeLinked"
                     Component={Forms.LinkResource}
                     fallback={<ViewDetailsLoading />}
                   />
@@ -711,15 +805,24 @@ function Router() {
                       </Container>
                     }
                   />
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="subnets">
-                    <NotFound default subject="subnets" />
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="subnets"
+                  >
+                    <NotFound
+                      default
+                      subject="subnets"
+                    />
                     <RouteWrapper
                       path=":subnetId"
                       Component={Subnet.RedirectToDetails}
                       fallback={<ViewDetailsLoading />}
                     />
                   </PrivateRouteWrapper>
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="networks">
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="networks"
+                  >
                     <RouteWrapper
                       path="/"
                       Component={Networks.Summary}
@@ -782,7 +885,10 @@ function Router() {
                     as={ProjectsWrapper}
                     path="network-rules"
                   >
-                    <NotFound default subject="network rules" />
+                    <NotFound
+                      default
+                      subject="network rules"
+                    />
                     <RouteWrapper
                       path="add"
                       Component={NetworkRules.New}
@@ -820,8 +926,14 @@ function Router() {
                       />
                     </EnvironmentNetworkRulesWrapper>
                   </PrivateRouteWrapper>
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="servers">
-                    <NotFound default subject="servers" />
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="servers"
+                  >
+                    <NotFound
+                      default
+                      subject="servers"
+                    />
                     <RouteWrapper
                       path="add"
                       Component={Servers.New}
@@ -866,8 +978,14 @@ function Router() {
                       />
                     </EnvironmentServersWrapper>
                   </PrivateRouteWrapper>
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="daemons">
-                    <NotFound default subject="daemon" />
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="daemons"
+                  >
+                    <NotFound
+                      default
+                      subject="daemon"
+                    />
                     <RouteWrapper
                       path="add"
                       Component={Daemons.New}
@@ -903,8 +1021,14 @@ function Router() {
                       />
                     </EnvironmentDaemonsWrapper>
                   </PrivateRouteWrapper>
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="ssh-keys">
-                    <NotFound default subject="SSH key" />
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="ssh-keys"
+                  >
+                    <NotFound
+                      default
+                      subject="SSH key"
+                    />
                     <RouteWrapper
                       path="add"
                       Component={SSHKeys.New}
@@ -940,8 +1064,14 @@ function Router() {
                       />
                     </EnvironmentSSHKeysWrapper>
                   </PrivateRouteWrapper>
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="services">
-                    <NotFound default subject="service" />
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="services"
+                  >
+                    <NotFound
+                      default
+                      subject="service"
+                    />
                     <RouteWrapper
                       path="add"
                       Component={Services.New}
@@ -1039,8 +1169,14 @@ function Router() {
                       />
                     </EnvironmentServicesWrapper>
                   </PrivateRouteWrapper>
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="cronjobs">
-                    <NotFound default subject="cronjob" />
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="cronjobs"
+                  >
+                    <NotFound
+                      default
+                      subject="cronjob"
+                    />
                     <RouteWrapper
                       path="add"
                       Component={CronJobs.New}
@@ -1080,15 +1216,24 @@ function Router() {
                     as={ProjectsWrapper}
                     path="ssl-certificates"
                   >
-                    <NotFound default subject="ssl-certificates" />
+                    <NotFound
+                      default
+                      subject="ssl-certificates"
+                    />
                     <RouteWrapper
                       path=":sslCertificateId"
                       Component={SSL.RedirectToDetails}
                       fallback={<ViewDetailsLoading />}
                     />
                   </PrivateRouteWrapper>
-                  <PrivateRouteWrapper as={ProjectsWrapper} path="applications">
-                    <NotFound default subject="application" />
+                  <PrivateRouteWrapper
+                    as={ProjectsWrapper}
+                    path="applications"
+                  >
+                    <NotFound
+                      default
+                      subject="application"
+                    />
                     <RouteWrapper
                       path="add"
                       Component={Applications.New}
@@ -1215,7 +1360,10 @@ function Router() {
                         as={ProjectsWrapper}
                         path="deployments"
                       >
-                        <NotFound default subject="deployments" />
+                        <NotFound
+                          default
+                          subject="deployments"
+                        />
                         <ApplicationDeploymentsWrapper path="/">
                           <RouteWrapper
                             path="/"
@@ -1237,7 +1385,11 @@ function Router() {
             </OpenedProjectWrapper>
           </PrivateRouteWrapper>
 
-          <Redirect noThrow from="*" to="/projects" />
+          <Redirect
+            noThrow
+            from="*"
+            to="/projects"
+          />
         </App>
       </ReachRouter>
     </Suspense>

@@ -37,6 +37,8 @@ interface ResourcesSummaryProps {
   environmentId: string
   resourceId: string
   resourceType: ResourceTypePlural
+  subResourceType?: ResourceTypePlural
+  subResourceId?: string
 }
 
 interface RowData {
@@ -227,10 +229,17 @@ function ResourcesSummary({
   environmentId,
   resourceType,
   resourceId,
+  subResourceType,
+  subResourceId,
 }: ResourcesSummaryProps) {
-  const resources = useResource({ resourceType, resourceId: int(resourceId) })
+  const currentResourceType = subResourceType || resourceType
+  const currentResourceId = subResourceId || resourceId
+  const resources = useResource({
+    resourceType: currentResourceType,
+    resourceId: int(currentResourceId),
+  })
   const { data: resourceData, isLoading } = useBreadcrumbState(
-    resources[resourceType]
+    resources[currentResourceType]
   )
   const formatResourceUrlCallback = useCallback(
     (args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>) =>
@@ -253,26 +262,26 @@ function ResourcesSummary({
       <Text
         title="Linked resources"
         subTitle={`List of resources linked to ${
-          resourceTypeHumanReadable[resourceType]
+          resourceTypeHumanReadable[currentResourceType]
         }: ${
           getResourceName(resourceData) ??
-          resourceTypeHumanReadable[resourceType]
+          resourceTypeHumanReadable[currentResourceType]
         }. This list includes resources that this ${
-          resourceTypeHumanReadable[resourceType]
+          resourceTypeHumanReadable[currentResourceType]
         } depends on and also resources that depend on this ${
-          resourceTypeHumanReadable[resourceType]
+          resourceTypeHumanReadable[currentResourceType]
         }.`}
       />
       <ResourceLinksTable
         linkType="parent"
-        resourceId={int(resourceId)}
-        resourceType={resourceType}
+        resourceId={int(currentResourceId)}
+        resourceType={currentResourceType}
         formatResourceUrl={formatResourceUrlCallback}
       />
       <ResourceLinksTable
         linkType="child"
-        resourceId={int(resourceId)}
-        resourceType={resourceType}
+        resourceId={int(currentResourceId)}
+        resourceType={currentResourceType}
         formatResourceUrl={formatResourceUrlCallback}
       />
     </Container>

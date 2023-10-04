@@ -31,8 +31,11 @@ function SubnetDetails({ subnetId }: SubnetProps) {
           {
             label: 'Region/Zone',
             value:
-              'zone' in subnet?.provision_input?.settings &&
-              subnet?.provision_input?.settings?.zone,
+              ('zone' in subnet?.provision_input?.settings &&
+                subnet?.provision_input?.settings?.zone) ||
+              ('region' in subnet?.provision_input?.settings &&
+                subnet?.provision_input?.settings?.region) ||
+              '-',
             type: DetailsItemTypes.Text,
           },
           {

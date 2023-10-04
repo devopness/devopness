@@ -61,8 +61,11 @@ function SubnetSummary({ networkId, projectId, environmentId }: SubnetProps) {
       Header: 'Region/Zone',
       Cell: ({ row }) => (
         <>
-          {'zone' in row.original?.provision_input?.settings &&
-            row.original?.provision_input?.settings?.zone}
+          {('zone' in row.original?.provision_input?.settings &&
+            row.original?.provision_input?.settings?.zone) ||
+            ('region' in row.original?.provision_input?.settings &&
+              row.original?.provision_input?.settings?.region) ||
+            '-'}
         </>
       ),
     },

@@ -100,7 +100,15 @@ const useBreadcrumbGeneration = () => {
     profile,
     location
   )
-  useNetworkBreadcrumb(params || {}, profile, location)
+  useNetworkBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.networks,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
   useSshKeysBreadcrumb(
     filterParams(params, {
       collection: ResourceTypes.environments,
