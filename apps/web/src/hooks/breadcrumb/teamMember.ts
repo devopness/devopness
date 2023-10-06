@@ -1,22 +1,23 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
+import type {
+  BreadcrumbsStyleType,
+  Route} from '.';
 import {
   breadcrumbFetchOptions,
-  BreadcrumbsStyleType,
   getProfileBreadcrumb,
-  navigateTo,
-  Route,
+  navigateTo
 } from '.'
-import { HistoryLocationProps } from '../useLocation'
-import { CrumbProps } from 'src/components/BreadCrumbs'
+import type { HistoryLocationProps } from '../useLocation'
+import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import { Params as ReducerParams } from 'src/redux/routes/reducer'
+import type { Params as ReducerParams } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
@@ -72,8 +73,7 @@ const getStaticData = (
   }
 }
 
-const getTeamMemberBreadcrumb = (): BreadcrumbList[] => {
-  return [
+const getTeamMemberBreadcrumb = (): BreadcrumbList[] => [
     {
       regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+/remove[/]?$',
       data: (data, project, team, teamMember) => ({
@@ -199,7 +199,6 @@ const getTeamMemberBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
   ]
-}
 
 export const useTeamMemberBreadcrumb = (
   { projectId, teamId, teamMemberId, resourceId, collectionId }: Params,

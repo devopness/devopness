@@ -46,7 +46,7 @@ function NetworkAddForm({ environmentId }: NetworkFormProps) {
     defaultValues: {
       cloudProvider: undefined,
     },
-    mode: 'onBlur',
+    mode: 'all',
   })
   const cloudProviderSelected = useFormMethods.watch('cloudProvider')
 

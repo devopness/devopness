@@ -1,32 +1,33 @@
+import type { ComponentProps } from 'react'
 import React from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 
 import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
-import Input from '.'
+import InputRoot, { Input } from '.'
 import Container from '../Container'
 import Label from '../Label'
 
 export default {
   title: 'Form/Input',
-  component: Input,
+  component: InputRoot,
   argTypes: {},
-} as ComponentMeta<typeof Input>
+  parameters: { docs: { source: { type: 'code' } } },
+} as ComponentMeta<typeof InputRoot>
 
-const Template: ComponentStory<typeof Input> = ({ label, ...args }) => {
-  return (
-    <Container>
-      {label && (
-        <Label
-          value={label?.value}
-          help={label?.help}
-          helpValue={label?.helpValue}
-          role={label?.role}
-        />
-      )}
-      <Input {...args} />
-    </Container>
-  )
-}
+const Template: ComponentStory<typeof InputRoot> = ({ label, ...args }) => (
+  <Container>
+    {label && (
+      <Label
+        value={label?.value}
+        help={label?.help}
+        helpValue={label?.helpValue}
+        role={label?.role}
+      />
+    )}
+    <InputRoot {...args} />
+  </Container>
+)
 export const Default = Template.bind({})
 
 Default.args = {
@@ -95,4 +96,48 @@ Error.parameters = {
       'error',
     ],
   },
+}
+
+export function CIDRBlock({
+  label,
+  maxCidrSuffix,
+  minCidrSuffix,
+  ...args
+}: ComponentProps<typeof Input.CidrBlock>) {
+  const methods = useForm({ mode: 'all' })
+
+  return (
+    <FormProvider {...methods}>
+      <Container>
+        <Label {...label} />
+        <Input.CidrBlock
+          key="cidr_block"
+          type="text"
+          name="cidr_block"
+          minCidrSuffix={minCidrSuffix}
+          maxCidrSuffix={maxCidrSuffix}
+          {...args}
+        />
+      </Container>
+    </FormProvider>
+  )
+}
+CIDRBlock.args = {
+  name: 'cidr_block',
+  key: 'cidr_block',
+  type: 'text',
+  placeholder: '10.108.0.0/20',
+  label: {
+    value: 'CIDR block',
+    helpValue:
+      "Required format x.x.x.x/y, where 'x' is a number between 0 and 255, and 'y' should be a number between 0 and 32",
+    help: true,
+  },
+  publicStyle: {
+    fontStylePlaceholder: 'Placeholder font style',
+  },
+  disabled: false,
+  readOnly: false,
+  minCidrSuffix: 16,
+  maxCidrSuffix: 28,
 }

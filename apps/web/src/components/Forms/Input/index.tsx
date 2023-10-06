@@ -1,10 +1,13 @@
-import React, { memo, InputHTMLAttributes, HTMLInputTypeAttribute } from 'react'
+import type { InputHTMLAttributes, HTMLInputTypeAttribute } from 'react'
+import React, { memo } from 'react'
 
-import { Label, LabelProps } from '../'
+import type { LabelProps } from '../'
+import { Label } from '../'
 import ErrorMessageComponent from '../../ErrorMessage'
+import { CidrBlock } from './CidrBlock'
 import { Container, InputText } from './styled'
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   ref?: any
   type: HTMLInputTypeAttribute
   removeArrows?: boolean
@@ -17,7 +20,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   }
 }
 
-const Input = (props: InputProps) => {
+function Root(props: InputProps) {
   return (
     <Container>
       {props.label && <Label {...props.label} />}
@@ -32,4 +35,10 @@ const Input = (props: InputProps) => {
   )
 }
 
-export default memo(Input)
+const Input = {
+  CidrBlock,
+}
+
+export { Input }
+export type { InputProps }
+export default memo(Root)

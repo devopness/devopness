@@ -89,8 +89,7 @@ const getStaticData = (
   }
 }
 
-const getTeamsBreadcrumb = (): BreadcrumbList[] => {
-  return [
+const getTeamsBreadcrumb = (): BreadcrumbList[] => [
     {
       regex: '/projects/[0-9]+/teams[/]?$',
       data: (data) => ({
@@ -441,7 +440,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
   ]
-}
 
 export const useTeamBreadcrumb = (
   { projectId, teamId, collectionId }: Params,

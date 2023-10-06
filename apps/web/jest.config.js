@@ -24,6 +24,9 @@ module.exports = {
       '<rootDir>config/fileTransformer.ts',
   },
 
+  transformIgnorePatterns: [
+    '<rootDir>/node_modules/(?!(cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr))',
+  ],
   coverageDirectory: 'coverage',
 
   testMatch: [

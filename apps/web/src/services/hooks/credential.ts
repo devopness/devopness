@@ -6,9 +6,7 @@ import useSWR from 'swr'
 
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
-const fetcher = async (credentialId: number) => {
-  return devopnessApi.credentials.getCredential(credentialId)
-}
+const fetcher = async (credentialId: number) => devopnessApi.credentials.getCredential(credentialId)
 
 const useCredential = (
   credentialId?: number,
@@ -50,7 +48,7 @@ const useCredential = (
     credential: data?.data,
     pageCount: data?.pageCount,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isValidating,
     deleteCredential,
   }

@@ -3,9 +3,13 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import { addNetworkImage } from '.'
 import { Img } from './styled'
+import type { OptionProps } from 'src/components/Forms'
 import { Select, Text, Label, Illustration } from 'src/components/Forms'
 
-function CloudProviderStep() {
+type CloudProviderStep = {
+  credentialsOptions: OptionProps[] | undefined
+}
+function CloudProviderStep({ credentialsOptions }: CloudProviderStep) {
   const { control, formState } = useFormContext()
 
   return (
@@ -42,9 +46,9 @@ function CloudProviderStep() {
         render={({ ref, ...controllerProps }) => (
           <Select
             inputref={ref}
-            options={[]}
+            options={credentialsOptions || []}
             error={formState.errors?.credentials}
-            readOnly
+            readOnly={!credentialsOptions}
             {...controllerProps}
           />
         )}

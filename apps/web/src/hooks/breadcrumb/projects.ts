@@ -70,8 +70,7 @@ const getStaticData = (
   }
 }
 
-const getProjectBreadcrumb = (): BreadcrumbList[] => {
-  return [
+const getProjectBreadcrumb = (): BreadcrumbList[] => [
     {
       regex: '/projects[/]?$',
       data: (data) => ({
@@ -233,7 +232,6 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
   ]
-}
 
 export const useProjectsBreadcrumb = (
   { projectId }: Params,

@@ -18,6 +18,7 @@ import Steppers from 'src/components/Forms/Steppers'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
 import useCredential from 'src/services/hooks/credential'
+import useCredentials from 'src/services/hooks/credentials'
 import { useNetwork } from 'src/services/hooks/network/network'
 import { useStaticCloudProviderServices } from 'src/services/hooks/staticCloudProviderServices'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
@@ -50,9 +51,39 @@ function SubnetNew({ networkId }: SubnetNewProps) {
     defaultValues: {
       cloudProvider: undefined,
     },
-    mode: 'onBlur',
+    mode: 'all',
   })
-  const { credential } = useCredential(network?.provision_input?.credential_id)
+  // empty 'onError' just for override default error handler
+  const { credential, isError } = useCredential(
+    network?.provision_input?.credential_id,
+    { onError: () => {} }
+  )
+
+  // Here we try to save the user some clicks, and keep data consistency, by automatically
+  // setting in the Subnet `ADD SERVER` form the same credential used to created the
+  // Subnet's parent network.
+  // However, as currently a credential belong to a single user, not shared between users
+  // in the same team, project or environment, if the user trying to create a subnet is not
+  // the same user who created the network, API will return 404 (correctly) when user B
+  // tries to access credential of user A, so the `ADD SUBNET` flow would be interrupted
+  // with no clear communication to the end user about what's going on in the web app.
+  // To prevent this break in the user workflow, here we ignore the errors returned by
+  // API and - in case the original network credential could not be retrieved - we
+  // enable the input fields for the user to select a new credential. This is still not
+  // great, as the user could pick up a credential for a different CSP account.
+  // As now our ActionViewer displays errors returned by CSP backend, the
+  // action step log should contain enough information for users to understand
+  // that they chose an incompatible credential for subnet, as the network/VPC
+  // will not be found on the CSP account, if that's not the same account.
+  // This is far from ideal, and this flow will be completely re-designed once we
+  // work on project: https://devopness.atlassian.net/browse/DVN-9971
+  const { credentialAsFormOptions } = useCredentials(isError)
+  const filteredCredentials = credentialAsFormOptions?.filter(
+    (credential) =>
+      (credential.value.cloud_provider_code as string) ===
+      (network?.provider_name as string)
+  )
+
   const { data: cloudProviderServices, regionAsFormOptions } =
     useStaticCloudProviderServices(
       network?.provision_input
@@ -70,6 +101,9 @@ function SubnetNew({ networkId }: SubnetNewProps) {
         label: zone,
         value: zone,
       })) ?? []
+  const defaultZone = filteredZoneOptions.find(
+    ({ value }) => value === 'default'
+  )
 
   const networkRegion = network?.provision_input?.settings?.region
   const typeOptions: OptionProps[] = [
@@ -166,7 +200,13 @@ function SubnetNew({ networkId }: SubnetNewProps) {
     const steps: StepperDataProps<SubnetNewForm>[] = [
       {
         label: 'Cloud Provider',
-        component: <CloudProviderStep />,
+        component: (
+          <CloudProviderStep
+            credentialsOptions={
+              filteredCredentials.length > 0 ? filteredCredentials : undefined
+            }
+          />
+        ),
         validateFields: [
           'cloudProvider',
           'credential',
@@ -182,7 +222,15 @@ function SubnetNew({ networkId }: SubnetNewProps) {
       },
       {
         label: 'CIDR Block',
-        component: <CidrBlockStep />,
+        component: (
+          <CidrBlockStep
+            networkCidrBlock={
+              network && 'cidr_block' in network.provision_input.settings
+                ? (network.provision_input.settings.cidr_block as string)
+                : undefined
+            }
+          />
+        ),
         validateFields: [
           'cidr_block',
         ],
@@ -241,6 +289,13 @@ function SubnetNew({ networkId }: SubnetNewProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     subnetResourceType?.scope,
+  ])
+
+  useEffect(() => {
+    useFormMethods.setValue('zone', defaultZone)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    defaultZone?.value,
   ])
 
   return (

@@ -3,10 +3,15 @@ import { useFormContext } from 'react-hook-form'
 
 import { addNetworkImage } from '.'
 import { Img } from './styled'
-import { Input, Text, Label, Illustration } from 'src/components/Forms'
+import { Text, Label, Illustration } from 'src/components/Forms'
+import { Input } from 'src/components/Forms/Input'
+import { textDefinitions } from 'src/utils/text-definitions'
 
-function CidrBlockStep() {
-  const { register, formState } = useFormContext()
+type CidrBlockStepProps = {
+  networkCidrBlock: string | undefined
+}
+function CidrBlockStep({ networkCidrBlock }: CidrBlockStepProps) {
+  const { formState } = useFormContext()
 
   return (
     <>
@@ -22,15 +27,15 @@ function CidrBlockStep() {
       <Label
         value="CIDR block"
         help
-        helpValue="Required format x.x.x.x/y, where 'x' is a number between 0 and 255, and 'y' should be a number between 0 and 32"
+        helpValue={textDefinitions.cidrBlockTooltip}
       />
-      <Input
+      <Input.CidrBlock
         type="text"
         key="provision_input.settings.cidr_block"
         name="cidr_block"
-        placeholder="10.108.0.0/20"
+        placeholder={textDefinitions.cidrBlockPlaceholder}
         error={formState.errors?.cidr_block}
-        inputref={register({ required: true })}
+        parentNetwork={networkCidrBlock}
       />
     </>
   )

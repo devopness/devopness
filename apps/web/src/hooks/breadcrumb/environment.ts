@@ -110,8 +110,7 @@ const getStaticData = (
   }
 }
 
-const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
-  return [
+const getEnvironmentBreadcrumb = (): BreadcrumbList[] => [
     {
       regex: '/projects/[0-9]+/environments[/]?$',
       data: ({ data }) => ({
@@ -596,7 +595,6 @@ const getEnvironmentBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
   ]
-}
 
 export const useEnvironmentBreadcrumb = (
   { projectId, teamId, ...urlParams }: Params,
