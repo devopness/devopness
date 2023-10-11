@@ -1,20 +1,24 @@
+import type { ReactElement } from 'react'
 import React, { useState } from 'react'
 import type { Column, RowOriginalProps } from 'react-table'
 
+import type { SdkModels } from '@devopness/sdk-js'
+import type { Meta } from '@storybook/react'
 import styled from 'styled-components'
 
-import Button, { ButtonType } from '../../components/Button'
-import Container from '../../components/Forms/Container'
-import Tooltip from '../../components/Tooltip'
-import { getImageAssetURLFor } from '../../helpers/assets'
-import type { IconType } from '../../helpers/iconLoader'
-import iconLoader from '../../helpers/iconLoader'
-import { getColor } from '../../helpers/theme'
-import LoggerUtils from '../../utils/LoggerUtils'
 import Table from './'
 import CellWrapper from './CellWrapper'
 import LoadingTable, { RowVariation } from './Loading'
 import { HeadCheckbox, RowCheckbox } from './TableCheckbox.stories'
+import Button, { ButtonType } from 'src/components/Button'
+import Container from 'src/components/Forms/Container'
+import Status from 'src/components/Status'
+import Tooltip from 'src/components/Tooltip'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import type { IconType } from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import LoggerUtils from 'src/utils/LoggerUtils'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
@@ -28,16 +32,30 @@ const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 const EMPTY_SSH_KEYS = getImageAssetURLFor('ssh_keys_module.svg')
 const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 
-const optionsImage = {
-  Applications: EMPTY_APPLICATIONS,
-  'Cron jobs': EMPTY_CRON_JOBS,
-  Daemons: EMPTY_DAEMONS,
-  Environments: EMPTY_ENVIRONMENTS,
-  Network_rules: EMPTY_NETWORK_RULES,
-  Servers: EMPTY_SERVERS,
-  Services: EMPTY_SERVICES,
-  'SSH-Keys': EMPTY_SSH_KEYS,
-  'Source providers': EMPTY_SOURCE_PROVIDERS,
+type SkeletonType =
+  | Extract<
+    ResourceTypePlural,
+    | 'applications'
+    | 'cronjobs'
+    | 'daemons'
+    | 'network-rules'
+    | 'servers'
+    | 'services'
+    | 'ssh-keys'
+  >
+  | 'environments'
+  | 'source-providers'
+
+const SKELETON_IMAGE: Record<SkeletonType, string> = {
+  applications: EMPTY_APPLICATIONS,
+  cronjobs: EMPTY_CRON_JOBS,
+  daemons: EMPTY_DAEMONS,
+  'network-rules': EMPTY_NETWORK_RULES,
+  servers: EMPTY_SERVERS,
+  services: EMPTY_SERVICES,
+  'ssh-keys': EMPTY_SSH_KEYS,
+  environments: EMPTY_ENVIRONMENTS,
+  'source-providers': EMPTY_SOURCE_PROVIDERS,
 }
 
 const Grid = styled.div`
@@ -106,7 +124,7 @@ interface WithActionStatesData extends RowOriginalProps {
   name: string
   icon: IconType
   language: string
-  status: 'queued' | 'pending' | 'inProgress' | 'completed' | 'failed'
+  status: `${SdkModels.ActionStatus}`
   directory: string
   actions?: React.ReactNode
 }
@@ -117,11 +135,6 @@ interface WithStepsTableData {
   disabled: boolean
   subRows?: WithStepsTableData[]
   expander?: any
-}
-
-interface IconContentProps {
-  icon?: string
-  revertOrientation?: boolean
 }
 
 const rowsDefault: RowData[] = [
@@ -160,15 +173,13 @@ const columnsDefault: Column<RowData>[] = [
   {
     accessor: 'name',
     Header: 'Name',
-    Cell: ({ row }) => {
-      return (
-        <CellWrapper
-          icon={row.original.icon}
-          value={row.original.name}
-          iconBackgroundColor={getColor('primary')}
-        />
-      )
-    },
+    Cell: ({ row }) => (
+      <CellWrapper
+        icon={row.original.icon}
+        value={row.original.name}
+        iconBackgroundColor={getColor('primary')}
+      />
+    ),
   },
   {
     accessor: 'framework',
@@ -196,16 +207,18 @@ const columnsDefault: Column<RowData>[] = [
   },
 ]
 
-export const Default = () => (
-  <Table<RowData>
-    columns={columnsDefault}
-    data={rowsDefault}
-    hoverColor={getColor('background')}
-    disabledTable={false}
-  />
-)
+function Default() {
+  return (
+    <Table<RowData>
+      columns={columnsDefault}
+      data={rowsDefault}
+      hoverColor={getColor('background')}
+      disabledTable={false}
+    />
+  )
+}
 
-export const Loading = () => {
+function Loading() {
   const headers = [
     { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'Framework', rowVariation: RowVariation.BAR_EFFECT },
@@ -221,7 +234,7 @@ export const Loading = () => {
   return <LoadingTable cells={headers} />
 }
 
-export const Empty = () => {
+function Empty() {
   const columnsEmptyTable: Column<RowData>[] = [
     {
       accessor: 'name',
@@ -249,7 +262,8 @@ export const Empty = () => {
       columns={columnsEmptyTable}
       data={[]}
       hoverColor={getColor('background')}
-      skeletonImage={EMPTY_APPLICATIONS}
+      /** TODO: add selector to storybook controls */
+      skeletonImage={SKELETON_IMAGE['applications']}
       emptyTableMessage={
         'You do not have any items created for this module. To create use the Add button above.'
       }
@@ -257,7 +271,7 @@ export const Empty = () => {
   )
 }
 
-export const WithCheckbox = () => {
+function WithCheckbox() {
   const [
     checkedRows,
     setCheckedRows,
@@ -267,15 +281,13 @@ export const WithCheckbox = () => {
     {
       accessor: 'name',
       Header: 'Name',
-      Cell: ({ row }) => {
-        return (
-          <CellWrapper
-            icon={row.original.icon}
-            value={row.original.name}
-            iconBackgroundColor={getColor('primary')}
-          />
-        )
-      },
+      Cell: ({ row }) => (
+        <CellWrapper
+          icon={row.original.icon}
+          value={row.original.name}
+          iconBackgroundColor={getColor('primary')}
+        />
+      ),
     },
     {
       accessor: 'framework',
@@ -294,24 +306,20 @@ export const WithCheckbox = () => {
     },
     {
       accessor: 'actions',
-      Header: (data) => {
-        return (
-          <HeadCheckbox
-            data={data}
-            selected={checkedRows}
-            setSelected={setCheckedRows}
-          />
-        )
-      },
-      Cell: (data) => {
-        return (
-          <RowCheckbox
-            data={data}
-            selected={checkedRows}
-            setSelected={setCheckedRows}
-          />
-        )
-      },
+      Header: (data) => (
+        <HeadCheckbox
+          data={data}
+          selected={checkedRows}
+          setSelected={setCheckedRows}
+        />
+      ),
+      Cell: (data) => (
+        <RowCheckbox
+          data={data}
+          selected={checkedRows}
+          setSelected={setCheckedRows}
+        />
+      ),
     },
   ]
 
@@ -394,64 +402,56 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
   {
     accessor: 'name',
     Header: 'Name',
-    Cell: (data) => {
-      return (
-        <CellWrapper
-          icon={data.row.original.icon}
-          value={
-            <Tooltip
-              title={data.value}
-              enableOnlyWithEllipsisPoints
-            >
-              {data.value}
-            </Tooltip>
-          }
-          iconBackgroundColor={getColor('primary')}
-        />
-      )
-    },
+    Cell: (data) => (
+      <CellWrapper
+        icon={data.row.original.icon}
+        value={
+          <Tooltip
+            title={data.value}
+            enableOnlyWithEllipsisPoints
+          >
+            {data.value}
+          </Tooltip>
+        }
+        iconBackgroundColor={getColor('primary')}
+      />
+    ),
   },
   {
     accessor: 'framework',
     Header: 'Framework',
-    Cell: (data) => {
-      return (
-        <Tooltip
-          title={data.value}
-          enableOnlyWithEllipsisPoints
-        >
-          {data.value}
-        </Tooltip>
-      )
-    },
+    Cell: (data) => (
+      <Tooltip
+        title={data.value}
+        enableOnlyWithEllipsisPoints
+      >
+        {data.value}
+      </Tooltip>
+    ),
   },
   {
     accessor: 'lang',
     Header: 'Language',
-    Cell: (data) => {
-      return (
-        <Tooltip
-          title={data.value}
-          enableOnlyWithEllipsisPoints
-        >
-          {data.value}
-        </Tooltip>
-      )
-    },
+    Cell: (data) => (
+      <Tooltip
+        title={data.value}
+        enableOnlyWithEllipsisPoints
+      >
+        {data.value}
+      </Tooltip>
+    ),
   },
   {
     accessor: 'directory',
     Header: 'Public Directory',
-    Cell: (data) => {
-      return (
-        <Tooltip
-          title={data.value}
-          enableOnlyWithEllipsisPoints
-        >
-          {data.value}
-        </Tooltip>
-      )
-    },
+    Cell: (data) => (
+      <Tooltip
+        title={data.value}
+        enableOnlyWithEllipsisPoints
+      >
+        {data.value}
+      </Tooltip>
+    ),
   },
   {
     accessor: 'servers',
@@ -469,15 +469,17 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
   },
 ]
 
-export const WithTooltip = () => (
-  <Table<RowTooltipTable>
-    columns={columnsWithTooltip}
-    data={rowsWithTooltip}
-    hoverColor={getColor('background')}
-  />
-)
+function WithTooltip() {
+  return (
+    <Table<RowTooltipTable>
+      columns={columnsWithTooltip}
+      data={rowsWithTooltip}
+      hoverColor={getColor('background')}
+    />
+  )
+}
 
-export const columnsWithSteps: Column<WithStepsTableData>[] = [
+const columnsWithSteps: Column<WithStepsTableData>[] = [
   {
     accessor: 'name',
     Header: 'Daemon',
@@ -568,69 +570,60 @@ const customSubRowInjectionTableData = () => {
   return <LoggerUtils text={output} />
 }
 
-export const WithSteps = () => (
-  <Table<WithStepsTableData>
-    columns={columnsWithSteps}
-    data={dataWithSteps}
-    layout="indented"
-    hoverColor="#f8f9ff"
-    customSubRowInjection={customSubRowInjectionTableData}
-  />
-)
+function WithSteps() {
+  return (
+    <Table<WithStepsTableData>
+      columns={columnsWithSteps}
+      data={dataWithSteps}
+      layout="indented"
+      hoverColor="#f8f9ff"
+      customSubRowInjection={customSubRowInjectionTableData}
+    />
+  )
+}
 
-const StatusContent = styled.div`
-  display: flex;
-  align-items: center;
-`
-
-const IconContent = styled.div<IconContentProps>`
-  width: 13px;
-  height: 13px;
-  ${({ icon, revertOrientation }) => {
-    if (revertOrientation) {
-      return icon ? 'margin-left: 9px' : 'margin-left: 10px'
-    } else {
-      return icon ? 'margin-right: 9px' : 'margin-right: 10px'
-    }
-  }};
-`
-
-const STATUS_CONTENTS: Record<string, any> = {
+const STATUS_CONTENTS: Record<`${SdkModels.ActionStatus}`, ReactElement> = {
   queued: (
-    <StatusContent>
-      <IconContent>
-        {iconLoader('snooze', 13, getColor('queued50'))}
-      </IconContent>
-      <span>Queued</span>
-    </StatusContent>
+    <Status
+      status="queued"
+      statusHumanReadable="Queued"
+    />
   ),
   pending: (
-    <StatusContent>
-      <IconContent>{iconLoader('loading', 2, getColor('gray50'))}</IconContent>
-      <span>Pending</span>
-    </StatusContent>
+    <Status
+      status="pending"
+      statusHumanReadable="Pending"
+    />
   ),
-  inProgress: (
-    <StatusContent>
-      <IconContent>
-        {iconLoader('lens', 13, getColor('progress50'))}
-      </IconContent>
-      <span>In progress</span>
-    </StatusContent>
+  'in-progress': (
+    <Status
+      status="in-progress"
+      statusHumanReadable="In Progress"
+    />
   ),
   completed: (
-    <StatusContent>
-      <IconContent>
-        {iconLoader('checkCircle', 13, getColor('success50'))}
-      </IconContent>
-      <span>Completed</span>
-    </StatusContent>
+    <Status
+      status="completed"
+      statusHumanReadable="Completed"
+    />
   ),
   failed: (
-    <StatusContent>
-      <IconContent>{iconLoader('error', 13, getColor('failed50'))}</IconContent>
-      <span>Failed</span>
-    </StatusContent>
+    <Status
+      status="failed"
+      statusHumanReadable="Failed"
+    />
+  ),
+  waiting: (
+    <Status
+      status="waiting"
+      statusHumanReadable="Waiting"
+    />
+  ),
+  skipped: (
+    <Status
+      status="skipped"
+      statusHumanReadable="Skipped"
+    />
   ),
 }
 
@@ -661,7 +654,7 @@ const rowsWithActionStates: WithActionStatesData[] = [
     name: 'www.application03.com',
     icon: 'devices',
     language: 'nodejs',
-    status: 'inProgress',
+    status: 'in-progress',
     directory: '/public',
     fixedLine: {
       activated: true,
@@ -680,6 +673,20 @@ const rowsWithActionStates: WithActionStatesData[] = [
   {
     name: 'www.application05.com',
     icon: 'devices',
+    language: 'rust',
+    status: 'waiting',
+    directory: '/public',
+  },
+  {
+    name: 'www.application06.com',
+    icon: 'devices',
+    language: 'zig',
+    status: 'skipped',
+    directory: '/public',
+  },
+  {
+    name: 'www.application07.com',
+    icon: 'devices',
     language: 'golang',
     status: 'failed',
     directory: '/public',
@@ -691,26 +698,22 @@ const rowsWithActionStates: WithActionStatesData[] = [
   },
 ]
 
-export const columnsWithActionStates: Column<WithActionStatesData>[] = [
+const columnsWithActionStates: Column<WithActionStatesData>[] = [
   {
     accessor: 'name',
     Header: 'Name',
-    Cell: ({ row }) => {
-      return (
-        <CellWrapper
-          icon={row.original.icon}
-          value={row.original.name}
-          iconBackgroundColor={getColor('primary')}
-        />
-      )
-    },
+    Cell: ({ row }) => (
+      <CellWrapper
+        icon={row.original.icon}
+        value={row.original.name}
+        iconBackgroundColor={getColor('primary')}
+      />
+    ),
   },
   {
     accessor: 'status',
     Header: 'Status',
-    Cell: ({ row }) => {
-      return STATUS_CONTENTS[row.original.status]
-    },
+    Cell: ({ row }) => STATUS_CONTENTS[row.original.status],
   },
   {
     accessor: 'language',
@@ -733,16 +736,18 @@ export const columnsWithActionStates: Column<WithActionStatesData>[] = [
   },
 ]
 
-export const WithActionStates = () => (
-  <Table<WithActionStatesData>
-    columns={columnsWithActionStates}
-    data={rowsWithActionStates}
-    hoverColor={getColor('background')}
-    disabledTable={false}
-  />
-)
+function WithActionStates() {
+  return (
+    <Table<WithActionStatesData>
+      columns={columnsWithActionStates}
+      data={rowsWithActionStates}
+      hoverColor={getColor('background')}
+      disabledTable={false}
+    />
+  )
+}
 
-export const MediumSizeTableDefaultWithCheckbox = () => {
+function MediumSizeTableDefaultWithCheckbox() {
   const [
     checkedRows,
     setCheckedRows,
@@ -752,36 +757,30 @@ export const MediumSizeTableDefaultWithCheckbox = () => {
     {
       accessor: 'name',
       Header: 'Servers name',
-      Cell: (data) => {
-        return (
-          <CellWrapper
-            icon={data.value.icon}
-            value={data.value.value}
-            iconBackgroundColor={'#786efd'}
-          />
-        )
-      },
+      Cell: (data) => (
+        <CellWrapper
+          icon={data.value.icon}
+          value={data.value.value}
+          iconBackgroundColor={'#786efd'}
+        />
+      ),
     },
     {
       accessor: 'actions',
-      Header: (data) => {
-        return (
-          <HeadCheckbox
-            data={data}
-            selected={checkedRows}
-            setSelected={setCheckedRows}
-          />
-        )
-      },
-      Cell: (data) => {
-        return (
-          <RowCheckbox
-            data={data}
-            selected={checkedRows}
-            setSelected={setCheckedRows}
-          />
-        )
-      },
+      Header: (data) => (
+        <HeadCheckbox
+          data={data}
+          selected={checkedRows}
+          setSelected={setCheckedRows}
+        />
+      ),
+      Cell: (data) => (
+        <RowCheckbox
+          data={data}
+          selected={checkedRows}
+          setSelected={setCheckedRows}
+        />
+      ),
     },
   ]
 
@@ -807,39 +806,37 @@ const getColumnsMediumSizeTableRowData = (
   checkedRows: string[],
   setCheckedRows: any
 ): Column<MediumSizeTableRowData>[] => [
-  {
-    accessor: 'name',
-    Header: 'Servers name',
-    Cell: (data) => {
-      return (
+    {
+      accessor: 'name',
+      Header: 'Servers name',
+      Cell: (data) => (
         <CellWrapper
           icon={data.value.icon}
           value={data.value.value}
           iconBackgroundColor={'#786efd'}
         />
-      )
+      ),
     },
-  },
-  {
-    accessor: 'actions',
-    Header: (data) => (
-      <HeadCheckbox
-        data={data}
-        selected={checkedRows}
-        setSelected={setCheckedRows}
-      />
-    ),
-    Cell: (data) => (
-      <RowCheckbox
-        data={data}
-        selected={checkedRows}
-        setSelected={setCheckedRows}
-      />
-    ),
-  },
-]
+    {
+      accessor: 'actions',
+      Header: (data) => (
+        <HeadCheckbox
+          data={data}
+          selected={checkedRows}
+          setSelected={setCheckedRows}
+        />
+      ),
+      Cell: (data) => (
+        <RowCheckbox
+          data={data}
+          selected={checkedRows}
+          setSelected={setCheckedRows}
+        />
+      ),
+    },
+  ]
 
-export const MediumSizeTableLoading = () => {
+function MediumSizeTableLoading() {
   const headers = [
     { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     {
@@ -860,7 +857,7 @@ export const MediumSizeTableLoading = () => {
   )
 }
 
-export const MediumSizeTableEmpty = () => {
+function MediumSizeTableEmpty() {
   const [
     checkedRows,
     setCheckedRows,
@@ -873,7 +870,7 @@ export const MediumSizeTableEmpty = () => {
         columns={getColumnsMediumSizeTableRowData(checkedRows, setCheckedRows)}
         data={[]}
         hoverColor={getColor('background')}
-        skeletonImage={EMPTY_APPLICATIONS}
+        skeletonImage={SKELETON_IMAGE['applications']}
         emptyTableMessage={
           'You do not have any items created for this module. To create use the Add button above.'
         }
@@ -882,6 +879,20 @@ export const MediumSizeTableEmpty = () => {
   )
 }
 
+export {
+  Default,
+  Loading,
+  Empty,
+  WithCheckbox,
+  WithTooltip,
+  WithSteps,
+  WithActionStates,
+  MediumSizeTableDefaultWithCheckbox,
+  MediumSizeTableLoading,
+  MediumSizeTableEmpty,
+}
+
+// eslint-disable-next-line import/no-default-export
 export default {
   title: 'Table',
   component: LoadingTable,
@@ -895,4 +906,4 @@ export default {
   ],
   lines: 3,
   smallContainer: true,
-}
+} as Meta

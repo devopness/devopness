@@ -1,5 +1,4 @@
-import styled, { css } from 'styled-components'
-import { getColor } from 'src/helpers/theme'
+import styled from 'styled-components'
 
 export const StatusContent = styled.div`
   display: flex;
@@ -12,7 +11,6 @@ interface Props {
 }
 
 export const IconContent = styled.div<Props>`
-  color: ${({ color }) => (color ? getColor(color) : '#000')};
   width: 13px;
   height: 13px;
   ${({ icon, revertOrientation }) => {

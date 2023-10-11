@@ -1,59 +1,58 @@
 import React, { memo } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { IconContent, StatusContent } from './styled'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
-import type { Color } from 'src/helpers/theme'
+import type { Color } from 'src/helpers/theme';
+import { getColor } from 'src/helpers/theme'
 
 interface StatusItem {
-  icon: IconType
-  status: SdkModels.ActionStatus
+  status: `${SdkModels.ActionStatus}`
   color: Color
+  icon: IconType
 }
 
 const STATUS_LIST: StatusItem[] = [
   {
-    icon: 'checkCircle',
-    status: SdkModels.ActionStatus.Completed,
+    status: 'completed',
     color: 'tailwind.green.600',
+    icon: 'checkCircle',
   },
   {
-    icon: 'error',
-    status: SdkModels.ActionStatus.Failed,
+    status: 'failed',
     color: 'tailwind.red.500',
+    icon: 'error',
   },
   {
-    icon: 'loading',
-    status: SdkModels.ActionStatus.Pending,
+    status: 'pending',
     color: 'tailwind.yellow.600',
-  },
-  {
-    icon: 'pending',
-    status: SdkModels.ActionStatus.Waiting,
-    color: 'tailwind.yellow.600',
-  },
-  {
     icon: 'lens',
-    status: SdkModels.ActionStatus.InProgress,
-    color: 'tailwind.blue.600',
   },
   {
+    status: 'waiting',
+    color: 'tailwind.yellow.600',
+    icon: 'pending',
+  },
+  {
+    status: 'in-progress',
+    color: 'tailwind.blue.600',
+    icon: 'loading',
+  },
+  {
+    status: 'queued',
+    color: 'tailwind.blue.600',
     icon: 'snooze',
-    status: SdkModels.ActionStatus.Queued,
-    color: 'tailwind.blue.600',
   },
   {
-    icon: 'skip',
-    status: SdkModels.ActionStatus.Skipped,
+    status: 'skipped',
     color: 'tailwind.gray.600',
+    icon: 'skip',
   },
 ]
 
-export const getStatusColor = (
-  statusName: SdkModels.ActionStatus
-): StatusItem => {
+const getStatusColor = (statusName: `${SdkModels.ActionStatus}`): StatusItem => {
   const defaultStatusObject = {
     icon: 'more',
     color: 'tailwind.gray.200',
@@ -66,19 +65,19 @@ export const getStatusColor = (
 }
 
 interface StatusProps {
-  status: SdkModels.ActionStatus
+  status: `${SdkModels.ActionStatus}`
   statusHumanReadable: string
 }
 
-export const Status = ({ status, statusHumanReadable }: StatusProps) => {
+function Status({ status, statusHumanReadable }: StatusProps) {
   const { icon, color } = getStatusColor(status)
-  // Check if status is waiting to fix icon size
-  const isStatusWaiting = status === SdkModels.ActionStatus.Pending
+  /** Check if status uses loading icon to fix size */
+  const isLoadingIcon = icon === 'loading'
 
   return (
     <StatusContent>
-      <IconContent color={color as string}>
-        {iconLoader(icon, isStatusWaiting ? 2 : 13)}
+      <IconContent>
+        {iconLoader(icon, isLoadingIcon ? 2 : 13, getColor(color))}
       </IconContent>
       <span>{statusHumanReadable}</span>
     </StatusContent>
@@ -86,3 +85,4 @@ export const Status = ({ status, statusHumanReadable }: StatusProps) => {
 }
 
 export default memo(Status)
+export { getStatusColor }

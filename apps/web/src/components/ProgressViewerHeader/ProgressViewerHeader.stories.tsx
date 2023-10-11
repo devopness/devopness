@@ -1,93 +1,94 @@
 import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import type { ComponentStory } from '@storybook/react'
+import type { Meta } from '@storybook/react'
 import moment from 'moment'
 
 import ProgressViewerHeader from '.'
-import { getColor } from '../../helpers/theme'
+import type {
+  resourceTypeHumanReadable,
+  ResourceTypePlural,
+  ResourceType,
+} from 'src/constants/resourceTypes'
+import type { IconType as Icon } from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 
-interface IconOption {
-  iconName: string
-  name: string
-  bgColorIcon: string
+interface ModuleIcon {
+  iconName: Icon
+  name: (typeof resourceTypeHumanReadable)[ResourceTypePlural]
+  bgColorIcon: ReturnType<typeof getColor>
 }
 
-interface ModuleIconOptions {
-  [key: string]: IconOption
-}
-
-const moduleIconOptions: ModuleIconOptions = {
-  Server: {
+const MODULE_ICON: Record<ResourceType, ModuleIcon> = {
+  server: {
     iconName: 'server',
     name: 'Server',
-    bgColorIcon: `${getColor('server')}`,
+    bgColorIcon: getColor('server'),
   },
-  SSLCertificate: {
+  'ssl-certificate': {
     iconName: 'devices',
     name: 'SSL Certificate',
-    bgColorIcon: `${getColor('applications')}`,
+    bgColorIcon: getColor('applications'),
   },
-  Cronjobs: {
+  cronjob: {
     iconName: 'alarmOn',
-    name: 'Cron job',
-    bgColorIcon: `${getColor('cronJob')}`,
+    name: 'Cron Job',
+    bgColorIcon: getColor('cronJob'),
   },
-  'SSH Keys': {
+  'ssh-key': {
     iconName: 'key',
     name: 'SSH Key',
-    bgColorIcon: `${getColor('sshKey')}`,
+    bgColorIcon: getColor('sshKey'),
   },
-  Network: {
+  'network-rule': {
     iconName: 'security',
-    name: 'Network rule',
-    bgColorIcon: `${getColor('networkRule')}`,
+    name: 'Network Rule',
+    bgColorIcon: getColor('networkRule'),
   },
-  Services: {
+  service: {
     iconName: 'fillGearFill',
     name: 'Service',
-    bgColorIcon: `${getColor('service')}`,
+    bgColorIcon: getColor('service'),
   },
-  Applications: {
+  application: {
     iconName: 'devices',
     name: 'Application',
-    bgColorIcon: `${getColor('applications')}`,
+    bgColorIcon: getColor('applications'),
   },
-  Daemons: {
+  daemon: {
     iconName: 'eye2Line',
     name: 'Daemon',
-    bgColorIcon: `${getColor('daemon')}`,
+    bgColorIcon: getColor('daemon'),
+  },
+  network: {
+    iconName: 'network',
+    name: 'Network',
+    bgColorIcon: getColor('network'),
+  },
+  subnet: {
+    iconName: 'subnet',
+    name: 'Subnet',
+    bgColorIcon: getColor('subnet'),
   },
 }
 
-export default {
-  title: 'ProgressViewer',
-  component: ProgressViewerHeader,
-  argTypes: {
-    icon: {
-      options: [
-        ...Object.keys(moduleIconOptions),
-      ],
-      control: {
-        type: 'select',
-      },
-    },
-  },
-}
+type ProgressViewerHeaderProps = { icon: ResourceType } & Omit<
+  Parameters<typeof ProgressViewerHeader>[0],
+  'moduleName' | 'moduleIcon'
+>
 
-const Template: ComponentStory<any> = (args) => {
+function Default({ icon, ...args }: ProgressViewerHeaderProps) {
   return (
     <ProgressViewerHeader
       {...args}
-      moduleName={moduleIconOptions[args.icon].name}
+      moduleName={MODULE_ICON[icon].name}
       moduleIcon={{
-        iconName: moduleIconOptions[args.icon].iconName,
-        bgColorIcon: moduleIconOptions[args.icon].bgColorIcon,
+        iconName: MODULE_ICON[icon].iconName,
+        bgColorIcon: MODULE_ICON[icon].bgColorIcon,
       }}
     />
   )
 }
-export const Default = Template.bind({})
 
 Default.args = {
   actionTypeHumanReadable: 'Add',
@@ -103,5 +104,23 @@ Default.args = {
   successCounter: 1,
   failedCounter: 1,
   isLoading: false,
-  icon: 'Server',
-}
+  icon: 'server',
+} as ProgressViewerHeaderProps
+
+export { Default }
+
+// eslint-disable-next-line import/no-default-export
+export default {
+  title: 'ProgressViewer',
+  component: ProgressViewerHeader,
+  argTypes: {
+    icon: {
+      control: 'select',
+      options: Object.keys(MODULE_ICON),
+    },
+    status: {
+      control: 'select',
+      options: Object.values(SdkModels.ActionStatus),
+    },
+  },
+} as Meta

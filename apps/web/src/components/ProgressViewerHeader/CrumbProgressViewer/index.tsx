@@ -116,7 +116,7 @@ const mountModuleDescription = (
 const iconSwitcher = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.InProgress:
-      return iconLoader('lens', 14, getIconColor(status))
+      return iconLoader('loading', 2, getIconColor(status))
     case SdkModels.ActionStatus.Completed:
       return iconLoader('checkCircle', 14, getIconColor(status))
     case SdkModels.ActionStatus.Failed:
@@ -124,7 +124,7 @@ const iconSwitcher = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Queued:
       return iconLoader('snooze', 14, getIconColor(status))
     case SdkModels.ActionStatus.Pending:
-      return iconLoader('loading', 2, getIconColor(status))
+      return iconLoader('lens', 14, getIconColor(status))
     case SdkModels.ActionStatus.Skipped:
       return iconLoader('skip', 14, getIconColor(status))
     case SdkModels.ActionStatus.Waiting:

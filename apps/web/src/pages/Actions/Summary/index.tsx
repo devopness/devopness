@@ -23,7 +23,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useActionsByResource from 'src/services/hooks/actionsByResource'
 import int from 'src/utils/int'
-import { counterComponent } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
+import { Timer } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
 import { formatDateTime } from 'src/utils/timeFormatters'
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -187,7 +187,7 @@ function ActionsSummary({
         ),
         started_at: getStartDate(),
         name: name || `${data.resource.type_human_readable} removed`,
-        duration: counterComponent(data),
+        duration: Timer(data),
         logs: (
           <Button
             type="button"

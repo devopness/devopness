@@ -82,7 +82,6 @@ const getStatusColor = (status: SdkModels.ActionStatus) => {
         borderLine: getColor('tailwind.green.600'),
       }
     case SdkModels.ActionStatus.Failed:
-    case SdkModels.ActionStatus.Skipped:
       return {
         background: getColor('tailwind.red.100'),
         borderLine: getColor('tailwind.red.500'),
@@ -96,6 +95,11 @@ const getStatusColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
       return {
+        background: getColor('tailwind.yellow.100'),
+        borderLine: getColor('tailwind.yellow.300'),
+      }
+    case SdkModels.ActionStatus.Skipped:
+      return {
         background: getColor('tailwind.white'),
         borderLine: getColor('tailwind.gray.300'),
       }
@@ -108,9 +112,9 @@ const getStatusColor = (status: SdkModels.ActionStatus) => {
 }
 
 const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
-  const resourceModule = moduleColorsAndIcons.find(({ resourceType }) => {
-    return resourceType === currentResource.toLowerCase()
-  })
+  const resourceModule = moduleColorsAndIcons.find(
+    ({ resourceType }) => resourceType === currentResource.toLowerCase()
+  )
 
   return resourceModule
 }
@@ -159,7 +163,7 @@ const mountListRelatedActions = (
   return listRelatedActions
 }
 
-const ListCards = ({ relatedActions }: ListCardsProps) => {
+function ListCards({ relatedActions }: ListCardsProps) {
   const { navigate } = useLocation()
 
   const handleNavigateTo = (modulePath: string) => () => {
@@ -188,7 +192,7 @@ const ListCards = ({ relatedActions }: ListCardsProps) => {
   )
 }
 
-const ProgressViewerDrawer = ({ active, actionData }: DrawerContainerProps) => {
+function ProgressViewerDrawer({ active, actionData }: DrawerContainerProps) {
   const childrenRelatedActions = actionData?.children || []
   const parentRelatedActions = actionData?.parent
     ? [

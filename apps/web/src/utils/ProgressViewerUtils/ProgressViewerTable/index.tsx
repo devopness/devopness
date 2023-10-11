@@ -149,15 +149,15 @@ const lineColorByStatus = {
   },
 }
 
-export const counterComponent = (
-  actionStep: SdkModels.ActionStep | SdkModels.Action
-) => {
-  const { Failed, Pending, Completed, InProgress } = SdkModels.ActionStatus
+function Timer(actionStep: SdkModels.ActionStep | SdkModels.Action) {
+  const { Failed, Pending, Completed, InProgress, Skipped } =
+    SdkModels.ActionStatus
   const resetTimer = [
     Pending,
   ].includes(actionStep.status)
   const stopTimer = [
     Failed,
+    Skipped,
     Completed,
   ].includes(actionStep.status)
   const startTimer = [
@@ -254,7 +254,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
         const tableData: ProgressViewerTableData[] | undefined = targets?.map(
           (target) => {
             const stepsTarget: SdkModels.ActionStep[] = target.steps || []
-            const { Pending, InProgress, Failed, Queued } =
+            const { Pending, InProgress, Failed, Queued, Skipped } =
               SdkModels.ActionStatus
 
             const subRowsTargetSteps: ProgressViewerTableData[] =
@@ -277,7 +277,11 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                   statusHumanReadable: step.status_human_readable || '',
                 },
                 subRows: [],
-                disabled: step.status === Pending || step.status === Queued,
+                disabled: [
+                  Pending,
+                  Queued,
+                  Skipped,
+                ].includes(step.status),
                 fixedLine: {
                   activated: step.status === InProgress,
                   lineBackgroundColor: lineColorByStatus.subRow(step.status)
@@ -321,7 +325,13 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                 statusHumanReadable: target.status_human_readable || '',
               },
               subRows: subRowsTargetSteps,
-              disabled: target.status === Pending || target.status === Queued,
+              disabled:
+                !!target.status &&
+                [
+                  Pending,
+                  Queued,
+                  Skipped,
+                ].includes(target.status),
               fixedLine: {
                 activated:
                   target.status === Failed || target.status === InProgress,
@@ -395,10 +405,10 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
       Header: 'Duration',
       Cell: (data) =>
         data.row.values?.duration ? (
-          counterComponent({
-            ...data.row.values.duration,
-            status: data.row.values.duration.status.key,
-          })
+          <Timer
+            {...data.row.values.duration}
+            status={data.row.values.duration.status.key}
+          />
         ) : (
           <CellWrapper value={'-'} />
         ),
@@ -447,7 +457,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
             status,
             order,
           }: RowOriginalProps<ProgressViewerTableData> = data.row.original
-          const { Pending, InProgress } = SdkModels.ActionStatus
+          const { Pending, InProgress, Waiting } = SdkModels.ActionStatus
           const { Row, SubRow } = RowTypes
 
           const targetIsWaiting = rowType === Row && status.key === Pending
@@ -475,7 +485,12 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
             )
           } else if (showLogButton) {
             const disabledButton =
-              status.key === Pending || status.key === InProgress
+              !!status.key &&
+              [
+                Pending,
+                InProgress,
+                Waiting,
+              ].includes(status.key)
 
             return (
               <Button
@@ -560,3 +575,4 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
 }
 
 export default ProgressViewerTable
+export { Timer }
