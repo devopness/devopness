@@ -34,6 +34,10 @@ function CidrBlock({
         className="translate"
         ref={register({
           validate: (value) => {
+            const isValueEmpty = value === ''
+            if (isValueEmpty && props.required) return 'This field is required!'
+            if (isValueEmpty && !props.required) return true
+
             let block = null
             let parentNetwork = null
             const incorrectCidrFormatMsg =

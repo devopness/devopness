@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { capitalize } from 'lodash'
 
+import { textDefinitions } from '../text-definitions'
 import type { Details } from 'src/components/ViewDetails'
 import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useNetwork } from 'src/redux/network'
 
-const NetworkDetails = () => {
+function NetworkDetails() {
   const [
     networkRuleDetails,
     setNetworkRuleDetails,
@@ -20,25 +22,34 @@ const NetworkDetails = () => {
       {
         category: 'Network Rule',
         items: [
-          { label: 'Name', value: network.name, type: DetailsItemTypes.Text },
           {
-            label: 'Port',
-            value: network.port_from,
+            label: textDefinitions.name.label,
+            value: network.name,
             type: DetailsItemTypes.Text,
           },
           {
-            label: 'IP',
-            value: network.ip_address_from,
+            label: textDefinitions.port.label,
+            value: network.port,
             type: DetailsItemTypes.Text,
           },
           {
-            label: 'Protocol',
-            value: network.protocol,
+            label: textDefinitions.cidrBlock.label,
+            value: network.cidr_block,
             type: DetailsItemTypes.Text,
           },
           {
-            label: 'Network traffic type',
-            value: network.type,
+            label: textDefinitions.protocol.label,
+            // This validation is because the API returns 'any' and 'any' should be transformed to 'Any', once 'tcp' and 'udp' should be transformed to 'TCP' and 'UDP'
+            // TODO: Once API implement human_readable_protocol, this validation should be removed
+            value:
+              network.protocol === 'any'
+                ? capitalize(network.protocol)
+                : network.protocol.toLocaleUpperCase(),
+            type: DetailsItemTypes.Text,
+          },
+          {
+            label: textDefinitions.direction.label,
+            value: capitalize(network.direction),
             type: DetailsItemTypes.Text,
           },
         ],

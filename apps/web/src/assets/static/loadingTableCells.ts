@@ -1,4 +1,5 @@
 import { HeaderVariation, RowVariation } from 'src/components/Table/Loading'
+import { textDefinitions as textDefinitionsNetworkRules } from 'src/pages/NetworkRules/text-definitions'
 
 const loadingTableCells = {
   actions: [
@@ -131,13 +132,26 @@ const loadingTableCells = {
     },
   ],
   network_rules: [
-    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
-    { name: 'Port', rowVariation: RowVariation.BAR_EFFECT },
     {
-      name: 'From IP Address',
+      name: textDefinitionsNetworkRules.name.label,
+      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+    },
+    {
+      name: textDefinitionsNetworkRules.port.label,
       rowVariation: RowVariation.BAR_EFFECT,
     },
-    { name: 'Protocol', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: textDefinitionsNetworkRules.cidrBlock.label,
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
+    {
+      name: textDefinitionsNetworkRules.protocol.label,
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
+    {
+      name: textDefinitionsNetworkRules.direction.label,
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,

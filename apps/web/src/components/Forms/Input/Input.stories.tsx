@@ -6,6 +6,7 @@ import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import InputRoot, { Input } from '.'
 import Container from '../Container'
+import type { LabelProps } from '../Label'
 import Label from '../Label'
 
 export default {
@@ -98,12 +99,15 @@ Error.parameters = {
   },
 }
 
-export function CIDRBlock({
+type CIDRBlockProps = ComponentProps<typeof Input.CidrBlock> & {
+  label: LabelProps
+}
+function CIDRBlock({
   label,
   maxCidrSuffix,
   minCidrSuffix,
   ...args
-}: ComponentProps<typeof Input.CidrBlock>) {
+}: CIDRBlockProps) {
   const methods = useForm({ mode: 'all' })
 
   return (
@@ -112,7 +116,6 @@ export function CIDRBlock({
         <Label {...label} />
         <Input.CidrBlock
           key="cidr_block"
-          type="text"
           name="cidr_block"
           minCidrSuffix={minCidrSuffix}
           maxCidrSuffix={maxCidrSuffix}
@@ -141,3 +144,5 @@ CIDRBlock.args = {
   minCidrSuffix: 16,
   maxCidrSuffix: 28,
 }
+
+export { CIDRBlock }

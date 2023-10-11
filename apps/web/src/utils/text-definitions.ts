@@ -1,8 +1,8 @@
 const textDefinitions = {
   cidrBlockTooltip:
-    "An IPv4 CIDR block (or IP address range) must be specified in the format 'x.x.x.x/y', where 'x' is \
-    a number between 0 and 255, and 'y' should be a number between 0 and 32. \
-    Example: 10.123.0.0/26",
+    'Invalid IP address range. Please use CIDR notation. \
+    Example: 10.123.0.0/26. For a single IP address add the suffix /32 to the IP address, \
+    example: the IP address 1.2.3.4 becomes 1.2.3.4/32 in CIDR notation',
   cidrBlockPlaceholder: '10.108.0.0/20',
 }
 

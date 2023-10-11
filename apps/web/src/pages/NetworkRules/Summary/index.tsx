@@ -3,6 +3,7 @@ import type { Column } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import type { RouteComponentProps } from '@reach/router'
+import { capitalize } from 'lodash'
 
 import Button, { ButtonType } from '../../../components/Button'
 import Table from '../../../components/Table'
@@ -10,6 +11,7 @@ import CellWrapper from '../../../components/Table/CellWrapper'
 import Tooltip from '../../../components/Tooltip'
 import { getImageAssetURLFor } from '../../../helpers/assets'
 import { getColor } from '../../../helpers/theme'
+import { textDefinitions } from '../text-definitions'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -51,7 +53,7 @@ function NetworkRule({ uri, path, environmentId }: NetworkRuleProps) {
   const columns: Column<NetworkRuleData>[] = [
     {
       accessor: 'name',
-      Header: 'Name',
+      Header: textDefinitions.name.label,
       Cell: (data) => (
         <CellWrapper
           icon="security"
@@ -60,9 +62,30 @@ function NetworkRule({ uri, path, environmentId }: NetworkRuleProps) {
         />
       ),
     },
-    { accessor: 'port_from', Header: 'Port' },
-    { accessor: 'ip_address_from', Header: 'From IP Address' },
-    { accessor: 'protocol', Header: 'Protocol' },
+    { accessor: 'port', Header: textDefinitions.port.label },
+    { accessor: 'cidr_block', Header: textDefinitions.cidrBlock.label },
+    {
+      accessor: 'protocol',
+      Header: textDefinitions.protocol.label,
+      Cell: (data) => (
+        // This validation is because the API returns 'any' and 'any' should be transformed to 'Any', once 'tcp' and 'udp' should be transformed to 'TCP' and 'UDP'
+        // TODO: Once API implement human_readable_protocol, this validation should be removed
+        <CellWrapper
+          value={
+            data.row.original.protocol === 'any'
+              ? capitalize(data.row.original.protocol)
+              : data.row.original.protocol.toLocaleUpperCase()
+          }
+        />
+      ),
+    },
+    {
+      accessor: 'direction',
+      Header: textDefinitions.direction.label,
+      Cell: (data) => (
+        <CellWrapper value={capitalize(data.row.original.direction)} />
+      ),
+    },
     {
       accessor: 'actions',
       Header: '',

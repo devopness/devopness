@@ -1,52 +1,52 @@
 import React, { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Input, Select, Text, Label } from '../../../components/Forms'
+import type { OptionProps } from '../../../components/Forms'
+import { Select, Text, Label } from '../../../components/Forms'
+import { textDefinitions } from '../text-definitions'
+import InputRoot, { Input } from 'src/components/Forms/Input'
+import {
+  FieldWrapper,
+  MultipleFieldWrapper,
+} from 'src/pages/Servers/New/styled'
+import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/text-definitions'
 
-const BuildingStep = () => {
-  const { setValue, register, control, formState, clearErrors, watch } =
-    useFormContext()
+type BuildingStepProps = {
+  readOnly?: {
+    name?: boolean
+    direction?: boolean
+    protocol?: boolean
+    cidr_block?: boolean
+    port?: boolean
+  }
+  protocolOptions: OptionProps<string>[]
+  directionOptions: OptionProps<string>[]
+}
 
-  const watchFieldPortFrom = watch([
-    'port_from',
-  ])
-
-  const protocolOptions = [
-    {
-      label: 'TCP',
-      value: 'tcp',
-    },
-    {
-      label: 'UDP',
-      value: 'udp',
-    },
-  ]
-
-  /**
-   * [!] This side effect is temporary, the port_to field receives the value of
-   * the port_from entry.
-   * The errors of port_from and port_to are related, the purpose of this useEffect
-   * is to clear the error of the port_to property, when the input named port_from
-   * is updated with a new value.
-   * */
-  useEffect(
-    function clearErrorPortTo() {
-      if (formState.errors?.port_to) {
-        clearErrors([
-          'port_to',
-        ])
-      }
-    },
-    [
-      watchFieldPortFrom,
-    ]
-  )
+const defaultReadOnly: BuildingStepProps['readOnly'] = {
+  name: false,
+  direction: false,
+  protocol: false,
+  cidr_block: false,
+  port: false,
+}
+function BuildingStep({
+  readOnly,
+  protocolOptions,
+  directionOptions,
+}: BuildingStepProps) {
+  const { setValue, register, control, formState } = useFormContext()
+  const readOnlyWithDefaultValues = {
+    ...defaultReadOnly,
+    ...readOnly,
+  }
 
   useEffect(() => {
     setValue('protocol', {
       label: 'TCP',
       value: 'tcp',
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
@@ -59,59 +59,106 @@ const BuildingStep = () => {
         `}
       />
 
-      <Label value="Name" />
-      <Input
+      <Label
+        value={textDefinitions.name.label}
+        help
+        helpValue={textDefinitions.name.tooltip}
+      />
+      <InputRoot
         type="text"
         key="name"
         name="name"
         error={formState.errors?.name}
         inputref={register({ required: true })}
+        placeholder={textDefinitions.name.placeholder}
+        readOnly={readOnlyWithDefaultValues?.name}
       />
 
-      <Label value="Port" />
-      <Input
-        type="text"
-        key="port_from"
-        name="port_from"
-        error={formState.errors?.port_from}
-        inputref={register({ required: true })}
-      />
-
-      <Label
-        value="IP (Optional)"
-        help
-        helpValue={`
-          The IP address from which traffic to the specified port will be allowed.
-          If blank, traffic will be allowed from any source
-        `}
-      />
-      <Input
-        type="text"
-        key="ip_address_to"
-        name="ip_address_to"
-        inputref={register()}
-      />
-
-      <Label
-        value="Protocol"
-        help
-        helpValue="The network protocol through which traffic will be allowed"
-      />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={protocolOptions}
-            error={formState.errors?.protocol}
-            {...controllerProps}
+      <MultipleFieldWrapper>
+        <FieldWrapper size={45}>
+          <Label
+            value={textDefinitions.direction.label}
+            help
+            helpValue={textDefinitions.direction.tooltip}
           />
-        )}
-        key="protocol"
-        name="protocol"
-        rules={{ required: true }}
-        defaultValue={null}
-      />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={directionOptions}
+                error={formState.errors?.direction}
+                readOnly={readOnlyWithDefaultValues?.direction}
+                {...controllerProps}
+              />
+            )}
+            key="direction"
+            name="direction"
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+        </FieldWrapper>
+        <FieldWrapper size={45}>
+          <Label
+            value={textDefinitions.protocol.label}
+            help
+            helpValue={textDefinitions.protocol.tooltip}
+          />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select
+                inputref={ref}
+                options={protocolOptions}
+                error={formState.errors?.protocol}
+                readOnly={readOnlyWithDefaultValues?.protocol}
+                {...controllerProps}
+              />
+            )}
+            key="protocol"
+            name="protocol"
+            rules={{ required: true }}
+            defaultValue={null}
+          />
+        </FieldWrapper>
+      </MultipleFieldWrapper>
+
+      <MultipleFieldWrapper>
+        <FieldWrapper size={45}>
+          <Label
+            value={textDefinitions.cidrBlock.label}
+            help
+            helpValue={textDefinitionsCidrBlock.cidrBlockTooltip}
+          />
+          <Input.CidrBlock
+            type="text"
+            key="cidr_block"
+            name="cidr_block"
+            placeholder="10.108.0.0/20"
+            readOnly={readOnlyWithDefaultValues?.cidr_block}
+            inputref={register()}
+            minCidrSuffix={0}
+            maxCidrSuffix={32}
+            required
+          />
+        </FieldWrapper>
+        <FieldWrapper size={45}>
+          <Label
+            value={textDefinitions.port.label}
+            helpValue={textDefinitions.port.tooltip}
+            help
+          />
+          <InputRoot
+            type="number"
+            key="port"
+            name="port"
+            error={formState.errors?.port}
+            readOnly={readOnlyWithDefaultValues?.port}
+            placeholder="8080"
+            inputref={register({ required: true })}
+          />
+        </FieldWrapper>
+      </MultipleFieldWrapper>
     </>
   )
 }

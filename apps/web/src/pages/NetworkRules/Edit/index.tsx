@@ -1,34 +1,19 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
 
-import BuildingStep from './BuildingStep'
+import type { NetworkRulesFormValues } from '../New'
+import { protocolOptions, directionOptions } from '../New'
+import BuildingStep from '../New/BuildingStep'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
-
-interface NetworkRulesProps {
-  name: string
-  type: string
-  protocol: {
-    label: string
-    value: any
-  }
-  ip_address_from: string
-  ip_address_to: string
-  port_from: number
-  port_to: number
-  environment: {
-    label: string
-    value: number
-    servers: Array<number>
-  }
-}
+import int from 'src/utils/int'
 
 interface NetworkRulesFormProps {
   projectId: string
@@ -38,54 +23,71 @@ interface NetworkRulesFormProps {
 }
 
 function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { openedEnvironment } = useEnvironments()
-  const { update: updateNetworkRule, isSubmitting } = useNetworkRule()
+  const {
+    data,
+    update: updateNetworkRule,
+    isSubmitting,
+  } = useNetworkRule(int(networkRuleId))
   const returnToNetworkRule = () => navigate('../')
 
-  const useFormMethods = useForm<NetworkRulesProps>({
+  const useFormMethods = useForm<NetworkRulesFormValues>({
     defaultValues: {
       name: undefined,
-      type: undefined,
+      direction: undefined,
       protocol: undefined,
-      ip_address_from: undefined,
-      ip_address_to: undefined,
-      port_from: undefined,
-      port_to: undefined,
+      cidr_block: undefined,
+      port: undefined,
       environment: undefined,
     },
     mode: 'onBlur',
   })
 
-  const onSubmit: SubmitHandler<NetworkRulesProps> = (data) => {
+  const onSubmit: SubmitHandler<NetworkRulesFormValues> = (data) => {
     const networkModelData: SdkModels.NetworkRuleUpdate = {
       id: Number(networkRuleId),
       name: data.name,
-      type: SdkModels.NetworkRuleType.Inbound,
+      direction: data.direction.value,
       protocol: data.protocol.value,
-      ip_address_from: data.ip_address_to,
-      ip_address_to: data.ip_address_to,
+      cidr_block: data.cidr_block,
     }
 
-    updateNetworkRule(Number(networkRuleId), networkModelData)
+    updateNetworkRule(
+      Number(networkRuleId),
+      networkModelData,
+      undefined,
+      (error) => setFormError(error)
+    )
   }
 
   const onCancel = () => returnToNetworkRule()
 
-  const steppers: StepperDataProps<NetworkRulesProps>[] = [
+  const steppers: StepperDataProps<NetworkRulesFormValues>[] = [
     {
       label: 'Building',
-      component: <BuildingStep />,
+      component: (
+        <BuildingStep
+          readOnly={{ port: true }}
+          directionOptions={directionOptions}
+          protocolOptions={protocolOptions}
+        />
+      ),
       validateFields: [
         'name',
-        'port_from',
-        'ip_address_to',
+        'direction',
         'protocol',
+        'cidr_block',
+        'port',
       ],
     },
   ]
 
   const externalStepValidation = (stepNumber: number) => {
-    const formValues: NetworkRulesProps = useFormMethods.getValues()
+    const formValues: NetworkRulesFormValues = useFormMethods.getValues()
 
     switch (stepNumber) {
       case 1:
@@ -106,16 +108,38 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
     }
   }
 
+  useEffect(() => {
+    useFormMethods.setValue('name', data?.name)
+    useFormMethods.setValue(
+      'direction',
+      directionOptions.find(({ value }) => value === data?.direction)
+    )
+    useFormMethods.setValue(
+      'protocol',
+      protocolOptions.find(({ value }) => value === data?.protocol)
+    )
+    useFormMethods.setValue('cidr_block', data?.cidr_block)
+    useFormMethods.setValue('port', data?.port)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    data?.cidr_block,
+    data?.direction,
+    data?.name,
+    data?.port,
+    data?.protocol,
+  ])
+
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<NetworkRulesProps>
+        <Steppers<NetworkRulesFormValues>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
           disabledConfirm={openedEnvironment.data?.servers?.length === 0}
           submitting={isSubmitting}
+          error={formError}
           externalStepValidation={externalStepValidation}
         />
       </FormProvider>

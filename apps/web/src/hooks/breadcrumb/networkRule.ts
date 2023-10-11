@@ -54,6 +54,29 @@ interface GetStaticDataType {
   breadcrumbNetworks: CrumbProps[]
 }
 
+const handleAllowEdit = (
+  networkRule: SdkModels.NetworkRule | undefined,
+  userPermissions: string[]
+) => {
+  if (!userPermissions.includes('network-rule:update'))
+    return {
+      allowEdit: false,
+      allowEditTooltip: 'Only users with required permissions can manage.',
+    }
+
+  if (networkRule?.auto_generated)
+    return {
+      allowEdit: false,
+      allowEditTooltip:
+        'This resource was created automatically and cannot be edited.',
+    }
+
+  return {
+    allowEdit: true,
+    allowEditTooltip: undefined,
+  }
+}
+
 interface DataProps {
   data: GetStaticDataType
   pipelineId: string
@@ -155,6 +178,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
         networkRuleName,
         userPermissions,
         pipeline,
+        networkRule,
       }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
         meta: {
@@ -218,15 +242,16 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Edit',
-                  onClick: userPermissions.includes('network-rule:update')
+                  onClick: handleAllowEdit(networkRule, userPermissions)
+                    .allowEdit
                     ? navigateTo(
                         path.join(data.navigateBasePath, networkRuleId, 'edit')
                       )
                     : undefined,
-                  tooltip: userPermissions.includes('network-rule:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('network-rule:update'),
+                  tooltip: handleAllowEdit(networkRule, userPermissions)
+                    .allowEditTooltip,
+                  disabled: !handleAllowEdit(networkRule, userPermissions)
+                    .allowEdit,
                 },
                 {
                   label: 'Remove',

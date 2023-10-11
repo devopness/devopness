@@ -18,7 +18,7 @@ function useNetworkRule(
   const { notifyError, notifySuccess } = useNotifications()
   const { navigate } = useLocation()
 
-  const { data, error, isValidating } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR(
     networkRuleId
       ? [
           networkRuleId,
@@ -30,6 +30,7 @@ function useNetworkRule(
   )
 
   const callbackSuccessDefault = (response: ApiResponse<void>) => {
+    mutate()
     notifySuccess('Operation completed successfully')
     navigate('../')
   }
