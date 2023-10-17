@@ -5,7 +5,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { IconContent, StatusContent } from './styled'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
-import type { Color } from 'src/helpers/theme';
+import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 
 interface StatusItem {
@@ -47,12 +47,14 @@ const STATUS_LIST: StatusItem[] = [
   },
   {
     status: 'skipped',
-    color: 'tailwind.gray.600',
+    color: 'tailwind.gray.400',
     icon: 'skip',
   },
 ]
 
-const getStatusColor = (statusName: `${SdkModels.ActionStatus}`): StatusItem => {
+const getStatusColor = (
+  statusName: `${SdkModels.ActionStatus}`
+): StatusItem => {
   const defaultStatusObject = {
     icon: 'more',
     color: 'tailwind.gray.200',

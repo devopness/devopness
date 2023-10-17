@@ -625,6 +625,13 @@ function Router() {
                   />
 
                   <RouteWrapper
+                    path="actions"
+                    Component={Actions.Summary}
+                    fallback={
+                      <LoadingTable cells={loadingTableCells.actions} />
+                    }
+                  />
+                  <RouteWrapper
                     path="unarchive"
                     Component={Environments.Unarchive}
                     fallback={<ViewDetailsLoading />}

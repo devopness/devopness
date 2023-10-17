@@ -149,7 +149,9 @@ const lineColorByStatus = {
   },
 }
 
-function Timer(actionStep: SdkModels.ActionStep | SdkModels.Action) {
+function Timer(
+  actionStep: SdkModels.ActionRelation | SdkModels.ActionStep | SdkModels.Action
+) {
   const { Failed, Pending, Completed, InProgress, Skipped } =
     SdkModels.ActionStatus
   const resetTimer = [

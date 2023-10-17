@@ -2,8 +2,10 @@ import type { PropsWithChildren } from 'react'
 import React, { memo } from 'react'
 
 import { TableCellWrapper, TableCellIcon, TableCellValue } from './styled'
+import Tooltip from 'src/components/Tooltip'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
+import { isDefined } from 'src/utils/type-guards'
 
 interface CellWrapperProps {
   icon?: IconType
@@ -11,6 +13,7 @@ interface CellWrapperProps {
   iconSize?: number
   iconColor?: string
   iconBackgroundColor?: string
+  iconTooltip?: string
 }
 
 function CellWrapper({
@@ -19,6 +22,7 @@ function CellWrapper({
   value,
   iconBackgroundColor = 'transparent',
   iconColor = 'white',
+  iconTooltip,
   children,
 }: PropsWithChildren<CellWrapperProps>) {
   return (
@@ -29,9 +33,17 @@ function CellWrapper({
         </TableCellIcon>
       ) : (
         icon && (
-          <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
-            {iconLoader(icon, iconSize || 12, iconColor)}
-          </TableCellIcon>
+          <Tooltip
+            title={iconTooltip ?? ''}
+            disableHover={!isDefined(iconTooltip)}
+            disableFocusListener={!isDefined(iconTooltip)}
+            disableTouchListener={!isDefined(iconTooltip)}
+            disableHoverListener={!isDefined(iconTooltip)}
+          >
+            <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
+              {iconLoader(icon, iconSize || 12, iconColor)}
+            </TableCellIcon>
+          </Tooltip>
         )
       )}
       <TableCellValue>{value}</TableCellValue>

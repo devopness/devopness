@@ -18,8 +18,7 @@ const useTeamsByEnvironment = (
   options: SWRConfiguration = {}
 ) => {
   const { data, error, isValidating, mutate } = useSWR<
-    ApiResponse<SdkModels.TeamRelation[]>,
-    SdkExceptions.ApiError<SdkModels.TeamRelation>
+    Awaited<ReturnType<typeof fetcher>>
   >(
     page && environmentId
       ? [

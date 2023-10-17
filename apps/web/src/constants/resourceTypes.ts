@@ -3,34 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 
-interface ActionResourceTypes {
-  applications: string
-  cronjobs: string
-  daemons: string
-  'network-rules': string
-  'ssh-keys': string
-  servers: string
-  services: string
-  'ssl-certificates': string
-  pipelines: string
-  networks: string
-  subnets: string
-}
-
-const ACTION_RESOURCE_TYPES: ActionResourceTypes = {
-  applications: 'application',
-  cronjobs: 'cronjob',
-  daemons: 'daemon',
-  'network-rules': 'network-rule',
-  'ssh-keys': 'ssh-key',
-  servers: 'server',
-  services: 'service',
-  'ssl-certificates': 'ssl-certificate',
-  pipelines: 'pipeline',
-  networks: 'network',
-  subnets: 'subnet',
-}
-
 enum ResourceTypes {
   applications = 'applications',
   cronjobs = 'cronjobs',
@@ -84,8 +56,19 @@ type ResourceType = Exclude<`${SdkModels.ResourceType}`, 'deployment'>
  */
 type ResourceTypePlural = `${ResourceType}s`
 
+/**
+ * Type of an infrastructure resource managed through a Devopness environment, in plural form
+ *
+ * @deprecated use `ResourceTypePlural`
+ */
 type ResourceTypesInApp =
   keyof typeof ResourceTypeInAppToResourceTypeInApiMapper
+
+/**
+ * Type of an infrastructure resource managed through a Devopness environment
+ *
+ * @deprecated use `ResourceType`
+ */
 type ResourceTypesInApi =
   (typeof ResourceTypeInAppToResourceTypeInApiMapper)[ResourceTypesInApp]
 
@@ -197,7 +180,6 @@ const resourceTypeMapper: Readonly<Record<ResourceTypePlural, ResourceType>> = {
 } as const
 
 export type {
-  ActionResourceTypes,
   ResourceTypesInApp,
   ResourceTypesInApi,
   PipelineResourceTypes,
@@ -206,7 +188,6 @@ export type {
 }
 
 export {
-  ACTION_RESOURCE_TYPES,
   ResourceTypes,
   ResourceTypeInAppToResourceTypeInApiMapper,
   PIPELINE_RESOURCE_TYPES,

@@ -1,14 +1,16 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import type { ActionResourceTypes } from 'src/constants/resourceTypes'
-import { ACTION_RESOURCE_TYPES } from 'src/constants/resourceTypes'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 
+type ActionResourceType = ResourceType | 'pipeline' | 'environment'
+type ActionResourceTypePlural = `${ActionResourceType}s`
+
 const fetcher = async (
-  key: string,
-  resourceType: string,
-  resourceId: number | null,
+  _key: string,
+  resourceType: ActionResourceType,
+  resourceId: number | undefined,
   environmentId: number,
   page: number | undefined,
   getTargets: boolean
@@ -33,6 +35,13 @@ const fetcher = async (
       page
     )
 
+  if (resourceType === 'environment') {
+    return await devopnessApi.environments.actions.listEnvironmentActions(
+      environmentId,
+      page
+    )
+  }
+
   return await devopnessApi.environments.actions.listEnvironmentActionsByResourceType(
     environmentId,
     resourceType,
@@ -41,16 +50,18 @@ const fetcher = async (
 }
 
 const useActionsByResource = (
-  resourceType: keyof ActionResourceTypes,
-  resourceId: number | null,
-  environmentId: number,
+  resourceType: ActionResourceTypePlural,
+  resourceId: number | undefined,
+  environmentId: number | undefined,
   getTargets: boolean,
-  page: number | null,
+  page: number | undefined,
   options: SWRConfiguration = {}
 ) => {
-  const resourceKey = ACTION_RESOURCE_TYPES[resourceType]
-  const { data, error, isValidating } = useSWR(
-    resourceKey && environmentId && page
+  const resourceKey = resourceType.slice(0, -1) as ActionResourceType
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    environmentId && page
       ? [
           resourceId
             ? `actions/${resourceKey}/${resourceId}?page=${page}`
@@ -65,12 +76,14 @@ const useActionsByResource = (
     fetcher,
     options
   )
+
   return {
-    actions: data,
+    data: data?.data,
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
     isValidating,
     isError: error,
   }
 }
 
-export default useActionsByResource
+export { useActionsByResource }

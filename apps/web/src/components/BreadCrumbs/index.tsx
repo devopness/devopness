@@ -10,8 +10,9 @@ import type { ImageThemes } from './CrumbImage'
 import CrumbImage from './CrumbImage'
 import { Container, Crumbs, Border, LoadingLine, Background } from './styled'
 import type { IconType } from 'src/helpers/iconLoader'
+import type { getColor, getMiniCardBackground } from 'src/helpers/theme'
 
-export interface CrumbAvatar {
+interface CrumbAvatar {
   /**
    * icon name
    */
@@ -19,7 +20,9 @@ export interface CrumbAvatar {
   /**
    * Style background color
    */
-  bgColor?: string
+  bgColor?:
+    | ReturnType<typeof getMiniCardBackground>
+    | ReturnType<typeof getColor>
   /**
    * Style text color
    */
@@ -30,7 +33,7 @@ export interface CrumbAvatar {
   iconSize?: number
 }
 
-export interface CrumbProps {
+interface CrumbProps {
   /**
    * Standard description
    */
@@ -53,7 +56,7 @@ export interface CrumbProps {
   list: DropdownOption[]
 }
 
-export interface RenderedCrumbProps extends CrumbProps {
+interface RenderedCrumbProps extends CrumbProps {
   /**
    * Cascading effect animation queueing used to calculate the delay to trigger the enter animation
    */
@@ -64,7 +67,7 @@ export interface RenderedCrumbProps extends CrumbProps {
   zIndex: number
 }
 
-export interface BreadCrumbProps {
+interface BreadCrumbProps {
   /**
    * Listing of bread crumbs
    */
@@ -262,4 +265,5 @@ export function BreadCrumbs({
   )
 }
 
+export type { CrumbAvatar, CrumbProps, RenderedCrumbProps, BreadCrumbProps }
 export default BreadCrumbs

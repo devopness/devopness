@@ -3,7 +3,7 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
-export default function useIsProjectOwner() {
+export function useIsProjectOwner() {
   const { profile, isLoading: isProfileLoading } = useProfile({
     revalidateOnFocus: true,
   })
@@ -25,3 +25,5 @@ export default function useIsProjectOwner() {
     isLoading,
   }
 }
+
+export default useIsProjectOwner

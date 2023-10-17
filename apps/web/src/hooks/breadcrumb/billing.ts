@@ -67,7 +67,6 @@ export const useBillingBreadcrumb = (
     if (!profile) return
     const staticData = getStaticData({
       resourceType: 'billings',
-      user: profile,
       project: undefined,
       isProjectOwner: false,
     })
@@ -80,6 +79,10 @@ export const useBillingBreadcrumb = (
         project: undefined,
         projectId: '',
         projectName: '',
+        environment: undefined,
+        environmentId: '',
+        teamId: '',
+        environmentName: '',
       }),
       path: location.pathname,
     })

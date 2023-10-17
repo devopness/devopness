@@ -78,7 +78,6 @@ const useBreadcrumbGeneration = () => {
   useProjectsBreadcrumb(params || {}, location)
   useEnvironmentBreadcrumb(
     filterParams(params, { collection: ResourceTypes.environments }),
-    profile,
     location
   )
   useSourceProviderBreadcrumb(params || {}, profile, location)

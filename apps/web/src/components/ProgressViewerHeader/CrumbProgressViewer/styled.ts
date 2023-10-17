@@ -71,7 +71,7 @@ export const getIconColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Failed:
       return getColor('tailwind.red.500')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.gray.600')
+      return getColor('tailwind.gray.400')
     default:
       return getColor('tailwind.gray.200')
   }

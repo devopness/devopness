@@ -29,7 +29,7 @@ const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
 interface ApplicationTableData extends Pick<SdkModels.Application, 'name'> {
   actions: JSX.Element
-  role: Element
+  role: string
 }
 
 interface TeamMembershipProps extends RouteComponentProps {
@@ -69,11 +69,10 @@ function TeamMembership({
   ])
 
   useEffect(() => {
-    // remover any quando o sdk for atualizado passando a existir o campo role
-    const value = teams?.data.map((data: any) => ({
+    const value = teams?.data.map((data) => ({
       name: data.name,
       id: data.id,
-      role: data.role.name,
+      role: data.role?.name ?? '',
       actions: (
         <ActionsContainer key={data.id}>
           <ConditionalWrapper

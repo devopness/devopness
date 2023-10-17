@@ -138,8 +138,9 @@ const theme = {
         50: '#f5f6ff',
       },
       gray: {
-        700: '#2e374e',
-        600: '#9196a4',
+        600: '#2e374e',
+        500: '#4a526a',
+        400: '#9196a4',
         300: '#dfe4fd',
         200: '#f5f6ff',
         100: '#f6f6f6',
@@ -149,6 +150,9 @@ const theme = {
         300: '#9eedbb',
         200: '#b6f2cc',
         100: '#edf9ee',
+      },
+      orange: {
+        400: '#fdba62',
       },
       purple: {
         DEFAULT: '#786efd',

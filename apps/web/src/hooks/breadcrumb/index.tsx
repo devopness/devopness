@@ -8,10 +8,11 @@ import type { DropdownOption } from 'src/components/Dropdown'
 import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type { ResourceType } from 'src/constants/resourceTypes'
-import { getColor } from 'src/helpers/theme'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import type { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/type-guards'
 
 interface BreadcrumbsStyleType {
   borderColor: string
@@ -62,6 +63,10 @@ interface BreadcrumbGenerateProps {
   project: SdkModels.Project | undefined
   projectId: string
   projectName: string
+  environment: SdkModels.Environment | undefined
+  environmentId: string
+  environmentName: string
+  teamId: string
   navigate: NavigateFn
 }
 
@@ -70,13 +75,17 @@ interface BreadcrumbGenerator {
   generate(props: BreadcrumbGenerateProps): Route
 }
 
-type BreadcrumbType = ResourceType | 'project' | 'billing' | 'deployment'
+type BreadcrumbType =
+  | ResourceType
+  | 'project'
+  | 'billing'
+  | 'deployment'
+  | 'environment'
 type BreadcrumbTypePlural = `${BreadcrumbType}s`
 
 interface BreadcrumbStaticDataProps {
   resourceType: BreadcrumbTypePlural
   project: SdkModels.Project | undefined
-  user: SdkModels.User | undefined
   isProjectOwner: boolean
 }
 
@@ -99,20 +108,22 @@ const navigateTo =
 
 interface GetProfileBreadcrumbProps {
   project?: SdkModels.ProjectRelation
-  user?: SdkModels.User
   isProjectOwner?: boolean
 }
 
 const getProfileBreadcrumb = ({
   project,
-  user,
   isProjectOwner,
 }: GetProfileBreadcrumbProps): CrumbProps => ({
   badge: {
-    bgColor: isProjectOwner ? '#4a526a' : '#fdba62',
-    textColor: isProjectOwner ? '#FFF' : '#4a526a',
+    bgColor: isProjectOwner
+      ? getColor('tailwind.gray.500')
+      : getColor('tailwind.orange.400'),
+    textColor: isProjectOwner
+      ? getColor('tailwind.white')
+      : getColor('tailwind.gray.500'),
   },
-  label: project?.created_by_user?.name ?? user?.name ?? 'Username',
+  label: project?.created_by_user?.name ?? 'Username',
   onClick: navigateTo('/projects'),
   list: [],
 })
@@ -273,6 +284,16 @@ const getCrumbConfigurationOption = (
           backgroundColor: getColor('lightTeams'),
         },
       }
+    case 'environment':
+      return {
+        label: 'Environment',
+        breadcrumbsStyle: {
+          borderColor: '#ff8700',
+          backgroundColor: '#fff6f0',
+        },
+        navigationPath: 'environments',
+        resourceType: undefined,
+      }
     default:
       return crumbDefault
   }
@@ -366,6 +387,10 @@ const navigationModuleOptions = (
 const GET_BASE_PATH = {
   project: () => '/projects',
   billing: () => '/profile/billing',
+  environment: ({ project }: { project?: SdkModels.Project }) =>
+    isDefined(project)
+      ? path.join('/', 'projects', String(project.id), 'environments')
+      : '',
 } as const
 
 function getBaseNavigationPath(
@@ -379,10 +404,40 @@ function getBaseNavigationPath(
   return () => ''
 }
 
+function getSharedBreadcrumbs({
+  resourceType,
+  project,
+  isProjectOwner,
+  navigateBasePath,
+}: {
+  resourceType: BreadcrumbType
+  project: SdkModels.Project | undefined
+  isProjectOwner: boolean
+  navigateBasePath: string
+}): CrumbProps[] {
+  if (resourceType === 'environment')
+    return [
+      {
+        badge: {
+          bgColor: isDefined(project)
+            ? getMiniCardBackground(project.id)
+            : undefined,
+        },
+        label: project?.name ?? 'Project',
+        onClick: isDefined(project)
+          ? isProjectOwner
+            ? navigateTo(path.join('/', 'projects', String(project.id)))
+            : navigateTo(navigateBasePath)
+          : () => {},
+        list: [],
+      },
+    ]
+  return []
+}
+
 function getStaticData({
   resourceType,
   project,
-  user,
   isProjectOwner,
 }: BreadcrumbStaticDataProps) {
   const resourceTypeMapped = resourceType.slice(0, -1) as BreadcrumbType
@@ -391,15 +446,27 @@ function getStaticData({
   const profileBreadcrumb = getProfileBreadcrumb({
     project,
     isProjectOwner,
-    user,
   })
-  const navigateBasePath = getBaseNavigationPath(resourceTypeMapped)()
+  const navigateBasePath = getBaseNavigationPath(resourceTypeMapped)({
+    project,
+  })
+  const sharedBreadcrumbs = [
+    profileBreadcrumb,
+    ...getSharedBreadcrumbs({
+      resourceType: resourceTypeMapped,
+      project,
+      isProjectOwner,
+      navigateBasePath,
+    }),
+  ]
 
   return {
     navigateBasePath,
     breadcrumbsStyle,
     isProjectOwner,
+    /** @deprecated use `sharedBreadcrumbs` instead */
     profileBreadcrumb,
+    sharedBreadcrumbs,
   }
 }
 

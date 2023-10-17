@@ -48,8 +48,8 @@ const getStaticData = (
   const navigateBasePath = '/profile/cloud-providers'
   const profileBreadcrumb = {
     badge: {
-      bgColor: '#4a526a',
-      textColor: '#FFF',
+      bgColor: getColor('tailwind.gray.500'),
+      textColor: getColor('tailwind.white'),
     },
     label: profile?.name ?? 'Username',
     onClick: navigateTo('/projects'),
@@ -68,160 +68,155 @@ const getStaticData = (
   }
 }
 
-const getCloudProviderBreadcrumb = (): BreadcrumbList[] => {
-  return [
-    {
+const getCloudProviderBreadcrumb = (): BreadcrumbList[] => [
+  {
+    regex: '/profile/cloud-providers[/]?$',
+    data: (data) => ({
       regex: '/profile/cloud-providers[/]?$',
-      data: (data) => ({
-        regex: '/profile/cloud-providers[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbCloudProvider,
-            { label: 'Cloud Providers', list: [], onClick: () => {} },
-          ],
-          subcrumbs: [
-            {
-              label: 'All cloud providers',
-              list: [],
-            },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD CLOUD PROVIDER',
-              backgroundColor: getColor('provider'),
-              borderColor: getColor('provider'),
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(`${data.navigateBasePath}/add/`),
-            },
-          ],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbCloudProvider,
+          { label: 'Cloud Providers', list: [], onClick: () => {} },
+        ],
+        subcrumbs: [
+          {
+            label: 'All cloud providers',
+            list: [],
+          },
+        ],
+        submenuButtons: [
+          {
+            label: 'ADD CLOUD PROVIDER',
+            backgroundColor: getColor('provider'),
+            borderColor: getColor('provider'),
+            typeAction: SubMenuButtonType.Link,
+            onClick: navigateTo(`${data.navigateBasePath}/add/`),
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/profile/cloud-providers/add[/]?$',
+    data: (data) => ({
       regex: '/profile/cloud-providers/add[/]?$',
-      data: (data) => ({
-        regex: '/profile/cloud-providers/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbCloudProvider,
-            { label: 'Cloud Providers', list: [], onClick: () => {} },
-          ],
-          subcrumbs: [
-            {
-              label: 'All cloud providers',
-              list: [],
-              link: { url: data.navigateBasePath },
-            },
-            { label: 'Add', list: [] },
-          ],
-          submenuButtons: [],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbCloudProvider,
+          { label: 'Cloud Providers', list: [], onClick: () => {} },
+        ],
+        subcrumbs: [
+          {
+            label: 'All cloud providers',
+            list: [],
+            link: { url: data.navigateBasePath },
+          },
+          { label: 'Add', list: [] },
+        ],
+        submenuButtons: [],
+      },
+    }),
+  },
+  {
+    regex: '/profile/cloud-providers/[0-9]+[/]?$',
+    data: (data, credential) => ({
       regex: '/profile/cloud-providers/[0-9]+[/]?$',
-      data: (data, credential) => ({
-        regex: '/profile/cloud-providers/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbCloudProvider,
-            {
-              label: 'Cloud Providers',
-              list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
-            },
-          ],
-          subcrumbs: credential
-            ? [
-                {
-                  label: `${credential?.name}`,
-                  list: [
-                    {
-                      label: 'All cloud providers',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add cloud provider',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                },
-              ]
-            : [],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${credential?.id}/remove`
-                  ),
-                  color: Colors.failed,
-                },
-              ],
-            },
-          ],
-          deleteDialog: {
-            module: 'cloud-providers',
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbCloudProvider,
+          {
+            label: 'Cloud Providers',
+            list: [],
+            onClick: navigateTo(`${data.navigateBasePath}/`),
           },
-        },
-      }),
-    },
-    {
-      regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
-      data: (data, credential) => ({
-        regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbCloudProvider,
-            {
-              label: 'Cloud Providers',
-              list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
-            },
-          ],
-          subcrumbs: credential
-            ? [
-                {
-                  label: `${credential?.name}`,
-                  list: [
-                    {
-                      label: 'All cloud providers',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                    {
-                      label: 'Add cloud provider',
-                      onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                    },
-                  ],
-                  link: {
-                    url: path.join(
-                      data.navigateBasePath,
-                      String(credential.id)
-                    ),
+        ],
+        subcrumbs: credential
+          ? [
+              {
+                label: `${credential?.name}`,
+                list: [
+                  {
+                    label: 'All cloud providers',
+                    onClick: navigateTo(`${data.navigateBasePath}/`),
                   },
-                },
-                { label: 'Remove', list: [] },
-              ]
-            : [],
-          submenuButtons: [],
-          deleteDialog: {
-            module: 'cloud-providers',
+                  {
+                    label: 'Add cloud provider',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+              },
+            ]
+          : [],
+        submenuButtons: [
+          {
+            buttonType: ButtonType.OutlinedAuxiliary,
+            icon: 'more',
+            hideDropdownIcon: true,
+            tooltip: { value: 'More' },
+            typeAction: SubMenuButtonType.Dropdown,
+            list: [
+              {
+                label: 'Remove',
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${credential?.id}/remove`
+                ),
+                color: Colors.failed,
+              },
+            ],
           },
+        ],
+        deleteDialog: {
+          module: 'cloud-providers',
         },
-      }),
-    },
-  ]
-}
+      },
+    }),
+  },
+  {
+    regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
+    data: (data, credential) => ({
+      regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbCloudProvider,
+          {
+            label: 'Cloud Providers',
+            list: [],
+            onClick: navigateTo(`${data.navigateBasePath}/`),
+          },
+        ],
+        subcrumbs: credential
+          ? [
+              {
+                label: `${credential?.name}`,
+                list: [
+                  {
+                    label: 'All cloud providers',
+                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                  },
+                  {
+                    label: 'Add cloud provider',
+                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
+                  },
+                ],
+                link: {
+                  url: path.join(data.navigateBasePath, String(credential.id)),
+                },
+              },
+              { label: 'Remove', list: [] },
+            ]
+          : [],
+        submenuButtons: [],
+        deleteDialog: {
+          module: 'cloud-providers',
+        },
+      },
+    }),
+  },
+]
 
 export const useCloudProviderBreadcrumb = (
   { credentialId }: Params,

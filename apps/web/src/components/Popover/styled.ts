@@ -39,7 +39,7 @@ const Title = styled.span`
   font-size: 1rem;
   line-height: 1rem;
   font-weight: 600;
-  color: ${getColor('tailwind.gray.700')};
+  color: ${getColor('tailwind.gray.600')};
 `
 
 export { Container, Header, Title }

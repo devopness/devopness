@@ -58,8 +58,8 @@ const getStaticData = (
   const navigateBasePath = '/profile/source-providers'
   const profileBreadcrumb = {
     badge: {
-      bgColor: '#4a526a',
-      textColor: '#FFF',
+      bgColor: getColor('tailwind.gray.500'),
+      textColor: getColor('tailwind.white'),
     },
     label: profile?.name ?? 'Username',
     onClick: navigateTo('/projects/'),
@@ -104,147 +104,145 @@ const getStaticData = (
   }
 }
 
-const getSourceProviderBreadcrumb = (): BreadcrumbList[] => {
-  return [
-    {
+const getSourceProviderBreadcrumb = (): BreadcrumbList[] => [
+  {
+    regex: '/profile/source-providers[/]?$',
+    data: (data) => ({
       regex: '/profile/source-providers[/]?$',
-      data: (data) => ({
-        regex: '/profile/source-providers[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbSourceProvider,
-            { label: 'Source Providers', list: [], onClick: () => {} },
-          ],
-          subcrumbs: [
-            { label: 'All source providers', list: [] },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD SOURCE PROVIDER',
-              backgroundColor: getColor('provider'),
-              borderColor: getColor('provider'),
-              typeAction: SubMenuButtonType.Dropdown,
-              list: data.addProviderList,
-            },
-          ],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbSourceProvider,
+          { label: 'Source Providers', list: [], onClick: () => {} },
+        ],
+        subcrumbs: [
+          { label: 'All source providers', list: [] },
+        ],
+        submenuButtons: [
+          {
+            label: 'ADD SOURCE PROVIDER',
+            backgroundColor: getColor('provider'),
+            borderColor: getColor('provider'),
+            typeAction: SubMenuButtonType.Dropdown,
+            list: data.addProviderList,
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/profile/source-providers/add[/]?$',
+    data: (data) => ({
       regex: '/profile/source-providers/add[/]?$',
-      data: (data) => ({
-        regex: '/profile/source-providers/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbSourceProvider,
-            { label: 'Source Providers', list: [], onClick: () => {} },
-          ],
-          subcrumbs: [
-            {
-              label: 'All source providers',
-              list: [],
-              onClick: navigateTo('/profile/source-providers/'),
-            },
-            { label: 'Add', list: [] },
-          ],
-          submenuButtons: [],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbSourceProvider,
+          { label: 'Source Providers', list: [], onClick: () => {} },
+        ],
+        subcrumbs: [
+          {
+            label: 'All source providers',
+            list: [],
+            onClick: navigateTo('/profile/source-providers/'),
+          },
+          { label: 'Add', list: [] },
+        ],
+        submenuButtons: [],
+      },
+    }),
+  },
+  {
+    regex: '/profile/source-providers/[0-9]+[/]?$',
+    data: (data, sourceProvider) => ({
       regex: '/profile/source-providers/[0-9]+[/]?$',
-      data: (data, sourceProvider) => ({
-        regex: '/profile/source-providers/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbSourceProvider,
-            {
-              label: 'Source Providers',
-              list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
-            },
-          ],
-          subcrumbs: sourceProvider
-            ? [
-                {
-                  label: sourceProvider.provider_user_nickname,
-                  list: [
-                    {
-                      label: 'All source providers',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                  ],
-                },
-              ]
-            : [],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    `${data.navigateBasePath}/${sourceProvider?.id}/remove/`
-                  ),
-                  color: Colors.failed,
-                },
-              ],
-            },
-          ],
-          deleteDialog: {
-            module: 'source-providers',
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbSourceProvider,
+          {
+            label: 'Source Providers',
+            list: [],
+            onClick: navigateTo(`${data.navigateBasePath}/`),
           },
+        ],
+        subcrumbs: sourceProvider
+          ? [
+              {
+                label: sourceProvider.provider_user_nickname,
+                list: [
+                  {
+                    label: 'All source providers',
+                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                  },
+                ],
+              },
+            ]
+          : [],
+        submenuButtons: [
+          {
+            buttonType: ButtonType.OutlinedAuxiliary,
+            icon: 'more',
+            hideDropdownIcon: true,
+            tooltip: { value: 'More' },
+            typeAction: SubMenuButtonType.Dropdown,
+            list: [
+              {
+                label: 'Remove',
+                onClick: navigateTo(
+                  `${data.navigateBasePath}/${sourceProvider?.id}/remove/`
+                ),
+                color: Colors.failed,
+              },
+            ],
+          },
+        ],
+        deleteDialog: {
+          module: 'source-providers',
         },
-      }),
-    },
-    {
+      },
+    }),
+  },
+  {
+    regex: '/profile/source-providers/[0-9]+/remove[/]?$',
+    data: (data, sourceProvider) => ({
       regex: '/profile/source-providers/[0-9]+/remove[/]?$',
-      data: (data, sourceProvider) => ({
-        regex: '/profile/source-providers/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.breadcrumbSourceProvider,
-            {
-              label: 'Source Providers',
-              list: [],
-              onClick: navigateTo(`${data.navigateBasePath}/`),
-            },
-          ],
-          subcrumbs: sourceProvider
-            ? [
-                {
-                  label: `${sourceProvider.provider_user_nickname}`,
-                  list: [
-                    {
-                      label: 'All source providers',
-                      onClick: navigateTo(`${data.navigateBasePath}/`),
-                    },
-                  ],
-                  link: { url: data.navigateBasePath },
-                },
-                {
-                  label: 'Remove',
-                  list: [],
-                },
-              ]
-            : [],
-          submenuButtons: [],
-          deleteDialog: {
-            module: 'source-providers',
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.breadcrumbSourceProvider,
+          {
+            label: 'Source Providers',
+            list: [],
+            onClick: navigateTo(`${data.navigateBasePath}/`),
           },
+        ],
+        subcrumbs: sourceProvider
+          ? [
+              {
+                label: `${sourceProvider.provider_user_nickname}`,
+                list: [
+                  {
+                    label: 'All source providers',
+                    onClick: navigateTo(`${data.navigateBasePath}/`),
+                  },
+                ],
+                link: { url: data.navigateBasePath },
+              },
+              {
+                label: 'Remove',
+                list: [],
+              },
+            ]
+          : [],
+        submenuButtons: [],
+        deleteDialog: {
+          module: 'source-providers',
         },
-      }),
-    },
-  ]
-}
+      },
+    }),
+  },
+]
 
 export const useSourceProviderBreadcrumb = (
   { sourceProviderId }: Params,
