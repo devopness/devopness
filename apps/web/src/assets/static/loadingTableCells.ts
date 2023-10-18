@@ -314,6 +314,12 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
+  usage_user_credits: [
+    { name: 'PROJECT', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'NAME', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'USED CREDITS', rowVariation: RowVariation.BAR_EFFECT },
+    { name: '', rowVariation: RowVariation.ONE_BUTTON_EFFECT, alignEnd: true },
+  ],
 }
 
 export default loadingTableCells

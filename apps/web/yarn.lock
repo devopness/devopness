@@ -1268,10 +1268,10 @@
   resolved "https://registry.yarnpkg.com/@colors/colors/-/colors-1.5.0.tgz#bb504579c1cae923e6576a4f5da43d25f97bdbd9"
   integrity sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==
 
-"@devopness/sdk-js@^2.97.0":
-  version "2.97.0"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.97.0.tgz#3dca06cfff3585d28f781a0561f0283b2cbf8435"
-  integrity sha512-AooqM2azAwFhXoyCoNf+Ln+xHzO0aWhXs2SYIQumjLHUuVXpe/gcdoMrniTus6dqvUSXJw08Vf0IduW+OGgvDg==
+"@devopness/sdk-js@^2.100.0":
+  version "2.100.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.100.0.tgz#f5b10e669e0a8149a1680e995d713c97c07c4f18"
+  integrity sha512-eRjzXARF7ipOJ9+HhmHuXy9QRClsqkTtZe29VhMhXmGZUZVN20mXIine6WF5z3tU+1ME+lo7ZPJvjkLqQnvSNQ==
   dependencies:
     "@types/parse-link-header" "^2.0.0"
     axios "^0.27.2"
@@ -1620,6 +1620,11 @@
   version "8.51.0"
   resolved "https://registry.yarnpkg.com/@eslint/js/-/js-8.51.0.tgz#6d419c240cfb2b66da37df230f7e7eef801c32fa"
   integrity sha512-HxjQ8Qn+4SI3/AFv6sOrDB+g6PpUTDwSJiQqOrnneEk8L71161srI9gjzzZvYVbzHiVg/BvcH95+cK/zfIt4pg==
+
+"@faker-js/faker@^8.2.0":
+  version "8.2.0"
+  resolved "https://registry.yarnpkg.com/@faker-js/faker/-/faker-8.2.0.tgz#d4656d2cb485fe6ec4e7b340da9f16fac2c36c4a"
+  integrity sha512-VacmzZqVxdWdf9y64lDOMZNDMM/FQdtM9IsaOPKOm2suYwEatb8VkdHqOzXcDnZbk7YDE2BmsJmy/2Hmkn563g==
 
 "@floating-ui/core@^1.4.2":
   version "1.5.0"
@@ -5836,9 +5841,9 @@
   integrity sha512-//oorEZjL6sbPcKUaCdIGlIUeH26mgzimjBB77G6XRgnDl/L5wOnpyBGRe/Mmf5CVW3PwEBE1NjiMZ/ssFh4wA==
 
 "@types/parse-link-header@^2.0.0":
-  version "2.0.1"
-  resolved "https://registry.yarnpkg.com/@types/parse-link-header/-/parse-link-header-2.0.1.tgz#be4b412eb36e5d6bffc481e3f6e38b7706a4c9ee"
-  integrity sha512-BrKNSrRTqn3UkMXvdVtr/znJch0PMBpEvEP8oBkxDx7eEGntuFLI+WpA5HGsNHK4SlqyhaMa+Ks0ViwyixQB5w==
+  version "2.0.2"
+  resolved "https://registry.yarnpkg.com/@types/parse-link-header/-/parse-link-header-2.0.2.tgz#a2e8490b13339b6bc4342ae0413c3894cea50858"
+  integrity sha512-RKU5SIF0oyM2ZI0ubw66FkM/0RJUv/r84I7vJcXkcICcfeOpd1WXfpcqkFJPaWli5z3YdxMsfWojyU5uofT6sA==
 
 "@types/parse5@^5.0.0":
   version "5.0.3"

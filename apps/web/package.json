@@ -44,7 +44,7 @@
     ]
   },
   "dependencies": {
-    "@devopness/sdk-js": "^2.97.0",
+    "@devopness/sdk-js": "^2.100.0",
     "@fortawesome/fontawesome-svg-core": "^6.1.2",
     "@fortawesome/free-brands-svg-icons": "^6.1.2",
     "@fortawesome/free-solid-svg-icons": "^6.1.1",
@@ -86,6 +86,7 @@
     "zod": "^3.21.4"
   },
   "devDependencies": {
+    "@faker-js/faker": "^8.2.0",
     "@parcel/resolver-glob": "^2.9.3",
     "@storybook/addon-actions": "^6.5.13",
     "@storybook/addon-controls": "6.5.13",
