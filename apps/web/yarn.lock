@@ -1268,10 +1268,10 @@
   resolved "https://registry.yarnpkg.com/@colors/colors/-/colors-1.5.0.tgz#bb504579c1cae923e6576a4f5da43d25f97bdbd9"
   integrity sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==
 
-"@devopness/sdk-js@^2.100.0":
-  version "2.100.0"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.100.0.tgz#f5b10e669e0a8149a1680e995d713c97c07c4f18"
-  integrity sha512-eRjzXARF7ipOJ9+HhmHuXy9QRClsqkTtZe29VhMhXmGZUZVN20mXIine6WF5z3tU+1ME+lo7ZPJvjkLqQnvSNQ==
+"@devopness/sdk-js@^2.101.0":
+  version "2.101.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.101.0.tgz#945fa044f52a76ec48e0c0a8dc04bfe542a0f9e0"
+  integrity sha512-p4LxkiKk5U5ugO9l3AP/r5RY4Cvs3I6c7lVL90Y2aCRylEgTuMdmSvuukfWIhXZYIRzlvfKjPT68g/VUNMKktw==
   dependencies:
     "@types/parse-link-header" "^2.0.0"
     axios "^0.27.2"
@@ -14788,6 +14788,11 @@ path-browserify@0.0.1:
   version "0.0.1"
   resolved "https://registry.yarnpkg.com/path-browserify/-/path-browserify-0.0.1.tgz#e6c4ddd7ed3aa27c68a20cc4e50e1a4ee83bbc4a"
   integrity sha512-BapA40NHICOS+USX9SN4tyhq+A2RrN/Ws5F0Z5aMHDp98Fl86lX8Oti8B7uN93L4Ifv4fHOEA+pQw87gmMO/lQ==
+
+path-browserify@^1.0.0:
+  version "1.0.1"
+  resolved "https://registry.yarnpkg.com/path-browserify/-/path-browserify-1.0.1.tgz#d98454a9c3753d5790860f16f68867b9e46be1fd"
+  integrity sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==
 
 path-dirname@^1.0.0:
   version "1.0.2"

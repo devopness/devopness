@@ -3,26 +3,28 @@ import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import type { NavigateFn } from '@reach/router'
+import { useNavigate, useParams } from '@reach/router'
 
-import type { NetworkRulesFormValues } from '../New'
-import { protocolOptions, directionOptions } from '../New'
-import BuildingStep from '../New/BuildingStep'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import type { MutateNetworkRuleFormData } from 'src/pages/NetworkRules/New'
+import { directionOptions, BuildingStep } from 'src/pages/NetworkRules/New'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
+import { useStaticNetworkRules } from 'src/services/hooks/staticNetworkRules'
 import int from 'src/utils/int'
 
-interface NetworkRulesFormProps {
+interface EditNetworkRuleProps {
   projectId: string
   environmentId: string
   networkRuleId: string
-  navigate: NavigateFn
 }
 
-function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
+function EditNetworkRulesForm() {
+  const { networkRuleId } = useParams<EditNetworkRuleProps>()
+  const navigate = useNavigate()
+
   const [
     formError,
     setFormError,
@@ -35,7 +37,17 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
   } = useNetworkRule(int(networkRuleId))
   const returnToNetworkRule = () => navigate('../')
 
-  const useFormMethods = useForm<NetworkRulesFormValues>({
+  const { data: protocolData } = useStaticNetworkRules()
+  const protocolOptions: MutateNetworkRuleFormData['protocol'][] =
+    protocolData?.protocols.map((protocol) => ({
+      value: {
+        protocol: protocol.value,
+        defaults: protocol.defaults,
+      },
+      label: protocol.human_readable,
+    })) ?? []
+
+  const useFormMethods = useForm<MutateNetworkRuleFormData>({
     defaultValues: {
       name: undefined,
       direction: undefined,
@@ -47,12 +59,12 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
     mode: 'onBlur',
   })
 
-  const onSubmit: SubmitHandler<NetworkRulesFormValues> = (data) => {
+  const onSubmit: SubmitHandler<MutateNetworkRuleFormData> = (data) => {
     const networkModelData: SdkModels.NetworkRuleUpdate = {
       id: Number(networkRuleId),
       name: data.name,
       direction: data.direction.value,
-      protocol: data.protocol.value,
+      protocol: data.protocol.value.protocol,
       cidr_block: data.cidr_block,
     }
 
@@ -66,7 +78,7 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
 
   const onCancel = () => returnToNetworkRule()
 
-  const steppers: StepperDataProps<NetworkRulesFormValues>[] = [
+  const steppers: StepperDataProps<MutateNetworkRuleFormData>[] = [
     {
       label: 'Building',
       component: (
@@ -87,7 +99,7 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
   ]
 
   const externalStepValidation = (stepNumber: number) => {
-    const formValues: NetworkRulesFormValues = useFormMethods.getValues()
+    const formValues: MutateNetworkRuleFormData = useFormMethods.getValues()
 
     switch (stepNumber) {
       case 1:
@@ -116,7 +128,7 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
     )
     useFormMethods.setValue(
       'protocol',
-      protocolOptions.find(({ value }) => value === data?.protocol)
+      protocolOptions.find(({ value }) => value.protocol === data?.protocol)
     )
     useFormMethods.setValue('cidr_block', data?.cidr_block)
     useFormMethods.setValue('port', data?.port)
@@ -132,7 +144,7 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<NetworkRulesFormValues>
+        <Steppers<MutateNetworkRuleFormData>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
@@ -147,5 +159,5 @@ function NetworkRulesForm({ networkRuleId, navigate }: NetworkRulesFormProps) {
   )
 }
 
-export { NetworkRulesForm }
-export type { NetworkRulesFormProps }
+export { EditNetworkRulesForm }
+export type { EditNetworkRuleProps as NetworkRulesFormProps }

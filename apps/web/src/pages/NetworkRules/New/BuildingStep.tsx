@@ -1,15 +1,35 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import type { OptionProps } from '../../../components/Forms'
-import { Select, Text, Label } from '../../../components/Forms'
-import { textDefinitions } from '../text-definitions'
+import type { SdkModels } from '@devopness/sdk-js'
+
+import type { OptionProps } from 'src/components/Forms'
+import { Select, Text, Label } from 'src/components/Forms'
 import InputRoot, { Input } from 'src/components/Forms/Input'
+import { useFormValues } from 'src/hooks/useFormValues'
+import { textDefinitions } from 'src/pages/NetworkRules/text-definitions'
 import {
   FieldWrapper,
   MultipleFieldWrapper,
 } from 'src/pages/Servers/New/styled'
 import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/text-definitions'
+
+type BuildingStepFormData = {
+  name: string
+  direction: OptionProps<SdkModels.NetworkRuleDirection>
+  protocol: OptionProps<
+    Pick<SdkModels.StaticNetworkRuleProtocol, 'defaults'> & {
+      protocol: SdkModels.StaticNetworkRuleProtocol['value']
+    }
+  >
+  cidr_block: string
+  port: number
+  environment: {
+    label: string
+    value: number
+    servers: number[]
+  }
+}
 
 type BuildingStepProps = {
   readOnly?: {
@@ -19,8 +39,8 @@ type BuildingStepProps = {
     cidr_block?: boolean
     port?: boolean
   }
-  protocolOptions: OptionProps<string>[]
-  directionOptions: OptionProps<string>[]
+  protocolOptions: BuildingStepFormData['protocol'][]
+  directionOptions: BuildingStepFormData['direction'][]
 }
 
 const defaultReadOnly: BuildingStepProps['readOnly'] = {
@@ -30,24 +50,19 @@ const defaultReadOnly: BuildingStepProps['readOnly'] = {
   cidr_block: false,
   port: false,
 }
+
 function BuildingStep({
   readOnly,
   protocolOptions,
   directionOptions,
 }: BuildingStepProps) {
-  const { setValue, register, control, formState } = useFormContext()
+  const { register, control, formState } =
+    useFormContext<BuildingStepFormData>()
   const readOnlyWithDefaultValues = {
     ...defaultReadOnly,
     ...readOnly,
   }
-
-  useEffect(() => {
-    setValue('protocol', {
-      label: 'TCP',
-      value: 'tcp',
-    })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  const { protocol } = useFormValues<BuildingStepFormData>()
 
   return (
     <>
@@ -71,7 +86,7 @@ function BuildingStep({
         error={formState.errors?.name}
         inputref={register({ required: true })}
         placeholder={textDefinitions.name.placeholder}
-        readOnly={readOnlyWithDefaultValues?.name}
+        readOnly={readOnlyWithDefaultValues.name}
       />
 
       <MultipleFieldWrapper>
@@ -88,7 +103,7 @@ function BuildingStep({
                 inputref={ref}
                 options={directionOptions}
                 error={formState.errors?.direction}
-                readOnly={readOnlyWithDefaultValues?.direction}
+                readOnly={readOnlyWithDefaultValues.direction}
                 {...controllerProps}
               />
             )}
@@ -111,7 +126,7 @@ function BuildingStep({
                 inputref={ref}
                 options={protocolOptions}
                 error={formState.errors?.protocol}
-                readOnly={readOnlyWithDefaultValues?.protocol}
+                readOnly={readOnlyWithDefaultValues.protocol}
                 {...controllerProps}
               />
             )}
@@ -135,7 +150,7 @@ function BuildingStep({
             key="cidr_block"
             name="cidr_block"
             placeholder="10.108.0.0/20"
-            readOnly={readOnlyWithDefaultValues?.cidr_block}
+            readOnly={readOnlyWithDefaultValues.cidr_block}
             inputref={register()}
             minCidrSuffix={0}
             maxCidrSuffix={32}
@@ -153,8 +168,9 @@ function BuildingStep({
             key="port"
             name="port"
             error={formState.errors?.port}
-            readOnly={readOnlyWithDefaultValues?.port}
+            readOnly={readOnlyWithDefaultValues.port}
             placeholder="8080"
+            defaultValue={protocol?.value.defaults.port ?? undefined}
             inputref={register({ required: true })}
           />
         </FieldWrapper>
@@ -163,4 +179,5 @@ function BuildingStep({
   )
 }
 
-export default BuildingStep
+export { BuildingStep }
+export type { BuildingStepFormData }

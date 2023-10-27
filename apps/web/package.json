@@ -44,7 +44,7 @@
     ]
   },
   "dependencies": {
-    "@devopness/sdk-js": "^2.100.0",
+    "@devopness/sdk-js": "^2.101.0",
     "@fortawesome/fontawesome-svg-core": "^6.1.2",
     "@fortawesome/free-brands-svg-icons": "^6.1.2",
     "@fortawesome/free-solid-svg-icons": "^6.1.1",
@@ -139,6 +139,7 @@
     "parcel": "^2.9.3",
     "parcel-plugin-bundle-visualiser": "^1.2.0",
     "parcel-plugin-compress": "^1.1.0",
+    "path-browserify": "^1.0.0",
     "prettier": "^2.7.1",
     "prettier-plugin-multiline-arrays": "^2.0.0",
     "pug": "^3.0.1",
