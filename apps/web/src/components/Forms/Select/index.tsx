@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 import type { OptionTypeBase, Props as SelectProps } from 'react-select'
 import { createFilter } from 'react-select'
@@ -13,7 +13,7 @@ import {
 } from './CustomComponents'
 import { ReactSelect, Container } from './styled'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, typedMemo } from 'src/utils/type-guards'
 
 type OptionProps<T = unknown> = {
   icon?: string
@@ -23,9 +23,9 @@ type OptionProps<T = unknown> = {
   isCreateLink?: boolean
 }
 
-interface SelectComponentProps extends SelectProps<OptionTypeBase> {
+interface SelectComponentProps<TOption> extends SelectProps<OptionTypeBase> {
   inputref?: React.RefObject<HTMLSelectElement>
-  options: OptionProps[]
+  options: OptionProps<TOption>[]
   className?: string
   name: string
   isLoading?: boolean
@@ -71,7 +71,7 @@ const reactSelectCustomComponents = {
   LoadingIndicator: () => null,
 }
 
-function Select({
+function Select<TOption extends unknown>({
   inputref,
   className,
   readOnly,
@@ -83,7 +83,7 @@ function Select({
   openMenu,
   placeholder,
   ...restProps
-}: SelectComponentProps) {
+}: SelectComponentProps<TOption>) {
   const { setValue, getValues, clearErrors } = useFormContext()
   const customStyles = {
     control: (base: any) => ({
@@ -176,4 +176,4 @@ function Select({
 }
 
 export type { OptionProps }
-export default memo(Select)
+export default typedMemo(Select)

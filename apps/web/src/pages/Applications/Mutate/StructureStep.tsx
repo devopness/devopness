@@ -4,16 +4,25 @@ import { useFormContext } from 'react-hook-form'
 import type { SdkModels } from '@devopness/sdk-js'
 
 import { Text, Label, Input } from 'src/components/Forms'
+import { isDefined } from 'src/utils/type-guards'
+
+type StructureStepFormData = {
+  root_directory: string
+  public_directory: string
+}
 
 interface StructureStepPageProps {
   application: SdkModels.Application | undefined
 }
 
-export default function StructureStep({ application }: StructureStepPageProps) {
-  const { formState, register, setValue } = useFormContext()
+function StructureStep({ application }: StructureStepPageProps) {
+  const { formState, register, setValue } =
+    useFormContext<StructureStepFormData>()
 
-  const handleSetDefaultValues = (applicationData: SdkModels.Application) => {
-    const { root_directory, public_directory } = applicationData
+  useEffect(() => {
+    if (!isDefined(application)) return
+
+    const { root_directory, public_directory } = application
 
     if (root_directory) {
       setValue('root_directory', root_directory)
@@ -22,10 +31,7 @@ export default function StructureStep({ application }: StructureStepPageProps) {
     if (public_directory) {
       setValue('public_directory', public_directory)
     }
-  }
-
-  useEffect(() => {
-    application && handleSetDefaultValues(application)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     application,
   ])
@@ -68,3 +74,7 @@ export default function StructureStep({ application }: StructureStepPageProps) {
     </>
   )
 }
+
+export type { StructureStepFormData }
+
+export { StructureStep }

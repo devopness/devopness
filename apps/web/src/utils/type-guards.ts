@@ -1,3 +1,5 @@
+import React from 'react'
+
 interface TypeGuardReadonlyArray<T> extends ReadonlyArray<T> {
   includes(searchElement: unknown, fromIndex?: number): searchElement is T
 }
@@ -25,5 +27,7 @@ function failWhenUndefined(value: any, message?: string) {
   }
 }
 
+const typedMemo: <T>(c: T) => T = React.memo
+
 export type { TypeGuardReadonlyArray }
-export { isDefined, isObjectKeyValidator, failWhenUndefined }
+export { isDefined, isObjectKeyValidator, failWhenUndefined, typedMemo }

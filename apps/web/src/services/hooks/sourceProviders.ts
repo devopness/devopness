@@ -7,10 +7,12 @@ const fetcher = async (page: number) =>
   devopnessApi.sourceProviders.listSourceProviders(page)
 
 function useSourceProviders(
-  page: number | null,
+  page: number | null | undefined,
   options: SWRConfiguration = {}
 ) {
-  const { data, error, isValidating } = useSWR(
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
     page
       ? [
           page,
@@ -22,6 +24,7 @@ function useSourceProviders(
   )
   return {
     sourceProviders: data,
+    data: data?.data,
     isLoading: !error && !data,
     isError: error,
     isValidating,

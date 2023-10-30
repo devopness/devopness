@@ -1,32 +1,45 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
+import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
+import type { StackStepFormData } from './StackStep'
+import type { OptionProps } from 'src/components/Forms'
 import { Input, Text, Label, Select } from 'src/components/Forms'
+import { useFormValues } from 'src/hooks/useFormValues'
+import { isDefined } from 'src/utils/type-guards'
 
-interface BuildAndDeployStepPageProps {
+type BuildAndDeployFormData = {
+  run_type: NestedValue<OptionProps<boolean>>
+  entrypoint: string
+  listening_address?: string
+} & Pick<StackStepFormData, 'programming_language'>
+
+interface BuildAndDeployStepProps {
   application: SdkModels.Application | undefined
 }
 
-export default function BuildAndDeployStep({
-  application,
-}: BuildAndDeployStepPageProps) {
-  const [
-    isRequiredListeningAddress,
-    setIsRequiredListeningAddress,
-  ] = useState<boolean>(false)
+const RUN_TYPE_OPTIONS: UnpackNestedValue<
+  BuildAndDeployFormData['run_type']
+>[] = [
+  { label: 'Yes', value: true },
+  { label: 'No', value: false },
+]
 
-  const { formState, control, register, watch, setValue } = useFormContext()
+function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
+  const { formState, control, register, setValue } =
+    useFormContext<BuildAndDeployFormData>()
 
-  const watchFieldsStackForm = watch([
-    'programming_language',
-  ])
-  const watchFieldsBuildForm = watch([
-    'run_type',
-  ])
+  const currentValues = useFormValues<BuildAndDeployFormData>()
+  const isRequiredListeningAddress =
+    currentValues.programming_language?.value.requires_daemon ||
+    currentValues.run_type?.value ||
+    false
 
-  const handleFillingInData = (application: SdkModels.Application) => {
+  useEffect(() => {
+    if (!isDefined(application)) return
+
     const { entrypoint, listening_address, requires_daemon } = application
 
     if (entrypoint) {
@@ -42,30 +55,6 @@ export default function BuildAndDeployStep({
       : { label: 'No', value: false }
 
     setValue('run_type', dynamicProccessDaemon)
-  }
-
-  useEffect(() => {
-    if (watchFieldsStackForm?.programming_language) {
-      const programmingLanguage = watchFieldsStackForm?.programming_language
-      setIsRequiredListeningAddress(programmingLanguage.value.requires_daemon)
-    }
-  }, [
-    watchFieldsStackForm,
-  ])
-
-  useEffect(() => {
-    if (watchFieldsBuildForm?.run_type) {
-      const runType = watchFieldsBuildForm.run_type
-      setIsRequiredListeningAddress(runType.value)
-    }
-  }, [
-    watchFieldsBuildForm,
-  ])
-
-  useEffect(() => {
-    if (application) {
-      handleFillingInData(application)
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     application,
@@ -94,11 +83,13 @@ export default function BuildAndDeployStep({
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
-          <Select
+          <Select<
+            UnpackNestedValue<BuildAndDeployFormData['run_type']>['value']
+          >
             inputref={ref}
-            options={[]}
+            options={RUN_TYPE_OPTIONS}
             error={formState.errors?.run_type}
-            readOnly
+            readOnly={isDefined(application)}
             {...controllerProps}
           />
         )}
@@ -148,3 +139,6 @@ export default function BuildAndDeployStep({
     </>
   )
 }
+
+export type { BuildAndDeployFormData }
+export { BuildAndDeployStep }
