@@ -20,6 +20,8 @@ const networkRuleOptionsStaticMock: SdkModels.NetworkRuleOptions = {
       defaults: { port: availablePorts },
     }
   }),
+  // TODO: create a mock for directions
+  directions: [],
 }
 
 export { networkRuleOptionsStaticMock }

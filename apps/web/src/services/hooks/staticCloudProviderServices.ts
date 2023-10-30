@@ -13,7 +13,10 @@ const fetcher = async (
   )
 
 function useStaticCloudProviderServices(
-  cloudProviderServiceCode: SdkModels.CloudProviderServiceCode | undefined,
+  cloudProviderServiceCode:
+    | SdkModels.CloudProviderServiceCode
+    | SdkModels.ServerCloudServiceCode
+    | undefined,
   options: SWRConfiguration = {}
 ) {
   const { data, error } = useSWR<ApiResponse<SdkModels.CloudProviderService>>(

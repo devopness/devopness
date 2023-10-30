@@ -20,6 +20,7 @@ import {
   resourceTypeToIconColorMapper,
   resourceTypeToIconMapper,
 } from 'src/constants/resourceTypes'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -80,6 +81,19 @@ type ResourceLinksTableProps = {
   loadingTableSkeleton?: CellProps[]
   resourceType: UseResourceLinksByLinkTypeDataProps['resourceType']
   resourceId: UseResourceLinksByLinkTypeDataProps['resourceId']
+  operation?: 'unlinked' | 'removed'
+  shouldRenderWithEmptyData?: boolean
+  // TODO: fix this, because is just a workaround to know if the table has data
+  // the better practice is the 'ResourceLinksTable' receive your data on props
+  // like a 'Dependency Injection'
+  onHasData?: (hasData: boolean) => void
+}
+
+type LinkedResourceTable = {
+  label: string
+  operation: 'removed' | 'unlinked'
+  shouldRenderWithEmptyData: boolean
+  baseUrl: string
 }
 
 function ResourceLinksTable({
@@ -90,6 +104,9 @@ function ResourceLinksTable({
   resourceId,
   formatResourceUrl,
   pathname,
+  operation = 'unlinked',
+  shouldRenderWithEmptyData = true,
+  onHasData,
 }: ResourceLinksTableProps) {
   const headerTitle = {
     parent: 'DEPENDS ON',
@@ -121,16 +138,25 @@ function ResourceLinksTable({
     setPageCount,
     pageCount,
   ])
-  const tableData = data.map((resource) => ({
-    id: resource.linked_resource_data.id,
-    icon: resourceTypeToIconMapper[
-      resource.resource_type as keyof typeof resourceTypeToIconMapper
-    ],
-    name: resource.linked_resource_data.name,
-    typeHumanReadable: resource.resource_type_human_readable,
-    type: resource.resource_type as ResourceType,
-    canBeUnlinked: resource.can_be_unlinked,
-  }))
+  const isRemovedOperation = operation === 'removed'
+  const isUnlinkedOperation = operation === 'unlinked'
+  const tableData = data
+    .map((resource) => ({
+      id: resource.linked_resource_data.id,
+      icon: resourceTypeToIconMapper[
+        resource.resource_type as keyof typeof resourceTypeToIconMapper
+      ],
+      name: resource.linked_resource_data.name,
+      typeHumanReadable: resource.resource_type_human_readable,
+      type: resource.resource_type as ResourceType,
+      canBeUnlinked: resource.can_be_unlinked,
+    }))
+    // If operation is unlinked, filter only the resources that can be unlinked
+    // If operation is removed, filter only the resources that can not be unlinked
+    .filter(({ canBeUnlinked }) =>
+      isUnlinkedOperation ? canBeUnlinked === true : canBeUnlinked === false
+    )
+
   const tableColumns: Column<RowData>[] = [
     {
       accessor: 'name',
@@ -169,58 +195,80 @@ function ResourceLinksTable({
           >
             Details
           </Button>
-          <Tooltip
-            title="This link can not be undone"
-            disableHover={row.original.canBeUnlinked}
-            disableFocusListener={row.original.canBeUnlinked}
-            disableTouchListener={row.original.canBeUnlinked}
-            disableHoverListener={row.original.canBeUnlinked}
-          >
-            <Button
-              onClick={() =>
-                navigate(
-                  path.join(
-                    pathname ?? location.pathname,
-                    `${row.original.type}s`,
-                    String(row.original.id),
-                    'unlink'
-                  )
-                )
-              }
-              typeSize="medium"
-              disabled={!row.original.canBeUnlinked}
+
+          <ConditionalComponent condition={isUnlinkedOperation}>
+            <Tooltip
+              title="This link can not be undone"
+              disableHover={row.original.canBeUnlinked}
+              disableFocusListener={row.original.canBeUnlinked}
+              disableTouchListener={row.original.canBeUnlinked}
+              disableHoverListener={row.original.canBeUnlinked}
             >
-              Unlink
-            </Button>
-          </Tooltip>
+              <Button
+                onClick={() =>
+                  navigate(
+                    path.join(
+                      pathname ?? location.pathname,
+                      `${row.original.type}s`,
+                      String(row.original.id),
+                      'unlink'
+                    )
+                  )
+                }
+                typeSize="medium"
+                disabled={!row.original.canBeUnlinked}
+              >
+                Unlink
+              </Button>
+            </Tooltip>
+          </ConditionalComponent>
         </ActionsContainer>
       ),
     },
   ]
+  const isEmptyData = !tableData.length
+
+  useEffect(() => {
+    if (onHasData) {
+      onHasData(!isEmptyData)
+    }
+  }, [
+    onHasData,
+    isEmptyData,
+  ])
 
   return (
-    <TableWrapper
-      isLoading={isLoading}
-      isEmpty={!isLoading && !tableData.length}
-      loadingTableCells={loadingTableSkeleton || loadingSkeleton[linkType]}
-      paginationData={{
-        pageCount: pageCount || 0,
-        paginationProps: pagination,
-      }}
-      emptyData={{
-        message: emptyDataMessage[linkType],
-      }}
-      height="min-content"
+    <ConditionalComponent
+      condition={
+        isEmptyData ? shouldRenderWithEmptyData : Boolean(tableData.length)
+      }
     >
-      <Table<RowData>
-        columns={tableColumns}
-        data={tableData}
-        hoverColor={getColor('background')}
-        headerMaxWidth="75px"
-        cellMaxWidth="30px"
-        cellOverflowVisible
-      />
-    </TableWrapper>
+      <TableWrapper
+        isLoading={isLoading}
+        isEmpty={!isLoading && !tableData.length}
+        loadingTableCells={loadingTableSkeleton || loadingSkeleton[linkType]}
+        paginationData={{
+          pageCount: pageCount || 0,
+          paginationProps: pagination,
+        }}
+        emptyData={{
+          message: emptyDataMessage[linkType],
+        }}
+        height="min-content"
+      >
+        <Table<RowData>
+          columns={tableColumns}
+          data={tableData}
+          hoverColor={getColor('background')}
+          headerColor={
+            isRemovedOperation ? getColor('tailwind.red.400') : undefined
+          }
+          headerMaxWidth="75px"
+          cellMaxWidth="30px"
+          cellOverflowVisible
+        />
+      </TableWrapper>
+    </ConditionalComponent>
   )
 }
 
@@ -289,4 +337,5 @@ function ResourcesSummary({
 }
 
 export { ResourceLinksTable }
+export type { LinkedResourceTable }
 export default ResourcesSummary

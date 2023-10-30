@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
+import path from 'path'
 
 import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
@@ -14,6 +15,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
+import type { LinkedResourceTable } from 'src/pages/Resources/Summary'
 import { ResourceLinksTable } from 'src/pages/Resources/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
@@ -179,36 +181,62 @@ export default function RemoveForm({
       </Container>
     )
 
+  const linkedResourceTables: LinkedResourceTable[] = [
+    {
+      label: 'THESE LINKED RESOURCES WILL ALSO BE REMOVED',
+      operation: 'removed',
+      shouldRenderWithEmptyData: true,
+      baseUrl: `/projects/${projectId}/${collection}/${collectionId}/`,
+    },
+    {
+      label: 'THESE LINKED RESOURCES WILL ALSO BE UNLINKED',
+      operation: 'unlinked',
+      shouldRenderWithEmptyData: false,
+      baseUrl: `/projects/${projectId}/${collection}/${collectionId}/`,
+    },
+  ]
+
   return (
     <Container>
       <Text
         title={`Removing ${resourceHumanReadable}: ${resourceName}`}
         subTitle="It is important to remember that this action is definitive and there is no way to undo it."
       />
-      <ConditionalComponent condition={!!resourceLinkData[0]}>
-        <ResourceLinksTable
-          linkType="child"
-          resourceType={resourceType}
-          resourceId={int(currentResourceId)}
-          label="THESE LINKED RESOURCES WILL ALSO BE REMOVED"
-          loadingTableSkeleton={[
-            {
-              name: 'THESE LINKED RESOURCES WILL ALSO BE REMOVED',
-              rowVariation: RowVariation.BAR_EFFECT,
-            },
-            { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
-            {
-              name: '',
-              rowVariation: RowVariation.ONE_BUTTON_EFFECT,
-              alignEnd: true,
-            },
-          ]}
-          formatResourceUrl={({ resourceId, resourceType }) =>
-            `/projects/${projectId}/${collection}/${collectionId}/${resourceType}s/${resourceId}`
-          }
-          pathname={`/projects/${projectId}/${collection}/${collectionId}/${resourceType}/${resourceId}/linked-resources`}
-        />
-      </ConditionalComponent>
+
+      {linkedResourceTables.map(
+        ({ label, operation, shouldRenderWithEmptyData, baseUrl }) => (
+          <ResourceLinksTable
+            key={label}
+            linkType="child"
+            resourceType={resourceType}
+            resourceId={int(currentResourceId)}
+            label={label}
+            loadingTableSkeleton={[
+              {
+                name: label,
+                rowVariation: RowVariation.BAR_EFFECT,
+              },
+              { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
+              {
+                name: '',
+                rowVariation: RowVariation.ONE_BUTTON_EFFECT,
+                alignEnd: true,
+              },
+            ]}
+            formatResourceUrl={({ resourceId, resourceType }) =>
+              path.join(baseUrl, resourceType, resourceId)
+            }
+            pathname={path.join(
+              baseUrl,
+              String(resourceType),
+              String(resourceId),
+              'linked-resources'
+            )}
+            operation={operation}
+            shouldRenderWithEmptyData={shouldRenderWithEmptyData}
+          />
+        )
+      )}
 
       <form onSubmit={handleSubmit(onSubmit, onSubmitError)}>
         <ConditionalComponent condition={!!resourceLinkData[0]}>

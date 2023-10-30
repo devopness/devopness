@@ -85,10 +85,7 @@ function SubnetNew({ networkId }: SubnetNewProps) {
   )
 
   const { data: cloudProviderServices, regionAsFormOptions } =
-    useStaticCloudProviderServices(
-      network?.provision_input
-        ?.cloud_service_code as SdkModels.CloudProviderServiceCode
-    )
+    useStaticCloudProviderServices(network?.provision_input?.cloud_service_code)
 
   const chosenRegion = useFormMethods.watch('region')
   const subnetResourceType = cloudProviderServices?.data?.resource_types?.find(

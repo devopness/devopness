@@ -20,11 +20,12 @@ interface TableWrapperProps {
   smallContainer?: boolean
 }
 
-interface BaseTableProps {
+export interface BaseTableProps {
   empty: boolean
   smallContainer?: boolean
   disabledTable?: boolean
   thMaxWidth?: string
+  headerColor?: string
 }
 
 interface TableTrProps {
@@ -66,10 +67,11 @@ export const BaseTable = styled.table<BaseTableProps>`
   }
 
   th {
-    opacity: ${(props) => props.empty && 0.1};
+    opacity: ${(props) => props.empty && 0.2};
     padding: ${(props) => (props.smallContainer ? '0px 15px' : '10px 15px')};
     height: ${(props) => (props.smallContainer ? '42px' : 'auto')};
     max-width: ${(props) => props.thMaxWidth || 'none'};
+    color: ${(props) => props.headerColor || getColor('secondary')};
 
     text-align: left;
     text-transform: uppercase;

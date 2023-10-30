@@ -83,7 +83,8 @@ function NetworkAddForm({ environmentId }: NetworkFormProps) {
     const networkModelData: SdkModels.NetworkEnvironmentCreate = {
       name: name,
       provision_input: {
-        cloud_service_code: cloudProvider?.value.cloud_services[0].code,
+        cloud_service_code: cloudProvider?.value.cloud_services[0]
+          .code as unknown as SdkModels.ServerCloudServiceCode,
         credential_id: credential?.value.id,
         settings: {
           cidr_block: cidr_block,

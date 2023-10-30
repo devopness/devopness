@@ -10,6 +10,7 @@ import type {
 } from 'react-table'
 import { useTable, useExpanded } from 'react-table'
 
+import type { BaseTableProps } from './styled'
 import {
   TableWrapper,
   BaseTable,
@@ -19,7 +20,9 @@ import {
   TableCellValue,
 } from './styled'
 
-function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
+type TableProps<T extends object = {}> = TableOptions<T> &
+  Pick<BaseTableProps, 'headerColor'>
+function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
   const [
     dataTable,
     setDataTable,
@@ -74,6 +77,7 @@ function Table<T extends object = {}>(props: TableOptions<T>): ReactElement {
         smallContainer={props.smallContainer}
         disabledTable={props?.disabledTable}
         thMaxWidth={props?.headerMaxWidth}
+        headerColor={props?.headerColor}
         {...tableInstance.getTableProps()}
       >
         <thead>
