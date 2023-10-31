@@ -1,5 +1,7 @@
 import React from 'react'
 
+type WithOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>
+
 interface TypeGuardReadonlyArray<T> extends ReadonlyArray<T> {
   includes(searchElement: unknown, fromIndex?: number): searchElement is T
 }
@@ -29,5 +31,5 @@ function failWhenUndefined(value: any, message?: string) {
 
 const typedMemo: <T>(c: T) => T = React.memo
 
-export type { TypeGuardReadonlyArray }
+export type { TypeGuardReadonlyArray, WithOptional }
 export { isDefined, isObjectKeyValidator, failWhenUndefined, typedMemo }

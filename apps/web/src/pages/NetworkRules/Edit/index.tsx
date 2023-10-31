@@ -2,18 +2,20 @@ import React, { useEffect, useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
 
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import type { MutateNetworkRuleFormData } from 'src/pages/NetworkRules/New'
-import { directionOptions, BuildingStep } from 'src/pages/NetworkRules/New'
+import { BuildingStep } from 'src/pages/NetworkRules/New'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
 import { useStaticNetworkRules } from 'src/services/hooks/staticNetworkRules'
 import int from 'src/utils/int'
+import type { WithOptional } from 'src/utils/type-guards'
 
 interface EditNetworkRuleProps {
   projectId: string
@@ -37,15 +39,7 @@ function EditNetworkRulesForm() {
   } = useNetworkRule(int(networkRuleId))
   const returnToNetworkRule = () => navigate('../')
 
-  const { data: protocolData } = useStaticNetworkRules()
-  const protocolOptions: MutateNetworkRuleFormData['protocol'][] =
-    protocolData?.protocols.map((protocol) => ({
-      value: {
-        protocol: protocol.value,
-        defaults: protocol.defaults,
-      },
-      label: protocol.human_readable,
-    })) ?? []
+  const { dataOptions } = useStaticNetworkRules()
 
   const useFormMethods = useForm<MutateNetworkRuleFormData>({
     defaultValues: {
@@ -59,11 +53,14 @@ function EditNetworkRulesForm() {
     mode: 'onBlur',
   })
 
-  const onSubmit: SubmitHandler<MutateNetworkRuleFormData> = (data) => {
+  const onSubmit: SubmitHandler<
+    WithOptional<MutateNetworkRuleFormData, 'direction'>
+  > = (data) => {
     const networkModelData: SdkModels.NetworkRuleUpdate = {
       id: Number(networkRuleId),
       name: data.name,
-      direction: data.direction.value,
+      direction:
+        data?.direction?.value || SdkModels.NetworkRuleDirection.Inbound,
       protocol: data.protocol.value.protocol,
       cidr_block: data.cidr_block,
     }
@@ -84,8 +81,8 @@ function EditNetworkRulesForm() {
       component: (
         <BuildingStep
           readOnly={{ port: true }}
-          directionOptions={directionOptions}
-          protocolOptions={protocolOptions}
+          directionOptions={dataOptions.directions}
+          protocolOptions={dataOptions.protocols}
         />
       ),
       validateFields: [
@@ -124,11 +121,13 @@ function EditNetworkRulesForm() {
     useFormMethods.setValue('name', data?.name)
     useFormMethods.setValue(
       'direction',
-      directionOptions.find(({ value }) => value === data?.direction)
+      dataOptions.directions.find(({ value }) => value === data?.direction)
     )
     useFormMethods.setValue(
       'protocol',
-      protocolOptions.find(({ value }) => value.protocol === data?.protocol)
+      dataOptions.protocols.find(
+        ({ value }) => value.protocol === data?.protocol
+      )
     )
     useFormMethods.setValue('cidr_block', data?.cidr_block)
     useFormMethods.setValue('port', data?.port)

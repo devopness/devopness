@@ -20,8 +20,18 @@ const networkRuleOptionsStaticMock: SdkModels.NetworkRuleOptions = {
       defaults: { port: availablePorts },
     }
   }),
-  // TODO: create a mock for directions
-  directions: [],
+  directions: [
+    {
+      hint: 'Some super cool hint for inbound',
+      human_readable: capitalize(SdkModels.NetworkRuleDirection.Inbound),
+      value: SdkModels.NetworkRuleDirection.Inbound,
+    },
+    {
+      hint: 'Some super cool hint for outbound',
+      human_readable: capitalize(SdkModels.NetworkRuleDirection.Outbound),
+      value: SdkModels.NetworkRuleDirection.Outbound,
+    },
+  ],
 }
 
 export { networkRuleOptionsStaticMock }

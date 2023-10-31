@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
@@ -14,23 +14,13 @@ import Steppers from 'src/components/Forms/Steppers'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
 import { useStaticNetworkRules } from 'src/services/hooks/staticNetworkRules'
+import type { WithOptional } from 'src/utils/type-guards'
 
 type MutateNetworkRuleFormData = BuildingStepFormData
 
 interface CreateNetworkRuleProps {
   environmentId: string
 }
-
-const directionOptions = [
-  {
-    label: 'Inbound',
-    value: SdkModels.NetworkRuleDirection.Inbound,
-  },
-  {
-    label: 'Outbound',
-    value: SdkModels.NetworkRuleDirection.Outbound,
-  },
-]
 
 function CreateNetworkRulesForm() {
   const { environmentId } = useParams<CreateNetworkRuleProps>()
@@ -43,15 +33,7 @@ function CreateNetworkRulesForm() {
   const { openedEnvironment } = useEnvironments()
 
   const { add: addNetworkRule, isSubmitting } = useNetworkRule()
-  const { data: protocolData } = useStaticNetworkRules()
-  const protocolOptions: MutateNetworkRuleFormData['protocol'][] =
-    protocolData?.protocols.map((protocol) => ({
-      value: {
-        protocol: protocol.value,
-        defaults: protocol.defaults,
-      },
-      label: protocol.human_readable,
-    })) ?? []
+  const { dataOptions } = useStaticNetworkRules()
 
   const returnToNetworkRules = () => navigate('../')
 
@@ -67,10 +49,13 @@ function CreateNetworkRulesForm() {
     mode: 'onBlur',
   })
 
-  const onSubmit: SubmitHandler<MutateNetworkRuleFormData> = (data) => {
+  const onSubmit: SubmitHandler<
+    WithOptional<MutateNetworkRuleFormData, 'direction'>
+  > = (data) => {
     const networkModelData: SdkModels.NetworkRuleEnvironmentCreate = {
       name: data.name,
-      direction: data.direction.value,
+      direction:
+        data?.direction?.value || SdkModels.NetworkRuleDirection.Inbound,
       protocol: data.protocol.value.protocol,
       cidr_block: data.cidr_block,
       port: data.port,
@@ -91,8 +76,8 @@ function CreateNetworkRulesForm() {
       label: 'Building',
       component: (
         <BuildingStep
-          directionOptions={directionOptions}
-          protocolOptions={protocolOptions}
+          directionOptions={dataOptions.directions}
+          protocolOptions={dataOptions.protocols}
         />
       ),
       validateFields: [
@@ -104,6 +89,18 @@ function CreateNetworkRulesForm() {
       ],
     },
   ]
+
+  useEffect(() => {
+    useFormMethods.setValue(
+      'direction',
+      dataOptions.directions.find(
+        ({ value }) => value === SdkModels.NetworkRuleDirection.Inbound
+      )
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    dataOptions.directions,
+  ])
 
   const externalStepValidation = (stepNumber: number) => {
     const formValues: MutateNetworkRuleFormData = useFormMethods.getValues()
@@ -145,5 +142,5 @@ function CreateNetworkRulesForm() {
   )
 }
 
-export { BuildingStep, CreateNetworkRulesForm, directionOptions }
+export { BuildingStep, CreateNetworkRulesForm }
 export type { MutateNetworkRuleFormData }

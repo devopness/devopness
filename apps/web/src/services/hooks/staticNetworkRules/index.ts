@@ -2,6 +2,7 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from '../../devopness/api'
+import type { MutateNetworkRuleFormData } from 'src/pages/NetworkRules/New'
 
 const fetcher = async () =>
   devopnessApi.static.networkRuleOptions.getStaticNetworkRuleOptions()
@@ -23,11 +24,30 @@ function useStaticNetworkRules(
     options
   )
 
+  const protocolOptions: MutateNetworkRuleFormData['protocol'][] =
+    data?.data?.protocols.map((protocol) => ({
+      label: protocol.human_readable,
+      value: {
+        protocol: protocol.value,
+        defaults: protocol.defaults,
+      },
+    })) ?? []
+  const directionOptions: MutateNetworkRuleFormData['direction'][] =
+    data?.data?.directions.map((direction) => ({
+      label: direction.human_readable,
+      value: direction.value,
+    })) ?? []
+  const dataOptions = {
+    protocols: protocolOptions,
+    directions: directionOptions,
+  }
+
   return {
     data: data?.data,
     isLoading: !error && !data,
     isError: error,
     isValidating,
+    dataOptions,
   }
 }
 
