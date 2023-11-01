@@ -5,15 +5,16 @@ import useSWR from 'swr'
 
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
-const fetcher = async (sourceProviderId: number) => {
-  return devopnessApi.sourceProviders.getSourceProvider(sourceProviderId)
-}
+const fetcher = async (sourceProviderId: number) =>
+  devopnessApi.sourceProviders.getSourceProvider(sourceProviderId)
 
 const useSourceProvider = (
   sourceProviderId?: number,
   options: SWRConfiguration = {}
 ) => {
-  const { data, error, isValidating } = useSWR(
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
     sourceProviderId
       ? [
           sourceProviderId,
@@ -41,6 +42,7 @@ const useSourceProvider = (
   )
 
   return {
+    data: data?.data,
     sourceProvider: data?.data,
     pageCount: data?.pageCount,
     isLoading: !error && !data,
@@ -51,3 +53,4 @@ const useSourceProvider = (
 }
 
 export default useSourceProvider
+export { useSourceProvider }

@@ -5,9 +5,8 @@ import useSWR from 'swr'
 import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (projectId: number) => {
-  return devopnessApi.projects.getProject(projectId)
-}
+const fetcher = async (projectId: number) =>
+  devopnessApi.projects.getProject(projectId)
 
 const useProject = (
   projectId: number | undefined,
@@ -62,3 +61,4 @@ const useProject = (
 }
 
 export default useProject
+export { useProject }

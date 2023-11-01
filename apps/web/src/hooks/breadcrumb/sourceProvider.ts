@@ -1,30 +1,13 @@
-import { useEffect } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
-import type { HistoryLocationProps } from '../useLocation'
-import type { Route } from './'
-import { breadcrumbFetchOptions, navigateTo } from './'
-import { useUI } from 'src/app/redux/ui'
-import type { CrumbProps } from 'src/components/BreadCrumbs'
+import type { BreadcrumbGenerator } from './'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
-import { useSourceProviders } from 'src/redux/source-providers'
-import type { ProvidersData } from 'src/redux/source-providers/reducer'
-import useSourceProvider from 'src/services/hooks/sourceProvider'
-import int from 'src/utils/int'
-
-const ROUTES = [
-  '/profile/source-providers[/]?$',
-  '/profile/source-providers/add[/]?$',
-  '/profile/source-providers/[0-9]+[/]?$',
-  '/profile/source-providers/[0-9]+/remove[/]?$',
-]
+import { isDefined } from 'src/utils/type-guards'
 
 interface AddProviderList {
   label: string
@@ -32,52 +15,24 @@ interface AddProviderList {
   onClick: () => void
 }
 
-interface GetStaticDataType {
-  navigateBasePath: string
-  breadcrumbSourceProvider: CrumbProps
-  addProviderList: AddProviderList[]
-  breadcrumbsStyle: {
-    borderColor: string
-    backgroundColor: string
-  }
-}
-
-interface BreadcrumbList {
-  regex: string
-  data(
-    data: GetStaticDataType,
-    sourceProvider: SdkModels.SourceProvider,
-    setDeleteDialog: (open: boolean) => void
-  ): Route
-}
-
-const getStaticData = (
-  profile: SdkModels.User | undefined,
-  providers: ProvidersData
-): GetStaticDataType => {
-  const navigateBasePath = '/profile/source-providers'
-  const profileBreadcrumb = {
-    badge: {
-      bgColor: getColor('tailwind.gray.500'),
-      textColor: getColor('tailwind.white'),
-    },
-    label: profile?.name ?? 'Username',
-    onClick: navigateTo('/projects/'),
-    list: [],
-  }
+function generateAddProviderList(
+  sourceProviderConnectUrls: Parameters<
+    BreadcrumbGenerator['generate']
+  >[0]['sourceProviderConnectUrls']
+): AddProviderList[] {
   const handleLinkProvider = (
-    providerName: SdkModels.SocialAccountProvider
+    providerName: Extract<
+      `${SdkModels.SocialAccountProvider}`,
+      'github' | 'bitbucket' | 'gitlab'
+    >
   ) => {
-    if (providers.links) {
-      const selectedLinkProvider = providers.links[providerName]
-      window.location.replace(selectedLinkProvider)
-    }
+    if (!isDefined(sourceProviderConnectUrls)) return
+
+    const selectedLinkProvider = sourceProviderConnectUrls[providerName]
+    window.location.replace(selectedLinkProvider)
   }
-  const breadcrumbsStyle = {
-    borderColor: '#786efd',
-    backgroundColor: '#f2f2fa',
-  }
-  const addProviderList: AddProviderList[] = [
+
+  return [
     {
       label: 'Bitbucket',
       icon: { name: 'bitbucket' },
@@ -95,24 +50,16 @@ const getStaticData = (
       onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Github),
     },
   ]
-
-  return {
-    navigateBasePath,
-    breadcrumbsStyle,
-    addProviderList,
-    breadcrumbSourceProvider: profileBreadcrumb,
-  }
 }
 
-const getSourceProviderBreadcrumb = (): BreadcrumbList[] => [
+export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/profile/source-providers[/]?$',
-    data: (data) => ({
-      regex: '/profile/source-providers[/]?$',
+    generate: ({ staticData: data, sourceProviderConnectUrls }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbSourceProvider,
+          ...data.sharedBreadcrumbs,
           { label: 'Source Providers', list: [], onClick: () => {} },
         ],
         subcrumbs: [
@@ -124,7 +71,7 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => [
             backgroundColor: getColor('provider'),
             borderColor: getColor('provider'),
             typeAction: SubMenuButtonType.Dropdown,
-            list: data.addProviderList,
+            list: generateAddProviderList(sourceProviderConnectUrls),
           },
         ],
       },
@@ -132,19 +79,18 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => [
   },
   {
     regex: '/profile/source-providers/add[/]?$',
-    data: (data) => ({
-      regex: '/profile/source-providers/add[/]?$',
+    generate: ({ staticData: data, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbSourceProvider,
+          ...data.sharedBreadcrumbs,
           { label: 'Source Providers', list: [], onClick: () => {} },
         ],
         subcrumbs: [
           {
             label: 'All source providers',
             list: [],
-            onClick: navigateTo('/profile/source-providers/'),
+            onClick: () => navigate('/profile/source-providers/'),
           },
           { label: 'Add', list: [] },
         ],
@@ -154,31 +100,33 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => [
   },
   {
     regex: '/profile/source-providers/[0-9]+[/]?$',
-    data: (data, sourceProvider) => ({
-      regex: '/profile/source-providers/[0-9]+[/]?$',
+    generate: ({
+      staticData: data,
+      navigate,
+      sourceProviderId,
+      sourceProviderUserNickname,
+    }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbSourceProvider,
+          ...data.sharedBreadcrumbs,
           {
             label: 'Source Providers',
             list: [],
-            onClick: navigateTo(`${data.navigateBasePath}/`),
+            onClick: () => navigate(data.navigateBasePath),
           },
         ],
-        subcrumbs: sourceProvider
-          ? [
+        subcrumbs: [
+          {
+            label: sourceProviderUserNickname,
+            list: [
               {
-                label: sourceProvider.provider_user_nickname,
-                list: [
-                  {
-                    label: 'All source providers',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
-                  },
-                ],
+                label: 'All source providers',
+                onClick: () => navigate(data.navigateBasePath),
               },
-            ]
-          : [],
+            ],
+          },
+        ],
         submenuButtons: [
           {
             buttonType: ButtonType.OutlinedAuxiliary,
@@ -189,96 +137,49 @@ const getSourceProviderBreadcrumb = (): BreadcrumbList[] => [
             list: [
               {
                 label: 'Remove',
-                onClick: navigateTo(
-                  `${data.navigateBasePath}/${sourceProvider?.id}/remove/`
-                ),
+                onClick: () =>
+                  navigate(
+                    path.join(data.navigateBasePath, sourceProviderId, 'remove')
+                  ),
                 color: Colors.failed,
               },
             ],
           },
         ],
-        deleteDialog: {
-          module: 'source-providers',
-        },
       },
     }),
   },
   {
     regex: '/profile/source-providers/[0-9]+/remove[/]?$',
-    data: (data, sourceProvider) => ({
-      regex: '/profile/source-providers/[0-9]+/remove[/]?$',
+    generate: ({ staticData: data, navigate, sourceProviderUserNickname }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbSourceProvider,
+          ...data.sharedBreadcrumbs,
           {
             label: 'Source Providers',
             list: [],
-            onClick: navigateTo(`${data.navigateBasePath}/`),
+            onClick: () => navigate(data.navigateBasePath),
           },
         ],
-        subcrumbs: sourceProvider
-          ? [
+        subcrumbs: [
+          {
+            label: sourceProviderUserNickname,
+            list: [
               {
-                label: `${sourceProvider.provider_user_nickname}`,
-                list: [
-                  {
-                    label: 'All source providers',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
-                  },
-                ],
-                link: { url: data.navigateBasePath },
+                label: 'All source providers',
+                onClick: () => navigate(data.navigateBasePath),
               },
-              {
-                label: 'Remove',
-                list: [],
-              },
-            ]
-          : [],
+            ],
+            link: { url: data.navigateBasePath },
+          },
+          {
+            label: 'Remove',
+            list: [],
+          },
+        ],
         submenuButtons: [],
-        deleteDialog: {
-          module: 'source-providers',
-        },
       },
     }),
   },
-]
-
-export const useSourceProviderBreadcrumb = (
-  { sourceProviderId }: Params,
-  profile: SdkModels.User | undefined,
-  location: HistoryLocationProps
-) => {
-  const { setBreadcrumb } = useBreadcrumb()
-  const { setDeleteDialog } = useUI()
-  const { providers } = useSourceProviders()
-  const { sourceProvider } = useSourceProvider(
-    int(sourceProviderId),
-    breadcrumbFetchOptions
-  )
-  useEffect(() => {
-    const isCurrentRoute = ROUTES.some((route) =>
-      location.pathname.match(route)
-    )
-    if (isCurrentRoute) {
-      const routeOptions = getSourceProviderBreadcrumb()
-
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
-
-      const genericData = getStaticData(profile, providers)
-      setBreadcrumb({
-        ...currentOptions.data(genericData, sourceProvider, setDeleteDialog),
-        path: location.pathname,
-      })
-    }
-  }, [
-    profile?.id,
-    location,
-    sourceProvider,
-    sourceProviderId,
-    providers,
-  ])
-  return {}
-}
+] as const

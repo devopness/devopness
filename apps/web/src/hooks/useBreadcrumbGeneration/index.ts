@@ -1,0 +1,350 @@
+import { useMemo } from 'react'
+
+import type { NavigateFn } from '@reach/router'
+import { useNavigate } from '@reach/router'
+
+import { ResourceTypes } from 'src/constants/resourceTypes'
+import { breadcrumbFetchOptions, getStaticData } from 'src/hooks/breadcrumb'
+import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
+import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
+import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
+import { breadcrumb as cloudProviderBreadcrumbs } from 'src/hooks/breadcrumb/cloudProvider'
+import { useCronJobBreadcrumb } from 'src/hooks/breadcrumb/cronJob'
+import { useDaemonsBreadcrumb } from 'src/hooks/breadcrumb/daemon'
+import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
+import { useEnvironmentBreadcrumb } from 'src/hooks/breadcrumb/environment'
+import { useNetworkRuleBreadcrumb } from 'src/hooks/breadcrumb/networkRule'
+import { useNetworkBreadcrumb } from 'src/hooks/breadcrumb/networks'
+import { useNotFoundBreadcrumb } from 'src/hooks/breadcrumb/notFound'
+import { useProjectsBreadcrumb } from 'src/hooks/breadcrumb/projects'
+import { useRoleBreadcrumb } from 'src/hooks/breadcrumb/roles'
+import { useServersBreadcrumb } from 'src/hooks/breadcrumb/servers'
+import { useServiceBreadcrumb } from 'src/hooks/breadcrumb/service'
+import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/sourceProvider'
+import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
+import { breadcrumb as teamInvitationsBreadcrumbs } from 'src/hooks/breadcrumb/teamInvitation'
+import { useTeamMemberBreadcrumb } from 'src/hooks/breadcrumb/teamMember'
+import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
+import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
+import useLocation from 'src/hooks/useLocation'
+import { useRoutes } from 'src/redux/routes'
+import type { Params } from 'src/redux/routes/reducer'
+import { useSourceProviders } from 'src/redux/source-providers'
+import type { ProvidersData } from 'src/redux/source-providers/reducer'
+import { useCredential } from 'src/services/hooks/credential'
+import { useProfile } from 'src/services/hooks/profile'
+import { useProject } from 'src/services/hooks/project'
+import { useSourceProvider } from 'src/services/hooks/sourceProvider'
+import { useUserUrls } from 'src/services/hooks/user/userUrls'
+import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
+
+const useBreadcrumbGeneration = () => {
+  const {
+    routes: { params },
+  } = useRoutes()
+  const { location } = useLocation()
+  const { profile } = useProfile({ revalidateOnFocus: false })
+  const filterParams = (
+    params: Params | null,
+    expectedResources: {
+      collection?: string
+      resourceType?: string
+      subResourceType?: string
+    }
+  ): Params => {
+    if (
+      params?.collection !== expectedResources?.collection &&
+      params?.collection
+    ) {
+      return {
+        ...params,
+        collectionId: undefined,
+        resourceId: undefined,
+        subResourceId: undefined,
+      }
+    }
+
+    if (
+      (params?.resourceType || params?.resource) !==
+        expectedResources?.resourceType &&
+      (params?.resourceType || params?.resource)
+    ) {
+      return { ...params, resourceId: undefined, subResourceId: undefined }
+    }
+
+    if (
+      params?.subResourceType !== expectedResources?.subResourceType &&
+      params?.subResourceType
+    ) {
+      return { ...params, subResourceId: undefined }
+    }
+
+    return params || {}
+  }
+
+  useTeamBreadcrumb(
+    filterParams(params, { collection: ResourceTypes.teams }),
+    profile,
+    location
+  )
+  useActionBreadcrumb(params || {})
+  useDeploymentBreadcrumb(params || {})
+  useProjectsBreadcrumb(params || {}, location)
+  useEnvironmentBreadcrumb(
+    filterParams(params, { collection: ResourceTypes.environments }),
+    location
+  )
+  useApplicationBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.applications,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useNetworkRuleBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes['network-rules'],
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useNetworkBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.networks,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useSshKeysBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes['ssh-keys'],
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useServiceBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.services,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useCronJobBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.cronjobs,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useDaemonsBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.daemons,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useServersBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.environments,
+      resourceType: ResourceTypes.servers,
+      subResourceType: params?.subResourceType,
+    }),
+    profile,
+    location
+  )
+  useTeamBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.teams,
+    }),
+    profile,
+    location
+  )
+  useRoleBreadcrumb(
+    filterParams(params, { collection: ResourceTypes.roles }),
+    profile,
+    location
+  )
+  useTeamMemberBreadcrumb(
+    filterParams(params, {
+      collection: ResourceTypes.teams,
+      resourceType: ResourceTypes.members,
+    }),
+    profile,
+    location
+  )
+  useNotFoundBreadcrumb()
+
+  return null
+}
+
+type breadcrumbResourceType = Parameters<
+  typeof getStaticData
+>[0]['resourceType']
+
+const BREADCRUMBS = cloudProviderBreadcrumbs.concat(
+  sourceProviderBreadcrumbs,
+  teamInvitationsBreadcrumbs,
+  billingBreadcrumbs
+)
+
+function getResourceType(pathname: string): breadcrumbResourceType {
+  const formattedPathname = pathname.endsWith('/')
+    ? pathname.slice(0, -1)
+    : pathname
+
+  if (formattedPathname == '/projects') return 'projects'
+  if (formattedPathname == '/profile/cloud-providers') return 'cloud-providers'
+  if (formattedPathname == '/profile/source-providers')
+    return 'source-providers'
+  if (formattedPathname == '/profile/teams/invitations')
+    return 'team-invitations'
+  if (formattedPathname == '/profile/billing') return 'billings'
+
+  return '' as breadcrumbResourceType
+}
+
+type UseBreadcrumbCoreProps = {
+  resourceType: breadcrumbResourceType
+  params: Params | null
+  project: ReturnType<typeof useProject>['data']
+  profile: ReturnType<typeof useProfile>['data']
+  credential: ReturnType<typeof useCredential>['data']
+  sourceProvider: ReturnType<typeof useSourceProvider>['data']
+  userUrls: ReturnType<typeof useUserUrls>['data']
+  providers: Pick<ProvidersData, 'links'>
+  isProjectOwner: boolean
+  navigate: NavigateFn
+}
+
+/**
+ * `useBreadcrumb` core functionalities, created for testing purposes
+ */
+function useBreadcrumbCore({
+  resourceType,
+  params,
+  project,
+  profile,
+  isProjectOwner,
+  navigate,
+  credential,
+  sourceProvider,
+  providers,
+  userUrls,
+}: UseBreadcrumbCoreProps) {
+  const userSettingsResources: readonly breadcrumbResourceType[] = [
+    'cloud-providers',
+    'source-providers',
+    'team-invitations',
+    'billings',
+  ] as const
+
+  const staticData = getStaticData({
+    resourceType,
+    project,
+    ownerName: profile?.name,
+    isProjectOwner:
+      userSettingsResources.includes(resourceType) || isProjectOwner,
+  })
+
+  const currentBreadcrumb = BREADCRUMBS.find(({ regex: route }) =>
+    window.location.pathname.match(route)
+  )
+  const generatedBreadcrumb = useMemo(
+    () =>
+      currentBreadcrumb?.generate({
+        staticData,
+        project,
+        navigate,
+        userUrls,
+        credentialId: params?.credentialId ?? '',
+        credentialName: credential?.name ?? 'Credential',
+        sourceProviderId: params?.sourceProviderId ?? '',
+        sourceProviderUserNickname:
+          sourceProvider?.provider_user_nickname ?? 'Nickname',
+        sourceProviderConnectUrls: providers.links ?? undefined,
+        projectId: params?.projectId ?? '',
+        projectName: project?.name ?? 'Project',
+        environment: undefined,
+        environmentId: '',
+        teamId: '',
+        environmentName: '',
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      currentBreadcrumb,
+      params,
+      project,
+      credential,
+      sourceProvider,
+      providers,
+      userUrls,
+      staticData,
+    ]
+  )
+
+  return {
+    data: generatedBreadcrumb,
+    isLoading: !isDefined(generatedBreadcrumb),
+  }
+}
+
+function useBreadcrumb() {
+  /** call old hook while transitioning to the new pattern
+   * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
+   */
+  useBreadcrumbGeneration()
+
+  const resourceType = getResourceType(location.pathname)
+
+  const navigate = useNavigate()
+  const {
+    routes: { params },
+  } = useRoutes()
+
+  const { data: project } = useProject(
+    int(params?.projectId),
+    breadcrumbFetchOptions
+  )
+  const { data: userUrls } = useUserUrls(breadcrumbFetchOptions)
+  const { data: isProjectOwner } = useIsProjectOwner()
+  const { profile } = useProfile({ revalidateOnFocus: false })
+  const { data: credential } = useCredential(
+    int(params?.credentialId),
+    breadcrumbFetchOptions
+  )
+  const { providers } = useSourceProviders()
+  const { sourceProvider } = useSourceProvider(
+    int(params?.sourceProviderId),
+    breadcrumbFetchOptions
+  )
+  const result = useBreadcrumbCore({
+    resourceType,
+    params,
+    project,
+    profile,
+    credential,
+    sourceProvider,
+    userUrls,
+    providers,
+    isProjectOwner,
+    navigate,
+  })
+  return result
+}
+
+export { getResourceType, useBreadcrumbCore, useBreadcrumb }

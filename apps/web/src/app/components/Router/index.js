@@ -15,7 +15,6 @@ import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
 import { useNotifications } from 'src/hooks/notification'
-import useBreadcrumbGeneration from 'src/hooks/useBreadcrumbGeneration'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
 import NotFound from 'src/pages/404'
@@ -101,7 +100,6 @@ const trackPageView = (pageName) => {
 
 function App({ children, location }) {
   const { isLogged } = useAuth()
-  useBreadcrumbGeneration()
   const values = useGlobalConfig()
   const { data: isProjectOwner } = useIsProjectOwner()
   const { requireUserPayment, paymentRequired } = useAuth()

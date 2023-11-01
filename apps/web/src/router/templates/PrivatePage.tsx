@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react'
-import React, { Suspense, Fragment, useEffect, useMemo } from 'react'
+import React, { Suspense, useEffect } from 'react'
 
 import { navigate } from '@reach/router'
 
@@ -13,8 +13,8 @@ import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { useBreadcrumb } from 'src/redux/breadcrumb'
-import DeleteDialogUtils from 'src/utils/DeleteDialogUtils'
+import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
+import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 
 interface PrivatePageProps {}
 
@@ -22,12 +22,18 @@ const navigateToProjects = () => {
   navigate('/projects/')
 }
 
-const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
+function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const { isPolling, startPolling, stopPolling } = useActions()
   const { profile, fetchProfile } = useProfile()
-  const { currentBreadcrumb } = useBreadcrumb()
+  /** call old breadcrumb hook while transitioning to the new pattern
+   * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
+   */
+  const { currentBreadcrumb: reduxBreadcrumb } = useBreadcrumbFromRedux()
+  const { data: hookBreadcrumb } = useBreadcrumb()
+  const currentBreadcrumb = hookBreadcrumb || reduxBreadcrumb
+  const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
 
-  useEffect(function initialize() {
+  useEffect(() => {
     // Here analytics is tracking direct access to a page by typing the browser
     // URL or reloading the current browser window. Navigation to a page is
     // tracked in other parts of the code that calls `Analytics.track`
@@ -46,27 +52,12 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
     }
   }, [])
 
-  const deleteDialogUtils: JSX.Element = useMemo(() => {
-    if (currentBreadcrumb.meta?.deleteDialog) {
-      return (
-        <DeleteDialogUtils
-          deleteDialog={currentBreadcrumb.meta?.deleteDialog}
-        />
-      )
-    }
-    return <Fragment />
-  }, [
-    currentBreadcrumb,
-  ])
-
   return (
     <GridPrivatePages>
       <Nav>
         <Avatar />
         <BreadCrumbs
-          isLoading={
-            currentBreadcrumb.isLoading || currentBreadcrumb.isValidating
-          }
+          isLoading={isLoading}
           backgroundColor={
             currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
           }
@@ -84,10 +75,7 @@ const PrivatePage = ({ children }: PropsWithChildren<PrivatePageProps>) => {
         />
       </Nav>
       <Suspense fallback={<LoadStarship />}>
-        <PageContainer>
-          {deleteDialogUtils}
-          {children}
-        </PageContainer>
+        <PageContainer>{children}</PageContainer>
       </Suspense>
       <Footer>
         <Img

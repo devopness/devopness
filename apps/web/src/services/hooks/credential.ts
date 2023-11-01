@@ -6,13 +6,16 @@ import useSWR from 'swr'
 
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 
-const fetcher = async (credentialId: number) => devopnessApi.credentials.getCredential(credentialId)
+const fetcher = async (credentialId: number) =>
+  devopnessApi.credentials.getCredential(credentialId)
 
 const useCredential = (
   credentialId?: number,
   options: SWRConfiguration = {}
 ) => {
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
     credentialId
       ? [
           credentialId,
@@ -45,6 +48,7 @@ const useCredential = (
   )
 
   return {
+    data: data?.data,
     credential: data?.data,
     pageCount: data?.pageCount,
     isLoading: !error && !data,
@@ -55,3 +59,4 @@ const useCredential = (
 }
 
 export default useCredential
+export { useCredential }

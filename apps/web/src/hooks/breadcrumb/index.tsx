@@ -67,6 +67,19 @@ interface BreadcrumbGenerateProps {
   environmentId: string
   environmentName: string
   teamId: string
+  credentialId: string
+  credentialName: string
+  sourceProviderId: string
+  sourceProviderUserNickname: string
+  sourceProviderConnectUrls:
+    | Record<
+        Extract<
+          `${SdkModels.SocialAccountProvider}`,
+          'github' | 'bitbucket' | 'gitlab'
+        >,
+        string
+      >
+    | undefined
   navigate: NavigateFn
 }
 
@@ -81,12 +94,16 @@ type BreadcrumbType =
   | 'billing'
   | 'deployment'
   | 'environment'
+  | 'cloud-provider'
+  | 'source-provider'
+  | 'team-invitation'
 type BreadcrumbTypePlural = `${BreadcrumbType}s`
 
 interface BreadcrumbStaticDataProps {
   resourceType: BreadcrumbTypePlural
   project: SdkModels.Project | undefined
   isProjectOwner: boolean
+  ownerName?: string
 }
 
 const breadcrumbFetchOptions = {
@@ -107,26 +124,41 @@ const navigateTo =
   }
 
 interface GetProfileBreadcrumbProps {
-  project?: SdkModels.ProjectRelation
-  isProjectOwner?: boolean
+  project: SdkModels.ProjectRelation | undefined
+  isProjectOwner: boolean
+  ownerName?: string
 }
 
-const getProfileBreadcrumb = ({
-  project,
+interface GetProfileBreadcrumbParamsOptions {
+  /** @deprecated use `getProfileBreadcrumb({ ownerName, isProjectOwner })` instead */
+  (props: GetProfileBreadcrumbProps): CrumbProps
+
+  (props: Omit<GetProfileBreadcrumbProps, 'project'>): CrumbProps
+}
+
+const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
+  ownerName,
   isProjectOwner,
-}: GetProfileBreadcrumbProps): CrumbProps => ({
-  badge: {
-    bgColor: isProjectOwner
-      ? getColor('tailwind.gray.500')
-      : getColor('tailwind.orange.400'),
-    textColor: isProjectOwner
-      ? getColor('tailwind.white')
-      : getColor('tailwind.gray.500'),
-  },
-  label: project?.created_by_user?.name ?? 'Username',
-  onClick: navigateTo('/projects'),
-  list: [],
-})
+  ...props
+}): CrumbProps => {
+  const label =
+    ('project' in props ? props.project?.created_by_user.name : ownerName) ??
+    'Username'
+
+  return {
+    badge: {
+      bgColor: isProjectOwner
+        ? getColor('tailwind.gray.500')
+        : getColor('tailwind.orange.400'),
+      textColor: isProjectOwner
+        ? getColor('tailwind.white')
+        : getColor('tailwind.gray.500'),
+    },
+    label,
+    onClick: navigateTo('/projects'),
+    list: [],
+  }
+}
 
 interface CrumbConfigurationOptionProps {
   label: string
@@ -294,6 +326,36 @@ const getCrumbConfigurationOption = (
         navigationPath: 'environments',
         resourceType: undefined,
       }
+    case 'cloud-provider':
+      return {
+        label: 'Cloud Provider',
+        breadcrumbsStyle: {
+          borderColor: '#786efd',
+          backgroundColor: '#f2f2fa',
+        },
+        navigationPath: 'cloud-providers',
+        resourceType: undefined,
+      }
+    case 'source-provider':
+      return {
+        label: 'Source Provider',
+        breadcrumbsStyle: {
+          borderColor: '#786efd',
+          backgroundColor: '#f2f2fa',
+        },
+        navigationPath: 'source-providers',
+        resourceType: undefined,
+      }
+    case 'team-invitation':
+      return {
+        label: 'Team Invitation',
+        breadcrumbsStyle: {
+          borderColor: '#786efd',
+          backgroundColor: '#f2f2fa',
+        },
+        navigationPath: 'team-invitations',
+        resourceType: undefined,
+      }
     default:
       return crumbDefault
   }
@@ -391,6 +453,8 @@ const GET_BASE_PATH = {
     isDefined(project)
       ? path.join('/', 'projects', String(project.id), 'environments')
       : '',
+  'cloud-provider': () => '/profile/cloud-providers',
+  'source-provider': () => '/profile/source-providers',
 } as const
 
 function getBaseNavigationPath(
@@ -439,12 +503,13 @@ function getStaticData({
   resourceType,
   project,
   isProjectOwner,
+  ownerName,
 }: BreadcrumbStaticDataProps) {
   const resourceTypeMapped = resourceType.slice(0, -1) as BreadcrumbType
 
   const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypeMapped)
   const profileBreadcrumb = getProfileBreadcrumb({
-    project,
+    ownerName: project?.created_by_user?.name ?? ownerName,
     isProjectOwner,
   })
   const navigateBasePath = getBaseNavigationPath(resourceTypeMapped)({

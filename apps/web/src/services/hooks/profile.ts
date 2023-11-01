@@ -1,17 +1,19 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async () => devopnessApi.users.getUserMe()
+
 function useProfile(options: SWRConfiguration = {}) {
-  const { data, error } = useSWR<ApiResponse<SdkModels.User>>(
+  const { data, error } = useSWR<Awaited<ReturnType<typeof fetcher>>>(
     `profile`,
     fetcher,
     options
   )
 
   return {
+    data: data?.data,
     profile: data?.data,
     isLoading: !error && !data,
     isError: error,
@@ -19,3 +21,4 @@ function useProfile(options: SWRConfiguration = {}) {
 }
 
 export default useProfile
+export { useProfile }

@@ -600,6 +600,11 @@ export const useEnvironmentBreadcrumb = (
         teamId: teamId ? String(teamId) : '',
         userUrls: undefined,
         navigate,
+        sourceProviderId: '',
+        sourceProviderUserNickname: '',
+        sourceProviderConnectUrls: undefined,
+        credentialId: '',
+        credentialName: '',
       }),
       path: location.pathname,
     })

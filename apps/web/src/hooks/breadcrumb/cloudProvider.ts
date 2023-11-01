@@ -1,82 +1,19 @@
-import { useEffect } from 'react'
-
-import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
-import type { HistoryLocationProps } from '../useLocation'
-import type { Route } from './'
-import { breadcrumbFetchOptions, navigateTo } from './'
-import { useUI } from 'src/app/redux/ui'
-import type { CrumbProps } from 'src/components/BreadCrumbs'
+import type { BreadcrumbGenerator } from './'
 import { ButtonType } from 'src/components/Button'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
-import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
-import useCredential from 'src/services/hooks/credential'
-import int from 'src/utils/int'
 
-const ROUTES = [
-  '/profile/cloud-providers[/]?$',
-  '/profile/cloud-providers/add[/]?$',
-  '/profile/cloud-providers/[0-9]+[/]?$',
-  '/profile/cloud-providers/[0-9]+/remove[/]?$',
-]
-
-interface GetStaticDataType {
-  navigateBasePath: string
-  breadcrumbCloudProvider: CrumbProps
-  breadcrumbsStyle: {
-    borderColor: string
-    backgroundColor: string
-  }
-}
-
-interface BreadcrumbList {
-  regex: string
-  data(
-    data: GetStaticDataType,
-    credential: SdkModels.Credential,
-    setDeleteDialog: (open: boolean) => void
-  ): Route
-}
-
-const getStaticData = (
-  profile: SdkModels.User | undefined
-): GetStaticDataType => {
-  const navigateBasePath = '/profile/cloud-providers'
-  const profileBreadcrumb = {
-    badge: {
-      bgColor: getColor('tailwind.gray.500'),
-      textColor: getColor('tailwind.white'),
-    },
-    label: profile?.name ?? 'Username',
-    onClick: navigateTo('/projects'),
-    list: [],
-  }
-
-  const breadcrumbsStyle = {
-    borderColor: '#786efd',
-    backgroundColor: '#f2f2fa',
-  }
-
-  return {
-    navigateBasePath,
-    breadcrumbsStyle,
-    breadcrumbCloudProvider: profileBreadcrumb,
-  }
-}
-
-const getCloudProviderBreadcrumb = (): BreadcrumbList[] => [
+export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/profile/cloud-providers[/]?$',
-    data: (data) => ({
-      regex: '/profile/cloud-providers[/]?$',
+    generate: ({ staticData: data, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbCloudProvider,
+          ...data.sharedBreadcrumbs,
           { label: 'Cloud Providers', list: [], onClick: () => {} },
         ],
         subcrumbs: [
@@ -91,7 +28,7 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => [
             backgroundColor: getColor('provider'),
             borderColor: getColor('provider'),
             typeAction: SubMenuButtonType.Link,
-            onClick: navigateTo(`${data.navigateBasePath}/add/`),
+            onClick: () => navigate(path.join(data.navigateBasePath, 'add')),
           },
         ],
       },
@@ -99,12 +36,11 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => [
   },
   {
     regex: '/profile/cloud-providers/add[/]?$',
-    data: (data) => ({
-      regex: '/profile/cloud-providers/add[/]?$',
+    generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbCloudProvider,
+          ...data.sharedBreadcrumbs,
           { label: 'Cloud Providers', list: [], onClick: () => {} },
         ],
         subcrumbs: [
@@ -121,35 +57,38 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => [
   },
   {
     regex: '/profile/cloud-providers/[0-9]+[/]?$',
-    data: (data, credential) => ({
-      regex: '/profile/cloud-providers/[0-9]+[/]?$',
+    generate: ({
+      staticData: data,
+      navigate,
+      credentialName,
+      credentialId,
+    }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbCloudProvider,
+          ...data.sharedBreadcrumbs,
           {
             label: 'Cloud Providers',
             list: [],
-            onClick: navigateTo(`${data.navigateBasePath}/`),
+            onClick: () => navigate(data.navigateBasePath),
           },
         ],
-        subcrumbs: credential
-          ? [
+        subcrumbs: [
+          {
+            label: credentialName,
+            list: [
               {
-                label: `${credential?.name}`,
-                list: [
-                  {
-                    label: 'All cloud providers',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
-                  },
-                  {
-                    label: 'Add cloud provider',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
+                label: 'All cloud providers',
+                onClick: () => navigate(data.navigateBasePath),
               },
-            ]
-          : [],
+              {
+                label: 'Add cloud provider',
+                onClick: () =>
+                  navigate(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+          },
+        ],
         submenuButtons: [
           {
             buttonType: ButtonType.OutlinedAuxiliary,
@@ -160,97 +99,58 @@ const getCloudProviderBreadcrumb = (): BreadcrumbList[] => [
             list: [
               {
                 label: 'Remove',
-                onClick: navigateTo(
-                  `${data.navigateBasePath}/${credential?.id}/remove`
-                ),
+                onClick: () =>
+                  navigate(
+                    path.join(data.navigateBasePath, credentialId, 'remove')
+                  ),
                 color: Colors.failed,
               },
             ],
           },
         ],
-        deleteDialog: {
-          module: 'cloud-providers',
-        },
       },
     }),
   },
   {
     regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
-    data: (data, credential) => ({
-      regex: '/profile/cloud-providers/[0-9]+/remove[/]?$',
+    generate: ({
+      staticData: data,
+      navigate,
+      credentialName,
+      credentialId,
+    }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          data.breadcrumbCloudProvider,
+          ...data.sharedBreadcrumbs,
           {
             label: 'Cloud Providers',
             list: [],
-            onClick: navigateTo(`${data.navigateBasePath}/`),
+            onClick: () => navigate(data.navigateBasePath),
           },
         ],
-        subcrumbs: credential
-          ? [
+        subcrumbs: [
+          {
+            label: credentialName,
+            list: [
               {
-                label: `${credential?.name}`,
-                list: [
-                  {
-                    label: 'All cloud providers',
-                    onClick: navigateTo(`${data.navigateBasePath}/`),
-                  },
-                  {
-                    label: 'Add cloud provider',
-                    onClick: navigateTo(`${data.navigateBasePath}/add/`),
-                  },
-                ],
-                link: {
-                  url: path.join(data.navigateBasePath, String(credential.id)),
-                },
+                label: 'All cloud providers',
+                onClick: () => navigate(data.navigateBasePath),
               },
-              { label: 'Remove', list: [] },
-            ]
-          : [],
+              {
+                label: 'Add cloud provider',
+                onClick: () =>
+                  navigate(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, credentialId),
+            },
+          },
+          { label: 'Remove', list: [] },
+        ],
         submenuButtons: [],
-        deleteDialog: {
-          module: 'cloud-providers',
-        },
       },
     }),
   },
-]
-
-export const useCloudProviderBreadcrumb = (
-  { credentialId }: Params,
-  profile: SdkModels.User | undefined,
-  location: HistoryLocationProps
-) => {
-  const { setBreadcrumb } = useBreadcrumb()
-  const { setDeleteDialog } = useUI()
-  const { credential } = useCredential(
-    int(credentialId),
-    breadcrumbFetchOptions
-  )
-  useEffect(() => {
-    const isCurrentRoute = ROUTES.some((route) =>
-      location.pathname.match(route)
-    )
-    if (isCurrentRoute) {
-      const routeOptions = getCloudProviderBreadcrumb()
-
-      const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
-      ) as BreadcrumbList
-
-      const genericData = getStaticData(profile)
-      setBreadcrumb({
-        ...currentOptions.data(genericData, credential, setDeleteDialog),
-        path: location.pathname,
-      })
-    }
-  }, [
-    profile?.id,
-    location,
-    credential,
-    credentialId,
-  ])
-  return {}
-}
+] as const

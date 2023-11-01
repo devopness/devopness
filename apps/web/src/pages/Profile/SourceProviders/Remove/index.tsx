@@ -92,7 +92,7 @@ const SourceProviderRemove = ({
     await removeSourceProvider(
       Number(sourceProviderId),
       () => {
-        notifySuccess(`${sourceProvider.provider_user_nickname} removed.`)
+        notifySuccess(`${sourceProvider?.provider_user_nickname} removed.`)
         backToSourceProviderList()
       },
       (err: SdkExceptions.ErrorResponseData) => {
