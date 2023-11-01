@@ -41,19 +41,16 @@ const theme = {
 
     success50: '#0CD356',
     success40: '#9EEDBB',
-    success30: '#B6F2CC',
     success20: '#CEF6DD',
     success10: '#EDF9EE',
 
     progress50: '#FDB762',
     progress40: '#FEE2C0',
-    progress30: '#FEE9D0',
     progress20: '#FFF1E0',
     progress10: '#FFF6EF',
 
     failed50: '#FD595C',
     failed40: '#FEBDBE',
-    failed30: '#FECDCE',
     failed20: '#FFDEDE',
     failed10: '#FFE8E8',
 
@@ -67,25 +64,14 @@ const theme = {
     gray: '#ABB4C5',
     grayBackground: '#F5F6FF',
 
-    queued50: '#3f56d9',
-    queued40: '#C1C7F4',
-    queued30: '#CED4F6',
-    queued20: '#EAECFC',
-
-    red40: '#F67771',
-    red20: '#FFF3F3',
-
     error: '#fd595c',
     lightError: '#FFDEDE',
     alert: '#fff793',
     white: '#FFFFFF',
-    black: '#000000',
     none: 'none',
     stroke: '#E3E8F9',
     modalHeader: '#F3F7FE',
     background: '#f8faff',
-    avatarStroke: '#ff8700',
-    basic: '#9498a2',
     transparent: 'transparent',
 
     environment: '#FF8700',
@@ -117,10 +103,6 @@ const theme = {
 
     loadingSkeleton: '#DFE4FD',
 
-    provider_gitHub: '#221E1B',
-    provider_gitLab: '#694DBF',
-    provider_bitbucket: '#0747A6',
-
     // NOTE: the object below follows a token syntax like TailwindCSS,
     // and will be migrated to it in the future
     //
@@ -128,6 +110,7 @@ const theme = {
     //
     // Read more @ https://devopness.slab.com/posts/colors-vk528bbn
     tailwind: {
+      black: '#000000',
       blue: {
         600: '#016ee9',
         500: '#0496f5',

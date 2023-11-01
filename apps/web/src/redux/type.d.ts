@@ -1,14 +1,14 @@
-import { InitialStateAuth } from './auth/reducer'
-import { InitialStateCloudProvider } from './cloud-providers/reducer'
-import { InitialStateConfigFiles } from './configuration-files/reducer'
-import { InitialStateEnvironment } from './environments/reducer'
-import { InitialStateLog } from './log/reducer'
-import { InitialStateNetwork } from './network/reducer'
+import type { InitialStateAuth } from './auth/reducer'
+import type { InitialStateCloudProvider } from './cloud-providers/reducer'
+import type { InitialStateConfigFiles } from './configuration-files/reducer'
+import type { InitialStateEnvironment } from './environments/reducer'
+import type { InitialStateLog } from './log/reducer'
+import type { InitialStateNetwork } from './network/reducer'
 import { InitialStateRole } from './roles/reducer'
-import { InitialStateServers } from './servers/reducer'
-import { InitialStateServices } from './services/reducer'
-import { InitialStateProviders } from './source-providers/reducer'
-import { InitialStateTeam } from './teams/reducer'
+import type { InitialStateServers } from './servers/reducer'
+import type { InitialStateServices } from './services/reducer'
+import type { InitialStateProviders } from './source-providers/reducer'
+import type { InitialStateTeam } from './teams/reducer'
 
 export interface GenericData<T> {
   actionId?: number
@@ -30,7 +30,6 @@ export interface GenericDataList<T> {
 
 export interface InitialStateRoot {
   auth: InitialStateAuth
-  repositories: any
   providers: InitialStateProviders
   projects: any
   environments: InitialStateEnvironment
@@ -38,14 +37,12 @@ export interface InitialStateRoot {
   staticData: any
   profile: any
   sshKeys: any
-  deployments: any
   actions: any
   daemons: any
   cronJobs: any
   applications: any
   network: InitialStateNetwork
   routes: any
-  ui: any
   breadcrumb: any
   configFiles: InitialStateConfigFiles
   ssl: any

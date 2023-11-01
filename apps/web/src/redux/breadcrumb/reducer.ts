@@ -3,7 +3,6 @@ import { CrumbProps } from 'src/components/BreadCrumbs'
 import { SubMenuButtonProps } from 'src/components/SubMenu'
 import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import { CreateActionProps } from 'src/helpers/redux'
-import { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 
 type BreadcrumbStyle = {
   borderColor: string
@@ -23,10 +22,6 @@ export interface BreadcrumbDataType {
    * Button settings in the submenu
    */
   submenuButtons: SubMenuButtonProps[]
-  /**
-   * Dialog box setting to remove records
-   */
-  deleteDialog?: DeleteDialogProps
   /**
    * Breadcrumb style manually
    */

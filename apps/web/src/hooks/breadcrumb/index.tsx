@@ -10,7 +10,6 @@ import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
-import type { DeleteDialogProps } from 'src/utils/DeleteDialogUtils'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -46,10 +45,6 @@ interface Route {
      * Button settings in the submenu
      */
     submenuButtons: SubMenuButtonProps[]
-    /**
-     * Dialog box setting to remove records
-     */
-    deleteDialog?: DeleteDialogProps
     /**
      * Breadcrumb style manually
      */
