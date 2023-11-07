@@ -1,10 +1,13 @@
 import '@testing-library/jest-dom'
-import React, { ReactNode } from 'react'
-import { FormProvider, useForm, UseFormMethods } from 'react-hook-form'
+import type { ReactNode } from 'react'
+import React from 'react'
+import type { UseFormMethods } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 
 import { render, screen } from '@testing-library/react'
 
-import DynamicField, { FieldTypes } from '.'
+import type { FieldTypes } from '.'
+import DynamicField from '.'
 
 const validation = {
   type: 'string' as FieldTypes,
@@ -13,7 +16,7 @@ const validation = {
   max: 30,
 }
 
-const ReactHookFormWrapper = ({ children }: { children: ReactNode }) => {
+function ReactHookFormWrapper({ children }: { children: ReactNode }) {
   const methods = useForm()
 
   return <FormProvider {...methods}>{children}</FormProvider>

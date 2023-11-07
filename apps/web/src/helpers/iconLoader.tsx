@@ -55,6 +55,7 @@ import { MdSettings } from '@react-icons/all-files/md/MdSettings'
 import { MdSnooze } from '@react-icons/all-files/md/MdSnooze'
 import { MdTimerOff } from '@react-icons/all-files/md/MdTimerOff'
 import { MdWarning } from '@react-icons/all-files/md/MdWarning'
+import { PiCloudWarningBold } from '@react-icons/all-files/pi/PiCloudWarningBold'
 import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
 import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
 import { RiShieldCheckFill } from '@react-icons/all-files/ri/RiShieldCheckFill'
@@ -107,6 +108,7 @@ const iconList = [
   { type: 'icon', accessor: 'userCheck', component: FaUserCheck },
   { type: 'icon', accessor: 'userClock', component: FaUserClock },
   { type: 'icon', accessor: 'userTimes', component: FaUserTimes },
+  { type: 'icon', accessor: 'warningCloud', component: PiCloudWarningBold },
   { type: 'icon', accessor: 'error', component: MdError },
   { type: 'icon', accessor: 'warning', component: MdWarning },
   { type: 'icon', accessor: 'checkCircle', component: MdCheckCircle },

@@ -183,6 +183,7 @@ function ResourceLinksTable({
         <ActionsContainer key={`${row.original.id}/details`}>
           <Button
             buttonType={ButtonType.OutlinedSecondary}
+            type="button"
             onClick={() =>
               navigate(
                 formatResourceUrl({
@@ -205,6 +206,7 @@ function ResourceLinksTable({
               disableHoverListener={row.original.canBeUnlinked}
             >
               <Button
+                type="button"
                 onClick={() =>
                   navigate(
                     path.join(

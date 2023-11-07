@@ -11,6 +11,7 @@ interface CheckboxComponentProps extends CheckboxProps {
   isChecked: boolean
   stroke?: boolean
   error?: boolean | null
+  controlled?: boolean
 }
 
 interface CheckboxComponentStyles {
@@ -47,15 +48,16 @@ const useStyles = (styles: CheckboxComponentStyles) =>
     },
   })()
 
-const MaterialCheckbox = ({
+function MaterialCheckbox({
   isChecked,
   onClick,
   stroke = false,
   disabled,
   size,
   error,
+  controlled = true,
   ...restProps
-}: CheckboxComponentProps) => {
+}: CheckboxComponentProps) {
   const styles = {
     color: disabled
       ? getColor('lightPrimary')
@@ -65,6 +67,18 @@ const MaterialCheckbox = ({
   }
 
   const classes = useStyles(styles)
+
+  if (!controlled)
+    return (
+      <CheckboxBase
+        classes={{
+          root: classes.root,
+          checked: classes.checked,
+        }}
+        ref={restProps.innerRef}
+        {...restProps}
+      />
+    )
 
   return (
     <CheckboxBase

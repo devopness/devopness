@@ -4,9 +4,12 @@ import {
   ContentIcon,
   DetailContentInformation,
   DetailContentValue,
+  PrefixWrapper,
 } from './styled'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
+import FlexContainer from 'src/components/Container/Flex'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 
 interface ReviewContentProps {
   content: string | JSX.Element
@@ -15,26 +18,43 @@ interface ReviewContentProps {
   iconBackgroundColor?: string
   iconColor?: string
   iconSize?: number
+  prefix?: string
+  backgroundColor?: string
 }
 
-const ReviewContentComponent = ({
+function ReviewContentComponent({
   content,
   icon,
   iconBackgroundColor = 'transparent',
-  iconColor = 'primary',
+  iconColor,
   iconSize = 16,
   fontWeightBold,
-}: ReviewContentProps) => {
+  prefix,
+  backgroundColor,
+}: ReviewContentProps) {
   return (
-    <DetailContentInformation noIcon={!icon}>
+    <DetailContentInformation
+      backgroundColor={backgroundColor}
+      noIcon={!icon}
+    >
       {icon && (
-        <ContentIcon backgroundColor={getColor(iconBackgroundColor)}>
-          {iconLoader(icon, iconSize, getColor(iconColor))}
+        <ContentIcon backgroundColor={iconBackgroundColor}>
+          {iconLoader(icon, iconSize, iconColor)}
         </ContentIcon>
       )}
-      <DetailContentValue fontWeightBold={fontWeightBold}>
-        {content}
-      </DetailContentValue>
+      <FlexContainer
+        gap="5px"
+        align="center"
+      >
+        <DetailContentValue fontWeightBold={fontWeightBold}>
+          <ConditionalComponent condition={Boolean(prefix)}>
+            <PrefixWrapper>
+              <DetailContentValue fontWeightBold>{prefix}</DetailContentValue>
+            </PrefixWrapper>
+          </ConditionalComponent>
+          {content}
+        </DetailContentValue>
+      </FlexContainer>
     </DetailContentInformation>
   )
 }

@@ -1,27 +1,63 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import ReviewBoxComponent from '.'
 import Container from '../Container'
 import ReviewContentComponent from './ReviewContent'
+import { iconList } from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 
+const availableIcons = iconList.map((icon) => icon.accessor)
 export default {
   title: 'Form/ReviewContent',
   component: ReviewContentComponent,
+  argTypes: {
+    icon: {
+      control: {
+        type: 'select',
+        options: availableIcons,
+      },
+    },
+    iconBackgroundColor: {
+      control: {
+        type: 'color',
+      },
+    },
+    iconColor: {
+      control: {
+        type: 'color',
+      },
+    },
+    prefix: {
+      control: {
+        type: 'text',
+      },
+    },
+    backgroundColor: {
+      control: {
+        type: 'color',
+      },
+    },
+  },
+  args: {
+    iconColor: getColor('primary'),
+  },
 } as ComponentMeta<typeof ReviewContentComponent>
 
-const JSXComponentTest = () => (
-  <span>
-    this is a link for{' '}
-    <a
-      href="https://www.devopness.com/"
-      target="__blank"
-    >
-      Devopness
-    </a>
-  </span>
-)
+function JSXComponentTest() {
+  return (
+    <span>
+      this is a link for{' '}
+      <a
+        href="https://www.devopness.com/"
+        target="__blank"
+      >
+        Devopness
+      </a>
+    </span>
+  )
+}
 
 const Template: ComponentStory<typeof ReviewContentComponent> = (args) => (
   <Container>
@@ -41,7 +77,7 @@ Default.args = {
   fontWeightBold: false,
   icon: '',
   iconBackgroundColor: 'transparent',
-  iconColor: 'primary',
+  iconColor: getColor('primary'),
   iconSize: 16,
 }
 
@@ -50,7 +86,7 @@ BoldText.args = {
   fontWeightBold: true,
   icon: '',
   iconBackgroundColor: 'transparent',
-  iconColor: 'primary',
+  iconColor: getColor('primary'),
   iconSize: 16,
 }
 
@@ -59,7 +95,7 @@ WithIcon.args = {
   fontWeightBold: false,
   icon: 'error',
   iconBackgroundColor: 'transparent',
-  iconColor: 'primary',
+  iconColor: getColor('primary'),
   iconSize: 16,
 }
 
@@ -68,6 +104,6 @@ WithJSXContent.args = {
   fontWeightBold: false,
   icon: 'error',
   iconBackgroundColor: 'transparent',
-  iconColor: 'primary',
+  iconColor: getColor('primary'),
   iconSize: 16,
 }

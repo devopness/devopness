@@ -134,7 +134,7 @@ interface StepFormProps<T extends FieldValues> {
   trackEvents?: boolean
 }
 
-const StyleStepIcon = ({ active, icon }: StyleStepIconProps): JSX.Element => {
+function StyleStepIcon({ active, icon }: StyleStepIconProps): JSX.Element {
   const classes = useStyleStepIconStyles()
 
   return (
@@ -197,9 +197,7 @@ function StepForm<T extends FieldValues>({
   const getStepFields = () => {
     const { validateFields }: StepperDataProps<T> = steppersData[stepCurrent]
 
-    const stepFields: any[] = validateFields.filter((fieldName) => {
-      return fieldList.includes(fieldName)
-    })
+    const stepFields: any[] = validateFields.filter((fieldName) => fieldList.includes(fieldName))
 
     return stepFields
   }
@@ -207,9 +205,7 @@ function StepForm<T extends FieldValues>({
   const getStepFieldsError = (stepFields: string[]) => {
     const listKeysError = Object.keys(useFormMethods.formState.errors)
 
-    const verifyStepFieldsError = listKeysError.filter((fieldName) => {
-      return stepFields.includes(fieldName)
-    })
+    const verifyStepFieldsError = listKeysError.filter((fieldName) => stepFields.includes(fieldName))
 
     return verifyStepFieldsError
   }
@@ -282,6 +278,7 @@ function StepForm<T extends FieldValues>({
         <DisplayStep
           key={`step${index}`}
           disabled={index !== stepCurrent}
+          data-testid={`step${index + 1}`}
         >
           {step.component}
         </DisplayStep>

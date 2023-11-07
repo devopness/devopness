@@ -1,26 +1,45 @@
 import React from 'react'
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 
-import type { SdkModels } from '@devopness/sdk-js'
-import type { NavigateFn } from '@reach/router'
+import { SdkModels } from '@devopness/sdk-js'
+import type { RouteComponentProps } from '@reach/router'
 import path from 'path'
 
-import { ButtonsGrid } from './styled'
-import Button, { ButtonType } from 'src/components/Button'
-import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
-import { RowVariation } from 'src/components/Table/Loading'
-import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
+import type { StepperDataProps } from '../Steppers'
+import ConfirmationStep from './Steps/Confirmation'
+
+import { Container, Steppers, Loading } from '..'
+
 import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
+import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
-import type { LinkedResourceTable } from 'src/pages/Resources/Summary'
-import { ResourceLinksTable } from 'src/pages/Resources/Summary'
-import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
+import { DiskVolumesStep } from 'src/pages/Servers/Remove/Steps/DiskVolume'
+import { useStaticCloudProviderServices } from 'src/services/hooks/staticCloudProviderServices'
 import int from 'src/utils/int'
-import { isResourceType, getResourceName } from 'src/utils/resourceType'
+import { getResourceName, isResourceType } from 'src/utils/resourceType'
 import { isDefined } from 'src/utils/type-guards'
+
+function getPipelineStep({
+  stepId,
+  resources,
+  resourceType,
+}: {
+  stepId: number | undefined
+  // TODO: change 'ResourceTypesInApp' to 'ResourceTypePlural', because is deprecated, also is needed fix types errors with this change
+  resourceType: ResourceTypesInApp | 'steps'
+  resources: ReturnType<typeof useResource>
+}) {
+  if (!isDefined(stepId)) return undefined
+  if (!isResourceType('pipelines')(resourceType)) return undefined
+  if (!isDefined(resources)) return undefined
+
+  return resources['pipelines']?.data?.steps.find(
+    (step: SdkModels.Step) => step.id === stepId
+  )
+}
 
 type RemoveFormProps = {
   projectId: string
@@ -36,6 +55,7 @@ type RemoveFormProps = {
     | 'members'
     | 'team-memberships'
     | 'networks'
+    | 'servers'
   resourceId?: number
   subResourceType?:
     | 'variables'
@@ -48,28 +68,8 @@ type RemoveFormProps = {
   childSubResourceId?: number
   subChildSubResourceType?: 'steps'
   subChildSubResourceId?: number
-  navigate: NavigateFn
-}
-
-function getPipelineStep({
-  stepId,
-  resources,
-  resourceType,
-}: {
-  stepId: number | undefined
-  resourceType: ResourceTypesInApp | 'steps'
-  resources: ReturnType<typeof useResource>
-}) {
-  if (!isDefined(stepId)) return undefined
-  if (!isResourceType('pipelines')(resourceType)) return undefined
-  if (!isDefined(resources)) return undefined
-
-  return resources['pipelines']?.data?.steps.find(
-    (step: SdkModels.Step) => step.id === stepId
-  )
-}
-
-export default function RemoveForm({
+} & Required<RouteComponentProps>
+function RemoveForm({
   projectId,
   collection,
   collectionId,
@@ -83,6 +83,16 @@ export default function RemoveForm({
   subChildSubResourceId,
   navigate,
 }: RemoveFormProps) {
+  const useFormMethods = useForm({
+    defaultValues: {
+      deletePersistentDisks: 'no',
+      confirmCheckbox: false,
+      resourceName: '',
+    },
+    mode: 'onSubmit',
+  })
+  const { notifySuccess, notifyError } = useNotifications()
+
   const currentResourceType =
     childSubResourceType === 'pipelines'
       ? 'pipelines'
@@ -91,37 +101,41 @@ export default function RemoveForm({
     childSubResourceType === 'pipelines'
       ? childSubResourceId
       : subResourceId || resourceId || collectionId
+  const resourceTypeFromParams =
+    subChildSubResourceType || childSubResourceType || currentResourceType
+  const resourceHumanReadable =
+    resourceTypeHumanReadable[resourceTypeFromParams]
 
   const resources = useResource({
     resourceType: currentResourceType,
     resourceId: currentResourceId,
     teamId: collectionId,
   })
-  const { data: resourceLinkData, isLoading: isLoadingResourceLinks } =
-    useResourceLinksByLinkType({
-      resourceType,
-      resourceId: int(currentResourceId),
-      linkType: 'child',
-      page: 1,
-    })
-  const resourceTypeFromParams =
-    subChildSubResourceType || childSubResourceType || currentResourceType
   const {
     data: resourceData,
-    remove,
     isError,
     isLoading: isLoadingResourceType,
+    remove,
   } = resources[resourceTypeFromParams]
+  const { data: staticData, isLoading: isLoadingStatic } =
+    useStaticCloudProviderServices(
+      resourceData && 'cloud_service_code' in resourceData
+        ? resourceData.cloud_service_code
+        : undefined
+    )
 
-  const { notifySuccess, notifyError } = useNotifications()
-  const { handleSubmit, register, errors, setError, clearErrors, watch } =
-    useForm()
-  const isLoading = isLoadingResourceType || isLoadingResourceLinks
+  const resourceTypeData = staticData?.data.resource_types?.find(
+    (resourceTypeData) =>
+      resourceTypeData?.devopness_resource_type ===
+      SdkModels.ResourceType.Server
+  )
+  const removeOperationSettings = resourceTypeData?.operation_custom_settings
+  const isDeleteOperation =
+    removeOperationSettings?.operation_human_readable === 'Delete'
 
   const pipelineStepIdFromParams = int(
     subChildSubResourceId || childSubResourceId
   )
-
   const pipelineStep = getPipelineStep({
     resources,
     resourceType: resourceTypeFromParams,
@@ -129,24 +143,11 @@ export default function RemoveForm({
   })
   const resourceName = pipelineStep?.name || getResourceName(resourceData)
 
-  const resourceHumanReadable =
-    resourceTypeHumanReadable[resourceTypeFromParams]
-
   const onSubmit = () => {
     type OnSuccess = NonNullable<Parameters<typeof remove>['1']>
     type OnError = NonNullable<Parameters<typeof remove>['2']>
-
-    if (resourceName !== watch('resourceName') && !!resourceLinkData[0]) {
-      setError('resourceName', {
-        type: 'manual',
-        message: `Incorrect resource name. Please check your spelling and capitalization.`,
-      })
-      return
-    }
-
     const onSuccess: OnSuccess = (response) => {
       const actionId = response?.actionId
-
       notifySuccess(`${resourceHumanReadable}: ${resourceName} removed`)
       if (actionId) navigate(`/actions/${actionId}`)
       else navigate('../..')
@@ -154,128 +155,99 @@ export default function RemoveForm({
     const onError: OnError = (response: any) => {
       notifyError(response.message)
     }
-
+    const isToDestroyServerDisk =
+      useFormMethods.watch('deletePersistentDisks') === 'yes'
     remove(
       {
         resourceId: Number(currentResourceId),
         subResourceId:
           subChildSubResourceId || childSubResourceId || collectionId,
         environmentId: collectionId,
+        destroyServerDisk: isToDestroyServerDisk,
       },
       onSuccess,
       onError
     )
   }
-
-  const onSubmitError = () => {
-    if (resourceName === watch('resourceName')) clearErrors('resourceName')
-    onSubmit()
+  const onCancel = () => {
+    navigate('../')
   }
 
-  if (isError) return <NotFound subject="resource not found" />
+  const providerNameHumanReadable =
+    resourceData &&
+    'provider_name_human_readable' in resourceData &&
+    resourceData.provider_name_human_readable
+  const steppers: StepperDataProps<any>[] = [
+    {
+      label: 'Confirmation',
+      component: (
+        <ConfirmationStep
+          cspName={providerNameHumanReadable || ''}
+          resource={{
+            id: currentResourceId,
+            name: resourceName,
+            type: currentResourceType,
+            baseUrl: path.join(
+              '/projects',
+              projectId,
+              collection,
+              String(collectionId)
+            ),
+            humanReadableType: resourceHumanReadable,
+          }}
+          isDeleteOperation={isDeleteOperation}
+        />
+      ),
+      validateFields: [
+        'resourceName',
+        'confirmCheckbox',
+      ],
+    },
+  ]
 
+  if (isDeleteOperation)
+    steppers.unshift({
+      label: 'Options',
+      component: (
+        <DiskVolumesStep
+          cspName={providerNameHumanReadable || ''}
+          canKeepPersistentDisks={Boolean(
+            resourceTypeData?.can_keep_disk_after_delete_server
+          )}
+        />
+      ),
+      validateFields: [],
+    })
+
+  const isLoading = isLoadingResourceType || isLoadingStatic
   if (isLoading)
     return (
       <Container>
         <Loading />
       </Container>
     )
-
-  const linkedResourceTables: LinkedResourceTable[] = [
-    {
-      label: 'THESE LINKED RESOURCES WILL ALSO BE REMOVED',
-      operation: 'removed',
-      shouldRenderWithEmptyData: true,
-      baseUrl: `/projects/${projectId}/${collection}/${collectionId}/`,
-    },
-    {
-      label: 'THESE LINKED RESOURCES WILL ALSO BE UNLINKED',
-      operation: 'unlinked',
-      shouldRenderWithEmptyData: false,
-      baseUrl: `/projects/${projectId}/${collection}/${collectionId}/`,
-    },
-  ]
+  if (isError) return <NotFound subject="resource not found" />
 
   return (
-    <Container>
-      <Text
-        title={`Removing ${resourceHumanReadable}: ${resourceName}`}
-        subTitle="It is important to remember that this action is definitive and there is no way to undo it."
-      />
-
-      {linkedResourceTables.map(
-        ({ label, operation, shouldRenderWithEmptyData, baseUrl }) => (
-          <ResourceLinksTable
-            key={label}
-            linkType="child"
-            resourceType={resourceType}
-            resourceId={int(currentResourceId)}
-            label={label}
-            loadingTableSkeleton={[
-              {
-                name: label,
-                rowVariation: RowVariation.BAR_EFFECT,
-              },
-              { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
-              {
-                name: '',
-                rowVariation: RowVariation.ONE_BUTTON_EFFECT,
-                alignEnd: true,
-              },
-            ]}
-            formatResourceUrl={({ resourceId, resourceType }) =>
-              path.join(baseUrl, resourceType, resourceId)
-            }
-            pathname={path.join(
-              baseUrl,
-              String(resourceType),
-              String(resourceId),
-              'linked-resources'
-            )}
-            operation={operation}
-            shouldRenderWithEmptyData={shouldRenderWithEmptyData}
-          />
-        )
-      )}
-
-      <form onSubmit={handleSubmit(onSubmit, onSubmitError)}>
-        <ConditionalComponent condition={!!resourceLinkData[0]}>
-          <Label
-            value={
-              <>
-                Type <strong>{resourceName}</strong> in the input below to allow
-                this removal
-              </>
-            }
-          />
-          <Input
-            name="resourceName"
-            type="resourceName"
-            error={errors?.resourceName}
-            inputref={register({ required: true })}
-          />
-        </ConditionalComponent>
-        <ButtonsGrid>
-          <Button
-            key="cancel"
-            type="button"
-            onClick={() => navigate('../')}
-            buttonType={ButtonType.OutlinedSecondary}
-          >
-            Cancel
-          </Button>
-          <Button
-            key="submit"
-            type="submit"
-            buttonType={ButtonType.OutlinedSecondary}
-            color="#FFFFFF"
-            backgroundColor="#FF6666"
-            borderColor="#FFFFFF"
-          >
-            Remove
-          </Button>
-        </ButtonsGrid>
-      </form>
+    <Container noTopMargin>
+      <FormProvider {...useFormMethods}>
+        <Steppers
+          useFormMethods={useFormMethods}
+          steppersData={steppers}
+          onSubmit={onSubmit}
+          onCancel={onCancel}
+          submitting={isLoading}
+          confirmButton={{
+            value: `${
+              removeOperationSettings?.operation_human_readable || 'Remove'
+            } ${resourceHumanReadable}`,
+            backgroundColor: getColor('tailwind.red.500'),
+            borderColor: getColor('tailwind.red.500'),
+          }}
+        />
+      </FormProvider>
     </Container>
   )
 }
+export type { RemoveFormProps }
+export default RemoveForm

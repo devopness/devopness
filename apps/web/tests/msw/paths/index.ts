@@ -1,4 +1,7 @@
 export * as environmentHandlers from './environments/handlers'
 export * as sslCertificatesHandlers from './ssl-certificates/handlers'
 export * as userEnvironmentHandlers from './users/environments/handlers'
+export * as serverHandlers from './servers/handlers'
+export * as resourceLinkHandlers from './resource-links/handlers'
 export * as networkRulesOptionsStaticHandlers from './static/network-rule-options/handlers'
+export * as cloudProviderServiceOptionsStaticHandlers from './static/cloud-provider-service-options/handlers'

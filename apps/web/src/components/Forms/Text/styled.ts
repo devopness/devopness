@@ -20,10 +20,12 @@ export const Title = styled.h1`
   font-size: 24px;
   font-weight: 600;
 `
-
-export const Paragraph = styled.p`
+type ParagraphProps = {
+  color?: string
+}
+export const Paragraph = styled.p<ParagraphProps>`
   width: 100%;
-  color: ${getColor('gray30')};
+  color: ${({ color }) => color || getColor('gray30')};
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
   line-height: 1.5;

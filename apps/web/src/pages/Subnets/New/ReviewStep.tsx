@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { getColor } from 'src/helpers/theme'
 
 function ReviewStep() {
   const { watch } = useFormContext()
@@ -24,8 +25,8 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Subnet name: ${name}`}
           icon="network"
-          iconBackgroundColor="network"
-          iconColor="white"
+          iconBackgroundColor={getColor('network')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
@@ -37,21 +38,21 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Region: ${region?.label || '-'}`}
           icon="mapPinLine"
-          iconColor="gray"
+          iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`Zone: ${zone?.label || '-'}`}
           icon="faGlobe"
-          iconColor="gray"
+          iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`CIDR Block: ${cidr_block}`}
           icon="storage"
-          iconColor="gray"
+          iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
     </>

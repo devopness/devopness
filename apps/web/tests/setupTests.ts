@@ -1,4 +1,10 @@
+import '@testing-library/jest-dom'
+
 import server from './msw/server'
+
+const requestSpy = jest.fn()
+
+server.events.on('request:start', requestSpy)
 
 // Establish API mocking before all tests.
 beforeAll(() => server.listen())
@@ -7,3 +13,22 @@ beforeAll(() => server.listen())
 afterEach(() => server.resetHandlers())
 // Clean up after the tests are finished.
 afterAll(() => server.close())
+
+// @ts-ignore - Ignored because if don't pass in the condition, it will return a function to do nothing
+global.describe.if = (condition: boolean) => (condition ? describe : () => {})
+// @ts-ignore - Ignored because if don't pass in the condition, it will return a function to do nothing
+global.it.if = (condition: boolean) => (condition ? it : () => {})
+
+// override jest types
+declare global {
+  namespace jest {
+    interface It {
+      if: (condition: boolean) => It
+    }
+    interface Describe {
+      if: (condition: boolean) => Describe
+    }
+  }
+}
+
+export { server, requestSpy }

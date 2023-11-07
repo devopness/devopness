@@ -63,8 +63,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
         <ReviewContentComponent
           content={`Environment: ${environment.name}`}
           icon="cubes"
-          iconBackgroundColor="environment"
-          iconColor="white"
+          iconBackgroundColor={getColor('environment')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
@@ -80,8 +80,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor="applications"
-          iconColor="white"
+          iconBackgroundColor={getColor('applications')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
@@ -92,8 +92,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor="applications"
-          iconColor="white"
+          iconBackgroundColor={getColor('applications')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         {branch && (
@@ -107,7 +107,7 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
                   </ContentValue>
                 }
                 icon="branch"
-                iconColor="gray"
+                iconColor={getColor('gray')}
                 fontWeightBold
               />
               <ReviewContentComponent
@@ -126,8 +126,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
                   </CommitDescription>
                 }
                 icon="commit"
-                iconBackgroundColor="transparent"
-                iconColor="gray"
+                iconBackgroundColor={getColor('transparent')}
+                iconColor={getColor('gray')}
               />
               <ReviewContentComponent
                 content={
@@ -138,8 +138,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
                   </CommitedAtDescription>
                 }
                 icon="user"
-                iconBackgroundColor="transparent"
-                iconColor="gray"
+                iconBackgroundColor={getColor('transparent')}
+                iconColor={getColor('gray')}
               />
             </ReviewBoxComponent>
             {isDefined(lastCommit) && lastCommit.hash == branch.commit.hash && (

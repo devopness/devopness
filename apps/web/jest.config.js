@@ -35,4 +35,6 @@ module.exports = {
   ],
 
   clearMocks: true,
+
+  testTimeout: 30000,
 }

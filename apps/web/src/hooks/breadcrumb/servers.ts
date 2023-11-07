@@ -25,6 +25,7 @@ import type { PipelineActions } from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useServer from 'src/services/hooks/server'
 import type { ServerActions } from 'src/services/hooks/server'
+import { useStaticCloudProviderServices } from 'src/services/hooks/staticCloudProviderServices'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
 
@@ -61,6 +62,9 @@ interface GetStaticData {
 interface DataProps {
   data: GetStaticData
   server: SdkModels.Server | undefined
+  serverCloudProviderServicesStaticData:
+    | SdkModels.CloudProviderServiceResourceType
+    | undefined
   pipeline:
     | (ReturnType<typeof usePipeline>['data'] & {
         actions: PipelineActions
@@ -156,7 +160,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
-      data: ({ serverId, data, serverName, actions }) => ({
+      data: ({
+        serverId,
+        data,
+        serverName,
+        actions,
+        serverCloudProviderServicesStaticData,
+      }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -255,7 +265,10 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
                 {
-                  label: 'Remove',
+                  label:
+                    serverCloudProviderServicesStaticData
+                      ?.operation_custom_settings?.operation_human_readable ||
+                    'Remove',
                   onClick: navigateTo(
                     path.join(data.navigateBasePath, serverId, 'remove')
                   ),
@@ -1316,7 +1329,12 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/remove[/]?$',
-      data: ({ serverId, data, serverName }) => ({
+      data: ({
+        serverId,
+        data,
+        serverName,
+        serverCloudProviderServicesStaticData,
+      }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/remove[/]?$',
         meta: {
@@ -1339,7 +1357,12 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(data.navigateBasePath, serverId),
               },
             },
-            { label: 'Remove', list: [] },
+            {
+              label:
+                serverCloudProviderServicesStaticData?.operation_custom_settings
+                  ?.operation_human_readable || 'Remove',
+              list: [],
+            },
           ],
           submenuButtons: [],
         },
@@ -1366,6 +1389,15 @@ export const useServersBreadcrumb = (
     int(serverId),
     breadcrumbFetchOptions
   )
+  const { data: staticData } = useStaticCloudProviderServices(
+    server?.cloud_service_code
+  )
+  const serverCloudProviderServicesStaticData =
+    staticData?.data.resource_types?.find(
+      (resourceTypeData) =>
+        resourceTypeData?.devopness_resource_type ===
+        SdkModels.ResourceType.Server
+    )
   const { data: pipeline, addPipelineAction } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions
@@ -1400,6 +1432,7 @@ export const useServersBreadcrumb = (
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
         server,
+        serverCloudProviderServicesStaticData,
         serverId: serverId ? String(serverId) : '',
         serverName: server?.hostname ?? 'Server',
         serverActions,
@@ -1448,6 +1481,7 @@ export const useServersBreadcrumb = (
   }, [
     location,
     project,
+    serverCloudProviderServicesStaticData,
     projectId,
     profile,
     environment,

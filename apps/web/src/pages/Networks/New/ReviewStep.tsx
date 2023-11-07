@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { getColor } from 'src/helpers/theme'
 import { useEnvironments } from 'src/redux/environments'
 
 function ReviewStep() {
@@ -37,15 +38,15 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Network name: ${headerInformation.name}`}
           icon="network"
-          iconBackgroundColor="network"
-          iconColor="white"
+          iconBackgroundColor={getColor('network')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
           content={`Environment: ${headerInformation.environment}`}
           icon="cubes"
-          iconBackgroundColor="environment"
-          iconColor="white"
+          iconBackgroundColor={getColor('environment')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
       </ReviewBoxComponent>
@@ -53,28 +54,28 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Cloud provider: ${cloudProvider?.label || '-'}`}
           icon={cloudProvider?.value?.code}
-          iconColor="gray"
+          iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`Region: ${region?.label || '-'}`}
           icon="mapPinLine"
-          iconColor="gray"
+          iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`Zone: ${zone || '-'}`}
           icon="faGlobe"
-          iconColor="gray"
+          iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`CIDR Block: ${cidrBlock || '-'}`}
           icon="storage"
-          iconColor="gray"
+          iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
     </>

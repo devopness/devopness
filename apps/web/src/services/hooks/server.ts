@@ -42,13 +42,13 @@ export default function useServer(
   )
 
   const remove = async (
-    data: { resourceId: number },
+    data: { resourceId: number; destroyServerDisk?: boolean },
     callbackSuccess: (response: ApiResponse<void>) => void,
     callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
-    const { resourceId: serverId } = data
+    const { resourceId: serverId, destroyServerDisk } = data
     apiMutate(
-      () => devopnessApi.servers.deleteServer(serverId),
+      () => devopnessApi.servers.deleteServer(serverId, destroyServerDisk),
       callbackSuccess,
       callbackError
     )

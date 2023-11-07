@@ -234,15 +234,15 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
         <ReviewContentComponent
           content={`Hostname: ${headerInformation.hostname}`}
           icon="server"
-          iconBackgroundColor="server"
-          iconColor="white"
+          iconBackgroundColor={getColor('server')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
           content={`Environment: ${headerInformation.environment}`}
           icon="cubes"
-          iconBackgroundColor="environment"
-          iconColor="white"
+          iconBackgroundColor={getColor('environment')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
       </ReviewBoxComponent>
@@ -257,38 +257,38 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
           <ReviewContentComponent
             content={`Cloud provider: ${provisionSettings?.label || '-'}`}
             icon={nameIconProvider}
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
           <ReviewContentComponent
             content={`Region: ${providers.region}`}
             icon="mapPinLine"
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
           <ReviewContentComponent
             content={`Network: ${network?.value?.name || 'default'}`}
             icon="network"
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
           <ReviewContentComponent
             content={`Subnet: ${subnet?.value?.name || 'default'}`}
             icon="subnet"
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
           <ReviewContentComponent
             content={`Instance: ${providers.instance}`}
             icon="server"
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
           <ReviewContentComponent
             content={`Details: ${providers.details}`}
             icon="storage"
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
           <ConditionalComponent condition={provider === ProvidersAcronym.AWS}>
             <ReviewContentComponent
               content={`Disk size EBS: ${storageSize}GB`}
               icon="plusCircle"
-              iconColor="gray"
+              iconColor={getColor('gray')}
             />
           </ConditionalComponent>
         </ConditionalComponent>
@@ -298,12 +298,12 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
           <ReviewContentComponent
             content={`Public IP Address: ${ipAddress}`}
             icon="mapPinLine"
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
           <ReviewContentComponent
             content={`SSH Port: ${sshPort}`}
             icon="outlineSafety"
-            iconColor="gray"
+            iconColor={getColor('gray')}
           />
         </ConditionalComponent>
         <ReviewContentComponent

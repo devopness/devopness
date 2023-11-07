@@ -6,6 +6,7 @@ interface DetailContentValueProps {
 
 interface DetailContentInformationProps {
   noIcon?: boolean
+  backgroundColor?: string
 }
 
 const gridInformation = css`
@@ -13,8 +14,7 @@ const gridInformation = css`
   grid-template-columns: 20px auto;
   grid-column-gap: 8px;
   align-items: center;
-  padding-left: 5px;
-  padding-right: 15px;
+  padding: 15px;
 `
 
 interface StyledProps {
@@ -24,11 +24,12 @@ interface StyledProps {
 
 export const DetailContentInformation = styled.article<DetailContentInformationProps>`
   ${gridInformation}
-  min-height: 42px;
   ${({ noIcon }) => css`
     grid-template-columns: ${noIcon ? 'auto' : '20px auto'};
     padding-left: ${noIcon ? '15px' : '5px'};
   `}
+  background-color: ${(props) =>
+    props?.backgroundColor && props.backgroundColor};
 `
 
 export const DetailContentValue = styled.span<DetailContentValueProps>`
@@ -39,6 +40,10 @@ export const DetailContentValue = styled.span<DetailContentValueProps>`
   ${({ fontWeightBold }) => css`
     font-weight: ${fontWeightBold ? 'bold' : 'normal'};
   `}
+`
+
+export const PrefixWrapper = styled.span`
+  margin-right: 5px;
 `
 
 export const ContentIcon = styled.div<StyledProps>`

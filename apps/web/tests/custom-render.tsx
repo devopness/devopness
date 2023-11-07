@@ -3,7 +3,14 @@ import React from 'react'
 import ReactBreakpoints from 'react-breakpoints'
 import { Provider } from 'react-redux'
 
-import { render, RenderOptions } from '@testing-library/react'
+import {
+  createHistory,
+  createMemorySource,
+  LocationProvider,
+} from '@reach/router'
+import type { RenderOptions } from '@testing-library/react'
+import { render } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { SnackbarProvider } from 'notistack'
 import { ThemeProvider } from 'styled-components'
 
@@ -11,6 +18,7 @@ import iconLoader from 'src/helpers/iconLoader'
 import theme from 'src/helpers/theme'
 import { IconContainer } from 'src/hooks/notification/styled'
 import { generateStore } from 'src/redux/store'
+
 const store = generateStore()
 
 const breakpoints = {
@@ -18,7 +26,7 @@ const breakpoints = {
   medium: 960,
 }
 
-const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
+function AllTheProviders({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider theme={theme}>
       <Provider store={store}>
@@ -52,14 +60,36 @@ const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
 interface WrapperProps {
   children: React.ReactNode
 }
-export const ReduxProviderWrapper = ({ children }: WrapperProps) => (
-  <Provider store={store}>{children}</Provider>
-)
+export function ReduxProviderWrapper({ children }: WrapperProps) {
+  return <Provider store={store}>{children}</Provider>
+}
 
 const customRender = (
   ui: React.ReactElement,
   options?: Omit<RenderOptions, 'wrapper'>
-) => render(ui, { wrapper: AllTheProviders, ...options })
+) => {
+  const user = userEvent.setup()
+
+  return { ...render(ui, { wrapper: AllTheProviders, ...options }), user }
+}
+
+const mockHistory = createHistory(createMemorySource('/'))
+const renderWithRouter = (ui: React.ReactElement) => {
+  const user = userEvent.setup()
+
+  // eslint-disable-next-line react/function-component-definition
+  const Wrapper = ({ children }: { children: React.ReactElement }) => (
+    <LocationProvider history={mockHistory}>
+      <AllTheProviders>{children}</AllTheProviders>
+    </LocationProvider>
+  )
+  return {
+    ...render(<Wrapper>{ui}</Wrapper>),
+    history: mockHistory,
+    user,
+  }
+}
 
 export * from '@testing-library/react'
-export { customRender as render }
+// eslint-disable-next-line import/group-exports
+export { customRender as render, renderWithRouter, mockHistory }

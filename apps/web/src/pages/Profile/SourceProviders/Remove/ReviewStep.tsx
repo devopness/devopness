@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { Alert, Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { getColor } from 'src/helpers/theme'
 
 const ReviewStep: React.FC = () => {
   const { watch } = useFormContext()
@@ -23,12 +24,12 @@ const ReviewStep: React.FC = () => {
         <ReviewContentComponent
           content="You are about to remove this item:"
           icon="warning"
-          iconColor="progress50"
+          iconColor={getColor('progress50')}
         />
         <ReviewContentComponent
           content={`Source provider: ${watchSourceProviderName}`}
           icon="error"
-          iconColor="error"
+          iconColor={getColor('error')}
           fontWeightBold
         />
       </ReviewBoxComponent>
