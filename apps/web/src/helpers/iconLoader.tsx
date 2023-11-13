@@ -89,6 +89,7 @@ const typeHierarchySubSVG = getImageAssetURLFor(
 const typeHierarchySuperSVG = getImageAssetURLFor(
   'icons_svgs/type-hierarchy-super.svg'
 )
+const javaSVG = getImageAssetURLFor('icons_svgs/java.svg')
 
 const iconList = [
   { type: 'icon', accessor: 'help', component: BsQuestionCircleFill },
@@ -176,6 +177,7 @@ const iconList = [
   { type: 'image', accessor: 'digitalocean', component: digitaloceanSVG },
   { type: 'image', accessor: 'parent', component: typeHierarchySubSVG },
   { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
+  { type: 'image', accessor: 'java', component: javaSVG },
   { type: 'icon', accessor: 'close', component: GrClose },
 ] as const
 
