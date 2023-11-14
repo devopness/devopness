@@ -1,10 +1,11 @@
 import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { rest } from 'msw'
 import {
-  mockHistory,
   renderWithRouter,
   waitFor,
+  mockHistory,
 } from 'tests-utils/custom-render'
 import {
   serverResponseAWSMock,
@@ -16,6 +17,7 @@ import {
   cloudProviderServiceCodeDigitalOceanResponseMock,
   cloudProviderServiceCodeGCPResponseMock,
 } from 'tests-utils/msw/static/cloud-provider-service-options/responseMock'
+import server from 'tests-utils/server'
 
 import RemoveForm from '.'
 import { requestSpy } from '../../../../tests/setupTests'
@@ -215,7 +217,7 @@ describe('<Forms.Remove />', () => {
       })
 
       describe('Confirmation step (Step 2)', () => {
-        const renderInStep2 = async (keepStorage = true) => {
+        const renderInStep2 = async (keepDisk = true) => {
           const renderMethods = renderWithRouter(
             <RemoveForm
               {...pathParams}
@@ -224,7 +226,7 @@ describe('<Forms.Remove />', () => {
           )
 
           if (
-            !keepStorage &&
+            !keepDisk &&
             serverCloudProviderServicesStaticData?.can_keep_disk_after_delete_server
           ) {
             let radios: HTMLElement[] = []
@@ -240,6 +242,14 @@ describe('<Forms.Remove />', () => {
 
           return renderMethods
         }
+
+        it('should render Step 2 correctly', async () => {
+          const { getByText } = await renderInStep2()
+
+          expect(
+            getByText(`Delete Server: ${serverResponseMock.name}`)
+          ).toBeInTheDocument()
+        })
 
         it('should validate empty required input fields', async () => {
           const { getByText, queryByText, getByLabelText, user } =
@@ -306,23 +316,24 @@ describe('<Forms.Remove />', () => {
           expect(button).toBeDisabled()
         })
 
-        const deleteServerSuccessTests = [
+        const baseUrl = `${process.env.DEVOPNESS_URL_API}/servers/${pathParams.resourceId}?destroy_server_disks=`
+        const deleteServerVariations = [
           {
             description:
-              'should delete server when all validations pass without delete storage',
-            keepStorage: true,
+              'should delete server when all validations pass without delete disk',
+            keepDisk: true,
           },
           {
             description:
-              'should delete server when all validations pass with delete storage',
-            keepStorage: false,
+              'should delete server when all validations pass with delete disk',
+            keepDisk: false,
           },
         ]
-        it.each(deleteServerSuccessTests)(
+        it.each(deleteServerVariations)(
           '$description',
-          async ({ keepStorage }) => {
+          async ({ keepDisk }) => {
             const { getByLabelText, getByTestId, getByRole, history, user } =
-              await renderInStep2(keepStorage)
+              await renderInStep2(keepDisk)
 
             await user.type(
               getByTestId(resourceNameInputKey),
@@ -336,23 +347,19 @@ describe('<Forms.Remove />', () => {
             expect(requestSpy).toHaveBeenCalledWith(
               expect.objectContaining({
                 method: 'DELETE',
-                url: new URL(
-                  `${process.env.DEVOPNESS_URL_API}/servers/${
-                    pathParams.resourceId
-                  }?destroy_server_disk=${!keepStorage}`
-                ),
+                url: new URL(baseUrl + !keepDisk),
               })
             )
-            // When delete server and has success should be redirect to Action Viewer
+            // When delete server and has success should be redirect to Action Viewera
             expect(history.location.pathname).toBe('/actions/1')
           }
         )
 
-        it.each(deleteServerSuccessTests)(
+        it.each(deleteServerVariations)(
           '$description (using Enter key to submit form)',
-          async ({ keepStorage }) => {
+          async ({ keepDisk }) => {
             const { getByTestId, getByRole, history, user } =
-              await renderInStep2(keepStorage)
+              await renderInStep2(keepDisk)
 
             await user.click(getByRole('checkbox'))
             await user.type(
@@ -363,15 +370,55 @@ describe('<Forms.Remove />', () => {
             expect(requestSpy).toHaveBeenCalledWith(
               expect.objectContaining({
                 method: 'DELETE',
-                url: new URL(
-                  `${process.env.DEVOPNESS_URL_API}/servers/${
-                    pathParams.resourceId
-                  }?destroy_server_disk=${!keepStorage}`
-                ),
+                url: new URL(baseUrl + !keepDisk),
               })
             )
             // When delete server and has success should be redirect to Action Viewer
             expect(history.location.pathname).toBe('/actions/1')
+          }
+        )
+
+        it.each(deleteServerVariations)(
+          'should show FormError when delete server API return error',
+          async ({ keepDisk }) => {
+            const {
+              getByLabelText,
+              getByTestId,
+              getByRole,
+              user,
+              history,
+              getByText,
+            } = await renderInStep2(keepDisk)
+
+            server.resetHandlers(
+              rest.delete(
+                `${process.env.DEVOPNESS_URL_API}/servers/:serverId`,
+                (_, res, ctx) =>
+                  res(
+                    ctx.status(500),
+                    ctx.json({ message: 'Internal Server Error' })
+                  )
+              )
+            )
+
+            await user.type(
+              getByTestId(resourceNameInputKey),
+              serverResponseMock.name
+            )
+            await user.click(getByRole('checkbox'))
+            await user.click(
+              getByLabelText('Delete Server', { selector: 'button' })
+            )
+
+            expect(requestSpy).toHaveBeenCalledWith(
+              expect.objectContaining({
+                method: 'DELETE',
+                url: new URL(baseUrl + !keepDisk),
+              })
+            )
+            // When delete server and has error should not be redirect to Action Viewer
+            expect(history.location.pathname).toBe('/')
+            expect(getByText('Internal Server Error')).toBeInTheDocument()
           }
         )
       })

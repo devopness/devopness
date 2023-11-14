@@ -58,11 +58,12 @@ export default function ConfirmationStep({
       shouldRenderWithEmptyData: false,
     },
   ]
+  const titlePrefix = isDeleteOperation ? 'Delete' : 'Remove'
 
   return (
     <>
       <Text
-        title={`Removing ${resource.humanReadableType}: ${resource.name}`}
+        title={`${titlePrefix} ${resource.humanReadableType}: ${resource.name}`}
         subTitle="It is important to remember that this action is definitive and there is no way to undo it."
       />
       {linkedResourceTables.map(

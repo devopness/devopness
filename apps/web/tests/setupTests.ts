@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom'
 
+import { mockHistory } from './custom-render'
 import server from './msw/server'
 
 const requestSpy = jest.fn()
@@ -10,7 +11,12 @@ server.events.on('request:start', requestSpy)
 beforeAll(() => server.listen())
 // Reset any request handlers that we may add during the tests,
 // so they don't affect other tests.
-afterEach(() => server.resetHandlers())
+afterEach(() => {
+  // reset history
+  mockHistory.location.pathname = '/'
+
+  server.resetHandlers()
+})
 // Clean up after the tests are finished.
 afterAll(() => server.close())
 

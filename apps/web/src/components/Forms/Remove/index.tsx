@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
+import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import type { RouteComponentProps } from '@reach/router'
 import path from 'path'
@@ -91,7 +92,11 @@ function RemoveForm({
     },
     mode: 'onSubmit',
   })
-  const { notifySuccess, notifyError } = useNotifications()
+  const { notifySuccess } = useNotifications()
+  const [
+    error,
+    setError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const currentResourceType =
     childSubResourceType === 'pipelines'
@@ -153,7 +158,7 @@ function RemoveForm({
       else navigate('../..')
     }
     const onError: OnError = (response: any) => {
-      notifyError(response.message)
+      setError(response)
     }
     const isToDestroyServerDisk =
       useFormMethods.watch('deletePersistentDisks') === 'yes'
@@ -234,6 +239,7 @@ function RemoveForm({
         <Steppers
           useFormMethods={useFormMethods}
           steppersData={steppers}
+          error={error}
           onSubmit={onSubmit}
           onCancel={onCancel}
           submitting={isLoading}

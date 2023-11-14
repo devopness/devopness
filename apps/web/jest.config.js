@@ -36,5 +36,6 @@ module.exports = {
 
   clearMocks: true,
 
+  maxWorkers: 2,
   testTimeout: 30000,
 }
