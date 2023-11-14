@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-import type { OptionTypeBase, Props as SelectProps } from 'react-select'
+import type { NamedProps as SelectProps } from 'react-select'
 import { createFilter } from 'react-select'
+import type { CreatableProps } from 'react-select/creatable'
 
 import {
   Option,
@@ -11,8 +12,9 @@ import {
   NoOptionsMessage,
   Placeholder,
 } from './CustomComponents'
-import { ReactSelect, Container } from './styled'
-import ErrorMessageComponent from 'src/components/ErrorMessage'
+import { ReactSelect, Container, ReactCreatableSelect } from './styled'
+import { ErrorMessageComponent } from 'src/components/ErrorMessage'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
 
 type OptionProps<T = unknown> = {
@@ -23,43 +25,29 @@ type OptionProps<T = unknown> = {
   isCreateLink?: boolean
 }
 
-interface SelectComponentProps<TOption> extends SelectProps<OptionTypeBase> {
-  inputref?: React.RefObject<HTMLSelectElement>
-  options: OptionProps<TOption>[]
-  className?: string
-  name: string
-  isLoading?: boolean
-  /** Renders the following error formats, by first match:
-   *
-   * 1. { type: 'required' }
-   *
-   * 2. { message: string  }
-   *
-   * 3. { errors: { message: string } } [1]
-   *
-   * [1] API Error response
-   */
-  error?:
-    | { type: 'required' }
-    | { message: string }
-    | { errors: { message: string } }
-    | Record<string, any>
-    | null
-  publicStyle?: {
-    fontStyleValue?: string
-    fontStylePlaceholder?: string
+type SelectComponentProps<TOption> = Omit<SelectProps<OptionProps<TOption>>, 'noOptionsMessage'> &
+  CreatableProps<OptionProps<TOption>, false> &
+  Pick<Parameters<typeof ErrorMessageComponent>[0], 'error'> & {
+    inputref?: React.RefObject<HTMLSelectElement>
+    options: OptionProps<TOption>[]
+    publicStyle?: {
+      fontStyleValue?: string
+      fontStylePlaceholder?: string
+    }
+    readOnly?: boolean
+    /** When enabled, will set defaultValue if a single option is available
+     *
+     * Note that if using a default value, in useForm hook, it needs to be
+     * a falsy value; otherwise the auto select behavior will not be applied
+     */
+    shouldAutoSelectSingleOption?: boolean
+    /** Whether the user can add custom options */
+    isCreatable?: boolean
+    /** Text to display when there are no options */
+    noOptionsMessage?:
+    | string
+    | ((obj: { inputValue: string }) => React.ReactNode)
   }
-  disabled?: boolean
-  readOnly?: boolean
-  /** When enabled, will set defaultValue if a single option is available
-   *
-   * Note that if using a default value, in useForm hook, it needs to be
-   * a falsy value; otherwise the auto select behavior will not be applied
-   */
-  shouldAutoSelectSingleOption?: boolean
-  /** Whether the menu should remain open/closed */
-  openMenu?: boolean
-}
 
 const reactSelectCustomComponents = {
   Option,
@@ -75,16 +63,18 @@ function Select<TOption extends unknown>({
   inputref,
   className,
   readOnly,
-  disabled,
   error,
   shouldAutoSelectSingleOption = true,
   defaultValue,
   options,
-  openMenu,
+  menuIsOpen,
   placeholder,
+  isCreatable,
+  noOptionsMessage,
   ...restProps
 }: SelectComponentProps<TOption>) {
-  const { setValue, getValues, clearErrors } = useFormContext()
+  const values = useFormValues()
+  const { setValue, clearErrors } = useFormContext()
   const customStyles = {
     control: (base: any) => ({
       ...base,
@@ -132,13 +122,14 @@ function Select<TOption extends unknown>({
     (options.length === 1 || options.at(1)?.isCreateLink)
 
   useEffect(() => {
+    if (!isDefined(restProps.name)) return
     if (!shouldGetFirstOption) return
     const option = options.at(0)
 
     if (!isDefined(option)) return
     if (option?.isCreateLink) return
 
-    const value = getValues()[restProps.name]
+    const value = values[restProps.name]
     if (Boolean(value)) return
 
     clearErrors(restProps.name)
@@ -148,18 +139,19 @@ function Select<TOption extends unknown>({
     options,
   ])
 
+  const SelectComponent = isCreatable ? ReactCreatableSelect : ReactSelect
+
   return (
     <Container>
-      <ReactSelect
+      <SelectComponent
         inputRef={inputref}
         classNamePrefix="devopness"
         className={`translate ${className || ''}`}
         theme={customTheme}
         components={reactSelectCustomComponents}
         isSearchable={!readOnly}
-        menuIsOpen={readOnly ? false : openMenu}
+        menuIsOpen={readOnly ? false : menuIsOpen}
         styles={customStyles}
-        isDisabled={disabled}
         readOnly={readOnly}
         hasError={Boolean(error)}
         filterOption={customFilter}
@@ -167,10 +159,17 @@ function Select<TOption extends unknown>({
         defaultValue={shouldGetFirstOption ? options.at(0) : defaultValue}
         options={restProps.isLoading ? [] : options}
         placeholder={placeholder ?? 'Select...'}
+        noOptionsMessage={
+          typeof noOptionsMessage === 'string'
+            ? ({ inputValue }: { inputValue: string }) =>
+              inputValue
+                ? `No matching itens for "${inputValue}"...`
+                : noOptionsMessage
+            : noOptionsMessage
+        }
         {...restProps}
       />
-
-      {Boolean(error) && <ErrorMessageComponent error={error as object} />}
+      {Boolean(error) && <ErrorMessageComponent error={error} />}
     </Container>
   )
 }

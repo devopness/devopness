@@ -5,11 +5,13 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 import { Redirect } from '@reach/router'
 
+import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
 import type { OptionProps } from 'src/components/Forms'
 import { Text, Input, Label, Select } from 'src/components/Forms'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useRepositoriesBySourceProvider } from 'src/services/hooks/repositoriesBySourceProvider'
-import useSourceProviders from 'src/services/hooks/sourceProviders'
+import { fetcher as fetchRepository } from 'src/services/hooks/repository'
+import { useSourceProviders } from 'src/services/hooks/sourceProviders'
 import { isDefined } from 'src/utils/type-guards'
 
 type RepositoryStepFormData = {
@@ -51,6 +53,37 @@ const ADD_NEW_SOURCE_PROVIDER: Readonly<OptionProps<'redirect'>> = {
   isCreateLink: true,
 }
 
+function validateRepositoryFormat(field: { label: string }) {
+  return (
+    field.label.match(/[\w\.]+\/[\w\.]+/) ||
+    'repository does not match "owner/repository" format'
+  )
+}
+
+function doesRepositoryExistOnSourceProvider(
+  source_provider:
+    | UnpackNestedValue<RepositoryStepFormData>['source_provider']
+    | undefined
+) {
+  return async (field: { value: string }) => {
+    if (!isDefined(source_provider)) return true
+    if (source_provider.value === 'redirect') return true
+
+    try {
+      await fetchRepository(
+        '',
+        field.value.split('/').at(1) ?? '',
+        field.value.split('/').at(0) ?? '',
+        source_provider.value.id
+      )
+
+      return true
+    } catch (error) {
+      return `repository "${field.value}" not found in ${source_provider.value.provider_human_readable}`
+    }
+  }
+}
+
 function RepositoryStep({ application }: RepositoryStepPageProps) {
   const { application_type, source_provider } =
     useFormValues<Partial<RepositoryStepFormData>>()
@@ -70,9 +103,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
     data: currentSourceProviderRepositories,
     isLoading: isLoadingRepositories,
   } = useRepositoriesBySourceProvider(
-    !isDefined(application) &&
-      isDefined(source_provider) &&
-      source_provider.value !== 'redirect'
+    isDefined(source_provider) && source_provider.value !== 'redirect'
       ? source_provider.value.id
       : undefined
   )
@@ -105,7 +136,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
     userSourceProviders,
   ])
 
-  const { formState, control, register, setValue } =
+  const { formState, control, register, setValue, clearErrors } =
     useFormContext<RepositoryStepFormData>()
 
   useEffect(() => {
@@ -194,24 +225,77 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       <Label
         key="repository_label"
         value="Repository"
+        help
+        helpValue={
+          'The URL or the full name of a source provider repository (owner/repository) containing the application source code'
+        }
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ ref, onChange, ...controllerProps }) => (
           <Select<
             UnpackNestedValue<RepositoryStepFormData['repository']>['value']
           >
+            noOptionsMessage={
+              !isDefined(source_provider)
+                ? 'No options, please select a source provider'
+                : undefined
+            }
+            placeholder={`${
+              isDefined(source_provider) && source_provider.value !== 'redirect'
+                ? source_provider.value.provider_human_readable
+                : ''
+            } owner/repository or paste a repository URL`}
             inputref={ref}
             options={repositories}
             error={formState.errors?.repository}
-            readOnly={isDefined(application)}
-            isLoading={!isDefined(application) && isLoadingRepositories}
+            isLoading={
+              !isDefined(application) &&
+              isDefined(source_provider) &&
+              source_provider.value !== 'redirect' &&
+              isLoadingRepositories
+            }
+            isCreatable={true}
+            formatCreateLabel={(inputLabel: string) => {
+              try {
+                return getOwnerRepoFromUrl(inputLabel)
+              } catch (error) {
+                return inputLabel
+              }
+            }}
+            onChange={(e) => {
+              clearErrors('repository')
+              onChange(e)
+            }}
+            onCreateOption={(inputLabel: string) => {
+              try {
+                const formattedUrl = getOwnerRepoFromUrl(inputLabel)
+                setValue('repository', {
+                  label: formattedUrl,
+                  value: formattedUrl,
+                })
+              } catch (error) {
+                setValue('repository', {
+                  label: inputLabel,
+                  value: inputLabel,
+                })
+              } finally {
+                clearErrors('repository')
+              }
+            }}
             {...controllerProps}
           />
         )}
         key="repository"
         name="repository"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+          validate: {
+            checkFormat: validateRepositoryFormat,
+            checkOnSourceProvider:
+              doesRepositoryExistOnSourceProvider(source_provider),
+          },
+        }}
         defaultValue={null}
       />
 

@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react'
-import '@testing-library/jest-dom'
 import React from 'react'
+
+import { render, screen } from 'tests-utils/custom-render'
+
+
 import ErrorMessageComponent from '.'
 
 describe('ErrorMessage', () => {
@@ -27,15 +29,8 @@ describe('ErrorMessage', () => {
     expect(expectedText).toBeInTheDocument()
   })
 
-  it('render correctly when passed an empty object', () => {
-    render(<ErrorMessageComponent error={{}} />)
-
-    const element = screen.getByTestId('error-message')
-    expect(element.textContent).toEqual('')
-  })
-
-  it('render correctly when passed an empty object', () => {
-    render(<ErrorMessageComponent error={{}} />)
+  it('render correctly when no error is passed as prop', () => {
+    render(<ErrorMessageComponent error={undefined} />)
 
     const element = screen.getByTestId('error-message')
     expect(element.textContent).toEqual('')
@@ -45,7 +40,7 @@ describe('ErrorMessage', () => {
     const className = 'test'
     render(
       <ErrorMessageComponent
-        error={{}}
+        error={undefined}
         className={className}
       />
     )

@@ -1,40 +1,37 @@
 import React from 'react'
-import {
+import type {
   OptionsType,
   OptionProps as OptionReactSelectProps,
   GroupTypeBase,
 } from 'react-select'
 
-import { OptionProps } from '../index'
-import { Wrapper, NoOption } from './styled'
+import type { OptionProps } from '../index'
+import { Wrapper, NoOption as NoOptionDiv } from './styled'
 
-export default (
-  args: OptionReactSelectProps<
-    OptionsType<OptionProps>,
-    boolean,
-    GroupTypeBase<OptionsType<OptionProps>>
-  >
-) => {
-  const noOptions = () => {
-    if (args.options.length === 0) {
-      return <NoOption>No options...</NoOption>
-    }
-  }
+type NoOptionsMessageProps = OptionReactSelectProps<
+  OptionsType<OptionProps>,
+  boolean,
+  GroupTypeBase<OptionsType<OptionProps>>
+>
 
-  const noMatching = () => {
-    if (args.selectProps.inputValue) {
-      return (
-        <NoOption>
-          No matching itens for "{args.selectProps.inputValue}"...
-        </NoOption>
-      )
-    }
-  }
+function NoOptionsMessage(props: NoOptionsMessageProps) {
+  const defaultErrorMessage = 'No options...'
+  const noOptionsMessage =
+    props.selectProps.noOptionsMessage ??
+    (({ inputValue }) =>
+      inputValue
+        ? `No matching itens for "${inputValue}"...`
+        : defaultErrorMessage)
+  const errorMessage =
+    noOptionsMessage({
+      inputValue: props.selectProps.inputValue ?? '',
+    }) ?? defaultErrorMessage
 
   return (
     <Wrapper>
-      {noOptions()}
-      {noMatching()}
+      <NoOptionDiv>{errorMessage}</NoOptionDiv>
     </Wrapper>
   )
 }
+
+export { NoOptionsMessage }

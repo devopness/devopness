@@ -55,7 +55,7 @@ function MutateApplicationForm({
       run_type: {
         label: 'No',
         value: false,
-      }
+      },
     },
     mode: 'onBlur',
   })
@@ -66,7 +66,21 @@ function MutateApplicationForm({
       component: <RepositoryStep application={application} />,
       validateFields: [
         'source_provider',
-        'repository',
+        // TODO: TL;DR keep this commented, because validateFields re-runs validations and repository validation is slow
+        //
+        // while running validations, validateFields blocks the user navigation to next step without visual feedback,
+        // seeming like the form froze; and since repository validation now fetches data from API, its costly to
+        // validate twice or more (depending on how many times the user clicks the step's next button).
+        //
+        // Steppers component can be updated to fetch validation errors from formContext,
+        // and avoid re-running costly validations or, at least, updated to:
+        //
+        // 1. loading spinner on next button
+        // 2. disable next button while revalidating data
+        //
+        // Until resolved, its recommended to keep this commented
+        //
+        // 'repository',
         'application_type',
         'domain_name',
         'name',

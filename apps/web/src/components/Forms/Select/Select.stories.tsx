@@ -105,11 +105,12 @@ export default {
   argTypes: {
     placeholder: { control: 'text' },
     className: { control: 'text' },
-    disabled: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
     readOnly: { control: 'boolean' },
     isLoading: { control: 'boolean' },
+    isCreatable: { control: 'boolean' },
     shouldAutoSelectSingleOption: { control: 'boolean' },
-    openMenu: { control: 'boolean' },
+    menuIsOpen: { control: 'boolean' },
     error: {
       control: 'radio',
       options: [
@@ -130,12 +131,14 @@ export default {
       fontStyleValue: 'normal',
       fontStylePlaceholder: 'normal',
     },
-    disabled: false,
+    isDisabled: false,
     isLoading: false,
     readOnly: false,
     shouldAutoSelectSingleOption: true,
-    openMenu: undefined,
+    menuIsOpen: undefined,
+    isCreatable: false,
     error: '',
+    noOptionsMessage: 'No options, add custom message here...',
   },
   parameters: {
     controls: {

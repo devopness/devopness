@@ -12,7 +12,7 @@ import {
   Placeholder,
 } from './CustomComponents'
 import { Container, ReactSelect } from './styled'
-import ErrorMessageComponent from 'src/components/ErrorMessage'
+import { ErrorMessageComponent } from 'src/components/ErrorMessage'
 import { isDefined } from 'src/utils/type-guards'
 
 interface OptionProps {
@@ -23,26 +23,12 @@ interface OptionProps {
   value: any
 }
 
-interface SelectProps extends NamedProps<OptionProps> {
+interface SelectProps
+  extends NamedProps<OptionProps>,
+    Pick<Parameters<typeof ErrorMessageComponent>[0], 'error'> {
   name: string
   isLoading?: boolean
   className?: string
-  /** Renders the following error formats, by first match:
-   *
-   * 1. { type: 'required' }
-   *
-   * 2. { message: string  }
-   *
-   * 3. { errors: { message: string } } [1]
-   *
-   * [1] API Error response
-   */
-  error?:
-    | { type: 'required' }
-    | { message: string }
-    | { errors: { message: string } }
-    | Record<string, any>
-    | null
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string
@@ -190,7 +176,7 @@ function SelectCustom({
         {...restProps}
       />
 
-      {Boolean(error) && <ErrorMessageComponent error={error as object} />}
+      {Boolean(error) && <ErrorMessageComponent error={error} />}
     </Container>
   )
 }

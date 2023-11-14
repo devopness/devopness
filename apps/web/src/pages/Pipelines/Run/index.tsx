@@ -24,7 +24,7 @@ import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
-import useRepository from 'src/services/hooks/repository'
+import { useRepositoryByApplication } from 'src/services/hooks/repositoryByApplication'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
@@ -111,18 +111,19 @@ function RunPipeline({
   const branchVariable = operationStatic?.pipeline_settings?.variables?.find(
     ({ name }) => name === 'branch'
   )
-  const { data: repository, isLoading: isLoadingRepository } = useRepository(
-    isApplication && branchVariable ? int(pipelineResourceId) : undefined,
-    currentPage,
-    {
-      onError: (error) => {
-        useFormMethods.setError('branch', {
-          type: 'manual',
-          message: error.message,
-        })
-      },
-    }
-  )
+  const { data: repository, isLoading: isLoadingRepository } =
+    useRepositoryByApplication(
+      isApplication && branchVariable ? int(pipelineResourceId) : undefined,
+      currentPage,
+      {
+        onError: (error) => {
+          useFormMethods.setError('branch', {
+            type: 'manual',
+            message: error.message,
+          })
+        },
+      }
+    )
   const resources = useResource({
     resourceId: int(pipelineResourceId),
     resourceType: pipelineResourceType,

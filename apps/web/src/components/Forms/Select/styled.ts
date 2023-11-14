@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import Select from 'react-select'
+import CreatableSelect from 'react-select/creatable'
 
 import { getColor, getFont } from 'src/helpers/theme'
 import { removeBlueMark } from 'src/helpers/styles'
@@ -64,6 +65,85 @@ export const Container = styled.div`
 `
 
 export const ReactSelect = styled(Select)`
+  font-family: ${getFont('robotoDefault')};
+  opacity: ${handleReactSelectOpacity};
+
+  .devopness__control,
+  > div {
+    min-height: 34px;
+    border-radius: 20px 20px;
+    overflow: hidden;
+    padding: 0 9px;
+    font-size: 13px;
+    color: ${getColor('primary')};
+    background: ${handleReactSelectBackground};
+    font-style: ${handleReactSelectFontStyle};
+    border: ${handleReactSelectBorderColorDefault};
+    cursor: ${handleReactSelectCursor};
+  }
+
+  .devopness__control {
+    &--is-focused,
+    &:hover {
+      ${handleReactSelectBorderColorWithEvent};
+    }
+  }
+
+  .devopness__single-value {
+    color: ${getColor('secondary')};
+  }
+
+  .devopness__control {
+    box-shadow: none;
+
+    &--menu-is-open {
+      border-radius: 20px 20px 0 0;
+      box-shadow: none;
+    }
+  }
+
+  .devopness__option {
+    color: ${getColor('gray40')};
+    height: 34px;
+    padding: 0;
+
+    &--is-selected,
+    &--is-focused {
+      background-color: ${getColor('primary')};
+      color: ${getColor('white')};
+    }
+    &--is-focused {
+      background-color: ${getColor('purple')};
+      color: ${getColor('white')};
+    }
+  }
+
+  .devopness__menu {
+    border-radius: 0 0 20px 20px;
+    padding: 0;
+    margin: 0;
+    margin-top: -2px;
+    border-color: ${(props: PropsStyled) =>
+      getColor(props.hasError ? 'error' : 'primary')};
+    border-top: none;
+    box-shadow: none;
+  }
+
+  .devopness__dropdown-indicator {
+    ${handleReactSelectDropdownIndicatorColor};
+
+    &--is-focused,
+    &:hover {
+      ${handleReactSelectDropdownIndicatorColor};
+    }
+  }
+
+  &&& input {
+    ${removeBlueMark};
+  }
+`
+
+export const ReactCreatableSelect = styled(CreatableSelect)`
   font-family: ${getFont('robotoDefault')};
   opacity: ${handleReactSelectOpacity};
 

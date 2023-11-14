@@ -1,39 +1,63 @@
 import React from 'react'
 
 import { ErrorMessage } from './styled'
+import { isDefined, typedMemo } from 'src/utils/type-guards'
 
 interface ErrorMessageProps {
-  error: object
+  /** Renders the following error formats, by first match:
+   *
+   * 1. { type: 'required' }
+   *
+   * 2. { message: string  }
+   *
+   * 3. { errors: { message: string } } [1]
+   *
+   * [1] API Error response
+   */
+  error?:
+    | { type: 'required' | Omit<string, 'required'> }
+    | { message: string }
+    | { errors: { message: string } }
+    | Record<string, any>
+    | null
   className?: string
 }
 
-const ErrorMessageComponent = (props: ErrorMessageProps) => {
-  const getErrorMessage = (error: any) => {
-    if (error) {
-      if (Object.keys(error).includes('type')) {
-        if (error.type === 'required') {
-          return 'This field is required!'
-        }
-      }
-      if (Object.keys(error).includes('message')) {
-        return error.message || null
-      } else if (Object.keys(error).includes('errors')) {
-        const hasPropertyMessage = Object.keys(error.errors).includes('message')
-        if (hasPropertyMessage) {
-          return error.errors.message
-        }
-      }
+function handleErrorMessage(error: ErrorMessageProps['error']) {
+  if (!isDefined(error)) return null
+
+  if ('type' in error) {
+    if (error.type === 'required') {
+      return 'This field is required!'
     }
-    return null
   }
+
+  if ('message' in error) {
+    return error.message ?? null
+  }
+
+  if ('errors' in error) {
+    return error.errors.message ?? null
+  }
+
+  return null
+}
+
+function ErrorMessageComponentWithoutMemo({
+  error,
+  className,
+}: ErrorMessageProps) {
+  const errorMessage = handleErrorMessage(error)
+
   return (
     <ErrorMessage
-      className={`translate ${props.className}`}
+      className={`translate ${className}`}
       data-testid="error-message"
     >
-      {getErrorMessage(props.error)}
+      {errorMessage}
     </ErrorMessage>
   )
 }
 
+export const ErrorMessageComponent = typedMemo(ErrorMessageComponentWithoutMemo)
 export default ErrorMessageComponent

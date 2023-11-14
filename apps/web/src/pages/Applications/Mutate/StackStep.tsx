@@ -34,35 +34,35 @@ type StackStepFormData = {
 const INSTALL_DEPENDENCIES_OPTIONS: UnpackNestedValue<
   StackStepFormData['install_dependencies']
 >[] = [
-    {
-      label: 'Production',
-      value: {
-        install_dependencies_dev: false,
-        install_dependencies_prod: true,
-      },
+  {
+    label: 'Production',
+    value: {
+      install_dependencies_dev: false,
+      install_dependencies_prod: true,
     },
-    {
-      label: 'Dev',
-      value: {
-        install_dependencies_dev: true,
-        install_dependencies_prod: false,
-      },
+  },
+  {
+    label: 'Dev',
+    value: {
+      install_dependencies_dev: true,
+      install_dependencies_prod: false,
     },
-    {
-      label: 'Both',
-      value: {
-        install_dependencies_dev: true,
-        install_dependencies_prod: true,
-      },
+  },
+  {
+    label: 'Both',
+    value: {
+      install_dependencies_dev: true,
+      install_dependencies_prod: true,
     },
-    {
-      label: 'None',
-      value: {
-        install_dependencies_dev: false,
-        install_dependencies_prod: false,
-      },
+  },
+  {
+    label: 'None',
+    value: {
+      install_dependencies_dev: false,
+      install_dependencies_prod: false,
     },
-  ]
+  },
+]
 
 const formatLanguageRuntimes = (
   languagesRuntimes: SdkModels.LanguageRuntime[]
@@ -272,7 +272,7 @@ function StackStep({ application }: StackStepPageProps) {
             options={languagesAndFrameworks}
             error={formState.errors?.programming_language}
             readOnly={isDefined(application)}
-            onChange={(args) => {
+            onChange={(args: any) => {
               setValue('engine_version', null)
               onChange(args)
             }}

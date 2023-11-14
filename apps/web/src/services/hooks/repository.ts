@@ -1,42 +1,43 @@
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from 'src/services/devopness/api'
 
-type Fetcher = (
+const fetcher = async (
   _key: string,
-  applicationId: number
-) => Promise<ApiResponse<SdkModels.Repository>>
-const fetcher: Fetcher = async (_key: string, applicationId: number) => {
-  const responseApplication = await devopnessApi.applications.getApplication(
-    applicationId
+  repositoryName: string,
+  repositoryOwner: string,
+  sourceProviderId: number
+) =>
+  devopnessApi.sourceProviders.repositories.getSourceProviderRepository(
+    repositoryName,
+    repositoryOwner,
+    sourceProviderId
   )
-  const sourceProviderId = responseApplication.data.source_provider.id
-  const repositoryName = responseApplication.data.repository_name
-  const repositoryOwner = responseApplication.data.repository_owner
 
-  const responseRepository =
-    await devopnessApi.sourceProviders.repositories.getSourceProviderRepository(
-      repositoryName,
-      repositoryOwner,
-      sourceProviderId
-    )
-  return responseRepository
+type UseRepositoryProps = {
+  shouldFetch?: boolean
+  sourceProviderId: number | undefined
+  repositoryName: string | undefined
+  repositoryOwner: string | undefined
+  options?: SWRConfiguration
 }
 
-const useRepository = (
-  applicationId: number | null | undefined,
-  page: number | null,
-  options: SWRConfiguration = {}
-) => {
-  const { data, error } = useSWR<ApiResponse<SdkModels.Repository>>(
+function useRepository({
+  shouldFetch = true,
+  sourceProviderId,
+  repositoryName,
+  repositoryOwner,
+  options = {},
+}: UseRepositoryProps) {
+  const { data, error } = useSWR<Awaited<ReturnType<typeof fetcher>>>(
     () =>
-      applicationId && page
+      shouldFetch && sourceProviderId && repositoryName && repositoryOwner
         ? [
-            `/applications/${applicationId}/repositories`,
-            applicationId,
-            page,
+            `source_provider/${sourceProviderId}/repository/${repositoryName}/${repositoryOwner}`,
+            repositoryName,
+            repositoryOwner,
+            sourceProviderId,
           ]
         : null,
     fetcher,
@@ -46,7 +47,9 @@ const useRepository = (
   return {
     data: data?.data,
     isLoading: !error && !data,
+    isError: !!error,
+    error,
   }
 }
 
-export default useRepository
+export { useRepository, fetcher }

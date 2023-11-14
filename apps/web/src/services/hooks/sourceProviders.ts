@@ -32,3 +32,4 @@ function useSourceProviders(
 }
 
 export default useSourceProviders
+export { useSourceProviders }
