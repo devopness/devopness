@@ -1,18 +1,33 @@
-import { FormLabel } from '@material-ui/core'
+import type { CSSProperties } from 'react'
+
+import { FormLabel, RadioGroup } from '@material-ui/core'
 import { styled } from '@mui/material/styles'
 
+import { getColor } from 'src/helpers/theme'
+
 const Label = styled(FormLabel)`
-  color: #2e364e;
+  color: ${() => getColor('tailwind.gray.600')};
   font-family: Roboto;
   font-size: 13px;
   font-style: normal;
-  font-weight: 500;
-  line-height: 14.95px;
+  line-height: 120%;
 
   // This is workaround for MUI Bug, more info in this issue https://github.com/mui/material-ui/issues/32132
   &.Mui-focused {
-    color: #2e364e;
+    color: ${() => getColor('tailwind.gray.600')};
+  }
+
+  &.Mui-error {
+    color: ${() => getColor('tailwind.red.500')};
   }
 `
 
-export { Label }
+type GroupProps = {
+  direction: CSSProperties['flexDirection']
+}
+const Group = styled(RadioGroup)`
+  display: flex;
+  flex-direction: ${(props: GroupProps) => props.direction};
+`
+
+export { Label, Group }

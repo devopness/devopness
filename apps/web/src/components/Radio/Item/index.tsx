@@ -8,8 +8,10 @@ import { RadioItem } from './style'
 type ItemProps = {
   value: string
   label: string
+  error?: boolean
 } & Omit<FormControlLabelProps, 'control'>
-function Item({ label, value, disabled }: ItemProps) {
+function Item({ label, value, disabled, error }: ItemProps) {
+
   return (
     <RadioItem
       data-testid="radio-item"
@@ -17,6 +19,7 @@ function Item({ label, value, disabled }: ItemProps) {
       control={<Radio />}
       label={label}
       disabled={disabled}
+      error={Boolean(error)}
     />
   )
 }

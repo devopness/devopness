@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 
 import { getFont, getColor } from 'src/helpers/theme'
+import { CSSProperties } from 'react'
 
 export const FormCheckboxContainer = styled.div`
   display: flex;
@@ -13,13 +14,19 @@ export const FormCheckboxContainer = styled.div`
     align-items: center;
   }
 `
-export const Paragraph = styled.div`
+type ParagraphProps = {
+  color?: string
+  textAlign?: CSSProperties['textAlign']
+}
+export const Paragraph = styled.div<ParagraphProps>`
   font-family: ${getFont('robotoDefault')};
   padding-left: 5px;
   font-size: 13px;
   margin: 0;
 
-  color: ${getColor('secondary')};
+  color: ${(props) => props.color || getColor('secondary')};
+
+  text-align: ${(props) => props.textAlign || 'left'};
 
   & a {
     margin: 0px 5px;

@@ -24,6 +24,9 @@ const mediaQueryUpTo = (breakpoint: string, styles: string) =>
 
 const theme = {
   colors: {
+    // The following properties do not follow the updated pattern, please avoid using it; use tailwind object below instead
+    // TODO: refactor all colors to tailwind pattern and fix all code usage
+    // Task: https://devopness.atlassian.net/browse/DVN-12974 (once done, remove the comments)
     primary: '#786efd',
     secondary: '#2e364e',
     secondaryVariant: '#bdc4d3',
@@ -55,7 +58,6 @@ const theme = {
     failed10: '#FFE8E8',
 
     gray50: '#9198A5',
-    gray40: '#2E374E',
     gray35: '#4a526a',
     gray30: '#828795',
     gray20: '#E3E8F9',
@@ -123,8 +125,11 @@ const theme = {
       gray: {
         600: '#2e374e',
         500: '#4a526a',
+        450: '#72798f',
         400: '#9196a4',
+        350: '#B0B3BC',
         300: '#dfe4fd',
+        250: '#e3e8f9',
         200: '#f5f6ff',
         100: '#f6f6f6',
       },
@@ -138,7 +143,8 @@ const theme = {
         400: '#fdba62',
       },
       purple: {
-        DEFAULT: '#786efd',
+        500: '#786efd',
+        100: '#F2F1FF',
       },
       red: {
         500: '#fd595c',
