@@ -132,6 +132,7 @@ const theme = {
         250: '#e3e8f9',
         200: '#f5f6ff',
         100: '#f6f6f6',
+        DEFAULT: '#abb4c5',
       },
       green: {
         600: '#0cd356',
@@ -140,6 +141,7 @@ const theme = {
         100: '#edf9ee',
       },
       orange: {
+        650: '#ff8700',
         400: '#fdba62',
       },
       purple: {
@@ -154,6 +156,7 @@ const theme = {
         100: '#ffe8e8',
         50: '#fff3f3',
       },
+      transparent: 'transparent',
       white: '#ffffff',
       yellow: {
         600: '#fab01c',

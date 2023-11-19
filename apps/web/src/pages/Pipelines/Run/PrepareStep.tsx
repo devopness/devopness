@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
@@ -9,12 +9,16 @@ import { Img } from './styled'
 import { formatPipelineToFormOption } from './utils'
 import type { OptionProps } from 'src/components/Forms'
 import {
+  Input,
   Illustration,
   Label,
   Select,
   SelectCustom,
   Text,
 } from 'src/components/Forms'
+import type { IconType } from 'src/helpers/iconLoader'
+import { useFormValues } from 'src/hooks/useFormValues'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 type PrepareStepFormData = {
@@ -25,26 +29,33 @@ type PrepareStepFormData = {
       operation: string
     }>
   >
-  branch: NestedValue<OptionProps<SdkModels.RepositoryBranch>>
+  source_type: NestedValue<
+    OptionProps<(typeof deployVariables)[number]['name']>
+  >
+  source_ref:
+    | NestedValue<
+        OptionProps<SdkModels.RepositoryBranch | SdkModels.RepositoryTag>
+      >
+    | string
 }
 
 type PrepareStepProps = {
   pipelines: SdkModels.PipelineRelation[] | undefined
-  variables: SdkModels.PipelineSettingsVariable[] | undefined
   loading: {
     pipelines: boolean
     variables: boolean
   }
   branches?: SdkModels.RepositoryBranch[]
+  tags?: SdkModels.RepositoryTag[]
   lastDeployedBranch?: SdkModels.RepositoryBranch
 }
 
-const handleFormatBranchSelectData = (branch: SdkModels.RepositoryBranch) => {
+function handleFormatBranchSelectData(branch: SdkModels.RepositoryBranch) {
   const option = {
     label: '',
-    iconNameLabel: 'branch',
+    iconNameLabel: 'branch' satisfies IconType,
     labelDescription: '-',
-    iconNameLabelDescription: 'commit',
+    iconNameLabelDescription: 'commit' satisfies IconType,
     value: branch,
   }
 
@@ -61,40 +72,104 @@ const handleFormatBranchSelectData = (branch: SdkModels.RepositoryBranch) => {
   return option
 }
 
+type VariableValidation = {
+  required?: boolean
+  min?: number
+  max?: number
+  regex?: {
+    value: string
+    message: string
+  }
+}
+
+type PipelineSettingsVariable = Omit<
+  SdkModels.PipelineSettingsVariable,
+  'type' | ' required'
+> & {
+  validation: VariableValidation
+}
+
+const deployVariables = [
+  {
+    name: 'branch',
+    human_readable: 'Branch',
+    hint: 'The name of the branch from which the application source code will be retrieved and deployed. If not provided, the application default branch will be used.',
+    validation: {
+      required: false,
+    },
+  },
+  {
+    name: 'commit',
+    human_readable: 'Commit',
+    hint: 'The commit hash from which the application source code will be retrieved and deployed.',
+    validation: {
+      required: false,
+      min: 7,
+      max: 40,
+      regex: {
+        value: '[a-zA-Z0-9]+',
+        message: 'Must contain only letters and numbers',
+      },
+    },
+  },
+  {
+    name: 'tag',
+    human_readable: 'Tag',
+    hint: 'The name of the tag from which the application source code will be retrieved and deployed.',
+    validation: {
+      required: false,
+    },
+  },
+] as const satisfies readonly PipelineSettingsVariable[]
+
 function PrepareStep({
   pipelines,
-  variables,
   loading,
   branches,
+  tags,
   lastDeployedBranch,
 }: PrepareStepProps) {
-  const { formState, control, setValue, getValues } =
-    useFormContext<PrepareStepFormData>()
+  const { source_type, pipeline } = useFormValues<PrepareStepFormData>()
+  const { formState, control } = useFormContext<PrepareStepFormData>()
   const pipelineOptions = pipelines?.map(formatPipelineToFormOption) ?? []
   const branchOptions = branches?.map(handleFormatBranchSelectData) ?? []
+  const tagOptions =
+    tags?.map((tag) => ({
+      label: tag.name,
+      iconNameLabel: 'tag' satisfies IconType,
+      value: tag,
+      labelDescription: '',
+      iconNameLabelDescription: '' satisfies IconType,
+    })) ?? []
+  const isDeployPipeline =
+    isDefined(pipeline) && pipeline.value.operation === 'deploy'
 
-  const hasBranchSelect = useMemo(
-    () =>
-      variables?.filter(({ name }) => isDefined(name) && name === 'branch')
-        .length === 1,
-    [
-      variables,
-    ]
-  )
+  type SelectCustomProps = Omit<Parameters<typeof SelectCustom>[0], 'name'>
+  const variableOptions = {
+    branch: {
+      options: branchOptions,
+      shouldAutoSelectSingleOption: lastDeployedBranch === undefined,
+    },
+    tag: {
+      options: tagOptions,
+    },
+  } as const satisfies Record<
+    Exclude<(typeof deployVariables)[number]['name'], 'commit'>,
+    SelectCustomProps
+  >
 
-  useEffect(() => {
-    if (!hasBranchSelect) return
-    if (!isDefined(lastDeployedBranch)) return
+  const getVariableOptions = (name: string | undefined) => {
+    const defaultOptions: SelectCustomProps = { options: [] }
 
-    const branch = getValues()['branch']
-    if (Boolean(branch)) return
+    if (!isDefined(name)) return defaultOptions
 
-    setValue('branch', handleFormatBranchSelectData(lastDeployedBranch))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    hasBranchSelect,
-    lastDeployedBranch,
-  ])
+    const variableNames = Object.keys(
+      variableOptions
+    ) as unknown as TypeGuardReadonlyArray<keyof typeof variableOptions>
+    if (!variableNames.includes(name)) return defaultOptions
+
+    return variableOptions[name]
+  }
 
   return (
     <>
@@ -127,36 +202,106 @@ function PrepareStep({
         rules={{ required: true }}
         defaultValue={null}
       />
-      {variables?.map(({ hint, human_readable, name, required }) => (
+      {isDeployPipeline && (
         <>
           <Label
-            value={human_readable}
+            value="Source"
             role="label"
-            help={hint !== undefined}
-            helpValue={hint}
           />
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
-              <SelectCustom
+              <Select
                 inputref={ref}
-                options={branchOptions}
-                error={formState.errors?.branch}
-                isLoading={loading?.variables}
-                shouldAutoSelectSingleOption={lastDeployedBranch === undefined}
+                options={deployVariables.map(({ human_readable, name }) => ({
+                  label: human_readable,
+                  value: name,
+                }))}
+                error={formState.errors?.source_type}
+                defaultValue={{
+                  label: deployVariables[0].human_readable,
+                  value: deployVariables[0].name,
+                }}
+                isLoading={loading.variables}
                 {...controllerProps}
               />
             )}
-            key={name}
-            name={name || ''}
-            rules={{ required: required }}
-            defaultValue={null}
+            name="source_type"
+            aria-label="source_type"
+            key="source_type"
+            placeholder="Select..."
+            rules={{ required: true }}
+            defaultValue={{
+              label: deployVariables[0].human_readable,
+              value: deployVariables[0].name,
+            }}
           />
+          {isDefined(source_type) &&
+            deployVariables
+              .filter(({ name }) => name === source_type.value)
+              .map(({ hint, human_readable, name, validation }) => (
+                <React.Fragment key={name}>
+                  <Label
+                    value={human_readable}
+                    role="label"
+                    help={hint !== undefined}
+                    helpValue={hint}
+                  />
+                  <Controller
+                    control={control}
+                    render={({ ref, ...controllerProps }) =>
+                      name === 'commit' ? (
+                        <Input
+                          type="text"
+                          inputref={ref}
+                          error={formState.errors.source_ref}
+                          {...controllerProps}
+                          value={controllerProps.value ?? ''}
+                        />
+                      ) : (
+                        <SelectCustom
+                          {...getVariableOptions(name)}
+                          error={formState.errors.source_ref}
+                          inputref={ref}
+                          isLoading={loading.variables}
+                          {...controllerProps}
+                        />
+                      )
+                    }
+                    name="source_ref"
+                    rules={{
+                      required: validation.required,
+                      minLength:
+                        'min' in validation
+                          ? {
+                              value: validation.min,
+                              message: `Must be at least ${validation.min} characters`,
+                            }
+                          : undefined,
+                      maxLength:
+                        'max' in validation
+                          ? {
+                              value: validation.max,
+                              message: `Must not be greater than ${validation.max} characters`,
+                            }
+                          : undefined,
+                      pattern:
+                        'regex' in validation
+                          ? {
+                              value: new RegExp(validation.regex.value),
+                              message: validation.regex.message,
+                            }
+                          : undefined,
+                    }}
+                    defaultValue={null}
+                  />
+                </React.Fragment>
+              ))}
         </>
-      ))}
+      )}
     </>
   )
 }
 
 export type { PrepareStepFormData }
-export { PrepareStep }
+export { handleFormatBranchSelectData, PrepareStep }

@@ -1,4 +1,5 @@
 import React from 'react'
+import type { UnpackNestedValue } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
@@ -34,13 +35,17 @@ type RunStepProps = {
 }
 
 function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
-  const { pipeline: pipelineField, branch: branchField } =
-    useFormValues<RunStepFormData>()
+  const {
+    pipeline: pipelineField,
+    source_type: sourceTypeField,
+    source_ref: sourceRefField,
+  } = useFormValues<Partial<UnpackNestedValue<RunStepFormData>>>()
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
     int(environmentId)
   )
 
-  const isLoading = !pipelineField || isLoadingEnvironment || !environment
+  const isLoading =
+    !isDefined(pipelineField) || isLoadingEnvironment || !environment
 
   if (isLoading) {
     return (
@@ -51,7 +56,18 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
   }
 
   const pipeline = pipelineField.value
-  const branch = isDefined(branchField) ? branchField.value : undefined
+  const sourceTypeName = sourceTypeField?.label
+  const sourceTypeValue = sourceTypeField?.value
+  const sourceRefName =
+    typeof sourceRefField === 'object'
+      ? sourceRefField?.value.name
+      : sourceRefField
+  const sourceRefCommit =
+    isDefined(sourceRefField) && typeof sourceRefField === 'object'
+      ? 'commit' in sourceRefField.value
+        ? sourceRefField.value.commit
+        : undefined
+      : undefined
 
   return (
     <>
@@ -63,8 +79,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
         <ReviewContentComponent
           content={`Environment: ${environment.name}`}
           icon="cubes"
-          iconBackgroundColor={getColor('environment')}
-          iconColor={getColor('white')}
+          iconBackgroundColor={getColor('tailwind.orange.650')}
+          iconColor={getColor('tailwind.white')}
           fontWeightBold
         />
         <ReviewContentComponent
@@ -80,8 +96,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor={getColor('applications')}
-          iconColor={getColor('white')}
+          iconBackgroundColor={getColor('tailwind.purple.DEFAULT')}
+          iconColor={getColor('tailwind.white')}
           fontWeightBold
         />
         <ReviewContentComponent
@@ -92,70 +108,78 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor={getColor('applications')}
-          iconColor={getColor('white')}
+          iconBackgroundColor={getColor('tailwind.purple.DEFAULT')}
+          iconColor={getColor('tailwind.white')}
           fontWeightBold
         />
-        {branch && (
+        {isDefined(sourceRefName) && (
           <>
             <ReviewBoxComponent type="default">
               <ReviewContentComponent
-                content={
-                  <ContentValue>
-                    {`Branch: `}
-                    {branch.name}
-                  </ContentValue>
-                }
-                icon="branch"
-                iconColor={getColor('gray')}
+                content={`${sourceTypeName}: ${sourceRefName}`}
+                icon={sourceTypeValue ?? ''}
+                iconColor={getColor('tailwind.gray.DEFAULT')}
                 fontWeightBold
               />
-              <ReviewContentComponent
-                content={
-                  <CommitDescription>
-                    {`Commit: `}
-                    <Link
-                      isExternalUrl
-                      target="_blank"
-                      to={branch.commit.url}
-                      rel="noreferrer noopener"
-                    >
-                      ({branch.commit.hash.slice(0, 8)})
-                    </Link>
-                    {branch.commit.message}
-                  </CommitDescription>
-                }
-                icon="commit"
-                iconBackgroundColor={getColor('transparent')}
-                iconColor={getColor('gray')}
-              />
-              <ReviewContentComponent
-                content={
-                  <CommitedAtDescription>
-                    {`Commited at: ${formatDateTime(
-                      branch.commit.committed_at
-                    )}, By: ${branch.commit.author_name}`}
-                  </CommitedAtDescription>
-                }
-                icon="user"
-                iconBackgroundColor={getColor('transparent')}
-                iconColor={getColor('gray')}
-              />
+              {isDefined(sourceRefCommit) && (
+                <>
+                  {isDefined(sourceRefCommit.url) &&
+                    isDefined(sourceRefCommit.hash) &&
+                    isDefined(sourceRefCommit.message) && (
+                      <ReviewContentComponent
+                        content={
+                          <CommitDescription>
+                            {`Commit: `}
+                            <Link
+                              isExternalUrl
+                              target="_blank"
+                              to={sourceRefCommit.url}
+                              rel="noreferrer noopener"
+                            >
+                              ({sourceRefCommit.hash?.slice(0, 8)})
+                            </Link>
+                            {sourceRefCommit.message}
+                          </CommitDescription>
+                        }
+                        icon="commit"
+                        iconBackgroundColor={getColor('tailwind.transparent')}
+                        iconColor={getColor('tailwind.gray.DEFAULT')}
+                      />
+                    )}
+                  {isDefined(sourceRefCommit.committed_at) &&
+                    isDefined(sourceRefCommit.author_name) && (
+                      <ReviewContentComponent
+                        content={
+                          <CommitedAtDescription>
+                            {`Commited at: ${formatDateTime(
+                              sourceRefCommit.committed_at
+                            )}, By: ${sourceRefCommit.author_name}`}
+                          </CommitedAtDescription>
+                        }
+                        icon="user"
+                        iconBackgroundColor={getColor('tailwind.transparent')}
+                        iconColor={getColor('tailwind.gray.DEFAULT')}
+                      />
+                    )}
+                </>
+              )}
             </ReviewBoxComponent>
-            {isDefined(lastCommit) && lastCommit.hash == branch.commit.hash && (
-              <BranchInformationAlert>
-                <ContentIcon
-                  backgroundColor={getColor('transparent')}
-                  color={getColor('progress50')}
-                >
-                  {iconLoader('warning', 13)}
-                </ContentIcon>
-                <CommitDescription>
-                  This commit is already included in your last successful
-                  deploy.
-                </CommitDescription>
-              </BranchInformationAlert>
-            )}
+            {isDefined(lastCommit) &&
+              isDefined(sourceRefCommit) &&
+              lastCommit.hash == sourceRefCommit.hash && (
+                <BranchInformationAlert>
+                  <ContentIcon
+                    backgroundColor={getColor('tailwind.transparent')}
+                    color={getColor('tailwind.orange.400')}
+                  >
+                    {iconLoader('warning', 13)}
+                  </ContentIcon>
+                  <CommitDescription>
+                    This commit is already included in your last successful
+                    deploy.
+                  </CommitDescription>
+                </BranchInformationAlert>
+              )}
           </>
         )}
       </ReviewBoxComponent>

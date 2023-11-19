@@ -7,7 +7,7 @@ import type { WindowLocation, NavigateFn } from '@reach/router'
 import { useLocation } from '@reach/router'
 import path from 'path'
 
-import { PrepareStep } from './PrepareStep'
+import { handleFormatBranchSelectData, PrepareStep } from './PrepareStep'
 import type { PrepareStepFormData } from './PrepareStep'
 import type { RunStepFormData } from './RunStep'
 import { RunStep } from './RunStep'
@@ -108,22 +108,9 @@ function RunPipeline({
   const operationStatic = resourceTypeStatic?.supported_operations?.find(
     ({ operation }) => operation === selectedOperation
   )
-  const branchVariable = operationStatic?.pipeline_settings?.variables?.find(
-    ({ name }) => name === 'branch'
+  const deployVariable = operationStatic?.pipeline_settings?.variables?.find(
+    ({ name }) => name === 'source_ref'
   )
-  const { data: repository, isLoading: isLoadingRepository } =
-    useRepositoryByApplication(
-      isApplication && branchVariable ? int(pipelineResourceId) : undefined,
-      currentPage,
-      {
-        onError: (error) => {
-          useFormMethods.setError('branch', {
-            type: 'manual',
-            message: error.message,
-          })
-        },
-      }
-    )
   const resources = useResource({
     resourceId: int(pipelineResourceId),
     resourceType: pipelineResourceType,
@@ -132,14 +119,48 @@ function RunPipeline({
     resources[pipelineResourceType]
   const lastCommit =
     isDefined(resourceData) && 'last_deployments' in resourceData
-      ? resourceData.last_deployments.live?.action_data.commit
+      ? resourceData.last_deployments.live?.action_data?.commit
       : undefined
-  const lastDeploy = isDefined(lastCommit) ? lastCommit.branch : undefined
+  const { data: repository, isLoading: isLoadingRepository } =
+    useRepositoryByApplication(
+      isApplication && deployVariable ? int(pipelineResourceId) : undefined,
+      currentPage,
+      {
+        onSuccess: ({ data: repository }) => {
+          const lastDeployedBranch = repository.branches.find(
+            (branch) => branch.name === lastCommit?.branch
+          )
+          useFormMethods.setValue('source_type', {
+            label: 'Branch',
+            value: 'branch',
+          })
+          lastDeployedBranch &&
+            useFormMethods.setValue(
+              'source_ref',
+              handleFormatBranchSelectData(lastDeployedBranch)
+            )
+        },
+        onError: (error) => {
+          useFormMethods.setError('source_ref', {
+            type: 'manual',
+            message: error.message,
+          })
+        },
+        revalidateIfStale: false,
+        revalidateOnFocus: false,
+        revalidateOnReconnect: false,
+      }
+    )
   const lastDeployedBranch = useMemo(
-    () => repository?.branches.find((branch) => branch.name === lastDeploy),
+    () =>
+      isDefined(lastCommit)
+        ? repository?.branches.find(
+            (branch) => branch.name === lastCommit.branch
+          )
+        : undefined,
     [
       repository,
-      lastDeploy,
+      lastCommit,
     ]
   )
 
@@ -156,12 +177,15 @@ function RunPipeline({
 
   const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({
     pipeline,
-    branch,
+    source_ref,
+    source_type,
   }) => {
     addPipelineAction(
       pipeline.value.id,
       {
-        branch: branch?.value?.name,
+        source_type: source_type.value,
+        source_ref:
+          typeof source_ref === 'string' ? source_ref : source_ref.value.name,
       },
       undefined,
       (error) => {
@@ -180,8 +204,8 @@ function RunPipeline({
       component: (
         <PrepareStep
           pipelines={resourcePipelines}
-          variables={operationStatic?.pipeline_settings?.variables ?? []}
           branches={repository?.branches}
+          tags={repository?.tags}
           loading={{
             pipelines: isLoadingResourcePipelines,
             variables:
@@ -194,7 +218,7 @@ function RunPipeline({
       ),
       validateFields: [
         'pipeline',
-        'branch',
+        'source_ref',
       ],
     },
     {

@@ -30,6 +30,8 @@ export const DetailContentInformation = styled.article<DetailContentInformationP
   `}
   background-color: ${(props) =>
     props?.backgroundColor && props.backgroundColor};
+
+  word-break: break-all;
 `
 
 export const DetailContentValue = styled.span<DetailContentValueProps>`

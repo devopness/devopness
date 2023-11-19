@@ -56,6 +56,7 @@ import { MdSnooze } from '@react-icons/all-files/md/MdSnooze'
 import { MdTimerOff } from '@react-icons/all-files/md/MdTimerOff'
 import { MdWarning } from '@react-icons/all-files/md/MdWarning'
 import { PiCloudWarningBold } from '@react-icons/all-files/pi/PiCloudWarningBold'
+import { PiTagDuotone } from '@react-icons/all-files/pi/PiTagDuotone'
 import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
 import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
 import { RiShieldCheckFill } from '@react-icons/all-files/ri/RiShieldCheckFill'
@@ -92,6 +93,7 @@ const typeHierarchySuperSVG = getImageAssetURLFor(
 const javaSVG = getImageAssetURLFor('icons_svgs/java.svg')
 
 const iconList = [
+  { type: 'icon', accessor: 'tag', component: PiTagDuotone },
   { type: 'icon', accessor: 'help', component: BsQuestionCircleFill },
   { type: 'icon', accessor: 'key', component: GoKey },
   { type: 'icon', accessor: 'skip', component: GoSkip },

@@ -1,13 +1,12 @@
-import { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@reach/router'
 import path from 'path'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
-import {
-  PIPELINE_RESOURCE_TYPES,
-  PipelineResourceTypes,
-} from 'src/constants/resourceTypes'
+import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import { PIPELINE_RESOURCE_TYPES } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 

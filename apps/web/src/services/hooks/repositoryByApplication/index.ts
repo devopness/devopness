@@ -21,7 +21,7 @@ const fetcher = async (_key: string, applicationId: number) => {
 const useRepositoryByApplication = (
   applicationId: number | null | undefined,
   page: number | null,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
   const { data, error } = useSWR<Awaited<ReturnType<typeof fetcher>>>(
     () =>
