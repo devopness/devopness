@@ -106,7 +106,7 @@ export const Crumb = styled.span<CrumbProps>`
   background-color: ${(props) =>
     props?.focusInCrumb && getStatusTabColor(props.status)};
   font-size: 14px;
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
   padding: 16px 30px 16px 30px;
   position: relative;
   transition: background-color 0.3s;
@@ -154,7 +154,7 @@ export const ModuleText = styled.span`
   grid-area: title;
   font-size: 14px;
   font-weight: bold;
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
 `
 
 export const SubModuleText = styled.span`

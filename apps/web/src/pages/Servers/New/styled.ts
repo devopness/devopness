@@ -58,7 +58,7 @@ export const ContentInformation = styled.article`
   align-items: center;
   height: 41px;
   border-bottom: 1px solid ${getColor('gray20')};
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
   font-weight: bold;
 `
 

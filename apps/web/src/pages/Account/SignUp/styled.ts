@@ -41,7 +41,7 @@ export const Link = styled(LinkReachRouter)`
 
   &:hover,
   &:focus {
-    color: ${getColor('gray40')};
+    color: ${getColor('tailwind.gray.600')};
   }
 `
 

@@ -24,7 +24,7 @@ export const ContentAvatar = styled.div`
   transition: filter 0.3s;
 
   &:hover {
-    background-color: ${getColor('gray40')};
+    background-color: ${getColor('tailwind.gray.600')};
     filter: brightness(70%);
   }
 `

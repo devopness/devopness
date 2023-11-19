@@ -52,14 +52,14 @@ export const NavigateText = styled.span<StyledProps>`
   font-weight: ${(props) => (props.last ? 500 : 'normal')};
   font-family: ${getFont('robotoDefault')};
   color: ${(props) =>
-    props.selected ? getColor('gray50') : getColor('gray40')};
+    props.selected ? getColor('gray50') : getColor('tailwind.gray.600')};
 
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 
   &:hover {
-    color: ${getColor('gray40')};
+    color: ${getColor('tailwind.gray.600')};
   }
 `
 

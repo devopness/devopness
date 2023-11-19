@@ -102,7 +102,7 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
     font-family: ${getFont('robotoDefault')};
     font-weight: bold;
     font-size: 14px;
-    color: ${badgeColor || getColor('gray40')};
+    color: ${badgeColor || getColor('tailwind.gray.600')};
     margin-left: 10px;
 
     > svg {
@@ -114,7 +114,7 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
 
 export const Text = styled.span`
   grid-area: text;
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
   font-family: ${getFont('robotoDefault')};
   font-weight: bold;
   font-size: 14px;
@@ -140,8 +140,8 @@ export const ContentIconArrow = styled.span<ContentIconArrowProps>`
     }
 
     svg {
-      color: ${getColor('gray40')};
-      fill: ${getColor('gray40')};
+      color: ${getColor('tailwind.gray.600')};
+      fill: ${getColor('tailwind.gray.600')};
     }
   }
 `

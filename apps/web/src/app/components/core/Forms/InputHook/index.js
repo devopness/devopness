@@ -24,7 +24,7 @@ const Input = ({
             title={tooltipDescription}
             placement="bottom-end"
             styles={{
-              backgroundColor: getColor('gray40'),
+              backgroundColor: getColor('tailwind.gray.600'),
               color: getColor('white'),
             }}
           >

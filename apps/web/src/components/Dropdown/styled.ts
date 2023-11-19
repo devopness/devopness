@@ -81,7 +81,7 @@ export const ContentBadge = styled.span<StyledProps>`
   font-weight: bold;
   font-size: 14px;
   // margin: 0 5px;
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
 
   ${(props) => props?.bgColor && colorIcon}
 `

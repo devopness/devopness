@@ -69,7 +69,7 @@ export const SecondLine = styled.div<StatusProps>`
   grid-template-areas: 'date user status';
   align-items: center;
   height: 42px;
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
   font-size: 13px;
   padding: 0 30px;
   background-color: ${(props) => getCellColor(props.status)};

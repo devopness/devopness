@@ -13,7 +13,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
 
   .react-lazylog {
     position: relative;
-    background-color: ${getColor('gray40')};
+    background-color: ${getColor('tailwind.gray.600')};
     border-top: 1px solid ${getColor('gray10')};
     border-bottom-left-radius: 18px;
     border-bottom-right-radius: 18px;
@@ -43,7 +43,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     box-sizing: border-box;
     height: ${(props) => props.heightSearchbar}px;
     width: relative;
-    background-color: ${getColor('gray40')};
+    background-color: ${getColor('tailwind.gray.600')};
     border-bottom: none;
   }
 

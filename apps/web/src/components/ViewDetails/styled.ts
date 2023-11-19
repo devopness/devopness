@@ -28,7 +28,7 @@ export const Title = styled.h3`
   font-family: ${getFont('robotoMontserrat')};
   font-size: 18px;
   font-weight: 600;
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
 `
 
 export const Paragraph = styled.p`
@@ -46,7 +46,7 @@ export const Text = styled.span`
   word-break: break-all;
   font-size: 13px;
   margin-left: 5px;
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
   white-space: pre-wrap;
 `
 

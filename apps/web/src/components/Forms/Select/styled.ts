@@ -103,7 +103,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__option {
-    color: ${getColor('gray40')};
+    color: ${getColor('tailwind.gray.600')};
     height: 34px;
     padding: 0;
 
@@ -182,7 +182,7 @@ export const ReactCreatableSelect = styled(CreatableSelect)`
   }
 
   .devopness__option {
-    color: ${getColor('gray40')};
+    color: ${getColor('tailwind.gray.600')};
     height: 34px;
     padding: 0;
 

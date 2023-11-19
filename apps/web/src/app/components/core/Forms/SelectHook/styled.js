@@ -43,7 +43,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__option {
-    color: ${getColor('gray40')};
+    color: ${getColor('tailwind.gray.600')};
     height: 34px;
 
     &--is-selected, &--is-focused {
@@ -71,7 +71,7 @@ export const ReactSelect = styled(Select)`
 `
 
 export const Label = styled.label`
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
   padding: 10px 0;
   font-size: 13px;
   color: ${getColor('secondary')};
@@ -90,7 +90,7 @@ export const OptionSelected = styled.div`
   align-items: center;
   font-size: 13px;
 
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
 `
 export const OptionSelectedLabel = styled.span`
 
@@ -127,5 +127,5 @@ export const Wrapper = styled.div`
 `
 
 export const NoOption = styled.div`
-  color: ${getColor('gray40')};
+  color: ${getColor('tailwind.gray.600')};
 `

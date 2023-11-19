@@ -48,7 +48,7 @@ function CloudProvidersSummary() {
       Header: 'Name',
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('gray40')}
+          iconBackgroundColor={getColor('tailwind.gray.600')}
           icon="cloudServer"
           value={setTooltipOfText(data.row.original.name)}
         />

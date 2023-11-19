@@ -69,7 +69,7 @@ function SourceProviders() {
       Header: 'Account',
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('gray40')}
+          iconBackgroundColor={getColor('tailwind.gray.600')}
           icon="gitBranch"
           value={data.value}
         />
