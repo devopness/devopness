@@ -41,6 +41,7 @@ function useSshKey(sshKeyId?: number, options: SWRConfiguration = {}) {
     isLoading: !error && !data,
     isError: error,
     isValidating,
+    isSubmitting: isMutating,
     isRemoving: isMutating,
     remove,
     mutate,

@@ -77,6 +77,7 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
     isError: error,
     isValidating,
     isRemoving: isMutating,
+    isSubmitting: isMutating,
     remove,
     mutate,
   }

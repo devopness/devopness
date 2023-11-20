@@ -47,6 +47,8 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
     ]
   )
 
+  // TODO: refactor this to use 'apiMutate' from useHandleApiMutate
+  // to pick some example, see src/services/hooks/variable.ts
   const remove = async (
     data: { resourceId: number },
     callback: (response: ApiResponse<void>) => void,
@@ -72,6 +74,9 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
     isLoading: !error && !data,
     isError: error,
     isValidating,
+    // TODO: once 'remove' is refactored to use 'apiMutate' from useHandleApiMutate, change this to use isMutating
+    // to pick some example, see src/services/hooks/variable.ts
+    isSubmitting: isRemoving,
     mutate,
     remove,
     edit,

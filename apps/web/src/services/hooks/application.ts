@@ -76,6 +76,7 @@ function useApplication(
     isError: error,
     isValidating,
     isRemoving: isMutating,
+    isSubmitting: isMutating,
     create,
     isCreating: isMutating,
     update,

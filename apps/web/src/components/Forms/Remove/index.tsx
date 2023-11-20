@@ -121,6 +121,7 @@ function RemoveForm({
     isError,
     isLoading: isLoadingResourceType,
     remove,
+    ...useResourceMethods
   } = resources[resourceTypeFromParams]
   const { data: staticData, isLoading: isLoadingStatic } =
     useStaticCloudProviderServices(
@@ -225,6 +226,8 @@ function RemoveForm({
     })
 
   const isLoading = isLoadingResourceType || isLoadingStatic
+  const isSubmitting = useResourceMethods.isSubmitting
+
   if (isLoading)
     return (
       <Container>
@@ -242,7 +245,7 @@ function RemoveForm({
           error={error}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={isLoading}
+          submitting={isSubmitting}
           confirmButton={{
             value: `${
               removeOperationSettings?.operation_human_readable || 'Remove'

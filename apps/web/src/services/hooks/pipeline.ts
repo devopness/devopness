@@ -187,6 +187,7 @@ const usePipeline = (
     isValidating,
     isError: error,
     isUpdating: isMutating,
+    isSubmitting: isMutating,
     mutate,
     modify,
     updateStep,

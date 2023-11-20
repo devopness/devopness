@@ -68,6 +68,7 @@ const useEnvironment = (
     data: data?.data,
     isLoading: !error && !data,
     isError: error,
+    isSubmitting: isMutating,
     update,
     mutate,
     unarchive,

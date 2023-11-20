@@ -31,6 +31,8 @@ export const useTeamMember = (
     options
   )
 
+  // TODO: refactor this to use 'apiMutate' from useHandleApiMutate
+  // to pick some example, see src/services/hooks/variable.ts
   const remove = async (
     data: { resourceId: number; subResourceId: number },
     callbackSuccess: (response: ApiResponse<void>) => void,
@@ -62,6 +64,9 @@ export const useTeamMember = (
     isError: !!error,
     isLoading: !error && !data,
     teamMember: data?.data,
+    // TODO: once 'remove' is refactored to use 'apiMutate' from useHandleApiMutate, change this to use isMutating
+    // to pick some example, see src/services/hooks/variable.ts
+    isSubmitting: isRemoving,
     isRemoving,
     remove,
   }

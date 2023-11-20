@@ -121,6 +121,7 @@ export default function useService(
     isLoading: !error && !data,
     isError: error,
     isValidating,
+    isSubmitting: isMutating,
     isRemoving: isMutating,
     remove,
     mutate,

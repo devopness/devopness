@@ -168,6 +168,7 @@ const useTeam = (
     isRemovingTeamMember: isMutating,
     isSendingInvitation: isMutating,
     isCreating: isMutating,
+    isSubmitting: isMutating,
     create,
     invitation,
     mutate,

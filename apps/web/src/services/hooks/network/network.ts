@@ -12,7 +12,7 @@ function useNetwork(
   networkId: number | null | undefined,
   options: SWRConfiguration = {}
 ) {
-  const { apiMutate } = useHandleApiMutate()
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Network>>(
     networkId
       ? [
@@ -37,6 +37,7 @@ function useNetwork(
   return {
     data: data?.data,
     isLoading: !error && !data,
+    isSubmitting: isMutating,
     remove,
     isError: error,
     isValidating,

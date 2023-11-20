@@ -106,6 +106,7 @@ export default function useVariable(
     mutate,
     remove,
     isRemoving: isMutating,
+    isSubmitting: isMutating,
     create,
     isCreating: isMutating,
     update,

@@ -26,14 +26,14 @@ function useDaemon(daemonId?: number, options: SWRConfiguration = {}) {
   const remove = async (
     data: { resourceId: number },
     callbackSuccess: (response: ApiResponse<void>) => void,
-    calbackError?: (response: SdkExceptions.ApiError<any>) => void
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     const { resourceId: daemonId } = data
 
     apiMutate(
       () => devopnessApi.daemons.deleteDaemon(daemonId),
       callbackSuccess,
-      calbackError
+      callbackError
     )
   }
   return {
@@ -42,6 +42,7 @@ function useDaemon(daemonId?: number, options: SWRConfiguration = {}) {
     isError: error,
     isValidating,
     isRemoving: isMutating,
+    isSubmitting: isMutating,
     remove,
     mutate,
   }

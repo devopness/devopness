@@ -1,11 +1,8 @@
-import { useState } from 'react'
-
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
-import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (sslCertificateId: number) =>
@@ -44,8 +41,9 @@ export const useSslCertificate = (
     isError: !!error,
     isLoading: !error && !data,
     sslCertificate: data?.data,
+    isSubmitting: isMutating,
     isValidating,
-    isRemovin: isMutating,
+    isRemoving: isMutating,
     remove,
   }
 }

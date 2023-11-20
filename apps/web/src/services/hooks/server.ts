@@ -27,7 +27,7 @@ export default function useServer(
   serverId?: number,
   options: SWRConfiguration = {}
 ) {
-  const { apiMutate } = useHandleApiMutate()
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { notifyError, notifySuccess } = useNotifications()
   const { navigate } = useLocation()
   const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Server>>(
@@ -138,6 +138,7 @@ export default function useServer(
     server: data,
     data: data?.data,
     isLoading: !error && !data,
+    isSubmitting: isMutating,
     isValidating,
     isError: error,
     error,
