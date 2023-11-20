@@ -138,7 +138,6 @@
     "notistack": "^3.0.0-alpha.11",
     "parcel": "^2.9.3",
     "parcel-plugin-bundle-visualiser": "^1.2.0",
-    "parcel-plugin-compress": "^1.1.0",
     "path-browserify": "^1.0.0",
     "prettier": "^2.7.1",
     "prettier-plugin-multiline-arrays": "^2.0.0",
