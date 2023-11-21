@@ -5,7 +5,7 @@
   "license": "MIT",
   "private": true,
   "dependencies": {
-    "@storybook/core-common": "6.5.12",
+    "@storybook/core-common": "7.5.3",
     "http-proxy-middleware": "^2.0.6"
   },
   "peerDependencies": {
