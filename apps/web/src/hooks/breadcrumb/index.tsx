@@ -182,7 +182,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.Server:
       return {
         label: 'Servers',
-        icon: { name: 'server', bgColor: getColor('server') },
+        icon: { name: 'server', bgColor: getColor('tailwind.blue.500') },
         resourceType: SdkModels.ResourceType.Server,
         breadcrumbsStyle: {
           borderColor: '#0496F5',
@@ -193,7 +193,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.Application:
       return {
         label: 'Applications',
-        icon: { name: 'devices', bgColor: getColor('applications') },
+        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
         resourceType: SdkModels.ResourceType.Application,
         breadcrumbsStyle: {
           borderColor: '#786efd',
@@ -204,7 +204,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.Service:
       return {
         label: 'Services',
-        icon: { name: 'fillGearFill', bgColor: getColor('service') },
+        icon: { name: 'fillGearFill', bgColor: getColor('tailwind.brown.400') },
         resourceType: SdkModels.ResourceType.Service,
         breadcrumbsStyle: {
           borderColor: '#B5A7A2',
@@ -215,7 +215,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.SshKey:
       return {
         label: 'SSH keys',
-        icon: { name: 'key', bgColor: getColor('sshKey') },
+        icon: { name: 'key', bgColor: getColor('tailwind.red.400') },
         resourceType: SdkModels.ResourceType.SshKey,
         breadcrumbsStyle: {
           borderColor: '#F67771',
@@ -226,7 +226,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.Cronjob:
       return {
         label: 'Cron jobs',
-        icon: { name: 'alarmOn', bgColor: getColor('cronJob') },
+        icon: { name: 'alarmOn', bgColor: getColor('tailwind.yellow.700') },
         resourceType: SdkModels.ResourceType.Cronjob,
         breadcrumbsStyle: {
           borderColor: '#A39015',
@@ -237,7 +237,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.Daemon:
       return {
         label: 'Daemons',
-        icon: { name: 'eye2Line', bgColor: getColor('daemon') },
+        icon: { name: 'eye2Line', bgColor: getColor('tailwind.cyan.950') },
         resourceType: SdkModels.ResourceType.Daemon,
         breadcrumbsStyle: {
           borderColor: '#537E8C',
@@ -248,7 +248,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.NetworkRule:
       return {
         label: 'Network rules',
-        icon: { name: 'security', bgColor: getColor('networkRule') },
+        icon: { name: 'security', bgColor: getColor('tailwind.orange.500') },
         resourceType: SdkModels.ResourceType.NetworkRule,
         breadcrumbsStyle: {
           borderColor: '#F8BF4D',
@@ -259,7 +259,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.Deployment:
       return {
         label: 'Applications',
-        icon: { name: 'devices', bgColor: getColor('applications') },
+        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
         resourceType: SdkModels.ResourceType.Deployment,
         breadcrumbsStyle: {
           borderColor: '#786efd',
@@ -270,7 +270,7 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.SslCertificate:
       return {
         label: 'Applications',
-        icon: { name: 'devices', bgColor: getColor('applications') },
+        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
         resourceType: SdkModels.ResourceType.SslCertificate,
         breadcrumbsStyle: {
           borderColor: '#dfe6ff',
@@ -281,10 +281,14 @@ const getCrumbConfigurationOption = (
     case SdkModels.ResourceType.Network:
       return {
         label: 'Networks',
-        icon: { name: 'network', bgColor: getColor('network'), iconSize: 18 },
+        icon: {
+          name: 'network',
+          bgColor: getColor('tailwind.cyan.350'),
+          iconSize: 18,
+        },
         resourceType: SdkModels.ResourceType.Network,
         breadcrumbsStyle: {
-          borderColor: getColor('network'),
+          borderColor: getColor('tailwind.cyan.350'),
           backgroundColor: getColor('lightNetwork'),
         },
         navigationPath: 'networks',
@@ -293,10 +297,14 @@ const getCrumbConfigurationOption = (
       const data = resourceData?.data as SdkModels.SubnetRelation
       return {
         label: 'Networks',
-        icon: { name: 'network', bgColor: getColor('network'), iconSize: 18 },
+        icon: {
+          name: 'network',
+          bgColor: getColor('tailwind.cyan.350'),
+          iconSize: 18,
+        },
         resourceType: SdkModels.ResourceType.Subnet,
         breadcrumbsStyle: {
-          borderColor: getColor('subnet'),
+          borderColor: getColor('tailwind.cyan.350'),
           backgroundColor: getColor('lightSubnet'),
         },
         navigationPath: `networks/${data?.network_id}/subnets`,
@@ -307,7 +315,7 @@ const getCrumbConfigurationOption = (
         navigationPath: 'billing',
         resourceType: 'billing',
         breadcrumbsStyle: {
-          borderColor: getColor('teams'),
+          borderColor: getColor('tailwind.fuchsia.600'),
           backgroundColor: getColor('lightTeams'),
         },
       }

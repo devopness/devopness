@@ -38,14 +38,14 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Network name: ${headerInformation.name}`}
           icon="network"
-          iconBackgroundColor={getColor('network')}
+          iconBackgroundColor={getColor('tailwind.cyan.350')}
           iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
           content={`Environment: ${headerInformation.environment}`}
           icon="cubes"
-          iconBackgroundColor={getColor('environment')}
+          iconBackgroundColor={getColor('tailwind.orange.600')}
           iconColor={getColor('white')}
           fontWeightBold
         />

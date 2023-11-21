@@ -59,7 +59,7 @@ Default.args = {
   to: 'http://www.devopness.com',
   isExternalUrl: true,
   children: 'Link',
-  color: 'gray50',
+  color: 'tailwind.gray.400',
   fontSize: '13px',
   fontWeight: 'normal',
   style: {},

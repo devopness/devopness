@@ -145,14 +145,14 @@ const getStaticData = ({
       ),
       icon: {
         name: 'cubes',
-        bgColor: getColor('environment'),
+        bgColor: getColor('tailwind.orange.600'),
       },
     },
     {
       label: 'Services',
       icon: {
         name: 'fillGearFill',
-        bgColor: getColor('service'),
+        bgColor: getColor('tailwind.brown.400'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -1194,16 +1194,16 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor('service'),
-              color: getColor('service'),
+              borderColor: getColor('tailwind.brown.400'),
+              color: getColor('tailwind.brown.400'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD SERVICE',
-              backgroundColor: getColor('service'),
-              borderColor: getColor('service'),
+              backgroundColor: getColor('tailwind.brown.400'),
+              borderColor: getColor('tailwind.brown.400'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },

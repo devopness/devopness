@@ -125,14 +125,14 @@ const getStaticData = ({
       ),
       icon: {
         name: 'cubes',
-        bgColor: getColor('environment'),
+        bgColor: getColor('tailwind.orange.600'),
       },
     },
     {
       label: 'Daemons',
       icon: {
         name: 'eye2Line',
-        bgColor: getColor('daemon'),
+        bgColor: getColor('tailwind.cyan.950'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -1088,16 +1088,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor('daemon'),
-              color: getColor('daemon'),
+              borderColor: getColor('tailwind.cyan.950'),
+              color: getColor('tailwind.cyan.950'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD DAEMON',
-              backgroundColor: getColor('daemon'),
-              borderColor: getColor('daemon'),
+              backgroundColor: getColor('tailwind.cyan.950'),
+              borderColor: getColor('tailwind.cyan.950'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },

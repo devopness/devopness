@@ -2,14 +2,8 @@ import { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import type {
-  BreadcrumbsStyleType,
-  Route} from '.';
-import {
-  breadcrumbFetchOptions,
-  getProfileBreadcrumb,
-  navigateTo
-} from '.'
+import type { BreadcrumbsStyleType, Route } from '.'
+import { breadcrumbFetchOptions, getProfileBreadcrumb, navigateTo } from '.'
 import type { HistoryLocationProps } from '../useLocation'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -60,7 +54,7 @@ const getStaticData = (
     !!profileId && project.created_by_user?.id === profileId
   const navigateBasePath = `/projects/${project.id}/teams/${team?.id}/members`
   const breadcrumbsStyle = {
-    borderColor: getColor('teams'),
+    borderColor: getColor('tailwind.fuchsia.600'),
     backgroundColor: getColor('lightTeams'),
   }
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
@@ -74,131 +68,131 @@ const getStaticData = (
 }
 
 const getTeamMemberBreadcrumb = (): BreadcrumbList[] => [
-    {
+  {
+    regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+/remove[/]?$',
+    data: (data, project, team, teamMember) => ({
       regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+/remove[/]?$',
-      data: (data, project, team, teamMember) => ({
-        regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.profileBreadcrumb!,
-            {
-              label: project.name,
-              onClick: navigateTo(`/projects/${project.id}`),
-              list: [],
-              badge: {
-                bgColor: getMiniCardBackground(project.id),
-              },
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.profileBreadcrumb!,
+          {
+            label: project.name,
+            onClick: navigateTo(`/projects/${project.id}`),
+            list: [],
+            badge: {
+              bgColor: getMiniCardBackground(project.id),
             },
-            {
-              label: team.name,
-              onClick: navigateTo(`${data.navigateBasePath}`),
-              list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
+          },
+          {
+            label: team.name,
+            onClick: navigateTo(`${data.navigateBasePath}`),
+            list: [],
+            icon: {
+              name: 'mdGroup',
+              bgColor: getColor('tailwind.fuchsia.600'),
             },
-          ],
-          subcrumbs: [
-            {
-              label: teamMember.user.name,
-              list: data.isProjectOwner
-                ? [
-                    {
-                      label: 'All members',
-                      onClick: navigateTo(`${data.navigateBasePath}`),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add member',
-                      onClick: navigateTo(`${data.navigateBasePath}/add`),
-                    },
-                  ]
-                : [],
-              link: { url: data.navigateBasePath },
-            },
-            {
-              label: 'Remove',
-              list: [],
-            },
-          ],
-          submenuButtons: [],
-        },
-      }),
-    },
-    {
+          },
+        ],
+        subcrumbs: [
+          {
+            label: teamMember.user.name,
+            list: data.isProjectOwner
+              ? [
+                  {
+                    label: 'All members',
+                    onClick: navigateTo(`${data.navigateBasePath}`),
+                    activeColor: getColor('navigationActivePage'),
+                  },
+                  {
+                    label: 'Add member',
+                    onClick: navigateTo(`${data.navigateBasePath}/add`),
+                  },
+                ]
+              : [],
+            link: { url: data.navigateBasePath },
+          },
+          {
+            label: 'Remove',
+            list: [],
+          },
+        ],
+        submenuButtons: [],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+[/]?$',
+    data: (data, project, team, teamMember) => ({
       regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+[/]?$',
-      data: (data, project, team, teamMember) => ({
-        regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            data.profileBreadcrumb!,
-            {
-              label: project.name,
-              onClick: navigateTo(`/projects/${project.id}`),
-              list: [],
-              badge: {
-                bgColor: getMiniCardBackground(project.id),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          data.profileBreadcrumb!,
+          {
+            label: project.name,
+            onClick: navigateTo(`/projects/${project.id}`),
+            list: [],
+            badge: {
+              bgColor: getMiniCardBackground(project.id),
+            },
+          },
+          {
+            label: team.name,
+            onClick: navigateTo(`${data.navigateBasePath}`),
+            list: [],
+            icon: {
+              name: 'mdGroup',
+              bgColor: getColor('tailwind.fuchsia.600'),
+            },
+          },
+        ],
+        subcrumbs: [
+          {
+            label: teamMember.user.name,
+            list: data.isProjectOwner
+              ? [
+                  {
+                    label: 'All members',
+                    onClick: navigateTo(`${data.navigateBasePath}`),
+                    activeColor: getColor('navigationActivePage'),
+                  },
+                  {
+                    label: 'Add member',
+                    onClick: navigateTo(`${data.navigateBasePath}/add`),
+                  },
+                ]
+              : [],
+          },
+        ],
+        submenuButtons: [
+          {
+            buttonType: ButtonType.OutlinedAuxiliary,
+            typeAction: SubMenuButtonType.Dropdown,
+            tooltip: { value: 'More' },
+            hideDropdownIcon: true,
+            icon: 'more',
+            list: [
+              {
+                label: 'Remove',
+                onClick: data.isProjectOwner
+                  ? navigateTo(
+                      `${data.navigateBasePath}/${teamMember?.user.id}/remove`
+                    )
+                  : undefined,
+                tooltip: data.isProjectOwner
+                  ? undefined
+                  : 'Only users with required permissions can manage.',
+                disabled: !data.isProjectOwner,
+                color: Colors.failed,
               },
-            },
-            {
-              label: team.name,
-              onClick: navigateTo(`${data.navigateBasePath}`),
-              list: [],
-              icon: {
-                name: 'mdGroup',
-                bgColor: getColor('teams'),
-              },
-            },
-          ],
-          subcrumbs: [
-            {
-              label: teamMember.user.name,
-              list: data.isProjectOwner
-                ? [
-                    {
-                      label: 'All members',
-                      onClick: navigateTo(`${data.navigateBasePath}`),
-                      activeColor: getColor('navigationActivePage'),
-                    },
-                    {
-                      label: 'Add member',
-                      onClick: navigateTo(`${data.navigateBasePath}/add`),
-                    },
-                  ]
-                : [],
-            },
-          ],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              tooltip: { value: 'More' },
-              hideDropdownIcon: true,
-              icon: 'more',
-              list: [
-                {
-                  label: 'Remove',
-                  onClick: data.isProjectOwner
-                    ? navigateTo(
-                        `${data.navigateBasePath}/${teamMember?.user.id}/remove`
-                      )
-                    : undefined,
-                  tooltip: data.isProjectOwner
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !data.isProjectOwner,
-                  color: Colors.failed,
-                },
-              ],
-            },
-          ],
-        },
-      }),
-    },
-  ]
+            ],
+          },
+        ],
+      },
+    }),
+  },
+]
 
 export const useTeamMemberBreadcrumb = (
   { projectId, teamId, teamMemberId, resourceId, collectionId }: Params,

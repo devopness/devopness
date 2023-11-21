@@ -144,7 +144,7 @@ export const WrapperSquareIcon = styled.div<IconProps>`
 
 export const Link = styled.a`
   cursor: pointer;
-  color: ${getColor('applications')};
+  color: ${getColor('tailwind.purple.500')};
   font-weight: bold;
   font-size: 14px;
   text-decoration: none;

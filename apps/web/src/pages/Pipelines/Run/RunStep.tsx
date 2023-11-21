@@ -79,7 +79,7 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
         <ReviewContentComponent
           content={`Environment: ${environment.name}`}
           icon="cubes"
-          iconBackgroundColor={getColor('tailwind.orange.650')}
+          iconBackgroundColor={getColor('tailwind.orange.600')}
           iconColor={getColor('tailwind.white')}
           fontWeightBold
         />
@@ -96,7 +96,7 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor={getColor('tailwind.purple.DEFAULT')}
+          iconBackgroundColor={getColor('tailwind.purple.500')}
           iconColor={getColor('tailwind.white')}
           fontWeightBold
         />
@@ -108,7 +108,7 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor={getColor('tailwind.purple.DEFAULT')}
+          iconBackgroundColor={getColor('tailwind.purple.500')}
           iconColor={getColor('tailwind.white')}
           fontWeightBold
         />

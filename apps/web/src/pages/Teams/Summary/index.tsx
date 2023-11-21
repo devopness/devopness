@@ -46,9 +46,9 @@ const ListCards = ({ teamsCardData }: ListCardsProps) => {
     <React.Fragment>
       {teamsCardData.map((teamCardData: TeamCardData) => (
         <Card
-          avatarWrapperBackgroundColor={getColor('teams')}
+          avatarWrapperBackgroundColor={getColor('tailwind.fuchsia.600')}
           headerBackgroundColor={getColor('lightTeams')}
-          headerBorderBottomColor={getColor('teams')}
+          headerBorderBottomColor={getColor('tailwind.fuchsia.600')}
           hideSubtitle
           icon="mdGroup"
           key={teamCardData.title}

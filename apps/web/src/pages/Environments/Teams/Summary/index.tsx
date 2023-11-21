@@ -127,7 +127,7 @@ function TeamMembership({
         return (
           <CellWrapper
             icon="mdGroup"
-            iconBackgroundColor={getColor('teams')}
+            iconBackgroundColor={getColor('tailwind.fuchsia.600')}
             value={applicationData.name}
           />
         )

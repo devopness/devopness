@@ -124,14 +124,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('environment'),
+        bgColor: getColor('tailwind.orange.600'),
       },
     },
     {
       label: 'Cron jobs',
       icon: {
         name: 'alarmOn',
-        bgColor: getColor('cronJob'),
+        bgColor: getColor('tailwind.yellow.700'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -1117,16 +1117,16 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor('cronJob'),
-              color: getColor('cronJob'),
+              borderColor: getColor('tailwind.yellow.700'),
+              color: getColor('tailwind.yellow.700'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD CRON JOB',
-              backgroundColor: getColor('cronJob'),
-              borderColor: getColor('cronJob'),
+              backgroundColor: getColor('tailwind.yellow.700'),
+              borderColor: getColor('tailwind.yellow.700'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },

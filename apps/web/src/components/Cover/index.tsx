@@ -1,9 +1,10 @@
-import React, { Fragment, PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
+import React, { Fragment } from 'react'
 import { withBreakpoints } from 'react-breakpoints'
 
-import { getImageAssetURLFor } from 'src/helpers/assets'
-
 import { Container } from './styled'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import type { Color } from 'src/helpers/theme'
 
 const variants: Record<string, any> = {
   white: getImageAssetURLFor('logo_devopness_beta.png'),
@@ -15,17 +16,17 @@ interface CoverProps {
   className?: string
   breakpoints: Record<string, any>
   currentBreakpoint?: any
-  backgroundColor?: string
+  backgroundColor?: Extract<Color, `tailwind.${string}`>
 }
 
-const Cover = ({
+function Cover({
   breakpoints,
   currentBreakpoint,
   className,
   logo = 'colored',
-  backgroundColor = 'background',
+  backgroundColor = 'tailwind.blue.10',
   children,
-}: PropsWithChildren<CoverProps>) => {
+}: PropsWithChildren<CoverProps>) {
   const viewPortMobile = breakpoints.mobile
   const viewPortCurrentBreakpoint = breakpoints[currentBreakpoint]
 

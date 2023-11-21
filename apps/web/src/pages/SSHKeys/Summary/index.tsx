@@ -50,7 +50,7 @@ function SSHKeys({ projectId, environmentId }: SshKeysProps) {
       Cell: (data) => (
         <CellWrapper
           icon="key"
-          iconBackgroundColor={getColor('sshKey')}
+          iconBackgroundColor={getColor('tailwind.red.400')}
           value={
             <Tooltip
               title={data.value}

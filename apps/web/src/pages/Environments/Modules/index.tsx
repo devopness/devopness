@@ -123,7 +123,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
   const environmentModules: ListCardsProps['environmentModules'] = [
     {
       icon: 'server',
-      color: getColor('server'),
+      color: getColor('tailwind.blue.500'),
       backgroundColor: getColor('lightServer'),
       label: 'Servers',
       pathRight: path.join(navigationBase.projectEnvironment, 'servers'),
@@ -132,7 +132,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     },
     {
       icon: 'devices',
-      color: getColor('applications'),
+      color: getColor('tailwind.purple.500'),
       backgroundColor: getColor('lightApplications'),
       label: 'Applications',
       pathRight: path.join(navigationBase.projectEnvironment, 'applications'),
@@ -145,7 +145,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     },
     {
       icon: 'fillGearFill',
-      color: getColor('service'),
+      color: getColor('tailwind.brown.400'),
       backgroundColor: getColor('lightService'),
       label: 'Services',
       pathRight: path.join(navigationBase.projectEnvironment, 'services'),
@@ -154,7 +154,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     },
     {
       icon: 'key',
-      color: getColor('sshKey'),
+      color: getColor('tailwind.red.400'),
       backgroundColor: getColor('lightSshKey'),
       label: 'SSH Keys',
       pathRight: path.join(navigationBase.projectEnvironment, 'ssh-keys'),
@@ -163,7 +163,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     },
     {
       icon: 'alarmOn',
-      color: getColor('cronJob'),
+      color: getColor('tailwind.yellow.700'),
       backgroundColor: getColor('lightCronJob'),
       label: 'Cron Jobs',
       pathRight: path.join(navigationBase.projectEnvironment, 'cronjobs'),
@@ -172,7 +172,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     },
     {
       icon: 'eye2Line',
-      color: getColor('daemon'),
+      color: getColor('tailwind.cyan.950'),
       backgroundColor: getColor('lightDaemon'),
       label: 'Daemons',
       pathRight: path.join(navigationBase.projectEnvironment, 'daemons'),
@@ -181,7 +181,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     },
     {
       icon: 'security',
-      color: getColor('networkRule'),
+      color: getColor('tailwind.orange.500'),
       backgroundColor: getColor('lightNetworkRule'),
       label: 'Network Rules',
       pathRight: path.join(navigationBase.projectEnvironment, 'network-rules'),
@@ -194,7 +194,7 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     },
     {
       icon: 'network',
-      color: getColor('network'),
+      color: getColor('tailwind.cyan.350'),
       backgroundColor: getColor('lightNetwork'),
       label: 'Networks',
       pathRight: path.join(navigationBase.projectEnvironment, 'networks'),

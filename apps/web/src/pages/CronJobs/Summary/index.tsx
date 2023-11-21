@@ -48,7 +48,7 @@ function CronJobs({ projectId, environmentId }: CronJobProps) {
       Header: 'Name',
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('cronJob')}
+          iconBackgroundColor={getColor('tailwind.yellow.700')}
           icon="alarmOn"
           value={
             <Tooltip
@@ -108,7 +108,7 @@ function CronJobs({ projectId, environmentId }: CronJobProps) {
         if (application) {
           return (
             <CellWrapper
-              iconBackgroundColor={getColor('applications')}
+              iconBackgroundColor={getColor('tailwind.purple.500')}
               icon="devices"
               value={
                 <Tooltip

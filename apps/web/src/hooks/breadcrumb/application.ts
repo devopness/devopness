@@ -231,14 +231,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('environment'),
+        bgColor: getColor('tailwind.orange.600'),
       },
     },
     {
       label: 'Applications',
       icon: {
         name: 'devices',
-        bgColor: getColor('applications'),
+        bgColor: getColor('tailwind.purple.500'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -335,8 +335,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor('applications'),
-              color: getColor('applications'),
+              borderColor: getColor('tailwind.purple.500'),
+              color: getColor('tailwind.purple.500'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),

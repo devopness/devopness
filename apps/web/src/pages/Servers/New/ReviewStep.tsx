@@ -30,28 +30,28 @@ const defaultSelfHostListActions: ProviderListActionProps[] = [
   {
     id: 2,
     icon: 'server',
-    iconColor: getColor('server'),
+    iconColor: getColor('tailwind.blue.500'),
     provider: 'Servers',
     type: 'Setup',
   },
   {
     id: 3,
     icon: 'security',
-    iconColor: getColor('networkRule'),
+    iconColor: getColor('tailwind.orange.500'),
     provider: 'Network rules',
     type: 'Add SSH Port 22',
   },
   {
     id: 4,
     icon: 'security',
-    iconColor: getColor('networkRule'),
+    iconColor: getColor('tailwind.orange.500'),
     provider: 'Network rules',
     type: 'Add HTTP 80',
   },
   {
     id: 5,
     icon: 'security',
-    iconColor: getColor('networkRule'),
+    iconColor: getColor('tailwind.orange.500'),
     provider: 'Network rules',
     type: 'Add HTTPS 443',
   },
@@ -61,42 +61,42 @@ const defaultProviderListActions: ProviderListActionProps[] = [
   {
     id: 1,
     icon: 'server',
-    iconColor: getColor('server'),
+    iconColor: getColor('tailwind.blue.500'),
     provider: 'Servers',
     type: 'Provision',
   },
   {
     id: 2,
     icon: 'server',
-    iconColor: getColor('server'),
+    iconColor: getColor('tailwind.blue.500'),
     provider: 'Servers',
     type: 'Provision-check',
   },
   {
     id: 3,
     icon: 'server',
-    iconColor: getColor('server'),
+    iconColor: getColor('tailwind.blue.500'),
     provider: 'Servers',
     type: 'Setup',
   },
   {
     id: 4,
     icon: 'security',
-    iconColor: getColor('networkRule'),
+    iconColor: getColor('tailwind.orange.500'),
     provider: 'Network rules',
     type: 'Add SSH Port 22',
   },
   {
     id: 5,
     icon: 'security',
-    iconColor: getColor('networkRule'),
+    iconColor: getColor('tailwind.orange.500'),
     provider: 'Network rules',
     type: 'Add HTTP 80',
   },
   {
     id: 6,
     icon: 'security',
-    iconColor: getColor('networkRule'),
+    iconColor: getColor('tailwind.orange.500'),
     provider: 'Network rules',
     type: 'Add HTTPS 443',
   },
@@ -234,14 +234,14 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
         <ReviewContentComponent
           content={`Hostname: ${headerInformation.hostname}`}
           icon="server"
-          iconBackgroundColor={getColor('server')}
+          iconBackgroundColor={getColor('tailwind.blue.500')}
           iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
           content={`Environment: ${headerInformation.environment}`}
           icon="cubes"
-          iconBackgroundColor={getColor('environment')}
+          iconBackgroundColor={getColor('tailwind.orange.600')}
           iconColor={getColor('white')}
           fontWeightBold
         />

@@ -71,7 +71,7 @@ const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
         <TableIconContainer>
           <CellWrapper
             icon="mdGroup"
-            iconBackgroundColor={getColor('teams')}
+            iconBackgroundColor={getColor('tailwind.fuchsia.600')}
             value={setTooltipOfText(data.row.original.email)}
           />
         </TableIconContainer>

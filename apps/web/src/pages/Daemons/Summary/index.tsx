@@ -57,7 +57,7 @@ function DaemonsSummary({ projectId, environmentId }: DaemonProps) {
       Header: 'Name',
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('daemon')}
+          iconBackgroundColor={getColor('tailwind.cyan.950')}
           icon="eye2Line"
           value={setTooltipOfText(data.row.original.name)}
         />
@@ -87,7 +87,7 @@ function DaemonsSummary({ projectId, environmentId }: DaemonProps) {
           return (
             <CellWrapper
               icon="devices"
-              iconBackgroundColor={getColor('applications')}
+              iconBackgroundColor={getColor('tailwind.purple.500')}
               value={
                 <Tooltip
                   title={application.name}

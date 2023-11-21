@@ -32,7 +32,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
           },
         ],
@@ -59,8 +59,8 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
         submenuButtons: [
           {
             label: 'ADD ENVIRONMENT',
-            backgroundColor: getColor('environment'),
-            borderColor: getColor('environment'),
+            backgroundColor: getColor('tailwind.orange.600'),
+            borderColor: getColor('tailwind.orange.600'),
             typeAction: SubMenuButtonType.Link,
             onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             disabled: !data.isProjectOwner,
@@ -85,7 +85,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
           },
         ],
@@ -141,7 +141,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
             label: environmentName,
             list: [],
@@ -189,7 +189,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
             label: environmentName,
             list: [],
@@ -304,7 +304,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
             label: environmentName,
             list: [],
@@ -346,7 +346,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
             label: environmentName,
             list: [],
@@ -388,7 +388,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
             label: environmentName,
             list: [],
@@ -444,7 +444,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
             label: environmentName,
             list: [],
@@ -496,7 +496,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             icon: {
               name: 'cubes',
-              bgColor: getColor('environment'),
+              bgColor: getColor('tailwind.orange.600'),
             },
             label: environmentName,
             list: [],

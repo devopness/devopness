@@ -105,7 +105,7 @@ function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
         return (
           <CellWrapper
             icon="devices"
-            iconBackgroundColor={getColor('applications')}
+            iconBackgroundColor={getColor('tailwind.purple.500')}
             value={
               <Tooltip
                 title={applicationData.name}

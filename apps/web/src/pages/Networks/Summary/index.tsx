@@ -49,7 +49,7 @@ function NetworkRule({ environmentId, projectId }: NetworkProps) {
         <CellWrapper
           icon="network"
           iconSize={18}
-          iconBackgroundColor={getColor('network')}
+          iconBackgroundColor={getColor('tailwind.cyan.350')}
           value={row.original.name}
         />
       ),

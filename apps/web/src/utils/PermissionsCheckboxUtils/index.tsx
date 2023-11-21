@@ -87,7 +87,7 @@ const PermissionsCheckboxUtils = ({
       ),
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('server')}
+          iconBackgroundColor={getColor('tailwind.blue.500')}
           value={setTooltipInTextTable(data.row?.original?.name)}
         />
       ),

@@ -29,7 +29,7 @@ const handleColorsAndIconToProvider = (data: CellProps<SourceProviderData>) => {
   const providerName = data.value.toLowerCase()
   const modelResponse = {
     icon: providerName,
-    color: getColor('provider'),
+    color: getColor('tailwind.purple.500'),
   }
 
   switch (providerName) {

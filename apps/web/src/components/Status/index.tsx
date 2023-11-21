@@ -10,7 +10,7 @@ import { getColor } from 'src/helpers/theme'
 
 interface StatusItem {
   status: `${SdkModels.ActionStatus}`
-  color: Color
+  color: Extract<Color, `tailwind.${string}`>
   icon: IconType
 }
 

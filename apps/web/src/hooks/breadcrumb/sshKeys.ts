@@ -124,14 +124,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('environment'),
+        bgColor: getColor('tailwind.orange.600'),
       },
     },
     {
       label: 'SSH keys',
       icon: {
         name: 'key',
-        bgColor: getColor('sshKey'),
+        bgColor: getColor('tailwind.red.400'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -163,16 +163,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor('sshKey'),
-              color: getColor('sshKey'),
+              borderColor: getColor('tailwind.red.400'),
+              color: getColor('tailwind.red.400'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD SSH key',
-              backgroundColor: getColor('sshKey'),
-              borderColor: getColor('sshKey'),
+              backgroundColor: getColor('tailwind.red.400'),
+              borderColor: getColor('tailwind.red.400'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },

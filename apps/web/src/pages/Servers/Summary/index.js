@@ -94,7 +94,7 @@ function ServerSummary({ projectId, environmentId }) {
       Header: 'Hostname',
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('server')}
+          iconBackgroundColor={getColor('tailwind.blue.500')}
           icon="server"
           value={data.value}
         />

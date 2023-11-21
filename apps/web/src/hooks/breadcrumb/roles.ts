@@ -82,8 +82,8 @@ const getStaticData = ({
 
   const submenuButtons = {
     label: 'ADD ROLE',
-    backgroundColor: getColor('roles'),
-    borderColor: getColor('roles'),
+    backgroundColor: getColor('tailwind.cyan.450'),
+    borderColor: getColor('tailwind.cyan.450'),
     typeAction: SubMenuButtonType.Link,
     onClick: navigateTo(path.join(navigateBasePath, 'add')),
     disabled: !isProjectOwner,
@@ -152,7 +152,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/roles[/]?$',
         meta: {
           breadcrumbsStyle: {
-            borderColor: getColor('roles'),
+            borderColor: getColor('tailwind.cyan.450'),
             backgroundColor: getColor('lightRoles'),
           },
           breadcrumbs: [
@@ -161,7 +161,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               label: 'Roles',
               icon: {
                 name: 'filledCheck',
-                bgColor: getColor('roles'),
+                bgColor: getColor('tailwind.cyan.450'),
               },
               onClick: navigateTo(data.navigateBasePath),
               list: [],
@@ -185,7 +185,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/roles/add[/]?$',
         meta: {
           breadcrumbsStyle: {
-            borderColor: getColor('roles'),
+            borderColor: getColor('tailwind.cyan.450'),
             backgroundColor: getColor('lightRoles'),
           },
           breadcrumbs: [
@@ -194,7 +194,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               label: 'Roles',
               icon: {
                 name: 'filledCheck',
-                bgColor: getColor('roles'),
+                bgColor: getColor('tailwind.cyan.450'),
               },
               onClick: navigateTo(data.navigateBasePath),
               list: [],
@@ -221,7 +221,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
-            borderColor: getColor('roles'),
+            borderColor: getColor('tailwind.cyan.450'),
             backgroundColor: getColor('lightRoles'),
           },
           breadcrumbs: [
@@ -230,7 +230,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               label: 'Roles',
               icon: {
                 name: 'filledCheck',
-                bgColor: getColor('roles'),
+                bgColor: getColor('tailwind.cyan.450'),
               },
               onClick: navigateTo(data.navigateBasePath),
               list: [],
@@ -288,7 +288,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
         meta: {
           breadcrumbsStyle: {
-            borderColor: getColor('roles'),
+            borderColor: getColor('tailwind.cyan.450'),
             backgroundColor: getColor('lightRoles'),
           },
           breadcrumbs: [
@@ -297,7 +297,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               label: 'Roles',
               icon: {
                 name: 'filledCheck',
-                bgColor: getColor('roles'),
+                bgColor: getColor('tailwind.cyan.450'),
               },
               onClick: navigateTo(data.navigateBasePath),
               list: [],
@@ -329,7 +329,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
         regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
         meta: {
           breadcrumbsStyle: {
-            borderColor: getColor('roles'),
+            borderColor: getColor('tailwind.cyan.450'),
             backgroundColor: getColor('lightRoles'),
           },
           breadcrumbs: [
@@ -338,7 +338,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
               label: 'Roles',
               icon: {
                 name: 'filledCheck',
-                bgColor: getColor('roles'),
+                bgColor: getColor('tailwind.cyan.450'),
               },
               onClick: navigateTo(data.navigateBasePath),
               list: [],

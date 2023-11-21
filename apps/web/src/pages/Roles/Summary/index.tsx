@@ -78,7 +78,7 @@ function Role({ uri, path, projectId }: RoleProps) {
       Cell: (data) => (
         <CellWrapper
           icon="filledCheck"
-          iconBackgroundColor={getColor('roles')}
+          iconBackgroundColor={getColor('tailwind.cyan.450')}
           value={setTooltipOfText(data.row.original.name)}
         />
       ),
@@ -88,7 +88,7 @@ function Role({ uri, path, projectId }: RoleProps) {
       Header: 'Description',
       Cell: (data) => (
         <CellWrapper
-          iconBackgroundColor={getColor('provider')}
+          iconBackgroundColor={getColor('tailwind.purple.500')}
           value={setTooltipOfText(data.row.original.description as string)}
         />
       ),

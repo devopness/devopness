@@ -91,7 +91,7 @@ function TeamMember({ teamId, projectId }: TeamMemberProps) {
         <TableIconContainer>
           <CellWrapper
             icon="mdGroup"
-            iconBackgroundColor={getColor('teams')}
+            iconBackgroundColor={getColor('tailwind.fuchsia.600')}
             value={setTooltipOfText(data.row.original.name)}
           />
           {data.row.original.user.name}

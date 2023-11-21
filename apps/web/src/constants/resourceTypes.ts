@@ -159,25 +159,25 @@ const resourceTypeToIconMapper: Readonly<Record<ResourceTypesInApi, IconType>> =
   }
 
 const resourceTypeToIconColorMapper: Readonly<
-  Record<ResourceTypesInApi, Color>
+  Record<ResourceTypesInApi, Extract<Color, `tailwind.${string}`>>
 > = {
-  application: 'applications',
-  cronjob: 'cronJob',
-  daemon: 'daemon',
-  environment: 'environment',
-  file: 'primary',
-  member: 'teams',
-  network: 'network',
-  'network-rule': 'networkRule',
-  pipeline: 'primary',
-  role: 'roles',
-  service: 'service',
-  'ssh-key': 'sshKey',
-  server: 'server',
-  'ssl-certificate': 'applications',
-  team: 'teams',
-  variable: 'primary',
-  subnet: 'network',
+  application: 'tailwind.purple.500',
+  cronjob: 'tailwind.yellow.700',
+  daemon: 'tailwind.cyan.950',
+  environment: 'tailwind.orange.600',
+  file: 'tailwind.purple.500',
+  member: 'tailwind.fuchsia.600',
+  network: 'tailwind.cyan.350',
+  'network-rule': 'tailwind.orange.500',
+  pipeline: 'tailwind.purple.500',
+  role: 'tailwind.cyan.450',
+  service: 'tailwind.brown.400',
+  'ssh-key': 'tailwind.red.400',
+  server: 'tailwind.blue.500',
+  'ssl-certificate': 'tailwind.purple.500',
+  team: 'tailwind.fuchsia.600',
+  variable: 'tailwind.purple.500',
+  subnet: 'tailwind.cyan.350',
 }
 
 const resourceTypeMapper: Readonly<Record<ResourceTypePlural, ResourceType>> = {

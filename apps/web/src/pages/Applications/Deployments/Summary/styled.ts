@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components'
+import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 
 interface StyledProps {
@@ -18,6 +19,7 @@ export const StatusContent = styled.div`
 
 interface Props {
   icon?: string
+  color?: Extract<Color, `tailwind.${string}`>
   revertOrientation?: boolean
 }
 

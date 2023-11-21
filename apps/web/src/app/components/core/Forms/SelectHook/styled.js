@@ -1,17 +1,14 @@
 import styled from 'styled-components'
 import Select from 'react-select'
 
-import {
-  getColor,
-  getFont,
-  getPropsColor,
-} from 'src/helpers/theme'
+import { getColor, getFont, getPropsColor } from 'src/helpers/theme'
 import { removeBlueMark } from 'src/helpers/styles'
 
 export const ReactSelect = styled(Select)`
   font-family: ${getFont('robotoDefault')};
 
-  .devopness__control, > div {
+  .devopness__control,
+  > div {
     min-height: 34px;
     border-radius: 20px 20px;
     overflow: hidden;
@@ -20,11 +17,15 @@ export const ReactSelect = styled(Select)`
 
     /* Adapt the colors based on primary prop */
     color: ${getPropsColor()};
-    background: ${({ hasError }) => getColor(!hasError ? 'grayBackground' : 'lightError')};
-    border: 1px solid ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
+    background: ${({ hasError }) =>
+      getColor(!hasError ? 'grayBackground' : 'lightError')};
+    border: 1px solid
+      ${({ hasError }) => getColor(!hasError ? 'stroke' : 'error')};
 
-    &--is-focused,&:hover {
-      border-color: ${({ hasError }) => getColor(!hasError ? 'primary' : 'error')};
+    &--is-focused,
+    &:hover {
+      border-color: ${({ hasError }) =>
+        getColor(!hasError ? 'primary' : 'error')};
       box-shadow: none;
     }
   }
@@ -46,7 +47,8 @@ export const ReactSelect = styled(Select)`
     color: ${getColor('tailwind.gray.600')};
     height: 34px;
 
-    &--is-selected, &--is-focused {
+    &--is-selected,
+    &--is-focused {
       background-color: ${getPropsColor()};
       color: ${getColor('white')};
     }
@@ -60,7 +62,8 @@ export const ReactSelect = styled(Select)`
     padding: 0;
     margin: 0;
     margin-top: -2px;
-    border-color: ${({ hasError }) => getColor(!hasError ? 'primary' : 'error')};
+    border-color: ${({ hasError }) =>
+      getColor(!hasError ? 'primary' : 'error')};
     border-top: none;
     box-shadow: none;
   }
@@ -92,9 +95,7 @@ export const OptionSelected = styled.div`
 
   color: ${getColor('tailwind.gray.600')};
 `
-export const OptionSelectedLabel = styled.span`
-
-`
+export const OptionSelectedLabel = styled.span``
 
 export const OptionValue = styled.div`
   display: flex;
@@ -109,8 +110,8 @@ export const OptionValue = styled.div`
 export const Icon = styled.span`
   font-size: 20px;
   line-height: 0;
-  margin-left: ${props => props.noSelected && '6px'};
-  margin-right: ${props => !props.noSelected && '6px'};
+  margin-left: ${(props) => props.noSelected && '6px'};
+  margin-right: ${(props) => !props.noSelected && '6px'};
 `
 
 export const OptionLabel = styled.span`

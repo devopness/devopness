@@ -4,7 +4,14 @@ import PropTypes from 'prop-types'
 import { getColor } from 'src/helpers/theme'
 import Tooltip from 'app/components/core/Tooltip'
 
-import { Container, Label, InputText, ErrorMessage, FlexBox, QuestionIcon } from './styled'
+import {
+  Container,
+  Label,
+  InputText,
+  ErrorMessage,
+  FlexBox,
+  QuestionIcon,
+} from './styled'
 
 const Input = ({
   className,

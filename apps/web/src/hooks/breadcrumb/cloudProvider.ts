@@ -25,8 +25,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         submenuButtons: [
           {
             label: 'ADD CLOUD PROVIDER',
-            backgroundColor: getColor('provider'),
-            borderColor: getColor('provider'),
+            backgroundColor: getColor('tailwind.purple.500'),
+            borderColor: getColor('tailwind.purple.500'),
             typeAction: SubMenuButtonType.Link,
             onClick: () => navigate(path.join(data.navigateBasePath, 'add')),
           },

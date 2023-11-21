@@ -7,7 +7,7 @@ import type { Color } from 'src/helpers/theme'
 export interface LinkProps
   extends Omit<HTMLProps<HTMLAnchorElement>, 'color' | 'ref' | 'as'> {
   children?: React.ReactNode
-  color?: Color
+  color?: Extract<Color, `tailwind.${string}`>
   fontSize?: '13px' | '14px'
   fontWeight?: 'normal' | 'bold'
   style?: React.CSSProperties
@@ -24,7 +24,7 @@ export default function Link({
   children,
   fontSize = '13px',
   fontWeight = 'normal',
-  color = 'primary',
+  color = 'tailwind.purple.500',
   style = {},
   rel = undefined,
   to,

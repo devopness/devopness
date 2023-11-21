@@ -55,7 +55,7 @@ function Services({ projectId, environmentId }: ServiceProps) {
               {data.row.original.name}
             </Tooltip>
           }
-          iconBackgroundColor={getColor('service')}
+          iconBackgroundColor={getColor('tailwind.brown.400')}
         />
       ),
     },

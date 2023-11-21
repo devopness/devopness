@@ -198,7 +198,7 @@ const EnvironmentServerStepUtils = ({
       Cell: (data) => (
         <CellWrapper
           icon="server"
-          iconBackgroundColor={getColor('server')}
+          iconBackgroundColor={getColor('tailwind.blue.500')}
           value={setTooltipInTextTable(data.row.original.name)}
         />
       ),

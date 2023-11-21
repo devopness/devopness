@@ -34,15 +34,15 @@ const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
 
 type SkeletonType =
   | Extract<
-    ResourceTypePlural,
-    | 'applications'
-    | 'cronjobs'
-    | 'daemons'
-    | 'network-rules'
-    | 'servers'
-    | 'services'
-    | 'ssh-keys'
-  >
+      ResourceTypePlural,
+      | 'applications'
+      | 'cronjobs'
+      | 'daemons'
+      | 'network-rules'
+      | 'servers'
+      | 'services'
+      | 'ssh-keys'
+    >
   | 'environments'
   | 'source-providers'
 
@@ -343,7 +343,7 @@ const setCustomTooltip = (items: string[]) => (
     }
     disableHover={!items.length}
     styles={{
-      backgroundColor: getColor('environment'),
+      backgroundColor: getColor('tailwind.orange.600'),
       color: getColor('white'),
     }}
   >
@@ -806,35 +806,35 @@ const getColumnsMediumSizeTableRowData = (
   checkedRows: string[],
   setCheckedRows: any
 ): Column<MediumSizeTableRowData>[] => [
-    {
-      accessor: 'name',
-      Header: 'Servers name',
-      Cell: (data) => (
-        <CellWrapper
-          icon={data.value.icon}
-          value={data.value.value}
-          iconBackgroundColor={'#786efd'}
-        />
-      ),
-    },
-    {
-      accessor: 'actions',
-      Header: (data) => (
-        <HeadCheckbox
-          data={data}
-          selected={checkedRows}
-          setSelected={setCheckedRows}
-        />
-      ),
-      Cell: (data) => (
-        <RowCheckbox
-          data={data}
-          selected={checkedRows}
-          setSelected={setCheckedRows}
-        />
-      ),
-    },
-  ]
+  {
+    accessor: 'name',
+    Header: 'Servers name',
+    Cell: (data) => (
+      <CellWrapper
+        icon={data.value.icon}
+        value={data.value.value}
+        iconBackgroundColor={'#786efd'}
+      />
+    ),
+  },
+  {
+    accessor: 'actions',
+    Header: (data) => (
+      <HeadCheckbox
+        data={data}
+        selected={checkedRows}
+        setSelected={setCheckedRows}
+      />
+    ),
+    Cell: (data) => (
+      <RowCheckbox
+        data={data}
+        selected={checkedRows}
+        setSelected={setCheckedRows}
+      />
+    ),
+  },
+]
 
 function MediumSizeTableLoading() {
   const headers = [

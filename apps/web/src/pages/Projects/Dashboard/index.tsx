@@ -50,7 +50,7 @@ const Dashboard = ({ projectId }: DashboardProjectsProps) => {
           <Card
             key="environments"
             title="Environments"
-            avatarWrapperBackgroundColor={getColor('environment')}
+            avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
             actionButton="add"
             showViewButton
             onClickAction={() =>
@@ -59,7 +59,7 @@ const Dashboard = ({ projectId }: DashboardProjectsProps) => {
             onClickView={() => navigate(`/projects/${projectId}/environments/`)}
             showActionButton
             headerBackgroundColor={getColor('lightEnvironment')}
-            headerBorderBottomColor={getColor('environment')}
+            headerBorderBottomColor={getColor('tailwind.orange.600')}
             icon="cubes"
             hideSubtitle
           />
@@ -68,8 +68,8 @@ const Dashboard = ({ projectId }: DashboardProjectsProps) => {
             title="Teams"
             icon="mdGroup"
             headerBackgroundColor={getColor('lightTeams')}
-            headerBorderBottomColor={getColor('teams')}
-            avatarWrapperBackgroundColor={getColor('teams')}
+            headerBorderBottomColor={getColor('tailwind.fuchsia.600')}
+            avatarWrapperBackgroundColor={getColor('tailwind.fuchsia.600')}
             actionButton="add"
             showViewButton
             onClickAction={() => navigate(`/projects/${projectId}/teams/add/`)}
@@ -82,8 +82,8 @@ const Dashboard = ({ projectId }: DashboardProjectsProps) => {
             title="Roles"
             icon="filledCheck"
             headerBackgroundColor={getColor('lightRoles')}
-            headerBorderBottomColor={getColor('roles')}
-            avatarWrapperBackgroundColor={getColor('roles')}
+            headerBorderBottomColor={getColor('tailwind.cyan.450')}
+            avatarWrapperBackgroundColor={getColor('tailwind.cyan.450')}
             actionButton="add"
             showViewButton
             onClickAction={() => navigate(`/projects/${projectId}/roles/add/`)}

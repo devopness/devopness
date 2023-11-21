@@ -39,7 +39,7 @@ describe('Link', () => {
   it('render correctly with primary color', () => {
     render(
       <LinkComponent
-        color="primary"
+        color="tailwind.purple.500"
         isExternalUrl
         to={MockLink.href}
       />
@@ -53,7 +53,7 @@ describe('Link', () => {
   it('render correctly with secondary color', () => {
     render(
       <LinkComponent
-        color="secondary"
+        color="tailwind.blue.950"
         isExternalUrl
         to={MockLink.href}
       />

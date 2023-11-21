@@ -1,9 +1,10 @@
 import styled from 'styled-components'
 
-import { getColor } from '../../helpers/theme'
+import type { Color } from 'src/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 
 interface CoverProps {
-  backgroundColor: string
+  backgroundColor: Extract<Color, `tailwind.${string}`>
 }
 
 export const Container = styled.div<CoverProps>`

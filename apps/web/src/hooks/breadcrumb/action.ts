@@ -159,7 +159,7 @@ export const getActionBreadcrumb = (
                   },
                   icon: {
                     name: 'cubes',
-                    bgColor: getColor('environment'),
+                    bgColor: getColor('tailwind.orange.600'),
                   },
                   onClick: navigateTo(
                     `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`

@@ -25,7 +25,7 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Subnet name: ${name}`}
           icon="network"
-          iconBackgroundColor={getColor('network')}
+          iconBackgroundColor={getColor('tailwind.cyan.350')}
           iconColor={getColor('white')}
           fontWeightBold
         />

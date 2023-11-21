@@ -46,7 +46,7 @@ function SubnetSummary({ networkId, projectId, environmentId }: SubnetProps) {
         <CellWrapper
           icon="network"
           iconSize={18}
-          iconBackgroundColor={getColor('network')}
+          iconBackgroundColor={getColor('tailwind.cyan.350')}
           value={row.original.name}
         />
       ),

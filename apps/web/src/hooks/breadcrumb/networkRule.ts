@@ -147,14 +147,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('environment'),
+        bgColor: getColor('tailwind.orange.600'),
       },
     },
     {
       label: 'Network rules',
       icon: {
         name: 'security',
-        bgColor: getColor('networkRule'),
+        bgColor: getColor('tailwind.orange.500'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -302,16 +302,16 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor('networkRule'),
-              color: getColor('networkRule'),
+              borderColor: getColor('tailwind.orange.500'),
+              color: getColor('tailwind.orange.500'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD NETWORK RULE',
-              backgroundColor: getColor('networkRule'),
-              borderColor: getColor('networkRule'),
+              backgroundColor: getColor('tailwind.orange.500'),
+              borderColor: getColor('tailwind.orange.500'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },
@@ -399,8 +399,8 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'ADD NETWORK RULE',
-              backgroundColor: getColor('networkRule'),
-              borderColor: getColor('networkRule'),
+              backgroundColor: getColor('tailwind.orange.500'),
+              borderColor: getColor('tailwind.orange.500'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },

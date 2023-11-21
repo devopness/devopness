@@ -23,52 +23,52 @@ const MODULE_ICON: Record<ResourceType, ModuleIcon> = {
   server: {
     iconName: 'server',
     name: 'Server',
-    bgColorIcon: getColor('server'),
+    bgColorIcon: getColor('tailwind.blue.500'),
   },
   'ssl-certificate': {
     iconName: 'devices',
     name: 'SSL Certificate',
-    bgColorIcon: getColor('applications'),
+    bgColorIcon: getColor('tailwind.purple.500'),
   },
   cronjob: {
     iconName: 'alarmOn',
     name: 'Cron Job',
-    bgColorIcon: getColor('cronJob'),
+    bgColorIcon: getColor('tailwind.yellow.700'),
   },
   'ssh-key': {
     iconName: 'key',
     name: 'SSH Key',
-    bgColorIcon: getColor('sshKey'),
+    bgColorIcon: getColor('tailwind.red.400'),
   },
   'network-rule': {
     iconName: 'security',
     name: 'Network Rule',
-    bgColorIcon: getColor('networkRule'),
+    bgColorIcon: getColor('tailwind.orange.500'),
   },
   service: {
     iconName: 'fillGearFill',
     name: 'Service',
-    bgColorIcon: getColor('service'),
+    bgColorIcon: getColor('tailwind.brown.400'),
   },
   application: {
     iconName: 'devices',
     name: 'Application',
-    bgColorIcon: getColor('applications'),
+    bgColorIcon: getColor('tailwind.purple.500'),
   },
   daemon: {
     iconName: 'eye2Line',
     name: 'Daemon',
-    bgColorIcon: getColor('daemon'),
+    bgColorIcon: getColor('tailwind.cyan.950'),
   },
   network: {
     iconName: 'network',
     name: 'Network',
-    bgColorIcon: getColor('network'),
+    bgColorIcon: getColor('tailwind.cyan.350'),
   },
   subnet: {
     iconName: 'subnet',
     name: 'Subnet',
-    bgColorIcon: getColor('subnet'),
+    bgColorIcon: getColor('tailwind.cyan.350'),
   },
 }
 

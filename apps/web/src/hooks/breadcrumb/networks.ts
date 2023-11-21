@@ -150,14 +150,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('environment'),
+        bgColor: getColor('tailwind.orange.600'),
       },
     },
     {
       label: 'Networks',
       icon: {
         name: 'network',
-        bgColor: getColor('network'),
+        bgColor: getColor('tailwind.cyan.350'),
         iconSize: 20,
       },
       onClick: navigateTo(navigateBasePath),
@@ -190,16 +190,16 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor(''),
-              color: getColor(''),
+              borderColor: getColor('tailwind.purple.500'),
+              color: getColor('tailwind.purple.500'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
               label: 'ADD NETWORK',
-              backgroundColor: getColor(''),
-              borderColor: getColor(''),
+              backgroundColor: getColor('tailwind.purple.500'),
+              borderColor: getColor('tailwind.purple.500'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },
@@ -1265,8 +1265,8 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'Actions',
-              borderColor: getColor('network'),
-              color: getColor('network'),
+              borderColor: getColor('tailwind.cyan.350'),
+              color: getColor('tailwind.cyan.350'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
               onClick: navigateTo(
@@ -1280,8 +1280,8 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'ADD SUBNET',
-              backgroundColor: getColor('network'),
-              borderColor: getColor('network'),
+              backgroundColor: getColor('tailwind.cyan.350'),
+              borderColor: getColor('tailwind.cyan.350'),
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
                 path.join(data.navigateBasePath, networkId, 'subnets', 'add')

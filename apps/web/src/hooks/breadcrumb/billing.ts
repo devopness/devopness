@@ -18,7 +18,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
             icon: {
               name: 'mdGroup',
-              bgColor: getColor('teams'),
+              bgColor: getColor('tailwind.fuchsia.600'),
             },
           },
         ],

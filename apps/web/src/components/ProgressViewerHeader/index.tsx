@@ -171,7 +171,7 @@ const ProgressViewerHeader = ({
           moduleName="Environment"
           moduleIcon={{
             iconName: 'cubes',
-            bgColorIcon: getColor('environment'),
+            bgColorIcon: getColor('tailwind.orange.600'),
           }}
           registeredModuleName={environmentName}
           status={status}

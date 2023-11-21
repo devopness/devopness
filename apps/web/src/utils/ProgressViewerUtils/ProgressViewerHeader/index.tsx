@@ -14,47 +14,47 @@ import useAction from 'src/services/hooks/action'
 const MODULE_ICONS = {
   [SdkModels.ResourceType.Application]: {
     iconName: 'devices',
-    bgColorIcon: getColor('applications'),
+    bgColorIcon: getColor('tailwind.purple.500'),
   },
   [SdkModels.ResourceType.Deployment]: {
     iconName: 'devices',
-    bgColorIcon: getColor('applications'),
+    bgColorIcon: getColor('tailwind.purple.500'),
   },
   [SdkModels.ResourceType.SslCertificate]: {
     iconName: 'devices',
-    bgColorIcon: getColor('applications'),
+    bgColorIcon: getColor('tailwind.purple.500'),
   },
   [SdkModels.ResourceType.Cronjob]: {
     iconName: 'alarmOn',
-    bgColorIcon: getColor('cronJob'),
+    bgColorIcon: getColor('tailwind.yellow.700'),
   },
   [SdkModels.ResourceType.Daemon]: {
     iconName: 'eye2Line',
-    bgColorIcon: getColor('daemon'),
+    bgColorIcon: getColor('tailwind.cyan.950'),
   },
   [SdkModels.ResourceType.NetworkRule]: {
     iconName: 'security',
-    bgColorIcon: getColor('networkRule'),
+    bgColorIcon: getColor('tailwind.orange.500'),
   },
   [SdkModels.ResourceType.Server]: {
     iconName: 'server',
-    bgColorIcon: getColor('server'),
+    bgColorIcon: getColor('tailwind.blue.500'),
   },
   [SdkModels.ResourceType.Service]: {
     iconName: 'fillGearFill',
-    bgColorIcon: getColor('service'),
+    bgColorIcon: getColor('tailwind.brown.400'),
   },
   [SdkModels.ResourceType.SshKey]: {
     iconName: 'key',
-    bgColorIcon: getColor('sshKey'),
+    bgColorIcon: getColor('tailwind.red.400'),
   },
   [SdkModels.ResourceType.Network]: {
     iconName: 'network',
-    bgColorIcon: getColor('network'),
+    bgColorIcon: getColor('tailwind.cyan.350'),
   },
   [SdkModels.ResourceType.Subnet]: {
     iconName: 'network',
-    bgColorIcon: getColor('network'),
+    bgColorIcon: getColor('tailwind.cyan.350'),
   },
 }
 

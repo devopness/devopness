@@ -1,9 +1,11 @@
 import React from 'react'
 
-import { Story } from '@storybook/react'
+import type { Story } from '@storybook/react'
 
-import Container, { ContainerProps } from '.'
-import theme, { getColor } from '../../../helpers/theme'
+import type { ContainerProps } from '.'
+import Container from '.'
+import theme, { getColor } from 'src/helpers/theme'
+import type { Color } from 'src/helpers/theme'
 
 const availableColors = Object.keys(theme.colors)
 
@@ -22,26 +24,24 @@ export default {
 }
 
 interface TemplateArgs extends ContainerProps {
-  backgroundColor: string
+  backgroundColor: Extract<Color, `tailwind.${string}`>
   height: string
 }
 
-const Template: Story<TemplateArgs> = (args) => {
-  return (
-    <Container
-      {...args}
-      styles={{
-        bgWrapperContent: getColor(args.backgroundColor),
-        height: args.height,
-      }}
-    />
-  )
-}
+const Template: Story<TemplateArgs> = (args) => (
+  <Container
+    {...args}
+    styles={{
+      bgWrapperContent: getColor(args.backgroundColor),
+      height: args.height,
+    }}
+  />
+)
 
 export const Default = Template.bind({})
 
 Default.args = {
   noTopMargin: false,
-  backgroundColor: 'server',
+  backgroundColor: 'tailwind.blue.500',
   height: '200',
 }

@@ -57,7 +57,7 @@ function NetworkRule({ uri, path, environmentId }: NetworkRuleProps) {
       Cell: (data) => (
         <CellWrapper
           icon="security"
-          iconBackgroundColor={getColor('networkRule')}
+          iconBackgroundColor={getColor('tailwind.orange.500')}
           value={setTooltipOfText(data.row.original.name)}
         />
       ),
