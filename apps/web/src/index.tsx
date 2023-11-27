@@ -23,7 +23,7 @@ const breakpoints = {
   medium: 960,
 }
 
-const App = () => {
+function App() {
   return (
     <ThemeProvider theme={theme}>
       <Provider store={store}>

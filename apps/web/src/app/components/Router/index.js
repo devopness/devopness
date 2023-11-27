@@ -8,6 +8,7 @@ import loadingTableCells from 'src/assets/static/loadingTableCells'
 import * as Forms from 'src/components/Forms'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
+import { HelpCenter } from 'src/components/HelpCenter'
 import LoadStarship from 'src/components/LoadStarship'
 import LoadingTable from 'src/components/Table/Loading'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
@@ -132,7 +133,10 @@ function App({ children, location }) {
   return (
     <SWRConfig value={values}>
       {isLogged && isPrivateRoute ? (
-        <PrivatePage>{children}</PrivatePage>
+        <PrivatePage>
+          <HelpCenter />
+          {children}
+        </PrivatePage>
       ) : (
         children
       )}
