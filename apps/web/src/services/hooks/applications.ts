@@ -10,11 +10,13 @@ const fetcher = async (environmentId: number, page: number) =>
   )
 
 function useApplications(
-  environmentId: number,
+  environmentId: number | undefined,
   page: number | null,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) {
-  const { data, error, isValidating } = useSWR(
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
     page
       ? [
           environmentId,
@@ -27,11 +29,14 @@ function useApplications(
   )
 
   return {
+    ...data,
+    data: data?.data,
     applications: data,
     isLoading: !error && !data,
+    pageCount: data?.pageCount ?? 0,
     isError: error,
     isValidating,
   }
 }
 
-export default useApplications
+export { useApplications }

@@ -31,7 +31,7 @@ type RunStepFormData = PrepareStepFormData
 type RunStepProps = {
   basePath: string
   environmentId: string
-  lastCommit?: SdkModels.ActionDeploymentCommit
+  lastCommit?: Pick<SdkModels.ActionDeploymentCommit, 'hash'>
 }
 
 function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
@@ -65,7 +65,10 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
   const sourceRefCommit =
     isDefined(sourceRefField) && typeof sourceRefField === 'object'
       ? 'commit' in sourceRefField.value
-        ? sourceRefField.value.commit
+        ? (sourceRefField.value.commit as SdkModels.RepositoryTagCommit &
+            Partial<
+              Omit<SdkModels.Commit, keyof SdkModels.RepositoryTagCommit>
+            >)
         : undefined
       : undefined
 
@@ -124,8 +127,7 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
               {isDefined(sourceRefCommit) && (
                 <>
                   {isDefined(sourceRefCommit.url) &&
-                    isDefined(sourceRefCommit.hash) &&
-                    isDefined(sourceRefCommit.message) && (
+                    isDefined(sourceRefCommit.hash) && (
                       <ReviewContentComponent
                         content={
                           <CommitDescription>
@@ -136,7 +138,9 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
                               to={sourceRefCommit.url}
                               rel="noreferrer noopener"
                             >
-                              ({sourceRefCommit.hash?.slice(0, 8)})
+                              {isDefined(sourceRefCommit.message)
+                                ? `(${sourceRefCommit.hash.slice(0, 8)})`
+                                : sourceRefCommit.hash}
                             </Link>
                             {sourceRefCommit.message}
                           </CommitDescription>

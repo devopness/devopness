@@ -1,6 +1,8 @@
 import { lazy } from 'react'
 
-const Summary = lazy(() => import('./Summary'))
+const Summary = lazy(() =>
+  import('./Summary').then((module) => ({ default: module.ApplicationSummary }))
+)
 const New = lazy(() =>
   import('./New').then((module) => ({ default: module.NewApplication }))
 )

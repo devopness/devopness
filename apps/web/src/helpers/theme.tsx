@@ -110,6 +110,7 @@ const theme = {
         300: '#b9daff',
         200: '#dfe4fd',
         100: '#dcecff',
+        75: '#f2f2fa', // lightApplications
         50: '#f5f6ff',
         10: '#f8faff', // background
       },

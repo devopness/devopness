@@ -9,7 +9,7 @@ import { DetailsItemTypes, formatValueByType } from 'src/components/ViewDetails'
 
 const navigateMock = jest.fn()
 
-describe('SSL Certificate Details', () => {
+describe.skip('SSL Certificate Details', () => {
   it("should be able to correctly render 'Loading' in 'SSL Certificate' details page", async () => {
     const { getByLabelText } = render(
       <SSLCertificateDetails

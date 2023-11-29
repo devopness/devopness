@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useMemo } from 'react'
 import type { Column } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
@@ -21,7 +21,7 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
-import { useActionsByResource } from 'src/services/hooks/actionsByResource'
+import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import int from 'src/utils/int'
 import { Timer } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -126,21 +126,19 @@ function ActionsSummary({
     pageCount,
     isLoading,
   } = useBreadcrumbState(
-    useActionsByResource(
-      currentResourceType ?? 'environments',
-      int(currentResourceId),
-      int(environmentId),
-      isTargetActionsRoute,
-      currentPage ?? undefined
-    )
+    useActionsByResourceType({
+      resourceType: currentResourceType ?? 'environments',
+      resourceId: int(currentResourceId),
+      environmentId: int(environmentId),
+      getTargets: isTargetActionsRoute,
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: (data) => {
+          setPageCount(data.pageCount)
+        },
+      },
+    })
   )
-
-  useEffect(() => {
-    setPageCount(pageCount)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    pageCount,
-  ])
 
   const handleTableColumns = () => {
     const byResourceType = {
@@ -205,8 +203,8 @@ function ActionsSummary({
 
       return newData
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    navigate,
     actions,
   ])
 
@@ -226,7 +224,7 @@ function ActionsSummary({
       <Table<ActionsTableData>
         data={tableData}
         columns={handleTableColumns().columns}
-        hoverColor={getColor('lightApplications')}
+        hoverColor={getColor('tailwind.blue.75')}
       />
     </TableWrapper>
   )

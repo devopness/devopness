@@ -16,19 +16,14 @@ interface BranchAndHashProps {
   maxDisplayCharacters?: number
 }
 
-export function BranchAndHash(props: BranchAndHashProps) {
-  let { commit, maxDisplayCharacters, toolTipKey, toolTipTitle } = props
-
-  toolTipTitle = !toolTipTitle ? commit.message : toolTipTitle
-
-  if (!maxDisplayCharacters) maxDisplayCharacters = 8
-
-  let hash
-  let branch
-
-  hash = commit.hash.slice(0, maxDisplayCharacters)
-
-  branch =
+export function BranchAndHash({
+  commit,
+  maxDisplayCharacters = 8,
+  toolTipKey,
+  toolTipTitle,
+}: BranchAndHashProps) {
+  const hash = commit.hash.slice(0, maxDisplayCharacters)
+  const branch =
     commit.branch.length >= 25
       ? `${commit.branch.slice(0, 25)}...`
       : commit.branch
@@ -36,7 +31,7 @@ export function BranchAndHash(props: BranchAndHashProps) {
   return (
     <Tooltip
       key={toolTipKey}
-      title={<>{toolTipTitle}</>}
+      title={<>{toolTipTitle || commit.message}</>}
     >
       <Link
         target="_blank"

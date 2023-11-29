@@ -47,7 +47,6 @@ type PrepareStepProps = {
   }
   branches?: SdkModels.RepositoryBranch[]
   tags?: SdkModels.RepositoryTag[]
-  lastDeployedBranch?: SdkModels.RepositoryBranch
 }
 
 function handleFormatBranchSelectData(branch: SdkModels.RepositoryBranch) {
@@ -122,13 +121,7 @@ const deployVariables = [
   },
 ] as const satisfies readonly PipelineSettingsVariable[]
 
-function PrepareStep({
-  pipelines,
-  loading,
-  branches,
-  tags,
-  lastDeployedBranch,
-}: PrepareStepProps) {
+function PrepareStep({ pipelines, loading, branches, tags }: PrepareStepProps) {
   const { source_type, pipeline } = useFormValues<PrepareStepFormData>()
   const { formState, control } = useFormContext<PrepareStepFormData>()
   const pipelineOptions = pipelines?.map(formatPipelineToFormOption) ?? []
@@ -148,7 +141,6 @@ function PrepareStep({
   const variableOptions = {
     branch: {
       options: branchOptions,
-      shouldAutoSelectSingleOption: lastDeployedBranch === undefined,
     },
     tag: {
       options: tagOptions,

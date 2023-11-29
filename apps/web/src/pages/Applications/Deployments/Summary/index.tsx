@@ -1,7 +1,9 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react'
+import React, { Fragment, useMemo, useState } from 'react'
 import type { Column, CellProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -14,87 +16,61 @@ import Tooltip from 'src/components/Tooltip'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useResourcesByActionType from 'src/services/hooks/resourcesByActionType'
+import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/type-guards'
+
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
-interface DeploymentData extends SdkModels.Action {
+type DeploymentData = NonNullable<
+  ReturnType<typeof useActionsByResourceType>['data']
+>[number] & {
   duration?: Element
   actions?: Element
-  commit?: SdkModels.Commit
 }
 
-interface DeploymentsProps {
+interface DeploymentsPageProps {
   applicationId: string
 }
 
-function Deployments({ applicationId }: DeploymentsProps) {
+function DeploymentsSummary() {
+  const { applicationId } = useParams<DeploymentsPageProps>()
   const [
     tableData,
     setTableData,
   ] = useState<DeploymentData[]>([])
-  const { navigate } = useLocation()
+  const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { applicationDeployments, isLoading } = useBreadcrumbState(
-    useResourcesByActionType(
-      'application',
-      parseInt(applicationId),
-      currentPage
-    )
-  )
+  const {
+    pageCount,
+    data: deployments,
+    isLoading,
+  } = useBreadcrumbState(
+    useActionsByResourceType({
+      resourceType: 'applications',
+      resourceId: int(applicationId),
+      page: currentPage,
+      options: {
+        onSuccess: (data) => {
+          setPageCount(data.pageCount)
 
-  useEffect(() => {
-    setPageCount(applicationDeployments?.pageCount)
-  }, [
-    applicationDeployments?.pageCount,
-  ])
+          const descendingOrderedDeploymentList = data.data
+            .sort(
+              (a, b) =>
+                new Date(a.created_at).getTime() -
+                new Date(b.created_at).getTime()
+            )
+            .reverse()
 
-  const handleSortDeploymentList = (
-    unorderedDeploymentList: DeploymentData[],
-    order?: 'asc' | 'desc'
-  ) => {
-    const sortDeploymentListAscending = unorderedDeploymentList.sort((a, b) => {
-      if (a.created_at && b.created_at) {
-        return (
-          new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
-        )
-      }
-      return 0
-    })
-
-    return order === 'desc'
-      ? sortDeploymentListAscending.reverse()
-      : sortDeploymentListAscending
-  }
-
-  const handleTableData = (deploymentList: DeploymentData[]) => {
-    const orderedDeploymentList = handleSortDeploymentList(
-      deploymentList,
-      'desc'
-    )
-
-    const tableListData = orderedDeploymentList.map((deploy) => {
-      const branch = deploy.action_data?.commit?.branch
-      const hash = deploy.action_data?.commit?.hash
-
-      return {
-        ...deploy,
-        commit: {
-          ...deploy.commit,
-          branch:
-            branch && branch?.length >= 25
-              ? `${branch?.slice(0, 25)}...`
-              : branch,
-          hash: hash?.slice(0, 8),
+          setTableData(descendingOrderedDeploymentList)
         },
-      } as DeploymentData
+      },
     })
-
-    setTableData(tableListData)
-  }
+  )
 
   const counterComponent = (data: CellProps<DeploymentData>) => {
     const deploy = data.row.original
@@ -125,7 +101,8 @@ function Deployments({ applicationId }: DeploymentsProps) {
         accessor: 'status',
         Header: 'Status',
         Cell: (data) => {
-          const deploy: SdkModels.Action = data.row.original
+          const deploy = data.row.original
+
           return deploy.status ? (
             <Status
               status={deploy.status}
@@ -159,22 +136,42 @@ function Deployments({ applicationId }: DeploymentsProps) {
         Cell: (data) => counterComponent(data),
       },
       {
-        accessor: 'commit',
-        Header: 'Branch',
+        accessor: 'action_data',
+        Header: 'source',
         Cell: (data) => {
-          const commit = data.row.original.action_data?.commit
+          // TODO: In runtime, action_data can be null; update type or discover why
+          //
+          // e.g dev environment action #2483
+          // this deployment/action has null actionData
+          const actionData = data.row.original
+            .action_data as SdkModels.ActionDeploymentData | null
 
-          if (commit?.message && commit.branch && commit.hash) {
-            return (
-              <BranchAndHash
-                toolTipKey={data.row.id}
-                maxDisplayCharacters={8}
-                commit={commit}
-              />
-            )
-          }
+          if (!isDefined(actionData)) return <Fragment>—</Fragment>
 
-          return <Fragment>—</Fragment>
+          const { deployment, commit } = actionData
+
+          const sourceName = (
+            [
+              'tag',
+              'branch',
+            ] as unknown as TypeGuardReadonlyArray<'tag' | 'branch'>
+          ).includes(deployment.source_type)
+            ? deployment.source_ref
+            : deployment.source_type
+
+          return (
+            <BranchAndHash
+              toolTipKey={data.row.id}
+              maxDisplayCharacters={8}
+              commit={{
+                ...commit,
+                // TODO: remove this after dev environment is updated,
+                // some applications may not have source_ref and
+                // source_type fields
+                branch: sourceName ?? '',
+              }}
+            />
+          )
         },
       },
       {
@@ -185,11 +182,9 @@ function Deployments({ applicationId }: DeploymentsProps) {
             <Button
               type="button"
               typeSize="medium"
-              onClick={() => {
-                if (data.row.original.id) {
-                  navigate(`/actions/${data.row.original.id}/`)
-                }
-              }}
+              onClick={() =>
+                navigate(path.join('actions', String(data.row.original.id)))
+              }
             >
               LOGS
             </Button>
@@ -198,38 +193,30 @@ function Deployments({ applicationId }: DeploymentsProps) {
       },
     ],
     [
-      applicationDeployments?.data,
+      navigate,
     ]
   )
-
-  useEffect(() => {
-    if (Array.isArray(applicationDeployments?.data)) {
-      handleTableData(applicationDeployments?.data)
-    }
-  }, [
-    applicationDeployments?.data,
-  ])
 
   return (
     <TableWrapper
       isLoading={isLoading}
       loadingTableCells={loadingTableCells.application_deployments}
-      isEmpty={!applicationDeployments?.data?.length}
+      isEmpty={!deployments?.length}
       emptyData={{
         image: EMPTY_APPLICATIONS,
       }}
       paginationData={{
-        pageCount: applicationDeployments?.pageCount,
+        pageCount: pageCount ?? 0,
         paginationProps: pagination,
       }}
     >
       <Table<DeploymentData>
         columns={columns}
         data={tableData}
-        hoverColor={getColor('lightApplications')}
+        hoverColor={getColor('tailwind.blue.75')}
       />
     </TableWrapper>
   )
 }
 
-export default Deployments
+export { DeploymentsSummary }

@@ -1247,10 +1247,10 @@
   resolved "https://registry.yarnpkg.com/@colors/colors/-/colors-1.5.0.tgz#bb504579c1cae923e6576a4f5da43d25f97bdbd9"
   integrity sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==
 
-"@devopness/sdk-js@^2.112.0":
-  version "2.112.0"
-  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.112.0.tgz#a1ea7a5dbb813992299cc0027b218a2134119bce"
-  integrity sha512-VgRbta0PYWYAfgsfiasB3HN5pEhP3mmCUBU+L/hfU06XNluYjfJ18Qgc4o6bR47m1feZMzV+GvrrJcXaZR1g2w==
+"@devopness/sdk-js@^2.113.0":
+  version "2.113.0"
+  resolved "https://registry.yarnpkg.com/@devopness/sdk-js/-/sdk-js-2.113.0.tgz#952da9a79b8c417c06c327b7009e8291fc3bc94b"
+  integrity sha512-2Iq+KzopjUkiLr1T5k+3c+c3O0ErSrNl4yuJ/X4Q1jRwiTYYsb3wDGY/Je1qyHElO06rw80flCs4QDDZHT68cw==
   dependencies:
     "@types/parse-link-header" "^2.0.0"
     axios "^0.27.2"

@@ -7,7 +7,7 @@ import type { WindowLocation, NavigateFn } from '@reach/router'
 import { useLocation } from '@reach/router'
 import path from 'path'
 
-import { handleFormatBranchSelectData, PrepareStep } from './PrepareStep'
+import { PrepareStep } from './PrepareStep'
 import type { PrepareStepFormData } from './PrepareStep'
 import type { RunStepFormData } from './RunStep'
 import { RunStep } from './RunStep'
@@ -21,6 +21,7 @@ import {
   PIPELINE_RESOURCE_TYPES,
 } from 'src/constants/resourceTypes'
 import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import type { IconType } from 'src/helpers/iconLoader'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
@@ -117,9 +118,9 @@ function RunPipeline({
   })
   const { data: resourceData, isLoading: isLoadingResourceData } =
     resources[pipelineResourceType]
-  const lastCommit =
+  const lastDeployment =
     isDefined(resourceData) && 'last_deployments' in resourceData
-      ? resourceData.last_deployments.live?.action_data?.commit
+      ? resourceData.last_deployments.live?.action_data?.deployment
       : undefined
   const { data: repository, isLoading: isLoadingRepository } =
     useRepositoryByApplication(
@@ -127,18 +128,46 @@ function RunPipeline({
       currentPage,
       {
         onSuccess: ({ data: repository }) => {
-          const lastDeployedBranch = repository.branches.find(
-            (branch) => branch.name === lastCommit?.branch
-          )
-          useFormMethods.setValue('source_type', {
-            label: 'Branch',
-            value: 'branch',
-          })
-          lastDeployedBranch &&
-            useFormMethods.setValue(
-              'source_ref',
-              handleFormatBranchSelectData(lastDeployedBranch)
+          if (!isDefined(lastDeployment)) return
+
+          const lastDeployedRef =
+            repository.branches.find(
+              (branch) => branch.name === lastDeployment.source_ref
+            ) ||
+            repository.tags.find(
+              (tag) => tag.name === lastDeployment.source_ref
             )
+
+          useFormMethods.setValue('source_type', {
+            label:
+              lastDeployment.source_type[0].toUpperCase +
+              lastDeployment.source_type.slice(1),
+            value: lastDeployment.source_type,
+          })
+
+          if (
+            !isDefined(lastDeployedRef) ||
+            lastDeployment.source_type === 'commit'
+          )
+            return
+
+          const commit =
+            lastDeployedRef.commit as SdkModels.RepositoryTagCommit &
+              Partial<
+                Omit<SdkModels.Commit, keyof SdkModels.RepositoryTagCommit>
+              >
+
+          useFormMethods.setValue('source_ref', {
+            label: lastDeployedRef.name,
+            iconNameLabel: lastDeployment.source_type as
+              | 'branch'
+              | 'tag' satisfies IconType,
+            value: lastDeployedRef,
+            labelDescription: `(${commit.hash.slice(0, 8)}) ${commit.message}`,
+            iconNameLabelDescription: (lastDeployment.source_type === 'branch'
+              ? 'commit'
+              : '') satisfies IconType,
+          })
         },
         onError: (error) => {
           useFormMethods.setError('source_ref', {
@@ -151,18 +180,19 @@ function RunPipeline({
         revalidateOnReconnect: false,
       }
     )
-  const lastDeployedBranch = useMemo(
+  const lastCommit = useMemo(
     () =>
-      isDefined(lastCommit)
-        ? repository?.branches.find(
-            (branch) => branch.name === lastCommit.branch
-          )
+      isDefined(lastDeployment) && isDefined(repository)
+        ? repository.branches.find(
+            (branch) => branch.name === lastDeployment.source_ref
+          ) ||
+          repository.tags.find((tag) => tag.name === lastDeployment.source_ref)
         : undefined,
     [
       repository,
-      lastCommit,
+      lastDeployment,
     ]
-  )
+  )?.commit
 
   const {
     data: resourcePipelines,
@@ -213,7 +243,6 @@ function RunPipeline({
               isLoadingRepository ||
               isLoadingResourceData,
           }}
-          lastDeployedBranch={lastDeployedBranch}
         />
       ),
       validateFields: [

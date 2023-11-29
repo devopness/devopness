@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import type { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
@@ -15,85 +17,69 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useApplications from 'src/services/hooks/applications'
+import { useApplications } from 'src/services/hooks/applications'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/type-guards'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
-interface ApplicationTableData extends SdkModels.Application {
+type ApplicationTableData = NonNullable<
+  ReturnType<typeof useApplications>['data']
+>[number] & {
   stack: string
-  hasSslCertificates: boolean
   actions?: any
 }
 
-interface ApplicationProps {
-  projectId: number
-  environmentId: number
+interface ApplicationPageProps {
+  projectId: string
+  environmentId: string
 }
 
-const formatUrl = (value: string, hasSslCertificate: boolean) => {
+const formatUrl = (value: string) => {
   if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
-    const protocol: string = hasSslCertificate ? 'https' : 'http'
-    return `${protocol}://${value}`
+    return `http://${value}`
   }
 
   return value
 }
 
-function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
+function ApplicationSummary() {
+  const { projectId, environmentId } = useParams<ApplicationPageProps>()
   const [
     tableData,
     setTableData,
   ] = useState<ApplicationTableData[]>([])
-  const { navigate } = useLocation()
+  const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { applications, isLoading } = useBreadcrumbState(
-    useApplications(environmentId, currentPage)
+  const { pageCount, isLoading } = useBreadcrumbState(
+    useApplications(int(environmentId), currentPage, {
+      onSuccess: (data) => {
+        setPageCount(data.pageCount)
+        const tableData = data.data.map((application) => {
+          const { programming_language, framework } = application
+
+          return {
+            ...application,
+            stack: `${programming_language}/${framework}`,
+          }
+        })
+
+        setTableData(tableData)
+      },
+    })
   )
 
-  const basePath = `/projects/${projectId}/environments/${environmentId}`
-
-  const handleTableData = (applications: SdkModels.Application[]) => {
-    const tableData: ApplicationTableData[] = applications?.map(
-      (application) => {
-        const { ssl_certificates, programming_language, framework } =
-          application
-
-        const hasSslCertificates = Array.isArray(ssl_certificates)
-          ? ssl_certificates.length > 0
-          : false
-
-        return {
-          ...application,
-          stack: `${programming_language}/${framework}`,
-          hasSslCertificates,
-        }
-      }
-    )
-
-    setTableData(tableData)
-  }
-
-  useEffect(() => {
-    if (applications?.pageCount) {
-      setPageCount(applications?.pageCount)
-    }
-  }, [
-    setPageCount,
-    applications?.pageCount,
-  ])
-
-  useEffect(() => {
-    if (Array.isArray(applications?.data)) {
-      handleTableData(applications?.data)
-    }
-  }, [
-    applications?.data,
-  ])
+  const basePath = path.join(
+    '/projects',
+    projectId,
+    'environments',
+    environmentId
+  )
 
   const columns: Column<ApplicationTableData>[] = [
     {
@@ -115,10 +101,7 @@ function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
                   <Link
                     target="_blank"
                     isExternalUrl
-                    to={formatUrl(
-                      applicationData.name,
-                      applicationData.hasSslCertificates
-                    )}
+                    to={formatUrl(applicationData.name)}
                   >
                     {applicationData.name}
                   </Link>
@@ -188,34 +171,52 @@ function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
     },
     {
       accessor: 'last_deployments',
-      Header: 'Current Version',
+      Header: 'current version',
       Cell: (data) => {
-        const applicationData = data.row.original
-        const lastDeployments = applicationData.last_deployments
+        const lastDeployments = data.row.original.last_deployments
 
-        if (!lastDeployments || !(lastDeployments && lastDeployments.live)) {
+        if (!isDefined(lastDeployments) || !isDefined(lastDeployments.live)) {
           return <CellWrapper value={'-'} />
         }
 
-        const liveDeployment = lastDeployments.live
-        const commit = liveDeployment.action_data?.commit
-        const completedAt = liveDeployment.completed_at
+        const { completed_at: completedAt, action_data: liveDeploymentAction } =
+          lastDeployments.live
 
-        if (
-          !(commit && completedAt) ||
-          !(commit.url && commit.branch && commit.hash)
-        ) {
+        if (!isDefined(liveDeploymentAction)) {
           return <CellWrapper value={'-'} />
         }
 
-        const deployedAt = `Deployed at: ${formatDateTime(completedAt)}`
+        const { commit, deployment: liveDeployment } = liveDeploymentAction
+
+        if (!isDefined(commit) || !isDefined(liveDeployment)) {
+          return <CellWrapper value={'-'} />
+        }
+
+        const sourceName = (
+          [
+            'tag',
+            'branch',
+          ] as unknown as TypeGuardReadonlyArray<'tag' | 'branch'>
+        ).includes(liveDeployment.source_type)
+          ? liveDeployment.source_ref
+          : liveDeployment.source_type
 
         return (
           <BranchAndHash
             toolTipKey={data.row.id}
-            toolTipTitle={deployedAt}
+            toolTipTitle={
+              isDefined(completedAt)
+                ? `Deployed at: ${formatDateTime(completedAt)}`
+                : undefined
+            }
             maxDisplayCharacters={8}
-            commit={commit}
+            commit={{
+              ...commit,
+              // TODO: remove this after dev environment is updated,
+              // some applications may not have source_ref and
+              // source_type fields
+              branch: sourceName ?? '',
+            }}
           />
         )
       },
@@ -230,21 +231,32 @@ function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
             typeSize="medium"
             buttonType={ButtonType.OutlinedSecondary}
             onClick={() => {
-              navigate(`${basePath}/applications/${data.row.original.id}/`)
+              navigate(
+                path.join(
+                  basePath,
+                  'applications',
+                  String(data.row.original.id)
+                )
+              )
             }}
           >
-            Details
+            details
           </Button>
           <Button
             type="button"
             typeSize="medium"
             onClick={() => {
               navigate(
-                `${basePath}/applications/${data.row.original.id}/run-pipeline/`
+                path.join(
+                  basePath,
+                  'applications',
+                  String(data.row.original.id),
+                  'run-pipeline'
+                )
               )
             }}
           >
-            DEPLOY
+            deploy
           </Button>
         </ActionsContainer>
       ),
@@ -257,7 +269,7 @@ function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
       loadingTableCells={loadingTableCells.applications}
       isEmpty={!tableData?.length}
       paginationData={{
-        pageCount: applications?.pageCount || 0,
+        pageCount,
         paginationProps: pagination,
       }}
       emptyData={{
@@ -267,10 +279,10 @@ function ApplicationSummary({ projectId, environmentId }: ApplicationProps) {
       <Table<ApplicationTableData>
         columns={columns}
         data={tableData}
-        hoverColor={getColor('lightApplications')}
+        hoverColor={getColor('tailwind.blue.75')}
       />
     </TableWrapper>
   )
 }
 
-export default ApplicationSummary
+export { ApplicationSummary }

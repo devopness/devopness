@@ -49,19 +49,26 @@ const fetcher = async (
   )
 }
 
-const useActionsByResource = (
-  resourceType: ActionResourceTypePlural,
-  resourceId: number | undefined,
-  environmentId: number | undefined,
-  getTargets: boolean,
-  page: number | undefined,
-  options: SWRConfiguration = {}
-) => {
+const useActionsByResourceType = ({
+  resourceType,
+  resourceId,
+  environmentId,
+  getTargets,
+  page,
+  options = {},
+}: {
+  resourceType: ActionResourceTypePlural
+  resourceId: number | undefined
+  page: number | null | undefined
+  environmentId?: number
+  getTargets?: boolean
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}) => {
   const resourceKey = resourceType.slice(0, -1) as ActionResourceType
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    environmentId && page
+    page
       ? [
           resourceId
             ? `actions/${resourceKey}/${resourceId}?page=${page}`
@@ -70,7 +77,7 @@ const useActionsByResource = (
           resourceId,
           environmentId,
           page,
-          getTargets,
+          Boolean(getTargets),
         ]
       : undefined,
     fetcher,
@@ -78,6 +85,7 @@ const useActionsByResource = (
   )
 
   return {
+    ...data,
     data: data?.data,
     pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
@@ -86,4 +94,4 @@ const useActionsByResource = (
   }
 }
 
-export { useActionsByResource }
+export { useActionsByResourceType }
