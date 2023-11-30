@@ -13,7 +13,7 @@ export interface DashboardProjectsProps {
   projectId: number
 }
 
-const Dashboard = ({ projectId }: DashboardProjectsProps) => {
+function Dashboard({ projectId }: DashboardProjectsProps) {
   const { navigate } = useLocation()
   const { data: project, isLoading: loading } = useProject(int(projectId), {
     revalidateOnFocus: true,

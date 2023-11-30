@@ -11,8 +11,10 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
+import { getPipelineIdFromParams, getVariableIdFromParams } from './application'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
+import type { DropdownOption } from 'src/components/Dropdown'
 import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -27,6 +29,7 @@ import useServer from 'src/services/hooks/server'
 import type { ServerActions } from 'src/services/hooks/server'
 import { useStaticCloudProviderServices } from 'src/services/hooks/staticCloudProviderServices'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
+import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 
 const ROUTES = [
@@ -36,6 +39,11 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/setup[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines[/]?$',
   'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+/steps[/]?$',
@@ -57,6 +65,7 @@ const ROUTES = [
 interface GetStaticData {
   navigateBasePath: string
   breadcrumbServers: CrumbProps[]
+  serverActionOptions: DropdownOption[]
 }
 
 interface DataProps {
@@ -71,9 +80,16 @@ interface DataProps {
       })
     | undefined
   serverId: string
-  serverName: string
   pipelineId: string
+  variableId: string
+
+  serverName: string
   pipelineName: string
+  variableName: string
+
+  userPermissions: string[]
+
+  variable: SdkModels.Variable | undefined
   serverActions: ServerActions
   actions: {
     pipeline: PipelineActions
@@ -96,6 +112,7 @@ interface GetStaticDataProps {
   projectId: string
   environmentId: string
   isProjectOwner: boolean
+  variableId: string
 }
 
 const getStaticData = ({
@@ -104,6 +121,7 @@ const getStaticData = ({
   projectId,
   environmentId,
   isProjectOwner,
+  variableId,
 }: GetStaticDataProps): GetStaticData => {
   const navigateBasePath = path.join(
     '/',
@@ -148,8 +166,8 @@ const getStaticData = ({
       list: navigationModuleOptions(projectId, environmentId),
     },
   ]
-
-  return { navigateBasePath, breadcrumbServers }
+  const serverActionOptions: DropdownOption[] = []
+  return { navigateBasePath, breadcrumbServers, serverActionOptions }
 }
 
 const getServersBreadcrumb = (): BreadcrumbList[] => {
@@ -213,6 +231,12 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Dropdown,
               list: [
+                {
+                  label: 'Variables',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, serverId, 'variables')
+                  ),
+                },
                 {
                   label: 'Pipelines',
                   onClick: navigateTo(
@@ -355,6 +379,293 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(path.join(data.navigateBasePath, serverId)),
             },
             { label: 'Connect', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables[/]?$',
+      data: ({ serverId, data, serverName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: 'Variables',
+              list: data.serverActionOptions,
+            },
+          ],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              buttonType: ButtonType.OutlinedSecondary,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serverId, 'run-pipeline')
+              ),
+            },
+            {
+              label: 'ADD VARIABLE',
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serverId, 'variables', 'add')
+              ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/add[/]?$',
+      data: ({ serverId, data, serverName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/add[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: 'Variables',
+              list: data.serverActionOptions,
+              link: {
+                url: path.join(data.navigateBasePath, serverId, 'variables'),
+              },
+            },
+            { label: 'Add', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+[/]?$',
+      data: ({
+        variableId,
+        serverId,
+        data,
+        serverName,
+        variableName,
+        userPermissions,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
+                  active: window.location.pathname.includes(
+                    data.navigateBasePath
+                  ),
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: variableName,
+              list: data.serverActionOptions,
+            },
+          ],
+          submenuButtons: [
+            {
+              typeAction: SubMenuButtonType.Link,
+              label: 'DEPLOY',
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serverId, 'run-pipeline')
+              ),
+            },
+            {
+              buttonType: ButtonType.OutlinedAuxiliary,
+              icon: 'more',
+              hideDropdownIcon: true,
+              tooltip: { value: 'More' },
+              typeAction: SubMenuButtonType.Dropdown,
+              list: [
+                {
+                  label: 'Edit',
+                  onClick: userPermissions.includes('server:update')
+                    ? navigateTo(
+                        path.join(
+                          data.navigateBasePath,
+                          serverId,
+                          'variables',
+                          variableId,
+                          'edit'
+                        )
+                      )
+                    : undefined,
+                  tooltip: userPermissions.includes('server:update')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions.includes('server:update'),
+                },
+                {
+                  label: 'Remove',
+                  onClick: userPermissions.includes('server:delete')
+                    ? navigateTo(
+                        path.join(
+                          data.navigateBasePath,
+                          serverId,
+                          'variables',
+                          variableId,
+                          'remove'
+                        )
+                      )
+                    : undefined,
+                  tooltip: userPermissions.includes('server:delete')
+                    ? undefined
+                    : 'Only users with required permissions can manage.',
+                  disabled: !userPermissions.includes('server:delete'),
+                  color: Colors.failed,
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+/edit[/]?$',
+      data: ({ serverId, variableId, data, serverName, variableName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+/edit[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
+                  active: window.location.pathname.includes(
+                    data.navigateBasePath
+                  ),
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: variableName,
+              list: data.serverActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  serverId,
+                  'variables',
+                  variableId
+                ),
+              },
+            },
+            { label: 'Edit', list: [] },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+/remove[/]?$',
+      data: ({ serverId, variableId, data, serverName, variableName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+/remove[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServers,
+          subcrumbs: [
+            {
+              label: serverName,
+              list: [
+                {
+                  label: 'All servers',
+                  onClick: navigateTo(data.navigateBasePath),
+                  active: window.location.pathname.includes(
+                    data.navigateBasePath
+                  ),
+                  activeColor: getColor('navigationActivePage'),
+                },
+                {
+                  label: 'Add server',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+
+              link: {
+                url: path.join(data.navigateBasePath, serverId),
+              },
+            },
+            {
+              label: variableName,
+              list: data.serverActionOptions,
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  serverId,
+                  'variables',
+                  variableId
+                ),
+              },
+            },
+            { label: 'Remove', list: [] },
           ],
           submenuButtons: [],
         },
@@ -1377,8 +1688,9 @@ export const useServersBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const serverId = urlParams.serverId || urlParams.resourceId
-  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
   const environmentId = urlParams.environmentId || urlParams.collectionId
+  const pipelineId = getPipelineIdFromParams({ params: urlParams })
+  const variableId = getVariableIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
@@ -1402,6 +1714,7 @@ export const useServersBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
+  const { data: variable } = useVariable(int(variableId))
   const { data: staticServerData } = useStaticResourceType('server')
   const { setBreadcrumb } = useBreadcrumb()
 
@@ -1424,12 +1737,17 @@ export const useServersBreadcrumb = (
         !!project && !!profile && project.created_by_user?.id === profile.id,
       projectId: projectId ? String(projectId) : '',
       environmentId: environmentId ? String(environmentId) : '',
+      variableId: variableId ? String(variableId) : '',
     })
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
         pipeline: { ...pipeline, actions: { addPipelineAction } },
         pipelineId: pipelineId ? String(pipelineId) : '',
+        variableId: variableId ? String(variableId) : '',
+        variableName: variable?.key ?? 'Variable',
+        userPermissions: environment?.current_user_permissions ?? [],
+        variable,
         pipelineName: pipeline?.name ?? 'Pipeline',
         server,
         serverCloudProviderServicesStaticData,
@@ -1486,6 +1804,8 @@ export const useServersBreadcrumb = (
     profile,
     environment,
     environmentId,
+    variable,
+    variableId,
     pipeline,
     pipelineId,
     server,

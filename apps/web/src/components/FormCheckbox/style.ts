@@ -1,7 +1,8 @@
+import type { CSSProperties } from 'react'
+
 import styled from 'styled-components'
 
 import { getFont, getColor } from 'src/helpers/theme'
-import { CSSProperties } from 'react'
 
 export const FormCheckboxContainer = styled.div`
   display: flex;

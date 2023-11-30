@@ -1,0 +1,1 @@
+export { useConfigFiles } from './configFilesList'

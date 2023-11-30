@@ -1,159 +1,67 @@
-import React, { useEffect, useState, Fragment, useMemo, useRef } from 'react'
+import React, { useState, Fragment, useMemo } from 'react'
 import type { Column } from 'react-table'
 
-import type { SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 
+import type { ConfigFilesPageBaseParams } from '../types'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-import { Alert, Container } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
+import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useConfigFilesByApplication from 'src/services/hooks/configFilesByApplication'
-import useConfigFilesByService from 'src/services/hooks/configFilesByService'
+import { useConfigFiles } from 'src/services/hooks/configFiles'
+import type { ConfigFilesData } from 'src/services/hooks/configFiles/configFilesList'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined } from 'src/utils/type-guards'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
-interface ConfigFilesData extends SdkModels.Variable {
-  actions?: any
-}
+type ConfigFilesSummaryParams = ConfigFilesPageBaseParams
 
-interface ConfigFilesProps {
-  projectId: string
-  environmentId: string
-  applicationId: string
-  serviceId: string
-}
+function ConfigurationFilesSummary() {
+  const { resourceType, resourceId, projectId, environmentId } =
+    useParams<ConfigFilesSummaryParams>()
 
-function ConfigurationFiles({
-  projectId,
-  environmentId,
-  applicationId,
-  serviceId,
-}: ConfigFilesProps) {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<ConfigFilesData[]>([])
+  const resourceTypeAPI =
+    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
+
   const [
     notification,
     setNotification,
   ] = useState<string | null>(null)
-  const [
-    error,
-    setError,
-  ] = useState<string | null>(null)
-  const [
-    resourceId,
-    setResourceId,
-  ] = useState<string>('')
-  const [
-    resource,
-    setResource,
-  ] = useState<string>('')
+
   useNotificationWithEffect(
     () => setNotification(null),
     notification,
     'success'
   )
   const { navigate } = useLocation()
-  const { pagination, currentPage, setPageCount } = usePagination()
-  const isFirstRender = useRef(true)
+  const { pagination, currentPage } = usePagination()
+  const { data, isLoading, pageCount } = useConfigFiles({
+    resourceType: resourceTypeAPI,
+    resourceId: int(resourceId),
+    currentPage,
+  })
+  const configFileFiltered: ConfigFilesData[] = useMemo(() => {
+    if (!isDefined(data)) return []
 
-  const {
-    data: configFilesbyApplication,
-    isLoading: isLoadingConfigFilesByApplication,
-    pageCount: applicationsPageCount,
-  } = useBreadcrumbState(
-    useConfigFilesByApplication(int(applicationId), currentPage)
-  )
-  const {
-    data: configFilesbyService,
-    isLoading: isLoadingConfigFilesByService,
-    pageCount: servicesPageCount,
-  } = useBreadcrumbState(useConfigFilesByService(int(serviceId), currentPage))
-
-  const mountConfigFilesData = (configFiles: SdkModels.Variable[]) => {
-    if (projectId && resourceId) {
-      const ConfigFilesData: ConfigFilesData[] = configFiles.map((file) => ({
-        ...file,
-        projectId: Number(projectId),
-        applicationId: Number(resourceId),
-      }))
-
-      setTableData(ConfigFilesData)
-    }
-  }
-
-  useEffect(() => {
-    configFilesbyApplication && mountConfigFilesData(configFilesbyApplication)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // TODO: Remove this filter when the Devopness API implements the `GET /files` endpoint (https://devopness.atlassian.net/browse/DVN-12348)
+    // also, change hook useConfigFiles to use the new endpoint
+    return data.filter(
+      (configFile) => configFile.type === SdkModels.VariableType.File
+    )
   }, [
-    configFilesbyApplication,
-  ])
-
-  useEffect(() => {
-    if (applicationsPageCount) {
-      setPageCount(applicationsPageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    applicationsPageCount,
-  ])
-
-  useEffect(() => {
-    configFilesbyService && mountConfigFilesData(configFilesbyService)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    configFilesbyService,
-  ])
-
-  useEffect(() => {
-    if (servicesPageCount) {
-      setPageCount(servicesPageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    servicesPageCount,
-  ])
-
-  useEffect(() => {
-    if (applicationId) {
-      setResourceId(applicationId)
-      setResource('applications')
-    }
-    if (serviceId) {
-      setResourceId(serviceId)
-      setResource('services')
-    }
-  }, [
-    applicationId,
-    serviceId,
-  ])
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
-
-    if (resource !== 'services' && resource !== 'applications') {
-      setError(`Resource does not support configuration files.`)
-    } else {
-      setError(null)
-    }
-  }, [
-    resource,
+    data,
   ])
 
   const columns = useMemo<Column<ConfigFilesData>[]>(
@@ -173,13 +81,13 @@ function ConfigurationFiles({
         Cell: (data) => {
           const { created_at } = data.row.original
           if (created_at) {
-            const formatedDate = formatDateTime(created_at)
+            const formattedDate = formatDateTime(created_at)
             return (
               <Tooltip
-                title={formatedDate}
+                title={formattedDate}
                 enableOnlyWithEllipsisPoints
               >
-                {formatedDate}
+                {formattedDate}
               </Tooltip>
             )
           }
@@ -197,7 +105,7 @@ function ConfigurationFiles({
               buttonType={ButtonType.OutlinedSecondary}
               onClick={() => {
                 navigate(
-                  `/projects/${projectId}/environments/${environmentId}/${resource}/${resourceId}/files/${data.row.original.id}/`
+                  `/projects/${projectId}/environments/${environmentId}/${resourceType}/${resourceId}/files/${data.row.original.id}/`
                 )
               }}
             >
@@ -209,46 +117,30 @@ function ConfigurationFiles({
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
-      configFilesbyApplication,
-      configFilesbyService,
+      configFileFiltered,
     ]
   )
 
   return (
-    <Fragment>
-      {error ? (
-        <Container>
-          <Alert
-            alertDescription={error}
-            type="error"
-          />
-        </Container>
-      ) : (
-        <TableWrapper
-          isLoading={
-            isLoadingConfigFilesByApplication && isLoadingConfigFilesByService
-          }
-          loadingTableCells={loadingTableCells.config_files}
-          isEmpty={
-            !configFilesbyApplication?.length && !configFilesbyService?.length
-          }
-          emptyData={{
-            image: EMPTY_APPLICATIONS,
-          }}
-          paginationData={{
-            pageCount: applicationsPageCount || servicesPageCount || 0,
-            paginationProps: pagination,
-          }}
-        >
-          <Table
-            columns={columns}
-            data={tableData}
-            hoverColor={getColor('lightApplications')}
-          />
-        </TableWrapper>
-      )}
-    </Fragment>
+    <TableWrapper
+      isLoading={isLoading}
+      loadingTableCells={loadingTableCells.config_files}
+      isEmpty={configFileFiltered?.length === 0}
+      emptyData={{
+        image: EMPTY_APPLICATIONS,
+      }}
+      paginationData={{
+        pageCount: pageCount || 0,
+        paginationProps: pagination,
+      }}
+    >
+      <Table
+        columns={columns}
+        data={configFileFiltered}
+        hoverColor={getColor('lightApplications')}
+      />
+    </TableWrapper>
   )
 }
 
-export default ConfigurationFiles
+export default ConfigurationFilesSummary

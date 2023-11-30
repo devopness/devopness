@@ -1,9 +1,14 @@
 import React, { Suspense, useEffect } from 'react'
 
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
+import path from 'path'
 import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
+import {
+  baseResourceTypeConfigFilesPath,
+  baseResourceTypeVariablesPath,
+} from './paths'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import * as Forms from 'src/components/Forms'
 import Container from 'src/components/Forms/Container'
@@ -643,6 +648,86 @@ function Router() {
                     Component={Environments.Archive}
                     fallback={<ViewDetailsLoading />}
                   />
+
+                  {/* Resource - Variables */}
+                  <RouteWrapper
+                    path={baseResourceTypeVariablesPath}
+                    Component={Variables.Summary}
+                    fallback={
+                      <LoadingTable cells={loadingTableCells.variables} />
+                    }
+                  />
+                  <RouteWrapper
+                    path={path.join(baseResourceTypeVariablesPath, 'add')}
+                    Component={Variables.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+                  <RouteWrapper
+                    path={path.join(
+                      baseResourceTypeVariablesPath,
+                      ':variableId'
+                    )}
+                    Component={Variables.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path={path.join(
+                      baseResourceTypeVariablesPath,
+                      ':variableId',
+                      'edit'
+                    )}
+                    Component={Variables.Edit}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+
+                  {/* Resource - Config Files */}
+                  <RouteWrapper
+                    path={baseResourceTypeConfigFilesPath}
+                    Component={ConfigurationFiles.Summary}
+                    fallback={
+                      <LoadingTable cells={loadingTableCells.config_files} />
+                    }
+                  />
+                  <RouteWrapper
+                    path={path.join(baseResourceTypeConfigFilesPath, 'add')}
+                    Component={ConfigurationFiles.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+                  <RouteWrapper
+                    path={path.join(
+                      baseResourceTypeConfigFilesPath,
+                      ':configFileId'
+                    )}
+                    Component={ConfigurationFiles.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path={path.join(
+                      baseResourceTypeConfigFilesPath,
+                      ':configFileId',
+                      'edit'
+                    )}
+                    Component={ConfigurationFiles.Edit}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+
+                  {/* TODO: Refactor 'path' to use the baseResourceTypePath */}
                   <RouteWrapper
                     path=":resourceType/:resourceId/pipelines"
                     Component={Pipelines.Summary}
@@ -1105,68 +1190,6 @@ function Router() {
                           </Container>
                         }
                       />
-                      <RouteWrapper
-                        path="/files"
-                        Component={ConfigurationFiles.Summary}
-                        fallback={
-                          <LoadingTable
-                            cells={loadingTableCells.config_files}
-                          />
-                        }
-                      />
-                      <RouteWrapper
-                        path="/files/add"
-                        Component={ConfigurationFiles.New}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="/files/:configFileId"
-                        Component={ConfigurationFiles.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
-                      <RouteWrapper
-                        path="/files/:configFileId/edit"
-                        Component={ConfigurationFiles.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="/variables"
-                        Component={Variables.Summary}
-                        fallback={
-                          <LoadingTable cells={loadingTableCells.variables} />
-                        }
-                      />
-                      <RouteWrapper
-                        path="/variables/add"
-                        Component={Variables.New}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="/variables/:variableId"
-                        Component={Variables.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
-                      <RouteWrapper
-                        path="/variables/:variableId/edit"
-                        Component={Variables.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
                     </OpenedServiceWrapper>
                     <EnvironmentServicesWrapper path="/">
                       <RouteWrapper
@@ -1294,74 +1317,6 @@ function Router() {
                           path=":sslCertificateId"
                           Component={SSL.Details}
                           fallback={<ViewDetailsLoading />}
-                        />
-                      </OpenedApplicationWrapper>
-
-                      <OpenedApplicationWrapper path="files">
-                        <RouteWrapper
-                          path="/"
-                          Component={ConfigurationFiles.Summary}
-                          fallback={
-                            <LoadingTable
-                              cells={loadingTableCells.config_files}
-                            />
-                          }
-                        />
-                        <RouteWrapper
-                          path="add"
-                          Component={ConfigurationFiles.New}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-                        <RouteWrapper
-                          path=":configFileId"
-                          Component={ConfigurationFiles.Details}
-                          fallback={<ViewDetailsLoading />}
-                        />
-                        <RouteWrapper
-                          path=":configFileId/edit"
-                          Component={ConfigurationFiles.Edit}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-                      </OpenedApplicationWrapper>
-
-                      <OpenedApplicationWrapper path="variables">
-                        <RouteWrapper
-                          path="/"
-                          Component={Variables.Summary}
-                          fallback={
-                            <LoadingTable cells={loadingTableCells.variables} />
-                          }
-                        />
-                        <RouteWrapper
-                          path="add"
-                          Component={Variables.New}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-                        <RouteWrapper
-                          path=":variableId"
-                          Component={Variables.Details}
-                          fallback={<ViewDetailsLoading />}
-                        />
-                        <RouteWrapper
-                          path=":variableId/edit"
-                          Component={Variables.Edit}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
                         />
                       </OpenedApplicationWrapper>
 

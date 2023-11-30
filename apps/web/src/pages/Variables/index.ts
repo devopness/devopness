@@ -1,13 +1,13 @@
 import { lazy } from 'react'
 
 const Edit = lazy(() =>
-  import('./Edit').then((module) => ({ default: module.EditVariableForm }))
+  import('./Mutate').then((module) => ({ default: module.VariableFormMutate }))
 )
 const Summary = lazy(() =>
   import('./Summary').then((module) => ({ default: module.VariablesSummary }))
 )
 const New = lazy(() =>
-  import('./New').then((module) => ({ default: module.CreateVariableForm }))
+  import('./Mutate').then((module) => ({ default: module.VariableFormMutate }))
 )
 const Details = lazy(() => import('./Details'))
 

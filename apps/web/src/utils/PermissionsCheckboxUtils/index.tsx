@@ -24,10 +24,10 @@ const setTooltipInTextTable = (value: string) => (
   </Tooltip>
 )
 
-const PermissionsCheckboxUtils = ({
+function PermissionsCheckboxUtils({
   data,
   checkDefaults = false,
-}: CheckboxTableProps) => {
+}: CheckboxTableProps) {
   const [
     selectedPermissions,
     setSelected,

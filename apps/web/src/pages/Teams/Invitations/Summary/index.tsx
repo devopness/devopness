@@ -44,7 +44,7 @@ const setTooltipOfText = (value: string) => (
   </Tooltip>
 )
 
-const TeamInvitation = ({ teamId, projectId }: TeamInvitationProps) => {
+function TeamInvitation({ teamId, projectId }: TeamInvitationProps) {
   const { navigate } = useLocation()
   const [
     tableData,

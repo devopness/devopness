@@ -35,7 +35,7 @@ interface ListCardsProps {
   teamsCardData: TeamCardData[]
 }
 
-const ListCards = ({ teamsCardData }: ListCardsProps) => {
+function ListCards({ teamsCardData }: ListCardsProps) {
   const { navigate }: NavigateHistoryProps = useLocation()
 
   const navigateTo = (modulePath: string) => () => {
@@ -61,7 +61,7 @@ const ListCards = ({ teamsCardData }: ListCardsProps) => {
   )
 }
 
-const TeamSummary = ({ projectId }: TeamProps) => {
+function TeamSummary({ projectId }: TeamProps) {
   const { navigate } = useLocation()
   const [
     teamsCardData,

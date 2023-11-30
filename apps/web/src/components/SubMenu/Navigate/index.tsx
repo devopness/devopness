@@ -33,7 +33,7 @@ interface NavigateProps {
 const ANCHOR_ORIGIN: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
 const BUTTON_PROPS = { revertOrientation: true }
 
-const Navigate = ({ isLastNavigate, navigateOption }: NavigateProps) => {
+function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
   const [
     optionSelected,
     setOptionSelected,

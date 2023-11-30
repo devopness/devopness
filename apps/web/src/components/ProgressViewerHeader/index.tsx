@@ -1,9 +1,10 @@
 import React, { Fragment, memo } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import Tooltip from '../../components/Tooltip'
-import iconLoader, { IconType } from '../../helpers/iconLoader'
+import type { IconType } from '../../helpers/iconLoader';
+import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
 import CrumbLoading from './CrumbLoading'
 import CrumbProgressViewer from './CrumbProgressViewer'
@@ -108,7 +109,7 @@ export interface ProgressViewerHeaderData {
   isLoading: boolean
 }
 
-const ProgressViewerHeader = ({
+function ProgressViewerHeader({
   actionTypeHumanReadable,
   moduleName,
   environmentName,
@@ -124,7 +125,7 @@ const ProgressViewerHeader = ({
   successCounter,
   failedCounter,
   isLoading,
-}: ProgressViewerHeaderData) => {
+}: ProgressViewerHeaderData) {
   return (
     <GridWrapper>
       <FirstLine

@@ -1,11 +1,11 @@
 import React, { useEffect, useState, Fragment, useMemo } from 'react'
 import type { Column } from 'react-table'
 
-import type { SdkModels } from '@devopness/sdk-js'
-import type { NavigateFn } from '@reach/router'
-import { Redirect } from '@reach/router'
+import { SdkModels } from '@devopness/sdk-js'
+import { Redirect, useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
+import type { VariablePageBaseParams } from '../types'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
@@ -13,19 +13,15 @@ import CopyToClipboard from 'src/components/CopyToClipboard'
 import { Alert } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import Tooltip from 'src/components/Tooltip'
+import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotificationWithEffect } from 'src/hooks/notification'
-import { useConfigFiles as useVariables } from 'src/hooks/useConfigFiles'
 import usePagination from 'src/hooks/usePagination'
-import { useResource } from 'src/hooks/useResource'
-import { useStaticResource } from 'src/hooks/useStaticResource'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import {
-  getTargetOption,
-  SUPPORTED_RESOURCE_TYPES,
-} from 'src/pages/Variables/utils'
+import { SUPPORTED_RESOURCE_TYPES } from 'src/pages/Variables/utils'
+import { useVariables } from 'src/services/hooks/variables'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -37,24 +33,20 @@ interface VariablesRowData extends SdkModels.Variable {
   actions?: any
 }
 
-interface VariablesSummaryProps {
-  projectId: string
-  environmentId: string
-  applicationId: string
-  serviceId: string
-  navigate: NavigateFn
-}
+type VariablesSummaryParams = VariablePageBaseParams
 
-function VariablesSummary({
-  projectId: projectIdProp,
-  environmentId,
-  applicationId,
-  serviceId,
-  navigate,
-}: VariablesSummaryProps) {
+function VariablesSummary() {
+  const navigate = useNavigate()
+  const {
+    environmentId,
+    resourceType,
+    resourceId,
+    projectId: projectIdProp,
+  } = useParams<VariablesSummaryParams>()
+
   const resourceDetailsPath = path.join(location.pathname, '..')
-  const resourceType = isDefined(applicationId) ? 'application' : 'service'
-  const resourceId = int(applicationId) ?? int(serviceId)
+  const resourceTypeAPI =
+    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
 
   const [
     tableData,
@@ -74,43 +66,27 @@ function VariablesSummary({
   const { pagination, currentPage, setPageCount } = usePagination()
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
-  const { data: staticResource, isLoading: isLoadingStaticData } =
-    useStaticResource(resourceType)
   const {
-    data: variablesData,
+    data,
     pageCount,
     isLoading: isLoadingVariableList,
   } = useBreadcrumbState(
     useVariables({
-      resourceType,
-      resourceId: resourceId,
+      resourceType: resourceTypeAPI,
+      resourceId: int(resourceId),
       currentPage,
     })
   )
-  const resources = useResource({
-    resourceType: `${resourceType}s`,
-    resourceId: resourceId,
-  })
-  const { data: resourceData, isLoading: isLoadingResource } =
-    resources[`${resourceType}s`]
 
-  const targetToHumanReadable = useMemo(() => {
-    if (!isDefined(staticResource)) return []
-    if (!isDefined(resourceData)) return []
+  const variablesDataFiltered = useMemo(() => {
+    if (!isDefined(data)) return []
 
-    return (
-      getTargetOption({
-        staticData: staticResource,
-        variableResourceType: resourceData.type ?? '',
-        variableResourceVersion:
-          'version' in resourceData
-            ? resourceData.version ?? undefined
-            : undefined,
-      }) ?? []
+    // TODO: Remove this filter when the Devopness API only returns variables in `GET /variables` (https://devopness.atlassian.net/browse/DVN-12353)
+    return data.filter(
+      (variable) => variable.type === SdkModels.VariableType.Variable
     )
   }, [
-    staticResource,
-    resourceData,
+    data,
   ])
 
   const formatTableData = (configFiles: SdkModels.Variable[]) => {
@@ -128,12 +104,12 @@ function VariablesSummary({
   }
 
   useEffect(() => {
-    if (!isDefined(variablesData)) return
+    if (!isDefined(variablesDataFiltered)) return
 
-    formatTableData(variablesData)
+    formatTableData(variablesDataFiltered)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    variablesData,
+    variablesDataFiltered,
   ])
 
   useEffect(() => {
@@ -152,15 +128,12 @@ function VariablesSummary({
         Header: 'Target',
         Cell: (data) => {
           const { target } = data.row.original
-          const targetHumanReadable =
-            targetToHumanReadable.find(({ name }) => name === target)
-              ?.name_human_readable ?? target
           return (
             <Tooltip
-              title={targetHumanReadable}
+              title={target}
               enableOnlyWithEllipsisPoints
             >
-              {targetHumanReadable}
+              {target}
             </Tooltip>
           )
         },
@@ -195,13 +168,13 @@ function VariablesSummary({
         Cell: (data) => {
           const { created_at } = data.row.original
           if (created_at) {
-            const formatedDate = formatDateTime(created_at)
+            const formattedDate = formatDateTime(created_at)
             return (
               <Tooltip
-                title={formatedDate}
+                title={formattedDate}
                 enableOnlyWithEllipsisPoints
               >
-                {formatedDate}
+                {formattedDate}
               </Tooltip>
             )
           }
@@ -225,7 +198,7 @@ function VariablesSummary({
                     projectIdProp,
                     'environments',
                     environmentId,
-                    `${resourceType}s`,
+                    resourceType,
                     String(resourceId),
                     'variables',
                     String(data.row.original.id)
@@ -241,12 +214,23 @@ function VariablesSummary({
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
-      variablesData,
-      targetToHumanReadable,
+      variablesDataFiltered,
     ]
   )
 
-  if (!isLoadingUserPermissions && !isUserAllowedTo(`${resourceType}:read`)) {
+  if (!SUPPORTED_RESOURCE_TYPES.includes(resourceTypeAPI)) {
+    return (
+      <Alert
+        alertDescription="Resource does not support variables"
+        type="error"
+      />
+    )
+  }
+
+  if (
+    !isLoadingUserPermissions &&
+    !isUserAllowedTo(`${resourceTypeAPI}:read`)
+  ) {
     return (
       <Redirect
         noThrow
@@ -256,27 +240,14 @@ function VariablesSummary({
     )
   }
 
-  if (!SUPPORTED_RESOURCE_TYPES.includes(resourceType)) {
-    return (
-      <Alert
-        alertDescription="Resource does not support variables"
-        type="error"
-      />
-    )
-  }
-
-  const isLoading =
-    isLoadingVariableList ||
-    isLoadingResource ||
-    isLoadingUserPermissions ||
-    isLoadingStaticData
+  const isLoading = isLoadingVariableList || isLoadingUserPermissions
 
   return (
     <Fragment>
       <TableWrapper
         isLoading={isLoading}
         loadingTableCells={loadingTableCells.variables}
-        isEmpty={!variablesData?.length}
+        isEmpty={!variablesDataFiltered?.length}
         emptyData={{
           image: EMPTY_APPLICATIONS,
         }}

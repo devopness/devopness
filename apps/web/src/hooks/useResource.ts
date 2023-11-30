@@ -14,7 +14,7 @@ import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertific
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import useTeam from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
-import useVariable from 'src/services/hooks/variable'
+import { useVariable } from 'src/services/hooks/variables'
 
 type ResourceType =
   | keyof typeof ResourceTypes

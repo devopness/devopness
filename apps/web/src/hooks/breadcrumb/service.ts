@@ -26,7 +26,7 @@ import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
 import type { ServiceActions } from 'src/services/hooks/service'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
-import useVariable from 'src/services/hooks/variable'
+import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 
 const ROUTES = [

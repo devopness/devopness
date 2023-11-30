@@ -1,28 +1,26 @@
-import React, { useEffect, useState } from 'react'
+import React, { useMemo } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 
+import type { ConfigFilesPageBaseParams } from '../types'
 import type { Details } from 'src/components/ViewDetails'
 import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import useVariable from 'src/services/hooks/variable'
+import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
+import int from 'src/utils/int'
 
-interface ConfigurationFileDetailProps {
+type ConfigFileDetailsParams = ConfigFilesPageBaseParams & {
   configFileId: string
 }
+function ConfigurationFileDetails() {
+  const { configFileId } = useParams<ConfigFileDetailsParams>()
 
-const ConfigurationFileDetails = ({
-  configFileId,
-}: ConfigurationFileDetailProps) => {
-  const [
-    ConfigurationFileDetails,
-    setConfigurationFileDetails,
-  ] = useState<Details[]>([])
+  const { data: configFile, isLoading } = useConfigFile(int(configFileId))
 
-  const { data: configFile, isLoading } = useVariable(Number(configFileId))
+  const detailsToComponent: Details[] = useMemo(() => {
+    if (!configFile) return []
 
-  const formatDetailsToComponent = (configFile: SdkModels.Variable) => {
-    const detailsToComponent: Details[] = [
+    return [
       {
         category: 'Configuration File',
         items: [
@@ -60,25 +58,13 @@ const ConfigurationFileDetails = ({
         ],
       },
     ]
-
-    setConfigurationFileDetails(detailsToComponent)
-  }
-
-  useEffect(() => {
-    configFile && formatDetailsToComponent(configFile)
   }, [
     configFile,
   ])
 
-  return (
-    <>
-      {isLoading ? (
-        <Loading />
-      ) : (
-        <ViewDetails data={ConfigurationFileDetails} />
-      )}
-    </>
-  )
+  if (isLoading) return <Loading />
+
+  return <ViewDetails data={detailsToComponent} />
 }
 
 export default ConfigurationFileDetails

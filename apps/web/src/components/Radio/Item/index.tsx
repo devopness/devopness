@@ -11,7 +11,6 @@ type ItemProps = {
   error?: boolean
 } & Omit<FormControlLabelProps, 'control'>
 function Item({ label, value, disabled, error }: ItemProps) {
-
   return (
     <RadioItem
       data-testid="radio-item"

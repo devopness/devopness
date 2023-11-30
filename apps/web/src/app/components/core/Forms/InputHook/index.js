@@ -1,8 +1,7 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 
-import { getColor } from 'src/helpers/theme'
 import Tooltip from 'app/components/core/Tooltip'
+import PropTypes from 'prop-types'
 
 import {
   Container,
@@ -12,8 +11,10 @@ import {
   FlexBox,
   QuestionIcon,
 } from './styled'
+import { getColor } from 'src/helpers/theme'
 
-const Input = ({
+
+function Input({
   className,
   label,
   inputref,
@@ -21,7 +22,7 @@ const Input = ({
   tooltip,
   tooltipDescription,
   ...restProps
-}) => {
+}) {
   return (
     <Container className={className}>
       <FlexBox>

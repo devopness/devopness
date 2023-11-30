@@ -7,6 +7,7 @@ import { isDefined } from 'src/utils/type-guards'
 const UNTYPED_SUPPORTED_RESOURCE_TYPES = [
   'application',
   'service',
+  'server',
 ] as const
 
 const SUPPORTED_RESOURCE_TYPES =
@@ -14,8 +15,12 @@ const SUPPORTED_RESOURCE_TYPES =
     typeof UNTYPED_SUPPORTED_RESOURCE_TYPES
   >
 
+type ResourceTypesVariableSupport =
+  (typeof UNTYPED_SUPPORTED_RESOURCE_TYPES)[number]
+
 /**
- * TODO: replace this type for `keyof SdkModels.StaticApplicationType` when SDK is updated
+ * TODO: replace this type for `keyof SdkModels.ApplicationTypes` {@link SdkModels.ApplicationTypes} when your interface is updated to have 'public' and 'private' as keys, instead of '_public' and '_private'
+ * @see https://devopness.atlassian.net/browse/DVN-13118
  */
 type KeyOfStaticApplicationType = 'public' | 'private'
 
@@ -24,35 +29,6 @@ const APPLICATION_TYPE_MAPPER: Readonly<
 > = {
   web: 'public',
   'non-web': 'private',
-}
-
-/**
- * The target defining how the variable key/value pair will be deployed
- *
- * TODO: delete this type when `StaticApplicationType.*.variable_targets`
- *       type is updated, instead using `Array<object>`
- */
-interface VariableTargetList {
-  /** The variable target name */
-  name:
-    | 'resource-config-file'
-    | 'nginx-http-server'
-    | 'my-cnf'
-    | 'newrelic-infra-yml'
-    | 'nginx-conf'
-    | 'nginx-main'
-    | 'nginx-http'
-    | 'os-env-var'
-    | 'php-cli_php-ini'
-    | 'php-fpm_php-fpm-conf'
-    | 'php-fpm_php-ini'
-    | 'php-fpm_pool-d-www-conf'
-    | 'redis-conf'
-    | 'supervisord-conf'
-  /** Human readable version of the variable target name */
-  name_human_readable: string
-  /** Text describing what is the variable target */
-  hint: string
 }
 
 function getTargetOption({
@@ -76,10 +52,13 @@ function getTargetOption({
 
     return staticData.application_types[
       /**
-       * TODO: remove ts comment when SdkModels.StaticApplicationType keys are updated to match API response
-       @ts-expect-error*/
+       * TODO: remove the @ts-expect-error when `SdkModels.ApplicationTypes` {@link SdkModels.ApplicationTypes} interface is updated to have 'public' and 'private' as keys, instead of '_public' and '_private'
+       * @see https://devopness.atlassian.net/browse/DVN-13118
+       */
+      // @ts-expect-error
       APPLICATION_TYPE_MAPPER[variableResourceType]
-    ].variables_targets as VariableTargetList[]
+      // TODO: remove this 'as' once the code above is fixed (ensure that the type is correct)
+    ].variables_targets as SdkModels.VariableTargets[] | undefined
   }
 
   const serviceOptions = staticData.types.find(
@@ -92,8 +71,8 @@ function getTargetOption({
   )
   if (!isDefined(serviceVersionOptions)) return undefined
 
-  return serviceVersionOptions.variable_targets as VariableTargetList[]
+  return serviceVersionOptions.variable_targets
 }
 
-export type { KeyOfStaticApplicationType }
+export type { KeyOfStaticApplicationType, ResourceTypesVariableSupport }
 export { SUPPORTED_RESOURCE_TYPES, getTargetOption }

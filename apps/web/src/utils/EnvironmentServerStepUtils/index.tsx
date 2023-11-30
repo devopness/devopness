@@ -46,11 +46,11 @@ const setTooltipInTextTable = (value: string) => (
   </Tooltip>
 )
 
-const EnvironmentServerStepUtils = ({
+function EnvironmentServerStepUtils({
   moduleName,
   openedEnvironment,
   listSelectedServers,
-}: EnvironmentServerStepUtilsProps) => {
+}: EnvironmentServerStepUtilsProps) {
   const [
     tableData,
     setTableData,
@@ -88,9 +88,7 @@ const EnvironmentServerStepUtils = ({
 
   const filterActiveServer = (servers?: SdkModels.ServerRelation[]) => {
     if (servers && Array.isArray(servers)) {
-      return servers.filter((server) => {
-        return server.status === SdkModels.ActionStatus.Completed
-      })
+      return servers.filter((server) => server.status === SdkModels.ActionStatus.Completed)
     }
     return []
   }

@@ -29,8 +29,7 @@ const fetcher = async (
   teamId: number,
   membersPage: number,
   invitationsPage: number
-) => {
-  return {
+) => ({
     ...(await devopnessApi.teams.getTeam(teamId)),
     members: {
       ...(await devopnessApi.teams.members.listTeamMembers(
@@ -44,8 +43,7 @@ const fetcher = async (
         invitationsPage
       )),
     },
-  }
-}
+  })
 
 const useTeam = (
   teamId?: number | undefined,

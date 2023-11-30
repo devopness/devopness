@@ -1,73 +1,54 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
-import { Redirect } from '@reach/router'
+import { Redirect, useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
-import type { VariableDetailsStepFormData } from './VariableDetailsStep'
-import { VariableDetailsStep } from './VariableDetailsStep'
+import type { VariablePageBaseParams } from '../types'
+import { SUPPORTED_RESOURCE_TYPES, getTargetOption } from '../utils'
+import type { VariableDetailsStepFormData } from './Steps/VariableDetailsStep'
+import { VariableDetailsStep } from './Steps/VariableDetailsStep'
 import type { OptionProps } from 'src/components/Forms'
-import { Alert, Container, Loading } from 'src/components/Forms'
+import { Alert, Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
-import type { ResourceType } from 'src/constants/resourceTypes'
+import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
+import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
 import { useStaticResource } from 'src/hooks/useStaticResource'
-import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import {
-  getTargetOption,
-  SUPPORTED_RESOURCE_TYPES,
-} from 'src/pages/Variables/utils'
+import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
-type MutateVariableFormData = VariableDetailsStepFormData
+type VariableFormMutateParams = {
+  variableId?: string
+} & VariablePageBaseParams
 
-interface MutateVariableFormProps {
-  resourceType: Extract<ResourceType, 'application' | 'service'>
-  resourceId?: string
-  variable?: SdkModels.Variable
-  submitForm: SubmitHandler<MutateVariableFormData>
-  isLoading?: boolean
-  isSubmitting: boolean
-  formError: SdkExceptions.ErrorResponseData | null | undefined
-  /** This method is used to cancel the form */
-  onCancel: () => void
-  permission: Permission
-}
+function VariableFormMutate() {
+  const navigate = useNavigate()
+  const { resourceType, variableId, resourceId } =
+    useParams<VariableFormMutateParams>()
 
-/**
- * Form to handle variable resource mutation (create/edit)
- */
-function MutateVariableForm({
-  variable,
-  onCancel,
-  submitForm,
-  isSubmitting,
-  isLoading: isLoadingProps,
-  formError,
-  resourceType,
-  resourceId,
-  permission,
-}: MutateVariableFormProps) {
-  const variableDetailsPath = path.join(location.pathname, '..')
+  const resourceTypeAPI =
+    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
+  const backToPrevious = path.join(location.pathname, '..')
+  const hasVariableId = Boolean(variableId)
+  const addEditSuccessMessage = hasVariableId ? 'updated' : 'added'
+  const SUCCESS_MESSAGE = {
+    application: `Variable ${addEditSuccessMessage}. A new deployment is required for your changes to take effect.`,
+    service: `Variable ${addEditSuccessMessage}. You need to restart or reload the service for your changes to take effect.`,
+    server: `Variable ${addEditSuccessMessage}. You need to restart or reload the server for your changes to take effect.`,
+  } as const
 
-  const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
-    useUserPermissions()
-  const { data: staticResource, isLoading: isLoadingStaticData } =
-    useStaticResource(resourceType)
-  const resources = useResource({
-    resourceType: `${resourceType}s`,
-    resourceId: int(resourceId),
-  })
-  const { data: resourceData, isLoading: isLoadingResource } =
-    resources[`${resourceType}s`]
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
 
-  const useFormMethods = useForm<MutateVariableFormData>({
+  const useFormMethods = useForm<VariableDetailsStepFormData>({
     defaultValues: {
       target: undefined,
       configurationFile: undefined,
@@ -76,97 +57,133 @@ function MutateVariableForm({
     },
     mode: 'onBlur',
   })
+  const { notifySuccess } = useNotifications()
+  const {
+    data: variable,
+    update,
+    add,
+    isSubmitting,
+    isLoading: isLoadingVariable,
+  } = useVariable(int(variableId))
+  const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
+    useUserPermissions()
+  const { data: staticResource, isLoading: isLoadingStaticData } =
+    useStaticResource(resourceTypeAPI)
+  const resources = useResource({
+    resourceType: resourceType,
+    resourceId: int(resourceId),
+  })
+  const { data: resourceData, isLoading: isLoadingResource } =
+    resources[resourceType]
 
-  const watchTarget = useFormMethods.watch('target') as
-    | MutateVariableFormData['target']
-    | undefined
+  // @ts-expect-error TODO: once https://devopness.atlassian.net/browse/DVN-13115 is done, remove this ts-expect-error
+  const targetOptions: OptionProps<SdkModels.VariableTarget | undefined>[] =
+    useMemo(() => {
+      // TODO: 'Server' does not have a static endpoint to get the variables target options, like 'Application' and 'Service',
+      // once https://devopness.atlassian.net/browse/DVN-13054 is done, remove this if statement and create code to get this information from the static endpoint
+      if (resourceTypeAPI === 'server')
+        return [
+          {
+            value: SdkModels.VariableTarget.SysctlConf,
+            label: 'Sysctl Config',
+          },
+        ]
 
-  const targetOptions: OptionProps[] = useMemo(() => {
-    if (!isDefined(staticResource)) return []
-    if (!isDefined(resourceData)) return []
+      if (!isDefined(staticResource)) return []
+      if (!isDefined(resourceData)) return []
 
-    return (
-      getTargetOption({
-        staticData: staticResource,
-        variableResourceType: resourceData.type ?? '',
-        variableResourceVersion:
-          'version' in resourceData
-            ? resourceData.version ?? undefined
-            : undefined,
-      })?.map(({ name, name_human_readable }) => ({
-        value: name,
-        label: name_human_readable,
-      })) ?? []
+      return (
+        getTargetOption({
+          staticData: staticResource,
+          // @ts-ignore TODO: once https://devopness.atlassian.net/browse/DVN-13054 is done, remove this ts-ignore
+          variableResourceType: resourceData.type ?? '',
+          variableResourceVersion:
+            'version' in resourceData
+              ? resourceData.version ?? undefined
+              : undefined,
+        })?.map(({ name, name_human_readable }) => ({
+          value: name,
+          label: name_human_readable || '',
+        })) ?? []
+      )
+    }, [
+      staticResource,
+      resourceData,
+      resourceTypeAPI,
+    ])
+
+  const submitForm: SubmitHandler<VariableDetailsStepFormData> = async (
+    newData
+  ) => {
+    const handleAddEdit = hasVariableId ? update : add
+
+    handleAddEdit(
+      // 'Add' operation don't need 'id' and 'Edit' operation don't need 'resourceType/resourceId',
+      // so this is a workaround, because API just ignore values that not belongs to Request Body schema (ignore additional properties)
+      {
+        id: Number(variableId),
+        resourceType: resourceTypeAPI,
+        resourceId: int(resourceId),
+        target: newData.target.value,
+        type: SdkModels.VariableType.Variable,
+        key: newData?.key,
+        value: newData?.value,
+        hidden: false,
+      },
+      () => {
+        notifySuccess(SUCCESS_MESSAGE[resourceTypeAPI])
+        navigate(backToPrevious)
+      },
+      (error) => {
+        setFormError(error)
+      }
     )
-  }, [
-    staticResource,
-    resourceData,
-  ])
+  }
+  const onCancel = () => navigate(backToPrevious)
 
-  /**
-   * TODO: update configFileOptions on issue DVN-12200
-   * @see {@link https://devopness.atlassian.net/browse/DVN-12200 DVN-12200}
-   */
-  const configFileOptions: OptionProps[] = []
-  const configFileDefault = {} as OptionProps
-
-  const steppers: StepperDataProps<MutateVariableFormData>[] = [
+  const steppers: StepperDataProps<VariableDetailsStepFormData>[] = [
     {
       label: 'Variable',
       component: (
         <VariableDetailsStep
           targetOptions={targetOptions}
           loadingOptions={isLoadingStaticData}
-          configFileOptions={configFileOptions}
-          configFileDefault={configFileDefault}
           readOnlyInformation={isDefined(variable)}
         />
       ),
-      validateFields:
-        watchTarget?.value !== SdkModels.VariableTarget.OsEnvVar
-          ? [
-              'target',
-              'configuration_file',
-              'key',
-              'value',
-            ]
-          : [
-              'target',
-              'key',
-              'value',
-            ],
+      validateFields: [
+        'target',
+        'key',
+        'value',
+      ],
     },
   ]
 
   useEffect(() => {
-    if (!isDefined(variable)) return
+    if (hasVariableId && variable) {
+      const { target, key, value } = variable
 
-    const formValues = useFormMethods.getValues()
-
-    if (!Boolean(formValues.key)) {
-      useFormMethods.setValue('key', variable.key)
+      const targetSelected = targetOptions.find(
+        (option) => option.value === target
+      )
+      useFormMethods.reset({
+        target: {
+          value: targetSelected?.value,
+          label: targetSelected?.label,
+        },
+        key,
+        value,
+      })
     }
-    if (!Boolean(formValues.value)) {
-      useFormMethods.setValue('value', variable.value)
-    }
-
-    if (Boolean(formValues.target)) return
-    if (targetOptions.length === 0) return
-
-    const targetOption =
-      targetOptions.find((option) => option.value === variable.target) ??
-      undefined
-    if (!isDefined(targetOption)) return
-
-    useFormMethods.setValue('target', targetOption)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     variable,
     targetOptions,
+    hasVariableId,
   ])
 
   const isLoading =
-    isLoadingProps ||
+    isLoadingVariable ||
     isLoadingResource ||
     isLoadingUserPermissions ||
     isLoadingStaticData
@@ -179,17 +196,17 @@ function MutateVariableForm({
     )
   }
 
-  if (!isUserAllowedTo(permission)) {
+  if (!isUserAllowedTo(`${resourceTypeAPI}:create`)) {
     return (
       <Redirect
         noThrow
         replace
-        to={variableDetailsPath}
+        to={backToPrevious}
       />
     )
   }
 
-  if (!SUPPORTED_RESOURCE_TYPES.includes(resourceType)) {
+  if (!SUPPORTED_RESOURCE_TYPES.includes(resourceTypeAPI)) {
     return (
       <Alert
         alertDescription="Resource does not support variables"
@@ -197,11 +214,10 @@ function MutateVariableForm({
       />
     )
   }
-
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<MutateVariableFormData>
+        <Steppers<VariableDetailsStepFormData>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={submitForm}
@@ -214,4 +230,4 @@ function MutateVariableForm({
   )
 }
 
-export { MutateVariableForm }
+export { VariableFormMutate }

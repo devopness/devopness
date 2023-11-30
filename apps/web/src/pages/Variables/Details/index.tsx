@@ -1,19 +1,21 @@
 import React, { useEffect, useState } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 
+import type { VariablePageBaseParams } from '../types'
 import type { Details } from 'src/components/ViewDetails'
 import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import useVariable from 'src/services/hooks/variable'
+import { useVariable } from 'src/services/hooks/variables'
 
-interface ConfigurationFileDetailProps {
+type ConfigFileDetailsParams = {
   variableId: string
-}
+} & Partial<VariablePageBaseParams>
 
-const ConfigurationFileDetails = ({
-  variableId,
-}: ConfigurationFileDetailProps) => {
+function ConfigurationFileDetails() {
+  const { variableId } = useParams<ConfigFileDetailsParams>()
+
   const [
     ConfigurationFileDetails,
     setConfigurationFileDetails,
@@ -75,15 +77,9 @@ const ConfigurationFileDetails = ({
     configFile,
   ])
 
-  return (
-    <>
-      {isLoading ? (
-        <Loading />
-      ) : (
-        <ViewDetails data={ConfigurationFileDetails} />
-      )}
-    </>
-  )
+  if (isLoading) return <Loading />
+
+  return <ViewDetails data={ConfigurationFileDetails} />
 }
 
 export default ConfigurationFileDetails

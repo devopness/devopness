@@ -292,6 +292,72 @@ The structure below shows how our folders are distributed in the Devopness Web A
 
     4.2. Create a `Function Scope` to perform item deletion, similar to [create](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item), changing only the parameters that will be used
 
+## How to use `navigation` on the Devopness Web App
+
+In this project we use `@reach/router` to handle navigation.
+
+> Note: `@reach/router` will only receive bugfix updates going forward; so, to allow the web app to use more recent features related to routing/navigation, the project will be migrated to `React Router v6` in the future. Migration guide: https://reactrouter.com/en/main/upgrading/reach
+
+### The step-by-step
+
+1. In `src/app/components/Router/paths.ts`, create a variable with the path of the route and export it
+
+```ts
+const baseResourceTypePath = path.join('/resources', ':resourceType')
+```
+
+> Note: Create the path using `path.join` to avoid errors with the `/` character
+
+2. In `src/app/components/Router/index.js`, create a new route by adding the following JSX element:
+
+```jsx
+<RouteWrapper
+  path={baseResourceTypePath}
+  Component={ResourceType.Summary}
+  fallback={ResourceType.List}
+/>
+```
+
+3. Start the project and test if the route is working in the browser
+
+### Using `navigate` to redirect to a route
+
+1. Import `useNavigate` from `@reach/router`
+2. Use `useNavigate` to get the `navigate` function, example:
+
+```jsx
+import { useNavigate } from '@reach/router'
+
+function Component() {
+  const navigate = useNavigate()
+
+  return <button onClick={() => navigate('/resources')}>Go to resources</button>
+}
+```
+
+> Note: Do not use router functions from `RouteComponentProps`, e.g `navigate` and `location`, after migrating to `React Router v6` they will be removed
+
+### Fetching `params` from a route
+
+This section assumes the route `resource/:resourceType` declared in the previous step exists
+
+1. Import `useParams` from `@reach/router`
+2. Use `useParams` to get the `params`, example:
+
+```tsx
+import { useParams } from '@reach/router'
+type ComponentParams = {
+  resourceType: string
+}
+function Component() {
+  const { resourceType } = useParams<ComponentParams>()
+
+  return (<p>{resourceType}</p>)
+}
+```
+
+> Note: Do not use params from `RouteComponentProps`, after migrating to `React Router v6` they will be removed
+
 ## Contributing
 
 Contributions to this project are always welcome.

@@ -24,7 +24,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useStaticResourceType from 'src/services/hooks/staticResourceType'
-import useVariable from 'src/services/hooks/variable'
+import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -3233,6 +3233,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
   ]
 }
 
+// TODO: move this to a more generic place, in some 'utils' folder
 function getVariableIdFromParams({
   params,
 }: {
@@ -3254,6 +3255,7 @@ function getVariableIdFromParams({
   return undefined
 }
 
+// TODO: move this to a more generic place, in some 'utils' folder
 function getPipelineIdFromParams({
   params,
 }: {
@@ -3274,7 +3276,7 @@ function getPipelineIdFromParams({
   return undefined
 }
 
-export const useApplicationBreadcrumb = (
+const useApplicationBreadcrumb = (
   { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
@@ -3400,4 +3402,10 @@ export const useApplicationBreadcrumb = (
     sslCertificateId,
   ])
   return {}
+}
+
+export {
+  getPipelineIdFromParams,
+  getVariableIdFromParams,
+  useApplicationBreadcrumb,
 }
