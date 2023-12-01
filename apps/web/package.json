@@ -87,7 +87,7 @@
     "zod": "^3.21.4"
   },
   "devDependencies": {
-    "@faker-js/faker": "^8.2.0",
+    "@faker-js/faker": "^8.3.1",
     "@parcel/resolver-glob": "^2.9.3",
     "@storybook/addon-actions": "^6.5.13",
     "@storybook/addon-controls": "6.5.13",
