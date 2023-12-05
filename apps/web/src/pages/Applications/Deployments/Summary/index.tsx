@@ -7,8 +7,8 @@ import path from 'path'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
-import BranchAndHash from 'src/components/BranchAndHash'
 import Button from 'src/components/Button'
+import { SourceAndHash } from 'src/components/SourceAndHash'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import TimerCounter from 'src/components/TimerCounter'
@@ -21,7 +21,6 @@ import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -148,28 +147,10 @@ function DeploymentsSummary() {
 
           if (!isDefined(actionData)) return <Fragment>—</Fragment>
 
-          const { deployment, commit } = actionData
-
-          const sourceName = (
-            [
-              'tag',
-              'branch',
-            ] as unknown as TypeGuardReadonlyArray<'tag' | 'branch'>
-          ).includes(deployment.source_type)
-            ? deployment.source_ref
-            : deployment.source_type
-
           return (
-            <BranchAndHash
-              toolTipKey={data.row.id}
+            <SourceAndHash
               maxDisplayCharacters={8}
-              commit={{
-                ...commit,
-                // TODO: remove this after dev environment is updated,
-                // some applications may not have source_ref and
-                // source_type fields
-                branch: sourceName ?? '',
-              }}
+              {...actionData}
             />
           )
         },
@@ -183,7 +164,9 @@ function DeploymentsSummary() {
               type="button"
               typeSize="medium"
               onClick={() =>
-                navigate(path.join('actions', String(data.row.original.id)))
+                navigate(
+                  path.join('/', 'actions', String(data.row.original.id))
+                )
               }
             >
               LOGS

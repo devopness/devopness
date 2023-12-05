@@ -44,9 +44,3 @@ export const Link = styled.a`
 export const WrapperCommit = styled.div`
   display: flex;
 `
-
-export const BranchAndHash = styled.span<StyledProps>`
-  ${(props) => props?.withEllipsis && withEllipsis}
-  margin-right: ${(props) => (props?.withEllipsis ? 5 : 0)}px;
-  user-select: none;
-`

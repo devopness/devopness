@@ -55,7 +55,7 @@ const loadingTableCells = {
     { name: 'STATUS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'START TIME', rowVariation: RowVariation.BAR_EFFECT },
     { name: 'DURATION', rowVariation: RowVariation.ONE_BUTTON_EFFECT },
-    { name: 'BRANCH', rowVariation: RowVariation.BAR_EFFECT },
+    { name: 'SOURCE', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,

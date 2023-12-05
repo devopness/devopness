@@ -40,6 +40,7 @@ type PrepareStepFormData = {
 }
 
 type PrepareStepProps = {
+  showSourceFields: boolean
   pipelines: SdkModels.PipelineRelation[] | undefined
   loading: {
     pipelines: boolean
@@ -83,8 +84,9 @@ type VariableValidation = {
 
 type PipelineSettingsVariable = Omit<
   SdkModels.PipelineSettingsVariable,
-  'type' | ' required'
+  'type' | 'required'
 > & {
+  name: `${SdkModels.SourceType}`
   validation: VariableValidation
 }
 
@@ -121,7 +123,13 @@ const deployVariables = [
   },
 ] as const satisfies readonly PipelineSettingsVariable[]
 
-function PrepareStep({ pipelines, loading, branches, tags }: PrepareStepProps) {
+function PrepareStep({
+  showSourceFields,
+  pipelines,
+  loading,
+  branches,
+  tags,
+}: PrepareStepProps) {
   const { source_type, pipeline } = useFormValues<PrepareStepFormData>()
   const { formState, control } = useFormContext<PrepareStepFormData>()
   const pipelineOptions = pipelines?.map(formatPipelineToFormOption) ?? []
@@ -194,7 +202,7 @@ function PrepareStep({ pipelines, loading, branches, tags }: PrepareStepProps) {
         rules={{ required: true }}
         defaultValue={null}
       />
-      {isDeployPipeline && (
+      {showSourceFields && isDeployPipeline && (
         <>
           <Label
             value="Source"

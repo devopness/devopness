@@ -10,7 +10,7 @@ const withEllipsis = css`
   white-space: nowrap;
 `
 
-export const BranchAndHashSpan = styled.span<StyledProps>`
+export const SourceAndHashSpan = styled.span<StyledProps>`
   ${(props) => props?.withEllipsis && withEllipsis}
   margin-right: ${(props) => (props?.withEllipsis ? 5 : 0)}px;
   user-select: none;

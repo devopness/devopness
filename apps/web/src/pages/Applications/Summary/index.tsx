@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import type { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
@@ -7,9 +7,9 @@ import path from 'path'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
-import BranchAndHash from 'src/components/BranchAndHash'
 import Button, { ButtonType } from 'src/components/Button'
 import Link from 'src/components/Link'
+import { SourceAndHash } from 'src/components/SourceAndHash'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
@@ -22,7 +22,6 @@ import { useApplications } from 'src/services/hooks/applications'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -173,50 +172,23 @@ function ApplicationSummary() {
       accessor: 'last_deployments',
       Header: 'current version',
       Cell: (data) => {
-        const lastDeployments = data.row.original.last_deployments
+        const lastLiveDeployment = data.row.original.last_deployments?.live
 
-        if (!isDefined(lastDeployments) || !isDefined(lastDeployments.live)) {
+        if (!isDefined(lastLiveDeployment)) {
           return <CellWrapper value={'-'} />
         }
-
-        const { completed_at: completedAt, action_data: liveDeploymentAction } =
-          lastDeployments.live
-
-        if (!isDefined(liveDeploymentAction)) {
-          return <CellWrapper value={'-'} />
-        }
-
-        const { commit, deployment: liveDeployment } = liveDeploymentAction
-
-        if (!isDefined(commit) || !isDefined(liveDeployment)) {
-          return <CellWrapper value={'-'} />
-        }
-
-        const sourceName = (
-          [
-            'tag',
-            'branch',
-          ] as unknown as TypeGuardReadonlyArray<'tag' | 'branch'>
-        ).includes(liveDeployment.source_type)
-          ? liveDeployment.source_ref
-          : liveDeployment.source_type
 
         return (
-          <BranchAndHash
-            toolTipKey={data.row.id}
-            toolTipTitle={
-              isDefined(completedAt)
-                ? `Deployed at: ${formatDateTime(completedAt)}`
-                : undefined
-            }
-            maxDisplayCharacters={8}
-            commit={{
-              ...commit,
-              // TODO: remove this after dev environment is updated,
-              // some applications may not have source_ref and
-              // source_type fields
-              branch: sourceName ?? '',
+          <SourceAndHash
+            {...lastLiveDeployment.action_data}
+            tooltipOptions={{
+              title: isDefined(lastLiveDeployment.completed_at)
+                ? `Deployed at: ${formatDateTime(
+                    lastLiveDeployment.completed_at
+                  )}`
+                : undefined,
             }}
+            maxDisplayCharacters={8}
           />
         )
       },

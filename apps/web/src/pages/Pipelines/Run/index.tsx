@@ -159,9 +159,7 @@ function RunPipeline({
 
           useFormMethods.setValue('source_ref', {
             label: lastDeployedRef.name,
-            iconNameLabel: lastDeployment.source_type as
-              | 'branch'
-              | 'tag' satisfies IconType,
+            iconNameLabel: lastDeployment.source_type satisfies IconType,
             value: lastDeployedRef,
             labelDescription: `(${commit.hash.slice(0, 8)}) ${commit.message}`,
             iconNameLabelDescription: (lastDeployment.source_type === 'branch'
@@ -213,7 +211,8 @@ function RunPipeline({
     addPipelineAction(
       pipeline.value.id,
       {
-        source_type: source_type.value,
+        source_type:
+          source_type.value satisfies `${SdkModels.SourceType}` as SdkModels.SourceType,
         source_ref:
           typeof source_ref === 'string' ? source_ref : source_ref.value.name,
       },
@@ -236,6 +235,7 @@ function RunPipeline({
           pipelines={resourcePipelines}
           branches={repository?.branches}
           tags={repository?.tags}
+          showSourceFields={isDefined(deployVariable)}
           loading={{
             pipelines: isLoadingResourcePipelines,
             variables:
