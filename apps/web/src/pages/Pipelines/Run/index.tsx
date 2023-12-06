@@ -140,7 +140,7 @@ function RunPipeline({
 
           useFormMethods.setValue('source_type', {
             label:
-              lastDeployment.source_type[0].toUpperCase +
+              lastDeployment.source_type[0].toUpperCase() +
               lastDeployment.source_type.slice(1),
             value: lastDeployment.source_type,
           })

@@ -178,6 +178,17 @@ function ApplicationSummary() {
           return <CellWrapper value={'-'} />
         }
 
+        if (
+          !isDefined(
+            /** TODO: Remove this type override (as Type) after SDK type is updated on DVN-13169
+             * @see {@link https://devopness.atlassian.net/browse/DVN-13169/|DVN-13169}
+             */
+            lastLiveDeployment.action_data as SdkModels.ActionDeploymentData | null
+          )
+        ) {
+          return <CellWrapper value={'-'} />
+        }
+
         return (
           <SourceAndHash
             {...lastLiveDeployment.action_data}
