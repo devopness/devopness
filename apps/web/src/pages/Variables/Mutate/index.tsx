@@ -76,7 +76,6 @@ function VariableFormMutate() {
   const { data: resourceData, isLoading: isLoadingResource } =
     resources[resourceType]
 
-  // @ts-expect-error TODO: once https://devopness.atlassian.net/browse/DVN-13115 is done, remove this ts-expect-error
   const targetOptions: OptionProps<SdkModels.VariableTarget | undefined>[] =
     useMemo(() => {
       // TODO: 'Server' does not have a static endpoint to get the variables target options, like 'Application' and 'Service',
