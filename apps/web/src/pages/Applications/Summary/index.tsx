@@ -100,7 +100,7 @@ function ApplicationSummary() {
                   <Link
                     target="_blank"
                     isExternalUrl
-                    to={formatUrl(applicationData.name)}
+                    to={formatUrl(applicationData.domain_name)}
                   >
                     {applicationData.name}
                   </Link>
