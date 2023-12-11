@@ -7,6 +7,7 @@ import type { ResourceType } from 'src/constants/resourceTypes'
 const fetcher = async () =>
   devopnessApi.static.resourceTypes.listStaticResourceTypes()
 
+// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 function useStaticResourceType(
   resourceType: ResourceType | Omit<string, ResourceType>,
   fetch: boolean = true,

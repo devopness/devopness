@@ -8,6 +8,7 @@ import {
   resourceLinkHandlers,
   networkRulesOptionsStaticHandlers,
   cloudProviderServiceOptionsStaticHandlers,
+  serverOptionsStaticHandlers,
 } from './paths'
 
 const handlers = [
@@ -18,6 +19,7 @@ const handlers = [
   ...Object.values(resourceLinkHandlers),
   ...Object.values(networkRulesOptionsStaticHandlers),
   ...Object.values(cloudProviderServiceOptionsStaticHandlers),
+  ...Object.values(serverOptionsStaticHandlers),
 ]
 
 const server = setupServer(...handlers)

@@ -17,8 +17,8 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
-import { useStaticResource } from 'src/hooks/useStaticResource'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
+import { useStaticResource } from 'src/services/hooks/static'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
@@ -78,24 +78,13 @@ function VariableFormMutate() {
 
   const targetOptions: OptionProps<SdkModels.VariableTarget | undefined>[] =
     useMemo(() => {
-      // TODO: 'Server' does not have a static endpoint to get the variables target options, like 'Application' and 'Service',
-      // once https://devopness.atlassian.net/browse/DVN-13054 is done, remove this if statement and create code to get this information from the static endpoint
-      if (resourceTypeAPI === 'server')
-        return [
-          {
-            value: SdkModels.VariableTarget.SysctlConf,
-            label: 'Sysctl Config',
-          },
-        ]
-
       if (!isDefined(staticResource)) return []
       if (!isDefined(resourceData)) return []
 
       return (
         getTargetOption({
           staticData: staticResource,
-          // @ts-ignore TODO: once https://devopness.atlassian.net/browse/DVN-13054 is done, remove this ts-ignore
-          variableResourceType: resourceData.type ?? '',
+          variableResourceType: 'type' in resourceData ? resourceData.type : '',
           variableResourceVersion:
             'version' in resourceData
               ? resourceData.version ?? undefined
@@ -108,7 +97,6 @@ function VariableFormMutate() {
     }, [
       staticResource,
       resourceData,
-      resourceTypeAPI,
     ])
 
   const submitForm: SubmitHandler<VariableDetailsStepFormData> = async (

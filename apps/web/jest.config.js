@@ -16,6 +16,7 @@ module.exports = {
     '^src(.*)$': '<rootDir>/src$1',
     '^tests-utils/custom-render': '<rootDir>/tests/custom-render.tsx',
     '^tests-utils/server': '<rootDir>/tests/msw/server.ts',
+    '^tests/setupTests': '<rootDir>/tests/setupTests.ts',
     '^tests-utils/msw(.*)$': '<rootDir>/tests/msw/paths$1',
     '^app(.*)$': '<rootDir>/src/app$1',
     '^assets(.*)$': '<rootDir>/src/assets$1',

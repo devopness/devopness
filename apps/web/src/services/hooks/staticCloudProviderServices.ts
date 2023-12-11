@@ -12,6 +12,7 @@ const fetcher = async (
     cloudProviderServiceCode
   )
 
+// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 function useStaticCloudProviderServices(
   cloudProviderServiceCode:
     | SdkModels.ServerCloudServiceCode

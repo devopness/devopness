@@ -1,6 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 
-import type { useStaticResource } from 'src/hooks/useStaticResource'
+import type { useStaticResource } from 'src/services/hooks/static'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -61,17 +61,25 @@ function getTargetOption({
     ].variables_targets as SdkModels.VariableTargets[] | undefined
   }
 
-  const serviceOptions = staticData.types.find(
-    (serviceOption) => serviceOption.value === variableResourceType
-  )
-  if (!isDefined(serviceOptions)) return undefined
+  if ('types' in staticData) {
+    const serviceOptions = staticData.types.find(
+      (serviceOption) => serviceOption.value === variableResourceType
+    )
+    if (!isDefined(serviceOptions)) return undefined
 
-  const serviceVersionOptions = serviceOptions.supported_versions.find(
-    (version) => version.version === variableResourceVersion
-  )
-  if (!isDefined(serviceVersionOptions)) return undefined
+    const serviceVersionOptions = serviceOptions.supported_versions.find(
+      (version) => version.version === variableResourceVersion
+    )
+    if (!isDefined(serviceVersionOptions)) return undefined
 
-  return serviceVersionOptions.variable_targets
+    return serviceVersionOptions.variable_targets
+  }
+
+  if ('variables_targets' in staticData) {
+    const serverOptions = staticData.variables_targets
+
+    return serverOptions
+  }
 }
 
 export type { KeyOfStaticApplicationType, ResourceTypesVariableSupport }

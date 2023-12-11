@@ -8,6 +8,7 @@ import type { OptionProps } from 'src/components/Forms'
 const fetcher = async () =>
   devopnessApi.static.cloudProviderOptions.listStaticCloudProviderOptions()
 
+// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 function useStaticCloudProviders(
   fetch: boolean = true,
   options: SWRConfiguration = {}

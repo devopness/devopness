@@ -6,6 +6,7 @@ import devopnessApi from 'src/services/devopness/api'
 const fetcher = async () =>
   devopnessApi.static.applicationOptions.getStaticApplicationOptions()
 
+// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 function useStaticApplications(
   fetch: boolean = true,
   options: SWRConfiguration = {}

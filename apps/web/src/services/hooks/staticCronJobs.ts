@@ -7,6 +7,7 @@ import devopnessApi from '../devopness/api'
 const fetcher = async () =>
   devopnessApi.static.cronJobOptions.getStaticCronJobOptions()
 
+// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 export default function useStaticCronJobs(
   fetch: boolean = true,
   options: SWRConfiguration = {}
