@@ -91,6 +91,7 @@ const typeHierarchySuperSVG = getImageAssetURLFor(
   'icons_svgs/type-hierarchy-super.svg'
 )
 const javaSVG = getImageAssetURLFor('icons_svgs/java.svg')
+const rubySVG = getImageAssetURLFor('icons_svgs/ruby.svg')
 
 const iconList = [
   { type: 'icon', accessor: 'tag', component: PiTagDuotone },
@@ -180,6 +181,7 @@ const iconList = [
   { type: 'image', accessor: 'parent', component: typeHierarchySubSVG },
   { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
   { type: 'image', accessor: 'java', component: javaSVG },
+  { type: 'image', accessor: 'ruby', component: rubySVG },
   { type: 'icon', accessor: 'close', component: GrClose },
 ] as const
 
