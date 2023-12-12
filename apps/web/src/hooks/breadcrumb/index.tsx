@@ -9,6 +9,7 @@ import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import type { Params } from 'src/redux/routes/reducer'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
@@ -538,6 +539,27 @@ function getStaticData({
   }
 }
 
+function getPipelineIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    | 'pipelineId'
+    | 'childSubResourceType'
+    | 'childSubResourceId'
+    | 'subResourceType'
+    | 'subResourceId'
+  >
+}) {
+  const { pipelineId } = params
+  if (isDefined(pipelineId)) return pipelineId
+  if (params.childSubResourceType === 'pipelines')
+    return params.childSubResourceId
+  if (params.subResourceType === 'pipelines') return params.subResourceId
+  return undefined
+}
+
+
 export type { BreadcrumbGenerator, Route, BreadcrumbsStyleType }
 
 export {
@@ -547,4 +569,5 @@ export {
   getCrumbConfigurationOption,
   navigationModuleOptions,
   getStaticData,
+  getPipelineIdFromParams,
 }

@@ -6,6 +6,7 @@ import path from 'path'
 import type { HistoryLocationProps } from '../useLocation'
 import type { Route } from './'
 import {
+  getPipelineIdFromParams,
   breadcrumbFetchOptions,
   getProfileBreadcrumb,
   navigateTo,
@@ -2943,10 +2944,7 @@ export const useNetworkBreadcrumb = (
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const networkId = urlParams.networkId || urlParams.resourceId
-  const pipelineId =
-    urlParams.pipelineId ||
-    urlParams.childSubResourceId ||
-    urlParams.subResourceId
+  const pipelineId = getPipelineIdFromParams({ params: urlParams })
   const subnetId = getSubnetIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)

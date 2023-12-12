@@ -6,6 +6,7 @@ import path from 'path'
 import type { HistoryLocationProps } from '../useLocation'
 import type { Route } from './'
 import {
+  getPipelineIdFromParams,
   breadcrumbFetchOptions,
   getProfileBreadcrumb,
   navigateTo,
@@ -3252,27 +3253,6 @@ function getVariableIdFromParams({
     ].includes(subResourceType)
   )
     return params.subResourceId
-  return undefined
-}
-
-// TODO: move this to a more generic place, in some 'utils' folder
-function getPipelineIdFromParams({
-  params,
-}: {
-  params: Pick<
-    Params,
-    | 'pipelineId'
-    | 'childSubResourceType'
-    | 'childSubResourceId'
-    | 'subResourceType'
-    | 'subResourceId'
-  >
-}) {
-  const { pipelineId } = params
-  if (isDefined(pipelineId)) return pipelineId
-  if (params.childSubResourceType === 'pipelines')
-    return params.childSubResourceId
-  if (params.subResourceType === 'pipelines') return params.subResourceId
   return undefined
 }
 
