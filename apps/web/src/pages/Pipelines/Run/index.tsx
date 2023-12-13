@@ -211,10 +211,15 @@ function RunPipeline({
     addPipelineAction(
       pipeline.value.id,
       {
-        source_type:
-          source_type.value satisfies `${SdkModels.SourceType}` as SdkModels.SourceType,
+        source_type: isDefined(source_type)
+          ? (source_type.value satisfies `${SdkModels.SourceType}` as SdkModels.SourceType)
+          : undefined,
         source_ref:
-          typeof source_ref === 'string' ? source_ref : source_ref.value.name,
+          typeof source_ref === 'string'
+            ? source_ref
+            : isDefined(source_ref)
+            ? source_ref.value.name
+            : undefined,
       },
       undefined,
       (error) => {

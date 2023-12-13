@@ -29,10 +29,10 @@ type PrepareStepFormData = {
       operation: string
     }>
   >
-  source_type: NestedValue<
+  source_type?: NestedValue<
     OptionProps<(typeof deployVariables)[number]['name']>
   >
-  source_ref:
+  source_ref?:
     | NestedValue<
         OptionProps<SdkModels.RepositoryBranch | SdkModels.RepositoryTag>
       >
