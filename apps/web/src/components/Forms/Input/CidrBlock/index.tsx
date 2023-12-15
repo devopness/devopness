@@ -18,6 +18,17 @@ type CidrBlockProps = InputProps & {
   maxCidrSuffix?: number
 }
 
+const requiredMsg = 'This field is required!'
+const incorrectCidrFormatMsg =
+  'Invalid IP address range. Please use CIDR notation. Example: 10.123.0.0/26'
+const buildCidrSuffixInvalidMsg = (min: number, max: number) =>
+  `CIDR suffix must be a value between /${min} and /${max}`
+const buildCidrIncorrectRangeMsg = (minimum: string, maximum: string) =>
+  `CIDR block must be a value between ${minimum} and ${maximum} for the chosen CSP`
+const buildParentNetworkInvalidMsg = (parentNetwork: string | null) =>
+  `Parent network ${parentNetwork} is not valid`
+const CIDR_BLOCK_TEST_ID = 'cidr-block'
+
 function CidrBlock({
   minCidrSuffix = 8,
   maxCidrSuffix = 29,
@@ -31,24 +42,22 @@ function CidrBlock({
     <Container>
       {props.label && <Label {...props.label} />}
       <InputText
+        data-testid={CIDR_BLOCK_TEST_ID}
         className="translate"
         ref={register({
           validate: (value) => {
             const isValueEmpty = value === ''
-            if (isValueEmpty && props.required) return 'This field is required!'
+            if (isValueEmpty && props.required) return requiredMsg
             if (isValueEmpty && !props.required) return true
 
             let block = null
             let parentNetwork = null
-            const incorrectCidrFormatMsg =
-              'Invalid IP address range. Please use CIDR notation. Example: 10.123.0.0/26'
 
             if (!isCidr.v4(value)) return incorrectCidrFormatMsg
 
             const cidrSuffix = value.split('/')[1]
-            const cidrSuffixInvalidMsg = `CIDR suffix must be a value between /${minCidrSuffix} and /${maxCidrSuffix}`
             if (cidrSuffix < minCidrSuffix || cidrSuffix > maxCidrSuffix) {
-              return cidrSuffixInvalidMsg
+              return buildCidrSuffixInvalidMsg(minCidrSuffix, maxCidrSuffix)
             }
 
             try {
@@ -63,15 +72,14 @@ function CidrBlock({
                 number: parentNetwork.start,
                 version: 4,
               })
-              const cidrIncorrectRangeMsg = `CIDR block must be a value between ${minimum} and ${maximum} for the chosen CSP`
 
-              if (!contains(block.cidr, parentNetwork.cidr || block.cidr))
-                return cidrIncorrectRangeMsg
+              if (!contains(parentNetwork.cidr || block.cidr, block.cidr))
+                return buildCidrIncorrectRangeMsg(minimum, maximum)
             } catch (error) {
               if (!block) return incorrectCidrFormatMsg
 
-              const parentNetworkInvalidMsg = `Parent network ${props?.parentNetwork} is not valid`
-              if (!parentNetwork) return parentNetworkInvalidMsg
+              if (!parentNetwork)
+                return buildParentNetworkInvalidMsg(parentNetwork)
             }
           },
         })}
@@ -83,4 +91,12 @@ function CidrBlock({
   )
 }
 
-export { CidrBlock }
+export {
+  CidrBlock,
+  requiredMsg,
+  incorrectCidrFormatMsg,
+  buildCidrSuffixInvalidMsg,
+  buildCidrIncorrectRangeMsg,
+  buildParentNetworkInvalidMsg,
+  CIDR_BLOCK_TEST_ID,
+}

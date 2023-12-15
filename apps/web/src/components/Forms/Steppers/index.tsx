@@ -197,7 +197,9 @@ function StepForm<T extends FieldValues>({
   const getStepFields = () => {
     const { validateFields }: StepperDataProps<T> = steppersData[stepCurrent]
 
-    const stepFields: any[] = validateFields.filter((fieldName) => fieldList.includes(fieldName))
+    const stepFields: any[] = validateFields.filter((fieldName) =>
+      fieldList.includes(fieldName)
+    )
 
     return stepFields
   }
@@ -205,7 +207,9 @@ function StepForm<T extends FieldValues>({
   const getStepFieldsError = (stepFields: string[]) => {
     const listKeysError = Object.keys(useFormMethods.formState.errors)
 
-    const verifyStepFieldsError = listKeysError.filter((fieldName) => stepFields.includes(fieldName))
+    const verifyStepFieldsError = listKeysError.filter((fieldName) =>
+      stepFields.includes(fieldName)
+    )
 
     return verifyStepFieldsError
   }
@@ -359,8 +363,18 @@ function StepForm<T extends FieldValues>({
     error: SdkExceptions.ErrorResponseData
   ) => {
     if (error.errors) {
-      let index = 0
-      setStepCurrent(index)
+      for (const key in error.errors) {
+        const splittedName = key.split('.')
+        const parsedName = splittedName[splittedName.length - 1] as FieldName<T>
+
+        if (fieldList.includes(parsedName)) {
+          const index = steppersData.findIndex((step) =>
+            step.validateFields.includes(parsedName)
+          )
+          setStepCurrent(index)
+          break
+        }
+      }
     }
   }
 

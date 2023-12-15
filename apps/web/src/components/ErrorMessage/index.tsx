@@ -43,6 +43,7 @@ function handleErrorMessage(error: ErrorMessageProps['error']) {
   return null
 }
 
+const ERROR_MESSAGE_TEST_ID = 'error-message'
 function ErrorMessageComponentWithoutMemo({
   error,
   className,
@@ -52,12 +53,13 @@ function ErrorMessageComponentWithoutMemo({
   return (
     <ErrorMessage
       className={`translate ${className}`}
-      data-testid="error-message"
+      data-testid={ERROR_MESSAGE_TEST_ID}
     >
       {errorMessage}
     </ErrorMessage>
   )
 }
 
-export const ErrorMessageComponent = typedMemo(ErrorMessageComponentWithoutMemo)
+const ErrorMessageComponent = typedMemo(ErrorMessageComponentWithoutMemo)
 export default ErrorMessageComponent
+export { ERROR_MESSAGE_TEST_ID, ErrorMessageComponent }
