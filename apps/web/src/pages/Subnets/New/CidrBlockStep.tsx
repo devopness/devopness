@@ -17,7 +17,7 @@ function CidrBlockStep({ networkCidrBlock }: CidrBlockStepProps) {
     <>
       <Text
         title="CIDR block"
-        subTitle="Provide details for your network. The name can be edit at a later."
+        subTitle={textDefinitions.cidrBlockDetails.subTitle}
       />
 
       <Illustration>

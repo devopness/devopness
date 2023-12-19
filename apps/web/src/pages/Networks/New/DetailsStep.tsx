@@ -27,7 +27,7 @@ function DetailsStep({ inputSettings }: DetailsStepProps) {
     <>
       <Text
         title="Details"
-        subTitle="Provide details for your network. The name can be edit at a later."
+        subTitle={textDefinitions.cidrBlockDetails.subTitle}
       />
 
       <Illustration>

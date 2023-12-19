@@ -5,6 +5,7 @@ import { addNetworkImage } from '.'
 import { Img } from './styled'
 import type { OptionProps } from 'src/components/Forms'
 import { Input, Text, Label, Illustration, Select } from 'src/components/Forms'
+import { textDefinitions } from 'src/utils/text-definitions'
 
 type DetailsStepProps = {
   typeOptions: OptionProps[]
@@ -15,7 +16,7 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
     <>
       <Text
         title="Details"
-        subTitle="Provide details for your network. The name can be edit at a later."
+        subTitle={textDefinitions.cidrBlockDetails.subTitle}
       />
 
       <Illustration>
