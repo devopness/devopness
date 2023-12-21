@@ -7,22 +7,28 @@ import moment from 'moment'
 
 import type { ProgressViewerHeaderData } from '.'
 import ProgressViewerHeader from '.'
+import { buildModuleSubDescription } from 'src/utils/ProgressViewerUtils/ProgressViewerHeader'
+
+const actionTypeHumanReadable = 'Add'
+const moduleName = 'Server'
 
 const progressViewerHeaderProps: ProgressViewerHeaderData = {
-  actionTypeHumanReadable: 'Add',
+  actionTypeHumanReadable,
   registeredModuleName: 'Devopness',
   environmentName: 'Production',
   status: SdkModels.ActionStatus.InProgress,
   statusHumanReadable: 'In progress',
   showModuleSubDescription: true,
-  moduleSubDescription: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+  moduleSubDescription: [
+    { content: buildModuleSubDescription(moduleName, actionTypeHumanReadable) },
+  ],
   registeredModuleNameLink: 'sssss',
   startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),
   triggeredBy: 'triggeredBy',
   successCounter: 1,
   failedCounter: 1,
   isLoading: false,
-  moduleName: 'Server',
+  moduleName,
   moduleIcon: {
     iconName: 'server',
     bgColorIcon: '#F5F5F5',

@@ -76,6 +76,10 @@ interface ProgressViewerHeaderProps {
   actionId: string
 }
 
+const buildModuleSubDescription = (
+  moduleName: string,
+  actionTypeHumanReadable: string
+) => `${moduleName}: ${actionTypeHumanReadable}`
 function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
   const [
     pollData,
@@ -87,9 +91,9 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
     useAction(actionId, {
       refreshInterval: pollData ? 10000 : 0,
       refreshWhenHidden: pollData,
-      onError(error) {
-        const isunauthorizedAction = error.status === 403
-        if (isunauthorizedAction) {
+      onError: (error) => {
+        const isUnauthorizedAction = error.status === 403
+        if (isUnauthorizedAction) {
           const hasValidHistory = location?.state?.previous_href
           hasValidHistory ? navigate(-1) : navigate('/projects')
           notifyError403(error)
@@ -105,6 +109,7 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
       Completed,
     ].includes(openedAction?.status)
     setPollData(!isActionFinished)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     openedAction?.status,
   ])
@@ -124,9 +129,36 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
       successCounter: openedAction?.summary?.targets.completed || 0,
       failedCounter: openedAction?.summary?.targets.failed || 0,
       isLoading,
+      data: openedAction?.action_data,
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       openedAction,
+    ]
+  )
+
+  // This piece of code is a prototype to show relevant additional information in `Action` page (for more details, see: https://devopness.atlassian.net/browse/DVN-13352)
+  // In this case, only show for `Application` resource type, that has a `commit` information (for more details, see: https://devopness.atlassian.net/browse/DVN-12561)
+  // This is a temporary solution, and will be refactored in the future, following best practices, like:
+  // - Solution more generic for all resource types
+  const moduleSubDescriptions = useMemo(
+    () => [
+      {
+        content: buildModuleSubDescription(
+          progressViewerHeader.moduleName,
+          progressViewerHeader.actionTypeHumanReadable
+        ),
+      },
+      {
+        content: progressViewerHeader?.data?.commit.message,
+        link: progressViewerHeader?.data?.commit.url,
+      },
+    ],
+    [
+      progressViewerHeader.moduleName,
+      progressViewerHeader.actionTypeHumanReadable,
+      progressViewerHeader?.data?.commit.message,
+      progressViewerHeader?.data?.commit.url,
     ]
   )
 
@@ -143,6 +175,7 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
       triggeredBy={progressViewerHeader.triggeredBy}
       successCounter={progressViewerHeader.successCounter}
       failedCounter={progressViewerHeader.failedCounter}
+      moduleSubDescription={moduleSubDescriptions}
       isLoading={progressViewerHeader.isLoading}
       showModuleSubDescription={progressViewerHeader.showModuleSubDescription}
     />
@@ -150,3 +183,4 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
 }
 
 export default ProgressViewerHeader
+export { buildModuleSubDescription }

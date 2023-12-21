@@ -77,14 +77,6 @@ export const getIconColor = (status: SdkModels.ActionStatus) => {
   }
 }
 
-const gridTemplateWithTwoColumns = css`
-  grid-template-areas:
-    'icon title'
-    'icon branch';
-  grid-template-rows: 17px 16px;
-  grid-template-columns: auto 1fr;
-`
-
 const gridTemplateWithOneColumn = css`
   grid-template-areas: 'icon title';
   grid-template-columns: auto 1fr;
@@ -92,15 +84,11 @@ const gridTemplateWithOneColumn = css`
 
 export const Crumb = styled.span<CrumbProps>`
   display: grid;
-  ${(props) => {
-    return props.showModuleSubDescription
-      ? gridTemplateWithTwoColumns
-      : gridTemplateWithOneColumn
-  }};
+  ${gridTemplateWithOneColumn}
   grid-column-gap: ${(props) =>
     props.typeWrapperIcon === 'wrapperRoundIcon' ? 10 : 15}px;
   align-items: center;
-  height: 32px;
+  min-height: 32px;
   max-width: ${(props) => (props?.maxWidth ? `${props?.maxWidth}` : '38%')};
   width: 100%;
   background-color: ${(props) =>
@@ -112,10 +100,18 @@ export const Crumb = styled.span<CrumbProps>`
   transition: background-color 0.3s;
   z-index: 2;
   ${ellipsisStyle}
+
+  & > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 `
 
-export const ElipsisColor = styled.div`
-  display: contents;
+export const TextContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   ${ellipsisStyle}
 `
 
@@ -157,9 +153,12 @@ export const ModuleText = styled.span`
   color: ${getColor('tailwind.gray.600')};
 `
 
-export const SubModuleText = styled.span`
+export const SubModuleTextContainer = styled.div`
+  display: flex;
+  gap: 2px;
+  flex-direction: column;
   font-size: 13px;
   font-weight: normal;
-  grid-area: branch;
   ${ellipsisStyle}
 `
+export const SubModuleText = styled.span``

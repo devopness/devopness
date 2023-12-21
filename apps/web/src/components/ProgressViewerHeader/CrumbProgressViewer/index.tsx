@@ -4,20 +4,24 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import {
   Crumb,
-  ElipsisColor,
+  TextContent,
   WrapperRoundIcon,
   WrapperSquareIcon,
   ModuleText,
-  SubModuleText,
+  SubModuleTextContainer,
   getStatusTabColor,
   getBorderColor,
   getIconColor,
+  SubModuleText,
 } from './styled'
 import Link from 'src/components/Link'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
 import Tooltip from 'src/components/Tooltip'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
+
+import type { ModuleSubDescription } from '..'
 
 interface IconData {
   iconName: IconType
@@ -81,9 +85,13 @@ interface CrumbProgressViewerProps {
    */
   showModuleSubDescription?: boolean
   /**
-   * Module description
+   * Array of content that will be displayed below the module name
+   * @example
+   * "Server 1"
+   * "moduleSubDescription[0]"
+   * "moduleSubDescription[1]"
    */
-  moduleSubDescription?: string
+  moduleSubDescription?: ModuleSubDescription[]
   /**
    * Informs you if it is in the process of loading
    */
@@ -148,7 +156,6 @@ function CrumbProgressViewer({
   loading,
   moduleIcon,
   children,
-  actionTypeHumanReadable,
 }: CrumbProgressViewerProps) {
   const WrapperIcon = () => {
     if (typeWrapperIcon === 'wrapperSquareIcon' && moduleIcon?.iconName) {
@@ -169,54 +176,81 @@ function CrumbProgressViewer({
         typeWrapperIcon={typeWrapperIcon}
         status={status}
         focusInCrumb={focusInCrumb}
-        showModuleSubDescription={!loading && showModuleSubDescription}
+        showModuleSubDescription={showModuleSubDescription}
         data-testid="crumb-progress-viewer"
       >
-        {loading ? (
-          children
-        ) : (
-          <ElipsisColor>
+        <ConditionalComponent condition={loading}>
+          {children}
+        </ConditionalComponent>
+        <ConditionalComponent condition={!loading}>
+          <div>
             <WrapperIcon />
-            <Tooltip
-              title={moduleName}
-              enableOnlyWithEllipsisPoints
-            >
-              <ModuleText>
-                {registeredModuleNameLink ? (
-                  <Fragment>
-                    <Link
-                      target="_blank"
-                      fontSize="14px"
-                      fontWeight="bold"
-                      isExternalUrl
-                      to={registeredModuleNameLink}
-                    >
-                      {registeredModuleName}
-                    </Link>
-                  </Fragment>
-                ) : (
-                  mountModuleDescription(moduleName, registeredModuleName)
-                )}
-              </ModuleText>
-            </Tooltip>
-          </ElipsisColor>
-        )}
-        {!loading && showModuleSubDescription && (
-          <Tooltip
-            title={`${moduleSubDescription}`}
-            enableOnlyWithEllipsisPoints
-          >
-            <SubModuleText>{`${moduleName}: ${actionTypeHumanReadable}`}</SubModuleText>
-          </Tooltip>
-        )}
+            <TextContent>
+              <Tooltip
+                title={moduleName}
+                enableOnlyWithEllipsisPoints
+              >
+                <ModuleText>
+                  {registeredModuleNameLink ? (
+                    <Fragment>
+                      <Link
+                        target="_blank"
+                        fontSize="14px"
+                        fontWeight="bold"
+                        isExternalUrl
+                        to={registeredModuleNameLink}
+                      >
+                        {registeredModuleName}
+                      </Link>
+                    </Fragment>
+                  ) : (
+                    mountModuleDescription(moduleName, registeredModuleName)
+                  )}
+                </ModuleText>
+              </Tooltip>
+              <ConditionalComponent
+                condition={Boolean(showModuleSubDescription)}
+              >
+                <Tooltip
+                  title={String(moduleSubDescription)}
+                  enableOnlyWithEllipsisPoints
+                >
+                  <SubModuleTextContainer>
+                    {moduleSubDescription?.map(
+                      (subModuleDescription, index) => {
+                        if (subModuleDescription.link)
+                          return (
+                            <Link
+                              key={index}
+                              target="_blank"
+                              fontSize="14px"
+                              isExternalUrl
+                              to={subModuleDescription.link}
+                            >
+                              {subModuleDescription.content}
+                            </Link>
+                          )
+                        return (
+                          <SubModuleText key={index}>
+                            {subModuleDescription.content}
+                          </SubModuleText>
+                        )
+                      }
+                    )}
+                  </SubModuleTextContainer>
+                </Tooltip>
+              </ConditionalComponent>
+            </TextContent>
+          </div>
+        </ConditionalComponent>
       </Crumb>
-      {!notCrumbArrow && (
+      <ConditionalComponent condition={Boolean(!notCrumbArrow)}>
         <ArrowHead
           fill={focusInCrumb ? getStatusTabColor(status) : 'transparent'}
           stroke={getBorderColor(status)}
           style={{ transition: 'all linear 0.3s' }}
         />
-      )}
+      </ConditionalComponent>
     </Fragment>
   )
 }

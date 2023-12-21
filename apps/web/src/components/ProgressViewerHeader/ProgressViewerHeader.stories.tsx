@@ -97,7 +97,9 @@ Default.args = {
   status: SdkModels.ActionStatus.InProgress,
   statusHumanReadable: 'In progress',
   showModuleSubDescription: true,
-  moduleSubDescription: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+  moduleSubDescription: [
+    { content: 'Branch: fea/DFE-103_UI_Component_View_devopness' },
+  ],
   registeredModuleNameLink: 'sssss',
   startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),
   triggeredBy: 'triggeredBy',

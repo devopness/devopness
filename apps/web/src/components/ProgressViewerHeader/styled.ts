@@ -51,9 +51,8 @@ export const GridWrapper = styled.div`
 export const FirstLine = styled.div<StatusProps>`
   position: relative;
   display: flex;
-  align-items: center;
   justify-content: flex-start;
-  height: 63px;
+  min-height: 63px;
   border-bottom-color: ${(props) => getBorderColor(props.status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;
@@ -68,7 +67,7 @@ export const SecondLine = styled.div<StatusProps>`
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-areas: 'date user status';
   align-items: center;
-  height: 42px;
+  min-height: 42px;
   color: ${getColor('tailwind.gray.600')};
   font-size: 13px;
   padding: 0 30px;

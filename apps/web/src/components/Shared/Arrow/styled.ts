@@ -7,10 +7,7 @@ interface ArrowShapeProps {
 
 export const Container = styled.div`
   width: 30px;
-  height: 100%;
   overflow: hidden;
-  position: relative;
-  left: -1px;
 `
 
 export const ArrowShape = styled.svg.attrs({
@@ -20,9 +17,8 @@ export const ArrowShape = styled.svg.attrs({
   height: calc(100% + 2px);
   width: calc(100% + 2px);
   stroke-width: 0.018;
-  position: relative;
-  top: -1px;
-  left: -1px;
+  margin-top: -2px;
+  margin-left: -2px;
   fill: ${({ fill }) => fill};
   stroke: ${({ stroke }) => stroke};
 `

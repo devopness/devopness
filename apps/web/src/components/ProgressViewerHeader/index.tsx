@@ -3,7 +3,7 @@ import React, { Fragment, memo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 
 import Tooltip from '../../components/Tooltip'
-import type { IconType } from '../../helpers/iconLoader';
+import type { IconType } from '../../helpers/iconLoader'
 import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'
 import CrumbLoading from './CrumbLoading'
@@ -23,7 +23,12 @@ interface IconData {
   bgColorIcon: string
 }
 
-export interface ProgressViewerHeaderData {
+type ModuleSubDescription = {
+  content: string | undefined
+  link?: string
+}
+
+interface ProgressViewerHeaderData {
   /**
    *
    * Human readable version of the action type
@@ -92,9 +97,13 @@ export interface ProgressViewerHeaderData {
    */
   showModuleSubDescription: boolean
   /**
-   * Module description
+   * Array of content that will be displayed below the module name
+   * @example
+   * "Server 1"
+   * "moduleSubDescription[0]"
+   * "moduleSubDescription[1]"
    */
-  moduleSubDescription?: string
+  moduleSubDescription?: ModuleSubDescription[]
   /**
    * Success servers counter
    */
@@ -107,6 +116,10 @@ export interface ProgressViewerHeaderData {
    * Informs you if it is in the process of loading
    */
   isLoading: boolean
+  /**
+   * Action data object that contains the information about the action, such as commit message, commit author, etc.
+   */
+  data?: SdkModels.ActionData
 }
 
 function ProgressViewerHeader({
@@ -262,3 +275,4 @@ function ProgressViewerHeader({
 }
 
 export default memo(ProgressViewerHeader)
+export type { ProgressViewerHeaderData, ModuleSubDescription }
