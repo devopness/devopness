@@ -40,7 +40,7 @@ const loginHandler = (response: any) => {
   cookieHandler(response)
 
   const result = setIsLogged({ isLogged: true })
-  Analytics.trackActionEvent('Sign In Form Submitted')
+  Analytics.trackActionEvent('User Logged In', { email: response.email })
   return result
 }
 
@@ -128,8 +128,8 @@ export const resetUserPassword = (action$: ActionsObservable<Actions>) =>
 export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(ACTIVATE_USER_ACCOUNT),
-    mergeMap<CreateActionProps, any>((action) => {
-      return users.activeUserAccount(
+    mergeMap<CreateActionProps, any>((action) =>
+      users.activeUserAccount(
         action.payload.userVerify,
         () => {
           if (action.payload.callbackSuccess) action.payload.callbackSuccess()
@@ -137,7 +137,7 @@ export const activateUserAccount = (action$: ActionsObservable<Actions>) =>
         },
         activateUserAccountError
       )
-    })
+    )
   )
 
 export default combineEpics(

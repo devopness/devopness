@@ -205,7 +205,10 @@ export default function AddServer({
 
   useEffect(() => {
     if (openedServer.success) {
-      Analytics.trackActionEvent('Server Created', {
+      Analytics.trackActionEvent('Resource Operation', {
+        id: openedServer.id,
+        name: 'server',
+        operation: 'create',
         provider_name: openedServer.data?.provider_name_human_readable,
       })
       handleRedirectAfterSuccess()

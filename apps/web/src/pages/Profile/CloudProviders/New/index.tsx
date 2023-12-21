@@ -23,7 +23,7 @@ interface CloudProviderForm {
   name: string
 }
 
-const NewCloudProvider = () => {
+function NewCloudProvider() {
   const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
   const { location, navigate } = useLocation()
   const {
@@ -115,8 +115,11 @@ const NewCloudProvider = () => {
 
   useEffect(() => {
     if (openedCredential.success !== null) {
-      Analytics.trackActionEvent('Cloud Provider Credential Created', {
-        cloud_provider: openedCredential.data?.cloud_provider?.name,
+      Analytics.trackActionEvent('Resource Operation', {
+        operation: 'create',
+        name: 'cloud-provider',
+        provider_name: openedCredential.data?.cloud_provider?.name,
+        id: openedCredential.id,
       })
       notifySuccess(openedCredential.success)
       resetOpenedCredentialSuccess()

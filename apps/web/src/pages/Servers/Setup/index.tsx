@@ -78,7 +78,7 @@ function SetupForm({ projectId, environmentId }: SetupProps) {
 
   useEffect(() => {
     if (openedServerAction) {
-      Analytics.trackActionEvent('Server Setup Connection Successful')
+      Analytics.trackActionEvent('Server Setup Connection Successful', {})
       handleRedirectToActionViewer(openedServerAction)
     }
   }, [

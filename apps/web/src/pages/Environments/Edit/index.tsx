@@ -89,7 +89,7 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
   useFormError(isError, setError, fieldList)
 
   const onSubmit = async (data: FormData) => {
-    Analytics.trackActionEvent('Environment Edit Submitted')
+    Analytics.trackActionEvent('Form Submitted', { page_title: document.title })
     setFormError(null)
     await update(
       {
@@ -98,8 +98,10 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
         name: data.name,
       },
       () => {
-        Analytics.trackActionEvent('Environment Updated', {
-          environment_type: data.type.value,
+        Analytics.trackActionEvent('Resource Operation', {
+          operation: 'update',
+          name: 'environment',
+          provider_name: 'Devopness',
           id: environmentId,
         })
         notifySuccess('Updated environment')
@@ -109,7 +111,9 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
       },
       (error) => {
         const parsedError = parseApiError(error as Error)
-        Analytics.trackActionEvent('Environment Edit Error', {
+        Analytics.trackActionEvent('Form Error', {
+          page_title: document.title,
+          step_name: 'Environment Edit',
           error_message: parsedError.formError.apiMessage,
         })
         setFormError(parsedError.formError)
@@ -119,7 +123,10 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
   }
 
   const backToEnvironmentsList = () => {
-    Analytics.trackActionEvent('Environment Edit Cancel Button Clicked')
+    Analytics.trackActionEvent('Form Event', {
+      event_name: 'Cancel Form',
+      step_name: 'Environment Edit',
+    })
     navigate(`/projects/${projectId}/environments`)
   }
 

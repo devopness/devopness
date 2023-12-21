@@ -25,9 +25,9 @@ type Operation =
 /**
  * Type of a Permission granted for a Role
  */
-export type Permission = `${ResourceType}:${Operation}`
+type Permission = `${ResourceType}:${Operation}`
 
-export function useUserPermissions() {
+function useUserPermissions() {
   const { routes } = useRoutes()
   const environmentId =
     routes.params?.environmentId || routes.params?.collectionId
@@ -79,3 +79,7 @@ export function useUserPermissions() {
     validateUserAction,
   }
 }
+
+export type { Operation, Permission }
+
+export { useUserPermissions }

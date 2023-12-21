@@ -65,6 +65,29 @@ type ResourceTypesInApp =
   keyof typeof ResourceTypeInAppToResourceTypeInApiMapper
 
 /**
+ * Type of an Devopness resource, different from an infrastructure resource
+ */
+type DevopnessResourceType =
+  | 'project'
+  | 'cloud-provider' // cloud provider credential @see {@link https://staging-api-docs.devopness.com/#tag/Cloud-Providers-Credentials}
+  | 'source-provider' // source provider credential @see {@link https://staging-api-docs.devopness.com/#tag/Source-Providers}
+  | 'environment'
+  | 'team'
+  | 'invitation' // @see {@link https://staging-api-docs.devopness.com/#tag/Teams-Invitations}
+  | 'member' // @see {@link https://api-docs.devopness.com/#tag/Teams-Members}
+  | 'team-membership' // @see {@link https://staging-api-docs.devopness.com/#tag/Environments-Team-Memberships}
+  | 'role'
+  | 'variable'
+  | 'pipeline'
+  | 'step' // @see {@link https://staging-api-docs.devopness.com/#tag/Pipelines-Steps}
+  | 'file'
+
+/**
+ * Type of an Devopness resource, different from an infrastructure resource, in plural form
+ */
+type DevopnessResourceTypePlural = `${DevopnessResourceType}s`
+
+/**
  * Type of an infrastructure resource managed through a Devopness environment
  *
  * @deprecated use `ResourceType`
@@ -199,6 +222,8 @@ export type {
   PipelineResourceTypes,
   ResourceType,
   ResourceTypePlural,
+  DevopnessResourceType,
+  DevopnessResourceTypePlural,
 }
 
 export {

@@ -51,7 +51,7 @@ const handleGetMessage = (message: string | (string | null)[]) => {
   return message
 }
 
-const Login = () => {
+function Login() {
   const [
     displayAlert,
     setDisplayAlert,
@@ -114,7 +114,9 @@ const Login = () => {
   useEffect(() => {
     if (errorResponse) {
       const message = errorResponse?.message
-      Analytics.trackActionEvent('Sign In Form Error', {
+      Analytics.trackActionEvent('Form Error', {
+        page_title: document.title,
+        step_name: 'Sign In',
         error_message: message,
       })
       handleSetDisplayAlertError(message)

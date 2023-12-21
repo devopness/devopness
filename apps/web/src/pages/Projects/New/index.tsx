@@ -20,7 +20,7 @@ export interface ProjectFormProps {
   name: string
 }
 
-const ProjectForm = () => {
+function ProjectForm() {
   const [
     submitting,
     setSubmitting,
@@ -58,7 +58,10 @@ const ProjectForm = () => {
   }
 
   const navigateToProjects = () => {
-    Analytics.trackActionEvent('Add Project Cancel Button Clicked')
+    Analytics.trackActionEvent('Form Event', {
+      event_name: 'Cancel Form',
+      step_name: 'Add Project',
+    })
     navigate('../')
   }
 
@@ -91,11 +94,17 @@ const ProjectForm = () => {
         firstEnvironment,
       ] = project.environments
 
-      Analytics.trackActionEvent('Project Created', {
-        project_id: openedProject.data.id,
+      Analytics.trackActionEvent('Resource Operation', {
+        name: 'server',
+        operation: 'create',
+        id: openedProject.data.id,
+        provider_name: 'Devopness',
       })
-      Analytics.trackActionEvent('Environment Created', {
-        environment_type: firstEnvironment.type,
+      Analytics.trackActionEvent('Resource Operation', {
+        name: 'environment',
+        provider_name: 'Devopness',
+        id: firstEnvironment.id,
+        operation: 'create',
       })
 
       navigateToTheProjectEnvironments(project.id, firstEnvironment.id)

@@ -1,4 +1,4 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
 
 import devopnessApi, { setApiAccessToken, handleApiResponse } from './api'
 import { Analytics } from 'src/helpers/Analytics'
@@ -48,13 +48,8 @@ export default {
           setApiAccessToken(response.access_token)
         }
         // TODO: get currentUser without an extra/dedicated API call just for that
-        devopnessApi.users.getUserMe().then((user) => {
-          const currentUser: SdkModels.User = user.data
-          Analytics.trackUserIdentity(
-            currentUser.id,
-            currentUser.name,
-            currentUser.email
-          )
+        devopnessApi.users.getUserMe().then(({ data: currentUser }) => {
+          Analytics.trackUserIdentity(currentUser)
         })
         return callbackSuccess(response)
       },

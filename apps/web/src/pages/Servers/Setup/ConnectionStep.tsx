@@ -2,16 +2,16 @@ import React, { Fragment, useEffect, useRef } from 'react'
 
 import connectionStepImage from 'assets/images/create_setupstep2.png'
 
+import { Img, ContentImage, ContentFlex, CopyClipboard, Loader } from './styled'
 import {
   Text,
   Illustration,
   Label,
   TextArea,
   Input,
-} from '../../../components/Forms'
-import { useNotifications } from '../../../hooks/notification'
-import { Img, ContentImage, ContentFlex, CopyClipboard, Loader } from './styled'
+} from 'src/components/Forms'
 import { Analytics } from 'src/helpers/Analytics'
+import { useNotifications } from 'src/hooks/notification'
 
 interface ConnectionStepProps {
   useFormContext: any
@@ -19,7 +19,7 @@ interface ConnectionStepProps {
   ip_address: string
 }
 
-const ConnectionStep = (props: ConnectionStepProps) => {
+function ConnectionStep(props: ConnectionStepProps) {
   const { notifySuccess, notifyError } = useNotifications()
 
   const ipRef = useRef()
@@ -67,7 +67,8 @@ const ConnectionStep = (props: ConnectionStepProps) => {
           onClick={() => {
             copyToClipboard(props.ip_address)
             Analytics.trackActionEvent(
-              'Server Setup Connection Server IP Clipboard Button Clicked'
+              'Server Setup Connection Server IP Clipboard Button Clicked',
+              {}
             )
           }}
         >
@@ -91,7 +92,8 @@ const ConnectionStep = (props: ConnectionStepProps) => {
               onClick={() => {
                 copyToClipboard(props.connectCommand)
                 Analytics.trackActionEvent(
-                  'Server Setup Connection Command Clipboard Button Clicked'
+                  'Server Setup Connection Command Clipboard Button Clicked',
+                  {}
                 )
               }}
             >

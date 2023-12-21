@@ -1,5 +1,11 @@
+import type { SdkModels } from '@devopness/sdk-js'
 import { AnalyticsBrowser } from '@segment/analytics-next'
-import has from 'lodash/has'
+
+import type {
+  DevopnessResourceType,
+  ResourceType,
+} from 'src/constants/resourceTypes'
+import type { Operation } from 'src/hooks/useUserPermissions'
 
 /**
 Documentation and examples for each tracking method can be found at:
@@ -14,34 +20,104 @@ In the future we might want to set up a separate writeKey for testing purposes
 const segmentWriteKey = process.env.ANALYTICS_SEGMENT_WRITE_KEY ?? ''
 const segmentAnalytics = AnalyticsBrowser.load({ writeKey: segmentWriteKey })
 
+function handlePageTitle(pageTitle: string) {
+  const TITLE_SUFFIX = ' - Devopness'
+  return pageTitle.replace(new RegExp(TITLE_SUFFIX, 'g'), '').trim()
+}
+
+type ActionEventParams = {
+  'Help Button Clicked': {
+    page_title: string
+  }
+  'Form Error': {
+    page_title: string
+    step_name: string
+    error_message: string
+  }
+  'Form Event': {
+    event_name: 'Show Step' | 'Cancel Form' | 'Previous Step' | 'Next Step'
+    step_name: string
+  }
+  'Form Submitted': {
+    page_title: string
+  }
+  'Resource Operation': {
+    operation: Extract<Operation, 'create' | 'read' | 'update' | 'delete'>
+    name: ResourceType | DevopnessResourceType
+    provider_name: 'Devopness' | Omit<string, 'Devopness'> | undefined
+    id: string | number | undefined
+  }
+  /** Dispatched on user login */
+  'User Logged In': { email: string }
+  /** Dispatched after sign up form submitted
+   * User still needs to active/verify email
+   *
+   * 1/3 Step in SignUp
+   */
+  'Inactive User Created': { email: string }
+  /** Dispatched on AccountVerify form submit */
+  'Account Verify Attempt Submitted': {
+    email: string
+  }
+  /**
+   * Dispatched on AccountVerify after success on verify AND user is logged in
+   *
+   * 2/3 Step in SignUp
+   */
+  'User Activated': {
+    source:
+      | 'from_invitation' // user created an account after being invited to a team
+      | 'from_webapp'
+    email: string
+  }
+  /** Dispatched on user sign up
+   *
+   * 3/3 Final Step in SignUp
+   */
+  'User Created': { email: string }
+  // TODO: review the events below on [DVN-1789](https://devopness.atlassian.net/browse/DVN-1789)
+  /** Dispatched when user access an environment without any servers
+   *
+   * WARNING: If a user never creates a server, then every time
+   * they access the environment this event is dispatched
+   */
+  'Environment Kickoff': {
+    environment_type: `${SdkModels.EnvironmentType}` | undefined
+  }
+  /** Dispatched from NoActiveServers page when a user clicks a button to redirect to server creation */
+  'Server Add Button Clicked': {}
+  /** Server Manual Setup related events */
+  'Server Setup Connection Server IP Clipboard Button Clicked': {}
+  'Server Setup Connection Command Clipboard Button Clicked': {}
+  'Server Setup Connection Successful': {}
+}
+
 class Analytics {
   public static resetUserIdentity() {
     segmentAnalytics.reset()
   }
 
-  public static trackActionEvent(
-    eventName: string,
-    eventProperties?: Record<string, any>
+  public static trackActionEvent<Event extends keyof ActionEventParams>(
+    eventName: Event,
+    eventProperties: ActionEventParams[Event]
   ) {
-    if (has(eventProperties, 'page_name'))
-      segmentAnalytics.track(eventName, {
-        ...eventProperties,
-        page_name: String(eventProperties?.page_name)
-          .replace(/ - Devopness/g, '')
-          .trim(),
-      })
-    else segmentAnalytics.track(eventName, eventProperties)
+    segmentAnalytics.track(
+      eventName,
+      'page_title' in eventProperties
+        ? {
+            ...eventProperties,
+            page_name: handlePageTitle(eventProperties.page_title),
+          }
+        : eventProperties
+    )
   }
 
   public static trackGroupCall(groupId: string) {
     segmentAnalytics.group(groupId)
   }
 
-  public static trackPageView(pageName?: string) {
-    if (!pageName) {
-      const titleSuffix = ' - Devopness'
-      pageName = document.title.split(titleSuffix)[0]
-    }
+  public static trackPageView(pageTitle?: string) {
+    const pageName = handlePageTitle(pageTitle ?? document.title)
 
     if (pageName === '/' || window.location.pathname === '/') {
       // As we don't have a root/home page, the `/` location is only used to
@@ -68,14 +144,14 @@ class Analytics {
     segmentAnalytics.page(pageName)
   }
 
-  public static trackUserIdentity(
-    userId: number,
-    userName: string,
-    userEmail: string
-  ) {
-    segmentAnalytics.identify(userId.toString(), {
-      name: userName,
-      email: userEmail,
+  public static trackUserIdentity({
+    id,
+    name,
+    email,
+  }: Pick<SdkModels.User, 'id' | 'name' | 'email'>) {
+    segmentAnalytics.identify(id.toString(), {
+      name,
+      email,
     })
   }
 }

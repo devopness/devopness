@@ -71,7 +71,7 @@ function SignUp() {
   } = useAuth()
 
   const onSubmitValid = (data: SdkModels.UserCreate) => {
-    Analytics.trackActionEvent('Sign Up Form Submitted', { email: data.email })
+    Analytics.trackActionEvent('Form Submitted', { page_title: document.title })
 
     // TODO: terms acceptance should be handle by API/web app
     // when verifying a user account. Here we temporarily handle
@@ -159,7 +159,9 @@ function SignUp() {
         error: true,
         message: errorMessage,
       })
-      Analytics.trackActionEvent('Sign Up Form Error', {
+      Analytics.trackActionEvent('Form Error', {
+        page_title: document.title,
+        step_name: 'Sign Up',
         error_message: errorMessage,
       })
       resetErrors()

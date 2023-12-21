@@ -121,7 +121,7 @@ const deployVariables = [
       required: false,
     },
   },
-] as const satisfies readonly PipelineSettingsVariable[]
+] as const satisfies PipelineSettingsVariable[]
 
 function PrepareStep({
   showSourceFields,

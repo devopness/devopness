@@ -187,7 +187,10 @@ function StepForm<T extends FieldValues>({
   useFormError(error, useFormMethods.setError, fieldList)
 
   useEffect(() => {
-    Analytics.trackActionEvent(`Step ${steppersData[stepCurrent].label} Showed`)
+    Analytics.trackActionEvent('Form Event', {
+      step_name: steppersData[stepCurrent].label,
+      event_name: 'Show Step',
+    })
     updateCurrentStep && updateCurrentStep(stepCurrent)
   }, [
     stepCurrent,
@@ -236,18 +239,20 @@ function StepForm<T extends FieldValues>({
 
   const handleCancel = () => {
     if (trackEvents) {
-      Analytics.trackActionEvent(
-        `${steppersData[stepCurrent].label} Cancel Button Clicked`
-      )
+      Analytics.trackActionEvent('Form Event', {
+        step_name: steppersData[stepCurrent].label,
+        event_name: 'Cancel Form',
+      })
     }
     onCancel()
   }
 
   const handlePrev = () => {
     if (trackEvents) {
-      Analytics.trackActionEvent(
-        `${steppersData[stepCurrent].label} Prev Button Clicked`
-      )
+      Analytics.trackActionEvent('Form Event', {
+        step_name: steppersData[stepCurrent].label,
+        event_name: 'Previous Step',
+      })
     }
     setStepCurrent((stepCurrent) => stepCurrent - 1)
   }
@@ -256,9 +261,9 @@ function StepForm<T extends FieldValues>({
     const submit = () => {
       onSubmit(data)
       if (trackEvents) {
-        Analytics.trackActionEvent(
-          `${steppersData[stepCurrent].label} Submitted`
-        )
+        Analytics.trackActionEvent('Form Submitted', {
+          page_title: document.title,
+        })
       }
     }
     validateFormBeforeExecuteAction(submit)
@@ -266,11 +271,10 @@ function StepForm<T extends FieldValues>({
 
   const handleNext = () => {
     if (trackEvents) {
-      Analytics.trackActionEvent(
-        `${steppersData[stepCurrent].label} ${
-          forwardButton?.value || 'Next'
-        } Button Clicked`
-      )
+      Analytics.trackActionEvent('Form Event', {
+        step_name: steppersData[stepCurrent].label,
+        event_name: 'Next Step',
+      })
     }
     const next = () => setStepCurrent((stepCurrent: number) => stepCurrent + 1)
     validateFormBeforeExecuteAction(next)
@@ -346,7 +350,9 @@ function StepForm<T extends FieldValues>({
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
     if (errors.message) {
       if (trackEvents) {
-        Analytics.trackActionEvent(`${steppersData[stepCurrent].label} Error`, {
+        Analytics.trackActionEvent('Form Error', {
+          page_title: document.title,
+          step_name: steppersData[stepCurrent].label,
           error_message: errors.message || 'An error occurred!',
         })
       }

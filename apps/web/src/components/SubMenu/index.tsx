@@ -158,8 +158,8 @@ function SubMenu({ navigateCrumbs, navigateButtons }: SubMenuProps) {
   const anchorRef = React.useRef<HTMLDivElement>(null)
 
   const handleClick = () => {
-    Analytics.trackActionEvent('Help button clicked', {
-      page_name: document.title,
+    Analytics.trackActionEvent('Help Button Clicked', {
+      page_title: document.title,
     })
     setAnchorEl(anchorRef.current)
   }

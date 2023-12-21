@@ -46,7 +46,7 @@ const defaultInitialAlertState: AlertStateProps = {
   message: '',
 }
 
-const AccessCredentials = () => {
+function AccessCredentials() {
   const [
     isLoading,
     setIsLoading,
@@ -106,8 +106,8 @@ const AccessCredentials = () => {
       token: token as string,
     }
 
-    Analytics.trackActionEvent('Verify Access Credentials Form Submited', {
-      email: userVerify.email,
+    Analytics.trackActionEvent('Form Submitted', {
+      page_title: document.title,
     })
 
     activateUserAccount({
@@ -161,7 +161,9 @@ const AccessCredentials = () => {
         error: true,
         message: errorMessage,
       })
-      Analytics.trackActionEvent('Verify Access Credentials Form Error', {
+      Analytics.trackActionEvent('Form Error', {
+        page_title: document.title,
+        step_name: 'Verify Access Credentials',
         error_message: errorMessage,
       })
       handleDisableForm(false)
@@ -181,7 +183,9 @@ const AccessCredentials = () => {
         error: true,
         message: message,
       })
-      Analytics.trackActionEvent('Verify Access Credentials Form Error', {
+      Analytics.trackActionEvent('Form Error', {
+        page_title: document.title,
+        step_name: 'Verify Access Credentials',
         error_message: message,
       })
       setRequestErrors(null)
