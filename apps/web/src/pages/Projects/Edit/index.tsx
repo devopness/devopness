@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import ProjectHearder from '../New/ProjectHearder'
+import ProjectHeader from '../New/ProjectHeader'
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Label, Input, Container, Button } from 'src/components/Forms'
 import Alert from 'src/components/Forms/Alert'
@@ -11,7 +11,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
-export interface EditProjectsProps {
+interface EditProjectsProps {
   projectId: number
 }
 
@@ -75,7 +75,7 @@ function EditProjects({ projectId }: EditProjectsProps) {
         />
       )}
       <form onSubmit={handleSubmit(onSubmit)}>
-        <ProjectHearder />
+        <ProjectHeader />
         <Label value="Project Name" />
         <Input
           name="name"
@@ -115,3 +115,6 @@ function EditProjects({ projectId }: EditProjectsProps) {
 }
 
 export default EditProjects
+export type {
+  EditProjectsProps,
+}

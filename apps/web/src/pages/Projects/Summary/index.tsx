@@ -1,25 +1,26 @@
 import React, { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { isEmpty } from 'lodash'
 
 import { useProfile } from 'src/app/redux/profile'
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
+import EmptyData from 'src/components/EmptyData'
 import Pagination from 'src/components/Pagination'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getMiniCardBackground } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import type { NavigateHistoryProps } from 'src/hooks/useLocation'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProjects from 'src/services/hooks/projects'
 
 interface ListCardsProps {
   projects: SdkModels.ProjectRelation[]
 }
 
-const ListCards = ({ projects }: ListCardsProps) => {
+function ListCards({ projects }: ListCardsProps) {
   const { navigate } = useLocation()
   const { profile } = useProfile()
 
@@ -49,17 +50,17 @@ const ListCards = ({ projects }: ListCardsProps) => {
   )
 }
 
-const Summary = () => {
+function Summary() {
   const { pagination, currentPage, setPageCount } = usePagination()
   const { projects, isLoading, pageCount } = useBreadcrumbState(
     useProjects(currentPage)
   )
-  const { navigate }: NavigateHistoryProps = useLocation()
+  const fakeProjectsCards = [
+    Array.from(Array(3)).map((_, index) => (
+      <CardLoading key={`cardloading_${index}`} />
+    )),
+  ]
 
-  const [
-    persistedProjectOnboarding,
-    setPersistedProjectOnboarding,
-  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
   useEffect(() => {
     if (pageCount) {
       setPageCount(pageCount)
@@ -68,46 +69,17 @@ const Summary = () => {
   }, [
     pageCount,
   ])
-  useEffect(() => {
-    const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
-    if (!isLoading && projects) {
-      const emptyProjects = pageCount === 1 && projects.length === 0
-      if (emptyProjects) {
-        setPersistedProjectOnboarding('true')
-        navigate(`/projects/add/`)
-      } else if (projectOnBoarding) {
-        setPersistedProjectOnboarding('false')
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    isLoading,
-    projects,
-  ])
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+  if (isLoading) return <CardContainer>{fakeProjectsCards}</CardContainer>
+  if (isEmpty(projects))
+    return <EmptyData image={getImageAssetURLFor('environments_module.svg')} />
 
   return (
     <>
-      {isLoading || !projects ? (
-        <CardContainer>
-          {[
-            Array.from(Array(3)).map((_, index) => (
-              <CardLoading key={`cardloading_${index}`} />
-            )),
-          ]}
-        </CardContainer>
-      ) : (
-        <>
-          <CardContainer>
-            <ListCards projects={projects} />
-          </CardContainer>
-          {pageCount > 1 && <Pagination {...pagination} />}
-        </>
-      )}
+      <CardContainer>
+        <ListCards projects={projects} />
+      </CardContainer>
+      {pageCount > 1 && <Pagination {...pagination} />}
     </>
   )
 }

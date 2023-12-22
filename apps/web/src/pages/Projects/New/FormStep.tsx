@@ -1,16 +1,15 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import ProjectHearder from './ProjectHearder'
-
+import ProjectHeader from './ProjectHeader'
 import { Label, Input } from 'src/components/Forms'
 
-const FormStep = () => {
+function FormStep() {
   const { register, errors } = useFormContext()
 
   return (
     <>
-      <ProjectHearder />
+      <ProjectHeader />
       <Label value="Project name" />
       <Input
         key="project_name"

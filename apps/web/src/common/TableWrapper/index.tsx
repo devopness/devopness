@@ -1,6 +1,7 @@
-import React, { PropsWithChildren, memo } from 'react'
+import type { PropsWithChildren } from 'react'
+import React, { memo } from 'react'
 
-import { TableWrapperProps } from './TableWrapper.types'
+import type { TableWrapperProps } from './TableWrapper.types'
 import EmptyData from 'src/components/EmptyData'
 import Pagination, {
   TableGridWithPaginationComponent,

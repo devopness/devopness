@@ -4,23 +4,31 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async (projectId: number) =>
   devopnessApi.projects.getProject(projectId)
 
+// TODO: refactor this hook to receive an object, like:
+// {
+//   projectId: number
+//   options: SWRConfiguration
+//   key: string
+// }
+// with this way (using a object), add more "params" or remove them, it will be easier to maintain
 const useProject = (
-  projectId: number | undefined,
-  options: SWRConfiguration = {}
+  projectId?: number | undefined,
+  options: SWRConfiguration = {},
+  key = `/projects/${projectId}`
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
     ApiResponse<SdkModels.Project>
   >(
-    projectId
-      ? [
-          projectId,
-        ]
-      : undefined,
+    handleFetchSWR(Boolean(projectId), [
+      projectId,
+      key,
+    ]),
     fetcher,
     options
   )
@@ -48,6 +56,20 @@ const useProject = (
     },
   }
 
+  const add = (
+    data: SdkModels.ProjectCreate,
+    callbackSuccess?: Parameters<
+      typeof apiMutate<typeof devopnessApi.projects.addProject>
+    >[1],
+    callbackError?: Parameters<typeof apiMutate>[2]
+  ) => {
+    apiMutate<typeof devopnessApi.projects.addProject>(
+      () => devopnessApi.projects.addProject(data),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     project: data,
     data: data?.data,
@@ -55,8 +77,10 @@ const useProject = (
     isValidating,
     isError: error,
     mutate,
+    add,
     modify,
     isUpdating: isMutating,
+    isSubmitting: isMutating,
   }
 }
 

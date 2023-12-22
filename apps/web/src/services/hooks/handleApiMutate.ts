@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -15,7 +15,7 @@ export const useHandleApiMutate = () => {
   const { notifyError, notifySuccess } = useNotifications()
   const { navigate } = useLocation()
 
-  const callbackSuccessDefault = (response: ApiResponse<void>) => {
+  const callbackSuccessDefault = (response: any) => {
     if (response?.actionId) return navigate(`/actions/${response.actionId}`)
 
     notifySuccess('Operation completed successfully')
@@ -27,19 +27,21 @@ export const useHandleApiMutate = () => {
 
   return {
     isMutating,
-    apiMutate: async <Success, Error>(
-      fetcher: () => Promise<Success> | Promise<Error>,
+    // TODO: improve types in 'apiMutate' to infer response/error based on 'fetcher' function
+    // without having to pass the types manually / use generics
+    apiMutate: async <Fetcher extends (...args: any) => any, Error = any>(
+      fetcher: Fetcher,
       callbackSuccess: (
-        response: Awaited<Success> | any
+        response: Awaited<ReturnType<Fetcher>> | any
       ) => void = callbackSuccessDefault,
       callbackError: (
-        response: SdkExceptions.ApiError<any>
+        response: SdkExceptions.ApiError<Error>
       ) => void = callbackErrorDefault
     ) => {
       try {
         setIsMutating(true)
         const response = await fetcher()
-        return callbackSuccess(response as Awaited<Success>)
+        return callbackSuccess(response)
       } catch (error) {
         if ((error as any)?.status === 402) {
           return requireUserPayment({ isPaymentRequired: true })
