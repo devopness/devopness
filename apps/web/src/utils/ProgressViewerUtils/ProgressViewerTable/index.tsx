@@ -18,6 +18,7 @@ import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import TimerCounter from 'src/components/TimerCounter'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeToIconColorMapper } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import currentRoute from 'src/helpers/currentRoute'
@@ -405,7 +406,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
 
           return <CellWrapper value={data.value} />
         }
-        return <CellWrapper value={'-'} />
+        return <CellWrapper value={EMPTY_CONTENT} />
       },
     },
     {
@@ -418,7 +419,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
             status={data.row.values.duration.status.key}
           />
         ) : (
-          <CellWrapper value={'-'} />
+          <CellWrapper value={EMPTY_CONTENT} />
         ),
     },
     {
@@ -448,7 +449,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
             statusHumanReadable={data.row.values.status.statusHumanReadable}
           />
         ) : (
-          <CellWrapper value={'-'} />
+          <CellWrapper value={EMPTY_CONTENT} />
         )
       },
     },

@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { getColor } from 'src/helpers/theme'
 import { useEnvironments } from 'src/redux/environments'
 
@@ -19,8 +20,8 @@ function ReviewStep() {
   const cidrBlock = watch('cidr_block')
   const headerInformation = useMemo(
     () => ({
-      name: name || '-',
-      environment: openedEnvironment.data?.name || '-',
+      name: name || EMPTY_CONTENT,
+      environment: openedEnvironment.data?.name || EMPTY_CONTENT,
     }),
     [
       name,
@@ -52,28 +53,28 @@ function ReviewStep() {
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
-          content={`Cloud provider: ${cloudProvider?.label || '-'}`}
+          content={`Cloud provider: ${cloudProvider?.label || EMPTY_CONTENT}`}
           icon={cloudProvider?.value?.code}
           iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
-          content={`Region: ${region?.label || '-'}`}
+          content={`Region: ${region?.label || EMPTY_CONTENT}`}
           icon="mapPinLine"
           iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
-          content={`Zone: ${zone || '-'}`}
+          content={`Zone: ${zone || EMPTY_CONTENT}`}
           icon="faGlobe"
           iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
-          content={`CIDR Block: ${cidrBlock || '-'}`}
+          content={`CIDR Block: ${cidrBlock || EMPTY_CONTENT}`}
           icon="storage"
           iconColor={getColor('gray')}
         />

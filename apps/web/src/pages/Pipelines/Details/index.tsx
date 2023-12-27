@@ -5,13 +5,14 @@ import moment from 'moment'
 import type { Details } from 'src/components/ViewDetails'
 import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
 
 interface PipelineDetailsProps {
   pipelineId: string
 }
 
-const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
+function PipelineDetails({ pipelineId }: PipelineDetailsProps) {
   const { pipeline, isLoading } = usePipeline(parseInt(pipelineId))
   const [
     pipelineDetails,
@@ -54,7 +55,7 @@ const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
               ? moment(new Date(pipeline?.updated_at)).format(
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
-              : '-',
+              : EMPTY_CONTENT,
             type: DetailsItemTypes.Text,
           },
           {
@@ -63,7 +64,7 @@ const PipelineDetails = ({ pipelineId }: PipelineDetailsProps) => {
               ? moment(new Date(pipeline?.created_at)).format(
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
-              : '-',
+              : EMPTY_CONTENT,
             type: DetailsItemTypes.Text,
           },
           {

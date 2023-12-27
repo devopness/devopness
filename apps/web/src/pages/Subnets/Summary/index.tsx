@@ -13,6 +13,7 @@ import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useSubnets } from 'src/services/hooks/subnet/subnetList'
@@ -65,7 +66,7 @@ function SubnetSummary({ networkId, projectId, environmentId }: SubnetProps) {
             row.original?.provision_input?.settings?.zone) ||
             ('region' in row.original?.provision_input?.settings &&
               row.original?.provision_input?.settings?.region) ||
-            '-'}
+            EMPTY_CONTENT}
         </>
       ),
     },

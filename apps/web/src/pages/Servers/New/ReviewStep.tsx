@@ -12,6 +12,7 @@ import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent
 import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -125,8 +126,8 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
   const subnet = watch('subnet')
   const headerInformation = useMemo(
     () => ({
-      hostname: hostname || '-',
-      environment: openedEnvironment.data?.name || '-',
+      hostname: hostname || EMPTY_CONTENT,
+      environment: openedEnvironment.data?.name || EMPTY_CONTENT,
     }),
     [
       hostname,
@@ -135,7 +136,7 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
   )
 
   const serverOs = useMemo(
-    () => watchServerOs?.value || '-',
+    () => watchServerOs?.value || EMPTY_CONTENT,
     [
       watchServerOs,
     ]
@@ -143,9 +144,9 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
 
   const providers = useMemo(
     () => ({
-      region: region?.label || '-',
-      instance: instance?.label || '-',
-      details: instance?.labelDescription || '-',
+      region: region?.label || EMPTY_CONTENT,
+      instance: instance?.label || EMPTY_CONTENT,
+      details: instance?.labelDescription || EMPTY_CONTENT,
     }),
     [
       instance,
@@ -255,7 +256,9 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
           }
         >
           <ReviewContentComponent
-            content={`Cloud provider: ${provisionSettings?.label || '-'}`}
+            content={`Cloud provider: ${
+              provisionSettings?.label || EMPTY_CONTENT
+            }`}
             icon={nameIconProvider}
             iconColor={getColor('gray')}
           />

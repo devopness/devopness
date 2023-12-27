@@ -16,6 +16,7 @@ import {
   SelectCustom,
   Text,
 } from 'src/components/Forms'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import type { IconType } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
@@ -54,7 +55,7 @@ function handleFormatBranchSelectData(branch: SdkModels.RepositoryBranch) {
   const option = {
     label: '',
     iconNameLabel: 'branch' satisfies IconType,
-    labelDescription: '-',
+    labelDescription: EMPTY_CONTENT,
     iconNameLabelDescription: 'commit' satisfies IconType,
     value: branch,
   }

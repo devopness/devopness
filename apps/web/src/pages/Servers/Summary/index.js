@@ -8,6 +8,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -120,7 +121,7 @@ function ServerSummary({ projectId, environmentId }) {
             </CopyToClipboard>
           )
         }
-        return '—'
+        return EMPTY_CONTENT
       },
     },
     {

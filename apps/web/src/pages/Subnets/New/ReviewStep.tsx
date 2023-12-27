@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { getColor } from 'src/helpers/theme'
 
 function ReviewStep() {
@@ -36,14 +37,14 @@ function ReviewStep() {
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
-          content={`Region: ${region?.label || '-'}`}
+          content={`Region: ${region?.label || EMPTY_CONTENT}`}
           icon="mapPinLine"
           iconColor={getColor('gray')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
-          content={`Zone: ${zone?.label || '-'}`}
+          content={`Zone: ${zone?.label || EMPTY_CONTENT}`}
           icon="faGlobe"
           iconColor={getColor('gray')}
         />

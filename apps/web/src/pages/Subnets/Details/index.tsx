@@ -8,6 +8,7 @@ import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
+import { EMPTY_CONTENT } from 'src/constants/content'
 
 type SubnetProps = {
   subnetId: string
@@ -35,7 +36,7 @@ function SubnetDetails({ subnetId }: SubnetProps) {
                 subnet?.provision_input?.settings?.zone) ||
               ('region' in subnet?.provision_input?.settings &&
                 subnet?.provision_input?.settings?.region) ||
-              '-',
+              EMPTY_CONTENT,
             type: DetailsItemTypes.Text,
           },
           {

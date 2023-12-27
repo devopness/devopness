@@ -6,13 +6,14 @@ import PropTypes from 'prop-types'
 import CopyToClipboard from 'src/components/CopyToClipboard'
 import ViewDetails from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { IconLoader } from 'src/helpers/iconLoader'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useServer from 'src/services/hooks/server'
 
-const Server = ({ projectId, environmentId, serverId }) => {
+function Server({ projectId, environmentId, serverId }) {
   const [
     serverDetails,
     setServerDetails,
@@ -43,7 +44,10 @@ const Server = ({ projectId, environmentId, serverId }) => {
           {
             label: 'OS',
             value: osInfos && (
-              <IconLoader accessorName={osName} text={capitalize(osName)} />
+              <IconLoader
+                accessorName={osName}
+                text={capitalize(osName)}
+              />
             ),
             type: 'text',
           },
@@ -54,7 +58,11 @@ const Server = ({ projectId, environmentId, serverId }) => {
           },
           {
             label: 'IP',
-            value: <CopyToClipboard>{server.ip_address}</CopyToClipboard>,
+            value: server.ip_address ? (
+              <CopyToClipboard>{server.ip_address}</CopyToClipboard>
+            ) : (
+              EMPTY_CONTENT
+            ),
             type: 'text',
           },
           { label: 'Port', value: server.ssh_port, type: 'text' },

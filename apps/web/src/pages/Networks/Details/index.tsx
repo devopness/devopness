@@ -3,9 +3,11 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import type { RouteComponentProps } from '@reach/router'
 
+import CopyToClipboard from 'src/components/CopyToClipboard'
 import type { Details } from 'src/components/ViewDetails'
 import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { useNetwork } from 'src/services/hooks/network/network'
 import int from 'src/utils/int'
 
@@ -36,9 +38,13 @@ function NetworkDetails({ networkId }: NetworkProps) {
             label: 'CIDR Block',
             value:
               network != undefined &&
-              'cidr_block' in network?.provision_input.settings
-                ? network?.provision_input.settings.cidr_block
-                : undefined,
+              'cidr_block' in network?.provision_input.settings ? (
+                <CopyToClipboard index="command_cidr">
+                  {network?.provision_input.settings.cidr_block}
+                </CopyToClipboard>
+              ) : (
+                EMPTY_CONTENT
+              ),
             type: DetailsItemTypes.Text,
           },
         ],

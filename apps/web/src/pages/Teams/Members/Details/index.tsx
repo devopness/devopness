@@ -5,6 +5,7 @@ import moment from 'moment'
 import type { Details } from 'src/components/ViewDetails'
 import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 
 interface TeamMemberDetailsProps {
@@ -12,10 +13,7 @@ interface TeamMemberDetailsProps {
   teamId: string
 }
 
-const TeamMemberDetails = ({
-  teamId,
-  teamMemberId,
-}: TeamMemberDetailsProps) => {
+function TeamMemberDetails({ teamId, teamMemberId }: TeamMemberDetailsProps) {
   const { teamMember, isLoading } = useTeamMember(
     parseInt(teamId),
     parseInt(teamMemberId)
@@ -66,7 +64,7 @@ const TeamMemberDetails = ({
               ? moment(new Date(teamMember?.user.updated_at)).format(
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
-              : '-',
+              : EMPTY_CONTENT,
             type: DetailsItemTypes.Text,
           },
           {
@@ -75,7 +73,7 @@ const TeamMemberDetails = ({
               ? moment(new Date(teamMember?.user.created_at)).format(
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
-              : '-',
+              : EMPTY_CONTENT,
             type: DetailsItemTypes.Text,
           },
         ],

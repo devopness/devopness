@@ -1,34 +1,37 @@
 import React from 'react'
-import { Column } from 'react-table'
+import type { Column } from 'react-table'
 
 import CopyToClipboard from '.'
 import Table from '../../components/Table'
 import CellWrapper from '../../components/Table/CellWrapper'
 import Container from '../Forms/Container'
-import { IconType } from 'src/helpers/iconLoader'
+import { EMPTY_CONTENT } from 'src/constants/content'
+import type { IconType } from 'src/helpers/iconLoader'
 
 export default {
   title: 'CopyToClipboard',
   component: CopyToClipboard,
 }
-export const Default = () => (
-  <Container>
-    <CopyToClipboard index="item1">
-      Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-      Lorem Ipsum has been the industry's standard dummy text ever since the
-      1500s, when an unknown printer took a galley of type and scrambled it to
-      make a type specimen book.
-    </CopyToClipboard>
-    <br />
-    <CopyToClipboard index="item2">
-      It has survived not only five centuries, but also the leap into electronic
-      typesetting, remaining essentially unchanged. It was popularised in the
-      1960s with the release of Letraset sheets containing Lorem Ipsum passages,
-      and more recently with desktop publishing software like Aldus PageMaker
-      including versions of Lorem Ipsum.
-    </CopyToClipboard>
-  </Container>
-)
+export function Default() {
+  return (
+    <Container>
+      <CopyToClipboard index="item1">
+        Lorem Ipsum is simply dummy text of the printing and typesetting
+        industry. Lorem Ipsum has been the industry's standard dummy text ever
+        since the 1500s, when an unknown printer took a galley of type and
+        scrambled it to make a type specimen book.
+      </CopyToClipboard>
+      <br />
+      <CopyToClipboard index="item2">
+        It has survived not only five centuries, but also the leap into
+        electronic typesetting, remaining essentially unchanged. It was
+        popularised in the 1960s with the release of Letraset sheets containing
+        Lorem Ipsum passages, and more recently with desktop publishing software
+        like Aldus PageMaker including versions of Lorem Ipsum.
+      </CopyToClipboard>
+    </Container>
+  )
+}
 
 interface RowsCopyToClipboardTableCell {
   name: {
@@ -72,46 +75,44 @@ const columns: Column<RowsCopyToClipboardTableCell>[] = [
   {
     accessor: 'name',
     Header: 'Name',
-    Cell: (data) => {
-      return (
-        <CopyToClipboard index={`name${data.row.id}`}>
-          <CellWrapper
-            icon={data.value.icon}
-            value={data.value.value}
-            iconBackgroundColor="#786efd"
-          />
-        </CopyToClipboard>
-      )
-    },
+    Cell: (data) => (
+      <CopyToClipboard index={`name${data.row.id}`}>
+        <CellWrapper
+          icon={data.value.icon}
+          value={data.value.value}
+          iconBackgroundColor="#786efd"
+        />
+      </CopyToClipboard>
+    ),
   },
   {
     accessor: 'framework',
     Header: 'Framework',
-    Cell: (data) => {
-      return (
-        <CopyToClipboard index={`framework${data.row.id}`}>
-          {data.value}
-        </CopyToClipboard>
-      )
-    },
+    Cell: (data) => (
+      <CopyToClipboard index={`framework${data.row.id}`}>
+        {data.value}
+      </CopyToClipboard>
+    ),
   },
   {
     accessor: 'lang',
     Header: 'Language',
-    Cell: (data) => <>{data.value || '-'}</>,
+    Cell: (data) => <>{data.value || EMPTY_CONTENT}</>,
   },
   {
     accessor: 'directory',
     Header: 'Public Directory',
-    Cell: (data) => <>{data.value || '-'}</>,
+    Cell: (data) => <>{data.value || EMPTY_CONTENT}</>,
   },
 ]
 
-export const CopyToClipboardTableCell = () => (
-  <Table
-    columns={columns}
-    data={rows}
-    hoverColor={'#f8f9ff'}
-    buttonLoadingEffect
-  />
-)
+export function CopyToClipboardTableCell() {
+  return (
+    <Table
+      columns={columns}
+      data={rows}
+      hoverColor={'#f8f9ff'}
+      buttonLoadingEffect
+    />
+  )
+}

@@ -1,5 +1,7 @@
 import moment from 'moment'
 
+import { EMPTY_CONTENT } from 'src/constants/content'
+
 interface FormatTimeOptionsProps {
   /**
    * template text used in `moment().format(String)`
@@ -8,19 +10,19 @@ interface FormatTimeOptionsProps {
   format: string
 }
 
-export function formatTime(time: string, options: FormatTimeOptionsProps) {
+function formatTime(time: string, options: FormatTimeOptionsProps) {
   if (!time) {
-    return '-'
+    return EMPTY_CONTENT
   }
   const { format } = options
   return moment.utc(time).local().format(format)
 }
 
-export function formatDateTime(datetime?: string | null) {
+function formatDateTime(datetime?: string | null) {
   return formatTime(datetime ?? '', { format: 'MMMM DD, YYYY, HH:mm:ss' })
 }
 
-export function formatDurationTime(
+function formatDurationTime(
   startDate?: string | null,
   finalDate?: string | null
 ) {
@@ -43,3 +45,5 @@ export function formatDurationTime(
   })}`
   return currentTimer
 }
+
+export { formatTime, formatDateTime, formatDurationTime }

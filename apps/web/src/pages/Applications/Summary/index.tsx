@@ -13,6 +13,7 @@ import { SourceAndHash } from 'src/components/SourceAndHash'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -150,7 +151,7 @@ function ApplicationSummary() {
         }
 
         if (!(applicationData.repository && icon)) {
-          return <CellWrapper value={'-'} />
+          return <CellWrapper value={EMPTY_CONTENT} />
         }
 
         return (
@@ -175,7 +176,7 @@ function ApplicationSummary() {
         const lastLiveDeployment = data.row.original.last_deployments?.live
 
         if (!isDefined(lastLiveDeployment)) {
-          return <CellWrapper value={'-'} />
+          return <CellWrapper value={EMPTY_CONTENT} />
         }
 
         if (
@@ -186,7 +187,7 @@ function ApplicationSummary() {
             lastLiveDeployment.action_data as SdkModels.ActionDeploymentData | null
           )
         ) {
-          return <CellWrapper value={'-'} />
+          return <CellWrapper value={EMPTY_CONTENT} />
         }
 
         return (
