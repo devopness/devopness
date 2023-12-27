@@ -60,6 +60,10 @@ interface SubMenuProps {
    * Navigation buttons
    */
   navigateButtons?: SubMenuButtonProps[]
+  /**
+   * URL to load help docs
+   */
+  helpLink: string
 }
 
 function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
@@ -150,7 +154,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
   return <>{...generatedButtons}</>
 }
 
-function SubMenu({ navigateCrumbs, navigateButtons }: SubMenuProps) {
+function SubMenu({ navigateCrumbs, navigateButtons, helpLink }: SubMenuProps) {
   const [
     anchorEl,
     setAnchorEl,
@@ -178,7 +182,7 @@ function SubMenu({ navigateCrumbs, navigateButtons }: SubMenuProps) {
         onClose={handleClose}
         open={open}
       >
-        <iframe src={buildHelpLinkFromUrl()} />
+        <iframe src={helpLink} />
       </Popover>
       <NavigateWrapper>
         {navigateCrumbs &&

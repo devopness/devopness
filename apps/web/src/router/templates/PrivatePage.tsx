@@ -13,6 +13,7 @@ import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
 import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 
@@ -72,6 +73,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
         <Submenu
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
           navigateButtons={currentBreadcrumb.meta.submenuButtons}
+          helpLink={buildHelpLinkFromUrl()}
         />
       </Nav>
       <Suspense fallback={<LoadStarship />}>
