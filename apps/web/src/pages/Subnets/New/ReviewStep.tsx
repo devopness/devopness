@@ -19,8 +19,8 @@ function ReviewStep() {
   return (
     <>
       <Text
-        title="Review network details"
-        subTitle="Check your settings"
+        title="Review subnet details"
+        subTitle="Check your subnet settings."
       />
       <ReviewBoxComponent>
         <ReviewContentComponent

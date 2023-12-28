@@ -15,7 +15,7 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
   return (
     <>
       <Text
-        title="Details"
+        title="Define subnet details"
         subTitle={textDefinitions.cidrBlockDetails.subTitle}
       />
 

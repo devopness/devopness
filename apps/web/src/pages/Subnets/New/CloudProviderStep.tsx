@@ -15,7 +15,7 @@ function CloudProviderStep({ credentialsOptions }: CloudProviderStep) {
   return (
     <>
       <Text
-        title="Create Network"
+        title="Create a new Subnet"
         subTitle="Create custom Virtual Private Clouds (VPCs)"
       />
 
