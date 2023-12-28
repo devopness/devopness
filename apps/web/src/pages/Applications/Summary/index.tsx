@@ -179,14 +179,7 @@ function ApplicationSummary() {
           return <CellWrapper value={EMPTY_CONTENT} />
         }
 
-        if (
-          !isDefined(
-            /** TODO: Remove this type override (as Type) after SDK type is updated on DVN-13169
-             * @see {@link https://devopness.atlassian.net/browse/DVN-13169/|DVN-13169}
-             */
-            lastLiveDeployment.action_data as SdkModels.ActionDeploymentData | null
-          )
-        ) {
+        if (!isDefined(lastLiveDeployment.action_data)) {
           return <CellWrapper value={EMPTY_CONTENT} />
         }
 

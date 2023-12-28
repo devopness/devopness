@@ -119,7 +119,7 @@ interface ProgressViewerHeaderData {
   /**
    * Action data object that contains the information about the action, such as commit message, commit author, etc.
    */
-  data?: SdkModels.ActionData
+  data?: SdkModels.ActionData | null
 }
 
 function ProgressViewerHeader({

@@ -18,17 +18,13 @@ const SUPPORTED_RESOURCE_TYPES =
 type ResourceTypesVariableSupport =
   (typeof UNTYPED_SUPPORTED_RESOURCE_TYPES)[number]
 
-/**
- * TODO: replace this type for `keyof SdkModels.ApplicationTypes` {@link SdkModels.ApplicationTypes} when your interface is updated to have 'public' and 'private' as keys, instead of '_public' and '_private'
- * @see https://devopness.atlassian.net/browse/DVN-13118
- */
-type KeyOfStaticApplicationType = 'public' | 'private'
+type KeyOfStaticApplicationType = keyof SdkModels.ApplicationTypes
 
 const APPLICATION_TYPE_MAPPER: Readonly<
   Record<`${SdkModels.ApplicationType}`, KeyOfStaticApplicationType>
 > = {
-  web: 'public',
-  'non-web': 'private',
+  web: 'public_application',
+  'non-web': 'private_application',
 }
 
 function getTargetOption({
@@ -51,11 +47,6 @@ function getTargetOption({
       return undefined
 
     return staticData.application_types[
-      /**
-       * TODO: remove the @ts-expect-error when `SdkModels.ApplicationTypes` {@link SdkModels.ApplicationTypes} interface is updated to have 'public' and 'private' as keys, instead of '_public' and '_private'
-       * @see https://devopness.atlassian.net/browse/DVN-13118
-       */
-      // @ts-expect-error
       APPLICATION_TYPE_MAPPER[variableResourceType]
       // TODO: remove this 'as' once the code above is fixed (ensure that the type is correct)
     ].variables_targets as SdkModels.VariableTargets[] | undefined
