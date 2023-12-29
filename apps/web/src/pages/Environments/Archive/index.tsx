@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import type { Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
@@ -27,7 +28,6 @@ import useLocation from 'src/hooks/useLocation'
 import NotFound from 'src/pages/404'
 import { useEnvironments } from 'src/redux/environments'
 import useEnvironment from 'src/services/hooks/environment'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 
@@ -53,7 +53,7 @@ interface EnvironmentServersTableProps {
   pathname?: string
 }
 
-export function EnvironmentServersTable({
+function EnvironmentServersTable({
   data: serverListData,
   pathname,
 }: EnvironmentServersTableProps) {
@@ -259,3 +259,4 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
 }
 
 export default ArchiveForm
+export { EnvironmentServersTable }

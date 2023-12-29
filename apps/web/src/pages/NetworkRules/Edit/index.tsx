@@ -4,6 +4,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticNetworkRules } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 
 import { Container } from 'src/components/Forms'
@@ -13,7 +14,6 @@ import type { MutateNetworkRuleFormData } from 'src/pages/NetworkRules/New'
 import { BuildingStep } from 'src/pages/NetworkRules/New'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
-import { useStaticNetworkRules } from 'src/services/hooks/staticNetworkRules'
 import int from 'src/utils/int'
 import type { WithOptional } from 'src/utils/type-guards'
 

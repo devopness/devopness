@@ -1,31 +1,24 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from '../../../devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async () =>
   devopnessApi.static.serviceOptions.getStaticServiceOptions()
 
-// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 function useStaticServices(
   fetch: boolean = true,
+  key = 'static/services',
   options: SWRConfiguration = {}
 ) {
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
-  >(
-    fetch
-      ? [
-          `static/services`,
-        ]
-      : undefined,
-    fetcher,
-    options
-  )
+  >(handleFetchSWR(fetch, key), fetcher, options)
 
   return {
     data: data?.data,
-    isLoading: !error && !data,
+    isLoading: !error && !data && isValidating,
     isError: error,
     isValidating,
   }

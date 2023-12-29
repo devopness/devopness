@@ -3,6 +3,7 @@ import type { SubmitHandler, Validate } from 'react-hook-form'
 import { FormProvider, Controller, useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 
 import type { FormValues } from '../types'
@@ -28,7 +29,6 @@ import { parseApiError } from 'src/hooks/useFormError'
 import { useResource } from 'src/hooks/useResource'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import usePipeline from 'src/services/hooks/pipeline'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import int from 'src/utils/int'
 
 interface EditPipelineFormProps {

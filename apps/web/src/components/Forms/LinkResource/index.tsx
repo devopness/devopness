@@ -2,6 +2,7 @@ import React from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, Controller, useForm } from 'react-hook-form'
 
+import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import { Redirect } from '@reach/router'
 
@@ -24,7 +25,6 @@ import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
 import { useEnvironments } from 'src/redux/environments'
 import useLinkResource from 'src/services/hooks/linkResources'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import { getResourceName } from 'src/utils/resourceType'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 

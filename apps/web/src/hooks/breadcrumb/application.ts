@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -24,7 +25,6 @@ import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'

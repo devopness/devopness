@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -25,7 +26,6 @@ import { useNetwork } from 'src/services/hooks/network/network'
 import type { PipelineActions } from 'src/services/hooks/pipeline'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'

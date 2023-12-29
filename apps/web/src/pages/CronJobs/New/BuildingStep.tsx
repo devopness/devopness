@@ -1,11 +1,11 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import { Input, Text, Label, Alert } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
-import useStaticCronJobs from 'src/services/hooks/staticCronJobs'
+import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 
 interface SelectOption {
   label: string
@@ -18,7 +18,7 @@ interface BuildingStepProps {
   loadPageError: string | undefined
 }
 
-const BuildingStep = ({ userOptions, loadPageError }: BuildingStepProps) => {
+function BuildingStep({ userOptions, loadPageError }: BuildingStepProps) {
   const { register, control, formState } = useFormContext()
   const { data: staticCronJobOptions } = useStaticCronJobs()
 

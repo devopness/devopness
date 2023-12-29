@@ -1,6 +1,10 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import {
+  useStaticCloudProviderServices,
+  useStaticResourceType,
+} from '@hooks/static'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -27,8 +31,6 @@ import type { PipelineActions } from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useServer from 'src/services/hooks/server'
 import type { ServerActions } from 'src/services/hooks/server'
-import { useStaticCloudProviderServices } from 'src/services/hooks/staticCloudProviderServices'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 
@@ -121,7 +123,6 @@ const getStaticData = ({
   projectId,
   environmentId,
   isProjectOwner,
-  variableId,
 }: GetStaticDataProps): GetStaticData => {
   const navigateBasePath = path.join(
     '/',

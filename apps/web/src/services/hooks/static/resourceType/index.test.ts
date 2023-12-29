@@ -1,0 +1,80 @@
+import { faker } from '@faker-js/faker'
+import { renderHook } from '@testing-library/react-hooks'
+import { rest } from 'msw'
+import path from 'path'
+import { resourceTypesOptionsStaticMock } from 'tests-utils/msw/static/resource-types/responseMock'
+import {
+  BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS,
+  resourceTypesOptions,
+} from 'tests-utils/msw/static/resource-types/utils'
+import server from 'tests-utils/server'
+
+import { useStaticResourceType } from '.'
+import { BASE_URL } from 'src/services/devopness/api'
+
+describe('useStaticResourceType', () => {
+  const resourceTypeTestVariations = resourceTypesOptions.map(
+    (resourceType, index) => ({
+      resourceType,
+      expectedData: resourceTypesOptionsStaticMock[index],
+    })
+  )
+  describe.each(resourceTypeTestVariations)(
+    'when "resourceType" is "$resourceType"',
+    ({ expectedData, resourceType }) => {
+      it('should return data correctly', async () => {
+        const someKeyToForceReFetch = faker.word.words()
+        const { result, waitForNextUpdate } = renderHook(() =>
+          useStaticResourceType(resourceType, true, someKeyToForceReFetch)
+        )
+
+        expect(result.current.data).toBeUndefined()
+        expect(result.current.isLoading).toBeTruthy()
+        expect(result.current.isError).toBeFalsy()
+
+        await waitForNextUpdate()
+
+        expect(result.current.data).toStrictEqual(expectedData)
+        expect(result.current.isLoading).toBeFalsy()
+        expect(result.current.isError).toBeFalsy()
+      })
+
+      it('should return error correctly', async () => {
+        server.resetHandlers(
+          rest.get(
+            path.join(BASE_URL, BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS),
+            (_, res, ctx) =>
+              res(ctx.status(500), ctx.text('Internal Server Error'))
+          )
+        )
+
+        const someKeyToForceReFetch = faker.word.words()
+
+        const { result, waitForNextUpdate } = renderHook(() =>
+          useStaticResourceType('application', true, someKeyToForceReFetch)
+        )
+
+        expect(result.current.data).toBeUndefined()
+        expect(result.current.isLoading).toBeTruthy()
+        expect(result.current.isError).toBeFalsy()
+
+        await waitForNextUpdate()
+
+        expect(result.current.data).toBeUndefined()
+        expect(result.current.isLoading).toBeFalsy()
+        expect(result.current.isError).toBeTruthy()
+      })
+
+      it('should not fetch data when "fetch" is false', async () => {
+        const someKeyToForceReFetch = faker.word.words()
+        const { result } = renderHook(() =>
+          useStaticResourceType('application', false, someKeyToForceReFetch)
+        )
+
+        expect(result.current.data).toBeUndefined()
+        expect(result.current.isLoading).toBeFalsy()
+        expect(result.current.isError).toBeFalsy()
+      })
+    }
+  )
+})

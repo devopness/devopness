@@ -39,6 +39,9 @@
       ],
       "tests-utils/server": [
         "tests/msw/server.ts"
+      ],
+      "@hooks/static": [
+        "src/services/hooks/static/index.ts"
       ]
     }
   },

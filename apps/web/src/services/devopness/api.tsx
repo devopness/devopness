@@ -150,5 +150,11 @@ function errorControl<T>(
 }
 
 export type { HandleApiResponseOptions }
-export { setApiAccessToken, handleApiResponse, refreshHandler, handleApiMutate }
+export {
+  setApiAccessToken,
+  handleApiResponse,
+  refreshHandler,
+  handleApiMutate,
+  BASE_URL,
+}
 export default devopnessApi

@@ -12,6 +12,9 @@ module.exports = {
     'ts',
     'tsx',
   ],
+  // TODO: refactor this to get paths from tsconfig.json, so we don't have to maintain them in two places
+  // See: https://kulshekhar.github.io/ts-jest/docs/getting-started/paths-mapping
+  // Task: https://devopness.atlassian.net/browse/DVN-13299
   moduleNameMapper: {
     '^src(.*)$': '<rootDir>/src$1',
     '^tests-utils/custom-render': '<rootDir>/tests/custom-render.tsx',
@@ -20,6 +23,7 @@ module.exports = {
     '^tests-utils/msw(.*)$': '<rootDir>/tests/msw/paths$1',
     '^app(.*)$': '<rootDir>/src/app$1',
     '^assets(.*)$': '<rootDir>/src/assets$1',
+    '^@hooks/static': '<rootDir>/src/services/hooks/static/index.ts',
   },
   transform: {
     '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':

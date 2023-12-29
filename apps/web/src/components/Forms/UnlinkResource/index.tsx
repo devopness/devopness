@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 
 import { ButtonsGrid } from './styled'
@@ -17,7 +18,6 @@ import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import useUnlinkResource from 'src/services/hooks/unlinkResources'
 import { getResourceName } from 'src/utils/resourceType'
 import { isDefined } from 'src/utils/type-guards'

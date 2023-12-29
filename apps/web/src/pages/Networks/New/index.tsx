@@ -4,6 +4,10 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
+import {
+  useStaticCloudProviderServices,
+  useStaticCloudProviders,
+} from '@hooks/static'
 import type { RouteComponentProps } from '@reach/router'
 
 import { CloudProviderStep } from './CloudProviderStep'
@@ -18,8 +22,6 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
 import useCredentials from 'src/services/hooks/credentials'
 import { useNetworks } from 'src/services/hooks/network/networkList'
-import { useStaticCloudProviders } from 'src/services/hooks/staticCloudProvider'
-import { useStaticCloudProviderServices } from 'src/services/hooks/staticCloudProviderServices'
 import int from 'src/utils/int'
 
 interface NetworkForm {

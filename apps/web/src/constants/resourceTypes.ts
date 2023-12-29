@@ -159,6 +159,19 @@ const resourceTypeHumanReadableFromSdk = {
   [SdkModels.ResourceType.Subnet]: 'Subnet',
   [SdkModels.ResourceType.Deployment]: 'Deployment',
 } as const
+const resourceTypeHumanReadableFromSdkPlural = {
+  [SdkModels.ResourceType.Application]: 'Applications',
+  [SdkModels.ResourceType.Cronjob]: 'Cron Jobs',
+  [SdkModels.ResourceType.Daemon]: 'Daemons',
+  [SdkModels.ResourceType.NetworkRule]: 'Network Rules',
+  [SdkModels.ResourceType.Service]: 'Services',
+  [SdkModels.ResourceType.SshKey]: 'SSH Keys',
+  [SdkModels.ResourceType.SslCertificate]: 'SSL Certificates',
+  [SdkModels.ResourceType.Server]: 'Servers',
+  [SdkModels.ResourceType.Network]: 'Networks',
+  [SdkModels.ResourceType.Subnet]: 'Subnets',
+  [SdkModels.ResourceType.Deployment]: 'Deployments',
+} as const
 
 const resourceTypeToIconMapper: Readonly<Record<ResourceTypesInApi, IconType>> =
   {
@@ -235,4 +248,5 @@ export {
   resourceTypeMapper,
   resourceTypeToIconColorMapper,
   resourceTypeHumanReadableFromSdk,
+  resourceTypeHumanReadableFromSdkPlural,
 }

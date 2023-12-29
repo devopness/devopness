@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { BreadcrumbsStyleType } from '../breadcrumb'
@@ -25,7 +26,6 @@ import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
 import type { ServiceActions } from 'src/services/hooks/service'
-import useStaticResourceType from 'src/services/hooks/staticResourceType'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 

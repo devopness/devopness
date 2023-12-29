@@ -1,13 +1,12 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../../devopness/api'
+import devopnessApi from '../../../devopness/api'
 import type { MutateNetworkRuleFormData } from 'src/pages/NetworkRules/New'
 
 const fetcher = async () =>
   devopnessApi.static.networkRuleOptions.getStaticNetworkRuleOptions()
 
-// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 function useStaticNetworkRules(
   fetch: boolean = true,
   key: string = 'static/network-rules',

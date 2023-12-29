@@ -3,12 +3,12 @@ import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { useStaticApplications } from '@hooks/static'
 
 import { Text, Label } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useStaticApplications } from 'src/services/hooks/staticApplications'
 import { isDefined } from 'src/utils/type-guards'
 
 type StackStepFormData = {

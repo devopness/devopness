@@ -1,14 +1,17 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { rest } from 'msw'
+import path from 'path'
 
 import {
   cloudProviderServiceCodeDigitalOceanResponseMock,
   cloudProviderServiceCodeGCPResponseMock,
   cloudProviderServiceOptionsAWSResponseMock,
 } from './responseMock'
+import { BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS } from './utils'
+import { BASE_URL } from 'src/services/devopness/api'
 
 export const getCloudProviderServiceOptionsStatic = rest.get(
-  `${process.env.DEVOPNESS_URL_API}/static/cloud-provider-service-options/:cloudProviderServiceCode`,
+  path.join(BASE_URL, BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS),
   (req, res, ctx) => {
     switch (req.params.cloudProviderServiceCode) {
       case SdkModels.CloudProviderServiceCode.AwsEc2:

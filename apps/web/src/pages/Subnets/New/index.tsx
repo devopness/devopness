@@ -4,6 +4,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticCloudProviderServices } from '@hooks/static'
 import type { RouteComponentProps } from '@reach/router'
 
 import { CidrBlockStep } from './CidrBlockStep'
@@ -20,7 +21,6 @@ import useLocation from 'src/hooks/useLocation'
 import useCredential from 'src/services/hooks/credential'
 import useCredentials from 'src/services/hooks/credentials'
 import { useNetwork } from 'src/services/hooks/network/network'
-import { useStaticCloudProviderServices } from 'src/services/hooks/staticCloudProviderServices'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
 

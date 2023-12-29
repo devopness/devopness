@@ -3,14 +3,12 @@ import { renderHook } from '@testing-library/react-hooks'
 import { rest } from 'msw'
 import path from 'path'
 import { serverOptionsStaticMock } from 'tests-utils/msw/static/server-options/responseMock'
-import {
-  BASE_ENDPOINT_GET_SERVER_OPTIONS,
-  BASE_URL,
-} from 'tests-utils/msw/static/server-options/utils'
+import { BASE_ENDPOINT_GET_SERVER_OPTIONS } from 'tests-utils/msw/static/server-options/utils'
 import server from 'tests-utils/server'
 import { requestSpy } from 'tests/setupTests'
 
 import { useStaticServer } from '.'
+import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticServer', () => {
   it('should return data correctly', async () => {

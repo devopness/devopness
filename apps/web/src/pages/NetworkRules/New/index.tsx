@@ -4,6 +4,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticNetworkRules } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 
 import type { BuildingStepFormData } from './BuildingStep'
@@ -13,7 +14,6 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
-import { useStaticNetworkRules } from 'src/services/hooks/staticNetworkRules'
 import type { WithOptional } from 'src/utils/type-guards'
 
 type MutateNetworkRuleFormData = BuildingStepFormData

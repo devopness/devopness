@@ -64,10 +64,12 @@ function CidrBlock({
               block = parse(value)
               parentNetwork = parse(props?.parentNetwork || block.cidr)
 
+              // @ts-ignore - This package is not typed
               const maximum = stringifyIp({
                 number: parentNetwork.end,
                 version: 4,
               })
+              // @ts-ignore - This package is not typed
               const minimum = stringifyIp({
                 number: parentNetwork.start,
                 version: 4,

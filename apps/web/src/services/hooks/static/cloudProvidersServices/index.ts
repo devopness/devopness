@@ -2,8 +2,9 @@ import type { SdkModels, ApiResponse } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from '../../../devopness/api'
 import type { OptionProps } from 'src/components/Forms'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async (
   cloudProviderServiceCode: SdkModels.CloudProviderServiceCode
@@ -12,23 +13,21 @@ const fetcher = async (
     cloudProviderServiceCode
   )
 
-// TODO: move this hook to src/services/hooks/static, see: https://devopness.atlassian.net/browse/DVN-13217
 function useStaticCloudProviderServices(
   cloudProviderServiceCode:
     | SdkModels.ServerCloudServiceCode
     | SdkModels.CloudProviderServiceCode
     | undefined,
+  key = 'static/cloud-providers-services',
   options: SWRConfiguration = {}
 ) {
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.CloudProviderService>
   >(
-    cloudProviderServiceCode
-      ? [
-          cloudProviderServiceCode,
-          `static/cloud-providers-services`,
-        ]
-      : undefined,
+    handleFetchSWR(Boolean(cloudProviderServiceCode), [
+      cloudProviderServiceCode,
+      key,
+    ]),
     fetcher,
     options
   )

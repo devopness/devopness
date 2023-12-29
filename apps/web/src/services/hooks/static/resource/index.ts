@@ -1,8 +1,11 @@
+import {
+  useStaticApplications,
+  useStaticServices,
+  useStaticServer,
+} from '@hooks/static'
+
 import type { ResourceType } from 'src/constants/resourceTypes'
 import type { ResourceTypesVariableSupport } from 'src/pages/Variables/utils'
-import { useStaticServer } from 'src/services/hooks/static'
-import { useStaticApplications } from 'src/services/hooks/staticApplications'
-import { useStaticServices } from 'src/services/hooks/staticServices'
 
 type ResourceTypeStatic = Extract<ResourceType, ResourceTypesVariableSupport>
 function useStaticResources(resourceType: ResourceTypeStatic) {
@@ -11,6 +14,9 @@ function useStaticResources(resourceType: ResourceTypeStatic) {
     expectedResource: ResourceType
   ) => resourceName === expectedResource
 
+  // Maybe a better way to improve the performance is return the hook directly (only function memory reference) without execute it
+  // Because in this way, we are executing all hooks even if we don't need it, we only returning one of them
+  // TODO: Check if this is a good idea and refactor it
   const applicationHook = useStaticApplications(
     shouldFetchResource(resourceType, 'application')
   )
@@ -35,3 +41,4 @@ function useStaticResource<Resource extends ResourceTypeStatic>(
 }
 
 export { useStaticResource }
+export type { ResourceTypeStatic }
