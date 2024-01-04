@@ -63,7 +63,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
   return (
     <>
       <Text
-        title="Assemble and Kick-off settings"
+        title="Define build configuration"
         subTitle={`
         Inform how to gather and build the resources into your application to start
         it in the way you want it.
@@ -104,8 +104,8 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         value="Entrypoint / Startup command"
         help
         helpValue={`
-        Usually in static applications a index file but depending on how
-        you've structured your app you may use a custom startup command or custom file.
+        Usually, in static applications, an index file is used. 
+        However, depending on your app's structure, you may use a custom startup command or a custom file.
       `}
       />
       <Input

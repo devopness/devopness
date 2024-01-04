@@ -39,10 +39,10 @@ function StructureStep({ application }: StructureStepPageProps) {
   return (
     <>
       <Text
-        title={`Define your repository's directory layout!`}
+        title={`Define your repository's directory layout`}
         subTitle={`
-        Here you can define the directory structure to contemplate
-        the specifics that your deployment and public files may need.
+        Define the directory structure to contemplate the specifics 
+        that your deployment and public files may need.
       `}
       />
 

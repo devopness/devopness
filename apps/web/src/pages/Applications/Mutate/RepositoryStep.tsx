@@ -191,8 +191,8 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       <Text
         title="Connect your code!"
         subTitle={`
-        To create an application on devopness you need to grant access
-        to your code provider account with the desired repository of your solution.
+        Grant access to your code provider account containing the desired 
+        repository of your solution to create an application on Devopness.
       `}
       />
 

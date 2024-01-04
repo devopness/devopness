@@ -247,7 +247,7 @@ function StackStep({ application }: StackStepPageProps) {
   return (
     <>
       <Text
-        title="What technologies your application is built on?"
+        title="Select your application technologies"
         subTitle={`
         Enter the name and technological specifications of
         your application and Devopness will provide the setup
