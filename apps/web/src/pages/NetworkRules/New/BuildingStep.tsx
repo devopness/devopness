@@ -67,7 +67,7 @@ function BuildingStep({
   return (
     <>
       <Text
-        title="Easily add new network rules to your firewall"
+        title="Add new network rules to your firewall"
         subTitle={`
           When creating your network rules, you define which ports will open on
           servers, or if you want to restrict the opening of a port through a specific IP.
