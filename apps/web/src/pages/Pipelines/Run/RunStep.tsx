@@ -31,10 +31,14 @@ type RunStepFormData = PrepareStepFormData
 type RunStepProps = {
   basePath: string
   environmentId: string
-  lastCommit?: Pick<SdkModels.ActionDeploymentCommit, 'hash'>
+  lastDeployedCommit?: Pick<SdkModels.ActionDeploymentCommit, 'hash'>
 }
 
-function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
+function RunStep({
+  basePath,
+  environmentId,
+  lastDeployedCommit,
+}: RunStepProps) {
   const {
     pipeline: pipelineField,
     source_type: sourceTypeField,
@@ -70,6 +74,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
               Omit<SdkModels.Commit, keyof SdkModels.RepositoryTagCommit>
             >)
         : undefined
+      : typeof sourceRefField === 'string'
+      ? { hash: sourceRefField }
       : undefined
 
   return (
@@ -126,7 +132,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
               />
               {isDefined(sourceRefCommit) && (
                 <>
-                  {isDefined(sourceRefCommit.url) &&
+                  {'url' in sourceRefCommit &&
+                    isDefined(sourceRefCommit.url) &&
                     isDefined(sourceRefCommit.hash) && (
                       <ReviewContentComponent
                         content={
@@ -150,7 +157,8 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
                         iconColor={getColor('tailwind.gray.DEFAULT')}
                       />
                     )}
-                  {isDefined(sourceRefCommit.committed_at) &&
+                  {'committed_at' in sourceRefCommit &&
+                    isDefined(sourceRefCommit.committed_at) &&
                     isDefined(sourceRefCommit.author_name) && (
                       <ReviewContentComponent
                         content={
@@ -168,9 +176,9 @@ function RunStep({ basePath, environmentId, lastCommit }: RunStepProps) {
                 </>
               )}
             </ReviewBoxComponent>
-            {isDefined(lastCommit) &&
+            {isDefined(lastDeployedCommit) &&
               isDefined(sourceRefCommit) &&
-              lastCommit.hash == sourceRefCommit.hash && (
+              lastDeployedCommit.hash.startsWith(sourceRefCommit.hash) && (
                 <BranchInformationAlert>
                   <ContentIcon
                     backgroundColor={getColor('tailwind.transparent')}

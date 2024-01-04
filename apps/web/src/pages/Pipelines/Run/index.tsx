@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
@@ -118,16 +118,18 @@ function RunPipeline({
   })
   const { data: resourceData, isLoading: isLoadingResourceData } =
     resources[pipelineResourceType]
-  const lastDeployment =
+  const lastLiveDeploymentActionData =
     isDefined(resourceData) && 'last_deployments' in resourceData
-      ? resourceData.last_deployments.live?.action_data?.deployment
+      ? resourceData.last_deployments.live?.action_data
       : undefined
+  const lastDeployedCommit = lastLiveDeploymentActionData?.commit
   const { data: repository, isLoading: isLoadingRepository } =
     useRepositoryByApplication(
       isApplication && deployVariable ? int(pipelineResourceId) : undefined,
       currentPage,
       {
         onSuccess: ({ data: repository }) => {
+          const lastDeployment = lastLiveDeploymentActionData?.deployment
           if (!isDefined(lastDeployment)) return
 
           const lastDeployedRef =
@@ -178,19 +180,6 @@ function RunPipeline({
         revalidateOnReconnect: false,
       }
     )
-  const lastCommit = useMemo(
-    () =>
-      isDefined(lastDeployment) && isDefined(repository)
-        ? repository.branches.find(
-            (branch) => branch.name === lastDeployment.source_ref
-          ) ||
-          repository.tags.find((tag) => tag.name === lastDeployment.source_ref)
-        : undefined,
-    [
-      repository,
-      lastDeployment,
-    ]
-  )?.commit
 
   const {
     data: resourcePipelines,
@@ -261,7 +250,7 @@ function RunPipeline({
         <RunStep
           environmentId={environmentId}
           basePath={resourceDetailsPath}
-          lastCommit={lastCommit}
+          lastDeployedCommit={lastDeployedCommit}
         />
       ),
       validateFields: [],
