@@ -72,5 +72,11 @@ export default {
       },
     ],
     helpLink: 'http://www.devopness.com/docs-embed',
+    settings: {
+      pipelines: true,
+      linked_resources: true,
+      configuration_files: true,
+      variables: true,
+    }
   },
 } as Meta<Parameters<typeof SubMenu>[0]>

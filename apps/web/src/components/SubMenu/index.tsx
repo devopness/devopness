@@ -19,7 +19,6 @@ import FlexContainer from 'src/components/Container/Flex'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { IconLoader } from 'src/helpers/iconLoader'
-import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -64,6 +63,13 @@ interface SubMenuProps {
    * URL to load help docs
    */
   helpLink: string
+  navigateCallback?: (path: string) => void
+  settings?: {
+    pipelines?: boolean
+    linked_resources?: boolean
+    configuration_files?: boolean
+    variables?: boolean
+  }
 }
 
 function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
@@ -154,7 +160,13 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
   return <>{...generatedButtons}</>
 }
 
-function SubMenu({ navigateCrumbs, navigateButtons, helpLink }: SubMenuProps) {
+function SubMenu({
+  navigateCrumbs,
+  navigateButtons,
+  helpLink,
+  navigateCallback = () => null,
+  settings,
+}: SubMenuProps) {
   const [
     anchorEl,
     setAnchorEl,
@@ -197,6 +209,61 @@ function SubMenu({ navigateCrumbs, navigateButtons, helpLink }: SubMenuProps) {
           )}
       </NavigateWrapper>
       <ButtonsWrapper>
+        {isDefined(settings) && (
+          <TooltipButtonWrapper
+            cursor="auto"
+            margin="0 0 0 15px"
+          >
+            <Dropdown
+              id="dropdown_submenu_settings"
+              label="settings"
+              variation={Variation.DefaultButton}
+              anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'left',
+              }}
+              buttonProps={{
+                revertOrientation: true,
+                buttonType: ButtonType.OutlinedAuxiliary,
+                color: getColor('gray30'),
+              }}
+              items={(
+                [
+                  {
+                    key: 'pipelines',
+                    label: 'Pipelines',
+                    onClick: () => navigateCallback('pipelines'),
+                  },
+                  {
+                    key: 'linked_resources',
+                    label: 'Linked resources',
+                    onClick: () => navigateCallback('linked-resources'),
+                  },
+                  {
+                    key: 'configuration_files',
+                    label: 'Configuration files',
+                    onClick: () => navigateCallback('files'),
+                  },
+                  {
+                    key: 'variables',
+                    label: 'Variables',
+                    onClick: () => navigateCallback('variables'),
+                  },
+                ] satisfies Array<
+                  DropdownOption & {
+                    /**
+                     * settings key to determine whether to show, or not, this button
+                     */
+                    key: keyof NonNullable<SubMenuProps['settings']>
+                  }
+                >
+              )
+                // By default, all buttons will be hidden, use settings.{button_key} to enable them
+                .filter((button) => settings[button.key])
+                .map(({ key, ...dropdownOptions }) => dropdownOptions)}
+            />
+          </TooltipButtonWrapper>
+        )}
         <SubMenuButtons data={navigateButtons} />
         <HelpButtonWrapper
           id="simple-popover"
