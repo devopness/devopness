@@ -6,13 +6,11 @@ import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import { Analytics } from 'src/helpers/Analytics'
-import { IF } from 'src/helpers/conditions'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import Servers from 'src/pages/Servers'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
 
@@ -245,8 +243,6 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     environment,
   ])
 
-  const showData = environment?.id === parseInt(environmentId)
-
   useEffect(() => {
     if (!hasActiveServers) {
       Analytics.trackActionEvent('Environment Kickoff', {
@@ -258,26 +254,19 @@ function Modules({ projectId, environmentId }: ModulesProps) {
     hasActiveServers,
   ])
 
-  if (hasActiveServers || isLoading) {
+  if (isLoading)
     return (
       <CardContainer>
-        <IF
-          condition={!showData || isLoading}
-          component={[
-            Array.from(Array(7)).map((_, index) => (
-              <CardLoading key={`cardloading_${index}`} />
-            )),
-          ]}
-        />
-        <IF
-          condition={showData && !isLoading}
-          component={<ListCards environmentModules={environmentModules} />}
-        />
+        {Array.from(Array(7)).map((_, index) => (
+          <CardLoading key={`cardloading_${index}`} />
+        ))}
       </CardContainer>
     )
-  }
+
   return (
-    <Servers.NoActiveServers showServerList={!!environment?.servers?.length} />
+    <CardContainer>
+      <ListCards environmentModules={environmentModules} />
+    </CardContainer>
   )
 }
 

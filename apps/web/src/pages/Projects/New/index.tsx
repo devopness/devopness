@@ -3,6 +3,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@reach/router'
+import path from 'path'
 
 import FormStep from './FormStep'
 import { Container } from 'src/components/Forms'
@@ -48,7 +49,7 @@ function ProjectForm() {
         operation: 'create',
       })
 
-      navigateToTheProjectEnvironments(projectId, firstEnvironmentId)
+      navigateToTheProject(projectId)
     }
     const onError: Parameters<typeof add>[2] = (err) => {
       setFormError(err)
@@ -66,11 +67,8 @@ function ProjectForm() {
     navigate('../')
   }
 
-  const navigateToTheProjectEnvironments = (
-    projectId: number,
-    environmentId: number
-  ) => {
-    navigate(`/projects/${projectId}/environments/${environmentId}/edit`)
+  const navigateToTheProject = (projectId: number) => {
+    navigate(path.join('/projects', projectId.toString()))
   }
 
   const steppers: StepperDataProps<ProjectFormProps>[] = [
