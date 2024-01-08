@@ -74,7 +74,7 @@ function NewEnvironment({ projectId }: NewEnvironmentProps) {
   }
 
   const onCancel = (): void => {
-    navigate(-1)
+    navigate(`/projects/${projectId}/environments`)
   }
 
   const handleTypeOptions = () => {
