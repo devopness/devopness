@@ -224,6 +224,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+              configuration_files: true,
+              variables: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -234,32 +242,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, serviceId, 'actions')
               ),
-            },
-            {
-              color: getColor('gray30'),
-              label: 'SETTINGS',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Configuration files',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'files')
-                  ),
-                },
-                {
-                  label: 'Variables',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'variables')
-                  ),
-                },
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
-              ],
             },
             {
               label: 'ACTIONS',
@@ -323,16 +305,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   tooltip: handleTooltipRemoveOption(userPermissions),
                   disabled: !userPermissions.includes('service:delete'),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },

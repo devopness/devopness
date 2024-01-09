@@ -1,33 +1,10 @@
 import * as constants from './constants'
-import { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonProps } from 'src/components/SubMenu'
-import { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
-import { CreateActionProps } from 'src/helpers/redux'
+import type { CreateActionProps } from 'src/helpers/redux'
+import type { Route } from 'src/hooks/breadcrumb'
 
-type BreadcrumbStyle = {
-  borderColor: string
-  backgroundColor: string
-}
+type BreadcrumbDataType = Omit<Route['meta'], 'placeholder'>
 
-export interface BreadcrumbDataType {
-  /**
-   * Breadcrumbs settings
-   */
-  breadcrumbs: CrumbProps[]
-  /**
-   * Subcrumbs settings
-   */
-  subcrumbs: NavigateOptionProps[]
-  /**
-   * Button settings in the submenu
-   */
-  submenuButtons: SubMenuButtonProps[]
-  /**
-   * Breadcrumb style manually
-   */
-  breadcrumbsStyle: BreadcrumbStyle
-}
-export interface BreadcrumbStateType {
+interface BreadcrumbStateType {
   regex: string
   meta: BreadcrumbDataType
   path: string
@@ -35,7 +12,7 @@ export interface BreadcrumbStateType {
   isLoading: boolean
 }
 
-export const initialState: BreadcrumbStateType = {
+const initialState: BreadcrumbStateType = {
   isLoading: false,
   isValidating: false,
   regex: '',
@@ -51,6 +28,8 @@ export const initialState: BreadcrumbStateType = {
   },
 }
 
+export type { BreadcrumbDataType, BreadcrumbStateType }
+export { initialState }
 export default (state = initialState, action: CreateActionProps) => {
   switch (action.type) {
     case constants.SET_BREADCRUMB:

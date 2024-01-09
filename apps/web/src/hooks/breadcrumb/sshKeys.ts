@@ -257,6 +257,12 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -267,20 +273,6 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, sshKeyId, 'actions')
               ),
-            },
-            {
-              color: getColor('gray30'),
-              label: 'SETTINGS',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, sshKeyId, 'pipelines')
-                  ),
-                },
-              ],
             },
             {
               label: 'DEPLOY',
@@ -321,16 +313,6 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                     : 'Only users with required permissions can manage.',
                   disabled: !userPermissions.includes('ssh-key:delete'),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      sshKeyId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },

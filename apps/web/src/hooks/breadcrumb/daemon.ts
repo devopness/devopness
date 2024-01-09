@@ -170,6 +170,12 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -180,20 +186,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, daemonId, 'actions')
               ),
-            },
-            {
-              color: getColor('gray30'),
-              label: 'SETTINGS',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
-              ],
             },
             {
               label: 'DEPLOY',
@@ -234,16 +226,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                     : 'Only users with required permissions can manage.',
                   disabled: !userPermissions.includes('daemon:delete'),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      daemonId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },

@@ -199,6 +199,12 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -209,20 +215,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, networkRuleId, 'actions')
               ),
-            },
-            {
-              color: getColor('gray30'),
-              label: 'SETTINGS',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
-              ],
             },
             {
               label: 'DEPLOY',
@@ -269,16 +261,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                     : 'Only users with required permissions can manage.',
                   disabled: !userPermissions.includes('network-rule:delete'),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkRuleId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },

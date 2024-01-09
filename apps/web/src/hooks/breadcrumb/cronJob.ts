@@ -206,6 +206,12 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -216,20 +222,6 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, cronJobId, 'actions')
               ),
-            },
-            {
-              color: getColor('gray30'),
-              label: 'SETTINGS',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
-                  ),
-                },
-              ],
             },
             {
               label: 'DEPLOY',
@@ -274,16 +266,6 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   tooltip: handleTooltipRemoveOption({ userPermissions }),
                   disabled: !userPermissions?.includes('cronjob:delete'),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      cronJobId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },

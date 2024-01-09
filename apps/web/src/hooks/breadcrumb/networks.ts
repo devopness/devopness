@@ -251,6 +251,12 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -259,20 +265,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, networkId, 'actions')
               ),
-            },
-            {
-              label: 'SETTINGS',
-              color: getColor('gray30'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
-              ],
             },
             {
               label: 'SUBNETS',
@@ -303,16 +295,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                     path.join(data.navigateBasePath, networkId, 'remove')
                   ),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },
@@ -1380,6 +1362,12 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -1394,26 +1382,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   'actions'
                 )
               ),
-            },
-            {
-              label: 'SETTINGS',
-              color: getColor('gray30'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines'
-                    )
-                  ),
-                },
-              ],
             },
             {
               label: 'DEPLOY',
@@ -1447,18 +1415,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                     )
                   ),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },

@@ -1,7 +1,8 @@
 import type { PropsWithChildren } from 'react'
 import React, { Suspense, useEffect } from 'react'
 
-import { navigate } from '@reach/router'
+import { useNavigate } from '@reach/router'
+import path from 'path'
 
 import Avatar from '../wrappers/RouterNavigate/Avatar'
 import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
@@ -19,11 +20,8 @@ import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 
 interface PrivatePageProps {}
 
-const navigateToProjects = () => {
-  navigate('/projects/')
-}
-
 function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
+  const navigate = useNavigate()
   const { isPolling, startPolling, stopPolling } = useActions()
   const { profile, fetchProfile } = useProfile()
   /** call old breadcrumb hook while transitioning to the new pattern
@@ -68,11 +66,17 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             currentBreadcrumb.meta.breadcrumbs.length > 1
           }
           theme={ImageThemes.Purple}
-          imageOnClick={navigateToProjects}
+          imageOnClick={() => {
+            navigate('/projects/')
+          }}
         />
         <Submenu
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
           navigateButtons={currentBreadcrumb.meta.submenuButtons}
+          {...currentBreadcrumb.meta.submenu}
+          navigateCallback={(pathname: string) =>
+            navigate(path.join(location.pathname, pathname))
+          }
           helpLink={buildHelpLinkFromUrl()}
         />
       </Nav>

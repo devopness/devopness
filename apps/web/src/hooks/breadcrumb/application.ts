@@ -383,33 +383,15 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
-          submenuButtons: [
-            {
-              color: getColor('gray30'),
-              label: 'SETTINGS',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Configuration files',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'files')
-                  ),
-                },
-                {
-                  label: 'Variables',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'variables')
-                  ),
-                },
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
-              ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+              configuration_files: true,
+              variables: true,
             },
+          },
+          submenuButtons: [
             {
               title:
                 (data.applicationSslState === 'inaccessible' &&
@@ -513,16 +495,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                     : 'Only users with required permissions can manage.',
                   disabled: !userPermissions.includes('application:delete'),
                   color: Colors.failed,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },
@@ -1380,6 +1352,12 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: data.applicationActionOptions,
             },
           ],
+          submenu: {
+            settings: {
+              pipelines: true,
+              linked_resources: true,
+            },
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -1396,26 +1374,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   'actions'
                 )
               ),
-            },
-            {
-              color: getColor('gray30'),
-              label: 'SETTINGS',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines'
-                    )
-                  ),
-                },
-              ],
             },
             {
               label: 'DEPLOY',
@@ -1458,18 +1416,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   tooltip: !userPermissions.includes('application:update')
                     ? 'Only users with required permissions can manage'
                     : undefined,
-                },
-                {
-                  label: 'Linked resources',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'linked-resources'
-                    )
-                  ),
                 },
               ],
             },

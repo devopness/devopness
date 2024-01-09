@@ -292,6 +292,6 @@ function SubMenu({
 
 export default SubMenu
 
-export type { SubMenuButtonProps }
+export type { SubMenuButtonProps, SubMenuProps }
 
 export { SubMenuButtonType }

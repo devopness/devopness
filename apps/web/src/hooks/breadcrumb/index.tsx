@@ -5,7 +5,7 @@ import path from 'path'
 
 import type { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import type { DropdownOption } from 'src/components/Dropdown'
-import type { SubMenuButtonProps } from 'src/components/SubMenu'
+import type { SubMenuButtonProps, SubMenuProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -42,6 +42,10 @@ interface Route {
      * Subcrumbs settings
      */
     subcrumbs: NavigateOptionProps[]
+    /**
+     * Submenu settings
+     */
+    submenu?: Pick<SubMenuProps, 'settings'>
     /**
      * Button settings in the submenu
      */
@@ -558,7 +562,6 @@ function getPipelineIdFromParams({
   if (params.subResourceType === 'pipelines') return params.subResourceId
   return undefined
 }
-
 
 export type { BreadcrumbGenerator, Route, BreadcrumbsStyleType }
 
