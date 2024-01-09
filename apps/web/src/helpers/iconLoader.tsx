@@ -202,19 +202,26 @@ const iconLoader = (
     case 'icon':
       const IconElement = Icon.component
       return (
-        <IconElement
-          aria-label={label || ''}
-          opacity={opacity}
-          size={size}
-          color={color}
-        />
+        <div
+          style={{
+            width: size,
+            height: size,
+          }}
+        >
+          <IconElement
+            aria-label={label || ''}
+            opacity={opacity}
+            size={size}
+            color={color}
+          />
+        </div>
       )
     case 'image':
       return (
         <img
           aria-label={label || ''}
-          width={`${size || 12}px`}
-          height={`${size || 12}px`}
+          width={`${Math.max(size, 12)}px`}
+          height={`${Math.max(size, 12)}px`}
           src={Icon.component}
         />
       )
@@ -222,8 +229,8 @@ const iconLoader = (
       return (
         <img
           aria-label={label || ''}
-          width={`${size || 12}px`}
-          height={`${size || 12}px`}
+          width={`${Math.max(size, 12)}px`}
+          height={`${Math.max(size, 12)}px`}
           src={getImageAssetURLFor(`icons_svgs/${accessorName}.svg`)}
         />
       )

@@ -36,7 +36,6 @@ const backgroundColor = (buttonType?: string, custom?: CustomButton) => {
 const getTextColor = (buttonType?: string, custom?: CustomButton) => {
   switch (buttonType) {
     case 'borderless':
-      return getColor('primary')
     case 'outlinedSecondary':
     case 'outlinedAuxiliary':
       return custom?.color || getColor('primary')
@@ -86,27 +85,20 @@ const getTypeSize = (typeSize?: string) => {
 }
 
 export const ContentLoading = styled.div<ButtonProps>`
-  ${({ revertOrientation }) => css`
+  ${({ noIconMargin, revertOrientation }) => css`
     width: 16px;
     height: 16px;
-    ${revertOrientation ? 'margin-left: 10px' : 'margin-right: 10px'}
+    ${noIconMargin
+      ? ''
+      : revertOrientation
+      ? 'margin-left: 10px;'
+      : 'margin-right: 10px;'}
   `}
 `
 
-export const ContentIcon = styled.div<ButtonProps>`
-  ${() => css`
-    width: 16px;
-    height: 16px;
-  `}
-`
-export const Label = styled.span<{
-  hasIcon: boolean
-  revertOrientation: boolean
-}>`
-  ${({ revertOrientation, hasIcon }) => css`
-    ${hasIcon && (revertOrientation ? 'margin-right: 9px' : 'margin-left: 9px')}
-  `}
-`
+export const ContentIcon = ContentLoading
+
+export const Label = styled.span``
 
 export const WrapperButtons = styled.div<StyledProps>`
   ${({ alignEnd }) => css`

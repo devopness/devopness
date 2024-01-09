@@ -18,14 +18,15 @@ import {
 } from './styled'
 import Tooltip from 'src/components/Tooltip'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
+import { isDefined } from 'src/utils/type-guards'
 
-export enum Colors {
+enum Colors {
   failed = '#FD595C',
   gray40 = '#2E374E',
   primary = '#786EFD',
 }
 
-export interface DropdownOption {
+interface DropdownOption {
   /**
    * Used only to separate items
    * */
@@ -53,12 +54,12 @@ export interface DropdownOption {
   color?: Colors
 }
 
-export enum Variation {
+enum Variation {
   DefaultButton = 'defaultButton',
   ClickableContainer = 'clickableContainer',
 }
 
-export interface DropdownProps {
+interface DropdownProps {
   /**
    * This is the point on the anchor where the popover's
    * `anchorEl` will attach to. This is not used when the
@@ -119,6 +120,7 @@ export interface DropdownProps {
    */
   handleOptionClicked?: (itemClicked: DropdownOption) => void
   hideDropdownIcon?: boolean
+  hideLabel?: boolean
   tooltip?: { value: string }
 }
 
@@ -144,12 +146,16 @@ function Dropdown({
         >
           <Button
             noMargin
+            noIconMargin={isDefined(buttonProps?.icon)}
             typeSize="medium"
-            icon={!props.hideDropdownIcon ? dropdownIcon : null}
             {...buttonProps}
+            icon={!props.hideDropdownIcon ? dropdownIcon : null}
             {...popupTrigger}
           >
-            {buttonProps?.icon ? null : props?.label || 'Open Popover'}
+            {!props.hideLabel ? props?.label || 'Open Popover' : null}
+            {isDefined(buttonProps?.icon)
+              ? iconLoader(buttonProps.icon, 16)
+              : null}
           </Button>
         </ConditionalWrapper>
       )
@@ -250,4 +256,6 @@ function Dropdown({
   )
 }
 
+export type { DropdownOption, DropdownProps }
+export { Colors, Variation }
 export default memo(Dropdown)

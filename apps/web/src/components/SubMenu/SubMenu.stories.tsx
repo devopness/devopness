@@ -1,13 +1,9 @@
-import React from 'react'
-
-import type { Meta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 
 import SubMenu, { SubMenuButtonType } from './'
 import { ButtonType } from 'src/components/Button'
 
-function Default(args: any) {
-  return <SubMenu {...args} />
-}
+const Default: StoryObj<Parameters<typeof SubMenu>[0]> = {}
 
 export { Default }
 
@@ -77,6 +73,23 @@ export default {
       linked_resources: true,
       configuration_files: true,
       variables: true,
-    }
+      errors: {
+        message: 'Delete the erros object to enable settings',
+      },
+    },
+    edit: {
+      enable: true, // Disable this bool or delete this object to hide edit
+      errors: {
+        message: 'Delete the errors object to enable edit',
+      },
+    },
+    remove: {
+      enable: true, // Disable this bool or delete this object to hide remove
+      errors: {
+        message: 'Delete the errors object to enable edit',
+      },
+    },
+    navigateCallback: (pathname: string) =>
+      alert(`Navigate attempt to /${pathname}`),
   },
 } as Meta<Parameters<typeof SubMenu>[0]>

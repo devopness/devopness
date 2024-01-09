@@ -4,7 +4,7 @@ import { getColor } from '../../helpers/theme'
 
 interface TooltipButtonWrapperProps {
   cursor: 'not-allowed' | 'auto'
-  margin: string
+  padding: string
 }
 
 export const Container = styled.div`
@@ -15,8 +15,8 @@ export const Container = styled.div`
   width: 100%;
   height: 42px;
   top: 107px;
-  background-color: ${getColor('white')};
-  border-bottom: 1px solid ${getColor('stroke')};
+  background-color: ${getColor('tailwind.white')};
+  border-bottom: 1px solid ${getColor('tailwind.gray.250')};
   padding: 0 30px;
   box-sizing: border-box;
   position: sticky;
@@ -38,7 +38,7 @@ export const ButtonsWrapper = styled.div`
 
 export const TooltipButtonWrapper = styled.div<TooltipButtonWrapperProps>`
   cursor: ${({ cursor }) => cursor};
-  margin: ${({ margin }) => margin};
+  padding: ${({ padding }) => padding};
 `
 
 export const HelpButtonWrapper = styled.div`

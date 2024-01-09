@@ -1,19 +1,21 @@
 import type { ButtonHTMLAttributes } from 'react'
-import React, { memo } from 'react'
+import React from 'react'
 
 import { BaseButton, ContentLoading, ContentIcon, Label } from './styled'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-export enum ButtonType {
+import { typedMemo } from 'src/utils/type-guards'
+
+enum ButtonType {
   Borderless = 'borderless',
   OutlinedSecondary = 'outlinedSecondary',
   OutlinedAuxiliary = 'outlinedAuxiliary',
   Primary = 'Default',
 }
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
    * By default the button component is 34px high, the "typeSize" property contains
    * the "medium" variation that changes to 27px
@@ -53,6 +55,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * */
   noMargin?: boolean
   /**
+   * The button component has a 10px margin on its sides, to remove activate the "noIconMargin" property
+   * */
+  noIconMargin?: boolean
+  /**
    * The button component has a 15px padding on its sides, to remove activate the "noPadding" property
    * */
   noPadding?: boolean
@@ -67,9 +73,9 @@ const getTextColor = (buttonType?: string) => {
     case 'borderless':
     case 'outlinedSecondary':
     case 'outlinedAuxiliary':
-      return getColor('primary')
+      return getColor('tailwind.purple.500')
     default:
-      return getColor('white')
+      return getColor('tailwind.white')
   }
 }
 
@@ -88,10 +94,14 @@ function Button({
   children,
   revertOrientation = false,
   noMargin,
+  noIconMargin,
   noPointerEvents,
   ...props
 }: ButtonProps) {
-  const handleLoadingAndIcons = (revertOrientation: boolean = false) => {
+  const handleLoadingAndIcons = ({
+    noIconMargin = false,
+    revertOrientation = false,
+  }) => {
     if (loading) {
       return (
         <ContentLoading
@@ -112,6 +122,7 @@ function Button({
           data-testid="icon"
           icon={icon}
           revertOrientation={revertOrientation}
+          noIconMargin={noIconMargin}
         >
           {iconLoader(icon, 16)}
         </ContentIcon>
@@ -142,18 +153,13 @@ function Button({
       tabIndex={tabIndex}
       {...props}
     >
-      {(loading || icon) && handleLoadingAndIcons(revertOrientation)}
-      {children && (
-        <Label
-          revertOrientation={revertOrientation}
-          hasIcon={!!icon}
-          className="translate"
-        >
-          {children}
-        </Label>
-      )}
+      {(loading || icon) &&
+        handleLoadingAndIcons({ noIconMargin, revertOrientation })}
+      {children && <Label className="translate">{children}</Label>}
     </BaseButton>
   )
 }
 
-export default memo(Button)
+export type { ButtonProps }
+export { ButtonType }
+export default typedMemo(Button)
