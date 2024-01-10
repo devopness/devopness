@@ -204,6 +204,8 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               pipelines: true,
               linked_resources: true,
             },
+            edit: true,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -224,45 +226,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                 path.join(data.navigateBasePath, networkRuleId, 'run-pipeline'),
                 { state: { pipeline: JSON.stringify(pipeline) } }
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: handleAllowEdit(networkRule, userPermissions)
-                    .allowEdit
-                    ? navigateTo(
-                        path.join(data.navigateBasePath, networkRuleId, 'edit')
-                      )
-                    : undefined,
-                  tooltip: handleAllowEdit(networkRule, userPermissions)
-                    .allowEditTooltip,
-                  disabled: !handleAllowEdit(networkRule, userPermissions)
-                    .allowEdit,
-                },
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('network-rule:delete')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          networkRuleId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('network-rule:delete')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('network-rule:delete'),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -875,6 +838,11 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               label: 'DEPLOY',
@@ -897,40 +865,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkRuleId,
-                      'pipelines',
-                      pipelineId,
-                      'edit'
-                    )
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkRuleId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },

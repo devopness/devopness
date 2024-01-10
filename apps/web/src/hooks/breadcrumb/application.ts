@@ -390,6 +390,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               configuration_files: true,
               variables: true,
             },
+            edit: true,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -459,44 +461,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('application:update')
-                    ? navigateTo(
-                        path.join(data.navigateBasePath, applicationId, 'edit')
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('application:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('application:update'),
-                },
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('application:delete')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('application:delete')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('application:delete'),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -772,54 +736,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: data.applicationActionOptions,
             },
           ],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('application:update')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'files',
-                          configFileId,
-                          'edit'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('application:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('application:update'),
-                },
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('application:delete')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'files',
-                          configFileId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('application:delete')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('application:delete'),
-                  color: Colors.failed,
-                },
-              ],
-            },
-          ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
         },
       }),
     },
@@ -1072,6 +993,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: data.applicationActionOptions,
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
@@ -1079,52 +1005,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('application:update')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'variables',
-                          variableId,
-                          'edit'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('application:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('application:update'),
-                },
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('application:delete')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'variables',
-                          variableId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('application:delete')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('application:delete'),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -1357,6 +1237,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               pipelines: true,
               linked_resources: true,
             },
+            edit: false,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -1388,36 +1270,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   'run-pipeline'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Remove',
-                  disabled:
-                    !!sslCertificateId ||
-                    !userPermissions.includes('application:update'),
-                  onClick: userPermissions.includes('application:update')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'ssl-certificates',
-                          sslCertificateId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  color: Colors.failed,
-                  tooltip: !userPermissions.includes('application:update')
-                    ? 'Only users with required permissions can manage'
-                    : undefined,
-                },
-              ],
             },
           ],
         },
@@ -1719,6 +1571,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
@@ -1750,44 +1607,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 ),
                 { state: { pipeline } }
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines',
-                      pipelineId,
-                      'edit'
-                    )
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -2560,6 +2379,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               buttonType: ButtonType.OutlinedAuxiliary,
@@ -2582,52 +2406,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              tooltip: { value: 'More' },
-              hideDropdownIcon: true,
-              icon: 'more',
-              list: [
-                {
-                  disabled: !userPermissions.includes('application:update'),
-                  label: 'Edit',
-                  onClick: userPermissions.includes('application:update')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'pipelines',
-                          pipelineId,
-                          'edit'
-                        )
-                      )
-                    : undefined,
-                  tooltip: !userPermissions.includes('application:update')
-                    ? 'Only users with required permissions can manage.'
-                    : undefined,
-                },
-                {
-                  disabled: !userPermissions.includes('application:delete'),
-                  label: 'Remove',
-                  color: Colors.failed,
-                  onClick: userPermissions.includes('application:delete')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          applicationId,
-                          'pipelines',
-                          pipelineId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  tooltip: !userPermissions.includes('application:delete')
-                    ? 'Only users with required permissions can manage.'
-                    : undefined,
-                },
-              ],
             },
           ],
         },

@@ -45,11 +45,15 @@ interface Route {
     /**
      * Submenu settings
      */
-    submenu?: Pick<SubMenuProps, 'settings'>
+    submenu?: {
+      settings?: SubMenuProps['settings'] | false
+      edit?: boolean
+      remove?: boolean
+    }
     /**
      * Button settings in the submenu
      */
-    submenuButtons: SubMenuButtonProps[]
+    submenuButtons?: SubMenuButtonProps[]
     /**
      * Breadcrumb style manually
      */

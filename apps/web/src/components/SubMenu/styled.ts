@@ -2,9 +2,9 @@ import styled from 'styled-components'
 
 import { getColor } from '../../helpers/theme'
 
-interface TooltipButtonWrapperProps {
+interface WrapperDivProps {
   cursor: 'not-allowed' | 'auto'
-  padding: string
+  padding?: string
 }
 
 export const Container = styled.div`
@@ -36,7 +36,7 @@ export const ButtonsWrapper = styled.div`
   align-items: center;
 `
 
-export const TooltipButtonWrapper = styled.div<TooltipButtonWrapperProps>`
+export const WrapperDiv = styled.div<WrapperDivProps>`
   cursor: ${({ cursor }) => cursor};
   padding: ${({ padding }) => padding};
 `

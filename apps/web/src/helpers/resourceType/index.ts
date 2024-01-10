@@ -1,0 +1,119 @@
+import type {
+  DevopnessResourceType,
+  ResourceType,
+} from 'src/constants/resourceTypes'
+import type { MODEL_OPERATIONS } from 'src/helpers/pageHelpUrl'
+import {
+  PUBLIC_ROUTES,
+  OPERATIONS_ON_EXISTING_INSTANCE,
+  CHILD_MODELS,
+} from 'src/helpers/pageHelpUrl'
+import {
+  isResourceId as isModelId,
+  singularizeResourceType as singularizeModelName,
+} from 'src/helpers/pageTitle'
+import { isDefined } from 'src/utils/type-guards'
+
+const NON_RESOURCE_ROUTES = [
+  ...PUBLIC_ROUTES,
+  '404',
+  'billing',
+] as const
+
+const PROFILE_RESOURCE_TYPES = [
+  'cloud-provider',
+  'source-provider',
+  'invitation',
+] as const satisfies DevopnessResourceType[]
+
+const ACTION_SUFFIXES = [
+  'actions',
+  'targets',
+]
+
+const LINKED_RESOURCES_OPERATIONS = [
+  'link',
+  'unlink',
+] as const satisfies MODEL_OPERATIONS[]
+
+const RESOURCE_SETTINGS_SUFFIXES = [
+  'linked-resources',
+  'files',
+  'pipelines',
+  'variables',
+]
+
+function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
+  const currentPathSegments = pageUrl.substring(1).split('/')
+
+  // strip blank segments at the end
+  while (currentPathSegments[currentPathSegments.length - 1] === '') {
+    currentPathSegments.pop()
+  }
+
+  if (currentPathSegments.length === 0) return undefined
+
+  let lastSegment = currentPathSegments.pop()
+
+  if (!isDefined(lastSegment)) return undefined
+
+  if (
+    NON_RESOURCE_ROUTES.includes(
+      lastSegment as (typeof NON_RESOURCE_ROUTES)[number]
+    )
+  )
+    return undefined
+
+  let model = currentPathSegments.pop() ?? lastSegment
+
+  // handle action routes
+  if (ACTION_SUFFIXES.includes(model)) {
+    lastSegment = currentPathSegments.pop() ?? model
+    model = currentPathSegments.pop() ?? ''
+  }
+
+  // handle action details route e.g: /actions/123
+  if (model === '') return undefined
+
+  if (OPERATIONS_ON_EXISTING_INSTANCE.includes(lastSegment as MODEL_OPERATIONS))
+    model = currentPathSegments.pop() ?? ''
+
+  // remove linked-resources data from URL: e.g model/:id/linked-resources/servers/123/unlink
+  if (
+    LINKED_RESOURCES_OPERATIONS.includes(
+      lastSegment as (typeof LINKED_RESOURCES_OPERATIONS)[number]
+    )
+  ) {
+    while (model !== 'linked-resources') {
+      model = currentPathSegments.pop() ?? 'linked-resources'
+    }
+    lastSegment = currentPathSegments.pop() ?? ''
+    model = currentPathSegments.pop() ?? ''
+  }
+
+  // handle routes with parent models, e.g: parentModel/:id/model
+  if (isModelId(model)) model = lastSegment
+
+  let parentModel = currentPathSegments.pop() ?? ''
+
+  // loop until next model
+  while (isDefined(parentModel) && isModelId(parentModel)) {
+    parentModel = currentPathSegments.pop() ?? ''
+  }
+
+  if (RESOURCE_SETTINGS_SUFFIXES.includes(model)) model = parentModel
+
+  if (
+    CHILD_MODELS.includes(lastSegment as (typeof CHILD_MODELS)[number]) ||
+    PROFILE_RESOURCE_TYPES.includes(
+      singularizeModelName(
+        lastSegment
+      ) as (typeof PROFILE_RESOURCE_TYPES)[number]
+    )
+  )
+    return singularizeModelName(lastSegment) as DevopnessResourceType
+
+  return singularizeModelName(model) as ResourceType | DevopnessResourceType
+}
+
+export { getResourceTypeFromUrl }

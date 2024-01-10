@@ -7,7 +7,6 @@ import type { HistoryLocationProps } from '../useLocation'
 import type { Route, BreadcrumbsStyleType } from './'
 import { breadcrumbFetchOptions, navigateTo, getProfileBreadcrumb } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
-import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -193,36 +192,14 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => [
                 },
               ]
             : [],
-        subcrumbs: project
-          ? [
-              { label: 'Project resources', list: [] },
-            ]
-          : [],
-        submenuButtons: project
-          ? [
-              {
-                buttonType: ButtonType.OutlinedAuxiliary,
-                icon: 'more',
-                hideDropdownIcon: true,
-                tooltip: { value: 'More' },
-                typeAction: SubMenuButtonType.Dropdown,
-                list: [
-                  {
-                    label: 'Edit',
-                    onClick: data.isProjectOwner
-                      ? navigateTo(
-                          `${data.navigateBasePath}/${project.id}/edit/`
-                        )
-                      : undefined,
-                    tooltip: data.isProjectOwner
-                      ? undefined
-                      : 'Only the owner of the project can manage',
-                    disabled: !data.isProjectOwner,
-                  },
-                ],
-              },
-            ]
-          : [],
+        subcrumbs: [
+          { label: 'Project resources', list: [] },
+        ],
+        submenu: {
+          settings: false,
+          edit: true,
+          remove: false,
+        },
       },
     }),
   },

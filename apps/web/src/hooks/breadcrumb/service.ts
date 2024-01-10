@@ -231,6 +231,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               configuration_files: true,
               variables: true,
             },
+            edit: false,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -287,26 +289,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, serviceId, 'run-pipeline')
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('service:delete')
-                    ? navigateTo(
-                        path.join(data.navigateBasePath, serviceId, 'remove')
-                      )
-                    : undefined,
-                  tooltip: handleTooltipRemoveOption(userPermissions),
-                  disabled: !userPermissions.includes('service:delete'),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -486,6 +468,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
@@ -509,40 +496,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 path.join(data.navigateBasePath, serviceId, 'run-pipeline'),
                 { state: { pipeline: JSON.stringify(pipeline) } }
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      pipelineId,
-                      'edit'
-                    )
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -1377,54 +1330,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('service:update')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          serviceId,
-                          'files',
-                          configFileId,
-                          'edit'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('service:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('service:update'),
-                },
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('service:delete')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          serviceId,
-                          'files',
-                          configFileId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('service:delete')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('service:delete'),
-                  color: Colors.failed,
-                },
-              ],
-            },
-          ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
         },
       }),
     },
@@ -1658,59 +1568,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('service:update')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          serviceId,
-                          'variables',
-                          variableId,
-                          'edit'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('service:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('service:update'),
-                },
-                {
-                  label: 'Remove',
-                  onClick:
-                    userPermissions.includes('service:update') &&
-                    variable?.target === SdkModels.VariableTarget.OsEnvVar
-                      ? navigateTo(
-                          path.join(
-                            data.navigateBasePath,
-                            serviceId,
-                            'variables',
-                            variableId,
-                            'remove'
-                          )
-                        )
-                      : undefined,
-                  tooltip: handleVariableTooltipRemoveOption({
-                    variable,
-                    userPermissions,
-                  }),
-                  disabled:
-                    !userPermissions.includes('service:update') ||
-                    variable?.target !== SdkModels.VariableTarget.OsEnvVar,
-                  color: Colors.failed,
-                },
-              ],
-            },
-          ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
         },
       }),
     },

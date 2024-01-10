@@ -175,6 +175,8 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               pipelines: true,
               linked_resources: true,
             },
+            edit: true,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -194,40 +196,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, daemonId, 'run-pipeline')
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              label: iconLoader('more', 16),
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('daemon:update')
-                    ? navigateTo(
-                        path.join(data.navigateBasePath, daemonId, 'edit')
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('daemon:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('daemon:update'),
-                },
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('daemon:delete')
-                    ? navigateTo(
-                        path.join(data.navigateBasePath, daemonId, 'remove')
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('daemon:delete')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('daemon:delete'),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -420,6 +388,11 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               label: 'DEPLOY',
@@ -442,40 +415,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      daemonId,
-                      'pipelines',
-                      pipelineId,
-                      'edit'
-                    )
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      daemonId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },

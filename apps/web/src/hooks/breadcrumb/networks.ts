@@ -256,6 +256,8 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               pipelines: true,
               linked_resources: true,
             },
+            edit: false,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -281,22 +283,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, networkId, 'run-pipeline')
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'remove')
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -576,6 +562,11 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               label: 'DEPLOY',
@@ -598,40 +589,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'pipelines',
-                      pipelineId,
-                      'edit'
-                    )
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -1367,6 +1324,8 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               pipelines: true,
               linked_resources: true,
             },
+            edit: false,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -1395,28 +1354,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   'run-pipeline'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -1925,6 +1862,11 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               label: 'DEPLOY',
@@ -1955,44 +1897,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines',
-                      pipelineId,
-                      'edit'
-                    )
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },

@@ -1,10 +1,10 @@
 import path from 'path'
 
+import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
 import {
   isResourceId as isModelId,
   singularizeResourceType as singularizeModelName,
-} from '../pageTitle'
-import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
+} from 'src/helpers/pageTitle'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 type MODEL_TYPES =
@@ -22,11 +22,12 @@ const DOCS_DEFAULT_PATH = ''
 const PUBLIC_ROUTES = [
   'sign-in',
   'sign-up',
-]
+] as const
 
-const ROUTES_REDIRECT_TO_DOCS_HOME = PUBLIC_ROUTES.concat([
+const ROUTES_REDIRECT_TO_DOCS_HOME = [
+  ...PUBLIC_ROUTES,
   '404',
-])
+]
 
 const MODEL_TO_FIXED_ROUTE_MAPPER = {
   actions: path.join('actions', 'list-actions'),
@@ -190,4 +191,10 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
   )
 }
 
-export { buildHelpLinkFromUrl }
+export type { MODEL_OPERATIONS }
+export {
+  PUBLIC_ROUTES,
+  OPERATIONS_ON_EXISTING_INSTANCE,
+  CHILD_MODELS,
+  buildHelpLinkFromUrl,
+}

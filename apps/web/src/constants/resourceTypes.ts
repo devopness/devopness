@@ -59,7 +59,7 @@ type ResourceTypePlural = `${ResourceType}s`
 /**
  * Type of an infrastructure resource managed through a Devopness environment, in plural form
  *
- * @deprecated use `ResourceTypePlural`
+ * @deprecated use `ResourceTypePlural | DevopnessResourceTypePlural`
  */
 type ResourceTypesInApp =
   keyof typeof ResourceTypeInAppToResourceTypeInApiMapper

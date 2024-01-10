@@ -89,25 +89,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             ],
           },
         ],
-        submenuButtons: [
-          {
-            buttonType: ButtonType.OutlinedAuxiliary,
-            icon: 'more',
-            hideDropdownIcon: true,
-            tooltip: { value: 'More' },
-            typeAction: SubMenuButtonType.Dropdown,
-            list: [
-              {
-                label: 'Remove',
-                onClick: () =>
-                  navigate(
-                    path.join(data.navigateBasePath, credentialId, 'remove')
-                  ),
-                color: Colors.failed,
-              },
-            ],
-          },
-        ],
+
+        submenu: {
+          settings: false,
+          edit: false,
+          remove: true,
+        },
       },
     }),
   },

@@ -202,19 +202,12 @@ const iconLoader = (
     case 'icon':
       const IconElement = Icon.component
       return (
-        <div
-          style={{
-            width: size,
-            height: size,
-          }}
-        >
-          <IconElement
-            aria-label={label || ''}
-            opacity={opacity}
-            size={size}
-            color={color}
-          />
-        </div>
+        <IconElement
+          aria-label={label || ''}
+          opacity={opacity}
+          size={size}
+          color={color}
+        />
       )
     case 'image':
       return (

@@ -211,6 +211,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               linked_resources: true,
               variables: true,
             },
+            edit: true,
+            remove: true,
           },
           submenuButtons: [
             {
@@ -262,31 +264,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, serverId, 'run-pipeline')
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serverId, 'edit')
-                  ),
-                },
-                {
-                  label:
-                    serverCloudProviderServicesStaticData
-                      ?.operation_custom_settings?.operation_human_readable ||
-                    'Remove',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serverId, 'remove')
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -494,6 +471,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: data.serverActionOptions,
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               typeAction: SubMenuButtonType.Link,
@@ -501,52 +483,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(
                 path.join(data.navigateBasePath, serverId, 'run-pipeline')
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: userPermissions.includes('server:update')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          serverId,
-                          'variables',
-                          variableId,
-                          'edit'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('server:update')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('server:update'),
-                },
-                {
-                  label: 'Remove',
-                  onClick: userPermissions.includes('server:delete')
-                    ? navigateTo(
-                        path.join(
-                          data.navigateBasePath,
-                          serverId,
-                          'variables',
-                          variableId,
-                          'remove'
-                        )
-                      )
-                    : undefined,
-                  tooltip: userPermissions.includes('server:delete')
-                    ? undefined
-                    : 'Only users with required permissions can manage.',
-                  disabled: !userPermissions.includes('server:delete'),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },
@@ -746,6 +682,11 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
+          submenu: {
+            settings: false,
+            edit: true,
+            remove: true,
+          },
           submenuButtons: [
             {
               label: 'ACTIONS',
@@ -784,40 +725,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
-            },
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Edit',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serverId,
-                      'pipelines',
-                      pipelineId,
-                      'edit'
-                    )
-                  ),
-                },
-                {
-                  label: 'Remove',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serverId,
-                      'pipelines',
-                      pipelineId,
-                      'remove'
-                    )
-                  ),
-                  color: Colors.failed,
-                },
-              ],
             },
           ],
         },

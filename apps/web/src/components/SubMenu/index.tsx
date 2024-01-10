@@ -14,7 +14,7 @@ import {
   Container,
   NavigateWrapper,
   ButtonsWrapper,
-  TooltipButtonWrapper,
+  WrapperDiv,
   HelpButtonWrapper,
 } from './styled'
 import FlexContainer from 'src/components/Container/Flex'
@@ -117,7 +117,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
     switch (typeAction) {
       case 'dropdown':
         return (
-          <TooltipButtonWrapper
+          <WrapperDiv
             cursor={restProps.disabled ? 'not-allowed' : 'auto'}
             padding="0 0 0 15px"
           >
@@ -139,7 +139,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                 ...restProps,
               }}
             />
-          </TooltipButtonWrapper>
+          </WrapperDiv>
         )
       default:
         return (
@@ -154,7 +154,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
               </Tooltip>
             )}
           >
-            <TooltipButtonWrapper
+            <WrapperDiv
               cursor={restProps.disabled ? 'not-allowed' : 'auto'}
               padding={tooltipValue ? 'auto' : '0 0 0 15px'}
             >
@@ -169,7 +169,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
               >
                 {label}
               </Button>
-            </TooltipButtonWrapper>
+            </WrapperDiv>
           </ConditionalWrapper>
         )
     }
@@ -207,119 +207,91 @@ function CrudButtons({
         />
       )}
       {isDefined(navigateButtons.settings) && (
-        <ConditionalWrapper
-          condition={isDefined(navigateButtons.settings.errors)}
-          wrapper={(children) => (
-            <Tooltip
-              title={
+        <WrapperDiv
+          cursor={
+            isDefined(navigateButtons.settings.errors) ? 'not-allowed' : 'auto'
+          }
+          padding="0 0 0 15px"
+        >
+          <Dropdown
+            id="dropdown_submenu_settings"
+            label="settings"
+            hideLabel
+            variation={Variation.DefaultButton}
+            tooltip={{
+              value:
                 (isDefined(navigateButtons.settings) &&
                   navigateButtons.settings.errors?.message) ||
-                ''
-              }
-              style={{ paddingLeft: '15px' }}
-            >
-              {children}
-            </Tooltip>
-          )}
-        >
-          <TooltipButtonWrapper
-            {...(isDefined(navigateButtons.settings.errors)
-              ? {
-                  cursor: 'not-allowed',
-                  padding: 'auto',
+                'Settings',
+            }}
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
+            }}
+            buttonProps={{
+              revertOrientation: true,
+              noPadding: true,
+              buttonType: ButtonType.Borderless,
+              icon: 'config',
+              color: getColor('tailwind.gray.400'),
+              disabled:
+                isDefined(navigateButtons.settings.errors) ||
+                Object.keys(navigateButtons.settings).length === 0,
+            }}
+            items={(
+              [
+                {
+                  key: 'pipelines',
+                  label: 'Pipelines',
+                  onClick: () => navigateCallback('pipelines'),
+                },
+                {
+                  key: 'linked_resources',
+                  label: 'Linked resources',
+                  onClick: () => navigateCallback('linked-resources'),
+                },
+                {
+                  key: 'configuration_files',
+                  label: 'Configuration files',
+                  onClick: () => navigateCallback('files'),
+                },
+                {
+                  key: 'variables',
+                  label: 'Variables',
+                  onClick: () => navigateCallback('variables'),
+                },
+              ] satisfies Array<
+                DropdownOption & {
+                  /**
+                   * settings key to determine whether to show, or not, this button
+                   */
+                  key: keyof NonNullable<SubMenuProps['settings']>
                 }
-              : {
-                  cursor: 'auto',
-                  padding: '0 0 0 15px',
-                })}
-          >
-            <Dropdown
-              id="dropdown_submenu_settings"
-              label="settings"
-              hideLabel
-              variation={Variation.DefaultButton}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-              }}
-              buttonProps={{
-                revertOrientation: true,
-                noPadding: true,
-                buttonType: ButtonType.Borderless,
-                icon: 'config',
-                color: getColor('tailwind.gray.400'),
-                disabled:
-                  isDefined(navigateButtons.settings.errors) ||
-                  Object.keys(navigateButtons.settings).length === 0,
-              }}
-              items={(
-                [
-                  {
-                    key: 'pipelines',
-                    label: 'Pipelines',
-                    onClick: () => navigateCallback('pipelines'),
-                  },
-                  {
-                    key: 'linked_resources',
-                    label: 'Linked resources',
-                    onClick: () => navigateCallback('linked-resources'),
-                  },
-                  {
-                    key: 'configuration_files',
-                    label: 'Configuration files',
-                    onClick: () => navigateCallback('files'),
-                  },
-                  {
-                    key: 'variables',
-                    label: 'Variables',
-                    onClick: () => navigateCallback('variables'),
-                  },
-                ] satisfies Array<
-                  DropdownOption & {
-                    /**
-                     * settings key to determine whether to show, or not, this button
-                     */
-                    key: keyof NonNullable<SubMenuProps['settings']>
-                  }
-                >
+              >
+            )
+              // By default, all buttons will be hidden, use settings.{button_key} to enable them
+              .filter(
+                (button) =>
+                  isDefined(navigateButtons.settings) &&
+                  navigateButtons.settings[button.key]
               )
-                // By default, all buttons will be hidden, use settings.{button_key} to enable them
-                .filter(
-                  (button) =>
-                    isDefined(navigateButtons.settings) &&
-                    navigateButtons.settings[button.key]
-                )
-                .map(({ key, ...dropdownOptions }) => dropdownOptions)}
-            />
-          </TooltipButtonWrapper>
-        </ConditionalWrapper>
+              .map(({ key, ...dropdownOptions }) => dropdownOptions)}
+          />
+        </WrapperDiv>
       )}
       {isDefined(navigateButtons.edit) && navigateButtons.edit.enable && (
-        <ConditionalWrapper
-          condition={isDefined(navigateButtons.edit.errors)}
-          wrapper={(children) => (
-            <Tooltip
-              title={
-                (isDefined(navigateButtons.edit) &&
-                  navigateButtons.edit.errors?.message) ||
-                ''
-              }
-              style={{ paddingLeft: '10px' }}
-            >
-              {children}
-            </Tooltip>
-          )}
+        <Tooltip
+          title={
+            (isDefined(navigateButtons.edit) &&
+              navigateButtons.edit.errors?.message) ||
+            'Edit'
+          }
+          style={{ paddingLeft: '10px' }}
         >
-          <TooltipButtonWrapper
-            {...(isDefined(navigateButtons.edit.errors)
-              ? {
-                  cursor: 'not-allowed',
-                  padding: 'auto',
-                }
-              : {
-                  cursor: 'auto',
-                  padding: '0 0 0 10px',
-                })}
+          <WrapperDiv
+            cursor={
+              isDefined(navigateButtons.edit.errors) ? 'not-allowed' : 'auto'
+            }
           >
             <Button
               noMargin
@@ -333,35 +305,22 @@ function CrudButtons({
               color={getColor('tailwind.gray.400')}
               onClick={() => navigateCallback('edit')}
             />
-          </TooltipButtonWrapper>
-        </ConditionalWrapper>
+          </WrapperDiv>
+        </Tooltip>
       )}
       {isDefined(navigateButtons.remove) && navigateButtons.remove.enable && (
-        <ConditionalWrapper
-          condition={isDefined(navigateButtons.remove.errors)}
-          wrapper={(children) => (
-            <Tooltip
-              title={
-                (isDefined(navigateButtons.remove) &&
-                  navigateButtons.remove.errors?.message) ||
-                ''
-              }
-              style={{ paddingLeft: '10px' }}
-            >
-              {children}
-            </Tooltip>
-          )}
+        <Tooltip
+          title={
+            (isDefined(navigateButtons.remove) &&
+              navigateButtons.remove.errors?.message) ||
+            'Remove'
+          }
+          style={{ paddingLeft: '10px' }}
         >
-          <TooltipButtonWrapper
-            {...(isDefined(navigateButtons.remove.errors)
-              ? {
-                  cursor: 'not-allowed',
-                  padding: 'auto',
-                }
-              : {
-                  cursor: 'auto',
-                  padding: '0 0 0 10px',
-                })}
+          <WrapperDiv
+            cursor={
+              isDefined(navigateButtons.remove.errors) ? 'not-allowed' : 'auto'
+            }
           >
             <Button
               noMargin
@@ -375,8 +334,8 @@ function CrudButtons({
               color={getColor('tailwind.red.500')}
               onClick={() => navigateCallback('remove')}
             />
-          </TooltipButtonWrapper>
-        </ConditionalWrapper>
+          </WrapperDiv>
+        </Tooltip>
       )}
     </>
   )

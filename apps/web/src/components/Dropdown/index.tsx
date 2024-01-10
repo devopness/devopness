@@ -153,9 +153,16 @@ function Dropdown({
             {...popupTrigger}
           >
             {!props.hideLabel ? props?.label || 'Open Popover' : null}
-            {isDefined(buttonProps?.icon)
-              ? iconLoader(buttonProps.icon, 16)
-              : null}
+            {isDefined(buttonProps?.icon) ? (
+              <div
+                style={{
+                  width: 16,
+                  height: 16,
+                }}
+              >
+                {iconLoader(buttonProps.icon, 16)}
+              </div>
+            ) : null}
           </Button>
         </ConditionalWrapper>
       )
