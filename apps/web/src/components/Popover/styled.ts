@@ -21,6 +21,10 @@ const Container = styled(Popover)`
 `
 
 const Header = styled.div<{ justifyContent: 'space-between' | 'end' }>`
+  // This position "relative" is necessary for the workaround to embed Life Ring Button in the Popover
+  // In Custom CSS Panel on Product Fruits Admin Panel, the position of the button is "absolute"
+  // To more information, see Custom CSS setting um Product Fruits Admin Panel
+  position: relative;
   display: flex;
   width: 100%;
   justify-content: ${({ justifyContent }) => justifyContent};
@@ -42,4 +46,6 @@ const Title = styled.span`
   color: ${getColor('tailwind.gray.600')};
 `
 
-export { Container, Header, Title }
+const Footer = Header
+
+export { Container, Header, Title, Footer }

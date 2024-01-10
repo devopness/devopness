@@ -3,15 +3,22 @@ import React from 'react'
 import type { PopoverProps as MaterialPopoverProps } from '@material-ui/core'
 
 import { ButtonType } from '../Button'
-import { Container, Header, Title } from './styled'
+import { Container, Footer, Header, Title } from './styled'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { IconLoader } from 'src/helpers/iconLoader'
 
 type PopoverProps = {
   title?: string
+  footer?: React.ReactNode
   children?: React.ReactNode
 } & MaterialPopoverProps
 
-function Popover({ title, children, ...props }: PopoverProps): JSX.Element {
+function Popover({
+  title,
+  footer,
+  children,
+  ...props
+}: PopoverProps): JSX.Element {
   return (
     <Container
       transformOrigin={{
@@ -38,6 +45,14 @@ function Popover({ title, children, ...props }: PopoverProps): JSX.Element {
         />
       </Header>
       {children}
+      <ConditionalComponent condition={Boolean(footer)}>
+        <Footer
+          id="popover"
+          justifyContent="space-between"
+        >
+          {footer}
+        </Footer>
+      </ConditionalComponent>
     </Container>
   )
 }

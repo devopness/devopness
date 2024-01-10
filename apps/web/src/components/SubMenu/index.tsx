@@ -16,6 +16,7 @@ import {
   ButtonsWrapper,
   WrapperDiv,
   HelpButtonWrapper,
+  Text,
 } from './styled'
 import FlexContainer from 'src/components/Container/Flex'
 import { Analytics } from 'src/helpers/Analytics'
@@ -23,6 +24,7 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
+import { HelpCenter } from '../HelpCenter'
 
 enum SubMenuButtonType {
   Link = 'link',
@@ -360,6 +362,13 @@ function SubMenu({
     setAnchorEl(anchorRef.current)
   }
 
+  const handleToggleSupportModal = () => {
+    const isOpened = window.productFruits?.api.button.isOpened()
+
+    if (isOpened) window.productFruits?.api.button.close()
+    else window.productFruits?.api.button.open()
+  }
+
   const handleClose = () => {
     setAnchorEl(null)
   }
@@ -373,6 +382,28 @@ function SubMenu({
         anchorEl={anchorEl}
         onClose={handleClose}
         open={open}
+        footer={
+          <>
+            <Button
+              backgroundColor="#121126"
+              borderColor="#121126"
+              onClick={() => {
+                // This code is a workaround to force append the Life Ring Button to the popover
+                // Is is used because Products Fruits does not support Life Ring Button as embed component (on date of this comment, maybe in the future it will be supported)
+                document
+                  .querySelector('#popover')
+                  ?.appendChild(
+                    document.querySelector('.productfruits--container') ||
+                      document.createElement('div')
+                  )
+                handleToggleSupportModal()
+              }}
+            >
+              Support
+            </Button>
+            <HelpCenter />
+          </>
+        }
       >
         <iframe src={helpLink} />
       </Popover>

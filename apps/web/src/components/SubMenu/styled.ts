@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor } from '../../helpers/theme'
+import { getColor, getFont } from '../../helpers/theme'
 
 interface WrapperDivProps {
   cursor: 'not-allowed' | 'auto'
@@ -43,4 +43,13 @@ export const WrapperDiv = styled.div<WrapperDivProps>`
 
 export const HelpButtonWrapper = styled.div`
   padding-left: 0.9375rem; /* 0.9375rem => 15px */
+`
+
+export const Text = styled.p`
+  color: ${getColor('tailwind.gray.600')};
+  font-family: ${getFont('robotoDefault')};
+  font-weight: bold;
+  font-size: 14px;
+  line-height: normal;
+  cursor: pointer;
 `
