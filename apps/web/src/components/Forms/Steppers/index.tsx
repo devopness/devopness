@@ -172,9 +172,9 @@ function StepForm<T extends FieldValues>({
     setStepCurrent,
   ] = useState<number>(0)
   const [
-    formErrors,
-    setFormErrors,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(error)
   const [
     fieldList,
     setFieldList,
@@ -183,6 +183,9 @@ function StepForm<T extends FieldValues>({
     stepWithError,
     setStepWithError,
   ] = useState<boolean>(false)
+
+  const hasSomeInputError =
+    Object.keys(useFormMethods.formState.errors).length > 0
 
   useFormError(error, useFormMethods.setError, fieldList)
 
@@ -392,15 +395,18 @@ function StepForm<T extends FieldValues>({
   ])
 
   useEffect(() => {
-    if (error !== null) {
-      handleRedirectToStepWithError(error)
-      setFormErrors(error)
+    if (!hasSomeInputError) {
+      setFormError(null)
     } else if (success !== null) {
-      setFormErrors(null)
+      setFormError(null)
+    } else if (error !== null) {
+      handleRedirectToStepWithError(error)
+      setFormError(error)
     }
   }, [
     error,
     success,
+    hasSomeInputError,
   ])
 
   useEffect(() => {
@@ -447,7 +453,7 @@ function StepForm<T extends FieldValues>({
         }
 
         {/* general error alert area */}
-        {formErrors !== null && handleDisplayAlertError(formErrors)}
+        {formError !== null && handleDisplayAlertError(formError)}
 
         {/* Steps body area */}
         {handleDisplaySteps(stepCurrent)}

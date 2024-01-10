@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import type { SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
 import {
@@ -23,11 +23,11 @@ import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
-import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import { useEnvironments } from 'src/redux/environments'
-import { useServers } from 'src/redux/servers'
+import useServers from 'src/services/hooks/servers'
+import int from 'src/utils/int'
 
 const makeServerCreateDataForSelfHosted = (
   formData: CreateServerProps
@@ -44,7 +44,7 @@ const makeServerCreateDataForSelfHosted = (
     cloud_service_code: formData.cloud_service
       .value as SdkModels.ServerCloudServiceCode.SelfHostedCustom,
     settings: {
-      os_version_code: formData.osVersion.value,
+      os_version_code: formData.os_version_code.value,
     },
   },
 })
@@ -66,7 +66,7 @@ const makeServerCreateDataForCSP = (
       storage_size: formData.storage_size ?? 0,
       instance_type: formData.instance.value,
       region: formData.region.value,
-      os_version_code: formData.osVersion.value,
+      os_version_code: formData.os_version_code.value,
     },
   },
 })
@@ -81,6 +81,10 @@ export default function AddServer({
   environmentId,
 }: AddServerPageProps) {
   const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
     provider,
     setProvider,
   ] = useState<ProvidersAcronym | undefined>()
@@ -90,24 +94,12 @@ export default function AddServer({
   const { credentials } = useCloudProviders()
   const { openedEnvironment } = useEnvironments()
   const {
-    openedServer,
-    addServerToProject,
-    resetOpenedServerError,
-    resetOpenedServerData,
-  } = useServers()
-  const {
     fetchCloudProviders,
     staticData: { cloudProviders, loading: loadingProviders },
   } = useStaticData()
+  const { add, isSubmitting } = useServers(int(environmentId), null)
 
   const useFormMethods = useForm<CreateServerProps>({ mode: 'onBlur' })
-  const fieldList = Object.keys(useFormMethods.getValues())
-  useFormError(
-    openedServer.error,
-    useFormMethods.setError,
-    fieldList,
-    resetOpenedServerError
-  )
 
   const handleChangeProvider = (provider: ProvidersAcronym) => {
     setProvider(provider)
@@ -143,40 +135,50 @@ export default function AddServer({
 
   const onSubmit: SubmitHandler<CreateServerProps> = (formData): void => {
     if (openedEnvironment.data !== null) {
-      const environmentId = openedEnvironment.data.id
-
       const serverCreateData = makeServerCreateData(formData)
 
       if (serverCreateData) {
-        addServerToProject(environmentId, serverCreateData)
+        add(
+          serverCreateData,
+          (response) => {
+            const { SELF_HOSTED } = ProvidersAcronym
+            const isSelfHosted = provider === SELF_HOSTED
+
+            const server = response.data as unknown as SdkModels.Server
+            const actionId = response.actionId
+
+            Analytics.trackActionEvent('Resource Operation', {
+              id: server.id,
+              name: 'server',
+              operation: 'create',
+              provider_name: server.provider_name_human_readable,
+            })
+
+            if (isSelfHosted)
+              navigate(
+                path.join(
+                  '/',
+                  'projects',
+                  projectId,
+                  'environments',
+                  environmentId,
+                  'servers',
+                  String(server.id),
+                  'setup'
+                )
+              )
+            else navigate(path.join('/', 'actions', String(actionId)))
+          },
+          (err) => {
+            setFormError(err)
+          }
+        )
       }
     }
   }
 
   const onCancel = () => {
     navigate('../')
-  }
-
-  const handleRedirectAfterSuccess = () => {
-    const { SELF_HOSTED } = ProvidersAcronym
-
-    const isSelfHosted = provider === SELF_HOSTED
-    if (openedServer.data && isSelfHosted) {
-      navigate(
-        path.join(
-          '/',
-          'projects',
-          projectId,
-          'environments',
-          environmentId,
-          'servers',
-          String(openedServer.data.id),
-          'setup'
-        )
-      )
-    } else if (openedServer.actionId) {
-      navigate(`/actions/${openedServer.actionId}/`)
-    }
   }
 
   const specificationsStepDetails: StepDetails = useMemo(() => {
@@ -202,25 +204,6 @@ export default function AddServer({
     fetchCloudProviders()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  useEffect(() => {
-    if (openedServer.success) {
-      Analytics.trackActionEvent('Resource Operation', {
-        id: openedServer.id,
-        name: 'server',
-        operation: 'create',
-        provider_name: openedServer.data?.provider_name_human_readable,
-      })
-      handleRedirectAfterSuccess()
-      resetOpenedServerData()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    openedServer.success,
-    openedServer.actionId,
-    openedServer.data,
-    provider,
-  ])
 
   const validCloudProviders = cloudProviders.providers || []
 
@@ -261,7 +244,7 @@ export default function AddServer({
         'servername',
         'hostname',
         'maxParallelActions',
-        'osVersion',
+        'os_version_code',
       ],
     },
     {
@@ -279,9 +262,8 @@ export default function AddServer({
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={openedServer.loading}
-          error={openedServer.error}
-          success={openedServer.success}
+          submitting={isSubmitting}
+          error={formError}
         />
       </FormProvider>
     </Container>

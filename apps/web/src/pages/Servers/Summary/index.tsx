@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
+import type { Column } from 'react-table'
 
+import type { SdkModels } from '@devopness/sdk-js'
 import PropTypes from 'prop-types'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
@@ -10,6 +12,7 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import type { IconType } from 'src/helpers/iconLoader';
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -18,10 +21,11 @@ import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useServers from 'src/services/hooks/servers'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import int from 'src/utils/int'
 
 const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
 
-const handleGetProviderIcon = (providerName) => {
+const handleGetProviderIcon = (providerName: IconType) => {
   switch (providerName) {
     case 'self-hosted':
       return iconLoader(providerName, 12, getColor('secondary'))
@@ -30,15 +34,31 @@ const handleGetProviderIcon = (providerName) => {
   }
 }
 
-function ServerSummary({ projectId, environmentId }) {
+// Alias type to pick only the fields that is needed to mount the Summary table
+type ServerData = Pick<
+  SdkModels.ServerRelation,
+  | 'id'
+  | 'hostname'
+  | 'ip_address'
+  | 'provider_name'
+  | 'provider_name_human_readable'
+  | 'status'
+> & {
+  actions?: any
+}
+type ServerSummaryProps = {
+  projectId: string
+  environmentId: string
+}
+function ServerSummary({ projectId, environmentId }: ServerSummaryProps) {
   const [
     tableData,
     setTableData,
-  ] = useState([])
+  ] = useState<ServerData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { servers, isLoading } = useBreadcrumbState(
-    useServers(environmentId, currentPage)
+    useServers(int(environmentId), currentPage)
   )
   const [
     ,
@@ -53,8 +73,8 @@ function ServerSummary({ projectId, environmentId }) {
     servers?.pageCount,
   ])
 
-  const detailNavigation = (serverId) => {
-    const server = tableData.find((server) => server.id === serverId)
+  const detailNavigation = (serverId: number) => {
+    const server = tableData?.find((server) => server.id === serverId)
 
     if (server) {
       const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
@@ -76,20 +96,20 @@ function ServerSummary({ projectId, environmentId }) {
     }
   }
 
-  const handleMountTableData = (serverData) => {
+  const handleMountTableData = (serverData: ServerData[]) => {
     const formatServersData = serverData.map((server) => ({
       id: server.id,
       hostname: server.hostname,
       provider_name: server.provider_name,
       provider_name_human_readable: server.provider_name_human_readable,
-      ip: server.ip_address,
+      ip_address: server.ip_address,
       status: server.status,
     }))
 
     setTableData(formatServersData)
   }
 
-  const columns = [
+  const columns: Column<ServerData>[] = [
     {
       accessor: 'hostname',
       Header: 'Hostname',
@@ -106,18 +126,18 @@ function ServerSummary({ projectId, environmentId }) {
       Header: 'Provider',
       Cell: (data) => (
         <CellWrapper value={data.row.original.provider_name_human_readable}>
-          {handleGetProviderIcon(data.row.original.provider_name)}
+          {handleGetProviderIcon(data.row.original.provider_name as IconType)}
         </CellWrapper>
       ),
     },
     {
-      accessor: 'ip',
+      accessor: 'ip_address',
       Header: 'ip address',
       Cell: (data) => {
-        if (data.row.original.ip) {
+        if (data.row.original.ip_address) {
           return (
             <CopyToClipboard index={`command${data.row.index}`}>
-              {data.row.original.ip}
+              {data.row.original.ip_address}
             </CopyToClipboard>
           )
         }

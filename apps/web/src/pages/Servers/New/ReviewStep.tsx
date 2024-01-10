@@ -117,7 +117,7 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
   const ipAddress = watch('ip_address')
   const sshPort = watch('ssh_port')
   const watchServerOs = watch('serverOs')
-  const watchOsVersion = watch('osVersion')
+  const watchOsVersion = watch('os_version_code')
   const instance = watch('instance')
   const region = watch('region')
   const hostname = watch('hostname')

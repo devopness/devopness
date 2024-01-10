@@ -24,6 +24,7 @@ export interface OriginStepProps {
   loadingProviders: boolean
 }
 
+// TODO: Refactor code to centralize the keys and names used in Input, see: https://devopness.atlassian.net/browse/DVN-13501
 export interface CreateServerProps {
   credential_id: SelectOption<number>
   provision_settings: SelectOption<string>
@@ -37,7 +38,7 @@ export interface CreateServerProps {
   region: SelectOption<string>
   self_hosted: boolean
   storage_size: number
-  osVersion: SelectOption<SdkModels.CloudOsVersionCode>
+  os_version_code: SelectOption<SdkModels.CloudOsVersionCode>
   maxParallelActions: string
   subnet: SelectOption<SdkModels.SubnetRelation>
 }

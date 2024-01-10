@@ -176,14 +176,14 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
                     value: os_version_code,
                   })) || []
                 }
-                error={formState.errors?.osVersion}
+                error={formState.errors?.os_version_code}
                 {...controllerProps}
               />
             )}
-            key="osVersion"
-            name="osVersion"
+            key="os_version_code"
+            name="os_version_code"
             rules={{ required: true }}
-            defaultVa=""
+            defaultValue=""
           />
         </FieldWrapper>
       </MultipleFieldWrapper>

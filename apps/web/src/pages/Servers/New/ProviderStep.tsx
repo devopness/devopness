@@ -25,11 +25,11 @@ const getCredentialsActive = (credentials: SdkModels.Credential[]) => {
   return actives
 }
 
-const OriginStep = ({
+function OriginStep({
   onChangeProvider,
   cloudProviderOptions,
   loadingProviders,
-}: OriginStepProps) => {
+}: OriginStepProps) {
   const [
     credentialOptions,
     setCredentialOptions,
@@ -56,9 +56,10 @@ const OriginStep = ({
 
   const getCredentialsOptions = (selectedProvider: string) => {
     const options: OptionProps[] = credentialsActive
-      .filter(({ cloud_provider }) => {
-        return cloud_provider && cloud_provider.code === selectedProvider
-      })
+      .filter(
+        ({ cloud_provider }) =>
+          cloud_provider && cloud_provider.code === selectedProvider
+      )
       .map((credential) => ({
         value: credential.id,
         label: credential.name,

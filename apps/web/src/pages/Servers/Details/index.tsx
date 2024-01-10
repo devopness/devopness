@@ -1,97 +1,119 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 
+import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
-import PropTypes from 'prop-types'
 
 import CopyToClipboard from 'src/components/CopyToClipboard'
-import ViewDetails from 'src/components/ViewDetails'
+import type { Details } from 'src/components/ViewDetails'
+import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { EMPTY_CONTENT } from 'src/constants/content'
+import type { IconType } from 'src/helpers/iconLoader'
 import { IconLoader } from 'src/helpers/iconLoader'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
-import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useServer from 'src/services/hooks/server'
+import int from 'src/utils/int'
 
-function Server({ projectId, environmentId, serverId }) {
-  const [
-    serverDetails,
-    setServerDetails,
-  ] = useState([])
-  const { server, isLoading } = useBreadcrumbState(useServer(serverId))
+type ServerData = SdkModels.Server
+type ServerDetailsProps = {
+  projectId: string
+  environmentId: string
+  serverId: string
+}
+function Server({ projectId, environmentId, serverId }: ServerDetailsProps) {
+  const { server, isLoading } = useBreadcrumbState(useServer(int(serverId)))
   const { navigate } = useLocation()
-  const [
-    ,
-    setPersistedProjectOnboarding,
-  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
-  const formatDetailsToComponent = (server) => {
-    const osInfos = server?.os_version_code?.split('_')
+  const formatDetailsToComponent = (server: ServerData | undefined) => {
+    if (!server) return []
+
+    const osInfos = server.os_version_code?.split('_')
     const osName = osInfos && osInfos[0]
     const osVersionMajor = osInfos && osInfos[1]
     const osVersionMinor = osInfos && osInfos[2]
 
-    const detailsToComponent = [
+    const detailsToComponent: Details[] = [
       {
         category: 'Server',
         items: [
-          { label: 'Hostname', value: server.hostname, type: 'text' },
+          {
+            label: 'Hostname',
+            value: server.hostname,
+            type: DetailsItemTypes.Text,
+          },
           {
             label: 'Provider',
             value: server.provider_name_human_readable,
-            type: 'text',
+            type: DetailsItemTypes.Text,
           },
           {
             label: 'OS',
             value: osInfos && (
               <IconLoader
-                accessorName={osName}
+                accessorName={osName as IconType}
                 text={capitalize(osName)}
               />
             ),
-            type: 'text',
+            type: DetailsItemTypes.Text,
           },
           {
             label: 'OS version',
             value: osInfos && `${osVersionMajor}.${osVersionMinor}`,
-            type: 'text',
+            type: DetailsItemTypes.Text,
           },
           {
             label: 'IP',
             value: server.ip_address ? (
-              <CopyToClipboard>{server.ip_address}</CopyToClipboard>
+              <CopyToClipboard index="ip">{server.ip_address}</CopyToClipboard>
             ) : (
               EMPTY_CONTENT
             ),
-            type: 'text',
+            type: DetailsItemTypes.Text,
           },
-          { label: 'Port', value: server.ssh_port, type: 'text' },
+          {
+            label: 'Port',
+            value: server.ssh_port,
+            type: DetailsItemTypes.Text,
+          },
           {
             label: 'Max parallel actions',
             value: server.max_parallel_actions,
-            type: 'text',
+            type: DetailsItemTypes.Text,
           },
-          { label: 'Configuration status', value: server.status, type: 'text' },
+          {
+            label: 'Configuration status',
+            value: server.status,
+            type: DetailsItemTypes.Text,
+          },
         ],
       },
       {
         category: 'Details',
         items: [
-          { label: 'Last updated', value: server.updated_at, type: 'date' },
-          { label: 'Created at', value: server.created_at, type: 'date' },
+          {
+            label: 'Last updated',
+            value: server.updated_at,
+            type: DetailsItemTypes.Date,
+          },
+          {
+            label: 'Created at',
+            value: server.created_at,
+            type: DetailsItemTypes.Date,
+          },
           {
             label: 'Created by',
             value: server.created_by_user?.name,
-            type: 'text',
+            type: DetailsItemTypes.Date,
           },
         ],
       },
     ]
 
-    setServerDetails(detailsToComponent)
+    return detailsToComponent
   }
 
-  const detailNavigation = (server) => {
+  const detailNavigation = (server: ServerData) => {
     if (server) {
       const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
       const serverFinishedProcess = [
@@ -113,20 +135,15 @@ function Server({ projectId, environmentId, serverId }) {
   useEffect(() => {
     if (server?.data) {
       detailNavigation(server?.data)
-      formatDetailsToComponent(server?.data)
     }
-    setPersistedProjectOnboarding('false')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     server?.data,
   ])
 
-  return isLoading ? <Loading /> : <ViewDetails data={serverDetails} />
-}
+  if (isLoading) return <Loading />
 
-Server.propTypes = {
-  projectId: PropTypes.string,
-  environmentId: PropTypes.string,
-  serverId: PropTypes.string,
+  return <ViewDetails data={formatDetailsToComponent(server?.data)} />
 }
 
 export default Server

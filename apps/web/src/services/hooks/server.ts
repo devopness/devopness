@@ -41,6 +41,22 @@ export default function useServer(
     options
   )
 
+  const add = async (
+    environmentId: number,
+    data: SdkModels.ServerEnvironmentCreate,
+    callbackSuccess?: (response: ApiResponse<void>) => void,
+    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.environments.servers.addEnvironmentServer(
+          environmentId,
+          data
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
   const remove = async (
     data: { resourceId: number; destroyServerDisk?: boolean },
     callbackSuccess: (response: ApiResponse<void>) => void,
@@ -136,6 +152,7 @@ export default function useServer(
 
   return {
     server: data,
+    add,
     data: data?.data,
     isLoading: !error && !data,
     isSubmitting: isMutating,
