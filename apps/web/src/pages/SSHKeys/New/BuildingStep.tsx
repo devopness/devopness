@@ -17,11 +17,10 @@ const BuildingStep = () => {
   return (
     <>
       <Text
-        title={`Simple and centralized management of your team's SSH access`}
+        title={`Manage your team's SSH access`}
         subTitle={`
-        With Devopness, you can manage the SSH keys
-        in an uncomplicated way by adding or removing users
-        access to one or many servers with a single action.
+        Simplify the management of SSH keys by adding or removing 
+        users access to one or multiple servers with a single action using Devopness.
       `}
       />
 
@@ -47,8 +46,7 @@ const BuildingStep = () => {
         value="Public SSH key"
         help
         helpValue={`
-        “Devopness is working to support the most populars
-        cryptosystem keys types, for now we are are supporting RSA and DSA.”
+        An SSH public key generated with one of the following supported algorithms: RSA or DSA.
       `}
       />
       <TextArea
@@ -63,7 +61,7 @@ const BuildingStep = () => {
       <Label
         value="To OS user"
         help
-        helpValue="Your SSH login is done through your keys using the OS user devopness."
+        helpValue="Linux user for SSH keys authentication. Current default: 'devopness'."
       />
       <Input
         type="text"
