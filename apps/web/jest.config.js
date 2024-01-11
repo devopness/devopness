@@ -31,7 +31,7 @@ module.exports = {
   },
 
   transformIgnorePatterns: [
-    '<rootDir>/node_modules/(?!(cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|react-dnd-html5-backend))',
+    '<rootDir>/node_modules/(?!(cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|react-dnd|dnd-core|@react-dnd|react-dnd-html5-backend))',
   ],
   coverageDirectory: 'coverage',
 
