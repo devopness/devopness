@@ -1,4 +1,5 @@
-import React, { memo } from 'react'
+import type React from 'react'
+import { memo } from 'react'
 
 interface ConditionalWrapperProps {
   condition: unknown
@@ -10,8 +11,6 @@ const ConditionalWrapper = ({
   condition,
   wrapper,
   children,
-}: ConditionalWrapperProps) => {
-  return condition ? wrapper(children) : children
-}
+}: ConditionalWrapperProps) => (condition ? wrapper(children) : children)
 
 export default memo(ConditionalWrapper)

@@ -5,10 +5,10 @@ type ConditionalComponentProps = {
   children: React.ReactNode
 }
 
-const ConditionalComponent = ({
+function ConditionalComponent({
   condition,
   children,
-}: ConditionalComponentProps) => {
+}: ConditionalComponentProps) {
   return condition ? <>{children}</> : <></>
 }
 

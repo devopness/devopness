@@ -35,7 +35,7 @@ const setNewApiAccessToken = (newApiAccessToken: string): void => {
 }
 
 const timeout = (cb: Function) => {
-  setTimeout(function () {
+  setTimeout(() => {
     const isRefreshingToken = !!getCookie('is_refreshing_token')
     isRefreshingToken ? timeout(cb) : cb()
   }, 1000)
@@ -89,13 +89,11 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       setTimeout(() => revalidate({ retryCount }), 1000)
     },
     use: [
-      (useSWRNext) => {
-        return (key, fetcher, config) => {
-          const accessToken = getCookie('access_token')
-          setNewApiAccessToken(accessToken)
-          const swr = useSWRNext(key, fetcher, config)
-          return swr
-        }
+      (useSWRNext) => (key, fetcher, config) => {
+        const accessToken = getCookie('access_token')
+        setNewApiAccessToken(accessToken)
+        const swr = useSWRNext(key, fetcher, config)
+        return swr
       },
     ],
     onError: ({ status }) => {

@@ -1,6 +1,7 @@
 import React, { Fragment, useMemo } from 'react'
 
 import { Divider } from '@material-ui/core'
+import { types } from 'util'
 
 import type { ButtonProps } from '../Button'
 import Button, { ButtonType } from '../Button'
@@ -16,7 +17,6 @@ import {
   ButtonsWrapper,
   WrapperDiv,
   HelpButtonWrapper,
-  Text,
 } from './styled'
 import FlexContainer from 'src/components/Container/Flex'
 import { Analytics } from 'src/helpers/Analytics'
@@ -24,12 +24,16 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
-import { HelpCenter } from '../HelpCenter'
 
 enum SubMenuButtonType {
   Link = 'link',
   Dialog = 'dialog',
   Dropdown = 'dropdown',
+}
+
+type HelpCenter = {
+  footer?: React.ReactNode
+  onClose?: () => void | Promise<void>
 }
 
 interface SubMenuButtonProps extends ButtonProps {
@@ -69,6 +73,7 @@ interface SubMenuProps {
    * URL to load help docs
    */
   helpLink: string
+  helpCenter?: HelpCenter
   navigateCallback?: (pathname: string) => void
   // navigateButtons control props
   settings?: {
@@ -192,7 +197,10 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 function CrudButtons({
   navigateCallback = () => null,
   ...navigateButtons
-}: Omit<SubMenuProps, 'navigateCrumbs' | 'navigateButtons' | 'helpLink'>) {
+}: Omit<
+  SubMenuProps,
+  'navigateCrumbs' | 'navigateButtons' | 'helpCenter' | 'helpLink'
+>) {
   return (
     <>
       {(isDefined(navigateButtons.settings) ||
@@ -346,6 +354,7 @@ function CrudButtons({
 function SubMenu({
   navigateCrumbs,
   navigateButtons: deprecatedNavigateButtons,
+  helpCenter,
   helpLink,
   ...crudButtonsProps
 }: SubMenuProps) {
@@ -362,17 +371,6 @@ function SubMenu({
     setAnchorEl(anchorRef.current)
   }
 
-  const handleToggleSupportModal = () => {
-    const isOpened = window.productFruits?.api.button.isOpened()
-
-    if (isOpened) window.productFruits?.api.button.close()
-    else window.productFruits?.api.button.open()
-  }
-
-  const handleClose = () => {
-    setAnchorEl(null)
-  }
-
   const open = Boolean(anchorEl)
 
   return (
@@ -380,30 +378,16 @@ function SubMenu({
       <Popover
         title="Help Documentation"
         anchorEl={anchorEl}
-        onClose={handleClose}
+        onClose={async () => {
+          const isAsyncOnClose = types.isAsyncFunction(helpCenter?.onClose)
+          if (helpCenter?.onClose && !types.isAsyncFunction)
+            helpCenter.onClose()
+          else if (helpCenter?.onClose && isAsyncOnClose)
+            await helpCenter?.onClose()
+          setAnchorEl(null)
+        }}
         open={open}
-        footer={
-          <>
-            <Button
-              backgroundColor="#121126"
-              borderColor="#121126"
-              onClick={() => {
-                // This code is a workaround to force append the Life Ring Button to the popover
-                // Is is used because Products Fruits does not support Life Ring Button as embed component (on date of this comment, maybe in the future it will be supported)
-                document
-                  .querySelector('#popover')
-                  ?.appendChild(
-                    document.querySelector('.productfruits--container') ||
-                      document.createElement('div')
-                  )
-                handleToggleSupportModal()
-              }}
-            >
-              Support
-            </Button>
-            <HelpCenter />
-          </>
-        }
+        footer={helpCenter?.footer}
       >
         <iframe src={helpLink} />
       </Popover>

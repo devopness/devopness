@@ -10,6 +10,8 @@ import { useActions } from 'src/app/redux/actions'
 import { useProfile } from 'src/app/redux/profile'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
+import Button from 'src/components/Button'
+import { useHelpCenter } from 'src/components/HelpCenter'
 import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
 import { Analytics } from 'src/helpers/Analytics'
@@ -93,6 +95,7 @@ function checkPermission({
 function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const navigate = useNavigate()
   const { data: isProjectOwner } = useIsProjectOwner()
+  const { asyncClose, close, isOpened, open } = useHelpCenter()
   const { isUserAllowedTo } = useUserPermissions()
   const { isPolling, startPolling, stopPolling } = useActions()
   const { profile, fetchProfile } = useProfile()
@@ -110,6 +113,11 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   } = currentBreadcrumb.meta.submenu ?? {}
   const resourceType = getResourceTypeFromUrl(location.pathname)
   const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
+
+  const handleToggleHelpCenter = () => {
+    if (!isOpened) open()
+    else close()
+  }
 
   useEffect(() => {
     // Here analytics is tracking direct access to a page by typing the browser
@@ -194,6 +202,20 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             navigate(path.join(location.pathname, pathname))
           }
           helpLink={buildHelpLinkFromUrl()}
+          helpCenter={{
+            footer: (
+              <>
+                <Button
+                  backgroundColor="#121126"
+                  borderColor="#121126"
+                  onClick={handleToggleHelpCenter}
+                >
+                  Support
+                </Button>
+              </>
+            ),
+            onClose: async () => await asyncClose(),
+          }}
         />
       </Nav>
       <Suspense fallback={<LoadStarship />}>

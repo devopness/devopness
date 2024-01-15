@@ -1,14 +1,15 @@
-import React, { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
+import React from 'react'
 
 interface ConditionProps {
   condition: Boolean
   component: any
 }
 
-export const IF = ({
+export function IF({
   component: Component,
   condition,
-}: PropsWithChildren<ConditionProps>) => {
+}: PropsWithChildren<ConditionProps>) {
   if (condition) {
     return Component
   }
