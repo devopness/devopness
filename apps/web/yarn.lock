@@ -3088,10 +3088,10 @@
     posthtml-render "^3.0.0"
     semver "^7.5.2"
 
-"@parcel/ts-utils@2.10.1":
-  version "2.10.1"
-  resolved "https://registry.yarnpkg.com/@parcel/ts-utils/-/ts-utils-2.10.1.tgz#3422e1c585b5eafe5047e6080147ee236b8e51bd"
-  integrity sha512-twtcG1G5QWRPMRtgBz1CGsDZUfdxNM6LydS7lhhtzdT8Bj91F1bp74AYYSQv2tVEVEQid2AQ/rB4MwyMTac7lw==
+"@parcel/ts-utils@2.11.0":
+  version "2.11.0"
+  resolved "https://registry.yarnpkg.com/@parcel/ts-utils/-/ts-utils-2.11.0.tgz#1d7c5ec6c5c3a8d2b8e8f43cb1bca2f31a60dc90"
+  integrity sha512-przIVpyuyAk1enpbbjVxn146dY25L1qcD/qU5HOCK8oH3ddQ0n1RgpXT9HKVpqteOnQIHDupUrZLArK6aqEnwA==
   dependencies:
     nullthrows "^1.1.1"
 
@@ -3149,16 +3149,16 @@
     chalk "^4.1.0"
     nullthrows "^1.1.1"
 
-"@parcel/validator-typescript@^2.9.3":
-  version "2.10.1"
-  resolved "https://registry.yarnpkg.com/@parcel/validator-typescript/-/validator-typescript-2.10.1.tgz#fcb021ff611b037298608ef1a1526d9f438bfa15"
-  integrity sha512-llYD1te7rLcIOtNsXqhpTdJrwmgK5k6JONeBxHotvN9BW8LzxSJCqgUh2hOp5b2vvQ/ZSONeOw3bPhKxGM75Bw==
+"@parcel/validator-typescript@^2.11.0":
+  version "2.11.0"
+  resolved "https://registry.yarnpkg.com/@parcel/validator-typescript/-/validator-typescript-2.11.0.tgz#779e88aa2dc0680a4dff7c0c08b46ce13d5112bc"
+  integrity sha512-Igx0jjJSbuPJkG5LmShR265KKMC2zJeKBM4mhmJ4C/u8J5SI2QrGj6LPTN6jVSOZlHxHHJzH8Hg56MujKXYT7w==
   dependencies:
-    "@parcel/diagnostic" "2.10.1"
-    "@parcel/plugin" "2.10.1"
-    "@parcel/ts-utils" "2.10.1"
-    "@parcel/types" "2.10.1"
-    "@parcel/utils" "2.10.1"
+    "@parcel/diagnostic" "2.11.0"
+    "@parcel/plugin" "2.11.0"
+    "@parcel/ts-utils" "2.11.0"
+    "@parcel/types" "2.11.0"
+    "@parcel/utils" "2.11.0"
 
 "@parcel/watcher-android-arm64@2.3.0":
   version "2.3.0"
