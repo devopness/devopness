@@ -2980,7 +2980,7 @@
     "@parcel/workers" "2.11.0"
     nullthrows "^1.1.1"
 
-"@parcel/transformer-js@2.11.0":
+"@parcel/transformer-js@2.11.0", "@parcel/transformer-js@^2.11.0":
   version "2.11.0"
   resolved "https://registry.yarnpkg.com/@parcel/transformer-js/-/transformer-js-2.11.0.tgz#1067d929a5c7f577b3c40068d5f6cb6428398771"
   integrity sha512-G1sv0n8/fJqHqwUs0iVnVdmRY0Kh8kWaDkuWcU/GJBHMGhUnLXKdNwxX2Av9UdBL14bU1nTINfr9qOfnQotXWg==
@@ -2991,23 +2991,6 @@
     "@parcel/source-map" "^2.1.1"
     "@parcel/utils" "2.11.0"
     "@parcel/workers" "2.11.0"
-    "@swc/helpers" "^0.5.0"
-    browserslist "^4.6.6"
-    nullthrows "^1.1.1"
-    regenerator-runtime "^0.13.7"
-    semver "^7.5.2"
-
-"@parcel/transformer-js@^2.9.3":
-  version "2.10.1"
-  resolved "https://registry.yarnpkg.com/@parcel/transformer-js/-/transformer-js-2.10.1.tgz#2ec3c31e99a2cef1b2d6a506c811f5b8c2a7c0be"
-  integrity sha512-Ybc2r6UxRvX0GUSyJLJOC88iaQw2sI8/mVBgAHsuwDRQzuQtE/nccQq+FpTSwsHR9XXzdoKXqb8Vg5dfHiXmlQ==
-  dependencies:
-    "@parcel/diagnostic" "2.10.1"
-    "@parcel/plugin" "2.10.1"
-    "@parcel/rust" "2.10.1"
-    "@parcel/source-map" "^2.1.1"
-    "@parcel/utils" "2.10.1"
-    "@parcel/workers" "2.10.1"
     "@swc/helpers" "^0.5.0"
     browserslist "^4.6.6"
     nullthrows "^1.1.1"
