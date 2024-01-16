@@ -7,6 +7,20 @@ const textDefinitions = {
   cidrBlockDetails: {
     subTitle: 'Provide details for your network.',
   },
+  editableName: (
+    resourceType:
+      | 'network'
+      | 'subnet'
+      | 'ssh key'
+      | 'cron job'
+      | 'daemon'
+      | 'network rule'
+  ) => `The ${resourceType} name can be edited later`,
+  input: {
+    name: {
+      label: 'Name',
+    },
+  },
 }
 
 export { textDefinitions }

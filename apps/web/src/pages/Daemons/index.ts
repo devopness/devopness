@@ -1,6 +1,8 @@
 import { lazy } from 'react'
 
-const New = lazy(() => import('./New'))
+const New = lazy(() =>
+  import('./New').then((module) => ({ default: module.DaemonForm }))
+)
 const Edit = lazy(() => import('./Edit'))
 const Summary = lazy(() => import('./Summary'))
 const Details = lazy(() => import('./Details'))

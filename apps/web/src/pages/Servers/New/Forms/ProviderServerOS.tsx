@@ -10,6 +10,7 @@ import { getRandomCharacters } from 'src/helpers/random'
 import { useEnvironments } from 'src/redux/environments'
 import { servers } from 'src/services/devopness'
 import useServerOptions from 'src/services/hooks/serverOptions'
+import { textDefinitions } from 'src/utils/text-definitions'
 
 interface ProviderServerOSProps {
   providerName: string
@@ -188,7 +189,7 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
         </FieldWrapper>
       </MultipleFieldWrapper>
 
-      <Label value="Server name" />
+      <Label value={textDefinitions.input.name.label} />
       <Input
         type="text"
         name="servername"

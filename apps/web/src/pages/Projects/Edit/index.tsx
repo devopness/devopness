@@ -115,6 +115,4 @@ function EditProjects({ projectId }: EditProjectsProps) {
 }
 
 export default EditProjects
-export type {
-  EditProjectsProps,
-}
+export type { EditProjectsProps }

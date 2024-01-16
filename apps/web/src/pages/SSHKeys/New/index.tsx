@@ -32,7 +32,7 @@ interface SSHKeyProps {
   navigate: NavigateFn
 }
 
-const SSHKeyForm = ({ environmentId, navigate }: SSHKeyProps) => {
+function SSHKeyForm({ environmentId, navigate }: SSHKeyProps) {
   const useFormMethods = useForm<SSHKeyFormProps>({ mode: 'onBlur' })
 
   const { sshKeys, addSSHKeys, resetSSHKeysData } = useSSHKeys()

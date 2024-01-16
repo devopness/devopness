@@ -88,7 +88,9 @@ function EnvironmentServerStepUtils({
 
   const filterActiveServer = (servers?: SdkModels.ServerRelation[]) => {
     if (servers && Array.isArray(servers)) {
-      return servers.filter((server) => server.status === SdkModels.ActionStatus.Completed)
+      return servers.filter(
+        (server) => server.status === SdkModels.ActionStatus.Completed
+      )
     }
     return []
   }

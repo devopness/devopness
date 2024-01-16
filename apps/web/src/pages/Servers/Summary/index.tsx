@@ -12,7 +12,7 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import type { IconType } from 'src/helpers/iconLoader';
+import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'

@@ -8,7 +8,7 @@ import { Container } from '../../../components/Forms'
 import type { StepperDataProps } from '../../../components/Forms/Steppers'
 import Steppers from '../../../components/Forms/Steppers'
 import type { SelectOption } from './BuildingStep'
-import BuildingStep from './BuildingStep'
+import { BuildingStep } from './BuildingStep'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
@@ -29,7 +29,7 @@ interface DaemonProps {
   environmentId: number
 }
 
-const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
+function DaemonForm({ projectId, environmentId }: DaemonProps) {
   const { navigate } = useLocation()
   const { create, isCreating } = useDaemon()
   const { notifySuccess } = useNotifications()
@@ -116,4 +116,4 @@ const DaemonForm = ({ projectId, environmentId }: DaemonProps) => {
   )
 }
 
-export default DaemonForm
+export { DaemonForm }

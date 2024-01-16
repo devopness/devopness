@@ -2,10 +2,11 @@ import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { useStaticCronJobs } from '@hooks/static'
 
-import { Input, Label, Text } from 'src/components/Forms'
+import { Input, Text, Label, Alert } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
+import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
+import { textDefinitions } from 'src/utils/text-definitions'
 
 interface SelectOption {
   label: string
@@ -14,71 +15,94 @@ interface SelectOption {
 
 interface BuildingStepProps {
   userOptions: SelectOption[]
+  setLoadPageError: (value: string | undefined) => void
+  loadPageError: string | undefined
+  isEditing: boolean
 }
 
-function BuildingStep(props: BuildingStepProps): JSX.Element {
+function BuildingStep({
+  userOptions,
+  loadPageError,
+  isEditing,
+}: BuildingStepProps) {
+  const { register, control, formState } = useFormContext()
   const { data: staticCronJobOptions } = useStaticCronJobs()
-  const { register, formState, control } = useFormContext()
 
-  const frequencyOptions = staticCronJobOptions?.frequencies.map(
-    (frequency: SdkModels.StaticCronJobFrequency) => ({
-      label: frequency.human_readable,
-      value: frequency.value,
-    })
-  )
+  const frequencyOptions =
+    staticCronJobOptions?.frequencies.map(
+      (frequency: SdkModels.StaticCronJobFrequency) => ({
+        label: frequency.human_readable,
+        value: frequency.value,
+      })
+    ) ?? []
 
   return (
     <>
+      {loadPageError && (
+        <Alert
+          type="error"
+          alertDescription={loadPageError}
+        />
+      )}
       <Text
         title="Schedule Tasks to automate your routine"
         subTitle="A cron job is a task scheduled to run automatically at a specified frequency. You can set the interval and under which user account a command will be executed."
       />
 
-      <Label value="Name" />
+      <Label
+        value="Name"
+        help={!isEditing}
+        helpValue={textDefinitions.editableName('cron job')}
+      />
       <Input
         type="text"
         key="name"
         name="name"
-        placeholder="Ex: cron with env"
+        placeholder="My cron job"
         error={formState.errors?.name}
         inputref={register({ required: true })}
       />
 
-      <Label value="Command" />
+      <Label
+        help
+        helpValue="The actual command/script to run."
+        value="Command"
+      />
       <Input
         type="text"
         key="command"
         name="command"
-        placeholder="Ex: echo devopness rocks!"
+        placeholder='echo "Painless DevOps to everyone!"'
         error={formState.errors?.command}
         inputref={register({ required: true })}
       />
 
-      {props?.userOptions && (
+      {userOptions && (
         <>
           <Label
             value="Run as"
             help
             helpValue={`
-                We recommend running your Cron jobs
-                under a system user account that has
-                only the required privileges for the task.
-                Using root for a Cron job should be very
-                rare and avoided whenever possible.
-              `}
+          We recommend running your Cron jobs
+          under a system user account that has
+          only the required privileges for the task.
+          Using root for a Cron job should be very
+          rare and avoided whenever possible.
+          `}
           />
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
                 inputref={ref}
-                options={props.userOptions}
+                options={userOptions}
                 error={formState.errors?.run_as_user}
                 {...controllerProps}
               />
             )}
             key="run_as_user"
             name="run_as_user"
+            placeholder="Select a user"
             rules={{ required: true }}
             defaultValue={null}
           />
@@ -91,10 +115,9 @@ function BuildingStep(props: BuildingStepProps): JSX.Element {
             value="Frequency"
             help
             helpValue={`
-              All daily basis tasks run at 00:00,
-              machines configurated by devopness user
-              the UTC+00 timezone by default.
-            `}
+          All daily basis tasks run at 00:00,
+          machines configurated by devopness use
+          the UTC+00 timezone by default.`}
           />
           <Controller
             control={control}
@@ -108,6 +131,7 @@ function BuildingStep(props: BuildingStepProps): JSX.Element {
             )}
             key="pattern"
             name="pattern"
+            placeholder="Select a frequency"
             rules={{ required: true }}
             defaultValue={null}
           />
@@ -117,5 +141,4 @@ function BuildingStep(props: BuildingStepProps): JSX.Element {
   )
 }
 
-export default BuildingStep
-export type { BuildingStepProps, SelectOption }
+export { BuildingStep }

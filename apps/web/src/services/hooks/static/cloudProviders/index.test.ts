@@ -23,7 +23,9 @@ describe('useStaticCloudProviders', () => {
 
     await waitForNextUpdate()
 
-    expect(result.current.data?.data).toStrictEqual(cloudProviderOptionsStaticMock)
+    expect(result.current.data?.data).toStrictEqual(
+      cloudProviderOptionsStaticMock
+    )
     expect(result.current.isLoading).toBeFalsy()
     expect(result.current.isError).toBeFalsy()
   })

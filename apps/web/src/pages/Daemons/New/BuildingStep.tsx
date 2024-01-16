@@ -4,13 +4,14 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { Row, RowItem } from './styled'
 import { useProjects } from 'src/app/redux/projects'
 import { Input, Select, Text, Label } from 'src/components/Forms'
+import { textDefinitions } from 'src/utils/text-definitions'
 
-export interface SelectOption {
+interface SelectOption {
   label: string
   value: string
 }
 
-const BuildingStep = () => {
+function BuildingStep() {
   const [
     userOptions,
     setUserOptions,
@@ -71,7 +72,11 @@ const BuildingStep = () => {
         line is modified."
       />
 
-      <Label value="Name" />
+      <Label
+        value="Name"
+        help
+        helpValue={textDefinitions.editableName('daemon')}
+      />
       <Input
         type="text"
         key="name"
@@ -170,4 +175,5 @@ const BuildingStep = () => {
   )
 }
 
-export default BuildingStep
+export type { SelectOption }
+export { BuildingStep }

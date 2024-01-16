@@ -25,7 +25,10 @@ type OptionProps<T = unknown> = {
   isCreateLink?: boolean
 }
 
-type SelectComponentProps<TOption> = Omit<SelectProps<OptionProps<TOption>>, 'noOptionsMessage'> &
+type SelectComponentProps<TOption> = Omit<
+  SelectProps<OptionProps<TOption>>,
+  'noOptionsMessage'
+> &
   CreatableProps<OptionProps<TOption>, false> &
   Pick<Parameters<typeof ErrorMessageComponent>[0], 'error'> & {
     inputref?: React.RefObject<HTMLSelectElement>
@@ -45,8 +48,8 @@ type SelectComponentProps<TOption> = Omit<SelectProps<OptionProps<TOption>>, 'no
     isCreatable?: boolean
     /** Text to display when there are no options */
     noOptionsMessage?:
-    | string
-    | ((obj: { inputValue: string }) => React.ReactNode)
+      | string
+      | ((obj: { inputValue: string }) => React.ReactNode)
   }
 
 const reactSelectCustomComponents = {
@@ -162,9 +165,9 @@ function Select<TOption extends unknown>({
         noOptionsMessage={
           typeof noOptionsMessage === 'string'
             ? ({ inputValue }: { inputValue: string }) =>
-              inputValue
-                ? `No matching itens for "${inputValue}"...`
-                : noOptionsMessage
+                inputValue
+                  ? `No matching itens for "${inputValue}"...`
+                  : noOptionsMessage
             : noOptionsMessage
         }
         {...restProps}

@@ -4,7 +4,7 @@ import ProviderServerOS from './Forms/ProviderServerOS'
 import type { SpecificationsStepProps } from './New.types'
 import { ProvidersAcronym } from './New.types'
 
-const SpecificationsStep3 = ({ provider }: SpecificationsStepProps) => {
+function SpecificationsStep3({ provider }: SpecificationsStepProps) {
   const { SELF_HOSTED, DIGITAL_OCEAN, AWS, GCP } = ProvidersAcronym
 
   if (

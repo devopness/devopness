@@ -30,20 +30,17 @@ const fetcher = async (
   membersPage: number,
   invitationsPage: number
 ) => ({
-    ...(await devopnessApi.teams.getTeam(teamId)),
-    members: {
-      ...(await devopnessApi.teams.members.listTeamMembers(
-        teamId,
-        membersPage
-      )),
-    },
-    invitations: {
-      ...(await devopnessApi.teams.invitations.listTeamInvitations(
-        teamId,
-        invitationsPage
-      )),
-    },
-  })
+  ...(await devopnessApi.teams.getTeam(teamId)),
+  members: {
+    ...(await devopnessApi.teams.members.listTeamMembers(teamId, membersPage)),
+  },
+  invitations: {
+    ...(await devopnessApi.teams.invitations.listTeamInvitations(
+      teamId,
+      invitationsPage
+    )),
+  },
+})
 
 const useTeam = (
   teamId?: number | undefined,

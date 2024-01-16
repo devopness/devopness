@@ -215,7 +215,7 @@ const routeVariations = [
   {
     route: '/projects/123/environments/123/networks/123/subnets/123',
     expectedResourceType: 'subnet',
-  }
+  },
 ] satisfies Array<{
   route: string
   expectedResourceType: ReturnType<typeof getResourceTypeFromUrl>

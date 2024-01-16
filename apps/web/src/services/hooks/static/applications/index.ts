@@ -14,11 +14,7 @@ function useStaticApplications(
 ) {
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
-  >(
-    handleFetchSWR(fetch, key),
-    fetcher,
-    options
-  )
+  >(handleFetchSWR(fetch, key), fetcher, options)
 
   return {
     data: data?.data,

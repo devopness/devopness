@@ -10,8 +10,9 @@ import {
   Illustration,
 } from '../../../components/Forms'
 import { Img } from './styled'
+import { textDefinitions } from 'src/utils/text-definitions'
 
-const BuildingStep = () => {
+function BuildingStep() {
   const { register, errors } = useFormContext()
 
   return (
@@ -19,7 +20,7 @@ const BuildingStep = () => {
       <Text
         title={`Manage your team's SSH access`}
         subTitle={`
-        Simplify the management of SSH keys by adding or removing 
+        Simplify the management of SSH keys by adding or removing
         users access to one or multiple servers with a single action using Devopness.
       `}
       />
@@ -32,7 +33,11 @@ const BuildingStep = () => {
         />
       </Illustration>
 
-      <Label value="Name" />
+      <Label
+        value="Name"
+        help
+        helpValue={textDefinitions.editableName('ssh key')}
+      />
       <Input
         type="text"
         key="name"

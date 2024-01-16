@@ -1,8 +1,9 @@
+import { textDefinitions as textDefinitionsBase } from 'src/utils/text-definitions'
+
 const textDefinitions = {
   name: {
     label: 'Name',
-    tooltip:
-      "The rule's name/description/reminder. Must be at least 3 characters. Must not be greater than 60 characters",
+    tooltip: textDefinitionsBase.editableName('network rule'),
     placeholder: 'My network rule',
   },
   direction: {

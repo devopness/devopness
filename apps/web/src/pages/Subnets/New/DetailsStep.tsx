@@ -23,7 +23,11 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
         <Img src={addNetworkImage} />
       </Illustration>
 
-      <Label value="Name" />
+      <Label
+        value="Name"
+        helpValue={textDefinitions.editableName('subnet')}
+        help
+      />
       <Input
         type="text"
         key="name"

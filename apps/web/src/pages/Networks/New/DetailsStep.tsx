@@ -34,12 +34,16 @@ function DetailsStep({ inputSettings }: DetailsStepProps) {
         <Img src={addNetworkImage} />
       </Illustration>
 
-      <Label value="Network name" />
+      <Label
+        value={textDefinitions.input.name.label}
+        helpValue={textDefinitions.editableName('network')}
+        help
+      />
       <InputRoot
         type="text"
         key="name"
         name="name"
-        placeholder="My network"
+        placeholder='My network'
         error={formState.errors?.name}
         inputref={register({ required: true })}
       />

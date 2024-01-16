@@ -6,7 +6,7 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
-import BuildingStep from './BuildingStep'
+import { BuildingStep } from './Steps/BuildingStep'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -15,31 +15,34 @@ import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
-export interface SelectOption {
+interface SelectOption {
   label: string
   value: string
 }
 
-export interface CronJobsFormProps {
+interface CronJobsFormProps {
   name: string
   command: string
   pattern: SelectOption
   run_as_user: SelectOption
 }
 
-interface NewCronJobPageProps {
+interface MutateCronJobPageProps {
   projectId: string
   environmentId: string
-  cronJobId: string
+  cronJobId?: string
   navigate: NavigateFn
 }
 
-export default function NewCronJob({
+function MutateCronJob({
   navigate,
   projectId,
   environmentId,
   cronJobId,
-}: NewCronJobPageProps) {
+}: MutateCronJobPageProps) {
+  const id = int(cronJobId)
+  const isEditing = !!id
+
   const { notifySuccess } = useNotifications()
   const [
     errorData,
@@ -53,9 +56,11 @@ export default function NewCronJob({
   const { data: openedProject } = useProject(int(projectId))
   const {
     create: createCronJob,
+    update: updateCronJob,
     isCreating,
+    data: cronJob,
     mutate,
-  } = useCronJob(int(cronJobId))
+  } = useCronJob(id)
   const cronJobsSummaryPath = path.join(
     '/',
     'projects',
@@ -63,6 +68,15 @@ export default function NewCronJob({
     'environments',
     environmentId,
     'cronjobs'
+  )
+  const cronJobDetailsPath = path.join(
+    '/',
+    'projects',
+    projectId,
+    'environments',
+    environmentId,
+    'cronjobs',
+    String(cronJobId)
   )
 
   const userOptions =
@@ -73,9 +87,22 @@ export default function NewCronJob({
 
   const useFormMethods = useForm<CronJobsFormProps>({
     mode: 'onBlur',
-    defaultValues: {
-      run_as_user: userOptions.at(0),
-    },
+    defaultValues: cronJob
+      ? {
+          name: cronJob.name,
+          command: cronJob.command,
+          run_as_user: {
+            label: cronJob.run_as_user,
+            value: cronJob.run_as_user,
+          },
+          pattern: {
+            label: cronJob.pattern_human_readable,
+            value: cronJob.pattern,
+          },
+        }
+      : {
+          run_as_user: userOptions.at(0),
+        },
   })
 
   const onSubmit: SubmitHandler<CronJobsFormProps> = (cronjob) => {
@@ -86,22 +113,36 @@ export default function NewCronJob({
       run_as_user: cronjob.run_as_user.value,
     }
 
-    createCronJob(
-      int(environmentId),
-      cronJobCreateData,
-      ({ data: cronJob }) => {
-        notifySuccess('Cron Job created')
-        mutate()
-        navigate(path.join(cronJobsSummaryPath, String(cronJob.id)))
-      },
-      (error) => {
-        setErrorData(error)
-      }
-    )
+    if (isEditing)
+      updateCronJob(
+        { ...cronJobCreateData, id },
+        () => {
+          notifySuccess('Cron job updated')
+          mutate()
+          navigate(cronJobDetailsPath)
+        },
+        (error) => {
+          setErrorData(error)
+        }
+      )
+    else
+      createCronJob(
+        int(environmentId),
+        cronJobCreateData,
+        ({ data: cronJob }) => {
+          notifySuccess('Cron job created')
+          mutate()
+          navigate(path.join(cronJobsSummaryPath, String(cronJob.id)))
+        },
+        (error) => {
+          setErrorData(error)
+        }
+      )
   }
 
   const onCancel = () => {
-    navigate(cronJobsSummaryPath)
+    if (isEditing) navigate(cronJobDetailsPath)
+    else navigate(cronJobsSummaryPath)
   }
 
   const steppers: StepperDataProps<CronJobsFormProps>[] = [
@@ -109,6 +150,7 @@ export default function NewCronJob({
       label: 'Building',
       component: (
         <BuildingStep
+          isEditing={isEditing}
           userOptions={userOptions}
           setLoadPageError={setLoadPageError}
           loadPageError={loadPageError}
@@ -138,3 +180,6 @@ export default function NewCronJob({
     </Container>
   )
 }
+
+export type { SelectOption, CronJobsFormProps }
+export { MutateCronJob }

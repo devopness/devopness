@@ -2,7 +2,6 @@ import React from 'react'
 
 import { render, screen } from 'tests-utils/custom-render'
 
-
 import ErrorMessageComponent from '.'
 
 describe('ErrorMessage', () => {

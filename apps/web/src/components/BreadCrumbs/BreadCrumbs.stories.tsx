@@ -118,7 +118,9 @@ export default {
   },
 } as ComponentMeta<typeof BreadCrumbs>
 
-const Template: ComponentStory<typeof BreadCrumbs> = (args) => <BreadCrumbs {...args} />
+const Template: ComponentStory<typeof BreadCrumbs> = (args) => (
+  <BreadCrumbs {...args} />
+)
 
 export const Default = Template.bind({})
 
