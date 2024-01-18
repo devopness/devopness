@@ -2,6 +2,7 @@ import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import { Text, Input } from 'src/components/Forms'
 import DynamicField from 'src/components/Forms/DynamicField'
@@ -31,26 +32,30 @@ function CredentialStep({ credentials: settings }: CredentialStepProps) {
     })
   )
   const form = useFormContext()
+  const baseCloudProviderURI = new URL(
+    path.join('/docs/', '/users/', '/credentials/'),
+    process.env.DEVOPNESS_URL_SITE
+  )
 
   const docLink = (csp: 'aws' | 'gcp' | 'digitalocean' | 'default') => {
+    // TODO: refactor link's to use 'buildHelpLinkFromUrl', task: https://devopness.atlassian.net/browse/DVN-13585
     const cloudProviderLinks = {
       aws: {
-        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-aws-credential/',
+        link: new URL('add-aws-credential', baseCloudProviderURI),
         label: 'Add AWS Credential',
       },
       gcp: {
-        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-gcp-credential/',
+        link: new URL('add-gcp-credential', baseCloudProviderURI),
         label: 'Add Google Cloud Platform Credential',
       },
 
       digitalocean: {
-        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-digitalocean-credential/',
+        link: new URL('add-digitalocean-credential', baseCloudProviderURI),
         label: 'Add DigitalOcean Credential',
       },
-
       default: {
-        link: 'https://www.devopness.com/docs/cloud-provider-credentials/add-cloud-provider-credential/',
-        label: 'Add cloud provider credentials',
+        link: new URL('add-credential', baseCloudProviderURI),
+        label: 'Add a Cloud Provider Credential',
       },
     }
     const cspCredentialInfo =
@@ -105,4 +110,4 @@ function CredentialStep({ credentials: settings }: CredentialStepProps) {
   )
 }
 
-export default CredentialStep
+export { CredentialStep }

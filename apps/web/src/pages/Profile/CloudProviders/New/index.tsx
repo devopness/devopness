@@ -10,7 +10,7 @@ import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
-import CredentialsStep from 'src/pages/Profile/CloudProviders/New/CredentialStep'
+import { CredentialStep } from 'src/pages/Profile/CloudProviders/New/CredentialStep'
 import type { CloudProviderOptions } from 'src/pages/Profile/CloudProviders/New/ProviderStep'
 import ProviderStep from 'src/pages/Profile/CloudProviders/New/ProviderStep'
 import { useCloudProviders } from 'src/redux/cloud-providers'
@@ -83,7 +83,7 @@ function NewCloudProvider() {
     },
     {
       label: 'Credentials',
-      component: <CredentialsStep credentials={credentials} />,
+      component: <CredentialStep credentials={credentials} />,
       validateFields: [
         'name',
         ...credentialsKeys,
@@ -151,4 +151,4 @@ function NewCloudProvider() {
   )
 }
 
-export default NewCloudProvider
+export { NewCloudProvider }
