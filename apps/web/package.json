@@ -97,7 +97,7 @@
     "@types/react-dom": "^16.9.8",
     "@types/react-redux": "^7.1.9",
     "@types/react-select": "^4.0.12",
-    "@types/react-table": "^7.7.18",
+    "@types/react-table": "^7.7.19",
     "@types/storybook__react": "^5.2.1",
     "@types/styled-components": "^5.1.9",
     "@types/webfontloader": "^1.6.38",
