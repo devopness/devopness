@@ -195,7 +195,20 @@ const resourceTypeToIconMapper: Readonly<Record<ResourceTypesInApi, IconType>> =
   }
 
 const resourceTypeToIconColorMapper: Readonly<
-  Record<ResourceTypesInApi, Extract<Color, `tailwind.${string}`>>
+  Record<
+    | ResourceType
+    | Extract<
+        DevopnessResourceType,
+        | 'environment'
+        | 'file'
+        | 'member'
+        | 'pipeline'
+        | 'role'
+        | 'team'
+        | 'variable'
+      >,
+    Color
+  >
 > = {
   application: 'tailwind.purple.500',
   cronjob: 'tailwind.yellow.700',

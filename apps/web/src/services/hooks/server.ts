@@ -1,5 +1,4 @@
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import path from 'path'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -15,13 +14,6 @@ const fetcher = async (serverId: number) => {
 
 type apiMutateType = ReturnType<typeof useHandleApiMutate>['apiMutate']
 type apiMutateParameters = Parameters<apiMutateType>
-type ServerActionsArgs = [
-  serverId: number | undefined,
-  callbackSuccess?: apiMutateParameters[1],
-  callbackError?: apiMutateParameters[2]
-]
-
-export type ServerActions = ReturnType<typeof useServer>['serverActions']
 
 export default function useServer(
   serverId?: number,
@@ -70,67 +62,9 @@ export default function useServer(
     )
   }
 
-  const callbackSuccessDefault = (response: ApiResponse<void>) => {
-    navigate(path.join('/actions', String(response.actionId)))
-  }
   const callbackErrorDefault = (response: SdkExceptions.ApiError<any>) => {
     notifyError(response.message)
   }
-
-  const serverActions = {
-    getServerStatus(...args: ServerActionsArgs) {
-      const [
-        serverId,
-        callbackSuccess,
-        callbackError,
-      ] = args
-      serverId &&
-        apiMutate(
-          () => devopnessApi.servers.getStatusServer(serverId),
-          callbackSuccess || callbackSuccessDefault,
-          callbackError || callbackErrorDefault
-        )
-    },
-    restartServer(...args: ServerActionsArgs) {
-      const [
-        serverId,
-        callbackSuccess,
-        callbackError,
-      ] = args
-      serverId &&
-        apiMutate(
-          () => devopnessApi.servers.restartServer(serverId),
-          callbackSuccess || callbackSuccessDefault,
-          callbackError || callbackErrorDefault
-        )
-    },
-    stopServer(...args: ServerActionsArgs) {
-      const [
-        serverId,
-        callbackSuccess,
-        callbackError,
-      ] = args
-      serverId &&
-        apiMutate(
-          () => devopnessApi.servers.stopServer(serverId),
-          callbackSuccess || callbackSuccessDefault,
-          callbackError || callbackErrorDefault
-        )
-    },
-    startServer(...args: ServerActionsArgs) {
-      const [
-        serverId,
-        callbackSuccess,
-        callbackError,
-      ] = args
-      serverId &&
-        apiMutate(
-          () => devopnessApi.servers.startServer(serverId),
-          callbackSuccess || callbackSuccessDefault,
-          callbackError || callbackErrorDefault
-        )
-    },
-  } as const
 
   const update = async (
     serverId: number,
@@ -161,6 +95,5 @@ export default function useServer(
     error,
     update,
     remove,
-    serverActions,
   }
 }

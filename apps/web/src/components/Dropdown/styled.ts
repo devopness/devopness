@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components'
-import { Colors } from './'
-import { getColor, getFont } from '../../helpers/theme'
+import type { Color } from 'src/helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 interface StyledProps {
   brokenSequence?: boolean
@@ -8,11 +8,11 @@ interface StyledProps {
   active?: boolean
   activeColor?: string
   disabled?: boolean | undefined
-  color?: Colors
+  color?: Color
 }
 
 const borderBottom = css`
-  border-top: 1px solid ${getColor('stroke')};
+  border-top: 1px solid ${getColor('tailwind.gray.250')};
 `
 
 const setBackgroundActive = (color: string | undefined) => {
@@ -32,7 +32,7 @@ export const MenuContainer = styled.div<StyledProps>`
   display: flex;
   flex-direction: column;
   border-radius: 10px;
-  background-color: ${getColor('white')};
+  background-color: ${getColor('tailwind.white')};
 `
 
 export const MenuOption = styled.div<StyledProps>`
@@ -52,7 +52,7 @@ export const MenuOption = styled.div<StyledProps>`
     props?.active && !props?.disabled && setBackgroundActive(props.activeColor)}
   &:hover {
     border-radius: 0;
-    background-color: ${getColor('navigationHover')};
+    background-color: ${getColor('tailwind.blue.75')};
   }
 `
 
@@ -63,7 +63,7 @@ export const Text = styled.span<StyledProps>`
   text-overflow: ellipsis;
   font-weight: 500;
   font-size: 14px;
-  color: ${({ color }) => color};
+  color: ${({ color }) => getColor(color ?? 'tailwind.gray.600')};
 `
 
 export const ContentBadge = styled.span<StyledProps>`

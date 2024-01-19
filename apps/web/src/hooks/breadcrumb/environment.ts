@@ -7,7 +7,6 @@ import type { HistoryLocationProps } from '../useLocation'
 import type { BreadcrumbGenerator } from './'
 import { breadcrumbFetchOptions, navigateTo, getStaticData } from './'
 import { ButtonType } from 'src/components/Button'
-import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
@@ -257,7 +256,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
                   ? undefined
                   : 'Only the owner of the project can manage',
                 disabled: !data.isProjectOwner,
-                color: Colors.failed,
+                color: 'tailwind.red.500',
               },
             ],
           },

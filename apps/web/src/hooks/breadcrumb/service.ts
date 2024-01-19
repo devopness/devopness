@@ -16,7 +16,6 @@ import {
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -24,8 +23,8 @@ import type { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
+import { useResourceActions } from 'src/services/hooks/resourceActions'
 import useService from 'src/services/hooks/service'
-import type { ServiceActions } from 'src/services/hooks/service'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 
@@ -83,7 +82,7 @@ interface dataProps {
   variableKey: string
   configFileId: string
   configFileKey: string
-  serviceActions: ServiceActions
+  serviceActions: ReturnType<typeof useResourceActions>['service']
   resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
@@ -251,34 +250,19 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.OutlinedSecondary,
               list: [
                 {
-                  label: 'Status',
+                  label: 'Get status',
                   active: !!serviceId,
-                  onClick: () => {
-                    serviceActions.updateStatus({
-                      serviceId: int(serviceId),
-                      environmentId: int(environmentId),
-                    })
-                  },
+                  onClick: () => serviceActions('get_status'),
                 },
                 {
                   label: 'Reload',
                   active: !!serviceId,
-                  onClick: () => {
-                    serviceActions.reload({
-                      serviceId: int(serviceId),
-                      environmentId: int(environmentId),
-                    })
-                  },
+                  onClick: () => serviceActions('reload'),
                 },
                 {
                   label: 'Restart',
                   active: !!serviceId,
-                  onClick: () => {
-                    serviceActions.restart({
-                      serviceId: int(serviceId),
-                      environmentId: int(environmentId),
-                    })
-                  },
+                  onClick: () => serviceActions('restart'),
                 },
               ],
             },
@@ -1708,11 +1692,11 @@ export const useServiceBreadcrumb = (
   const { data: variable } = useVariable(int(variableId), {
     revalidateOnFocus: false,
   })
-
-  const { data: service, serviceActions } = useService(
-    int(serviceId),
-    breadcrumbFetchOptions
-  )
+  const { service: serviceActions } = useResourceActions({
+    resourceId: serviceId,
+    environmentId,
+  })
+  const { data: service } = useService(int(serviceId), breadcrumbFetchOptions)
   const { data: pipeline } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions

@@ -7,7 +7,7 @@ import type { Color } from 'src/helpers/theme'
 export interface LinkProps
   extends Omit<HTMLProps<HTMLAnchorElement>, 'color' | 'ref' | 'as'> {
   children?: React.ReactNode
-  color?: Extract<Color, `tailwind.${string}`>
+  color?: Color
   fontSize?: '13px' | '14px'
   fontWeight?: 'normal' | 'bold'
   style?: React.CSSProperties

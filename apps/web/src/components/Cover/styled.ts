@@ -4,7 +4,7 @@ import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 
 interface CoverProps {
-  backgroundColor: Extract<Color, `tailwind.${string}`>
+  backgroundColor: Color
 }
 
 export const Container = styled.div<CoverProps>`

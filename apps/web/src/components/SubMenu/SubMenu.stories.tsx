@@ -15,28 +15,9 @@ export default {
     navigateButtons: [
       {
         typeAction: SubMenuButtonType.Link,
-        label: 'EDIT',
-        color: '#9198A5',
-        icon: 'edit',
-        buttonType: ButtonType.OutlinedAuxiliary,
-        disabled: false,
-      },
-      {
-        typeAction: SubMenuButtonType.Link,
         label: 'SSL Certificates',
         icon: 'lock',
         buttonType: ButtonType.OutlinedAuxiliary,
-        disabled: false,
-      },
-      {
-        typeAction: SubMenuButtonType.Link,
-        label: 'ENVIRONMENTS VARIABLES',
-        buttonType: ButtonType.OutlinedSecondary,
-        disabled: false,
-      },
-      {
-        typeAction: SubMenuButtonType.Link,
-        label: 'DEPLOYMENTS',
         disabled: false,
       },
     ],
@@ -68,13 +49,31 @@ export default {
       },
     ],
     helpLink: 'http://www.devopness.com/docs-embed',
+    deploy: {
+      enable: true, // Disable this bool or delete this object to hide remove
+      errors: {
+        message: 'Delete the errors object to enable deploy',
+      },
+    },
+    actions: {
+      start: true,
+      stop: true,
+      restart: true,
+      getStatus: true,
+      previousActions: true,
+      errors: {
+        message: 'Delete the errors object to enable moreActions',
+      },
+    },
     settings: {
       pipelines: true,
       linked_resources: true,
       configuration_files: true,
       variables: true,
+      archive: false,
+      unarchive: true,
       errors: {
-        message: 'Delete the erros object to enable settings',
+        message: 'Delete the errors object to enable settings',
       },
     },
     edit: {
@@ -89,7 +88,7 @@ export default {
         message: 'Delete the errors object to enable edit',
       },
     },
-    navigateCallback: (pathname: string) =>
-      alert(`Navigate attempt to /${pathname}`),
+    navigateCallback: (pathname) => alert(`Navigate attempt to /${pathname}`),
+    actionCallback: (action) => alert(`Action trigger attempt to ${action}`),
   },
 } as Meta<Parameters<typeof SubMenu>[0]>

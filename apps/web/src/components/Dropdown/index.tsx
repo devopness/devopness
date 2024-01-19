@@ -1,14 +1,10 @@
-import React, { memo } from 'react'
+import React from 'react'
 
 import type { PopoverOrigin } from '@material-ui/core/Popover'
 import Popover from '@material-ui/core/Popover'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 import PopupState, { bindTrigger, bindPopover } from 'material-ui-popup-state'
 
-import iconLoader from '../../helpers/iconLoader'
-import type { CrumbAvatar } from '../BreadCrumbs'
-import type { ButtonProps } from '../Button'
-import Button from '../Button'
 import {
   MenuContainer,
   MenuOption,
@@ -16,15 +12,14 @@ import {
   ClickableContainer,
   ContentBadge,
 } from './styled'
+import type { CrumbAvatar } from 'src/components/BreadCrumbs'
+import type { ButtonProps } from 'src/components/Button'
+import Button from 'src/components/Button'
 import Tooltip from 'src/components/Tooltip'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import { isDefined } from 'src/utils/type-guards'
-
-enum Colors {
-  failed = '#FD595C',
-  gray40 = '#2E374E',
-  primary = '#786EFD',
-}
+import iconLoader from 'src/helpers/iconLoader'
+import type { Color } from 'src/helpers/theme'
+import { isDefined, typedMemo } from 'src/utils/type-guards'
 
 interface DropdownOption {
   /**
@@ -51,7 +46,7 @@ interface DropdownOption {
   onClick?: Function
   disabled?: boolean
   tooltip?: string
-  color?: Colors
+  color?: Color
 }
 
 enum Variation {
@@ -173,15 +168,6 @@ function Dropdown({
     }
   }
 
-  const setTooltipOfText = (value: string, color: Colors) => (
-    <Tooltip
-      title={value}
-      enableOnlyWithEllipsisPoints
-    >
-      <Text color={color}>{value}</Text>
-    </Tooltip>
-  )
-
   return (
     <PopupState
       variant="popover"
@@ -222,34 +208,37 @@ function Dropdown({
                         key={`option${index}`}
                         active={option.active}
                         activeColor={option.activeColor}
-                        brokenSequence={option?.brokenSequence}
+                        brokenSequence={option.brokenSequence}
                         onClick={(event) => {
                           event.stopPropagation()
                           handleOptionClicked && handleOptionClicked(option)
-                          if (option?.onClick) {
+                          if (option.onClick) {
                             option.onClick()
                             popupState.close()
                           }
                         }}
                       >
-                        {option?.badge && (
-                          <ContentBadge bgColor={option?.badge?.bgColor}>
+                        {isDefined(option.badge) && (
+                          <ContentBadge bgColor={option.badge.bgColor}>
                             {option.label && option.label[0]}
                           </ContentBadge>
                         )}
-                        {option?.icon?.name && (
-                          <ContentBadge bgColor={option.icon?.bgColor}>
+                        {isDefined(option.icon) && (
+                          <ContentBadge bgColor={option.icon.bgColor}>
                             {iconLoader(
                               option.icon.name,
-                              option?.icon?.iconSize || 12
+                              option.icon.iconSize || 12
                             )}
                           </ContentBadge>
                         )}
-                        {option?.label &&
-                          setTooltipOfText(
-                            option?.label,
-                            option.color || Colors.gray40
-                          )}
+                        {isDefined(option.label) && (
+                          <Tooltip
+                            title={option.label}
+                            enableOnlyWithEllipsisPoints
+                          >
+                            <Text color={option.color}>{option.label}</Text>
+                          </Tooltip>
+                        )}
                       </MenuOption>
                     </Tooltip>
                   ))}
@@ -264,5 +253,5 @@ function Dropdown({
 }
 
 export type { DropdownOption, DropdownProps }
-export { Colors, Variation }
-export default memo(Dropdown)
+export { Variation }
+export default typedMemo(Dropdown)

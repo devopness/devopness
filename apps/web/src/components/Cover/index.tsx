@@ -16,7 +16,7 @@ interface CoverProps {
   className?: string
   breakpoints: Record<string, any>
   currentBreakpoint?: any
-  backgroundColor?: Extract<Color, `tailwind.${string}`>
+  backgroundColor?: Color
 }
 
 function Cover({

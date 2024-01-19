@@ -40,7 +40,6 @@ const theme = {
 
     navigationActivePage: '#cac7fc',
     navigationActiveSection: '#f6f8ff',
-    navigationHover: '#e6ecff',
 
     purple: '#786efd99',
 
@@ -110,8 +109,9 @@ const theme = {
         300: '#b9daff',
         200: '#dfe4fd',
         100: '#dcecff',
-        75: '#f2f2fa', // lightApplications
-        50: '#f5f6ff',
+        75: '#e6ecff', // navigationHover
+        50: '#f2f2fa', // lightApplications
+        25: '#f5f6ff',
         10: '#f8faff', // background
       },
       brown: {
@@ -132,7 +132,7 @@ const theme = {
         400: '#9196a4',
         350: '#b0b3bc',
         300: '#dfe4fd',
-        250: '#e3e8f9',
+        250: '#e3e8f9', // stroke | gray20
         200: '#f5f6ff',
         100: '#f6f6f6',
         DEFAULT: '#abb4c5',
@@ -207,6 +207,8 @@ type ColorMapper = Flatten<typeof theme.colors>
  * Type of a Color, managed through theme helper
  */
 type Color = keyof ColorMapper
+type DEPRECATED_Color = Exclude<Color, `tailwind.${string}`>
+type UPDATED_Color = Extract<Color, `tailwind.${string}`>
 /**
  * Type of a Font, managed through theme helper
  */
@@ -214,8 +216,8 @@ type Font = keyof typeof theme.fonts
 
 interface GetColorParamsOptions {
   /** @deprecated use of non `tailwind.*` keys to access colors */
-  (color: Exclude<Color, `tailwind.${string}`>): ColorMapper[keyof ColorMapper]
-  (color: Extract<Color, `tailwind.${string}`>): ColorMapper[keyof ColorMapper]
+  (color: DEPRECATED_Color): ColorMapper[keyof ColorMapper]
+  (color: UPDATED_Color): ColorMapper[keyof ColorMapper]
 }
 
 // TODO: enable this implementation after transtitioning to new pattern
@@ -247,14 +249,8 @@ const getCounterColor = (index: number) => {
 }
 
 const getPropsColor =
-  (
-    defaultColor: Extract<Color, `tailwind.${string}`> = 'tailwind.purple.500'
-  ) =>
-  ({
-    color = defaultColor,
-  }: {
-    color?: Extract<Color, `tailwind.${string}`>
-  }) =>
+  (defaultColor: UPDATED_Color = 'tailwind.purple.500') =>
+  ({ color = defaultColor }: { color?: UPDATED_Color }) =>
     getColor(color)
 
 const getMiniCardBackground = (index: number) => {
@@ -265,12 +261,8 @@ const getMiniCardBackground = (index: number) => {
 }
 
 const getPropsBackground =
-  (defaultColor: Extract<Color, `tailwind.${string}`> = 'tailwind.blue.10') =>
-  ({
-    background = defaultColor,
-  }: {
-    background?: Extract<Color, `tailwind.${string}`>
-  }) =>
+  (defaultColor: UPDATED_Color = 'tailwind.blue.10') =>
+  ({ background = defaultColor }: { background?: UPDATED_Color }) =>
     getBgColor(background)
 
 const getFont = (font: Font = 'robotoMontserrat') =>
@@ -288,7 +280,7 @@ const propsFilter =
 
 export default theme
 
-export type { Color }
+export type { UPDATED_Color as Color, DEPRECATED_Color }
 
 export {
   breakpoints,

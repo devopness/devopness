@@ -19,7 +19,7 @@ export const StatusContent = styled.div`
 
 interface Props {
   icon?: string
-  color?: Extract<Color, `tailwind.${string}`>
+  color?: Color
   revertOrientation?: boolean
 }
 

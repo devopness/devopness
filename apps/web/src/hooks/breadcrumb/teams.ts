@@ -8,7 +8,6 @@ import { breadcrumbFetchOptions, getProfileBreadcrumb, navigateTo } from '.'
 import type { HistoryLocationProps } from '../useLocation'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import { Colors } from 'src/components/Dropdown'
 import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -343,7 +342,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   ? undefined
                   : 'Only users with required permissions can manage.',
                 disabled: !data.isProjectOwner,
-                color: Colors.failed,
+                color: 'tailwind.red.500',
               },
             ],
           },

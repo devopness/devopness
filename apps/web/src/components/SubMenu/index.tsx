@@ -3,12 +3,6 @@ import React, { Fragment, useMemo } from 'react'
 import { Divider } from '@material-ui/core'
 import { types } from 'util'
 
-import type { ButtonProps } from '../Button'
-import Button, { ButtonType } from '../Button'
-import type { DropdownOption } from '../Dropdown'
-import Dropdown, { Variation } from '../Dropdown'
-import { Popover } from '../Popover'
-import Tooltip from '../Tooltip'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
 import {
@@ -18,11 +12,19 @@ import {
   WrapperDiv,
   HelpButtonWrapper,
 } from './styled'
+import type { ButtonProps } from 'src/components/Button'
+import Button, { ButtonType } from 'src/components/Button'
 import FlexContainer from 'src/components/Container/Flex'
+import type { DropdownOption } from 'src/components/Dropdown'
+import Dropdown, { Variation } from 'src/components/Dropdown'
+import type { HelpCenter } from 'src/components/HelpCenter'
+import { Popover } from 'src/components/Popover'
+import Tooltip from 'src/components/Tooltip'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
+import type { ResourceAction } from 'src/services/hooks/resourceActions'
 import { isDefined } from 'src/utils/type-guards'
 
 enum SubMenuButtonType {
@@ -58,7 +60,47 @@ interface SubMenuButtonProps extends ButtonProps {
   tooltip?: { value: string }
 }
 
-interface SubMenuProps {
+type SubmenuButtonError = {
+  message: string
+}
+
+type SubmenuButton = {
+  enable?: boolean
+  errors?: SubmenuButtonError
+}
+
+type ActionButtonsProps = {
+  deploy?: SubmenuButton
+  actions?: Pick<SubmenuButton, 'errors'> & {
+    start?: boolean
+    stop?: boolean
+    reload?: boolean
+    restart?: boolean
+    getStatus?: boolean
+    previousActions?: boolean
+  }
+}
+
+type CrudButtonsProps = {
+  settings?: Pick<SubmenuButton, 'errors'> & {
+    archive?: boolean
+    unarchive?: boolean
+    pipelines?: boolean
+    linked_resources?: boolean
+    configuration_files?: boolean
+    variables?: boolean
+  }
+  edit?: SubmenuButton
+  remove?: SubmenuButton
+}
+
+type SubmenuButtonsProps = {
+  navigateCallback?: (pathname: string) => void
+  actionCallback?: (actionType: ResourceAction) => void
+} & ActionButtonsProps &
+  CrudButtonsProps
+
+type SubMenuProps = {
   /**
    * Navigation crumbs
    */
@@ -74,30 +116,7 @@ interface SubMenuProps {
    */
   helpLink: string
   helpCenter?: HelpCenter
-  navigateCallback?: (pathname: string) => void
-  // navigateButtons control props
-  settings?: {
-    pipelines?: boolean
-    linked_resources?: boolean
-    configuration_files?: boolean
-    variables?: boolean
-    errors?: {
-      message: string
-    }
-  }
-  edit?: {
-    enable?: boolean
-    errors?: {
-      message: string
-    }
-  }
-  remove?: {
-    enable?: boolean
-    errors?: {
-      message: string
-    }
-  }
-}
+} & SubmenuButtonsProps
 
 /**
  * TODO: Remove this function if it remains after DVN-1789
@@ -194,28 +213,144 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
   return <>{...generatedButtons}</>
 }
 
+function ActionButtons({
+  navigateCallback = () => null,
+  actionCallback = () => null,
+  ...navigateButtons
+}: Pick<SubmenuButtonsProps, 'navigateCallback' | 'actionCallback'> &
+  ActionButtonsProps) {
+  return (
+    <>
+      {isDefined(navigateButtons.deploy) && navigateButtons.deploy.enable && (
+        <ConditionalWrapper
+          condition={isDefined(navigateButtons.deploy.errors)}
+          wrapper={(children) => (
+            <Tooltip
+              title={
+                (isDefined(navigateButtons.deploy) &&
+                  navigateButtons.deploy.errors?.message) ||
+                ''
+              }
+              style={{ marginLeft: '15px' }}
+            >
+              {children}
+            </Tooltip>
+          )}
+        >
+          <WrapperDiv
+            {...(isDefined(navigateButtons.deploy.errors)
+              ? {
+                  cursor: 'not-allowed',
+                  padding: 'auto',
+                }
+              : {
+                  cursor: 'auto',
+                  padding: '0 0 0 15px',
+                })}
+          >
+            <Button
+              noMargin
+              typeSize="medium"
+              noPointerEvents={isDefined(navigateButtons.deploy.errors)}
+              disabled={isDefined(navigateButtons.deploy.errors)}
+              onClick={() => navigateCallback('run-pipeline')}
+            >
+              Deploy
+            </Button>
+          </WrapperDiv>
+        </ConditionalWrapper>
+      )}
+      {isDefined(navigateButtons.actions) && (
+        <WrapperDiv
+          cursor={
+            isDefined(navigateButtons.actions.errors) ? 'not-allowed' : 'auto'
+          }
+          padding="0 0 0 15px"
+        >
+          <Dropdown
+            id="dropdown_submenu_actions"
+            label="actions"
+            variation={Variation.DefaultButton}
+            tooltip={
+              isDefined(navigateButtons.actions.errors)
+                ? {
+                    value: navigateButtons.actions.errors.message,
+                  }
+                : undefined
+            }
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
+            }}
+            buttonProps={{
+              revertOrientation: true,
+              buttonType: ButtonType.OutlinedSecondary,
+              disabled:
+                isDefined(navigateButtons.actions.errors) ||
+                Object.keys(navigateButtons.actions).length === 0,
+            }}
+            items={(
+              [
+                {
+                  key: 'start',
+                  label: 'Start',
+                  onClick: () => actionCallback('start'),
+                },
+                {
+                  key: 'stop',
+                  label: 'Stop',
+                  onClick: () => actionCallback('stop'),
+                },
+                {
+                  key: 'reload',
+                  label: 'Reload',
+                  onClick: () => actionCallback('reload'),
+                },
+                {
+                  key: 'restart',
+                  label: 'Restart',
+                  onClick: () => actionCallback('restart'),
+                },
+                {
+                  key: 'getStatus',
+                  label: 'Get status',
+                  onClick: () => actionCallback('get_status'),
+                },
+                {
+                  key: 'previousActions',
+                  label: 'View previous actions',
+                  brokenSequence: true,
+                  onClick: () => navigateCallback('actions'),
+                },
+              ] satisfies Array<
+                DropdownOption & {
+                  /**
+                   * actions key to determine whether to show, or not, this button
+                   */
+                  key: keyof NonNullable<SubMenuProps['actions']>
+                }
+              >
+            )
+              // By default, all buttons will be hidden, use settings.{button_key} to enable them
+              .filter(
+                (button) =>
+                  isDefined(navigateButtons.actions) &&
+                  navigateButtons.actions[button.key]
+              )
+              .map(({ key, ...dropdownOptions }) => dropdownOptions)}
+          />
+        </WrapperDiv>
+      )}
+    </>
+  )
+}
+
 function CrudButtons({
   navigateCallback = () => null,
   ...navigateButtons
-}: Omit<
-  SubMenuProps,
-  'navigateCrumbs' | 'navigateButtons' | 'helpCenter' | 'helpLink'
->) {
+}: Pick<SubmenuButtonsProps, 'navigateCallback'> & CrudButtonsProps) {
   return (
     <>
-      {(isDefined(navigateButtons.settings) ||
-        (isDefined(navigateButtons.edit) && navigateButtons.edit.enable) ||
-        (isDefined(navigateButtons.remove) &&
-          navigateButtons.remove.enable)) && (
-        <Divider
-          orientation="vertical"
-          flexItem
-          color={getColor('tailwind.gray.250')}
-          style={{
-            margin: '0 0 0 10px',
-          }}
-        />
-      )}
       {isDefined(navigateButtons.settings) && (
         <WrapperDiv
           cursor={
@@ -269,6 +404,20 @@ function CrudButtons({
                   key: 'variables',
                   label: 'Variables',
                   onClick: () => navigateCallback('variables'),
+                },
+                {
+                  key: 'archive',
+                  label: 'Archive',
+                  brokenSequence: true,
+                  color: 'tailwind.red.500',
+                  onClick: () => navigateCallback('archive'),
+                },
+                {
+                  key: 'unarchive',
+                  label: 'Unarchive',
+                  brokenSequence: true,
+                  color: 'tailwind.red.500',
+                  onClick: () => navigateCallback('unarchive'),
                 },
               ] satisfies Array<
                 DropdownOption & {
@@ -356,7 +505,7 @@ function SubMenu({
   navigateButtons: deprecatedNavigateButtons,
   helpCenter,
   helpLink,
-  ...crudButtonsProps
+  ...buttonGroupsProps
 }: SubMenuProps) {
   const [
     anchorEl,
@@ -372,6 +521,20 @@ function SubMenu({
   }
 
   const open = Boolean(anchorEl)
+
+  const isNavigateButtonsVisible =
+    isDefined(deprecatedNavigateButtons) && deprecatedNavigateButtons.length > 0
+  const isActionsGroupVisible =
+    (isDefined(buttonGroupsProps.deploy) && buttonGroupsProps.deploy.enable) ||
+    isDefined(buttonGroupsProps.actions)
+  const isCrudGroupVisible =
+    (isDefined(buttonGroupsProps.edit) && buttonGroupsProps.edit.enable) ||
+    (isDefined(buttonGroupsProps.remove) && buttonGroupsProps.remove.enable) ||
+    isDefined(buttonGroupsProps.settings)
+
+  const showActionsDivider = isNavigateButtonsVisible && isActionsGroupVisible
+  const showCrudDivider =
+    (isNavigateButtonsVisible || isActionsGroupVisible) && isCrudGroupVisible
 
   return (
     <Container>
@@ -405,7 +568,28 @@ function SubMenu({
       </NavigateWrapper>
       <ButtonsWrapper>
         <SubMenuButtons data={deprecatedNavigateButtons} />
-        <CrudButtons {...crudButtonsProps} />
+        {showActionsDivider && (
+          <Divider
+            orientation="vertical"
+            flexItem
+            color={getColor('tailwind.gray.250')}
+            style={{
+              margin: '0 0 0 10px',
+            }}
+          />
+        )}
+        <ActionButtons {...buttonGroupsProps} />
+        {showCrudDivider && (
+          <Divider
+            orientation="vertical"
+            flexItem
+            color={getColor('tailwind.gray.250')}
+            style={{
+              margin: '0 0 0 10px',
+            }}
+          />
+        )}
+        <CrudButtons {...buttonGroupsProps} />
         <HelpButtonWrapper
           id="simple-popover"
           ref={anchorRef}

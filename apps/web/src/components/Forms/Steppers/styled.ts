@@ -15,7 +15,7 @@ interface PropsStyled {
   }
   btnForm?: boolean
   small?: boolean
-  color?: Extract<Color, `tailwind.${string}`>
+  color?: Color
   icon?: any
   alternativeLabel?: boolean
   children?: JSX.Element

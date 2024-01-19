@@ -24,7 +24,7 @@ export default {
 }
 
 interface TemplateArgs extends ContainerProps {
-  backgroundColor: Extract<Color, `tailwind.${string}`>
+  backgroundColor: Color
   height: string
 }
 

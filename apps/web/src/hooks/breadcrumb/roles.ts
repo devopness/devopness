@@ -10,7 +10,6 @@ import type { HistoryLocationProps } from '../useLocation'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import type { DropdownOption } from 'src/components/Dropdown'
-import { Colors } from 'src/components/Dropdown'
 import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -273,7 +272,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                     onClick: navigateTo(
                       path.join(data.navigateBasePath, roleId, 'remove')
                     ),
-                    color: Colors.failed,
+                    color: 'tailwind.red.500',
                   },
                 }),
               ],

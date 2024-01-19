@@ -2,7 +2,6 @@ import path from 'path'
 
 import type { BreadcrumbGenerator } from './'
 import { ButtonType } from 'src/components/Button'
-import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 

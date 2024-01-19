@@ -19,7 +19,6 @@ import { getPipelineIdFromParams, getVariableIdFromParams } from './application'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import type { DropdownOption } from 'src/components/Dropdown'
-import { Colors } from 'src/components/Dropdown'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -29,8 +28,8 @@ import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import type { PipelineActions } from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
+import { useResourceActions } from 'src/services/hooks/resourceActions'
 import useServer from 'src/services/hooks/server'
-import type { ServerActions } from 'src/services/hooks/server'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 
@@ -92,11 +91,7 @@ interface DataProps {
   userPermissions: string[]
 
   variable: SdkModels.Variable | undefined
-  serverActions: ServerActions
-  actions: {
-    pipeline: PipelineActions
-    server: ServerActions
-  }
+  serverActions: ReturnType<typeof useResourceActions>['server']
   resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
@@ -179,13 +174,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
-      data: ({
-        serverId,
-        data,
-        serverName,
-        actions,
-        serverCloudProviderServicesStaticData,
-      }) => ({
+      data: ({ serverId, data, serverActions, serverName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -241,19 +230,19 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [
                 {
                   label: 'Start',
-                  onClick: () => actions.server.startServer(int(serverId)),
+                  onClick: () => serverActions('start'),
                 },
                 {
                   label: 'Stop',
-                  onClick: () => actions.server.stopServer(int(serverId)),
+                  onClick: () => serverActions('stop'),
                 },
                 {
                   label: 'Restart',
-                  onClick: () => actions.server.restartServer(int(serverId)),
+                  onClick: () => serverActions('restart'),
                 },
                 {
-                  label: 'Status',
-                  onClick: () => actions.server.getServerStatus(int(serverId)),
+                  label: 'Get status',
+                  onClick: () => serverActions('get_status'),
                 },
               ],
             },
@@ -1582,10 +1571,11 @@ export const useServersBreadcrumb = (
     int(environmentId),
     breadcrumbFetchOptions
   )
-  const { data: server, serverActions } = useServer(
-    int(serverId),
-    breadcrumbFetchOptions
-  )
+  const { server: serverActions } = useResourceActions({
+    resourceId: serverId,
+    environmentId,
+  })
+  const { data: server } = useServer(int(serverId), breadcrumbFetchOptions)
   const { data: staticData } = useStaticCloudProviderServices(
     server?.cloud_service_code
   )
@@ -1639,12 +1629,6 @@ export const useServersBreadcrumb = (
         serverId: serverId ? String(serverId) : '',
         serverName: server?.hostname ?? 'Server',
         serverActions,
-        actions: {
-          server: serverActions,
-          pipeline: {
-            addPipelineAction,
-          },
-        },
         resourcesCanBeLinkedTo:
           staticServerData?.can_be_parent_of
             .concat(staticServerData.can_be_child_of)

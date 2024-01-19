@@ -6,7 +6,7 @@ import React from 'react'
 export interface ILink {
   href?: string
   children: React.ReactNode
-  color: Extract<Color, `tailwind.${string}`>
+  color: Color
   fontSize: '13px' | '14px'
   fontWeight: 'normal' | 'bold'
 }
