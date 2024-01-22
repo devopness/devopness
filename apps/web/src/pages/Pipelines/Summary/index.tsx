@@ -72,8 +72,6 @@ function PipelinesSummary({
     pipelineResourceType === 'ssl-certificates'
       ? path.join(
           basePath,
-          'applications',
-          resourceId,
           'ssl-certificates',
           pipelineResourceId
         )

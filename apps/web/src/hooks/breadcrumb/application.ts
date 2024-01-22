@@ -1604,7 +1604,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   sslCertificateId,
                   'run-pipeline'
                 ),
-                { state: { pipeline } }
+                { state: { pipeline: JSON.stringify(pipeline) } }
               ),
             },
           ],
