@@ -28,7 +28,6 @@ import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import type { PipelineActions } from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
-import { useResourceActions } from 'src/services/hooks/resourceActions'
 import useServer from 'src/services/hooks/server'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
@@ -91,7 +90,6 @@ interface DataProps {
   userPermissions: string[]
 
   variable: SdkModels.Variable | undefined
-  serverActions: ReturnType<typeof useResourceActions>['server']
   resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
@@ -174,7 +172,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
-      data: ({ serverId, data, serverActions, serverName }) => ({
+      data: ({ data, serverName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -195,6 +193,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              start: true,
+              stop: true,
+              restart: true,
+              getStatus: true,
+              previousActions: true,
+            },
             settings: {
               pipelines: true,
               linked_resources: true,
@@ -203,58 +209,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             edit: true,
             remove: true,
           },
-          submenuButtons: [
-            {
-              label: 'TARGET ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serverId, 'actions', 'targets')
-              ),
-            },
-            {
-              label: 'ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serverId, 'actions')
-              ),
-            },
-            {
-              label: 'ACTIONS',
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                {
-                  label: 'Start',
-                  onClick: () => serverActions('start'),
-                },
-                {
-                  label: 'Stop',
-                  onClick: () => serverActions('stop'),
-                },
-                {
-                  label: 'Restart',
-                  onClick: () => serverActions('restart'),
-                },
-                {
-                  label: 'Get status',
-                  onClick: () => serverActions('get_status'),
-                },
-              ],
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serverId, 'run-pipeline')
-              ),
-            },
-          ],
         },
       }),
     },
@@ -359,15 +313,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: data.serverActionOptions,
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serverId, 'run-pipeline')
-              ),
-            },
             {
               label: 'ADD VARIABLE',
               typeAction: SubMenuButtonType.Link,
@@ -421,14 +368,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+[/]?$',
-      data: ({
-        variableId,
-        serverId,
-        data,
-        serverName,
-        variableName,
-        userPermissions,
-      }) => ({
+      data: ({ serverId, data, serverName, variableName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/variables/[0-9]+[/]?$',
         meta: {
@@ -461,19 +401,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: false,
             settings: false,
             edit: true,
             remove: true,
           },
-          submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serverId, 'run-pipeline')
-              ),
-            },
-          ],
+          submenuButtons: [],
         },
       }),
     },
@@ -618,14 +552,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: ({
-        serverId,
-        data,
-        serverName,
-        pipeline,
-        pipelineId,
-        pipelineName,
-      }) => ({
+      data: ({ serverId, data, serverName, pipelineId, pipelineName }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/servers/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -672,38 +599,18 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: false,
             edit: true,
             remove: true,
           },
           submenuButtons: [
             {
-              label: 'ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  serverId,
-                  'pipelines',
-                  pipelineId,
-                  'actions'
-                )
-              ),
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serverId, 'run-pipeline'),
-                { state: { pipeline: JSON.stringify(pipeline) } }
-              ),
-            },
-            {
-              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
               label: 'STEPS',
               onClick: navigateTo(
                 path.join(
@@ -780,15 +687,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serverId, 'run-pipeline')
-              ),
-            },
             {
               label: 'ADD STEP',
               typeAction: SubMenuButtonType.Link,
@@ -1223,6 +1123,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Linked resources', list: [] },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'LINK TO',
@@ -1453,7 +1354,18 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
+          submenuButtons: [
+            {
+              label: 'TARGET ACTIONS',
+              borderColor: getColor('primary'),
+              color: getColor('primary'),
+              buttonType: ButtonType.OutlinedAuxiliary,
+              typeAction: SubMenuButtonType.Link,
+              onClick: navigateTo(
+                path.join(data.navigateBasePath, serverId, 'actions', 'targets')
+              ),
+            },
+          ],
         },
       }),
     },
@@ -1479,7 +1391,14 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              link: { url: `${data.navigateBasePath}/${serverId}` },
+              link: { url: path.join(data.navigateBasePath, serverId) },
+            },
+            {
+              label: 'Actions',
+              list: [],
+              link: {
+                url: path.join(data.navigateBasePath, serverId, 'actions'),
+              },
             },
             {
               label: 'Targets',
@@ -1571,10 +1490,6 @@ export const useServersBreadcrumb = (
     int(environmentId),
     breadcrumbFetchOptions
   )
-  const { server: serverActions } = useResourceActions({
-    resourceId: serverId,
-    environmentId,
-  })
   const { data: server } = useServer(int(serverId), breadcrumbFetchOptions)
   const { data: staticData } = useStaticCloudProviderServices(
     server?.cloud_service_code
@@ -1628,7 +1543,6 @@ export const useServersBreadcrumb = (
         serverCloudProviderServicesStaticData,
         serverId: serverId ? String(serverId) : '',
         serverName: server?.hostname ?? 'Server',
-        serverActions,
         resourcesCanBeLinkedTo:
           staticServerData?.can_be_parent_of
             .concat(staticServerData.can_be_child_of)

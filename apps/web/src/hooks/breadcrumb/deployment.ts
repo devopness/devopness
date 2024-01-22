@@ -205,20 +205,7 @@ const getDeploymentBreadcrumb = (
           },
           { label: 'Deployments', list: applicationActionOptions },
         ],
-        submenuButtons: [
-          {
-            typeAction: SubMenuButtonType.Link,
-            buttonType: ButtonType.OutlinedSecondary,
-            label: 'DEPLOY',
-            onClick: navigateTo(
-              path.join(
-                navigateBasePath,
-                String(application.id),
-                'run-pipeline'
-              )
-            ),
-          },
-        ],
+        submenu: { deploy: true },
       },
     },
   ]

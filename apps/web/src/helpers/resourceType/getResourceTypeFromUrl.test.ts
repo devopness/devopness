@@ -165,6 +165,10 @@ const routeVariations = [
     expectedResourceType: 'application',
   },
   {
+    route: '/projects/2/environments/2/applications/55/deployments',
+    expectedResourceType: 'application',
+  },
+  {
     route: '/projects/2/environments/2/applications/55/files',
     expectedResourceType: 'application',
   },
@@ -174,6 +178,18 @@ const routeVariations = [
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60/edit',
+    expectedResourceType: 'application',
+  },
+  {
+    route: '/projects/2/environments/2/applications/55/pipelines/60',
+    expectedResourceType: 'application',
+  },
+  {
+    route: '/projects/2/environments/2/applications/55/pipelines/60/steps',
+    expectedResourceType: 'application',
+  },
+  {
+    route: '/projects/2/environments/2/applications/55/pipelines/60/steps/add',
     expectedResourceType: 'application',
   },
   {
@@ -191,14 +207,6 @@ const routeVariations = [
   {
     route: '/projects/1793/environments/3396/team-memberships/2000/remove',
     expectedResourceType: 'team-membership',
-  },
-  {
-    route: '/projects/2/environments/2/applications/55/pipelines/60/steps',
-    expectedResourceType: 'step',
-  },
-  {
-    route: '/projects/2/environments/2/applications/55/pipelines/60/steps/add',
-    expectedResourceType: 'step',
   },
   {
     route: '/projects/239/environments/490/servers/add',

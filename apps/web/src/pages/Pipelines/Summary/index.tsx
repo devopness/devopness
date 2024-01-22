@@ -70,11 +70,7 @@ function PipelinesSummary({
     : path.join('/', 'projects', projectId, 'environments', environmentId)
   const pipelinesResourceDetailsPath =
     pipelineResourceType === 'ssl-certificates'
-      ? path.join(
-          basePath,
-          'ssl-certificates',
-          pipelineResourceId
-        )
+      ? path.join(basePath, 'ssl-certificates', pipelineResourceId)
       : path.join(basePath, pipelineResourceType, pipelineResourceId)
   const [
     tableData,

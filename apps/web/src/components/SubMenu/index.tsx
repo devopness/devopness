@@ -331,7 +331,7 @@ function ActionButtons({
                 }
               >
             )
-              // By default, all buttons will be hidden, use settings.{button_key} to enable them
+              // By default, all buttons will be hidden, use actions.{button_key} to enable them
               .filter(
                 (button) =>
                   isDefined(navigateButtons.actions) &&
@@ -344,6 +344,8 @@ function ActionButtons({
     </>
   )
 }
+
+const SUBMENU_ICON_SIZE = 18
 
 function CrudButtons({
   navigateCallback = () => null,
@@ -361,13 +363,12 @@ function CrudButtons({
           <Dropdown
             id="dropdown_submenu_settings"
             label="settings"
-            hideLabel
             variation={Variation.DefaultButton}
             tooltip={{
               value:
                 (isDefined(navigateButtons.settings) &&
                   navigateButtons.settings.errors?.message) ||
-                'Settings',
+                '',
             }}
             anchorOrigin={{
               vertical: 'bottom',
@@ -382,6 +383,7 @@ function CrudButtons({
               disabled:
                 isDefined(navigateButtons.settings.errors) ||
                 Object.keys(navigateButtons.settings).length === 0,
+              iconSize: SUBMENU_ICON_SIZE,
             }}
             items={(
               [
@@ -443,7 +445,7 @@ function CrudButtons({
           title={
             (isDefined(navigateButtons.edit) &&
               navigateButtons.edit.errors?.message) ||
-            'Edit'
+            ''
           }
           style={{ paddingLeft: '10px' }}
         >
@@ -455,7 +457,6 @@ function CrudButtons({
             <Button
               noMargin
               noPadding
-              noIconMargin
               typeSize="medium"
               noPointerEvents={isDefined(navigateButtons.edit.errors)}
               disabled={isDefined(navigateButtons.edit.errors)}
@@ -463,7 +464,10 @@ function CrudButtons({
               buttonType={ButtonType.Borderless}
               color={getColor('tailwind.gray.400')}
               onClick={() => navigateCallback('edit')}
-            />
+              iconSize={SUBMENU_ICON_SIZE}
+            >
+              edit
+            </Button>
           </WrapperDiv>
         </Tooltip>
       )}
@@ -472,7 +476,7 @@ function CrudButtons({
           title={
             (isDefined(navigateButtons.remove) &&
               navigateButtons.remove.errors?.message) ||
-            'Remove'
+            ''
           }
           style={{ paddingLeft: '10px' }}
         >
@@ -484,7 +488,6 @@ function CrudButtons({
             <Button
               noMargin
               noPadding
-              noIconMargin
               typeSize="medium"
               noPointerEvents={isDefined(navigateButtons.remove.errors)}
               disabled={isDefined(navigateButtons.remove.errors)}
@@ -492,7 +495,10 @@ function CrudButtons({
               buttonType={ButtonType.Borderless}
               color={getColor('tailwind.red.500')}
               onClick={() => navigateCallback('remove')}
-            />
+              iconSize={SUBMENU_ICON_SIZE}
+            >
+              remove
+            </Button>
           </WrapperDiv>
         </Tooltip>
       )}

@@ -37,6 +37,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/steps[/]?$',
@@ -145,47 +146,10 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     SdkModels.ResourceType.Cronjob
   )
 
-  const handleTooltipRemoveOption = ({
-    userPermissions,
-  }: {
-    userPermissions: string[] | undefined
-  }) => {
-    if (!userPermissions?.includes('cronjob:delete')) {
-      return 'Only users with required permissions can manage.'
-    }
-
-    return undefined
-  }
-
-  const handleTooltipEditOption = ({
-    cronJob,
-    userPermissions,
-  }: {
-    cronJob: SdkModels.CronJob | undefined
-    userPermissions: string[] | undefined
-  }) => {
-    if (cronJob?.application) {
-      return 'Cron jobs required by an application cannot be edited.'
-    }
-
-    if (!userPermissions?.includes('cronjob:update')) {
-      return 'Only users with required permissions can manage.'
-    }
-
-    return undefined
-  }
-
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+[/]?$',
-      data: ({
-        cronJobId,
-        data,
-        cronJob,
-        cronJobName,
-        userPermissions,
-        pipeline,
-      }) => ({
+      data: ({ data, cronJobName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -206,6 +170,10 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: {
               pipelines: true,
               linked_resources: true,
@@ -213,27 +181,6 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             edit: true,
             remove: true,
           },
-          submenuButtons: [
-            {
-              label: 'ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, cronJobId, 'actions')
-              ),
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, cronJobId, 'run-pipeline'),
-                { state: { pipeline: JSON.stringify(pipeline) } }
-              ),
-            },
-          ],
         },
       }),
     },
@@ -362,14 +309,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: ({
-        cronJobId,
-        data,
-        cronJobName,
-        pipelineId,
-        pipelineName,
-        pipeline,
-      }) => ({
+      data: ({ cronJobId, data, cronJobName, pipelineId, pipelineName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -416,22 +356,18 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: false,
             edit: true,
             remove: true,
           },
           submenuButtons: [
             {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, cronJobId, 'run-pipeline'),
-                { state: { pipeline: JSON.stringify(pipeline) } }
-              ),
-            },
-            {
-              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
               label: 'STEPS',
               onClick: navigateTo(
                 path.join(
@@ -442,6 +378,70 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+      data: ({ cronJobId, data, cronJobName, pipelineId, pipelineName }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbCronJob,
+          subcrumbs: [
+            {
+              label: cronJobName,
+              list: [
+                {
+                  label: 'All cron jobs',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add cron job',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, cronJobId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, cronJobId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      cronJobId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  cronJobId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Actions',
+              list: [],
             },
           ],
         },
@@ -577,14 +577,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/steps[/]?$',
-      data: ({
-        cronJobId,
-        pipelineId,
-        data,
-        cronJobName,
-        pipelineName,
-        pipeline,
-      }) => ({
+      data: ({ cronJobId, pipelineId, data, cronJobName, pipelineName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/pipelines/[0-9]+/steps[/]?$',
         meta: {
@@ -642,20 +635,8 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, cronJobId, 'run-pipeline'),
-                {
-                  state: {
-                    pipeline: JSON.stringify(pipeline),
-                  },
-                }
-              ),
-            },
             {
               label: 'ADD STEP',
               typeAction: SubMenuButtonType.Link,
@@ -901,6 +882,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Linked resources', list: [] },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'LINK TO',

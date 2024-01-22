@@ -1,8 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
-import path from 'path'
 
 import type { BreadcrumbGenerator } from './'
-import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -99,12 +97,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/profile/source-providers/[0-9]+[/]?$',
-    generate: ({
-      staticData: data,
-      navigate,
-      sourceProviderId,
-      sourceProviderUserNickname,
-    }) => ({
+    generate: ({ staticData: data, navigate, sourceProviderUserNickname }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [

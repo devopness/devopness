@@ -84,10 +84,15 @@ const getTypeSize = (typeSize?: string) => {
   }
 }
 
-export const ContentLoading = styled.div<ButtonProps>`
-  ${({ noIconMargin, revertOrientation }) => css`
-    width: 16px;
-    height: 16px;
+export const ContentLoading = styled.div<
+  Pick<ButtonProps, 'noIconMargin' | 'revertOrientation'> &
+    Required<Pick<ButtonProps, 'iconSize'>>
+>`
+  ${({ noIconMargin, revertOrientation, iconSize }) => css`
+    display: flex;
+    align-items: center;
+    width: ${iconSize}px;
+    height: ${iconSize}px;
     ${noIconMargin
       ? ''
       : revertOrientation

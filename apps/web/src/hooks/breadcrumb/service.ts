@@ -23,7 +23,6 @@ import type { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
-import { useResourceActions } from 'src/services/hooks/resourceActions'
 import useService from 'src/services/hooks/service'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
@@ -44,6 +43,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps[/]?$',
@@ -82,7 +82,6 @@ interface dataProps {
   variableKey: string
   configFileId: string
   configFileKey: string
-  serviceActions: ReturnType<typeof useResourceActions>['service']
   resourcesCanBeLinkedTo: {
     resourceTypePlural: string
     resourceTypeHumanReadablePlural: string
@@ -166,44 +165,11 @@ const getStaticData = ({
   }
 }
 
-const getServersBreadcrumb = (): BreadcrumbList[] => {
-  const handleTooltipRemoveOption = (userPermissions: string[] | undefined) => {
-    if (!userPermissions?.includes('service:delete')) {
-      return 'Only users with required permissions can manage.'
-    }
-
-    return undefined
-  }
-
-  const handleVariableTooltipRemoveOption = ({
-    variable,
-    userPermissions,
-  }: {
-    variable: SdkModels.Variable | undefined
-    userPermissions: string[] | undefined
-  }) => {
-    if (variable?.target !== SdkModels.VariableTarget.OsEnvVar) {
-      return 'Variable when set to a configuration file cannot be removed'
-    }
-
-    if (!userPermissions?.includes('service:update')) {
-      return 'Only users with required permissions can manage.'
-    }
-
-    return undefined
-  }
-
+const getServiceBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
-      data: ({
-        environmentId,
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        userPermissions,
-        serviceActions,
-      }) => ({
+      data: ({ data, serviceTypeHumanReadable }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -224,6 +190,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              getStatus: true,
+              reload: true,
+              restart: true,
+              previousActions: true,
+            },
             settings: {
               pipelines: true,
               linked_resources: true,
@@ -233,48 +206,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             edit: false,
             remove: true,
           },
-          submenuButtons: [
-            {
-              label: 'ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId, 'actions')
-              ),
-            },
-            {
-              label: 'ACTIONS',
-              typeAction: SubMenuButtonType.Dropdown,
-              buttonType: ButtonType.OutlinedSecondary,
-              list: [
-                {
-                  label: 'Get status',
-                  active: !!serviceId,
-                  onClick: () => serviceActions('get_status'),
-                },
-                {
-                  label: 'Reload',
-                  active: !!serviceId,
-                  onClick: () => serviceActions('reload'),
-                },
-                {
-                  label: 'Restart',
-                  active: !!serviceId,
-                  onClick: () => serviceActions('restart'),
-                },
-              ],
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId, 'run-pipeline')
-              ),
-            },
-          ],
         },
       }),
     },
@@ -405,7 +336,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
         serviceTypeHumanReadable,
         pipelineId,
         pipelineName,
-        pipeline,
       }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -453,6 +383,10 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: false,
             edit: true,
             remove: true,
@@ -472,14 +406,75 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                 )
               ),
             },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+      data: ({
+        serviceId,
+        data,
+        serviceTypeHumanReadable,
+        pipelineName,
+        pipelineId,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbServices,
+          subcrumbs: [
             {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId, 'run-pipeline'),
-                { state: { pipeline: JSON.stringify(pipeline) } }
-              ),
+              label: serviceTypeHumanReadable,
+              list: [
+                {
+                  label: 'All services',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add service',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, serviceId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, serviceId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      serviceId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  serviceId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Actions',
+              list: [],
             },
           ],
         },
@@ -730,6 +725,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'ADD STEP',
@@ -979,6 +975,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Linked resources', list: [] },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'LINK TO',
@@ -1225,6 +1222,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'ADD CONFIGURATION FILE',
@@ -1281,14 +1279,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        configFileKey,
-        userPermissions,
-        configFileId,
-      }) => ({
+      data: ({ serviceId, data, serviceTypeHumanReadable, configFileKey }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
         meta: {
@@ -1315,6 +1306,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: false,
             settings: false,
             edit: true,
             remove: true,
@@ -1518,15 +1511,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        variable,
-        variableKey,
-        userPermissions,
-        variableId,
-      }) => ({
+      data: ({ serviceId, data, serviceTypeHumanReadable, variableKey }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
         meta: {
@@ -1553,6 +1538,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: false,
             settings: false,
             edit: true,
             remove: true,
@@ -1692,10 +1679,6 @@ export const useServiceBreadcrumb = (
   const { data: variable } = useVariable(int(variableId), {
     revalidateOnFocus: false,
   })
-  const { service: serviceActions } = useResourceActions({
-    resourceId: serviceId,
-    environmentId,
-  })
   const { data: service } = useService(int(serviceId), breadcrumbFetchOptions)
   const { data: pipeline } = usePipeline(
     int(pipelineId),
@@ -1710,7 +1693,7 @@ export const useServiceBreadcrumb = (
     )
     if (!isCurrentRoute) return
 
-    const routeOptions = getServersBreadcrumb()
+    const routeOptions = getServiceBreadcrumb()
     const currentOptions = routeOptions.find(({ regex }) =>
       location.pathname.match(regex)
     )
@@ -1740,7 +1723,6 @@ export const useServiceBreadcrumb = (
         pipelineName: pipeline?.name ?? 'Pipeline',
         pipeline,
         userPermissions: environment?.current_user_permissions ?? [],
-        serviceActions,
         resourcesCanBeLinkedTo:
           staticServiceData?.can_be_parent_of
             .concat(staticServiceData.can_be_child_of)

@@ -61,6 +61,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/steps[/]?$',
@@ -383,6 +384,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: {
               pipelines: true,
               linked_resources: true,
@@ -452,13 +457,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
                 path.join(data.navigateBasePath, applicationId, 'deployments')
-              ),
-            },
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
               ),
             },
           ],
@@ -634,15 +632,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: data.applicationActionOptions,
             },
           ],
+          submenu: {
+            deploy: true,
+          },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
-              ),
-            },
             {
               label: 'ADD CONFIGURATION FILE',
               typeAction: SubMenuButtonType.Link,
@@ -696,14 +689,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
-      data: ({
-        applicationId,
-        data,
-        applicationName,
-        configFileId,
-        configFileName,
-        userPermissions,
-      }) => ({
+      data: ({ applicationId, data, applicationName, configFileName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
         meta: {
@@ -736,6 +722,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: false,
             settings: false,
             edit: true,
             remove: true,
@@ -882,15 +870,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: data.applicationActionOptions,
             },
           ],
+          submenu: {
+            deploy: true,
+          },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
-              ),
-            },
             {
               label: 'ADD VARIABLE',
               typeAction: SubMenuButtonType.Link,
@@ -953,14 +936,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+[/]?$',
-      data: ({
-        variableId,
-        applicationId,
-        data,
-        applicationName,
-        variableName,
-        userPermissions,
-      }) => ({
+      data: ({ applicationId, data, applicationName, variableName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+[/]?$',
         meta: {
@@ -993,19 +969,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: false,
             settings: false,
             edit: true,
             remove: true,
           },
-          submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
-              ),
-            },
-          ],
+          submenuButtons: [],
         },
       }),
     },
@@ -1181,29 +1151,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: data.applicationActionOptions,
             },
           ],
-          submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
-              ),
-            },
-          ],
+          submenuButtons: [],
         },
       }),
     },
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
-      data: ({
-        applicationId,
-        sslCertificateId,
-        data,
-        applicationName,
-        userPermissions,
-      }) => ({
+      data: ({ applicationId, data, applicationName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
         meta: {
@@ -1232,6 +1187,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: {
               pipelines: true,
               linked_resources: true,
@@ -1239,38 +1198,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             edit: false,
             remove: true,
           },
-          submenuButtons: [
-            {
-              label: 'ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId,
-                  'actions'
-                )
-              ),
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId,
-                  'run-pipeline'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1358,6 +1285,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Linked resources', list: [] },
           ],
+          submenu: { deploy: true },
           submenuButtons: [],
         },
       }),
@@ -1503,7 +1431,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
         pipelineId,
         pipelineName,
         sslCertificateId,
-        pipeline,
       }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -1571,6 +1498,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: false,
             settings: false,
             edit: true,
             remove: true,
@@ -1590,21 +1519,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   pipelineId,
                   'steps'
                 )
-              ),
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId,
-                  'run-pipeline'
-                ),
-                { state: { pipeline: JSON.stringify(pipeline) } }
               ),
             },
           ],
@@ -1943,6 +1857,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'ADD STEP',
@@ -2243,14 +2158,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
-              ),
-            },
-            {
               label: 'ADD PIPELINE',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -2327,7 +2234,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
         pipelineId,
         data,
         applicationName,
-        userPermissions,
         pipelineName,
       }) => ({
         regex:
@@ -2379,22 +2285,18 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: false,
             edit: true,
             remove: true,
           },
           submenuButtons: [
             {
-              buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Link,
-              borderColor: getColor('primary'),
-              label: 'DEPLOY',
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
-              ),
-            },
-            {
-              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
               label: 'STEPS',
               onClick: navigateTo(
                 path.join(
@@ -2474,6 +2376,77 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Edit',
+              list: [],
+            },
+          ],
+          submenuButtons: [],
+        },
+      }),
+    },
+    {
+      regex:
+        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+      data: ({
+        applicationId,
+        pipelineId,
+        data,
+        applicationName,
+        pipelineName,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbApplications,
+          subcrumbs: [
+            {
+              label: applicationName,
+              list: [
+                {
+                  label: 'All applications',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add application',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, applicationId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, applicationId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Actions',
               list: [],
             },
           ],
@@ -2619,15 +2592,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: {
+            deploy: true,
+          },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'run-pipeline')
-              ),
-            },
             {
               label: 'ADD STEP',
               typeAction: SubMenuButtonType.Link,
@@ -2923,6 +2891,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Linked resources', list: [] },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'LINK TO',

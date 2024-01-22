@@ -17,12 +17,18 @@ import Submenu from 'src/components/SubMenu'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
-import { getResourceTypeFromUrl } from 'src/helpers/resourceType'
+import {
+  getLastResourceTypeFromUrl,
+  getResourceTypeFromUrl,
+} from 'src/helpers/resourceType'
 import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
+import { useRoutes } from 'src/redux/routes'
+import { useResourceActions } from 'src/services/hooks/resourceActions'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 interface PrivatePageProps {}
@@ -94,6 +100,14 @@ function checkPermission({
 
 function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const navigate = useNavigate()
+  const {
+    routes: { params },
+  } = useRoutes()
+  const resourceId = params?.serverId ?? params?.serviceId
+  const resourceActions = useResourceActions({
+    resourceId,
+    environmentId: params?.environmentId,
+  })
   const { data: isProjectOwner } = useIsProjectOwner()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
   const { isUserAllowedTo } = useUserPermissions()
@@ -108,10 +122,10 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const {
     edit: enableEdit,
     remove: enableRemove,
-    settings: settingsSubmenu,
     ...submenuButtons
   } = currentBreadcrumb.meta.submenu ?? {}
   const resourceType = getResourceTypeFromUrl(location.pathname)
+  const lastSegmentResourceType = getLastResourceTypeFromUrl(location.pathname)
   const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
 
   const handleToggleHelpCenter = () => {
@@ -160,16 +174,39 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
         <Submenu
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
           navigateButtons={currentBreadcrumb.meta.submenuButtons}
-          {...submenuButtons}
-          settings={
-            isDefined(settingsSubmenu)
+          deploy={{
+            enable: isDefined(submenuButtons.deploy) ? true : undefined,
+            errors:
+              submenuButtons.deploy === false
+                ? {
+                    message: `This ${lastSegmentResourceType} cannot be deployed`,
+                  }
+                : undefined,
+          }}
+          actions={
+            isDefined(submenuButtons.actions)
               ? {
-                  ...settingsSubmenu,
+                  ...submenuButtons.actions,
                   errors:
-                    settingsSubmenu === false
+                    submenuButtons.actions === false
                       ? {
-                          message: 'This resource has no settings',
+                          message: `This ${lastSegmentResourceType} has no actions`,
                         }
+                      : undefined,
+                }
+              : undefined
+          }
+          settings={
+            isDefined(submenuButtons.settings)
+              ? {
+                  ...submenuButtons.settings,
+                  errors:
+                    submenuButtons.settings === false
+                      ? {
+                          message: `This ${lastSegmentResourceType} has no settings`,
+                        }
+                      : resourceType === 'environment' && !isProjectOwner
+                      ? { message: 'Only the owner of the project can manage.' }
                       : undefined,
                 }
               : undefined
@@ -178,7 +215,9 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             enable: isDefined(enableEdit) ? true : undefined,
             errors:
               enableEdit === false
-                ? { message: 'This resource cannot be edited' }
+                ? {
+                    message: `This ${lastSegmentResourceType} cannot be edited`,
+                  }
                 : checkPermission({
                     resourceType,
                     operation: 'update',
@@ -190,7 +229,9 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             enable: isDefined(enableRemove) ? true : undefined,
             errors:
               enableRemove === false
-                ? { message: 'This resource cannot be removed' }
+                ? {
+                    message: `This ${lastSegmentResourceType} cannot be removed`,
+                  }
                 : checkPermission({
                     resourceType,
                     operation: 'delete',
@@ -198,9 +239,51 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     isUserAllowedTo,
                   }),
           }}
-          navigateCallback={(pathname: string) =>
-            navigate(path.join(location.pathname, pathname))
-          }
+          navigateCallback={(pathname) => {
+            /**
+             * Join this relative path with location.pathname
+             * to create ResourceType Details path
+             *
+             * Extracts the path segments after the
+             * resourceType from pathname and replace
+             * every segment with '..'
+             *
+             * e.g: '.../applications/123/pipelines/123/steps'
+             * relativePathToResourceTypeDetails = '../../..'
+             */
+            const relativePathToResourceTypeDetails =
+              (isDefined(resourceType) &&
+                location.pathname
+                  .split(resourceType)
+                  .at(1)
+                  ?.split('/')
+                  .slice(2)
+                  .filter(Boolean)
+                  .fill('..')
+                  .join('/')) ||
+              ''
+            navigate(
+              path.join(
+                location.pathname,
+                // use resource path only on deploy navigations
+                pathname.includes('run-pipeline')
+                  ? relativePathToResourceTypeDetails
+                  : '',
+                pathname
+              )
+            )
+          }}
+          actionCallback={(action) => {
+            if (!isDefined(resourceType)) return
+
+            const ACTIONABLE_RESOURCE_TYPES = Object.keys(
+              resourceActions
+            ) as unknown as TypeGuardReadonlyArray<keyof typeof resourceActions>
+
+            if (!ACTIONABLE_RESOURCE_TYPES.includes(resourceType)) return
+
+            resourceActions[resourceType](action)
+          }}
           helpLink={buildHelpLinkFromUrl()}
           helpCenter={{
             footer: (

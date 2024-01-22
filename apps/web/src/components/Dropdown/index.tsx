@@ -14,12 +14,14 @@ import {
 } from './styled'
 import type { CrumbAvatar } from 'src/components/BreadCrumbs'
 import type { ButtonProps } from 'src/components/Button'
-import Button from 'src/components/Button'
+import Button, { DEFAULT_BUTTON_ICON_SIZE } from 'src/components/Button'
 import Tooltip from 'src/components/Tooltip'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
+
+const DEFAULT_ICON_MARGIN = 10
 
 interface DropdownOption {
   /**
@@ -147,17 +149,28 @@ function Dropdown({
             icon={!props.hideDropdownIcon ? dropdownIcon : null}
             {...popupTrigger}
           >
-            {!props.hideLabel ? props?.label || 'Open Popover' : null}
-            {isDefined(buttonProps?.icon) ? (
-              <div
-                style={{
-                  width: 16,
-                  height: 16,
-                }}
-              >
-                {iconLoader(buttonProps.icon, 16)}
-              </div>
-            ) : null}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: DEFAULT_ICON_MARGIN,
+              }}
+            >
+              {isDefined(buttonProps?.icon) ? (
+                <div
+                  style={{
+                    width: buttonProps.iconSize ?? DEFAULT_BUTTON_ICON_SIZE,
+                    height: buttonProps.iconSize ?? DEFAULT_BUTTON_ICON_SIZE,
+                  }}
+                >
+                  {iconLoader(
+                    buttonProps.icon,
+                    buttonProps.iconSize ?? DEFAULT_BUTTON_ICON_SIZE
+                  )}
+                </div>
+              ) : null}
+              {!props.hideLabel ? props?.label || 'Open Popover' : null}
+            </div>
           </Button>
         </ConditionalWrapper>
       )

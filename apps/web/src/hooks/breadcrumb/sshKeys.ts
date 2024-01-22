@@ -34,10 +34,11 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/add[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/edit[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
@@ -236,7 +237,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
-      data: ({ sshKeyId, data, sshKeyName, userPermissions }) => ({
+      data: ({ data, sshKeyName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -257,6 +258,10 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: {
               pipelines: true,
               linked_resources: true,
@@ -264,26 +269,6 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             edit: true,
             remove: true,
           },
-          submenuButtons: [
-            {
-              label: 'ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, sshKeyId, 'actions')
-              ),
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, sshKeyId, 'run-pipeline')
-              ),
-            },
-          ],
         },
       }),
     },
@@ -412,14 +397,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         'projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: ({
-        data,
-        pipelineId,
-        pipelineName,
-        sshKeyId,
-        sshKeyName,
-        pipeline,
-      }) => ({
+      data: ({ data, pipelineId, pipelineName, sshKeyId, sshKeyName }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -466,22 +444,18 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: false,
             edit: true,
             remove: true,
           },
           submenuButtons: [
             {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, sshKeyId, 'run-pipeline'),
-                { state: { pipeline: JSON.stringify(pipeline) } }
-              ),
-            },
-            {
-              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
               label: 'STEPS',
               onClick: navigateTo(
                 path.join(
@@ -492,6 +466,70 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        'projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+      data: ({ data, pipelineName, pipelineId, sshKeyId, sshKeyName }) => ({
+        regex:
+          'projects/[0-9]+/environments/[0-9]+/ssh-keys/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbSshKey,
+          subcrumbs: [
+            {
+              label: sshKeyName,
+              list: [
+                {
+                  label: 'All SSH keys',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add SSH key',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, sshKeyId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, sshKeyId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      sshKeyId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  sshKeyId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Actions',
+              list: [],
             },
           ],
         },
@@ -731,20 +769,8 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, sshKeyId, 'run-pipeline'),
-                {
-                  state: {
-                    pipeline: JSON.stringify(pipeline),
-                  },
-                }
-              ),
-            },
             {
               label: 'ADD STEP',
               typeAction: SubMenuButtonType.Link,
@@ -976,6 +1002,7 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Linked resources', list: [] },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'LINK TO',

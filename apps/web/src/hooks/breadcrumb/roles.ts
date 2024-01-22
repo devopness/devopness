@@ -8,7 +8,6 @@ import { breadcrumbFetchOptions, getProfileBreadcrumb, navigateTo } from '.'
 import useIsProjectOwner from '../useIsProjectOwner'
 import type { HistoryLocationProps } from '../useLocation'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
-import { ButtonType } from 'src/components/Button'
 import type { DropdownOption } from 'src/components/Dropdown'
 import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import { SubMenuButtonType } from 'src/components/SubMenu'
@@ -18,6 +17,7 @@ import type { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
 import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
 
 const ROUTES = [
   '/projects/[0-9]+/roles[/]?$',
@@ -114,36 +114,7 @@ const getStaticData = ({
   }
 }
 
-const getRolesBreadcrumb = (): BreadcrumbList[] => {
-  function createRoleDropdownOption({
-    isProjectOwner,
-    role,
-    options,
-  }: {
-    isProjectOwner: boolean
-    role: SdkModels.Role | undefined
-    options: Omit<DropdownOption, 'tooltip' | 'disabled'>
-  }) {
-    const isRolePredefined = !!role && role.is_predefined
-
-    const dropdownOption: DropdownOption = {
-      ...options,
-      disabled: isRolePredefined || !isProjectOwner,
-    }
-
-    if (!isProjectOwner) {
-      dropdownOption.onClick = undefined
-      dropdownOption.tooltip = 'Only the owner of the project can manage.'
-    }
-
-    if (isRolePredefined) {
-      dropdownOption.onClick = undefined
-      dropdownOption.tooltip = 'Predefined roles cannot be edited'
-    }
-
-    return dropdownOption
-  }
-
+const rolesBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/roles[/]?$',
@@ -216,7 +187,7 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
-      data: ({ data, role, roleName, roleId }) => ({
+      data: ({ data, role, roleName }) => ({
         regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle: {
@@ -246,38 +217,11 @@ const getRolesBreadcrumb = (): BreadcrumbList[] => {
                 : [],
             },
           ],
-          submenuButtons: [
-            {
-              buttonType: ButtonType.OutlinedAuxiliary,
-              icon: 'more',
-              hideDropdownIcon: true,
-              tooltip: { value: 'More' },
-              typeAction: SubMenuButtonType.Dropdown,
-              list: [
-                createRoleDropdownOption({
-                  isProjectOwner: data.isProjectOwner,
-                  role,
-                  options: {
-                    label: 'Edit',
-                    onClick: navigateTo(
-                      path.join(data.navigateBasePath, roleId, 'edit')
-                    ),
-                  },
-                }),
-                createRoleDropdownOption({
-                  isProjectOwner: data.isProjectOwner,
-                  role,
-                  options: {
-                    label: 'Remove',
-                    onClick: navigateTo(
-                      path.join(data.navigateBasePath, roleId, 'remove')
-                    ),
-                    color: 'tailwind.red.500',
-                  },
-                }),
-              ],
-            },
-          ],
+          submenu: {
+            settings: false,
+            edit: isDefined(role) && !role.is_predefined,
+            remove: isDefined(role) && !role.is_predefined,
+          },
         },
       }),
     },
@@ -384,7 +328,7 @@ export const useRoleBreadcrumb = (
     )
     if (!isCurrentRoute) return
 
-    const routeOptions = getRolesBreadcrumb()
+    const routeOptions = rolesBreadcrumb()
     const currentOptions = routeOptions.find(({ regex }) =>
       location.pathname.match(regex)
     )

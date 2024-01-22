@@ -1,7 +1,6 @@
 import path from 'path'
 
 import type { BreadcrumbGenerator } from './'
-import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 
@@ -56,12 +55,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/profile/cloud-providers/[0-9]+[/]?$',
-    generate: ({
-      staticData: data,
-      navigate,
-      credentialName,
-      credentialId,
-    }) => ({
+    generate: ({ staticData: data, navigate, credentialName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [

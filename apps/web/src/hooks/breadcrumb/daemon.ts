@@ -16,7 +16,6 @@ import {
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import type { Params } from 'src/redux/routes/reducer'
@@ -34,9 +33,10 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/add[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/edit[/]?$',
-  'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
@@ -149,7 +149,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
   return [
     {
       regex: '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+[/]?$',
-      data: ({ daemonId, data, daemonName, userPermissions }) => ({
+      data: ({ data, daemonName }) => ({
         regex: '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+[/]?$',
         meta: {
           breadcrumbsStyle,
@@ -170,6 +170,10 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: {
               pipelines: true,
               linked_resources: true,
@@ -177,26 +181,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             edit: true,
             remove: true,
           },
-          submenuButtons: [
-            {
-              label: 'ACTIONS',
-              borderColor: getColor('primary'),
-              color: getColor('primary'),
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, daemonId, 'actions')
-              ),
-            },
-            {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, daemonId, 'run-pipeline')
-              ),
-            },
-          ],
         },
       }),
     },
@@ -334,14 +318,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: ({
-        data,
-        pipelineId,
-        pipelineName,
-        daemonId,
-        daemonName,
-        pipeline,
-      }) => ({
+      data: ({ data, pipelineId, pipelineName, daemonId, daemonName }) => ({
         regex:
           'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+[/]?$',
         meta: {
@@ -388,22 +365,18 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenu: {
+            deploy: true,
+            actions: {
+              previousActions: true,
+            },
             settings: false,
             edit: true,
             remove: true,
           },
           submenuButtons: [
             {
-              label: 'DEPLOY',
-              buttonType: ButtonType.Primary,
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, daemonId, 'run-pipeline'),
-                { state: { pipeline: JSON.stringify(pipeline) } }
-              ),
-            },
-            {
-              typeAction: SubMenuButtonType.Link,
+              buttonType: ButtonType.OutlinedSecondary,
               label: 'STEPS',
               onClick: navigateTo(
                 path.join(
@@ -414,6 +387,70 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                   'steps'
                 )
               ),
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex:
+        'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+      data: ({ data, pipelineId, pipelineName, daemonId, daemonName }) => ({
+        regex:
+          'projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbDaemons,
+          subcrumbs: [
+            {
+              label: daemonName,
+              list: [
+                {
+                  label: 'All Daemons',
+                  onClick: navigateTo(path.join(data.navigateBasePath)),
+                },
+                {
+                  label: 'Add Daemon',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, daemonId),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, daemonId, 'pipelines')
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      daemonId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  daemonId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: 'Actions',
+              list: [],
             },
           ],
         },
@@ -552,18 +589,8 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              label: 'DEPLOY',
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, daemonId, 'run-pipeline'),
-                {
-                  state: { pipeline: JSON.stringify(pipeline) },
-                }
-              ),
-            },
             {
               label: 'ADD STEP',
               typeAction: SubMenuButtonType.Link,
@@ -887,6 +914,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Linked resources', list: [] },
           ],
+          submenu: { deploy: true },
           submenuButtons: [
             {
               label: 'LINK TO',

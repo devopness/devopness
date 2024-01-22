@@ -15,6 +15,10 @@ enum ButtonType {
   Primary = 'Default',
 }
 
+const DEFAULT_ICON_SIZE = 16
+const MIN_LOADING_ICON_SIZE = 2
+const LOADING_ICON_SIZE_RATIO = 8
+
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
    * By default the button component is 34px high, the "typeSize" property contains
@@ -66,6 +70,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * It should be true if the button is wrapped in a tooltip
    * */
   noPointerEvents?: boolean
+  /**
+   * By default the icon component is 16px high, use this prop to customize "iconSize"
+   * */
+  iconSize?: number
 }
 
 const getTextColor = (buttonType?: string) => {
@@ -96,6 +104,7 @@ function Button({
   noMargin,
   noIconMargin,
   noPointerEvents,
+  iconSize,
   ...props
 }: ButtonProps) {
   const handleLoadingAndIcons = ({
@@ -107,10 +116,14 @@ function Button({
         <ContentLoading
           data-testid="loading"
           revertOrientation={revertOrientation}
+          iconSize={iconSize ?? DEFAULT_ICON_SIZE}
         >
           <CircleBubble
             color={getTextColor(buttonType)}
-            size={2}
+            size={Math.max(
+              (iconSize ?? DEFAULT_ICON_SIZE) / LOADING_ICON_SIZE_RATIO,
+              MIN_LOADING_ICON_SIZE
+            )}
           />
         </ContentLoading>
       )
@@ -120,11 +133,11 @@ function Button({
       return (
         <ContentIcon
           data-testid="icon"
-          icon={icon}
           revertOrientation={revertOrientation}
           noIconMargin={noIconMargin}
+          iconSize={iconSize ?? DEFAULT_ICON_SIZE}
         >
-          {iconLoader(icon, 16)}
+          {iconLoader(icon, iconSize ?? DEFAULT_ICON_SIZE)}
         </ContentIcon>
       )
     }
@@ -161,5 +174,5 @@ function Button({
 }
 
 export type { ButtonProps }
-export { ButtonType }
+export { DEFAULT_ICON_SIZE as DEFAULT_BUTTON_ICON_SIZE, ButtonType }
 export default typedMemo(Button)

@@ -40,6 +40,8 @@ const RESOURCE_SETTINGS_SUFFIXES = [
   'linked-resources',
   'files',
   'pipelines',
+  'steps',
+  'deployments',
   'variables',
 ]
 
@@ -94,14 +96,11 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
   // handle routes with parent models, e.g: parentModel/:id/model
   if (isModelId(model)) model = lastSegment
 
-  let parentModel = currentPathSegments.pop() ?? ''
-
-  // loop until next model
-  while (isDefined(parentModel) && isModelId(parentModel)) {
-    parentModel = currentPathSegments.pop() ?? ''
-  }
-
-  if (RESOURCE_SETTINGS_SUFFIXES.includes(model)) model = parentModel
+  while (
+    isDefined(model) &&
+    (isModelId(model) || RESOURCE_SETTINGS_SUFFIXES.includes(model))
+  )
+    model = currentPathSegments.pop() ?? ''
 
   if (
     CHILD_MODELS.includes(lastSegment as (typeof CHILD_MODELS)[number]) ||
@@ -116,4 +115,30 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
   return singularizeModelName(model) as ResourceType | DevopnessResourceType
 }
 
-export { getResourceTypeFromUrl }
+function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
+  const currentPathSegments = pageUrl.substring(1).split('/')
+
+  // strip blank segments at the end
+  while (currentPathSegments[currentPathSegments.length - 1] === '') {
+    currentPathSegments.pop()
+  }
+
+  if (currentPathSegments.length === 0) return undefined
+
+  let lastSegment = currentPathSegments.pop()
+
+  if (!isDefined(lastSegment)) return undefined
+
+  while (isDefined(lastSegment) && isModelId(lastSegment))
+    lastSegment = currentPathSegments.pop()
+
+  return (
+    (isDefined(lastSegment) &&
+      (singularizeModelName(lastSegment) as
+        | DevopnessResourceType
+        | ResourceType)) ||
+    undefined
+  )
+}
+
+export { getResourceTypeFromUrl, getLastResourceTypeFromUrl }

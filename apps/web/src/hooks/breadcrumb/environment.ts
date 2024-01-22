@@ -6,7 +6,6 @@ import path from 'path'
 import type { HistoryLocationProps } from '../useLocation'
 import type { BreadcrumbGenerator } from './'
 import { breadcrumbFetchOptions, navigateTo, getStaticData } from './'
-import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
@@ -200,17 +199,19 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           { label: 'Environment resources', list: [] },
         ],
-        submenuButtons: [
-          {
-            label: 'ACTIONS',
-            borderColor: getColor('primary'),
-            color: getColor('primary'),
-            buttonType: ButtonType.OutlinedAuxiliary,
-            typeAction: SubMenuButtonType.Link,
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId, 'actions')
-            ),
+        submenu: {
+          deploy: false,
+          actions: {
+            previousActions: true,
           },
+          settings: {
+            archive: !environment?.is_archived,
+            unarchive: !!environment?.is_archived,
+          },
+          edit: true,
+          remove: false,
+        },
+        submenuButtons: [
           {
             label: 'TEAM MEMBERSHIPS',
             typeAction: SubMenuButtonType.Link,
@@ -221,44 +222,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
                 'team-memberships'
               )
             ),
-          },
-          {
-            icon: 'more',
-            buttonType: ButtonType.OutlinedAuxiliary,
-            typeAction: SubMenuButtonType.Dropdown,
-            hideDropdownIcon: true,
-            tooltip: { value: 'More' },
-            list: [
-              {
-                disabled: !data.isProjectOwner,
-                label: 'Edit',
-                onClick: data.isProjectOwner
-                  ? navigateTo(
-                      path.join(data.navigateBasePath, environmentId, 'edit')
-                    )
-                  : undefined,
-                tooltip: data.isProjectOwner
-                  ? undefined
-                  : 'Only the owner of the project can manage',
-              },
-              {
-                label: environment?.is_archived ? 'Unarchive' : 'Archive',
-                onClick: data.isProjectOwner
-                  ? navigateTo(
-                      path.join(
-                        data.navigateBasePath,
-                        environmentId,
-                        environment?.is_archived ? 'unarchive' : 'archive'
-                      )
-                    )
-                  : undefined,
-                tooltip: data.isProjectOwner
-                  ? undefined
-                  : 'Only the owner of the project can manage',
-                disabled: !data.isProjectOwner,
-                color: 'tailwind.red.500',
-              },
-            ],
           },
         ],
       },

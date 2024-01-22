@@ -46,7 +46,9 @@ interface Route {
      * Submenu settings
      */
     submenu?: {
-      settings?: SubMenuProps['settings'] | false
+      deploy?: boolean
+      actions?: Omit<NonNullable<SubMenuProps['actions']>, 'errors'> | false
+      settings?: Omit<NonNullable<SubMenuProps['settings']>, 'errors'> | false
       edit?: boolean
       remove?: boolean
     }
