@@ -193,8 +193,6 @@ function CreditUsageTable({
                   )
                 )
               }
-              // TODO: enable this button when the environment actions page is implemented
-              disabled={true}
             >
               actions
             </Button>
