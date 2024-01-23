@@ -200,7 +200,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           { label: 'Environment resources', list: [] },
         ],
         submenu: {
-          deploy: false,
           actions: {
             previousActions: true,
           },
