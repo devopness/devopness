@@ -14,18 +14,17 @@ import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
 
-export interface DrawerContainerProps {
+type DrawerContainerProps = {
   active: boolean
   actionData: SdkModels.Action
 }
-
-export interface RelatedActionsProps extends CardProps {
+type RelatedActionsProps = Omit<CardProps, 'id'> & {
   id: number
   actionButtonTooltip: string
   typeOfRelatedActions: 'parent' | 'children'
 }
 
-export interface ListCardsProps {
+type ListCardsProps = {
   relatedActions: RelatedActionsProps[]
 }
 
@@ -217,3 +216,4 @@ function ProgressViewerDrawer({ active, actionData }: DrawerContainerProps) {
 }
 
 export default ProgressViewerDrawer
+export type { RelatedActionsProps, DrawerContainerProps, ListCardsProps }

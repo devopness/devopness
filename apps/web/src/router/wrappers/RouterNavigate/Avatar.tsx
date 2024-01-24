@@ -8,7 +8,7 @@ import { LogoutType } from '../../../redux/auth/reducer'
 import { ContentAvatar, InitialLetter } from './styled'
 import useLocation from 'src/hooks/useLocation'
 
-const Avatar = () => {
+function Avatar() {
   const { logout } = useAuth()
   const { profile } = useProfile()
   const { navigate } = useLocation()
@@ -62,7 +62,7 @@ const Avatar = () => {
   }
 
   return (
-    <ContentAvatar>
+    <ContentAvatar id='avatar'>
       <Dropdown
         id="breadcrumb-dropdown"
         items={options}

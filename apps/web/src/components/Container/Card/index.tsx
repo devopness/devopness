@@ -1,18 +1,25 @@
-import React, { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react';
+import React from 'react'
 
 import { Container, Grid } from './styled'
 
-export interface CardContainerProps {
+type CardContainerProps = {
   className?: string
+  id?: string
 }
 
-const CardContainer = ({
+function CardContainer({
   children,
   className,
-}: PropsWithChildren<CardContainerProps>) => (
-  <Container className={className}>
+  id,
+}: PropsWithChildren<CardContainerProps>) {
+  return <Container
+    id={id}
+    className={className}
+  >
     <Grid>{children}</Grid>
   </Container>
-)
+}
 
 export default CardContainer
+export type { CardContainerProps }

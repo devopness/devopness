@@ -10,6 +10,7 @@ const envVariables = z.object({
   DEVOPNESS_URL_ASSETS: z.string().url().optional(),
   ANALYTICS_SEGMENT_WRITE_KEY: z.string().optional(),
   PRODUCT_FRUITS_WORKSPACE_ID: z.string(),
+  PRODUCT_FRUITS_CHECKLIST_ID: z.string(),
 })
 
 const shouldSkipValidation =

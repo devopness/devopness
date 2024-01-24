@@ -71,6 +71,7 @@ function ListCards({ environmentModules }: ListCardsProps) {
     <React.Fragment>
       {environmentModules.map((environmentModule) => (
         <Card
+          id={`environment_module_card_${environmentModule.label}`}
           key={environmentModule.label}
           title={environmentModule.label}
           avatarWrapperBackgroundColor={environmentModule.color}

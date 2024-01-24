@@ -210,13 +210,14 @@ function Dropdown({
               {...props}
             >
               {props.items && (
-                <MenuContainer>
+                <MenuContainer id={props.id}>
                   {props.items?.map((option: DropdownOption, index: number) => (
                     <Tooltip
                       title={option.tooltip || ''}
                       key={index}
                     >
                       <MenuOption
+                        id={`option_${index}`}
                         disabled={option.disabled}
                         key={`option${index}`}
                         active={option.active}

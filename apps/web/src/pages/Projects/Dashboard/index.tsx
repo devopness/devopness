@@ -48,6 +48,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
       ) : (
         <CardContainer>
           <Card
+            id='project_card_0'
             key="environments"
             title="Environments"
             avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
@@ -64,6 +65,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             hideSubtitle
           />
           <Card
+            id='project_card_1'
             key="teams"
             title="Teams"
             icon="mdGroup"
@@ -78,6 +80,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             hideSubtitle
           />
           <Card
+            id='project_card_2'
             key="roles"
             title="Roles"
             icon="filledCheck"

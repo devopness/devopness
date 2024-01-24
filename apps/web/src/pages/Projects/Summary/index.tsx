@@ -38,6 +38,7 @@ function ListCards({ projects }: ListCardsProps) {
     <React.Fragment>
       {projects.map((project: SdkModels.ProjectRelation, key: number) => (
         <Card
+          id={`project_card_${key}`}
           key={project.name}
           title={project.name}
           subtitle={`Owner: ${project.created_by_user?.name}`}
@@ -76,7 +77,7 @@ function Summary() {
 
   return (
     <>
-      <CardContainer>
+      <CardContainer id="project-summary">
         <ListCards projects={projects} />
       </CardContainer>
       {pageCount > 1 && <Pagination {...pagination} />}

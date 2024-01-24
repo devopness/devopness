@@ -47,8 +47,9 @@ function ListCards({ environmentsCardData }: ListCardsProps) {
 
   return (
     <React.Fragment>
-      {environmentsCardData.map((environmentCardData: EnvironmentCardData) => (
+      {environmentsCardData.map((environmentCardData: EnvironmentCardData, key) => (
         <Card
+          id={`environment_card_${key}`}
           key={environmentCardData.title}
           title={environmentCardData.title}
           subtitle={environmentCardData.subtitle}
