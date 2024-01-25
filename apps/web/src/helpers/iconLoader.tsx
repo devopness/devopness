@@ -61,6 +61,7 @@ import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
 import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
 import { RiShieldCheckFill } from '@react-icons/all-files/ri/RiShieldCheckFill'
 import { RiTeamLine } from '@react-icons/all-files/ri/RiTeamLine'
+import { RxOpenInNewWindow } from '@react-icons/all-files/rx/RxOpenInNewWindow'
 
 import { getImageAssetURLFor } from './assets'
 import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
@@ -162,6 +163,7 @@ const iconList = [
   { type: 'icon', accessor: 'subnet', component: ImTree },
   { type: 'icon', accessor: 'mdGroup', component: MdGroup },
   { type: 'icon', accessor: 'faGlobe', component: FaGlobe },
+  { type: 'icon', accessor: 'openInNewWindow', component: RxOpenInNewWindow },
   { type: 'image', accessor: 'github', component: githubSVG },
   { type: 'image', accessor: 'github_white', component: githubWhiteSVG },
   { type: 'image', accessor: 'gitlab', component: gitlabSVG },

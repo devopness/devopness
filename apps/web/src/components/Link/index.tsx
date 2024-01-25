@@ -2,6 +2,7 @@ import type { HTMLProps } from 'react'
 import React from 'react'
 
 import { StyledLink, ReachLink } from './styled'
+import iconLoader from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 
 export interface LinkProps
@@ -33,6 +34,7 @@ export default function Link({
   isExternalUrl,
   ...props
 }: LinkProps) {
+  const ICON_SIZE = Number(fontSize.slice(0, 2))
   if (isExternalUrl) {
     return (
       <StyledLink
@@ -46,6 +48,7 @@ export default function Link({
         {...props}
       >
         {children ?? to}
+        {iconLoader('openInNewWindow', ICON_SIZE)}
       </StyledLink>
     )
   }

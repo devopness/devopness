@@ -26,6 +26,9 @@ const LinkBaseStyle = css`
 export const StyledLink = styled.a<ILink>`
   ${LinkBaseStyle};
 
+  display: flex;
+  align-items: center;
+
   ${({ color }) => css`
     color: ${getColor(color)};
   `}
@@ -37,6 +40,10 @@ export const StyledLink = styled.a<ILink>`
   ${({ fontWeight }) => css`
     font-weight: ${fontWeight};
   `}
+
+  & > svg {
+    padding-left: 0.1875rem; /* => 3px */
+  }
 `
 
 export const ReachLink = styled(LinkReachRouter)<ILink>`

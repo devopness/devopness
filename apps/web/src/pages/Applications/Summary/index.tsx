@@ -39,14 +39,6 @@ interface ApplicationPageProps {
   environmentId: string
 }
 
-const formatUrl = (value: string) => {
-  if (value.indexOf('https://') === -1 && value.indexOf('http://') === -1) {
-    return `http://${value}`
-  }
-
-  return value
-}
-
 function ApplicationSummary() {
   const { projectId, environmentId } = useParams<ApplicationPageProps>()
   const [
@@ -80,6 +72,7 @@ function ApplicationSummary() {
     'environments',
     environmentId
   )
+  const formatUrl = (...args: string[]) => path.join(basePath, ...args)
 
   const columns: Column<ApplicationTableData>[] = [
     {
@@ -97,17 +90,12 @@ function ApplicationSummary() {
                 title={applicationData.name}
                 enableOnlyWithEllipsisPoints
               >
-                {applicationData.type === SdkModels.ApplicationType.Web ? (
-                  <Link
-                    target="_blank"
-                    isExternalUrl
-                    to={formatUrl(applicationData.domain_name)}
-                  >
-                    {applicationData.name}
-                  </Link>
-                ) : (
-                  applicationData.name
-                )}
+                <Link
+                  isExternalUrl={false}
+                  to={formatUrl('applications', String(applicationData.id))}
+                >
+                  {applicationData.name}
+                </Link>
               </Tooltip>
             }
           />
@@ -203,22 +191,6 @@ function ApplicationSummary() {
       Header: '',
       Cell: (data) => (
         <ActionsContainer key={data.row.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => {
-              navigate(
-                path.join(
-                  basePath,
-                  'applications',
-                  String(data.row.original.id)
-                )
-              )
-            }}
-          >
-            details
-          </Button>
           <Button
             type="button"
             typeSize="medium"
