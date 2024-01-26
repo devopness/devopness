@@ -139,9 +139,8 @@
     "serve": "^14.2.1",
     "styled-components": "^5.3.11",
     "ts-jest": "^29.1.1",
-    "ts-loader": "^8.0.3",
-    "typescript": "^5.3.3",
     "util": "^0.12.3",
+    "typescript": "^5.3.3",
     "yarn": "^1.22.21"
   },
   "alias": {
