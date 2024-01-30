@@ -89,18 +89,18 @@ function useResourceActions(props: {
     >
 
     const SUPPORTED_ACTIONS = {
-      start: devopnessApi.servers.startServer(resourceId),
-      stop: devopnessApi.servers.stopServer(resourceId),
-      restart: devopnessApi.servers.restartServer(resourceId),
-      get_status: devopnessApi.servers.getStatusServer(resourceId),
+      start: () => devopnessApi.servers.startServer(resourceId),
+      stop: () => devopnessApi.servers.stopServer(resourceId),
+      restart: () => devopnessApi.servers.restartServer(resourceId),
+      get_status: () => devopnessApi.servers.getStatusServer(resourceId),
     } satisfies {
-      [action in SUPPORTED_SERVER_ACTIONS]?: Promise<ApiResponse<void>>
-    } as { [action in ResourceAction]?: Promise<ApiResponse<void>> }
+      [action in SUPPORTED_SERVER_ACTIONS]?: () => Promise<ApiResponse<void>>
+    } as { [action in ResourceAction]?: () => Promise<ApiResponse<void>> }
 
     const currentAction = SUPPORTED_ACTIONS[action]
     if (!isDefined(currentAction)) return
 
-    apiMutate(() => currentAction, callbackSuccessDefault, callbackErrorDefault)
+    apiMutate(currentAction, callbackSuccessDefault, callbackErrorDefault)
   }
 
   const serviceActionsHandler = (action: ResourceAction) => {
@@ -112,23 +112,26 @@ function useResourceActions(props: {
     >
 
     const SUPPORTED_SERVICE_ACTIONS = {
-      reload: devopnessApi.services.reloadService(resourceId, {
-        environment_id: environmentId,
-      }),
-      restart: devopnessApi.services.restartService(resourceId, {
-        environment_id: environmentId,
-      }),
-      get_status: devopnessApi.services.updateStatusService(resourceId, {
-        environment_id: environmentId,
-      }),
+      reload: () =>
+        devopnessApi.services.reloadService(resourceId, {
+          environment_id: environmentId,
+        }),
+      restart: () =>
+        devopnessApi.services.restartService(resourceId, {
+          environment_id: environmentId,
+        }),
+      get_status: () =>
+        devopnessApi.services.updateStatusService(resourceId, {
+          environment_id: environmentId,
+        }),
     } satisfies {
-      [action in SUPPORTED_SERVICE_ACTIONS]?: Promise<ApiResponse<void>>
-    } as { [action in ResourceAction]?: Promise<ApiResponse<void>> }
+      [action in SUPPORTED_SERVICE_ACTIONS]?: () => Promise<ApiResponse<void>>
+    } as { [action in ResourceAction]?: () => Promise<ApiResponse<void>> }
 
     const currentAction = SUPPORTED_SERVICE_ACTIONS[action]
     if (!isDefined(currentAction)) return
 
-    apiMutate(() => currentAction, callbackSuccessDefault, callbackErrorDefault)
+    apiMutate(currentAction, callbackSuccessDefault, callbackErrorDefault)
   }
 
   return {
