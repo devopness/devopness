@@ -15,26 +15,19 @@ const fetcher = async (
   resource: string,
   resourceId: number,
   page: number | undefined
-) => {
-  const response = await devopnessApi.pipelines.listPipelinesByResourceType(
-    resourceId,
-    resource,
-    page
-  )
-
-  return response
-}
+) =>
+  devopnessApi.pipelines.listPipelinesByResourceType(resourceId, resource, page)
 
 const usePipelinesByResource = (
   resource: keyof PipelineResourceTypes,
   resourceId: number | null | undefined,
   page: number | null,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const resourceKey = PIPELINE_RESOURCE_TYPES[resource]
   const { data, error, isValidating, mutate } = useSWR<
-    ApiResponse<SdkModels.PipelineRelation[]>
+    Awaited<ReturnType<typeof fetcher>>
   >(
     resourceKey && resourceId && page
       ? [

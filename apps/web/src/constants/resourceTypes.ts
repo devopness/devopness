@@ -173,60 +173,62 @@ const resourceTypeHumanReadableFromSdkPlural = {
   [SdkModels.ResourceType.Deployment]: 'Deployments',
 } as const
 
-const resourceTypeToIconMapper: Readonly<Record<ResourceTypesInApi, IconType>> =
-  {
-    application: 'devices',
-    cronjob: 'alarmOn',
-    daemon: 'eye2Line',
-    environment: '',
-    file: '',
-    member: '',
-    network: 'network',
-    'network-rule': 'security',
-    pipeline: '',
-    role: '',
-    service: 'fillGearFill',
-    'ssh-key': 'key',
-    server: 'server',
-    'ssl-certificate': 'lock',
-    team: '',
-    variable: '',
-    subnet: 'network',
-  }
+const resourceTypeToIconMapper: Readonly<
+  Record<ResourceType | DevopnessResourceType, IconType>
+> = {
+  application: 'devices',
+  cronjob: 'alarmOn',
+  daemon: 'eye2Line',
+  environment: '',
+  file: '',
+  member: '',
+  network: 'network',
+  'network-rule': 'security',
+  pipeline: '',
+  role: '',
+  service: 'fillGearFill',
+  'ssh-key': 'key',
+  server: 'server',
+  'ssl-certificate': 'lock',
+  team: '',
+  variable: '',
+  subnet: 'network',
+  project: '',
+  'cloud-provider': '',
+  'source-provider': '',
+  invitation: '',
+  'team-membership': '',
+  step: '',
+}
 
 const resourceTypeToIconColorMapper: Readonly<
-  Record<
-    | ResourceType
-    | Extract<
-        DevopnessResourceType,
-        | 'environment'
-        | 'file'
-        | 'member'
-        | 'pipeline'
-        | 'role'
-        | 'team'
-        | 'variable'
-      >,
-    Color
-  >
+  Record<ResourceType | DevopnessResourceType, Color>
 > = {
+  // ResourceType
   application: 'tailwind.purple.500',
   cronjob: 'tailwind.yellow.700',
   daemon: 'tailwind.cyan.950',
+  network: 'tailwind.cyan.350',
+  'network-rule': 'tailwind.orange.500',
+  service: 'tailwind.brown.400',
+  'ssh-key': 'tailwind.red.400',
+  'ssl-certificate': 'tailwind.purple.500',
+  subnet: 'tailwind.cyan.350',
+  // DevopnessResourceType
   environment: 'tailwind.orange.600',
   file: 'tailwind.purple.500',
   member: 'tailwind.fuchsia.600',
-  network: 'tailwind.cyan.350',
-  'network-rule': 'tailwind.orange.500',
   pipeline: 'tailwind.purple.500',
   role: 'tailwind.cyan.450',
-  service: 'tailwind.brown.400',
-  'ssh-key': 'tailwind.red.400',
   server: 'tailwind.blue.500',
-  'ssl-certificate': 'tailwind.purple.500',
   team: 'tailwind.fuchsia.600',
   variable: 'tailwind.purple.500',
-  subnet: 'tailwind.cyan.350',
+  project: 'tailwind.purple.500',
+  'cloud-provider': 'tailwind.purple.500',
+  'source-provider': 'tailwind.purple.500',
+  invitation: 'tailwind.purple.500',
+  'team-membership': 'tailwind.purple.500',
+  step: 'tailwind.purple.500',
 }
 
 const resourceTypeMapper: Readonly<Record<ResourceTypePlural, ResourceType>> = {

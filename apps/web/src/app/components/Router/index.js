@@ -653,9 +653,7 @@ function Router() {
                   <RouteWrapper
                     path={baseResourceTypeVariablesPath}
                     Component={Variables.Summary}
-                    fallback={
-                      <LoadingTable cells={loadingTableCells.variables} />
-                    }
+                    fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
                     path={path.join(baseResourceTypeVariablesPath, 'add')}
@@ -692,9 +690,7 @@ function Router() {
                   <RouteWrapper
                     path={baseResourceTypeConfigFilesPath}
                     Component={ConfigurationFiles.Summary}
-                    fallback={
-                      <LoadingTable cells={loadingTableCells.config_files} />
-                    }
+                    fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
                     path={path.join(baseResourceTypeConfigFilesPath, 'add')}
@@ -1279,11 +1275,7 @@ function Router() {
                       <RouteWrapper
                         path="/"
                         Component={Applications.Summary}
-                        fallback={
-                          <LoadingTable
-                            cells={loadingTableCells.applications}
-                          />
-                        }
+                        fallback={<ViewDetailsLoading />}
                       />
                     </EnvironmentApplicationsWrapper>
 

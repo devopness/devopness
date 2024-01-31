@@ -201,11 +201,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               getStatus: true,
               previousActions: true,
             },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
-              variables: true,
-            },
             edit: true,
             remove: true,
           },

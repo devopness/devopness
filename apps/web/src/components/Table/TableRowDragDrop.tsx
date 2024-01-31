@@ -78,10 +78,7 @@ function TableRowDragDrop<T extends object = {}>({
   return (
     <DndProvider backend={HTML5Backend}>
       <TableWrapper smallContainer>
-        <BaseTable
-          empty={sortedData.length === 0}
-          {...getTableProps()}
-        >
+        <BaseTable {...getTableProps()}>
           <thead>
             {headerGroups.map((headerGroup) => (
               <tr {...headerGroup.getHeaderGroupProps()}>

@@ -29,7 +29,7 @@ const fetcher = async (
 function useVariables(
   fetchParams: UseVariablesProps | undefined,
   shouldFetch = true,
-  options?: SWRConfiguration
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
 ) {
   const { resourceType, resourceId, currentPage } = fetchParams || {}
   const { apiMutate, isMutating } = useHandleApiMutate()

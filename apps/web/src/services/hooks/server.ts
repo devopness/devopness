@@ -7,22 +7,22 @@ import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import devopnessApi from 'src/services/devopness/api'
 
-const fetcher = async (serverId: number) => {
-  const response = await devopnessApi.servers.getServer(serverId)
-  return response
-}
+const fetcher = async (serverId: number) =>
+  devopnessApi.servers.getServer(serverId)
 
 type apiMutateType = ReturnType<typeof useHandleApiMutate>['apiMutate']
 type apiMutateParameters = Parameters<apiMutateType>
 
 export default function useServer(
   serverId?: number,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { notifyError, notifySuccess } = useNotifications()
   const { navigate } = useLocation()
-  const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Server>>(
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
     serverId
       ? [
           serverId,

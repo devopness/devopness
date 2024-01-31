@@ -73,7 +73,6 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
   return (
     <TableWrapper smallContainer>
       <BaseTable
-        empty={dataTable.length === 0}
         smallContainer={props.smallContainer}
         disabledTable={props?.disabledTable}
         thMaxWidth={props?.headerMaxWidth}

@@ -62,40 +62,10 @@ const loadingTableCells = {
       alignEnd: true,
     },
   ],
-  variables: [
-    { name: 'TARGET', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'KEY', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'VALUE', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
-    {
-      name: '',
-      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
-      alignEnd: true,
-    },
-  ],
   pipeline_steps: [
     { name: 'STEPS', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
     { name: 'COMMAND', rowVariation: RowVariation.BAR_EFFECT },
     { name: '', rowVariation: RowVariation.BAR_EFFECT },
-    {
-      name: '',
-      rowVariation: RowVariation.ONE_BUTTON_EFFECT,
-      alignEnd: true,
-    },
-  ],
-  pipelines: [
-    { name: 'NAME', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'OPERATION TYPE', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'UPDATED AT', rowVariation: RowVariation.BAR_EFFECT },
-    {
-      name: '',
-      rowVariation: RowVariation.TWO_BUTTONS_EFFECT,
-      alignEnd: true,
-    },
-  ],
-  config_files: [
-    { name: 'FILE', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'CREATED AT', rowVariation: RowVariation.BAR_EFFECT },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,

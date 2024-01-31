@@ -21,7 +21,6 @@ interface TableWrapperProps {
 }
 
 export interface BaseTableProps {
-  empty: boolean
   smallContainer?: boolean
   disabledTable?: boolean
   thMaxWidth?: string
@@ -67,7 +66,6 @@ export const BaseTable = styled.table<BaseTableProps>`
   }
 
   th {
-    opacity: ${(props) => props.empty && 0.2};
     padding: ${(props) => (props.smallContainer ? '0px 15px' : '10px 15px')};
     height: ${(props) => (props.smallContainer ? '42px' : 'auto')};
     max-width: ${(props) => props.thMaxWidth || 'none'};
@@ -85,6 +83,8 @@ export const BaseTable = styled.table<BaseTableProps>`
     }
     &:last-child {
       padding-right: 0;
+      display: flex;
+      justify-content: end;
     }
   }
 `

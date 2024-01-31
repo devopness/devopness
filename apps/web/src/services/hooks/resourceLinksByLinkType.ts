@@ -23,18 +23,14 @@ const fetcher = async (
   page: number | undefined,
   perPage: number = 50,
   _key: string
-) => {
-  const response =
-    await devopnessApi.resourceLinks.listResourceLinksByResourceTypeAndLinkType(
-      linkType,
-      resourceId,
-      resourceType,
-      page,
-      perPage
-    )
-
-  return response
-}
+) =>
+  devopnessApi.resourceLinks.listResourceLinksByResourceTypeAndLinkType(
+    linkType,
+    resourceId,
+    resourceType,
+    page,
+    perPage
+  )
 
 const useResourceLinksByLinkType = (
   {
@@ -43,7 +39,7 @@ const useResourceLinksByLinkType = (
     linkType,
     page,
   }: UseResourceLinksByLinkTypeDataProps,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
   const pageSize = 50
   const resourceKey =
