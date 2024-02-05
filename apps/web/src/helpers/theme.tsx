@@ -17,12 +17,11 @@ const breakpoints = {
 
 const isMobile = () => window.innerWidth < breakpoints.medium
 
-const mediaQueryUpTo = (breakpoint: string, styles: string) =>
-  css`
-    @media (max-width: ${get(breakpoints, breakpoint, 'small')}px) {
-      ${styles}
-    }
-  `
+const mediaQueryUpTo = (breakpoint: string, styles: string) => css`
+  @media (max-width: ${get(breakpoints, breakpoint, 'small')}px) {
+    ${styles}
+  }
+`
 
 const theme = {
   colors: {
@@ -275,8 +274,7 @@ const getOpacity = (color: string, opacity: number) =>
 /** Filter props used only on styles */
 const propsFilter =
   (Component: typeof React.Component, propsList = []) =>
-  (props: any) =>
-    <Component {...omit(props, propsList)} />
+  (props: any) => <Component {...omit(props, propsList)} />
 
 export default theme
 

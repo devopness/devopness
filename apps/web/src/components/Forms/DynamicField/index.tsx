@@ -75,7 +75,7 @@ const MapField = ({ type, ...props }: MapFieldProps) =>
         ]}
       />
     ),
-  }[type])
+  })[type]
 
 export const DynamicField = ({
   defaultValue,

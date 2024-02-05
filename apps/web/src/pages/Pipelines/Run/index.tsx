@@ -207,8 +207,8 @@ function RunPipeline({
           typeof source_ref === 'string'
             ? source_ref
             : isDefined(source_ref)
-            ? source_ref.value.name
-            : undefined,
+              ? source_ref.value.name
+              : undefined,
       },
       undefined,
       (error) => {

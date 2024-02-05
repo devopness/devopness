@@ -43,7 +43,7 @@ function DetailsStep({ inputSettings }: DetailsStepProps) {
         type="text"
         key="name"
         name="name"
-        placeholder='My network'
+        placeholder="My network"
         error={formState.errors?.name}
         inputref={register({ required: true })}
       />

@@ -39,9 +39,8 @@ export const useNetworkRule = (
   ) => {
     try {
       setIsRemoving(true)
-      const response = await devopnessApi.networkRules.deleteNetworkRule(
-        networkRuleId
-      )
+      const response =
+        await devopnessApi.networkRules.deleteNetworkRule(networkRuleId)
 
       setIsRemoving(false)
 

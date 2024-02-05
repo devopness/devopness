@@ -75,8 +75,8 @@ function RunStep({
             >)
         : undefined
       : typeof sourceRefField === 'string'
-      ? { hash: sourceRefField }
-      : undefined
+        ? { hash: sourceRefField }
+        : undefined
 
   return (
     <>

@@ -4,9 +4,8 @@ import useSWR from 'swr'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (_key: string, applicationId: number) => {
-  const responseApplication = await devopnessApi.applications.getApplication(
-    applicationId
-  )
+  const responseApplication =
+    await devopnessApi.applications.getApplication(applicationId)
   const sourceProviderId = responseApplication.data.source_provider.id
   const repositoryName = responseApplication.data.repository_name
   const repositoryOwner = responseApplication.data.repository_owner
