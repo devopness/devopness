@@ -1,145 +1,71 @@
-import React, { useEffect, useState } from 'react'
-import type { Column } from 'react-table'
+import React, { useEffect, useMemo } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
-import type { RouteComponentProps } from '@reach/router'
-import { capitalize } from 'lodash'
+import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
-import Button, { ButtonType } from '../../../components/Button'
-import Table from '../../../components/Table'
-import CellWrapper from '../../../components/Table/CellWrapper'
-import Tooltip from '../../../components/Tooltip'
-import { getImageAssetURLFor } from '../../../helpers/assets'
-import { getColor } from '../../../helpers/theme'
-import { textDefinitions } from '../text-definitions'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useNetworkRules from 'src/services/hooks/networkRules'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
-const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
-
-interface NetworkRuleData extends SdkModels.NetworkRule {
-  actions?: any
-}
-
-interface NetworkRuleProps extends RouteComponentProps {
+type NetworkRuleSummaryParams = {
+  projectId: string
   environmentId: string
 }
 
-const setTooltipOfText = (value: string) => (
-  <Tooltip
-    title={value}
-    enableOnlyWithEllipsisPoints
-  >
-    {value}
-  </Tooltip>
-)
-
-function NetworkRule({ uri, path, environmentId }: NetworkRuleProps) {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<NetworkRuleData[]>([])
-  const { navigate } = useLocation()
+function NetworkRulesSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
+  const { environmentId } = useParams<NetworkRuleSummaryParams>()
+  const navigate = useNavigate()
   const { networkRules, isLoading } = useBreadcrumbState(
     useNetworkRules(parseInt(environmentId), currentPage)
   )
+  const tableData = useMemo(
+    () => networkRules?.data || [],
+    [
+      networkRules?.data,
+    ]
+  )
 
-  const columns: Column<NetworkRuleData>[] = [
-    {
-      accessor: 'name',
-      Header: textDefinitions.name.label,
-      Cell: (data) => (
-        <CellWrapper
-          icon="security"
-          iconBackgroundColor={getColor('tailwind.orange.500')}
-          value={setTooltipOfText(data.row.original.name)}
-        />
-      ),
-    },
-    { accessor: 'port', Header: textDefinitions.port.label },
-    { accessor: 'cidr_block', Header: textDefinitions.cidrBlock.label },
-    {
-      accessor: 'protocol',
-      Header: textDefinitions.protocol.label,
-      Cell: (data) => (
-        // This validation is because the API returns 'any' and 'any' should be transformed to 'Any', once 'tcp' and 'udp' should be transformed to 'TCP' and 'UDP'
-        // TODO: Once API implement human_readable_protocol, this validation should be removed
-        <CellWrapper
-          value={
-            data.row.original.protocol === 'any'
-              ? capitalize(data.row.original.protocol)
-              : data.row.original.protocol.toLocaleUpperCase()
-          }
-        />
-      ),
-    },
-    {
-      accessor: 'direction',
-      Header: textDefinitions.direction.label,
-      Cell: (data) => (
-        <CellWrapper value={capitalize(data.row.original.direction)} />
-      ),
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <ActionsContainer key={data.row.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => navigate(`${uri}${path}${data.row.original.id}/`)}
-          >
-            Details
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
-
-  useEffect(() => {
-    if (Array.isArray(networkRules?.data)) {
-      setTableData(networkRules?.data)
+  const basePath = location.pathname
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = path.join(basePath, String(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, CrudPathDefault.deploy),
+      manage: path.join(detailsPath, CrudPathDefault.manage),
+      remove: path.join(detailsPath, CrudPathDefault.remove),
     }
-  }, [
-    networkRules?.data,
-  ])
+    navigate(actionPathMapper[action], {
+      state: {
+        networkRules: JSON.stringify(rowData),
+      },
+    })
+  }
 
   useEffect(() => {
     if (networkRules?.pageCount) {
       setPageCount(networkRules?.pageCount)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     networkRules?.pageCount,
   ])
 
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      resourceType={SdkModels.ResourceType.NetworkRule}
+      data={tableData}
+      basePath={basePath}
+      pageCount={currentPage}
+      pagination={pagination}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.network_rules}
-      isEmpty={!tableData?.length}
-      paginationData={{
-        pageCount: networkRules?.pageCount || 0,
-        paginationProps: pagination,
-      }}
-      emptyData={{
-        image: EMPTY_NETWORK_RULES,
-      }}
-    >
-      <Table<NetworkRuleData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('lightNetworkRule')}
-      />
-    </TableWrapper>
+      navigateCallback={navigateCallback}
+    />
   )
 }
 
-export default NetworkRule
+export { NetworkRulesSummary }

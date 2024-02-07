@@ -1,193 +1,72 @@
-import React, { Fragment, useEffect, useState } from 'react'
-import type { Column, RowOriginalProps } from 'react-table'
+import React, { useEffect, useMemo } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
-import CopyToClipboard from 'src/components/CopyToClipboard'
-import Link from 'src/components/Link'
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Tooltip from 'src/components/Tooltip'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import { getColor } from 'src/helpers/theme'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useCronJobs from 'src/services/hooks/cronJobs'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import int from 'src/utils/int'
 
-const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
-
-interface CronJobData extends SdkModels.CronJob {
-  actions?: any
+interface CronJobSummaryParams {
+  projectId: string
+  environmentId: string
 }
 
-interface CronJobProps {
-  projectId: number
-  environmentId: number
-}
-
-function CronJobs({ projectId, environmentId }: CronJobProps) {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<CronJobData[]>([])
-  const { navigate } = useLocation()
+function CronJobsSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
-
+  const { environmentId } = useParams<CronJobSummaryParams>()
+  const navigate = useNavigate()
   const { cronJobs, isLoading } = useBreadcrumbState(
-    useCronJobs(environmentId, currentPage)
+    useCronJobs(int(environmentId), currentPage)
+  )
+  const tableData = useMemo(
+    () => cronJobs?.data || [],
+    [
+      cronJobs?.data,
+    ]
   )
 
-  const columns: Column<CronJobData>[] = [
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: (data) => (
-        <CellWrapper
-          iconBackgroundColor={getColor('tailwind.yellow.700')}
-          icon="alarmOn"
-          value={
-            <Tooltip
-              title={data.value}
-              enableOnlyWithEllipsisPoints
-            >
-              {data.value}
-            </Tooltip>
-          }
-        />
-      ),
-    },
-    {
-      accessor: 'command',
-      Header: 'Command',
-      Cell: (data) => (
-        <CopyToClipboard index={`command${data.row.index}`}>
-          <Tooltip
-            title={data.value}
-            enableOnlyWithEllipsisPoints
-          >
-            {data.value}
-          </Tooltip>
-        </CopyToClipboard>
-      ),
-    },
-    {
-      accessor: 'pattern_human_readable',
-      Header: 'Frequency',
-      Cell: (data) => (
-        <Tooltip
-          title={data.value}
-          enableOnlyWithEllipsisPoints
-        >
-          {data.value}
-        </Tooltip>
-      ),
-    },
-    {
-      accessor: 'run_as_user',
-      Header: 'Run as',
-      Cell: (data) => (
-        <Tooltip
-          title={data.value}
-          enableOnlyWithEllipsisPoints
-        >
-          {data.value}
-        </Tooltip>
-      ),
-    },
-    {
-      accessor: 'application',
-      Header: 'Required By',
-      Cell: (data) => {
-        const { application }: RowOriginalProps<CronJobData> = data.row.original
-
-        if (application) {
-          return (
-            <CellWrapper
-              iconBackgroundColor={getColor('tailwind.purple.500')}
-              icon="devices"
-              value={
-                <Tooltip
-                  title={`${application.name}`}
-                  enableOnlyWithEllipsisPoints
-                >
-                  <Link
-                    isExternalUrl={false}
-                    to={`../applications/${application.id}/`}
-                  >
-                    {application.name}
-                  </Link>
-                </Tooltip>
-              }
-            />
-          )
-        }
-
-        return <Fragment>-</Fragment>
-      },
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <ActionsContainer key={data.row.id}>
-          <Button
-            type="button"
-            typeSize={'medium'}
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => {
-              navigate(
-                `/projects/${projectId}/environments/${environmentId}/cronjobs/${data.row.original.id}/`
-              )
-            }}
-          >
-            Details
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
-
-  useEffect(() => {
-    if (Array.isArray(cronJobs?.data)) {
-      setTableData(cronJobs?.data)
+  const basePath = location.pathname
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = path.join(basePath, String(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, CrudPathDefault.deploy),
+      manage: path.join(detailsPath, CrudPathDefault.manage),
+      remove: path.join(detailsPath, CrudPathDefault.remove),
     }
-  }, [
-    cronJobs?.data,
-  ])
+    navigate(actionPathMapper[action], {
+      state: {
+        cronJobs: JSON.stringify(rowData),
+      },
+    })
+  }
 
   useEffect(() => {
     if (cronJobs?.pageCount) {
       setPageCount(cronJobs?.pageCount)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     cronJobs?.pageCount,
   ])
 
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      resourceType={SdkModels.ResourceType.Cronjob}
+      data={tableData}
+      basePath={basePath}
+      pageCount={currentPage}
+      pagination={pagination}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.cronjobs}
-      isEmpty={!tableData?.length}
-      paginationData={{
-        pageCount: cronJobs?.pageCount || 0,
-        paginationProps: pagination,
-      }}
-      emptyData={{
-        image: EMPTY_CRON_JOBS,
-      }}
-    >
-      <Table<CronJobData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('lightCronJob')}
-      />
-    </TableWrapper>
+      navigateCallback={navigateCallback}
+    />
   )
 }
 
-export default CronJobs
+export { CronJobsSummary }

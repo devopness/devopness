@@ -1,38 +1,16 @@
-import React, { useState } from 'react'
-import type { Column } from 'react-table'
+import React, { useMemo } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
-import Link from 'src/components/Link'
-import { SourceAndHash } from 'src/components/SourceAndHash'
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Tooltip from 'src/components/Tooltip'
-import { EMPTY_CONTENT } from 'src/constants/content'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import type { IconType } from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { useApplications } from 'src/services/hooks/applications'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
-import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
-
-const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
-
-type ApplicationTableData = NonNullable<
-  ReturnType<typeof useApplications>['data']
->[number] & {
-  stack: string
-  actions?: any
-}
 
 interface ApplicationPageProps {
   projectId: string
@@ -40,197 +18,57 @@ interface ApplicationPageProps {
 }
 
 function ApplicationSummary() {
-  const { projectId, environmentId } = useParams<ApplicationPageProps>()
-  const [
-    tableData,
-    setTableData,
-  ] = useState<ApplicationTableData[]>([])
+  const { environmentId } = useParams<ApplicationPageProps>()
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
-
-  const { pageCount, isLoading } = useBreadcrumbState(
+  const { pageCount, isLoading, data } = useBreadcrumbState(
     useApplications(int(environmentId), currentPage, {
       onSuccess: (data) => {
         setPageCount(data.pageCount)
-        const tableData = data.data.map((application) => {
-          const { programming_language, framework } = application
-
-          return {
-            ...application,
-            stack: `${programming_language}/${framework}`,
-          }
-        })
-
-        setTableData(tableData)
       },
     })
   )
+  const tableData = useMemo(() => {
+    const formatData = data?.map((application) => {
+      const { programming_language, framework } = application
 
-  const basePath = path.join(
-    '/projects',
-    projectId,
-    'environments',
-    environmentId
-  )
-  const formatUrl = (...args: string[]) => path.join(basePath, ...args)
+      return {
+        ...application,
+        stack: `${programming_language}/${framework}`,
+      }
+    })
 
-  const columns: Column<ApplicationTableData>[] = [
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: (data) => {
-        const applicationData = data.row.original
+    return formatData || []
+  }, [
+    data,
+  ])
 
-        return (
-          <CellWrapper
-            icon="devices"
-            iconBackgroundColor={getColor('tailwind.purple.500')}
-            value={
-              <Tooltip
-                title={applicationData.name}
-                enableOnlyWithEllipsisPoints
-              >
-                <Link
-                  isExternalUrl={false}
-                  to={formatUrl('applications', String(applicationData.id))}
-                >
-                  {applicationData.name}
-                </Link>
-              </Tooltip>
-            }
-          />
-        )
+  const basePath = location.pathname
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = path.join(basePath, String(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, CrudPathDefault.deploy),
+      manage: path.join(detailsPath, CrudPathDefault.manage),
+      remove: path.join(detailsPath, CrudPathDefault.remove),
+    }
+    navigate(actionPathMapper[action], {
+      state: {
+        application: rowData,
       },
-    },
-    {
-      accessor: 'stack',
-      Header: 'Stack',
-      Cell: (data) => {
-        const applicationData: ApplicationTableData = data.row.original
-        const icon =
-          applicationData.programming_language.toLowerCase() as IconType
-        const value = `${applicationData.programming_language}/${applicationData.framework}`
-
-        return (
-          <CellWrapper
-            icon={icon}
-            value={
-              <Tooltip
-                title={value}
-                enableOnlyWithEllipsisPoints
-              >
-                {value}
-              </Tooltip>
-            }
-          />
-        )
-      },
-    },
-    {
-      accessor: 'repository',
-      Header: 'Repository',
-      Cell: (data) => {
-        const applicationData = data.row.original
-        let icon: IconType | undefined
-
-        if (applicationData.source_provider) {
-          icon =
-            applicationData.source_provider.provider.toLowerCase() as IconType
-        }
-
-        if (!(applicationData.repository && icon)) {
-          return <CellWrapper value={EMPTY_CONTENT} />
-        }
-
-        return (
-          <CellWrapper
-            icon={icon}
-            value={
-              <Tooltip
-                title={applicationData.repository}
-                enableOnlyWithEllipsisPoints
-              >
-                {applicationData.repository}
-              </Tooltip>
-            }
-          />
-        )
-      },
-    },
-    {
-      accessor: 'last_deployments',
-      Header: 'current version',
-      Cell: (data) => {
-        const lastLiveDeployment = data.row.original.last_deployments?.live
-
-        if (!isDefined(lastLiveDeployment)) {
-          return <CellWrapper value={EMPTY_CONTENT} />
-        }
-
-        if (!isDefined(lastLiveDeployment.action_data)) {
-          return <CellWrapper value={EMPTY_CONTENT} />
-        }
-
-        return (
-          <SourceAndHash
-            {...lastLiveDeployment.action_data}
-            tooltipOptions={{
-              title: isDefined(lastLiveDeployment.completed_at)
-                ? `Deployed at: ${formatDateTime(
-                    lastLiveDeployment.completed_at
-                  )}`
-                : undefined,
-            }}
-            maxDisplayCharacters={8}
-          />
-        )
-      },
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <ActionsContainer key={data.row.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            onClick={() => {
-              navigate(
-                path.join(
-                  basePath,
-                  'applications',
-                  String(data.row.original.id),
-                  'run-pipeline'
-                )
-              )
-            }}
-          >
-            deploy
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
+    })
+  }
 
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      resourceType={SdkModels.ResourceType.Application}
+      data={tableData}
+      basePath={basePath}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.applications}
-      isEmpty={!tableData?.length}
-      paginationData={{
-        pageCount,
-        paginationProps: pagination,
-      }}
-      emptyData={{
-        image: EMPTY_APPLICATIONS,
-      }}
-    >
-      <Table<ApplicationTableData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('tailwind.blue.75')}
-      />
-    </TableWrapper>
+      pagination={pagination}
+      navigateCallback={navigateCallback}
+      pageCount={pageCount}
+    />
   )
 }
 

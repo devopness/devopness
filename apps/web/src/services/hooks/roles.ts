@@ -46,6 +46,7 @@ function useRoles(projectId?: number, options: SWRConfiguration = {}) {
     isCreating: isMutating,
     create,
     mutate,
+    pageCount: data?.pageCount,
   }
 }
 

@@ -1,14 +1,16 @@
 import React, { useMemo } from 'react'
 
-import { useParams, Redirect, useNavigate } from '@reach/router'
+import { Redirect, useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
 import type { VariablePageBaseParams } from '../types'
 import { Alert } from 'src/components/Forms'
 import {
   ResourceSummaryTable,
-  DEFAULT_RESOURCE_SCHEMAS,
 } from 'src/components/ResourceSummaryTable'
+import {
+  RESOURCE_SCHEMAS
+} from 'src/components/ResourceSummaryTable/constants'
 import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
@@ -109,8 +111,8 @@ function VariablesSummaryTable({
     basePath.endsWith(`${type}s`) ? '..' : ''
   )
   const navigateCallback: Parameters<
-    typeof ResourceSummaryTable
-  >[0]['navigateCallback'] = (action, rowData) => {
+  typeof ResourceSummaryTable
+>[0]['navigateCallback'] = (action, rowData) => {
     const action_path_mapper: Record<typeof action, string> = {
       details: path.join(baseDetailsPath, `${type}s`, String(rowData.id)),
       deploy: path.join(baseDetailsPath, 'run-pipeline'),
@@ -140,7 +142,7 @@ function VariablesSummaryTable({
       schema={
         showManageButton
           ? {
-              ...DEFAULT_RESOURCE_SCHEMAS[type],
+              ...RESOURCE_SCHEMAS[type],
               actions: {
                 details: false,
                 manage: true,
@@ -165,4 +167,4 @@ function VariablesSummaryTable({
   )
 }
 
-export { VariablesSummaryTable, VariablesSummaryPage }
+export { VariablesSummaryPage, VariablesSummaryTable }

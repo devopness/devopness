@@ -1,7 +1,8 @@
 import { SdkModels } from '@devopness/sdk-js'
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { ResourceSummaryTable, DEFAULT_RESOURCE_SCHEMAS } from './'
+import { ResourceSummaryTable } from './'
+import { RESOURCE_SCHEMAS } from './constants'
 
 const Default: StoryObj<Parameters<typeof ResourceSummaryTable>[0]> = {}
 
@@ -14,7 +15,7 @@ export default {
   argTypes: {
     resourceType: {
       type: 'select',
-      options: Object.keys(DEFAULT_RESOURCE_SCHEMAS),
+      options: Object.keys(RESOURCE_SCHEMAS),
     },
   },
   args: {

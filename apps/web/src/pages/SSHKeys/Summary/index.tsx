@@ -1,137 +1,71 @@
-import React, { useEffect, useState } from 'react'
-import type { Column } from 'react-table'
-import { Cell } from 'react-table'
+import React, { useEffect, useMemo } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Tooltip from 'src/components/Tooltip'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import { getColor } from 'src/helpers/theme'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useSSHKeys from 'src/services/hooks/sshKeys'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
-const EMPTY_SSH_KEYS = getImageAssetURLFor('servers_module.svg')
-
-interface SshKeyData extends SdkModels.SshKey {
-  name: string
-  fingerprint: string
-  actions?: any
-}
-
-interface SshKeysProps {
+type SshKeysSummaryParams = {
   projectId: string
   environmentId: string
 }
 
-function SSHKeys({ projectId, environmentId }: SshKeysProps) {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<SshKeyData[]>([])
-  const { navigate } = useLocation()
+function SSHKeysSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
-
+  const { environmentId } = useParams<SshKeysSummaryParams>()
+  const navigate = useNavigate()
   const { sshKeys, isLoading } = useBreadcrumbState(
     useSSHKeys(parseInt(environmentId), currentPage)
   )
+  const tableData = useMemo(
+    () => sshKeys?.data || [],
+    [
+      sshKeys?.data,
+    ]
+  )
 
-  const columns: Column<SshKeyData>[] = [
-    {
-      accessor: 'name',
-      Header: 'Name key',
-      Cell: (data) => (
-        <CellWrapper
-          icon="key"
-          iconBackgroundColor={getColor('tailwind.red.400')}
-          value={
-            <Tooltip
-              title={data.value}
-              enableOnlyWithEllipsisPoints
-            >
-              {data.value}
-            </Tooltip>
-          }
-        />
-      ),
-    },
-    {
-      accessor: 'fingerprint',
-      Header: 'Fingerprint',
-      Cell: (data) => (
-        <Tooltip
-          title={data.value}
-          enableOnlyWithEllipsisPoints
-        >
-          {data.value}
-        </Tooltip>
-      ),
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <ActionsContainer key={data.row.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => {
-              navigate(
-                `/projects/${projectId}/environments/${environmentId}/ssh-keys/${data.row.original.id}/`
-              )
-            }}
-          >
-            Details
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
+  const basePath = location.pathname
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = path.join(basePath, String(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, CrudPathDefault.deploy),
+      manage: path.join(detailsPath, CrudPathDefault.manage),
+      remove: path.join(detailsPath, CrudPathDefault.remove),
+    }
+    navigate(actionPathMapper[action], {
+      state: {
+        sshKeys: JSON.stringify(rowData),
+      },
+    })
+  }
 
   useEffect(() => {
     if (sshKeys?.pageCount) {
       setPageCount(sshKeys?.pageCount)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     sshKeys?.pageCount,
   ])
 
-  useEffect(() => {
-    if (Array.isArray(sshKeys?.data)) {
-      setTableData(sshKeys?.data)
-    }
-  }, [
-    sshKeys?.data,
-  ])
-
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      resourceType={SdkModels.ResourceType.SshKey}
+      data={tableData}
+      basePath={basePath}
+      pageCount={currentPage}
+      pagination={pagination}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.ssh_keys}
-      isEmpty={!tableData?.length}
-      emptyData={{
-        image: EMPTY_SSH_KEYS,
-      }}
-      paginationData={{
-        pageCount: sshKeys?.pageCount || 0,
-        paginationProps: pagination,
-      }}
-    >
-      <Table<SshKeyData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('lightSshKey')}
-      />
-    </TableWrapper>
+      navigateCallback={navigateCallback}
+    />
   )
 }
 
-export default SSHKeys
+export { SSHKeysSummary }

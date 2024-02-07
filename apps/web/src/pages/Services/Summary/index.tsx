@@ -1,126 +1,72 @@
-import React, { Fragment, useEffect, useState } from 'react'
-import type { Column } from 'react-table'
-import { Cell } from 'react-table'
+import React, { useEffect, useMemo } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import Tooltip from 'src/components/Tooltip'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import { getColor } from 'src/helpers/theme'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useServices from 'src/services/hooks/services'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import int from 'src/utils/int'
 
-const EMPTY_SERVICES = getImageAssetURLFor('services_module.svg')
-
-interface ServiceData extends SdkModels.Service {
-  actions?: any
+interface ServiceSummaryParams {
+  projectId: string
+  environmentId: string
 }
 
-interface ServiceProps {
-  projectId: number
-  environmentId: number
-}
-
-function Services({ projectId, environmentId }: ServiceProps) {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<ServiceData[]>([])
-  const { navigate } = useLocation()
+function ServicesSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
+  const { environmentId } = useParams<ServiceSummaryParams>()
+  const navigate = useNavigate()
   const { services, isLoading } = useBreadcrumbState(
-    useServices(environmentId, currentPage)
+    useServices(int(environmentId), currentPage)
+  )
+  const tableData = useMemo(
+    () => services?.data || [],
+    [
+      services?.data,
+    ]
   )
 
-  const columns: Column<ServiceData>[] = [
-    {
-      accessor: 'type_human_readable',
-      Header: 'Service',
-      Cell: (data) => (
-        <CellWrapper
-          icon="fillGearFill"
-          value={
-            <Tooltip
-              title={data.row.original.name}
-              enableOnlyWithEllipsisPoints
-            >
-              {data.row.original.name}
-            </Tooltip>
-          }
-          iconBackgroundColor={getColor('tailwind.brown.400')}
-        />
-      ),
-    },
-    {
-      accessor: 'version',
-      Header: 'Version',
-      Cell: (data) => <Fragment>{data.row.original.version || '—'}</Fragment>,
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <ActionsContainer key={data.row.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => {
-              navigate(
-                `/projects/${projectId}/environments/${environmentId}/services/${data.row.original.id}/`
-              )
-            }}
-          >
-            Details
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
-  useEffect(() => {
-    if (Array.isArray(services?.data)) {
-      setTableData(services?.data)
+  const basePath = location.pathname
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = path.join(basePath, String(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, CrudPathDefault.deploy),
+      manage: path.join(detailsPath, CrudPathDefault.manage),
+      remove: path.join(detailsPath, CrudPathDefault.remove),
     }
-  }, [
-    services?.data,
-  ])
+    navigate(actionPathMapper[action], {
+      state: {
+        service: JSON.stringify(rowData),
+      },
+    })
+  }
 
   useEffect(() => {
     if (services?.pageCount) {
       setPageCount(services?.pageCount)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     services?.pageCount,
   ])
 
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      resourceType={SdkModels.ResourceType.Service}
+      data={tableData}
+      basePath={basePath}
+      pageCount={currentPage}
+      pagination={pagination}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.services}
-      isEmpty={!tableData?.length}
-      emptyData={{
-        image: EMPTY_SERVICES,
-      }}
-      paginationData={{
-        pageCount: services?.pageCount || 0,
-        paginationProps: pagination,
-      }}
-    >
-      <Table<ServiceData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('lightService')}
-      />
-    </TableWrapper>
+      navigateCallback={navigateCallback}
+    />
   )
 }
 
-export default Services
+export { ServicesSummary }

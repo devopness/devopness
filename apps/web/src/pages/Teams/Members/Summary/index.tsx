@@ -1,63 +1,34 @@
-import React, { Fragment, useEffect, useState } from 'react'
-import type { Column } from 'react-table'
+import React, { useEffect, useMemo } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import type { RouteComponentProps } from '@reach/router'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
-import Button, { ButtonType } from '../../../../components/Button'
-import Table from '../../../../components/Table'
-import CellWrapper from '../../../../components/Table/CellWrapper'
-import Tooltip from '../../../../components/Tooltip'
-import { getImageAssetURLFor } from '../../../../helpers/assets'
-import { getColor } from '../../../../helpers/theme'
-import { TableIconContainer } from './styled'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import { navigateTo } from 'src/hooks/breadcrumb'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import { useNotificationWithEffect } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 
-const EMPTY_MEMBERS = getImageAssetURLFor('network_rules_module.svg')
-
-export interface TeamMemberData extends SdkModels.Member {
+interface TeamMemberData extends SdkModels.Member {
   name: string
   email: string
   actions?: any
 }
 
-interface TeamMemberProps extends RouteComponentProps {
+interface TeamMemberSummaryParams {
   teamId: string
   projectId: string
 }
 
-const setTooltipOfText = (value: string) => (
-  <Tooltip
-    title={value}
-    enableOnlyWithEllipsisPoints
-  >
-    {value}
-  </Tooltip>
-)
-
-function TeamMember({ teamId, projectId }: TeamMemberProps) {
-  const { navigate } = useLocation()
-  const [
-    tableData,
-    setTableData,
-  ] = useState<TeamMemberData[]>([])
+function TeamMemberSummary() {
+  const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const [
-    notification,
-    setNotification,
-  ] = useState<string | null>(null)
-  const { data: teamMembers, isLoading } = useBreadcrumbState(
+  const { teamId, projectId } = useParams<TeamMemberSummaryParams>()
+  const { data: teamMembers, isLoading: isLoadingTeam } = useBreadcrumbState(
     useTeam(Number(teamId), {}, currentPage)
   )
   const { data: project, isLoading: isLoadingProject } = useProject(
@@ -69,6 +40,29 @@ function TeamMember({ teamId, projectId }: TeamMemberProps) {
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })
+  const tableData = useMemo(
+    () => teamMembers?.members?.data.map((member) => member.user) || [],
+    [
+      teamMembers?.members,
+    ]
+  )
+
+  const basePath = location.pathname
+  const isLoading = isLoadingTeam || isLoadingProject || isLoadingProfile
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = path.join(basePath, String(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, 'deploy'),
+      manage: path.join(detailsPath, 'manage'),
+      remove: path.join(detailsPath, 'remove'),
+    }
+    navigate(actionPathMapper[action], {
+      state: {
+        member: JSON.stringify(rowData),
+      },
+    })
+  }
 
   useEffect(() => {
     if (profile && project) {
@@ -82,93 +76,26 @@ function TeamMember({ teamId, projectId }: TeamMemberProps) {
     project,
     projectId,
   ])
-
-  const columns: Column<TeamMemberData>[] = [
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: (data) => (
-        <TableIconContainer>
-          <CellWrapper
-            icon="mdGroup"
-            iconBackgroundColor={getColor('tailwind.fuchsia.600')}
-            value={setTooltipOfText(data.row.original.name)}
-          />
-          {data.row.original.user.name}
-        </TableIconContainer>
-      ),
-    },
-    {
-      accessor: 'email',
-      Header: 'Email',
-      Cell: (data) => <Fragment>{data.row.original.user.email}</Fragment>,
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <ActionsContainer key={data.row.original.user.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedSecondary}
-            borderColor={getColor('primary')}
-            color={getColor('primary')}
-            onClick={navigateTo(
-              `/projects/${projectId}/teams/${teamId}/members/${data.row.original.user.id}/`
-            )}
-          >
-            Details
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
-
-  useEffect(() => {
-    if (Array.isArray(teamMembers?.members.data) && teamMembers?.members.data) {
-      setTableData(teamMembers?.members.data)
-    }
-  }, [
-    teamMembers?.members.data,
-  ])
-
   useEffect(() => {
     if (teamMembers?.members.pageCount) {
       setPageCount(teamMembers?.members.pageCount)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     teamMembers?.members.pageCount,
   ])
 
-  useNotificationWithEffect(
-    () => setNotification(null),
-    notification,
-    'success'
-  )
-
   return (
-    <Fragment>
-      <TableWrapper
-        isLoading={isLoading || isLoadingProject || isLoadingProfile}
-        loadingTableCells={loadingTableCells.teams_members}
-        isEmpty={!tableData?.length}
-        paginationData={{
-          pageCount: teamMembers?.members.pageCount || 0,
-          paginationProps: pagination,
-        }}
-        emptyData={{
-          image: EMPTY_MEMBERS,
-        }}
-      >
-        <Table<TeamMemberData>
-          columns={columns}
-          data={tableData}
-          hoverColor={getColor('lightTeams')}
-        />
-      </TableWrapper>
-    </Fragment>
+    <ResourceSummaryTable
+      resourceType="member"
+      data={tableData}
+      basePath={basePath}
+      isLoading={isLoading}
+      pagination={pagination}
+      navigateCallback={navigateCallback}
+    />
   )
 }
 
-export default TeamMember
+export { TeamMemberSummary }
+export type { TeamMemberData }

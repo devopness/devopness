@@ -1,38 +1,18 @@
-import React, { useEffect, useState } from 'react'
-import type { Column } from 'react-table'
+import React, { useEffect, useMemo, useState } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
-import PropTypes from 'prop-types'
+import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
-import CopyToClipboard from 'src/components/CopyToClipboard'
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import { EMPTY_CONTENT } from 'src/constants/content'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import type { IconType } from 'src/helpers/iconLoader'
-import iconLoader from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useServers from 'src/services/hooks/servers'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
-
-const EMPTY_SERVERS = getImageAssetURLFor('servers_module.svg')
-
-const handleGetProviderIcon = (providerName: IconType) => {
-  switch (providerName) {
-    case 'self-hosted':
-      return iconLoader(providerName, 12, getColor('secondary'))
-    default:
-      return iconLoader(providerName)
-  }
-}
+import { isDefined } from 'src/utils/type-guards'
 
 // Alias type to pick only the fields that is needed to mount the Summary table
 type ServerData = Pick<
@@ -46,16 +26,28 @@ type ServerData = Pick<
 > & {
   actions?: any
 }
-type ServerSummaryProps = {
+type ServerSummaryParams = {
   projectId: string
   environmentId: string
 }
-function ServerSummary({ projectId, environmentId }: ServerSummaryProps) {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<ServerData[]>([])
-  const { navigate } = useLocation()
+
+const handleMountTableData = (serverData: ServerData[] | undefined) => {
+  if (!isDefined(serverData)) return []
+
+  const formatServersData = serverData.map((server) => ({
+    id: server.id,
+    hostname: server.hostname,
+    provider_name: server.provider_name,
+    provider_name_human_readable: server.provider_name_human_readable,
+    ip_address: server.ip_address,
+    status: server.status,
+  }))
+  return formatServersData
+}
+
+function ServerSummary() {
+  const { environmentId } = useParams<ServerSummaryParams>()
+  const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { servers, isLoading } = useBreadcrumbState(
     useServers(int(environmentId), currentPage)
@@ -64,20 +56,19 @@ function ServerSummary({ projectId, environmentId }: ServerSummaryProps) {
     ,
     setPersistedLocalStorage,
   ] = usePersistedLocalStorage('@project_on_boarding', 'false')
+  const tableData = useMemo(
+    () => handleMountTableData(servers?.data),
+    [
+      servers?.data,
+    ]
+  )
 
-  useEffect(() => {
-    if (servers?.pageCount) {
-      setPageCount(servers?.pageCount)
-    }
-  }, [
-    servers?.pageCount,
-  ])
-
-  const detailNavigation = (serverId: number) => {
+  const basePath = location.pathname
+  const detailUrl = (serverId: number) => {
     const server = tableData?.find((server) => server.id === serverId)
 
     if (server) {
-      const pathToServerDetails = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
+      const pathToServerDetails = path.join(basePath, String(serverId))
       const serverFinishedProcess = [
         'running',
         'stopped',
@@ -89,113 +80,55 @@ function ServerSummary({ projectId, environmentId }: ServerSummaryProps) {
       const isSelfHosted = server.provider_name === 'self-hosted'
 
       if (isSelfHosted && !serverFinishedProcess) {
-        navigate(`${pathToServerDetails}/setup/`)
+        return path.join(pathToServerDetails, 'setup')
       } else {
-        navigate(`${pathToServerDetails}/`)
+        return pathToServerDetails
       }
     }
+    return basePath
   }
-
-  const handleMountTableData = (serverData: ServerData[]) => {
-    const formatServersData = serverData.map((server) => ({
-      id: server.id,
-      hostname: server.hostname,
-      provider_name: server.provider_name,
-      provider_name_human_readable: server.provider_name_human_readable,
-      ip_address: server.ip_address,
-      status: server.status,
-    }))
-
-    setTableData(formatServersData)
-  }
-
-  const columns: Column<ServerData>[] = [
-    {
-      accessor: 'hostname',
-      Header: 'Hostname',
-      Cell: (data) => (
-        <CellWrapper
-          iconBackgroundColor={getColor('tailwind.blue.500')}
-          icon="server"
-          value={data.value}
-        />
-      ),
-    },
-    {
-      accessor: 'provider_name_human_readable',
-      Header: 'Provider',
-      Cell: (data) => (
-        <CellWrapper value={data.row.original.provider_name_human_readable}>
-          {handleGetProviderIcon(data.row.original.provider_name as IconType)}
-        </CellWrapper>
-      ),
-    },
-    {
-      accessor: 'ip_address',
-      Header: 'ip address',
-      Cell: (data) => {
-        if (data.row.original.ip_address) {
-          return (
-            <CopyToClipboard index={`command${data.row.index}`}>
-              {data.row.original.ip_address}
-            </CopyToClipboard>
-          )
-        }
-        return EMPTY_CONTENT
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = detailUrl(Number(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, CrudPathDefault.deploy),
+      manage: path.join(basePath, CrudPathDefault.manage),
+      remove: path.join(basePath, String(rowData.id), CrudPathDefault.remove),
+    }
+    navigate(actionPathMapper[action], {
+      state: {
+        server: JSON.stringify(rowData),
       },
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: (data) => (
-        <ActionsContainer>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() => detailNavigation(data.row.original.id)}
-          >
-            Details
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
+    })
+  }
 
   useEffect(() => {
-    if (Array.isArray(servers?.data)) {
-      handleMountTableData(servers?.data)
-    }
     setPersistedLocalStorage('false')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     servers?.data,
   ])
 
+  useEffect(() => {
+    if (servers?.pageCount) {
+      setPageCount(servers?.pageCount)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    servers?.pageCount,
+  ])
+
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      resourceType={SdkModels.ResourceType.Server}
+      data={tableData}
+      basePath={basePath}
+      navigateCallback={navigateCallback}
+      pageCount={currentPage}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.servers}
-      isEmpty={!tableData?.length}
-      paginationData={{
-        pageCount: servers?.pageCount || 0,
-        paginationProps: pagination,
-      }}
-      emptyData={{
-        image: EMPTY_SERVERS,
-      }}
-    >
-      <Table
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('lightServer')}
-      />
-    </TableWrapper>
+      pagination={pagination}
+    />
   )
 }
 
-ServerSummary.propTypes = {
-  projectId: PropTypes.string,
-  environmentId: PropTypes.string,
-}
-
-export default ServerSummary
+export { ServerSummary }

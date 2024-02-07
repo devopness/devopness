@@ -1,9 +1,9 @@
 import '@testing-library/jest-dom'
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
 
-import { useDaemonList } from './daemonList'
+import { useDaemons } from './daemonList'
 
 jest.mock('swr')
 
@@ -25,7 +25,7 @@ describe('Daemon', () => {
       },
     })
 
-    const { result: daemonList } = renderHook(() => useDaemonList(1))
+    const { result: daemonList } = renderHook(() => useDaemons(1))
 
     expect(daemonList.current.error).toBeUndefined()
     expect(daemonList.current.isError).toBeFalsy()
@@ -50,7 +50,7 @@ describe('Daemon', () => {
       data: undefined,
     })
 
-    const { result: daemonList } = renderHook(() => useDaemonList(1))
+    const { result: daemonList } = renderHook(() => useDaemons(1))
 
     expect(daemonList.current.error.message).toBe('Internal server error')
     expect(daemonList.current.error.status).toBe(500)
@@ -67,7 +67,7 @@ describe('Daemon', () => {
       data: undefined,
     })
 
-    const { result: daemonList } = renderHook(() => useDaemonList(1))
+    const { result: daemonList } = renderHook(() => useDaemons(1))
 
     expect(daemonList.current.error).toBeUndefined()
     expect(daemonList.current.isError).toBeFalsy()

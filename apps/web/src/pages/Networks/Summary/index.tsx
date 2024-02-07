@@ -1,138 +1,63 @@
-import React from 'react'
-import type { Column } from 'react-table'
+import React, { useMemo } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
-import type { RouteComponentProps } from '@reach/router'
+import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
-import Button, { ButtonType } from '../../../components/Button'
-import Table from '../../../components/Table'
-import { getImageAssetURLFor } from '../../../helpers/assets'
-import { getColor } from '../../../helpers/theme'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import CopyToClipboard from 'src/components/CopyToClipboard'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import { EMPTY_CONTENT } from 'src/constants/content'
-import type { IconType } from 'src/helpers/iconLoader'
-import useLocation from 'src/hooks/useLocation'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import usePagination from 'src/hooks/usePagination'
 import { useNetworks } from 'src/services/hooks/network/networkList'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 
-const EMPTY_NETWORK_RULES = getImageAssetURLFor('network_rules_module.svg')
-
-interface NetworkProps extends RouteComponentProps {
+interface NetworkSummaryParams {
   environmentId: string
   projectId: string
 }
 
-type NetworkData = {
-  region: string
-  cidr_block: string
-  actions: string
-} & SdkModels.NetworkRelation
-
-function NetworkRule({ environmentId, projectId }: NetworkProps) {
+function NetworkSummary() {
   const { pagination, currentPage } = usePagination()
-  const { data: networks, isLoading } = useNetworks(
+  const { environmentId } = useParams<NetworkSummaryParams>()
+  const navigate = useNavigate()
+  const { data: network, isLoading } = useNetworks(
     int(environmentId),
     currentPage
   )
-  const { navigate } = useLocation()
+  const tableData = useMemo(
+    () => network?.data || [],
+    [
+      network?.data,
+    ]
+  )
 
-  const columns: Column<NetworkData>[] = [
-    {
-      accessor: 'name',
-      Header: 'Name',
-      Cell: ({ row }) => (
-        <CellWrapper
-          icon="network"
-          iconSize={18}
-          iconBackgroundColor={getColor('tailwind.cyan.350')}
-          value={row.original.name}
-        />
-      ),
-    },
-    {
-      accessor: 'provider_name_human_readable',
-      Header: 'Cloud Provider',
-      Cell: ({ row }) => (
-        <CellWrapper
-          icon={row.original.provider_name as IconType}
-          iconSize={16}
-          value={row.original.provider_name_human_readable}
-        />
-      ),
-    },
-    {
-      accessor: 'region',
-      Header: 'Region',
-      Cell: ({ row }) => <>{row.original.provision_input.settings.region}</>,
-    },
-    {
-      accessor: 'cidr_block',
-      Header: 'CIDR Block',
-      Cell: ({ row }) =>
-        'cidr_block' in row.original.provision_input.settings ? (
-          <CopyToClipboard index={`command${row.index}`}>
-            {row.original.provision_input.settings.cidr_block}
-          </CopyToClipboard>
-        ) : (
-          EMPTY_CONTENT
-        ),
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: ({ row }) => (
-        <ActionsContainer key={row.id}>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedSecondary}
-            onClick={() =>
-              navigate(
-                path.join(
-                  '/projects',
-                  projectId,
-                  'environments',
-                  environmentId,
-                  'networks',
-                  String(row.original.id)
-                )
-              )
-            }
-          >
-            Details
-          </Button>
-        </ActionsContainer>
-      ),
-    },
-  ]
+  const basePath = location.pathname
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    const detailsPath = path.join(basePath, String(rowData.id))
+    const actionPathMapper: Record<typeof action, string> = {
+      details: detailsPath,
+      deploy: path.join(detailsPath, CrudPathDefault.deploy),
+      manage: path.join(detailsPath, CrudPathDefault.manage),
+      remove: path.join(detailsPath, CrudPathDefault.remove),
+    }
+    navigate(actionPathMapper[action], {
+      state: {
+        network: JSON.stringify(rowData),
+      },
+    })
+  }
 
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      resourceType={SdkModels.ResourceType.Network}
+      data={tableData}
+      basePath={basePath}
+      pageCount={currentPage}
+      pagination={pagination}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.networks}
-      isEmpty={!networks?.data?.length}
-      paginationData={{
-        pageCount: networks?.pageCount || 0,
-        paginationProps: pagination,
-      }}
-      emptyData={{
-        image: EMPTY_NETWORK_RULES,
-      }}
-    >
-      <Table<NetworkData>
-        columns={columns}
-        data={networks?.data as NetworkData[]}
-        hoverColor={getColor('lightNetwork')}
-      />
-    </TableWrapper>
+      navigateCallback={navigateCallback}
+    />
   )
 }
 
-// eslint-disable-next-line import/no-default-export -- Needs to be default export for React.lazy
-export default NetworkRule
+export { NetworkSummary }

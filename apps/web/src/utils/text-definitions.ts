@@ -21,6 +21,11 @@ const textDefinitions = {
       label: 'Name',
     },
   },
+  deploy: {
+    button: {
+      disabledTooltip: 'This resource could not be deployed',
+    },
+  },
 }
 
 export { textDefinitions }

@@ -3,10 +3,8 @@ import React from 'react'
 import { useParams, useNavigate } from '@reach/router'
 import path from 'path'
 
-import {
-  ResourceSummaryTable,
-  DEFAULT_RESOURCE_SCHEMAS,
-} from 'src/components/ResourceSummaryTable'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { RESOURCE_SCHEMAS } from 'src/components/ResourceSummaryTable/constants'
 import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import usePagination from 'src/hooks/usePagination'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
@@ -111,7 +109,7 @@ function PipelinesSummaryTable({
       schema={
         showOnlyDeployAction
           ? {
-              ...DEFAULT_RESOURCE_SCHEMAS.pipeline,
+              ...RESOURCE_SCHEMAS,
               actions: { manage: true, deploy: true, remove: true },
             }
           : undefined

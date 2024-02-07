@@ -2,27 +2,25 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = async (environmentId: number, page: number) => {
-  return devopnessApi.environments.services.listEnvironmentServices(
+const fetcher = async (environmentId: number, page: number) =>
+  devopnessApi.environments.services.listEnvironmentServices(
     environmentId,
     page
   )
-}
 
 const useServices = (
-  environmentId: number,
+  environmentId: number | undefined,
   page: number | null,
   options: SWRConfiguration = {}
 ) => {
   const { data, error, isValidating } = useSWR(
-    page
-      ? [
-          environmentId,
-          page,
-          `/services/?page=${page}`,
-        ]
-      : undefined,
+    handleFetchSWR(Boolean(environmentId || page), [
+      environmentId,
+      page,
+      `/services/?page=${page}`,
+    ]),
     fetcher,
     options
   )

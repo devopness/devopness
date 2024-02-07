@@ -6,6 +6,10 @@ import devopnessApi from '../devopness/api'
 const fetcher = async (environmentId: number, page: number) =>
   devopnessApi.environments.daemons.listEnvironmentDaemons(environmentId, page)
 
+// TODO: this hook is duplicated delete them
+/**
+ * @deprecated Please use `useDaemons` from `src/services/hooks/daemon/daemonList.ts`
+ */
 function useDaemons(
   environmentId: number,
   page: number | null,
