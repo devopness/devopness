@@ -106,6 +106,7 @@ const theme = {
         500: '#0496f5',
         400: '#96c7fe',
         300: '#b9daff',
+        250: '#cac7fc', // navigationActivePage
         200: '#dfe4fd',
         100: '#dcecff',
         75: '#e6ecff', // navigationHover
@@ -128,7 +129,7 @@ const theme = {
         600: '#2e374e',
         500: '#4a526a',
         450: '#72798f',
-        400: '#9196a4',
+        400: '#9196a4', // gray30
         350: '#b0b3bc',
         300: '#dfe4fd',
         250: '#e3e8f9', // stroke | gray20
@@ -137,7 +138,7 @@ const theme = {
         DEFAULT: '#abb4c5',
       },
       green: {
-        600: '#0cd356',
+        600: '#0cd356', // success50
         300: '#9eedbb',
         200: '#b6f2cc',
         100: '#edf9ee',

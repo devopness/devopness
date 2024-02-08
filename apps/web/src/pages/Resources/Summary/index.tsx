@@ -16,9 +16,9 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
-  resourceTypeHumanReadable,
-  resourceTypeToIconColorMapper,
-  resourceTypeToIconMapper,
+  resourceTypePluralToHumanReadable,
+  resourceTypeToColor,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
@@ -143,8 +143,8 @@ function ResourceLinksTable({
   const tableData = data
     .map((resource) => ({
       id: resource.linked_resource_data.id,
-      icon: resourceTypeToIconMapper[
-        resource.resource_type as keyof typeof resourceTypeToIconMapper
+      icon: resourceTypeToIcon[
+        resource.resource_type as keyof typeof resourceTypeToIcon
       ],
       name: resource.linked_resource_data.name,
       typeHumanReadable: resource.resource_type_human_readable,
@@ -165,9 +165,7 @@ function ResourceLinksTable({
         <CellWrapper
           icon={row.original.icon}
           value={row.original.name}
-          iconBackgroundColor={getColor(
-            resourceTypeToIconColorMapper[row.original.type]
-          )}
+          iconBackgroundColor={getColor(resourceTypeToColor[row.original.type])}
         />
       ),
     },
@@ -312,14 +310,14 @@ function ResourcesSummary({
       <Text
         title="Linked resources"
         subTitle={`List of resources linked to ${
-          resourceTypeHumanReadable[currentResourceType]
+          resourceTypePluralToHumanReadable[currentResourceType]
         }: ${
           getResourceName(resourceData) ??
-          resourceTypeHumanReadable[currentResourceType]
+          resourceTypePluralToHumanReadable[currentResourceType]
         }. This list includes resources that this ${
-          resourceTypeHumanReadable[currentResourceType]
+          resourceTypePluralToHumanReadable[currentResourceType]
         } depends on and also resources that depend on this ${
-          resourceTypeHumanReadable[currentResourceType]
+          resourceTypePluralToHumanReadable[currentResourceType]
         }.`}
       />
       <ResourceLinksTable

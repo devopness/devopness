@@ -3,13 +3,13 @@ import { useState } from 'react'
 import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
 
 import devopnessApi, { handleApiMutate } from '../devopness/api'
-import type { ResourceTypesInApi } from 'src/constants/resourceTypes'
+import type { ResourceType } from 'src/constants/resourceTypes'
 
 interface CreateLinkBetweenResourcesDataProps {
   childId: number
-  childType: ResourceTypesInApi
+  childType: ResourceType
   resourceId: number
-  resourceType: ResourceTypesInApi
+  resourceType: ResourceType
 }
 
 const useLinkResource = () => {

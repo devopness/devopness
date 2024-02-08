@@ -1,117 +1,108 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
-import { capitalize } from 'lodash'
 import path from 'path'
 
 import { TabTableWrapper } from './styled'
-import CopyToClipboard from 'src/components/CopyToClipboard'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import { ResourceTabs } from 'src/components/ResourceTabs'
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import { EMPTY_CONTENT } from 'src/constants/content'
-import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
+import { resourceTypePluralToSdkModel } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceType,
   DevopnessResourceTypePlural,
   ResourceType,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
-import type { IconType } from 'src/helpers/iconLoader'
-import { IconLoader } from 'src/helpers/iconLoader'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
+import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
 import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
+import { getOsInfoFromVersionCode } from 'src/utils/resourceType'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 function formatDetailsToComponent(server: ServerData | undefined) {
   if (!isDefined(server)) return []
 
-  const osInfos = server.os_version_code?.split('_')
-  const osName = osInfos && osInfos[0]
-  const osVersionMajor = osInfos && osInfos[1]
-  const osVersionMinor = osInfos && osInfos[2]
+  const OS_WITHOUT_MINOR = [
+    'centos_7',
+  ] satisfies Array<`${SdkModels.CloudOsVersionCode}`>
 
-  const detailsToComponent: Details[] = [
+  const { name, version } = isDefined(server.os_version_code)
+    ? getOsInfoFromVersionCode(
+        (
+          OS_WITHOUT_MINOR as unknown as TypeGuardReadonlyArray<
+            (typeof OS_WITHOUT_MINOR)[number]
+          >
+        ).includes(server.os_version_code)
+          ? `${server.os_version_code}_noMinor`
+          : server.os_version_code
+      )
+    : ({ name: '', version: { major: '', minor: '' } } as const)
+
+  const detailsToComponent: React.ComponentPropsWithoutRef<
+    typeof ViewDetails
+  >['data'] = [
     {
-      category: 'Server',
+      label: 'Server',
       items: [
         {
           label: 'Hostname',
           value: server.hostname,
-          type: DetailsItemTypes.Text,
         },
         {
           label: 'Provider',
           value: server.provider_name_human_readable,
-          type: DetailsItemTypes.Text,
         },
         {
           label: 'OS',
-          value: osInfos && (
-            <IconLoader
-              accessorName={osName as IconType}
-              text={capitalize(osName)}
-            />
-          ),
-          type: DetailsItemTypes.Text,
-        },
-        {
-          label: 'OS version',
-          value: osInfos && `${osVersionMajor}.${osVersionMinor}`,
-          type: DetailsItemTypes.Text,
+          icon: name,
+          value: `${name}:${version.major}${
+            version.minor === 'noMinor' ? '' : `.${version.minor}`
+          }`,
         },
         {
           label: 'IP',
-          value: server.ip_address ? (
-            <CopyToClipboard index="ip">{server.ip_address}</CopyToClipboard>
-          ) : (
-            EMPTY_CONTENT
-          ),
-          type: DetailsItemTypes.Text,
+          value: server.ip_address,
+          copyToClipboard: true,
         },
         {
           label: 'Port',
           value: server.ssh_port,
-          type: DetailsItemTypes.Text,
         },
         {
           label: 'Max parallel actions',
           value: server.max_parallel_actions,
-          type: DetailsItemTypes.Text,
         },
         {
           label: 'Configuration status',
           value: server.status,
-          type: DetailsItemTypes.Text,
         },
       ],
     },
     {
-      category: 'Details',
+      label: 'Details',
       items: [
         {
           label: 'Last updated',
-          value: server.updated_at,
-          type: DetailsItemTypes.Date,
+          value: formatDateTime(server.updated_at),
         },
         {
           label: 'Created at',
-          value: server.created_at,
-          type: DetailsItemTypes.Date,
+          value: formatDateTime(server.created_at),
         },
         {
           label: 'Created by',
           value: server.created_by_user?.name,
-          type: DetailsItemTypes.Date,
         },
       ],
     },
@@ -229,7 +220,7 @@ function LinkedResourceTable({
     <ResourceSummaryTable
       resourceType={resourceType}
       data={tableData}
-      basePath={environmentBasePath}
+      basePath={path.join(environmentBasePath, `${resourceType}s`)}
       navigateCallback={navigateCallback}
       isLoading={isLoading}
       pagination={pagination}
@@ -257,11 +248,10 @@ function Server() {
   const resourceTypePropPlural = 'servers' satisfies
     | ResourceTypePlural
     | DevopnessResourceTypePlural
-  const resourceType =
-    ResourceTypeInAppToResourceTypeInApiMapper[resourceTypePropPlural]
+  const resourceType = resourceTypePluralToSdkModel[resourceTypePropPlural]
   const navigate = useNavigate()
   const { data: staticServerData, isLoading: isLoadingStaticData } =
-    useStaticResourceType(resourceType)
+    useStaticResourceType(resourceTypePropPlural)
   const resourcesCanBeLinkedTo = useMemo(
     () =>
       staticServerData?.can_be_parent_of
@@ -320,6 +310,11 @@ function Server() {
       },
     })
   )
+
+  const [
+    tabIndex,
+    setTabIndex,
+  ] = useState(0)
 
   if (isLoadingStaticData) return <Loading />
 
@@ -383,8 +378,7 @@ function Server() {
       label: 'configuration files',
       component: (
         <TabTableWrapper>
-          <VariablesSummaryTable
-            type="file"
+          <FilesSummaryTable
             resourceType={`${resourceType}s`}
             projectId={projectId}
             environmentId={environmentId}
@@ -398,7 +392,13 @@ function Server() {
     Boolean as unknown as <T>(x: T | undefined | false) => x is T
   ) satisfies Parameters<typeof ResourceTabs>[0]['data']
 
-  return <ResourceTabs data={tabsData} />
+  return (
+    <ResourceTabs
+      data={tabsData}
+      currentTabIndex={tabIndex}
+      onTabClick={({ index }) => setTabIndex(index)}
+    />
+  )
 }
 
 export default Server

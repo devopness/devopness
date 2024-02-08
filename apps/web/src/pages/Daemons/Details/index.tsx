@@ -3,9 +3,12 @@ import React, { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 
 import { useDaemons } from 'src/app/redux/daemons'
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { formatDateTime } from 'src/utils/timeFormatters'
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 interface Daemon extends SdkModels.Daemon {
   created_by_user: {
@@ -14,7 +17,7 @@ interface Daemon extends SdkModels.Daemon {
   }
 }
 
-const DaemonDetails = () => {
+function DaemonDetails() {
   const [
     daemonDetails,
     setDaemonDetails,
@@ -25,61 +28,45 @@ const DaemonDetails = () => {
   const formatDetailsToComponent = (daemon: Daemon) => {
     const detailsToComponent: Details[] = [
       {
-        category: 'Daemon',
+        label: 'Daemon',
         items: [
-          { label: 'Name', value: daemon.name, type: DetailsItemTypes.Text },
+          { label: 'Name', value: daemon.name },
           {
             label: 'Command',
             value: daemon.command,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Run as user',
             value: daemon.run_as_user,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Working Directory',
             value: daemon.working_directory,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Process to keep',
             value: daemon.process_count,
-            type: DetailsItemTypes.Text,
-          },
-          {
-            label: 'Required By',
-            value: daemon.application?.name || '—',
-            type: daemon.application?.name
-              ? DetailsItemTypes.Url
-              : DetailsItemTypes.Text,
-            link: `/projects/${daemon.project?.id}/environments/${daemon.environment?.id}/applications/${daemon.application?.id}`,
           },
           {
             label: 'Auto Generated',
             value: daemon.auto_generated,
-            type: DetailsItemTypes.Boolean,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
-            value: daemon.updated_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(daemon.updated_at),
           },
           {
             label: 'Created at',
-            value: daemon.created_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(daemon.created_at),
           },
           {
             label: 'Created by',
             value: daemon.created_by_user?.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

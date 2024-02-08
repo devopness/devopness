@@ -5,6 +5,7 @@ import { FormProvider, Controller, useForm } from 'react-hook-form'
 import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import { Redirect } from '@reach/router'
+import path from 'path'
 
 import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
@@ -15,9 +16,9 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
-  resourceTypeHumanReadable,
-  ResourceTypeInAppToResourceTypeInApiMapper,
-  resourceTypeMapper,
+  resourceTypePluralToHumanReadable,
+  resourceTypePluralToSingular,
+  resourceTypePluralToSdkModel,
 } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -81,9 +82,7 @@ export function LinkResourceForm({
   navigate,
 }: RemoveFormProps) {
   const { data: staticResourceTypeData, isLoading: isLoadingStaticData } =
-    useStaticResourceType(
-      ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
-    )
+    useStaticResourceType(resourceType)
   const resources = useResource({
     resourceType: resourceType,
     resourceId: resourceId,
@@ -102,7 +101,8 @@ export function LinkResourceForm({
   const { openedEnvironment } = useEnvironments()
   const { create: createLinkBetweenResources, isCreating } = useLinkResource()
   const { location } = useLocation()
-  const previous_pathname = location.state?.previous_pathname ?? '../..'
+  const previousPathname =
+    location.state?.previous_pathname ?? path.join('..', '..', '..')
 
   if (
     !isObjectKeyValidator(ENVIRONMENT_DATA_KEY_MAPPER)(resourceTypeToBeLinked)
@@ -110,7 +110,7 @@ export function LinkResourceForm({
     return (
       <Redirect
         noThrow
-        to={previous_pathname}
+        to={previousPathname}
       />
     )
   }
@@ -137,30 +137,29 @@ export function LinkResourceForm({
       .filter(isDefined)
     if (
       !supportedLinkedResources.includes(
-        resourceTypeMapper[resourceTypeToBeLinked]
+        resourceTypePluralToSdkModel[resourceTypeToBeLinked]
       )
     ) {
       return (
         <Redirect
           noThrow
-          to={previous_pathname}
+          to={previousPathname}
         />
       )
     }
   }
 
   const resourceName = getResourceName(resourceData)
-  const resourceHumanReadable = resourceTypeHumanReadable[resourceType]
+  const resourceHumanReadable = resourceTypePluralToHumanReadable[resourceType]
   const resourceToBeLinkedHumanReadable =
-    resourceTypeHumanReadable[resourceTypeToBeLinked]
+    resourceTypePluralToHumanReadable[resourceTypeToBeLinked]
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {
     const { value: childId } = data.resource
     const linkChildArgs = {
-      resourceType: ResourceTypeInAppToResourceTypeInApiMapper[resourceType],
+      resourceType: resourceTypePluralToSingular[resourceType],
       resourceId,
-      childType:
-        ResourceTypeInAppToResourceTypeInApiMapper[resourceTypeToBeLinked],
+      childType: resourceTypePluralToSingular[resourceTypeToBeLinked],
       childId,
     }
     const linkParentArgs = {
@@ -178,7 +177,7 @@ export function LinkResourceForm({
       isChildLink ? linkChildArgs : linkParentArgs,
       () => {
         notifySuccess(`Resource successfully linked`)
-        navigate(previous_pathname)
+        navigate(previousPathname)
       },
       (response) => {
         notifyError(response.message)
@@ -224,7 +223,7 @@ export function LinkResourceForm({
             <Button
               key="cancel"
               type="button"
-              onClick={() => navigate(previous_pathname)}
+              onClick={() => navigate(previousPathname)}
               buttonType={ButtonType.OutlinedSecondary}
             >
               Cancel

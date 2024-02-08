@@ -16,7 +16,7 @@ import {
   Input,
   Button,
 } from 'src/components/Forms'
-import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
+import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
@@ -30,15 +30,18 @@ function ConfigFileFormMutate() {
   const { resourceType, resourceId, configFileId } =
     useParams<ConfigFileFormMutateParams>()
 
-  const resourceTypeAPI =
-    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
+  const resourceTypeAPI = resourceTypePluralToSingular[resourceType]
   const hasConfigFileId = Boolean(configFileId)
   const addEditSuccessMessage = hasConfigFileId ? 'updated' : 'added'
   const successMessage = {
     applications: `Configuration file ${addEditSuccessMessage}. A new deployment is required for your changes to take effect.`,
     services: `Configuration file ${addEditSuccessMessage}. You need to restart or reload the service for your changes to take effect.`,
   } as const
-  const backToConfigFiles = path.join(String(location?.pathname), '..')
+  const resourceDetailsPath = path.join(
+    String(location?.pathname),
+    '..',
+    hasConfigFileId ? '' : '..'
+  )
 
   const [
     formError,
@@ -72,7 +75,7 @@ function ConfigFileFormMutate() {
       },
       () => {
         notifySuccess(successMessage[resourceType])
-        navigate(backToConfigFiles)
+        navigate(resourceDetailsPath)
       },
       (error) => {
         notifyError(error.message)
@@ -82,7 +85,7 @@ function ConfigFileFormMutate() {
   }
 
   const onCancel = (): void => {
-    navigate(backToConfigFiles)
+    navigate(resourceDetailsPath)
   }
 
   useEffect(() => {

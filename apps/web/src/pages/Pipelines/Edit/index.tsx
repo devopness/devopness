@@ -19,11 +19,8 @@ import {
   Select,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
-import {
-  PIPELINE_RESOURCE_TYPES,
-  resourceTypeMapper,
-} from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { useResource } from 'src/hooks/useResource'
@@ -32,11 +29,11 @@ import usePipeline from 'src/services/hooks/pipeline'
 import int from 'src/utils/int'
 
 interface EditPipelineFormProps {
-  resourceType: keyof PipelineResourceTypes
+  resourceType: ResourceTypePlural
   pipelineId: string
   environmentId: string
   resourceId: string
-  subResourceType?: 'ssl-certificates'
+  subResourceType?: Extract<ResourceTypePlural, 'ssl-certificates'>
   subResourceId?: string
   navigate: NavigateFn
 }
@@ -71,10 +68,8 @@ function EditPipelineForm({
     Number(environmentId)
   )
 
-  const { data } = useStaticResourceType(
-    resourceTypeMapper[pipelineResourceType]
-  )
-  const backToPipelinesList = () => navigate(`../../`)
+  const { data } = useStaticResourceType(pipelineResourceType)
+  const backToResourceDetails = () => navigate('..')
   const operationOptions: OptionProps[] = data
     ? data.supported_operations.map(
         ({ operation_human_readable, operation }) => ({
@@ -119,7 +114,7 @@ function EditPipelineForm({
       () => {
         notifySuccess('Updated pipeline')
         mutate()
-        backToPipelinesList()
+        backToResourceDetails()
       },
       (error) => {
         if (error) {
@@ -153,7 +148,7 @@ function EditPipelineForm({
         <form onSubmit={handleSubmit(submitForm)}>
           <Text
             title="Edit Pipeline"
-            subTitle={`Edit the pipeline of your ${PIPELINE_RESOURCE_TYPES[pipelineResourceType]}.`}
+            subTitle={`Edit the pipeline of your ${resourceTypePluralToHumanReadable[pipelineResourceType]}.`}
           />
 
           <Label value="Name" />
@@ -208,7 +203,7 @@ function EditPipelineForm({
               <Button
                 type="button"
                 buttonType="outlinedSecondary"
-                onClick={backToPipelinesList}
+                onClick={backToResourceDetails}
                 disabled={isLoading}
               >
                 CANCEL

@@ -1500,7 +1500,7 @@ export const useServersBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { data: variable } = useVariable(int(variableId))
-  const { data: staticServerData } = useStaticResourceType('server')
+  const { data: staticServerData } = useStaticResourceType('servers')
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

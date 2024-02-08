@@ -77,7 +77,11 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
   // handle action details route e.g: /actions/123
   if (model === '') return undefined
 
-  if (OPERATIONS_ON_EXISTING_INSTANCE.includes(lastSegment as MODEL_OPERATIONS))
+  if (
+    OPERATIONS_ON_EXISTING_INSTANCE.includes(
+      lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
+    )
+  )
     model = currentPathSegments.pop() ?? ''
 
   // remove linked-resources data from URL: e.g model/:id/linked-resources/servers/123/unlink

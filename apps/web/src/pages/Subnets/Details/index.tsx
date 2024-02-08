@@ -3,12 +3,16 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import type { RouteComponentProps } from '@reach/router'
 
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
-import { EMPTY_CONTENT } from 'src/constants/content'
+import { formatDateTime } from 'src/utils/timeFormatters'
+
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 type SubnetProps = {
   subnetId: string
@@ -21,13 +25,12 @@ function SubnetDetails({ subnetId }: SubnetProps) {
 
     const detailsToComponent: Details[] = [
       {
-        category: 'Network',
+        label: 'Network',
         items: [
-          { label: 'Name', value: subnet?.name, type: DetailsItemTypes.Text },
+          { label: 'Name', value: subnet?.name },
           {
             label: 'Type',
             value: subnet?.type,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Region/Zone',
@@ -37,32 +40,27 @@ function SubnetDetails({ subnetId }: SubnetProps) {
               ('region' in subnet?.provision_input?.settings &&
                 subnet?.provision_input?.settings?.region) ||
               EMPTY_CONTENT,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'CIDR Block',
             value: subnet?.provision_input?.settings?.cidr_block,
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
-            value: subnet?.updated_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(subnet?.updated_at),
           },
           {
             label: 'Created at',
-            value: subnet?.created_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(subnet?.created_at),
           },
           {
             label: 'Created by',
             value: subnet?.created_by_user?.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

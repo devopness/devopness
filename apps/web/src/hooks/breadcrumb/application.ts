@@ -411,7 +411,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 undefined,
               icon:
                 data.applicationSslState === 'inaccessible' ||
-                data.applicationSslState === 'active'
+                  data.applicationSslState === 'active'
                   ? 'lock'
                   : 'lockOpen',
               color:
@@ -2901,8 +2901,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               tooltip:
                 resourcesCanBeLinkedTo.length === 0
                   ? {
-                      value: 'This resource does not support linking resources',
-                    }
+                    value: 'This resource does not support linking resources',
+                  }
                   : undefined,
               list: resourcesCanBeLinkedTo.map(
                 ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
@@ -2974,7 +2974,7 @@ const useApplicationBreadcrumb = (
     int(applicationId),
     breadcrumbFetchOptions
   )
-  const { data: staticApplicationData } = useStaticResourceType('application')
+  const { data: staticApplicationData } = useStaticResourceType('applications')
 
   const sslCertificate = application?.ssl_certificates?.at(0)
   const sslCertificateId = sslCertificate

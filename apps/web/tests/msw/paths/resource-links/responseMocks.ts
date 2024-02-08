@@ -1,7 +1,8 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { faker } from '@faker-js/faker'
 
-import { resourceTypeHumanReadableFromSdk } from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 
 const mockArray = Array.from(
   {
@@ -15,7 +16,8 @@ const mockArray = Array.from(
 
 const childLinkedResourceMock: SdkModels.ResourceLinkRelation[] = mockArray.map(
   () => {
-    const resourceTypeMock = faker.helpers.enumValue(SdkModels.ResourceType)
+    const resourceTypeMock = (faker.helpers.enumValue(SdkModels.ResourceType) +
+      's') as ResourceTypePlural
     const resourceIdMock = faker.number.int({
       min: 1,
       max: 100,
@@ -24,7 +26,7 @@ const childLinkedResourceMock: SdkModels.ResourceLinkRelation[] = mockArray.map(
     return {
       link_type: 'child',
       resource_type_human_readable:
-        resourceTypeHumanReadableFromSdk[resourceTypeMock],
+        resourceTypePluralToHumanReadable[resourceTypeMock],
       resource_type: resourceTypeMock,
       resource_id: resourceIdMock,
       can_be_unlinked: true,

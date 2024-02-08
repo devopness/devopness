@@ -3,12 +3,16 @@ import React, { memo, useEffect } from 'react'
 import type { SslCertificate } from '@devopness/sdk-js/dist/api/generated/models'
 import type { NavigateFn } from '@reach/router'
 
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useEnvironment from 'src/services/hooks/environment'
 import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
 import int from 'src/utils/int'
+import { formatDateTime } from 'src/utils/timeFormatters'
+
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 type SslCertificateDetailsProps = {
   sslCertificateId: string
@@ -16,11 +20,11 @@ type SslCertificateDetailsProps = {
   navigate: NavigateFn | Function
 }
 
-const SSLCertificateDetails = ({
+function SSLCertificateDetails({
   sslCertificateId,
   environmentId,
   navigate,
-}: SslCertificateDetailsProps): JSX.Element => {
+}: SslCertificateDetailsProps): JSX.Element {
   const { sslCertificate, isLoading: certificateLoading } = useSslCertificate(
     int(sslCertificateId)
   )
@@ -53,65 +57,53 @@ const SSLCertificateDetails = ({
 
 const detailsToComponentFactory = (
   sslCertificate: SslCertificate | undefined
-): Details[] => {
-  return [
-    {
-      category: 'SSL Certificate',
-      items: [
-        {
-          label: 'Domain',
-          value: sslCertificate?.name,
-          type: DetailsItemTypes.Url,
-          isExternalLink: true,
-        },
-        {
-          label: 'Issuer',
-          value: sslCertificate?.issuer,
-          type: DetailsItemTypes.Text,
-        },
-        {
-          label: 'Validation Level',
-          value: sslCertificate?.validation_level,
-          type: DetailsItemTypes.Text,
-        },
-        {
-          label: 'Status',
-          value: sslCertificate?.active ? 'Active' : 'Inactive',
-          type: DetailsItemTypes.Text,
-        },
-        {
-          label: 'Expires at',
-          value: sslCertificate?.expires_at,
-          type: DetailsItemTypes.Date,
-        },
-        {
-          label: 'Last Renewed at',
-          value: sslCertificate?.last_renewed_at,
-          type: DetailsItemTypes.Date,
-        },
-      ],
-    },
-    {
-      category: 'Details',
-      items: [
-        {
-          label: 'Last Updated',
-          value: sslCertificate?.updated_at,
-          type: DetailsItemTypes.Date,
-        },
-        {
-          label: 'Created at',
-          value: sslCertificate?.created_at,
-          type: DetailsItemTypes.Date,
-        },
-        {
-          label: 'Created by',
-          value: sslCertificate?.created_by_user?.name,
-          type: DetailsItemTypes.Text,
-        },
-      ],
-    },
-  ]
-}
+): Details[] => [
+  {
+    label: 'SSL Certificate',
+    items: [
+      {
+        label: 'Domain',
+        value: sslCertificate?.name,
+      },
+      {
+        label: 'Issuer',
+        value: sslCertificate?.issuer,
+      },
+      {
+        label: 'Validation Level',
+        value: sslCertificate?.validation_level,
+      },
+      {
+        label: 'Status',
+        value: sslCertificate?.active ? 'Active' : 'Inactive',
+      },
+      {
+        label: 'Expires at',
+        value: formatDateTime(sslCertificate?.expires_at),
+      },
+      {
+        label: 'Last Renewed at',
+        value: formatDateTime(sslCertificate?.last_renewed_at),
+      },
+    ],
+  },
+  {
+    label: 'Details',
+    items: [
+      {
+        label: 'Last Updated',
+        value: formatDateTime(sslCertificate?.updated_at),
+      },
+      {
+        label: 'Created at',
+        value: formatDateTime(sslCertificate?.created_at),
+      },
+      {
+        label: 'Created by',
+        value: sslCertificate?.created_by_user?.name,
+      },
+    ],
+  },
+]
 
 export default memo(SSLCertificateDetails)

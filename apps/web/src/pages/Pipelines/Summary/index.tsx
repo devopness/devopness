@@ -1,36 +1,37 @@
 import React from 'react'
 
-import { useParams, useNavigate } from '@reach/router'
+import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import { RESOURCE_SCHEMAS } from 'src/components/ResourceSummaryTable/constants'
-import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
 import usePagination from 'src/hooks/usePagination'
+import type { Params as RouteParams } from 'src/redux/routes/reducer'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import int from 'src/utils/int'
 
 function PipelinesSummaryPage() {
   const params =
     useParams<
-      Omit<Parameters<typeof PipelinesSummaryTable>[0], 'showOnlyDeployAction'>
+      Omit<React.ComponentPropsWithoutRef<typeof PipelinesSummaryTable>, 'showOnlyDeployAction'>
     >()
 
   return <PipelinesSummaryTable {...params} />
 }
 
-interface PipelinesSummaryTableProps {
-  projectId: string
-  environmentId: string
-  resourceId: string
-  resourceType: keyof PipelineResourceTypes
-  subResourceId?: string
-  subResourceType?: 'ssl-certificates'
+type PipelinesSummaryTableProps = Pick<
+  RouteParams,
+  | 'projectId'
+  | 'environmentId'
+  | 'resourceType'
+  | 'resourceId'
+  | 'subResourceType'
+  | 'subResourceId'
+> & {
   showOnlyDeployAction?: boolean
 }
 
 function PipelinesSummaryTable({
-  projectId,
-  environmentId,
   resourceId,
   resourceType,
   subResourceId,
@@ -39,22 +40,10 @@ function PipelinesSummaryTable({
 }: PipelinesSummaryTableProps) {
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
-  const hasSubResource = !!subResourceType
-  const basePath = hasSubResource
-    ? path.join(
-        '/',
-        'projects',
-        projectId,
-        'environments',
-        environmentId,
-        resourceType,
-        resourceId
-      )
-    : path.join('/', 'projects', projectId, 'environments', environmentId)
-  const pipelinesResourceDetailsPath =
-    pipelineResourceType === 'ssl-certificates'
-      ? path.join(basePath, 'ssl-certificates', pipelineResourceId)
-      : path.join(basePath, pipelineResourceType, pipelineResourceId)
+  const basePath = location.pathname
+  const navigationRootPath = basePath.includes('pipelines')
+    ? path.join(basePath, '..')
+    : basePath
 
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
@@ -63,8 +52,8 @@ function PipelinesSummaryTable({
     data: tableData,
     isLoading,
   } = usePipelinesByResource(
-    pipelineResourceType,
-    parseInt(pipelineResourceId),
+    pipelineResourceType ?? '',
+    int(pipelineResourceId),
     currentPage,
     {
       onSuccess: ({ pageCount }) => {
@@ -76,14 +65,10 @@ function PipelinesSummaryTable({
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
     const action_path_mapper: Record<typeof action, string> = {
-      details: path.join(
-        pipelinesResourceDetailsPath,
-        'pipelines',
-        String(rowData.id)
-      ),
-      deploy: path.join(pipelinesResourceDetailsPath, 'run-pipeline'),
+      details: path.join(navigationRootPath, 'pipelines', String(rowData.id)),
+      deploy: path.join(navigationRootPath, 'run-pipeline'),
       remove: path.join(
-        pipelinesResourceDetailsPath,
+        navigationRootPath,
         'pipelines',
         String(rowData.id),
         'remove'
@@ -101,7 +86,10 @@ function PipelinesSummaryTable({
     <ResourceSummaryTable
       resourceType="pipeline"
       data={tableData ?? []}
-      basePath={pipelinesResourceDetailsPath}
+      basePath={path.join(
+        basePath,
+        showOnlyDeployAction ? 'pipelines' : '',
+      )}
       navigateCallback={navigateCallback}
       pageCount={pipelines?.pageCount}
       isLoading={isLoading}
@@ -109,7 +97,7 @@ function PipelinesSummaryTable({
       schema={
         showOnlyDeployAction
           ? {
-              ...RESOURCE_SCHEMAS,
+              ...RESOURCE_SCHEMAS["pipeline"],
               actions: { manage: true, deploy: true, remove: true },
             }
           : undefined
@@ -118,4 +106,4 @@ function PipelinesSummaryTable({
   )
 }
 
-export { PipelinesSummaryTable, PipelinesSummaryPage }
+export { PipelinesSummaryPage, PipelinesSummaryTable }

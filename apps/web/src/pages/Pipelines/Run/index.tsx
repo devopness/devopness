@@ -17,11 +17,7 @@ import { formatPipelineToFormOption } from './utils'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import {
-  ResourceTypes,
-  PIPELINE_RESOURCE_TYPES,
-} from 'src/constants/resourceTypes'
-import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
@@ -34,9 +30,9 @@ type RunPipelinePageProps = {
   projectId: string
   environmentId: string
   resourceId: string
-  resourceType: keyof PipelineResourceTypes
+  resourceType: ResourceTypePlural
   subResourceId?: string
-  subResourceType?: 'ssl-certificates'
+  subResourceType?: Extract<ResourceTypePlural, 'ssl-certificates'>
   navigate: NavigateFn
 }
 
@@ -100,12 +96,10 @@ function RunPipeline({
     errorData,
     setErrorData,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const isApplication = pipelineResourceType === ResourceTypes.applications
+  const isApplication = pipelineResourceType === 'applications'
   const { currentPage } = usePagination()
   const { data: resourceTypeStatic, isLoading: isLoadingStaticResourceType } =
-    useStaticResourceType(
-      PIPELINE_RESOURCE_TYPES[pipelineResourceType] as SdkModels.ResourceType
-    )
+    useStaticResourceType(pipelineResourceType)
   const operationStatic = resourceTypeStatic?.supported_operations?.find(
     ({ operation }) => operation === selectedOperation
   )
@@ -207,8 +201,8 @@ function RunPipeline({
           typeof source_ref === 'string'
             ? source_ref
             : isDefined(source_ref)
-              ? source_ref.value.name
-              : undefined,
+            ? source_ref.value.name
+            : undefined,
       },
       undefined,
       (error) => {

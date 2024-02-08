@@ -1,8 +1,5 @@
 import React from 'react'
 
-import moment from 'moment'
-
-import Link from '../Link'
 import {
   Container,
   DetailViewSection,
@@ -12,158 +9,95 @@ import {
   Label,
   Text,
 } from './styled'
+import CopyToClipboard from 'src/components/CopyToClipboard'
+import Link from 'src/components/Link'
+import { EMPTY_CONTENT } from 'src/constants/content'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
+import { isDefined } from 'src/utils/type-guards'
 
-export enum DetailsItemTypes {
-  Boolean = 'bool',
-  Text = 'text',
-  Date = 'date',
-  Url = 'url',
-}
-
-export interface DetailsItem {
-  label: string
-  value: React.ReactNode
-  type: DetailsItemTypes
-  link?: string
-  isExternalLink?: boolean
-}
-
-export interface Details {
-  category: string
-  items: DetailsItem[]
-}
-
-export interface ViewDetailsProps {
-  data: Details[]
-  hasSslCertificate?: boolean
-}
-
-export interface DetailsContentProps {
-  label: string
-  value: React.ReactNode
-  type: string
-  hasSslCertificate?: boolean
-  link?: string
-  isExternalLink?: boolean
-}
-
-const formatDate = (value: string) => {
-  if (value) {
-    return moment(value).format('MMMM DD, YYYY, HH:mm:ss')
-  }
-  return '—'
-}
-
-export const formatValueByType = (value: any, type: DetailsItemTypes) => {
-  if (value) {
-    if (type === 'bool') {
-      return value ? 'Yes' : 'No'
-    }
-    if (type === 'date') {
-      return formatDate(value)
-    }
-    return value
-  }
-  return '—'
-}
-
-const DetailsContent = ({
+function DetailsContent({
   label,
   value,
-  type,
-  hasSslCertificate,
-  link,
-  isExternalLink,
-}: DetailsContentProps) => {
-  if (type === 'url') {
-    const formatUrl = (value: string | undefined) => {
-      if (value) {
-        if (
-          value.indexOf('https://') === -1 &&
-          value.indexOf('http://') === -1
-        ) {
-          const protocol: string = hasSslCertificate ? 'https' : 'http'
-          return `${protocol}://${value}`
-        }
-      }
-
-      return '—'
-    }
-
-    return (
-      <Paragraph>
-        <Label className="translate">{label}:</Label>
-        <Link
-          target="_blank"
-          style={{
-            marginLeft: '5px',
-            wordBreak: 'break-all',
-          }}
-          isExternalUrl={isExternalLink ?? false}
-          to={link || formatUrl(value?.toString())}
-        >
-          {value}
-        </Link>
-      </Paragraph>
-    )
-  }
+  url,
+  icon,
+  copyToClipboard,
+}: ViewDetailsProps['data'][number]['items'][number]) {
+  const isBoolean = typeof value === 'boolean'
+  const formattedValue = (() => {
+    if (isBoolean) return value ? 'Yes' : 'No'
+    return value
+  })()
 
   return (
     <Paragraph>
       <Label className="translate">
         {label}
-        {type === 'bool' ? '?' : ':'}
+        {isBoolean ? '?' : ':'}
       </Label>
-      <Text className="translate">{value}</Text>
+      {isDefined(icon) && <>{iconLoader(icon)}</>}
+      {isDefined(url) ? (
+        <Link
+          target="_blank"
+          style={{
+            wordBreak: 'break-all',
+          }}
+          isExternalUrl
+          to={url}
+        >
+          {value}
+        </Link>
+      ) : (
+        <ConditionalWrapper
+          condition={copyToClipboard}
+          wrapper={(children) => (
+            <CopyToClipboard index={`${label}_copy`}>
+              {children}
+            </CopyToClipboard>
+          )}
+        >
+          <Text className="translate">{formattedValue ?? EMPTY_CONTENT}</Text>
+        </ConditionalWrapper>
+      )}
     </Paragraph>
   )
 }
 
-const ViewDetails = ({ data, hasSslCertificate }: ViewDetailsProps) => {
-  const handleDetailsContent = ({
-    type,
-    label,
-    value,
-    link,
-    isExternalLink,
-  }: DetailsItem) => {
-    if (type === 'url') {
-      return (
-        <DetailsContent
-          type="url"
-          label={label}
-          value={value}
-          link={link}
-          isExternalLink={isExternalLink}
-          hasSslCertificate={hasSslCertificate}
-        />
-      )
-    }
+type ViewDetailsProps = {
+  data: {
+    label: string | undefined
+    items: {
+      label: string
+      value: string | number | boolean | undefined
+      icon?: IconType
+      url?: string
+      copyToClipboard?: boolean
+    }[]
+  }[]
+}
 
-    let formattedValue = formatValueByType(value, type)
-
-    return (
-      <DetailsContent
-        type="default"
-        label={label}
-        value={formattedValue}
-      />
-    )
-  }
-
+function ViewDetails({ data }: ViewDetailsProps) {
   return (
     <Container>
-      {data.map((detail) => (
-        <DetailViewSection key={detail.category}>
-          <LineWrapper>
-            <Title className="translate">{detail.category}</Title>
-          </LineWrapper>
-          {detail.items.map((item) => (
+      {data.map((section) => (
+        <DetailViewSection
+          key={
+            section.label ??
+            `details_undefined_section_${section.items.length}_items`
+          }
+        >
+          {section.label && (
+            <LineWrapper>
+              <Title className="translate">{section.label}</Title>
+            </LineWrapper>
+          )}
+          {section.items.map((item) => (
             <LineWrapper
               key={`row${item.label}`}
               className="translate"
             >
-              {handleDetailsContent(item)}
+              <DetailsContent {...item} />
             </LineWrapper>
           ))}
         </DetailViewSection>
@@ -172,4 +106,4 @@ const ViewDetails = ({ data, hasSslCertificate }: ViewDetailsProps) => {
   )
 }
 
-export default ViewDetails
+export { ViewDetails }

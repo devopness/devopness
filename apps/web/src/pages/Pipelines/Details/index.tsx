@@ -2,11 +2,15 @@ import React, { useEffect, useMemo, useState } from 'react'
 
 import moment from 'moment'
 
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { usePipeline } from 'src/services/hooks/pipeline/pipeline'
+import { formatDateTime } from 'src/utils/timeFormatters'
+
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 interface PipelineDetailsProps {
   pipelineId: string
@@ -22,32 +26,28 @@ function PipelineDetails({ pipelineId }: PipelineDetailsProps) {
   const formattedDetailsToComponent = useMemo(
     () => [
       {
-        category: 'Pipeline',
+        label: 'Pipeline',
         items: [
           {
             label: 'Name',
             value: pipeline?.name,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Resource',
             value: pipeline?.resource_type,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Operation',
             value: pipeline?.operation_human_readable,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Max parallel actions',
             value: pipeline?.max_parallel_actions || 'Unlimited',
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
@@ -56,7 +56,6 @@ function PipelineDetails({ pipelineId }: PipelineDetailsProps) {
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
               : EMPTY_CONTENT,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Created at',
@@ -65,12 +64,10 @@ function PipelineDetails({ pipelineId }: PipelineDetailsProps) {
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
               : EMPTY_CONTENT,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Created by',
             value: pipeline?.created_by_user.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

@@ -36,5 +36,9 @@ export default {
         component: 'string example',
       },
     ],
+    currentTabIndex: 0,
+    onTabClick: ({ index, label }) => {
+      alert(`tab ${index}: ${label} clicked`)
+    },
   },
 } as Meta<React.ComponentPropsWithoutRef<typeof ResourceTabs>>

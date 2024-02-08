@@ -1156,7 +1156,7 @@ export const useCronJobBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticCronjobData } = useStaticResourceType('cronjob')
+  const { data: staticCronjobData } = useStaticResourceType('cronjobs')
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

@@ -1,76 +1,67 @@
-import React from 'react'
+import type React from 'react'
 
-import type { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 
-import ViewDetails, { DetailsItemTypes } from '.'
-import Loading from './Loading'
+import { ViewDetails } from './'
 
+const Default: StoryObj<React.ComponentPropsWithoutRef<typeof ViewDetails>> = {}
+
+export { Default }
+
+// eslint-disable-next-line import/no-default-export
 export default {
-  title: 'ViewDetails',
+  title: 'Resource/Details',
   component: ViewDetails,
-  argTypes: {
-    loading: { control: 'boolean' },
-  },
-} as ComponentMeta<typeof ViewDetails>
-
-const data = [
-  {
-    category: 'Environments',
-    items: [
+  args: {
+    data: [
       {
-        label: 'Type environment',
-        value: 'Testing',
-        type: DetailsItemTypes.Text,
+        label: 'Network',
+        items: [
+          {
+            label: 'name',
+            value: 'network-with-subnet',
+          },
+          {
+            label: 'domain',
+            value: 'teste.sucesso',
+            url: 'teste.sucesso',
+          },
+          {
+            label: 'cloud provider',
+            icon: 'digitalocean',
+            value: 'DigitalOcean',
+          },
+          {
+            label: 'region',
+            value: 'nyc1',
+          },
+          {
+            label: 'CIDR block',
+            value: '12.312.3.1/28',
+          },
+        ],
       },
       {
-        label: 'Name',
-        value: 'Devopness - ENV 1',
-        type: DetailsItemTypes.Text,
+        items: [
+          {
+            label: 'created at',
+            value: 'January 15, 2024, 12:53:12', //'2023-09-27T01:53:20.000000Z',
+          },
+          {
+            label: 'updated at',
+            value: 'January 15, 2024, 12:53:12', //'2023-09-27T01:53:20.000000Z',
+          },
+          {
+            label: 'created by',
+            value: 'username',
+          },
+        ],
       },
     ],
   },
-  {
-    category: 'Details',
-    items: [
-      {
-        label: 'Created at',
-        value: '2020-01-19 01:15:33',
-        type: DetailsItemTypes.Date,
-      },
-      {
-        label: 'Updated at',
-        value: '2020-02-19 14:15:33',
-        type: DetailsItemTypes.Date,
-      },
-    ],
+  parameters: {
+    controls: {
+      sort: 'requiredFirst',
+    },
   },
-]
-
-const Template: ComponentStory<any> = (args) => <ViewDetails {...args} />
-const LoadingTemplate: ComponentStory<any> = (args) => {
-  return (
-    <>
-      {args.loading && <Loading />}
-      {!args.loading && <ViewDetails data={args.data} />}
-    </>
-  )
-}
-
-export const Default = Template.bind({})
-export const LoadingComponent = LoadingTemplate.bind({})
-
-LoadingComponent.args = {
-  loading: false,
-  data,
-}
-LoadingComponent.parameters = {
-  controls: {
-    exclude: [
-      'hasSslCertificate',
-    ],
-  },
-}
-
-Default.args = {
-  data,
-}
+} as Meta<typeof ViewDetails>

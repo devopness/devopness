@@ -2800,8 +2800,8 @@ export const useNetworkBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticNetworkData } = useStaticResourceType('network')
-  const { data: staticSubnetData } = useStaticResourceType('subnet')
+  const { data: staticNetworkData } = useStaticResourceType('networks')
+  const { data: staticSubnetData } = useStaticResourceType('subnets')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>

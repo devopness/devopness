@@ -123,7 +123,7 @@ export default {
       'repository',
       'last_deployments',
       'actions',
-    ]
+    ],
   } satisfies Partial<
     React.ComponentPropsWithoutRef<typeof ResourceSummaryTable>
   >,

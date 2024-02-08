@@ -11,12 +11,12 @@ import {
 import {
   RESOURCE_SCHEMAS
 } from 'src/components/ResourceSummaryTable/constants'
-import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
+import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import type { ConfigFilesPageBaseParams } from 'src/pages/ConfigurationFiles/types'
-import { SUPPORTED_RESOURCE_TYPES } from 'src/pages/Variables/utils'
+import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/Variables/utils'
+import type { Params as RouteParams } from 'src/redux/routes/reducer'
 import { useVariables } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
@@ -29,13 +29,10 @@ function VariablesSummaryPage() {
   return <VariablesSummaryTable {...params} />
 }
 
-type VariablesSummaryTableProps = Omit<
-  ConfigFilesPageBaseParams,
-  'resourceType'
+type VariablesSummaryTableProps = Pick<
+  RouteParams,
+  'projectId' | 'environmentId' | 'resourceType' | 'resourceId'
 > & {
-  resourceType: `${NonNullable<
-    Parameters<typeof useVariables>[0]
-  >['resourceType']}s`
   type?: 'file' | 'variable'
   showManageButton?: boolean
 }
@@ -47,9 +44,16 @@ function VariablesSummaryTable({
   showManageButton = false,
 }: VariablesSummaryTableProps) {
   const navigate = useNavigate()
-  const resourceDetailsPath = path.join(location.pathname, '..')
-  const resourceTypeAPI =
-    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
+  const resourceTypeAPI = isDefined(resourceType)
+    ? resourceTypePluralToSingular[
+        resourceType as keyof typeof resourceTypePluralToSingular
+      ]
+    : undefined
+  const basePath = location.pathname
+  const baseDetailsPath = path.join(
+    basePath,
+    basePath.endsWith(`${type}s`) ? '..' : ''
+  )
 
   const { pagination, currentPage, setPageCount } = usePagination()
   const {
@@ -58,11 +62,13 @@ function VariablesSummaryTable({
     isLoading: isLoadingVariableList,
   } = useBreadcrumbState(
     useVariables(
-      {
-        resourceType: resourceTypeAPI,
-        resourceId: int(resourceId),
-        currentPage,
-      },
+      VARIABLE_RESOURCE_TYPES.includes(resourceTypeAPI)
+        ? {
+            resourceType: resourceTypeAPI,
+            resourceId: int(resourceId),
+            currentPage,
+          }
+        : undefined,
       true,
       {
         onSuccess: ({ pageCount }) => {
@@ -84,7 +90,7 @@ function VariablesSummaryTable({
     type,
   ])
 
-  if (!SUPPORTED_RESOURCE_TYPES.includes(resourceTypeAPI)) {
+  if (!VARIABLE_RESOURCE_TYPES.includes(resourceTypeAPI)) {
     return (
       <Alert
         alertDescription={`Resource does not support ${type}s`}
@@ -101,15 +107,11 @@ function VariablesSummaryTable({
       <Redirect
         noThrow
         replace
-        to={resourceDetailsPath}
+        to={baseDetailsPath}
       />
     )
   }
-  const basePath = location.pathname
-  const baseDetailsPath = path.join(
-    basePath,
-    basePath.endsWith(`${type}s`) ? '..' : ''
-  )
+
   const navigateCallback: Parameters<
   typeof ResourceSummaryTable
 >[0]['navigateCallback'] = (action, rowData) => {
@@ -134,7 +136,10 @@ function VariablesSummaryTable({
     <ResourceSummaryTable
       resourceType={type}
       data={tableData ?? []}
-      basePath={baseDetailsPath}
+      basePath={path.join(
+        basePath,
+        showManageButton ? `${type}s` : '',
+      )}
       navigateCallback={navigateCallback}
       pageCount={pageCount}
       isLoading={isLoadingVariableList || isLoadingUserPermissions}

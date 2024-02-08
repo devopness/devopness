@@ -4,10 +4,13 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
 import type { VariablePageBaseParams } from '../types'
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useVariable } from 'src/services/hooks/variables'
+import { formatDateTime } from 'src/utils/timeFormatters'
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 type ConfigFileDetailsParams = {
   variableId: string
@@ -26,43 +29,37 @@ function ConfigurationFileDetails() {
   const formatDetailsToComponent = (configFile: SdkModels.Variable) => {
     const detailsToComponent: Details[] = [
       {
-        category: 'Variable',
+        label: 'Variable',
         items: [
           {
             label: 'Target',
             value: configFile.target,
-            type: DetailsItemTypes.Text,
           },
-          { label: 'Key', value: configFile.key, type: DetailsItemTypes.Text },
+          { label: 'Key', value: configFile.key },
           {
             label: 'Value',
             value: configFile.value,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Type',
             value: configFile.type,
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
-            value: configFile.updated_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(configFile.updated_at),
           },
           {
             label: 'Created at',
-            value: configFile.created_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(configFile.created_at),
           },
           {
             label: 'Created by',
             value: configFile.created_by_user?.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

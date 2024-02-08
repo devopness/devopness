@@ -1,72 +1,68 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import useCredential from 'src/services/hooks/credential'
 import int from 'src/utils/int'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined } from 'src/utils/type-guards'
 
 interface CloudProviderDetailsParams {
   credentialId: string
 }
-const CloudProviderDetails = ({ credentialId }: CloudProviderDetailsParams) => {
-  const [
-    credentialDetails,
-    setCredentialDetails,
-  ] = useState<Details[]>([])
-
+function CloudProviderDetails({ credentialId }: CloudProviderDetailsParams) {
   const { credential, isLoading } = useCredential(int(credentialId))
   const formatDetailsToComponent = useCallback(
-    (credential: SdkModels.Credential) => {
-      const detailsToComponent: Details[] = [
-        {
-          category: 'Cloud Provider',
-          items: [
-            {
-              label: 'Provider',
-              value: credential.cloud_provider?.name,
-              type: DetailsItemTypes.Text,
-            },
-            {
-              label: 'Name',
-              value: credential.name,
-              type: DetailsItemTypes.Text,
-            },
-          ],
-        },
-        {
-          category: 'Details',
-          items: [
-            {
-              label: 'Created at',
-              value: credential.created_at,
-              type: DetailsItemTypes.Date,
-            },
-            {
-              label: 'Updated at',
-              value: credential.updated_at,
-              type: DetailsItemTypes.Date,
-            },
-          ],
-        },
-      ]
-      setCredentialDetails(detailsToComponent)
-    },
+    (credential: SdkModels.Credential) => [
+      {
+        label: resourceTypePluralToHumanReadable['cloud-providers'],
+        items: [
+          {
+            label: 'provider',
+            value: credential.cloud_provider?.name,
+          },
+          {
+            label: 'name',
+            value: credential.name,
+          },
+        ],
+      },
+      {
+        label: undefined,
+        items: [
+          {
+            label: 'created at',
+            value: formatDateTime(credential.created_at),
+          },
+          {
+            label: 'updated at',
+            value: formatDateTime(credential.updated_at),
+          },
+        ],
+      },
+    ],
     []
   )
 
-  useEffect(() => {
-    if (credential) {
-      formatDetailsToComponent(credential)
-    }
-  }, [
-    credential,
-    formatDetailsToComponent,
-  ])
+  if (isLoading) return <Loading />
 
-  return isLoading ? <Loading /> : <ViewDetails data={credentialDetails} />
+  return (
+    <ViewDetails
+      data={
+        isDefined(credential)
+          ? formatDetailsToComponent(credential)
+          : [
+              {
+                label: resourceTypePluralToHumanReadable['cloud-providers'],
+                items: [],
+              },
+            ]
+      }
+    />
+  )
 }
 
 export default CloudProviderDetails

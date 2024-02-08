@@ -3,11 +3,14 @@ import React, { useMemo } from 'react'
 import { useParams } from '@reach/router'
 
 import type { ConfigFilesPageBaseParams } from '../types'
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 import int from 'src/utils/int'
+import { formatDateTime } from 'src/utils/timeFormatters'
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 type ConfigFileDetailsParams = ConfigFilesPageBaseParams & {
   configFileId: string
@@ -22,38 +25,33 @@ function ConfigurationFileDetails() {
 
     return [
       {
-        category: 'Configuration File',
+        label: 'Configuration File',
         items: [
-          { label: 'Key', value: configFile.key, type: DetailsItemTypes.Text },
+          { label: 'Key', value: configFile.key },
           {
             label: 'Value',
             value: configFile.value,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Type',
             value: configFile.type,
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
-            value: configFile.updated_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(configFile.updated_at),
           },
           {
             label: 'Created at',
-            value: configFile.created_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(configFile.created_at),
           },
           {
             label: 'Created by',
             value: configFile.created_by_user?.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

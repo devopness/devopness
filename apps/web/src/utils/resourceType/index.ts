@@ -1,4 +1,4 @@
-import { resourceTypeMapper } from 'src/constants/resourceTypes'
+import { resourceTypePluralToSdkModel } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -10,7 +10,7 @@ type Resource = ResourceTypePlural | DevopnessResourceTypePlural
 
 function isValidResourceType(resourceOptions: Array<Resource>) {
   const validResourceTypes: string[] =
-    resourceOptions || Object.keys(resourceTypeMapper)
+    resourceOptions || Object.keys(resourceTypePluralToSdkModel)
   return (
     resourceType: Resource | Omit<string, Resource>
   ): resourceType is Resource =>
@@ -31,4 +31,29 @@ function getResourceName(resourceData: UseResourceData) {
   return resourceData.data.name
 }
 
-export { isValidResourceType, isResourceType, getResourceName }
+function getOsInfoFromVersionCode<
+  Name extends string,
+  Major extends string,
+  Minor extends string
+>(code: `${Name}_${Major}_${Minor}`) {
+  const [
+    name,
+    versionMajor,
+    versionMinor,
+  ] = code.split('_')
+
+  return {
+    name: name as Name,
+    version: {
+      major: versionMajor as Major,
+      minor: versionMinor as Minor,
+    },
+  }
+}
+
+export {
+  isValidResourceType,
+  isResourceType,
+  getResourceName,
+  getOsInfoFromVersionCode,
+}

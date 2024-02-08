@@ -1254,7 +1254,7 @@ export const useNetworkRuleBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticNetworkRuleData } = useStaticResourceType('network-rule')
+  const { data: staticNetworkRuleData } = useStaticResourceType('network-rules')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>

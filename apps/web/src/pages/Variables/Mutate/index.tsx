@@ -14,7 +14,7 @@ import { VariableDetailsStep } from './Steps/VariableDetailsStep'
 import type { OptionProps } from 'src/components/Forms'
 import { Alert, Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { ResourceTypeInAppToResourceTypeInApiMapper } from 'src/constants/resourceTypes'
+import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -32,10 +32,13 @@ function VariableFormMutate() {
   const { resourceType, variableId, resourceId } =
     useParams<VariableFormMutateParams>()
 
-  const resourceTypeAPI =
-    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
-  const backToPrevious = path.join(location.pathname, '..')
+  const resourceTypeAPI = resourceTypePluralToSingular[resourceType]
   const hasVariableId = Boolean(variableId)
+  const resourceDetailsPath = path.join(
+    location.pathname,
+    '..',
+    hasVariableId ? '' : '..'
+  )
   const addEditSuccessMessage = hasVariableId ? 'updated' : 'added'
   const SUCCESS_MESSAGE = {
     application: `Variable ${addEditSuccessMessage}. A new deployment is required for your changes to take effect.`,
@@ -119,14 +122,14 @@ function VariableFormMutate() {
       },
       () => {
         notifySuccess(SUCCESS_MESSAGE[resourceTypeAPI])
-        navigate(backToPrevious)
+        navigate(resourceDetailsPath)
       },
       (error) => {
         setFormError(error)
       }
     )
   }
-  const onCancel = () => navigate(backToPrevious)
+  const onCancel = () => navigate(resourceDetailsPath)
 
   const steppers: StepperDataProps<VariableDetailsStepFormData>[] = [
     {
@@ -188,7 +191,7 @@ function VariableFormMutate() {
       <Redirect
         noThrow
         replace
-        to={backToPrevious}
+        to={resourceDetailsPath}
       />
     )
   }

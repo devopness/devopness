@@ -12,8 +12,8 @@ import Tooltip from '../Tooltip'
 import type { ResourceSummaryTableProps, TableColumns } from './types'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
-  resourceTypeToIconColorMapper,
-  resourceTypeToIconMapper,
+  resourceTypeToColor,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
@@ -275,9 +275,9 @@ const STATIC_COLUMNS = [
 
       return (
         <CellWrapper
-          icon={resourceTypeToIconMapper[resourceType]}
+          icon={resourceTypeToIcon[resourceType]}
           iconBackgroundColor={getColor(
-            resourceTypeToIconColorMapper[resourceType]
+            resourceTypeToColor[resourceType]
           )}
           value={
             <Tooltip

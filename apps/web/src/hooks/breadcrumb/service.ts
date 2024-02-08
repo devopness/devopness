@@ -1685,7 +1685,7 @@ export const useServiceBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
-  const { data: staticServiceData } = useStaticResourceType('service')
+  const { data: staticServiceData } = useStaticResourceType('services')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>

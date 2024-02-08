@@ -13,7 +13,7 @@ export const Container = styled.div`
 
 export const DetailViewSection = styled.div`
   grid-column: 2 / 3;
-  border-bottom: 1px solid ${getColor('stroke')};
+  border-bottom: 1px solid ${getColor('tailwind.gray.250')};
 `
 
 export const LineWrapper = styled.div`
@@ -35,24 +35,19 @@ export const Paragraph = styled.p`
   display: flex;
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
+  gap: 0.125rem;
+  align-items: center;
 `
 
 export const Label = styled.label`
   white-space: nowrap;
-  color: ${getColor('gray')};
+  color: ${getColor('tailwind.gray.DEFAULT')};
+  text-transform: capitalize;
 `
 
 export const Text = styled.span`
   word-break: break-all;
   font-size: 13px;
-  margin-left: 5px;
   color: ${getColor('tailwind.gray.600')};
   white-space: pre-wrap;
-`
-
-export const Link = styled.a.attrs({ target: '_blank' })`
-  word-break: break-all;
-  color: ${getColor('primary')};
-  margin-left: 5px;
-  text-decoration: none;
 `

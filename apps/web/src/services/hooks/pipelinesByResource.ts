@@ -5,8 +5,11 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
-import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
-import { PIPELINE_RESOURCE_TYPES } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
+import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 
@@ -19,13 +22,22 @@ const fetcher = async (
   devopnessApi.pipelines.listPipelinesByResourceType(resourceId, resource, page)
 
 const usePipelinesByResource = (
-  resource: keyof PipelineResourceTypes,
+  resourceType:
+    | ResourceTypePlural
+    | DevopnessResourceTypePlural
+    | Omit<string, ResourceTypePlural | DevopnessResourceTypePlural>,
   resourceId: number | null | undefined,
   page: number | null,
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const resourceKey = PIPELINE_RESOURCE_TYPES[resource]
+  const resourceKey =
+    (resourceType as keyof typeof resourceTypePluralToSingular) in
+    resourceTypePluralToSingular
+      ? resourceTypePluralToSingular[
+          resourceType as keyof typeof resourceTypePluralToSingular
+        ]
+      : undefined
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
@@ -83,12 +95,12 @@ const usePipelinesByResource = (
   }
 
   interface CreateData {
-    resource: keyof PipelineResourceTypes
+    resource: ResourceTypePlural
     resourceId: number
     pipeline: SdkModels.PipelineCreate
   }
   const create = async (
-    { resource, resourceId, pipeline }: CreateData,
+    { resource: resourceType, resourceId, pipeline }: CreateData,
     callbackSuccess: (response: ApiResponse<SdkModels.Pipeline>) => any,
     callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
@@ -96,7 +108,7 @@ const usePipelinesByResource = (
       () =>
         devopnessApi.pipelines.addPipeline(
           resourceId,
-          PIPELINE_RESOURCE_TYPES[resource],
+          resourceTypePluralToSingular[resourceType],
           pipeline
         ),
       callbackSuccess,

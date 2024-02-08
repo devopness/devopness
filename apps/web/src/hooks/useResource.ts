@@ -1,4 +1,7 @@
-import { ResourceTypes } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import useApplication from 'src/services/hooks/application'
 import useCronJob from 'src/services/hooks/cronJob'
 import useDaemon from 'src/services/hooks/daemon'
@@ -16,112 +19,115 @@ import useTeam from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useVariable } from 'src/services/hooks/variables'
 
-type ResourceType =
-  | keyof typeof ResourceTypes
-  | Omit<string, keyof typeof ResourceTypes>
-
-export type UseResourceProps = {
-  resourceType: ResourceType
+type UseResourceResourceType =
+  | ResourceTypePlural
+  | Exclude<
+      DevopnessResourceTypePlural,
+      'projects' | 'cloud-providers' | 'source-providers' | 'invitations'
+    >
+type UseResourceProps = {
+  resourceType: UseResourceResourceType | Omit<string, UseResourceResourceType>
   resourceId?: number
   teamId?: number
 }
 
-type ResourceHooks<SdkModel> = { [key in ResourceTypes]: { data: SdkModel } }
-export type UseResourceData<T = ReturnType<typeof useResource>> =
+type ResourceHooks<SdkModel> = {
+  [key in UseResourceResourceType]: { data: SdkModel }
+}
+type UseResourceData<T = ReturnType<typeof useResource>> =
   T extends ResourceHooks<infer DataType> ? DataType : never
 
-export const useResource = ({
+const useResource = ({
   resourceType,
   resourceId,
   teamId,
 }: UseResourceProps) => {
   const checkResourceId = (
-    resourceName: ResourceType,
-    expectedResource: keyof typeof ResourceTypes,
+    resourceName: UseResourceProps['resourceType'],
+    expectedResource: UseResourceResourceType,
     resourceId?: number
   ) => (resourceName === expectedResource ? resourceId : undefined)
 
   const applicationHook = useApplication(
-    checkResourceId(resourceType, ResourceTypes.applications, resourceId)
+    checkResourceId(resourceType, 'applications', resourceId)
   )
   const cronjobHook = useCronJob(
-    checkResourceId(resourceType, ResourceTypes.cronjobs, resourceId)
+    checkResourceId(resourceType, 'cronjobs', resourceId)
   )
   const daemonsHook = useDaemon(
-    checkResourceId(resourceType, ResourceTypes.daemons, resourceId)
+    checkResourceId(resourceType, 'daemons', resourceId)
   )
   const environmentsHook = useEnvironment(
-    checkResourceId(resourceType, ResourceTypes.environments, resourceId)
+    checkResourceId(resourceType, 'environments', resourceId)
   )
   const filesHook = useVariable(
-    checkResourceId(resourceType, ResourceTypes.files, resourceId)
+    checkResourceId(resourceType, 'files', resourceId)
   )
   const membersHook = useTeamMember(
     teamId,
-    checkResourceId(resourceType, ResourceTypes.members, resourceId)
+    checkResourceId(resourceType, 'members', resourceId)
   )
   const networkRulesHook = useNetworkRule(
-    checkResourceId(resourceType, ResourceTypes['network-rules'], resourceId)
+    checkResourceId(resourceType, 'network-rules', resourceId)
   )
   const pipelinesHook = usePipeline(
-    checkResourceId(resourceType, ResourceTypes.pipelines, resourceId)
+    checkResourceId(resourceType, 'pipelines', resourceId)
   )
-  const rolesHook = useRole(
-    checkResourceId(resourceType, ResourceTypes.roles, resourceId)
-  )
+  const rolesHook = useRole(checkResourceId(resourceType, 'roles', resourceId))
   const serversHook = useServer(
-    checkResourceId(resourceType, ResourceTypes['servers'], resourceId)
+    checkResourceId(resourceType, 'servers', resourceId)
   )
   const servicesHook = useService(
-    checkResourceId(resourceType, ResourceTypes.services, resourceId)
+    checkResourceId(resourceType, 'services', resourceId)
   )
   const sshKeysHook = useSshKey(
-    checkResourceId(resourceType, ResourceTypes['ssh-keys'], resourceId)
+    checkResourceId(resourceType, 'ssh-keys', resourceId)
   )
   const sslCertificatesHook = useSslCertificate(
-    checkResourceId(resourceType, ResourceTypes['ssl-certificates'], resourceId)
+    checkResourceId(resourceType, 'ssl-certificates', resourceId)
   )
-  const teamsHook = useTeam(
-    checkResourceId(resourceType, ResourceTypes.teams, resourceId)
-  )
+  const teamsHook = useTeam(checkResourceId(resourceType, 'teams', resourceId))
   const variablesHook = useVariable(
-    checkResourceId(resourceType, ResourceTypes.variables, resourceId)
+    checkResourceId(resourceType, 'variables', resourceId)
   )
   const teamsByEnvironmentHook = useTeam(
-    checkResourceId(resourceType, ResourceTypes['team-memberships'], resourceId)
+    checkResourceId(resourceType, 'team-memberships', resourceId)
   )
   const networksHook = useNetwork(
-    checkResourceId(resourceType, ResourceTypes.networks, resourceId)
+    checkResourceId(resourceType, 'networks', resourceId)
   )
   const subnetsHook = useSubnet(
-    checkResourceId(resourceType, ResourceTypes.subnets, resourceId)
+    checkResourceId(resourceType, 'subnets', resourceId)
   )
 
   return {
-    [ResourceTypes.applications]: applicationHook,
-    [ResourceTypes.cronjobs]: cronjobHook,
-    [ResourceTypes.daemons]: daemonsHook,
-    [ResourceTypes.environments]: environmentsHook,
-    [ResourceTypes.files]: filesHook,
-    [ResourceTypes.members]: membersHook,
-    [ResourceTypes['network-rules']]: networkRulesHook,
-    [ResourceTypes.pipelines]: pipelinesHook,
-    [ResourceTypes.pipelineSteps]: {
+    applications: applicationHook,
+    cronjobs: cronjobHook,
+    daemons: daemonsHook,
+    environments: environmentsHook,
+    files: filesHook,
+    members: membersHook,
+    'network-rules': networkRulesHook,
+    pipelines: pipelinesHook,
+    steps: {
       ...pipelinesHook,
       remove: pipelinesHook.deleteStep,
     },
-    [ResourceTypes.roles]: rolesHook,
-    [ResourceTypes['servers']]: serversHook,
-    [ResourceTypes.services]: servicesHook,
-    [ResourceTypes['ssh-keys']]: sshKeysHook,
-    [ResourceTypes['ssl-certificates']]: sslCertificatesHook,
-    [ResourceTypes.teams]: teamsHook,
-    [ResourceTypes.variables]: variablesHook,
-    [ResourceTypes['team-memberships']]: {
+    roles: rolesHook,
+    servers: serversHook,
+    services: servicesHook,
+    'ssh-keys': sshKeysHook,
+    'ssl-certificates': sslCertificatesHook,
+    teams: teamsHook,
+    variables: variablesHook,
+    'team-memberships': {
       ...teamsByEnvironmentHook,
       remove: teamsByEnvironmentHook.unlinkTeam,
     },
-    [ResourceTypes.networks]: networksHook,
-    [ResourceTypes.subnets]: subnetsHook,
-  }
+    networks: networksHook,
+    subnets: subnetsHook,
+  } satisfies { [key in UseResourceResourceType]: any }
 }
+
+export type { UseResourceProps, UseResourceData }
+export { useResource }

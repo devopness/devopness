@@ -1152,7 +1152,7 @@ export const useSshKeysBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticSshKeyData } = useStaticResourceType('ssh-key')
+  const { data: staticSshKeyData } = useStaticResourceType('ssh-keys')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>

@@ -13,8 +13,8 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 import {
-  resourceTypeToIconMapper,
-  resourceTypeToIconColorMapper,
+  resourceTypeToIcon,
+  resourceTypeToColor,
 } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -67,14 +67,13 @@ const COLUMNS_BY_RESOURCE_TYPE: Column<ActionsTableData>[] = [
       <CellWrapper
         iconTooltip={row.original.resource.type_human_readable}
         icon={
-          resourceTypeToIconMapper[
-            row.original.resource.type as keyof typeof resourceTypeToIconMapper
+          resourceTypeToIcon[
+            row.original.resource.type as keyof typeof resourceTypeToIcon
           ]
         }
         iconBackgroundColor={getColor(
-          resourceTypeToIconColorMapper[
-            row.original.resource
-              .type as keyof typeof resourceTypeToIconColorMapper
+          resourceTypeToColor[
+            row.original.resource.type as keyof typeof resourceTypeToColor
           ]
         )}
         value={row.original.name}

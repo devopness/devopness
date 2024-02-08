@@ -1,6 +1,9 @@
 import path from 'path'
 
-import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import {
   isResourceId as isModelId,
   singularizeResourceType as singularizeModelName,
@@ -8,14 +11,13 @@ import {
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 type MODEL_TYPES =
-  | ResourceTypesInApp
+  | ResourceTypePlural
+  | Extract<DevopnessResourceTypePlural, 'members' | 'invitations' | 'steps'>
   | 'profile'
   | 'actions'
   | 'linked-resources'
-  | 'steps'
   | 'credentials'
   | 'subscriptions'
-  | 'invitations'
 
 const DOCS_DEFAULT_PATH = ''
 
@@ -59,13 +61,13 @@ type MODEL_OPERATIONS = (typeof SUPPORTED_OPERATIONS)[number]
 
 // handle routes with operations separated from model by id
 // e.g: model/:id/edit
-const OPERATIONS_ON_EXISTING_INSTANCE: readonly MODEL_OPERATIONS[] = [
+const OPERATIONS_ON_EXISTING_INSTANCE = [
   'edit',
   'remove',
   'archive',
   'unarchive',
   'setup',
-] as const
+] as const satisfies MODEL_OPERATIONS[]
 
 const MODEL_TO_DOC_SECTION_MAPPER = {
   profile: 'users',
@@ -142,7 +144,11 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
   if (isModelId(lastSegment)) operation = 'view'
   if (isModelOperation(lastSegment)) operation = lastSegment
 
-  if (OPERATIONS_ON_EXISTING_INSTANCE.includes(operation))
+  if (
+    OPERATIONS_ON_EXISTING_INSTANCE.includes(
+      operation as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
+    )
+  )
     model = currentPathSegments.pop() ?? ''
 
   // handle routes with parent models, e.g: parentModel/:id/model

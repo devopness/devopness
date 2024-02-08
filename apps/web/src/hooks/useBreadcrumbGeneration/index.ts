@@ -3,7 +3,10 @@ import { useMemo } from 'react'
 import type { NavigateFn } from '@reach/router'
 import { useNavigate } from '@reach/router'
 
-import { ResourceTypes } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import { breadcrumbFetchOptions, getStaticData } from 'src/hooks/breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
@@ -48,8 +51,16 @@ const useBreadcrumbGeneration = () => {
   const filterParams = (
     params: Params | null,
     expectedResources: {
-      collection?: string
-      resourceType?: string
+      collection?: Extract<
+        DevopnessResourceTypePlural,
+        'teams' | 'roles' | 'environments'
+      >
+      resourceType?:
+        | ResourceTypePlural
+        | Extract<
+            DevopnessResourceTypePlural,
+            'pipelines' | 'variables' | 'files' | 'members'
+          >
       subResourceType?: string
     }
   ): Params => {
@@ -84,7 +95,7 @@ const useBreadcrumbGeneration = () => {
   }
 
   useTeamBreadcrumb(
-    filterParams(params, { collection: ResourceTypes.teams }),
+    filterParams(params, { collection: 'teams' }),
     profile,
     location
   )
@@ -92,13 +103,13 @@ const useBreadcrumbGeneration = () => {
   useDeploymentBreadcrumb(params || {})
   useProjectsBreadcrumb(params || {}, location)
   useEnvironmentBreadcrumb(
-    filterParams(params, { collection: ResourceTypes.environments }),
+    filterParams(params, { collection: 'environments' }),
     location
   )
   useApplicationBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes.applications,
+      collection: 'environments',
+      resourceType: 'applications',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -106,8 +117,8 @@ const useBreadcrumbGeneration = () => {
   )
   useNetworkRuleBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes['network-rules'],
+      collection: 'environments',
+      resourceType: 'network-rules',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -115,8 +126,8 @@ const useBreadcrumbGeneration = () => {
   )
   useNetworkBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes.networks,
+      collection: 'environments',
+      resourceType: 'networks',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -124,8 +135,8 @@ const useBreadcrumbGeneration = () => {
   )
   useSshKeysBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes['ssh-keys'],
+      collection: 'environments',
+      resourceType: 'ssh-keys',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -133,8 +144,8 @@ const useBreadcrumbGeneration = () => {
   )
   useServiceBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes.services,
+      collection: 'environments',
+      resourceType: 'services',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -142,8 +153,8 @@ const useBreadcrumbGeneration = () => {
   )
   useCronJobBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes.cronjobs,
+      collection: 'environments',
+      resourceType: 'cronjobs',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -151,8 +162,8 @@ const useBreadcrumbGeneration = () => {
   )
   useDaemonsBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes.daemons,
+      collection: 'environments',
+      resourceType: 'daemons',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -160,8 +171,8 @@ const useBreadcrumbGeneration = () => {
   )
   useServersBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.environments,
-      resourceType: ResourceTypes.servers,
+      collection: 'environments',
+      resourceType: 'servers',
       subResourceType: params?.subResourceType,
     }),
     profile,
@@ -169,20 +180,20 @@ const useBreadcrumbGeneration = () => {
   )
   useTeamBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.teams,
+      collection: 'teams',
     }),
     profile,
     location
   )
   useRoleBreadcrumb(
-    filterParams(params, { collection: ResourceTypes.roles }),
+    filterParams(params, { collection: 'roles' }),
     profile,
     location
   )
   useTeamMemberBreadcrumb(
     filterParams(params, {
-      collection: ResourceTypes.teams,
-      resourceType: ResourceTypes.members,
+      collection: 'teams',
+      resourceType: 'members',
     }),
     profile,
     location

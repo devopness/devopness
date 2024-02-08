@@ -19,8 +19,8 @@ import type LoadingTable from 'src/components/Table/Loading'
 import { RowVariation } from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
 import {
-  resourceTypeToIconColorMapper,
-  resourceTypeToIconMapper,
+  resourceTypeToColor,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -90,10 +90,8 @@ function ResourceSummaryTable({
         ],
         Cell: ({ value, row }) => (
           <CellWrapper
-            icon={resourceTypeToIconMapper[resourceType]}
-            iconBackgroundColor={getColor(
-              resourceTypeToIconColorMapper[resourceType]
-            )}
+            icon={resourceTypeToIcon[resourceType]}
+            iconBackgroundColor={getColor(resourceTypeToColor[resourceType])}
             value={
               <Tooltip
                 title={value || ''}

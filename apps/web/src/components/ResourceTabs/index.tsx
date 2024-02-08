@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 
 import { Tabs, Tab } from './styled'
 
@@ -10,14 +10,15 @@ type ResourceTabsProps = {
    * - When data is empty, this component returns null
    */
   data: Array<{ label: string; component: React.ReactNode }>
+  currentTabIndex: number
+  onTabClick?: (event: { index: number; label: string }) => void
 }
 
-function ResourceTabs({ data: tabsData }: ResourceTabsProps) {
-  const [
-    tabIndex,
-    setTabIndex,
-  ] = useState(0)
-
+function ResourceTabs({
+  data: tabsData,
+  currentTabIndex,
+  onTabClick = (_event) => null,
+}: ResourceTabsProps) {
   if (tabsData.length === 0) return null
 
   if (tabsData.length === 1) return tabsData.at(0)?.component
@@ -25,18 +26,18 @@ function ResourceTabs({ data: tabsData }: ResourceTabsProps) {
   return (
     <>
       <Tabs
-        value={tabIndex}
+        value={currentTabIndex}
         variant="scrollable"
         scrollButtons="on"
       >
         {tabsData.map(({ label }, index) => (
           <Tab
             label={label}
-            onClick={() => setTabIndex(index)}
+            onClick={() => onTabClick({ index, label })}
           />
         ))}
       </Tabs>
-      {tabsData.at(tabIndex)?.component}
+      {tabsData.at(currentTabIndex)?.component}
     </>
   )
 }

@@ -1,5 +1,6 @@
 import type React from 'react'
-import { memo } from 'react'
+
+import { typedMemo } from 'src/utils/type-guards'
 
 interface ConditionalWrapperProps {
   condition: unknown
@@ -13,4 +14,4 @@ const ConditionalWrapper = ({
   children,
 }: ConditionalWrapperProps) => (condition ? wrapper(children) : children)
 
-export default memo(ConditionalWrapper)
+export default typedMemo(ConditionalWrapper)

@@ -2,10 +2,11 @@ import React from 'react'
 
 import path from 'path'
 
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useCronJob from 'src/services/hooks/cronJob'
 import int from 'src/utils/int'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 interface CronJobDetailsPageProps {
   cronJobId: string
@@ -26,34 +27,30 @@ export default function CronJobDetails({
 
   const cronJobDetailsData = [
     {
-      category: 'Cron Job',
+      label: 'Cron Job',
       items: [
-        { label: 'Name', value: cronJob.name, type: DetailsItemTypes.Text },
+        { label: 'Name', value: cronJob.name },
         {
           label: 'Command',
           value: cronJob.command,
-          type: DetailsItemTypes.Text,
         },
         {
           label: 'Frequency',
           value: cronJob.pattern_human_readable,
-          type: DetailsItemTypes.Text,
         },
         {
           label: 'Frequency (pattern)',
           value: cronJob.pattern,
-          type: DetailsItemTypes.Text,
         },
         {
           label: 'Run as user',
           value: cronJob.run_as_user,
-          type: DetailsItemTypes.Text,
         },
         cronJob.application
           ? {
               label: 'Required By',
               value: cronJob.application.name,
-              type: DetailsItemTypes.Url,
+
               link: path.join(
                 '/',
                 'projects',
@@ -67,32 +64,27 @@ export default function CronJobDetails({
           : {
               label: 'Required By',
               value: '—',
-              type: DetailsItemTypes.Text,
             },
         {
           label: 'Auto Generated',
           value: cronJob.auto_generated,
-          type: DetailsItemTypes.Boolean,
         },
       ],
     },
     {
-      category: 'Details',
+      label: 'Details',
       items: [
         {
           label: 'Last updated',
-          value: cronJob.updated_at,
-          type: DetailsItemTypes.Date,
+          value: formatDateTime(cronJob.updated_at),
         },
         {
           label: 'Created at',
-          value: cronJob.created_at,
-          type: DetailsItemTypes.Date,
+          value: formatDateTime(cronJob.created_at),
         },
         {
           label: 'Created by',
           value: cronJob.created_by_user?.name,
-          type: DetailsItemTypes.Text,
         },
       ],
     },

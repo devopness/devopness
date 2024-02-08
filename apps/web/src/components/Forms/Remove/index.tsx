@@ -12,8 +12,11 @@ import ConfirmationStep from './Steps/Confirmation'
 
 import { Container, Steppers, Loading } from '..'
 
-import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
-import type { ResourceTypesInApp } from 'src/constants/resourceTypes'
+import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
@@ -29,8 +32,7 @@ function getPipelineStep({
   resourceType,
 }: {
   stepId: number | undefined
-  // TODO: change 'ResourceTypesInApp' to 'ResourceTypePlural', because is deprecated, also is needed fix types errors with this change
-  resourceType: ResourceTypesInApp | 'steps'
+  resourceType: ResourceTypePlural | DevopnessResourceTypePlural
   resources: ReturnType<typeof useResource>
 }) {
   if (!isDefined(stepId)) return undefined
@@ -44,30 +46,32 @@ function getPipelineStep({
 
 type RemoveFormProps = {
   projectId: string
-  collection: 'teams' | 'roles'
+  collection: Extract<DevopnessResourceTypePlural, 'teams' | 'roles'>
   collectionId: number
   resourceType?:
-    | 'applications'
-    | 'cronjobs'
-    | 'daemons'
-    | 'network-rules'
-    | 'services'
-    | 'ssh-keys'
-    | 'members'
-    | 'team-memberships'
-    | 'networks'
-    | 'servers'
+    | Extract<
+        ResourceTypePlural,
+        | 'applications'
+        | 'cronjobs'
+        | 'daemons'
+        | 'network-rules'
+        | 'services'
+        | 'ssh-keys'
+        | 'networks'
+        | 'servers'
+      >
+    | Extract<DevopnessResourceTypePlural, 'members' | 'team-memberships'>
   resourceId?: number
   subResourceType?:
-    | 'variables'
-    | 'ssl-certificates'
-    | 'pipelines'
-    | 'files'
-    | 'subnets'
+    | Extract<ResourceTypePlural, 'ssl-certificates' | 'subnets'>
+    | Extract<DevopnessResourceTypePlural, 'variables' | 'pipelines' | 'files'>
   subResourceId?: number
-  childSubResourceType?: 'pipelines' | 'steps'
+  childSubResourceType?: Extract<
+    DevopnessResourceTypePlural,
+    'pipelines' | 'steps'
+  >
   childSubResourceId?: number
-  subChildSubResourceType?: 'steps'
+  subChildSubResourceType?: Extract<DevopnessResourceTypePlural, 'steps'>
   subChildSubResourceId?: number
 } & Required<RouteComponentProps>
 function RemoveForm({
@@ -109,7 +113,7 @@ function RemoveForm({
   const resourceTypeFromParams =
     subChildSubResourceType || childSubResourceType || currentResourceType
   const resourceHumanReadable =
-    resourceTypeHumanReadable[resourceTypeFromParams]
+    resourceTypePluralToHumanReadable[resourceTypeFromParams]
 
   const resources = useResource({
     resourceType: currentResourceType,
@@ -148,6 +152,11 @@ function RemoveForm({
     stepId: pipelineStepIdFromParams,
   })
   const resourceName = pipelineStep?.name || getResourceName(resourceData)
+  const RESOURCES_WITHOUT_SUMMARY_PAGE: Array<typeof resourceTypeFromParams> = [
+    'pipelines',
+    'variables',
+    'files',
+  ]
 
   const onSubmit = () => {
     type OnSuccess = NonNullable<Parameters<typeof remove>['1']>
@@ -156,7 +165,16 @@ function RemoveForm({
       const actionId = response?.actionId
       notifySuccess(`${resourceHumanReadable}: ${resourceName} removed`)
       if (actionId) navigate(`/actions/${actionId}`)
-      else navigate('../..')
+      else
+        navigate(
+          path.join(
+            '..',
+            '..',
+            RESOURCES_WITHOUT_SUMMARY_PAGE.includes(resourceTypeFromParams)
+              ? '..'
+              : ''
+          )
+        )
     }
     const onError: OnError = (response: any) => {
       setError(response)

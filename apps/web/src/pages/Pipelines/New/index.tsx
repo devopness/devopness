@@ -5,6 +5,7 @@ import { FormProvider, Controller, useForm } from 'react-hook-form'
 import type { SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
+import path from 'path'
 
 import type { FormValues } from '../types'
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
@@ -19,8 +20,7 @@ import {
   Text,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import type { PipelineResourceTypes } from 'src/constants/resourceTypes'
-import { resourceTypeMapper } from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { useResource } from 'src/hooks/useResource'
@@ -29,10 +29,10 @@ import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
 
 interface NewPipelineFormProps {
-  resourceType: keyof PipelineResourceTypes
+  resourceType: ResourceTypePlural
   resourceId: string
   environmentId: string
-  subResourceType?: 'ssl-certificates'
+  subResourceType?: Extract<ResourceTypePlural, 'ssl-certificates'>
   subResourceId?: string
   navigate: NavigateFn
 }
@@ -63,10 +63,8 @@ function NewPipelineForm({
   const { environment, isLoading: isLoadingEnvironment } = useEnvironment(
     Number(environmentId)
   )
-  const { data } = useStaticResourceType(
-    resourceTypeMapper[pipelineResourceType]
-  )
-  const backToPipelinesList = () => navigate(`../`)
+  const { data } = useStaticResourceType(pipelineResourceType)
+  const backToResourceDetails = () => navigate(path.join('..', '..'))
   const operationOptions: OptionProps[] = data
     ? data.supported_operations.map(
         ({ operation_human_readable, operation }) => ({
@@ -118,7 +116,7 @@ function NewPipelineForm({
         () => {
           notifySuccess('Pipeline created successfully')
           mutate()
-          backToPipelinesList()
+          backToResourceDetails()
         },
         (error) => {
           const parsedError = parseApiError(error)
@@ -208,7 +206,7 @@ function NewPipelineForm({
               <Button
                 type="button"
                 buttonType="outlinedSecondary"
-                onClick={backToPipelinesList}
+                onClick={backToResourceDetails}
               >
                 CANCEL
               </Button>

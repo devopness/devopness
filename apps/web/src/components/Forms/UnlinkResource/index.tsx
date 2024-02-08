@@ -2,6 +2,7 @@ import React from 'react'
 
 import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
+import path from 'path'
 
 import { ButtonsGrid } from './styled'
 import Button, { ButtonType } from 'src/components/Button'
@@ -11,8 +12,8 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
-  resourceTypeHumanReadable,
-  ResourceTypeInAppToResourceTypeInApiMapper,
+  resourceTypePluralToHumanReadable,
+  resourceTypePluralToSingular,
 } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -50,19 +51,18 @@ function UnlinkResourceForm({
   const { notifySuccess, notifyError } = useNotifications()
   const { remove: removeLinkBetweenResources, isRemoving } = useUnlinkResource()
   const { location } = useLocation()
-  const previous_pathname = location.state?.previous_pathname ?? '../../..'
+  const previousPathname =
+    location.state?.previous_pathname ?? path.join('..', '..', '..', '..')
   const {
     data: staticResourceData,
     isError: hasStaticResourceError,
     isLoading: isLoadingStaticResource,
-  } = useStaticResourceType(
-    ResourceTypeInAppToResourceTypeInApiMapper[resourceType]
-  )
+  } = useStaticResourceType(resourceType)
   const hasError = hasResourceError || hasStaticResourceError
   const isLoading = isLoadingResource || isLoadingStaticResource
 
   const resourceName = getResourceName(resourceData)
-  const resourceHumanReadable = resourceTypeHumanReadable[resourceType]
+  const resourceHumanReadable = resourceTypePluralToHumanReadable[resourceType]
 
   if (hasError) return <NotFound subject="resource not found" />
 
@@ -76,9 +76,9 @@ function UnlinkResourceForm({
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const unlinkChildArgs = {
-      resourceType: ResourceTypeInAppToResourceTypeInApiMapper[resourceType],
+      resourceType: resourceTypePluralToSingular[resourceType],
       resourceId,
-      childType: ResourceTypeInAppToResourceTypeInApiMapper[childResourceType],
+      childType: resourceTypePluralToSingular[childResourceType],
       childId: childResourceId,
     }
     const unlinkParentArgs = {
@@ -96,7 +96,7 @@ function UnlinkResourceForm({
       isChildLink ? unlinkChildArgs : unlinkParentArgs,
       () => {
         notifySuccess(`${resourceHumanReadable}: ${resourceName} unlinked`)
-        navigate(previous_pathname)
+        navigate(previousPathname)
       },
       (response) => {
         notifyError(response.message)
@@ -115,7 +115,7 @@ function UnlinkResourceForm({
           <Button
             key="cancel"
             type="button"
-            onClick={() => navigate(previous_pathname)}
+            onClick={() => navigate(previousPathname)}
             buttonType={ButtonType.OutlinedSecondary}
           >
             Cancel

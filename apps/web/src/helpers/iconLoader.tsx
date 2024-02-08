@@ -83,6 +83,7 @@ const nodejsSVG = getImageAssetURLFor('icons_svgs/nodejs.svg')
 const phpSVG = getImageAssetURLFor('icons_svgs/php.svg')
 const pythonSVG = getImageAssetURLFor('icons_svgs/python.svg')
 const ubuntuSVG = getImageAssetURLFor('icons_svgs/ubuntu.svg')
+const centosSVG = getImageAssetURLFor('icons_svgs/centos.svg')
 const awsSVG = getImageAssetURLFor('icons_svgs/aws.svg')
 const digitaloceanSVG = getImageAssetURLFor('icons_svgs/digitalocean.svg')
 const typeHierarchySubSVG = getImageAssetURLFor(
@@ -178,6 +179,7 @@ const iconList = [
   { type: 'image', accessor: 'aspnetcore', component: dotnetSVG },
   { type: 'image', accessor: 'laravel', component: laravelSVG },
   { type: 'image', accessor: 'ubuntu', component: ubuntuSVG },
+  { type: 'image', accessor: 'centos', component: centosSVG },
   { type: 'image', accessor: 'aws', component: awsSVG },
   { type: 'image', accessor: 'digitalocean', component: digitaloceanSVG },
   { type: 'image', accessor: 'parent', component: typeHierarchySubSVG },

@@ -1,7 +1,7 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import { resourceTypeMapper } from 'src/constants/resourceTypes'
+import { resourceTypePluralToSdkModel } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
@@ -44,8 +44,8 @@ const useResourceLinksByLinkType = (
   const pageSize = 50
   const resourceKey =
     isDefined(resourceType) &&
-    isObjectKeyValidator(resourceTypeMapper)(resourceType) &&
-    resourceTypeMapper[resourceType]
+    isObjectKeyValidator(resourceTypePluralToSdkModel)(resourceType) &&
+    resourceTypePluralToSdkModel[resourceType]
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(

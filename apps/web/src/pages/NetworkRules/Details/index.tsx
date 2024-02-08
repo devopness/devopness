@@ -4,10 +4,13 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
 import { textDefinitions } from '../text-definitions'
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useNetwork } from 'src/redux/network'
+import { formatDateTime } from 'src/utils/timeFormatters'
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 function NetworkDetails() {
   const [
@@ -20,22 +23,19 @@ function NetworkDetails() {
   const formatDetailsToComponent = (network: SdkModels.NetworkRule) => {
     const detailsToComponent: Details[] = [
       {
-        category: 'Network Rule',
+        label: 'Network Rule',
         items: [
           {
             label: textDefinitions.name.label,
             value: network.name,
-            type: DetailsItemTypes.Text,
           },
           {
             label: textDefinitions.port.label,
             value: network.port,
-            type: DetailsItemTypes.Text,
           },
           {
             label: textDefinitions.cidrBlock.label,
             value: network.cidr_block,
-            type: DetailsItemTypes.Text,
           },
           {
             label: textDefinitions.protocol.label,
@@ -45,32 +45,27 @@ function NetworkDetails() {
               network.protocol === 'any'
                 ? capitalize(network.protocol)
                 : network.protocol.toLocaleUpperCase(),
-            type: DetailsItemTypes.Text,
           },
           {
             label: textDefinitions.direction.label,
             value: capitalize(network.direction),
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
-            value: network.updated_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(network.updated_at),
           },
           {
             label: 'Created at',
-            value: network.created_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(network.created_at),
           },
           {
             label: 'Created by',
             value: network.created_by_user?.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

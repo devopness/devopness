@@ -5,7 +5,7 @@ import { render, waitFor } from 'tests-utils/custom-render'
 import { sslCertificateResponseMock } from 'tests-utils/msw/ssl-certificates/responseMocks'
 
 import SSLCertificateDetails from '.'
-import { DetailsItemTypes, formatValueByType } from 'src/components/ViewDetails'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const navigateMock = jest.fn()
 
@@ -87,10 +87,7 @@ describe.skip('SSL Certificate Details', () => {
       expect(status).toBeInTheDocument()
 
       const allDate = getAllByText(
-        formatValueByType(
-          sslCertificateResponseMock.expires_at,
-          DetailsItemTypes.Date
-        )
+        formatDateTime(sslCertificateResponseMock.expires_at)
       )
       expect(allDate).toHaveLength(4)
 

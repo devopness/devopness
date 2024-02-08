@@ -2,11 +2,15 @@ import React, { useEffect, useMemo, useState } from 'react'
 
 import moment from 'moment'
 
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
+import { formatDateTime } from 'src/utils/timeFormatters'
+
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
 interface TeamMemberDetailsProps {
   teamMemberId: string
@@ -26,37 +30,33 @@ function TeamMemberDetails({ teamId, teamMemberId }: TeamMemberDetailsProps) {
   const formattedDetailsToComponent = useMemo(
     () => [
       {
-        category: 'Team',
+        label: 'Team',
         items: [
           {
             label: 'Name',
             value: teamMember?.team?.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'User',
+        label: 'User',
         items: [
           {
             label: 'Name',
             value: teamMember?.user.name,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Email',
             value: teamMember?.user.email,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Active',
             value: teamMember?.user.active ? 'Yes' : 'No',
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
@@ -65,7 +65,6 @@ function TeamMemberDetails({ teamId, teamMemberId }: TeamMemberDetailsProps) {
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
               : EMPTY_CONTENT,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Created at',
@@ -74,7 +73,6 @@ function TeamMemberDetails({ teamId, teamMemberId }: TeamMemberDetailsProps) {
                   'MMMM DD, YYYY, HH:mm:ss'
                 )
               : EMPTY_CONTENT,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

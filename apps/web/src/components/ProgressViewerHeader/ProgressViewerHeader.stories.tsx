@@ -6,7 +6,7 @@ import moment from 'moment'
 
 import ProgressViewerHeader from '.'
 import type {
-  resourceTypeHumanReadable,
+  resourceTypePluralToHumanReadable,
   ResourceTypePlural,
   ResourceType,
 } from 'src/constants/resourceTypes'
@@ -15,7 +15,7 @@ import { getColor } from 'src/helpers/theme'
 
 interface ModuleIcon {
   iconName: Icon
-  name: (typeof resourceTypeHumanReadable)[ResourceTypePlural]
+  name: (typeof resourceTypePluralToHumanReadable)[ResourceTypePlural]
   bgColorIcon: ReturnType<typeof getColor>
 }
 

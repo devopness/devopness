@@ -3,7 +3,7 @@ import type { SubmitHandler } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 import type { Column } from 'react-table'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import path from 'path'
@@ -16,8 +16,8 @@ import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import {
-  resourceTypeToIconColorMapper,
-  resourceTypeToIconMapper,
+  resourceTypeToColor,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
@@ -58,12 +58,10 @@ function EnvironmentServersTable({
   pathname,
 }: EnvironmentServersTableProps) {
   const isLoading = serverListData === undefined
-  const { data: staticResourceType } = useStaticResourceType(
-    SdkModels.ResourceType.Server
-  )
+  const { data: staticResourceType } = useStaticResourceType('servers')
   const serverTypeHumanReadable =
     staticResourceType?.resource_type_human_readable ?? 'Server'
-  const serverIcon = resourceTypeToIconMapper['server']
+  const serverIcon = resourceTypeToIcon['server']
   const { navigate, location } = useLocation()
   const environmentPathname = path.join(location.pathname, '..')
 
@@ -84,9 +82,7 @@ function EnvironmentServersTable({
         <CellWrapper
           icon={row.original.icon}
           value={row.original.name}
-          iconBackgroundColor={getColor(
-            resourceTypeToIconColorMapper[row.original.type]
-          )}
+          iconBackgroundColor={getColor(resourceTypeToColor[row.original.type])}
         />
       ),
     },

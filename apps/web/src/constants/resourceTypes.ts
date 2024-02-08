@@ -3,49 +3,6 @@ import { SdkModels } from '@devopness/sdk-js'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 
-enum ResourceTypes {
-  applications = 'applications',
-  cronjobs = 'cronjobs',
-  daemons = 'daemons',
-  environments = 'environments',
-  files = 'files',
-  members = 'members',
-  networks = 'networks',
-  subnets = 'subnets',
-  'network-rules' = 'network-rules',
-  pipelines = 'pipelines',
-  pipelineSteps = 'steps',
-  roles = 'roles',
-  servers = 'servers',
-  services = 'services',
-  'ssh-keys' = 'ssh-keys',
-  'ssl-certificates' = 'ssl-certificates',
-  teams = 'teams',
-  variables = 'variables',
-  'team-memberships' = 'team-memberships',
-}
-
-const ResourceTypeInAppToResourceTypeInApiMapper = {
-  applications: 'application',
-  cronjobs: 'cronjob',
-  daemons: 'daemon',
-  environments: 'environment',
-  files: 'file',
-  members: 'member',
-  'network-rules': 'network-rule',
-  pipelines: 'pipeline',
-  roles: 'role',
-  servers: 'server',
-  services: 'service',
-  'ssh-keys': 'ssh-key',
-  'ssl-certificates': 'ssl-certificate',
-  teams: 'team',
-  'team-memberships': 'team',
-  variables: 'variable',
-  networks: 'network',
-  subnets: 'subnet',
-} as const
-
 /**
  * Type of an infrastructure resource managed through a Devopness environment
  */
@@ -55,14 +12,6 @@ type ResourceType = Exclude<`${SdkModels.ResourceType}`, 'deployment'>
  * Type of an infrastructure resource managed through a Devopness environment, in plural form
  */
 type ResourceTypePlural = `${ResourceType}s`
-
-/**
- * Type of an infrastructure resource managed through a Devopness environment, in plural form
- *
- * @deprecated use `ResourceTypePlural | DevopnessResourceTypePlural`
- */
-type ResourceTypesInApp =
-  keyof typeof ResourceTypeInAppToResourceTypeInApiMapper
 
 /**
  * Type of an Devopness resource, different from an infrastructure resource
@@ -87,52 +36,53 @@ type DevopnessResourceType =
  */
 type DevopnessResourceTypePlural = `${DevopnessResourceType}s`
 
-/**
- * Type of an infrastructure resource managed through a Devopness environment
- *
- * @deprecated use `ResourceType`
- */
-type ResourceTypesInApi =
-  (typeof ResourceTypeInAppToResourceTypeInApiMapper)[ResourceTypesInApp]
-
-interface PipelineResourceTypes {
-  applications: string
-  cronjobs: string
-  daemons: string
-  'network-rules': string
-  'ssh-keys': string
-  servers: string
-  services: string
-  'ssl-certificates': string
-  networks: string
-  subnets: string
-}
-
-const PIPELINE_RESOURCE_TYPES: PipelineResourceTypes = {
+const resourceTypePluralToSingular = {
+  // ResourceTypePlural
   applications: 'application',
   cronjobs: 'cronjob',
   daemons: 'daemon',
   'network-rules': 'network-rule',
-  'ssh-keys': 'ssh-key',
+  networks: 'network',
   servers: 'server',
   services: 'service',
+  'ssh-keys': 'ssh-key',
   'ssl-certificates': 'ssl-certificate',
-  networks: 'network',
   subnets: 'subnet',
+  // DevopnessResourceTypePlural
+  environments: 'environment',
+  files: 'file',
+  members: 'member',
+  pipelines: 'pipeline',
+  roles: 'role',
+  teams: 'team',
+  'team-memberships': 'team',
+  variables: 'variable',
+  projects: 'project',
+  'cloud-providers': 'cloud-provider',
+  'source-providers': 'source-provider',
+  invitations: 'invitation',
+  steps: 'step',
+} as const satisfies {
+  [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
 }
 
 // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
 // API responses. See https://devopness.atlassian.net/browse/DVN-10013
 // and https://staging-api-docs.devopness.com/#tag/Static-Data-Resource-Types/operation/listStaticResourceTypes
-const resourceTypeHumanReadable = {
+const resourceTypePluralToHumanReadable = {
+  // ResourceTypePlural
   applications: 'Application',
   cronjobs: 'Cron Job',
   daemons: 'Daemon',
   'network-rules': 'Network Rule',
   services: 'Service',
   'ssh-keys': 'SSH Key',
-  variables: 'Variable',
   'ssl-certificates': 'SSL Certificate',
+  servers: 'Server',
+  networks: 'Network',
+  subnets: 'Subnet',
+  // DevopnessResourceTypePlural
+  variables: 'Variable',
   files: 'Configuration File',
   pipelines: 'Pipeline',
   environments: 'Environment',
@@ -140,68 +90,79 @@ const resourceTypeHumanReadable = {
   roles: 'Role',
   members: 'Member',
   steps: 'Pipeline Step',
-  servers: 'Server',
   'team-memberships': 'Team membership',
-  networks: 'Network',
-  subnets: 'Subnet',
-} as const
+  projects: 'Project',
+  'cloud-providers': 'Cloud Provider',
+  'source-providers': 'Source Provider',
+  invitations: 'Invitation',
+} as const satisfies {
+  [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
+}
 
-const resourceTypeHumanReadableFromSdk = {
-  [SdkModels.ResourceType.Application]: 'Application',
-  [SdkModels.ResourceType.Cronjob]: 'Cron Job',
-  [SdkModels.ResourceType.Daemon]: 'Daemon',
-  [SdkModels.ResourceType.NetworkRule]: 'Network Rule',
-  [SdkModels.ResourceType.Service]: 'Service',
-  [SdkModels.ResourceType.SshKey]: 'SSH Key',
-  [SdkModels.ResourceType.SslCertificate]: 'SSL Certificate',
-  [SdkModels.ResourceType.Server]: 'Server',
-  [SdkModels.ResourceType.Network]: 'Network',
-  [SdkModels.ResourceType.Subnet]: 'Subnet',
-  [SdkModels.ResourceType.Deployment]: 'Deployment',
-} as const
-const resourceTypeHumanReadableFromSdkPlural = {
-  [SdkModels.ResourceType.Application]: 'Applications',
-  [SdkModels.ResourceType.Cronjob]: 'Cron Jobs',
-  [SdkModels.ResourceType.Daemon]: 'Daemons',
-  [SdkModels.ResourceType.NetworkRule]: 'Network Rules',
-  [SdkModels.ResourceType.Service]: 'Services',
-  [SdkModels.ResourceType.SshKey]: 'SSH Keys',
-  [SdkModels.ResourceType.SslCertificate]: 'SSL Certificates',
-  [SdkModels.ResourceType.Server]: 'Servers',
-  [SdkModels.ResourceType.Network]: 'Networks',
-  [SdkModels.ResourceType.Subnet]: 'Subnets',
-  [SdkModels.ResourceType.Deployment]: 'Deployments',
-} as const
+// TODO: refactor this code once `resourceTypeHumanReadable` is returned on
+// API responses. See https://devopness.atlassian.net/browse/DVN-10013
+// and https://staging-api-docs.devopness.com/#tag/Static-Data-Resource-Types/operation/listStaticResourceTypes
+const resourceTypePluralToHumanReadablePlural = {
+  applications: 'Applications',
+  cronjobs: 'Cron Jobs',
+  daemons: 'Daemons',
+  'network-rules': 'Network Rules',
+  services: 'Services',
+  'ssh-keys': 'SSH Keys',
+  'ssl-certificates': 'SSL Certificates',
+  servers: 'Servers',
+  networks: 'Networks',
+  subnets: 'Subnets',
+  // DevopnessResourceTypePlural
+  variables: 'Variables',
+  files: 'Configuration Files',
+  pipelines: 'Pipelines',
+  environments: 'Environments',
+  teams: 'Teams',
+  roles: 'Roles',
+  members: 'Members',
+  steps: 'Pipeline Steps',
+  'team-memberships': 'Team memberships',
+} as const satisfies {
+  [resourceType in
+    | ResourceTypePlural
+    | Exclude<
+        DevopnessResourceTypePlural,
+        'projects' | 'cloud-providers' | 'source-providers' | 'invitations'
+      >]: string
+}
 
-const resourceTypeToIconMapper: Readonly<
+const resourceTypeToIcon: Readonly<
   Record<ResourceType | DevopnessResourceType, IconType>
 > = {
+  // ResourceType
   application: 'devices',
   cronjob: 'alarmOn',
   daemon: 'eye2Line',
-  environment: '',
-  file: '',
-  member: 'mdGroup',
   network: 'network',
   'network-rule': 'security',
-  pipeline: '',
-  role: 'filledCheck',
   service: 'fillGearFill',
   'ssh-key': 'key',
   server: 'server',
   'ssl-certificate': 'lock',
-  team: '',
-  variable: '',
   subnet: 'network',
-  project: '',
+  // DevopnessResourceType
   'cloud-provider': '',
+  environment: '',
+  file: '',
+  member: 'mdGroup',
+  pipeline: '',
+  project: '',
+  role: 'filledCheck',
   'source-provider': '',
-  invitation: '',
-  'team-membership': '',
   step: '',
+  team: '',
+  'team-membership': '',
+  variable: '',
+  invitation: '',
 }
 
-const resourceTypeToIconColorMapper: Readonly<
+const resourceTypeToColor: Readonly<
   Record<ResourceType | DevopnessResourceType, Color>
 > = {
   // ResourceType
@@ -231,7 +192,9 @@ const resourceTypeToIconColorMapper: Readonly<
   step: 'tailwind.purple.500',
 }
 
-const resourceTypeMapper: Readonly<Record<ResourceTypePlural, ResourceType>> = {
+const resourceTypePluralToSdkModel: Readonly<
+  Record<ResourceTypePlural, ResourceType>
+> = {
   applications: SdkModels.ResourceType.Application,
   'network-rules': SdkModels.ResourceType.NetworkRule,
   'ssh-keys': SdkModels.ResourceType.SshKey,
@@ -242,12 +205,9 @@ const resourceTypeMapper: Readonly<Record<ResourceTypePlural, ResourceType>> = {
   services: SdkModels.ResourceType.Service,
   networks: SdkModels.ResourceType.Network,
   subnets: SdkModels.ResourceType.Subnet,
-} as const
+}
 
 export type {
-  ResourceTypesInApp,
-  ResourceTypesInApi,
-  PipelineResourceTypes,
   ResourceType,
   ResourceTypePlural,
   DevopnessResourceType,
@@ -255,13 +215,10 @@ export type {
 }
 
 export {
-  ResourceTypes,
-  ResourceTypeInAppToResourceTypeInApiMapper,
-  PIPELINE_RESOURCE_TYPES,
-  resourceTypeHumanReadable,
-  resourceTypeToIconMapper,
-  resourceTypeMapper,
-  resourceTypeToIconColorMapper,
-  resourceTypeHumanReadableFromSdk,
-  resourceTypeHumanReadableFromSdkPlural,
+  resourceTypeToIcon,
+  resourceTypeToColor,
+  resourceTypePluralToSingular,
+  resourceTypePluralToHumanReadable,
+  resourceTypePluralToHumanReadablePlural,
+  resourceTypePluralToSdkModel,
 }

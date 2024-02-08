@@ -2,21 +2,25 @@ import React, { useEffect, useState } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useServices } from 'src/redux/services'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
-const ServiceDetails = () => {
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
+
+function ServiceDetails() {
   const [
     serviceDetails,
     setServiceDetails,
   ] = useState<Details[]>([])
   const { navigate } = useLocation()
 
-  const { notifySuccess, notifyWarning } = useNotifications()
+  const { notifySuccess } = useNotifications()
 
   const { openedService, actions, resetServiceActions } = useServices()
 
@@ -29,47 +33,40 @@ const ServiceDetails = () => {
 
     const detailsToComponent: Details[] = [
       {
-        category: 'Service',
+        label: 'Service',
         items: [
           {
             label: 'Name',
             value: service.type_human_readable,
-            type: DetailsItemTypes.Text,
           },
           {
             label: 'Version',
-            value: service.version,
-            type: DetailsItemTypes.Text,
+            value: service.version ?? undefined,
           },
           {
             label: 'Description',
-            value: service.description,
-            type: DetailsItemTypes.Text,
+            value: service.description ?? undefined,
           },
           {
             label: 'Auto Generated',
             value: service.auto_generated,
-            type: DetailsItemTypes.Boolean,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
-            value: service.updated_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(service.updated_at),
           },
           {
             label: 'Created at',
-            value: service.created_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(service.created_at),
           },
           {
             label: 'Created by',
             value: createdByUsername,
-            type: DetailsItemTypes.Text,
           },
         ],
       },

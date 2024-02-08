@@ -1,5 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 
+import type { ResourceType } from 'src/constants/resourceTypes'
 import type { useStaticResource } from 'src/services/hooks/static'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
@@ -8,11 +9,11 @@ const UNTYPED_SUPPORTED_RESOURCE_TYPES = [
   'application',
   'service',
   'server',
-] as const
+] as const satisfies ResourceType[]
 
 const SUPPORTED_RESOURCE_TYPES =
   UNTYPED_SUPPORTED_RESOURCE_TYPES as unknown as TypeGuardReadonlyArray<
-    typeof UNTYPED_SUPPORTED_RESOURCE_TYPES
+    (typeof UNTYPED_SUPPORTED_RESOURCE_TYPES)[number]
   >
 
 type ResourceTypesVariableSupport =

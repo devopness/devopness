@@ -1149,7 +1149,7 @@ export const useDaemonsBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticDaemonData } = useStaticResourceType('daemon')
+  const { data: staticDaemonData } = useStaticResourceType('daemons')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>

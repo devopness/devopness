@@ -1,70 +1,67 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import useCredential from 'src/services/hooks/sourceProvider'
 import int from 'src/utils/int'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined } from 'src/utils/type-guards'
 
-const SourceProviderDetails = () => {
-  const [
-    sourceProviderDetails,
-    setSourceProviderDetails,
-  ] = useState<Details[]>([])
+function SourceProviderDetails() {
   const { sourceProviderId } = useParams()
   const { sourceProvider, isLoading } = useCredential(int(sourceProviderId))
 
   const formatDetailsToComponent = (
     sourceProvider: SdkModels.SourceProvider
-  ) => {
-    const detailsToComponent: Details[] = [
-      {
-        category: 'Source Provider',
-        items: [
-          {
-            label: 'Provider',
-            value: sourceProvider.provider_human_readable,
-            type: DetailsItemTypes.Text,
-          },
-          {
-            label: 'User name',
-            value: sourceProvider.provider_user_nickname,
-            type: DetailsItemTypes.Text,
-          },
-        ],
-      },
-      {
-        category: 'Details',
-        items: [
-          {
-            label: 'Created at',
-            value: sourceProvider.created_at,
-            type: DetailsItemTypes.Date,
-          },
-          {
-            label: 'Updated at',
-            value: sourceProvider.updated_at,
-            type: DetailsItemTypes.Date,
-          },
-        ],
-      },
-    ]
+  ) => [
+    {
+      label: resourceTypePluralToHumanReadable['source-providers'],
+      items: [
+        {
+          label: 'Provider',
+          value: sourceProvider.provider_human_readable,
+        },
+        {
+          label: 'User name',
+          value: sourceProvider.provider_user_nickname,
+        },
+      ],
+    },
+    {
+      label: undefined,
+      items: [
+        {
+          label: 'Created at',
+          value: formatDateTime(sourceProvider.created_at),
+        },
+        {
+          label: 'Updated at',
+          value: formatDateTime(sourceProvider.updated_at),
+        },
+      ],
+    },
+  ]
 
-    setSourceProviderDetails(detailsToComponent)
-  }
+  if (isLoading) return <Loading />
 
-  useEffect(() => {
-    if (sourceProvider) {
-      formatDetailsToComponent(sourceProvider)
-    }
-  }, [
-    sourceProvider,
-  ])
-
-  return isLoading ? <Loading /> : <ViewDetails data={sourceProviderDetails} />
+  return (
+    <ViewDetails
+      data={
+        isDefined(sourceProvider)
+          ? formatDetailsToComponent(sourceProvider)
+          : [
+              {
+                label: resourceTypePluralToHumanReadable['source-providers'],
+                items: [],
+              },
+            ]
+      }
+    />
+  )
 }
 
 export default SourceProviderDetails

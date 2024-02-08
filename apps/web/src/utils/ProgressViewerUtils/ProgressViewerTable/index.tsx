@@ -19,7 +19,7 @@ import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import TimerCounter from 'src/components/TimerCounter'
 import { EMPTY_CONTENT } from 'src/constants/content'
-import { resourceTypeToIconColorMapper } from 'src/constants/resourceTypes'
+import { resourceTypeToColor } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import currentRoute from 'src/helpers/currentRoute'
 import type { IconType } from 'src/helpers/iconLoader'
@@ -392,9 +392,9 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
               <CellWrapper
                 iconBackgroundColor={getColor(
                   data.row.original.resourceType
-                    ? resourceTypeToIconColorMapper[
+                    ? resourceTypeToColor[
                         data.row.original
-                          .resourceType as keyof typeof resourceTypeToIconColorMapper
+                          .resourceType as keyof typeof resourceTypeToColor
                       ]
                     : 'tailwind.purple.500'
                 )}

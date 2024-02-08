@@ -3,11 +3,14 @@ import React, { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 
 import { useSSHKeys } from 'src/app/redux/ssh-keys'
-import type { Details } from 'src/components/ViewDetails'
-import ViewDetails, { DetailsItemTypes } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { formatDateTime } from 'src/utils/timeFormatters'
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
 
-const SSHKeys = () => {
+function SSHKeys() {
   const [
     sshKeysDetails,
     setSSHKeysDetails,
@@ -18,33 +21,29 @@ const SSHKeys = () => {
   const formatDetailsToComponent = (sshKey: SdkModels.SshKey) => {
     const detailsToComponent: Details[] = [
       {
-        category: 'SSH keys',
+        label: 'SSH keys',
         items: [
-          { label: 'Name', value: sshKey.name, type: DetailsItemTypes.Text },
+          { label: 'Name', value: sshKey.name },
           {
             label: 'Fingerprint',
             value: sshKey.fingerprint,
-            type: DetailsItemTypes.Text,
           },
         ],
       },
       {
-        category: 'Details',
+        label: 'Details',
         items: [
           {
             label: 'Last updated',
-            value: sshKey.updated_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(sshKey.updated_at),
           },
           {
             label: 'Created at',
-            value: sshKey.created_at,
-            type: DetailsItemTypes.Date,
+            value: formatDateTime(sshKey.created_at),
           },
           {
             label: 'Created by',
             value: sshKey.created_by_user?.name,
-            type: DetailsItemTypes.Text,
           },
         ],
       },
