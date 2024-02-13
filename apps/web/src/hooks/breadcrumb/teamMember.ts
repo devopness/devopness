@@ -8,9 +8,9 @@ import type { HistoryLocationProps } from '../useLocation'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params as ReducerParams } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
@@ -20,12 +20,6 @@ const ROUTES = [
   '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+[/]?$',
 ]
-
-export interface Params extends ReducerParams {
-  projectId?: string
-  teamId?: string
-  teamMemberId?: string
-}
 
 interface GetStaticData {
   navigateBasePath: string

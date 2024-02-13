@@ -1,33 +1,20 @@
 import React, { useMemo } from 'react'
 
-import { Redirect, useNavigate, useParams } from '@reach/router'
+import { Redirect, useNavigate } from '@reach/router'
 import path from 'path'
 
-import type { VariablePageBaseParams } from '../types'
 import { Alert } from 'src/components/Forms'
-import {
-  ResourceSummaryTable,
-} from 'src/components/ResourceSummaryTable'
-import {
-  RESOURCE_SCHEMAS
-} from 'src/components/ResourceSummaryTable/constants'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { RESOURCE_SCHEMAS } from 'src/components/ResourceSummaryTable/constants'
 import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/Variables/utils'
-import type { Params as RouteParams } from 'src/redux/routes/reducer'
 import { useVariables } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
-
-type VariablesSummaryPageParams = VariablePageBaseParams
-
-function VariablesSummaryPage() {
-  const params = useParams<VariablesSummaryPageParams>()
-
-  return <VariablesSummaryTable {...params} />
-}
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,
@@ -113,8 +100,8 @@ function VariablesSummaryTable({
   }
 
   const navigateCallback: Parameters<
-  typeof ResourceSummaryTable
->[0]['navigateCallback'] = (action, rowData) => {
+    typeof ResourceSummaryTable
+  >[0]['navigateCallback'] = (action, rowData) => {
     const action_path_mapper: Record<typeof action, string> = {
       details: path.join(baseDetailsPath, `${type}s`, String(rowData.id)),
       deploy: path.join(baseDetailsPath, 'run-pipeline'),
@@ -136,10 +123,7 @@ function VariablesSummaryTable({
     <ResourceSummaryTable
       resourceType={type}
       data={tableData ?? []}
-      basePath={path.join(
-        basePath,
-        showManageButton ? `${type}s` : '',
-      )}
+      basePath={path.join(basePath, showManageButton ? `${type}s` : '')}
       navigateCallback={navigateCallback}
       pageCount={pageCount}
       isLoading={isLoadingVariableList || isLoadingUserPermissions}
@@ -172,4 +156,4 @@ function VariablesSummaryTable({
   )
 }
 
-export { VariablesSummaryPage, VariablesSummaryTable }
+export { VariablesSummaryTable }

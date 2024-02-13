@@ -15,11 +15,9 @@ const Summary = lazy(() =>
     default: module.NetworkRulesSummary,
   }))
 )
-const Details = lazy(() => import('./Details'))
 
 export default {
   New,
   Edit,
   Summary,
-  Details,
 }

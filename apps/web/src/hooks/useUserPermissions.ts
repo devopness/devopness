@@ -30,7 +30,10 @@ type Permission = `${ResourceType}:${Operation}`
 function useUserPermissions() {
   const { routes } = useRoutes()
   const environmentId =
-    routes.params?.environmentId || routes.params?.collectionId
+    routes.params?.environmentId ??
+    (routes.params?.collection === 'environments'
+      ? routes.params?.collectionId
+      : undefined)
 
   const { data: environment, isLoading } = useEnvironment(int(environmentId), {
     revalidateOnFocus: true,

@@ -9,11 +9,9 @@ const Summary = lazy(() =>
     default: module.DaemonsSummary,
   }))
 )
-const Details = lazy(() => import('./Details'))
 
 export default {
   New,
   Edit,
   Summary,
-  Details,
 }

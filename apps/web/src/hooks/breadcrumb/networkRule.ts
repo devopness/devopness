@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -16,12 +15,11 @@ import {
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import useNetworkRule from 'src/services/hooks/networkRule'
-import type { PipelineActions } from 'src/services/hooks/pipeline'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
@@ -33,7 +31,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/run-pipeline[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -43,7 +40,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/remove[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/network-rules/add[/]?$',
@@ -58,20 +54,8 @@ interface DataProps {
   data: GetStaticDataType
   pipelineId: string
   pipelineName: string
-  pipeline:
-    | (ReturnType<typeof usePipeline>['data'] & {
-        actions: PipelineActions
-      })
-    | undefined
-  networkRule: SdkModels.NetworkRule | undefined
-  environment: SdkModels.Environment | undefined
-  userPermissions: string[]
   networkRuleId: string
   networkRuleName: string
-  resourcesCanBeLinkedTo: {
-    resourceTypePlural: string
-    resourceTypeHumanReadablePlural: string
-  }[]
 }
 
 interface BreadcrumbList {
@@ -174,10 +158,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
-            },
             edit: true,
             remove: true,
           },
@@ -199,7 +179,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'Actions',
+              label: 'actions',
               borderColor: getColor('tailwind.orange.500'),
               color: getColor('tailwind.orange.500'),
               typeAction: SubMenuButtonType.Link,
@@ -207,7 +187,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
-              label: 'ADD NETWORK RULE',
+              label: 'add network rule',
               backgroundColor: getColor('tailwind.orange.500'),
               borderColor: getColor('tailwind.orange.500'),
               typeAction: SubMenuButtonType.Link,
@@ -296,7 +276,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'ADD NETWORK RULE',
+              label: 'add network rule',
               backgroundColor: getColor('tailwind.orange.500'),
               borderColor: getColor('tailwind.orange.500'),
               typeAction: SubMenuButtonType.Link,
@@ -367,13 +347,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkRuleId,
-                  'pipelines'
-                ),
-              },
               list: [
                 {
                   label: 'Add Pipeline',
@@ -391,52 +364,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Run Pipeline', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines[/]?$',
-      data: ({ networkRuleId, data, networkRuleName }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/pipelines[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: [
-            {
-              label: networkRuleName,
-              list: [
-                {
-                  label: 'All Network rules',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add Network rule',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, networkRuleId),
-              },
-            },
-            { label: 'Pipelines', list: [] },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD PIPELINE',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  networkRuleId,
-                  'pipelines',
-                  'add'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -467,15 +394,8 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'All Pipelines',
+              label: 'Pipelines',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkRuleId,
-                  'pipelines'
-                ),
-              },
             },
             { label: 'Add', list: [] },
           ],
@@ -519,12 +439,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -553,7 +467,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           submenu: { deploy: true },
           submenuButtons: [
             {
-              label: 'ADD STEP',
+              label: 'add step',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(location.pathname, 'add')),
             },
@@ -596,12 +510,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -681,12 +589,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -702,7 +604,8 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(
                   data.navigateBasePath,
                   networkRuleId,
-                  'pipelines'
+                  'pipelines',
+                  pipelineId
                 ),
               },
             },
@@ -764,12 +667,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -796,7 +693,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             {
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              label: 'STEPS',
+              label: 'steps',
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
@@ -846,12 +743,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -916,12 +807,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -996,12 +881,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkRuleId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -1050,83 +929,10 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkRuleId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Link', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
-      data: ({
-        networkRuleId,
-        data,
-        networkRuleName,
-        resourcesCanBeLinkedTo,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+/linked-resources[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: [
-            {
-              label: networkRuleName,
-              list: [
-                {
-                  label: 'All network rules',
-                  onClick: navigateTo(data.navigateBasePath),
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add network rule',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, networkRuleId),
-              },
-            },
-            { label: 'Linked resources', list: [] },
-          ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'LINK TO',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeLinkedTo.length === 0,
-              tooltip:
-                resourcesCanBeLinkedTo.length === 0
-                  ? {
-                      value: 'This resource does not support linking resources',
-                    }
-                  : undefined,
-              list: resourcesCanBeLinkedTo.map(
-                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
-                  label: resourceTypeHumanReadablePlural,
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkRuleId,
-                      'linked-resources',
-                      'link',
-                      resourceTypePlural
-                    )
-                  ),
-                })
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1160,13 +966,6 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkRuleId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Unlink', list: [] },
           ],
@@ -1250,11 +1049,10 @@ export const useNetworkRuleBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
-  const { data: pipeline, addPipelineAction } = usePipeline(
+  const { data: pipeline } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticNetworkRuleData } = useStaticResourceType('network-rules')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -1279,46 +1077,10 @@ export const useNetworkRuleBreadcrumb = (
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
-        environment,
-        networkRule,
-        userPermissions: environment?.current_user_permissions ?? [],
         networkRuleId: networkRuleId ? String(networkRuleId) : '',
         networkRuleName: networkRule?.name ?? 'Network Rule',
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
-        pipeline: { ...pipeline, actions: { addPipelineAction } },
-        resourcesCanBeLinkedTo:
-          staticNetworkRuleData?.can_be_parent_of
-            .concat(staticNetworkRuleData.can_be_child_of)
-            .filter(({ can_be_linked }) => can_be_linked)
-            /**
-             * TODO: remove this filter when API is able to list ssl certificates from environment
-             *
-             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
-             */
-            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
-            .map(
-              ({
-                resource_type,
-                resource_type_human_readable,
-                resource_type_human_readable_plural,
-              }) => ({
-                resourceTypePlural: `${resource_type}s`,
-                resourceTypeHumanReadablePlural:
-                  resource_type_human_readable_plural ??
-                  `${resource_type_human_readable}s`,
-              })
-            )
-            .sort(
-              (
-                { resourceTypeHumanReadablePlural: left },
-                { resourceTypeHumanReadablePlural: right }
-              ) => {
-                if (left < right) return -1
-                if (left > right) return 1
-                return 0
-              }
-            ) ?? [],
       }),
       path: location.pathname,
     })

@@ -11,9 +11,9 @@ import type { CrumbProps } from 'src/components/BreadCrumbs'
 import type { DropdownOption } from 'src/components/Dropdown'
 import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
 import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
 import int from 'src/utils/int'
@@ -114,201 +114,199 @@ const getStaticData = ({
   }
 }
 
-const rolesBreadcrumb = (): BreadcrumbList[] => {
-  return [
-    {
+const rolesBreadcrumb = (): BreadcrumbList[] => [
+  {
+    regex: '/projects/[0-9]+/roles[/]?$',
+    data: ({ data }) => ({
       regex: '/projects/[0-9]+/roles[/]?$',
-      data: ({ data }) => ({
-        regex: '/projects/[0-9]+/roles[/]?$',
-        meta: {
-          breadcrumbsStyle: {
-            borderColor: getColor('tailwind.cyan.450'),
-            backgroundColor: getColor('lightRoles'),
-          },
-          breadcrumbs: [
-            ...data.breadcrumbRoles,
-            {
-              label: 'Roles',
-              icon: {
-                name: 'filledCheck',
-                bgColor: getColor('tailwind.cyan.450'),
-              },
-              onClick: navigateTo(data.navigateBasePath),
-              list: [],
-            },
-          ],
-          subcrumbs: [
-            {
-              label: 'All roles',
-              list: [],
-            },
-          ],
-          submenuButtons: [
-            data.submenuButtons,
-          ],
+      meta: {
+        breadcrumbsStyle: {
+          borderColor: getColor('tailwind.cyan.450'),
+          backgroundColor: getColor('lightRoles'),
         },
-      }),
-    },
-    {
+        breadcrumbs: [
+          ...data.breadcrumbRoles,
+          {
+            label: 'Roles',
+            icon: {
+              name: 'filledCheck',
+              bgColor: getColor('tailwind.cyan.450'),
+            },
+            onClick: navigateTo(data.navigateBasePath),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: 'All roles',
+            list: [],
+          },
+        ],
+        submenuButtons: [
+          data.submenuButtons,
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/roles/add[/]?$',
+    data: ({ data }) => ({
       regex: '/projects/[0-9]+/roles/add[/]?$',
-      data: ({ data }) => ({
-        regex: '/projects/[0-9]+/roles/add[/]?$',
-        meta: {
-          breadcrumbsStyle: {
-            borderColor: getColor('tailwind.cyan.450'),
-            backgroundColor: getColor('lightRoles'),
-          },
-          breadcrumbs: [
-            ...data.breadcrumbRoles,
-            {
-              label: 'Roles',
-              icon: {
-                name: 'filledCheck',
-                bgColor: getColor('tailwind.cyan.450'),
-              },
-              onClick: navigateTo(data.navigateBasePath),
-              list: [],
-            },
-          ],
-          subcrumbs: [
-            {
-              label: 'All roles',
-              list: [],
-              link: { url: data.navigateBasePath },
-            },
-            {
-              label: 'Add',
-              list: [],
-            },
-          ],
-          submenuButtons: [],
+      meta: {
+        breadcrumbsStyle: {
+          borderColor: getColor('tailwind.cyan.450'),
+          backgroundColor: getColor('lightRoles'),
         },
-      }),
-    },
-    {
+        breadcrumbs: [
+          ...data.breadcrumbRoles,
+          {
+            label: 'Roles',
+            icon: {
+              name: 'filledCheck',
+              bgColor: getColor('tailwind.cyan.450'),
+            },
+            onClick: navigateTo(data.navigateBasePath),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: 'All roles',
+            list: [],
+            link: { url: data.navigateBasePath },
+          },
+          {
+            label: 'Add',
+            list: [],
+          },
+        ],
+        submenuButtons: [],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
+    data: ({ data, role, roleName }) => ({
       regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
-      data: ({ data, role, roleName }) => ({
-        regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: {
-            borderColor: getColor('tailwind.cyan.450'),
-            backgroundColor: getColor('lightRoles'),
-          },
-          breadcrumbs: [
-            ...data.breadcrumbRoles,
-            {
-              label: 'Roles',
-              icon: {
-                name: 'filledCheck',
-                bgColor: getColor('tailwind.cyan.450'),
-              },
-              onClick: navigateTo(data.navigateBasePath),
-              list: [],
-            },
-          ],
-          subcrumbs: [
-            {
-              label: roleName,
-              list: data.isProjectOwner
-                ? data.ownerActions.map((action) => ({
-                    ...action,
-                    activeColor: '',
-                  }))
-                : [],
-            },
-          ],
-          submenu: {
-            settings: false,
-            edit: isDefined(role) && !role.is_predefined,
-            remove: isDefined(role) && !role.is_predefined,
-          },
+      meta: {
+        breadcrumbsStyle: {
+          borderColor: getColor('tailwind.cyan.450'),
+          backgroundColor: getColor('lightRoles'),
         },
-      }),
-    },
-    {
+        breadcrumbs: [
+          ...data.breadcrumbRoles,
+          {
+            label: 'Roles',
+            icon: {
+              name: 'filledCheck',
+              bgColor: getColor('tailwind.cyan.450'),
+            },
+            onClick: navigateTo(data.navigateBasePath),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: roleName,
+            list: data.isProjectOwner
+              ? data.ownerActions.map((action) => ({
+                  ...action,
+                  activeColor: '',
+                }))
+              : [],
+          },
+        ],
+        submenu: {
+          settings: false,
+          edit: isDefined(role) && !role.is_predefined,
+          remove: isDefined(role) && !role.is_predefined,
+        },
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
+    data: ({ data, roleName, roleId }) => ({
       regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
-      data: ({ data, roleName, roleId }) => ({
-        regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
-        meta: {
-          breadcrumbsStyle: {
-            borderColor: getColor('tailwind.cyan.450'),
-            backgroundColor: getColor('lightRoles'),
-          },
-          breadcrumbs: [
-            ...data.breadcrumbRoles,
-            {
-              label: 'Roles',
-              icon: {
-                name: 'filledCheck',
-                bgColor: getColor('tailwind.cyan.450'),
-              },
-              onClick: navigateTo(data.navigateBasePath),
-              list: [],
-            },
-          ],
-          subcrumbs: [
-            {
-              label: roleName,
-              list: data.isProjectOwner
-                ? data.ownerActions.map((action) => ({
-                    ...action,
-                    activeColor: '',
-                  }))
-                : [],
-              link: { url: path.join(data.navigateBasePath, roleId) },
-            },
-            {
-              label: 'Edit',
-              list: [],
-            },
-          ],
-          submenuButtons: [],
+      meta: {
+        breadcrumbsStyle: {
+          borderColor: getColor('tailwind.cyan.450'),
+          backgroundColor: getColor('lightRoles'),
         },
-      }),
-    },
-    {
+        breadcrumbs: [
+          ...data.breadcrumbRoles,
+          {
+            label: 'Roles',
+            icon: {
+              name: 'filledCheck',
+              bgColor: getColor('tailwind.cyan.450'),
+            },
+            onClick: navigateTo(data.navigateBasePath),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: roleName,
+            list: data.isProjectOwner
+              ? data.ownerActions.map((action) => ({
+                  ...action,
+                  activeColor: '',
+                }))
+              : [],
+            link: { url: path.join(data.navigateBasePath, roleId) },
+          },
+          {
+            label: 'Edit',
+            list: [],
+          },
+        ],
+        submenuButtons: [],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
+    data: ({ data, roleName, roleId }) => ({
       regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
-      data: ({ data, roleName, roleId }) => ({
-        regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: {
-            borderColor: getColor('tailwind.cyan.450'),
-            backgroundColor: getColor('lightRoles'),
-          },
-          breadcrumbs: [
-            ...data.breadcrumbRoles,
-            {
-              label: 'Roles',
-              icon: {
-                name: 'filledCheck',
-                bgColor: getColor('tailwind.cyan.450'),
-              },
-              onClick: navigateTo(data.navigateBasePath),
-              list: [],
-            },
-          ],
-          subcrumbs: [
-            {
-              label: roleName,
-              list: data.isProjectOwner
-                ? data.ownerActions.map((action) => ({
-                    ...action,
-                    activeColor: '',
-                  }))
-                : [],
-              link: { url: path.join(data.navigateBasePath, roleId) },
-            },
-            {
-              label: 'Remove',
-              list: [],
-            },
-          ],
-          submenuButtons: [],
+      meta: {
+        breadcrumbsStyle: {
+          borderColor: getColor('tailwind.cyan.450'),
+          backgroundColor: getColor('lightRoles'),
         },
-      }),
-    },
-  ]
-}
+        breadcrumbs: [
+          ...data.breadcrumbRoles,
+          {
+            label: 'Roles',
+            icon: {
+              name: 'filledCheck',
+              bgColor: getColor('tailwind.cyan.450'),
+            },
+            onClick: navigateTo(data.navigateBasePath),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: roleName,
+            list: data.isProjectOwner
+              ? data.ownerActions.map((action) => ({
+                  ...action,
+                  activeColor: '',
+                }))
+              : [],
+            link: { url: path.join(data.navigateBasePath, roleId) },
+          },
+          {
+            label: 'Remove',
+            list: [],
+          },
+        ],
+        submenuButtons: [],
+      },
+    }),
+  },
+]
 
 export const useRoleBreadcrumb = (
   { projectId, ...urlParams }: Params,

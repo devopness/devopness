@@ -1,39 +1,10 @@
 import * as actions from './constants'
+import type { RouteParams } from 'src/constants/routes'
 import type { CreateActionProps } from 'src/helpers/redux'
 
-export interface Params {
-  actionId?: string
-  credentialId?: string
-  projectId?: string
-  applicationId?: string
-  environmentId?: string
-  networkRuleId?: string
-  cronJobId?: string
-  daemonId?: string
-  serviceId?: string
-  serverId?: string
-  sshKeyId?: string
-  configFileId?: string
-  sourceProviderId?: string
-  resourceId?: string
-  pipelineId?: string
-  teamId?: string
-  roleId?: string
-  variableId?: string
-  resource?: string
-  resourceType?: string
-  collectionId?: string
-  collection?: string
-  subResourceType?: string
-  subResourceId?: string
-  childSubResourceType?: string
-  childSubResourceId?: string
-  networkId?: string
-  subnetId?: string
-}
 export interface InitialStateRoutes {
   routes: {
-    params: Params | null
+    params: RouteParams | null
   }
 }
 

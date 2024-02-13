@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -17,12 +16,12 @@ import {
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import { useNetwork } from 'src/services/hooks/network/network'
-import type { PipelineActions } from 'src/services/hooks/pipeline'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
@@ -31,19 +30,12 @@ import { isDefined } from 'src/utils/type-guards'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks+/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/actions[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/add[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/remove[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/actions[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/run-pipeline[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/actions[/]?$',
@@ -52,11 +44,15 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/run-pipeline[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -64,7 +60,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
 ]
@@ -78,27 +73,10 @@ interface DataProps {
   data: GetStaticDataType
   pipelineId: string
   pipelineName: string
-  pipeline:
-    | (ReturnType<typeof usePipeline>['data'] & {
-        actions: PipelineActions
-      })
-    | undefined
-  network: SdkModels.Network | undefined
-  environment: SdkModels.Environment | undefined
-  userPermissions: string[]
   networkId: string
   networkName: string
-  resourcesNetworkCanBeLinkedTo: {
-    resourceTypePlural: string
-    resourceTypeHumanReadablePlural: string
-  }[]
-  resourcesSubnetCanBeLinkedTo: {
-    resourceTypePlural: string
-    resourceTypeHumanReadablePlural: string
-  }[]
   subnetId: string
   subnetName: string
-  subnet: SdkModels.Subnet | undefined
 }
 
 interface BreadcrumbList {
@@ -190,7 +168,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'Actions',
+              label: 'actions',
               borderColor: getColor('tailwind.purple.500'),
               color: getColor('tailwind.purple.500'),
               typeAction: SubMenuButtonType.Link,
@@ -198,7 +176,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
-              label: 'ADD NETWORK',
+              label: 'add network',
               backgroundColor: getColor('tailwind.purple.500'),
               borderColor: getColor('tailwind.purple.500'),
               typeAction: SubMenuButtonType.Link,
@@ -256,17 +234,13 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
-            },
             edit: false,
             remove: true,
           },
           submenuButtons: [
             {
-              label: 'SUBNETS',
-              color: getColor('gray30'),
+              label: 'subnets',
+              color: getColor('tailwind.gray.400'),
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedAuxiliary,
               onClick: navigateTo(
@@ -392,9 +366,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
-              link: {
-                url: path.join(data.navigateBasePath, networkId, 'pipelines'),
-              },
               list: [
                 {
                   label: 'Add Pipeline',
@@ -412,47 +383,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Run Pipeline', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines[/]?$',
-      data: ({ networkId, data, networkName }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: [
-            {
-              label: networkName,
-              list: [
-                {
-                  label: 'All networks',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add network',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, networkId),
-              },
-            },
-            { label: 'Pipelines', list: [] },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD PIPELINE',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, networkId, 'pipelines', 'add')
-              ),
-            },
-          ],
         },
       }),
     },
@@ -485,9 +415,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Pipelines',
               list: [],
-              link: {
-                url: path.join(data.navigateBasePath, networkId, 'pipelines'),
-              },
             },
             { label: 'Add', list: [] },
           ],
@@ -525,12 +452,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -557,7 +478,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              label: 'STEPS',
+              label: 'steps',
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
@@ -601,12 +522,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -666,12 +581,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -704,14 +613,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps[/]?$',
-      data: ({
-        networkId,
-        pipelineId,
-        data,
-        networkName,
-        pipelineName,
-        pipeline,
-      }) => ({
+      data: ({ networkId, pipelineId, data, networkName, pipelineName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/pipelines/[0-9]+/steps[/]?$',
         meta: {
@@ -737,12 +639,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -772,7 +668,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           submenu: { deploy: true },
           submenuButtons: [
             {
-              label: 'ADD STEP',
+              label: 'add step',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(location.pathname, 'add')),
             },
@@ -809,12 +705,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -887,12 +777,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -974,12 +858,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -995,71 +873,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Edit', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources[/]?$',
-      data: ({
-        data,
-        networkName,
-        networkId,
-        resourcesNetworkCanBeLinkedTo,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/linked-resources[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: [
-            {
-              label: networkName,
-              list: [
-                {
-                  label: 'All networks',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add network',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, networkId),
-              },
-            },
-            { label: 'Linked resources', list: [] },
-          ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'LINK TO',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesNetworkCanBeLinkedTo.length === 0,
-              tooltip:
-                resourcesNetworkCanBeLinkedTo.length === 0
-                  ? {
-                      value: 'This resource does not support linking resources',
-                    }
-                  : undefined,
-              list: resourcesNetworkCanBeLinkedTo.map(
-                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
-                  label: resourceTypeHumanReadablePlural,
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'linked-resources',
-                      'link',
-                      resourceTypePlural
-                    )
-                  ),
-                })
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1092,13 +905,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Link', list: [] },
           ],
@@ -1135,13 +941,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Unlink', list: [] },
           ],
@@ -1237,7 +1036,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'Actions',
+              label: 'actions',
               borderColor: getColor('tailwind.cyan.350'),
               color: getColor('tailwind.cyan.350'),
               typeAction: SubMenuButtonType.Link,
@@ -1252,7 +1051,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               ),
             },
             {
-              label: 'ADD SUBNET',
+              label: 'add subnet',
               backgroundColor: getColor('tailwind.cyan.350'),
               borderColor: getColor('tailwind.cyan.350'),
               typeAction: SubMenuButtonType.Link,
@@ -1266,10 +1065,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets+/add[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/add[/]?$',
       data: ({ data, networkId, networkName }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets+/add[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/add[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,
@@ -1356,10 +1155,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             deploy: true,
             actions: {
               previousActions: true,
-            },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
             },
             edit: false,
             remove: true,
@@ -1590,15 +1385,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'subnets',
-                  subnetId,
-                  'pipelines'
-                ),
-              },
               list: [
                 {
                   label: 'Add Pipeline',
@@ -1618,84 +1404,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Run Pipeline', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines[/]?$',
-      data: ({ networkId, data, networkName, subnetId, subnetName }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: [
-            {
-              label: networkName,
-              list: [
-                {
-                  label: 'All networks',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add network',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, networkId),
-              },
-            },
-            {
-              label: subnetName,
-              list: [
-                {
-                  label: 'All subnets',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
-                  ),
-                },
-                {
-                  label: 'Add subnet',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'subnets',
-                  subnetId
-                ),
-              },
-            },
-            { label: 'Pipelines', list: [] },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD PIPELINE',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'subnets',
-                  subnetId,
-                  'pipelines',
-                  'add'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1758,15 +1466,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Pipelines',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'subnets',
-                  subnetId,
-                  'pipelines'
-                ),
-              },
             },
             { label: 'Add', list: [] },
           ],
@@ -1783,7 +1482,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
         pipelineName,
         networkId,
         networkName,
-        pipeline,
         subnetName,
         subnetId,
       }) => ({
@@ -1843,18 +1541,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines'
-                    )
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -1881,7 +1567,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              label: 'STEPS',
+              label: 'steps',
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
@@ -1966,18 +1652,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines'
-                    )
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2020,7 +1694,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
         data,
         networkName,
         pipelineName,
-        pipeline,
         subnetName,
         subnetId,
       }) => ({
@@ -2080,18 +1753,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines'
-                    )
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2124,7 +1785,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           submenu: { deploy: true },
           submenuButtons: [
             {
-              label: 'ADD STEP',
+              label: 'add step',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(location.pathname, 'add')),
             },
@@ -2199,18 +1860,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines'
-                    )
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -2328,18 +1977,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines'
-                    )
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2359,7 +1996,8 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   networkId,
                   'subnets',
                   subnetId,
-                  'pipelines'
+                  'pipelines',
+                  pipelineId
                 ),
               },
             },
@@ -2465,18 +2103,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines'
-                    )
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2494,105 +2120,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Edit', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources[/]?$',
-      data: ({
-        data,
-        networkName,
-        networkId,
-        resourcesSubnetCanBeLinkedTo,
-        subnetName,
-        subnetId,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbNetworks,
-          subcrumbs: [
-            {
-              label: networkName,
-              list: [
-                {
-                  label: 'All networks',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add network',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, networkId),
-              },
-            },
-            {
-              label: subnetName,
-              list: [
-                {
-                  label: 'All subnets',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
-                  ),
-                },
-                {
-                  label: 'Add subnet',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'subnets',
-                  subnetId
-                ),
-              },
-            },
-            { label: 'Linked resources', list: [] },
-          ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'LINK TO',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesSubnetCanBeLinkedTo.length === 0,
-              tooltip:
-                resourcesSubnetCanBeLinkedTo.length === 0
-                  ? {
-                      value: 'This resource does not support linking resources',
-                    }
-                  : undefined,
-              list: resourcesSubnetCanBeLinkedTo.map(
-                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
-                  label: resourceTypeHumanReadablePlural,
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'linked-resources',
-                      'link',
-                      resourceTypePlural
-                    )
-                  ),
-                })
-              ),
-            },
-          ],
         },
       }),
     },
@@ -2655,15 +2182,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'subnets',
-                  subnetId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Link', list: [] },
           ],
@@ -2730,15 +2248,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  networkId,
-                  'subnets',
-                  subnetId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Unlink', list: [] },
           ],
@@ -2778,13 +2287,38 @@ function getSubnetIdFromParams({
   return params.subnetId
 }
 
+function getNetworkIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    | 'networkId'
+    | 'parentResourceType'
+    | 'parentResourceId'
+    | 'resourceType'
+    | 'resourceId'
+  >
+}) {
+  const resourceType = params.resourceType as ResourceTypePlural | undefined
+  if (isDefined(resourceType) && resourceType === 'networks')
+    return params.resourceId
+
+  const parentResourceType = params.parentResourceType as
+    | ResourceTypePlural
+    | undefined
+  if (isDefined(parentResourceType) && parentResourceType === 'networks')
+    return params.parentResourceId
+
+  return params.networkId
+}
+
 export const useNetworkBreadcrumb = (
   { projectId, ...urlParams }: Params,
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const networkId = urlParams.networkId || urlParams.resourceId
+  const networkId = getNetworkIdFromParams({ params: urlParams })
   const pipelineId = getPipelineIdFromParams({ params: urlParams })
   const subnetId = getSubnetIdFromParams({ params: urlParams })
 
@@ -2796,12 +2330,10 @@ export const useNetworkBreadcrumb = (
   const { data: network } = useNetwork(int(networkId), breadcrumbFetchOptions)
   const { data: subnet } = useSubnet(int(subnetId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
-  const { data: pipeline, addPipelineAction } = usePipeline(
+  const { data: pipeline } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticNetworkData } = useStaticResourceType('networks')
-  const { data: staticSubnetData } = useStaticResourceType('subnets')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -2826,79 +2358,10 @@ export const useNetworkBreadcrumb = (
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
-        environment,
-        network: network,
-        userPermissions: environment?.current_user_permissions ?? [],
         networkId: networkId ? String(networkId) : '',
         networkName: network?.name ?? 'Network',
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
-        pipeline: { ...pipeline, actions: { addPipelineAction } },
-        resourcesNetworkCanBeLinkedTo:
-          staticNetworkData?.can_be_parent_of
-            .concat(staticNetworkData.can_be_child_of)
-            .filter(({ can_be_linked }) => can_be_linked)
-            /**
-             * TODO: remove this filter when API is able to list ssl certificates from environment
-             *
-             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
-             */
-            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
-            .map(
-              ({
-                resource_type,
-                resource_type_human_readable,
-                resource_type_human_readable_plural,
-              }) => ({
-                resourceTypePlural: `${resource_type}s`,
-                resourceTypeHumanReadablePlural:
-                  resource_type_human_readable_plural ??
-                  `${resource_type_human_readable}s`,
-              })
-            )
-            .sort(
-              (
-                { resourceTypeHumanReadablePlural: left },
-                { resourceTypeHumanReadablePlural: right }
-              ) => {
-                if (left < right) return -1
-                if (left > right) return 1
-                return 0
-              }
-            ) ?? [],
-        resourcesSubnetCanBeLinkedTo:
-          staticSubnetData?.can_be_parent_of
-            .concat(staticSubnetData.can_be_child_of)
-            .filter(({ can_be_linked }) => can_be_linked)
-            /**
-             * TODO: remove this filter when API is able to list ssl certificates from environment
-             *
-             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
-             */
-            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
-            .map(
-              ({
-                resource_type,
-                resource_type_human_readable,
-                resource_type_human_readable_plural,
-              }) => ({
-                resourceTypePlural: `${resource_type}s`,
-                resourceTypeHumanReadablePlural:
-                  resource_type_human_readable_plural ??
-                  `${resource_type_human_readable}s`,
-              })
-            )
-            .sort(
-              (
-                { resourceTypeHumanReadablePlural: left },
-                { resourceTypeHumanReadablePlural: right }
-              ) => {
-                if (left < right) return -1
-                if (left > right) return 1
-                return 0
-              }
-            ) ?? [],
-        subnet: subnet,
         subnetId: subnetId ? String(subnetId) : '',
         subnetName: subnet?.name ?? 'Subnet',
       }),

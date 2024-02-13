@@ -9,11 +9,9 @@ const Edit = lazy(() =>
 const Summary = lazy(() =>
   import('./Summary').then((module) => ({ default: module.CronJobsSummary }))
 )
-const Details = lazy(() => import('./Details'))
 
 export default {
   New,
   Edit,
   Summary,
-  Details,
 }

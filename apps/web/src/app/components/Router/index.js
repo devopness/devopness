@@ -5,10 +5,6 @@ import path from 'path'
 import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
-import {
-  baseResourceTypeConfigFilesPath,
-  baseResourceTypeVariablesPath,
-} from './paths'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import * as Forms from 'src/components/Forms'
 import Container from 'src/components/Forms/Container'
@@ -16,7 +12,13 @@ import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'
 import LoadStarship from 'src/components/LoadStarship'
 import LoadingTable from 'src/components/Table/Loading'
-import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
+import { ViewDetailsLoading } from 'src/components/ViewDetails/Loading'
+import {
+  baseParentResourceTypePath,
+  baseResourceTypeConfigFilesPath,
+  baseResourceTypePath,
+  baseResourceTypeVariablesPath,
+} from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
@@ -183,15 +185,17 @@ PublicRouteWrapper.propTypes = RouteWrapperProps
 
 function RouteWrapper({ Component, fallback, ...props }) {
   const params = useParams()
-  const { setPath } = useRoutes()
-  // TODO: this useEffect is a workaround for the issue with the @reachRouter
-  // It was supposed to use the useParams hook, but it doesn't work, its recommended to migrate to react router v6
-  useEffect(() => {
+  const {
+    routes: { params: paramsRedux },
+    setPath,
+  } = useRoutes()
+  // TODO: this is a workaround for an issue with @reach-router
+  // It was supposed to use the useParams hook, but it returns null
+  // on PrivatePage component, it's recommended to migrate to
+  // react router v6
+  if(JSON.stringify(paramsRedux) !== JSON.stringify(params)){
     setPath(params)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    Component,
-  ])
+  }
 
   const fallbackComponent = fallback || <LoadStarship />
   return (
@@ -536,7 +540,11 @@ function Router() {
                       Component={Teams.MembersSummary}
                       fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                     />
-
+                    <RouteWrapper
+                      path="/:teamMemberId"
+                      Component={Resources.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
                     <RouteWrapper
                       path="/add/"
                       Component={Teams.MembersNew}
@@ -546,21 +554,6 @@ function Router() {
                         </Container>
                       }
                     />
-
-                    <PrivateRouteWrapper
-                      as={ProjectsWrapper}
-                      path=":teamMemberId"
-                    >
-                      <RouteWrapper
-                        path="/"
-                        Component={Teams.MembersDetails}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </PrivateRouteWrapper>
 
                     <RouteWrapper
                       path="/invitations/"
@@ -585,7 +578,8 @@ function Router() {
                 />
                 <RouteWrapper
                   path="/:roleId"
-                  Component={Roles.Details}
+                  Component={Resources.Details}
+                  fallback={<ViewDetailsLoading />}
                 />
                 <RouteWrapper
                   path="/add"
@@ -651,11 +645,6 @@ function Router() {
 
                   {/* Resource - Variables */}
                   <RouteWrapper
-                    path={baseResourceTypeVariablesPath}
-                    Component={Variables.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
                     path={path.join(baseResourceTypeVariablesPath, 'add')}
                     Component={Variables.New}
                     fallback={
@@ -663,14 +652,6 @@ function Router() {
                         <LoadingForm />
                       </Container>
                     }
-                  />
-                  <RouteWrapper
-                    path={path.join(
-                      baseResourceTypeVariablesPath,
-                      ':variableId'
-                    )}
-                    Component={Variables.Details}
-                    fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
                     path={path.join(
@@ -688,11 +669,6 @@ function Router() {
 
                   {/* Resource - Config Files */}
                   <RouteWrapper
-                    path={baseResourceTypeConfigFilesPath}
-                    Component={ConfigurationFiles.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
                     path={path.join(baseResourceTypeConfigFilesPath, 'add')}
                     Component={ConfigurationFiles.New}
                     fallback={
@@ -700,14 +676,6 @@ function Router() {
                         <LoadingForm />
                       </Container>
                     }
-                  />
-                  <RouteWrapper
-                    path={path.join(
-                      baseResourceTypeConfigFilesPath,
-                      ':configFileId'
-                    )}
-                    Component={ConfigurationFiles.Details}
-                    fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
                     path={path.join(
@@ -723,17 +691,63 @@ function Router() {
                     }
                   />
 
+                  {/* RedirectToDetails routes */}
+                  <RouteWrapper
+                    path="subnets/:subnetId"
+                    Component={Subnet.RedirectToDetails}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path="ssl-certificates/:sslCertificateId"
+                    Component={SSL.RedirectToDetails}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  {/* Environment Resource Add routes */}
+                  {[
+                    {
+                      path: 'networks/:networkId/subnets/add',
+                      Component: Subnet.New,
+                    },
+                    {
+                      path: 'networks/add',
+                      Component: Networks.New,
+                    },
+                    {
+                      path: 'team-memberships/add',
+                      Component: EnvironmentTeams.New,
+                    },
+                    { path: 'network-rules/add', Component: NetworkRules.New },
+                    { path: 'servers/add', Component: Servers.New },
+                    { path: 'daemons/add', Component: Daemons.New },
+                    { path: 'ssh-keys/add', Component: SSHKeys.New },
+                    { path: 'services/add', Component: Services.New },
+                    { path: 'cronjobs/add', Component: CronJobs.New },
+                    { path: 'applications/add', Component: Applications.New },
+                    {
+                      path: 'applications/:applicationId/ssl-certificates/add',
+                      Component: SSL.New,
+                    },
+                  ].map((props) => (
+                    <RouteWrapper
+                      {...props}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                  ))}
+                  <RouteWrapper
+                    path={baseResourceTypePath}
+                    Component={Resources.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+                  <RouteWrapper
+                    path={baseParentResourceTypePath}
+                    Component={Resources.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
                   {/* TODO: Refactor 'path' to use the baseResourceTypePath */}
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines"
-                    Component={Pipelines.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines"
-                    Component={Pipelines.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
                   <RouteWrapper
                     path=":resourceType/:resourceId/run-pipeline"
                     Component={Pipelines.Run}
@@ -808,8 +822,8 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resource/:resourceId/pipelines/:pipelineId"
-                    Component={Pipelines.Details}
+                    path=":resourceType/:resourceId/pipelines/:pipelineId"
+                    Component={Resources.Details}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
@@ -848,11 +862,11 @@ function Router() {
                   />
                   <RouteWrapper
                     path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId"
-                    Component={Pipelines.Details}
+                    Component={Resources.Details}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resource/:resourceId/pipelines/:pipelineId/steps"
+                    path=":resourceType/:resourceId/pipelines/:pipelineId/steps"
                     Component={PipelineSteps.Summary}
                     fallback={<ViewDetailsLoading />}
                   />
@@ -862,17 +876,17 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resource/:resourceId/pipelines/:pipelineId/steps/:pipelineStepId"
-                    Component={PipelineSteps.Details}
+                    path=":resourceType/:resourceId/pipelines/:pipelineId/steps/:pipelineStepId"
+                    Component={Resources.Details}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
                     path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/steps/:pipelineStepId"
-                    Component={PipelineSteps.Details}
+                    Component={Resources.Details}
                     fallback={<ViewDetailsLoading />}
                   />
                   <RouteWrapper
-                    path=":resource/:resourceId/pipelines/:pipelineId/steps/add"
+                    path=":resourceType/:resourceId/pipelines/:pipelineId/steps/add"
                     Component={PipelineSteps.New}
                     fallback={<ViewDetailsLoading />}
                   />
@@ -903,11 +917,6 @@ function Router() {
                       default
                       subject="subnets"
                     />
-                    <RouteWrapper
-                      path=":subnetId"
-                      Component={Subnet.RedirectToDetails}
-                      fallback={<ViewDetailsLoading />}
-                    />
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -921,31 +930,11 @@ function Router() {
                       }
                     />
                     <RouteWrapper
-                      path=":networkId"
-                      Component={Networks.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
                       path=":networkId/subnets"
                       Component={Subnet.Summary}
                       fallback={
                         <LoadingTable cells={loadingTableCells.subnets} />
                       }
-                    />
-                    <RouteWrapper
-                      path=":networkId/subnets/:subnetId"
-                      Component={Subnet.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
-                      path=":networkId/subnets/add"
-                      Component={Subnet.New}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
-                      path="add"
-                      Component={Networks.New}
-                      fallback={<ViewDetailsLoading />}
                     />
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
@@ -961,15 +950,6 @@ function Router() {
                         />
                       }
                     />
-                    <RouteWrapper
-                      path="add"
-                      Component={EnvironmentTeams.New}
-                      fallback={
-                        <LoadingTable
-                          cells={loadingTableCells.environment_members}
-                        />
-                      }
-                    />
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -979,21 +959,7 @@ function Router() {
                       default
                       subject="network rules"
                     />
-                    <RouteWrapper
-                      path="add"
-                      Component={NetworkRules.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
                     <OpenedNetworkRuleWrapper path=":networkRuleId">
-                      <RouteWrapper
-                        path="/"
-                        Component={NetworkRules.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
                       <RouteWrapper
                         path="edit"
                         Component={NetworkRules.Edit}
@@ -1024,21 +990,7 @@ function Router() {
                       default
                       subject="servers"
                     />
-                    <RouteWrapper
-                      path="add"
-                      Component={Servers.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
                     <OpenedServerWrapper path=":serverId">
-                      <RouteWrapper
-                        path="/"
-                        Component={Servers.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
                       <RouteWrapper
                         path="/setup/"
                         Component={Servers.Setup}
@@ -1076,21 +1028,7 @@ function Router() {
                       default
                       subject="daemon"
                     />
-                    <RouteWrapper
-                      path="add"
-                      Component={Daemons.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
                     <OpenedDaemonWrapper path=":daemonId">
-                      <RouteWrapper
-                        path="/"
-                        Component={Daemons.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
                       <RouteWrapper
                         path="edit"
                         Component={Daemons.Edit}
@@ -1119,21 +1057,7 @@ function Router() {
                       default
                       subject="SSH key"
                     />
-                    <RouteWrapper
-                      path="add"
-                      Component={SSHKeys.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
                     <OpenedSSHKeyWrapper path=":sshKeyId">
-                      <RouteWrapper
-                        path="/"
-                        Component={SSHKeys.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
                       <RouteWrapper
                         path="/edit"
                         Component={SSHKeys.Edit}
@@ -1162,21 +1086,7 @@ function Router() {
                       default
                       subject="service"
                     />
-                    <RouteWrapper
-                      path="add"
-                      Component={Services.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
                     <OpenedServiceWrapper path=":serviceId">
-                      <RouteWrapper
-                        path="/"
-                        Component={Services.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
                       <RouteWrapper
                         path="/edit"
                         Component={NotFound}
@@ -1205,21 +1115,7 @@ function Router() {
                       default
                       subject="cronjob"
                     />
-                    <RouteWrapper
-                      path="add"
-                      Component={CronJobs.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
                     <OpenedCronJobWrapper path=":cronJobId">
-                      <RouteWrapper
-                        path="/"
-                        Component={CronJobs.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
                       <RouteWrapper
                         path="edit"
                         Component={CronJobs.Edit}
@@ -1248,11 +1144,6 @@ function Router() {
                       default
                       subject="ssl-certificates"
                     />
-                    <RouteWrapper
-                      path=":sslCertificateId"
-                      Component={SSL.RedirectToDetails}
-                      fallback={<ViewDetailsLoading />}
-                    />
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -1261,15 +1152,6 @@ function Router() {
                     <NotFound
                       default
                       subject="application"
-                    />
-                    <RouteWrapper
-                      path="add"
-                      Component={Applications.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
                     />
                     <EnvironmentApplicationsWrapper path="/">
                       <RouteWrapper
@@ -1281,11 +1163,6 @@ function Router() {
 
                     <OpenedApplicationWrapper path=":applicationId">
                       <RouteWrapper
-                        path="/"
-                        Component={Applications.Details}
-                        fallback={<ViewDetailsLoading />}
-                      />
-                      <RouteWrapper
                         path="edit"
                         Component={Applications.Edit}
                         fallback={
@@ -1294,23 +1171,6 @@ function Router() {
                           </Container>
                         }
                       />
-                      <OpenedApplicationWrapper path="ssl-certificates">
-                        <RouteWrapper
-                          path="/add"
-                          Component={SSL.New}
-                          fallback={
-                            <Container>
-                              <LoadingForm />
-                            </Container>
-                          }
-                        />
-
-                        <RouteWrapper
-                          path=":sslCertificateId"
-                          Component={SSL.Details}
-                          fallback={<ViewDetailsLoading />}
-                        />
-                      </OpenedApplicationWrapper>
 
                       <PrivateRouteWrapper
                         as={ProjectsWrapper}

@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -17,9 +16,10 @@ import {
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
 import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
@@ -28,38 +28,19 @@ import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
-const getApplicationSslState = (application?: SdkModels.Application) => {
-  if (application) {
-    const wasDeployed = application.last_deployments?.live
-
-    if (Array.isArray(application.ssl_certificates) && wasDeployed) {
-      const hasSslActiveCertificates =
-        application.ssl_certificates.at(0)?.active &&
-        application.ssl_certificates.at(0)?.active !== undefined
-
-      return hasSslActiveCertificates ? 'active' : 'inactive'
-    }
-  }
-
-  return 'inaccessible'
-}
-
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/edit[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables/add[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -72,9 +53,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/remove[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/run-pipeline[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -83,7 +62,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/actions[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/applications/actions[/]?$',
@@ -94,7 +72,6 @@ const ROUTES = [
 interface GetStaticData {
   navigateBasePath: string
   breadcrumbApplications: CrumbProps[]
-  applicationActionOptions: any
   applicationSslState: string
   isSslInactiveOrInaccessible: boolean
   isProjectOwner: boolean
@@ -103,9 +80,7 @@ interface GetStaticData {
 interface DataProps {
   data: GetStaticData
   application: SdkModels.Application | undefined
-  variable: SdkModels.Variable | undefined
   userPermissions: string[]
-  pipeline: SdkModels.Pipeline | undefined
   applicationName: string
   pipelineName: string
   configFileName: string
@@ -115,10 +90,6 @@ interface DataProps {
   pipelineId: string
   variableId: string
   configFileId: string
-  resourcesCanBeLinkedTo: {
-    resourceTypePlural: string
-    resourceTypeHumanReadablePlural: string
-  }[]
 }
 
 interface BreadcrumbList {
@@ -130,7 +101,6 @@ interface GetStaticDataProps {
   project: SdkModels.Project | undefined
   environment: SdkModels.Environment | undefined
   application: SdkModels.Application | undefined
-  applicationId: string
   projectId: string
   environmentId: string
   isProjectOwner: boolean
@@ -140,7 +110,6 @@ const getStaticData = ({
   project,
   environment,
   application,
-  applicationId,
   projectId,
   environmentId,
   isProjectOwner,
@@ -154,63 +123,27 @@ const getStaticData = ({
     'applications'
   )
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
+  const getApplicationSslState = (application?: SdkModels.Application) => {
+    if (application) {
+      const wasDeployed = application.last_deployments?.live
+
+      if (Array.isArray(application.ssl_certificates) && wasDeployed) {
+        const hasSslActiveCertificates =
+          application.ssl_certificates.at(0)?.active &&
+          application.ssl_certificates.at(0)?.active !== undefined
+
+        return hasSslActiveCertificates ? 'active' : 'inactive'
+      }
+    }
+
+    return 'inaccessible'
+  }
 
   const applicationSslState = getApplicationSslState(application)
   const isSslInactiveOrInaccessible = [
     'inaccessible',
     'inactive',
   ].includes(applicationSslState)
-
-  const applicationActionOptions = [
-    {
-      label: 'Configuration files',
-      onClick: navigateTo(path.join(navigateBasePath, applicationId, 'files')),
-      active: window.location.pathname.includes('files'),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
-      label: 'Variables',
-      onClick: navigateTo(
-        path.join(navigateBasePath, applicationId, 'variables')
-      ),
-      active: window.location.pathname.includes('variables'),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
-      label: 'Deploy',
-      onClick: navigateTo(
-        path.join(navigateBasePath, applicationId, 'run-pipeline')
-      ),
-      active: window.location.pathname.includes('deploy'),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
-      label: 'Deployments',
-      onClick: navigateTo(
-        path.join(navigateBasePath, applicationId, 'deployments')
-      ),
-      active: window.location.pathname.includes('deployments'),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
-      label: 'Pipelines',
-      onClick: navigateTo(
-        path.join(navigateBasePath, applicationId, 'pipelines')
-      ),
-      active:
-        window.location.pathname.includes('pipelines') &&
-        !window.location.pathname.includes('ssl-certificates'),
-      activeColor: getColor('navigationActivePage'),
-    },
-    {
-      label: 'SSL Certificates',
-      onClick: navigateTo(
-        path.join(navigateBasePath, applicationId, 'ssl-certificates')
-      ),
-      active: window.location.pathname.includes('ssl-certificates'),
-      activeColor: getColor('navigationActivePage'),
-    },
-  ]
 
   const breadcrumbApplications: CrumbProps[] = [
     profileBreadcrumb,
@@ -251,7 +184,6 @@ const getStaticData = ({
     breadcrumbApplications,
     applicationSslState,
     isSslInactiveOrInaccessible,
-    applicationActionOptions,
     isProjectOwner,
   }
 }
@@ -306,7 +238,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              link: { url: `${data.navigateBasePath}/${applicationId}` },
+              link: { url: path.join(data.navigateBasePath, applicationId) },
             },
             {
               label: 'Actions',
@@ -335,7 +267,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'Actions',
+              label: 'actions',
               borderColor: getColor('tailwind.purple.500'),
               color: getColor('tailwind.purple.500'),
               typeAction: SubMenuButtonType.Link,
@@ -343,7 +275,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
-              label: 'ADD APPLICATION',
+              label: 'add application',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
             },
@@ -388,12 +320,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
-              configuration_files: true,
-              variables: true,
-            },
             edit: true,
             remove: true,
           },
@@ -411,14 +337,14 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 undefined,
               icon:
                 data.applicationSslState === 'inaccessible' ||
-                  data.applicationSslState === 'active'
+                data.applicationSslState === 'active'
                   ? 'lock'
                   : 'lockOpen',
               color:
                 data.applicationSslState === 'active'
-                  ? getColor('success50')
-                  : getColor('gray30'),
-              label: 'SSL',
+                  ? getColor('tailwind.green.600')
+                  : getColor('tailwind.gray.400'),
+              label: 'ssl',
               disabled:
                 data.applicationSslState === 'inaccessible' ||
                 (!!sslCertificateId &&
@@ -452,7 +378,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 undefined,
             },
             {
-              label: 'DEPLOYMENTS',
+              label: 'deployments',
               buttonType: ButtonType.OutlinedSecondary,
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(
@@ -489,29 +415,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(data.navigateBasePath, applicationId),
               },
             },
-            {
-              label: 'Pipelines',
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'pipelines'
-                ),
-              },
-              list: [
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-            },
+            { label: 'Pipelines', list: [] },
             { label: 'Run Pipeline', list: [] },
           ],
           submenuButtons: [],
@@ -603,52 +507,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
-      data: ({ applicationId, data, applicationName }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: [
-            {
-              label: applicationName,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, applicationId),
-              },
-            },
-            {
-              label: 'Configuration files',
-              list: data.applicationActionOptions,
-            },
-          ],
-          submenu: {
-            deploy: true,
-          },
-          submenuButtons: [
-            {
-              label: 'ADD CONFIGURATION FILE',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'files', 'add')
-              ),
-            },
-          ],
-        },
-      }),
-    },
-    {
-      regex:
         '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/files/add[/]?$',
       data: ({ applicationId, data, applicationName }) => ({
         regex:
@@ -675,10 +533,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Configuration files',
-              list: data.applicationActionOptions,
-              link: {
-                url: path.join(data.navigateBasePath, applicationId, 'files'),
-              },
+              list: [],
             },
             { label: 'Add', list: [] },
           ],
@@ -705,7 +560,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -718,7 +573,19 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: configFileName,
-              list: data.applicationActionOptions,
+              list: [
+                {
+                  label: 'Add configuration file',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'files',
+                      'add'
+                    )
+                  ),
+                },
+              ],
             },
           ],
           submenu: {
@@ -756,7 +623,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -769,7 +636,19 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: configFileName,
-              list: data.applicationActionOptions,
+              list: [
+                {
+                  label: 'Add configuration file',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'files',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -810,7 +689,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -823,7 +702,19 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: configFileName,
-              list: data.applicationActionOptions,
+              list: [
+                {
+                  label: 'Add configuration file',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'files',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -836,57 +727,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Remove', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables[/]?$',
-      data: ({ applicationId, data, applicationName }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/variables[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: [
-            {
-              label: applicationName,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, applicationId),
-              },
-            },
-            {
-              label: 'Variables',
-              list: data.applicationActionOptions,
-            },
-          ],
-          submenu: {
-            deploy: true,
-          },
-          submenuButtons: [
-            {
-              label: 'ADD VARIABLE',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'variables',
-                  'add'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -918,14 +758,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Variables',
-              list: data.applicationActionOptions,
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'variables'
-                ),
-              },
+              list: [],
             },
             { label: 'Add', list: [] },
           ],
@@ -952,7 +785,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -965,7 +798,19 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: variableName,
-              list: data.applicationActionOptions,
+              list: [
+                {
+                  label: 'Add variable',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'variables',
+                      'add'
+                    )
+                  ),
+                },
+              ],
             },
           ],
           submenu: {
@@ -1004,7 +849,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -1017,7 +862,19 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: variableName,
-              list: data.applicationActionOptions,
+              list: [
+                {
+                  label: 'Add variable',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'variables',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1058,7 +915,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -1072,7 +929,19 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: variableName,
-              list: data.applicationActionOptions,
+              list: [
+                {
+                  label: 'Add variable',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      applicationId,
+                      'variables',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1114,7 +983,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(data.navigateBasePath, applicationId),
               },
             },
-            { label: 'Deploy', list: data.applicationActionOptions },
+            { label: 'Deploy', list: [] },
           ],
           submenuButtons: [],
         },
@@ -1148,7 +1017,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificates',
-              list: data.applicationActionOptions,
+              list: [],
             },
           ],
           submenuButtons: [],
@@ -1183,17 +1052,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificates',
-              list: data.applicationActionOptions,
+              list: [],
             },
           ],
           submenu: {
             deploy: true,
             actions: {
               previousActions: true,
-            },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
             },
             edit: false,
             remove: true,
@@ -1229,7 +1094,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificates',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1241,51 +1106,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Remove', list: [] },
           ],
-          submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
-      data: ({ applicationId, data, applicationName, sslCertificateId }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/linked-resources[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: [
-            {
-              label: applicationName,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, applicationId),
-              },
-            },
-            {
-              label: 'SSL Certificates',
-              list: data.applicationActionOptions,
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId
-                ),
-              },
-            },
-            { label: 'Linked resources', list: [] },
-          ],
-          submenu: { deploy: true },
           submenuButtons: [],
         },
       }),
@@ -1318,7 +1138,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1327,97 +1147,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   sslCertificateId
                 ),
               },
-            },
-            {
-              label: 'Pipelines',
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId,
-                  'pipelines'
-                ),
-              },
-              list: [
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
             },
             { label: 'Run Pipeline', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines[/]?$',
-      data: ({ applicationId, data, applicationName, sslCertificateId }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/ssl-certificates/[0-9]+/pipelines[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: [
-            {
-              label: applicationName,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, applicationId),
-              },
-            },
-            {
-              label: 'SSL Certificate',
-              list: data.applicationActionOptions,
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId
-                ),
-              },
-            },
-            { label: 'Pipelines', list: [] },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD PIPELINE',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId,
-                  'pipelines',
-                  'add'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1456,7 +1189,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1469,18 +1202,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines'
-                    )
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -1508,7 +1229,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              label: 'STEPS',
+              label: 'steps',
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
@@ -1560,7 +1281,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1583,18 +1304,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines'
-                    )
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -1651,7 +1360,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1664,18 +1373,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines'
-                    )
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -1738,7 +1435,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1748,19 +1445,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            {
-              label: 'Pipelines',
-              list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId,
-                  'pipelines'
-                ),
-              },
-            },
+            { label: 'Pipelines', list: [] },
             { label: 'Add', list: [] },
           ],
           submenuButtons: [],
@@ -1802,7 +1487,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1815,18 +1500,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines'
-                    )
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -1860,7 +1533,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           submenu: { deploy: true },
           submenuButtons: [
             {
-              label: 'ADD STEP',
+              label: 'add step',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(location.pathname, 'add')),
             },
@@ -1903,7 +1576,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1916,18 +1589,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines'
-                    )
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -1999,13 +1660,18 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              link: { url: `${data.navigateBasePath}/${applicationId}` },
+              link: { url: path.join(data.navigateBasePath, applicationId) },
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
-                url: `${data.navigateBasePath}/${applicationId}/ssl-certificates/${sslCertificateId}`,
+                url: path.join(
+                  data.navigateBasePath,
+                  applicationId,
+                  'ssl-certificates',
+                  sslCertificateId
+                ),
               },
             },
             {
@@ -2052,7 +1718,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'SSL Certificate',
-              list: data.applicationActionOptions,
+              list: [],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -2065,18 +1731,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId,
-                      'pipelines'
-                    )
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -2097,7 +1751,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   applicationId,
                   'ssl-certificates',
                   sslCertificateId,
-                  'pipelines'
+                  'pipelines',
+                  pipelineId
                 ),
               },
             },
@@ -2122,54 +1777,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
-      data: ({ applicationId, data, applicationName }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/pipelines[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: [
-            {
-              label: applicationName,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, applicationId),
-              },
-            },
-            {
-              label: 'Pipelines',
-              list: [],
-            },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD PIPELINE',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'pipelines',
-                  'add'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -2201,21 +1808,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'pipelines'
-                ),
-              },
+              list: [],
             },
             {
               label: 'Add',
@@ -2262,12 +1855,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2279,9 +1866,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   ),
                 },
               ],
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'pipelines')
-              ),
             },
           ],
           submenu: {
@@ -2297,7 +1881,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              label: 'STEPS',
+              label: 'steps',
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
@@ -2347,12 +1931,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -2419,12 +1997,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2489,12 +2061,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -2561,12 +2127,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2597,7 +2157,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           },
           submenuButtons: [
             {
-              label: 'ADD STEP',
+              label: 'add step',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(location.pathname, 'add')),
             },
@@ -2640,12 +2200,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -2725,12 +2279,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, applicationId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -2746,7 +2294,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(
                   data.navigateBasePath,
                   applicationId,
-                  'pipelines'
+                  'pipelines',
+                  pipelineId
                 ),
               },
             },
@@ -2801,13 +2350,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Link', list: [] },
           ],
@@ -2844,82 +2386,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Unlink', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
-      data: ({
-        applicationId,
-        data,
-        applicationName,
-        resourcesCanBeLinkedTo,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/applications/[0-9]+/linked-resources[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbApplications,
-          subcrumbs: [
-            {
-              label: applicationName,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, applicationId),
-              },
-            },
-            { label: 'Linked resources', list: [] },
-          ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'LINK TO',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeLinkedTo.length === 0,
-              tooltip:
-                resourcesCanBeLinkedTo.length === 0
-                  ? {
-                    value: 'This resource does not support linking resources',
-                  }
-                  : undefined,
-              list: resourcesCanBeLinkedTo.map(
-                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
-                  label: resourceTypeHumanReadablePlural,
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'linked-resources',
-                      'link',
-                      resourceTypePlural
-                    )
-                  ),
-                })
-              ),
-            },
-          ],
         },
       }),
     },
@@ -2932,20 +2402,69 @@ function getVariableIdFromParams({
 }: {
   params: Pick<
     Params,
-    'variableId' | 'configFileId' | 'subResourceType' | 'subResourceId'
+    | 'variableId'
+    | 'configFileId'
+    | 'childSubResourceType'
+    | 'childSubResourceId'
+    | 'subResourceType'
+    | 'subResourceId'
+    | 'resourceType'
+    | 'resourceId'
   >
 }) {
-  const { subResourceType } = params
-  if (!isDefined(subResourceType))
-    return params.variableId || params.configFileId
+  const VARIABLE_RESOURCE_TYPES = [
+    'variables',
+    'files',
+  ]
+
+  const resourceType = params.resourceType as ResourceTypePlural | undefined
+  if (isDefined(resourceType) && VARIABLE_RESOURCE_TYPES.includes(resourceType))
+    return params.resourceId
+
+  const subResourceType = params.subResourceType as
+    | ResourceTypePlural
+    | undefined
   if (
-    [
-      'variables',
-      'files',
-    ].includes(subResourceType)
+    isDefined(subResourceType) &&
+    VARIABLE_RESOURCE_TYPES.includes(subResourceType)
   )
     return params.subResourceId
-  return undefined
+
+  const childSubResourceType = params.childSubResourceType as
+    | ResourceTypePlural
+    | undefined
+  if (
+    isDefined(childSubResourceType) &&
+    VARIABLE_RESOURCE_TYPES.includes(childSubResourceType)
+  )
+    return params.childSubResourceId
+
+  return params.variableId || params.configFileId
+}
+
+function getApplicationIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    | 'applicationId'
+    | 'parentResourceType'
+    | 'parentResourceId'
+    | 'resourceType'
+    | 'resourceId'
+  >
+}) {
+  const resourceType = params.resourceType as ResourceTypePlural | undefined
+  if (isDefined(resourceType) && resourceType === 'applications')
+    return params.resourceId
+
+  const parentResourceType = params.parentResourceType as
+    | ResourceTypePlural
+    | undefined
+  if (isDefined(parentResourceType) && parentResourceType === 'applications')
+    return params.parentResourceId
+
+  return params.applicationId
 }
 
 const useApplicationBreadcrumb = (
@@ -2956,7 +2475,7 @@ const useApplicationBreadcrumb = (
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const pipelineId = getPipelineIdFromParams({ params: urlParams })
   const variableId = getVariableIdFromParams({ params: urlParams })
-  const applicationId = urlParams.applicationId || urlParams.resourceId
+  const applicationId = getApplicationIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
@@ -2974,7 +2493,6 @@ const useApplicationBreadcrumb = (
     int(applicationId),
     breadcrumbFetchOptions
   )
-  const { data: staticApplicationData } = useStaticResourceType('applications')
 
   const sslCertificate = application?.ssl_certificates?.at(0)
   const sslCertificateId = sslCertificate
@@ -3001,7 +2519,6 @@ const useApplicationBreadcrumb = (
       application,
       isProjectOwner:
         !!project && !!profile && project.created_by_user?.id === profile.id,
-      applicationId: applicationId ? String(applicationId) : '',
       projectId: projectId ? String(projectId) : '',
       environmentId: environmentId ? String(environmentId) : '',
     })
@@ -3019,41 +2536,7 @@ const useApplicationBreadcrumb = (
         configFileName: variable?.key ?? 'Configuration file',
         variableName: variable?.key ?? 'Variable',
         application,
-        variable,
         userPermissions: environment?.current_user_permissions ?? [],
-        pipeline,
-        resourcesCanBeLinkedTo:
-          staticApplicationData?.can_be_parent_of
-            .concat(staticApplicationData.can_be_child_of)
-            .filter(({ can_be_linked }) => can_be_linked)
-            /**
-             * TODO: remove this filter when API is able to list ssl certificates from environment
-             *
-             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
-             */
-            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
-            .map(
-              ({
-                resource_type,
-                resource_type_human_readable,
-                resource_type_human_readable_plural,
-              }) => ({
-                resourceTypePlural: `${resource_type}s`,
-                resourceTypeHumanReadablePlural:
-                  resource_type_human_readable_plural ??
-                  `${resource_type_human_readable}s`,
-              })
-            )
-            .sort(
-              (
-                { resourceTypeHumanReadablePlural: left },
-                { resourceTypeHumanReadablePlural: right }
-              ) => {
-                if (left < right) return -1
-                if (left > right) return 1
-                return 0
-              }
-            ) ?? [],
       }),
       path: location.pathname,
     })

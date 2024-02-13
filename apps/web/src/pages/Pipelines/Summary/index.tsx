@@ -1,23 +1,14 @@
 import React from 'react'
 
-import { useNavigate, useParams } from '@reach/router'
+import { useNavigate } from '@reach/router'
 import path from 'path'
 
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import { RESOURCE_SCHEMAS } from 'src/components/ResourceSummaryTable/constants'
+import type { RouteParams } from 'src/constants/routes'
 import usePagination from 'src/hooks/usePagination'
-import type { Params as RouteParams } from 'src/redux/routes/reducer'
 import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
-
-function PipelinesSummaryPage() {
-  const params =
-    useParams<
-      Omit<React.ComponentPropsWithoutRef<typeof PipelinesSummaryTable>, 'showOnlyDeployAction'>
-    >()
-
-  return <PipelinesSummaryTable {...params} />
-}
 
 type PipelinesSummaryTableProps = Pick<
   RouteParams,
@@ -86,10 +77,7 @@ function PipelinesSummaryTable({
     <ResourceSummaryTable
       resourceType="pipeline"
       data={tableData ?? []}
-      basePath={path.join(
-        basePath,
-        showOnlyDeployAction ? 'pipelines' : '',
-      )}
+      basePath={path.join(basePath, showOnlyDeployAction ? 'pipelines' : '')}
       navigateCallback={navigateCallback}
       pageCount={pipelines?.pageCount}
       isLoading={isLoading}
@@ -97,7 +85,7 @@ function PipelinesSummaryTable({
       schema={
         showOnlyDeployAction
           ? {
-              ...RESOURCE_SCHEMAS["pipeline"],
+              ...RESOURCE_SCHEMAS['pipeline'],
               actions: { manage: true, deploy: true, remove: true },
             }
           : undefined
@@ -106,4 +94,4 @@ function PipelinesSummaryTable({
   )
 }
 
-export { PipelinesSummaryPage, PipelinesSummaryTable }
+export { PipelinesSummaryTable }

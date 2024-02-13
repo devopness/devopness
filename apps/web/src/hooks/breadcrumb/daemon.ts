@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -16,12 +15,11 @@ import {
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
 import useDaemon from 'src/services/hooks/daemon'
 import useEnvironment from 'src/services/hooks/environment'
-import type { PipelineActions } from 'src/services/hooks/pipeline'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
@@ -31,7 +29,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/run-pipeline[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/actions[/]?$',
@@ -40,7 +37,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/daemons[/]?$',
@@ -59,19 +55,8 @@ interface DataProps {
   data: GetStaticDataType
   pipelineId: string
   pipelineName: string
-  pipeline:
-    | (ReturnType<typeof usePipeline>['data'] & {
-        actions: PipelineActions
-      })
-    | undefined
-  daemon: SdkModels.Daemon | undefined
-  userPermissions: string[]
   daemonId: string
   daemonName: string
-  resourcesCanBeLinkedTo: {
-    resourceTypePlural: string
-    resourceTypeHumanReadablePlural: string
-  }[]
 }
 
 interface BreadcrumbList {
@@ -174,10 +159,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
-            },
             edit: true,
             remove: true,
           },
@@ -212,9 +193,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
-              link: {
-                url: path.join(data.navigateBasePath, daemonId, 'pipelines'),
-              },
               list: [
                 {
                   label: 'Add Pipeline',
@@ -232,47 +210,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Run Pipeline', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines[/]?$',
-      data: ({ daemonId, data, daemonName }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbDaemons,
-          subcrumbs: [
-            {
-              label: daemonName,
-              list: [
-                {
-                  label: 'All Daemons',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add Daemon',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, daemonId),
-              },
-            },
-            { label: 'Pipelines', list: [] },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD PIPELINE',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, daemonId, 'pipelines', 'add')
-              ),
-            },
-          ],
         },
       }),
     },
@@ -303,11 +240,8 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'All Pipelines',
+              label: 'Pipelines',
               list: [],
-              link: {
-                url: path.join(data.navigateBasePath, daemonId, 'pipelines'),
-              },
             },
             { label: 'Add', list: [] },
           ],
@@ -345,12 +279,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -377,7 +305,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              label: 'STEPS',
+              label: 'steps',
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
@@ -421,12 +349,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -486,12 +408,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -524,14 +440,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps[/]?$',
-      data: ({
-        daemonId,
-        pipelineId,
-        data,
-        daemonName,
-        pipelineName,
-        pipeline,
-      }) => ({
+      data: ({ daemonId, pipelineId, data, daemonName, pipelineName }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/pipelines/[0-9]+/steps[/]?$',
         meta: {
@@ -557,12 +466,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -592,7 +495,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           submenu: { deploy: true },
           submenuButtons: [
             {
-              label: 'ADD STEP',
+              label: 'add step',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(location.pathname, 'add')),
             },
@@ -629,12 +532,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -707,12 +604,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -788,12 +679,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, daemonId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -872,77 +757,10 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  daemonId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Link', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
-      data: ({ daemonId, data, daemonName, resourcesCanBeLinkedTo }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+/linked-resources[/]?$',
-        meta: {
-          breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbDaemons,
-          subcrumbs: [
-            {
-              label: daemonName,
-              list: [
-                {
-                  label: 'All daemons',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add daemon',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, daemonId),
-              },
-            },
-            { label: 'Linked resources', list: [] },
-          ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'LINK TO',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeLinkedTo.length === 0,
-              tooltip:
-                resourcesCanBeLinkedTo.length === 0
-                  ? {
-                      value: 'This resource does not support linking resources',
-                    }
-                  : undefined,
-              list: resourcesCanBeLinkedTo.map(
-                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
-                  label: resourceTypeHumanReadablePlural,
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      daemonId,
-                      'linked-resources',
-                      'link',
-                      resourceTypePlural
-                    )
-                  ),
-                })
-              ),
-            },
-          ],
         },
       }),
     },
@@ -975,13 +793,6 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  daemonId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Unlink', list: [] },
           ],
@@ -1035,7 +846,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'Actions',
+              label: 'actions',
               borderColor: getColor('tailwind.cyan.950'),
               color: getColor('tailwind.cyan.950'),
               typeAction: SubMenuButtonType.Link,
@@ -1043,7 +854,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
-              label: 'ADD DAEMON',
+              label: 'add daemon',
               backgroundColor: getColor('tailwind.cyan.950'),
               borderColor: getColor('tailwind.cyan.950'),
               typeAction: SubMenuButtonType.Link,
@@ -1145,12 +956,10 @@ export const useDaemonsBreadcrumb = (
   )
   const { data: daemon } = useDaemon(int(daemonId), breadcrumbFetchOptions)
   const { setBreadcrumb } = useBreadcrumb()
-  const { data: pipeline, addPipelineAction } = usePipeline(
+  const { data: pipeline } = usePipeline(
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: staticDaemonData } = useStaticResourceType('daemons')
-
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
       location.pathname.match(route)
@@ -1175,44 +984,9 @@ export const useDaemonsBreadcrumb = (
       ...currentOptions.data({
         daemonId: daemonId ? String(daemonId) : '',
         data: genericData,
-        daemon,
-        userPermissions: environment?.current_user_permissions ?? [],
         daemonName: daemon?.name ?? 'Daemon',
         pipelineId: pipelineId ? String(pipelineId) : '',
         pipelineName: pipeline?.name ?? 'Pipeline',
-        pipeline: { ...pipeline, actions: { addPipelineAction } },
-        resourcesCanBeLinkedTo:
-          staticDaemonData?.can_be_parent_of
-            .concat(staticDaemonData.can_be_child_of)
-            .filter(({ can_be_linked }) => can_be_linked)
-            /**
-             * TODO: remove this filter when API is able to list ssl certificates from environment
-             *
-             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
-             */
-            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
-            .map(
-              ({
-                resource_type,
-                resource_type_human_readable,
-                resource_type_human_readable_plural,
-              }) => ({
-                resourceTypePlural: `${resource_type}s`,
-                resourceTypeHumanReadablePlural:
-                  resource_type_human_readable_plural ??
-                  `${resource_type_human_readable}s`,
-              })
-            )
-            .sort(
-              (
-                { resourceTypeHumanReadablePlural: left },
-                { resourceTypeHumanReadablePlural: right }
-              ) => {
-                if (left < right) return -1
-                if (left > right) return 1
-                return 0
-              }
-            ) ?? [],
       }),
       path: location.pathname,
     })

@@ -19,7 +19,7 @@ export const useTeamMember = (
     setIsRemoving,
   ] = useState(false)
 
-  const { data, error } = useSWR<ApiResponse<SdkModels.Member>>(
+  const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Member>>(
     teamId && teamMemberId
       ? [
           teamId,
@@ -68,6 +68,7 @@ export const useTeamMember = (
     // to pick some example, see src/services/hooks/variable.ts
     isSubmitting: isRemoving,
     isRemoving,
+    isValidating,
     remove,
   }
 }

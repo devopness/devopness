@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
 
 import type { BreadcrumbsStyleType } from '../breadcrumb'
@@ -17,9 +16,10 @@ import {
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { getVariableIdFromParams } from 'src/hooks/breadcrumb/application'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
@@ -28,18 +28,19 @@ import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 
 const ROUTES = [
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/actions[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/run-pipeline[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+[/]?$',
@@ -49,11 +50,6 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
@@ -69,10 +65,6 @@ interface GetStaticData {
 
 interface dataProps {
   data: GetStaticData
-  service: SdkModels.Service | undefined
-  variable: SdkModels.Variable | undefined
-  pipeline: SdkModels.Pipeline | undefined
-  userPermissions: string[]
   pipelineId: string
   pipelineName: string
   environmentId: string
@@ -82,10 +74,6 @@ interface dataProps {
   variableKey: string
   configFileId: string
   configFileKey: string
-  resourcesCanBeLinkedTo: {
-    resourceTypePlural: string
-    resourceTypeHumanReadablePlural: string
-  }[]
 }
 
 interface BreadcrumbList {
@@ -197,12 +185,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               restart: true,
               previousActions: true,
             },
-            settings: {
-              pipelines: true,
-              linked_resources: true,
-              configuration_files: true,
-              variables: true,
-            },
             edit: false,
             remove: true,
           },
@@ -237,47 +219,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
-              },
-            },
-            { label: 'Pipelines', list: [] },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD PIPELINE',
-              buttonType: ButtonType.Primary,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId, 'pipelines', 'add')
-              ),
-            },
-          ],
-        },
-      }),
-    },
-    {
-      regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/run-pipeline[/]?$',
       data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
         regex:
@@ -304,9 +245,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
-              link: {
-                url: path.join(data.navigateBasePath, serviceId, 'pipelines'),
-              },
               list: [
                 {
                   label: 'Add Pipeline',
@@ -363,12 +301,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -395,7 +327,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               typeAction: SubMenuButtonType.Link,
               buttonType: ButtonType.OutlinedSecondary,
-              label: 'STEPS',
+              label: 'steps',
               onClick: navigateTo(
                 path.join(
                   data.navigateBasePath,
@@ -445,12 +377,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -524,12 +450,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -583,12 +503,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -648,9 +562,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Pipelines',
               list: [],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId, 'pipelines'),
-              },
             },
             { label: 'Add', list: [] },
           ],
@@ -694,12 +605,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -728,7 +633,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           submenu: { deploy: true },
           submenuButtons: [
             {
-              label: 'ADD STEP',
+              label: 'add step',
               typeAction: SubMenuButtonType.Link,
               onClick: navigateTo(path.join(location.pathname, 'add')),
             },
@@ -771,12 +676,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -856,12 +755,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'pipelines')
-                  ),
-                },
-                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -874,7 +767,12 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
               link: {
-                url: path.join(data.navigateBasePath, serviceId, 'pipelines'),
+                url: path.join(
+                  data.navigateBasePath,
+                  serviceId,
+                  'pipelines',
+                  pipelineId
+                ),
               },
             },
             {
@@ -928,82 +826,10 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Link', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        resourcesCanBeLinkedTo,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
-              },
-            },
-            { label: 'Linked resources', list: [] },
-          ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'LINK TO',
-              buttonType: ButtonType.OutlinedAuxiliary,
-              typeAction: SubMenuButtonType.Dropdown,
-              disabled: resourcesCanBeLinkedTo.length === 0,
-              tooltip:
-                resourcesCanBeLinkedTo.length === 0
-                  ? {
-                      value: 'This resource does not support linking resources',
-                    }
-                  : undefined,
-              list: resourcesCanBeLinkedTo.map(
-                ({ resourceTypePlural, resourceTypeHumanReadablePlural }) => ({
-                  label: resourceTypeHumanReadablePlural,
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'linked-resources',
-                      'link',
-                      resourceTypePlural
-                    )
-                  ),
-                })
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1036,13 +862,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Linked resources',
               list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'linked-resources'
-                ),
-              },
             },
             { label: 'Unlink', list: [] },
           ],
@@ -1099,7 +918,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenuButtons: [
             {
-              label: 'Actions',
+              label: 'actions',
               borderColor: getColor('tailwind.brown.400'),
               color: getColor('tailwind.brown.400'),
               typeAction: SubMenuButtonType.Link,
@@ -1107,7 +926,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
             },
             {
-              label: 'ADD SERVICE',
+              label: 'add service',
               backgroundColor: getColor('tailwind.brown.400'),
               borderColor: getColor('tailwind.brown.400'),
               typeAction: SubMenuButtonType.Link,
@@ -1192,50 +1011,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
       }),
     },
     {
-      regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
-              },
-            },
-            {
-              label: 'Configuration files',
-              list: [],
-            },
-          ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'ADD CONFIGURATION FILE',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId, 'files', 'add')
-              ),
-            },
-          ],
-        },
-      }),
-    },
-    {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
       data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
@@ -1256,7 +1031,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Add service',
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                   active: true,
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
               ],
               link: {
@@ -1266,9 +1041,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Configuration files',
               list: [],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId, 'files'),
-              },
             },
             { label: 'Add', list: [] },
           ],
@@ -1298,11 +1070,20 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              onClick: navigateTo(path.join(data.navigateBasePath, serviceId)),
+              link: {
+                url: path.join(data.navigateBasePath, serviceId),
+              },
             },
             {
               label: configFileKey,
-              list: [],
+              list: [
+                {
+                  label: 'Add configuration file',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, serviceId, 'files', 'add')
+                  ),
+                },
+              ],
             },
           ],
           submenu: {
@@ -1340,7 +1121,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -1353,7 +1134,14 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: configFileKey,
-              list: [],
+              list: [
+                {
+                  label: 'Add configuration file',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, serviceId, 'files', 'add')
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1394,7 +1182,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add application',
@@ -1407,7 +1195,14 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: configFileKey,
-              list: [],
+              list: [
+                {
+                  label: 'Add configuration file',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, serviceId, 'files', 'add')
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1420,50 +1215,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             { label: 'Remove', list: [] },
           ],
           submenuButtons: [],
-        },
-      }),
-    },
-    {
-      regex:
-        '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                  activeColor: getColor('navigationActivePage'),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
-              },
-            },
-            {
-              label: 'Variables',
-              list: [],
-            },
-          ],
-          submenuButtons: [
-            {
-              label: 'ADD VARIABLE',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, serviceId, 'variables', 'add')
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1488,7 +1239,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Add service',
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                   active: true,
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
               ],
               link: {
@@ -1498,9 +1249,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: 'Variables',
               list: [],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId, 'variables'),
-              },
             },
             { label: 'Add', list: [] },
           ],
@@ -1530,11 +1278,25 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              onClick: navigateTo(path.join(data.navigateBasePath, serviceId)),
+              link: {
+                url: path.join(data.navigateBasePath, serviceId),
+              },
             },
             {
               label: variableKey,
-              list: [],
+              list: [
+                {
+                  label: 'Add variable',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      serviceId,
+                      'variables',
+                      'add'
+                    )
+                  ),
+                },
+              ],
             },
           ],
           submenu: {
@@ -1572,7 +1334,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add service',
@@ -1585,7 +1347,19 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: variableKey,
-              list: [],
+              list: [
+                {
+                  label: 'Add variable',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      serviceId,
+                      'variables',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1626,7 +1400,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('navigationActivePage'),
+                  activeColor: getColor('tailwind.blue.250'),
                 },
                 {
                   label: 'Add service',
@@ -1639,7 +1413,19 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: variableKey,
-              list: [],
+              list: [
+                {
+                  label: 'Add variable',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      serviceId,
+                      'variables',
+                      'add'
+                    )
+                  ),
+                },
+              ],
               link: {
                 url: path.join(
                   data.navigateBasePath,
@@ -1664,11 +1450,14 @@ export const useServiceBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const variableId =
-    urlParams.subResourceType && urlParams.subResourceType !== 'pipelines'
-      ? urlParams.subResourceId
-      : urlParams.configFileId || urlParams.variableId
-  const serviceId = urlParams.serviceId || urlParams.resourceId
+  const variableId = getVariableIdFromParams({ params: urlParams })
+  const serviceId =
+    urlParams.serviceId ??
+    (urlParams.parentResourceType === 'services'
+      ? urlParams.parentResourceId
+      : urlParams.resourceType === 'services'
+        ? urlParams.resourceId
+        : undefined)
   const pipelineId = urlParams.pipelineId || urlParams.subResourceId
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
@@ -1685,7 +1474,6 @@ export const useServiceBreadcrumb = (
     breadcrumbFetchOptions
   )
   const { setBreadcrumb } = useBreadcrumb()
-  const { data: staticServiceData } = useStaticResourceType('services')
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -1710,8 +1498,6 @@ export const useServiceBreadcrumb = (
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
-        service,
-        variable,
         pipelineId: pipelineId ?? '',
         environmentId: environmentId ? String(environmentId) : '',
         serviceId: serviceId ? String(serviceId) : '',
@@ -1721,40 +1507,6 @@ export const useServiceBreadcrumb = (
         variableKey: variable?.key ?? 'Variable',
         configFileKey: variable?.key ?? 'Configuration File',
         pipelineName: pipeline?.name ?? 'Pipeline',
-        pipeline,
-        userPermissions: environment?.current_user_permissions ?? [],
-        resourcesCanBeLinkedTo:
-          staticServiceData?.can_be_parent_of
-            .concat(staticServiceData.can_be_child_of)
-            .filter(({ can_be_linked }) => can_be_linked)
-            /**
-             * TODO: remove this filter when API is able to list ssl certificates from environment
-             *
-             * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
-             */
-            .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
-            .map(
-              ({
-                resource_type,
-                resource_type_human_readable,
-                resource_type_human_readable_plural,
-              }) => ({
-                resourceTypePlural: `${resource_type}s`,
-                resourceTypeHumanReadablePlural:
-                  resource_type_human_readable_plural ??
-                  `${resource_type_human_readable}s`,
-              })
-            )
-            .sort(
-              (
-                { resourceTypeHumanReadablePlural: left },
-                { resourceTypeHumanReadablePlural: right }
-              ) => {
-                if (left < right) return -1
-                if (left > right) return 1
-                return 0
-              }
-            ) ?? [],
       }),
       path: location.pathname,
     })

@@ -9,11 +9,9 @@ const New = lazy(() =>
 const Edit = lazy(() =>
   import('./Edit').then((module) => ({ default: module.EditApplication }))
 )
-const Details = lazy(() => import('./Details'))
 
 export default {
   Summary,
   New,
   Edit,
-  Details,
 }

@@ -10,9 +10,9 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
+import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import type { Params } from 'src/redux/routes/reducer'
 import useAction from 'src/services/hooks/action'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
