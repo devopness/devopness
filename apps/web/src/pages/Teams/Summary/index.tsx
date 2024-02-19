@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import path from 'path'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
@@ -112,7 +113,7 @@ function TeamSummary({ projectId }: TeamProps) {
       const newTeamsCardData =
         teams?.map((team) => ({
           title: team.name,
-          pathViewModules: `/projects/${projectId}/teams/${team.id}/members`,
+          pathViewModules: path.join('/projects', projectId, '/teams', String(team.id)),
         })) || []
 
       setTeamCardData(newTeamsCardData)

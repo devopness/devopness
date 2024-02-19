@@ -12,3 +12,5 @@ export * as cloudProviderOptionsStaticHandlers from './static/cloud-provider-opt
 export * as cronJobOptionsStaticHandlers from './static/cronjob-options/handlers'
 export * as serviceOptionsStaticHandlers from './static/service-options/handlers'
 export * as resourceTypesOptionsStaticHandlers from './static/resource-types/handlers'
+export * as teamMembersHandlers from './teams/members/handlers'
+export * as pipelineHandlers from './pipelines/handlers'

@@ -193,7 +193,7 @@ function RouteWrapper({ Component, fallback, ...props }) {
   // It was supposed to use the useParams hook, but it returns null
   // on PrivatePage component, it's recommended to migrate to
   // react router v6
-  if(JSON.stringify(paramsRedux) !== JSON.stringify(params)){
+  if (JSON.stringify(paramsRedux) !== JSON.stringify(params)) {
     setPath(params)
   }
 
@@ -526,9 +526,31 @@ function Router() {
                   />
 
                   <RouteWrapper
+                    path="/"
+                    Component={Teams.Details}
+                    fallback={<ViewDetailsLoading />}
+                  />
+
+                  <RouteWrapper
                     path="/edit"
                     Component={Teams.Edit}
                     fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                  />
+
+                  <RouteWrapper
+                    path="/invitations/"
+                    Component={Teams.MembersInvitationSummary}
+                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                  />
+
+                  <RouteWrapper
+                    path="/invitations/add/"
+                    Component={Teams.MembersNew}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
                   />
 
                   <PrivateRouteWrapper
@@ -544,21 +566,6 @@ function Router() {
                       path="/:teamMemberId"
                       Component={Resources.Details}
                       fallback={<ViewDetailsLoading />}
-                    />
-                    <RouteWrapper
-                      path="/add/"
-                      Component={Teams.MembersNew}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-
-                    <RouteWrapper
-                      path="/invitations/"
-                      Component={Teams.MembersInvitationSummary}
-                      fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                     />
                   </PrivateRouteWrapper>
                 </PrivateRouteWrapper>

@@ -27,7 +27,12 @@ type Operation =
  */
 type Permission = `${ResourceType}:${Operation}`
 
-function useUserPermissions() {
+type UseUserPermissionsProps = {
+  shouldFetch?: boolean
+}
+function useUserPermissions(
+  { shouldFetch }: UseUserPermissionsProps = { shouldFetch: true }
+) {
   const { routes } = useRoutes()
   const environmentId =
     routes.params?.environmentId ??
@@ -35,9 +40,12 @@ function useUserPermissions() {
       ? routes.params?.collectionId
       : undefined)
 
-  const { data: environment, isLoading } = useEnvironment(int(environmentId), {
-    revalidateOnFocus: true,
-  })
+  const { data: environment, isLoading } = useEnvironment(
+    shouldFetch ? int(environmentId) : undefined,
+    {
+      revalidateOnFocus: true,
+    }
+  )
 
   const userPermissions = environment?.current_user_permissions ?? []
 

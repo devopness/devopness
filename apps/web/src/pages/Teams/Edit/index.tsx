@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
+
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Text, Label, Input, Container, Button } from 'src/components/Forms'
 import Alert from 'src/components/Forms/Alert'
 import LoadingForm from 'src/components/Forms/Loading'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
@@ -22,13 +24,14 @@ interface FormData {
   name: string
 }
 
-interface EditTeamProps {
+interface EditTeamParams {
   teamId: string
   projectId: string
 }
 
-const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
-  const { navigate } = useLocation()
+function EditTeam() {
+  const { projectId, teamId } = useParams<EditTeamParams>()
+  const navigate = useNavigate()
   const { notifySuccess } = useNotifications()
   const [
     formError,
@@ -50,7 +53,7 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   useEffect(() => {
     if (profile && project) {
       if (profile.id !== project.created_by_user?.id) {
-        navigate(`/projects/${projectId}/environments/`)
+        navigate(path.join('/projects', projectId, '/environments'))
       }
     }
   }, [
@@ -78,7 +81,7 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
   const backToTeamsList = (): void => {
-    navigate(`/projects/${projectId}/teams/${teamId}/members`)
+    navigate(path.join('/projects', projectId, '/teams', teamId))
   }
 
   interface onSubmitProps {
@@ -167,4 +170,4 @@ const EditTeam = ({ teamId, projectId }: EditTeamProps) => {
   )
 }
 
-export default EditTeam
+export { EditTeam }

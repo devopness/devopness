@@ -69,6 +69,7 @@ function checkPermission({
     'team-membership',
     'role',
     'member',
+    'team',
   ] satisfies Array<ResourceTypeFromUrl>
 
   if (
@@ -110,7 +111,9 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   })
   const { data: isProjectOwner } = useIsProjectOwner()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
-  const { isUserAllowedTo } = useUserPermissions()
+  const { isUserAllowedTo } = useUserPermissions({
+    shouldFetch: isDefined(params?.environmentId),
+  })
   const { isPolling, startPolling, stopPolling } = useActions()
   const { profile, fetchProfile } = useProfile()
   /** call old breadcrumb hook while transitioning to the new pattern
@@ -206,11 +209,10 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                           message: `This ${lastSegmentResourceType} has no settings`,
                         }
                       : resourceType === 'environment' && !isProjectOwner
-                        ? {
-                            message:
-                              'Only the owner of the project can manage.',
-                          }
-                        : undefined,
+                      ? {
+                          message: 'Only the owner of the project can manage.',
+                        }
+                      : undefined,
                 }
               : undefined
           }

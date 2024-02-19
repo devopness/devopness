@@ -27,7 +27,6 @@ import { useServiceBreadcrumb } from 'src/hooks/breadcrumb/service'
 import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/sourceProvider'
 import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
 import { breadcrumb as teamInvitationsBreadcrumbs } from 'src/hooks/breadcrumb/teamInvitation'
-import { useTeamMemberBreadcrumb } from 'src/hooks/breadcrumb/teamMember'
 import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
@@ -96,11 +95,6 @@ const useBreadcrumbGeneration = () => {
     return params || {}
   }
 
-  useTeamBreadcrumb(
-    filterParams(params, { collection: 'teams' }),
-    profile,
-    location
-  )
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
   useProjectsBreadcrumb(params || {}, location)
@@ -213,22 +207,15 @@ const useBreadcrumbGeneration = () => {
   useTeamBreadcrumb(
     filterParams(params, {
       collection: 'teams',
+      resourceTypes: [
+        'members',
+      ],
     }),
     profile,
     location
   )
   useRoleBreadcrumb(
     filterParams(params, { collection: 'roles' }),
-    profile,
-    location
-  )
-  useTeamMemberBreadcrumb(
-    filterParams(params, {
-      collection: 'teams',
-      resourceTypes: [
-        'members',
-      ],
-    }),
     profile,
     location
   )

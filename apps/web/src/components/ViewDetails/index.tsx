@@ -77,6 +77,10 @@ type ViewDetailsProps = {
   }[]
 }
 
+type Details = React.ComponentPropsWithoutRef<
+  typeof ViewDetails
+>['data'][number]
+
 function ViewDetails({ data }: ViewDetailsProps) {
   return (
     <Container>
@@ -107,3 +111,4 @@ function ViewDetails({ data }: ViewDetailsProps) {
 }
 
 export { ViewDetails }
+export type { Details }

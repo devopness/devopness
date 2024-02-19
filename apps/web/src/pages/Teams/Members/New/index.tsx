@@ -3,6 +3,8 @@ import type { SubmitHandler } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { useNavigate, useParams } from '@reach/router'
+import path from 'path'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import {
@@ -16,22 +18,22 @@ import {
 import LoadingForm from 'src/components/Forms/Loading'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import useTeam from 'src/services/hooks/team'
 import int from 'src/utils/int'
 
-interface NewMemberProps {
+type NewMemberParams = {
   teamId: string
   projectId: string
 }
 
-const NewMember = ({ teamId, projectId }: NewMemberProps) => {
+function NewMember() {
   const { register, handleSubmit, formState, setError } =
     useForm<SdkModels.InvitationTeamCreate>()
   const { notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
+  const { projectId, teamId } = useParams<NewMemberParams>()
+  const navigate = useNavigate()
   const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
   const [
     formError,
@@ -50,7 +52,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   useEffect(() => {
     if (profile && project) {
       if (profile.id !== project.created_by_user?.id) {
-        navigate(`/projects/${projectId}/environments/`)
+        navigate(path.join('/projects', projectId, '/environments'))
       }
     }
   }, [
@@ -60,8 +62,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
     projectId,
   ])
 
-  const backToMembersList = () => navigate(`../members`)
-  const backToInvitationsList = () => navigate(`./invitations`)
+  const backToInvitationsList = () => navigate(`../invitations`)
 
   const submitForm: SubmitHandler<SdkModels.InvitationTeamCreate> = async (
     newInvitation
@@ -116,8 +117,8 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
       ) : (
         <form onSubmit={handleSubmit(submitForm)}>
           <Text
-            title="Add member to team"
-            subTitle={`Inform the future member mail. Even if this user has an account or is new on Devopness he will need to follow the instructions in the invitation sent by mail.`}
+            title="Invite member to team"
+            subTitle="Inform the future member mail. Even if this user has an account or is new on Devopness he will need to follow the instructions in the invitation sent by mail."
           />
           <Label value="Email" />
           <Input
@@ -132,7 +133,7 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
               <Button
                 type="button"
                 buttonType="outlinedSecondary"
-                onClick={backToMembersList}
+                onClick={backToInvitationsList}
                 disabled={isSendingInvitation}
               >
                 CANCEL
@@ -154,4 +155,4 @@ const NewMember = ({ teamId, projectId }: NewMemberProps) => {
   )
 }
 
-export default NewMember
+export { NewMember }
