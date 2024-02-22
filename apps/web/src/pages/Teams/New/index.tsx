@@ -111,6 +111,7 @@ const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
           <Input
             type="text"
             name="name"
+            placeholder="Developers"
             error={formState.errors?.name}
             inputref={register({ required: true })}
           />

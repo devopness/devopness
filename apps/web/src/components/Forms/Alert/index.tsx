@@ -1,7 +1,7 @@
 import React from 'react'
 
-import iconLoader from '../../../helpers/iconLoader'
 import { Wrapper, WrapperContent, Icon, Label } from './styled'
+import iconLoader from 'src/helpers/iconLoader'
 
 type AlertProps = {
   type: 'error' | 'success' | 'warning'
@@ -19,13 +19,15 @@ const iconByTypes = (type: 'error' | 'success' | 'warning') => {
   }
 }
 
-const Alert = (props: AlertProps) => (
-  <Wrapper>
-    <WrapperContent type={props.type}>
-      <Icon type={props.type}>{iconByTypes(props.type)}</Icon>
-      <Label className="translate">{props.alertDescription}</Label>
-    </WrapperContent>
-  </Wrapper>
-)
+function Alert(props: AlertProps) {
+  return (
+    <Wrapper>
+      <WrapperContent type={props.type}>
+        <Icon type={props.type}>{iconByTypes(props.type)}</Icon>
+        <Label className="translate">{props.alertDescription}</Label>
+      </WrapperContent>
+    </Wrapper>
+  )
+}
 
 export default React.memo(Alert)

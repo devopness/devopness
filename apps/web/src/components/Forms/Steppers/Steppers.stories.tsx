@@ -59,9 +59,11 @@ Default.args = {
 
   error: {
     message: 'error message',
-    errors: [
-      { validate: 'not possible' },
-    ],
+    errors: {
+      validate: [
+        'not possible',
+      ],
+    },
   },
 }
 export const CustomConfirmationButton = Template.bind({})
@@ -82,8 +84,10 @@ CustomConfirmationButton.args = {
   },
   error: {
     message: 'it is a error message',
-    errors: [
-      { validate: 'not possible' },
-    ],
+    errors: {
+      validate: [
+        'not possible',
+      ],
+    },
   },
 }

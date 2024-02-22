@@ -15,6 +15,7 @@ function FormStep() {
         key="project_name"
         name="name"
         type="text"
+        placeholder="Company X Project"
         error={errors?.name}
         inputref={register({ required: true })}
       />

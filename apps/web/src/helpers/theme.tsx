@@ -139,9 +139,10 @@ const theme = {
       },
       green: {
         600: '#0cd356', // success50
-        300: '#9eedbb',
+        300: '#9eedbb', // success40
         200: '#b6f2cc',
-        100: '#edf9ee',
+        150: '#cef6dd', // success20
+        100: '#edf9ee', // success10
       },
       orange: {
         600: '#ff8700',
@@ -153,10 +154,10 @@ const theme = {
         100: '#f2f1ff',
       },
       red: {
-        500: '#fd595c',
+        500: '#fd595c', // failed50
         400: '#f67771',
-        300: '#febdbe',
-        200: '#fecdce',
+        300: '#febdbe', // failed40
+        200: '#fecdce', // failed20
         100: '#ffe8e8',
         50: '#fff3f3',
       },
@@ -165,8 +166,11 @@ const theme = {
       yellow: {
         700: '#a39015',
         600: '#fab01c',
+        400: '#fdb762', // progress50
         300: '#fdd88e',
+        250: '#fee2c0', // progress40
         200: '#feebc6',
+        150: '#fff1e0', // progress20
         100: '#fffcf5',
       },
     },

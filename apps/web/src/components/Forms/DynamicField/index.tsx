@@ -16,6 +16,7 @@ interface MapFieldProps {
   type: FieldTypes
   name: string
   sensitive?: boolean
+  placeholder?: string
   label?: {
     value: string
     help?: boolean
@@ -27,6 +28,7 @@ interface MapFieldProps {
 export interface DynamicFieldProps {
   name: string
   sensitive?: boolean
+  placeholder?: string
   validation: {
     type: FieldTypes
     required: boolean
@@ -85,6 +87,7 @@ export const DynamicField = ({
   form,
   error,
   label,
+  placeholder,
 }: DynamicFieldProps) => {
   const validationMessage = `The ${label?.value} value must be between ${min} and ${max}`
   const validation = {
@@ -140,6 +143,7 @@ export const DynamicField = ({
             inputref={ref}
             error={error}
             sensitive={sensitive}
+            placeholder={placeholder}
             data-testid="rendered-field"
             {...props}
           />

@@ -3,60 +3,43 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
+import type { CredentialStepFormData } from './CredentialStep'
+import type { ProviderStepFormData } from './ProviderStep'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
-import useFormError from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import { CredentialStep } from 'src/pages/Profile/CloudProviders/New/CredentialStep'
 import type { CloudProviderOptions } from 'src/pages/Profile/CloudProviders/New/ProviderStep'
 import ProviderStep from 'src/pages/Profile/CloudProviders/New/ProviderStep'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 
-interface CloudProviderForm {
-  provider_code: {
-    label: string
-    value: string
-  }
-  name: string
-}
+type NewCloudProviderFormData = ProviderStepFormData & CredentialStepFormData
 
 function NewCloudProvider() {
-  const useFormMethods = useForm<CloudProviderForm>({ mode: 'onBlur' })
+  const useFormMethods = useForm<NewCloudProviderFormData>({ mode: 'onBlur' })
   const { location, navigate } = useLocation()
   const {
     fetchCloudProviders,
     staticData: { cloudProviders, loading },
   } = useStaticData()
 
-  const {
-    addCredential,
-    resetOpenedCredentialError,
-    resetOpenedCredentialSuccess,
-    openedCredential,
-  } = useCloudProviders()
+  const { addCredential, resetOpenedCredentialSuccess, openedCredential } =
+    useCloudProviders()
   const { notifySuccess } = useNotifications()
-
-  const fieldList = Object.keys(useFormMethods.getValues())
-
-  useFormError(
-    openedCredential.error,
-    useFormMethods.setError,
-    fieldList,
-    resetOpenedCredentialError
-  )
 
   useEffect(() => {
     fetchCloudProviders()
   }, [])
 
-  const providerCode = useFormMethods.getValues('provider_code')?.value
+  const providerCode = useFormMethods.getValues('cloud_provider_code')?.value
   const validCloudProviders =
     cloudProviders.providers?.filter(
-      ({ cloud_services }) => !!cloud_services?.length
-    ) || []
+      ({ cloud_services, settings }) =>
+        !!cloud_services?.length && !!settings?.credential?.length
+    ) ?? []
   const credentials =
     validCloudProviders.find((provider) => provider?.code === providerCode)
       ?.settings?.credential || []
@@ -68,7 +51,7 @@ function NewCloudProvider() {
       icon: code,
     })
   )
-  const steppersData: StepperDataProps<CloudProviderForm>[] = [
+  const steppersData: StepperDataProps<NewCloudProviderFormData>[] = [
     {
       label: 'Cloud Provider',
       component: (
@@ -78,7 +61,7 @@ function NewCloudProvider() {
         />
       ),
       validateFields: [
-        'provider_code',
+        'cloud_provider_code',
       ],
     },
     {
@@ -91,18 +74,18 @@ function NewCloudProvider() {
     },
   ]
 
-  const onSubmit = (data: CloudProviderForm): void => {
-    const { provider_code, name, ...credentialsData } = data
+  const onSubmit = (data: NewCloudProviderFormData): void => {
+    const { cloud_provider_code, name, ...credentialsData } = data
     const credentials = {
       credential: credentialsData,
     } as SdkModels.CredentialSetting
     const createCloudProvider: SdkModels.CredentialCloudProviderCreate = {
-      name: data.name,
+      name,
       settings: {
         credential: credentials.credential,
       },
     }
-    addCredential(data.provider_code.value, createCloudProvider)
+    addCredential(data.cloud_provider_code.value, createCloudProvider)
   }
 
   const onCancel = () => {

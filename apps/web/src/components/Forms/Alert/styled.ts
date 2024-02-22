@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor, getFont } from '../../../helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 type StyledProps = {
   type: string
@@ -9,33 +9,33 @@ type StyledProps = {
 const handleIconColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
-      return getColor('failed50')
+      return getColor('tailwind.red.500')
     case 'warning':
-      return getColor('progress50')
+      return getColor('tailwind.yellow.400')
     case 'success':
-      return getColor('success50')
+      return getColor('tailwind.green.600')
   }
 }
 
 const handleColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
-      return getColor('failed40')
+      return getColor('tailwind.red.300')
     case 'warning':
-      return getColor('progress40')
+      return getColor('tailwind.yellow.250')
     case 'success':
-      return getColor('success40')
+      return getColor('tailwind.green.300')
   }
 }
 
 const handleBackgroundColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
-      return getColor('failed20')
+      return getColor('tailwind.red.200')
     case 'warning':
-      return getColor('progress20')
+      return getColor('tailwind.yellow.150')
     case 'success':
-      return getColor('success20')
+      return getColor('tailwind.green.150')
   }
 }
 
@@ -67,7 +67,7 @@ export const Icon = styled.div<StyledProps>`
 `
 
 export const Label = styled.label`
-  color: ${getColor('secondary')};
+  color: ${getColor('tailwind.blue.950')};
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
   letter-spacing: 0;

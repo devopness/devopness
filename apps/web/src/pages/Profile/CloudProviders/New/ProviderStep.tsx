@@ -1,11 +1,13 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import type { OptionProps } from 'src/components/Forms'
 import { Text, Label, Select } from 'src/components/Forms'
 
-export interface CloudProviderOptions {
-  label: string
-  value: string
+type CloudProviderOptions = OptionProps<string>
+
+type ProviderStepFormData = {
+  cloud_provider_code: OptionProps<string>
 }
 
 interface ProviderProps {
@@ -13,8 +15,8 @@ interface ProviderProps {
   loadingProviders: boolean
 }
 
-const ProviderStep = ({ cloudProviders, loadingProviders }: ProviderProps) => {
-  const { formState, control } = useFormContext()
+function ProviderStep({ cloudProviders, loadingProviders }: ProviderProps) {
+  const { formState, control } = useFormContext<ProviderStepFormData>()
 
   return (
     <>
@@ -32,14 +34,14 @@ const ProviderStep = ({ cloudProviders, loadingProviders }: ProviderProps) => {
           <Select
             inputref={ref}
             options={cloudProviders}
-            error={formState.errors?.provider_code}
+            error={formState.errors?.cloud_provider_code}
             isLoading={loadingProviders}
             placeholder="Select..."
             {...controllerProps}
           />
         )}
-        name="provider_code"
-        key="provider_code"
+        name="cloud_provider_code"
+        key="cloud_provider_code"
         rules={{ required: true }}
         defaultValue={null}
       />
@@ -47,4 +49,5 @@ const ProviderStep = ({ cloudProviders, loadingProviders }: ProviderProps) => {
   )
 }
 
+export type { CloudProviderOptions, ProviderStepFormData }
 export default ProviderStep

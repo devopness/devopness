@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import type { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
+import type { SdkExceptions } from '@devopness/sdk-js'
 
 import { Container } from '../../../components/Forms'
 import type { StepperDataProps } from '../../../components/Forms/Steppers'
@@ -36,7 +36,7 @@ function DaemonForm({ projectId, environmentId }: DaemonProps) {
   const [
     errors,
     setErrors,
-  ] = useState<ErrorResponseData | undefined>(undefined)
+  ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
   const useFormMethods = useForm<DaemonFormProps>({ mode: 'onBlur' })
   const returnToDaemons = () =>
     navigate(`/projects/${projectId}/environments/${environmentId}/daemons/`)
@@ -55,7 +55,7 @@ function DaemonForm({ projectId, environmentId }: DaemonProps) {
         notifySuccess(`${data.name} created.`)
         actionId ? navigate(`/actions/${actionId}/`) : returnToDaemons()
       },
-      (err: ErrorResponseData) => {
+      (err) => {
         setErrors(err)
       }
     )

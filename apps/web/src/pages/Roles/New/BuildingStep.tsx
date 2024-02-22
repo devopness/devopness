@@ -20,6 +20,7 @@ const BuildingStep = () => {
         type="text"
         key="name"
         name="name"
+        placeholder="Manager"
         error={formState.errors?.name}
         inputref={register({ required: true })}
       />
@@ -29,6 +30,7 @@ const BuildingStep = () => {
         type="text"
         key="description"
         name="description"
+        placeholder="Add a description to this role"
         error={formState.errors?.description}
         inputref={register()}
       />

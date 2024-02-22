@@ -1,4 +1,4 @@
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -28,7 +28,7 @@ export const useDaemon = (
     environmentId: number,
     daemonData: SdkModels.DaemonEnvironmentCreate,
     callbackSuccess: (response: ApiResponse<SdkModels.Daemon>) => void,
-    callbackError?: (error: Error) => void
+    callbackError?: (error: SdkExceptions.ErrorResponseData) => void
   ) => {
     apiMutate(
       () =>
@@ -45,7 +45,7 @@ export const useDaemon = (
     daemonId: number,
     daemonData: SdkModels.DaemonUpdate,
     callbackSuccess: (response: ApiResponse<SdkModels.Daemon>) => void,
-    callbackError?: (error: Error) => void
+    callbackError?: (error: SdkExceptions.ErrorResponseData) => void
   ) => {
     apiMutate(
       () => devopnessApi.daemons.updateDaemon(daemonId, daemonData),

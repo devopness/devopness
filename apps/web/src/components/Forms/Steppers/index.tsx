@@ -29,13 +29,14 @@ import {
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import useFormError from 'src/hooks/useFormError'
+import { isDefined } from 'src/utils/type-guards'
 
 interface StyleStepIconProps {
   active: boolean
   icon: any
 }
 
-export interface StepperDataProps<T extends FieldValues> {
+interface StepperDataProps<T extends FieldValues> {
   /**
    * This property receives a description below the stage number,
    * helping to identify the stage of the form.
@@ -352,6 +353,25 @@ function StepForm<T extends FieldValues>({
 
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
     if (errors.message) {
+      const nonFormFieldErrorsMessage = isDefined(errors.errors)
+        ? Object.entries(errors.errors)
+            .filter(
+              ([
+                key,
+              ]) => !fieldList.includes(key)
+            )
+            .map(
+              ([
+                key,
+                errors,
+              ]) => (
+                <>
+                  {key}: {errors.join(', ')}
+                  <br />
+                </>
+              )
+            )
+        : undefined
       if (trackEvents) {
         Analytics.trackActionEvent('Form Error', {
           page_title: document.title,
@@ -362,7 +382,19 @@ function StepForm<T extends FieldValues>({
       return (
         <Alert
           type="error"
-          alertDescription={errors.message}
+          alertDescription={
+            <>
+              {errors.message}
+              {isDefined(nonFormFieldErrorsMessage) ? (
+                <>
+                  <br />
+                  {nonFormFieldErrorsMessage}
+                </>
+              ) : (
+                <></>
+              )}
+            </>
+          }
         />
       )
     }
@@ -395,13 +427,13 @@ function StepForm<T extends FieldValues>({
   ])
 
   useEffect(() => {
-    if (!hasSomeInputError) {
-      setFormError(null)
-    } else if (success !== null) {
-      setFormError(null)
-    } else if (error !== null) {
+    if (error !== null) {
       handleRedirectToStepWithError(error)
       setFormError(error)
+    } else if (success !== null) {
+      setFormError(null)
+    } else if (!hasSomeInputError) {
+      setFormError(null)
     }
   }, [
     error,
@@ -508,4 +540,5 @@ StepForm.defaultProps = {
   trackEvents: true,
 }
 
+export type { StepperDataProps }
 export default StepForm

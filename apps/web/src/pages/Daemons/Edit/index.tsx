@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import type { ErrorResponseData } from '@devopness/sdk-js/dist/common/Exceptions'
+import type { SdkExceptions } from '@devopness/sdk-js'
 
 import type { SelectOption } from './BuildingStep'
 import BuildingStep from './BuildingStep'
@@ -30,17 +30,13 @@ interface EditDaemonProps {
   daemonId: number
 }
 
-const EditDaemon = ({
-  projectId,
-  environmentId,
-  daemonId,
-}: EditDaemonProps) => {
+function EditDaemon({ projectId, environmentId, daemonId }: EditDaemonProps) {
   const { navigate } = useLocation()
   const { update, isUpdating } = useDaemon(daemonId)
   const [
     errors,
     setErrors,
-  ] = useState<ErrorResponseData | undefined>(undefined)
+  ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
   const { notifySuccess } = useNotifications()
   const useFormMethods = useForm<EditDaemonFormProps>({ mode: 'onBlur' })
   const returnToDaemon = () =>
@@ -65,7 +61,7 @@ const EditDaemon = ({
         notifySuccess(`${data.name} edited.`)
         actionId ? navigate(`/actions/${actionId}/`) : returnToDaemon()
       },
-      (err: ErrorResponseData) => {
+      (err) => {
         setErrors(err)
       }
     )

@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 
+import { isDefined } from 'src/utils/type-guards'
+
 type ErrorOption = {
   type: 'api'
   message: string
@@ -9,7 +11,7 @@ type ErrorOption = {
 }
 
 type ParseApiError = (
-  error: Error & {
+  error: SdkExceptions.ErrorResponseData & {
     status?: number
   }
 ) => {
@@ -17,13 +19,14 @@ type ParseApiError = (
   fieldError: [string, ErrorOption]
 }
 
-export const parseApiError: ParseApiError = (error) => {
+const parseApiError: ParseApiError = (error) => {
+  const apiMessage = error.message ?? ''
   if (error.status === 403) {
     return {
-      formError: { field: '', apiMessage: error.message },
+      formError: { field: '', apiMessage },
       fieldError: [
-        error.message,
-        { type: 'api', message: error.message },
+        apiMessage,
+        { type: 'api', message: apiMessage },
       ],
     }
   } else {
@@ -33,14 +36,13 @@ export const parseApiError: ParseApiError = (error) => {
 
     if (!parsedError || !Object.keys(parsedError).length)
       return {
-        formError: { field: '', apiMessage: error.message },
+        formError: { field: '', apiMessage },
         fieldError: [
-          error.message,
-          { type: 'api', message: error.message },
+          apiMessage,
+          { type: 'api', message: apiMessage },
         ],
       }
 
-    const apiMessage = error.message
     const firstError = Object.entries(parsedError)[0]
     const [
       name,
@@ -74,11 +76,15 @@ const useFormError = (
   validateFields: string[],
   /**
    * Error clearing function
+   *
+   * @deprecated this hook should not clear errors
    */
   cleanResourceError?: Function
 ) => {
-  const handleSetFormErrors = (errors: Record<string, string>[]) => {
-    Object.entries(errors).map(
+  useEffect(() => {
+    if (!isDefined(resourceError?.errors)) return
+
+    Object.entries(resourceError.errors).forEach(
       ([
         name,
         message,
@@ -92,27 +98,10 @@ const useFormError = (
         }
       }
     )
-  }
-
-  useEffect(
-    function handleErrors() {
-      if (resourceError) {
-        if (resourceError.errors) {
-          handleSetFormErrors(resourceError.errors)
-        }
-        const debounceCleanError: number | undefined = window.setTimeout(() => {
-          cleanResourceError && cleanResourceError()
-        }, 1000)
-
-        return function handleClearTimeout() {
-          clearTimeout(debounceCleanError)
-        }
-      }
-    },
-    [
-      resourceError,
-    ]
-  )
+  }, [
+    resourceError,
+  ])
 }
 
 export default useFormError
+export { parseApiError }
