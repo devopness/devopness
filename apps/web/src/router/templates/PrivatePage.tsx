@@ -104,7 +104,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const {
     routes: { params },
   } = useRoutes()
-  const resourceId = params?.serverId ?? params?.serviceId
+  const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
   const resourceActions = useResourceActions({
     resourceId,
     environmentId: params?.environmentId,
@@ -209,10 +209,11 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                           message: `This ${lastSegmentResourceType} has no settings`,
                         }
                       : resourceType === 'environment' && !isProjectOwner
-                      ? {
-                          message: 'Only the owner of the project can manage.',
-                        }
-                      : undefined,
+                        ? {
+                            message:
+                              'Only the owner of the project can manage.',
+                          }
+                        : undefined,
                 }
               : undefined
           }

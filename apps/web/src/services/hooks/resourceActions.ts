@@ -1,12 +1,9 @@
-import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
-import { useNavigate } from '@reach/router'
-import path from 'path'
+import type { ApiResponse } from '@devopness/sdk-js'
 
 import { useHandleApiMutate } from './handleApiMutate'
-import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const ACTIONABLE_RESOURCES_STATIC_DATA = {
   service: {
@@ -66,26 +63,20 @@ function useResourceActions(props: {
   resourceId?: string
   environmentId?: string
 }) {
-  const navigate = useNavigate()
-  const { notifyError } = useNotifications()
   const { apiMutate } = useHandleApiMutate()
 
   const resourceId = int(props.resourceId)
   const environmentId = int(props.environmentId)
 
-  const callbackSuccessDefault = (response: ApiResponse<void>) => {
-    navigate(path.join('/actions', String(response.actionId)))
-  }
-  const callbackErrorDefault = (response: SdkExceptions.ApiError<any>) => {
-    notifyError(response.message)
-  }
-
   const serverActionsHandler = (action: ResourceAction) => {
     if (!isDefined(resourceId)) return
 
-    type SUPPORTED_SERVER_ACTIONS = Extract<
-      ResourceAction,
-      (typeof ACTIONABLE_RESOURCES_STATIC_DATA)['server']['supported_operations'][number]['operation']
+    type SUPPORTED_SERVER_ACTIONS = Exclude<
+      Extract<
+        ResourceAction,
+        (typeof ACTIONABLE_RESOURCES_STATIC_DATA)['server']['supported_operations'][number]['operation']
+      >,
+      'deploy'
     >
 
     const SUPPORTED_ACTIONS = {
@@ -93,25 +84,27 @@ function useResourceActions(props: {
       stop: () => devopnessApi.servers.stopServer(resourceId),
       restart: () => devopnessApi.servers.restartServer(resourceId),
       get_status: () => devopnessApi.servers.getStatusServer(resourceId),
-    } satisfies {
-      [action in SUPPORTED_SERVER_ACTIONS]?: () => Promise<ApiResponse<void>>
-    } as { [action in ResourceAction]?: () => Promise<ApiResponse<void>> }
+    } as const satisfies {
+      [action in SUPPORTED_SERVER_ACTIONS]: () => Promise<ApiResponse<void>>
+    }
 
-    const currentAction = SUPPORTED_ACTIONS[action]
-    if (!isDefined(currentAction)) return
+    if (!isObjectKeyValidator(SUPPORTED_ACTIONS)(action)) return
 
-    apiMutate(currentAction, callbackSuccessDefault, callbackErrorDefault)
+    apiMutate(SUPPORTED_ACTIONS[action])
   }
 
   const serviceActionsHandler = (action: ResourceAction) => {
     if (!isDefined(resourceId) || !isDefined(environmentId)) return
 
-    type SUPPORTED_SERVICE_ACTIONS = Extract<
-      ResourceAction,
-      (typeof ACTIONABLE_RESOURCES_STATIC_DATA)['service']['supported_operations'][number]['operation']
+    type SUPPORTED_SERVICE_ACTIONS = Exclude<
+      Extract<
+        ResourceAction,
+        (typeof ACTIONABLE_RESOURCES_STATIC_DATA)['service']['supported_operations'][number]['operation']
+      >,
+      'deploy'
     >
 
-    const SUPPORTED_SERVICE_ACTIONS = {
+    const SUPPORTED_ACTIONS = {
       reload: () =>
         devopnessApi.services.reloadService(resourceId, {
           environment_id: environmentId,
@@ -124,14 +117,13 @@ function useResourceActions(props: {
         devopnessApi.services.updateStatusService(resourceId, {
           environment_id: environmentId,
         }),
-    } satisfies {
-      [action in SUPPORTED_SERVICE_ACTIONS]?: () => Promise<ApiResponse<void>>
-    } as { [action in ResourceAction]?: () => Promise<ApiResponse<void>> }
+    } as const satisfies {
+      [action in SUPPORTED_SERVICE_ACTIONS]: () => Promise<ApiResponse<void>>
+    }
 
-    const currentAction = SUPPORTED_SERVICE_ACTIONS[action]
-    if (!isDefined(currentAction)) return
+    if (!isObjectKeyValidator(SUPPORTED_ACTIONS)(action)) return
 
-    apiMutate(currentAction, callbackSuccessDefault, callbackErrorDefault)
+    apiMutate(SUPPORTED_ACTIONS[action])
   }
 
   return {

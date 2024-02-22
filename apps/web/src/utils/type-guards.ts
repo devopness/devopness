@@ -10,9 +10,10 @@ function isDefined<T>(data: T | null | undefined): data is T {
   return typeof data !== 'undefined' && data !== null
 }
 
-function isObjectKeyValidator<T extends Record<string, any>>(object: T) {
-  return <K extends string>(key: K | Omit<string, K>): key is K =>
-    (key as string) in object
+function isObjectKeyValidator<T extends Record<string, any>, K extends keyof T>(
+  object: T
+) {
+  return (key: K | Omit<string, K>): key is K => (key as string) in object
 }
 
 /**
