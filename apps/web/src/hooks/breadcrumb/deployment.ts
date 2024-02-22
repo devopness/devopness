@@ -8,11 +8,9 @@ import {
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
+  navigationModuleOptions,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
-import { ButtonType } from 'src/components/Button'
-import type { DropdownOption } from 'src/components/Dropdown'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -36,71 +34,6 @@ const getDeploymentBreadcrumb = (
 ) => {
   const isProjectOwner = project?.created_by_user?.id === profile?.id
 
-  const navigationModuleOptions = (
-    projectId: number,
-    environmentId?: number
-  ): DropdownOption[] => {
-    let moduleOptions: DropdownOption[] = []
-
-    if (environmentId) {
-      const navigateBasePathEnvironment = `/projects/${projectId}/environments/${environmentId}`
-
-      moduleOptions = [
-        ...moduleOptions,
-        {
-          ...getDropdownModuleOption(SdkModels.ResourceType.Application),
-          brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/applications/`),
-          active: window.location.pathname.includes('applications/'),
-          activeColor: getColor('navigationActiveSection'),
-        },
-        {
-          ...getDropdownModuleOption(SdkModels.ResourceType.Server),
-          brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/servers/`),
-          active: window.location.pathname.includes('servers/'),
-          activeColor: getColor('navigationActiveSection'),
-        },
-        {
-          ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
-          brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/network-rules/`),
-          active: window.location.pathname.includes('network-rules/'),
-          activeColor: getColor('navigationActiveSection'),
-        },
-        {
-          ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
-          brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/cronjobs/`),
-          active: window.location.pathname.includes('cronjobs/'),
-          activeColor: getColor('navigationActiveSection'),
-        },
-        {
-          ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
-          brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/ssh-keys/`),
-          active: window.location.pathname.includes('ssh-keys/'),
-          activeColor: getColor('navigationActiveSection'),
-        },
-        {
-          ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
-          brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/daemons/`),
-          active: window.location.pathname.includes('daemons/'),
-          activeColor: getColor('navigationActiveSection'),
-        },
-        {
-          ...getDropdownModuleOption(SdkModels.ResourceType.Service),
-          brokenSequence: false,
-          onClick: navigateTo(`${navigateBasePathEnvironment}/services/`),
-          active: window.location.pathname.includes('services/'),
-          activeColor: getColor('navigationActiveSection'),
-        },
-      ]
-    }
-
-    return moduleOptions
-  }
   if (!application || !project?.id || !environment?.id) return []
 
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
@@ -176,7 +109,7 @@ const getDeploymentBreadcrumb = (
         bgColor: getColor('tailwind.purple.500'),
       },
       onClick: navigateTo(`${navigateBasePath}/`),
-      list: navigationModuleOptions(project.id, environment.id),
+      list: navigationModuleOptions(String(project.id), String(environment.id)),
     },
   ]
   return [
