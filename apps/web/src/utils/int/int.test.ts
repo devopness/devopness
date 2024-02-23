@@ -24,9 +24,17 @@ describe('int', () => {
     expect(biggerNumber).toStrictEqual(2817000)
     expect(smallerNumber).toStrictEqual(12)
   })
-  it('Should assure that given an invalid string containing number it returns undefined', () => {
-    const invalidText = int('12invalid')
-    expect(invalidText).toStrictEqual(undefined)
+  it('Should return a correct negative number, from a negative numeric input', () => {
+    const negativeNumberFromInt = int(-42)
+    const negativeNumberFromString = int('-42')
+
+    // assert: regardless of the input type, both calls to `int()` should return exact same result
+    expect(negativeNumberFromInt).toStrictEqual(negativeNumberFromString)
+
+    // assert: being exact same result doesn't guarantee they return the expected value, so
+    // here we assert the value expected from each call to `int()` matches expectation
+    expect(negativeNumberFromInt).toStrictEqual(-42)
+    expect(negativeNumberFromString).toStrictEqual(-42)
   })
   it('Should assure that given an invalid string containing number it returns undefined', () => {
     const startingWithNumber = int('12invalid')
