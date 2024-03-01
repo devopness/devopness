@@ -6,12 +6,8 @@ const New = lazy(() =>
 const Edit = lazy(() =>
   import('./Mutate').then((module) => ({ default: module.MutateCronJob }))
 )
-const Summary = lazy(() =>
-  import('./Summary').then((module) => ({ default: module.CronJobsSummary }))
-)
 
 export default {
   New,
   Edit,
-  Summary,
 }

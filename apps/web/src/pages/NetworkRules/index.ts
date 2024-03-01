@@ -10,14 +10,8 @@ const Edit = lazy(() =>
     default: module.EditNetworkRulesForm,
   }))
 )
-const Summary = lazy(() =>
-  import('./Summary').then((module) => ({
-    default: module.NetworkRulesSummary,
-  }))
-)
 
 export default {
   New,
   Edit,
-  Summary,
 }

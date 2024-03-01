@@ -47,23 +47,244 @@ const baseResourceTypePath = joinPaths([
 const baseParentResourceTypePath = joinPaths([
   ':parentResourceType',
   ':parentResourceId',
-  baseResourceTypePath,
 ])
 
-const baseResourceTypeVariablesPath = joinPaths([
-  baseResourceTypePath,
-  'variables',
+const baseSubResourceTypePath = joinPaths([
+  ':subResourceType',
+  ':subResourceId',
 ])
 
-const baseResourceTypeConfigFilesPath = joinPaths([
-  baseResourceTypePath,
-  'files',
-])
+const paths = {
+  profile: {
+    resources: {
+      summary: [
+        joinPaths([
+          ':resourceType',
+        ]),
+        joinPaths([
+          'teams',
+          ':resourceType',
+        ]),
+      ],
+    },
+  },
+  environments: {
+    actions: {
+      summary: [
+        joinPaths([
+          'actions',
+        ]),
+        joinPaths([
+          ':resourceType',
+          'actions',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          'actions',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          'actions',
+          'targets',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          'pipelines',
+          ':pipelineId',
+          'actions',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          ':subResourceType',
+          'actions',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          baseSubResourceTypePath,
+          'actions',
+        ]),
+      ],
+    },
+    resources: {
+      details: [
+        baseResourceTypePath,
+        joinPaths([
+          baseParentResourceTypePath,
+          baseResourceTypePath,
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          'pipelines',
+          ':pipelineId',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          baseSubResourceTypePath,
+          'pipelines',
+          ':pipelineId',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          'pipelines',
+          ':pipelineId',
+          'steps',
+          ':pipelineStepId',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          baseSubResourceTypePath,
+          'pipelines',
+          ':pipelineId',
+          'steps',
+          ':pipelineStepId',
+        ]),
+      ],
+      link: [
+        joinPaths([
+          baseResourceTypePath,
+          'linked-resources',
+          'link',
+          ':resourceTypeToBeLinked',
+        ]),
+        joinPaths([
+          'networks',
+          ':networkId',
+          baseSubResourceTypePath,
+          'linked-resources',
+          'link',
+          ':resourceTypeToBeLinked',
+        ]),
+      ],
+      unlink: [
+        joinPaths([
+          baseResourceTypePath,
+          'linked-resources',
+          baseParentResourceTypePath,
+          'unlink',
+        ]),
+        joinPaths([
+          'networks',
+          ':networkId',
+          baseResourceTypePath,
+          'linked-resources',
+          baseParentResourceTypePath,
+          'unlink',
+        ]),
+      ],
+      summary: [
+        joinPaths([
+          ':resourceType',
+        ]),
+        joinPaths([
+          'networks',
+          ':networkId',
+          ':resourceType',
+        ]),
+      ],
+    },
+    pipelines: {
+      run: [
+        joinPaths([
+          baseResourceTypePath,
+          'run-pipeline',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          baseSubResourceTypePath,
+          'run-pipeline',
+        ]),
+      ],
+      new: [
+        joinPaths([
+          baseResourceTypePath,
+          'pipelines',
+          'add',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          baseSubResourceTypePath,
+          'pipelines',
+          'add',
+        ]),
+      ],
+      edit: [
+        joinPaths([
+          baseResourceTypePath,
+          'pipelines',
+          ':pipelineId',
+          'edit',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          baseSubResourceTypePath,
+          'pipelines',
+          ':pipelineId',
+          'edit',
+        ]),
+      ],
+      steps: {
+        summary: [
+          joinPaths([
+            baseResourceTypePath,
+            'pipelines',
+            ':pipelineId',
+            'steps',
+          ]),
+          joinPaths([
+            baseResourceTypePath,
+            baseSubResourceTypePath,
+            'pipelines',
+            ':pipelineId',
+            'steps',
+          ]),
+        ],
+        new: [
+          joinPaths([
+            baseResourceTypePath,
+            'pipelines',
+            ':pipelineId',
+            'steps',
+            'add',
+          ]),
+          joinPaths([
+            baseResourceTypePath,
+            baseSubResourceTypePath,
+            'pipelines',
+            ':pipelineId',
+            'steps',
+            'add',
+          ]),
+        ],
+      },
+    },
+    variables: {
+      add: joinPaths([
+        baseResourceTypePath,
+        'variables',
+        'add',
+      ]),
+      edit: joinPaths([
+        baseResourceTypePath,
+        'variables',
+        ':variableId',
+        'edit',
+      ]),
+    },
+    files: {
+      add: joinPaths([
+        baseResourceTypePath,
+        'files',
+        'add',
+      ]),
+      edit: joinPaths([
+        baseResourceTypePath,
+        'files',
+        ':configFileId',
+        'edit',
+      ]),
+    },
+  },
+} as const
 
 export type { Params, RouteParams }
-export {
-  baseResourceTypePath,
-  baseResourceTypeVariablesPath,
-  baseResourceTypeConfigFilesPath,
-  baseParentResourceTypePath,
-}
+export { paths }

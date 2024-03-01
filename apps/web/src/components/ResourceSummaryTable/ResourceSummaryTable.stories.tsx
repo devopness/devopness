@@ -1,8 +1,14 @@
-import { SdkModels } from '@devopness/sdk-js'
+import React from 'react'
+
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { ResourceSummaryTable } from './'
-import { RESOURCE_SCHEMAS } from './constants'
+import Link from 'src/components/Link'
+import { SourceAndHash } from 'src/components/SourceAndHash'
+import CellWrapper from 'src/components/Table/CellWrapper'
+import Tooltip from 'src/components/Tooltip'
+import iconLoader from 'src/helpers/iconLoader'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
 const Default: StoryObj<Parameters<typeof ResourceSummaryTable>[0]> = {}
 
@@ -12,100 +18,102 @@ export { Default }
 export default {
   title: 'Resource/SummaryTable',
   component: ResourceSummaryTable,
-  argTypes: {
-    resourceType: {
-      type: 'select',
-      options: Object.keys(RESOURCE_SCHEMAS),
-    },
-  },
   args: {
     data: [
       {
         id: 2,
+        projectId: 2,
         name: 'Name',
-        programming_language: 'nodejs',
-        framework: 'none',
+        stack: (
+          <CellWrapper
+            icon="nodejs"
+            value={
+              <Tooltip
+                title="nodejs/none"
+                enableOnlyWithEllipsisPoints
+              >
+                "nodejs/none"
+              </Tooltip>
+            }
+          />
+        ),
         key: 'variable name',
         value: 'variable value',
         target: 'variable target',
-        operation: 'pipeline operation',
+        operation_type: 'pipeline operation',
         created_at: '2021-09-01T00:00:00.000Z',
         updated_at: '2021-09-01T00:00:00.000Z',
-        last_deployments: {
-          live: {
-            id: 3,
-            type: SdkModels.ActionType.Deploy,
-            type_human_readable: 'Deploy',
-            status: SdkModels.ActionStatus.Completed,
-            status_human_readable: 'Completed',
-            url_web_permalink: '',
-            action_data: {
-              release_name: 'release_name',
-              commit: {
-                hash: 'f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
-                url: 'https://gitlab.com/owner/repo/-/commit/f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
-                message: 'This is a commit message',
-                repository: 'owner/repo',
-                clone_url: 'https://gitlab.com/owner/repo.git',
-                author_name: 'owner',
-                author_email: 'owner@owner.com',
-                committed_at: '2021-09-01T00:00:00.000Z',
-                download_url: 'https://gitlab.com/owner/repo.git',
-              },
-              deployment: {
-                type: SdkModels.DeploymentType.Deploy,
-                repository: 'owner/repo',
-                source_ref: 'f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
-                source_type: SdkModels.SourceType.Commit,
-                pipeline_id: 8,
-                provider_id: 9,
-                provider_name: 'gitlab',
-              },
-            },
-            triggered_from: {
-              name: 'John Doe',
-              email: 'john@doe.com',
-              origin: 'http://origin',
-              hook_id: 5,
-              user_id: 6,
-              ip_address: '1.2.3.4.5.6',
-              trigger_type: SdkModels.ActionTriggerType.Hook,
-              hook_request_id: 7,
-            },
-            resource: {
-              id: 4,
-              type: SdkModels.ResourceType.Application,
-              type_human_readable: 'Application',
-            },
-            started_at: '2021-09-01T00:00:00.000Z',
-            completed_at: '2021-09-01T00:00:00.000Z',
-            created_at: '2021-09-01T00:00:00.000Z',
-            updated_at: '2021-09-01T00:00:00.000Z',
-          },
-        },
-        operation_human_readable: 'pipeline operation human readable',
-        repository: 'owner/repo',
-        source_provider: {
-          id: 9,
-          user_id: 6,
-          provider_user_nickname: 'owner',
-          provider: SdkModels.SourceProviderName.Gitlab,
-          provider_human_readable:
-            SdkModels.SourceProviderDisplayableName.GitLab,
-          token_expires_at: '2021-09-01T00:00:00.000Z',
-          created_at: '2021-09-01T00:00:00.000Z',
-          updated_at: '2021-09-01T00:00:00.000Z',
-        },
+        current_version: (
+          <SourceAndHash
+            commit={{
+              hash: 'f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
+              url: 'https://gitlab.com/owner/repo/-/commit/f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
+              message: 'This is a commit message',
+            }}
+            deployment={{
+              source_ref: 'f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
+              source_type: 'commit',
+            }}
+            tooltipOptions={{
+              title: `Deployed at: ${formatDateTime(
+                '2021-09-01T00:00:00.000Z'
+              )}`,
+            }}
+            maxDisplayCharacters={8}
+          />
+        ),
+        repository: (
+          <CellWrapper
+            icon="github"
+            value={
+              <Tooltip
+                title={'owner/repo'}
+                enableOnlyWithEllipsisPoints
+              >
+                <Link
+                  target="_blank"
+                  style={{
+                    wordBreak: 'break-all',
+                  }}
+                  isExternalUrl
+                  to="https://github.com/owner/repo"
+                >
+                  "owner/repo"
+                </Link>
+              </Tooltip>
+            }
+          />
+        ),
+        provider: (
+          <CellWrapper value="DigitalOcean">
+            {iconLoader('digitalocean')}
+          </CellWrapper>
+        ),
       },
     ],
-    resourceType: 'application',
-    basePath: 'basePath',
     navigateCallback: (action, rowData) => {
       alert(
         `Navigate attempt to ${action}, rowData: ${JSON.stringify(rowData)}`
       )
     },
-    schema: undefined,
+    schema: {
+      name: true,
+      stack: true,
+      key: true,
+      value: true,
+      operation_type: true,
+      created_at: true,
+      updated_at: true,
+      current_version: true,
+      repository: true,
+      provider: true,
+      actions: {
+        manage: true,
+        accept: true,
+        deploy: true,
+        remove: true,
+      },
+    },
     isLoading: false,
     pageCount: 2,
     pagination: {
@@ -121,7 +129,6 @@ export default {
       'name',
       'stack',
       'repository',
-      'last_deployments',
       'actions',
     ],
   } satisfies Partial<

@@ -23,7 +23,8 @@ const textDefinitions = {
   },
   deploy: {
     button: {
-      disabledTooltip: 'This resource could not be deployed',
+      disabledTooltip: (resourceTypeHumanReadablePlural: string) =>
+        `${resourceTypeHumanReadablePlural} cannot be deployed`,
     },
   },
 }

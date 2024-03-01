@@ -1,341 +1,283 @@
-import React, { useCallback, useEffect } from 'react'
-import type { Column } from 'react-table'
+import React, { useState } from 'react'
 
-import path from 'path'
+import { useParams } from '@reach/router'
+import { capitalize } from 'lodash'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
-import { Container, Text, Loading } from 'src/components/Forms'
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
-import type { CellProps } from 'src/components/Table/Loading'
-import Tooltip from 'src/components/Tooltip'
-import type {
-  ResourceType,
-  ResourceTypePlural,
-} from 'src/constants/resourceTypes'
 import {
-  resourceTypePluralToHumanReadable,
-  resourceTypeToColor,
-  resourceTypeToIcon,
+  ResourceCidrBlock,
+  ResourceCommand,
+  ResourceCurrentVersion,
+  ResourceIpAddress,
+  ResourceName,
+  ResourceProvider,
+  ResourceRegion,
+  ResourceRepository,
+  ResourceStack,
+  getResourceId,
+  getResourceProjectId,
+  getResourceTeam,
+} from './utils'
+import { Alert } from 'src/components/Forms'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
+import {
+  resourceTypePluralToHumanReadablePlural,
+  resourceTypePluralToSingular,
 } from 'src/constants/resourceTypes'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import type { IconType } from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { useNotifications } from 'src/hooks/notification'
+import { parseApiError } from 'src/hooks/useFormError'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import { useResource } from 'src/hooks/useResource'
-import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
-import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import { useResourceList } from 'src/hooks/useResourceList'
+import useTeamInvitation from 'src/services/hooks/teamInvitation'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
+import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
+import { Redirect } from 'src/utils/router-redirect'
+import { textDefinitions } from 'src/utils/text-definitions'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-interface ResourcesSummaryProps {
-  projectId: string
-  environmentId: string
-  resourceId: string
-  resourceType: ResourceTypePlural
-  subResourceType?: ResourceTypePlural
-  subResourceId?: string
-}
+const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
-interface RowData {
-  id: number
-  icon: IconType
-  name: string
-  type: ResourceType
-  typeHumanReadable: string
-  actions?: React.ReactNode
-  canBeUnlinked: boolean
-}
+type ResourcesSummaryPageParams = Pick<
+  RouteParams,
+  'projectId' | 'environmentId' | 'resourceType' | 'teamId' | 'networkId'
+>
 
-interface formatResourceUrlProps {
-  projectId: string
-  environmentId: string
-  resourceId: string
-  resourceType: ResourceType
-}
+const USER_EXCLUSIVE_RESOURCES = [
+  'cloud-providers',
+  'source-providers',
+  'user-team-invitations',
+] as const satisfies Array<keyof ReturnType<typeof useResourceList>>
 
-function formatResourceUrl({
-  projectId,
-  environmentId,
-  resourceType,
-  resourceId,
-}: formatResourceUrlProps) {
-  const baseUrl = `/projects/${projectId}/environments/${environmentId}`
-  // NOTE: manual plural of resourceType to match route
-  const redirectToUrl = `${baseUrl}/${resourceType}s/${resourceId}`
-  return redirectToUrl
-}
+const OWNER_EXCLUSIVE_RESOURCES = [
+  'team-memberships',
+  'roles',
+  'members',
+  'invitations',
+  'teams',
+] as const satisfies Array<keyof ReturnType<typeof useResourceList>>
 
-type ResourceLinksTableProps = {
-  linkType: 'parent' | 'child'
-  formatResourceUrl: (
-    args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>
-  ) => string
-  pathname?: string
-  label?: string
-  loadingTableSkeleton?: CellProps[]
-  resourceType: UseResourceLinksByLinkTypeDataProps['resourceType']
-  resourceId: UseResourceLinksByLinkTypeDataProps['resourceId']
-  operation?: 'unlinked' | 'removed'
-  shouldRenderWithEmptyData?: boolean
-  // TODO: fix this, because is just a workaround to know if the table has data
-  // the better practice is the 'ResourceLinksTable' receive your data on props
-  // like a 'Dependency Injection'
-  onHasData?: (hasData: boolean) => void
-}
-
-type LinkedResourceTable = {
-  label: string
-  operation: 'removed' | 'unlinked'
-  shouldRenderWithEmptyData: boolean
-  baseUrl: string
-}
-
-function ResourceLinksTable({
-  linkType,
-  label: columnLabel,
-  loadingTableSkeleton,
-  resourceType,
-  resourceId,
-  formatResourceUrl,
-  pathname,
-  operation = 'unlinked',
-  shouldRenderWithEmptyData = true,
-  onHasData,
-}: ResourceLinksTableProps) {
-  const headerTitle = {
-    parent: 'DEPENDS ON',
-    child: 'DEPENDENCIES',
-  } as const
-  const loadingSkeleton = {
-    parent: loadingTableCells.parent_resource_links,
-    child: loadingTableCells.children_resource_links,
-  } as const
-  const emptyDataMessage = {
-    parent: 'This resource does not have any linked resource it depends on',
-    child: 'This resource does not have any linked resource dependencies',
-  } as const
-  const { navigate, location } = useLocation()
-  const { pagination, currentPage, setPageCount } = usePagination({
-    ignoreUrlParams: true,
-  })
-  const { pageCount, data, isLoading } = useResourceLinksByLinkType({
-    resourceType,
-    resourceId,
-    linkType,
+function ResourcesSummary() {
+  const { navigate } = useLocation()
+  const {
+    resourceType: resourceTypeParam,
+    projectId,
+    environmentId,
+    teamId,
+    networkId,
+  } = useParams<ResourcesSummaryPageParams>()
+  const resourceType =
+    resourceTypeParam === 'invitations' &&
+    location.pathname.startsWith('/profile')
+      ? 'user-team-invitations'
+      : resourceTypeParam
+  const { pagination, currentPage, setPageCount } = usePagination()
+  const resources = useResourceList({
+    projectId: int(projectId),
+    environmentId: int(environmentId),
+    teamId: int(teamId),
+    networkId: int(networkId),
+    resourceType: resourceType ?? '',
     page: currentPage,
+    options: {
+      onSuccess: ({ pageCount }) => {
+        setPageCount(pageCount)
+      },
+    },
   })
-  useEffect(() => {
-    if (pageCount) {
-      setPageCount(pageCount)
-    }
-  }, [
-    setPageCount,
-    pageCount,
-  ])
-  const isRemovedOperation = operation === 'removed'
-  const isUnlinkedOperation = operation === 'unlinked'
-  const tableData = data
-    .map((resource) => ({
-      id: resource.linked_resource_data.id,
-      icon: resourceTypeToIcon[
-        resource.resource_type as keyof typeof resourceTypeToIcon
-      ],
-      name: resource.linked_resource_data.name,
-      typeHumanReadable: resource.resource_type_human_readable,
-      type: resource.resource_type as ResourceType,
-      canBeUnlinked: resource.can_be_unlinked,
-    }))
-    // If operation is unlinked, filter only the resources that can be unlinked
-    // If operation is removed, filter only the resources that can not be unlinked
-    .filter(({ canBeUnlinked }) =>
-      isUnlinkedOperation ? canBeUnlinked === true : canBeUnlinked === false
-    )
+  const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
+    useIsProjectOwner()
+  const { notifySuccess } = useNotifications()
+  const { isAccepting, accept } = useTeamInvitation()
+  const [
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
 
-  const tableColumns: Column<RowData>[] = [
-    {
-      accessor: 'name',
-      Header: columnLabel || headerTitle[linkType],
-      Cell: ({ row }) => (
-        <CellWrapper
-          icon={row.original.icon}
-          value={row.original.name}
-          iconBackgroundColor={getColor(resourceTypeToColor[row.original.type])}
-        />
-      ),
-    },
-    {
-      accessor: 'typeHumanReadable',
-      Header: 'TYPE',
-      Cell: (data) => <CellWrapper value={data.value} />,
-    },
-    {
-      accessor: 'actions',
-      Header: '',
-      Cell: ({ row }) => (
-        <ActionsContainer key={`${row.original.id}/details`}>
-          <Button
-            buttonType={ButtonType.OutlinedSecondary}
-            type="button"
-            onClick={() =>
-              navigate(
-                formatResourceUrl({
-                  resourceType: row.original.type,
-                  resourceId: String(row.original.id),
-                })
-              )
-            }
-            typeSize="medium"
-          >
-            Details
-          </Button>
+  const handleAcceptInvitation = (invitationId: string, projectId: string) => {
+    if (isAccepting) return
 
-          <ConditionalComponent condition={isUnlinkedOperation}>
-            <Tooltip
-              title="This link can not be undone"
-              disableHover={row.original.canBeUnlinked}
-              disableFocusListener={row.original.canBeUnlinked}
-              disableTouchListener={row.original.canBeUnlinked}
-              disableHoverListener={row.original.canBeUnlinked}
-            >
-              <Button
-                type="button"
-                onClick={() =>
-                  navigate(
-                    path.join(
-                      pathname ?? location.pathname,
-                      `${row.original.type}s`,
-                      String(row.original.id),
-                      'unlink'
-                    )
-                  )
-                }
-                typeSize="medium"
-                disabled={!row.original.canBeUnlinked}
-              >
-                Unlink
-              </Button>
-            </Tooltip>
-          </ConditionalComponent>
-        </ActionsContainer>
-      ),
-    },
-  ]
-  const isEmptyData = !tableData.length
+    accept(
+      invitationId,
+      () => {
+        notifySuccess('Invite accepted')
+        navigate(
+          joinPaths([
+            '/',
+            'projects',
+            projectId as ':projectId',
+            'environments',
+          ])
+        )
+      },
+      (error: any) => {
+        if (error?.errors) {
+          const parsedError = parseApiError(error)
 
-  useEffect(() => {
-    if (onHasData) {
-      onHasData(!isEmptyData)
-    }
-  }, [
-    onHasData,
-    isEmptyData,
-  ])
-
-  return (
-    <ConditionalComponent
-      condition={
-        isEmptyData ? shouldRenderWithEmptyData : Boolean(tableData.length)
+          setFormError(parsedError.formError.apiMessage)
+        } else {
+          setFormError(String(error))
+        }
       }
-    >
-      <TableWrapper
-        isLoading={isLoading}
-        isEmpty={!isLoading && !tableData.length}
-        loadingTableCells={loadingTableSkeleton || loadingSkeleton[linkType]}
-        paginationData={{
-          pageCount: pageCount || 0,
-          paginationProps: pagination,
-        }}
-        emptyData={{
-          message: emptyDataMessage[linkType],
-        }}
-        height="min-content"
-      >
-        <Table<RowData>
-          columns={tableColumns}
-          data={tableData}
-          hoverColor={getColor('background')}
-          headerColor={
-            isRemovedOperation ? getColor('tailwind.red.400') : undefined
-          }
-          headerMaxWidth="75px"
-          cellMaxWidth="30px"
-          cellOverflowVisible
-        />
-      </TableWrapper>
-    </ConditionalComponent>
-  )
-}
+    )
+  }
 
-function ResourcesSummary({
-  projectId,
-  environmentId,
-  resourceType,
-  resourceId,
-  subResourceType,
-  subResourceId,
-}: ResourcesSummaryProps) {
-  const currentResourceType = subResourceType || resourceType
-  const currentResourceId = subResourceId || resourceId
-  const resources = useResource({
-    resourceType: currentResourceType,
-    resourceId: int(currentResourceId),
-  })
-  const { data: resourceData, isLoading } = useBreadcrumbState(
-    resources[currentResourceType]
+  if (
+    !isDefined(resourceType) ||
+    !isObjectKeyValidator(resources)(resourceType)
   )
-  const formatResourceUrlCallback = useCallback(
-    (args: Omit<formatResourceUrlProps, 'projectId' | 'environmentId'>) =>
-      formatResourceUrl({ projectId, environmentId, ...args }),
-    [
-      projectId,
-      environmentId,
-    ]
-  )
-
-  if (isLoading)
     return (
-      <Container>
-        <Loading />
-      </Container>
+      <Redirect
+        to=".."
+        alert={{
+          type: 'error',
+          message: `Unsupported resourceType "${resourceType}"`,
+        }}
+      />
     )
 
+  if (
+    !isLoadingIsProjectOwner &&
+    OWNER_EXCLUSIVE_RESOURCES.includes(
+      resourceType as (typeof OWNER_EXCLUSIVE_RESOURCES)[number]
+    ) &&
+    !isProjectOwner
+  )
+    return (
+      <Redirect
+        to=".."
+        alert={{
+          type: 'error',
+          message: 'Project ownership required to access this page',
+        }}
+      />
+    )
+
+  const {
+    data,
+    pageCount,
+    isLoading: isLoadingResource,
+  } = resources[resourceType]
+  const isLoading = USER_EXCLUSIVE_RESOURCES.includes(
+    resourceType as (typeof USER_EXCLUSIVE_RESOURCES)[number]
+  )
+    ? isLoadingResource
+    : isLoadingIsProjectOwner || isLoadingResource
+
+  const basePath = location.pathname as
+    | `/projects/:projectId/${'teams' | 'roles'}`
+    | `/projects/:projectId/environments/:environmentId/${Exclude<ResourceTypePlural, 'ssl-certificates' | 'subnets'>}`
+  const navigateCallback: NavigateCallbackProps = (action, rowData) => {
+    if (action === 'accept') {
+      if (!isDefined(rowData.id) && !isDefined(rowData.projectId)) return
+
+      handleAcceptInvitation(String(rowData.id), String(rowData.projectId))
+      return
+    }
+
+    const actionPathMapper = {
+      deploy: joinPaths([
+        basePath,
+        String(rowData.id) as ':resourceId',
+        'run-pipeline',
+      ]),
+      remove: joinPaths([
+        basePath,
+        String(rowData.id) as ':resourceId',
+        'remove',
+      ]),
+    } as const satisfies {
+      [key in typeof action]?: string
+    }
+
+    if (!isObjectKeyValidator(actionPathMapper)(action)) return
+
+    navigate(actionPathMapper[action], {
+      state: {
+        [resourceTypePluralToSingular[resourceType]]: JSON.stringify(
+          tableData.find(({ id }) => rowData.id === id)
+        ),
+      },
+    })
+  }
+
+  const tableData = data.map((fields) => {
+    const name = ResourceName({
+      resourceType,
+      name: getResourceName(fields),
+      detailsPageUrl: joinPaths([
+        basePath,
+        String(getResourceId(fields)) as ':resourceId',
+      ]),
+    })
+
+    return {
+      ...fields,
+      id: getResourceId(fields),
+      projectId: getResourceProjectId(fields),
+      name,
+      hostname: name,
+      stack: ResourceStack(fields),
+      current_version: ResourceCurrentVersion(fields),
+      repository: ResourceRepository(fields),
+      provider: ResourceProvider(fields),
+      command: ResourceCommand(fields),
+      region: ResourceRegion(fields),
+      region_zone: ResourceRegion(fields),
+      cidr_block: ResourceCidrBlock(fields),
+      ip_address: ResourceIpAddress(fields),
+      protocol:
+        'protocol' in fields ? fields.protocol.toUpperCase() : undefined,
+      email: 'user' in fields ? fields.user?.email : undefined,
+      status:
+        'status_human_readable' in fields
+          ? fields.status_human_readable
+          : undefined,
+      // TODO: enable this after pipeline support is added
+      // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
+      direction:
+        'direction' in fields ? capitalize(fields.direction) : undefined,
+      project_name: 'project' in fields ? fields.project?.name : undefined,
+      team_name: getResourceTeam(fields),
+      role: 'role' in fields ? fields.role?.name : undefined,
+      frequency:
+        'pattern' in fields
+          ? `${fields.pattern_human_readable} (${fields.pattern})`
+          : undefined,
+      created_at: formatDateTime(fields.created_at),
+      updated_at: formatDateTime(fields.updated_at),
+    }
+  })
+
   return (
-    <Container>
-      <Text
-        title="Linked resources"
-        subTitle={`List of resources linked to ${
-          resourceTypePluralToHumanReadable[currentResourceType]
-        }: ${
-          getResourceName(resourceData) ??
-          resourceTypePluralToHumanReadable[currentResourceType]
-        }. This list includes resources that this ${
-          resourceTypePluralToHumanReadable[currentResourceType]
-        } depends on and also resources that depend on this ${
-          resourceTypePluralToHumanReadable[currentResourceType]
-        }.`}
+    <>
+      {formError && (
+        <Alert
+          type="error"
+          alertDescription={formError}
+        />
+      )}
+      <ResourceSummaryTable
+        data={tableData}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+        navigateCallback={navigateCallback}
+        schema={RESOURCE_SCHEMAS[resourceType]}
+        emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
+        disabledDeployTooltipMessage={textDefinitions.deploy.button.disabledTooltip(
+          resourceTypePluralToHumanReadablePlural[resourceType]
+        )}
       />
-      <ResourceLinksTable
-        linkType="parent"
-        resourceId={int(currentResourceId)}
-        resourceType={currentResourceType}
-        formatResourceUrl={formatResourceUrlCallback}
-      />
-      <ResourceLinksTable
-        linkType="child"
-        resourceId={int(currentResourceId)}
-        resourceType={currentResourceType}
-        formatResourceUrl={formatResourceUrlCallback}
-      />
-    </Container>
+    </>
   )
 }
 
-export { ResourceLinksTable }
-export type { LinkedResourceTable }
-export default ResourcesSummary
+export { ResourcesSummary }

@@ -4,37 +4,33 @@ import { useNavigate } from '@reach/router'
 
 import { Alert } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import { RESOURCE_SCHEMAS } from 'src/components/ResourceSummaryTable/constants'
 import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
+import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/Variables/utils'
 import { useVariables } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { getResourceName } from 'src/utils/resourceType'
+import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
+import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,
   'projectId' | 'environmentId' | 'resourceType' | 'resourceId'
 > & {
-  type?: 'file' | 'variable'
-  showManageButton?: boolean
+  type?: 'files' | 'variables'
 }
 
 function VariablesSummaryTable({
   resourceType,
   resourceId,
-  type = 'variable',
-  showManageButton = false,
+  type = 'variables',
 }: VariablesSummaryTableProps) {
   const navigate = useNavigate()
-  const resourceTypeAPI = isDefined(resourceType)
-    ? resourceTypePluralToSingular[
-        resourceType as keyof typeof resourceTypePluralToSingular
-      ]
-    : undefined
   const basePath =
     location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
 
@@ -45,9 +41,7 @@ function VariablesSummaryTable({
     isLoading: isLoadingVariableList,
   } = useBreadcrumbState(
     useVariables({
-      resourceType: VARIABLE_RESOURCE_TYPES.includes(resourceTypeAPI)
-        ? resourceTypeAPI
-        : undefined,
+      resourceType,
       resourceId: int(resourceId),
       page: currentPage ?? undefined,
       options: {
@@ -58,20 +52,25 @@ function VariablesSummaryTable({
     })
   )
 
-  const tableData = useMemo(() => {
-    if (!isDefined(data)) return []
+  const tableData = useMemo(
+    () =>
+      // TODO: Remove this filter when the Devopness API only returns variables in `GET /variables` (https://devopness.atlassian.net/browse/DVN-12353)
+      data.filter((variable) => type.startsWith(variable.type)),
+    [
+      data,
+      type,
+    ]
+  )
 
-    // TODO: Remove this filter when the Devopness API only returns variables in `GET /variables` (https://devopness.atlassian.net/browse/DVN-12353)
-    return data.filter((variable) => type.startsWith(variable.type))
-  }, [
-    data,
-    type,
-  ])
-
+  const resourceTypeAPI =
+    isDefined(resourceType) &&
+    isObjectKeyValidator(resourceTypePluralToSingular)(resourceType)
+      ? resourceTypePluralToSingular[resourceType]
+      : undefined
   if (!VARIABLE_RESOURCE_TYPES.includes(resourceTypeAPI)) {
     return (
       <Alert
-        alertDescription={`Resource does not support ${type}s`}
+        alertDescription={`Resource does not support ${type}`}
         type="error"
       />
     )
@@ -87,7 +86,7 @@ function VariablesSummaryTable({
       ]),
       remove: joinPaths([
         basePath,
-        `${type}s`,
+        type,
         String(rowData.id) as
           | ':variableId'
           | ':configFileId',
@@ -95,7 +94,7 @@ function VariablesSummaryTable({
       ]),
       manage: joinPaths([
         basePath,
-        `${type}s`,
+        type,
         'add',
       ]),
     } as const satisfies {
@@ -106,47 +105,37 @@ function VariablesSummaryTable({
 
     navigate(actionPathMapper[action], {
       state: {
-        [type]: JSON.stringify(rowData),
+        [resourceTypePluralToSingular[type]]: JSON.stringify(
+          tableData.find(({ id }) => rowData.id === id)
+        ),
       },
     })
   }
 
   return (
     <ResourceSummaryTable
-      resourceType={type}
-      data={tableData ?? []}
-      basePath={joinPaths([
-        basePath,
-        showManageButton ? `${type}s` : '/',
-      ])}
+      data={tableData.map((data) => ({
+        ...data,
+        projectId: undefined,
+        key: ResourceName({
+          name: getResourceName(data),
+          resourceType: 'variables',
+          detailsPageUrl: joinPaths([
+            basePath,
+            type,
+            String(data.id) as
+              | ':variableId'
+              | ':configFileId',
+          ]),
+        }),
+        created_at: formatDateTime(data.created_at),
+        updated_at: formatDateTime(data.updated_at),
+      }))}
       navigateCallback={navigateCallback}
       pageCount={pageCount}
       isLoading={isLoadingVariableList}
       pagination={pagination}
-      schema={
-        showManageButton
-          ? {
-              ...RESOURCE_SCHEMAS[type],
-              actions: {
-                details: false,
-                manage: true,
-                deploy: true,
-                remove: true,
-              },
-            }
-          : undefined
-      }
-      columnSort={
-        !showManageButton
-          ? [
-              'target',
-              'key',
-              'value',
-              'created_at',
-              'actions',
-            ]
-          : undefined
-      }
+      schema={RESOURCE_SCHEMAS[type]}
     />
   )
 }

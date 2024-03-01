@@ -1,8 +1,5 @@
 import { lazy } from 'react'
 
-const Summary = lazy(() =>
-  import('./Summary').then((module) => ({ default: module.ApplicationSummary }))
-)
 const New = lazy(() =>
   import('./New').then((module) => ({ default: module.NewApplication }))
 )
@@ -11,7 +8,6 @@ const Edit = lazy(() =>
 )
 
 export default {
-  Summary,
   New,
   Edit,
 }

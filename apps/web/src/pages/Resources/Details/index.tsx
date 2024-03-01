@@ -22,15 +22,21 @@ import type {
 } from 'src/constants/resourceTypes'
 import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
 import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
+import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
+
+const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
 type ResourceDetailsProps = Pick<
   RouteParams,
@@ -52,20 +58,19 @@ function LinkedResourceTable({
   parentResourceId,
   showManageButton,
   linkType,
-}: Pick<
-  RouteParams,
-  'parentResourceType' | 'parentResourceId' | 'resourceType'
-> & {
+}: Pick<RouteParams, 'parentResourceType' | 'parentResourceId'> & {
+  resourceType: ResourceType
   showManageButton: boolean
   linkType: NonNullable<
     Parameters<typeof useResourceLinksByLinkType>[0]['linkType']
   >
 }) {
+  const resourceTypePlural = `${resourceType}s` as ResourceTypePlural
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
-  const { data, isLoading } = useResourceLinksByLinkType(
+  const { data, pageCount, isLoading } = useResourceLinksByLinkType(
     {
       resourceType: parentResourceTypePlural,
       resourceId: int(parentResourceId),
@@ -95,7 +100,7 @@ function LinkedResourceTable({
   const CHILD_RESOURCE = [
     'subnet',
     'ssl-certificate',
-  ] satisfies ResourceType[]
+  ] as const satisfies ResourceType[]
   const navigationRoot = CHILD_RESOURCE.includes(
     resourceType as (typeof CHILD_RESOURCE)[number]
   )
@@ -105,21 +110,17 @@ function LinkedResourceTable({
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
     const action_path_mapper: Record<typeof action, string> = {
-      details: path.join(
-        navigationRoot,
-        `${resourceType}s`,
-        String(rowData.id)
-      ),
+      accept: '#',
       deploy: path.join(
         navigationRoot,
-        `${resourceType}s`,
+        resourceTypePlural,
         String(rowData.id),
         'run-pipeline'
       ),
       remove: path.join(
         location.pathname,
         'linked-resources',
-        `${resourceType}s`,
+        resourceTypePlural,
         String(rowData.id),
         'unlink'
       ),
@@ -127,12 +128,14 @@ function LinkedResourceTable({
         location.pathname,
         'linked-resources',
         'link',
-        `${resourceType}s`
+        resourceTypePlural
       ),
     }
     navigate(action_path_mapper[action], {
       state: {
-        [resourceType ?? 'resource']: JSON.stringify(rowData),
+        [resourceType ?? 'resource']: JSON.stringify(
+          tableData.find(({ id }) => rowData.id === id)
+        ),
       },
     })
   }
@@ -141,12 +144,26 @@ function LinkedResourceTable({
 
   return (
     <ResourceSummaryTable
-      resourceType={resourceType as ResourceType}
-      data={tableData}
-      basePath={path.join(navigationRoot, `${resourceType}s`)}
+      data={tableData.map((data) => ({
+        ...data,
+        name: ResourceName({
+          name: data.name,
+          resourceType: resourceTypePlural,
+          detailsPageUrl: joinPaths([
+            navigationRoot as '/projects/:projectId/environments/:environmentId',
+            resourceTypePlural,
+            String(data.id) as ':resourceId',
+          ]),
+        }),
+        created_at: formatDateTime(data.created_at),
+        updated_at: formatDateTime(data.updated_at),
+        projectId: undefined,
+      }))}
       navigateCallback={navigateCallback}
       isLoading={isLoading}
+      pageCount={pageCount}
       pagination={pagination}
+      emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
       schema={{
         name: true,
         created_at: true,
@@ -373,7 +390,6 @@ function ResourceDetails() {
               projectId={projectId}
               environmentId={environmentId}
               resourceId={resourceId}
-              showOnlyDeployAction
             />
           </TabTableWrapper>
         ),
@@ -413,7 +429,6 @@ function ResourceDetails() {
               projectId={projectId}
               environmentId={environmentId}
               resourceId={resourceId}
-              showManageButton
             />
           </TabTableWrapper>
         ),
@@ -430,7 +445,6 @@ function ResourceDetails() {
               projectId={projectId}
               environmentId={environmentId}
               resourceId={resourceId}
-              showManageButton
             />
           </TabTableWrapper>
         ),

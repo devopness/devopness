@@ -11,7 +11,7 @@ function FilesSummaryTable(
   return (
     <VariablesSummaryTable
       {...props}
-      type="file"
+      type="files"
     />
   )
 }

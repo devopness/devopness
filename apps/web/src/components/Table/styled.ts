@@ -10,8 +10,8 @@ const pseudoBorderStyled = (hoverColor?: string) => {
     height: 100%;
     width: 25px;
     background-color: ${hoverColor};
-    border-top: 1px solid ${getColor('stroke')};
-    border-bottom: 1px solid ${getColor('stroke')};
+    border-top: 1px solid ${getColor('tailwind.gray.250')};
+    border-bottom: 1px solid ${getColor('tailwind.gray.250')};
   `
   return pseudoBorder
 }
@@ -25,6 +25,7 @@ export interface BaseTableProps {
   disabledTable?: boolean
   thMaxWidth?: string
   headerColor?: string
+  alignEndLastColumn?: boolean
 }
 
 interface TableTrProps {
@@ -35,6 +36,7 @@ interface TableTrProps {
   fixedLineEnabled?: boolean
   tdMaxWidth?: string
   disabledRow?: boolean
+  alignEndLastColumn?: boolean
 }
 
 export const TableWrapper = styled.div<TableWrapperProps>`
@@ -52,13 +54,13 @@ export const BaseTable = styled.table<BaseTableProps>`
   border-spacing: 0;
   font-size: 13px;
   font-family: ${getFont('robotoDefault')};
-  color: ${getColor('secondary')};
+  color: ${getColor('tailwind.blue.950')};
 
   thead {
     pointer-events: ${(props) => (props.disabledTable ? 'none' : 'all')};
     &:after {
       position: absolute;
-      border-bottom: 1px solid ${getColor('stroke')};
+      border-bottom: 1px solid ${getColor('tailwind.gray.250')};
       left: -3.7%;
       width: 107.4%;
       content: '';
@@ -69,7 +71,7 @@ export const BaseTable = styled.table<BaseTableProps>`
     padding: ${(props) => (props.smallContainer ? '0px 15px' : '10px 15px')};
     height: ${(props) => (props.smallContainer ? '42px' : 'auto')};
     max-width: ${(props) => props.thMaxWidth || 'none'};
-    color: ${(props) => props.headerColor || getColor('secondary')};
+    color: ${(props) => props.headerColor || getColor('tailwind.blue.950')};
 
     text-align: left;
     text-transform: uppercase;
@@ -81,11 +83,14 @@ export const BaseTable = styled.table<BaseTableProps>`
     &:first-child {
       padding-left: 0;
     }
-    &:last-child {
+
+    ${(props) =>
+      props.alignEndLastColumn &&
+      `&:last-child {
       padding-right: 0;
       display: flex;
       justify-content: end;
-    }
+    }`}
   }
 `
 
@@ -96,7 +101,7 @@ export const TableTr = styled.tr<TableTrProps>`
   td {
     padding: 0 15px;
     height: 42px;
-    border-bottom: 1px solid ${getColor('stroke')};
+    border-bottom: 1px solid ${getColor('tailwind.gray.250')};
     max-width: ${function (props) {
       return (
         props.tdMaxWidth ||
@@ -108,9 +113,11 @@ export const TableTr = styled.tr<TableTrProps>`
       padding-left: 0;
     }
 
-    &:last-child {
-      padding-right: 0;
-    }
+    ${(props) =>
+      props.alignEndLastColumn &&
+      `&:last-child {
+        padding-right: 0;
+      }`}
 
     &.drag-cell {
       text-align: center;
@@ -130,7 +137,7 @@ export const TableTr = styled.tr<TableTrProps>`
 
   &:first-child {
     td {
-      border-top: 1px solid ${getColor('stroke')};
+      border-top: 1px solid ${getColor('tailwind.gray.250')};
     }
   }
 
@@ -153,13 +160,15 @@ export const TableTr = styled.tr<TableTrProps>`
         }};
         right: -26px;
         border-radius: 0 25px 25px 0;
-        border-right: 1px solid ${getColor('stroke')};
+        border-right: 1px solid ${getColor('tailwind.gray.250')};
       }
     }
 
-    &:last-child .cell-wrapper {
+    ${(props) =>
+      props.alignEndLastColumn &&
+      `&:last-child .cell-wrapper {
       justify-content: flex-end;
-    }
+    }`}
   }
 
   .normal-td:first-child,
@@ -173,7 +182,7 @@ export const TableTr = styled.tr<TableTrProps>`
       }};
       left: -26px;
       border-radius: 25px 0 0 25px;
-      border-left: 1px solid ${getColor('stroke')};
+      border-left: 1px solid ${getColor('tailwind.gray.250')};
     }
   }
 
@@ -188,7 +197,7 @@ export const TableTr = styled.tr<TableTrProps>`
         }};
         right: -26px;
         border-radius: 0 25px 25px 0;
-        border-right: 1px solid ${getColor('stroke')};
+        border-right: 1px solid ${getColor('tailwind.gray.250')};
       }
     }
   }
@@ -201,7 +210,7 @@ export const TableTr = styled.tr<TableTrProps>`
       }};
       left: -26px;
       border-radius: 25px 0 0 25px;
-      border-left: 1px solid ${getColor('stroke')};
+      border-left: 1px solid ${getColor('tailwind.gray.250')};
     }
   }
 

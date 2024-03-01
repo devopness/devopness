@@ -1,7 +1,6 @@
 import React, { Suspense, useEffect } from 'react'
 
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
-import path from 'path'
 import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
@@ -13,12 +12,7 @@ import { HelpCenter } from 'src/components/HelpCenter'
 import LoadStarship from 'src/components/LoadStarship'
 import LoadingTable from 'src/components/Table/Loading'
 import { ViewDetailsLoading } from 'src/components/ViewDetails/Loading'
-import {
-  baseParentResourceTypePath,
-  baseResourceTypeConfigFilesPath,
-  baseResourceTypePath,
-  baseResourceTypeVariablesPath,
-} from 'src/constants/routes'
+import { paths } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
@@ -51,20 +45,12 @@ import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
 import { Subnet } from 'src/pages/Subnets'
 import Teams from 'src/pages/Teams'
-import TeamsInvitations from 'src/pages/TeamsInvitations'
 import Variables from 'src/pages/Variables'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import ApplicationDeploymentsWrapper from 'src/router/wrappers/ApplicationDeploymentsWrapper'
-import EnvironmentApplicationsWrapper from 'src/router/wrappers/EnvironmentApplicationsWrapper'
-import EnvironmentCronJobsWrapper from 'src/router/wrappers/EnvironmentCronJobsWrapper'
-import EnvironmentDaemonsWrapper from 'src/router/wrappers/EnvironmentDaemonsWrapper'
-import EnvironmentNetworkRulesWrapper from 'src/router/wrappers/EnvironmentNetworkRulesWrapper'
-import EnvironmentServersWrapper from 'src/router/wrappers/EnvironmentServersWrapper'
-import EnvironmentServicesWrapper from 'src/router/wrappers/EnvironmentServicesWrapper'
-import EnvironmentSSHKeysWrapper from 'src/router/wrappers/EnvironmentSSHKeysWrapper'
 import OpenedApplicationWrapper from 'src/router/wrappers/OpenedApplicationWrapper'
 import OpenedCronJobWrapper from 'src/router/wrappers/OpenedCronJobWrapper'
 import OpenedDaemonWrapper from 'src/router/wrappers/OpenedDaemonWrapper'
@@ -262,17 +248,26 @@ function Router() {
             as={PublicWrapper}
             path="profile"
           >
+            <RouteWrapper
+              path="billing"
+              Component={BillingAndPlans.Summary}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+            {paths.profile.resources.summary.map((path) => (
+              <RouteWrapper
+                path={path}
+                Component={Resources.Summary}
+                fallback={<ViewDetailsLoading />}
+              />
+            ))}
             <PrivateRouteWrapper
               as={PublicWrapper}
               path="source-providers"
             >
-              <RouteWrapper
-                path="/"
-                Component={SourceProviders.Summary}
-                fallback={
-                  <LoadingTable cells={loadingTableCells.source_providers} />
-                }
-              />
               <RouteWrapper
                 path=":sourceProviderId"
                 Component={SourceProviders.Details}
@@ -304,14 +299,6 @@ function Router() {
                 subject="cloud provider"
               />
               <RouteWrapper
-                path="/"
-                Component={CloudProviders.Summary}
-                fallback={
-                  <LoadingTable cells={loadingTableCells.cloud_providers} />
-                }
-              />
-
-              <RouteWrapper
                 path="add"
                 Component={CloudProviders.New}
                 fallback={
@@ -329,52 +316,12 @@ function Router() {
                   </Container>
                 }
               />
-
               <RouteWrapper
                 path=":credentialId"
                 Component={CloudProviders.Details}
                 fallback={<ViewDetailsLoading />}
               />
             </PublicWrapper>
-
-            <PrivateRouteWrapper
-              as={PublicWrapper}
-              path="teams"
-            >
-              <NotFound
-                default
-                subject="cloud provider"
-              />
-              <RouteWrapper
-                path="/invitations"
-                Component={TeamsInvitations.Summary}
-                fallback={
-                  <LoadingTable
-                    cells={loadingTableCells.profile_teams_invitations}
-                  />
-                }
-              />
-            </PrivateRouteWrapper>
-
-            <PrivateRouteWrapper
-              as={PublicWrapper}
-              path="billing"
-            >
-              <NotFound
-                default
-                subject="billing"
-              />
-
-              <RouteWrapper
-                path="/"
-                Component={BillingAndPlans.Summary}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-            </PrivateRouteWrapper>
           </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
@@ -439,6 +386,11 @@ function Router() {
                 subject="project"
               />
               <RouteWrapper
+                path="/"
+                Component={Projects.Dashboard}
+                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+              />
+              <RouteWrapper
                 path="edit"
                 Component={Projects.Edit}
                 fallback={
@@ -455,12 +407,10 @@ function Router() {
                 path="/:collection/:collectionId/:resourceType/:resourceId/remove"
                 Component={Forms.Remove}
               />
-
               <RouteWrapper
                 path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/remove"
                 Component={Forms.Remove}
               />
-
               <RouteWrapper
                 path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/remove"
                 Component={Forms.Remove}
@@ -479,15 +429,20 @@ function Router() {
                   </Container>
                 }
               />
+
               <RouteWrapper
-                path="/"
-                Component={Projects.Dashboard}
-                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                path="teams/add"
+                Component={Teams.New}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
               />
 
               <PrivateRouteWrapper
-                as={PublicWrapper}
-                path="teams/add"
+                as={ProjectsWrapper}
+                path="teams/:teamId"
               >
                 <NotFound
                   default
@@ -496,107 +451,68 @@ function Router() {
 
                 <RouteWrapper
                   path="/"
-                  Component={Teams.New}
-                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                />
-              </PrivateRouteWrapper>
-
-              <PrivateRouteWrapper
-                as={ProjectsWrapper}
-                path="teams"
-              >
-                <NotFound
-                  default
-                  subject="teams"
-                />
-
-                <RouteWrapper
-                  path="/"
-                  Component={Teams.Summary}
-                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                />
-
-                <PrivateRouteWrapper
-                  as={ProjectsWrapper}
-                  path=":teamId"
-                >
-                  <NotFound
-                    default
-                    subject="teams"
-                  />
-
-                  <RouteWrapper
-                    path="/"
-                    Component={Teams.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-
-                  <RouteWrapper
-                    path="/edit"
-                    Component={Teams.Edit}
-                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                  />
-
-                  <RouteWrapper
-                    path="/invitations/"
-                    Component={Teams.MembersInvitationSummary}
-                    fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                  />
-
-                  <RouteWrapper
-                    path="/invitations/add/"
-                    Component={Teams.MembersNew}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="members"
-                  >
-                    <RouteWrapper
-                      path="/"
-                      Component={Teams.MembersSummary}
-                      fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-                    />
-                    <RouteWrapper
-                      path="/:teamMemberId"
-                      Component={Resources.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  </PrivateRouteWrapper>
-                </PrivateRouteWrapper>
-              </PrivateRouteWrapper>
-
-              <PrivateRouteWrapper
-                as={ProjectsWrapper}
-                path="roles"
-              >
-                <NotFound
-                  default
-                  subject="roles"
-                />
-                <RouteWrapper
-                  path="/"
-                  Component={Roles.Summary}
-                />
-                <RouteWrapper
-                  path="/:roleId"
                   Component={Resources.Details}
                   fallback={<ViewDetailsLoading />}
                 />
+
                 <RouteWrapper
-                  path="/add"
-                  Component={Roles.New}
+                  path="edit"
+                  Component={Teams.Edit}
+                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
+
                 <RouteWrapper
-                  path="/:roleId/edit"
-                  Component={Roles.Edit}
+                  path=":resourceType"
+                  Component={Resources.Summary}
+                  fallback={<ViewDetailsLoading />}
+                />
+
+                <RouteWrapper
+                  path="invitations/add"
+                  Component={Teams.MembersNew}
+                  fallback={
+                    <Container>
+                      <LoadingForm />
+                    </Container>
+                  }
+                />
+
+                <RouteWrapper
+                  path="members/:teamMemberId"
+                  Component={Resources.Details}
+                  fallback={<ViewDetailsLoading />}
                 />
               </PrivateRouteWrapper>
+
+              <RouteWrapper
+                path="roles/:roleId"
+                Component={Resources.Details}
+                fallback={<ViewDetailsLoading />}
+              />
+              <RouteWrapper
+                path="roles/add"
+                Component={Roles.New}
+              />
+              <RouteWrapper
+                path="roles/:roleId/edit"
+                Component={Roles.Edit}
+              />
+
+              <RouteWrapper
+                path="environments"
+                Component={Environments.Summary}
+                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+              />
+              <RouteWrapper
+                path="teams"
+                Component={Teams.Summary}
+                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+              />
+              <RouteWrapper
+                path=":resourceType"
+                Component={Resources.Summary}
+                fallback={<ViewDetailsLoading />}
+              />
 
               <PrivateRouteWrapper
                 as={ProjectsWrapper}
@@ -605,11 +521,6 @@ function Router() {
                 <NotFound
                   default
                   subject="environments"
-                />
-                <RouteWrapper
-                  path="/"
-                  Component={Environments.Summary}
-                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
                 <RouteWrapper
                   path="/archived"
@@ -631,12 +542,19 @@ function Router() {
                     default
                     subject="environment"
                   />
+                  <RouteWrapper
+                    path="/"
+                    Component={Environments.Modules}
+                    fallback={<CardLoadEffectGenerator numberOfCards={8} />}
+                  />
 
                   <RouteWrapper
-                    path="actions"
-                    Component={Actions.Summary}
+                    path="edit"
+                    Component={Environments.Edit}
                     fallback={
-                      <LoadingTable cells={loadingTableCells.actions} />
+                      <Container>
+                        <LoadingForm />
+                      </Container>
                     }
                   />
                   <RouteWrapper
@@ -652,7 +570,7 @@ function Router() {
 
                   {/* Resource - Variables */}
                   <RouteWrapper
-                    path={path.join(baseResourceTypeVariablesPath, 'add')}
+                    path={paths.environments.variables.add}
                     Component={Variables.New}
                     fallback={
                       <Container>
@@ -661,11 +579,7 @@ function Router() {
                     }
                   />
                   <RouteWrapper
-                    path={path.join(
-                      baseResourceTypeVariablesPath,
-                      ':variableId',
-                      'edit'
-                    )}
+                    path={paths.environments.variables.edit}
                     Component={Variables.Edit}
                     fallback={
                       <Container>
@@ -676,7 +590,7 @@ function Router() {
 
                   {/* Resource - Config Files */}
                   <RouteWrapper
-                    path={path.join(baseResourceTypeConfigFilesPath, 'add')}
+                    path={paths.environments.files.add}
                     Component={ConfigurationFiles.New}
                     fallback={
                       <Container>
@@ -685,11 +599,7 @@ function Router() {
                     }
                   />
                   <RouteWrapper
-                    path={path.join(
-                      baseResourceTypeConfigFilesPath,
-                      ':configFileId',
-                      'edit'
-                    )}
+                    path={paths.environments.files.edit}
                     Component={ConfigurationFiles.Edit}
                     fallback={
                       <Container>
@@ -744,220 +654,86 @@ function Router() {
                       }
                     />
                   ))}
-                  <RouteWrapper
-                    path={baseResourceTypePath}
-                    Component={Resources.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path={baseParentResourceTypePath}
-                    Component={Resources.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  {/* TODO: Refactor 'path' to use the baseResourceTypePath */}
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/run-pipeline"
-                    Component={Pipelines.Run}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/run-pipeline"
-                    Component={Pipelines.Run}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines/add"
-                    Component={Pipelines.New}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/add"
-                    Component={Pipelines.New}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/linked-resources"
-                    Component={Resources.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/linked-resources/link/:resourceTypeToBeLinked"
-                    Component={Forms.LinkResource}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/linked-resources/:parentResourceType/:parentResourceId/unlink"
-                    Component={Forms.UnlinkResource}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path="networks/:networkId/:resourceType/:resourceId/linked-resources/:parentResourceType/:parentResourceId/unlink"
-                    Component={Forms.UnlinkResource}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path="applications/:applicationId/:subResourceType/:subResourceId/linked-resources"
-                    Component={Resources.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path="networks/:networkId/:subResourceType/:subResourceId/linked-resources"
-                    Component={Resources.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path="networks/:networkId/:subResourceType/:subResourceId/linked-resources/link/:resourceTypeToBeLinked"
-                    Component={Forms.LinkResource}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines/:pipelineId/edit"
-                    Component={Pipelines.Edit}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/edit"
-                    Component={Pipelines.Edit}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines/:pipelineId"
-                    Component={Resources.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/actions"
-                    Component={Actions.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/actions"
-                    Component={Actions.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/actions/targets"
-                    Component={Actions.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines/:pipelineId/actions"
-                    Component={Actions.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/actions"
-                    Component={Actions.Summary}
-                    fallback={
-                      <LoadingTable cells={loadingTableCells.actions} />
-                    }
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/actions"
-                    Component={Actions.Summary}
-                    fallback={
-                      <LoadingTable cells={loadingTableCells.actions} />
-                    }
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId"
-                    Component={Resources.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines/:pipelineId/steps"
-                    Component={PipelineSteps.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/steps"
-                    Component={PipelineSteps.Summary}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines/:pipelineId/steps/:pipelineStepId"
-                    Component={Resources.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/steps/:pipelineStepId"
-                    Component={Resources.Details}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/pipelines/:pipelineId/steps/add"
-                    Component={PipelineSteps.New}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path=":resourceType/:resourceId/:subResourceType/:subResourceId/pipelines/:pipelineId/steps/add"
-                    Component={PipelineSteps.New}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path="/"
-                    Component={Environments.Modules}
-                    fallback={<CardLoadEffectGenerator numberOfCards={7} />}
-                  />
-                  <RouteWrapper
-                    path="edit"
-                    Component={Environments.Edit}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="subnets"
-                  >
-                    <NotFound
-                      default
-                      subject="subnets"
-                    />
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="networks"
-                  >
+                  {/** Resources */}
+                  {paths.environments.resources.details.map((path) => (
                     <RouteWrapper
-                      path="/"
-                      Component={Networks.Summary}
+                      path={path}
+                      Component={Resources.Details}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {paths.environments.resources.summary.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={Resources.Summary}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {paths.environments.resources.link.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={Forms.LinkResource}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {paths.environments.resources.unlink.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={Forms.UnlinkResource}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {/* Pipelines */}
+                  {paths.environments.pipelines.run.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={Pipelines.Run}
                       fallback={
-                        <LoadingTable cells={loadingTableCells.networks} />
+                        <Container>
+                          <LoadingForm />
+                        </Container>
                       }
                     />
+                  ))}
+                  {paths.environments.pipelines.new.map((path) => (
                     <RouteWrapper
-                      path=":networkId/subnets"
-                      Component={Subnet.Summary}
+                      path={path}
+                      Component={Pipelines.New}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {paths.environments.pipelines.edit.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={Pipelines.Edit}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {/* Pipeline Steps */}
+                  {paths.environments.pipelines.steps.summary.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={PipelineSteps.Summary}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {paths.environments.pipelines.steps.new.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={PipelineSteps.New}
+                      fallback={<ViewDetailsLoading />}
+                    />
+                  ))}
+                  {/** Actions */}
+                  {paths.environments.actions.summary.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={Actions.Summary}
                       fallback={
-                        <LoadingTable cells={loadingTableCells.subnets} />
+                        <LoadingTable cells={loadingTableCells.actions} />
                       }
                     />
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="team-memberships"
-                  >
-                    <RouteWrapper
-                      path="/"
-                      Component={EnvironmentTeams.Summary}
-                      fallback={
-                        <LoadingTable
-                          cells={loadingTableCells.environment_members}
-                        />
-                      }
-                    />
-                  </PrivateRouteWrapper>
+                  ))}
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
                     path="network-rules"
@@ -977,17 +753,6 @@ function Router() {
                         }
                       />
                     </OpenedNetworkRuleWrapper>
-                    <EnvironmentNetworkRulesWrapper path="/">
-                      <RouteWrapper
-                        path="/"
-                        Component={NetworkRules.Summary}
-                        fallback={
-                          <LoadingTable
-                            cells={loadingTableCells.network_rules}
-                          />
-                        }
-                      />
-                    </EnvironmentNetworkRulesWrapper>
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -1017,15 +782,6 @@ function Router() {
                         }
                       />
                     </OpenedServerWrapper>
-                    <EnvironmentServersWrapper path="/">
-                      <RouteWrapper
-                        path="/"
-                        Component={Servers.Summary}
-                        fallback={
-                          <LoadingTable cells={loadingTableCells.servers} />
-                        }
-                      />
-                    </EnvironmentServersWrapper>
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -1046,15 +802,6 @@ function Router() {
                         }
                       />
                     </OpenedDaemonWrapper>
-                    <EnvironmentDaemonsWrapper path="/">
-                      <RouteWrapper
-                        path="/"
-                        Component={Daemons.Summary}
-                        fallback={
-                          <LoadingTable cells={loadingTableCells.daemons} />
-                        }
-                      />
-                    </EnvironmentDaemonsWrapper>
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -1075,15 +822,6 @@ function Router() {
                         }
                       />
                     </OpenedSSHKeyWrapper>
-                    <EnvironmentSSHKeysWrapper path="/">
-                      <RouteWrapper
-                        path="/"
-                        Component={SSHKeys.Summary}
-                        fallback={
-                          <LoadingTable cells={loadingTableCells.ssh_keys} />
-                        }
-                      />
-                    </EnvironmentSSHKeysWrapper>
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -1104,15 +842,6 @@ function Router() {
                         }
                       />
                     </OpenedServiceWrapper>
-                    <EnvironmentServicesWrapper path="/">
-                      <RouteWrapper
-                        path="/"
-                        Component={Services.Summary}
-                        fallback={
-                          <LoadingTable cells={loadingTableCells.services} />
-                        }
-                      />
-                    </EnvironmentServicesWrapper>
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -1133,15 +862,6 @@ function Router() {
                         }
                       />
                     </OpenedCronJobWrapper>
-                    <EnvironmentCronJobsWrapper path="/">
-                      <RouteWrapper
-                        path="/"
-                        Component={CronJobs.Summary}
-                        fallback={
-                          <LoadingTable cells={loadingTableCells.cronjobs} />
-                        }
-                      />
-                    </EnvironmentCronJobsWrapper>
                   </PrivateRouteWrapper>
                   <PrivateRouteWrapper
                     as={ProjectsWrapper}
@@ -1160,14 +880,6 @@ function Router() {
                       default
                       subject="application"
                     />
-                    <EnvironmentApplicationsWrapper path="/">
-                      <RouteWrapper
-                        path="/"
-                        Component={Applications.Summary}
-                        fallback={<ViewDetailsLoading />}
-                      />
-                    </EnvironmentApplicationsWrapper>
-
                     <OpenedApplicationWrapper path=":applicationId">
                       <RouteWrapper
                         path="edit"

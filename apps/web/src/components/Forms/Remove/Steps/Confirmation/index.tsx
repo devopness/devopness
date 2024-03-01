@@ -11,7 +11,7 @@ import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import { RowVariation } from 'src/components/Table/Loading'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
-import { ResourceLinksTable } from 'src/pages/Resources/Summary'
+import { ResourceLinksTable } from 'src/pages/Resources/Summary/linksTable'
 import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 

@@ -1,105 +1,48 @@
 import type { Column } from 'react-table'
 
-import type { SdkModels } from '@devopness/sdk-js'
-
 import type { ResourceSummaryTable } from '.'
-import type {
-  DevopnessResourceType,
-  ResourceType,
-} from 'src/constants/resourceTypes'
+import type { STATIC_COLUMNS } from './constants'
 import type usePagination from 'src/hooks/usePagination'
 
 type NavigateCallbackProps = Parameters<
   typeof ResourceSummaryTable
 >[0]['navigateCallback']
 
+type TableDataKeys = (typeof STATIC_COLUMNS)[number]['accessor'] | 'actions'
+
 type TableData = {
-  id?: number
-  name?: string
-  stack?: string
-  repository?: string
-  last_deployments?: SdkModels.ApplicationLastDeployments
-  operation_human_readable?: string
-  operation?: string
-  target?: string
-  key?: string
-  value?: string
-  hostname?: string
-  actions?: any
-  created_at?: string
-  updated_at?: string
-  provider_name_human_readable?: string
-  ip_address?: string
-  port?: number | string
-  protocol?: string
-  direction?: string
-  cidr_block?: string
-  command?: string
-  pattern_human_readable?: string
-  run_as_user?: string
-  fingerprint?: string
-  version?: string | null
-  type?: string
-  // This is because in VariableRelation 'description' is nullable
-  // see: https://github.com/devopness/devopness/blob/575dc3b69582a4737ff35fe3f92eb9410e2394a7/packages/sdks/javascript/src/api/generated/models/variable-relation.ts#L48
-  description?: string | null
-  requiredBy?: string
-  region?: string
-  region_zone?: string
-  email?: string
+  id: number | string | undefined
+  projectId: number | string | undefined
+} & {
+  [key in TableDataKeys]?: React.ReactNode
 }
 
-type TableColumns = Array<
-  Column<TableData> & {
-    Header?: NonNullable<Column<TableData>['Header']>
-    alias?: Array<{
-      value: keyof TableData
-      header?: string
-    }>
-  }
->
+type TableColumns = Array<Column<TableData>>
 
 type ResourceSummaryTableProps = {
-  /**
-   * Used to fetch default table schema and (icon & color) for name column
-   */
-  resourceType: ResourceType | DevopnessResourceType
-  data: Array<
-    Omit<TableData, 'actions'> &
-      Partial<
-        Pick<
-          SdkModels.Application,
-          | 'programming_language'
-          | 'framework'
-          | 'source_provider'
-          | 'repository'
-        >
-      >
-  >
-  /** Base path for URLs used in resource details link */
-  basePath: string
+  data: Array<Omit<TableData, 'actions'>>
   /** Override default resourceType table schema */
-  schema?: {
-    [column in Exclude<keyof TableData, 'actions' | 'operation'>]?: boolean
+  schema: {
+    [column in Exclude<TableDataKeys, 'actions'>]?: boolean
   } & {
     /**
      * Used to show/hide and enable/disable action buttons
      */
     actions?: {
       /**
-       * manage: show/hide manage button (true: show, false/undefined: hide)
+       * manage: show/hide manage button (boolean: show enabled/disabled, undefined: hide)
        */
       manage?: boolean
       /**
-       * details: show/hide details button (true: show, false/undefined: hide)
+       * accept: show/hide accept button (boolean: show enabled/disabled, undefined: hide)
        */
-      details?: boolean
+      accept?: boolean
       /**
-       * deploy: show/hide and enable/disable deploy button (true: show, false: disable, undefined: hide)
+       * deploy: show/hide and enable/disable deploy button boolean: show enabled/disabled, undefined: hide)
        */
       deploy?: boolean
       /**
-       * remove: show/hide remove button (true: show, false/undefined: hide)
+       * remove: show/hide remove button (boolean: show enabled/disabled, undefined: hide)
        */
       remove?: boolean
     }
@@ -113,7 +56,10 @@ type ResourceSummaryTableProps = {
     >,
     rowData: TableData
   ) => void
-  pageCount?: number | null
+  pageCount: number | null | undefined
+  emptyTableImage?: string
+  emptyTableMessage?: string
+  disabledDeployTooltipMessage?: string
   columnSort?: Array<keyof NonNullable<ResourceSummaryTableProps['schema']>>
 } & Pick<ReturnType<typeof usePagination>, 'pagination'>
 

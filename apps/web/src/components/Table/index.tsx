@@ -21,7 +21,7 @@ import {
 } from './styled'
 
 type TableProps<T extends object = {}> = TableOptions<T> &
-  Pick<BaseTableProps, 'headerColor'>
+  Pick<BaseTableProps, 'headerColor' | 'alignEndLastColumn'>
 function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
   const [
     dataTable,
@@ -77,6 +77,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
         disabledTable={props?.disabledTable}
         thMaxWidth={props?.headerMaxWidth}
         headerColor={props?.headerColor}
+        alignEndLastColumn={props?.alignEndLastColumn ?? true}
         {...tableInstance.getTableProps()}
       >
         <thead>
@@ -115,6 +116,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                   tdMaxWidth={props?.cellMaxWidth}
                   disabledRow={row.original?.disabled || props.disabledTable}
                   className={isIndentedSubrow ? 'indented' : ''}
+                  alignEndLastColumn={props?.alignEndLastColumn ?? true}
                   {...rowProps}
                 >
                   {isIndentedSubrow ? <TableIndentation /> : null}

@@ -1,10 +1,7 @@
 import React, { useMemo } from 'react'
 import type { Column } from 'react-table'
 
-import { isUndefined } from 'lodash'
-import path from 'path'
-
-import { ACTION_ICON_SIZE, RESOURCE_SCHEMAS, STATIC_COLUMNS } from './constants'
+import { ACTION_ICON_SIZE, STATIC_COLUMNS } from './constants'
 import type {
   ResourceSummaryTableProps,
   TableColumns,
@@ -12,24 +9,14 @@ import type {
 } from './types'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
-import Link from 'src/components/Link'
 import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
 import type LoadingTable from 'src/components/Table/Loading'
 import { RowVariation } from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
-import {
-  resourceTypeToColor,
-  resourceTypeToIcon,
-} from 'src/constants/resourceTypes'
-import { getImageAssetURLFor } from 'src/helpers/assets'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
-import { textDefinitions } from 'src/utils/text-definitions'
 import { isDefined } from 'src/utils/type-guards'
-
-const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
 /**
  * Creates loading table cells information, used in TableWrapper,
@@ -50,73 +37,40 @@ function generateLoadingSkeleton({
           accessor !== 'actions'
             ? RowVariation.BAR_EFFECT
             : Object.keys(schema.actions ?? {}).length > 1
-            ? RowVariation.TWO_BUTTONS_EFFECT
-            : RowVariation.ONE_BUTTON_EFFECT,
+              ? RowVariation.TWO_BUTTONS_EFFECT
+              : RowVariation.ONE_BUTTON_EFFECT,
         alignEnd: accessor === 'actions',
-      } satisfies Parameters<typeof LoadingTable>[0]['cells'][number])
+      }) satisfies Parameters<typeof LoadingTable>[0]['cells'][number]
   )
 }
 
 function ResourceSummaryTable({
-  resourceType,
   data,
   isLoading,
   navigateCallback,
   pageCount,
   pagination,
-  basePath,
   columnSort,
-  ...props
+  emptyTableImage,
+  emptyTableMessage,
+  disabledDeployTooltipMessage,
+  schema,
 }: ResourceSummaryTableProps) {
-  const schema = useMemo(
-    () => props.schema ?? RESOURCE_SCHEMAS[resourceType] ?? {},
-    [
-      resourceType,
-      props.schema,
-    ]
-  )
   const columns = (
     [
-      {
-        accessor: 'name',
-        alias: [
-          {
-            value: 'key',
-          },
-          {
-            value: 'hostname',
-            header: 'hostname',
-          },
-        ],
-        Cell: ({ value, row }) => (
-          <CellWrapper
-            icon={resourceTypeToIcon[resourceType]}
-            iconBackgroundColor={getColor(resourceTypeToColor[resourceType])}
-            value={
-              <Tooltip
-                title={value || ''}
-                enableOnlyWithEllipsisPoints
-              >
-                <Link
-                  isExternalUrl={false}
-                  to={path.join(basePath, String(row.original.id))}
-                >
-                  {value}
-                </Link>
-              </Tooltip>
-            }
-          />
-        ),
-      },
       ...STATIC_COLUMNS,
       {
         accessor: 'actions',
-        Header: schema.actions?.manage
+        Header: isDefined(schema.actions?.manage)
           ? () => (
               <Button
                 onClick={() => {
-                  navigateCallback('manage', {})
+                  navigateCallback('manage', {
+                    id: undefined,
+                    projectId: undefined,
+                  })
                 }}
+                disabled={!schema.actions?.manage}
               >
                 manage
               </Button>
@@ -124,25 +78,25 @@ function ResourceSummaryTable({
           : '',
         Cell: ({ row }) => (
           <ActionsContainer key={row.id}>
-            <ConditionalComponent condition={Boolean(schema.actions?.details)}>
+            <ConditionalComponent condition={isDefined(schema.actions?.accept)}>
               <Button
                 type="button"
                 typeSize="medium"
-                color={getColor('tailwind.purple.500')}
                 buttonType={ButtonType.OutlinedSecondary}
+                borderColor={getColor('tailwind.gray.400')}
+                color={getColor('tailwind.gray.400')}
                 onClick={() => {
-                  navigateCallback('details', row.original)
+                  navigateCallback('accept', row.original)
                 }}
+                disabled={!schema.actions?.accept}
               >
-                details
+                accept
               </Button>
             </ConditionalComponent>
-            <ConditionalComponent
-              condition={!isUndefined(schema.actions?.deploy)}
-            >
+            <ConditionalComponent condition={isDefined(schema.actions?.deploy)}>
               <Tooltip
-                title={textDefinitions.deploy.button.disabledTooltip}
-                disableHoverListener={schema.actions?.deploy}
+                title={disabledDeployTooltipMessage ?? ''}
+                disableHoverListener={!!schema.actions?.deploy}
               >
                 <Button
                   type="button"
@@ -156,7 +110,7 @@ function ResourceSummaryTable({
                 </Button>
               </Tooltip>
             </ConditionalComponent>
-            <ConditionalComponent condition={Boolean(schema.actions?.remove)}>
+            <ConditionalComponent condition={isDefined(schema.actions?.remove)}>
               <Button
                 noMargin
                 noPadding
@@ -166,6 +120,7 @@ function ResourceSummaryTable({
                 color={getColor('tailwind.red.500')}
                 onClick={() => navigateCallback('remove', row.original)}
                 iconSize={ACTION_ICON_SIZE}
+                disabled={!schema.actions?.remove}
               >
                 remove
               </Button>
@@ -176,31 +131,16 @@ function ResourceSummaryTable({
     ] satisfies TableColumns
   )
     // Create default header field using accessor, when header is undefined
-    .map(({ Header, ...rest }) => ({
-      Header: !isDefined(Header) ? rest.accessor.split('_').join(' ') : Header,
-      ...rest,
+    .map((column) => ({
+      Header:
+        'Header' in column && isDefined(column.Header)
+          ? column.Header
+          : column.accessor.split('_').join(' '),
+      ...column,
     }))
-    // Create columns based on aliases: duplicates the column and changes the accessor
-    .reduce<Array<Column<TableData>>>((accumulator, column) => {
-      if ('alias' in column && isDefined(column.alias)) {
-        return [
-          ...accumulator,
-          column,
-          ...column.alias.map(({ value, header }) => ({
-            ...column,
-            accessor: value,
-            Header: header ?? value,
-          })),
-        ] as Array<Column<TableData>>
-      }
-      return [
-        ...accumulator,
-        column,
-      ]
-    }, [])
     // By default, all columns will be hidden, use schema.{column_key} to enable them
     .filter((column) => {
-      const accessorSchema = schema[column.accessor as keyof typeof schema]
+      const accessorSchema = schema[column.accessor]
       if (!isDefined(accessorSchema)) return false
       if (typeof accessorSchema === 'object')
         return Object.keys(accessorSchema).length > 0
@@ -246,7 +186,8 @@ function ResourceSummaryTable({
       loadingTableCells={loadingSkeleton}
       isEmpty={!data.length}
       emptyData={{
-        image: DEFAULT_EMPTY_TABLE_IMAGE,
+        image: emptyTableImage,
+        message: emptyTableMessage,
       }}
       paginationData={{
         pageCount: pageCount ?? 1,
@@ -257,6 +198,7 @@ function ResourceSummaryTable({
         data={data}
         columns={uniqueColumns}
         hoverColor={getColor('tailwind.blue.50')}
+        alignEndLastColumn={Object.keys(schema.actions ?? {}).length > 0}
       />
     </TableWrapper>
   )
