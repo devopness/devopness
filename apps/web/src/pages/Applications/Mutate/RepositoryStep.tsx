@@ -97,7 +97,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
    * TODO: Handle paginated data fetching for select
    */
   const { data: userSourceProviders, isLoading: isLoadingUserSourceProviders } =
-    useSourceProviders({ shouldFetch: isDefined(application) })
+    useSourceProviders({ shouldFetch: !isDefined(application) })
 
   const {
     data: currentSourceProviderRepositories,
