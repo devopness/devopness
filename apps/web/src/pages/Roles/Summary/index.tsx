@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
@@ -10,7 +10,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useRoles from 'src/services/hooks/roles'
+import { useRoles } from 'src/services/hooks/roles'
 import int from 'src/utils/int'
 
 interface RoleSummaryParams {
@@ -20,12 +20,22 @@ interface RoleSummaryParams {
 function RolesSummary() {
   const { projectId } = useParams<RoleSummaryParams>()
   const navigate = useNavigate()
-  const { pagination, setPageCount } = usePagination()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const {
-    roles,
+    data: tableData,
     isLoading: isLoadingRoles,
     pageCount,
-  } = useBreadcrumbState(useRoles(parseInt(projectId)))
+  } = useBreadcrumbState(
+    useRoles({
+      projectId: int(projectId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
+  )
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
     {
@@ -37,12 +47,6 @@ function RolesSummary() {
   })
 
   const basePath = location.pathname
-  const tableData = useMemo(
-    () => roles?.data || [],
-    [
-      roles?.data,
-    ]
-  )
   const isLoading = isLoadingRoles || isLoadingProject || isLoadingProfile
   const navigateCallback: NavigateCallbackProps = (action, rowData) => {
     const detailsPath = path.join(basePath, String(rowData.id))
@@ -70,15 +74,6 @@ function RolesSummary() {
     profile,
     project,
     projectId,
-  ])
-
-  useEffect(() => {
-    if (pageCount) {
-      setPageCount(pageCount)
-    }
-  }, [
-    pageCount,
-    setPageCount,
   ])
 
   return (

@@ -186,6 +186,10 @@ const routeVariations = [
     route: '/projects/123/environments/123/servers/123/setup',
     expectedUrl: `${DOCS_HOMEPAGE}/servers/setup-server/`,
   },
+  {
+    route: '/projects/123/environments/123/servers/123/run-pipeline',
+    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/run-pipeline/`,
+  },
 ]
 
 describe('Page Title Helper', () => {

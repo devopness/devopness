@@ -10,6 +10,7 @@ import {
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
+  getPipelineIdFromParams,
   navigationModuleOptions,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
@@ -947,7 +948,7 @@ export const useDaemonsBreadcrumb = (
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const daemonId = urlParams.daemonId || urlParams.resourceId
-  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
+  const pipelineId = getPipelineIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(

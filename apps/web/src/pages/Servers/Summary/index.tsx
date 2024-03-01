@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -10,9 +10,8 @@ import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
-import useServers from 'src/services/hooks/servers'
+import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
 
 // Alias type to pick only the fields that is needed to mount the Summary table
 type ServerData = Pick<
@@ -31,10 +30,8 @@ type ServerSummaryParams = {
   environmentId: string
 }
 
-const handleMountTableData = (serverData: ServerData[] | undefined) => {
-  if (!isDefined(serverData)) return []
-
-  const formatServersData = serverData.map((server) => ({
+const handleMountTableData = (serverData: ServerData[]) =>
+  serverData.map((server) => ({
     id: server.id,
     hostname: server.hostname,
     provider_name: server.provider_name,
@@ -42,26 +39,30 @@ const handleMountTableData = (serverData: ServerData[] | undefined) => {
     ip_address: server.ip_address,
     status: server.status,
   }))
-  return formatServersData
-}
 
 function ServerSummary() {
   const { environmentId } = useParams<ServerSummaryParams>()
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { servers, isLoading } = useBreadcrumbState(
-    useServers(int(environmentId), currentPage)
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useServers({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
   const [
     ,
     setPersistedLocalStorage,
   ] = usePersistedLocalStorage('@project_on_boarding', 'false')
-  const tableData = useMemo(
-    () => handleMountTableData(servers?.data),
-    [
-      servers?.data,
-    ]
-  )
 
   const basePath = location.pathname
   const detailUrl = (serverId: number) => {
@@ -106,25 +107,16 @@ function ServerSummary() {
     setPersistedLocalStorage('false')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    servers?.data,
-  ])
-
-  useEffect(() => {
-    if (servers?.pageCount) {
-      setPageCount(servers?.pageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    servers?.pageCount,
+    tableData,
   ])
 
   return (
     <ResourceSummaryTable
       resourceType={SdkModels.ResourceType.Server}
-      data={tableData}
+      data={handleMountTableData(tableData)}
       basePath={basePath}
       navigateCallback={navigateCallback}
-      pageCount={currentPage}
+      pageCount={pageCount}
       isLoading={isLoading}
       pagination={pagination}
     />

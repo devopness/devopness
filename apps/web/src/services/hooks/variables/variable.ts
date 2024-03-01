@@ -1,77 +1,95 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../../devopness/api'
-import { useHandleApiMutate } from '../handleApiMutate'
 import { useVariables } from './variableList'
-import { useNotifications } from 'src/hooks/notification'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (variableId: number) =>
-  await devopnessApi.variables.getVariable(variableId)
+const fetcher = (_key: string, variableId: number) =>
+  devopnessApi.variables.getVariable(variableId)
 
-function useVariable(variableId?: number, options: SWRConfiguration = {}) {
-  const { add, isSubmitting } = useVariables(undefined)
+type UseVariableProps = {
+  variableId?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+} & Partial<
+  Pick<
+    NonNullable<Parameters<typeof useVariables>[0]>,
+    'resourceType' | 'resourceId'
+  >
+>
+
+function useVariable({
+  resourceType,
+  resourceId,
+  variableId,
+  options = {},
+}: UseVariableProps) {
+  const { add, isSubmitting } = useVariables({ resourceType, resourceId })
   const { apiMutate, isMutating } = useHandleApiMutate()
 
-  const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR<
-    ApiResponse<SdkModels.Variable>
+    Awaited<ReturnType<typeof fetcher>>
   >(
-    variableId
-      ? [
-          variableId,
-          `/variables/${variableId}`,
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(variableId), [
+      `/variables/${variableId}`,
+      variableId,
+    ]),
     fetcher,
     options
   )
 
-  const callbackErrorDefault = (response: SdkExceptions.ApiError<void>) => {
-    notifyError(response.message)
-  }
-
   const remove = async (
-    data: { resourceId: number | undefined },
-    callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<void>) => void
+    { resourceId: removeTargetId }: { resourceId: number | undefined },
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.variables.deleteVariable>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    const { resourceId: variableId } = data
-    variableId &&
-      apiMutate(
-        () => devopnessApi.variables.deleteVariable(variableId),
-        callbackSuccess,
-        callbackError || callbackErrorDefault
-      )
+    if (!isDefined(removeTargetId)) return
+
+    apiMutate(
+      () => devopnessApi.variables.deleteVariable(removeTargetId),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   const update = async (
     variableUpdate: SdkModels.VariableUpdate,
-    callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<void>) => void
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.variables.updateVariable>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    variableId &&
-      apiMutate(
-        () => devopnessApi.variables.updateVariable(variableId, variableUpdate),
-        callbackSuccess,
-        callbackError || callbackErrorDefault
-      )
+    if (!isDefined(variableId)) return
+
+    apiMutate(
+      () => devopnessApi.variables.updateVariable(variableId, variableUpdate),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
     variable: data,
     data: data?.data,
     isValidating,
-    isError: error,
+    isError: !!error,
+    isRemoving: isMutating,
+    isSubmitting: isSubmitting || isMutating,
+    isLoading: isDefined(variableId) && !error && !data,
+    isUpdating: isMutating,
     mutate,
     remove,
     add,
     update,
-    isRemoving: isMutating,
-    isSubmitting: isSubmitting || isMutating,
-    isLoading: Boolean(variableId) && !error && !data,
-    isUpdating: isMutating,
   }
 }
 

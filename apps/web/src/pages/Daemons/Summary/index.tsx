@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -18,17 +18,23 @@ type DaemonSummaryParams = {
 }
 
 function DaemonsSummary() {
-  const { pagination, currentPage } = usePagination()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const { environmentId } = useParams<DaemonSummaryParams>()
   const navigate = useNavigate()
-  const { daemonList, isLoading, pageCount } = useBreadcrumbState(
-    useDaemons(int(environmentId), currentPage!)
-  )
-  const tableData = useMemo(
-    () => daemonList || [],
-    [
-      daemonList,
-    ]
+  const {
+    data: tableData,
+    isLoading,
+    pageCount,
+  } = useBreadcrumbState(
+    useDaemons({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
 
   const basePath = location.pathname

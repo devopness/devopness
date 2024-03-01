@@ -1,90 +1,82 @@
-import type { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels, SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
-import type { ResourceType } from 'src/constants/resourceTypes'
-import type { ResourceTypesVariableSupport } from 'src/pages/Variables/utils'
+import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-type UseVariablesProps = {
-  resourceType: Extract<ResourceType, ResourceTypesVariableSupport>
-  resourceId: number | undefined
-  currentPage: number | null | undefined
-}
-
-const fetcher = async (
+const fetcher = (
   _key: string,
-  resourceType: UseVariablesProps['resourceType'],
-  resourceId: NonNullable<UseVariablesProps['resourceId']>,
-  currentPage: NonNullable<UseVariablesProps['currentPage']>
+  resourceType: string,
+  resourceId: number,
+  page?: number
 ) =>
-  await devopnessApi.variables.listVariablesByResourceType(
+  devopnessApi.variables.listVariablesByResourceType(
     resourceId,
     resourceType,
-    currentPage
+    page
   )
 
-function useVariables(
-  fetchParams: UseVariablesProps | undefined,
-  shouldFetch = true,
+type UseVariablesProps = {
+  resourceType:
+    | ResourceTypePlural
+    | Omit<string, ResourceTypePlural>
+    | undefined
+  resourceId: number | undefined
+  page?: number
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
-) {
-  const { resourceType, resourceId, currentPage } = fetchParams || {}
+}
+
+function useVariables(props?: UseVariablesProps) {
+  const { resourceType, resourceId, page, options } = props ?? {}
+  const resourceKey =
+    isDefined(resourceType) &&
+    isObjectKeyValidator(resourceTypePluralToSingular)(resourceType)
+      ? resourceTypePluralToSingular[resourceType]
+      : undefined
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    handleFetchSWR(Boolean(resourceId && currentPage && shouldFetch), [
-      `variables?/${resourceType}/${resourceId}page=${currentPage}`,
-      resourceType,
+    handleFetchSWR(isDefined(resourceKey) && isDefined(resourceId), [
+      `/${resourceKey}/${resourceId}/variables?page=${page}`,
+      resourceKey,
       resourceId,
-      currentPage,
+      page,
     ]),
     fetcher,
     options
   )
 
-  type AddVariableFunction = (
-    variable: SdkModels.VariableCreate & {
-      resourceId: UseVariablesProps['resourceId']
-      resourceType: UseVariablesProps['resourceType']
-    },
-    callbackSuccess: Parameters<typeof apiMutate>[1],
-    callbackError: Parameters<typeof apiMutate>[2]
-  ) => Promise<void>
-  // TODO: add some default comportment to callbacks
-  const add: AddVariableFunction = async (
-    variable,
-    callbackSuccess = () => {},
-    callbackError = () => {}
+  const add = async (
+    variable: SdkModels.VariableCreate,
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.variables.addVariable>>
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    const localResourceId = fetchParams?.resourceId || variable.resourceId
-    const localResourceType = fetchParams?.resourceType || variable.resourceType
-
-    if (!localResourceId || !localResourceType) return
+    if (!isDefined(resourceId) || !isDefined(resourceKey)) return
 
     await apiMutate(
       () =>
-        devopnessApi.variables.addVariable(
-          localResourceId,
-          localResourceType,
-          variable
-        ),
+        devopnessApi.variables.addVariable(resourceId, resourceKey, variable),
       callbackSuccess,
       callbackError
     )
   }
 
   return {
-    data: data?.data,
-    pageCount: data?.pageCount,
-    add,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isSubmitting: isMutating,
     isLoading: !error && !data,
+    isError: !!error,
     isValidating,
-    isError: error,
+    add,
   }
 }
 

@@ -1,10 +1,9 @@
-import React, { useEffect, useState, Fragment } from 'react'
+import React, { Fragment } from 'react'
 import type { Column } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
 import EMPTY_CLOUD_PROVIDERS from 'src/assets/images/empty_cloudproviders.svg'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import Table from 'src/components/Table'
@@ -15,7 +14,7 @@ import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useCredentials from 'src/services/hooks/credentials'
+import { useCloudProviders } from 'src/services/hooks/cloudProviders'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 interface CloudProviderData extends SdkModels.Credential {
@@ -32,14 +31,21 @@ const setTooltipOfText = (value: any) => (
 )
 
 function CloudProvidersSummary() {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<CloudProviderData[]>([])
   const { navigate } = useLocation()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { data: credentials, isLoading } = useBreadcrumbState(
-    useCredentials(true, currentPage || 1)
+  const {
+    data: credentials,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useCloudProviders({
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
 
   const columns: Column<CloudProviderData>[] = [
@@ -86,38 +92,21 @@ function CloudProvidersSummary() {
     },
   ]
 
-  useEffect(() => {
-    if (credentials?.data !== null) {
-      setTableData(credentials?.data || [])
-    }
-  }, [
-    credentials?.data,
-  ])
-
-  useEffect(() => {
-    if (credentials?.pageCount) {
-      setPageCount(credentials?.pageCount)
-    }
-  }, [
-    credentials?.pageCount,
-  ])
-
   return (
     <TableWrapper
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.cloud_providers}
-      isEmpty={!credentials?.data.length}
+      isEmpty={!credentials.length}
       emptyData={{
         image: EMPTY_CLOUD_PROVIDERS,
       }}
       paginationData={{
-        pageCount: credentials?.pageCount || 0,
+        pageCount: pageCount || 0,
         paginationProps: pagination,
       }}
     >
       <Table<CloudProviderData>
         columns={columns}
-        data={tableData}
+        data={credentials}
         hoverColor={getColor('lightProvider')}
       />
     </TableWrapper>

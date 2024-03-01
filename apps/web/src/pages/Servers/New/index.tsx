@@ -3,6 +3,7 @@ import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 import path from 'path'
 
 import {
@@ -22,12 +23,14 @@ import type { OptionProps } from 'src/components/Forms'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import type { RouteParams } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import useLocation from 'src/hooks/useLocation'
 import { useCloudProviders } from 'src/redux/cloud-providers'
 import { useEnvironments } from 'src/redux/environments'
-import useServers from 'src/services/hooks/servers'
+import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const makeServerCreateDataForSelfHosted = (
   formData: CreateServerProps
@@ -71,15 +74,10 @@ const makeServerCreateDataForCSP = (
   },
 })
 
-interface AddServerPageProps {
-  projectId: string
-  environmentId: string
-}
+type AddServerPageParams = Pick<RouteParams, 'projectId' | 'environmentId'>
 
-export default function AddServer({
-  projectId,
-  environmentId,
-}: AddServerPageProps) {
+function AddServer() {
+  const { projectId, environmentId } = useParams<AddServerPageParams>()
   const [
     formError,
     setFormError,
@@ -97,7 +95,9 @@ export default function AddServer({
     fetchCloudProviders,
     staticData: { cloudProviders, loading: loadingProviders },
   } = useStaticData()
-  const { add, isSubmitting } = useServers(int(environmentId), null)
+  const { add, isSubmitting } = useServers({
+    environmentId: int(environmentId),
+  })
 
   const useFormMethods = useForm<CreateServerProps>({ mode: 'onBlur' })
 
@@ -156,16 +156,16 @@ export default function AddServer({
 
             if (isSelfHosted)
               navigate(
-                path.join(
+                joinPaths([
                   '/',
                   'projects',
-                  projectId,
+                  String(projectId) as ':projectId',
                   'environments',
-                  environmentId,
+                  String(environmentId) as ':environmentId',
                   'servers',
-                  String(server.id),
-                  'setup'
-                )
+                  String(server.id) as ':serverId',
+                  'setup',
+                ])
               )
             else navigate(path.join('/', 'actions', String(actionId)))
           },
@@ -269,3 +269,5 @@ export default function AddServer({
     </Container>
   )
 }
+
+export { AddServer }

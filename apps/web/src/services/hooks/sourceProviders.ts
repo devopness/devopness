@@ -1,35 +1,38 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = async (page: number) =>
+const fetcher = (_key: string, page: number) =>
   devopnessApi.sourceProviders.listSourceProviders(page)
 
-function useSourceProviders(
-  page: number | null | undefined,
-  options: SWRConfiguration = {}
-) {
+type UseSourceProvidersProps = {
+  shouldFetch?: boolean
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useSourceProviders(props?: UseSourceProvidersProps) {
+  const { shouldFetch = true, page, options = {} } = props ?? {}
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    page
-      ? [
-          page,
-          `/sourceProviders/?page=${page}`,
-        ]
-      : undefined,
+    handleFetchSWR(shouldFetch, [
+      `/profile/source-providers?page=${page}`,
+      page,
+    ]),
     fetcher,
     options
   )
+
   return {
-    sourceProviders: data,
-    data: data?.data,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isValidating,
   }
 }
 
-export default useSourceProviders
 export { useSourceProviders }

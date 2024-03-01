@@ -12,6 +12,7 @@ import {
   navigateTo,
   getCrumbConfigurationOption,
   navigationModuleOptions,
+  getPipelineIdFromParams,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -1458,15 +1459,18 @@ export const useServiceBreadcrumb = (
       : urlParams.resourceType === 'services'
         ? urlParams.resourceId
         : undefined)
-  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
+  const pipelineId = getPipelineIdFromParams({ params: urlParams })
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
     int(environmentId),
     breadcrumbFetchOptions
   )
 
-  const { data: variable } = useVariable(int(variableId), {
-    revalidateOnFocus: false,
+  const { data: variable } = useVariable({
+    variableId: int(variableId),
+    options: {
+      revalidateOnFocus: false,
+    },
   })
   const { data: service } = useService(int(serviceId), breadcrumbFetchOptions)
   const { data: pipeline } = usePipeline(

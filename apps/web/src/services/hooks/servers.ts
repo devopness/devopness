@@ -1,28 +1,30 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
-import { useHandleApiMutate } from './handleApiMutate'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (environmentId: number, page: number) =>
+const fetcher = async (_key: string, environmentId: number, page?: number) =>
   devopnessApi.environments.servers.listEnvironmentServers(environmentId, page)
 
-export default function useServers(
-  environmentId: number | undefined,
-  page: number | null,
-  options: SWRConfiguration = {}
-) {
+type UseServersProps = {
+  environmentId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useServers({ environmentId, page, options = {} }: UseServersProps) {
   const { data, error, isValidating } = useSWR<
-    ApiResponse<SdkModels.ServerRelation[]>
+    Awaited<ReturnType<typeof fetcher>>
   >(
-    page && environmentId
-      ? [
-          environmentId,
-          page,
-          `${environmentId}/servers/?page=${page}`,
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(environmentId), [
+      `/environments/${environmentId}/servers?page=${page}`,
+      environmentId,
+      page,
+    ]),
     fetcher,
     options
   )
@@ -30,27 +32,37 @@ export default function useServers(
 
   const add = async (
     data: SdkModels.ServerEnvironmentCreate,
-    callbackSuccess?: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.environments.servers.addEnvironmentServer
+        >
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (environmentId)
-      apiMutate(
-        () =>
-          devopnessApi.environments.servers.addEnvironmentServer(
-            environmentId,
-            data
-          ),
-        callbackSuccess,
-        callbackError
-      )
+    if (!isDefined(environmentId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.environments.servers.addEnvironmentServer(
+          environmentId,
+          data
+        ),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   return {
-    servers: data,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isValidating,
     isSubmitting: isMutating,
     add,
   }
 }
+
+export { useServers }

@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useMemo } from 'react'
 
-import type { SdkModels } from '@devopness/sdk-js'
-import path from 'path'
+import { useParams } from '@reach/router'
 
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import EmptyData from 'src/components/EmptyData'
 import Pagination from 'src/components/Pagination'
+import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
@@ -18,18 +18,15 @@ import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeamList from 'src/services/hooks/teamList'
+import { useTeams } from 'src/services/hooks/teamList'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const EMPTY_TEAMS = getImageAssetURLFor('empty-teams.svg')
 
 interface TeamCardData {
   title: string
   pathViewModules: string
-}
-
-interface TeamProps {
-  projectId: string
 }
 
 interface ListCardsProps {
@@ -62,15 +59,43 @@ function ListCards({ teamsCardData }: ListCardsProps) {
   )
 }
 
-function TeamSummary({ projectId }: TeamProps) {
+type TeamParams = Pick<RouteParams, 'projectId'>
+
+function TeamSummary() {
   const { navigate } = useLocation()
-  const [
-    teamsCardData,
-    setTeamCardData,
-  ] = useState<TeamCardData[]>([])
+  const { projectId } = useParams<TeamParams>()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { teams, isLoading: isTeamsLoading } = useBreadcrumbState(
-    useTeamList(int(projectId), currentPage)
+  const {
+    data: teams,
+    pageCount,
+    isLoading: isTeamsLoading,
+  } = useBreadcrumbState(
+    useTeams({
+      projectId: int(projectId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
+  )
+  const teamsCardData = useMemo(
+    () =>
+      teams.map((team) => ({
+        title: team.name,
+        pathViewModules: joinPaths([
+          '/',
+          'projects',
+          String(projectId) as ':projectId',
+          'teams',
+          String(team.id) as ':teamId',
+        ]),
+      })),
+    [
+      teams,
+      projectId,
+    ]
   )
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
@@ -94,48 +119,13 @@ function TeamSummary({ projectId }: TeamProps) {
     project,
     projectId,
   ])
-  useEffect(() => {
-    if (teams?.pageCount) {
-      setPageCount(teams.pageCount)
-    }
-  }, [
-    setPageCount,
-    teams?.pageCount,
-  ])
 
   const [
     persistedProjectOnboarding,
     setPersistedProjectOnboarding,
   ] = usePersistedLocalStorage('@project_on_boarding', 'false')
 
-  const mountTeamCardData = useCallback(
-    (teams: SdkModels.Team[] | undefined) => {
-      const newTeamsCardData =
-        teams?.map((team) => ({
-          title: team.name,
-          pathViewModules: path.join('/projects', projectId, '/teams', String(team.id)),
-        })) || []
-
-      setTeamCardData(newTeamsCardData)
-    },
-    [
-      projectId,
-    ]
-  )
-
-  const handleTeamsData = (teams: SdkModels.Team[] | undefined) => {
-    mountTeamCardData(teams || [])
-  }
-
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
-
-  useEffect(() => {
-    if (teams?.data) {
-      handleTeamsData(teams?.data)
-    }
-  }, [
-    teams?.data,
-  ])
 
   useEffect(() => {
     if (projectOnBoarding) {
@@ -152,7 +142,7 @@ function TeamSummary({ projectId }: TeamProps) {
           isTeamsLoading ||
           isLoadingProject ||
           isLoadingProfile ||
-          (Array.isArray(teams?.data) && teams?.data.length > 0)
+          teams.length > 0
         }
         component={
           <>
@@ -166,7 +156,7 @@ function TeamSummary({ projectId }: TeamProps) {
                 <ListCards teamsCardData={teamsCardData} />
               )}
             </CardContainer>
-            {teams?.pageCount > 1 && <Pagination {...pagination} />}
+            {pageCount > 1 && <Pagination {...pagination} />}
           </>
         }
       />
@@ -176,8 +166,7 @@ function TeamSummary({ projectId }: TeamProps) {
           !isTeamsLoading &&
           !isLoadingProject &&
           !isLoadingProfile &&
-          Array.isArray(teams?.data) &&
-          teams.data.length === 0
+          teams.length === 0
         }
         component={<EmptyData image={EMPTY_TEAMS} />}
       />

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -9,7 +9,8 @@ import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
-import useNetworkRules from 'src/services/hooks/networkRules'
+import { useNetworkRules } from 'src/services/hooks/networkRules'
+import int from 'src/utils/int'
 
 type NetworkRuleSummaryParams = {
   projectId: string
@@ -20,14 +21,20 @@ function NetworkRulesSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
   const { environmentId } = useParams<NetworkRuleSummaryParams>()
   const navigate = useNavigate()
-  const { networkRules, isLoading } = useBreadcrumbState(
-    useNetworkRules(parseInt(environmentId), currentPage)
-  )
-  const tableData = useMemo(
-    () => networkRules?.data || [],
-    [
-      networkRules?.data,
-    ]
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useNetworkRules({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
 
   const basePath = location.pathname
@@ -46,21 +53,12 @@ function NetworkRulesSummary() {
     })
   }
 
-  useEffect(() => {
-    if (networkRules?.pageCount) {
-      setPageCount(networkRules?.pageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    networkRules?.pageCount,
-  ])
-
   return (
     <ResourceSummaryTable
       resourceType={SdkModels.ResourceType.NetworkRule}
       data={tableData}
       basePath={basePath}
-      pageCount={currentPage}
+      pageCount={pageCount}
       pagination={pagination}
       isLoading={isLoading}
       navigateCallback={navigateCallback}

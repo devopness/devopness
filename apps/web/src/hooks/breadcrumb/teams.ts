@@ -16,7 +16,7 @@ import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import int from 'src/utils/int'
 
@@ -83,13 +83,13 @@ type GetStaticDataParams = {
   project: SdkModels.Project
   projectId: string
   profileId: string
-  team: SdkModels.Team
   teamName: string
   teamId: string
 }
+
 const getStaticData = ({
-  profileId,
   project,
+  profileId,
   projectId,
   teamName,
   teamId,
@@ -658,16 +658,15 @@ export const useTeamBreadcrumb = (
         project,
         projectId: handleNullableId(projectId),
         profileId: handleNullableId(profile?.id),
-        team: team?.data,
-        teamName: handleNullableResourceName(team?.data?.name, 'Team'),
+        teamName: handleNullableResourceName(team?.name, 'Team'),
         teamId: handleNullableId(teamId),
       })
 
       setBreadcrumb({
         ...currentOptions.data({
           data: genericData,
-          team: team?.data,
-          teamName: handleNullableResourceName(team?.data?.name, 'Team'),
+          team,
+          teamName: handleNullableResourceName(team?.name, 'Team'),
           teamId: handleNullableId(teamId),
           projectId: handleNullableId(projectId),
           projectName: handleNullableResourceName(project?.name, 'Project'),
@@ -686,7 +685,7 @@ export const useTeamBreadcrumb = (
     profile?.id,
     projectId,
     location.pathname,
-    team?.data,
+    team,
     teamId,
     teamMember?.name,
     teamMemberId,

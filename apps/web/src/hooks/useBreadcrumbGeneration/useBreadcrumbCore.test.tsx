@@ -64,7 +64,7 @@ describe('useBreadcrumbCore', () => {
           credential: undefined,
           sourceProvider: undefined,
           userUrls: undefined,
-          providers: { links: null },
+          providers: undefined,
           isProjectOwner: true,
           navigate: jest.fn(),
         })

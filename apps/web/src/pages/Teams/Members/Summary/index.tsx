@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -10,7 +10,7 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeamMembers } from 'src/services/hooks/teamMember/teamMemberList'
 import int from 'src/utils/int'
 
 interface TeamMemberData extends SdkModels.Member {
@@ -28,8 +28,20 @@ function TeamMemberSummary() {
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
   const { teamId, projectId } = useParams<TeamMemberSummaryParams>()
-  const { data: teamMembers, isLoading: isLoadingTeam } = useBreadcrumbState(
-    useTeam(Number(teamId), {}, currentPage)
+  const {
+    data: tableData,
+    pageCount,
+    isLoading: isLoadingTeam,
+  } = useBreadcrumbState(
+    useTeamMembers({
+      teamId: int(teamId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
@@ -40,12 +52,6 @@ function TeamMemberSummary() {
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })
-  const tableData = useMemo(
-    () => teamMembers?.members?.data.map((member) => member.user) || [],
-    [
-      teamMembers?.members,
-    ]
-  )
 
   const basePath = location.pathname
   const isLoading = isLoadingTeam || isLoadingProject || isLoadingProfile
@@ -76,22 +82,15 @@ function TeamMemberSummary() {
     project,
     projectId,
   ])
-  useEffect(() => {
-    if (teamMembers?.members.pageCount) {
-      setPageCount(teamMembers?.members.pageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    teamMembers?.members.pageCount,
-  ])
 
   return (
     <ResourceSummaryTable
       resourceType="member"
-      data={tableData}
+      data={tableData.map(({ user, ...rest }) => ({ ...user, ...rest }))}
       basePath={basePath}
       isLoading={isLoading}
       pagination={pagination}
+      pageCount={pageCount}
       navigateCallback={navigateCallback}
     />
   )

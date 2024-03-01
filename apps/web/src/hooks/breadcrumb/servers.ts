@@ -1292,7 +1292,7 @@ export const useServersBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
-  const { data: variable } = useVariable(int(variableId))
+  const { data: variable } = useVariable({ variableId: int(variableId) })
   const { setBreadcrumb } = useBreadcrumb()
 
   useEffect(() => {

@@ -167,16 +167,19 @@ function ResourceDetails() {
   const { projectId, environmentId, teamId } = params
   const resourceId =
     params.roleId ??
+    params.teamId ??
     params.teamMemberId ??
     params.pipelineId ??
     params.resourceId
   const resourceType = params.roleId
     ? 'roles'
-    : params.teamMemberId
-      ? 'members'
-      : params.pipelineId
-        ? 'pipelines'
-        : params.resourceType
+    : params.teamId
+      ? 'teams'
+      : params.teamMemberId
+        ? 'members'
+        : params.pipelineId
+          ? 'pipelines'
+          : params.resourceType
 
   const { data: staticResourceData, isLoading: isLoadingStaticData } =
     useStaticResourceType(resourceType ?? '')

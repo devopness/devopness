@@ -1,6 +1,4 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useNavigate } from '@reach/router'
-import path from 'path'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -10,55 +8,61 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
-import { useNotifications } from 'src/hooks/notification'
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-const fetcher = async (
+const fetcher = (
   _key: string,
   resource: string,
   resourceId: number,
-  page: number | undefined
+  page?: number
 ) =>
   devopnessApi.pipelines.listPipelinesByResourceType(resourceId, resource, page)
 
-const usePipelinesByResource = (
+type UsePipelinesByResourceProps = {
   resourceType:
     | ResourceTypePlural
     | DevopnessResourceTypePlural
-    | Omit<string, ResourceTypePlural | DevopnessResourceTypePlural>,
-  resourceId: number | null | undefined,
-  page: number | null,
-  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
-) => {
+    | Omit<string, ResourceTypePlural | DevopnessResourceTypePlural>
+  resourceId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function usePipelinesByResource({
+  resourceType,
+  resourceId,
+  page,
+  options = {},
+}: UsePipelinesByResourceProps) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const resourceKey =
-    (resourceType as keyof typeof resourceTypePluralToSingular) in
-    resourceTypePluralToSingular
-      ? resourceTypePluralToSingular[
-          resourceType as keyof typeof resourceTypePluralToSingular
-        ]
-      : undefined
+  const resourceKey = isObjectKeyValidator(resourceTypePluralToSingular)(
+    resourceType
+  )
+    ? resourceTypePluralToSingular[resourceType]
+    : undefined
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    resourceKey && resourceId && page
-      ? [
-          `pipelines/${resourceKey}/?page=${page}`,
-          resourceKey,
-          resourceId,
-          page,
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(resourceKey) && isDefined(resourceId), [
+      `${resourceKey}/pipelines?page=${page}`,
+      resourceKey,
+      resourceId,
+      page,
+    ]),
     fetcher,
     options
   )
-  const navigate = useNavigate()
-  const { notifyError } = useNotifications()
 
   const remove = (
     resourceId: number,
-    callbackSuccess: any,
-    callbackError: any
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.pipelines.deletePipeline>
+      >
+    ) => void,
+    callbackError: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
       () => devopnessApi.pipelines.deletePipeline(resourceId),
@@ -74,23 +78,21 @@ const usePipelinesByResource = (
     actionPipelineCreate: Parameters<
       typeof devopnessApi.pipelines.actions.addPipelineAction
     >[1],
-    callbackSuccess?: (response: ApiResponse<SdkModels.Action>) => any,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.pipelines.actions.addPipelineAction>
+      >
+    ) => any,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    const callbackSuccessDefault = (response: ApiResponse<SdkModels.Action>) =>
-      navigate(path.join('/actions', String(response.actionId)))
-    const callbackErrorDefault = (error: SdkExceptions.ApiError<any>) => {
-      notifyError(error.message)
-    }
-
     apiMutate(
       () =>
         devopnessApi.pipelines.actions.addPipelineAction(
           pipelineId,
           actionPipelineCreate
         ),
-      callbackSuccess || callbackSuccessDefault,
-      callbackError || callbackErrorDefault
+      callbackSuccess,
+      callbackError
     )
   }
 
@@ -101,8 +103,10 @@ const usePipelinesByResource = (
   }
   const create = async (
     { resource: resourceType, resourceId, pipeline }: CreateData,
-    callbackSuccess: (response: ApiResponse<SdkModels.Pipeline>) => any,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.pipelines.addPipeline>>
+    ) => any,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
       () =>
@@ -118,7 +122,8 @@ const usePipelinesByResource = (
 
   return {
     pipelines: data,
-    data: data?.data,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
     isValidating,
     isCreating: isMutating,
@@ -130,4 +135,4 @@ const usePipelinesByResource = (
   }
 }
 
-export default usePipelinesByResource
+export { usePipelinesByResource }

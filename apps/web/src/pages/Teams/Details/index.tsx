@@ -3,10 +3,10 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import type { Details} from 'src/components/ViewDetails';
+import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -48,6 +48,6 @@ function TeamDetails() {
 
   if (isLoading || !team) return <Loading />
 
-  return <ViewDetails data={formatDetailsToComponent(team.data)} />
+  return <ViewDetails data={formatDetailsToComponent(team)} />
 }
 export { TeamDetails }

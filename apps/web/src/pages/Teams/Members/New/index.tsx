@@ -16,23 +16,21 @@ import {
   Button,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
+import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 
-type NewMemberParams = {
-  teamId: string
-  projectId: string
-}
+type NewMemberPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
 
 function NewMember() {
+  const { teamId, projectId } = useParams<NewMemberPageParams>()
   const { register, handleSubmit, formState, setError } =
     useForm<SdkModels.InvitationTeamCreate>()
   const { notifySuccess } = useNotifications()
-  const { projectId, teamId } = useParams<NewMemberParams>()
   const navigate = useNavigate()
   const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
   const [
@@ -52,7 +50,7 @@ function NewMember() {
   useEffect(() => {
     if (profile && project) {
       if (profile.id !== project.created_by_user?.id) {
-        navigate(path.join('/projects', projectId, '/environments'))
+        navigate(path.join('/projects', String(projectId), '/environments'))
       }
     }
   }, [

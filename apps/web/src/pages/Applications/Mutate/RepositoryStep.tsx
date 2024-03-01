@@ -97,7 +97,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
    * TODO: Handle paginated data fetching for select
    */
   const { data: userSourceProviders, isLoading: isLoadingUserSourceProviders } =
-    useSourceProviders(isDefined(application) ? undefined : 1)
+    useSourceProviders({ shouldFetch: isDefined(application) })
 
   const {
     data: currentSourceProviderRepositories,
@@ -191,7 +191,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       <Text
         title="Connect your code!"
         subTitle={`
-        Grant access to your code provider account containing the desired 
+        Grant access to your code provider account containing the desired
         repository of your solution to create an application on Devopness.
       `}
       />

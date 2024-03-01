@@ -10,6 +10,7 @@ import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import type { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
@@ -77,15 +78,7 @@ interface BreadcrumbGenerateProps {
   credentialName: string
   sourceProviderId: string
   sourceProviderUserNickname: string
-  sourceProviderConnectUrls:
-    | Record<
-        Extract<
-          `${SdkModels.SocialAccountProvider}`,
-          'github' | 'bitbucket' | 'gitlab'
-        >,
-        string
-      >
-    | undefined
+  sourceProviderConnectUrls: ReturnType<typeof useSourceProvidersUrls>['data']
   navigate: NavigateFn
 }
 

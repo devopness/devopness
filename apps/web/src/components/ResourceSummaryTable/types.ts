@@ -30,7 +30,7 @@ type TableData = {
   updated_at?: string
   provider_name_human_readable?: string
   ip_address?: string
-  port?: string
+  port?: number | string
   protocol?: string
   direction?: string
   cidr_block?: string
@@ -38,7 +38,7 @@ type TableData = {
   pattern_human_readable?: string
   run_as_user?: string
   fingerprint?: string
-  version?: string
+  version?: string | null
   type?: string
   // This is because in VariableRelation 'description' is nullable
   // see: https://github.com/devopness/devopness/blob/575dc3b69582a4737ff35fe3f92eb9410e2394a7/packages/sdks/javascript/src/api/generated/models/variable-relation.ts#L48

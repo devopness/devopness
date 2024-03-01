@@ -25,7 +25,7 @@ import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { useResource } from 'src/hooks/useResource'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
-import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
 
 interface NewPipelineFormProps {
@@ -51,11 +51,10 @@ function NewPipelineForm({
   const { register, formState, handleSubmit, setError, control } =
     useFormMethods
   const { notifySuccess } = useNotifications()
-  const { create, mutate, isCreating } = usePipelinesByResource(
-    pipelineResourceType,
-    null,
-    null
-  )
+  const { create, mutate, isCreating } = usePipelinesByResource({
+    resourceType: pipelineResourceType,
+    resourceId: undefined,
+  })
   const [
     formError,
     setFormError,

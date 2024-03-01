@@ -10,6 +10,7 @@ import {
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
+  getPipelineIdFromParams,
   navigationModuleOptions,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
@@ -955,7 +956,7 @@ export const useSshKeysBreadcrumb = (
 ) => {
   const sshKeyId = urlParams.sshKeyId || urlParams.resourceId
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
+  const pipelineId = getPipelineIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(

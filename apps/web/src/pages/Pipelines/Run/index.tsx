@@ -21,7 +21,7 @@ import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
-import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import { useRepositoryByApplication } from 'src/services/hooks/repositoryByApplication'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
@@ -180,11 +180,11 @@ function RunPipeline({
     isLoading: isLoadingResourcePipelines,
     isCreating,
     addPipelineAction,
-  } = usePipelinesByResource(
-    pipelineResourceType,
-    int(pipelineResourceId),
-    currentPage
-  )
+  } = usePipelinesByResource({
+    resourceType: pipelineResourceType,
+    resourceId: int(pipelineResourceId),
+    page: currentPage ?? undefined,
+  })
 
   const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({
     pipeline,
@@ -201,8 +201,8 @@ function RunPipeline({
           typeof source_ref === 'string'
             ? source_ref
             : isDefined(source_ref)
-            ? source_ref.value.name
-            : undefined,
+              ? source_ref.value.name
+              : undefined,
       },
       undefined,
       (error) => {

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 import queryString from 'query-string'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
@@ -14,19 +15,19 @@ import {
   Text,
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
+import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 
-interface NewTeamFormProps {
-  projectId: string
-}
+type NewTeamPageParams = Pick<RouteParams, 'projectId'>
 
-const NewTeamForm = ({ projectId }: NewTeamFormProps) => {
+function NewTeamForm() {
+  const { projectId } = useParams<NewTeamPageParams>()
   const { register, formState, handleSubmit, setError } = useForm()
   const { notifySuccess } = useNotifications()
   const { navigate, location } = useLocation()

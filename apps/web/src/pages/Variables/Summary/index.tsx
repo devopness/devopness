@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react'
 
-import { Redirect, useNavigate } from '@reach/router'
-import path from 'path'
+import { useNavigate } from '@reach/router'
 
 import { Alert } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -10,11 +9,11 @@ import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
-import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/Variables/utils'
 import { useVariables } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,
@@ -36,11 +35,8 @@ function VariablesSummaryTable({
         resourceType as keyof typeof resourceTypePluralToSingular
       ]
     : undefined
-  const basePath = location.pathname
-  const baseDetailsPath = path.join(
-    basePath,
-    basePath.endsWith(`${type}s`) ? '..' : ''
-  )
+  const basePath =
+    location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
 
   const { pagination, currentPage, setPageCount } = usePagination()
   const {
@@ -48,30 +44,25 @@ function VariablesSummaryTable({
     pageCount,
     isLoading: isLoadingVariableList,
   } = useBreadcrumbState(
-    useVariables(
-      VARIABLE_RESOURCE_TYPES.includes(resourceTypeAPI)
-        ? {
-            resourceType: resourceTypeAPI,
-            resourceId: int(resourceId),
-            currentPage,
-          }
+    useVariables({
+      resourceType: VARIABLE_RESOURCE_TYPES.includes(resourceTypeAPI)
+        ? resourceTypeAPI
         : undefined,
-      true,
-      {
+      resourceId: int(resourceId),
+      page: currentPage ?? undefined,
+      options: {
         onSuccess: ({ pageCount }) => {
           setPageCount(pageCount)
         },
-      }
-    )
+      },
+    })
   )
-  const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
-    useUserPermissions()
 
   const tableData = useMemo(() => {
     if (!isDefined(data)) return []
 
     // TODO: Remove this filter when the Devopness API only returns variables in `GET /variables` (https://devopness.atlassian.net/browse/DVN-12353)
-    return data.filter((variable) => variable.type === type)
+    return data.filter((variable) => type.startsWith(variable.type))
   }, [
     data,
     type,
@@ -86,47 +77,51 @@ function VariablesSummaryTable({
     )
   }
 
-  if (
-    !isLoadingUserPermissions &&
-    !isUserAllowedTo(`${resourceTypeAPI}:read`)
-  ) {
-    return (
-      <Redirect
-        noThrow
-        replace
-        to={baseDetailsPath}
-      />
-    )
-  }
-
   const navigateCallback: Parameters<
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
-    const action_path_mapper: Record<typeof action, string> = {
-      details: path.join(baseDetailsPath, `${type}s`, String(rowData.id)),
-      deploy: path.join(baseDetailsPath, 'run-pipeline'),
-      remove: path.join(
-        baseDetailsPath,
+    const actionPathMapper = {
+      deploy: joinPaths([
+        basePath,
+        'run-pipeline',
+      ]),
+      remove: joinPaths([
+        basePath,
         `${type}s`,
-        String(rowData.id),
-        'remove'
-      ),
-      manage: path.join(baseDetailsPath, `${type}s`, 'add'),
+        String(rowData.id) as
+          | ':variableId'
+          | ':configFileId',
+        'remove',
+      ]),
+      manage: joinPaths([
+        basePath,
+        `${type}s`,
+        'add',
+      ]),
+    } as const satisfies {
+      [key in typeof action]?: string
     }
-    navigate(action_path_mapper[action], {
+
+    if (!isObjectKeyValidator(actionPathMapper)(action)) return
+
+    navigate(actionPathMapper[action], {
       state: {
         [type]: JSON.stringify(rowData),
       },
     })
   }
+
   return (
     <ResourceSummaryTable
       resourceType={type}
       data={tableData ?? []}
-      basePath={path.join(basePath, showManageButton ? `${type}s` : '')}
+      basePath={joinPaths([
+        basePath,
+        showManageButton ? `${type}s` : '/',
+      ])}
       navigateCallback={navigateCallback}
       pageCount={pageCount}
-      isLoading={isLoadingVariableList || isLoadingUserPermissions}
+      isLoading={isLoadingVariableList}
       pagination={pagination}
       schema={
         showManageButton

@@ -16,7 +16,6 @@ import {
   Input,
   Button,
 } from 'src/components/Forms'
-import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
@@ -30,7 +29,6 @@ function ConfigFileFormMutate() {
   const { resourceType, resourceId, configFileId } =
     useParams<ConfigFileFormMutateParams>()
 
-  const resourceTypeAPI = resourceTypePluralToSingular[resourceType]
   const hasConfigFileId = Boolean(configFileId)
   const addEditSuccessMessage = hasConfigFileId ? 'updated' : 'added'
   const successMessage = {
@@ -49,7 +47,11 @@ function ConfigFileFormMutate() {
   ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
 
   const { notifySuccess, notifyError } = useNotifications()
-  const { data, update, add, isSubmitting } = useConfigFile(int(configFileId))
+  const { data, update, add, isSubmitting } = useConfigFile({
+    resourceType,
+    resourceId: int(resourceId),
+    variableId: int(configFileId),
+  })
   const { handleSubmit, register, formState, setError, getValues, setValue } =
     useForm()
 
@@ -65,8 +67,6 @@ function ConfigFileFormMutate() {
       // POST/PUT request, so this is safe.
       {
         id: Number(configFileId),
-        resourceType: resourceTypeAPI,
-        resourceId: int(resourceId),
         target: SdkModels.VariableTarget.ResourceConfigFile,
         type: SdkModels.VariableType.File,
         key: newData.key,

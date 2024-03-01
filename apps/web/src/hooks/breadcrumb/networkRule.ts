@@ -10,6 +10,7 @@ import {
   getProfileBreadcrumb,
   navigateTo,
   getCrumbConfigurationOption,
+  getPipelineIdFromParams,
   navigationModuleOptions,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
@@ -1037,7 +1038,7 @@ export const useNetworkRuleBreadcrumb = (
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const networkRuleId = urlParams.networkRuleId || urlParams.resourceId
-  const pipelineId = urlParams.pipelineId || urlParams.subResourceId
+  const pipelineId = getPipelineIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(

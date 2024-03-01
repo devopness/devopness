@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { Fragment, useEffect } from 'react'
 import type { Column } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
@@ -10,14 +10,13 @@ import Tooltip from '../../../../components/Tooltip'
 import { getImageAssetURLFor } from '../../../../helpers/assets'
 import { getColor } from '../../../../helpers/theme'
 import { TableIconContainer } from './styled'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeamInvitations } from 'src/services/hooks/team/teamInvitationList'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -46,13 +45,21 @@ const setTooltipOfText = (value: string) => (
 
 function TeamInvitation({ teamId, projectId }: TeamInvitationProps) {
   const { navigate } = useLocation()
-  const [
-    tableData,
-    setTableData,
-  ] = useState<TeamInvitationData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { data: teamInvitations, isLoading } = useBreadcrumbState(
-    useTeam(Number(teamId), {}, currentPage)
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useTeamInvitations({
+      teamId: Number(teamId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(projectId),
@@ -113,34 +120,13 @@ function TeamInvitation({ teamId, projectId }: TeamInvitationProps) {
     projectId,
   ])
 
-  useEffect(() => {
-    if (
-      Array.isArray(teamInvitations?.invitations.data) &&
-      teamInvitations?.invitations.data
-    ) {
-      setTableData(teamInvitations?.invitations.data)
-    }
-  }, [
-    teamInvitations?.invitations.data,
-  ])
-
-  useEffect(() => {
-    if (teamInvitations?.invitations.pageCount) {
-      setPageCount(teamInvitations?.invitations.pageCount)
-    }
-  }, [
-    setPageCount,
-    teamInvitations?.invitations.pageCount,
-  ])
-
   return (
     <Fragment>
       <TableWrapper
         isLoading={isLoading || isLoadingProject || isLoadingProfile}
-        loadingTableCells={loadingTableCells.teams_invitations}
         isEmpty={!tableData?.length}
         paginationData={{
-          pageCount: teamInvitations?.invitations.pageCount || 0,
+          pageCount: pageCount,
           paginationProps: pagination,
         }}
         emptyData={{

@@ -82,24 +82,30 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
   const { openedEnvironment } = useEnvironments()
   const isGCP = providerName === 'gcp'
 
-  const { networkAsFormOptions, isLoading: isLoadingNetwork } = useNetworks(
-    int(openedEnvironment?.data?.id),
-    undefined,
-    undefined,
-    true,
+  const { data: networksData, isLoading: isLoadingNetwork } = useNetworks({
+    environmentId: int(openedEnvironment?.data?.id),
+    includeDefaultNetwork: true,
     providerName,
-    isGCP ? 'global' : watchRegion?.value,
-    'provider-region'
-  )
+    regionName: isGCP ? 'global' : watchRegion?.value,
+    fetchMode: 'provider-region',
+  })
   const {
     fetchCloudProviderService,
     fetchCloudProviderServiceRegions,
     staticData,
   } = useStaticData()
-  const { subnetOptionsAsFormOptions, isLoading: isLoadingSubnet } = useSubnets(
-    int(watchNetwork?.value?.id)
-  )
+  const { data: subnetsData, isLoading: isLoadingSubnet } = useSubnets({
+    networkId: int(watchNetwork?.value?.id),
+  })
+  const subnetOptionsAsFormOptions = subnetsData.map((subnet) => ({
+    value: { ...subnet },
+    label: subnet.name,
+  }))
 
+  const networkAsFormOptions = networksData.map((network) => ({
+    value: { ...network },
+    label: network.name,
+  }))
   const defaultNetwork = networkAsFormOptions.find(
     ({ label }) => label === 'default'
   )

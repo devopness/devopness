@@ -1,14 +1,15 @@
 import React from 'react'
 
 import { useNavigate } from '@reach/router'
-import path from 'path'
 
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import { RESOURCE_SCHEMAS } from 'src/components/ResourceSummaryTable/constants'
 import type { RouteParams } from 'src/constants/routes'
 import usePagination from 'src/hooks/usePagination'
-import usePipelinesByResource from 'src/services/hooks/pipelinesByResource'
+import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type PipelinesSummaryTableProps = Pick<
   RouteParams,
@@ -31,10 +32,8 @@ function PipelinesSummaryTable({
 }: PipelinesSummaryTableProps) {
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
-  const basePath = location.pathname
-  const navigationRootPath = basePath.includes('pipelines')
-    ? path.join(basePath, '..')
-    : basePath
+  const basePath =
+    location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
 
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
@@ -42,33 +41,44 @@ function PipelinesSummaryTable({
     pipelines,
     data: tableData,
     isLoading,
-  } = usePipelinesByResource(
-    pipelineResourceType ?? '',
-    int(pipelineResourceId),
-    currentPage,
-    {
+  } = usePipelinesByResource({
+    resourceType: pipelineResourceType ?? '',
+    resourceId: int(pipelineResourceId),
+    page: currentPage ?? undefined,
+    options: {
       onSuccess: ({ pageCount }) => {
         setPageCount(pageCount)
       },
-    }
-  )
+    },
+  })
   const navigateCallback: Parameters<
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
-    const action_path_mapper: Record<typeof action, string> = {
-      details: path.join(navigationRootPath, 'pipelines', String(rowData.id)),
-      deploy: path.join(navigationRootPath, 'run-pipeline'),
-      remove: path.join(
-        navigationRootPath,
+    const actionPathMapper = {
+      deploy: joinPaths([
+        basePath,
+        'run-pipeline',
+      ]),
+      remove: joinPaths([
+        basePath,
         'pipelines',
-        String(rowData.id),
-        'remove'
-      ),
-      manage: path.join(location.pathname, 'pipelines', 'add'),
+        String(rowData.id) as ':pipelineId',
+        'remove',
+      ]),
+      manage: joinPaths([
+        basePath,
+        'pipelines',
+        'add',
+      ]),
+    } as const satisfies {
+      [key in typeof action]?: string
     }
-    navigate(action_path_mapper[action], {
+
+    if (!isObjectKeyValidator(actionPathMapper)(action)) return
+
+    navigate(actionPathMapper[action], {
       state: {
-        pipeline: JSON.stringify(rowData),
+        pipeline: JSON.stringify(tableData.find(({ id }) => rowData.id === id)),
       },
     })
   }
@@ -77,7 +87,10 @@ function PipelinesSummaryTable({
     <ResourceSummaryTable
       resourceType="pipeline"
       data={tableData ?? []}
-      basePath={path.join(basePath, showOnlyDeployAction ? 'pipelines' : '')}
+      basePath={joinPaths([
+        basePath,
+        showOnlyDeployAction ? 'pipelines' : '/',
+      ])}
       navigateCallback={navigateCallback}
       pageCount={pipelines?.pageCount}
       isLoading={isLoading}

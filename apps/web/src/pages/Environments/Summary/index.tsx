@@ -47,20 +47,22 @@ function ListCards({ environmentsCardData }: ListCardsProps) {
 
   return (
     <React.Fragment>
-      {environmentsCardData.map((environmentCardData: EnvironmentCardData, key) => (
-        <Card
-          id={`environment_card_${key}`}
-          key={environmentCardData.title}
-          title={environmentCardData.title}
-          subtitle={environmentCardData.subtitle}
-          avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
-          headerBackgroundColor={getColor('lightEnvironment')}
-          headerBorderBottomColor={getColor('tailwind.orange.600')}
-          showViewButton
-          onClickView={navigateTo(environmentCardData.pathViewModules)}
-          icon="cubes"
-        />
-      ))}
+      {environmentsCardData.map(
+        (environmentCardData: EnvironmentCardData, key) => (
+          <Card
+            id={`environment_card_${key}`}
+            key={environmentCardData.title}
+            title={environmentCardData.title}
+            subtitle={environmentCardData.subtitle}
+            avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
+            headerBackgroundColor={getColor('lightEnvironment')}
+            headerBorderBottomColor={getColor('tailwind.orange.600')}
+            showViewButton
+            onClickView={navigateTo(environmentCardData.pathViewModules)}
+            icon="cubes"
+          />
+        )
+      )}
     </React.Fragment>
   )
 }
@@ -94,7 +96,7 @@ function EnvironmentSummary({ projectId }: EnvironmentProps) {
   const environments = useBreadcrumbState(
     useEnvironments({
       projectId: int(projectId),
-      page: currentPage,
+      page: currentPage ?? undefined,
       getArchivedEnvironments: shouldGetArchivedEnvironments,
     })
   )

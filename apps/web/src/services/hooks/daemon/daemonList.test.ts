@@ -1,5 +1,4 @@
 import '@testing-library/jest-dom'
-import type { SdkModels } from '@devopness/sdk-js'
 import { renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
 
@@ -25,18 +24,16 @@ describe('Daemon', () => {
       },
     })
 
-    const { result: daemonList } = renderHook(() => useDaemons(1))
+    const { result: daemonList } = renderHook(() =>
+      useDaemons({ environmentId: 1 })
+    )
 
     expect(daemonList.current.error).toBeUndefined()
     expect(daemonList.current.isError).toBeFalsy()
     expect(daemonList.current.isLoading).toBeFalsy()
-    expect(daemonList.current.daemonList).toHaveLength(1)
-    expect(
-      (daemonList.current.daemonList as SdkModels.DaemonRelation[])[0].id
-    ).toBe(1)
-    expect(
-      (daemonList.current.daemonList as SdkModels.DaemonRelation[])[0].name
-    ).toBe('Daemon name')
+    expect(daemonList.current.data).toHaveLength(1)
+    expect(daemonList.current.data.at(0)?.id).toBe(1)
+    expect(daemonList.current.data.at(0)?.name).toBe('Daemon name')
   })
 
   it('should be able to return a error', () => {
@@ -50,13 +47,15 @@ describe('Daemon', () => {
       data: undefined,
     })
 
-    const { result: daemonList } = renderHook(() => useDaemons(1))
+    const { result: daemonList } = renderHook(() =>
+      useDaemons({ environmentId: 1 })
+    )
 
     expect(daemonList.current.error.message).toBe('Internal server error')
     expect(daemonList.current.error.status).toBe(500)
     expect(daemonList.current.isError).toBeTruthy()
     expect(daemonList.current.isLoading).toBeFalsy()
-    expect(daemonList.current.daemonList).toBeUndefined()
+    expect(daemonList.current.data.length).toBe(0)
   })
 
   it('should be able to return is loading true', () => {
@@ -67,11 +66,13 @@ describe('Daemon', () => {
       data: undefined,
     })
 
-    const { result: daemonList } = renderHook(() => useDaemons(1))
+    const { result: daemonList } = renderHook(() =>
+      useDaemons({ environmentId: 1 })
+    )
 
     expect(daemonList.current.error).toBeUndefined()
     expect(daemonList.current.isError).toBeFalsy()
     expect(daemonList.current.isLoading).toBeTruthy()
-    expect(daemonList.current.daemonList).toBeUndefined()
+    expect(daemonList.current.data.length).toBe(0)
   })
 })

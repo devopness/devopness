@@ -18,7 +18,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeamsByEnvironment from 'src/services/hooks/teamsByEnvironment'
+import { useTeamMemberships } from 'src/services/hooks/teamMembershipList'
 import {
   ActionsContainer,
   ActionButtonWrapper,
@@ -55,21 +55,24 @@ function TeamMembership({
     setTableData,
   ] = useState<ApplicationTableData[]>([])
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { data: teams, isLoading } = useBreadcrumbState(
-    useTeamsByEnvironment(int(environmentId), currentPage)
+  const {
+    data: teams,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useTeamMemberships({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
 
   useEffect(() => {
-    if (teams?.pageCount) {
-      setPageCount(teams?.pageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    teams?.pageCount,
-  ])
-
-  useEffect(() => {
-    const value = teams?.data.map((data) => ({
+    const value = teams?.map((data) => ({
       name: data.name,
       id: data.id,
       role: data.role?.name ?? '',
@@ -152,9 +155,9 @@ function TeamMembership({
     <TableWrapper
       isLoading={isLoading}
       loadingTableCells={loadingTableCells.environment_teams}
-      isEmpty={!teams?.data?.length}
+      isEmpty={!teams?.length}
       paginationData={{
-        pageCount: teams?.pageCount || 0,
+        pageCount,
         paginationProps: pagination,
       }}
       emptyData={{

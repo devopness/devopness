@@ -15,7 +15,7 @@ import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useRoles from 'src/services/hooks/roles'
+import { useRoles } from 'src/services/hooks/roles'
 import int from 'src/utils/int'
 
 export interface RolesProps {
@@ -28,10 +28,10 @@ interface RolesFormProps {
   projectId: string
 }
 
-const NewRoleForm = ({ projectId }: RolesFormProps) => {
+function NewRoleForm({ projectId }: RolesFormProps) {
   const { navigate } = useLocation()
   const { notifySuccess } = useNotifications()
-  const { create, mutate, isCreating } = useRoles(int(projectId), {})
+  const { create, mutate, isCreating } = useRoles({ projectId: int(projectId) })
   const [
     formError,
     setFormError,

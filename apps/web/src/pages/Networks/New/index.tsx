@@ -20,7 +20,7 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
-import useCredentials from 'src/services/hooks/credentials'
+import { useCloudProviders } from 'src/services/hooks/cloudProviders'
 import { useNetworks } from 'src/services/hooks/network/networkList'
 import int from 'src/utils/int'
 
@@ -52,10 +52,12 @@ function NetworkAddForm({ environmentId }: NetworkFormProps) {
   })
   const cloudProviderSelected = useFormMethods.watch('cloudProvider')
 
-  const { add, isSubmitting } = useNetworks(int(environmentId))
+  const { add, isSubmitting } = useNetworks({
+    environmentId: int(environmentId),
+  })
   const { cloudProvidersAsFormOptions, data: staticCloudProviders } =
     useStaticCloudProviders()
-  const { credentialAsFormOptions } = useCredentials()
+  const { data: credentialData } = useCloudProviders()
 
   const filteredCloudProvider = staticCloudProviders?.data.find(
     ({ code }) => code === cloudProviderSelected?.value.code
@@ -64,11 +66,16 @@ function NetworkAddForm({ environmentId }: NetworkFormProps) {
     useStaticCloudProviderServices(
       filteredCloudProvider?.cloud_services[0]?.code
     )
-  const filteredCredentials = credentialAsFormOptions.filter(
-    (credential) =>
-      (credential.value.cloud_provider_code as string) ===
-      (cloudProviderSelected?.value.code as string)
-  )
+  const filteredCredentials = credentialData
+    .map((value) => ({
+      value,
+      label: value.name,
+    }))
+    .filter(
+      (credential) =>
+        (credential.value.cloud_provider_code as string) ===
+        (cloudProviderSelected?.value.code as string)
+    )
   const filteredCloudProviderServiceByResourceType =
     staticCloudProviderServices?.data?.resource_types?.find(
       ({ devopness_resource_type }) => devopness_resource_type === 'network'

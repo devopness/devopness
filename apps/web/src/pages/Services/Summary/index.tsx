@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -9,7 +9,7 @@ import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
-import useServices from 'src/services/hooks/services'
+import { useServices } from 'src/services/hooks/services'
 import int from 'src/utils/int'
 
 interface ServiceSummaryParams {
@@ -21,14 +21,20 @@ function ServicesSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
   const { environmentId } = useParams<ServiceSummaryParams>()
   const navigate = useNavigate()
-  const { services, isLoading } = useBreadcrumbState(
-    useServices(int(environmentId), currentPage)
-  )
-  const tableData = useMemo(
-    () => services?.data || [],
-    [
-      services?.data,
-    ]
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useServices({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
 
   const basePath = location.pathname
@@ -47,21 +53,12 @@ function ServicesSummary() {
     })
   }
 
-  useEffect(() => {
-    if (services?.pageCount) {
-      setPageCount(services?.pageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    services?.pageCount,
-  ])
-
   return (
     <ResourceSummaryTable
       resourceType={SdkModels.ResourceType.Service}
       data={tableData}
       basePath={basePath}
-      pageCount={currentPage}
+      pageCount={pageCount}
       pagination={pagination}
       isLoading={isLoading}
       navigateCallback={navigateCallback}

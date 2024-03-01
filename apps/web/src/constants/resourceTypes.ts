@@ -17,19 +17,23 @@ type ResourceTypePlural = `${ResourceType}s`
  * Type of an Devopness resource, different from an infrastructure resource
  */
 type DevopnessResourceType =
+  | 'action' // @see {@link https://api-docs.devopness.com/#tag/Actions}
+  | 'target' // action target @see {@link https://api-docs.devopness.com/#tag/Actions/operation/listActionsByTargetResourceType}
   | 'project'
-  | 'cloud-provider' // cloud provider credential @see {@link https://staging-api-docs.devopness.com/#tag/Cloud-Providers-Credentials}
-  | 'source-provider' // source provider credential @see {@link https://staging-api-docs.devopness.com/#tag/Source-Providers}
+  | 'cloud-provider' // cloud provider credential @see {@link https://api-docs.devopness.com/#tag/Cloud-Providers-Credentials}
+  | 'source-provider' // source provider credential @see {@link https://api-docs.devopness.com/#tag/Source-Providers}
   | 'environment'
   | 'team'
-  | 'invitation' // @see {@link https://staging-api-docs.devopness.com/#tag/Teams-Invitations}
+  | 'invitation' // @see {@link https://api-docs.devopness.com/#tag/Teams-Invitations}
+  | 'user-team-invitation' // @see {@link https://api-docs.devopness.com/#tag/Users-Team-Invitations}
   | 'member' // @see {@link https://api-docs.devopness.com/#tag/Teams-Members}
-  | 'team-membership' // @see {@link https://staging-api-docs.devopness.com/#tag/Environments-Team-Memberships}
+  | 'team-membership' // @see {@link https://api-docs.devopness.com/#tag/Environments-Team-Memberships}
   | 'role'
   | 'variable'
   | 'pipeline'
-  | 'step' // @see {@link https://staging-api-docs.devopness.com/#tag/Pipelines-Steps}
+  | 'step' // @see {@link https://api-docs.devopness.com/#tag/Pipelines-Steps}
   | 'file'
+  | 'linked-resource' // @see {@link https://api-docs.devopness.com/#tag/Resource-Links}
 
 /**
  * Type of an Devopness resource, different from an infrastructure resource, in plural form
@@ -61,6 +65,10 @@ const resourceTypePluralToSingular = {
   'cloud-providers': 'cloud-provider',
   'source-providers': 'source-provider',
   invitations: 'invitation',
+  'user-team-invitations': 'user-team-invitation',
+  'linked-resources': 'linked-resource',
+  actions: 'action',
+  targets: 'target',
   steps: 'step',
 } as const satisfies {
   [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
@@ -95,6 +103,10 @@ const resourceTypePluralToHumanReadable = {
   'cloud-providers': 'Cloud Provider',
   'source-providers': 'Source Provider',
   invitations: 'Invitation',
+  'user-team-invitations': 'Invitation',
+  'linked-resources': 'Linked Resource',
+  actions: 'Action',
+  targets: 'Target Action',
 } as const satisfies {
   [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
 }
@@ -103,6 +115,12 @@ const resourceTypePluralToHumanReadable = {
 // API responses. See https://devopness.atlassian.net/browse/DVN-10013
 // and https://staging-api-docs.devopness.com/#tag/Static-Data-Resource-Types/operation/listStaticResourceTypes
 const resourceTypePluralToHumanReadablePlural = {
+  projects: 'Projects',
+  'cloud-providers': 'Cloud Providers',
+  'source-providers': 'Source Providers',
+  invitations: 'Invitations',
+  'user-team-invitations': 'Invitations',
+  'linked-resources': 'Linked Resources',
   applications: 'Applications',
   cronjobs: 'Cron Jobs',
   daemons: 'Daemons',
@@ -123,13 +141,10 @@ const resourceTypePluralToHumanReadablePlural = {
   members: 'Members',
   steps: 'Pipeline Steps',
   'team-memberships': 'Team memberships',
+  actions: 'Actions',
+  targets: 'Target Actions',
 } as const satisfies {
-  [resourceType in
-    | ResourceTypePlural
-    | Exclude<
-        DevopnessResourceTypePlural,
-        'projects' | 'cloud-providers' | 'source-providers' | 'invitations'
-      >]: string
+  [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
 }
 
 const resourceTypeToIcon: Readonly<
@@ -160,6 +175,10 @@ const resourceTypeToIcon: Readonly<
   'team-membership': '',
   variable: '',
   invitation: '',
+  'user-team-invitation': '',
+  'linked-resource': '',
+  action: '',
+  target: '',
 }
 
 const resourceTypeToColor: Readonly<
@@ -188,6 +207,10 @@ const resourceTypeToColor: Readonly<
   'cloud-provider': 'tailwind.purple.500',
   'source-provider': 'tailwind.purple.500',
   invitation: 'tailwind.purple.500',
+  'user-team-invitation': 'tailwind.purple.500',
+  'linked-resource': 'tailwind.purple.500',
+  action: 'tailwind.purple.500',
+  target: 'tailwind.purple.500',
   'team-membership': 'tailwind.purple.500',
   step: 'tailwind.purple.500',
 }

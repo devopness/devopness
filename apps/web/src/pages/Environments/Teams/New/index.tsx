@@ -1,23 +1,25 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useForm, Controller, FormProvider } from 'react-hook-form'
 
-import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Alert, Text, Label, Container, Button } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
+import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError, { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
-import useRoles from 'src/services/hooks/roles'
-import useTeamList from 'src/services/hooks/teamList'
-import useTeamsByEnvironment from 'src/services/hooks/teamsByEnvironment'
+import { useRoles } from 'src/services/hooks/roles'
+import { useTeams } from 'src/services/hooks/teamList'
+import useTeamMemberships from 'src/services/hooks/teamMembershipList'
 import int from 'src/utils/int'
 
-interface NewMemberProps {
-  environmentId: number
-  projectId: number
-}
+type NewTeamMembershipPageParams = Pick<
+  RouteParams,
+  'projectId' | 'environmentId'
+>
 
 interface FormData {
   team_id: { value: number | string; label: string }
@@ -43,12 +45,17 @@ const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
   }
 }
 
-function NewMember({ projectId, environmentId }: NewMemberProps) {
+function NewTeamMembership() {
   const { navigate } = useLocation()
+  const { projectId, environmentId } = useParams<NewTeamMembershipPageParams>()
   const { notifySuccess, notifyError } = useNotifications()
-  const { teams, isLoading, isError } = useTeamList(int(projectId))
-  const { linkTeam } = useTeamsByEnvironment()
-  const { roles } = useRoles(int(projectId))
+  const {
+    data: teams,
+    isLoading,
+    error,
+  } = useTeams({ projectId: int(projectId) })
+  const { linkTeam } = useTeamMemberships()
+  const { data: roles } = useRoles({ projectId: int(projectId) })
   const [
     formErrors,
     setFormErrors,
@@ -58,7 +65,7 @@ function NewMember({ projectId, environmentId }: NewMemberProps) {
     useFormMethods
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(isError, setError, fieldList)
+  useFormError(error, setError, fieldList)
 
   const backToMembershipList = (): void => {
     navigate('../')
@@ -105,27 +112,27 @@ function NewMember({ projectId, environmentId }: NewMemberProps) {
 
   const teamOptions = useMemo(
     () => [
-      ...(teams?.data?.map((team: SdkModels.Team) => ({
-        label: team.name,
-        value: team.id,
-      })) || []),
+      ...teams.map(({ name: label, id }) => ({
+        label,
+        value: String(id),
+      })),
       getAddNewOption('Add team'),
     ],
     [
-      teams?.data,
+      teams,
     ]
   )
   const roleOptions = useMemo(
     () => [
-      ...(roles?.data?.map((role: SdkModels.Role) => ({
-        label: role.name,
-        labelDescription: role?.description,
-        value: role.id,
-      })) || []),
+      ...roles.map(({ name: label, description: labelDescription, id }) => ({
+        label,
+        labelDescription,
+        value: String(id),
+      })),
       getAddNewOption('Add role'),
     ],
     [
-      roles?.data,
+      roles,
     ]
   )
 
@@ -201,4 +208,4 @@ function NewMember({ projectId, environmentId }: NewMemberProps) {
   )
 }
 
-export default NewMember
+export { NewTeamMembership }

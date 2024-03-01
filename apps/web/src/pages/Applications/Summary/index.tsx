@@ -21,15 +21,19 @@ function ApplicationSummary() {
   const { environmentId } = useParams<ApplicationPageProps>()
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { pageCount, isLoading, data } = useBreadcrumbState(
-    useApplications(int(environmentId), currentPage, {
-      onSuccess: (data) => {
-        setPageCount(data.pageCount)
+  const { data, pageCount, isLoading } = useBreadcrumbState(
+    useApplications({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: (data) => {
+          setPageCount(data.pageCount)
+        },
       },
     })
   )
   const tableData = useMemo(() => {
-    const formatData = data?.map((application) => {
+    const formatData = data.map((application) => {
       const { programming_language, framework } = application
 
       return {

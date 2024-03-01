@@ -3,6 +3,7 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import useApplication from 'src/services/hooks/application'
+import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 import useCronJob from 'src/services/hooks/cronJob'
 import useDaemon from 'src/services/hooks/daemon'
 import useEnvironment from 'src/services/hooks/environment'
@@ -15,7 +16,7 @@ import useService from 'src/services/hooks/service'
 import useSshKey from 'src/services/hooks/sshKey'
 import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertificate'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useVariable } from 'src/services/hooks/variables'
 
@@ -23,7 +24,14 @@ type UseResourceResourceType =
   | ResourceTypePlural
   | Exclude<
       DevopnessResourceTypePlural,
-      'projects' | 'cloud-providers' | 'source-providers' | 'invitations'
+      | 'projects'
+      | 'cloud-providers'
+      | 'source-providers'
+      | 'invitations'
+      | 'user-team-invitations'
+      | 'linked-resources'
+      | 'actions'
+      | 'targets'
     >
 type UseResourceProps = {
   resourceType: UseResourceResourceType | Omit<string, UseResourceResourceType>
@@ -60,9 +68,9 @@ const useResource = ({
   const environmentsHook = useEnvironment(
     checkResourceId(resourceType, 'environments', resourceId)
   )
-  const filesHook = useVariable(
-    checkResourceId(resourceType, 'files', resourceId)
-  )
+  const filesHook = useConfigFile({
+    variableId: checkResourceId(resourceType, 'files', resourceId),
+  })
   const membersHook = useTeamMember(
     teamId,
     checkResourceId(resourceType, 'members', resourceId)
@@ -87,9 +95,9 @@ const useResource = ({
     checkResourceId(resourceType, 'ssl-certificates', resourceId)
   )
   const teamsHook = useTeam(checkResourceId(resourceType, 'teams', resourceId))
-  const variablesHook = useVariable(
-    checkResourceId(resourceType, 'variables', resourceId)
-  )
+  const variablesHook = useVariable({
+    variableId: checkResourceId(resourceType, 'variables', resourceId),
+  })
   const teamsByEnvironmentHook = useTeam(
     checkResourceId(resourceType, 'team-memberships', resourceId)
   )

@@ -2,28 +2,38 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = async (key: string, page: number) =>
+const fetcher = async (_key: string, page: number) =>
   devopnessApi.projects.listProjects(page)
 
-const useProjects = (page: number | null, options: SWRConfiguration = {}) => {
-  const { data, error, isValidating } = useSWR(
-    page
-      ? [
-          `/projects/?page=${page}`,
-          page,
-        ]
-      : undefined,
+type UseProjectsProps = {
+  shouldFetch?: boolean
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useProjects(props?: UseProjectsProps) {
+  const { shouldFetch = true, page, options = {} } = props ?? {}
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    handleFetchSWR(shouldFetch, [
+      `/projects?page=${page}`,
+      page,
+    ]),
     fetcher,
     options
   )
+
   return {
-    projects: data?.data,
-    pageCount: data?.pageCount,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isValidating,
   }
 }
 
 export default useProjects
+export { useProjects }

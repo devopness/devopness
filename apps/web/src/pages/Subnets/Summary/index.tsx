@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -18,16 +18,22 @@ type SubnetSummaryParams = {
 }
 
 function SubnetSummary() {
-  const { pagination, currentPage } = usePagination()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const { networkId } = useParams<SubnetSummaryParams>()
   const navigate = useNavigate()
-  const { data: subnets, isLoading } = useSubnets(int(networkId), currentPage)
-  const tableData = useMemo(
-    () => subnets?.data || [],
-    [
-      subnets?.data,
-    ]
-  )
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useSubnets({
+    networkId: int(networkId),
+    page: currentPage ?? undefined,
+    options: {
+      onSuccess: ({ pageCount }) => {
+        setPageCount(pageCount)
+      },
+    },
+  })
 
   const basePath = location.pathname
   const navigateCallback: NavigateCallbackProps = (action, rowData) => {
@@ -51,6 +57,7 @@ function SubnetSummary() {
       basePath={basePath}
       data={tableData}
       isLoading={isLoading}
+      pageCount={pageCount}
       pagination={pagination}
       navigateCallback={navigateCallback}
     />

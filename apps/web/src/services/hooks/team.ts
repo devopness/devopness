@@ -1,51 +1,21 @@
 import { useState } from 'react'
 
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import type { TeamMemberData } from 'src/pages/Teams/Members/Summary'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
 
-type DataResponse = {
-  data: SdkModels.Team
-  status: number
-  pageCount: number
-  invitations: {
-    status: number
-    data: SdkModels.Invitation[]
-    pageCount: number
-  }
-  members: {
-    status: number
-    data: TeamMemberData[]
-    pageCount: number
-  }
-}
-
-const fetcher = async (
-  teamId: number,
-  membersPage: number,
-  invitationsPage: number
-) => ({
-  ...(await devopnessApi.teams.getTeam(teamId)),
-  members: {
-    ...(await devopnessApi.teams.members.listTeamMembers(teamId, membersPage)),
-  },
-  invitations: {
-    ...(await devopnessApi.teams.invitations.listTeamInvitations(
-      teamId,
-      invitationsPage
-    )),
-  },
-})
+const fetcher = (_key: string, teamId: number) =>
+  devopnessApi.teams.getTeam(teamId)
 
 const useTeam = (
   teamId?: number | undefined,
-  options: SWRConfiguration = {},
-  membersPage: number | null = 1
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
   const [
     isRemoving,
@@ -53,13 +23,13 @@ const useTeam = (
   ] = useState(false)
   const { apiMutate, isMutating } = useHandleApiMutate()
 
-  const { data, error, isValidating, mutate } = useSWR(
-    int(teamId)
-      ? [
-          int(teamId),
-          membersPage,
-        ]
-      : undefined,
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    handleFetchSWR(isDefined(teamId), [
+      `/teams/${teamId}`,
+      int(teamId),
+    ]),
     fetcher,
     options
   )
@@ -70,42 +40,48 @@ const useTeam = (
   }
   const create = async (
     { projectId, team }: CreateDataProps,
-    callbackSuccess?: (response: ApiResponse<SdkModels.Team>) => void,
-    callbackError?: (error: Error) => void
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.projects.teams.addProjectTeam>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
-      async () => {
-        await devopnessApi.projects.teams.addProjectTeam(projectId, team)
-      },
-      callbackSuccess!,
-      callbackError!
+      () => devopnessApi.projects.teams.addProjectTeam(projectId, team),
+      callbackSuccess,
+      callbackError
     )
   }
+
   interface TeamUpdate {
     teamId: number
     name: string
   }
   const update = async (
     { teamId, name }: TeamUpdate,
-    callbackSuccess?: (response: ApiResponse<void>) => void,
-    callbackError?: (error: Error) => void
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.teams.updateTeam>>
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
-      async () => {
-        await devopnessApi.teams.updateTeam(teamId, {
+      () =>
+        devopnessApi.teams.updateTeam(teamId, {
           id: teamId,
           name,
-        })
-      },
-      callbackSuccess!,
-      callbackError!
+        }),
+      callbackSuccess,
+      callbackError
     )
   }
 
   const remove = async (
     data: { resourceId: number },
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+    callback: (
+      response: Awaited<ReturnType<typeof devopnessApi.teams.deleteTeam>>
+    ) => void,
+    errorCallback?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
     try {
       const { resourceId: teamId } = data
@@ -115,10 +91,8 @@ const useTeam = (
       mutate()
       return callback(response)
     } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-
+      const error = err as SdkExceptions.ApiError<unknown>
       setIsRemoving(false)
-
       errorCallback && errorCallback(error)
     }
   }
@@ -126,8 +100,12 @@ const useTeam = (
   const invitation = async (
     teamId: number,
     invitation: SdkModels.InvitationTeamCreate,
-    callbackSuccess: (response: ApiResponse<SdkModels.Invitation>) => void,
-    callbackError?: (error: SdkExceptions.ErrorResponseData) => void
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.teams.invitations.addTeamInvitation>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
       () =>
@@ -139,8 +117,14 @@ const useTeam = (
 
   const unlinkTeam = async (
     data: { environmentId: number; resourceId: number },
-    callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError: (error: SdkExceptions.ApiError<any>) => void
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.environments.teams.unlinkTeamFromEnvironment
+        >
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
       () =>
@@ -154,10 +138,11 @@ const useTeam = (
   }
 
   return {
-    data: data as DataResponse,
+    data: data?.data,
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
+    isError: !!error,
     isValidating,
-    isError: error,
     isRemoving,
     isUpdating: isMutating,
     isRemovingTeamMember: isMutating,
@@ -174,4 +159,4 @@ const useTeam = (
   }
 }
 
-export default useTeam
+export { useTeam }

@@ -1,39 +1,34 @@
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import type { OptionProps } from 'src/components/Forms'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (subnetId: number, page: number | undefined) =>
+const fetcher = async (_key: string, subnetId: number, page?: number) =>
   devopnessApi.networks.subnets.listNetworkSubnets(subnetId, page)
 
-function useSubnets(
-  networkId: number | null | undefined,
-  page?: number | null,
-  options: SWRConfiguration = {}
-) {
+type UseSubnetsProps = {
+  networkId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useSubnets({ networkId, page, options = {} }: UseSubnetsProps) {
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
-    ApiResponse<SdkModels.SubnetRelation[]>
+    Awaited<ReturnType<typeof fetcher>>
   >(
-    networkId
-      ? [
-          networkId,
-          page,
-          `/network/${networkId}/subnet?page=${page}`,
-        ]
-      : null,
+    handleFetchSWR(isDefined(networkId), [
+      `/networks/${networkId}/subnets?page=${page}`,
+      networkId,
+      page,
+    ]),
     fetcher,
     options
   )
-  const { apiMutate, isMutating } = useHandleApiMutate()
-
-  const subnetOptions: OptionProps<SdkModels.SubnetRelation>[] =
-    data?.data.map((subnet) => ({
-      value: { ...subnet },
-      label: subnet.name,
-    })) || []
 
   const add = async (
     networkId: number,
@@ -45,12 +40,12 @@ function useSubnets(
   }
 
   return {
-    data: data,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isSubmitting: isMutating,
     isValidating,
-    subnetOptionsAsFormOptions: subnetOptions,
     add,
   }
 }

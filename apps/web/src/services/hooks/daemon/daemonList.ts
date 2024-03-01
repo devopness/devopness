@@ -3,36 +3,38 @@ import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (environmentId: number, page: number | undefined) =>
+const fetcher = async (_key: string, environmentId: number, page?: number) =>
   devopnessApi.environments.daemons.listEnvironmentDaemons(environmentId, page)
 
-export const useDaemons = (
-  environmentId: number | undefined,
-  page?: number | undefined,
-  options: SWRConfiguration = {}
-) => {
+type UseDaemonsProps = {
+  environmentId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useDaemons({ environmentId, page, options = {} }: UseDaemonsProps) {
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    handleFetchSWR(Boolean(environmentId || page), [
+    handleFetchSWR(isDefined(environmentId), [
+      `/environments/${environmentId}/daemons/?page=${page}`,
       environmentId,
       page,
-      `environments/${environmentId}/daemons/?page=${page}`,
     ]),
     fetcher,
     options
   )
 
   return {
-    error: error,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isError: !!error,
     isLoading: !error && !data,
     isValidating,
-    // TODO: use data instead of daemonList with data?.data, because is the pattern used in the rest of the app
-    // also this facilitates the use to get some hook dynamic like in 'useResource' hook
-    // example: src/services/hooks/network/networkList.ts
-    daemonList: data?.data,
-    pageCount: data?.pageCount,
+    error,
   }
 }
+
+export { useDaemons }

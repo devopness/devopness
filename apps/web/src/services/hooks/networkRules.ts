@@ -1,36 +1,46 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (environmentId: number, page: number) =>
+const fetcher = async (_key: string, environmentId: number, page: number) =>
   devopnessApi.environments.networkRules.listEnvironmentNetworkRules(
     environmentId,
     page
   )
 
-function useNetworkRules(
-  environmentId: number,
-  page: number | null,
-  options: SWRConfiguration = {}
-) {
-  const { data, error, isValidating } = useSWR(
-    page
-      ? [
-          environmentId,
-          page,
-          `${environmentId}/networkRules/?page=${page}`,
-        ]
-      : undefined,
+type UseNetworkRulesProps = {
+  environmentId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useNetworkRules({
+  environmentId,
+  page,
+  options = {},
+}: UseNetworkRulesProps) {
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    handleFetchSWR(isDefined(environmentId), [
+      `/environments/${environmentId}/network-rules?page=${page}`,
+      environmentId,
+      page,
+    ]),
     fetcher,
     options
   )
+
   return {
-    networkRules: data,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isValidating,
   }
 }
 
-export default useNetworkRules
+export { useNetworkRules }

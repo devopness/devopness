@@ -1,18 +1,18 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../../devopness/api'
-import { useHandleApiMutate } from '../handleApiMutate'
-import type { OptionProps } from 'src/components/Forms'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
 const fetcher = async (
+  _key: string,
   environmentId: number,
-  page: number | undefined,
-  perPage: number | undefined,
-  includeDefaultNetwork: boolean | undefined,
-  providerName: string | undefined,
-  regionName: string | undefined
+  page?: number,
+  perPage?: number,
+  includeDefaultNetwork?: boolean,
+  providerName?: string,
+  regionName?: string
 ) =>
   devopnessApi.environments.networks.listEnvironmentNetworks(
     environmentId,
@@ -23,20 +23,27 @@ const fetcher = async (
     regionName
   )
 
-function useNetworks(
-  environmentId: number | null | undefined,
-  page?: number | null,
-  perPage?: number | null,
-  includeDefaultNetwork?: boolean | null,
-  providerName?: string | null,
-  regionName?: string | null,
-  fetchMode:
-    | 'environment'
-    | 'provider'
-    | 'region'
-    | 'provider-region' = 'environment',
-  options: SWRConfiguration = {}
-) {
+type UseNetworksProps = {
+  environmentId: number | undefined
+  page?: number
+  perPage?: number
+  includeDefaultNetwork?: boolean | null
+  providerName?: string | null
+  regionName?: string | null
+  fetchMode?: 'environment' | 'provider' | 'region' | 'provider-region'
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useNetworks({
+  environmentId,
+  page,
+  perPage,
+  includeDefaultNetwork,
+  providerName,
+  regionName,
+  fetchMode = 'environment',
+  options = {},
+}: UseNetworksProps) {
   const handleFetchMode = () => {
     switch (fetchMode) {
       case 'environment':
@@ -51,17 +58,17 @@ function useNetworks(
   }
 
   const { data, error, isValidating } = useSWR<
-    ApiResponse<SdkModels.NetworkRelation[]>
+    Awaited<ReturnType<typeof fetcher>>
   >(
     handleFetchMode()
       ? [
+          `/environments/${environmentId}/networks?page=${page}`,
           environmentId,
           page,
           perPage,
           includeDefaultNetwork,
           providerName,
           regionName,
-          `/environments/${environmentId}?page=${page}`,
         ]
       : null,
     fetcher,
@@ -69,17 +76,17 @@ function useNetworks(
   )
   const { apiMutate, isMutating } = useHandleApiMutate()
 
-  const networkOptions: OptionProps<SdkModels.NetworkRelation>[] =
-    data?.data.map((network) => ({
-      value: { ...network },
-      label: network.name,
-    })) || []
-
   const add = async (
     environmentId: number,
     network: SdkModels.NetworkEnvironmentCreate,
-    callbackSuccess?: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.environments.networks.addEnvironmentNetwork
+        >
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
       () =>
@@ -93,13 +100,13 @@ function useNetworks(
   }
 
   return {
-    data: data,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isSubmitting: isMutating,
     isValidating,
     add,
-    networkAsFormOptions: networkOptions,
   }
 }
 

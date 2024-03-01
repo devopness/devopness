@@ -53,9 +53,11 @@ function ListCards({ projects }: ListCardsProps) {
 
 function Summary() {
   const { pagination, currentPage, setPageCount } = usePagination()
-  const { projects, isLoading, pageCount } = useBreadcrumbState(
-    useProjects(currentPage)
-  )
+  const {
+    data: projects,
+    isLoading,
+    pageCount,
+  } = useBreadcrumbState(useProjects({ page: currentPage ?? undefined }))
   const fakeProjectsCards = [
     Array.from(Array(3)).map((_, index) => (
       <CardLoading key={`cardloading_${index}`} />

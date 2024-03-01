@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -17,19 +17,22 @@ interface NetworkSummaryParams {
 }
 
 function NetworkSummary() {
-  const { pagination, currentPage } = usePagination()
+  const { pagination, currentPage, setPageCount } = usePagination()
   const { environmentId } = useParams<NetworkSummaryParams>()
   const navigate = useNavigate()
-  const { data: network, isLoading } = useNetworks(
-    int(environmentId),
-    currentPage
-  )
-  const tableData = useMemo(
-    () => network?.data || [],
-    [
-      network?.data,
-    ]
-  )
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useNetworks({
+    environmentId: int(environmentId),
+    page: currentPage ?? undefined,
+    options: {
+      onSuccess: ({ pageCount }) => {
+        setPageCount(pageCount)
+      },
+    },
+  })
 
   const basePath = location.pathname
   const navigateCallback: NavigateCallbackProps = (action, rowData) => {
@@ -52,7 +55,7 @@ function NetworkSummary() {
       resourceType={SdkModels.ResourceType.Network}
       data={tableData}
       basePath={basePath}
-      pageCount={currentPage}
+      pageCount={pageCount}
       pagination={pagination}
       isLoading={isLoading}
       navigateCallback={navigateCallback}

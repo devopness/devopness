@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -9,7 +9,7 @@ import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
-import useCronJobs from 'src/services/hooks/cronJobs'
+import { useCronJobs } from 'src/services/hooks/cronJobs'
 import int from 'src/utils/int'
 
 interface CronJobSummaryParams {
@@ -21,14 +21,20 @@ function CronJobsSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
   const { environmentId } = useParams<CronJobSummaryParams>()
   const navigate = useNavigate()
-  const { cronJobs, isLoading } = useBreadcrumbState(
-    useCronJobs(int(environmentId), currentPage)
-  )
-  const tableData = useMemo(
-    () => cronJobs?.data || [],
-    [
-      cronJobs?.data,
-    ]
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useCronJobs({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
 
   const basePath = location.pathname
@@ -42,26 +48,17 @@ function CronJobsSummary() {
     }
     navigate(actionPathMapper[action], {
       state: {
-        cronJobs: JSON.stringify(rowData),
+        cronjob: JSON.stringify(rowData),
       },
     })
   }
-
-  useEffect(() => {
-    if (cronJobs?.pageCount) {
-      setPageCount(cronJobs?.pageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    cronJobs?.pageCount,
-  ])
 
   return (
     <ResourceSummaryTable
       resourceType={SdkModels.ResourceType.Cronjob}
       data={tableData}
       basePath={basePath}
-      pageCount={currentPage}
+      pageCount={pageCount}
       pagination={pagination}
       isLoading={isLoading}
       navigateCallback={navigateCallback}

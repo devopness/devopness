@@ -31,12 +31,11 @@ import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
 import { useRoutes } from 'src/redux/routes'
-import { useSourceProviders } from 'src/redux/source-providers'
-import type { ProvidersData } from 'src/redux/source-providers/reducer'
 import { useCredential } from 'src/services/hooks/credential'
 import { useProfile } from 'src/services/hooks/profile'
 import { useProject } from 'src/services/hooks/project'
 import { useSourceProvider } from 'src/services/hooks/sourceProvider'
+import { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
@@ -258,7 +257,7 @@ type UseBreadcrumbCoreProps = {
   credential: ReturnType<typeof useCredential>['data']
   sourceProvider: ReturnType<typeof useSourceProvider>['data']
   userUrls: ReturnType<typeof useUserUrls>['data']
-  providers: Pick<ProvidersData, 'links'>
+  providers: ReturnType<typeof useSourceProvidersUrls>['data']
   isProjectOwner: boolean
   navigate: NavigateFn
 }
@@ -308,7 +307,7 @@ function useBreadcrumbCore({
         sourceProviderId: params?.sourceProviderId ?? '',
         sourceProviderUserNickname:
           sourceProvider?.provider_user_nickname ?? 'Nickname',
-        sourceProviderConnectUrls: providers.links ?? undefined,
+        sourceProviderConnectUrls: providers,
         projectId: params?.projectId ?? '',
         projectName: project?.name ?? 'Project',
         environment: undefined,
@@ -359,7 +358,7 @@ function useBreadcrumb() {
     int(params?.credentialId),
     breadcrumbFetchOptions
   )
-  const { providers } = useSourceProviders()
+  const { data: providers } = useSourceProvidersUrls()
   const { sourceProvider } = useSourceProvider(
     int(params?.sourceProviderId),
     breadcrumbFetchOptions

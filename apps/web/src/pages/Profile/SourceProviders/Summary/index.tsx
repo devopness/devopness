@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import type { Column, CellProps } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
@@ -8,13 +8,11 @@ import Table from '../../../../components/Table'
 import CellWrapper from '../../../../components/Table/CellWrapper'
 import { getImageAssetURLFor } from '../../../../helpers/assets'
 import { getColor } from '../../../../helpers/theme'
-import { useSourceProviders } from '../../../../redux/source-providers'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import useSourceProvidersSwr from 'src/services/hooks/sourceProviders'
+import { useSourceProviders } from 'src/services/hooks/sourceProviders'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 
 const EMPTY_SOURCE_PROVIDERS = getImageAssetURLFor(
@@ -51,17 +49,23 @@ const handleColorsAndIconToProvider = (data: CellProps<SourceProviderData>) => {
 }
 
 function SourceProviders() {
-  const [
-    tableData,
-    setTableData,
-  ] = useState<SourceProviderData[]>([])
   const { navigate } = useLocation()
 
-  const { fetchProviderLink } = useSourceProviders()
   const { pagination, currentPage, setPageCount } = usePagination()
 
-  const { sourceProviders, isLoading } = useBreadcrumbState(
-    useSourceProvidersSwr(currentPage || 1)
+  const {
+    data: sourceProviders,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useSourceProviders({
+      page: currentPage || 1,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
   const columns: Column<SourceProviderData>[] = [
     {
@@ -108,42 +112,21 @@ function SourceProviders() {
     },
   ]
 
-  useEffect(() => {
-    if (sourceProviders?.data) {
-      setTableData(sourceProviders?.data)
-    }
-  }, [
-    sourceProviders?.data,
-  ])
-
-  useEffect(() => {
-    if (sourceProviders?.pageCount) {
-      setPageCount(sourceProviders?.pageCount)
-    }
-  }, [
-    sourceProviders?.pageCount,
-  ])
-
-  useEffect(() => {
-    fetchProviderLink()
-  }, [])
-
   return (
     <TableWrapper
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.source_providers}
-      isEmpty={!sourceProviders?.data.length}
+      isEmpty={!sourceProviders?.length}
       emptyData={{
         image: EMPTY_SOURCE_PROVIDERS,
       }}
       paginationData={{
-        pageCount: sourceProviders?.pageCount || 0,
+        pageCount: pageCount || 0,
         paginationProps: pagination,
       }}
     >
       <Table<SourceProviderData>
         columns={columns}
-        data={tableData}
+        data={sourceProviders}
         hoverColor={getColor('lightProvider')}
       />
     </TableWrapper>

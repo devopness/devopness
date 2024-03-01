@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
@@ -9,7 +9,8 @@ import { CrudPathDefault } from 'src/components/ResourceSummaryTable/constants'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
-import useSSHKeys from 'src/services/hooks/sshKeys'
+import { useSshKeys } from 'src/services/hooks/sshKeys'
+import int from 'src/utils/int'
 
 type SshKeysSummaryParams = {
   projectId: string
@@ -20,14 +21,20 @@ function SSHKeysSummary() {
   const { pagination, currentPage, setPageCount } = usePagination()
   const { environmentId } = useParams<SshKeysSummaryParams>()
   const navigate = useNavigate()
-  const { sshKeys, isLoading } = useBreadcrumbState(
-    useSSHKeys(parseInt(environmentId), currentPage)
-  )
-  const tableData = useMemo(
-    () => sshKeys?.data || [],
-    [
-      sshKeys?.data,
-    ]
+  const {
+    data: tableData,
+    pageCount,
+    isLoading,
+  } = useBreadcrumbState(
+    useSshKeys({
+      environmentId: int(environmentId),
+      page: currentPage ?? undefined,
+      options: {
+        onSuccess: ({ pageCount }) => {
+          setPageCount(pageCount)
+        },
+      },
+    })
   )
 
   const basePath = location.pathname
@@ -41,26 +48,17 @@ function SSHKeysSummary() {
     }
     navigate(actionPathMapper[action], {
       state: {
-        sshKeys: JSON.stringify(rowData),
+        'ssh-key': JSON.stringify(rowData),
       },
     })
   }
-
-  useEffect(() => {
-    if (sshKeys?.pageCount) {
-      setPageCount(sshKeys?.pageCount)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    sshKeys?.pageCount,
-  ])
 
   return (
     <ResourceSummaryTable
       resourceType={SdkModels.ResourceType.SshKey}
       data={tableData}
       basePath={basePath}
-      pageCount={currentPage}
+      pageCount={pageCount}
       pagination={pagination}
       isLoading={isLoading}
       navigateCallback={navigateCallback}

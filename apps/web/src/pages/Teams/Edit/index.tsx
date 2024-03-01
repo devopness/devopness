@@ -8,12 +8,13 @@ import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Text, Label, Input, Container, Button } from 'src/components/Forms'
 import Alert from 'src/components/Forms/Alert'
 import LoadingForm from 'src/components/Forms/Loading'
+import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import useTeam from 'src/services/hooks/team'
+import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 
 interface FormData {
@@ -24,13 +25,10 @@ interface FormData {
   name: string
 }
 
-interface EditTeamParams {
-  teamId: string
-  projectId: string
-}
+type EditTeamPageParams = Pick<RouteParams, 'projectId' | 'teamId'>
 
 function EditTeam() {
-  const { projectId, teamId } = useParams<EditTeamParams>()
+  const { teamId, projectId } = useParams<EditTeamPageParams>()
   const navigate = useNavigate()
   const { notifySuccess } = useNotifications()
   const [
@@ -53,7 +51,7 @@ function EditTeam() {
   useEffect(() => {
     if (profile && project) {
       if (profile.id !== project.created_by_user?.id) {
-        navigate(path.join('/projects', projectId, '/environments'))
+        navigate(path.join('/projects', String(projectId), '/environments'))
       }
     }
   }, [
@@ -81,7 +79,9 @@ function EditTeam() {
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
   const backToTeamsList = (): void => {
-    navigate(path.join('/projects', projectId, '/teams', teamId))
+    navigate(
+      path.join('/projects', String(projectId), '/teams', String(teamId))
+    )
   }
 
   interface onSubmitProps {
@@ -107,7 +107,7 @@ function EditTeam() {
   }
 
   useEffect(() => {
-    setValue('name', team?.data.name)
+    setValue('name', team?.name)
   }, [
     setValue,
     team,

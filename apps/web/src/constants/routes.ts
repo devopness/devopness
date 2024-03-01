@@ -1,10 +1,4 @@
-import path from 'path'
-
-import type {
-  DevopnessResourceTypePlural,
-  ResourceTypePlural,
-} from './resourceTypes'
-import type { OPERATIONS_ON_EXISTING_INSTANCE } from 'src/helpers/pageHelpUrl'
+import { joinPaths } from 'src/utils/joinPaths'
 
 type Params =
   | 'actionId'
@@ -22,6 +16,7 @@ type Params =
   | 'sourceProviderId'
   | 'resourceId'
   | 'pipelineId'
+  | 'pipelineStepId'
   | 'teamId'
   | 'teamMemberId'
   | 'roleId'
@@ -38,49 +33,10 @@ type Params =
   | 'subnetId'
   | 'parentResourceType'
   | 'parentResourceId'
+  | 'resourceTypeToBeLinked'
 
 type RouteParams = {
   [param in Params]?: string
-}
-
-type ValidPathSegment =
-  | `:${Params}`
-  | ResourceTypePlural
-  | DevopnessResourceTypePlural
-  | (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
-
-type FullPath<Path extends string[]> = Path extends []
-  ? ''
-  : Path extends [infer Head extends string, ...infer Tail extends string[]]
-    ? Head extends `${infer HeadWithoutTrailingSlash}/`
-      ? FullPath<Tail> extends ''
-        ? `${HeadWithoutTrailingSlash}`
-        : `${HeadWithoutTrailingSlash}/${FullPath<Tail>}`
-      : FullPath<Tail> extends ''
-        ? `${Head}`
-        : `${Head}/${FullPath<Tail>}`
-    : never
-
-/**
- * Join paths and enforces the usage of previously declared Params, ResourceTypes, Operations
- *
- * @example
- *
- * joinPaths([':unknownParam']) // Type '":unknownParam"' is not assignable to type 'ValidPathSegment | `${string}/${string}`'
- * joinPaths([':resourceType',':resourceId','variables']) // ok
- *
- * @example use ReadonlyArray to infer path
- *
- * joinPaths([':resourceType',':resourceId']) // => never
- * joinPaths([':resourceType',':resourceId'] as const) // => ':resourceType/:resourceId'
- *
- * @see src/constants/routes:ValidPathSegment type for available options
- */
-function joinPaths<
-  Segment extends ValidPathSegment | `${string}/${string}`,
-  const Paths extends Array<Segment>,
->(paths: Paths): FullPath<Paths> {
-  return path.join(...(paths as string[])) as FullPath<Paths>
 }
 
 const baseResourceTypePath = joinPaths([
@@ -104,7 +60,7 @@ const baseResourceTypeConfigFilesPath = joinPaths([
   'files',
 ])
 
-export type { RouteParams }
+export type { Params, RouteParams }
 export {
   baseResourceTypePath,
   baseResourceTypeVariablesPath,

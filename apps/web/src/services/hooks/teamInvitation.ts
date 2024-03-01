@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -30,16 +30,20 @@ const useTeamInvitation = (
 
   const accept = async (
     invitationId: string,
-    callbackSuccess?: (response: ApiResponse<SdkModels.Team>) => void,
-    callbackError?: (error: Error) => void
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.teamInvitations.acceptTeamInvitation>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     setIsAccepting(true)
 
     handleApiMutate(
       async () =>
         devopnessApi.teamInvitations.acceptTeamInvitation(invitationId),
-      callbackSuccess!,
-      callbackError!
+      callbackSuccess,
+      callbackError
     )
 
     setIsAccepting(false)

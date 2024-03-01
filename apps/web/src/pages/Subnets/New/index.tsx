@@ -18,8 +18,8 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useLocation from 'src/hooks/useLocation'
+import { useCloudProviders } from 'src/services/hooks/cloudProviders'
 import useCredential from 'src/services/hooks/credential'
-import useCredentials from 'src/services/hooks/credentials'
 import { useNetwork } from 'src/services/hooks/network/network'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
@@ -77,12 +77,17 @@ function SubnetNew({ networkId }: SubnetNewProps) {
   // will not be found on the CSP account, if that's not the same account.
   // This is far from ideal, and this flow will be completely re-designed once we
   // work on project: https://devopness.atlassian.net/browse/DVN-9971
-  const { credentialAsFormOptions } = useCredentials(isError)
-  const filteredCredentials = credentialAsFormOptions?.filter(
-    (credential) =>
-      (credential.value.cloud_provider_code as string) ===
-      (network?.provider_name as string)
-  )
+  const { data: credentialData } = useCloudProviders({ shouldFetch: isError })
+  const filteredCredentials = credentialData
+    .map((value) => ({
+      value,
+      label: value.name,
+    }))
+    .filter(
+      (credential) =>
+        (credential.value.cloud_provider_code as string) ===
+        (network?.provider_name as string)
+    )
 
   const { data: cloudProviderServices, regionAsFormOptions } =
     useStaticCloudProviderServices(network?.provision_input?.cloud_service_code)

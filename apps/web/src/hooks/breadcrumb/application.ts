@@ -2487,7 +2487,7 @@ const useApplicationBreadcrumb = (
     breadcrumbFetchOptions
   )
 
-  const { data: variable } = useVariable(int(variableId))
+  const { data: variable } = useVariable({ variableId: int(variableId) })
 
   const { data: application } = useApplication(
     int(applicationId),

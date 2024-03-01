@@ -1,35 +1,43 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (projectId: number, page: number) =>
+const fetcher = async (_key: string, projectId: number, page?: number) =>
   devopnessApi.projects.teams.listProjectTeams(projectId, page)
 
-const useTeamList = (
-  projectId?: number,
-  page: number | null = 1,
-  options: SWRConfiguration = {}
-) => {
-  const { data, error, isValidating, mutate } = useSWR(
-    page && projectId
-      ? [
-          projectId,
-          page,
-          `/teams/?page=${page}`,
-        ]
-      : null,
+type UseTeamsProps = {
+  projectId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useTeams({ projectId, page, options = {} }: UseTeamsProps) {
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
+    handleFetchSWR(isDefined(projectId), [
+      `/projects/${projectId}/teams?page=${page}`,
+      projectId,
+      page,
+    ]),
     fetcher,
     options
   )
 
   return {
-    teams: data,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
+    isError: !!error,
     isValidating,
-    isError: error,
     mutate,
+    error,
   }
 }
 
-export default useTeamList
+export { useTeams }

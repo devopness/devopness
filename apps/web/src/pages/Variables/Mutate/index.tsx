@@ -67,7 +67,11 @@ function VariableFormMutate() {
     add,
     isSubmitting,
     isLoading: isLoadingVariable,
-  } = useVariable(int(variableId))
+  } = useVariable({
+    resourceType,
+    resourceId: int(resourceId),
+    variableId: int(variableId),
+  })
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
   const { data: staticResource, isLoading: isLoadingStaticData } =
@@ -112,8 +116,6 @@ function VariableFormMutate() {
       // so this is a workaround, because API just ignore values that not belongs to Request Body schema (ignore additional properties)
       {
         id: Number(variableId),
-        resourceType: resourceTypeAPI,
-        resourceId: int(resourceId),
         target: newData.target.value,
         type: SdkModels.VariableType.Variable,
         key: newData?.key,

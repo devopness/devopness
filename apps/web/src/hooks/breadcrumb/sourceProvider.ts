@@ -1,4 +1,4 @@
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import type { BreadcrumbGenerator } from './'
 import { SubMenuButtonType } from 'src/components/SubMenu'
@@ -18,10 +18,7 @@ function generateAddProviderList(
   >[0]['sourceProviderConnectUrls']
 ): AddProviderList[] {
   const handleLinkProvider = (
-    providerName: Extract<
-      `${SdkModels.SocialAccountProvider}`,
-      'github' | 'bitbucket' | 'gitlab'
-    >
+    providerName: `${SdkModels.SourceProviderName}`
   ) => {
     if (!isDefined(sourceProviderConnectUrls)) return
 
@@ -33,18 +30,17 @@ function generateAddProviderList(
     {
       label: 'Bitbucket',
       icon: { name: 'bitbucket' },
-      onClick: () =>
-        handleLinkProvider(SdkModels.SocialAccountProvider.Bitbucket),
+      onClick: () => handleLinkProvider('bitbucket'),
     },
     {
       label: 'GitLab',
       icon: { name: 'gitlab' },
-      onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Gitlab),
+      onClick: () => handleLinkProvider('gitlab'),
     },
     {
       label: 'GitHub',
       icon: { name: 'github' },
-      onClick: () => handleLinkProvider(SdkModels.SocialAccountProvider.Github),
+      onClick: () => handleLinkProvider('github'),
     },
   ]
 }

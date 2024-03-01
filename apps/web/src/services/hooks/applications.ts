@@ -1,40 +1,44 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (environmentId: number, page: number) =>
+const fetcher = async (_key: string, environmentId: number, page?: number) =>
   devopnessApi.environments.applications.listEnvironmentApplications(
     environmentId,
     page
   )
 
-function useApplications(
-  environmentId: number | undefined,
-  page: number | null,
-  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
-) {
+type UseApplicationsProps = {
+  environmentId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useApplications({
+  environmentId,
+  page,
+  options = {},
+}: UseApplicationsProps) {
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    page
-      ? [
-          environmentId,
-          page,
-          `${environmentId}/applications/?page=${page}`,
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(environmentId), [
+      `/environments/${environmentId}/applications/?page=${page}`,
+      environmentId,
+      page,
+    ]),
     fetcher,
     options
   )
 
   return {
-    ...data,
-    data: data?.data,
-    applications: data,
-    isLoading: !error && !data,
+    data: data?.data ?? [],
     pageCount: data?.pageCount ?? 0,
-    isError: error,
+    isLoading: !error && !data,
+    isError: !!error,
     isValidating,
   }
 }

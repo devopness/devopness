@@ -1,12 +1,14 @@
-import useSWR, { SWRConfiguration } from 'swr'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
-import useProject from './project'
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = async (
-  key: string,
+  _key: string,
   projectId: number,
-  page: number,
+  page?: number,
   getArchivedEnvironments?: boolean
 ) =>
   getArchivedEnvironments
@@ -20,43 +22,39 @@ const fetcher = async (
       )
 
 interface UseEnvironmentsProps {
-  projectId?: number
-  page: number | null
-  options?: SWRConfiguration
+  projectId: number | undefined
+  page?: number
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
   getArchivedEnvironments?: boolean
 }
 
 const useEnvironments = ({
   projectId,
-  page = 1,
+  page,
   options = {},
   getArchivedEnvironments,
 }: UseEnvironmentsProps) => {
-  const { data: project } = useProject(projectId, {
-    revalidateIfStale: false,
-    revalidateOnFocus: false,
-  })
-  const { data, error, isValidating } = useSWR(
-    page && project?.id
-      ? [
-          `/environments/${
-            getArchivedEnvironments ? 'archived' : ''
-          }?page=${page}`,
-          projectId,
-          page,
-          getArchivedEnvironments,
-        ]
-      : null,
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    handleFetchSWR(isDefined(projectId), [
+      `/projects/${projectId}/environments${getArchivedEnvironments ? '/archived' : ''}?page=${page}`,
+      projectId,
+      page,
+      getArchivedEnvironments,
+    ]),
     fetcher,
     options
   )
+
   return {
-    data: data?.data,
-    pageCount: data?.pageCount,
+    data: data?.data ?? [],
+    pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
     isValidating: isValidating,
-    isError: error,
+    isError: !!error,
   }
 }
 
 export default useEnvironments
+export { useEnvironments }
