@@ -6,6 +6,20 @@ import int from 'src/utils/int'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const ACTIONABLE_RESOURCES_STATIC_DATA = {
+  daemon: {
+    resource_type_human_readable: 'Daemon',
+    resource_type_human_readable_plural: 'Daemons',
+    supported_operations: [
+      {
+        operation: 'get_status',
+        operation_human_readable: 'Get status',
+      },
+      {
+        operation: 'restart',
+        operation_human_readable: 'Restart',
+      },
+    ],
+  },
   service: {
     resource_type_human_readable: 'Service',
     resource_type_human_readable_plural: 'Services',
@@ -68,6 +82,29 @@ function useResourceActions(props: {
   const resourceId = int(props.resourceId)
   const environmentId = int(props.environmentId)
 
+  const daemonActionsHandler = (action: ResourceAction) => {
+    if (!isDefined(resourceId)) return
+
+    type SUPPORTED_DAEMON_ACTIONS = Exclude<
+      Extract<
+        ResourceAction,
+        (typeof ACTIONABLE_RESOURCES_STATIC_DATA)['daemon']['supported_operations'][number]['operation']
+      >,
+      'deploy'
+    >
+
+    const SUPPORTED_ACTIONS = {
+      restart: () => devopnessApi.daemons.restartDaemon(resourceId, {}),
+      get_status: () => devopnessApi.daemons.getStatusDaemon(resourceId, {}),
+    } as const satisfies {
+      [action in SUPPORTED_DAEMON_ACTIONS]: () => Promise<ApiResponse<void>>
+    }
+
+    if (!isObjectKeyValidator(SUPPORTED_ACTIONS)(action)) return
+
+    apiMutate(SUPPORTED_ACTIONS[action])
+  }
+
   const serverActionsHandler = (action: ResourceAction) => {
     if (!isDefined(resourceId)) return
 
@@ -127,6 +164,7 @@ function useResourceActions(props: {
   }
 
   return {
+    daemon: daemonActionsHandler,
     server: serverActionsHandler,
     service: serviceActionsHandler,
   }
