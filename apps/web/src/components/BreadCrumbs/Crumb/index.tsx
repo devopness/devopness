@@ -179,11 +179,6 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
       exit="hide"
     >
       <Wrapper>
-        <ArrowFletching
-          onClick={handleClick}
-          fill="white"
-          stroke={getColor('stroke')}
-        />
         <NodeContentContainer>
           <Tooltip
             title={getTooltipTitle && getTooltipTitle(crumb?.label as string)}
@@ -280,7 +275,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
         <ArrowHead
           onClick={handleClick}
           fill="white"
-          stroke={getColor('stroke')}
+          stroke={getColor('tailwind.gray.250')}
         />
       </Wrapper>
     </Container>

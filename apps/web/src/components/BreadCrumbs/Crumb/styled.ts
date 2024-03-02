@@ -31,18 +31,6 @@ export const Container = styled.div<StyledProps>`
   cursor: pointer;
   margin-left: -32px;
 
-  &:after {
-    content: ' ';
-    display: ${({ last }) => (last ? 'initial' : 'none')};
-    position: absolute;
-    bottom: -1px;
-    left: 1px;
-    width: calc(100% - 33px);
-    height: 2px;
-    background-color: white;
-    z-index: 10;
-  }
-
   &:hover {
     &:after {
       background-color: ${getColor('background')};
@@ -68,8 +56,7 @@ export const NodeContentContainer = styled.div`
   background-color: white;
   position: relative;
   z-index: 2;
-  left: -1px;
-  padding-left: 20px;
+  padding-left: 3rem;
 
   ${Container}:hover & {
     background-color: ${getColor('background')};
