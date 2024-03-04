@@ -351,19 +351,19 @@ const resourceTypeSection = [
 
 const deploymentSection = [
   (data) => {
-    if ('install_dependencies_prod' in data) {
+    if ('install_dependencies_command' in data) {
       return {
-        label: 'install dependencies production',
-        value: data.install_dependencies_prod,
+        label: 'install dependencies command',
+        value: data.install_dependencies_command,
       }
     }
     return undefined
   },
   (data) => {
-    if ('install_dependencies_dev' in data) {
+    if ('build_command' in data) {
       return {
-        label: 'install dependencies development',
-        value: data.install_dependencies_dev,
+        label: 'build command',
+        value: data.build_command,
       }
     }
     return undefined

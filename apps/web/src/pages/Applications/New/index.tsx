@@ -47,11 +47,10 @@ function NewApplication() {
       public_directory: formData.public_directory,
       entrypoint: formData.entrypoint,
       listening_address: formData.listening_address,
-      install_dependencies_dev:
-        formData.install_dependencies.value.install_dependencies_dev,
-      install_dependencies_prod:
-        formData.install_dependencies.value.install_dependencies_prod,
-      requires_daemon: formData.run_type.value,
+      install_dependencies_command:
+        formData.install_dependencies_command?.value,
+      build_command: formData.build_command?.value,
+      requires_daemon: false,
     }
 
     if (formData.application_type.value === 'web') {

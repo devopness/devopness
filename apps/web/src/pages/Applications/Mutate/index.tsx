@@ -51,12 +51,6 @@ function MutateApplicationForm({
     useUserPermissions()
 
   const useFormMethods = useForm<MutateApplicationFormData>({
-    defaultValues: {
-      run_type: {
-        label: 'No',
-        value: false,
-      },
-    },
     mode: 'onBlur',
   })
 
@@ -92,7 +86,6 @@ function MutateApplicationForm({
       validateFields: [
         'programming_language',
         'engine_version',
-        'install_dependencies',
       ],
     },
     {
@@ -107,7 +100,8 @@ function MutateApplicationForm({
       label: 'Build and deploy',
       component: <BuildAndDeployStep application={application} />,
       validateFields: [
-        'run_type',
+        'install_dependencies_command',
+        'build_command',
         'entrypoint',
         'listening_address',
       ],

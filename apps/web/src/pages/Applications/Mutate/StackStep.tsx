@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
+import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
@@ -13,12 +13,6 @@ import { isDefined } from 'src/utils/type-guards'
 
 type StackStepFormData = {
   engine_version: NestedValue<OptionProps<string>>
-  install_dependencies: NestedValue<
-    OptionProps<{
-      install_dependencies_dev: boolean
-      install_dependencies_prod: boolean
-    }>
-  >
   programming_language: NestedValue<
     OptionProps<{
       name: string
@@ -30,39 +24,6 @@ type StackStepFormData = {
     }>
   >
 }
-
-const INSTALL_DEPENDENCIES_OPTIONS: UnpackNestedValue<
-  StackStepFormData['install_dependencies']
->[] = [
-  {
-    label: 'Production',
-    value: {
-      install_dependencies_dev: false,
-      install_dependencies_prod: true,
-    },
-  },
-  {
-    label: 'Dev',
-    value: {
-      install_dependencies_dev: true,
-      install_dependencies_prod: false,
-    },
-  },
-  {
-    label: 'Both',
-    value: {
-      install_dependencies_dev: true,
-      install_dependencies_prod: true,
-    },
-  },
-  {
-    label: 'None',
-    value: {
-      install_dependencies_dev: false,
-      install_dependencies_prod: false,
-    },
-  },
-]
 
 const formatLanguageRuntimes = (
   languagesRuntimes: SdkModels.LanguageRuntime[]
@@ -224,20 +185,6 @@ function StackStep({ application }: StackStepPageProps) {
         versionCurrent && setValue('engine_version', versionCurrent)
       }
     }
-
-    const installDependencyCurrent = INSTALL_DEPENDENCIES_OPTIONS.find(
-      ({
-        value: {
-          install_dependencies_dev: devDependencies,
-          install_dependencies_prod: dependencies,
-        },
-      }) =>
-        devDependencies === application.install_dependencies_dev &&
-        dependencies === application.install_dependencies_prod
-    )
-
-    installDependencyCurrent &&
-      setValue('install_dependencies', installDependencyCurrent)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     application,
@@ -303,26 +250,6 @@ function StackStep({ application }: StackStepPageProps) {
         )}
         key="engine_version"
         name="engine_version"
-        rules={{ required: true }}
-        defaultValue={null}
-      />
-
-      <Label
-        key="install_dependencies_label"
-        value="Install for this environment dependencies of:"
-      />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={INSTALL_DEPENDENCIES_OPTIONS}
-            error={formState.errors?.install_dependencies}
-            {...controllerProps}
-          />
-        )}
-        key="install_dependencies"
-        name="install_dependencies"
         rules={{ required: true }}
         defaultValue={null}
       />

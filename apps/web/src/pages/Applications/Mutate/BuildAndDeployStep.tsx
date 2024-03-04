@@ -1,17 +1,20 @@
 import React, { useEffect } from 'react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
+import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { useStaticApplications } from '@hooks/static'
 
 import type { StackStepFormData } from './StackStep'
 import type { OptionProps } from 'src/components/Forms'
 import { Input, Text, Label, Select } from 'src/components/Forms'
 import { useFormValues } from 'src/hooks/useFormValues'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 type BuildAndDeployFormData = {
-  run_type: NestedValue<OptionProps<boolean>>
+  build_command?: NestedValue<OptionProps<string>>
+  install_dependencies_command?: NestedValue<OptionProps<string>>
   entrypoint: string
   listening_address?: string
 } & Pick<StackStepFormData, 'programming_language'>
@@ -20,41 +23,77 @@ interface BuildAndDeployStepProps {
   application: SdkModels.Application | undefined
 }
 
-const RUN_TYPE_OPTIONS: UnpackNestedValue<
-  BuildAndDeployFormData['run_type']
->[] = [
-  { label: 'Yes', value: true },
-  { label: 'No', value: false },
-]
+const UNTYPED_IGNORED_COMMAND_LIST = [
+  'custom',
+  'none',
+] as const
+
+const IGNORED_COMMAND_LIST =
+  UNTYPED_IGNORED_COMMAND_LIST as unknown as TypeGuardReadonlyArray<
+    typeof UNTYPED_IGNORED_COMMAND_LIST
+  >
 
 function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
   const { formState, control, register, setValue } =
     useFormContext<BuildAndDeployFormData>()
 
-  const currentValues = useFormValues<BuildAndDeployFormData>()
+  const currentValues = useFormValues<
+    BuildAndDeployFormData & StackStepFormData
+  >()
+  const { data: staticApplications } = useStaticApplications()
+  const staticApplicationsDefaultCommands =
+    staticApplications?.language_runtimes
+      .find(
+        ({ name }) =>
+          isDefined(currentValues.programming_language) &&
+          name === currentValues.programming_language.value.language
+      )
+      ?.frameworks.find(
+        ({ name }) =>
+          isDefined(currentValues.programming_language) &&
+          name === currentValues.programming_language.value.framework
+      )?.defaults.commands
+  const buildCommandDefaultOptions =
+    staticApplicationsDefaultCommands?.build
+      ?.filter((command) => !IGNORED_COMMAND_LIST.includes(command))
+      .map((command) => ({
+        value: command,
+        label: command,
+      })) ?? []
+  const installDependenciesCommandDefaultOptions =
+    staticApplicationsDefaultCommands?.dependencies
+      ?.filter((command) => !IGNORED_COMMAND_LIST.includes(command))
+      .map((command) => ({
+        value: command,
+        label: command,
+      })) ?? []
   const isRequiredListeningAddress =
-    currentValues.programming_language?.value.requires_daemon ||
-    currentValues.run_type?.value ||
-    false
+    currentValues.programming_language?.value.requires_daemon || false
 
   useEffect(() => {
     if (!isDefined(application)) return
 
-    const { entrypoint, listening_address, requires_daemon } = application
-
-    if (entrypoint) {
-      setValue('entrypoint', entrypoint)
+    if (isDefined(application.entrypoint)) {
+      setValue('entrypoint', application.entrypoint)
     }
 
-    if (listening_address) {
-      setValue('listening_address', listening_address)
+    if (isDefined(application.listening_address)) {
+      setValue('listening_address', application.listening_address)
     }
 
-    const dynamicProccessDaemon = requires_daemon
-      ? { label: 'Yes', value: true }
-      : { label: 'No', value: false }
+    if (isDefined(application.build_command)) {
+      setValue('build_command', {
+        value: application.build_command,
+        label: application.build_command,
+      })
+    }
 
-    setValue('run_type', dynamicProccessDaemon)
+    if (isDefined(application.install_dependencies_command)) {
+      setValue('install_dependencies_command', {
+        value: application.install_dependencies_command,
+        label: application.install_dependencies_command,
+      })
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     application,
@@ -71,40 +110,69 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       />
 
       <Label
-        key="run_type_label"
-        value="A Process is required to keep this application running?"
+        key="install_dependencies_command_label"
+        value="Install dependencies command"
         help
         helpValue={`
-        If you need your application process always running
-        we gonna startup your application with a daemon to ensure
-        they still running all the time.
+        Indicates command that Devopness must execute to install application dependencies.
       `}
       />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
-          <Select<
-            UnpackNestedValue<BuildAndDeployFormData['run_type']>['value']
-          >
+          <Select
+            isCreatable
+            isClearable
             inputref={ref}
-            options={RUN_TYPE_OPTIONS}
-            error={formState.errors?.run_type}
-            readOnly={isDefined(application)}
+            shouldAutoSelectSingleOption={false}
+            placeholder="Select a command from the options or write a custom command"
+            noOptionsMessage="Empty command suggestion list, please write a custom command"
+            options={installDependenciesCommandDefaultOptions}
+            error={formState.errors?.install_dependencies_command}
             {...controllerProps}
           />
         )}
-        key="run_type"
-        name="run_type"
-        rules={{ required: true }}
-        defaultValue={null}
+        key="install_dependencies_command"
+        name="install_dependencies_command"
+        rules={{ required: false }}
+        defaultValue={undefined}
+      />
+
+      <Label
+        key="build_command"
+        value="Build command"
+        help
+        helpValue={`
+        The command that should be executed once during deployment to build the source code and get the application in a ready state.
+      `}
+      />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <Select
+            isCreatable
+            isClearable
+            inputref={ref}
+            shouldAutoSelectSingleOption={false}
+            placeholder="Select a command from the options or write a custom command"
+            noOptionsMessage="Empty command suggestion list, please write a custom command"
+            options={buildCommandDefaultOptions}
+            error={formState.errors?.build_command}
+            {...controllerProps}
+          />
+        )}
+        key="build_command"
+        name="build_command"
+        rules={{ required: false }}
+        defaultValue={undefined}
       />
 
       <Label
         key="entrypoint_label"
-        value="Entrypoint / Startup command"
+        value="Entrypoint"
         help
         helpValue={`
-        Usually, in static applications, an index file is used. 
+        Usually, in static applications, an index file is used.
         However, depending on your app's structure, you may use a custom startup command or a custom file.
       `}
       />
