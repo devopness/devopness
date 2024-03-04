@@ -1,12 +1,12 @@
 import { useState } from 'react'
 
 import type { SdkExceptions, ApiResponse } from '@devopness/sdk-js'
-import path from 'path'
 
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useAuth } from 'src/redux/auth'
-import { isDefined } from 'src/utils/type-guards'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isValidAction } from 'src/utils/type-guards'
 
 export const useHandleApiMutate = () => {
   const { requireUserPayment } = useAuth()
@@ -17,14 +17,21 @@ export const useHandleApiMutate = () => {
   const { notifyError, notifySuccess } = useNotifications()
   const { navigate } = useLocation()
 
-  const callbackSuccessDefault = (response: ApiResponse<any>) => {
-    if (isDefined(response.actionId))
-      return navigate(path.join('/', 'actions', String(response.actionId)))
+  const callbackSuccessDefault = (response: ApiResponse<unknown>) => {
+    if (isValidAction(response.actionId))
+      return navigate(
+        joinPaths([
+          '/',
+          'actions',
+          String(response.actionId) as ':actionId',
+        ])
+      )
 
     notifySuccess('Operation completed successfully')
     navigate('../')
   }
-  const callbackErrorDefault = (response: SdkExceptions.ApiError<any>) => {
+
+  const callbackErrorDefault = (response: SdkExceptions.ApiError<unknown>) => {
     notifyError(response.message)
   }
 

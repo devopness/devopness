@@ -1,14 +1,13 @@
 import { useCallback } from 'react'
 
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useNavigate } from '@reach/router'
-import path from 'path'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useNotifications } from 'src/hooks/notification'
 import devopnessApi, { handleApiMutate } from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { isDefined } from 'src/utils/type-guards'
 
 interface AddStepDataProps extends SdkModels.StepPipelineCreate {
   pipelineId: number
@@ -39,7 +38,7 @@ type Modify = {
   ) => any
 }
 
-export type PipelineActions = {
+type PipelineActions = {
   addPipelineAction: ReturnType<typeof usePipeline>['addPipelineAction']
 }
 
@@ -68,7 +67,6 @@ const usePipeline = (
     fetcher,
     options
   )
-  const navigate = useNavigate()
 
   const updateStep = useCallback(
     async (
@@ -110,25 +108,24 @@ const usePipeline = (
     actionPipelineCreate: Parameters<
       typeof devopnessApi.pipelines.actions.addPipelineAction
     >[1],
-    callbackSuccess?: (response: ApiResponse<SdkModels.Action>) => any,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.pipelines.actions.addPipelineAction>
+      >
+    ) => any,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    const callbackSuccessDefault = (response: ApiResponse<SdkModels.Action>) =>
-      navigate(path.join('/actions', String(response.actionId)))
-    const callbackErrorDefault = (error: SdkExceptions.ApiError<any>) => {
-      notifyError(error.message)
-    }
+    if (!isDefined(pipelineId)) return
 
-    pipelineId &&
-      apiMutate(
-        () =>
-          devopnessApi.pipelines.actions.addPipelineAction(
-            pipelineId,
-            actionPipelineCreate
-          ),
-        callbackSuccess || callbackSuccessDefault,
-        callbackError || callbackErrorDefault
-      )
+    apiMutate(
+      () =>
+        devopnessApi.pipelines.actions.addPipelineAction(
+          pipelineId,
+          actionPipelineCreate
+        ),
+      callbackSuccess,
+      callbackError
+    )
   }
 
   const modify: Modify = {
@@ -199,4 +196,5 @@ const usePipeline = (
   }
 }
 
+export type { PipelineActions }
 export default usePipeline

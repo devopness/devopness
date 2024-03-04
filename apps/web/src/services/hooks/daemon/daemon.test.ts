@@ -24,7 +24,6 @@ describe('Daemon', () => {
           id: 1,
           name: 'Daemon name',
         },
-        actionId: 1,
       },
     })
 
@@ -37,7 +36,6 @@ describe('Daemon', () => {
     expect(daemon.current.isLoading).toBeFalsy()
     expect(daemon.current.daemon?.id).toBe(1)
     expect(daemon.current.daemon?.name).toBe('Daemon name')
-    expect(daemon.current.actionId).toBe(1)
   })
 
   it('should be able to return a error', () => {
@@ -60,7 +58,6 @@ describe('Daemon', () => {
     expect(daemon.current.isError).toBeTruthy()
     expect(daemon.current.isLoading).toBeFalsy()
     expect(daemon.current.daemon).toBeUndefined()
-    expect(daemon.current.actionId).toBeUndefined()
   })
 
   it('should be able to return is loading true', () => {
@@ -79,7 +76,6 @@ describe('Daemon', () => {
     expect(daemon.current.isError).toBeFalsy()
     expect(daemon.current.isLoading).toBeTruthy()
     expect(daemon.current.daemon).toBeUndefined()
-    expect(daemon.current.actionId).toBeUndefined()
   })
 
   it('should not be able to return data without id', () => {
@@ -100,7 +96,6 @@ describe('Daemon', () => {
     expect(daemon.current.isError).toBeFalsy()
     expect(daemon.current.isLoading).toBeFalsy()
     expect(daemon.current.daemon).toBeUndefined()
-    expect(daemon.current.actionId).toBeUndefined()
   })
 
   it('should be able to create a daemon', async () => {

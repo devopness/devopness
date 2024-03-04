@@ -1,5 +1,7 @@
 import React from 'react'
 
+import type int from 'src/utils/int'
+
 type WithOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>
 
 interface TypeGuardReadonlyArray<T> extends ReadonlyArray<T> {
@@ -14,6 +16,12 @@ function isObjectKeyValidator<T extends Record<string, any>, K extends keyof T>(
   object: T
 ) {
   return (key: K | Omit<string, K>): key is K => (key as string) in object
+}
+
+function isValidAction(
+  actionId: ReturnType<typeof int>
+): actionId is NonNullable<ReturnType<typeof int>> {
+  return isDefined(actionId) && actionId !== -1
 }
 
 /**
@@ -73,4 +81,10 @@ type Flatten<T extends object> = object extends T
     : never
 
 export type { TypeGuardReadonlyArray, WithOptional, Flatten }
-export { isDefined, isObjectKeyValidator, failWhenUndefined, typedMemo }
+export {
+  isDefined,
+  isObjectKeyValidator,
+  isValidAction,
+  failWhenUndefined,
+  typedMemo,
+}

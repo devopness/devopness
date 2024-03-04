@@ -12,6 +12,8 @@ import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isValidAction } from 'src/utils/type-guards'
 
 interface EditDaemonFormProps {
   name: string
@@ -59,7 +61,17 @@ function EditDaemon({ projectId, environmentId, daemonId }: EditDaemonProps) {
       },
       ({ actionId }) => {
         notifySuccess(`${data.name} edited.`)
-        actionId ? navigate(`/actions/${actionId}/`) : returnToDaemon()
+        if (isValidAction(actionId)) {
+          navigate(
+            joinPaths([
+              '/',
+              'actions',
+              String(actionId) as ':actionId',
+            ])
+          )
+        } else {
+          returnToDaemon()
+        }
       },
       (err) => {
         setErrors(err)

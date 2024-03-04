@@ -23,8 +23,9 @@ import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
 import { DiskVolumesStep } from 'src/pages/Servers/Remove/Steps/DiskVolume'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceType } from 'src/utils/resourceType'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isValidAction } from 'src/utils/type-guards'
 
 function getPipelineStep({
   stepId,
@@ -164,7 +165,14 @@ function RemoveForm({
     const onSuccess: OnSuccess = (response) => {
       const actionId = response?.actionId
       notifySuccess(`${resourceHumanReadable}: ${resourceName} removed`)
-      if (actionId) navigate(`/actions/${actionId}`)
+      if (isValidAction(actionId))
+        navigate(
+          joinPaths([
+            '/',
+            'actions',
+            String(actionId) as ':actionId',
+          ])
+        )
       else
         navigate(
           path.join(

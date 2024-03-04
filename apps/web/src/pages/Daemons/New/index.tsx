@@ -12,6 +12,8 @@ import { BuildingStep } from './BuildingStep'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useDaemon } from 'src/services/hooks/daemon/daemon'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isValidAction } from 'src/utils/type-guards'
 
 interface DaemonFormProps {
   name: string
@@ -53,7 +55,17 @@ function DaemonForm({ projectId, environmentId }: DaemonProps) {
       },
       ({ actionId }) => {
         notifySuccess(`${data.name} created.`)
-        actionId ? navigate(`/actions/${actionId}/`) : returnToDaemons()
+        if (isValidAction(actionId)) {
+          navigate(
+            joinPaths([
+              '/',
+              'actions',
+              String(actionId) as ':actionId',
+            ])
+          )
+        } else {
+          returnToDaemons()
+        }
       },
       (err) => {
         setErrors(err)

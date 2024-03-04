@@ -19,6 +19,8 @@ import useLocation from 'src/hooks/useLocation'
 import useApplication from 'src/services/hooks/application'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isValidAction } from 'src/utils/type-guards'
 
 interface FormData {
   domain: string
@@ -83,8 +85,14 @@ function SSLForm({ projectId, environmentId, applicationId }: SSLFormProps) {
   ]
 
   useEffect(() => {
-    if (ssl.success && ssl.actionId) {
-      navigate(`/actions/${ssl.actionId}/`)
+    if (ssl.success && isValidAction(ssl.actionId)) {
+      navigate(
+        joinPaths([
+          '/',
+          'actions',
+          String(ssl.actionId) as ':actionId',
+        ])
+      )
     }
     return () => {
       resetSSLData()

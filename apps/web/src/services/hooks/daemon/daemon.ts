@@ -59,7 +59,6 @@ export const useDaemon = (
     isError: !!error,
     isLoading: daemonId && !error && !data,
     daemon: data?.data,
-    actionId: data?.actionId,
     isCreating: isMutating,
     isUpdating: isMutating,
     create,
