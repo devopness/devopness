@@ -14,10 +14,12 @@ import { FlexContainer, DrawerContainer } from './styled'
 import loadingTableCells from 'src/assets/static/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
+import Link from 'src/components/Link'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import TimerCounter from 'src/components/TimerCounter'
+import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeToColor } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -26,7 +28,9 @@ import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useLog } from 'src/redux/log'
 import useActions from 'src/services/hooks/action'
+import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
+import { isDefined } from 'src/utils/type-guards'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
 
@@ -386,27 +390,54 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
       accessor: 'name',
       Header: targetColumnName || 'Target',
       Cell: (data) => {
-        if (data.value) {
-          if (data.row.original.rowType === RowTypes.Row) {
-            return (
-              <CellWrapper
-                iconBackgroundColor={getColor(
-                  data.row.original.resourceType
-                    ? resourceTypeToColor[
-                        data.row.original
-                          .resourceType as keyof typeof resourceTypeToColor
-                      ]
-                    : 'tailwind.purple.500'
-                )}
-                icon={data.row.original.resourceType as IconType}
-                value={data.value}
-              />
-            )
-          }
-
+        if (!isDefined(data.value)) return <CellWrapper value={EMPTY_CONTENT} />
+        if (data.row.original.rowType !== RowTypes.Row)
           return <CellWrapper value={data.value} />
-        }
-        return <CellWrapper value={EMPTY_CONTENT} />
+
+        return (
+          <CellWrapper
+            iconBackgroundColor={getColor(
+              data.row.original.resourceType
+                ? resourceTypeToColor[
+                data.row.original
+                  .resourceType as keyof typeof resourceTypeToColor
+                ]
+                : 'tailwind.purple.500'
+            )}
+            icon={data.row.original.resourceType as IconType}
+            value={
+              <Tooltip
+                title={data.value}
+                enableOnlyWithEllipsisPoints
+              >
+                <Link
+                  isExternalUrl={false}
+                  to={joinPaths([
+                    '/',
+                    'projects',
+                    openedAction.project
+                      ? (String(openedAction.project.id) as ':projectId')
+                      : '/',
+                    'environments',
+                    openedAction.environment
+                      ? (String(
+                        openedAction.environment.id
+                      ) as ':environmentId')
+                      : '/',
+                    `${data.row.original.resourceType}s` as ':resourceType',
+                    data.row.original.resource_id
+                      ? (String(
+                        data.row.original.resource_id
+                      ) as ':resourceId')
+                      : '/',
+                  ])}
+                >
+                  {data.value}
+                </Link>
+              </Tooltip>
+            }
+          />
+        )
       },
     },
     {

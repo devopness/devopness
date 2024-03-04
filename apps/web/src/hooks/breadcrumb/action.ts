@@ -121,10 +121,10 @@ export const getActionBreadcrumb = (
 
             if (belongApplicationModule && applicationId) {
               const routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
-              return navigateTo(`${navigateBasePathEnvironment}/${routePath}/`)
+              return `${navigateBasePathEnvironment}/${routePath}/`
             } else {
               const routePath = `${navigateCrumbSettings.navigationPath}/${openedAction.resource.id}`
-              return navigateTo(`${navigateBasePathEnvironment}/${routePath}`)
+              return `${navigateBasePathEnvironment}/${routePath}`
             }
           }
         }
@@ -179,9 +179,9 @@ export const getActionBreadcrumb = (
                 {
                   label: handleGetActionLabel(action),
                   list: handleGetDropdownOptions(),
-                  onClick: actionTypeRemove
+                  link: actionTypeRemove
                     ? undefined
-                    : handleSubcrumbNavigateTo(),
+                    : { url: handleSubcrumbNavigateTo() },
                 },
                 { label: `#${openedAction.id}`, list: [] },
               ],
