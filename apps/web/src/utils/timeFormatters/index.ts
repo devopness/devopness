@@ -28,7 +28,7 @@ function formatDurationTime(
 ) {
   const currentMoment = moment()
   const finalMoment = finalDate !== null ? moment(finalDate) : currentMoment
-  const startMoment = moment(startDate)
+  const startMoment = startDate !== null ? moment(startDate) : currentMoment
 
   const duration = moment.duration(finalMoment.diff(startMoment))
   // NOTE: moment.duration().asMinutes() !== moment.duration().minutes()
