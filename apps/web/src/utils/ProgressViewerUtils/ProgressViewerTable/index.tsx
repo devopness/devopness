@@ -58,11 +58,11 @@ interface ProgressViewerTableData {
     updated_at: string | undefined
   }
   resourceType?: string
+  resource_id?: number
   status: {
     key: SdkModels.ActionStatus | undefined
     statusHumanReadable: string | undefined
   }
-  resource_id: number | null
   order: number | null
   disabled: boolean
   fixedLine?: {
@@ -317,6 +317,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                 target?.resource_data?.name ||
                 'Target Name',
               resourceType: target?.resource_type,
+              resource_id: target.resource_id,
               duration: {
                 id: target.resource_id,
                 status: {
@@ -350,7 +351,6 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                   .hover,
               },
               rowType: RowTypes.Row,
-              resource_id: null,
               order: null,
               tableId: actionId,
             }
@@ -399,9 +399,9 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
             iconBackgroundColor={getColor(
               data.row.original.resourceType
                 ? resourceTypeToColor[
-                data.row.original
-                  .resourceType as keyof typeof resourceTypeToColor
-                ]
+                    data.row.original
+                      .resourceType as keyof typeof resourceTypeToColor
+                  ]
                 : 'tailwind.purple.500'
             )}
             icon={data.row.original.resourceType as IconType}
@@ -421,14 +421,12 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                     'environments',
                     openedAction.environment
                       ? (String(
-                        openedAction.environment.id
-                      ) as ':environmentId')
+                          openedAction.environment.id
+                        ) as ':environmentId')
                       : '/',
                     `${data.row.original.resourceType}s` as ':resourceType',
                     data.row.original.resource_id
-                      ? (String(
-                        data.row.original.resource_id
-                      ) as ':resourceId')
+                      ? (String(data.row.original.resource_id) as ':resourceId')
                       : '/',
                   ])}
                 >
