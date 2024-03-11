@@ -25,7 +25,6 @@ interface BuildAndDeployStepProps {
 
 const UNTYPED_IGNORED_COMMAND_LIST = [
   'custom',
-  'none',
 ] as const
 
 const IGNORED_COMMAND_LIST =
@@ -57,14 +56,14 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
     staticApplicationsDefaultCommands?.build
       ?.filter((command) => !IGNORED_COMMAND_LIST.includes(command))
       .map((command) => ({
-        value: command,
+        value: command === 'none' ? '' : command,
         label: command,
       })) ?? []
   const installDependenciesCommandDefaultOptions =
     staticApplicationsDefaultCommands?.dependencies
       ?.filter((command) => !IGNORED_COMMAND_LIST.includes(command))
       .map((command) => ({
-        value: command,
+        value: command === 'none' ? '' : command,
         label: command,
       })) ?? []
   const isRequiredListeningAddress =
@@ -81,19 +80,15 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       setValue('listening_address', application.listening_address)
     }
 
-    if (isDefined(application.build_command)) {
-      setValue('build_command', {
-        value: application.build_command,
-        label: application.build_command,
-      })
-    }
+    setValue('build_command', {
+      value: application.build_command ?? '',
+      label: application.build_command || 'none',
+    })
 
-    if (isDefined(application.install_dependencies_command)) {
-      setValue('install_dependencies_command', {
-        value: application.install_dependencies_command,
-        label: application.install_dependencies_command,
-      })
-    }
+    setValue('install_dependencies_command', {
+      value: application.install_dependencies_command ?? '',
+      label: application.install_dependencies_command || 'none',
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     application,
@@ -134,7 +129,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         )}
         key="install_dependencies_command"
         name="install_dependencies_command"
-        rules={{ required: false }}
+        rules={{ required: true }}
         defaultValue={undefined}
       />
 
@@ -163,7 +158,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         )}
         key="build_command"
         name="build_command"
-        rules={{ required: false }}
+        rules={{ required: true }}
         defaultValue={undefined}
       />
 
