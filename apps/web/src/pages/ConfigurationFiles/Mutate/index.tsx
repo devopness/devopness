@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
@@ -47,13 +47,17 @@ function ConfigFileFormMutate() {
   ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
 
   const { notifySuccess, notifyError } = useNotifications()
-  const { data, update, add, isSubmitting } = useConfigFile({
+  const {
+    data: file,
+    update,
+    add,
+    isSubmitting,
+  } = useConfigFile({
     resourceType,
     resourceId: int(resourceId),
     variableId: int(configFileId),
   })
-  const { handleSubmit, register, formState, setError, getValues, setValue } =
-    useForm()
+  const { handleSubmit, register, formState, setError, getValues } = useForm()
 
   const fieldList: string[] = Object.keys(getValues())
   useFormError(formError, setError, fieldList)
@@ -62,9 +66,11 @@ function ConfigFileFormMutate() {
     const handleAddEdit = hasConfigFileId ? update : add
 
     handleAddEdit(
-      // 'Add' operation don't need 'id' and 'Edit' operation don't need 'resourceType/resourceId'.
-      // However, Devopness API - by design - ignore unexpected Request Body fields on every
-      // POST/PUT request, so this is safe.
+      // 'Add' operation does not need 'id' and
+      // 'Edit' operation does not need 'resourceType|resourceId'.
+      // However, Devopness API - by design - ignores unexpected
+      // Request Body fields on every POST/PUT request, so this
+      // is safe.
       {
         id: Number(configFileId),
         target: SdkModels.VariableTarget.ResourceConfigFile,
@@ -88,18 +94,12 @@ function ConfigFileFormMutate() {
     navigate(resourceDetailsPath)
   }
 
-  useEffect(() => {
-    if (hasConfigFileId && data) {
-      const { key, value } = data
-      setValue('key', key)
-      setValue('value', value)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    data,
-  ])
-
-  // TODO: refactor this 'return' to use Stepper because it's the pattern used in other forms (see: Applications New, Services New, etc)
+  // TODO: refactor this 'return' to use Stepper
+  // Because it's the pattern used in other forms
+  //
+  // @see src/pages/Applications/Mutate/index.tsx
+  // @see src/pages/Services/New/index.tsx
+  // @see src/components/Forms/Steppers/index.tsx
   return (
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -129,6 +129,7 @@ function ConfigFileFormMutate() {
           placeholder="name.file"
           error={formState.errors?.key}
           inputref={register({ required: true })}
+          defaultValue={file?.key}
         />
 
         <Label
@@ -149,6 +150,7 @@ function ConfigFileFormMutate() {
           inputref={register({ required: true })}
           placeholder={`var_1: "example1"
               sub_var_2: "example2"\nvar_3: "example3"\nvar_4: "example4"`}
+          defaultValue={file?.value}
         />
 
         <GridButtons>
