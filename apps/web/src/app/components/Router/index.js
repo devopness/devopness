@@ -654,6 +654,16 @@ function Router() {
                       }
                     />
                   ))}
+                  {/** Actions */}
+                  {paths.environments.actions.summary.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={Actions.Summary}
+                      fallback={
+                        <LoadingTable cells={loadingTableCells.actions} />
+                      }
+                    />
+                  ))}
                   {/** Resources */}
                   {paths.environments.resources.details.map((path) => (
                     <RouteWrapper
@@ -722,16 +732,6 @@ function Router() {
                       path={path}
                       Component={PipelineSteps.New}
                       fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
-                  {/** Actions */}
-                  {paths.environments.actions.summary.map((path) => (
-                    <RouteWrapper
-                      path={path}
-                      Component={Actions.Summary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.actions} />
-                      }
                     />
                   ))}
                   <PrivateRouteWrapper
