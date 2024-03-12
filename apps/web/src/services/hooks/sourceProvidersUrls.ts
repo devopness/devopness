@@ -3,20 +3,24 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = () =>
   devopnessApi.static.sourceProviderOptions.listStaticSourceProviderOptions()
 
-function useSourceProvidersUrls(props?: {
+type UseSourceProvidersUrlsProps = {
+  shouldFetch?: boolean
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
-}) {
-  const options = props?.options ?? {}
+}
+
+function useSourceProvidersUrls(props?: UseSourceProvidersUrlsProps) {
+  const { shouldFetch = true, options = {} } = props ?? {}
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    [
+    handleFetchSWR(shouldFetch, [
       `/source-providers-urls/`,
-    ],
+    ]),
     fetcher,
     options
   )

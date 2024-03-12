@@ -12,6 +12,8 @@ type ValidPathSegment =
   | ResourceTypePlural
   | DevopnessResourceTypePlural
   | (typeof SUPPORTED_OPERATIONS)[number]
+  | 'profile'
+  | 'billing'
 
 type FullPath<Path extends string[]> = Path extends []
   ? ''

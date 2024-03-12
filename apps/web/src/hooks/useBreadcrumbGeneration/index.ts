@@ -7,7 +7,9 @@ import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
+import { paths } from 'src/constants/routes'
 import type { RouteParams as Params } from 'src/constants/routes'
+import { comparePaths } from 'src/helpers/comparePaths'
 import { breadcrumbFetchOptions, getStaticData } from 'src/hooks/breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { useApplicationBreadcrumb } from 'src/hooks/breadcrumb/application'
@@ -38,6 +40,7 @@ import { useSourceProvider } from 'src/services/hooks/sourceProvider'
 import { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import int from 'src/utils/int'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 const useBreadcrumbGeneration = () => {
@@ -334,6 +337,11 @@ function useBreadcrumbCore({
   }
 }
 
+const SOURCE_PROVIDER_URLS_PATHS = paths.profile['source-provider-urls']
+  .summary as unknown as TypeGuardReadonlyArray<
+  (typeof paths.profile)['source-provider-urls']['summary'][number]
+>
+
 function useBreadcrumb() {
   /** call old hook while transitioning to the new pattern
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
@@ -358,7 +366,11 @@ function useBreadcrumb() {
     int(params?.credentialId),
     breadcrumbFetchOptions
   )
-  const { data: providers } = useSourceProvidersUrls()
+  const { data: providers } = useSourceProvidersUrls({
+    shouldFetch: SOURCE_PROVIDER_URLS_PATHS.map((expected) =>
+      comparePaths(expected, location.pathname)
+    ).some(Boolean),
+  })
   const { sourceProvider } = useSourceProvider(
     int(params?.sourceProviderId),
     breadcrumbFetchOptions

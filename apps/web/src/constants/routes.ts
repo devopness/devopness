@@ -67,6 +67,15 @@ const paths = {
         ]),
       ],
     },
+    'source-provider-urls': {
+      summary: [
+        joinPaths([
+          '/',
+          'profile',
+          'source-providers',
+        ]),
+      ],
+    },
   },
   environments: {
     actions: {
