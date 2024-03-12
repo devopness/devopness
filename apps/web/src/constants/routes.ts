@@ -76,6 +76,15 @@ const paths = {
         ]),
       ],
     },
+    billing: {
+      summary: [
+        joinPaths([
+          '/',
+          'profile',
+          'billing',
+        ]),
+      ],
+    },
   },
   environments: {
     actions: {

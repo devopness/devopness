@@ -2,13 +2,20 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = async () => devopnessApi.users.getUserUrls()
+const fetcher = () => devopnessApi.users.getUserUrls()
 
-export const useUserUrls = (options: SWRConfiguration = {}) => {
+type UseUserUrlsProps = {
+  shouldFetch?: boolean
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useUserUrls(props?: UseUserUrlsProps) {
+  const { shouldFetch = true, options = {} } = props ?? {}
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
-  >(`users/urls`, fetcher, options)
+  >(handleFetchSWR(shouldFetch, `/profile/billing/urls`), fetcher, options)
 
   return {
     data: data?.data,
@@ -19,3 +26,5 @@ export const useUserUrls = (options: SWRConfiguration = {}) => {
     mutate,
   }
 }
+
+export { useUserUrls }

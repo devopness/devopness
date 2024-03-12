@@ -342,6 +342,11 @@ const SOURCE_PROVIDER_URLS_PATHS = paths.profile['source-provider-urls']
   (typeof paths.profile)['source-provider-urls']['summary'][number]
 >
 
+const USER_URLS_PATHS = paths.profile['billing']
+  .summary as unknown as TypeGuardReadonlyArray<
+  (typeof paths.profile)['billing']['summary'][number]
+>
+
 function useBreadcrumb() {
   /** call old hook while transitioning to the new pattern
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
@@ -359,7 +364,12 @@ function useBreadcrumb() {
     int(params?.projectId),
     breadcrumbFetchOptions
   )
-  const { data: userUrls } = useUserUrls(breadcrumbFetchOptions)
+  const { data: userUrls } = useUserUrls({
+    shouldFetch: USER_URLS_PATHS.map((expected) =>
+      comparePaths(expected, location.pathname)
+    ).some(Boolean),
+    options: breadcrumbFetchOptions,
+  })
   const { data: isProjectOwner } = useIsProjectOwner()
   const { profile } = useProfile({ revalidateOnFocus: false })
   const { data: credential } = useCredential(
