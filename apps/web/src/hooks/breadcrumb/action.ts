@@ -73,21 +73,39 @@ export const getActionBreadcrumb = (
         const actionTypeRemove =
           openedAction.type === SdkModels.ActionType.Remove
 
+        // TODO: remove this comparison after project Web Domains
+        //
+        // Web Domains will "upgrade" ssl-certificate to a direct
+        // child of an environment, meaning that Details, Summary
+        // and Add routes should follow the same pattern as others
+        // resource types
+        //
+        // This implies that the this code needs to be reviewed after
+        // those changes, to update redirect to applications to the
+        // use cases mentioned above.
+        //
+        // @see {@link https://devopness.atlassian.net/browse/DVN-13799 | DVN-13799}
+        const resourceTypeHumanReadable =
+          openedAction.resource.type === 'ssl-certificate'
+            ? 'application'
+            : openedAction.resource.type_human_readable.toLowerCase()
+        // Add 's' to resource type to make it plural
+        // TODO: set values dynamically using `resource_type_human_readable_plural`
+        // returned by API endpoint `GET /static/resource-types`
+        // See: https://devopness.atlassian.net/browse/DVN-10088
+        const resourceTypeHumanReadablePlural = `${resourceTypeHumanReadable}s`
+
         const handleGetDropdownOptions = () => [
           {
-            // Add 's' to resource type to make it plural
-            // TODO: set values dynamically using `resource_type_human_readable_plural`
-            // returned by API endpoint `GET /static/resource-types`
-            // See: https://devopness.atlassian.net/browse/DVN-10088
-            label: `All ${openedAction.resource.type_human_readable.toLowerCase()}s`,
+            label: `All ${resourceTypeHumanReadablePlural}`,
             onClick: navigateTo(
-              `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
+              `${navigateBasePathEnvironment}/${resourceTypeHumanReadablePlural}/`
             ),
           },
           {
-            label: `Add ${openedAction.resource.type_human_readable?.toLocaleLowerCase()}`,
+            label: `Add ${resourceTypeHumanReadable}`,
             onClick: navigateTo(
-              `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/add/`
+              `${navigateBasePathEnvironment}/${resourceTypeHumanReadablePlural}/add/`
             ),
           },
         ]
