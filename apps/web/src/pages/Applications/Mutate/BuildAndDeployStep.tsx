@@ -9,12 +9,13 @@ import type { StackStepFormData } from './StackStep'
 import type { OptionProps } from 'src/components/Forms'
 import { Input, Text, Label, Select } from 'src/components/Forms'
 import { useFormValues } from 'src/hooks/useFormValues'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 type BuildAndDeployFormData = {
   build_command?: NestedValue<OptionProps<string>>
+  build_command_custom?: string
   install_dependencies_command?: NestedValue<OptionProps<string>>
+  install_dependencies_command_custom?: string
   entrypoint: string
   listening_address?: string
 } & Pick<StackStepFormData, 'programming_language'>
@@ -23,17 +24,8 @@ interface BuildAndDeployStepProps {
   application: SdkModels.Application | undefined
 }
 
-const UNTYPED_IGNORED_COMMAND_LIST = [
-  'custom',
-] as const
-
-const IGNORED_COMMAND_LIST =
-  UNTYPED_IGNORED_COMMAND_LIST as unknown as TypeGuardReadonlyArray<
-    typeof UNTYPED_IGNORED_COMMAND_LIST
-  >
-
 function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
-  const { formState, control, register, setValue } =
+  const { formState, control, register, setValue, watch } =
     useFormContext<BuildAndDeployFormData>()
 
   const currentValues = useFormValues<
@@ -53,21 +45,21 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
           name === currentValues.programming_language.value.framework
       )?.defaults.commands
   const buildCommandDefaultOptions =
-    staticApplicationsDefaultCommands?.build
-      ?.filter((command) => !IGNORED_COMMAND_LIST.includes(command))
-      .map((command) => ({
-        value: command === 'none' ? '' : command,
-        label: command,
-      })) ?? []
+    staticApplicationsDefaultCommands?.build?.map((command) => ({
+      value: command === 'none' ? '' : command,
+      label: command,
+    })) ?? []
   const installDependenciesCommandDefaultOptions =
-    staticApplicationsDefaultCommands?.dependencies
-      ?.filter((command) => !IGNORED_COMMAND_LIST.includes(command))
-      .map((command) => ({
-        value: command === 'none' ? '' : command,
-        label: command,
-      })) ?? []
+    staticApplicationsDefaultCommands?.dependencies?.map((command) => ({
+      value: command === 'none' ? '' : command,
+      label: command,
+    })) ?? []
   const isRequiredListeningAddress =
     currentValues.programming_language?.value.requires_daemon || false
+  const showInstallDependenciesCommandCustomField =
+    currentValues.install_dependencies_command?.value === 'custom'
+  const showRequiredBuildCommandCustomField =
+    currentValues.build_command?.value === 'custom'
 
   useEffect(() => {
     if (!isDefined(application)) return
@@ -80,15 +72,60 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       setValue('listening_address', application.listening_address)
     }
 
-    setValue('build_command', {
-      value: application.build_command ?? '',
-      label: application.build_command || 'none',
-    })
+    const isStaticInstallDependenciesCommand =
+      staticApplicationsDefaultCommands?.dependencies?.some(
+        (command) => application.install_dependencies_command === command
+      )
+    if (
+      !isDefined(application.install_dependencies_command) ||
+      application.install_dependencies_command.length === 0
+    ) {
+      setValue('install_dependencies_command', {
+        value: undefined,
+        label: 'none',
+      })
+    } else if (isStaticInstallDependenciesCommand) {
+      setValue('install_dependencies_command', {
+        value: application.install_dependencies_command,
+        label: application.install_dependencies_command,
+      })
+    } else {
+      setValue(
+        'install_dependencies_command_custom',
+        application.install_dependencies_command ?? ''
+      )
+      setValue('install_dependencies_command', {
+        value: 'custom',
+        label: 'custom',
+      })
+    }
 
-    setValue('install_dependencies_command', {
-      value: application.install_dependencies_command ?? '',
-      label: application.install_dependencies_command || 'none',
-    })
+    const isStaticBuildCommand = staticApplicationsDefaultCommands?.build?.some(
+      (command) => application.build_command === command
+    )
+    if (
+      !isDefined(application.build_command) ||
+      application.build_command.length === 0
+    ) {
+      setValue('build_command', {
+        value: undefined,
+        label: 'none',
+      })
+    } else if (isStaticBuildCommand) {
+      setValue('build_command', {
+        value: application.build_command,
+        label: application.build_command,
+      })
+    } else {
+      setValue(
+        'build_command_custom',
+        application.build_command
+      )
+      setValue('build_command', {
+        value: 'custom',
+        label: 'custom',
+      })
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     application,
@@ -116,12 +153,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            isCreatable
-            isClearable
             inputref={ref}
-            shouldAutoSelectSingleOption={false}
-            placeholder="Select a command from the options or write a custom command"
-            noOptionsMessage="Empty command suggestion list, please write a custom command"
             options={installDependenciesCommandDefaultOptions}
             error={formState.errors?.install_dependencies_command}
             {...controllerProps}
@@ -132,9 +164,27 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         rules={{ required: true }}
         defaultValue={undefined}
       />
+      {showInstallDependenciesCommandCustomField && (
+        <>
+          <Label
+            key="install_dependencies_command_custom_label"
+            value="Install dependencies command custom"
+          />
+          <Input
+            type="text"
+            key="install_dependencies_command_custom"
+            name="install_dependencies_command_custom"
+            error={formState.errors?.install_dependencies_command_custom}
+            inputref={register({
+              required: showInstallDependenciesCommandCustomField,
+            })}
+            defaultValue={watch('install_dependencies_command_custom', application?.install_dependencies_command)}
+          />
+        </>
+      )}
 
       <Label
-        key="build_command"
+        key="build_command_label"
         value="Build command"
         help
         helpValue={`
@@ -145,12 +195,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            isCreatable
-            isClearable
             inputref={ref}
-            shouldAutoSelectSingleOption={false}
-            placeholder="Select a command from the options or write a custom command"
-            noOptionsMessage="Empty command suggestion list, please write a custom command"
             options={buildCommandDefaultOptions}
             error={formState.errors?.build_command}
             {...controllerProps}
@@ -161,6 +206,24 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         rules={{ required: true }}
         defaultValue={undefined}
       />
+      {showRequiredBuildCommandCustomField && (
+        <>
+          <Label
+            key="build_command_custom_label"
+            value="Build command custom"
+          />
+          <Input
+            type="text"
+            key="build_command_custom"
+            name="build_command_custom"
+            error={formState.errors?.build_command_custom}
+            inputref={register({
+              required: showRequiredBuildCommandCustomField,
+            })}
+            defaultValue={watch('build_command_custom', application?.build_command)}
+          />
+        </>
+      )}
 
       <Label
         key="entrypoint_label"

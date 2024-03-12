@@ -56,8 +56,9 @@ function EditApplication() {
       listening_address: formData.listening_address,
       deployments_keep: application?.deployments_keep ?? 1,
       install_dependencies_command:
-        formData.install_dependencies_command?.value,
-      build_command: formData.build_command?.value,
+        formData.install_dependencies_command_custom ?? formData.install_dependencies_command?.value,
+      build_command:
+        formData.build_command_custom ?? formData.build_command?.value,
       requires_daemon: !!application?.requires_daemon,
     }
 
