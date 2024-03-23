@@ -4,7 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { addNetworkImage } from '.'
 import { Img } from './styled'
 import { Text, Label, Illustration } from 'src/components/Forms'
-import { Input } from 'src/components/Forms/Input'
+import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import { textDefinitions } from 'src/utils/text-definitions'
 
 type CidrBlockStepProps = {
@@ -29,7 +29,7 @@ function CidrBlockStep({ networkCidrBlock }: CidrBlockStepProps) {
         help
         helpValue={textDefinitions.cidrBlockTooltip}
       />
-      <Input.CidrBlock
+      <InputCidrBlock
         type="text"
         key="provision_input.settings.cidr_block"
         name="cidr_block"

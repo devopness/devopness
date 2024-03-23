@@ -11,7 +11,7 @@ import {
   Label,
   Illustration,
 } from 'src/components/Forms'
-import { Input } from 'src/components/Forms/Input'
+import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { textDefinitions } from 'src/utils/text-definitions'
 
@@ -54,7 +54,7 @@ function DetailsStep({ inputSettings }: DetailsStepProps) {
           help
           helpValue={textDefinitions.cidrBlockTooltip}
         />
-        <Input.CidrBlock
+        <InputCidrBlock
           type="text"
           key="provision_input.settings.cidr_block"
           name="cidr_block"

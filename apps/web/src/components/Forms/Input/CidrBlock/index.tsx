@@ -94,7 +94,7 @@ function CidrBlock({
 }
 
 export {
-  CidrBlock,
+  CidrBlock as InputCidrBlock,
   requiredMsg,
   incorrectCidrFormatMsg,
   buildCidrSuffixInvalidMsg,

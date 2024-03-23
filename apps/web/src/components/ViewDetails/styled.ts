@@ -41,7 +41,7 @@ export const Paragraph = styled.p`
 
 export const Label = styled.label`
   white-space: nowrap;
-  color: ${getColor('tailwind.gray.DEFAULT')};
+  color: ${getColor('tailwind.gray.375')};
   text-transform: capitalize;
 `
 

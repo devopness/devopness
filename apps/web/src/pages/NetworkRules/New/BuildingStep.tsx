@@ -5,7 +5,8 @@ import type { SdkModels } from '@devopness/sdk-js'
 
 import type { OptionProps } from 'src/components/Forms'
 import { Select, Text, Label } from 'src/components/Forms'
-import InputRoot, { Input } from 'src/components/Forms/Input'
+import InputRoot from 'src/components/Forms/Input'
+import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { textDefinitions } from 'src/pages/NetworkRules/text-definitions'
 import {
@@ -145,7 +146,7 @@ function BuildingStep({
             help
             helpValue={textDefinitionsCidrBlock.cidrBlockTooltip}
           />
-          <Input.CidrBlock
+          <InputCidrBlock
             type="text"
             key="cidr_block"
             name="cidr_block"

@@ -47,10 +47,8 @@ function NewApplication() {
       public_directory: formData.public_directory,
       entrypoint: formData.entrypoint,
       listening_address: formData.listening_address,
-      install_dependencies_command:
-        formData.install_dependencies_command_custom ?? formData.install_dependencies_command?.value,
-      build_command:
-        formData.build_command_custom ?? formData.build_command?.value,
+      install_dependencies_command: formData.install_dependencies_command,
+      build_command: formData.build_command,
       requires_daemon: false,
     }
 

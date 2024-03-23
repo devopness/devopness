@@ -9,7 +9,7 @@ import { render, screen } from 'tests-utils/custom-render'
 
 import {
   CIDR_BLOCK_TEST_ID,
-  CidrBlock,
+  InputCidrBlock,
   buildCidrIncorrectRangeMsg,
   buildCidrSuffixInvalidMsg,
   incorrectCidrFormatMsg,
@@ -17,14 +17,14 @@ import {
 } from '.'
 import { ERROR_MESSAGE_TEST_ID } from 'src/components/ErrorMessage'
 
-type CidrBlockProps = Partial<React.ComponentProps<typeof CidrBlock>>
+type CidrBlockProps = Partial<React.ComponentProps<typeof InputCidrBlock>>
 function Setup(props: CidrBlockProps) {
   const useFormMethods = useForm({
     mode: 'onBlur',
   })
   return (
     <FormProvider {...useFormMethods}>
-      <CidrBlock
+      <InputCidrBlock
         {...props}
         name="cidrBlock"
         type="text"

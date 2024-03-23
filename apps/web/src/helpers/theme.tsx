@@ -111,7 +111,7 @@ const theme = {
         100: '#dcecff',
         75: '#e6ecff', // navigationHover
         50: '#f2f2fa', // lightApplications
-        25: '#f5f6ff',
+        25: '#f5f6ff', // grayBackground | lightProvider
         10: '#f8faff', // background
       },
       brown: {
@@ -129,13 +129,14 @@ const theme = {
         600: '#2e374e',
         500: '#4a526a',
         450: '#72798f',
+        425: '#9198a5', // gray50
         400: '#9196a4', // gray30
+        375: '#abb4c5', // gray
         350: '#b0b3bc',
         300: '#dfe4fd',
         250: '#e3e8f9', // stroke | gray20
         200: '#f5f6ff',
         100: '#f6f6f6',
-        DEFAULT: '#abb4c5',
       },
       green: {
         600: '#0cd356', // success50
@@ -154,10 +155,11 @@ const theme = {
         100: '#f2f1ff',
       },
       red: {
-        500: '#fd595c', // failed50
+        500: '#fd595c', // failed50 | error
         400: '#f67771',
         300: '#febdbe', // failed40
         200: '#fecdce', // failed20
+        150: '#ffdede', // lightError
         100: '#ffe8e8',
         50: '#fff3f3',
       },

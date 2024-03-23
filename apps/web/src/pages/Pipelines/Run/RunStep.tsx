@@ -127,7 +127,7 @@ function RunStep({
               <ReviewContentComponent
                 content={`${sourceTypeName}: ${sourceRefName}`}
                 icon={sourceTypeValue ?? ''}
-                iconColor={getColor('tailwind.gray.DEFAULT')}
+                iconColor={getColor('tailwind.gray.375')}
                 fontWeightBold
               />
               {isDefined(sourceRefCommit) && (
@@ -154,7 +154,7 @@ function RunStep({
                         }
                         icon="commit"
                         iconBackgroundColor={getColor('tailwind.transparent')}
-                        iconColor={getColor('tailwind.gray.DEFAULT')}
+                        iconColor={getColor('tailwind.gray.375')}
                       />
                     )}
                   {'committed_at' in sourceRefCommit &&
@@ -170,7 +170,7 @@ function RunStep({
                         }
                         icon="user"
                         iconBackgroundColor={getColor('tailwind.transparent')}
-                        iconColor={getColor('tailwind.gray.DEFAULT')}
+                        iconColor={getColor('tailwind.gray.375')}
                       />
                     )}
                 </>
