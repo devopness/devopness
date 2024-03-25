@@ -8,6 +8,6 @@
     "parcel": "^2.9.2"
   },
   "dependencies": {
-    "@parcel/plugin": "^2.10.3"
+    "@parcel/plugin": "^2.12.0"
   }
 }
