@@ -24,6 +24,7 @@ import useNetworkRule from 'src/services/hooks/networkRule'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/network-rules/[0-9]+[/]?$',
@@ -47,7 +48,7 @@ const ROUTES = [
 ]
 
 interface GetStaticDataType {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/network-rules'
   breadcrumbNetworks: CrumbProps[]
 }
 
@@ -79,14 +80,14 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticDataType => {
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'network-rules'
-  )
+    environmentId as ':environmentId',
+    'network-rules',
+  ])
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbNetworks: CrumbProps[] = [
@@ -348,16 +349,23 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  networkRuleId as ':networkRuleId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
-                    path.join(
+                    joinPaths([
                       data.navigateBasePath,
-                      networkRuleId,
+                      networkRuleId as ':networkRuleId',
                       'pipelines',
-                      'add'
-                    )
+                      'add',
+                    ])
                   ),
                 },
               ],
@@ -396,6 +404,13 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  networkRuleId as ':networkRuleId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },

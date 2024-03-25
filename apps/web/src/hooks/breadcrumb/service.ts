@@ -27,6 +27,7 @@ import useProject from 'src/services/hooks/project'
 import useService from 'src/services/hooks/service'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
@@ -58,7 +59,7 @@ const ROUTES = [
 ]
 
 interface GetStaticData {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/services'
   breadcrumbServices: CrumbProps[]
   breadcrumbsStyle: BreadcrumbsStyleType
   isProjectOwner: boolean
@@ -99,14 +100,14 @@ const getStaticData = ({
 }: GetStaticDataProps): GetStaticData => {
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'services'
-  )
+    environmentId as ':environmentId',
+    'services',
+  ])
 
   const { breadcrumbsStyle } = getCrumbConfigurationOption(
     SdkModels.ResourceType.Service
@@ -246,16 +247,23 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serviceId as ':serviceId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
-                    path.join(
+                    joinPaths([
                       data.navigateBasePath,
-                      serviceId,
+                      serviceId as ':serviceId',
                       'pipelines',
-                      'add'
-                    )
+                      'add',
+                    ])
                   ),
                 },
               ],
@@ -562,6 +570,13 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serviceId as ':serviceId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },
@@ -1041,6 +1056,13 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Configuration files',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serviceId as ':serviceId',
+                  '#configuration-files',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },
@@ -1249,6 +1271,13 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Variables',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serviceId as ':serviceId',
+                  '#variables',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },

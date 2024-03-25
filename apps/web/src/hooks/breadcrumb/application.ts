@@ -26,6 +26,7 @@ import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 const ROUTES = [
@@ -70,7 +71,7 @@ const ROUTES = [
 ]
 
 interface GetStaticData {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/applications'
   breadcrumbApplications: CrumbProps[]
   applicationSslState: string
   isSslInactiveOrInaccessible: boolean
@@ -114,14 +115,14 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps) => {
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'applications'
-  )
+    environmentId as ':environmentId',
+    'applications',
+  ])
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
   const getApplicationSslState = (application?: SdkModels.Application) => {
     if (application) {
@@ -415,7 +416,29 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(data.navigateBasePath, applicationId),
               },
             },
-            { label: 'Pipelines', list: [] },
+            {
+              label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  applicationId as ':applicationId',
+                  '#pipelines',
+                ]),
+              },
+              list: [
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      applicationId as ':applicationId',
+                      'pipelines',
+                      'add',
+                    ])
+                  ),
+                },
+              ],
+            },
             { label: 'Run Pipeline', list: [] },
           ],
           submenuButtons: [],
@@ -533,6 +556,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Configuration files',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  applicationId as ':applicationId',
+                  '#configuration-files',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },
@@ -758,6 +788,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Variables',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  applicationId as ':applicationId',
+                  '#variables',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },
@@ -1445,7 +1482,17 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            { label: 'Pipelines', list: [] },
+            {
+              label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  applicationId as ':applicationId',
+                  '#pipelines',
+                ]),
+              },
+              list: [],
+            },
             { label: 'Add', list: [] },
           ],
           submenuButtons: [],
@@ -1808,6 +1855,13 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  applicationId as ':applicationId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             {

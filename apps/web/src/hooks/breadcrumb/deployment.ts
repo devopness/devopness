@@ -19,6 +19,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
   const { label, icon, badge, breadcrumbsStyle } =
@@ -37,46 +38,54 @@ const getDeploymentBreadcrumb = (
   if (!application || !project?.id || !environment?.id) return []
 
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
-  const navigateBasePath = `/projects/${project.id}/environments/${environment.id}/applications`
+  const navigateBasePath =
+    `/projects/${project.id}/environments/${environment.id}/applications` as const
+  const applicationDetailsPath = joinPaths([
+    navigateBasePath,
+    String(application.id) as ':applicationId',
+  ])
 
   const applicationActionOptions = [
     {
       label: 'Configuration files',
       onClick: navigateTo(
-        path.join(navigateBasePath, String(application.id), 'files')
+        joinPaths([
+          applicationDetailsPath,
+          '#configuration-files',
+        ])
       ),
     },
     {
       label: 'Variables',
       onClick: navigateTo(
-        path.join(navigateBasePath, String(application.id), 'variables')
+        joinPaths([
+          applicationDetailsPath,
+          '#variables',
+        ])
       ),
     },
     {
       label: 'Deploy',
-      onClick: navigateTo(
-        path.join(navigateBasePath, String(application.id), 'run-pipeline')
-      ),
+      onClick: navigateTo(path.join(applicationDetailsPath, 'run-pipeline')),
     },
     {
       label: 'Deployments',
-      onClick: navigateTo(
-        path.join(navigateBasePath, String(application.id), 'deployments')
-      ),
+      onClick: navigateTo(path.join(applicationDetailsPath, 'deployments')),
       active: window.location.pathname.includes('deployments'),
       activeColor: getColor('navigationActivePage'),
     },
     {
       label: 'Pipelines',
       onClick: navigateTo(
-        path.join(navigateBasePath, String(application.id), 'pipelines')
+        joinPaths([
+          applicationDetailsPath,
+          '#pipelines',
+        ])
       ),
     },
     {
       label: 'SSL Certificates',
-      onClick: navigateTo(
-        path.join(navigateBasePath, String(application.id), 'ssl')
-      ),
+      onClick: navigateTo(path.join(applicationDetailsPath, 'ssl')),
     },
   ]
   const breadcrumbApplications: CrumbProps[] = [

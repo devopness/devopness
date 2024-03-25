@@ -24,6 +24,7 @@ import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import useSshkey from 'src/services/hooks/sshKey'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
@@ -47,7 +48,7 @@ const ROUTES = [
 ]
 
 interface GetStaticData {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/ssh-keys'
   breadcrumbSshKey: CrumbProps[]
   isProjectOwner: boolean
 }
@@ -80,14 +81,14 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticData => {
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'ssh-keys'
-  )
+    environmentId as ':environmentId',
+    'ssh-keys',
+  ])
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbSshKey: CrumbProps[] = [
@@ -312,16 +313,23 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  sshKeyId as ':sshKeyId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
-                    path.join(
+                    joinPaths([
                       data.navigateBasePath,
-                      sshKeyId,
+                      sshKeyId as ':sshKeyId',
                       'pipelines',
-                      'add'
-                    )
+                      'add',
+                    ])
                   ),
                 },
               ],
@@ -489,6 +497,13 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  sshKeyId as ':sshKeyId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },

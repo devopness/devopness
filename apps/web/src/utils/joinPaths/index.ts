@@ -14,6 +14,7 @@ type ValidPathSegment =
   | (typeof SUPPORTED_OPERATIONS)[number]
   | 'profile'
   | 'billing'
+  | `#${'details' | 'configuration-files' | ResourceTypePlural | DevopnessResourceTypePlural}`
 
 type FullPath<Path extends string[]> = Path extends []
   ? ''
@@ -41,7 +42,7 @@ function joinPaths<
   Segment extends ValidPathSegment | `${string}/${string}`,
   const Paths extends Array<Segment>,
 >(paths: Paths): FullPath<Paths> {
-  return path.join(...(paths as string[])) as FullPath<Paths>
+  return path.join(...(paths as string[])).replace('/#', '#') as FullPath<Paths>
 }
 
 export type { ValidPathSegment }

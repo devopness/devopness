@@ -26,6 +26,7 @@ import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 const ROUTES = [
@@ -65,7 +66,7 @@ const ROUTES = [
 ]
 
 interface GetStaticDataType {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/networks'
   breadcrumbNetworks: CrumbProps[]
 }
 
@@ -99,14 +100,14 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticDataType => {
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'networks'
-  )
+    environmentId as ':environmentId',
+    'networks',
+  ])
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbNetworks: CrumbProps[] = [
@@ -366,16 +367,23 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  networkId as ':networkId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
-                    path.join(
+                    joinPaths([
                       data.navigateBasePath,
-                      networkId,
+                      networkId as ':networkId',
                       'pipelines',
-                      'add'
-                    )
+                      'add',
+                    ])
                   ),
                 },
               ],
@@ -414,6 +422,13 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  networkId as ':networkId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },
@@ -1385,18 +1400,27 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  networkId as ':networkId',
+                  'subnets',
+                  subnetId as ':subnetId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
-                    path.join(
+                    joinPaths([
                       data.navigateBasePath,
-                      networkId,
+                      networkId as ':networkId',
                       'subnets',
-                      subnetId,
+                      subnetId as ':subnetId',
                       'pipelines',
-                      'add'
-                    )
+                      'add',
+                    ])
                   ),
                 },
               ],
@@ -1465,6 +1489,15 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  networkId as ':networkId',
+                  'subnets',
+                  subnetId as ':subnetId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },

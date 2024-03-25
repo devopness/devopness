@@ -24,6 +24,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/daemons/[0-9]+[/]?$',
@@ -47,7 +48,7 @@ const ROUTES = [
 ]
 
 interface GetStaticDataType {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/daemons'
   breadcrumbDaemons: CrumbProps[]
   isProjectOwner: boolean
 }
@@ -80,14 +81,14 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticDataType => {
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'daemons'
-  )
+    environmentId as ':environmentId',
+    'daemons',
+  ])
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbDaemons: CrumbProps[] = [
@@ -196,6 +197,13 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  daemonId as ':daemonId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
@@ -244,6 +252,13 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  daemonId as ':daemonId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },

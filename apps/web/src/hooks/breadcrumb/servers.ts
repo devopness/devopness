@@ -26,6 +26,7 @@ import useProject from 'src/services/hooks/project'
 import useServer from 'src/services/hooks/server'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers[/]?$',
@@ -55,7 +56,7 @@ const ROUTES = [
 ]
 
 interface GetStaticData {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/servers'
   breadcrumbServers: CrumbProps[]
 }
 
@@ -93,14 +94,14 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticData => {
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'servers'
-  )
+    environmentId as ':environmentId',
+    'servers',
+  ])
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbServers: CrumbProps[] = [
@@ -210,16 +211,23 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serverId as ':serverId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
-                    path.join(
+                    joinPaths([
                       data.navigateBasePath,
-                      serverId,
+                      serverId as ':serverId',
                       'pipelines',
-                      'add'
-                    )
+                      'add',
+                    ])
                   ),
                 },
               ],
@@ -277,6 +285,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Variables',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serverId as ':serverId',
+                  '#variables',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },
@@ -943,6 +958,13 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serverId as ':serverId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },

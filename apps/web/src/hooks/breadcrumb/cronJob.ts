@@ -24,6 +24,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/cronjobs/[0-9]+/edit[/]?$',
@@ -47,7 +48,7 @@ const ROUTES = [
 ]
 
 interface GetStaticDataType {
-  navigateBasePath: string
+  navigateBasePath: '/projects/:projectId/environments/:environmentId/cronjobs'
   breadcrumbCronJob: CrumbProps[]
   isProjectOwner: boolean
 }
@@ -81,14 +82,14 @@ const getStaticData = ({
   environmentId,
   isProjectOwner,
 }: GetStaticDataProps): GetStaticDataType => {
-  const navigateBasePath = path.join(
+  const navigateBasePath = joinPaths([
     '/',
     'projects',
-    projectId,
+    projectId as ':projectId',
     'environments',
-    environmentId,
-    'cronjobs'
-  )
+    environmentId as ':environmentId',
+    'cronjobs',
+  ])
   const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
 
   const breadcrumbCronJob: CrumbProps[] = [
@@ -195,6 +196,13 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  cronJobId as ':cronJobId',
+                  '#pipelines',
+                ]),
+              },
               list: [
                 {
                   label: 'Add Pipeline',
@@ -727,6 +735,13 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             },
             {
               label: 'Pipelines',
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  cronJobId as ':cronJobId',
+                  '#pipelines',
+                ]),
+              },
               list: [],
             },
             { label: 'Add', list: [] },

@@ -1,13 +1,15 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo } from 'react'
 
 import { useStaticResourceType, useStaticPermissions } from '@hooks/static'
-import { globalHistory, useNavigate, useParams } from '@reach/router'
+import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
 import {
   SETTINGS_BY_RESOURCE_TYPE,
+  decodeTabLabel,
   deploymentSection,
   detailsSection,
+  encodeTabLabel,
   resourceTypeSection,
 } from './helpers'
 import { TabTableWrapper } from './styled'
@@ -296,25 +298,6 @@ function ResourceDetails() {
     navigate,
   ])
 
-  const [
-    tabIndex,
-    setTabIndex,
-  ] = useState(0)
-
-  useEffect(() => {
-    const removeListener = globalHistory.listen(() => {
-      // Set focus to Details tab on route change
-      //
-      // Without this listener, navigating between
-      // Details pages does not reset the tab index
-      setTabIndex(0)
-    })
-
-    return () => {
-      removeListener()
-    }
-  }, [])
-
   if (isLoadingStaticData) return <Loading />
 
   const tabsData = [
@@ -453,11 +436,19 @@ function ResourceDetails() {
     Boolean as unknown as <T>(x: T | undefined | false) => x is T
   ) satisfies React.ComponentPropsWithoutRef<typeof ResourceTabs>['data']
 
+  const tabAnchor = decodeTabLabel(location.hash.slice(1))
+  const tabAnchorIndex = Math.max(
+    tabsData.findIndex(({ label }) => label.toLowerCase() === tabAnchor),
+    0
+  )
+
   return (
     <ResourceTabs
       data={tabsData}
-      currentTabIndex={tabIndex}
-      onTabClick={({ index }) => setTabIndex(index)}
+      currentTabIndex={tabAnchorIndex}
+      onTabClick={({ label }) => {
+        location.hash = `#${encodeTabLabel(label)}`
+      }}
     />
   )
 }
