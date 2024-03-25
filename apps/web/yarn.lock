@@ -15499,13 +15499,15 @@ react-docgen-typescript-loader@^3.7.2:
     loader-utils "^1.2.3"
     react-docgen-typescript "^1.15.0"
 
-react-docgen-typescript-plugin@^0.6.0:
-  version "0.6.3"
-  resolved "https://registry.yarnpkg.com/react-docgen-typescript-plugin/-/react-docgen-typescript-plugin-0.6.3.tgz#664b22601df083597ecb1e60bd21beca60125fdf"
-  integrity sha512-av1S/fmWBNFGgNa4qtkidFjjOz23eEi6EdCtwSWo9WNhGzUMyMygbD/DosMWoeFlZpk9R3MXPkRE7PDH6j5GMQ==
+react-docgen-typescript-plugin@^0.7.1:
+  version "0.7.1"
+  resolved "https://registry.yarnpkg.com/react-docgen-typescript-plugin/-/react-docgen-typescript-plugin-0.7.1.tgz#fd5332e354c6b1622077d52b9592c7c4405cd0b7"
+  integrity sha512-42hJEJjkePHXM2dyUE4roA31jj8p9sB0lW0sazbEzGXpXV+F6DeLDXihoIgpwNZnoa+JqCdIWbnlJ+oDTDOWFQ==
   dependencies:
     debug "^4.1.1"
     endent "^2.0.1"
+    find-cache-dir "^3.3.1"
+    flat-cache "^3.0.4"
     micromatch "^4.0.2"
     react-docgen-typescript "^1.20.5"
     tslib "^2.0.0"

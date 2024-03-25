@@ -133,7 +133,7 @@
     "pug": "^3.0.1",
     "react-docgen-typescript": "^2.2.2",
     "react-docgen-typescript-loader": "^3.7.2",
-    "react-docgen-typescript-plugin": "^0.6.0",
+    "react-docgen-typescript-plugin": "^0.7.1",
     "react-docgen-typescript-webpack-plugin": "^1.1.0",
     "react-redux": "^7.1.0",
     "serve": "^14.2.1",
