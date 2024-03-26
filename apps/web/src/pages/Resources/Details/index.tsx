@@ -6,10 +6,8 @@ import path from 'path'
 
 import {
   SETTINGS_BY_RESOURCE_TYPE,
-  decodeTabLabel,
   deploymentSection,
   detailsSection,
-  encodeTabLabel,
   resourceTypeSection,
 } from './helpers'
 import { TabTableWrapper } from './styled'
@@ -302,6 +300,7 @@ function ResourceDetails() {
 
   const tabsData = [
     {
+      resourceTypePlural: 'details',
       label: 'details',
       component: isLoadingResourceData ? (
         <Loading />
@@ -365,6 +364,7 @@ function ResourceDetails() {
       SETTINGS_BY_RESOURCE_TYPE.pipeline.includes(
         resourceType as ResourceTypePlural | DevopnessResourceTypePlural
       ) && {
+        resourceTypePlural: 'pipelines',
         label: 'pipelines',
         component: (
           <TabTableWrapper>
@@ -384,6 +384,7 @@ function ResourceDetails() {
         resourceTypeHumanReadablePlural,
         resourceTypeCanBeLinked,
       }) => ({
+        resourceTypePlural: `${childResourceType}s`,
         label: resourceTypeHumanReadablePlural,
         component: (
           <TabTableWrapper>
@@ -404,6 +405,7 @@ function ResourceDetails() {
       SETTINGS_BY_RESOURCE_TYPE.variable.includes(
         resourceType as ResourceTypePlural | DevopnessResourceTypePlural
       ) && {
+        resourceTypePlural: 'variables',
         label: 'variables',
         component: (
           <TabTableWrapper>
@@ -420,6 +422,7 @@ function ResourceDetails() {
       SETTINGS_BY_RESOURCE_TYPE.file.includes(
         resourceType as ResourceTypePlural | DevopnessResourceTypePlural
       ) && {
+        resourceTypePlural: 'files',
         label: 'configuration files',
         component: (
           <TabTableWrapper>
@@ -436,9 +439,11 @@ function ResourceDetails() {
     Boolean as unknown as <T>(x: T | undefined | false) => x is T
   ) satisfies React.ComponentPropsWithoutRef<typeof ResourceTabs>['data']
 
-  const tabAnchor = decodeTabLabel(location.hash.slice(1))
+  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
-    tabsData.findIndex(({ label }) => label.toLowerCase() === tabAnchor),
+    tabsData.findIndex(
+      ({ resourceTypePlural }) => resourceTypePlural === tabAnchor
+    ),
     0
   )
 
@@ -446,8 +451,10 @@ function ResourceDetails() {
     <ResourceTabs
       data={tabsData}
       currentTabIndex={tabAnchorIndex}
-      onTabClick={({ label }) => {
-        location.hash = `#${encodeTabLabel(label)}`
+      onTabClick={({ index }) => {
+        const tabData = tabsData.at(index)
+        if (!isDefined(tabData)) return
+        location.hash = `#${tabData.resourceTypePlural}`
       }}
     />
   )

@@ -12,6 +12,8 @@ import {
   getCrumbConfigurationOption,
   getPipelineIdFromParams,
   navigationModuleOptions,
+  getLinkedResourceLabel,
+  getResourceTypeToBeLinked,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -206,6 +208,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -297,6 +309,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -368,6 +390,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -425,6 +457,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -484,6 +526,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -550,6 +602,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -622,6 +684,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -698,6 +770,16 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      daemonId as ':daemonId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -773,7 +855,14 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Linked resources',
+              label: getLinkedResourceLabel(),
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  daemonId as ':daemonId',
+                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
+                ]),
+              },
               list: [],
             },
             { label: 'Link', list: [] },
@@ -809,7 +898,14 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Linked resources',
+              label: getLinkedResourceLabel(),
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  daemonId as ':daemonId',
+                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
+                ]),
+              },
               list: [],
             },
             { label: 'Unlink', list: [] },

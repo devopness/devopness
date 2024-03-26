@@ -5,6 +5,7 @@ type Params =
   | 'credentialId'
   | 'projectId'
   | 'applicationId'
+  | 'sslCertificateId'
   | 'environmentId'
   | 'networkRuleId'
   | 'cronJobId'

@@ -24,31 +24,6 @@ type ResourceDataToViewDetails = (
   data: NonNullable<UseResourceData>
 ) => ViewDetailsProps['data'][number]['items'][number] | undefined
 
-/**
- * Encodes Tab Labels to be URI friendly while remaining human readable
- *
- * @example
- *
- * encodeTabLabel('Configuration Files') # => 'configuration-files'
- */
-function encodeTabLabel(label: string) {
-  return label.toLowerCase().replace(' ', '-')
-}
-
-/**
- * Reverts encodeTabLabel
- *
- * This method returns the string decoded as lower case
- *
- * @example
- *
- * $ decodeTabLabel(encodeTabLabel('details')) => 'details'
- * $ decodeTabLabel('EnCoDeD-TaB-LaBeL') => 'encoded tab label'
- */
-function decodeTabLabel(encoded: string) {
-  return encoded.toLowerCase().replace('-', ' ')
-}
-
 const resourceTypeSection = [
   (data) => {
     // TODO: update this condition when variables and files are separate data strutctures
@@ -507,8 +482,6 @@ const SETTINGS_BY_RESOURCE_TYPE = {
 >
 
 export {
-  encodeTabLabel,
-  decodeTabLabel,
   resourceTypeSection,
   deploymentSection,
   detailsSection,

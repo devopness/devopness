@@ -13,6 +13,8 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
   getPipelineIdFromParams,
+  getLinkedResourceLabel,
+  getResourceTypeToBeLinked,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -256,6 +258,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     joinPaths([
@@ -309,6 +321,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -387,6 +409,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -459,6 +491,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -512,6 +554,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -621,6 +673,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -692,6 +754,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -771,6 +843,16 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -840,7 +922,14 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Linked resources',
+              label: getLinkedResourceLabel(),
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serviceId as ':serviceId',
+                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
+                ]),
+              },
               list: [],
             },
             { label: 'Link', list: [] },
@@ -876,7 +965,14 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Linked resources',
+              label: getLinkedResourceLabel(),
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  serviceId as ':serviceId',
+                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
+                ]),
+              },
               list: [],
             },
             { label: 'Unlink', list: [] },
@@ -1060,7 +1156,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                 url: joinPaths([
                   data.navigateBasePath,
                   serviceId as ':serviceId',
-                  '#configuration-files',
+                  '#files',
                 ]),
               },
               list: [],
@@ -1101,7 +1197,17 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: configFileKey,
               list: [
                 {
-                  label: 'Add configuration file',
+                  label: 'All Configuration Files',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#files',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add Configuration File',
                   onClick: navigateTo(
                     path.join(data.navigateBasePath, serviceId, 'files', 'add')
                   ),
@@ -1159,7 +1265,17 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: configFileKey,
               list: [
                 {
-                  label: 'Add configuration file',
+                  label: 'All Configuration Files',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#files',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add Configuration File',
                   onClick: navigateTo(
                     path.join(data.navigateBasePath, serviceId, 'files', 'add')
                   ),
@@ -1220,7 +1336,17 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: configFileKey,
               list: [
                 {
-                  label: 'Add configuration file',
+                  label: 'All Configuration Files',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#files',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add Configuration File',
                   onClick: navigateTo(
                     path.join(data.navigateBasePath, serviceId, 'files', 'add')
                   ),
@@ -1316,7 +1442,17 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: variableKey,
               list: [
                 {
-                  label: 'Add variable',
+                  label: 'All Variables',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#variables',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add Variable',
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
@@ -1379,7 +1515,17 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: variableKey,
               list: [
                 {
-                  label: 'Add variable',
+                  label: 'All Variables',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#variables',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add Variable',
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,
@@ -1445,7 +1591,17 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               label: variableKey,
               list: [
                 {
-                  label: 'Add variable',
+                  label: 'All Variables',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      serviceId as ':serviceId',
+                      '#variables',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add Variable',
                   onClick: navigateTo(
                     path.join(
                       data.navigateBasePath,

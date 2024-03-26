@@ -12,6 +12,8 @@ import {
   getCrumbConfigurationOption,
   getPipelineIdFromParams,
   navigationModuleOptions,
+  getLinkedResourceLabel,
+  getResourceTypeToBeLinked,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -322,6 +324,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     joinPaths([
@@ -369,6 +381,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -440,6 +462,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -550,6 +582,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -597,6 +639,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -656,6 +708,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -722,6 +784,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
             {
               label: pipelineName,
               list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
                 {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
@@ -795,6 +867,16 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               label: pipelineName,
               list: [
                 {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      sshKeyId as ':sshKeyId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     path.join(
@@ -864,7 +946,14 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Linked resources',
+              label: getLinkedResourceLabel(),
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  sshKeyId as ':sshKeyId',
+                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
+                ]),
+              },
               list: [],
             },
             { label: 'Link', list: [] },
@@ -900,7 +989,14 @@ const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Linked resources',
+              label: getLinkedResourceLabel(),
+              link: {
+                url: joinPaths([
+                  data.navigateBasePath,
+                  sshKeyId as ':sshKeyId',
+                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
+                ]),
+              },
               list: [],
             },
             { label: 'Unlink', list: [] },

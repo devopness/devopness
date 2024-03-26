@@ -8,6 +8,10 @@ import type { DropdownOption } from 'src/components/Dropdown'
 import type { SubMenuButtonProps, SubMenuProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type { ResourceType } from 'src/constants/resourceTypes'
+import {
+  resourceTypePluralOptions,
+  resourceTypePluralToHumanReadablePlural,
+} from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import type { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
@@ -562,6 +566,22 @@ function getPipelineIdFromParams({
   return undefined
 }
 
+function getResourceTypeToBeLinked() {
+  const resourceTypeToBeLinked = location.pathname.split('/').at(-1)
+
+  if (!isDefined(resourceTypeToBeLinked)) return undefined
+  if (!resourceTypePluralOptions.includes(resourceTypeToBeLinked))
+    return undefined
+
+  return resourceTypeToBeLinked
+}
+
+function getLinkedResourceLabel() {
+  const resourceTypeToBeLinked = getResourceTypeToBeLinked()
+  if (!isDefined(resourceTypeToBeLinked)) return 'Resource Type'
+  return resourceTypePluralToHumanReadablePlural[resourceTypeToBeLinked]
+}
+
 export type { BreadcrumbGenerator, Route, BreadcrumbsStyleType }
 
 export {
@@ -572,4 +592,6 @@ export {
   navigationModuleOptions,
   getStaticData,
   getPipelineIdFromParams,
+  getResourceTypeToBeLinked,
+  getLinkedResourceLabel,
 }

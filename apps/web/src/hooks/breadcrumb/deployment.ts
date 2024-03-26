@@ -51,7 +51,7 @@ const getDeploymentBreadcrumb = (
       onClick: navigateTo(
         joinPaths([
           applicationDetailsPath,
-          '#configuration-files',
+          '#files',
         ])
       ),
     },

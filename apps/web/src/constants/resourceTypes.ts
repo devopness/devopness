@@ -2,6 +2,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import type { IconType } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
+import { TypeGuardReadonlyArray, isDefined } from 'src/utils/type-guards'
 
 /**
  * Type of an infrastructure resource managed through a Devopness environment
@@ -230,6 +231,12 @@ const resourceTypePluralToSdkModel: Readonly<
   subnets: SdkModels.ResourceType.Subnet,
 }
 
+const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
+  .map((resourceType) =>
+    resourceType !== 'deployment' ? `${resourceType}s` : undefined
+  )
+  .filter(isDefined) as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
+
 export type {
   ResourceType,
   ResourceTypePlural,
@@ -244,4 +251,5 @@ export {
   resourceTypePluralToHumanReadable,
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSdkModel,
+  resourceTypePluralOptions,
 }

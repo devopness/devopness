@@ -14,7 +14,7 @@ type ValidPathSegment =
   | (typeof SUPPORTED_OPERATIONS)[number]
   | 'profile'
   | 'billing'
-  | `#${'details' | 'configuration-files' | ResourceTypePlural | DevopnessResourceTypePlural}`
+  | `#${'details' | ResourceTypePlural | DevopnessResourceTypePlural}`
 
 type FullPath<Path extends string[]> = Path extends []
   ? ''
