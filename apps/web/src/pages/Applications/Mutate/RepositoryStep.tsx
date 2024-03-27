@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
@@ -6,8 +6,13 @@ import { SdkModels } from '@devopness/sdk-js'
 import { Redirect } from '@reach/router'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
+import Button, { ButtonType } from 'src/components/Button'
 import type { OptionProps } from 'src/components/Forms'
 import { Text, Input, Label, Select } from 'src/components/Forms'
+import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useRepositoriesBySourceProvider } from 'src/services/hooks/repositoriesBySourceProvider'
 import { fetcher as fetchRepository } from 'src/services/hooks/repository'
@@ -85,6 +90,16 @@ function doesRepositoryExistOnSourceProvider(
 }
 
 function RepositoryStep({ application }: RepositoryStepPageProps) {
+  const [
+    isSourceProviderFieldReadOnly,
+    setIsSourceProviderFieldReadOnly,
+  ] = useState(isDefined(application))
+
+  const [
+    showSourceProviderEditWarningMessage,
+    setShowSourceProviderEditWarningMessage,
+  ] = useState(false)
+
   const { application_type, source_provider } =
     useFormValues<Partial<RepositoryStepFormData>>()
 
@@ -97,13 +112,15 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
    * TODO: Handle paginated data fetching for select
    */
   const { data: userSourceProviders, isLoading: isLoadingUserSourceProviders } =
-    useSourceProviders({ shouldFetch: !isDefined(application) })
+    useSourceProviders({ shouldFetch: !isSourceProviderFieldReadOnly })
 
   const {
     data: currentSourceProviderRepositories,
     isLoading: isLoadingRepositories,
   } = useRepositoriesBySourceProvider(
-    isDefined(source_provider) && source_provider.value !== 'redirect'
+    !isSourceProviderFieldReadOnly &&
+      isDefined(source_provider) &&
+      source_provider.value !== 'redirect'
       ? source_provider.value.id
       : undefined
   )
@@ -136,46 +153,8 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
     userSourceProviders,
   ])
 
-  const { formState, control, register, setValue, clearErrors } =
+  const { formState, control, register, setValue, clearErrors, trigger } =
     useFormContext<RepositoryStepFormData>()
-
-  useEffect(() => {
-    if (!isDefined(application)) return
-
-    if (application.source_provider) {
-      const { provider, provider_human_readable, provider_user_nickname } =
-        application.source_provider
-
-      setValue('source_provider', {
-        icon: provider,
-        label: `${provider_human_readable} (${provider_user_nickname})`,
-        value: application.source_provider,
-      })
-    }
-
-    setValue('repository', {
-      label: `${application.repository} (${application.repository_owner})`,
-      value: application.repository,
-    })
-
-    const applicationType = APPLICATION_TYPE.find(
-      ({ value }) => value === application.type
-    )
-
-    if (applicationType) {
-      setValue('application_type', applicationType)
-    }
-
-    if (application.type === SdkModels.ApplicationType.Web) {
-      setValue('domain_name', application.domain_name)
-    } else {
-      setValue('name', application.name)
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    application,
-  ])
 
   if (source_provider?.value === 'redirect') {
     return (
@@ -196,108 +175,186 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       `}
       />
 
+      <ConditionalComponent condition={showSourceProviderEditWarningMessage}>
+        <div style={{ paddingTop: '1rem' }}>
+          <ReviewContentComponent
+            icon="warningCloud"
+            iconColor={getColor('tailwind.yellow.600')}
+            backgroundColor={getColor('tailwind.yellow.200')}
+            prefix="WARNING:"
+            content={`
+              After changing the application source provider account or repository,
+               remember to redeploy the application and its resources.
+               This ensures that all dependent resources (cronjobs, daemons, pipelines,
+               virtual hosts) can keep their references to directories and files from
+               the updated application repository.`}
+          />
+        </div>
+      </ConditionalComponent>
       <Label
         key="source_provider_label"
-        value="Source provider"
+        value="Source provider account"
+        help
+        helpValue="The source provider account used to fetch repository details"
       />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            UnpackNestedValue<
-              RepositoryStepFormData['source_provider']
-            >['value']
+      <div style={{ display: 'flex', gap: '0.625rem' }}>
+        <Controller
+          control={control}
+          render={({ ref, onChange, ...controllerProps }) => (
+            <Select<
+              UnpackNestedValue<
+                RepositoryStepFormData['source_provider']
+              >['value']
+            >
+              inputref={ref}
+              options={sourceProviders}
+              error={formState.errors?.source_provider}
+              readOnly={isSourceProviderFieldReadOnly}
+              isLoading={isLoadingUserSourceProviders}
+              onChange={async (e) => {
+                // await onChange is needed to trigger repository
+                // validation with the updated source provider value
+                await (onChange(e) as unknown as Promise<void>)
+                clearErrors('repository')
+                await trigger('repository')
+              }}
+              {...controllerProps}
+            />
+          )}
+          key="source_provider"
+          name="source_provider"
+          rules={{ required: true }}
+          defaultValue={
+            isDefined(application)
+              ? {
+                  icon: application.source_provider.provider,
+                  label: `${application.source_provider.provider_human_readable} (${application.source_provider.provider_user_nickname})`,
+                  value: application.source_provider,
+                }
+              : null
+          }
+        />
+        <ConditionalComponent condition={isDefined(application)}>
+          <Button
+            type="button"
+            style={{
+              borderColor: getColor('tailwind.gray.250'),
+              backgroundColor: getColor('tailwind.blue.25'),
+            }}
+            buttonType={ButtonType.OutlinedAuxiliary}
+            onClick={() => {
+              setIsSourceProviderFieldReadOnly(false)
+              setShowSourceProviderEditWarningMessage(true)
+            }}
           >
-            inputref={ref}
-            options={sourceProviders}
-            error={formState.errors?.source_provider}
-            readOnly={isDefined(application)}
-            isLoading={!isDefined(application) && isLoadingUserSourceProviders}
-            {...controllerProps}
-          />
-        )}
-        key="source_provider"
-        name="source_provider"
-        rules={{ required: true }}
-        defaultValue={null}
-      />
+            {iconLoader('edit', 18, getColor('tailwind.gray.375'))}
+          </Button>
+        </ConditionalComponent>
+      </div>
 
       <Label
         key="repository_label"
         value="Repository"
         help
-        helpValue={
-          'The URL or the full name of a source provider repository (owner/repository) containing the application source code'
-        }
+        helpValue={`
+          The URL or the full name of a source provider repository
+           (owner/repository) containing the application source code
+        `}
       />
-      <Controller
-        control={control}
-        render={({ ref, onChange, ...controllerProps }) => (
-          <Select<
-            UnpackNestedValue<RepositoryStepFormData['repository']>['value']
-          >
-            noOptionsMessage={
-              !isDefined(source_provider)
-                ? 'No options, please select a source provider'
-                : undefined
-            }
-            placeholder={`${
-              isDefined(source_provider) && source_provider.value !== 'redirect'
-                ? source_provider.value.provider_human_readable
-                : ''
-            } owner/repository or paste a repository URL`}
-            inputref={ref}
-            options={repositories}
-            error={formState.errors?.repository}
-            isLoading={
-              !isDefined(application) &&
-              isDefined(source_provider) &&
-              source_provider.value !== 'redirect' &&
-              isLoadingRepositories
-            }
-            isCreatable={true}
-            formatCreateLabel={(inputLabel: string) => {
-              try {
-                return getOwnerRepoFromUrl(inputLabel)
-              } catch (error) {
-                return inputLabel
+      <div style={{ display: 'flex', gap: '0.625rem' }}>
+        <Controller
+          control={control}
+          render={({ ref, onChange, ...controllerProps }) => (
+            <Select<
+              UnpackNestedValue<RepositoryStepFormData['repository']>['value']
+            >
+              noOptionsMessage={
+                !isDefined(source_provider)
+                  ? 'No options, please select a source provider'
+                  : undefined
               }
-            }}
-            onChange={(e) => {
-              clearErrors('repository')
-              onChange(e)
-            }}
-            onCreateOption={(inputLabel: string) => {
-              try {
-                const formattedUrl = getOwnerRepoFromUrl(inputLabel)
-                setValue('repository', {
-                  label: formattedUrl,
-                  value: formattedUrl,
-                })
-              } catch (error) {
-                setValue('repository', {
-                  label: inputLabel,
-                  value: inputLabel,
-                })
-              } finally {
+              placeholder={`${
+                isDefined(source_provider) &&
+                source_provider.value !== 'redirect'
+                  ? source_provider.value.provider_human_readable
+                  : ''
+              } owner/repository or paste a repository URL`}
+              inputref={ref}
+              options={repositories}
+              error={formState.errors?.repository}
+              isLoading={
+                isDefined(source_provider) &&
+                source_provider.value !== 'redirect' &&
+                isLoadingRepositories
+              }
+              isCreatable={true}
+              formatCreateLabel={(inputLabel: string) => {
+                try {
+                  return getOwnerRepoFromUrl(inputLabel)
+                } catch (error) {
+                  return inputLabel
+                }
+              }}
+              onChange={(e) => {
                 clearErrors('repository')
-              }
+                onChange(e)
+              }}
+              onCreateOption={(inputLabel: string) => {
+                try {
+                  const formattedUrl = getOwnerRepoFromUrl(inputLabel)
+                  setValue('repository', {
+                    label: formattedUrl,
+                    value: formattedUrl,
+                  })
+                } catch (error) {
+                  setValue('repository', {
+                    label: inputLabel,
+                    value: inputLabel,
+                  })
+                } finally {
+                  clearErrors('repository')
+                }
+              }}
+              {...controllerProps}
+              readOnly={isSourceProviderFieldReadOnly}
+            />
+          )}
+          key="repository"
+          name="repository"
+          rules={{
+            required: true,
+            validate: {
+              checkFormat: validateRepositoryFormat,
+              checkOnSourceProvider:
+                doesRepositoryExistOnSourceProvider(source_provider),
+            },
+          }}
+          defaultValue={
+            isDefined(application)
+              ? {
+                  label: `${application.repository} (${application.repository_owner})`,
+                  value: application.repository,
+                }
+              : null
+          }
+        />
+        <ConditionalComponent condition={isDefined(application)}>
+          <Button
+            type="button"
+            style={{
+              borderColor: getColor('tailwind.gray.250'),
+              backgroundColor: getColor('tailwind.blue.25'),
             }}
-            {...controllerProps}
-          />
-        )}
-        key="repository"
-        name="repository"
-        rules={{
-          required: true,
-          validate: {
-            checkFormat: validateRepositoryFormat,
-            checkOnSourceProvider:
-              doesRepositoryExistOnSourceProvider(source_provider),
-          },
-        }}
-        defaultValue={null}
-      />
+            buttonType={ButtonType.OutlinedAuxiliary}
+            onClick={() => {
+              setIsSourceProviderFieldReadOnly(false)
+              setShowSourceProviderEditWarningMessage(true)
+            }}
+          >
+            {iconLoader('edit', 18, getColor('tailwind.gray.375'))}
+          </Button>
+        </ConditionalComponent>
+      </div>
 
       <Label
         key="application_type_label"
@@ -328,7 +385,11 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
         key="application_type"
         name="application_type"
         rules={{ required: true }}
-        defaultValue={null}
+        defaultValue={
+          isDefined(application)
+            ? APPLICATION_TYPE.find(({ value }) => value === application.type)
+            : null
+        }
       />
 
       <Label
@@ -344,6 +405,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
           error={formState.errors?.domain_name}
           inputref={register({ required: true })}
           readOnly={isDefined(application)}
+          defaultValue={application?.domain_name}
         />
       ) : (
         <Input
@@ -354,6 +416,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
           error={formState.errors?.name}
           inputref={register({ required: true })}
           readOnly={isDefined(application)}
+          defaultValue={application?.name}
         />
       )}
     </>
