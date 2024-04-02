@@ -49,8 +49,7 @@ function getTargetOption({
 
     return staticData.application_types[
       APPLICATION_TYPE_MAPPER[variableResourceType]
-      // TODO: remove this 'as' once the code above is fixed (ensure that the type is correct)
-    ].variables_targets as SdkModels.VariableTargets[] | undefined
+    ].variable_targets
   }
 
   if ('types' in staticData) {
@@ -67,11 +66,7 @@ function getTargetOption({
     return serviceVersionOptions.variable_targets
   }
 
-  if ('variables_targets' in staticData) {
-    const serverOptions = staticData.variables_targets
-
-    return serverOptions
-  }
+  return staticData.variable_targets
 }
 
 export type { KeyOfStaticApplicationType, ResourceTypesVariableSupport }

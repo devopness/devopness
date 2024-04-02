@@ -1,14 +1,16 @@
 import React, { useState } from 'react'
 
 import { useParams } from '@reach/router'
-import { capitalize } from 'lodash'
 
 import {
   ResourceCidrBlock,
   ResourceCommand,
   ResourceCurrentVersion,
+  ResourceDirection,
+  ResourceFrequency,
   ResourceIpAddress,
   ResourceName,
+  ResourceProtocol,
   ResourceProvider,
   ResourceRegion,
   ResourceRepository,
@@ -233,8 +235,7 @@ function ResourcesSummary() {
       region_zone: ResourceRegion(fields),
       cidr_block: ResourceCidrBlock(fields),
       ip_address: ResourceIpAddress(fields),
-      protocol:
-        'protocol' in fields ? fields.protocol.toUpperCase() : undefined,
+      protocol: ResourceProtocol(fields),
       email: 'user' in fields ? fields.user?.email : undefined,
       status:
         'status_human_readable' in fields
@@ -242,15 +243,11 @@ function ResourcesSummary() {
           : undefined,
       // TODO: enable this after pipeline support is added
       // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
-      direction:
-        'direction' in fields ? capitalize(fields.direction) : undefined,
+      direction: ResourceDirection(fields),
       project_name: 'project' in fields ? fields.project?.name : undefined,
       team_name: getResourceTeam(fields),
       role: 'role' in fields ? fields.role?.name : undefined,
-      frequency:
-        'pattern' in fields
-          ? `${fields.pattern_human_readable} (${fields.pattern})`
-          : undefined,
+      frequency: ResourceFrequency(fields),
       created_at: formatDateTime(fields.created_at),
       updated_at: formatDateTime(fields.updated_at),
     }
@@ -270,11 +267,16 @@ function ResourcesSummary() {
         pageCount={pageCount}
         pagination={pagination}
         navigateCallback={navigateCallback}
-        schema={RESOURCE_SCHEMAS[resourceType]}
         emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
         disabledDeployTooltipMessage={textDefinitions.deploy.button.disabledTooltip(
           resourceTypePluralToHumanReadablePlural[resourceType]
         )}
+        schema={RESOURCE_SCHEMAS[resourceType]}
+        actions={{
+          deploy: isDefined(environmentId),
+          accept: resourceType === 'user-team-invitations' ? true : undefined,
+          remove: resourceType === 'team-memberships' ? true : undefined,
+        }}
       />
     </>
   )

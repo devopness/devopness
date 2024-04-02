@@ -1,58 +1,57 @@
 import type { Column } from 'react-table'
 
 import type { ResourceSummaryTable } from '.'
-import type { STATIC_COLUMNS } from './constants'
 import type usePagination from 'src/hooks/usePagination'
 
 type NavigateCallbackProps = Parameters<
   typeof ResourceSummaryTable
 >[0]['navigateCallback']
 
-type TableDataKeys = (typeof STATIC_COLUMNS)[number]['accessor'] | 'actions'
-
 type TableData = {
   id: number | string | undefined
   projectId: number | string | undefined
 } & {
-  [key in TableDataKeys]?: React.ReactNode
+  [key in string]: React.ReactNode | any
 }
 
-type TableColumns = Array<Column<TableData>>
+type TableColumns = Column<TableData>[]
 
 type ResourceSummaryTableProps = {
-  data: Array<Omit<TableData, 'actions'>>
-  /** Override default resourceType table schema */
+  data: TableData[]
+  /** Table schema defining how to handle each column */
   schema: {
-    [column in Exclude<TableDataKeys, 'actions'>]?: boolean
-  } & {
+    /** column name, used to access fields from data and as header, if undefined */
+    name: string
+    /** column header, overrides name */
+    header?: string
+  }[]
+  /**
+   * Used to show/hide and enable/disable action buttons
+   */
+  actions?: {
     /**
-     * Used to show/hide and enable/disable action buttons
+     * manage: show/hide manage button (boolean: show enabled/disabled, undefined: hide)
      */
-    actions?: {
-      /**
-       * manage: show/hide manage button (boolean: show enabled/disabled, undefined: hide)
-       */
-      manage?: boolean
-      /**
-       * accept: show/hide accept button (boolean: show enabled/disabled, undefined: hide)
-       */
-      accept?: boolean
-      /**
-       * deploy: show/hide and enable/disable deploy button boolean: show enabled/disabled, undefined: hide)
-       */
-      deploy?: boolean
-      /**
-       * remove: show/hide remove button (boolean: show enabled/disabled, undefined: hide)
-       */
-      remove?: boolean
-    }
+    manage?: boolean
+    /**
+     * accept: show/hide accept button (boolean: show enabled/disabled, undefined: hide)
+     */
+    accept?: boolean
+    /**
+     * deploy: show/hide and enable/disable deploy button boolean: show enabled/disabled, undefined: hide)
+     */
+    deploy?: boolean
+    /**
+     * remove: show/hide remove button (boolean: show enabled/disabled, undefined: hide)
+     */
+    remove?: boolean
   }
   /** Whether to show loading table skeleton */
   isLoading: boolean
   /** Navigation handler for action buttons */
   navigateCallback: (
     action: keyof NonNullable<
-      NonNullable<ResourceSummaryTableProps['schema']>['actions']
+      NonNullable<ResourceSummaryTableProps['actions']>
     >,
     rowData: TableData
   ) => void
@@ -60,7 +59,6 @@ type ResourceSummaryTableProps = {
   emptyTableImage?: string
   emptyTableMessage?: string
   disabledDeployTooltipMessage?: string
-  columnSort?: Array<keyof NonNullable<ResourceSummaryTableProps['schema']>>
 } & Pick<ReturnType<typeof usePagination>, 'pagination'>
 
 export type {

@@ -28,13 +28,27 @@ import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
 import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
-import { ResourceName } from 'src/pages/Resources/Summary/utils'
+import {
+  ResourceCidrBlock,
+  ResourceCommand,
+  ResourceCurrentVersion,
+  ResourceDirection,
+  ResourceFrequency,
+  ResourceIpAddress,
+  ResourceName,
+  ResourceProtocol,
+  ResourceProvider,
+  ResourceRegion,
+  ResourceRepository,
+  ResourceStack,
+} from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
@@ -51,6 +65,29 @@ type ResourceDetailsProps = Pick<
   | 'teamId'
   | 'teamMemberId'
 >
+
+/**
+ * Maps extra attributes field_name to resource summary columns
+ *
+ * @returns null, when the column does not exist
+ * @returns {name: string, header?: string}, when the column exists with a different name
+ */
+const FIELD_NAME_MAPPER = {
+  programming_language: null,
+  framework: {
+    name: 'stack',
+  },
+  source_provider: null,
+  last_deployments: {
+    name: 'current_version',
+  },
+  pattern_human_readable: null,
+  pattern: {
+    name: 'frequency',
+  },
+  cidr_block: { name: 'cidr_block', header: 'cidr block / ip range' },
+  region_zone: { name: 'region_zone', header: 'region / zone' },
+}
 
 function LinkedResourceTable({
   parentResourceType: parentResourceTypePlural,
@@ -87,10 +124,18 @@ function LinkedResourceTable({
     () =>
       data
         ?.map((resource) => ({
-          type: resource.resource_type as ResourceType,
+          resourceType: resource.resource_type as ResourceType,
           ...resource.linked_resource_data,
+          ...resource.linked_resource_data.extra_attributes?.reduce(
+            (schema, { field_name, value }) => ({
+              ...schema,
+              [field_name]: value,
+            }),
+            {}
+          ),
+          linked_resource_data: resource.linked_resource_data,
         }))
-        .filter(({ type }) => type === resourceType) ?? [],
+        .filter(({ resourceType: type }) => type === resourceType) ?? [],
     [
       data,
       resourceType,
@@ -142,10 +187,29 @@ function LinkedResourceTable({
 
   if (!isDefined(resourceType)) return <></>
 
+  const tableSchema = [
+    { name: 'name' },
+    ...(tableData
+      .at(0)
+      ?.linked_resource_data.extra_attributes?.map(
+        ({ field_name, field_name_human_readable }) =>
+          isObjectKeyValidator(FIELD_NAME_MAPPER)(field_name)
+            ? FIELD_NAME_MAPPER[field_name]
+            : {
+                name: field_name,
+                header: field_name_human_readable,
+              }
+      )
+      .filter(isDefined) ??
+      RESOURCE_SCHEMAS[resourceTypePlural] ??
+      []),
+  ]
+
   return (
     <ResourceSummaryTable
       data={tableData.map((data) => ({
         ...data,
+        projectId: undefined,
         name: ResourceName({
           name: data.name,
           resourceType: resourceTypePlural,
@@ -155,24 +219,31 @@ function LinkedResourceTable({
             String(data.id) as ':resourceId',
           ]),
         }),
+        stack: ResourceStack(data as any),
+        current_version: ResourceCurrentVersion(data as any),
+        repository: ResourceRepository(data as any),
+        provider: ResourceProvider(data as any),
+        command: ResourceCommand(data as any),
+        region: ResourceRegion(data as any),
+        region_zone: ResourceRegion(data as any),
+        cidr_block: ResourceCidrBlock(data as any),
+        ip_address: ResourceIpAddress(data as any),
+        protocol: ResourceProtocol(data as any),
+        direction: ResourceDirection(data as any),
+        frequency: ResourceFrequency(data as any),
         created_at: formatDateTime(data.created_at),
         updated_at: formatDateTime(data.updated_at),
-        projectId: undefined,
       }))}
       navigateCallback={navigateCallback}
       isLoading={isLoading}
       pageCount={pageCount}
       pagination={pagination}
       emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
-      schema={{
-        name: true,
-        created_at: true,
-        updated_at: true,
-        actions: {
-          manage: showManageButton,
-          deploy: true,
-          remove: showManageButton,
-        },
+      schema={tableSchema}
+      actions={{
+        manage: showManageButton,
+        deploy: true,
+        remove: showManageButton,
       }}
     />
   )

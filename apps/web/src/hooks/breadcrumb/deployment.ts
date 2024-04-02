@@ -11,6 +11,7 @@ import {
   navigationModuleOptions,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -21,7 +22,7 @@ import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 
-const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
+const getDropdownModuleOption = (resourceType: ResourceType) => {
   const { label, icon, badge, breadcrumbsStyle } =
     getCrumbConfigurationOption(resourceType)
   return { label, icon, badge, breadcrumbsStyle }

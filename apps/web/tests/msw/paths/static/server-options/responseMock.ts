@@ -1,7 +1,7 @@
 import { SdkModels } from '@devopness/sdk-js'
 
 const serverOptionsStaticMock: SdkModels.ServerOptions = {
-  variables_targets: [
+  variable_targets: [
     {
       name: SdkModels.VariableTarget.SysctlConf,
       name_human_readable: 'Sysctl Conf',

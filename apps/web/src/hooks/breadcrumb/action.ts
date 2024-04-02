@@ -10,6 +10,7 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -63,7 +64,9 @@ export const getActionBreadcrumb = (
 
     if (action && openedAction.project) {
       const navigateCrumbSettings = getCrumbConfigurationOption(
-        openedAction.resource.type,
+        // TODO: remove this after virtual host support has been added
+        // @see {@link https://devopness.atlassian.net/browse/DVN-14160 | DVN-14160}
+        openedAction.resource.type as ResourceType,
         openedAction.resource
       )
 

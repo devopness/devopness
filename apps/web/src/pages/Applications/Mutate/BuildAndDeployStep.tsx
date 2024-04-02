@@ -108,7 +108,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         name="install_dependencies_command"
         options={installDependenciesCommandDefaultOptions}
         error={formState.errors?.install_dependencies_command}
-        defaultValue={application?.install_dependencies_command}
+        defaultValue={application?.install_dependencies_command ?? undefined}
         placeholder="npm install"
       />
 
@@ -125,7 +125,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         name="build_command"
         options={buildCommandDefaultOptions}
         error={formState.errors?.build_command}
-        defaultValue={application?.build_command}
+        defaultValue={application?.build_command ?? undefined}
         placeholder="npm run build"
       />
 

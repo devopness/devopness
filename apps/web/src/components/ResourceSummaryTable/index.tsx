@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react'
 import type { Column } from 'react-table'
 
-import { ACTION_ICON_SIZE, STATIC_COLUMNS } from './constants'
 import type {
   ResourceSummaryTableProps,
   TableColumns,
@@ -13,20 +12,23 @@ import Table from 'src/components/Table'
 import type LoadingTable from 'src/components/Table/Loading'
 import { RowVariation } from 'src/components/Table/Loading'
 import Tooltip from 'src/components/Tooltip'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import { isDefined } from 'src/utils/type-guards'
+
+const ACTION_ICON_SIZE = 18
 
 /**
  * Creates loading table cells information, used in TableWrapper,
  * based on table schema and column data
  */
 function generateLoadingSkeleton({
-  schema,
+  actions,
   data,
 }: {
-  schema: NonNullable<ResourceSummaryTableProps['schema']>
+  actions: ResourceSummaryTableProps['actions']
   data: Array<Pick<Column<TableData>, 'accessor' | 'Header'>>
 }) {
   return data.map(
@@ -36,7 +38,7 @@ function generateLoadingSkeleton({
         rowVariation:
           accessor !== 'actions'
             ? RowVariation.BAR_EFFECT
-            : Object.keys(schema.actions ?? {}).length > 1
+            : Object.keys(actions ?? {}).length > 1
               ? RowVariation.TWO_BUTTONS_EFFECT
               : RowVariation.ONE_BUTTON_EFFECT,
         alignEnd: accessor === 'actions',
@@ -50,18 +52,33 @@ function ResourceSummaryTable({
   navigateCallback,
   pageCount,
   pagination,
-  columnSort,
   emptyTableImage,
   emptyTableMessage,
   disabledDeployTooltipMessage,
   schema,
+  actions,
 }: ResourceSummaryTableProps) {
   const columns = (
     [
-      ...STATIC_COLUMNS,
+      ...schema.map(({ name, header }) => ({
+        accessor: name,
+        Header: header,
+        Cell: ({ value }: any) => {
+          if (!isDefined(value)) return <>{EMPTY_CONTENT}</>
+
+          return (
+            <Tooltip
+              title={value}
+              enableOnlyWithEllipsisPoints
+            >
+              {value}
+            </Tooltip>
+          )
+        },
+      })),
       {
         accessor: 'actions',
-        Header: isDefined(schema.actions?.manage)
+        Header: isDefined(actions?.manage)
           ? () => (
               <Button
                 onClick={() => {
@@ -70,15 +87,15 @@ function ResourceSummaryTable({
                     projectId: undefined,
                   })
                 }}
-                disabled={!schema.actions?.manage}
+                disabled={!actions?.manage}
               >
                 manage
               </Button>
             )
           : '',
-        Cell: ({ row }) => (
+        Cell: ({ row }: any) => (
           <ActionsContainer key={row.id}>
-            <ConditionalComponent condition={isDefined(schema.actions?.accept)}>
+            <ConditionalComponent condition={isDefined(actions?.accept)}>
               <Button
                 type="button"
                 typeSize="medium"
@@ -88,15 +105,15 @@ function ResourceSummaryTable({
                 onClick={() => {
                   navigateCallback('accept', row.original)
                 }}
-                disabled={!schema.actions?.accept}
+                disabled={!actions?.accept}
               >
                 accept
               </Button>
             </ConditionalComponent>
-            <ConditionalComponent condition={isDefined(schema.actions?.deploy)}>
+            <ConditionalComponent condition={isDefined(actions?.deploy)}>
               <Tooltip
                 title={disabledDeployTooltipMessage ?? ''}
-                disableHoverListener={!!schema.actions?.deploy}
+                disableHoverListener={!!actions?.deploy}
               >
                 <Button
                   type="button"
@@ -104,13 +121,13 @@ function ResourceSummaryTable({
                   onClick={() => {
                     navigateCallback('deploy', row.original)
                   }}
-                  disabled={!schema.actions?.deploy}
+                  disabled={!actions?.deploy}
                 >
                   deploy
                 </Button>
               </Tooltip>
             </ConditionalComponent>
-            <ConditionalComponent condition={isDefined(schema.actions?.remove)}>
+            <ConditionalComponent condition={isDefined(actions?.remove)}>
               <Button
                 noMargin
                 noPadding
@@ -120,7 +137,7 @@ function ResourceSummaryTable({
                 color={getColor('tailwind.red.500')}
                 onClick={() => navigateCallback('remove', row.original)}
                 iconSize={ACTION_ICON_SIZE}
-                disabled={!schema.actions?.remove}
+                disabled={!actions?.remove}
               >
                 remove
               </Button>
@@ -132,51 +149,33 @@ function ResourceSummaryTable({
   )
     // Create default header field using accessor, when header is undefined
     .map((column) => ({
+      ...column,
       Header:
         'Header' in column && isDefined(column.Header)
           ? column.Header
           : column.accessor.split('_').join(' '),
-      ...column,
     }))
-    // By default, all columns will be hidden, use schema.{column_key} to enable them
-    .filter((column) => {
-      const accessorSchema = schema[column.accessor]
-      if (!isDefined(accessorSchema)) return false
-      if (typeof accessorSchema === 'object')
-        return Object.keys(accessorSchema).length > 0
-      return accessorSchema
-    })
 
   // Remove duplicate column declarations, using 'accessor' field as unique identifier
   const uniqueColumns = useMemo(
-    () =>
-      [
-        ...new Map(
-          columns.map((column) => [
-            column.accessor,
-            column,
-          ])
-        ).values(),
-      ].sort((left, right) => {
-        const sortArray = columns.map(({ accessor }) => accessor)
-        return (
-          (columnSort?.findIndex((value) => value === left.accessor) ??
-            sortArray.findIndex((value) => value === left.accessor)) -
-          (columnSort?.findIndex((value) => value === right.accessor) ??
-            sortArray.findIndex((value) => value === right.accessor))
-        )
-      }),
+    () => [
+      ...new Map(
+        columns.map((column) => [
+          column.accessor,
+          column,
+        ])
+      ).values(),
+    ],
     [
       columns,
-      columnSort,
     ]
   )
 
   const loadingSkeleton = useMemo(
-    () => generateLoadingSkeleton({ data: uniqueColumns, schema }),
+    () => generateLoadingSkeleton({ data: uniqueColumns, actions }),
     [
       uniqueColumns,
-      schema,
+      actions,
     ]
   )
 
@@ -198,7 +197,7 @@ function ResourceSummaryTable({
         data={data}
         columns={uniqueColumns}
         hoverColor={getColor('tailwind.blue.50')}
-        alignEndLastColumn={Object.keys(schema.actions ?? {}).length > 0}
+        alignEndLastColumn={Object.keys(actions ?? {}).length > 0}
       />
     </TableWrapper>
   )

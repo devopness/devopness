@@ -106,6 +106,7 @@ function PipelinesSummaryTable({
       isLoading={isLoading}
       pagination={pagination}
       schema={RESOURCE_SCHEMAS['pipelines']}
+      actions={{ manage: true, deploy: true, remove: true }}
     />
   )
 }

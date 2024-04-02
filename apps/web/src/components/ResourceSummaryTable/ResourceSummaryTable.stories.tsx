@@ -96,23 +96,43 @@ export default {
         `Navigate attempt to ${action}, rowData: ${JSON.stringify(rowData)}`
       )
     },
-    schema: {
-      name: true,
-      stack: true,
-      key: true,
-      value: true,
-      operation_type: true,
-      created_at: true,
-      updated_at: true,
-      current_version: true,
-      repository: true,
-      provider: true,
-      actions: {
-        manage: true,
-        accept: true,
-        deploy: true,
-        remove: true,
+    schema: [
+      {
+        name: 'name',
       },
+      {
+        name: 'stack',
+      },
+      {
+        name: 'key',
+      },
+      {
+        name: 'value',
+      },
+      {
+        name: 'operation_type',
+      },
+      {
+        name: 'created_at',
+      },
+      {
+        name: 'updated_at',
+      },
+      {
+        name: 'current_version',
+      },
+      {
+        name: 'repository',
+      },
+      {
+        name: 'provider',
+      },
+    ],
+    actions: {
+      manage: true,
+      accept: true,
+      deploy: true,
+      remove: true,
     },
     isLoading: false,
     pageCount: 2,
@@ -125,12 +145,6 @@ export default {
       nextPaginateAction: () => alert('Pagination:Next clicked'),
       lastPaginateAction: () => alert('Pagination:Last clicked'),
     },
-    columnSort: [
-      'name',
-      'stack',
-      'repository',
-      'actions',
-    ],
   } satisfies Partial<
     React.ComponentPropsWithoutRef<typeof ResourceSummaryTable>
   >,

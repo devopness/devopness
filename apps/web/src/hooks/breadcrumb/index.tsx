@@ -376,7 +376,7 @@ const navigationModuleOptions = (
   projectId: string,
   environmentId: string
 ): DropdownOption[] => {
-  const getDropdownModuleOption = (resourceType: SdkModels.ResourceType) => {
+  const getDropdownModuleOption = (resourceType: ResourceType) => {
     const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
     return { label, icon, badge }
   }

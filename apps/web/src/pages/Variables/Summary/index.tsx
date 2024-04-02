@@ -114,28 +114,32 @@ function VariablesSummaryTable({
 
   return (
     <ResourceSummaryTable
-      data={tableData.map((data) => ({
-        ...data,
-        projectId: undefined,
-        key: ResourceName({
-          name: getResourceName(data),
-          resourceType: 'variables',
-          detailsPageUrl: joinPaths([
-            basePath,
-            type,
-            String(data.id) as
-              | ':variableId'
-              | ':configFileId',
-          ]),
-        }),
-        created_at: formatDateTime(data.created_at),
-        updated_at: formatDateTime(data.updated_at),
-      }))}
+      data={tableData
+        .map((data) => ({
+          ...data,
+          projectId: undefined,
+          key: ResourceName({
+            name: getResourceName(data),
+            resourceType: 'variables',
+            detailsPageUrl: joinPaths([
+              basePath,
+              type,
+              String(data.id) as
+                | ':variableId'
+                | ':configFileId',
+            ]),
+          }),
+          created_at: formatDateTime(data.created_at),
+          updated_at: formatDateTime(data.updated_at),
+        }))
+        // Copy column "key" to "name"
+        .map((data) => ({ ...data, name: data.key }))}
       navigateCallback={navigateCallback}
       pageCount={pageCount}
       isLoading={isLoadingVariableList}
       pagination={pagination}
       schema={RESOURCE_SCHEMAS[type]}
+      actions={{ manage: true, deploy: true, remove: true }}
     />
   )
 }

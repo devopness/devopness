@@ -5,6 +5,7 @@ import moment from 'moment'
 
 import type { ProgressViewerHeaderData } from 'src/components/ProgressViewerHeader'
 import ProgressViewerHeaderComponent from 'src/components/ProgressViewerHeader'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
@@ -58,7 +59,7 @@ const MODULE_ICONS = {
   },
 }
 
-const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) => {
+const getModuleIcon = (resourceType: ResourceType | undefined) => {
   if (resourceType) {
     return MODULE_ICONS[resourceType]
   }
@@ -118,7 +119,9 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
     () => ({
       actionTypeHumanReadable: openedAction?.type_human_readable || '',
       moduleName: openedAction?.resource?.type_human_readable || '',
-      moduleIcon: getModuleIcon(openedAction?.resource?.type),
+      // TODO: remove this after virtual host support has been added
+      // @see {@link https://devopness.atlassian.net/browse/DVN-14160 | DVN-14160}
+      moduleIcon: getModuleIcon(openedAction?.resource?.type as ResourceType),
       registeredModuleName: openedAction?.resource?.data?.name,
       showModuleSubDescription: true,
       environmentName: openedAction?.environment?.name || '',

@@ -5,151 +5,105 @@ import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTa
  * To render a nem column to a resource type, it's necessary to add a new entry in this object
  */
 const RESOURCE_SCHEMAS = {
-  projects: {},
-  environments: {},
-  teams: {},
-  'ssl-certificates': {},
-  applications: {
-    name: true,
-    stack: true,
-    repository: true,
-    current_version: true,
-    actions: { deploy: true },
-  },
-  pipelines: {
-    name: true,
-    operation_type: true,
-    updated_at: true,
-    actions: {
-      manage: true,
-      deploy: true,
-      remove: true,
-    },
-  },
-  variables: {
-    target: true,
-    key: true,
-    value: true,
-    created_at: true,
-    actions: {
-      manage: true,
-      deploy: true,
-      remove: true,
-    },
-  },
-  files: {
-    key: true,
-    created_at: true,
-    actions: {
-      manage: true,
-      deploy: true,
-      remove: true,
-    },
-  },
-  servers: {
-    hostname: true,
-    provider: true,
-    ip_address: true,
-    actions: {
-      deploy: true,
-    },
-  },
-  'network-rules': {
-    name: true,
-    port: true,
-    cidr_block: true,
-    protocol: true,
-    direction: true,
-    actions: {
-      deploy: true,
-    },
-  },
-  cronjobs: {
-    name: true,
-    command: true,
-    frequency: true,
-    run_as_user: true,
-    actions: {
-      deploy: true,
-    },
-  },
-  'ssh-keys': {
-    name: true,
-    fingerprint: true,
-    actions: {
-      deploy: true,
-    },
-  },
-  daemons: {
-    name: true,
-    command: true,
-    run_as_user: true,
-    actions: {
-      deploy: true,
-    },
-  },
-  services: {
-    name: true,
-    version: true,
-    actions: {
-      deploy: true,
-    },
-  },
-  networks: {
-    name: true,
-    provider: true,
-    region: true,
-    cidr_block: true,
-    actions: {
-      deploy: false,
-    },
-  },
-  subnets: {
-    name: true,
-    type: true,
-    region_zone: true,
-    cidr_block: true,
-    actions: {
-      deploy: false,
-    },
-  },
-  roles: {
-    name: true,
-    description: true,
-  },
-  members: {
-    name: true,
-    email: true,
-  },
-  'cloud-providers': {
-    name: true,
-    provider: true,
-  },
-  'source-providers': {
-    name: true,
-    provider: true,
-  },
-  invitations: {
-    email: true,
-    created_at: true,
-    status: true,
-  },
-  'user-team-invitations': {
-    project_name: true,
-    team_name: true,
-    created_at: true,
-    status: true,
-    actions: {
-      accept: true,
-    },
-  },
-  'team-memberships': {
-    team_name: true,
-    role: true,
-    actions: {
-      remove: true,
-    },
-  },
+  projects: [],
+  environments: [],
+  teams: [],
+  'ssl-certificates': [],
+  applications: [
+    { name: 'name' },
+    { name: 'stack' },
+    { name: 'repository' },
+    { name: 'current_version' },
+  ],
+  pipelines: [
+    { name: 'name' },
+    { name: 'operation_type' },
+    { name: 'updated_at' },
+  ],
+  variables: [
+    { name: 'key' },
+    { name: 'value' },
+    { name: 'target' },
+    { name: 'created_at' },
+  ],
+  files: [
+    { name: 'name' },
+    { name: 'created_at' },
+  ],
+  servers: [
+    { name: 'hostname' },
+    { name: 'provider' },
+    { name: 'ip_address' },
+  ],
+  'network-rules': [
+    { name: 'name' },
+    { name: 'cidr_block', header: 'cidr block / ip range' },
+    { name: 'port' },
+    { name: 'protocol' },
+    { name: 'direction' },
+  ],
+  cronjobs: [
+    { name: 'name' },
+    { name: 'command' },
+    { name: 'frequency' },
+    { name: 'run_as_user' },
+  ],
+  'ssh-keys': [
+    { name: 'name' },
+    { name: 'fingerprint' },
+  ],
+  daemons: [
+    { name: 'name' },
+    { name: 'command' },
+    { name: 'run_as_user' },
+  ],
+  services: [
+    { name: 'name' },
+    { name: 'version' },
+  ],
+  networks: [
+    { name: 'name' },
+    { name: 'provider' },
+    { name: 'region' },
+    { name: 'cidr_block', header: 'cidr block / ip range' },
+  ],
+  subnets: [
+    { name: 'name' },
+    { name: 'region_zone', header: 'region / zone' },
+    { name: 'cidr_block', header: 'cidr block / ip range' },
+    { name: 'type' },
+  ],
+  roles: [
+    { name: 'name' },
+    { name: 'description' },
+  ],
+  members: [
+    { name: 'name' },
+    { name: 'email' },
+  ],
+  'cloud-providers': [
+    { name: 'name' },
+    { name: 'provider' },
+  ],
+  'source-providers': [
+    { name: 'name' },
+    { name: 'provider' },
+  ],
+  invitations: [
+    { name: 'email' },
+    { name: 'created_at' },
+    { name: 'status' },
+  ],
+  'user-team-invitations': [
+    { name: 'project_name' },
+    { name: 'team_name' },
+    { name: 'created_at' },
+    { name: 'status' },
+  ],
+  'team-memberships': [
+    { name: 'team_name' },
+    { name: 'role' },
+  ],
 } satisfies {
   [label in string]: NonNullable<ResourceSummaryTableProps['schema']>
 }

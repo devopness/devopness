@@ -69,7 +69,7 @@ type ViewDetailsProps = {
     label: string | undefined
     items: {
       label: string
-      value: string | number | boolean | undefined
+      value: string | number | boolean | null | undefined
       icon?: IconType
       url?: string
       copyToClipboard?: boolean

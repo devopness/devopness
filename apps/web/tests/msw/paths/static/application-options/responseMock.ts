@@ -4,10 +4,10 @@ import type { SdkModels } from '@devopness/sdk-js'
 const applicationOptionsStaticMock: SdkModels.ApplicationOptions = {
   application_types: {
     private_application: {
-      variables_targets: [],
+      variable_targets: [],
     },
     public_application: {
-      variables_targets: [],
+      variable_targets: [],
     },
   },
   language_runtimes: [

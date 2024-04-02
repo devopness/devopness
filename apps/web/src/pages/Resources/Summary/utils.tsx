@@ -1,6 +1,7 @@
 import React from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { capitalize } from 'lodash'
 
 import CopyToClipboard from 'src/components/CopyToClipboard'
 import Link from 'src/components/Link'
@@ -253,6 +254,30 @@ function ResourceProvider(resource: UseResourceListData[number]) {
   return undefined
 }
 
+function ResourceFrequency(resource: UseResourceListData[number]) {
+  if ('pattern' in resource) {
+    return `${resource.pattern_human_readable} (${resource.pattern})`
+  }
+
+  return undefined
+}
+
+function ResourceProtocol(resource: UseResourceListData[number]) {
+  if ('protocol' in resource) {
+    return resource.protocol.toUpperCase()
+  }
+
+  return undefined
+}
+
+function ResourceDirection(resource: UseResourceListData[number]) {
+  if ('direction' in resource) {
+    return capitalize(resource.direction)
+  }
+
+  return undefined
+}
+
 function getResourceId(resource: UseResourceListData[number]) {
   if ('id' in resource) return resource.id
   if ('user' in resource) return resource.user.id
@@ -281,6 +306,9 @@ export {
   ResourceCurrentVersion,
   ResourceRepository,
   ResourceProvider,
+  ResourceFrequency,
+  ResourceProtocol,
+  ResourceDirection,
   getResourceId,
   getResourceProjectId,
   getResourceTeam,
