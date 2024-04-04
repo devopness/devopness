@@ -69,24 +69,43 @@ type ResourceDetailsProps = Pick<
 /**
  * Maps extra attributes field_name to resource summary columns
  *
- * @returns null, when the column does not exist
- * @returns {name: string, header?: string}, when the column exists with a different name
+ * @returns {name: string, header?: string}[], list of existing matching columns
  */
 const FIELD_NAME_MAPPER = {
-  programming_language: null,
-  framework: {
-    name: 'stack',
-  },
-  source_provider: null,
-  last_deployments: {
-    name: 'current_version',
-  },
-  pattern_human_readable: null,
-  pattern: {
-    name: 'frequency',
-  },
-  cidr_block: { name: 'cidr_block', header: 'cidr block / ip range' },
-  region_zone: { name: 'region_zone', header: 'region / zone' },
+  programming_language: [],
+  framework: [
+    {
+      name: 'stack',
+    },
+  ],
+  source_provider: [],
+  last_deployments: [
+    {
+      name: 'current_version',
+    },
+  ],
+  provider_name: [
+    {
+      name: 'provider',
+    },
+  ],
+  provider_name_human_readable: [],
+  provision_input: [
+    { name: 'region' },
+    { name: 'cidr_block', header: 'cidr block / ip range' },
+  ],
+  pattern_human_readable: [],
+  pattern: [
+    {
+      name: 'frequency',
+    },
+  ],
+  cidr_block: [
+    { name: 'cidr_block', header: 'cidr block / ip range' },
+  ],
+  region_zone: [
+    { name: 'region_zone', header: 'region / zone' },
+  ],
 }
 
 function LinkedResourceTable({
@@ -195,12 +214,20 @@ function LinkedResourceTable({
         ({ field_name, field_name_human_readable }) =>
           isObjectKeyValidator(FIELD_NAME_MAPPER)(field_name)
             ? FIELD_NAME_MAPPER[field_name]
-            : {
-                name: field_name,
-                header: field_name_human_readable,
-              }
+            : [
+                {
+                  name: field_name,
+                  header: field_name_human_readable,
+                },
+              ]
       )
-      .filter(isDefined) ??
+      .reduce(
+        (mappedColumns, column) => [
+          ...mappedColumns,
+          ...column,
+        ],
+        []
+      ) ??
       RESOURCE_SCHEMAS[resourceTypePlural] ??
       []),
   ]
