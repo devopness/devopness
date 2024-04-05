@@ -4,7 +4,11 @@ const Summary = lazy(() => import('./Summary'))
 const Archive = lazy(() => import('./Archive'))
 const New = lazy(() => import('./New'))
 const Edit = lazy(() => import('./Edit'))
-const Modules = lazy(() => import('./Modules'))
+const Modules = lazy(() =>
+  import('./Modules').then((module) => ({
+    default: module.EnvironmentModulesPage,
+  }))
+)
 const Unarchive = lazy(() => import('./Unarchive'))
 
 export default {

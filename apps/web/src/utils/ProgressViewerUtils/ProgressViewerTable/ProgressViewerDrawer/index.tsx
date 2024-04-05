@@ -10,6 +10,13 @@ import {
 } from './styled'
 import type { CardProps } from 'src/components/Card'
 import Card from 'src/components/Card'
+import {
+  resourceTypePluralOptions,
+  resourceTypePluralToSingular,
+  resourceTypeToBackgroundColor,
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useLocation from 'src/hooks/useLocation'
@@ -18,6 +25,7 @@ type DrawerContainerProps = {
   active: boolean
   actionData: SdkModels.Action
 }
+
 type RelatedActionsProps = Omit<CardProps, 'id'> & {
   id: number
   actionButtonTooltip: string
@@ -28,50 +36,14 @@ type ListCardsProps = {
   relatedActions: RelatedActionsProps[]
 }
 
-const moduleColorsAndIcons = [
-  {
-    resourceType: SdkModels.ResourceType.Server,
-    icon: 'server',
-    color: getColor('tailwind.blue.500'),
-    backgroundColor: getColor('lightServer'),
-  },
-  {
-    resourceType: SdkModels.ResourceType.Application,
-    icon: 'devices',
-    color: getColor('tailwind.purple.500'),
-    backgroundColor: getColor('lightApplications'),
-  },
-  {
-    resourceType: SdkModels.ResourceType.Service,
-    icon: 'fillGearFill',
-    color: getColor('tailwind.brown.400'),
-    backgroundColor: getColor('lightService'),
-  },
-  {
-    resourceType: SdkModels.ResourceType.SshKey,
-    icon: 'key',
-    color: getColor('tailwind.red.400'),
-    backgroundColor: getColor('lightSshKey'),
-  },
-  {
-    resourceType: SdkModels.ResourceType.Cronjob,
-    icon: 'alarmOn',
-    color: getColor('tailwind.yellow.700'),
-    backgroundColor: getColor('lightCronJob'),
-  },
-  {
-    resourceType: SdkModels.ResourceType.Daemon,
-    icon: 'eye2Line',
-    color: getColor('tailwind.cyan.950'),
-    backgroundColor: getColor('lightDaemon'),
-  },
-  {
-    resourceType: SdkModels.ResourceType.NetworkRule,
-    icon: 'security',
-    color: getColor('tailwind.orange.500'),
-    backgroundColor: getColor('lightNetworkRule'),
-  },
-]
+const moduleColorsAndIcons = resourceTypePluralOptions
+  .map((resourceTypePlural) => resourceTypePluralToSingular[resourceTypePlural])
+  .map((resourceType) => ({
+    resourceType: resourceType,
+    icon: resourceTypeToIcon[resourceType],
+    color: getColor(resourceTypeToColor[resourceType]),
+    backgroundColor: getColor(resourceTypeToBackgroundColor[resourceType]),
+  }))
 
 const getStatusColor = (status: SdkModels.ActionStatus) => {
   switch (status) {

@@ -102,6 +102,7 @@ const theme = {
       black: '#000000',
       blue: {
         950: '#2e364e', // secondary
+        700: '#0064a5',
         600: '#016ee9',
         500: '#0496f5',
         400: '#96c7fe',
@@ -110,6 +111,7 @@ const theme = {
         200: '#dfe4fd',
         100: '#dcecff',
         75: '#e6ecff', // navigationHover
+        70: '#e8f6ff',
         50: '#f2f2fa', // lightApplications
         25: '#f5f6ff', // grayBackground | lightProvider
         10: '#f8faff', // background
@@ -121,6 +123,9 @@ const theme = {
         950: '#537e8c',
         450: '#00d7d7',
         350: '#02e0d1',
+        100: '#ebfafb', // lightServer
+        50: '#edf2f3', // lightDaemon
+        10: '#f6fffe', // lightNetwork | lightSubnet
       },
       fuchsia: {
         600: '#d000ff',
@@ -149,6 +154,7 @@ const theme = {
         600: '#ff8700',
         500: '#f8bf4d',
         400: '#fdba62',
+        10: '#fff9f0', // lightNetworkRule
       },
       purple: {
         500: '#786efd', // primary
@@ -161,7 +167,7 @@ const theme = {
         200: '#fecdce', // failed20
         150: '#ffdede', // lightError
         100: '#ffe8e8',
-        50: '#fff3f3',
+        50: '#fff3f3', // lightSshKey
       },
       transparent: 'transparent',
       white: '#ffffff',
@@ -173,7 +179,9 @@ const theme = {
         250: '#fee2c0', // progress40
         200: '#feebc6',
         150: '#fff1e0', // progress20
+        125: '#f6f4e7', // lightCronJob
         100: '#fffcf5',
+        50: '#faf8f1', // lightService
       },
     },
   },

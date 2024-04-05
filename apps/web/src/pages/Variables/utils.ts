@@ -9,6 +9,7 @@ const UNTYPED_SUPPORTED_RESOURCE_TYPES = [
   'application',
   'service',
   'server',
+  'virtual-host',
 ] as const satisfies ResourceType[]
 
 const SUPPORTED_RESOURCE_TYPES =

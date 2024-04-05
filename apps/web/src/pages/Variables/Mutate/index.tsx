@@ -123,7 +123,7 @@ function VariableFormMutate() {
         hidden: false,
       },
       () => {
-        notifySuccess(SUCCESS_MESSAGE[resourceTypeAPI])
+        notifySuccess(SUCCESS_MESSAGE[resourceTypeAPI] ?? 'Success')
         navigate(resourceDetailsPath)
       },
       (error) => {

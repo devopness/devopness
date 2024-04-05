@@ -19,6 +19,7 @@ import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useVariable } from 'src/services/hooks/variables'
+import { useVirtualHost } from 'src/services/hooks/virtualHost'
 
 type UseResourceResourceType =
   | ResourceTypePlural
@@ -107,6 +108,9 @@ const useResource = ({
   const subnetsHook = useSubnet(
     checkResourceId(resourceType, 'subnets', resourceId)
   )
+  const virtualHostsHook = useVirtualHost(
+    checkResourceId(resourceType, 'virtual-hosts', resourceId)
+  )
 
   return {
     applications: applicationHook,
@@ -134,6 +138,7 @@ const useResource = ({
     },
     networks: networksHook,
     subnets: subnetsHook,
+    'virtual-hosts': virtualHostsHook,
   } satisfies { [key in UseResourceResourceType]: any }
 }
 

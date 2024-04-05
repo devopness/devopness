@@ -459,6 +459,7 @@ const SETTINGS_BY_RESOURCE_TYPE = {
     'servers',
     'applications',
     'services',
+    'virtual-hosts',
   ],
   file: [
     'applications',
@@ -475,6 +476,7 @@ const SETTINGS_BY_RESOURCE_TYPE = {
     'services',
     'networks',
     'subnets',
+    'virtual-hosts',
   ],
 } as Record<
   Extract<DevopnessResourceType, 'pipeline' | 'variable' | 'file'>,

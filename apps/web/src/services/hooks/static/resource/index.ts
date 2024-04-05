@@ -2,6 +2,7 @@ import {
   useStaticApplications,
   useStaticServices,
   useStaticServer,
+  useStaticVirtualHost,
 } from '@hooks/static'
 
 import type { ResourceType } from 'src/constants/resourceTypes'
@@ -26,11 +27,15 @@ function useStaticResources(resourceType: ResourceTypeStatic) {
   const serverHook = useStaticServer(
     shouldFetchResource(resourceType, 'server')
   )
+  const virtualHostHook = useStaticVirtualHost(
+    shouldFetchResource(resourceType, 'virtual-host')
+  )
 
   return {
     application: applicationHook,
     service: serviceHook,
     server: serverHook,
+    'virtual-host': virtualHostHook,
   }
 }
 

@@ -8,14 +8,7 @@ import { isDefined } from 'src/utils/type-guards'
 /**
  * Type of an infrastructure resource managed through a Devopness environment
  */
-type ResourceType = Exclude<
-  `${SdkModels.ResourceType}`,
-  /**
-   * TODO: remove 'virtual-host' after virtual host support has been added
-   * @see {@link https://devopness.atlassian.net/browse/DVN-14160 | DVN-14160}
-   */
-  'deployment' | 'virtual-host'
->
+type ResourceType = Exclude<`${SdkModels.ResourceType}`, 'deployment'>
 
 /**
  * Type of an infrastructure resource managed through a Devopness environment, in plural form
@@ -61,6 +54,7 @@ const resourceTypePluralToSingular = {
   'ssh-keys': 'ssh-key',
   'ssl-certificates': 'ssl-certificate',
   subnets: 'subnet',
+  'virtual-hosts': 'virtual-host',
   // DevopnessResourceTypePlural
   environments: 'environment',
   files: 'file',
@@ -79,9 +73,10 @@ const resourceTypePluralToSingular = {
   actions: 'action',
   targets: 'target',
   steps: 'step',
-} as const satisfies {
-  [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
-}
+} as const satisfies Record<
+  ResourceTypePlural | DevopnessResourceTypePlural,
+  string
+>
 
 // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
 // API responses. See https://devopness.atlassian.net/browse/DVN-10013
@@ -98,6 +93,7 @@ const resourceTypePluralToHumanReadable = {
   servers: 'Server',
   networks: 'Network',
   subnets: 'Subnet',
+  'virtual-hosts': 'Virtual Host',
   // DevopnessResourceTypePlural
   variables: 'Variable',
   files: 'Configuration File',
@@ -116,9 +112,10 @@ const resourceTypePluralToHumanReadable = {
   'linked-resources': 'Linked Resource',
   actions: 'Action',
   targets: 'Target Action',
-} as const satisfies {
-  [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
-}
+} as const satisfies Record<
+  ResourceTypePlural | DevopnessResourceTypePlural,
+  string
+>
 
 // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
 // API responses. See https://devopness.atlassian.net/browse/DVN-10013
@@ -140,6 +137,7 @@ const resourceTypePluralToHumanReadablePlural = {
   servers: 'Servers',
   networks: 'Networks',
   subnets: 'Subnets',
+  'virtual-hosts': 'Virtual Hosts',
   // DevopnessResourceTypePlural
   variables: 'Variables',
   files: 'Configuration Files',
@@ -152,13 +150,12 @@ const resourceTypePluralToHumanReadablePlural = {
   'team-memberships': 'Team memberships',
   actions: 'Actions',
   targets: 'Target Actions',
-} as const satisfies {
-  [resourceType in ResourceTypePlural | DevopnessResourceTypePlural]: string
-}
+} as const satisfies Record<
+  ResourceTypePlural | DevopnessResourceTypePlural,
+  string
+>
 
-const resourceTypeToIcon: Readonly<
-  Record<ResourceType | DevopnessResourceType, IconType>
-> = {
+const resourceTypeToIcon = {
   // ResourceType
   application: 'devices',
   cronjob: 'alarmOn',
@@ -170,6 +167,7 @@ const resourceTypeToIcon: Readonly<
   server: 'server',
   'ssl-certificate': 'lock',
   subnet: 'network',
+  'virtual-host': 'cloudServer',
   // DevopnessResourceType
   'cloud-provider': '',
   environment: '',
@@ -188,11 +186,9 @@ const resourceTypeToIcon: Readonly<
   'linked-resource': '',
   action: '',
   target: '',
-}
+} as const satisfies Record<ResourceType | DevopnessResourceType, IconType>
 
-const resourceTypeToColor: Readonly<
-  Record<ResourceType | DevopnessResourceType, Color>
-> = {
+const resourceTypeToColor = {
   // ResourceType
   application: 'tailwind.purple.500',
   cronjob: 'tailwind.yellow.700',
@@ -200,16 +196,17 @@ const resourceTypeToColor: Readonly<
   network: 'tailwind.cyan.350',
   'network-rule': 'tailwind.orange.500',
   service: 'tailwind.brown.400',
+  server: 'tailwind.blue.500',
   'ssh-key': 'tailwind.red.400',
   'ssl-certificate': 'tailwind.purple.500',
   subnet: 'tailwind.cyan.350',
+  'virtual-host': 'tailwind.blue.700',
   // DevopnessResourceType
   environment: 'tailwind.orange.600',
   file: 'tailwind.purple.500',
   member: 'tailwind.fuchsia.600',
   pipeline: 'tailwind.purple.500',
   role: 'tailwind.cyan.450',
-  server: 'tailwind.blue.500',
   team: 'tailwind.fuchsia.600',
   variable: 'tailwind.purple.500',
   project: 'tailwind.purple.500',
@@ -222,11 +219,42 @@ const resourceTypeToColor: Readonly<
   target: 'tailwind.purple.500',
   'team-membership': 'tailwind.purple.500',
   step: 'tailwind.purple.500',
-}
+} as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
-const resourceTypePluralToSdkModel: Readonly<
-  Record<ResourceTypePlural, ResourceType>
-> = {
+const resourceTypeToBackgroundColor = {
+  // ResourceType
+  application: 'tailwind.blue.50',
+  cronjob: 'tailwind.yellow.125',
+  daemon: 'tailwind.cyan.50',
+  network: 'tailwind.cyan.10',
+  'network-rule': 'tailwind.orange.10',
+  server: 'tailwind.cyan.100',
+  service: 'tailwind.yellow.50',
+  'ssh-key': 'tailwind.red.50',
+  'ssl-certificate': 'tailwind.purple.500',
+  subnet: 'tailwind.cyan.10',
+  'virtual-host': 'tailwind.blue.70',
+  // DevopnessResourceType
+  environment: 'tailwind.purple.500',
+  file: 'tailwind.purple.500',
+  member: 'tailwind.purple.500',
+  pipeline: 'tailwind.purple.500',
+  role: 'tailwind.purple.500',
+  team: 'tailwind.purple.500',
+  variable: 'tailwind.purple.500',
+  project: 'tailwind.purple.500',
+  'cloud-provider': 'tailwind.purple.500',
+  'source-provider': 'tailwind.purple.500',
+  invitation: 'tailwind.purple.500',
+  'user-team-invitation': 'tailwind.purple.500',
+  'linked-resource': 'tailwind.purple.500',
+  action: 'tailwind.purple.500',
+  target: 'tailwind.purple.500',
+  'team-membership': 'tailwind.purple.500',
+  step: 'tailwind.purple.500',
+} as const satisfies Record<ResourceType | DevopnessResourceType, Color>
+
+const resourceTypePluralToSdkModel = {
   applications: SdkModels.ResourceType.Application,
   'network-rules': SdkModels.ResourceType.NetworkRule,
   'ssh-keys': SdkModels.ResourceType.SshKey,
@@ -237,20 +265,12 @@ const resourceTypePluralToSdkModel: Readonly<
   services: SdkModels.ResourceType.Service,
   networks: SdkModels.ResourceType.Network,
   subnets: SdkModels.ResourceType.Subnet,
-}
+  'virtual-hosts': SdkModels.ResourceType.VirtualHost,
+} as const satisfies Record<ResourceTypePlural, ResourceType>
 
 const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
   .map((resourceType) =>
-    ![
-      'deployment',
-      /**
-       * TODO: remove 'virtual-host' after virtual host support has been added
-       * @see {@link https://devopness.atlassian.net/browse/DVN-14160 | DVN-14160}
-       */
-      'virtual-host',
-    ].includes(resourceType)
-      ? `${resourceType}s`
-      : undefined
+    resourceType !== 'deployment' ? `${resourceType}s` : undefined
   )
   .filter(isDefined) as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
@@ -264,6 +284,7 @@ export type {
 export {
   resourceTypeToIcon,
   resourceTypeToColor,
+  resourceTypeToBackgroundColor,
   resourceTypePluralToSingular,
   resourceTypePluralToHumanReadable,
   resourceTypePluralToHumanReadablePlural,

@@ -15,7 +15,7 @@ const routeVariations = [
   },
   {
     route: '/profile/teams/invitations',
-    expectedResourceType: 'team-invitations',
+    expectedResourceType: 'user-team-invitations',
   },
   {
     route: '/profile/billing',
@@ -23,7 +23,7 @@ const routeVariations = [
   },
 ]
 
-describe('Page Title Helper', () => {
+describe('getResourceType', () => {
   it('Should return empty string if no route is provided', () => {
     const resourceType = getResourceType('')
 

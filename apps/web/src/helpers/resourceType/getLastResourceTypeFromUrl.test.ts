@@ -2,12 +2,28 @@ import { getLastResourceTypeFromUrl } from '.'
 
 const routeVariations = [
   {
+    route: '/profile/cloud-providers',
+    expectedResourceType: 'cloud-provider',
+  },
+  {
     route: '/profile/cloud-providers/123',
     expectedResourceType: 'cloud-provider',
   },
   {
+    route: '/profile/source-providers',
+    expectedResourceType: 'source-provider',
+  },
+  {
     route: '/profile/source-providers/123',
     expectedResourceType: 'source-provider',
+  },
+  {
+    route: '/profile/teams/invitations',
+    expectedResourceType: 'user-team-invitation',
+  },
+  {
+    route: '/projects',
+    expectedResourceType: 'project',
   },
   {
     route: '/projects/123',
@@ -57,6 +73,16 @@ const routeVariations = [
   {
     route: '/projects/123/environments/123/networks/123/subnets/123',
     expectedResourceType: 'subnet',
+  },
+  {
+    route:
+      '/projects/123/environments/123/networks/123/subnets/123/linked-resources/servers/123/unlink',
+    expectedResourceType: 'server',
+  },
+  {
+    route:
+      '/projects/123/environments/123/networks/123/subnets/123/linked-resources/link/servers',
+    expectedResourceType: 'server',
   },
 ] satisfies Array<{
   route: string

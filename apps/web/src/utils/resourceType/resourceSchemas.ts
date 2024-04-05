@@ -104,6 +104,12 @@ const RESOURCE_SCHEMAS = {
     { name: 'team_name' },
     { name: 'role' },
   ],
+  'virtual-hosts': [
+    { name: 'name' },
+    { name: 'type' },
+    { name: 'root_directory' },
+    { name: 'forward_server_address' },
+  ],
 } satisfies {
   [label in string]: NonNullable<ResourceSummaryTableProps['schema']>
 }

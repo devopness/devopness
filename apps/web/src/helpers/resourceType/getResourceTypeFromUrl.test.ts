@@ -224,6 +224,19 @@ const routeVariations = [
     route: '/projects/123/environments/123/networks/123/subnets/123',
     expectedResourceType: 'subnet',
   },
+  {
+    route: '/projects/123/environments/123/virtual-hosts/123/run-pipeline',
+    expectedResourceType: 'virtual-host',
+  },
+  {
+    route: '/projects/123/environments/123/virtual-hosts/123/actions',
+    expectedResourceType: 'virtual-host',
+  },
+  {
+    route:
+      '/projects/123/environments/123/virtual-hosts/123/linked-resources/link/servers',
+    expectedResourceType: 'virtual-host',
+  },
 ] satisfies Array<{
   route: string
   expectedResourceType: ReturnType<typeof getResourceTypeFromUrl>

@@ -23,7 +23,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.sharedBreadcrumbs,
+          data.sharedBreadcrumbs[0],
           {
             label: 'Environments',
             onClick: () => {},
@@ -76,7 +76,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.sharedBreadcrumbs,
+          data.sharedBreadcrumbs[0],
           {
             label: 'Environments',
             onClick: () => {},
@@ -134,20 +134,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data, environmentId, environmentName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-            label: environmentName,
-            list: [],
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId)
-            ),
-          },
-        ],
+        breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
             label: environmentName,
@@ -174,28 +161,10 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: `/projects/[0-9]+/environments/[0-9]+[/]?$`,
-    generate: ({
-      staticData: data,
-      environmentId,
-      environmentName,
-      environment,
-    }) => ({
+    generate: ({ staticData: data, environmentId, environment }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-            label: environmentName,
-            list: [],
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId)
-            ),
-          },
-        ],
+        breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           { label: 'Environment resources', list: [] },
         ],
@@ -260,20 +229,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data, environmentId, environmentName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-            label: environmentName,
-            list: [],
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId)
-            ),
-          },
-        ],
+        breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
             label: environmentName,
@@ -302,20 +258,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data, environmentId, environmentName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-            label: environmentName,
-            list: [],
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId)
-            ),
-          },
-        ],
+        breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
             label: environmentName,
@@ -341,22 +284,11 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
-    generate: ({ staticData: data, environmentId, environmentName }) => ({
+    generate: ({ staticData: data, environmentId }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
-          {
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-            label: environmentName,
-            list: [],
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId)
-            ),
-          },
           {
             label: 'Team memberships',
             onClick: () => {},
@@ -397,22 +329,11 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
-    generate: ({ staticData: data, environmentId, environmentName }) => ({
+    generate: ({ staticData: data, environmentId }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
-          {
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-            label: environmentName,
-            list: [],
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId)
-            ),
-          },
           {
             label: 'Team memberships',
             onClick: () => {},
@@ -443,28 +364,11 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex:
       '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
-    generate: ({
-      staticData: data,
-      environmentId,
-      environmentName,
-      environment,
-      teamId,
-    }) => ({
+    generate: ({ staticData: data, environmentId, environment, teamId }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
-          {
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-            label: environmentName,
-            list: [],
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, environmentId)
-            ),
-          },
           {
             label: 'Team memberships',
             onClick: () => {},
@@ -546,6 +450,7 @@ export const useEnvironmentBreadcrumb = (
     const staticData = getStaticData({
       resourceType: 'environments',
       project,
+      environment,
       isProjectOwner,
     })
 
@@ -560,6 +465,12 @@ export const useEnvironmentBreadcrumb = (
         environmentName: environment?.name ?? 'Environment',
         teamId: teamId ? String(teamId) : '',
         userUrls: undefined,
+        resourceName: '',
+        settingNames: {
+          pipelines: '',
+          files: '',
+          variables: '',
+        },
         navigate,
         sourceProviderId: '',
         sourceProviderUserNickname: '',

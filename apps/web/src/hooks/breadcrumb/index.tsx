@@ -7,17 +7,24 @@ import type { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
 import type { DropdownOption } from 'src/components/Dropdown'
 import type { SubMenuButtonProps, SubMenuProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
-import type { ResourceType } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceType,
+  ResourceType,
+} from 'src/constants/resourceTypes'
 import {
-  resourceTypePluralOptions,
   resourceTypePluralToHumanReadablePlural,
+  resourceTypeToBackgroundColor,
+  resourceTypeToColor,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
+import { getLastResourceTypeFromUrl } from 'src/helpers/resourceType'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import type { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
+import { joinPaths } from 'src/utils/joinPaths'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 interface BreadcrumbsStyleType {
   borderColor: string
@@ -77,6 +84,12 @@ interface BreadcrumbGenerateProps {
   environment: SdkModels.Environment | undefined
   environmentId: string
   environmentName: string
+  resourceName: string
+  settingNames: {
+    pipelines: string
+    variables: string
+    files: string
+  }
   teamId: string
   credentialId: string
   credentialName: string
@@ -93,18 +106,15 @@ interface BreadcrumbGenerator {
 
 type BreadcrumbType =
   | ResourceType
-  | 'project'
+  | DevopnessResourceType
   | 'billing'
   | 'deployment'
-  | 'environment'
-  | 'cloud-provider'
-  | 'source-provider'
-  | 'team-invitation'
 type BreadcrumbTypePlural = `${BreadcrumbType}s`
 
 interface BreadcrumbStaticDataProps {
   resourceType: BreadcrumbTypePlural
   project: SdkModels.Project | undefined
+  environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
   ownerName?: string
 }
@@ -317,6 +327,23 @@ const getCrumbConfigurationOption = (
         },
         navigationPath: `networks/${data?.network_id}/subnets`,
       }
+    case 'virtual-host':
+      return {
+        label: resourceTypePluralToHumanReadablePlural['virtual-hosts'],
+        icon: {
+          name: resourceTypeToIcon['virtual-host'],
+          bgColor: getColor(resourceTypeToColor['virtual-host']),
+          iconSize: 18,
+        },
+        resourceType: 'virtual-host',
+        breadcrumbsStyle: {
+          borderColor: getColor(resourceTypeToColor['virtual-host']),
+          backgroundColor: getColor(
+            resourceTypeToBackgroundColor['virtual-host']
+          ),
+        },
+        navigationPath: 'virtual-hosts',
+      }
     case 'billing':
       return {
         label: 'Billing',
@@ -357,7 +384,7 @@ const getCrumbConfigurationOption = (
         navigationPath: 'source-providers',
         resourceType: undefined,
       }
-    case 'team-invitation':
+    case 'user-team-invitation':
       return {
         label: 'Team Invitation',
         breadcrumbsStyle: {
@@ -452,6 +479,15 @@ const navigationModuleOptions = (
       active: window.location.pathname.includes('networks'),
       activeColor: getColor('navigationActiveSection'),
     },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.VirtualHost),
+      brokenSequence: false,
+      onClick: navigateTo(
+        path.join(navigateBasePathEnvironment, 'virtual-hosts')
+      ),
+      active: window.location.pathname.includes('virtual-hosts'),
+      activeColor: getColor('navigationActiveSection'),
+    },
   ]
 
   return moduleOptions
@@ -466,6 +502,24 @@ const GET_BASE_PATH = {
       : '',
   'cloud-provider': () => '/profile/cloud-providers',
   'source-provider': () => '/profile/source-providers',
+  'user-team-invitation': () => '/profile/team/invitations',
+  'virtual-host': ({
+    project,
+    environment,
+  }: {
+    project?: SdkModels.Project
+    environment?: SdkModels.Environment
+  }) =>
+    isDefined(project) && isDefined(environment)
+      ? joinPaths([
+          '/',
+          'projects',
+          String(project.id) as ':projectId',
+          'environments',
+          String(environment.id) as ':environmentId',
+          'virtual-hosts',
+        ])
+      : '',
 } as const
 
 function getBaseNavigationPath(
@@ -480,59 +534,92 @@ function getBaseNavigationPath(
 }
 
 function getSharedBreadcrumbs({
-  resourceType,
   project,
+  environment,
   isProjectOwner,
-  navigateBasePath,
 }: {
-  resourceType: BreadcrumbType
   project: SdkModels.Project | undefined
+  environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
-  navigateBasePath: string
 }): CrumbProps[] {
-  if (resourceType === 'environment')
-    return [
-      {
-        badge: {
-          bgColor: isDefined(project)
-            ? getMiniCardBackground(project.id)
-            : undefined,
-        },
-        label: project?.name ?? 'Project',
-        onClick: isDefined(project)
-          ? isProjectOwner
-            ? navigateTo(path.join('/', 'projects', String(project.id)))
-            : navigateTo(navigateBasePath)
-          : () => {},
-        list: [],
-      },
-    ]
-  return []
+  return [
+    location.pathname.includes('projects')
+      ? {
+          badge: {
+            bgColor: isDefined(project)
+              ? getMiniCardBackground(project.id)
+              : undefined,
+          },
+          label: project?.name ?? 'Project',
+          onClick: isDefined(project)
+            ? isProjectOwner
+              ? navigateTo(
+                  joinPaths([
+                    '/',
+                    'projects',
+                    String(project.id) as ':projectId',
+                  ])
+                )
+              : navigateTo(
+                  joinPaths([
+                    '/',
+                    'projects',
+                    String(project.id) as ':projectId',
+                    'environments',
+                  ])
+                )
+            : () => {},
+          list: [],
+        }
+      : undefined,
+    location.pathname.includes('environments')
+      ? {
+          icon: {
+            name: 'cubes' as const,
+            bgColor: getColor('tailwind.orange.600'),
+          },
+          label: environment?.name ?? 'Environment',
+          list: [],
+          onClick:
+            isDefined(project) && isDefined(environment)
+              ? navigateTo(
+                  joinPaths([
+                    '/',
+                    'projects',
+                    String(project.id) as ':projectId',
+                    'environments',
+                    String(environment.id) as ':environmentId',
+                  ])
+                )
+              : () => {},
+        }
+      : undefined,
+  ].filter(isDefined)
 }
 
 function getStaticData({
-  resourceType,
+  resourceType: resourceTypePlural,
   project,
+  environment,
   isProjectOwner,
   ownerName,
 }: BreadcrumbStaticDataProps) {
-  const resourceTypeMapped = resourceType.slice(0, -1) as BreadcrumbType
+  const resourceType = resourceTypePlural.slice(0, -1) as BreadcrumbType
 
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypeMapped)
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceType)
   const profileBreadcrumb = getProfileBreadcrumb({
     ownerName: project?.created_by_user?.name ?? ownerName,
     isProjectOwner,
   })
-  const navigateBasePath = getBaseNavigationPath(resourceTypeMapped)({
+  const navigateBasePath = getBaseNavigationPath(resourceType)({
     project,
   })
   const sharedBreadcrumbs = [
     profileBreadcrumb,
     ...getSharedBreadcrumbs({
-      resourceType: resourceTypeMapped,
       project,
+      environment,
       isProjectOwner,
-      navigateBasePath,
     }),
   ]
 
@@ -542,6 +629,7 @@ function getStaticData({
     isProjectOwner,
     /** @deprecated use `sharedBreadcrumbs` instead */
     profileBreadcrumb,
+    /** profile and environment breadcrumbs */
     sharedBreadcrumbs,
   }
 }
@@ -567,18 +655,24 @@ function getPipelineIdFromParams({
 }
 
 function getResourceTypeToBeLinked() {
-  const resourceTypeToBeLinked = location.pathname.split('/').at(-1)
+  const resourceTypeToBeLinked = getLastResourceTypeFromUrl(location.pathname)
 
   if (!isDefined(resourceTypeToBeLinked)) return undefined
-  if (!resourceTypePluralOptions.includes(resourceTypeToBeLinked))
-    return undefined
 
-  return resourceTypeToBeLinked
+  return `${resourceTypeToBeLinked}s` as const
 }
 
 function getLinkedResourceLabel() {
   const resourceTypeToBeLinked = getResourceTypeToBeLinked()
+
   if (!isDefined(resourceTypeToBeLinked)) return 'Resource Type'
+  if (
+    !isObjectKeyValidator(resourceTypePluralToHumanReadablePlural)(
+      resourceTypeToBeLinked
+    )
+  )
+    return 'Resource Type'
+
   return resourceTypePluralToHumanReadablePlural[resourceTypeToBeLinked]
 }
 

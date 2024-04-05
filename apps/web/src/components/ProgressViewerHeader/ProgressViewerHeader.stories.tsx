@@ -5,8 +5,12 @@ import type { Meta } from '@storybook/react'
 import moment from 'moment'
 
 import ProgressViewerHeader from '.'
-import type {
+import {
   resourceTypePluralToHumanReadable,
+  resourceTypeToIcon,
+  resourceTypeToColor,
+} from 'src/constants/resourceTypes'
+import type {
   ResourceTypePlural,
   ResourceType,
 } from 'src/constants/resourceTypes'
@@ -69,6 +73,11 @@ const MODULE_ICON: Record<ResourceType, ModuleIcon> = {
     iconName: 'subnet',
     name: 'Subnet',
     bgColorIcon: getColor('tailwind.cyan.350'),
+  },
+  'virtual-host': {
+    iconName: resourceTypeToIcon['virtual-host'],
+    name: resourceTypePluralToHumanReadable['virtual-hosts'],
+    bgColorIcon: getColor(resourceTypeToColor['virtual-host']),
   },
 }
 

@@ -1,77 +1,41 @@
 import React, { useEffect, useMemo, useState } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import moment from 'moment'
 
 import type { ProgressViewerHeaderData } from 'src/components/ProgressViewerHeader'
 import ProgressViewerHeaderComponent from 'src/components/ProgressViewerHeader'
+import {
+  resourceTypeToIcon,
+  resourceTypeToColor,
+  resourceTypePluralOptions,
+  resourceTypePluralToSingular,
+} from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import useAction from 'src/services/hooks/action'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-const MODULE_ICONS = {
-  [SdkModels.ResourceType.Application]: {
-    iconName: 'devices',
-    bgColorIcon: getColor('tailwind.purple.500'),
-  },
-  [SdkModels.ResourceType.Deployment]: {
-    iconName: 'devices',
-    bgColorIcon: getColor('tailwind.purple.500'),
-  },
-  [SdkModels.ResourceType.SslCertificate]: {
-    iconName: 'devices',
-    bgColorIcon: getColor('tailwind.purple.500'),
-  },
-  [SdkModels.ResourceType.Cronjob]: {
-    iconName: 'alarmOn',
-    bgColorIcon: getColor('tailwind.yellow.700'),
-  },
-  [SdkModels.ResourceType.Daemon]: {
-    iconName: 'eye2Line',
-    bgColorIcon: getColor('tailwind.cyan.950'),
-  },
-  [SdkModels.ResourceType.NetworkRule]: {
-    iconName: 'security',
-    bgColorIcon: getColor('tailwind.orange.500'),
-  },
-  [SdkModels.ResourceType.Server]: {
-    iconName: 'server',
-    bgColorIcon: getColor('tailwind.blue.500'),
-  },
-  [SdkModels.ResourceType.Service]: {
-    iconName: 'fillGearFill',
-    bgColorIcon: getColor('tailwind.brown.400'),
-  },
-  [SdkModels.ResourceType.SshKey]: {
-    iconName: 'key',
-    bgColorIcon: getColor('tailwind.red.400'),
-  },
-  [SdkModels.ResourceType.Network]: {
-    iconName: 'network',
-    bgColorIcon: getColor('tailwind.cyan.350'),
-  },
-  [SdkModels.ResourceType.Subnet]: {
-    iconName: 'network',
-    bgColorIcon: getColor('tailwind.cyan.350'),
-  },
-}
+const MODULE_ICONS = resourceTypePluralOptions
+  .map((resourceTypePlural) => resourceTypePluralToSingular[resourceTypePlural])
+  .reduce<Record<ResourceType, ProgressViewerHeaderData['moduleIcon']>>(
+    (schema, resourceType) => ({
+      ...schema,
+      [resourceType]: {
+        iconName: resourceTypeToIcon[resourceType],
+        bgColorIcon: getColor(resourceTypeToColor[resourceType]),
+      },
+    }),
+    {} as Record<ResourceType, ProgressViewerHeaderData['moduleIcon']>
+  )
 
-const getModuleIcon = (resourceType: ResourceType | undefined) => {
-  if (resourceType) {
-    return MODULE_ICONS[resourceType]
-  }
-  return MODULE_ICONS.application
-}
-
-const getFormattedDate = (date: string | null | undefined) => {
-  if (date) {
-    return moment(date).format('MMMM DD, YYYY, HH:mm:ss')
-  }
-  return ''
-}
+const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) =>
+  isDefined(resourceType) && isObjectKeyValidator(MODULE_ICONS)(resourceType)
+    ? MODULE_ICONS[resourceType]
+    : MODULE_ICONS.application
 
 interface ProgressViewerHeaderProps {
   actionId: string
@@ -119,15 +83,13 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
     () => ({
       actionTypeHumanReadable: openedAction?.type_human_readable || '',
       moduleName: openedAction?.resource?.type_human_readable || '',
-      // TODO: remove this after virtual host support has been added
-      // @see {@link https://devopness.atlassian.net/browse/DVN-14160 | DVN-14160}
-      moduleIcon: getModuleIcon(openedAction?.resource?.type as ResourceType),
+      moduleIcon: getModuleIcon(openedAction?.resource?.type),
       registeredModuleName: openedAction?.resource?.data?.name,
       showModuleSubDescription: true,
       environmentName: openedAction?.environment?.name || '',
       status: openedAction?.status || SdkModels.ActionStatus.Pending,
       statusHumanReadable: openedAction?.status_human_readable || 'Pending',
-      startedAt: getFormattedDate(openedAction?.started_at),
+      startedAt: formatDateTime(openedAction?.started_at),
       triggeredBy: openedAction?.triggered_from?.name || '',
       successCounter: openedAction?.summary?.targets.completed || 0,
       failedCounter: openedAction?.summary?.targets.failed || 0,

@@ -2,6 +2,7 @@ import type {
   DevopnessResourceType,
   ResourceType,
 } from 'src/constants/resourceTypes'
+import { comparePaths } from 'src/helpers/comparePaths'
 import type { MODEL_OPERATIONS } from 'src/helpers/pageHelpUrl'
 import {
   PUBLIC_ROUTES,
@@ -12,7 +13,7 @@ import {
   isResourceId as isModelId,
   singularizeResourceType as singularizeModelName,
 } from 'src/helpers/pageTitle'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const NON_RESOURCE_ROUTES = [
   ...PUBLIC_ROUTES,
@@ -43,6 +44,7 @@ const RESOURCE_SETTINGS_SUFFIXES = [
   'steps',
   'deployments',
   'variables',
+  'run-pipeline',
 ]
 
 function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
@@ -77,6 +79,12 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
   // handle action details route e.g: /actions/123
   if (model === '') return undefined
 
+  // handle resource action list route e.g: /:resourceType/:resourceId/actions
+  if (lastSegment === 'actions' && isModelId(model)) {
+    lastSegment = currentPathSegments.pop() ?? model
+    model = currentPathSegments.pop() ?? ''
+  }
+
   if (
     OPERATIONS_ON_EXISTING_INSTANCE.includes(
       lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
@@ -86,6 +94,9 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
 
   // remove linked-resources data from URL: e.g model/:id/linked-resources/servers/123/unlink
   if (
+    LINKED_RESOURCES_OPERATIONS.includes(
+      model as (typeof LINKED_RESOURCES_OPERATIONS)[number]
+    ) ||
     LINKED_RESOURCES_OPERATIONS.includes(
       lastSegment as (typeof LINKED_RESOURCES_OPERATIONS)[number]
     )
@@ -119,7 +130,21 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
   return singularizeModelName(model) as ResourceType | DevopnessResourceType
 }
 
+const STATIC_URL_TO_RESOURCE_TYPE = {
+  '/profile/teams/invitations': 'user-team-invitation',
+} as const
+
 function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
+  const fixedPath = Object.keys(STATIC_URL_TO_RESOURCE_TYPE).find((paths) =>
+    comparePaths(paths, pageUrl)
+  )
+
+  if (
+    isDefined(fixedPath) &&
+    isObjectKeyValidator(STATIC_URL_TO_RESOURCE_TYPE)(fixedPath)
+  )
+    return STATIC_URL_TO_RESOURCE_TYPE[fixedPath]
+
   const currentPathSegments = pageUrl.substring(1).split('/')
 
   // strip blank segments at the end
@@ -133,7 +158,13 @@ function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
 
   if (!isDefined(lastSegment)) return undefined
 
-  while (isDefined(lastSegment) && isModelId(lastSegment))
+  while (
+    isDefined(lastSegment) &&
+    (isModelId(lastSegment) ||
+      LINKED_RESOURCES_OPERATIONS.includes(
+        lastSegment as (typeof LINKED_RESOURCES_OPERATIONS)[number]
+      ))
+  )
     lastSegment = currentPathSegments.pop()
 
   return (
