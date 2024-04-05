@@ -196,7 +196,6 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => [
           { label: 'Project resources', list: [] },
         ],
         submenu: {
-          settings: false,
           edit: true,
           remove: false,
         },

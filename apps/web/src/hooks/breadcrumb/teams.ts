@@ -196,7 +196,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
           },
         ],
         submenu: {
-          settings: false,
           edit: true,
           remove: true,
         },
@@ -536,7 +535,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
           },
         ],
         submenu: {
-          settings: false,
           edit: false,
           remove: true,
         },

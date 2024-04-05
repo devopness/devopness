@@ -323,7 +323,6 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: false,
             edit: true,
             remove: true,
           },

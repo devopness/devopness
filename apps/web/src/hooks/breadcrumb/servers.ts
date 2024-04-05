@@ -372,7 +372,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           submenu: {
             deploy: true,
             actions: false,
-            settings: false,
             edit: true,
             remove: true,
           },
@@ -578,7 +577,6 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: false,
             edit: true,
             remove: true,
           },

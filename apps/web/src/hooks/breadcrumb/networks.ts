@@ -507,7 +507,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: false,
             edit: true,
             remove: true,
           },
@@ -1712,7 +1711,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           submenu: {
             deploy: true,
             actions: false,
-            settings: false,
             edit: true,
             remove: true,
           },

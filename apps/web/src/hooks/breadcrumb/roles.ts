@@ -217,7 +217,6 @@ const rolesBreadcrumb = (): BreadcrumbList[] => [
           },
         ],
         submenu: {
-          settings: false,
           edit: isDefined(role) && !role.is_predefined,
           remove: isDefined(role) && !role.is_predefined,
         },

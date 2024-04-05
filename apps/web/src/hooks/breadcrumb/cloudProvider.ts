@@ -84,7 +84,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
 
         submenu: {
-          settings: false,
           edit: false,
           remove: true,
         },

@@ -85,10 +85,6 @@ type CrudButtonsProps = {
   settings?: Pick<SubmenuButton, 'errors'> & {
     archive?: boolean
     unarchive?: boolean
-    pipelines?: boolean
-    linked_resources?: boolean
-    configuration_files?: boolean
-    variables?: boolean
   }
   edit?: SubmenuButton
   remove?: SubmenuButton
@@ -387,26 +383,6 @@ function CrudButtons({
             }}
             items={(
               [
-                {
-                  key: 'pipelines',
-                  label: 'Pipelines',
-                  onClick: () => navigateCallback('pipelines'),
-                },
-                {
-                  key: 'linked_resources',
-                  label: 'Linked resources',
-                  onClick: () => navigateCallback('linked-resources'),
-                },
-                {
-                  key: 'configuration_files',
-                  label: 'Configuration files',
-                  onClick: () => navigateCallback('files'),
-                },
-                {
-                  key: 'variables',
-                  label: 'Variables',
-                  onClick: () => navigateCallback('variables'),
-                },
                 {
                   key: 'archive',
                   label: 'Archive',

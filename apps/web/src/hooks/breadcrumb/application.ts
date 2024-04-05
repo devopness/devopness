@@ -633,7 +633,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           submenu: {
             deploy: true,
             actions: false,
-            settings: false,
             edit: true,
             remove: true,
           },
@@ -895,7 +894,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           submenu: {
             deploy: true,
             actions: false,
-            settings: false,
             edit: true,
             remove: true,
           },
@@ -1332,7 +1330,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           submenu: {
             deploy: true,
             actions: false,
-            settings: false,
             edit: true,
             remove: true,
           },
@@ -2073,7 +2070,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             actions: {
               previousActions: true,
             },
-            settings: false,
             edit: true,
             remove: true,
           },
