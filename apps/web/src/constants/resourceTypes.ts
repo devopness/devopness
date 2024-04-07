@@ -268,6 +268,25 @@ const resourceTypePluralToSdkModel = {
   'virtual-hosts': SdkModels.ResourceType.VirtualHost,
 } as const satisfies Record<ResourceTypePlural, ResourceType>
 
+/**
+ * Mapper to access data returned in getEnvironment for a ResourceType
+ *
+ * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment | getEnvironment}
+ */
+const resourceTypeToGetEnvironmentResponse = {
+  network: 'networks',
+  server: 'servers',
+  application: 'applications',
+  service: 'services',
+  'ssh-key': 'ssh_keys',
+  cronjob: 'cron_jobs',
+  daemon: 'daemons',
+  'network-rule': 'network_rules',
+  'virtual-host': 'virtual_hosts',
+} as const satisfies {
+  [key in ResourceType]?: string
+}
+
 const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
   .map((resourceType) =>
     resourceType !== 'deployment' ? `${resourceType}s` : undefined
@@ -290,4 +309,5 @@ export {
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSdkModel,
   resourceTypePluralOptions,
+  resourceTypeToGetEnvironmentResponse,
 }

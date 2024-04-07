@@ -3,10 +3,12 @@ import React, { useMemo, useState } from 'react'
 import Card from 'src/components/Card'
 import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
+  resourceTypeToGetEnvironmentResponse,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
@@ -74,7 +76,7 @@ const ENVIRONMENT_MODULES = [
   'daemon',
   'network-rule',
   'virtual-host',
-] as const
+] as const satisfies ResourceType[]
 
 interface EnvironmentModulesPageProps {
   projectId: string
@@ -124,6 +126,7 @@ function EnvironmentModulesPage({
     () =>
       ENVIRONMENT_MODULES.map((resourceType) => {
         const resourceTypePlural = `${resourceType}s` as const
+        const resourceTypeAccessor = resourceTypeToGetEnvironmentResponse[resourceType]
 
         return {
           icon: resourceTypeToIcon[resourceType],
@@ -143,8 +146,8 @@ function EnvironmentModulesPage({
           ]),
           indicator:
             isDefined(environment) &&
-            isObjectKeyValidator(environment)(resourceTypePlural)
-              ? environment[resourceTypePlural].length
+            isObjectKeyValidator(environment)(resourceTypeAccessor)
+              ? environment[resourceTypeAccessor].length
               : 0,
         }
       }),
