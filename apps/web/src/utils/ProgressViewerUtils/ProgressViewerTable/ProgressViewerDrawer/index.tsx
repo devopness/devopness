@@ -10,6 +10,7 @@ import {
 } from './styled'
 import type { CardProps } from 'src/components/Card'
 import Card from 'src/components/Card'
+import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
   resourceTypePluralOptions,
   resourceTypePluralToSingular,
@@ -18,8 +19,10 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import useLocation from 'src/hooks/useLocation'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type DrawerContainerProps = {
   active: boolean
@@ -90,6 +93,18 @@ const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
   return resourceModule
 }
 
+function getIndicatorIcon(status: SdkModels.ActionStatus) {
+  const iconName = isObjectKeyValidator(actionStatusToIcon)(status)
+    ? actionStatusToIcon[status]
+    : 'more'
+  const iconColor = isObjectKeyValidator(actionStatusToColor)(status)
+    ? actionStatusToColor[status]
+    : undefined
+  const iconSize = status === 'in-progress' ? 2 : 14
+
+  return iconLoader(iconName, iconSize, iconColor)
+}
+
 const mountListRelatedActions = (
   relatedActions: SdkModels.Action['children'],
   typeOfRelatedActions: 'parent' | 'children'
@@ -116,6 +131,8 @@ const mountListRelatedActions = (
       const actionButtonTooltip = isParent
         ? 'The current action was triggered by this action'
         : 'This action was triggered by the current action'
+      const indicator = getIndicatorIcon(status)
+      const indicatorColor = getColor(actionStatusToColor[status])
 
       return {
         id,
@@ -127,6 +144,8 @@ const mountListRelatedActions = (
         subtitle,
         typeOfRelatedActions,
         actionButtonTooltip,
+        indicator,
+        indicatorColor,
       }
     }
   )
@@ -135,26 +154,19 @@ const mountListRelatedActions = (
 }
 
 function ListCards({ relatedActions }: ListCardsProps) {
-  const { navigate } = useLocation()
-
-  const handleNavigateTo = (modulePath: string) => () => {
-    navigate(modulePath)
-  }
-
   return (
     <React.Fragment>
-      {relatedActions.map((action) => (
+      {relatedActions.map(({ id: actionId, ...action }) => (
         <Card
-          key={`${action.title}_${action.id}`}
-          title={action.title}
-          subtitle={action.subtitle}
-          icon={action.icon}
-          headerBackgroundColor={action.headerBackgroundColor}
-          headerBorderBottomColor={action.headerBorderBottomColor}
-          avatarWrapperBackgroundColor={action.avatarWrapperBackgroundColor}
-          onClickView={handleNavigateTo(`/actions/${action.id}`)}
+          {...action}
+          key={`${action.title}_${actionId}`}
+          viewUrl={joinPaths([
+            '/',
+            'actions',
+            String(actionId) as ':actionId',
+          ])}
           actionButton={action.typeOfRelatedActions}
-          actionButtonTooltip={action.actionButtonTooltip}
+          showIndicator
           showViewButton
           showActionButton
         />

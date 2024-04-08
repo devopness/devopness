@@ -12,7 +12,6 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { IF } from 'src/helpers/conditions'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import type { NavigateHistoryProps } from 'src/hooks/useLocation'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
@@ -34,12 +33,6 @@ interface ListCardsProps {
 }
 
 function ListCards({ teamsCardData }: ListCardsProps) {
-  const { navigate }: NavigateHistoryProps = useLocation()
-
-  const navigateTo = (modulePath: string) => () => {
-    navigate(modulePath)
-  }
-
   return (
     <React.Fragment>
       {teamsCardData.map((teamCardData: TeamCardData) => (
@@ -50,7 +43,7 @@ function ListCards({ teamsCardData }: ListCardsProps) {
           hideSubtitle
           icon="mdGroup"
           key={teamCardData.title}
-          onClickView={navigateTo(teamCardData.pathViewModules)}
+          viewUrl={teamCardData.pathViewModules}
           showViewButton
           title={teamCardData.title}
         />

@@ -39,12 +39,6 @@ interface ListCardsProps {
 }
 
 function ListCards({ environmentsCardData }: ListCardsProps) {
-  const { navigate } = useLocation()
-
-  const navigateTo = (modulePath: string) => () => {
-    navigate(modulePath)
-  }
-
   return (
     <React.Fragment>
       {environmentsCardData.map(
@@ -58,7 +52,7 @@ function ListCards({ environmentsCardData }: ListCardsProps) {
             headerBackgroundColor={getColor('lightEnvironment')}
             headerBorderBottomColor={getColor('tailwind.orange.600')}
             showViewButton
-            onClickView={navigateTo(environmentCardData.pathViewModules)}
+            viewUrl={environmentCardData.pathViewModules}
             icon="cubes"
           />
         )

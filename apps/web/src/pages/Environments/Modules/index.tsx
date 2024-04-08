@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react'
 
 import Card from 'src/components/Card'
-import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
@@ -12,6 +11,7 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
@@ -41,6 +41,13 @@ function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
     navigate(modulePath)
   }
 
+  const indicatorElement = isLoadingCount
+    ? iconLoader('loading', 2, 'tailwind.gray.400')
+    : undefined
+  const indicatorColor = isLoadingCount
+    ? getColor('tailwind.gray.400')
+    : undefined
+
   return (
     <React.Fragment>
       {environmentModules.map((environmentModule) => (
@@ -51,11 +58,12 @@ function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
           avatarWrapperBackgroundColor={environmentModule.color}
           headerBackgroundColor={environmentModule.backgroundColor}
           headerBorderBottomColor={environmentModule.color}
-          showIndicator={!isLoadingCount}
+          showIndicator
           showViewButton
           showActionButton
-          indicator={environmentModule.indicator}
-          onClickView={handleNavigateTo(environmentModule.pathRight)}
+          indicator={indicatorElement ?? environmentModule.indicator}
+          indicatorColor={indicatorColor}
+          viewUrl={environmentModule.pathRight}
           onClickAction={handleNavigateTo(environmentModule.pathLeft)}
           icon={environmentModule.icon}
           actionButton="add"
@@ -126,7 +134,8 @@ function EnvironmentModulesPage({
     () =>
       ENVIRONMENT_MODULES.map((resourceType) => {
         const resourceTypePlural = `${resourceType}s` as const
-        const resourceTypeAccessor = resourceTypeToGetEnvironmentResponse[resourceType]
+        const resourceTypeAccessor =
+          resourceTypeToGetEnvironmentResponse[resourceType]
 
         return {
           icon: resourceTypeToIcon[resourceType],
@@ -156,15 +165,6 @@ function EnvironmentModulesPage({
       environment,
     ]
   )
-
-  if (isLoading)
-    return (
-      <CardContainer>
-        {Array.from(Array(ENVIRONMENT_MODULES.length)).map((_, index) => (
-          <CardLoading key={`cardloading_${index}`} />
-        ))}
-      </CardContainer>
-    )
 
   return (
     <CardContainer>

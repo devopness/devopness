@@ -98,7 +98,7 @@ export const Grid = styled.div<GridProps>`
 export const Indicator = styled.span<IndicatorProps>`
   font-size: 16px;
   font-weight: bold;
-  color: ${getColor('secondary')};
+  color: ${({ color }) => color ?? getColor('tailwind.blue.950')};
   text-align: right;
   grid-area: indicator;
   visibility: ${(props) => (props.visible ? 'visible' : 'hidden')};

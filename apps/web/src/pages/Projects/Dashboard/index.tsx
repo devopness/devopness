@@ -8,6 +8,7 @@ import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 export interface DashboardProjectsProps {
   projectId: number
@@ -48,7 +49,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
       ) : (
         <CardContainer>
           <Card
-            id='project_card_0'
+            id="project_card_0"
             key="environments"
             title="Environments"
             avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
@@ -57,7 +58,12 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             onClickAction={() =>
               navigate(`/projects/${projectId}/environments/add/`)
             }
-            onClickView={() => navigate(`/projects/${projectId}/environments/`)}
+            viewUrl={joinPaths([
+              '/',
+              'projects',
+              String(projectId) as ':projectId',
+              'environments',
+            ])}
             showActionButton
             headerBackgroundColor={getColor('lightEnvironment')}
             headerBorderBottomColor={getColor('tailwind.orange.600')}
@@ -65,7 +71,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             hideSubtitle
           />
           <Card
-            id='project_card_1'
+            id="project_card_1"
             key="teams"
             title="Teams"
             icon="mdGroup"
@@ -75,12 +81,17 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             actionButton="add"
             showViewButton
             onClickAction={() => navigate(`/projects/${projectId}/teams/add/`)}
-            onClickView={() => navigate(`/projects/${projectId}/teams/`)}
+            viewUrl={joinPaths([
+              '/',
+              'projects',
+              String(projectId) as ':projectId',
+              'teams',
+            ])}
             showActionButton
             hideSubtitle
           />
           <Card
-            id='project_card_2'
+            id="project_card_2"
             key="roles"
             title="Roles"
             icon="filledCheck"
@@ -90,7 +101,12 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             actionButton="add"
             showViewButton
             onClickAction={() => navigate(`/projects/${projectId}/roles/add/`)}
-            onClickView={() => navigate(`/projects/${projectId}/roles/`)}
+            viewUrl={joinPaths([
+              '/',
+              'projects',
+              String(projectId) as ':projectId',
+              'roles',
+            ])}
             showActionButton
             hideSubtitle
           />

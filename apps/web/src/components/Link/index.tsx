@@ -17,7 +17,7 @@ export interface LinkProps
   className?: string
   tabIndex?: number | undefined
   target?: '_blank' | '_self'
-  isExternalUrl: boolean
+  isExternalUrl?: boolean
 }
 
 export default function Link({
@@ -31,7 +31,7 @@ export default function Link({
   to,
   className,
   tabIndex = undefined,
-  isExternalUrl,
+  isExternalUrl = false,
   ...props
 }: LinkProps) {
   const ICON_SIZE = Number(fontSize.slice(0, 2))

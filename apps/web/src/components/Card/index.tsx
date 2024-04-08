@@ -1,10 +1,5 @@
 import React from 'react'
 
-import type { IconType } from '../../helpers/iconLoader'
-import iconLoader from '../../helpers/iconLoader'
-import { getColor } from '../../helpers/theme'
-import Button, { ButtonType } from '../Button'
-import Tooltip from '../Tooltip'
 import {
   Container,
   AvatarWrapper,
@@ -18,24 +13,39 @@ import {
   LetterAvatar,
   IconContent,
 } from './styled'
+import Button, { ButtonType } from 'src/components/Button'
+import Link from 'src/components/Link'
+import Tooltip from 'src/components/Tooltip'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 
 interface CardProps {
   id?: string
   title: string
+  avatarWrapperBackgroundColor: string
   headerBackgroundColor?: string
   headerBorderBottomColor?: string
-  avatarWrapperBackgroundColor: string
-  indicator?: number
+  indicator?: number | React.ReactNode
+  indicatorColor?: string
   subtitle?: string
   showIndicator?: boolean
   showActionButton?: boolean
   showViewButton?: boolean
   icon?: IconType
-  onClickView?: (event: React.MouseEvent<HTMLButtonElement>) => void
+  viewUrl?: string
   onClickAction?: (event: React.MouseEvent<HTMLButtonElement>) => void
   hideSubtitle?: boolean
   actionButton?: IconType
   actionButtonTooltip?: string
+}
+
+function handleIndicator(indicator: CardProps['indicator']) {
+  if (indicator === undefined) return undefined
+
+  if (typeof indicator === 'number' && indicator > 99) return '+99'
+
+  return indicator
 }
 
 function Card(props: CardProps) {
@@ -63,10 +73,11 @@ function Card(props: CardProps) {
               <Title>{props.title}</Title>
             </Tooltip>
           </EllipsisColor>
-          <Indicator visible={props.showIndicator}>
-            {props.indicator !== undefined && props.indicator < 100
-              ? props.indicator
-              : '+99'}
+          <Indicator
+            color={props.indicatorColor}
+            visible={props.showIndicator}
+          >
+            {handleIndicator(props.indicator)}
           </Indicator>
           <Tooltip
             title={`${props.subtitle}`}
@@ -91,13 +102,14 @@ function Card(props: CardProps) {
         )}
 
         {props.showViewButton && (
-          <Button
-            noMargin
-            buttonType={ButtonType.Borderless}
-            onClick={props.onClickView}
-          >
-            VIEW
-          </Button>
+          <Link to={props.viewUrl}>
+            <Button
+              noMargin
+              buttonType={ButtonType.Borderless}
+            >
+              VIEW
+            </Button>
+          </Link>
         )}
       </Footer>
     </Container>

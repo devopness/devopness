@@ -21,17 +21,16 @@ interface ListCardsProps {
 }
 
 function ListCards({ projects }: ListCardsProps) {
-  const { navigate } = useLocation()
   const { profile } = useProfile()
 
   const currentUser: SdkModels.User | null = profile.data
 
-  const handleOpenProject = (projectId: number) => () => {
+  const handleOpenProject = (projectId: number) => {
     const project = projects.find((element) => element.id === projectId)
 
-    currentUser?.id === project?.created_by_user?.id
-      ? navigate(`/projects/${projectId}/`)
-      : navigate(`/projects/${projectId}/environments/`)
+    return currentUser?.id === project?.created_by_user?.id
+      ? `/projects/${projectId}/`
+      : `/projects/${projectId}/environments/`
   }
 
   return (
@@ -43,7 +42,7 @@ function ListCards({ projects }: ListCardsProps) {
           title={project.name}
           subtitle={`Owner: ${project.created_by_user?.name}`}
           avatarWrapperBackgroundColor={getMiniCardBackground(key)}
-          onClickView={handleOpenProject(project.id)}
+          viewUrl={handleOpenProject(project.id)}
           showViewButton
         />
       ))}

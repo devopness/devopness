@@ -1,14 +1,42 @@
 import React from 'react'
 
-import type { ComponentStory } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 
-import Container from '../Forms/Container'
 import Card from './'
 import CardLoading from './Loading'
+import Container from 'src/components/Forms/Container'
 import { iconList } from 'src/helpers/iconLoader'
+
+type Story = StoryObj<React.ComponentPropsWithoutRef<typeof Card>>
+
+const Default: Story = {
+  args: {
+    showIndicator: true,
+    indicator: 3,
+    headerBackgroundColor: '#FFF',
+    headerBorderBottomColor: '#FFF',
+    hideSubtitle: false,
+    avatarWrapperBackgroundColor: '#FFC03B',
+    showActionButton: true,
+    showViewButton: true,
+    title: 'Example Network Rules',
+    subtitle: 'Updated July 15, 2020',
+    viewUrl: 'https://app.devopness.com',
+  },
+}
+
+const Loading: Story = {
+  render: () => (
+    <Container>
+      <CardLoading />
+    </Container>
+  ),
+}
 
 const availableIcons = iconList.map((icon) => icon.accessor)
 
+export { Default, Loading }
+// eslint-disable-next-line import/no-default-export
 export default {
   title: 'Card',
   component: Card,
@@ -39,40 +67,17 @@ export default {
       },
     },
   },
-}
-
-const Template: ComponentStory<typeof Card> = (args) => {
-  return (
+  render: (args) => (
     <Container>
       <Card
-        onClickView={() => {}}
-        onClickAction={() => {}}
+        onClickAction={() => {
+          alert('action button clicked')
+        }}
         actionButton="edit"
+        title="Card"
+        avatarWrapperBackgroundColor="primary"
         {...args}
       />
     </Container>
-  )
-}
-
-export const Default = Template.bind({})
-
-Default.args = {
-  showIndicator: true,
-  indicator: 3,
-  headerBackgroundColor: '#FFF',
-  headerBorderBottomColor: '#FFF',
-  hideSubtitle: false,
-  avatarWrapperBackgroundColor: '#FFC03B',
-  showActionButton: true,
-  showViewButton: true,
-  title: 'Example Network Rules',
-  subtitle: 'Updated July 15, 2020',
-}
-
-const LoadingTemplate = () => (
-  <Container>
-    <CardLoading />
-  </Container>
-)
-
-export const Loading: ComponentStory<typeof Card> = LoadingTemplate.bind({})
+  ),
+} as Meta<typeof Card>
