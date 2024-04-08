@@ -38,10 +38,7 @@ const makeServerCreateDataForSelfHosted = (
   hostname: formData.hostname,
   ip_address: formData.ip_address,
   ssh_port: formData.ssh_port,
-  max_parallel_actions:
-    formData.maxParallelActions === ''
-      ? undefined
-      : Number(formData.maxParallelActions),
+  max_parallel_actions: 2,
   blueprint: [],
   provision_input: {
     cloud_service_code: formData.cloud_service
@@ -56,10 +53,7 @@ const makeServerCreateDataForCSP = (
 ): SdkModels.ServerEnvironmentCreate => ({
   hostname: formData.hostname,
   blueprint: [],
-  max_parallel_actions:
-    formData.maxParallelActions === ''
-      ? undefined
-      : Number(formData.maxParallelActions),
+  max_parallel_actions: 2,
   provision_input: {
     credential_id: formData.credential_id.value as number,
     subnet_id: formData.subnet?.value?.id,
@@ -243,7 +237,6 @@ function AddServer() {
         'serverOs',
         'servername',
         'hostname',
-        'maxParallelActions',
         'os_version_code',
       ],
     },

@@ -3,8 +3,6 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
-import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (serverId: number) =>
@@ -18,8 +16,6 @@ export default function useServer(
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { notifyError, notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
@@ -62,25 +58,16 @@ export default function useServer(
     )
   }
 
-  const callbackErrorDefault = (response: SdkExceptions.ApiError<any>) => {
-    notifyError(response.message)
-  }
-
   const update = async (
     serverId: number,
     data: SdkModels.ServerUpdate,
     callbackSuccess?: apiMutateParameters[1],
     callbackError?: apiMutateParameters[2]
   ) => {
-    const callbackSuccessDefault = () => {
-      notifySuccess('Operation completed successfully.')
-      navigate('../')
-    }
-
     apiMutate(
       () => devopnessApi.servers.updateServer(serverId, data),
-      callbackSuccessDefault || callbackSuccess,
-      callbackErrorDefault || callbackError
+      callbackSuccess,
+      callbackError
     )
   }
 

@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo } from 'react'
-import type { Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { FieldWrapper, MultipleFieldWrapper } from '../styled'
@@ -50,24 +49,6 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
   const handleChangeHostName = (serverName: string) => {
     const convertToHostname = servers.convertToHostname(serverName)
     handleSetValue('hostname', convertToHostname)
-  }
-
-  const validateMaxParallelActions: Validate = (value) => {
-    const minValue = 0
-    const maxValue = 65535
-    const parsedValue = Number(value || 0)
-    const notInteger = !Number.isInteger(parsedValue)
-
-    if (parsedValue < minValue) {
-      return `Value must be greater than or equal to ${minValue}`
-    }
-    if (parsedValue > maxValue) {
-      return `Value must be less than or equal to ${maxValue}`
-    }
-    if (notInteger) {
-      return 'Value must be an integer'
-    }
-    return true
   }
 
   const watchServername = watch('servername', '')
@@ -209,24 +190,6 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
         error={formState.errors?.hostname}
         inputref={register({ required: true })}
         readOnly
-      />
-      <Label
-        value="Max parallel actions"
-        help
-        helpValue="Maximum number of actions that can run in parallel on this server through Devopness pipelines.
-        '0' means no limit of simultaneous actions.
-        '1' means a single action will be started at a time to run on this server.
-        Must be between 0 and 65535."
-      />
-      <Input
-        type="number"
-        name="maxParallelActions"
-        min={0}
-        max={65535}
-        defaultValue={1}
-        placeholder="0 (Unlimited), 1 (an action at a time) ... "
-        error={formState.errors?.maxParallelActions}
-        inputref={register({ validate: validateMaxParallelActions })}
       />
     </>
   )
