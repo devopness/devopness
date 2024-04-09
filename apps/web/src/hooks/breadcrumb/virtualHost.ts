@@ -25,6 +25,7 @@ const SUPPORTED_SETTINGS_PLURAL = {
   'virtual-hosts': [
     'pipelines',
     'variables',
+    'files',
   ],
 } as const satisfies {
   [resourceType in ResourceTypePlural]?: ('pipelines' | 'variables' | 'files')[]

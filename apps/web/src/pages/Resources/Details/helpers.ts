@@ -464,6 +464,7 @@ const SETTINGS_BY_RESOURCE_TYPE = {
   file: [
     'applications',
     'services',
+    'virtual-hosts',
   ],
   pipeline: [
     'applications',

@@ -20,6 +20,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 import int from 'src/utils/int'
+import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type ConfigFileFormMutateParams = ConfigFilesPageBaseParams & {
   configFileId?: string
@@ -80,7 +81,10 @@ function ConfigFileFormMutate() {
         hidden: false,
       },
       () => {
-        notifySuccess(successMessage[resourceType])
+        const message = isObjectKeyValidator(successMessage)(resourceType)
+          ? successMessage[resourceType]
+          : `Configuration file ${addEditSuccessMessage}`
+        notifySuccess(message)
         navigate(resourceDetailsPath)
       },
       (error) => {
