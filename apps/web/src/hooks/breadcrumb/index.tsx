@@ -10,6 +10,7 @@ import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type {
   DevopnessResourceType,
   ResourceType,
+  ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralToHumanReadablePlural,
@@ -676,6 +677,20 @@ function getLinkedResourceLabel() {
   return resourceTypePluralToHumanReadablePlural[resourceTypeToBeLinked]
 }
 
+function getResourceIdFromParams(
+  resourceType: ResourceTypePlural,
+  params: Params
+) {
+  if (params.resourceType === resourceType) return params.resourceId
+
+  if (params.subResourceType === resourceType) return params.subResourceId
+
+  if (params.childSubResourceType === resourceType)
+    return params.childSubResourceId
+
+  return undefined
+}
+
 export type { BreadcrumbGenerator, Route, BreadcrumbsStyleType }
 
 export {
@@ -688,4 +703,5 @@ export {
   getPipelineIdFromParams,
   getResourceTypeToBeLinked,
   getLinkedResourceLabel,
+  getResourceIdFromParams,
 }

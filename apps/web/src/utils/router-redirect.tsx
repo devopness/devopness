@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
 
+import { isDefined } from './type-guards'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 
 type RedirectProps = {
   to: string
-  alert: {
+  alert?: {
     message: string
     type: 'success' | 'error'
   }
@@ -30,12 +31,17 @@ function Redirect({ alert, to, replace, state }: RedirectProps) {
   const notificationsByType = {
     success: notifySuccess,
     error: notifyError,
-  } as const satisfies Record<typeof alert.type, (message: string) => void>
+  } as const satisfies Record<
+    NonNullable<typeof alert>['type'],
+    (message: string) => void
+  >
 
   useEffect(() => {
     navigate(to, { replace, state })
 
     return () => {
+      if (!isDefined(alert)) return
+
       notificationsByType[alert.type](alert.message)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -14,6 +14,7 @@ import {
   navigationModuleOptions,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
+  getResourceIdFromParams,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -1064,7 +1065,8 @@ export const useSshKeysBreadcrumb = (
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
-  const sshKeyId = urlParams.sshKeyId || urlParams.resourceId
+  const sshKeyId =
+    urlParams.sshKeyId || getResourceIdFromParams('ssh-keys', urlParams)
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const pipelineId = getPipelineIdFromParams({ params: urlParams })
 

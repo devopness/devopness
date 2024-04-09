@@ -69,7 +69,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             buttonType: ButtonType.OutlinedSecondary,
             onClick: navigateTo(
               joinPaths([
-                location.pathname as './',
+                location.pathname as '/projects/:id/environments/:id/:resourceType',
                 'actions',
               ])
             ),
@@ -80,19 +80,59 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             typeAction: SubMenuButtonType.Link,
             onClick: navigateTo(
               joinPaths([
-                location.pathname as './',
-                RESOURCE_TYPE_PLURAL,
+                location.pathname as '/projects/:id/environments/:id/:resourceType',
                 'add',
               ])
             ),
-            /**
-             * TODO: enable this button after DVN-14161
-             *
-             * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
-             */
-            disabled: true,
           },
         ],
+      },
+    }),
+  },
+  {
+    regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/add[/]?$`,
+    generate: ({ staticData: data, projectId, environmentId }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label:
+              resourceTypePluralToHumanReadablePlural[RESOURCE_TYPE_PLURAL],
+            onClick: navigateTo(
+              joinPaths([
+                location.pathname as '/projects/:id/environments/:id/:resourceType/add',
+                '../',
+              ])
+            ),
+            list: navigationModuleOptions(projectId, environmentId),
+            icon: {
+              name: resourceTypeToIcon[RESOURCE_TYPE],
+              bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+            },
+          },
+        ],
+        subcrumbs: [
+          {
+            label:
+              'All ' +
+              resourceTypePluralToHumanReadablePlural[
+                RESOURCE_TYPE_PLURAL
+              ].toLowerCase(),
+            list: [],
+            link: {
+              url: joinPaths([
+                location.pathname as '/projects/:id/environments/:id/:resourceType/add',
+                '../',
+              ]),
+            },
+          },
+          {
+            label: 'Add',
+            list: [],
+          },
+        ],
+        submenuButtons: [],
       },
     }),
   },
@@ -194,11 +234,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
@@ -206,7 +241,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     'add',
                   ])
                 ),
-                // */
               },
             ],
           },
@@ -216,14 +250,85 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           actions: {
             previousActions: true,
           },
-          /**
-           * TODO: enable this button after DVN-14163
-           *
-           * @see {@link https://devopness.atlassian.net/browse/DVN-14163 | DVN-14163}
-           */
-          edit: false,
+          edit: true,
           remove: true,
         },
+      },
+    }),
+  },
+  {
+    regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/edit[/]?$`,
+    generate: ({
+      staticData: data,
+      resourceName,
+      projectId,
+      environmentId,
+    }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label:
+              resourceTypePluralToHumanReadablePlural[RESOURCE_TYPE_PLURAL],
+            onClick: navigateTo(
+              joinPaths([
+                location.pathname as '/projects/:id/environments/:id/:resourceType/:id/edit',
+                '../..',
+              ])
+            ),
+            list: navigationModuleOptions(projectId, environmentId),
+            icon: {
+              name: resourceTypeToIcon[RESOURCE_TYPE],
+              bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+            },
+          },
+        ],
+        subcrumbs: [
+          {
+            label: resourceName,
+            link: {
+              url: joinPaths([
+                location.pathname as '/projects/:id/environments/:id/:resourceType/:id/edit',
+                '../',
+              ]),
+            },
+            list: [
+              {
+                label:
+                  'All ' +
+                  resourceTypePluralToHumanReadablePlural[
+                    RESOURCE_TYPE_PLURAL
+                  ].toLowerCase(),
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/edit',
+                    '../..',
+                  ])
+                ),
+              },
+              {
+                label:
+                  'Add ' +
+                  resourceTypePluralToHumanReadable[
+                    RESOURCE_TYPE_PLURAL
+                  ].toLowerCase(),
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/edit',
+                    '../..',
+                    'add',
+                  ])
+                ),
+              },
+            ],
+          },
+          {
+            label: 'Edit',
+            list: [],
+          },
+        ],
+        submenuButtons: [],
       },
     }),
   },
@@ -284,11 +389,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions',
@@ -296,7 +396,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     'add',
                   ])
                 ),
-                // */
               },
             ],
           },
@@ -366,11 +465,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/remove',
@@ -378,7 +472,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     'add',
                   ])
                 ),
-                // */
               },
             ],
           },
@@ -448,11 +541,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
@@ -460,7 +548,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     'add',
                   ])
                 ),
-                // */
               },
             ],
           },
@@ -565,11 +652,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         resourceTypePluralToHumanReadable[
                           RESOURCE_TYPE_PLURAL
                         ].toLowerCase(),
-                      disabled: true,
-                      /**
-                       * TODO: enable this button after DVN-14161
-                       *
-                       * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                       onClick: navigateTo(
                         joinPaths([
                           location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
@@ -577,7 +659,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                           'add',
                         ])
                       ),
-                      // */
                     },
                   ],
                 },
@@ -658,11 +739,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         resourceTypePluralToHumanReadable[
                           RESOURCE_TYPE_PLURAL
                         ].toLowerCase(),
-                      disabled: true,
-                      /**
-                       * TODO: enable this button after DVN-14161
-                       *
-                       * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                       onClick: navigateTo(
                         joinPaths([
                           location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
@@ -670,7 +746,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                           'add',
                         ])
                       ),
-                      // */
                     },
                   ],
                 },
@@ -797,11 +872,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         resourceTypePluralToHumanReadable[
                           RESOURCE_TYPE_PLURAL
                         ].toLowerCase(),
-                      disabled: true,
-                      /**
-                       * TODO: enable this button after DVN-14161
-                       *
-                       * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                       onClick: navigateTo(
                         joinPaths([
                           location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
@@ -809,7 +879,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                           'add',
                         ])
                       ),
-                      // */
                     },
                   ],
                 },
@@ -919,11 +988,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         resourceTypePluralToHumanReadable[
                           RESOURCE_TYPE_PLURAL
                         ].toLowerCase(),
-                      disabled: true,
-                      /**
-                       * TODO: enable this button after DVN-14161
-                       *
-                       * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                       onClick: navigateTo(
                         joinPaths([
                           location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
@@ -931,7 +995,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                           'add',
                         ])
                       ),
-                      // */
                     },
                   ],
                 },
@@ -1041,11 +1104,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         resourceTypePluralToHumanReadable[
                           RESOURCE_TYPE_PLURAL
                         ].toLowerCase(),
-                      disabled: true,
-                      /**
-                       * TODO: enable this button after DVN-14161
-                       *
-                       * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
                       onClick: navigateTo(
                         joinPaths([
                           location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
@@ -1053,7 +1111,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                           'add',
                         ])
                       ),
-                      // */
                     },
                   ],
                 },
@@ -1169,19 +1226,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
-                 onClick: navigateTo(
-                   joinPaths([
-                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps',
-                     '../../../..',
-                     'add',
-                   ])
-                 ),
-                 // */
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps',
+                    '../../../..',
+                    'add',
+                  ])
+                ),
               },
             ],
           },
@@ -1296,19 +1347,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
-                 onClick: navigateTo(
-                   joinPaths([
-                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                     '../../../../..',
-                     'add',
-                   ])
-                 ),
-                 // */
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
+                    '../../../../..',
+                    'add',
+                  ])
+                ),
               },
             ],
           },
@@ -1420,19 +1465,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
-                 onClick: navigateTo(
-                   joinPaths([
-                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/[0-9]+/remove',
-                     '../../../../../..',
-                     'add',
-                   ])
-                 ),
-                 // */
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/[0-9]+/remove',
+                    '../../../../../..',
+                    'add',
+                  ])
+                ),
               },
             ],
           },
@@ -1543,19 +1582,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
-                 onClick: navigateTo(
-                   joinPaths([
-                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/link/:resourceToLink',
-                     '../../../..',
-                     'add',
-                   ])
-                 ),
-                 // */
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/link/:resourceToLink',
+                    '../../../..',
+                    'add',
+                  ])
+                ),
               },
             ],
           },
@@ -1633,19 +1666,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   resourceTypePluralToHumanReadable[
                     RESOURCE_TYPE_PLURAL
                   ].toLowerCase(),
-                disabled: true,
-                /**
-                 * TODO: enable this button after DVN-14161
-                 *
-                 * @see {@link https://devopness.atlassian.net/browse/DVN-14161 | DVN-14161}
-                 onClick: navigateTo(
-                   joinPaths([
-                     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/:resourceType/:id/unlink',
-                     '../../../../..',
-                     'add',
-                   ])
-                 ),
-                 // */
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/:resourceType/:id/unlink',
+                    '../../../../..',
+                    'add',
+                  ])
+                ),
               },
             ],
           },

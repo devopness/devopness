@@ -302,6 +302,17 @@ const paths = {
         'edit',
       ]),
     },
+    virtual_hosts: {
+      add: joinPaths([
+        'virtual-hosts',
+        'add',
+      ]),
+      edit: joinPaths([
+        'virtual-hosts',
+        ':resourceId',
+        'edit',
+      ]),
+    },
   },
 } as const
 

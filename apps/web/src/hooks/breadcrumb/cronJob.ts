@@ -14,6 +14,7 @@ import {
   navigationModuleOptions,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
+  getResourceIdFromParams,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -1060,7 +1061,8 @@ export const useCronJobBreadcrumb = (
   profile: SdkModels.User | undefined,
   location: HistoryLocationProps
 ) => {
-  const cronJobId = urlParams.cronJobId || urlParams.resourceId
+  const cronJobId =
+    urlParams.cronJobId || getResourceIdFromParams('cronjobs', urlParams)
   const environmentId = urlParams.environmentId || urlParams.collectionId
   const pipelineId = getPipelineIdFromParams({ params: urlParams })
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)

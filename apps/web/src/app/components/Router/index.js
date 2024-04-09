@@ -46,6 +46,7 @@ import SSHKeys from 'src/pages/SSHKeys'
 import { Subnet } from 'src/pages/Subnets'
 import Teams from 'src/pages/Teams'
 import Variables from 'src/pages/Variables'
+import VirtualHost from 'src/pages/VirtualHost'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
@@ -568,6 +569,25 @@ function Router() {
                     fallback={<ViewDetailsLoading />}
                   />
 
+                  {/* Virtual Hosts */}
+                  <RouteWrapper
+                    path={paths.environments.virtual_hosts.add}
+                    Component={VirtualHost.New}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
+                  <RouteWrapper
+                    path={paths.environments.virtual_hosts.edit}
+                    Component={VirtualHost.Edit}
+                    fallback={
+                      <Container>
+                        <LoadingForm />
+                      </Container>
+                    }
+                  />
                   {/* Resource - Variables */}
                   <RouteWrapper
                     path={paths.environments.variables.add}

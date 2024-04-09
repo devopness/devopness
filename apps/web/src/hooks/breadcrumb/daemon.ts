@@ -14,6 +14,7 @@ import {
   navigationModuleOptions,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
+  getResourceIdFromParams,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -1059,7 +1060,8 @@ export const useDaemonsBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const daemonId = urlParams.daemonId || urlParams.resourceId
+  const daemonId =
+    urlParams.daemonId || getResourceIdFromParams('daemons', urlParams)
   const pipelineId = getPipelineIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)

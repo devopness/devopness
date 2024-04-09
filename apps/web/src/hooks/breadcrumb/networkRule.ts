@@ -14,6 +14,7 @@ import {
   navigationModuleOptions,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
+  getResourceIdFromParams,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
@@ -1147,7 +1148,9 @@ export const useNetworkRuleBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const networkRuleId = urlParams.networkRuleId || urlParams.resourceId
+  const networkRuleId =
+    urlParams.networkRuleId ||
+    getResourceIdFromParams('network-rules', urlParams)
   const pipelineId = getPipelineIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
