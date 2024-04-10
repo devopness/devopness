@@ -92,6 +92,7 @@ function EditStep({ server }: EditStepProps) {
         removeArrows
         error={errors?.ssh_port}
         inputref={register({ required: true })}
+        readOnly={server?.provider_name !== 'self-hosted'}
         defaultValue={server?.ssh_port}
       />
 
