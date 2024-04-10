@@ -20,7 +20,7 @@ import { isDefined } from 'src/utils/type-guards'
 type ConfigurationStepFormData = {
   application?: NestedValue<OptionProps<number | 'redirect'>>
   root_directory: string
-  forward_server_address: string
+  forward_server_address?: string
 }
 
 type ConfigurationStepPageProps = {
@@ -163,7 +163,7 @@ function ConfigurationStep({
         name="forward_server_address"
         placeholder="http://localhost:3000"
         error={formState.errors?.forward_server_address}
-        inputref={register({ required: true })}
+        inputref={register()}
         defaultValue={virtualHost?.forward_server_address}
       />
     </>

@@ -43,7 +43,7 @@ function ReviewStep() {
       />
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
-          content={`Hostname: ${formValues.hostname}`}
+          content={`Hostname: ${formValues.name}`}
           icon={resourceTypeToIcon[RESOURCE_TYPE]}
           iconBackgroundColor={getColor(
             resourceTypeToBackgroundColor[RESOURCE_TYPE]

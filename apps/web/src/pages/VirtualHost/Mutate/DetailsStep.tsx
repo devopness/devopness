@@ -18,7 +18,7 @@ type DetailsStepFormData = {
   type: NestedValue<
     OptionProps<(typeof virtualHostTypeOptions)[number]['value']>
   >
-  hostname: string
+  name: string
 }
 
 type DetailsStepPageProps = {
@@ -77,16 +77,15 @@ function DetailsStep({ virtualHost }: DetailsStepPageProps) {
       />
       <Input
         type="text"
-        key="hostname"
-        name="hostname"
+        key="name"
+        name="name"
         placeholder={
           formValues.type?.value === 'ip-based'
             ? '32.211.239.97'
             : 'www.my-awesome-application.com'
         }
-        error={formState.errors?.hostname}
+        error={formState.errors?.name}
         inputref={register({ required: true })}
-        readOnly={isDefined(virtualHost)}
         defaultValue={virtualHost?.name}
       />
     </>

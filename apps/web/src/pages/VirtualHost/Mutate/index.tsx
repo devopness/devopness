@@ -101,7 +101,7 @@ function MutateVirtualHostForm() {
             ? formData.application?.value
             : undefined,
         type: formData.type.value,
-        name: formData.hostname,
+        name: formData.name,
         root_directory: formData.root_directory,
         forward_server_address: formData.forward_server_address,
       },
@@ -123,7 +123,7 @@ function MutateVirtualHostForm() {
       component: <DetailsStep virtualHost={virtualHost} />,
       validateFields: [
         'type',
-        'hostname',
+        'name',
       ],
     },
     {
