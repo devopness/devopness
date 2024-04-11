@@ -12,7 +12,7 @@ interface CustomButton {
 interface StyledProps {
   noMargin?: boolean
   noPadding?: boolean
-  typeSize?: string
+  typeSize: 'default' | 'medium'
   buttonType?: string
   custom?: CustomButton
   icon?: boolean
@@ -66,7 +66,7 @@ const getBorderColor = (buttonType?: string, custom?: CustomButton) => {
   }
 }
 
-const getBorderWidth = (typeSize?: string) => {
+const getBorderWidth = (typeSize: StyledProps['typeSize']) => {
   switch (typeSize) {
     case 'medium':
       return 1
@@ -75,7 +75,7 @@ const getBorderWidth = (typeSize?: string) => {
   }
 }
 
-const getTypeSize = (typeSize?: string) => {
+const getTypeSize = (typeSize: StyledProps['typeSize']) => {
   switch (typeSize) {
     case 'medium':
       return '27px'

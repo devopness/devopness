@@ -24,7 +24,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * By default the button component is 34px high, the "typeSize" property contains
    * the "medium" variation that changes to 27px
    * */
-  typeSize?: string
+  typeSize?: 'default' | 'medium'
   /**
    * Icon name */
   icon?: IconType
@@ -74,6 +74,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * By default the icon component is 16px high, use this prop to customize "iconSize"
    * */
   iconSize?: number
+  /**
+   * By default the icon color is primary, use this prop to customize "iconColor"
+   * */
+  iconColor?: ReturnType<typeof getColor>
 }
 
 const getTextColor = (buttonType?: string) => {
@@ -89,7 +93,7 @@ const getTextColor = (buttonType?: string) => {
 
 function Button({
   type,
-  typeSize,
+  typeSize = 'default',
   buttonType,
   color,
   backgroundColor,
@@ -105,6 +109,7 @@ function Button({
   noIconMargin,
   noPointerEvents,
   iconSize,
+  iconColor,
   ...props
 }: ButtonProps) {
   const handleLoadingAndIcons = ({
@@ -137,7 +142,7 @@ function Button({
           noIconMargin={noIconMargin}
           iconSize={iconSize ?? DEFAULT_ICON_SIZE}
         >
-          {iconLoader(icon, iconSize ?? DEFAULT_ICON_SIZE)}
+          {iconLoader(icon, iconSize ?? DEFAULT_ICON_SIZE, iconColor)}
         </ContentIcon>
       )
     }

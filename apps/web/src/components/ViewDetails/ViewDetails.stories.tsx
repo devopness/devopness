@@ -20,6 +20,7 @@ export default {
           {
             label: 'name',
             value: 'network-with-subnet',
+            hidden: true,
           },
           {
             label: 'domain',

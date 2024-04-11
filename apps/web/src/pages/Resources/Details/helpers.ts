@@ -50,6 +50,7 @@ const resourceTypeSection = [
       return {
         label: 'value',
         value: data.value,
+        hidden: true,
       }
     }
     return undefined

@@ -13,6 +13,7 @@ interface PropsStyled {
 
 export const Container = styled.div`
   display: flex;
+  flex: 1;
   flex-direction: column;
   font-family: ${getFont('robotoDefault')};
   font-size: 16px;

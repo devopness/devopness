@@ -36,7 +36,7 @@ export const Paragraph = styled.p`
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
   gap: 0.125rem;
-  align-items: center;
+  align-items: start;
 `
 
 export const Label = styled.label`

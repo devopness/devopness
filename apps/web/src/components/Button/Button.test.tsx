@@ -28,7 +28,7 @@ describe('Button', () => {
     const typeSizes = [
       { typeSize: 'default', height: '34px' },
       { typeSize: 'medium', height: '27px' },
-    ]
+    ] as const
 
     it.each(typeSizes)(
       'with primary type (typeSize: $typeSize)',
