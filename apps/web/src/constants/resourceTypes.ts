@@ -293,6 +293,60 @@ const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
   )
   .filter(isDefined) as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
+const resourceTypePluralToSettingsList = {
+  applications: [
+    'variables',
+    'files',
+    'pipelines',
+  ],
+  'ssl-certificates': [
+    'pipelines',
+  ],
+  servers: [
+    'pipelines',
+  ],
+  'network-rules': [
+    'pipelines',
+  ],
+  cronjobs: [
+    'pipelines',
+  ],
+  'ssh-keys': [
+    'pipelines',
+  ],
+  daemons: [
+    'pipelines',
+  ],
+  services: [
+    'variables',
+    'files',
+    'pipelines',
+  ],
+  networks: [
+    'pipelines',
+  ],
+  subnets: [
+    'pipelines',
+  ],
+  'virtual-hosts': [
+    'variables',
+    'files',
+    'pipelines',
+  ],
+} as const satisfies {
+  [settingName in ResourceTypePlural]: Extract<
+    DevopnessResourceTypePlural,
+    'pipelines' | 'variables' | 'files'
+  >[]
+}
+
+const resourceTypePluralWithEditDisabled = [
+  'services',
+  'networks',
+  'subnets',
+  'ssl-certificates',
+] satisfies ResourceTypePlural[] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
+
 export type {
   ResourceType,
   ResourceTypePlural,
@@ -310,4 +364,6 @@ export {
   resourceTypePluralToSdkModel,
   resourceTypePluralOptions,
   resourceTypeToGetEnvironmentResponse,
+  resourceTypePluralToSettingsList,
+  resourceTypePluralWithEditDisabled,
 }

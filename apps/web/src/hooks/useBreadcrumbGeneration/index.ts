@@ -43,7 +43,7 @@ import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/so
 import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
 import { breadcrumb as teamInvitationsBreadcrumbs } from 'src/hooks/breadcrumb/teamInvitation'
 import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
-import { breadcrumb as virtualHostBreadcrumbs } from 'src/hooks/breadcrumb/virtualHost'
+import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
 import { useRoutes } from 'src/redux/routes'
@@ -248,11 +248,26 @@ type breadcrumbResourceType = Parameters<
   typeof getStaticData
 >[0]['resourceType']
 
+/**
+ * List of resource types to create breadcrumb from generic template
+ */
+const resourceTypePluralList = [
+  'virtual-hosts',
+] as const satisfies ResourceTypePlural[]
+
 const BREADCRUMBS = cloudProviderBreadcrumbs.concat(
   sourceProviderBreadcrumbs,
   teamInvitationsBreadcrumbs,
   billingBreadcrumbs,
-  virtualHostBreadcrumbs
+  resourceTypePluralList
+    .map((resourceTypePlural) =>
+      createBreadcrumbForResourceType(resourceTypePlural)
+    )
+    .reduce(
+      (resourceTypeBreadcrumbs, breadcrumb) =>
+        resourceTypeBreadcrumbs.concat(breadcrumb),
+      []
+    )
 )
 
 function getResourceType(pathname: string) {

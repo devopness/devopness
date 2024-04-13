@@ -1,0 +1,1 @@
+export { createBreadcrumbForResourceType } from './createBreadcrumbForResourceType'
