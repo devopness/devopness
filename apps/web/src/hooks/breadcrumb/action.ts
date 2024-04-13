@@ -17,6 +17,8 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import useAction from 'src/services/hooks/action'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
+import { joinPaths } from 'src/utils/joinPaths'
+import { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 
 const handleGetActionLabel = (action: SdkModels.Action) => {
   const { InProgress, Pending } = SdkModels.ActionStatus
@@ -71,7 +73,8 @@ export const getActionBreadcrumb = (
       )
 
       if (openedAction.environment) {
-        const navigateBasePathEnvironment = `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}`
+        const navigateBasePathEnvironment =
+          `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}` as '/projects/:projectId/environments/:environmentId'
 
         const actionTypeRemove =
           openedAction.type === SdkModels.ActionType.Remove
@@ -90,25 +93,46 @@ export const getActionBreadcrumb = (
         // @see {@link https://devopness.atlassian.net/browse/DVN-13799 | DVN-13799}
         const resourceTypeHumanReadable =
           openedAction.resource.type === 'ssl-certificate'
-            ? 'application'
-            : openedAction.resource.type_human_readable.toLowerCase()
+            ? 'Application'
+            : openedAction.resource.type_human_readable
         // Add 's' to resource type to make it plural
         // TODO: set values dynamically using `resource_type_human_readable_plural`
         // returned by API endpoint `GET /static/resource-types`
         // See: https://devopness.atlassian.net/browse/DVN-10088
         const resourceTypeHumanReadablePlural = `${resourceTypeHumanReadable}s`
+        const resourceType = (
+          [
+            'ssl-certificate',
+            'deployment',
+          ] as unknown as TypeGuardReadonlyArray<'ssl-certificate' | 'deployment'>
+        ).includes(
+          openedAction.resource.type
+        )
+          ? 'application'
+          : (openedAction.resource.type as Exclude<
+              ResourceType,
+              'ssl-certificate'
+            >)
+        const resourceTypePlural = `${resourceType}s` as const
 
         const handleGetDropdownOptions = () => [
           {
             label: `All ${resourceTypeHumanReadablePlural}`,
             onClick: navigateTo(
-              `${navigateBasePathEnvironment}/${resourceTypeHumanReadablePlural}/`
+              joinPaths([
+                navigateBasePathEnvironment,
+                resourceTypePlural,
+              ])
             ),
           },
           {
             label: `Add ${resourceTypeHumanReadable}`,
             onClick: navigateTo(
-              `${navigateBasePathEnvironment}/${resourceTypeHumanReadablePlural}/add/`
+              joinPaths([
+                navigateBasePathEnvironment,
+                resourceTypePlural,
+                'add',
+              ])
             ),
           },
         ]
