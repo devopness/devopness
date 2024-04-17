@@ -26,7 +26,6 @@ import {
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSingular,
 } from 'src/constants/resourceTypes'
-import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
@@ -173,9 +172,6 @@ function ResourcesSummary() {
     ? isLoadingResource
     : isLoadingIsProjectOwner || isLoadingResource
 
-  const basePath = location.pathname as
-    | `/projects/:projectId/${'teams' | 'roles'}`
-    | `/projects/:projectId/environments/:environmentId/${Exclude<ResourceTypePlural, 'ssl-certificates' | 'subnets'>}`
   const navigateCallback: NavigateCallbackProps = (action, rowData) => {
     if (action === 'accept') {
       if (!isDefined(rowData.id) && !isDefined(rowData.projectId)) return
@@ -183,6 +179,15 @@ function ResourcesSummary() {
       handleAcceptInvitation(String(rowData.id), String(rowData.projectId))
       return
     }
+    
+    const basePath = joinPaths([
+        '/',
+        'projects',
+        String(projectId) as ':projectId',
+        'environments',
+        String(environmentId) as ':environmentId',
+        resourceType,
+    ])
 
     const actionPathMapper = {
       deploy: joinPaths([
@@ -215,7 +220,6 @@ function ResourcesSummary() {
       resourceType,
       name: getResourceName(fields),
       detailsPageUrl: joinPaths([
-        basePath,
         String(getResourceId(fields)) as ':resourceId',
       ]),
     })
@@ -273,7 +277,7 @@ function ResourcesSummary() {
         )}
         schema={RESOURCE_SCHEMAS[resourceType]}
         actions={{
-          deploy: isDefined(environmentId),
+          deploy: (isDefined(environmentId) && resourceType !== 'team-memberships') || undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           remove: resourceType === 'team-memberships' ? true : undefined,
         }}
