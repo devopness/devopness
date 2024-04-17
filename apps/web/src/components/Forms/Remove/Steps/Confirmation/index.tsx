@@ -1,14 +1,11 @@
 import React, { useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import path from 'path'
-
 import FlexContainer from 'src/components/Container/Flex'
 import { Paragraph } from 'src/components/FormCheckbox/style'
 import { Text, Label, Input } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import MaterialCheckbox from 'src/components/MaterialCheckbox'
-import { RowVariation } from 'src/components/Table/Loading'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { ResourceLinksTable } from 'src/pages/Resources/Summary/linksTable'
@@ -48,12 +45,12 @@ export default function ConfirmationStep({
 
   const linkedResourceTables: LinkedResourceTable[] = [
     {
-      label: 'THESE LINKED RESOURCES WILL ALSO BE REMOVED',
+      label: 'resources that will be deleted',
       operation: 'removed',
       shouldRenderWithEmptyData: false,
     },
     {
-      label: 'THESE LINKED RESOURCES WILL ALSO BE UNLINKED',
+      label: 'resources that will be unlinked',
       operation: 'unlinked',
       shouldRenderWithEmptyData: false,
     },
@@ -63,8 +60,8 @@ export default function ConfirmationStep({
   return (
     <>
       <Text
-        title={`${titlePrefix} ${resource.humanReadableType}: ${resource.name}`}
-        subTitle="It is important to remember that this action is definitive and there is no way to undo it."
+        title={`${titlePrefix} ${resource.humanReadableType}: "${resource.name}"`}
+        subTitle={`WARNING: Proceeding with this action will permanently delete this ${resource.humanReadableType} and can affect related resources. This action CANNOT BE UNDONE!`}
       />
       {linkedResourceTables.map(
         ({ label, operation, shouldRenderWithEmptyData }) => (
@@ -75,27 +72,7 @@ export default function ConfirmationStep({
             resourceId={int(resource.id)}
             label={label}
             onHasData={(hasData: boolean) => setHasLinkedResources(hasData)}
-            loadingTableSkeleton={[
-              {
-                name: label,
-                rowVariation: RowVariation.BAR_EFFECT,
-              },
-              { name: 'TYPE', rowVariation: RowVariation.BAR_EFFECT },
-              {
-                name: '',
-                rowVariation: RowVariation.ONE_BUTTON_EFFECT,
-                alignEnd: true,
-              },
-            ]}
-            formatResourceUrl={({ resourceId, resourceType }) =>
-              path.join(resource.baseUrl, `${resourceType}s`, `${resourceId}`)
-            }
-            pathname={path.join(
-              resource.baseUrl,
-              String(resource.type),
-              String(resource.id),
-              'linked-resources'
-            )}
+            basePath={resource.baseUrl}
             operation={operation}
             shouldRenderWithEmptyData={shouldRenderWithEmptyData}
           />
@@ -111,8 +88,8 @@ export default function ConfirmationStep({
             <Label
               value={
                 <>
-                  Type <strong>{resource.name}</strong> in the input below to
-                  allow this removal
+                  Confirm deletion by typing the {resource.humanReadableType}{' '}
+                  name below: <strong>{resource.name}</strong>
                 </>
               }
             />

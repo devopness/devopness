@@ -1,6 +1,8 @@
 import type { Column } from 'react-table'
 
 import type { ResourceSummaryTable } from '.'
+import type TableWrapper from 'src/common/TableWrapper'
+import type Table from 'src/components/Table'
 import type usePagination from 'src/hooks/usePagination'
 
 type NavigateCallbackProps = Parameters<
@@ -63,6 +65,8 @@ type ResourceSummaryTableProps = {
   emptyTableImage?: string
   emptyTableMessage?: string
   disabledDeployTooltipMessage?: string
+  tableWrapperProps?: React.ComponentPropsWithoutRef<typeof TableWrapper>
+  tableProps?: React.ComponentPropsWithoutRef<typeof Table>
 } & Pick<ReturnType<typeof usePagination>, 'pagination'>
 
 export type {

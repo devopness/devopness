@@ -57,6 +57,8 @@ function ResourceSummaryTable({
   disabledDeployTooltipMessage,
   schema,
   actions,
+  tableWrapperProps,
+  tableProps,
 }: ResourceSummaryTableProps) {
   const columns = (
     [
@@ -207,12 +209,14 @@ function ResourceSummaryTable({
         pageCount: pageCount ?? 1,
         paginationProps: pagination,
       }}
+      {...tableWrapperProps}
     >
       <Table<TableData>
         data={data}
         columns={uniqueColumns}
         hoverColor={getColor('tailwind.blue.50')}
         alignEndLastColumn={Object.keys(actions ?? {}).length > 0}
+        {...tableProps}
       />
     </TableWrapper>
   )
