@@ -144,10 +144,12 @@ const theme = {
         100: '#f6f6f6',
       },
       green: {
+        800: '#57b261',
         600: '#0cd356', // success50
         300: '#9eedbb', // success40
         200: '#b6f2cc',
         150: '#cef6dd', // success20
+        125: '#effff1',
         100: '#edf9ee', // success10
       },
       orange: {

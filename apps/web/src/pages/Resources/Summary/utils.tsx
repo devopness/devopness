@@ -278,6 +278,18 @@ function ResourceDirection(resource: UseResourceListData[number]) {
   return undefined
 }
 
+function ResourceStatus(resource: UseResourceListData[number]) {
+  if ('active' in resource) {
+    return resource.active ? 'Active' : 'Inactive'
+  }
+
+  if ('status_human_readable' in resource) {
+    return resource.status_human_readable
+  }
+
+  return undefined
+}
+
 function getResourceId(resource: UseResourceListData[number]) {
   if ('id' in resource) return resource.id
   if ('user' in resource) return resource.user.id
@@ -309,6 +321,7 @@ export {
   ResourceFrequency,
   ResourceProtocol,
   ResourceDirection,
+  ResourceStatus,
   getResourceId,
   getResourceProjectId,
   getResourceTeam,

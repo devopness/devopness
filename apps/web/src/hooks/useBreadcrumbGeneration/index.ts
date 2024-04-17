@@ -3,8 +3,6 @@ import { useMemo } from 'react'
 import type { NavigateFn } from '@reach/router'
 import { useNavigate } from '@reach/router'
 
-import type { UseResourceData } from '../useResource'
-import { useResource } from '../useResource'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -46,6 +44,8 @@ import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
 import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
+import { useResource } from 'src/hooks/useResource'
+import type { UseResourceData } from 'src/hooks/useResource'
 import { useRoutes } from 'src/redux/routes'
 import { useCredential } from 'src/services/hooks/credential'
 import { useEnvironment } from 'src/services/hooks/environment'
@@ -253,6 +253,7 @@ type breadcrumbResourceType = Parameters<
  */
 const resourceTypePluralList = [
   'virtual-hosts',
+  'ssl-certificates',
 ] as const satisfies ResourceTypePlural[]
 
 const BREADCRUMBS = cloudProviderBreadcrumbs.concat(
@@ -280,7 +281,7 @@ function getResourceType(pathname: string) {
   const resourceType = getLastResourceTypeFromUrl()
 
   if (isDefined(resourceType)) {
-    return `${resourceType}s` as breadcrumbResourceType
+    return resourceType
   }
 
   if (formattedPathname == '/projects') return 'projects'

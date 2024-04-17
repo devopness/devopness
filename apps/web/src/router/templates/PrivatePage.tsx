@@ -14,6 +14,7 @@ import Button from 'src/components/Button'
 import { useHelpCenter } from 'src/components/HelpCenter'
 import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
+import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
@@ -29,7 +30,7 @@ import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 import { useRoutes } from 'src/redux/routes'
 import { useResourceActions } from 'src/services/hooks/resourceActions'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 interface PrivatePageProps {}
 
@@ -129,6 +130,13 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   } = currentBreadcrumb.meta.submenu ?? {}
   const resourceType = getResourceTypeFromUrl(location.pathname)
   const lastSegmentResourceType = getLastResourceTypeFromUrl(location.pathname)
+  const lastSegmentResourceTypeHumanReadable =
+    isDefined(lastSegmentResourceType) &&
+    isObjectKeyValidator(resourceTypePluralToHumanReadable)(
+      lastSegmentResourceType
+    )
+      ? resourceTypePluralToHumanReadable[lastSegmentResourceType].toLowerCase()
+      : lastSegmentResourceType ?? ''
   const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
 
   const handleToggleHelpCenter = () => {
@@ -182,7 +190,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             errors:
               submenuButtons.deploy === false
                 ? {
-                    message: `This ${lastSegmentResourceType} cannot be deployed`,
+                    message: `This ${lastSegmentResourceTypeHumanReadable} cannot be deployed`,
                   }
                 : undefined,
           }}
@@ -193,7 +201,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                   errors:
                     submenuButtons.actions === false
                       ? {
-                          message: `This ${lastSegmentResourceType} has no actions`,
+                          message: `This ${lastSegmentResourceTypeHumanReadable} has no actions`,
                         }
                       : undefined,
                 }
@@ -206,7 +214,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                   errors:
                     submenuButtons.settings === false
                       ? {
-                          message: `This ${lastSegmentResourceType} has no settings`,
+                          message: `This ${lastSegmentResourceTypeHumanReadable} has no settings`,
                         }
                       : resourceType === 'environment' && !isProjectOwner
                         ? {
@@ -222,7 +230,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             errors:
               enableEdit === false
                 ? {
-                    message: `This ${lastSegmentResourceType} cannot be edited`,
+                    message: `This ${lastSegmentResourceTypeHumanReadable} cannot be edited`,
                   }
                 : checkPermission({
                     resourceType,
@@ -236,7 +244,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             errors:
               enableRemove === false
                 ? {
-                    message: `This ${lastSegmentResourceType} cannot be removed`,
+                    message: `This ${lastSegmentResourceTypeHumanReadable} cannot be removed`,
                   }
                 : checkPermission({
                     resourceType,

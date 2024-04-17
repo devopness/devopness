@@ -3,86 +3,86 @@ import { getLastResourceTypeFromUrl } from '.'
 const routeVariations = [
   {
     route: '/profile/cloud-providers',
-    expectedResourceType: 'cloud-provider',
+    expectedResourceType: 'cloud-providers',
   },
   {
     route: '/profile/cloud-providers/123',
-    expectedResourceType: 'cloud-provider',
+    expectedResourceType: 'cloud-providers',
   },
   {
     route: '/profile/source-providers',
-    expectedResourceType: 'source-provider',
+    expectedResourceType: 'source-providers',
   },
   {
     route: '/profile/source-providers/123',
-    expectedResourceType: 'source-provider',
+    expectedResourceType: 'source-providers',
   },
   {
     route: '/profile/teams/invitations',
-    expectedResourceType: 'user-team-invitation',
+    expectedResourceType: 'user-team-invitations',
   },
   {
     route: '/projects',
-    expectedResourceType: 'project',
+    expectedResourceType: 'projects',
   },
   {
     route: '/projects/123',
-    expectedResourceType: 'project',
+    expectedResourceType: 'projects',
   },
   {
     route: '/projects/123/roles/123',
-    expectedResourceType: 'role',
+    expectedResourceType: 'roles',
   },
   {
     route: '/projects/123/teams/123',
-    expectedResourceType: 'team',
+    expectedResourceType: 'teams',
   },
   {
     route: '/projects/123/teams/123/members/123',
-    expectedResourceType: 'member',
+    expectedResourceType: 'members',
   },
   {
     route: '/projects/123/environments/123',
-    expectedResourceType: 'environment',
+    expectedResourceType: 'environments',
   },
   {
     route: '/projects/123/environments/123/applications/123/files/123',
-    expectedResourceType: 'file',
+    expectedResourceType: 'files',
   },
   {
     route: '/projects/123/environments/123/applications/123/pipelines/123',
-    expectedResourceType: 'pipeline',
+    expectedResourceType: 'pipelines',
   },
   {
     route:
       '/projects/123/environments/123/applications/123/ssl-certificates/123',
-    expectedResourceType: 'ssl-certificate',
+    expectedResourceType: 'ssl-certificates',
   },
   {
     route: '/projects/123/environments/123/daemons/123',
-    expectedResourceType: 'daemon',
+    expectedResourceType: 'daemons',
   },
   {
     route: '/projects/123/environments/123/servers/123',
-    expectedResourceType: 'server',
+    expectedResourceType: 'servers',
   },
   {
     route: '/projects/123/environments/123/networks/123',
-    expectedResourceType: 'network',
+    expectedResourceType: 'networks',
   },
   {
     route: '/projects/123/environments/123/networks/123/subnets/123',
-    expectedResourceType: 'subnet',
+    expectedResourceType: 'subnets',
   },
   {
     route:
       '/projects/123/environments/123/networks/123/subnets/123/linked-resources/servers/123/unlink',
-    expectedResourceType: 'server',
+    expectedResourceType: 'servers',
   },
   {
     route:
       '/projects/123/environments/123/networks/123/subnets/123/linked-resources/link/servers',
-    expectedResourceType: 'server',
+    expectedResourceType: 'servers',
   },
 ] satisfies Array<{
   route: string

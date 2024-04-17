@@ -634,11 +634,6 @@ function Router() {
                     Component={Subnet.RedirectToDetails}
                     fallback={<ViewDetailsLoading />}
                   />
-                  <RouteWrapper
-                    path="ssl-certificates/:sslCertificateId"
-                    Component={SSL.RedirectToDetails}
-                    fallback={<ViewDetailsLoading />}
-                  />
                   {/* Environment Resource Add routes */}
                   {[
                     {

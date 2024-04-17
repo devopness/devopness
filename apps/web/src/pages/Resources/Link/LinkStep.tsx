@@ -5,7 +5,7 @@ import { Text, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import type {
   ResourceTypePlural,
-  resourceTypeToGetEnvironmentResponse,
+  resourceTypePluralToGetEnvironmentResponse,
 } from 'src/constants/resourceTypes'
 import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -30,8 +30,8 @@ type LinkStepProps = {
   resourceToBeLinkedList: NonNullable<
     ReturnType<typeof useEnvironment>['data']
   >[Exclude<
-    (typeof resourceTypeToGetEnvironmentResponse)[keyof typeof resourceTypeToGetEnvironmentResponse],
-    'virtual_hosts'
+    (typeof resourceTypePluralToGetEnvironmentResponse)[keyof typeof resourceTypePluralToGetEnvironmentResponse],
+    'virtual_hosts' | 'ssl_certificates'
   >]
 }
 

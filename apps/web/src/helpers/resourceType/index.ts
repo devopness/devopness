@@ -1,6 +1,8 @@
 import type {
   DevopnessResourceType,
+  DevopnessResourceTypePlural,
   ResourceType,
+  ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { comparePaths } from 'src/helpers/comparePaths'
 import type { MODEL_OPERATIONS } from 'src/helpers/pageHelpUrl'
@@ -131,7 +133,7 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
 }
 
 const STATIC_URL_TO_RESOURCE_TYPE = {
-  '/profile/teams/invitations': 'user-team-invitation',
+  '/profile/teams/invitations': 'user-team-invitations',
 } as const
 
 function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
@@ -167,13 +169,10 @@ function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
   )
     lastSegment = currentPathSegments.pop()
 
-  return (
-    (isDefined(lastSegment) &&
-      (singularizeModelName(lastSegment) as
-        | DevopnessResourceType
-        | ResourceType)) ||
-    undefined
-  )
+  return lastSegment as
+    | DevopnessResourceTypePlural
+    | ResourceTypePlural
+    | undefined
 }
 
 export { getResourceTypeFromUrl, getLastResourceTypeFromUrl }

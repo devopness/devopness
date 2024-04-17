@@ -19,7 +19,7 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
-import { getLastResourceTypeFromUrl } from 'src/helpers/resourceType'
+import { getLastResourceTypeFromUrl as getResourceTypeToBeLinked } from 'src/helpers/resourceType'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import type { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
@@ -288,12 +288,18 @@ const getCrumbConfigurationOption = (
       }
     case SdkModels.ResourceType.SslCertificate:
       return {
-        label: 'Applications',
-        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
-        resourceType: SdkModels.ResourceType.SslCertificate,
+        label: resourceTypePluralToHumanReadablePlural['ssl-certificates'],
+        icon: {
+          name: resourceTypeToIcon['ssl-certificate'],
+          bgColor: getColor(resourceTypeToColor['ssl-certificate']),
+          iconSize: 18,
+        },
+        resourceType: 'ssl-certificate',
         breadcrumbsStyle: {
-          borderColor: '#dfe6ff',
-          backgroundColor: '#FFF',
+          borderColor: getColor(resourceTypeToColor['ssl-certificate']),
+          backgroundColor: getColor(
+            resourceTypeToBackgroundColor['ssl-certificate']
+          ),
         },
         navigationPath: 'ssl-certificates',
       }
@@ -496,6 +502,16 @@ const navigationModuleOptions = (
       active: window.location.pathname.includes('virtual-hosts'),
       activeColor: getColor('navigationActiveSection'),
     },
+    {
+      ...getDropdownModuleOption(SdkModels.ResourceType.SslCertificate),
+      brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'ssl-certificates'),
+      onClick: navigateTo(
+        path.join(navigateBasePathEnvironment, 'ssl-certificates')
+      ),
+      active: window.location.pathname.includes('ssl-certificates'),
+      activeColor: getColor('navigationActiveSection'),
+    },
   ] as const satisfies DropdownOption[]
 
   return moduleOptions
@@ -660,14 +676,6 @@ function getPipelineIdFromParams({
     return params.childSubResourceId
   if (params.subResourceType === 'pipelines') return params.subResourceId
   return undefined
-}
-
-function getResourceTypeToBeLinked() {
-  const resourceTypeToBeLinked = getLastResourceTypeFromUrl(location.pathname)
-
-  if (!isDefined(resourceTypeToBeLinked)) return undefined
-
-  return `${resourceTypeToBeLinked}s` as const
 }
 
 function getLinkedResourceLabel() {

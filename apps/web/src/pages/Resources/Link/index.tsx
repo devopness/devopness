@@ -16,7 +16,7 @@ import {
   resourceTypePluralToHumanReadable,
   resourceTypePluralToSdkModel,
   resourceTypePluralToSingular,
-  resourceTypeToGetEnvironmentResponse,
+  resourceTypePluralToGetEnvironmentResponse,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
@@ -245,9 +245,9 @@ function LinkResource() {
 
   const resourceName = getResourceName(resourceData)
   const resourceTypeToBeLinkedEnvironmentKey = isObjectKeyValidator(
-    resourceTypeToGetEnvironmentResponse
-  )(resourceTypeToBeLinked)
-    ? resourceTypeToGetEnvironmentResponse[resourceTypeToBeLinked]
+    resourceTypePluralToGetEnvironmentResponse
+  )(resourceTypeToBeLinkedPlural)
+    ? resourceTypePluralToGetEnvironmentResponse[resourceTypeToBeLinkedPlural]
     : undefined
   const resourceToBeLinkedList =
     isDefined(environment) &&

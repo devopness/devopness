@@ -96,6 +96,9 @@ const typeHierarchySuperSVG = getImageAssetURLFor(
 )
 const javaSVG = getImageAssetURLFor('icons_svgs/java.svg')
 const rubySVG = getImageAssetURLFor('icons_svgs/ruby.svg')
+const MdOutlineShieldLockSVG = getImageAssetURLFor(
+  'icons_svgs/outline-shield-lock.svg'
+)
 
 const iconList = [
   { type: 'icon', accessor: 'unlink', component: BiUnlink },
@@ -190,6 +193,7 @@ const iconList = [
   { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
   { type: 'image', accessor: 'java', component: javaSVG },
   { type: 'image', accessor: 'ruby', component: rubySVG },
+  { type: 'image', accessor: 'shieldLock', component: MdOutlineShieldLockSVG },
   { type: 'icon', accessor: 'close', component: GrClose },
 ] as const
 

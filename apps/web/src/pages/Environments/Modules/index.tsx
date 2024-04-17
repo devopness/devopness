@@ -7,7 +7,7 @@ import {
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
-  resourceTypeToGetEnvironmentResponse,
+  resourceTypePluralToGetEnvironmentResponse,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
@@ -60,7 +60,14 @@ function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
           headerBorderBottomColor={environmentModule.color}
           showIndicator
           showViewButton
-          showActionButton
+          /**
+           * TODO: remove condition after DVN-14179 is completed
+           *
+           * @see {@link https://devopness.atlassian.net/browse/DVN-14179 | DVN-14179}
+           */
+          showActionButton={
+            !environmentModule.pathLeft.includes('ssl-certificates')
+          }
           indicator={indicatorElement ?? environmentModule.indicator}
           indicatorColor={indicatorColor}
           viewUrl={environmentModule.pathRight}
@@ -84,6 +91,7 @@ const ENVIRONMENT_MODULES = [
   'daemon',
   'network-rule',
   'virtual-host',
+  'ssl-certificate',
 ] as const satisfies ResourceType[]
 
 interface EnvironmentModulesPageProps {
@@ -135,7 +143,7 @@ function EnvironmentModulesPage({
       ENVIRONMENT_MODULES.map((resourceType) => {
         const resourceTypePlural = `${resourceType}s` as const
         const resourceTypeAccessor =
-          resourceTypeToGetEnvironmentResponse[resourceType]
+          resourceTypePluralToGetEnvironmentResponse[resourceTypePlural]
 
         return {
           icon: resourceTypeToIcon[resourceType],

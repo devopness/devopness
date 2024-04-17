@@ -11,6 +11,7 @@ import type {
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { UseResourceData } from 'src/hooks/useResource'
+import { ResourceStatus } from 'src/pages/Resources/Summary/utils'
 import {
   getOsInfoFromVersionCode,
   getResourceName,
@@ -73,7 +74,7 @@ const resourceTypeSection = [
     if ('active' in data && !('hostname' in data)) {
       return {
         label: 'status',
-        value: data.active ? 'Active' : 'Inactive',
+        value: ResourceStatus(data as any),
       }
     }
     return undefined

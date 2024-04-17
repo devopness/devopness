@@ -73,6 +73,12 @@ function createBreadcrumbForResourceType(
                 'add ' +
                 resourceTypePluralToHumanReadable[RESOURCE_TYPE_PLURAL],
               typeAction: SubMenuButtonType.Link,
+              /**
+               * TODO: enable this button after DVN-14179 is completed
+               *
+               * @see {@link https://devopness.atlassian.net/browse/DVN-14179 | DVN-14179}
+               */
+              disabled: RESOURCE_TYPE_PLURAL === 'ssl-certificates',
               onClick: navigateTo(
                 joinPaths([
                   location.pathname as '/projects/:id/environments/:id/:resourceType',

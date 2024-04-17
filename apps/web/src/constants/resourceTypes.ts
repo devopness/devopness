@@ -165,7 +165,7 @@ const resourceTypeToIcon = {
   service: 'fillGearFill',
   'ssh-key': 'key',
   server: 'server',
-  'ssl-certificate': 'lock',
+  'ssl-certificate': 'shieldLock',
   subnet: 'network',
   'virtual-host': 'cloudServer',
   // DevopnessResourceType
@@ -198,7 +198,7 @@ const resourceTypeToColor = {
   service: 'tailwind.brown.400',
   server: 'tailwind.blue.500',
   'ssh-key': 'tailwind.red.400',
-  'ssl-certificate': 'tailwind.purple.500',
+  'ssl-certificate': 'tailwind.green.800',
   subnet: 'tailwind.cyan.350',
   'virtual-host': 'tailwind.blue.700',
   // DevopnessResourceType
@@ -231,7 +231,7 @@ const resourceTypeToBackgroundColor = {
   server: 'tailwind.cyan.100',
   service: 'tailwind.yellow.50',
   'ssh-key': 'tailwind.red.50',
-  'ssl-certificate': 'tailwind.purple.500',
+  'ssl-certificate': 'tailwind.green.125',
   subnet: 'tailwind.cyan.10',
   'virtual-host': 'tailwind.blue.70',
   // DevopnessResourceType
@@ -273,18 +273,19 @@ const resourceTypePluralToSdkModel = {
  *
  * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment | getEnvironment}
  */
-const resourceTypeToGetEnvironmentResponse = {
-  network: 'networks',
-  server: 'servers',
-  application: 'applications',
-  service: 'services',
-  'ssh-key': 'ssh_keys',
-  cronjob: 'cron_jobs',
-  daemon: 'daemons',
-  'network-rule': 'network_rules',
-  'virtual-host': 'virtual_hosts',
+const resourceTypePluralToGetEnvironmentResponse = {
+  networks: 'networks',
+  servers: 'servers',
+  applications: 'applications',
+  services: 'services',
+  'ssh-keys': 'ssh_keys',
+  cronjobs: 'cron_jobs',
+  daemons: 'daemons',
+  'network-rules': 'network_rules',
+  'virtual-hosts': 'virtual_hosts',
+  'ssl-certificates': 'ssl_certificates',
 } as const satisfies {
-  [key in ResourceType]?: string
+  [key in Exclude<ResourceTypePlural, 'subnets'>]: string
 }
 
 const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
@@ -363,7 +364,7 @@ export {
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSdkModel,
   resourceTypePluralOptions,
-  resourceTypeToGetEnvironmentResponse,
+  resourceTypePluralToGetEnvironmentResponse,
   resourceTypePluralToSettingsList,
   resourceTypePluralWithEditDisabled,
 }

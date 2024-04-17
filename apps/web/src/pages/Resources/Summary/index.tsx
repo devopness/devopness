@@ -15,6 +15,7 @@ import {
   ResourceRegion,
   ResourceRepository,
   ResourceStack,
+  ResourceStatus,
   getResourceId,
   getResourceProjectId,
   getResourceTeam,
@@ -179,14 +180,14 @@ function ResourcesSummary() {
       handleAcceptInvitation(String(rowData.id), String(rowData.projectId))
       return
     }
-    
+
     const basePath = joinPaths([
-        '/',
-        'projects',
-        String(projectId) as ':projectId',
-        'environments',
-        String(environmentId) as ':environmentId',
-        resourceType,
+      '/',
+      'projects',
+      String(projectId) as ':projectId',
+      'environments',
+      String(environmentId) as ':environmentId',
+      resourceType,
     ])
 
     const actionPathMapper = {
@@ -240,11 +241,8 @@ function ResourcesSummary() {
       cidr_block: ResourceCidrBlock(fields),
       ip_address: ResourceIpAddress(fields),
       protocol: ResourceProtocol(fields),
+      status: ResourceStatus(fields),
       email: 'user' in fields ? fields.user?.email : undefined,
-      status:
-        'status_human_readable' in fields
-          ? fields.status_human_readable
-          : undefined,
       // TODO: enable this after pipeline support is added
       // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
       direction: ResourceDirection(fields),
@@ -277,7 +275,9 @@ function ResourcesSummary() {
         )}
         schema={RESOURCE_SCHEMAS[resourceType]}
         actions={{
-          deploy: (isDefined(environmentId) && resourceType !== 'team-memberships') || undefined,
+          deploy:
+            (isDefined(environmentId) && resourceType !== 'team-memberships') ||
+            undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           remove: resourceType === 'team-memberships' ? true : undefined,
         }}
