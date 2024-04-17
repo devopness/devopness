@@ -15,6 +15,7 @@ import {
 import type { CrumbAvatar } from 'src/components/BreadCrumbs'
 import type { ButtonProps } from 'src/components/Button'
 import Button, { DEFAULT_BUTTON_ICON_SIZE } from 'src/components/Button'
+import Link from 'src/components/Link'
 import Tooltip from 'src/components/Tooltip'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
@@ -46,6 +47,7 @@ interface DropdownOption {
   active?: boolean
   activeColor?: string
   onClick?: Function
+  url?: string
   disabled?: boolean
   tooltip?: string
   color?: Color
@@ -216,44 +218,57 @@ function Dropdown({
                       title={option.tooltip || ''}
                       key={index}
                     >
-                      <MenuOption
-                        id={`option_${index}`}
-                        disabled={option.disabled}
-                        key={`option${index}`}
-                        active={option.active}
-                        activeColor={option.activeColor}
-                        brokenSequence={option.brokenSequence}
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          handleOptionClicked && handleOptionClicked(option)
-                          if (option.onClick) {
-                            option.onClick()
-                            popupState.close()
-                          }
-                        }}
-                      >
-                        {isDefined(option.badge) && (
-                          <ContentBadge bgColor={option.badge.bgColor}>
-                            {option.label && option.label[0]}
-                          </ContentBadge>
-                        )}
-                        {isDefined(option.icon) && (
-                          <ContentBadge bgColor={option.icon.bgColor}>
-                            {iconLoader(
-                              option.icon.name,
-                              option.icon.iconSize || 12
-                            )}
-                          </ContentBadge>
-                        )}
-                        {isDefined(option.label) && (
-                          <Tooltip
-                            title={option.label}
-                            enableOnlyWithEllipsisPoints
+                      <ConditionalWrapper
+                        condition={isDefined(option.url)}
+                        wrapper={(children) => (
+                          <Link
+                            to={option.url}
+                            style={{ display: 'block', marginRight: 'auto' }}
                           >
-                            <Text color={option.color}>{option.label}</Text>
-                          </Tooltip>
+                            {children}
+                          </Link>
                         )}
-                      </MenuOption>
+                      >
+                        <MenuOption
+                          id={`option_${index}`}
+                          disabled={option.disabled}
+                          key={`option${index}`}
+                          active={option.active}
+                          activeColor={option.activeColor}
+                          brokenSequence={option.brokenSequence}
+                          onClick={(event) => {
+                            event.preventDefault()
+                            event.stopPropagation()
+                            handleOptionClicked && handleOptionClicked(option)
+                            if (option.onClick) {
+                              option.onClick()
+                              popupState.close()
+                            }
+                          }}
+                        >
+                          {isDefined(option.badge) && (
+                            <ContentBadge bgColor={option.badge.bgColor}>
+                              {option.label && option.label[0]}
+                            </ContentBadge>
+                          )}
+                          {isDefined(option.icon) && (
+                            <ContentBadge bgColor={option.icon.bgColor}>
+                              {iconLoader(
+                                option.icon.name,
+                                option.icon.iconSize || 12
+                              )}
+                            </ContentBadge>
+                          )}
+                          {isDefined(option.label) && (
+                            <Tooltip
+                              title={option.label}
+                              enableOnlyWithEllipsisPoints
+                            >
+                              <Text color={option.color}>{option.label}</Text>
+                            </Tooltip>
+                          )}
+                        </MenuOption>
+                      </ConditionalWrapper>
                     </Tooltip>
                   ))}
                 </MenuContainer>

@@ -408,7 +408,6 @@ const navigationModuleOptions = (
     const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
     return { label, icon, badge }
   }
-  let moduleOptions: DropdownOption[] = []
 
   const navigateBasePathEnvironment = path.join(
     '/',
@@ -418,11 +417,11 @@ const navigationModuleOptions = (
     environmentId
   )
 
-  moduleOptions = [
-    ...moduleOptions,
+  const moduleOptions = [
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.Application),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'applications'),
       onClick: navigateTo(
         path.join(navigateBasePathEnvironment, 'applications')
       ),
@@ -432,6 +431,7 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.Server),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'servers'),
       onClick: navigateTo(path.join(navigateBasePathEnvironment, 'servers')),
       active: window.location.pathname.includes('servers'),
       activeColor: getColor('navigationActiveSection'),
@@ -439,6 +439,7 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'network-rules'),
       onClick: navigateTo(
         path.join(navigateBasePathEnvironment, 'network-rules')
       ),
@@ -448,6 +449,7 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'cronjobs'),
       onClick: navigateTo(path.join(navigateBasePathEnvironment, 'cronjobs')),
       active: window.location.pathname.includes('cronjobs'),
       activeColor: getColor('navigationActiveSection'),
@@ -455,6 +457,7 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'ssh-keys'),
       onClick: navigateTo(path.join(navigateBasePathEnvironment, 'ssh-keys')),
       active: window.location.pathname.includes('ssh-keys'),
       activeColor: getColor('navigationActiveSection'),
@@ -462,6 +465,7 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'daemons'),
       onClick: navigateTo(path.join(navigateBasePathEnvironment, 'daemons')),
       active: window.location.pathname.includes('daemons'),
       activeColor: getColor('navigationActiveSection'),
@@ -469,6 +473,7 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.Service),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'services'),
       onClick: navigateTo(path.join(navigateBasePathEnvironment, 'services')),
       active: window.location.pathname.includes('services'),
       activeColor: getColor('navigationActiveSection'),
@@ -476,6 +481,7 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.Network),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'networks'),
       onClick: navigateTo(path.join(navigateBasePathEnvironment, 'networks')),
       active: window.location.pathname.includes('networks'),
       activeColor: getColor('navigationActiveSection'),
@@ -483,13 +489,14 @@ const navigationModuleOptions = (
     {
       ...getDropdownModuleOption(SdkModels.ResourceType.VirtualHost),
       brokenSequence: false,
+      url: path.join(navigateBasePathEnvironment, 'virtual-hosts'),
       onClick: navigateTo(
         path.join(navigateBasePathEnvironment, 'virtual-hosts')
       ),
       active: window.location.pathname.includes('virtual-hosts'),
       activeColor: getColor('navigationActiveSection'),
     },
-  ]
+  ] as const satisfies DropdownOption[]
 
   return moduleOptions
 }
