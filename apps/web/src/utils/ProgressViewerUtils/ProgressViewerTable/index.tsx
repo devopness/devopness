@@ -377,9 +377,8 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
   const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
     const { resource_id, order } = row.original
     if (resource_id && order) {
-      const stepLog: ActionLog | null = findActionLogStep(resource_id, order)
-      const logOutput = stepLog !== null ? stepLog.actionLogOutput : ''
-      return <LoggerUtils text={logOutput} />
+      const stepLog = findActionLogStep(resource_id, order)
+      return <LoggerUtils text={stepLog?.actionLogOutput} />
     }
     return <div />
   }

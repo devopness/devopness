@@ -2,20 +2,19 @@ import React from 'react'
 import { LazyLog } from 'react-lazylog'
 
 import { ContainerLazyLog } from './styled'
+import { isDefined } from 'src/utils/type-guards'
 
 interface Props {
-  text: string
+  text?: string
 }
 
 const calculateContainerHeight = (
   numberOfLines: number,
   rowHeight: number,
   heightSearchbar: number
-) => {
-  return numberOfLines * rowHeight + heightSearchbar
-}
+) => numberOfLines * rowHeight + heightSearchbar
 
-const LoggerUtils = ({ text }: Props) => {
+function LoggerUtils({ text }: Props) {
   const numberOfLinesDefault = 2
   const heightSearchbarDefault = 50
   const rowHeightDefault = 20
@@ -34,7 +33,8 @@ const LoggerUtils = ({ text }: Props) => {
   )
 
   const loadingMessage = 'Loading...'
-  const logText = text || loadingMessage
+  const emptyLogMessage = 'No log was found'
+  const logText = isDefined(text) ? text || emptyLogMessage : loadingMessage
 
   return (
     <ContainerLazyLog heightSearchbar={heightSearchbarDefault}>
