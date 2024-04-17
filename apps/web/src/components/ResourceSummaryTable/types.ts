@@ -30,21 +30,25 @@ type ResourceSummaryTableProps = {
    */
   actions?: {
     /**
-     * manage: show/hide manage button (boolean: show enabled/disabled, undefined: hide)
+     * show/hide manage button (boolean: show enabled/disabled, undefined: hide)
      */
     manage?: boolean
     /**
-     * accept: show/hide accept button (boolean: show enabled/disabled, undefined: hide)
+     * show/hide accept button (boolean: show enabled/disabled, undefined: hide)
      */
     accept?: boolean
     /**
-     * deploy: show/hide and enable/disable deploy button boolean: show enabled/disabled, undefined: hide)
+     * show/hide deploy button (boolean: show enabled/disabled, undefined: hide)
      */
     deploy?: boolean
     /**
-     * remove: show/hide remove button (boolean: show enabled/disabled, undefined: hide)
+     * show/hide remove button (boolean: show enabled/disabled, undefined: hide)
      */
     remove?: boolean
+    /**
+     * show/hide unlink button (boolean: show enabled/disabled, undefined: hide)
+     */
+    unlink?: boolean
   }
   /** Whether to show loading table skeleton */
   isLoading: boolean

@@ -5,6 +5,7 @@ import { AiOutlineCloudServer } from '@react-icons/all-files/ai/AiOutlineCloudSe
 import { AiOutlineDeploymentUnit } from '@react-icons/all-files/ai/AiOutlineDeploymentUnit'
 import { AiOutlineDollarCircle } from '@react-icons/all-files/ai/AiOutlineDollarCircle'
 import { AiOutlineSafety } from '@react-icons/all-files/ai/AiOutlineSafety'
+import { BiUnlink } from '@react-icons/all-files/bi/BiUnlink'
 import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
 import { BsQuestionCircleFill } from '@react-icons/all-files/bs/BsQuestionCircleFill'
 import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
@@ -97,6 +98,7 @@ const javaSVG = getImageAssetURLFor('icons_svgs/java.svg')
 const rubySVG = getImageAssetURLFor('icons_svgs/ruby.svg')
 
 const iconList = [
+  { type: 'icon', accessor: 'unlink', component: BiUnlink },
   { type: 'icon', accessor: 'tag', component: PiTagDuotone },
   { type: 'icon', accessor: 'help', component: BsQuestionCircleFill },
   { type: 'icon', accessor: 'key', component: GoKey },

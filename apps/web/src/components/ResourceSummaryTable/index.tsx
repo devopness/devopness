@@ -142,6 +142,21 @@ function ResourceSummaryTable({
                 remove
               </Button>
             </ConditionalComponent>
+            <ConditionalComponent condition={isDefined(actions?.unlink)}>
+              <Button
+                noMargin
+                noPadding
+                typeSize="medium"
+                icon="unlink"
+                buttonType={ButtonType.Borderless}
+                color={getColor('tailwind.red.500')}
+                onClick={() => navigateCallback('unlink', row.original)}
+                iconSize={ACTION_ICON_SIZE}
+                disabled={!actions?.unlink}
+              >
+                unlink
+              </Button>
+            </ConditionalComponent>
           </ActionsContainer>
         ),
       },

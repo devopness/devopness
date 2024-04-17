@@ -117,9 +117,9 @@ interface StepFormProps<T extends FieldValues> {
   waitingMode?: boolean
 
   confirmButton?: {
-    backgroundColor: string
+    backgroundColor?: string
     value: string
-    borderColor: string
+    borderColor?: string
   }
   forwardButton?: {
     backgroundColor: string

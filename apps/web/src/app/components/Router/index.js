@@ -702,14 +702,14 @@ function Router() {
                   {paths.environments.resources.link.map((path) => (
                     <RouteWrapper
                       path={path}
-                      Component={Forms.LinkResource}
+                      Component={Resources.Link}
                       fallback={<ViewDetailsLoading />}
                     />
                   ))}
                   {paths.environments.resources.unlink.map((path) => (
                     <RouteWrapper
                       path={path}
-                      Component={Forms.UnlinkResource}
+                      Component={Resources.Unlink}
                       fallback={<ViewDetailsLoading />}
                     />
                   ))}

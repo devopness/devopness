@@ -1,0 +1,290 @@
+import React, { useState } from 'react'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
+
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { useStaticResourceType } from '@hooks/static'
+import { useNavigate, useParams } from '@reach/router'
+
+import { LinkStep } from './LinkStep'
+import type { LinkStepFormData } from './LinkStep'
+import { Container, Loading, Steppers } from 'src/components/Forms'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import type { ResourceType } from 'src/constants/resourceTypes'
+import {
+  resourceTypePluralOptions,
+  resourceTypePluralToHumanReadable,
+  resourceTypePluralToSdkModel,
+  resourceTypePluralToSingular,
+  resourceTypeToGetEnvironmentResponse,
+} from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
+import { useResource } from 'src/hooks/useResource'
+import type { Permission } from 'src/hooks/useUserPermissions'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
+import NotFound from 'src/pages/404'
+import { useEnvironment } from 'src/services/hooks/environment'
+import { useResourceLink } from 'src/services/hooks/resourceLink'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { getResourceName } from 'src/utils/resourceType'
+import { Redirect } from 'src/utils/router-redirect'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+
+type LinkResourcePageParams = Pick<
+  RouteParams,
+  'environmentId' | 'resourceType' | 'resourceId' | 'resourceTypeToBeLinked'
+>
+type LinkResourceFormData = LinkStepFormData
+
+function LinkResource() {
+  const navigate = useNavigate()
+  const { notifySuccess } = useNotifications()
+  const { location } = useLocation()
+  const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
+    useUserPermissions()
+  const { create: createLinkBetweenResources, isCreating: isSubmitting } =
+    useResourceLink()
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const useFormMethods = useForm<LinkResourceFormData>({
+    mode: 'onBlur',
+  })
+  const params = useParams<LinkResourcePageParams>()
+
+  const resourceTypePlural = resourceTypePluralOptions.includes(
+    params.resourceType
+  )
+    ? params.resourceType
+    : undefined
+  const resourceTypeToBeLinkedPlural = resourceTypePluralOptions.includes(
+    params.resourceTypeToBeLinked
+  )
+    ? params.resourceTypeToBeLinked
+    : undefined
+
+  const { data: staticResourceTypeData, isLoading: isLoadingStaticData } =
+    useStaticResourceType(resourceTypePlural)
+  const resources = useResource({
+    resourceType: resourceTypePlural ?? '',
+    resourceId: int(params.resourceId),
+  })
+  const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
+    int(params.environmentId)
+  )
+
+  const {
+    data: resourceData,
+    isError,
+    isLoading: isLoadingResourceData,
+  } = isDefined(resourceTypePlural) &&
+  isObjectKeyValidator(resources)(resourceTypePlural)
+    ? resources[resourceTypePlural]
+    : {
+        data: undefined,
+        isError: false,
+        isLoading: false,
+      }
+  const basePath =
+    location.pathname as '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId/linked-resources/link/:resourceTypeToBeLinked'
+  const pathToRedirect =
+    location.state?.previous_pathname ??
+    joinPaths([
+      basePath,
+      '../../..',
+      `#${resourceTypeToBeLinkedPlural ?? 'details'}`,
+    ])
+
+  if (isError)
+    return (
+      <NotFound
+        subject={`Resource ${params.resourceType} #${params.resourceId} not found`}
+      />
+    )
+
+  if (!isDefined(resourceTypePlural)) {
+    return (
+      <Redirect
+        alert={{
+          type: 'error',
+          message: `Unsupported resourceType "${params.resourceType}"`,
+        }}
+        replace
+        to={joinPaths([
+          basePath,
+          '../../../../..',
+        ])}
+      />
+    )
+  }
+
+  if (!isDefined(resourceTypeToBeLinkedPlural)) {
+    return (
+      <Redirect
+        alert={{
+          type: 'error',
+          message: `Unsupported resourceType "${params.resourceTypeToBeLinked}"`,
+        }}
+        replace
+        to={pathToRedirect}
+      />
+    )
+  }
+
+  const isLoading =
+    isLoadingUserPermissions ||
+    isLoadingResourceData ||
+    isLoadingStaticData ||
+    isLoadingEnvironment
+
+  if (isLoading) {
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
+  }
+
+  const resourceType = resourceTypePluralToSingular[resourceTypePlural]
+  const readResourceTypePermission =
+    `${resourceType}:read` as const satisfies Permission
+
+  if (!isUserAllowedTo(readResourceTypePermission)) {
+    return (
+      <Redirect
+        alert={{
+          message: `Access denied: missing permission "${readResourceTypePermission}"`,
+          type: 'error',
+        }}
+        replace
+        to={pathToRedirect}
+      />
+    )
+  }
+
+  const resourceTypeToBeLinked =
+    resourceTypePluralToSingular[resourceTypeToBeLinkedPlural]
+  const readLinkResourceTypePermission =
+    `${resourceTypeToBeLinked}:read` as const satisfies Permission
+
+  if (!isUserAllowedTo(readLinkResourceTypePermission)) {
+    return (
+      <Redirect
+        alert={{
+          message: `Access denied: missing permission "${readLinkResourceTypePermission}"`,
+          type: 'error',
+        }}
+        replace
+        to={pathToRedirect}
+      />
+    )
+  }
+
+  if (isDefined(staticResourceTypeData)) {
+    const supportedLinkedResources = staticResourceTypeData.can_be_parent_of
+      .concat(staticResourceTypeData.can_be_child_of)
+      .filter(({ can_be_linked }) => can_be_linked)
+      .map(({ resource_type }) => resource_type as ResourceType | undefined)
+      .filter(isDefined)
+    if (
+      !supportedLinkedResources.includes(
+        resourceTypePluralToSdkModel[resourceTypeToBeLinkedPlural]
+      )
+    ) {
+      return (
+        <Redirect
+          alert={{
+            message: `Access denied: resourceTypes "${params.resourceType}" and "${params.resourceTypeToBeLinked}" cannot be linked`,
+            type: 'error',
+          }}
+          replace
+          to={pathToRedirect}
+        />
+      )
+    }
+  }
+
+  const submitForm: SubmitHandler<LinkResourceFormData> = async (formData) => {
+    const { value: childId } = formData.resource
+    const linkChildArgs = {
+      resourceType,
+      resourceId: int(params.resourceId),
+      childType: resourceTypePluralToSingular[resourceTypeToBeLinkedPlural],
+      childId: childId === 'redirect' ? undefined : childId,
+    }
+    const linkParentArgs = {
+      resourceType: linkChildArgs.childType,
+      resourceId: linkChildArgs.childId,
+      childType: linkChildArgs.resourceType,
+      childId: linkChildArgs.resourceId,
+    }
+    const isChildLink = !!staticResourceTypeData?.can_be_parent_of
+      .map(({ resource_type }) => resource_type as ResourceType | undefined)
+      .filter(isDefined)
+      .includes(linkChildArgs.childType)
+
+    createLinkBetweenResources(
+      isChildLink ? linkChildArgs : linkParentArgs,
+      () => {
+        notifySuccess(
+          `${resourceTypePluralToHumanReadable[resourceTypeToBeLinkedPlural]} successfully linked`
+        )
+        navigate(pathToRedirect)
+      },
+      (response) => {
+        setFormError(response)
+      }
+    )
+  }
+
+  const onCancel = () => navigate(pathToRedirect)
+
+  const resourceName = getResourceName(resourceData)
+  const resourceTypeToBeLinkedEnvironmentKey = isObjectKeyValidator(
+    resourceTypeToGetEnvironmentResponse
+  )(resourceTypeToBeLinked)
+    ? resourceTypeToGetEnvironmentResponse[resourceTypeToBeLinked]
+    : undefined
+  const resourceToBeLinkedList =
+    isDefined(environment) &&
+    isDefined(resourceTypeToBeLinkedEnvironmentKey) &&
+    isObjectKeyValidator(environment)(resourceTypeToBeLinkedEnvironmentKey)
+      ? environment[resourceTypeToBeLinkedEnvironmentKey]
+      : []
+
+  const steppers: StepperDataProps<LinkResourceFormData>[] = [
+    {
+      label: 'Link',
+      component: (
+        <LinkStep
+          resourceTypePlural={resourceTypePlural}
+          resourceName={resourceName}
+          resourceTypeToBeLinkedPlural={resourceTypeToBeLinkedPlural}
+          resourceToBeLinkedList={resourceToBeLinkedList}
+        />
+      ),
+      validateFields: [],
+    },
+  ]
+
+  return (
+    <Container noTopMargin>
+      <FormProvider<LinkResourceFormData> {...useFormMethods}>
+        <Steppers<LinkResourceFormData>
+          useFormMethods={useFormMethods}
+          steppersData={steppers}
+          onSubmit={submitForm}
+          submitting={isSubmitting}
+          onCancel={onCancel}
+          error={formError}
+        />
+      </FormProvider>
+    </Container>
+  )
+}
+
+export { LinkResource }

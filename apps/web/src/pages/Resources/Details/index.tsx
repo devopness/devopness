@@ -173,7 +173,7 @@ function LinkedResourceTable({
   const navigateCallback: Parameters<
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
-    const action_path_mapper: Record<typeof action, string> = {
+    const actionPathMapper = {
       accept: '#',
       deploy: path.join(
         navigationRoot,
@@ -181,7 +181,7 @@ function LinkedResourceTable({
         String(rowData.id),
         'run-pipeline'
       ),
-      remove: path.join(
+      unlink: path.join(
         location.pathname,
         'linked-resources',
         resourceTypePlural,
@@ -194,8 +194,13 @@ function LinkedResourceTable({
         'link',
         resourceTypePlural
       ),
+    } as const satisfies {
+      [action in typeof action]?: string
     }
-    navigate(action_path_mapper[action], {
+
+    if (!isObjectKeyValidator(actionPathMapper)(action)) return
+
+    navigate(actionPathMapper[action], {
       state: {
         [resourceType ?? 'resource']: JSON.stringify(
           tableData.find(({ id }) => rowData.id === id)
@@ -270,7 +275,7 @@ function LinkedResourceTable({
       actions={{
         manage: showManageButton,
         deploy: true,
-        remove: showManageButton,
+        unlink: showManageButton,
       }}
     />
   )

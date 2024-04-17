@@ -17,7 +17,8 @@ function useStaticResourceType(
   resourceType:
     | ResourceTypePlural
     | DevopnessResourceTypePlural
-    | Omit<string, ResourceTypePlural | DevopnessResourceTypePlural>,
+    | Omit<string, ResourceTypePlural | DevopnessResourceTypePlural>
+    | undefined,
   fetch: boolean = true,
   key = 'static/resource-types',
   options: SWRConfiguration = {}

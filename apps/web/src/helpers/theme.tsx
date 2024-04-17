@@ -162,6 +162,7 @@ const theme = {
       },
       red: {
         500: '#fd595c', // failed50 | error
+        450: '#ff6666',
         400: '#f67771',
         300: '#febdbe', // failed40
         200: '#fecdce', // failed20
