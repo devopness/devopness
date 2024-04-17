@@ -14,6 +14,7 @@ import type { UseResourceData } from 'src/hooks/useResource'
 import {
   getOsInfoFromVersionCode,
   getResourceName,
+  getResourceNameUrl,
 } from 'src/utils/resourceType'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
@@ -38,12 +39,7 @@ const resourceTypeSection = [
   (data) => ({
     label: 'name',
     value: getResourceName(data),
-    url:
-      'domain_name' in data &&
-      isDefined(data.domain_name) &&
-      data.domain_name.length > 0
-        ? `http://${data.domain_name}`
-        : undefined,
+    url: getResourceNameUrl(data),
   }),
   (data) => {
     if ('value' in data) {

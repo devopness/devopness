@@ -150,10 +150,8 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
 
       <Label
         key="listening_address_label"
-        value={`Private listening address ${
-          isRequiredListeningAddress ? '' : '(optional)'
-        }`}
-        help
+        isOptional={!isRequiredListeningAddress}
+        value="Private listening address"
         helpValue={`
         Combination of IP address and listen port of your application
         that will be configured in the web server

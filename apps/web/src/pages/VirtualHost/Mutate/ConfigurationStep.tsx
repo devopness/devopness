@@ -1,14 +1,21 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { UnpackNestedValue, NestedValue } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
 import { RootDirectoryPrefix } from './styled'
+import Button, { ButtonType } from 'src/components/Button'
 import { Input, Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
+import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import Link from 'src/components/Link'
 import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
+import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useApplications } from 'src/services/hooks/applications'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
@@ -19,7 +26,7 @@ import { isDefined } from 'src/utils/type-guards'
 
 type ConfigurationStepFormData = {
   application?: NestedValue<OptionProps<number | 'redirect'>>
-  root_directory: string
+  root_directory?: string
   forward_server_address?: string
 }
 
@@ -42,10 +49,20 @@ function ConfigurationStep({
   virtualHost,
   environmentId,
 }: ConfigurationStepPageProps) {
-  const { formState, control, register } =
+  const [
+    isApplicationEditReadOnly,
+    setIsApplicationEditReadOnly,
+  ] = useState(isDefined(virtualHost))
+
+  const [
+    showApplicationEditWarningMessage,
+    setShowApplicationEditWarningMessage,
+  ] = useState(false)
+
+  const { formState, control, register, setValue, clearErrors } =
     useFormContext<ConfigurationStepFormData>()
   const { data, isLoading: isLoadingApplications } = useApplications({
-    environmentId: isDefined(virtualHost) ? undefined : int(environmentId),
+    environmentId: int(environmentId),
   })
 
   const applicationOptions = useMemo(
@@ -64,8 +81,8 @@ function ConfigurationStep({
     return (
       <Redirect
         to={joinPaths([
-          location.pathname as '/projects/:id/environments/:id/:resourceType/add',
-          '../..',
+          location.pathname as `/projects/:id/environments/:id/:resourceType/${'add' | ':id/edit'}`,
+          isDefined(virtualHost) ? '../../..' : '../..',
           'applications',
           'add',
         ])}
@@ -90,54 +107,122 @@ function ConfigurationStep({
         `}
       />
 
+      <ConditionalComponent condition={showApplicationEditWarningMessage}>
+        <div style={{ paddingTop: '1rem' }}>
+          <ReviewContentComponent
+            icon="warningCloud"
+            iconColor={getColor('tailwind.yellow.600')}
+            backgroundColor={getColor('tailwind.yellow.200')}
+            prefix="WARNING:"
+            content={`
+              After changing the application, remember to redeploy the ${RESOURCE_TYPE}.
+               This ensures that all dependent resources (cronjobs, ssl certificates)
+               can keep their references to directories and files from the updated
+               application.`}
+          />
+        </div>
+      </ConditionalComponent>
+
       <Label
         key="application_label"
         value="Application"
-        help
+        isOptional
         helpValue={`The application from the current environment associated with this ${RESOURCE_TYPE}.`}
       />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            NonNullable<
-              UnpackNestedValue<ConfigurationStepFormData['application']>
-            >['value']
+      <div style={{ display: 'flex', gap: '0.625rem' }}>
+        <Controller
+          control={control}
+          render={({ ref, onChange, ...controllerProps }) => (
+            <Select<
+              NonNullable<
+                UnpackNestedValue<ConfigurationStepFormData['application']>
+              >['value']
+            >
+              isClearable={!isApplicationEditReadOnly}
+              inputref={ref}
+              options={applicationOptions}
+              error={formState.errors?.application}
+              isLoading={isLoadingApplications}
+              readOnly={isApplicationEditReadOnly}
+              shouldAutoSelectSingleOption={false}
+              onChange={async (e) => {
+                // await onChange is needed to trigger repository
+                // validation with the updated source provider value
+                await (onChange(e) as unknown as Promise<void>)
+                clearErrors('root_directory')
+                setValue('root_directory', '')
+              }}
+              {...controllerProps}
+            />
+          )}
+          key="application"
+          name="application"
+          defaultValue={
+            isDefined(virtualHost) &&
+            'application' in virtualHost &&
+            isDefined(virtualHost.application)
+              ? {
+                  label: (
+                    virtualHost.application as SdkModels.ApplicationRelation
+                  ).name,
+                  value: (
+                    virtualHost.application as SdkModels.ApplicationRelation
+                  ).id,
+                }
+              : null
+          }
+        />
+        <ConditionalComponent condition={isDefined(virtualHost)}>
+          <Button
+            type="button"
+            style={{
+              borderColor: getColor('tailwind.gray.250'),
+              backgroundColor: getColor('tailwind.blue.25'),
+            }}
+            buttonType={ButtonType.OutlinedAuxiliary}
+            onClick={() => {
+              setIsApplicationEditReadOnly((enabled) => !enabled)
+              setShowApplicationEditWarningMessage((enabled) => !enabled)
+            }}
           >
-            isClearable
-            inputref={ref}
-            options={applicationOptions}
-            error={formState.errors?.application}
-            readOnly={isDefined(virtualHost)}
-            isLoading={isLoadingApplications}
-            shouldAutoSelectSingleOption={false}
-            {...controllerProps}
-          />
-        )}
-        key="application"
-        name="application"
-        defaultValue={
-          isDefined(virtualHost) && 'application' in virtualHost
-            ? {
-                label: (
-                  virtualHost.application as SdkModels.ApplicationRelation
-                ).name,
-                value: (
-                  virtualHost.application as SdkModels.ApplicationRelation
-                ).id,
-              }
-            : null
-        }
-      />
+            {iconLoader('edit', 18, getColor('tailwind.gray.375'))}
+          </Button>
+        </ConditionalComponent>
+      </div>
 
       <Label
         key="root_directory_label"
         value="Root directory"
-        help
+        isOptional
         helpValue={`The directory path within the application where ${RESOURCE_TYPE} files will be stored.`}
       />
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <RootDirectoryPrefix>{`${applicationName} /`}</RootDirectoryPrefix>
+        <RootDirectoryPrefix>
+          <ConditionalWrapper
+            condition={
+              isDefined(application) && application.value !== 'redirect'
+            }
+            wrapper={(children) => (
+              <Link
+                to={
+                  isDefined(application) && application.value !== 'redirect'
+                    ? joinPaths([
+                        location.pathname as `/projects/:id/environments/:id/:resourceType/${':id/edit' | 'add'}`,
+                        isDefined(virtualHost) ? '../../..' : '../..',
+                        'applications',
+                        String(application.value) as ':applicationId',
+                      ])
+                    : undefined
+                }
+              >
+                {children}
+              </Link>
+            )}
+          >
+            {applicationName}
+          </ConditionalWrapper>
+          {' /'}
+        </RootDirectoryPrefix>
         <div style={{ flex: '1' }}>
           <Input
             type="text"
@@ -145,7 +230,8 @@ function ConfigurationStep({
             name="root_directory"
             placeholder="public"
             error={formState.errors?.root_directory}
-            inputref={register({ required: true })}
+            inputref={register()}
+            disabled={!isDefined(formValues.application)}
             defaultValue={virtualHost?.root_directory}
           />
         </div>
@@ -154,7 +240,7 @@ function ConfigurationStep({
       <Label
         key="forward_server_address_label"
         value="Forward server address"
-        help
+        isOptional
         helpValue="The server address to forward requests to. This could be an IP address or URL."
       />
       <Input

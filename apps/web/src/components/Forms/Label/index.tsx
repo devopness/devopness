@@ -1,26 +1,34 @@
-import React, { memo } from 'react'
+import React from 'react'
 
-import Tooltip from '../../../components/Tooltip'
-import { getColor } from '../../../helpers/theme'
 import { LabelElement, ContentFlex, QuestionIcon } from './styled'
+import Tooltip from 'src/components/Tooltip'
+import { getColor } from 'src/helpers/theme'
+import { isDefined, typedMemo } from 'src/utils/type-guards'
 
-export interface LabelProps {
+interface LabelProps {
   value: React.ReactNode
+  /** @deprecated if helpValue is present help is considered true */
   help?: boolean
   helpValue?: string
   role?: string
+  isOptional?: boolean
 }
 
-const Label = ({ value, help, helpValue, role }: LabelProps) => {
+function Label({ value, helpValue, role, isOptional = false }: LabelProps) {
+  const showHelp = isDefined(helpValue)
+
   return (
     <ContentFlex role={role}>
-      <LabelElement className="translate">{value}</LabelElement>
-      {help && helpValue && (
+      <LabelElement className="translate">
+        {value}
+        {isOptional ? ' (Optional)' : ''}
+      </LabelElement>
+      {showHelp && (
         <Tooltip
           title={helpValue}
           placement="right-start"
           styles={{
-            color: getColor('white'),
+            color: getColor('tailwind.white'),
           }}
         >
           <QuestionIcon />
@@ -30,4 +38,5 @@ const Label = ({ value, help, helpValue, role }: LabelProps) => {
   )
 }
 
-export default memo(Label)
+export type { LabelProps }
+export default typedMemo(Label)

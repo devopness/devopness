@@ -102,6 +102,8 @@ function MutateVirtualHostForm() {
             : undefined,
         type: formData.type.value,
         name: formData.name,
+        // TODO: remove expect error after API is updated to handle undefined root_directory
+        // @ts-expect-error
         root_directory: formData.root_directory,
         forward_server_address: formData.forward_server_address,
       },
