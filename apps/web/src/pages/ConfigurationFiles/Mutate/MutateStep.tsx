@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import Button, { ButtonType } from 'src/components/Button'
 import { Text, TextArea, Label, Input } from 'src/components/Forms'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import {
+  ToggleContentButton,
+  WarningShowHiddenContent,
+} from 'src/components/ToggleContent'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import { getColor } from 'src/helpers/theme'
 import type { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -43,7 +44,7 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
       />
 
       <Label
-        value="File"
+        value="Name"
         help
         helpValue={`
             The file will be deployed to its relative path under the ${resourceType} root directory.
@@ -81,15 +82,8 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
           `}
         />
         <ConditionalComponent condition={isDefined(file)}>
-          <Button
-            type="button"
-            typeSize="medium"
-            buttonType={ButtonType.OutlinedAuxiliary}
-            style={{
-              color: getColor('tailwind.gray.375'),
-              borderColor: getColor('tailwind.gray.250'),
-              backgroundColor: getColor('tailwind.blue.25'),
-            }}
+          <ToggleContentButton
+            showContent={showFileContent}
             onClick={() => {
               setShowFileContent((oldIsFileContentVisible) => {
                 const isFileContentVisible = !oldIsFileContentVisible
@@ -100,24 +94,12 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
                 return isFileContentVisible
               })
             }}
-          >
-            <>{showFileContent ? 'Hide' : 'Reveal'} value</>
-          </Button>
+          />
         </ConditionalComponent>
       </div>
 
       <ConditionalComponent condition={showFileContent}>
-        <div style={{ paddingBottom: '0.625rem' }}>
-          <ReviewContentComponent
-            icon="warningCloud"
-            iconColor={getColor('tailwind.yellow.600')}
-            backgroundColor={getColor('tailwind.yellow.200')}
-            prefix="WARNING:"
-            content={`
-              You're now revealing values that may contain secret data!
-            `}
-          />
-        </div>
+        <WarningShowHiddenContent />
       </ConditionalComponent>
 
       <TextArea

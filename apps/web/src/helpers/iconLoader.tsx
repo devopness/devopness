@@ -33,6 +33,8 @@ import { GrClose } from '@react-icons/all-files/gr/GrClose'
 import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
 import { GrLaunch } from '@react-icons/all-files/gr/GrLaunch'
 import { ImTree } from '@react-icons/all-files/im/ImTree'
+import { IoMdEye } from '@react-icons/all-files/io/IoMdEye'
+import { IoMdEyeOff } from '@react-icons/all-files/io/IoMdEyeOff'
 import { LiaNetworkWiredSolid } from '@react-icons/all-files/lia/LiaNetworkWiredSolid'
 import { MdAdd } from '@react-icons/all-files/md/MdAdd'
 import { MdAlarmOn } from '@react-icons/all-files/md/MdAlarmOn'
@@ -195,6 +197,8 @@ const iconList = [
   { type: 'image', accessor: 'ruby', component: rubySVG },
   { type: 'image', accessor: 'shieldLock', component: MdOutlineShieldLockSVG },
   { type: 'icon', accessor: 'close', component: GrClose },
+  { type: 'icon', accessor: 'eye', component: IoMdEye },
+  { type: 'icon', accessor: 'eyeOff', component: IoMdEyeOff },
 ] as const
 
 type IconType = (typeof iconList)[number]['accessor'] | ''

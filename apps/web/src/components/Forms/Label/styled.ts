@@ -2,10 +2,10 @@ import styled from 'styled-components'
 
 import { BsQuestionCircleFill } from '@react-icons/all-files/bs/BsQuestionCircleFill'
 
-import { getColor, getFont } from '../../../helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 export const LabelElement = styled.label`
-  color: ${getColor('secondary')};
+  color: ${getColor('tailwind.blue.950')};
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
   padding-bottom: 10px;
@@ -24,7 +24,7 @@ export const ContentFlex = styled.div`
 `
 
 export const QuestionIcon = styled(BsQuestionCircleFill)`
-  fill: ${getColor('gray')};
+  fill: ${getColor('tailwind.gray.375')};
   width: 12px;
   height: 12px;
   transition: fill 0.2s ease-out;

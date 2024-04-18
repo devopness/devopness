@@ -24,7 +24,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * By default the button component is 34px high, the "typeSize" property contains
    * the "medium" variation that changes to 27px
    * */
-  typeSize?: 'default' | 'medium'
+  typeSize?: 'default' | 'medium' | 'auto'
   /**
    * Icon name */
   icon?: IconType

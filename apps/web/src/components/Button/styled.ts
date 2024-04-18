@@ -12,7 +12,7 @@ interface CustomButton {
 interface StyledProps {
   noMargin?: boolean
   noPadding?: boolean
-  typeSize: 'default' | 'medium'
+  typeSize: NonNullable<ButtonProps['typeSize']>
   buttonType?: string
   custom?: CustomButton
   icon?: boolean
@@ -77,6 +77,8 @@ const getBorderWidth = (typeSize: StyledProps['typeSize']) => {
 
 const getTypeSize = (typeSize: StyledProps['typeSize']) => {
   switch (typeSize) {
+    case 'auto':
+      return 'auto'
     case 'medium':
       return '27px'
     default:
