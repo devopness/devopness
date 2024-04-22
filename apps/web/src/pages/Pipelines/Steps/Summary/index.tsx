@@ -84,7 +84,7 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
         Cell: (data) => {
           if (data.row.original.command) {
             return (
-              <CopyToClipboard index={`command${data.row.index}`}>
+              <CopyToClipboard id={`command${data.row.index}`}>
                 {handleAddTooltipCell(data.row.original.command)}
               </CopyToClipboard>
             )

@@ -150,7 +150,7 @@ const iconList = [
   { type: 'icon', accessor: 'commit', component: GoGitCommit },
   { type: 'icon', accessor: 'user', component: MdPersonOutline },
   { type: 'icon', accessor: 'copy', component: FaCopy },
-  { type: 'icon', accessor: 'regCopy', component: FaRegCopy },
+  { type: 'icon', accessor: 'outlineCopy', component: FaRegCopy },
   { type: 'icon', accessor: 'lens', component: MdLens },
   { type: 'icon', accessor: 'more', component: MdMoreHoriz },
   { type: 'icon', accessor: 'launch', component: GrLaunch },

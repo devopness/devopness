@@ -66,7 +66,7 @@ function ResourceCommand(resource: UseResourceListData[number]) {
   }
 
   return (
-    <CopyToClipboard index={`command_${resource.command}`}>
+    <CopyToClipboard id={`command_${resource.id}`}>
       {resource.command}
     </CopyToClipboard>
   )
@@ -100,7 +100,7 @@ function ResourceIpAddress(resource: UseResourceListData[number]) {
   }
 
   return (
-    <CopyToClipboard index={`ip_${resource.ip_address}`}>
+    <CopyToClipboard id={`ip_${resource.id}`}>
       {resource.ip_address}
     </CopyToClipboard>
   )
@@ -109,7 +109,7 @@ function ResourceIpAddress(resource: UseResourceListData[number]) {
 function ResourceCidrBlock(resource: UseResourceListData[number]) {
   if ('cidr_block' in resource) {
     return (
-      <CopyToClipboard index={`cidr_block_${resource.cidr_block}`}>
+      <CopyToClipboard id={`cidr_block_${resource.id}`}>
         {resource.cidr_block}
       </CopyToClipboard>
     )
@@ -123,7 +123,7 @@ function ResourceCidrBlock(resource: UseResourceListData[number]) {
     }
 
     return (
-      <CopyToClipboard index={`cidr_block_${settings.cidr_block}`}>
+      <CopyToClipboard id={`cidr_block_${resource.id}`}>
         {settings.cidr_block}
       </CopyToClipboard>
     )

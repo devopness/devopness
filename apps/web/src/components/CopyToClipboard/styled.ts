@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { getColor, getFont } from '../../helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 export const ContentMain = styled.div`
   display: flex;
@@ -11,7 +11,7 @@ export const ContentCopyAction = styled.div`
   width: 12px;
   height: 12px;
   padding: 0 15px;
-  color: ${getColor('gray50')};
+  color: ${getColor('tailwind.gray.425')};
   opacity: 0;
 
   &:hover {
@@ -19,7 +19,7 @@ export const ContentCopyAction = styled.div`
   }
 
   > svg {
-    fill: ${getColor('gray50')};
+    fill: ${getColor('tailwind.gray.425')};
   }
 `
 

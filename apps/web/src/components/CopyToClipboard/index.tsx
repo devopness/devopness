@@ -1,88 +1,84 @@
 import type { ReactNode } from 'react'
 import React, { useState } from 'react'
 
-import Tooltip from '../../components/Tooltip'
-import iconLoader from '../../helpers/iconLoader'
 import {
   ContentMain,
   ContentChildren,
   ContentCopyAction,
   CopyAction,
 } from './styled'
+import Tooltip from 'src/components/Tooltip'
+import iconLoader from 'src/helpers/iconLoader'
 
 interface CopyToClipboardProps {
   /**
-   * Index unique
+   * Unique identifier to find content to be copied
+   *
+   * WARNING: Must be a valid HTML identifier (id)
+   *
+   * @see {https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id}
    */
-  index: string
+  id: string
   /**
    * Element to be copied
    */
   children: ReactNode
 }
 
-const CopyToClipboard = (props: CopyToClipboardProps) => {
+const ICON_SIZE = 12
+
+function CopyToClipboard(props: CopyToClipboardProps) {
+  const contentId = `copy_${props.id}`
+
   const [
-    copyMessage,
-    setCopyMessage,
-  ] = useState<string>('Copy to clipboard')
+    tooltipMessage,
+    setTooltipMessage,
+  ] = useState('Copy to clipboard')
   const [
     isCopied,
     setIsCopied,
-  ] = useState<boolean>(false)
+  ] = useState(false)
 
-  const handleClearActions = () => {
+  const handleResetCopyState = () => {
     setTimeout(() => {
-      setCopyMessage('Copy to clipboard')
+      setTooltipMessage('Copy to clipboard')
       setIsCopied(false)
     }, 200)
   }
 
-  const handleCopyToClipboard = (index: string) => {
-    // Identifies element
-    const element = document.querySelector(`#copy_${index}`)
+  const handleCopyToClipboard = () => {
+    const textToCopy = document.getElementById(contentId)?.innerHTML ?? ''
 
-    if (window?.getSelection && element) {
-      // Identifies element
-      const range = document.createRange()
-      // Record the range
-      range.selectNode(element)
-      const selection = window.getSelection()
-      if (selection !== null) {
-        // Removes all ranges already created
-        selection.removeAllRanges()
-        // adds the current range to the window object
-        selection.addRange(range)
-      }
-    }
-
-    try {
-      /* Copy the text inside nodes range */
-      if (document.execCommand('copy')) {
-        setCopyMessage('Copied!')
+    navigator.clipboard
+      .writeText(textToCopy)
+      .then(() => {
+        setTooltipMessage('Copied!')
         setIsCopied(true)
-      }
-    } catch (error) {
-      throw new Error(`Oops, unable to copy: ${JSON.stringify(error)}`)
-    }
+      })
+      .catch((error) => {
+        throw new Error(
+          `CopyToClipboard: unable to copy: ${JSON.stringify(error)}`
+        )
+        setTooltipMessage('Error!')
+      })
   }
 
   return (
     <ContentMain>
-      <ContentChildren id={`copy_${props.index}`}>
-        {props.children}
-      </ContentChildren>
+      <ContentChildren id={contentId}>{props.children}</ContentChildren>
       <ContentCopyAction>
         <Tooltip
-          title={copyMessage}
+          title={tooltipMessage}
           placement="top-start"
         >
           <CopyAction
             className="copyaction"
-            onClick={() => handleCopyToClipboard(props.index)}
-            onMouseOut={() => handleClearActions()}
+            onClick={handleCopyToClipboard}
+            onMouseOut={handleResetCopyState}
           >
-            {isCopied ? iconLoader('copy', 12) : iconLoader('regCopy', 12)}
+            {isCopied
+              ? iconLoader('copy', ICON_SIZE)
+              : iconLoader('outlineCopy', ICON_SIZE)}
           </CopyAction>
         </Tooltip>
       </ContentCopyAction>

@@ -67,9 +67,7 @@ function DetailsContent({
           <ConditionalWrapper
             condition={copyToClipboard}
             wrapper={(children) => (
-              <CopyToClipboard index={`${label}_copy`}>
-                {children}
-              </CopyToClipboard>
+              <CopyToClipboard id={label}>{children}</CopyToClipboard>
             )}
           >
             <Text className="translate">{formattedValue ?? EMPTY_CONTENT}</Text>
