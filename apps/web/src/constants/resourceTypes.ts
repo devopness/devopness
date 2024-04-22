@@ -165,7 +165,7 @@ const resourceTypeToIcon = {
   service: 'fillGearFill',
   'ssh-key': 'key',
   server: 'server',
-  'ssl-certificate': 'shieldLock',
+  'ssl-certificate': 'lock',
   subnet: 'network',
   'virtual-host': 'cloudServer',
   // DevopnessResourceType

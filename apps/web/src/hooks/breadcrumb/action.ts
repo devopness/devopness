@@ -79,8 +79,22 @@ export const getActionBreadcrumb = (
         const actionTypeRemove =
           openedAction.type === SdkModels.ActionType.Remove
 
+        // TODO: remove this comparison after project Web Domains
+        //
+        // Web Domains will "upgrade" ssl-certificate to a direct
+        // child of an environment, meaning that Details, Summary
+        // and Add routes should follow the same pattern as others
+        // resource types
+        //
+        // This implies that the this code needs to be reviewed after
+        // those changes, to update redirect to applications to the
+        // use cases mentioned above.
+        //
+        // @see {@link https://devopness.atlassian.net/browse/DVN-13799 | DVN-13799}
         const resourceTypeHumanReadable =
-          openedAction.resource.type_human_readable
+          openedAction.resource.type === 'ssl-certificate'
+            ? 'Application'
+            : openedAction.resource.type_human_readable
         // Add 's' to resource type to make it plural
         // TODO: set values dynamically using `resource_type_human_readable_plural`
         // returned by API endpoint `GET /static/resource-types`
@@ -88,11 +102,17 @@ export const getActionBreadcrumb = (
         const resourceTypeHumanReadablePlural = `${resourceTypeHumanReadable}s`
         const resourceType = (
           [
+            'ssl-certificate',
             'deployment',
-          ] as unknown as TypeGuardReadonlyArray<'deployment'>
-        ).includes(openedAction.resource.type)
+          ] as unknown as TypeGuardReadonlyArray<'ssl-certificate' | 'deployment'>
+        ).includes(
+          openedAction.resource.type
+        )
           ? 'application'
-          : (openedAction.resource.type as ResourceType)
+          : (openedAction.resource.type as Exclude<
+              ResourceType,
+              'ssl-certificate'
+            >)
         const resourceTypePlural = `${resourceType}s` as const
 
         const handleGetDropdownOptions = () => [

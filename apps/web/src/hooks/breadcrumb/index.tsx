@@ -288,18 +288,12 @@ const getCrumbConfigurationOption = (
       }
     case SdkModels.ResourceType.SslCertificate:
       return {
-        label: resourceTypePluralToHumanReadablePlural['ssl-certificates'],
-        icon: {
-          name: resourceTypeToIcon['ssl-certificate'],
-          bgColor: getColor(resourceTypeToColor['ssl-certificate']),
-          iconSize: 18,
-        },
-        resourceType: 'ssl-certificate',
+        label: 'Applications',
+        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
+        resourceType: SdkModels.ResourceType.SslCertificate,
         breadcrumbsStyle: {
-          borderColor: getColor(resourceTypeToColor['ssl-certificate']),
-          backgroundColor: getColor(
-            resourceTypeToBackgroundColor['ssl-certificate']
-          ),
+          borderColor: '#dfe6ff',
+          backgroundColor: '#FFF',
         },
         navigationPath: 'ssl-certificates',
       }
@@ -500,16 +494,6 @@ const navigationModuleOptions = (
         path.join(navigateBasePathEnvironment, 'virtual-hosts')
       ),
       active: window.location.pathname.includes('virtual-hosts'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.SslCertificate),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'ssl-certificates'),
-      onClick: navigateTo(
-        path.join(navigateBasePathEnvironment, 'ssl-certificates')
-      ),
-      active: window.location.pathname.includes('ssl-certificates'),
       activeColor: getColor('navigationActiveSection'),
     },
   ] as const satisfies DropdownOption[]

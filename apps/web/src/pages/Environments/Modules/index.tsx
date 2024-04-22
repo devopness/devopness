@@ -91,7 +91,6 @@ const ENVIRONMENT_MODULES = [
   'daemon',
   'network-rule',
   'virtual-host',
-  'ssl-certificate',
 ] as const satisfies ResourceType[]
 
 interface EnvironmentModulesPageProps {

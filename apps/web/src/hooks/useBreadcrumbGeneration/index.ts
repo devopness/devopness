@@ -253,7 +253,6 @@ type breadcrumbResourceType = Parameters<
  */
 const resourceTypePluralList = [
   'virtual-hosts',
-  'ssl-certificates',
 ] as const satisfies ResourceTypePlural[]
 
 const BREADCRUMBS = cloudProviderBreadcrumbs.concat(

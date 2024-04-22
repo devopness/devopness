@@ -314,6 +314,12 @@ function ResourceDetails() {
             linkType: 'child',
           }))
         )
+        /**
+         * TODO: remove this filter when API is able to list ssl certificates from environment
+         *
+         * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
+         */
+        .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
         .map(
           ({
             linkType,
