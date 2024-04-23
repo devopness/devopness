@@ -9,17 +9,21 @@ export interface ILink {
   color: Color
   fontSize: '13px' | '14px'
   fontWeight: 'normal' | 'bold'
+  showUnderline: boolean
+  showUnderlineOnHover: boolean
 }
 
-const LinkBaseStyle = css`
+const LinkBaseStyle = css<ILink>`
   cursor: pointer;
   font-family: ${getFont('robotoDefault')};
-  text-decoration: underline;
+  text-decoration: ${({ showUnderline }) =>
+    showUnderline ? 'underline' : 'none'};
   margin-right: 5px;
 
   :hover {
-    text-decoration: none;
-    color: ${getColor('secondary')};
+    text-decoration: ${({ showUnderlineOnHover }) =>
+      showUnderlineOnHover ? 'underline' : 'none'};
+    color: ${getColor('tailwind.blue.950')};
   }
 `
 

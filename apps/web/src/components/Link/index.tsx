@@ -1,12 +1,15 @@
 import type { HTMLProps } from 'react'
 import React from 'react'
 
+import type { ILink as StyledLinkProps } from './styled'
 import { StyledLink, ReachLink } from './styled'
 import iconLoader from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 
-export interface LinkProps
-  extends Omit<HTMLProps<HTMLAnchorElement>, 'color' | 'ref' | 'as'> {
+export type LinkProps = Omit<
+  HTMLProps<HTMLAnchorElement>,
+  'color' | 'ref' | 'as'
+> & {
   children?: React.ReactNode
   color?: Color
   fontSize?: '13px' | '14px'
@@ -18,7 +21,8 @@ export interface LinkProps
   tabIndex?: number | undefined
   target?: '_blank' | '_self'
   isExternalUrl?: boolean
-}
+  hideUnderline?: boolean
+} & Partial<Pick<StyledLinkProps, 'showUnderlineOnHover'>>
 
 export default function Link({
   target,
@@ -32,6 +36,8 @@ export default function Link({
   className,
   tabIndex = undefined,
   isExternalUrl = false,
+  hideUnderline = false,
+  showUnderlineOnHover = false,
   ...props
 }: LinkProps) {
   const ICON_SIZE = Number(fontSize.slice(0, 2))
@@ -45,6 +51,8 @@ export default function Link({
         fontWeight={fontWeight}
         color={color}
         rel={rel || 'noopener noreferrer'}
+        showUnderline={!hideUnderline}
+        showUnderlineOnHover={showUnderlineOnHover}
         {...props}
       >
         {children ?? to}
@@ -64,6 +72,8 @@ export default function Link({
       color={color}
       target={target}
       rel={rel}
+      showUnderline={!hideUnderline}
+      showUnderlineOnHover={showUnderlineOnHover}
       {...props}
     >
       {children}
