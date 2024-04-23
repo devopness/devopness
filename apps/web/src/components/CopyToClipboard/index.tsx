@@ -47,7 +47,7 @@ function CopyToClipboard(props: CopyToClipboardProps) {
   }
 
   const handleCopyToClipboard = () => {
-    const textToCopy = document.getElementById(contentId)?.innerHTML ?? ''
+    const textToCopy = document.getElementById(contentId)?.innerText ?? ''
 
     navigator.clipboard
       .writeText(textToCopy)
