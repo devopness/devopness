@@ -47,7 +47,7 @@ const resourceTypeSection = [
       return {
         label: 'value',
         value: data.value,
-        hidden: true,
+        hidden: data.target === 'resource-config-file',
       }
     }
     return undefined
