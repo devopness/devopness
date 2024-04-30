@@ -33,7 +33,17 @@ function LoggerUtils({ text }: Props) {
   )
 
   const loadingMessage = 'Loading...'
-  const emptyLogMessage = 'No log was found'
+  const emptyLogMessage = `Devopness could not find log entries for this action.
+
+We're sorry! :-(
+This is very likely a problem on our side.
+
+Please try again in a minute.
+
+If the action fails again:
+1. Copy the URL of this page
+2. Ask for help on https://github.com/devopness/devopness/discussions
+`
   const logText = isDefined(text) ? text || emptyLogMessage : loadingMessage
 
   return (
