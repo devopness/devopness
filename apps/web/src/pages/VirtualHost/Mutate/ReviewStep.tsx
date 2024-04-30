@@ -13,6 +13,7 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
@@ -55,14 +56,16 @@ function ReviewStep() {
           content={`Virtual host type: ${formValues.type?.label}`}
           fontWeightBold
         />
-        <ReviewContentComponent
-          content={`Root directory: ${applicationName} / ${formValues.root_directory}`}
-        />
-        <ReviewContentComponent
-          content={`Forward server address: ${formValues.forward_server_address}`}
-          icon="mapPinLine"
-          iconColor={getColor('tailwind.gray.375')}
-        />
+        <ConditionalComponent condition={isDefined(application)}>
+          <ReviewContentComponent
+            content={`Root directory: ${applicationName} / ${formValues.root_directory}`}
+          />
+          <ReviewContentComponent
+            content={`Application listening address: ${formValues.forward_server_address}`}
+            icon="mapPinLine"
+            iconColor={getColor('tailwind.gray.375')}
+          />
+        </ConditionalComponent>
       </ReviewBoxComponent>
     </>
   )

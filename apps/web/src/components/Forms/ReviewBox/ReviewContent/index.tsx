@@ -20,6 +20,7 @@ interface ReviewContentProps {
   iconSize?: number
   prefix?: string
   backgroundColor?: string
+  noPrefixMargin?: boolean
 }
 
 function ReviewContentComponent({
@@ -31,6 +32,7 @@ function ReviewContentComponent({
   fontWeightBold,
   prefix,
   backgroundColor,
+  noPrefixMargin = false,
 }: ReviewContentProps) {
   return (
     <DetailContentInformation
@@ -48,7 +50,7 @@ function ReviewContentComponent({
       >
         <DetailContentValue fontWeightBold={fontWeightBold}>
           <ConditionalComponent condition={Boolean(prefix)}>
-            <PrefixWrapper>
+            <PrefixWrapper showMarginRight={!noPrefixMargin}>
               <DetailContentValue fontWeightBold>{prefix}</DetailContentValue>
             </PrefixWrapper>
           </ConditionalComponent>

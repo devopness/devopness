@@ -112,7 +112,7 @@ const RESOURCE_SCHEMAS = {
     { name: 'name' },
     { name: 'type' },
     { name: 'root_directory' },
-    { name: 'forward_server_address' },
+    { name: 'forward_server_address', header: 'application listening address' },
   ],
 } satisfies {
   [label in string]: NonNullable<ResourceSummaryTableProps['schema']>

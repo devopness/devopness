@@ -98,7 +98,7 @@ function MutateVirtualHostForm() {
         resourceId: int(resourceId),
         application_id:
           formData.application?.value !== 'redirect'
-            ? formData.application?.value
+            ? formData.application?.value ?? null
             : undefined,
         type: formData.type.value,
         name: formData.name,

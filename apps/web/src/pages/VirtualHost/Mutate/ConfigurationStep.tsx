@@ -113,6 +113,7 @@ function ConfigurationStep({
             icon="warningCloud"
             iconColor={getColor('tailwind.yellow.600')}
             backgroundColor={getColor('tailwind.yellow.200')}
+            noPrefixMargin
             prefix="WARNING:"
             content={`
               After changing the application, remember to redeploy the ${RESOURCE_TYPE}.
@@ -190,68 +191,76 @@ function ConfigurationStep({
         </ConditionalComponent>
       </div>
 
-      <Label
-        key="root_directory_label"
-        value="Root directory"
-        isOptional
-        helpValue={`The directory path within the application where ${RESOURCE_TYPE} files will be stored.`}
-      />
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <RootDirectoryPrefix>
-          <ConditionalWrapper
-            condition={
-              isDefined(application) && application.value !== 'redirect'
-            }
-            wrapper={(children) => (
-              <Link
-                to={
-                  isDefined(application) && application.value !== 'redirect'
-                    ? joinPaths([
-                        location.pathname as `/projects/:id/environments/:id/:resourceType/${':id/edit' | 'add'}`,
-                        isDefined(virtualHost) ? '../../..' : '../..',
-                        'applications',
-                        String(application.value) as ':applicationId',
-                      ])
-                    : undefined
-                }
-              >
-                {children}
-              </Link>
-            )}
-          >
-            {applicationName}
-          </ConditionalWrapper>
-          {' /'}
-        </RootDirectoryPrefix>
-        <div style={{ flex: '1' }}>
-          <Input
-            type="text"
-            key="root_directory"
-            name="root_directory"
-            placeholder="public"
-            error={formState.errors?.root_directory}
-            inputref={register()}
-            disabled={!isDefined(formValues.application)}
-            defaultValue={virtualHost?.root_directory}
-          />
+      <ConditionalComponent condition={isDefined(application)}>
+        <Label
+          key="root_directory_label"
+          value="Root directory"
+          isOptional
+          helpValue={`The document root location, within the application directory, that contains the public files to be served when a user visits this ${RESOURCE_TYPE}.`}
+        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <RootDirectoryPrefix>
+            <ConditionalWrapper
+              condition={
+                isDefined(application) && application.value !== 'redirect'
+              }
+              wrapper={(children) => (
+                <Link
+                  isExternalUrl
+                  to={
+                    isDefined(application) && application.value !== 'redirect'
+                      ? joinPaths([
+                          location.pathname as `/projects/:id/environments/:id/:resourceType/${':id/edit' | 'add'}`,
+                          isDefined(virtualHost) ? '../../..' : '../..',
+                          'applications',
+                          String(application.value) as ':applicationId',
+                        ])
+                      : undefined
+                  }
+                >
+                  {children}
+                </Link>
+              )}
+            >
+              {applicationName}
+            </ConditionalWrapper>
+            {' /'}
+          </RootDirectoryPrefix>
+          <div style={{ flex: '1' }}>
+            <Input
+              type="text"
+              key="root_directory"
+              name="root_directory"
+              placeholder="public"
+              error={formState.errors?.root_directory}
+              inputref={register()}
+              disabled={!isDefined(formValues.application)}
+              defaultValue={virtualHost?.root_directory}
+            />
+          </div>
         </div>
-      </div>
 
-      <Label
-        key="forward_server_address_label"
-        value="Forward server address"
-        isOptional
-        helpValue="The server address to forward requests to. This could be an IP address or URL."
-      />
-      <Input
-        type="text"
-        key="forward_server_address"
-        name="forward_server_address"
-        placeholder="http://localhost:3000"
-        error={formState.errors?.forward_server_address}
-        inputref={register()}
-        defaultValue={virtualHost?.forward_server_address}
-      />
+        <Label
+          key="forward_server_address_label"
+          value="Application listening address"
+          isOptional
+          helpValue={`
+            If the virtual host application runs on background (in a container or started by a daemon),
+            the external requests to the virtual host address will be forwarded to the application
+            listening address defined here. This can be an IP address or host name.
+            Examples: http://127.0.0.1:8000 or http://localhost:3000/some/route/
+          `}
+        />
+        <Input
+          type="text"
+          key="forward_server_address"
+          name="forward_server_address"
+          placeholder="http://localhost:3000"
+          error={formState.errors?.forward_server_address}
+          inputref={register()}
+          defaultValue={virtualHost?.forward_server_address}
+        />
+      </ConditionalComponent>
     </>
   )
 }

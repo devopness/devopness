@@ -10,8 +10,8 @@ import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import { isDefined } from 'src/utils/type-guards'
 
 const virtualHostTypeOptions = [
-  { label: 'IP based', value: 'ip-based' },
-  { label: 'Name based', value: 'name-based' },
+  { label: 'Name-based (by domain name)', value: 'name-based' },
+  { label: 'IP-based (by IP address)', value: 'ip-based' },
 ] as const satisfies OptionProps[]
 
 type DetailsStepFormData = {
@@ -45,8 +45,12 @@ function DetailsStep({ virtualHost }: DetailsStepPageProps) {
       <Label
         key="type_label"
         value={`${resourceTypePluralToHumanReadable['virtual-hosts']} type`}
-        help
-        helpValue={`A ${resourceTypePluralToHumanReadable['virtual-hosts']} can be: 'IP-based', which means each website has a different IP address (e.g.: 34.237.136.146); or 'name-based', which means multiple websites share the same IP address (e.g.: subdomain.example.com).`}
+        helpValue={`
+          A ${resourceTypePluralToHumanReadable['virtual-hosts']} can be: 'IP-based', which means
+          it serves an application when accessed by IP address (e.g.: http://34.237.136.146); or
+          'name-based', which means the virtual host serves an application when accessed by domain
+          name (e.g.: https://subdomain.example.com).
+        `}
       />
       <Controller
         control={control}
@@ -65,14 +69,13 @@ function DetailsStep({ virtualHost }: DetailsStepPageProps) {
         defaultValue={
           virtualHostTypeOptions.find(
             ({ value }) => virtualHost?.type === value
-          ) ?? null
+          ) ?? virtualHostTypeOptions[0]
         }
       />
 
       <Label
         key="hostname_label"
         value="Hostname"
-        help
         helpValue={`Provide the ${formValues.type?.value === 'ip-based' ? 'IP address' : 'name'} for the ${resourceTypePluralToHumanReadable['virtual-hosts'].toLowerCase()}.`}
       />
       <Input

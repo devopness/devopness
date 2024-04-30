@@ -34,7 +34,7 @@ function useVirtualHost(
        * TODO: remove explicit application_id after DVN-14330 is completed
        * @see {@link https://devopness.atlassian.net/browse/DVN-14330 | DVN-14330}
        */
-    }: { environmentId?: number; application_id?: number } & Parameters<
+    }: { environmentId?: number; application_id?: number | null } & Parameters<
       typeof devopnessApi.environments.virtualHosts.addEnvironmentVirtualHost
     >[1],
     callbackSuccess?: (
@@ -63,7 +63,11 @@ function useVirtualHost(
     {
       resourceId,
       ...data
-    }: { resourceId?: number } & Omit<
+      /**
+       * TODO: remove explicit application_id after DVN-14330 is completed
+       * @see {@link https://devopness.atlassian.net/browse/DVN-14330 | DVN-14330}
+       */
+    }: { resourceId?: number; application_id?: number | null } & Omit<
       Parameters<typeof devopnessApi.virtualHosts.updateVirtualHost>[1],
       'id'
     >,
