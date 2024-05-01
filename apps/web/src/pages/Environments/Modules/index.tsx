@@ -60,14 +60,7 @@ function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
           headerBorderBottomColor={environmentModule.color}
           showIndicator
           showViewButton
-          /**
-           * TODO: remove condition after DVN-14179 is completed
-           *
-           * @see {@link https://devopness.atlassian.net/browse/DVN-14179 | DVN-14179}
-           */
-          showActionButton={
-            !environmentModule.pathLeft.includes('ssl-certificates')
-          }
+          showActionButton
           indicator={indicatorElement ?? environmentModule.indicator}
           indicatorColor={indicatorColor}
           viewUrl={environmentModule.pathRight}

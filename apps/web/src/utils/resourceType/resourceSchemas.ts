@@ -8,11 +8,7 @@ const RESOURCE_SCHEMAS = {
   projects: [],
   environments: [],
   teams: [],
-  'ssl-certificates': [
-    { name: 'name' },
-    { name: 'issuer' },
-    { name: 'status' },
-  ],
+  'ssl-certificates': [],
   applications: [
     { name: 'name' },
     { name: 'stack' },

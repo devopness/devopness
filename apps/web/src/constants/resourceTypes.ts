@@ -198,7 +198,7 @@ const resourceTypeToColor = {
   service: 'tailwind.brown.400',
   server: 'tailwind.blue.500',
   'ssh-key': 'tailwind.red.400',
-  'ssl-certificate': 'tailwind.green.800',
+  'ssl-certificate': 'tailwind.purple.500',
   subnet: 'tailwind.cyan.350',
   'virtual-host': 'tailwind.blue.700',
   // DevopnessResourceType
@@ -231,7 +231,7 @@ const resourceTypeToBackgroundColor = {
   server: 'tailwind.cyan.100',
   service: 'tailwind.yellow.50',
   'ssh-key': 'tailwind.red.50',
-  'ssl-certificate': 'tailwind.green.125',
+  'ssl-certificate': 'tailwind.purple.500',
   subnet: 'tailwind.cyan.10',
   'virtual-host': 'tailwind.blue.70',
   // DevopnessResourceType

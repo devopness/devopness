@@ -496,7 +496,9 @@ function ResourceDetails() {
               parentResourceType={resourceType}
               parentResourceId={resourceId}
               resourceType={childResourceType}
-              showManageButton={!!resourceTypeCanBeLinked}
+              showManageButton={
+                !!resourceTypeCanBeLinked && resourceType !== 'ssl-certificates'
+              }
             />
           </TabTableWrapper>
         ),
