@@ -69,10 +69,12 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
   const { Failed, Completed } = SdkModels.ActionStatus
 
   useEffect(() => {
+    if(!isDefined(openedAction)) return
+
     const isActionFinished = [
       Failed,
       Completed,
-    ].includes(openedAction?.status)
+    ].includes(openedAction.status)
     setPollData(!isActionFinished)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [

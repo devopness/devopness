@@ -178,7 +178,7 @@ interface CrumbConfigurationOptionProps {
   label: string
   resourceType: BreadcrumbType | undefined
   breadcrumbsStyle: BreadcrumbsStyleType
-  navigationPath: string
+  navigationPath: Parameters<typeof joinPaths>[0][number]
   icon?: CrumbAvatar
   badge?: CrumbAvatar
 }
@@ -193,7 +193,7 @@ const getCrumbConfigurationOption = (
       borderColor: '#dfe6ff',
       backgroundColor: '#FFF',
     },
-    navigationPath: '',
+    navigationPath: '/',
     resourceType: undefined,
   }
 

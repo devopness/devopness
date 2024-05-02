@@ -21,37 +21,13 @@ import { joinPaths } from 'src/utils/joinPaths'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 
 const handleGetActionLabel = (action: SdkModels.Action) => {
-  const { InProgress, Pending } = SdkModels.ActionStatus
-  const { Deployment, SslCertificate } = SdkModels.ResourceType
-
   const actionResource = action.resource
 
-  if (action.type === SdkModels.ActionType.Remove) {
-    if (
-      [
-        InProgress,
-        Pending,
-      ].includes(action.status)
-    ) {
-      return 'Removing action'
-    } else if (actionResource.type_human_readable) {
-      return `${actionResource.type_human_readable} removed`
-    }
-  } else if (actionResource.data) {
+  if (actionResource.data) {
     return actionResource.data.name
-  } else if (actionResource.data === null && actionResource.type) {
-    if (
-      [
-        Deployment,
-        SslCertificate,
-      ].includes(actionResource.type)
-    ) {
-      return 'Application removed'
-    }
-
-    return `${actionResource.type_human_readable} removed`
   }
-  return 'Undefined'
+
+  return actionResource.type_human_readable
 }
 // eslint-disable-next-line import/group-exports
 export const getActionBreadcrumb = (
@@ -104,10 +80,10 @@ export const getActionBreadcrumb = (
           [
             'ssl-certificate',
             'deployment',
-          ] as unknown as TypeGuardReadonlyArray<'ssl-certificate' | 'deployment'>
-        ).includes(
-          openedAction.resource.type
-        )
+          ] as unknown as TypeGuardReadonlyArray<
+            'ssl-certificate' | 'deployment'
+          >
+        ).includes(openedAction.resource.type)
           ? 'application'
           : (openedAction.resource.type as Exclude<
               ResourceType,
@@ -142,37 +118,6 @@ export const getActionBreadcrumb = (
             `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
           )
 
-        const handleSubcrumbNavigateTo = () => {
-          if (!actionTypeRemove && openedAction.resource.data !== null) {
-            const { Deployment, SslCertificate } = SdkModels.ResourceType
-
-            const belongApplicationModule = [
-              Deployment,
-              SslCertificate,
-            ].includes(openedAction.resource.type)
-
-            // TO DO: we currently workaround issues on SDK, that does not expose `<resource>_id` attributes on the `SdkModels.*Relation` types by
-            // converting the resource.data to a type that exposes `application_id`. In the current code we're converting to `CronJobCreate` type
-            // This is obviously a hack and should be refactored
-            const resourceTypesApplication = [
-              SdkModels.ResourceType.Deployment,
-              SdkModels.ResourceType.SslCertificate,
-            ].includes(openedAction.resource.type)
-            const resource = openedAction.resource
-              .data as unknown as SdkModels.CronJobEnvironmentCreate
-            const applicationId = resourceTypesApplication
-              ? resource.application_id
-              : null
-
-            if (belongApplicationModule && applicationId) {
-              const routePath = `${navigateCrumbSettings.navigationPath}/${applicationId}`
-              return `${navigateBasePathEnvironment}/${routePath}/`
-            } else {
-              const routePath = `${navigateCrumbSettings.navigationPath}/${openedAction.resource.id}`
-              return `${navigateBasePathEnvironment}/${routePath}`
-            }
-          }
-        }
         const profileBreadcrumb = getProfileBreadcrumb({
           project,
           isProjectOwner,
@@ -226,7 +171,13 @@ export const getActionBreadcrumb = (
                   list: handleGetDropdownOptions(),
                   link: actionTypeRemove
                     ? undefined
-                    : { url: handleSubcrumbNavigateTo() },
+                    : {
+                        url: joinPaths([
+                          navigateBasePathEnvironment,
+                          navigateCrumbSettings.navigationPath,
+                          String(openedAction.resource.id) as ':resourceId',
+                        ]),
+                      },
                 },
                 { label: `#${openedAction.id}`, list: [] },
               ],
@@ -243,9 +194,7 @@ export const getActionBreadcrumb = (
 
 export const useActionBreadcrumb = ({ actionId }: Params) => {
   const { profile } = useProfile(breadcrumbFetchOptions)
-  const { openedAction } = useAction(actionId, {
-    ...breadcrumbFetchOptions,
-  })
+  const { openedAction } = useAction(actionId, breadcrumbFetchOptions)
   const { data: project } = useProject(
     openedAction?.project?.id,
     breadcrumbFetchOptions

@@ -1,31 +1,37 @@
-import type { SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import { useProfile } from 'src/app/redux/profile'
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (actionId: string) => {
-  return devopnessApi.actions.getAction(parseInt(actionId))
-}
+const fetcher = async (actionId: number) =>
+  devopnessApi.actions.getAction(actionId)
 
-const useAction = (
+function useAction(
   actionId: string | undefined | null = null,
-  options: SWRConfiguration = {}
-) => {
-  const { profile } = useProfile()
-  const profileId = profile?.data?.id
-  const fetchId = actionId && [
-    actionId.toString(),
-    profileId,
-  ]
-  const { data, error, isValidating } = useSWR(fetchId, fetcher, options)
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
+) {
+  const resourceId = int(actionId)
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    handleFetchSWR(isDefined(resourceId), [
+      resourceId,
+    ]),
+    fetcher,
+    options
+  )
+
   return {
-    openedAction: data?.data as SdkModels.Action,
+    openedAction: data?.data,
     isLoading: !error && !data?.data,
     isValidating: isValidating,
-    isError: error,
+    isError: !!error,
+    error,
   }
 }
 
 export default useAction
+export { useAction }

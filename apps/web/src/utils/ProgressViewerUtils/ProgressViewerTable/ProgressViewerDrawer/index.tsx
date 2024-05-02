@@ -26,7 +26,7 @@ import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type DrawerContainerProps = {
   active: boolean
-  actionData: SdkModels.Action
+  actionData: SdkModels.Action | undefined
 }
 
 type RelatedActionsProps = Omit<CardProps, 'id'> & {

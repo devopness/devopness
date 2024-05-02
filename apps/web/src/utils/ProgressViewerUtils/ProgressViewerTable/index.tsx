@@ -197,7 +197,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
   const { openedAction } = useActions(actionId)
 
   const hasRelatedActions =
-    !!openedAction?.parent || openedAction?.children.length > 0
+    !!openedAction?.parent || (openedAction?.children.length ?? 0) > 0
 
   const { openedActionStepLog, fetchActionStepLog, resetOpenedActionStepLog } =
     useLog()
@@ -414,13 +414,13 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                   to={joinPaths([
                     '/',
                     'projects',
-                    openedAction.project
-                      ? (String(openedAction.project.id) as ':projectId')
+                    openedAction?.project
+                      ? (String(openedAction?.project.id) as ':projectId')
                       : '/',
                     'environments',
-                    openedAction.environment
+                    openedAction?.environment
                       ? (String(
-                          openedAction.environment.id
+                          openedAction?.environment.id
                         ) as ':environmentId')
                       : '/',
                     `${data.row.original.resourceType}s` as ':resourceType',
