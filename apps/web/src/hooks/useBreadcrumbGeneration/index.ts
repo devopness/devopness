@@ -251,9 +251,7 @@ type breadcrumbResourceType = Parameters<
 /**
  * List of resource types to create breadcrumb from generic template
  */
-const resourceTypePluralList = [
-  'virtual-hosts',
-] as const satisfies ResourceTypePlural[]
+const resourceTypePluralList = [] as const satisfies ResourceTypePlural[]
 
 const BREADCRUMBS = cloudProviderBreadcrumbs.concat(
   sourceProviderBreadcrumbs,

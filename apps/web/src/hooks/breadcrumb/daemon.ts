@@ -132,9 +132,7 @@ const getStaticData = ({
 }
 
 const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.Daemon
-  )
+  const { breadcrumbsStyle } = getCrumbConfigurationOption('daemons')
 
   return [
     {

@@ -29,7 +29,7 @@ import usePipeline from 'src/services/hooks/pipeline'
 import int from 'src/utils/int'
 
 interface EditPipelineFormProps {
-  resourceType: ResourceTypePlural
+  resourceType: Exclude<ResourceTypePlural, 'virtual-hosts'>
   pipelineId: string
   environmentId: string
   resourceId: string

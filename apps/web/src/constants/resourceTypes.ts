@@ -235,7 +235,7 @@ const resourceTypeToBackgroundColor = {
   subnet: 'tailwind.cyan.10',
   'virtual-host': 'tailwind.blue.70',
   // DevopnessResourceType
-  environment: 'tailwind.purple.500',
+  environment: 'tailwind.orange.50',
   file: 'tailwind.purple.500',
   member: 'tailwind.purple.500',
   pipeline: 'tailwind.purple.500',
@@ -292,7 +292,9 @@ const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
   .map((resourceType) =>
     resourceType !== 'deployment' ? `${resourceType}s` : undefined
   )
-  .filter(isDefined) as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
+  .filter(isDefined) as unknown as TypeGuardReadonlyArray<
+  Exclude<ResourceTypePlural, 'virtual-hosts'>
+>
 
 const resourceTypePluralToSettingsList = {
   applications: [

@@ -27,10 +27,9 @@ import { useTeams } from 'src/services/hooks/teamList'
 import { useTeamMembers } from 'src/services/hooks/teamMember/teamMemberList'
 import { useTeamMemberships } from 'src/services/hooks/teamMembershipList'
 import { useVariables } from 'src/services/hooks/variables'
-import { useVirtualHosts } from 'src/services/hooks/virtualHost'
 
 type UseResourceListResourceType =
-  | Exclude<ResourceTypePlural, 'ssl-certificates'>
+  | Exclude<ResourceTypePlural, 'ssl-certificates' | 'virtual-hosts'>
   | Exclude<
       DevopnessResourceTypePlural,
       'steps' | 'actions' | 'targets' | 'linked-resources'
@@ -216,11 +215,6 @@ const useResourceList = ({
       Parameters<typeof useConfigFiles>[0]
     >['options'],
   })
-  const virtualHostsHook = useVirtualHosts({
-    environmentId: checkResource(resourceType, 'virtual-hosts', environmentId),
-    page: currentPage,
-    options: options as Parameters<typeof useVirtualHosts>[0]['options'],
-  })
 
   return {
     projects: projectsHook,
@@ -245,7 +239,6 @@ const useResourceList = ({
     pipelines: pipelinesHook,
     variables: variablesHook,
     files: filesHook,
-    'virtual-hosts': virtualHostsHook,
   } satisfies {
     [key in UseResourceListResourceType]: ResourceHook
   }

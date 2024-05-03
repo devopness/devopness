@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -132,9 +132,7 @@ const getStaticData = ({
 }
 
 const getSshKeysBreadcrumb = (): BreadcrumbList[] => {
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.SshKey
-  )
+  const { breadcrumbsStyle } = getCrumbConfigurationOption('ssh-keys')
 
   return [
     {

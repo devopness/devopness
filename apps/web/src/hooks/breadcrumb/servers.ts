@@ -143,9 +143,7 @@ const getStaticData = ({
 }
 
 const getServersBreadcrumb = (): BreadcrumbList[] => {
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.Server
-  )
+  const { breadcrumbsStyle } = getCrumbConfigurationOption('servers')
 
   return [
     {

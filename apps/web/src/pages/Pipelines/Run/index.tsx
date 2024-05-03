@@ -30,7 +30,7 @@ type RunPipelinePageProps = {
   projectId: string
   environmentId: string
   resourceId: string
-  resourceType: ResourceTypePlural
+  resourceType: Exclude<ResourceTypePlural, 'virtual-hosts'>
   subResourceId?: string
   subResourceType?: Extract<ResourceTypePlural, 'ssl-certificates'>
   navigate: NavigateFn

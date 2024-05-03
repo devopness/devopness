@@ -133,9 +133,7 @@ const getStaticData = ({
 }
 
 const getCronJobBreadcrumb = (): BreadcrumbList[] => {
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.Cronjob
-  )
+  const { breadcrumbsStyle } = getCrumbConfigurationOption('cronjobs')
 
   return [
     {

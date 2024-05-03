@@ -131,9 +131,7 @@ const getStaticData = ({
 }
 
 const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.NetworkRule
-  )
+  const { breadcrumbsStyle } = getCrumbConfigurationOption('network-rules')
 
   return [
     {

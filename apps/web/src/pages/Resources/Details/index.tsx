@@ -47,6 +47,7 @@ import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkTy
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
+import { Redirect } from 'src/utils/router-redirect'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -398,6 +399,20 @@ function ResourceDetails() {
     resourceData,
     navigate,
   ])
+
+  if (
+    !isDefined(resourceType) ||
+    !isObjectKeyValidator(resources)(resourceType)
+  )
+    return (
+      <Redirect
+        to=".."
+        alert={{
+          type: 'error',
+          message: `Unsupported resourceType "${resourceType}"`,
+        }}
+      />
+    )
 
   if (isLoadingStaticData) return <Loading />
 

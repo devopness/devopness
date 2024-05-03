@@ -192,9 +192,7 @@ const getStaticData = ({
 }
 
 const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.Application
-  )
+  const { breadcrumbsStyle } = getCrumbConfigurationOption('applications')
 
   return [
     {

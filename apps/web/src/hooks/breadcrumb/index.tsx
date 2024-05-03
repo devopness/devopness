@@ -14,6 +14,7 @@ import type {
 } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralToHumanReadablePlural,
+  resourceTypePluralToSingular,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -184,7 +185,7 @@ interface CrumbConfigurationOptionProps {
 }
 
 const getCrumbConfigurationOption = (
-  resourceType?: BreadcrumbType,
+  resourceTypePlural?: BreadcrumbTypePlural,
   resourceData?: SdkModels.ActionResource
 ): CrumbConfigurationOptionProps => {
   const crumbDefault: CrumbConfigurationOptionProps = {
@@ -197,215 +198,93 @@ const getCrumbConfigurationOption = (
     resourceType: undefined,
   }
 
-  switch (resourceType) {
-    case SdkModels.ResourceType.Server:
-      return {
-        label: 'Servers',
-        icon: { name: 'server', bgColor: getColor('tailwind.blue.500') },
-        resourceType: SdkModels.ResourceType.Server,
-        breadcrumbsStyle: {
-          borderColor: '#0496F5',
-          backgroundColor: '#EBFAFB',
-        },
-        navigationPath: 'servers',
-      }
-    case SdkModels.ResourceType.Application:
-      return {
-        label: 'Applications',
-        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
-        resourceType: SdkModels.ResourceType.Application,
-        breadcrumbsStyle: {
-          borderColor: '#786efd',
-          backgroundColor: '#f2f2fa',
-        },
-        navigationPath: 'applications',
-      }
-    case SdkModels.ResourceType.Service:
-      return {
-        label: 'Services',
-        icon: { name: 'fillGearFill', bgColor: getColor('tailwind.brown.400') },
-        resourceType: SdkModels.ResourceType.Service,
-        breadcrumbsStyle: {
-          borderColor: '#B5A7A2',
-          backgroundColor: '#FAF8F1',
-        },
-        navigationPath: 'services',
-      }
-    case SdkModels.ResourceType.SshKey:
-      return {
-        label: 'SSH keys',
-        icon: { name: 'key', bgColor: getColor('tailwind.red.400') },
-        resourceType: SdkModels.ResourceType.SshKey,
-        breadcrumbsStyle: {
-          borderColor: '#F67771',
-          backgroundColor: '#FFF3F3',
-        },
-        navigationPath: 'ssh-keys',
-      }
-    case SdkModels.ResourceType.Cronjob:
-      return {
-        label: 'Cron jobs',
-        icon: { name: 'alarmOn', bgColor: getColor('tailwind.yellow.700') },
-        resourceType: SdkModels.ResourceType.Cronjob,
-        breadcrumbsStyle: {
-          borderColor: '#A39015',
-          backgroundColor: '#F6F4E7',
-        },
-        navigationPath: 'cronjobs',
-      }
-    case SdkModels.ResourceType.Daemon:
-      return {
-        label: 'Daemons',
-        icon: { name: 'eye2Line', bgColor: getColor('tailwind.cyan.950') },
-        resourceType: SdkModels.ResourceType.Daemon,
-        breadcrumbsStyle: {
-          borderColor: '#537E8C',
-          backgroundColor: '#EDF2F3',
-        },
-        navigationPath: 'daemons',
-      }
-    case SdkModels.ResourceType.NetworkRule:
-      return {
-        label: 'Network rules',
-        icon: { name: 'security', bgColor: getColor('tailwind.orange.500') },
-        resourceType: SdkModels.ResourceType.NetworkRule,
-        breadcrumbsStyle: {
-          borderColor: '#F8BF4D',
-          backgroundColor: '#FFF9F0',
-        },
-        navigationPath: 'network-rules',
-      }
-    case SdkModels.ResourceType.Deployment:
-      return {
-        label: 'Applications',
-        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
-        resourceType: SdkModels.ResourceType.Deployment,
-        breadcrumbsStyle: {
-          borderColor: '#786efd',
-          backgroundColor: '#f2f2fa',
-        },
-        navigationPath: 'applications',
-      }
-    case SdkModels.ResourceType.SslCertificate:
-      return {
-        label: 'Applications',
-        icon: { name: 'devices', bgColor: getColor('tailwind.purple.500') },
-        resourceType: SdkModels.ResourceType.SslCertificate,
-        breadcrumbsStyle: {
-          borderColor: '#dfe6ff',
-          backgroundColor: '#FFF',
-        },
-        navigationPath: 'ssl-certificates',
-      }
-    case SdkModels.ResourceType.Network:
-      return {
-        label: 'Networks',
-        icon: {
-          name: 'network',
-          bgColor: getColor('tailwind.cyan.350'),
-          iconSize: 18,
-        },
-        resourceType: SdkModels.ResourceType.Network,
-        breadcrumbsStyle: {
-          borderColor: getColor('tailwind.cyan.350'),
-          backgroundColor: getColor('lightNetwork'),
-        },
-        navigationPath: 'networks',
-      }
-    case SdkModels.ResourceType.Subnet:
-      const data = resourceData?.data as SdkModels.SubnetRelation
-      return {
-        label: 'Networks',
-        icon: {
-          name: 'network',
-          bgColor: getColor('tailwind.cyan.350'),
-          iconSize: 18,
-        },
-        resourceType: SdkModels.ResourceType.Subnet,
-        breadcrumbsStyle: {
-          borderColor: getColor('tailwind.cyan.350'),
-          backgroundColor: getColor('lightSubnet'),
-        },
-        navigationPath: `networks/${data?.network_id}/subnets`,
-      }
-    case 'virtual-host':
-      return {
-        label: resourceTypePluralToHumanReadablePlural['virtual-hosts'],
-        icon: {
-          name: resourceTypeToIcon['virtual-host'],
-          bgColor: getColor(resourceTypeToColor['virtual-host']),
-          iconSize: 18,
-        },
-        resourceType: 'virtual-host',
-        breadcrumbsStyle: {
-          borderColor: getColor(resourceTypeToColor['virtual-host']),
-          backgroundColor: getColor(
-            resourceTypeToBackgroundColor['virtual-host']
-          ),
-        },
-        navigationPath: 'virtual-hosts',
-      }
-    case 'billing':
-      return {
-        label: 'Billing',
-        navigationPath: 'billing',
-        resourceType: 'billing',
-        breadcrumbsStyle: {
-          borderColor: getColor('tailwind.fuchsia.600'),
-          backgroundColor: getColor('lightTeams'),
-        },
-      }
-    case 'environment':
-      return {
-        label: 'Environment',
-        breadcrumbsStyle: {
-          borderColor: '#ff8700',
-          backgroundColor: '#fff6f0',
-        },
-        navigationPath: 'environments',
-        resourceType: undefined,
-      }
-    case 'cloud-provider':
-      return {
-        label: 'Cloud Provider',
-        breadcrumbsStyle: {
-          borderColor: '#786efd',
-          backgroundColor: '#f2f2fa',
-        },
-        navigationPath: 'cloud-providers',
-        resourceType: undefined,
-      }
-    case 'source-provider':
-      return {
-        label: 'Source Provider',
-        breadcrumbsStyle: {
-          borderColor: '#786efd',
-          backgroundColor: '#f2f2fa',
-        },
-        navigationPath: 'source-providers',
-        resourceType: undefined,
-      }
-    case 'user-team-invitation':
-      return {
-        label: 'Team Invitation',
-        breadcrumbsStyle: {
-          borderColor: '#786efd',
-          backgroundColor: '#f2f2fa',
-        },
-        navigationPath: 'team-invitations',
-        resourceType: undefined,
-      }
-    default:
-      return crumbDefault
+  if (!isDefined(resourceTypePlural)) return crumbDefault
+
+  /**
+   * TODO: remove this block after subnet is updated to environment "first class" module
+   */
+  if (resourceTypePlural === 'subnets') {
+    const data = resourceData?.data as SdkModels.SubnetRelation
+    return {
+      label: 'Networks',
+      icon: {
+        name: 'network',
+        bgColor: getColor('tailwind.cyan.350'),
+        iconSize: 18,
+      },
+      resourceType: SdkModels.ResourceType.Subnet,
+      breadcrumbsStyle: {
+        borderColor: getColor('tailwind.cyan.350'),
+        backgroundColor: getColor('tailwind.cyan.10'),
+      },
+      navigationPath: `networks/${data?.network_id}/subnets`,
+    }
   }
+
+  if (
+    isObjectKeyValidator(resourceTypePluralToHumanReadablePlural)(
+      resourceTypePlural
+    )
+  ) {
+    const resourceType = resourceTypePluralToSingular[resourceTypePlural]
+
+    return {
+      label: resourceTypePluralToHumanReadablePlural[resourceTypePlural],
+      icon: {
+        name: resourceTypeToIcon[resourceType],
+        bgColor: getColor(resourceTypeToColor[resourceType]),
+      },
+      resourceType: resourceType,
+      breadcrumbsStyle: {
+        borderColor: getColor(resourceTypeToColor[resourceType]),
+        backgroundColor: getColor(resourceTypeToBackgroundColor[resourceType]),
+      },
+      navigationPath: resourceTypePlural,
+    }
+  }
+
+  if (resourceTypePlural === 'deployments') {
+    const resourceType = 'application' as const
+
+    return {
+      label: resourceTypePluralToHumanReadablePlural[`${resourceType}s`],
+      icon: {
+        name: resourceTypeToIcon[resourceType],
+        bgColor: getColor(resourceTypeToColor[resourceType]),
+      },
+      resourceType: SdkModels.ResourceType.Deployment,
+      breadcrumbsStyle: {
+        borderColor: getColor(resourceTypeToColor[resourceType]),
+        backgroundColor: getColor(resourceTypeToBackgroundColor[resourceType]),
+      },
+      navigationPath: `${resourceType}s` as const,
+    }
+  }
+
+  if (resourceTypePlural === 'billings') {
+    const resourceType = 'team'
+
+    return {
+      label: 'Billing',
+      navigationPath: 'billing',
+      resourceType: 'billing',
+      breadcrumbsStyle: {
+        borderColor: getColor(resourceTypeToColor[resourceType]),
+        backgroundColor: getColor(resourceTypeToBackgroundColor[resourceType]),
+      },
+    }
+  }
+
+  return crumbDefault
 }
 
 const navigationModuleOptions = (
   projectId: string,
   environmentId: string
 ): DropdownOption[] => {
-  const getDropdownModuleOption = (resourceType: ResourceType) => {
-    const { label, icon, badge } = getCrumbConfigurationOption(resourceType)
+  const getDropdownModuleOption = (resourceTypePlural: ResourceTypePlural) => {
+    const { label, icon, badge } =
+      getCrumbConfigurationOption(resourceTypePlural)
     return { label, icon, badge }
   }
 
@@ -417,86 +296,30 @@ const navigationModuleOptions = (
     environmentId
   )
 
-  const moduleOptions = [
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Application),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'applications'),
-      onClick: navigateTo(
-        path.join(navigateBasePathEnvironment, 'applications')
-      ),
-      active: window.location.pathname.includes('applications'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Server),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'servers'),
-      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'servers')),
-      active: window.location.pathname.includes('servers'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.NetworkRule),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'network-rules'),
-      onClick: navigateTo(
-        path.join(navigateBasePathEnvironment, 'network-rules')
-      ),
-      active: window.location.pathname.includes('network-rules'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Cronjob),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'cronjobs'),
-      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'cronjobs')),
-      active: window.location.pathname.includes('cronjobs'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.SshKey),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'ssh-keys'),
-      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'ssh-keys')),
-      active: window.location.pathname.includes('ssh-keys'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Daemon),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'daemons'),
-      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'daemons')),
-      active: window.location.pathname.includes('daemons'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Service),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'services'),
-      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'services')),
-      active: window.location.pathname.includes('services'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.Network),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'networks'),
-      onClick: navigateTo(path.join(navigateBasePathEnvironment, 'networks')),
-      active: window.location.pathname.includes('networks'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-    {
-      ...getDropdownModuleOption(SdkModels.ResourceType.VirtualHost),
-      brokenSequence: false,
-      url: path.join(navigateBasePathEnvironment, 'virtual-hosts'),
-      onClick: navigateTo(
-        path.join(navigateBasePathEnvironment, 'virtual-hosts')
-      ),
-      active: window.location.pathname.includes('virtual-hosts'),
-      activeColor: getColor('navigationActiveSection'),
-    },
-  ] as const satisfies DropdownOption[]
+  const moduleOptions = (
+    [
+      'applications',
+      'servers',
+      'network-rules',
+      'cronjobs',
+      'ssh-keys',
+      'daemons',
+      'services',
+      'networks',
+    ] as const satisfies ResourceTypePlural[]
+  ).map(
+    (resourceTypePlural) =>
+      ({
+        ...getDropdownModuleOption(resourceTypePlural),
+        brokenSequence: false,
+        url: path.join(navigateBasePathEnvironment, resourceTypePlural),
+        onClick: navigateTo(
+          path.join(navigateBasePathEnvironment, resourceTypePlural)
+        ),
+        active: window.location.pathname.includes(resourceTypePlural),
+        activeColor: getColor('tailwind.blue.15'),
+      }) satisfies DropdownOption
+  )
 
   return moduleOptions
 }
@@ -614,7 +437,7 @@ function getStaticData({
 }: BreadcrumbStaticDataProps) {
   const resourceType = resourceTypePlural.slice(0, -1) as BreadcrumbType
 
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceType)
+  const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypePlural)
   const profileBreadcrumb = getProfileBreadcrumb({
     ownerName: project?.created_by_user?.name ?? ownerName,
     isProjectOwner,

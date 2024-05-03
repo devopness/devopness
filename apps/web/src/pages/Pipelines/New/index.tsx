@@ -29,7 +29,7 @@ import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
 
 interface NewPipelineFormProps {
-  resourceType: ResourceTypePlural
+  resourceType: Exclude<ResourceTypePlural, 'virtual-hosts'>
   resourceId: string
   environmentId: string
   subResourceType?: Extract<ResourceTypePlural, 'ssl-certificates'>

@@ -83,7 +83,6 @@ const ENVIRONMENT_MODULES = [
   'cronjob',
   'daemon',
   'network-rule',
-  'virtual-host',
 ] as const satisfies ResourceType[]
 
 interface EnvironmentModulesPageProps {

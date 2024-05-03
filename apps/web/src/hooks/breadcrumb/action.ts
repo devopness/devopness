@@ -44,7 +44,7 @@ export const getActionBreadcrumb = (
       const navigateCrumbSettings = getCrumbConfigurationOption(
         // TODO: remove this after virtual host support has been added
         // @see {@link https://devopness.atlassian.net/browse/DVN-14160 | DVN-14160}
-        openedAction.resource.type as ResourceType,
+        `${openedAction.resource.type}s` as const,
         openedAction.resource
       )
 

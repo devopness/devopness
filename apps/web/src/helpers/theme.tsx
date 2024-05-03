@@ -114,6 +114,7 @@ const theme = {
         70: '#e8f6ff',
         50: '#f2f2fa', // lightApplications
         25: '#f5f6ff', // grayBackground | lightProvider
+        15: '#f6f8ff', // navigationActiveSection
         10: '#f8faff', // background
       },
       brown: {
@@ -129,6 +130,7 @@ const theme = {
       },
       fuchsia: {
         600: '#d000ff',
+        10: '#fdf5ff', // lightTeams
       },
       gray: {
         600: '#2e374e',
@@ -154,10 +156,12 @@ const theme = {
         600: '#ff8700',
         500: '#f8bf4d',
         400: '#fdba62',
+        50: '#fff6f0', // lightEnvironment
         10: '#fff9f0', // lightNetworkRule
       },
       purple: {
         500: '#786efd', // primary
+        400: '#cac7fc', // navigationActivePage
         100: '#f2f1ff',
       },
       red: {

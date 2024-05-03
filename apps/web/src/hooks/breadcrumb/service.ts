@@ -111,9 +111,7 @@ const getStaticData = ({
     'services',
   ])
 
-  const { breadcrumbsStyle } = getCrumbConfigurationOption(
-    SdkModels.ResourceType.Service
-  )
+  const { breadcrumbsStyle } = getCrumbConfigurationOption('services')
 
   const breadcrumbServices: CrumbProps[] = [
     profileBreadcrumb,

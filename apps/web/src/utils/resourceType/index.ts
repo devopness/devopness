@@ -58,10 +58,10 @@ function getResourceNameUrl(
    *
    * This relies on the fact that 'forward_server_address' is a field exclusive to virtual
    * host resource type, not found in other resource types
-   */
   if ('forward_server_address' in resourceData) {
     return `http://${resourceData.name}`
   }
+   */
   return undefined
 }
 
