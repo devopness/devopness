@@ -191,8 +191,8 @@ const getCrumbConfigurationOption = (
   const crumbDefault: CrumbConfigurationOptionProps = {
     label: 'Not Found',
     breadcrumbsStyle: {
-      borderColor: '#dfe6ff',
-      backgroundColor: '#FFF',
+      borderColor: getColor('tailwind.blue.150'),
+      backgroundColor: getColor('tailwind.white'),
     },
     navigationPath: '/',
     resourceType: undefined,

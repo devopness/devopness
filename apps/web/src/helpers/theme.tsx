@@ -109,6 +109,7 @@ const theme = {
         300: '#b9daff',
         250: '#cac7fc', // navigationActivePage
         200: '#dfe4fd',
+        150: '#dfe6ff',
         100: '#dcecff',
         75: '#e6ecff', // navigationHover
         70: '#e8f6ff',
@@ -163,6 +164,7 @@ const theme = {
         500: '#786efd', // primary
         400: '#cac7fc', // navigationActivePage
         100: '#f2f1ff',
+        50: '#f2f2fa',
       },
       red: {
         500: '#fd595c', // failed50 | error
