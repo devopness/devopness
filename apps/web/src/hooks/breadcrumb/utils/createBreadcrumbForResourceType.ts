@@ -185,6 +185,7 @@ function createBreadcrumbForResourceType(
         projectId,
         environmentId,
         resourceName,
+        supportedOperations,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -241,14 +242,12 @@ function createBreadcrumbForResourceType(
             },
           ],
           submenu: {
-            deploy: true,
-            actions: {
-              previousActions: true,
-            },
+            deploy: supportedOperations.includes('deploy'),
+            actions: true,
             edit: !resourceTypePluralWithEditDisabled.includes(
               RESOURCE_TYPE_PLURAL
             ),
-            remove: true,
+            remove: supportedOperations.includes('delete'),
           },
         },
       }),
@@ -783,12 +782,7 @@ function createBreadcrumbForResourceType(
                 ],
                 submenu: {
                   deploy: true,
-                  actions:
-                    settingNamePlural === 'pipelines'
-                      ? {
-                          previousActions: true,
-                        }
-                      : false,
+                  actions: settingNamePlural === 'pipelines',
                   edit: true,
                   remove: true,
                 },

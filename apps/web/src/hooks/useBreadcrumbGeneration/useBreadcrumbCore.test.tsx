@@ -71,6 +71,7 @@ describe('useBreadcrumbCore', () => {
           providers: undefined,
           isProjectOwner: true,
           navigate: jest.fn(),
+          supportedOperations: [],
         })
       )
 

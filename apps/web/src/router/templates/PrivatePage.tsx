@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react'
 import React, { Suspense, useEffect } from 'react'
 
+import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@reach/router'
 import path from 'path'
 
@@ -100,13 +101,28 @@ function checkPermission({
   return undefined
 }
 
+/**
+ * List of operations that should not be included in ACTIONS dropdown menu
+ */
+const IGNORED_OPERATIONS_ACTIONS_MENU = [
+  'custom',
+  'deploy',
+  'delete',
+  'provision',
+  'check_provisioned',
+  'setup',
+] satisfies Operation[] as unknown as TypeGuardReadonlyArray<Operation>
+
 function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const navigate = useNavigate()
   const {
     routes: { params },
   } = useRoutes()
   const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
-  const resourceActions = useResourceActions({
+  const resourceType = getResourceTypeFromUrl(location.pathname)
+  const resourceTypePlural = isDefined(resourceType) ? `${resourceType}s` : ''
+  const actionCallback = useResourceActions({
+    resourceTypePlural,
     resourceId,
     environmentId: params?.environmentId,
   })
@@ -128,16 +144,29 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
     remove: enableRemove,
     ...submenuButtons
   } = currentBreadcrumb.meta.submenu ?? {}
-  const resourceType = getResourceTypeFromUrl(location.pathname)
-  const lastSegmentResourceType = getLastResourceTypeFromUrl(location.pathname)
+  const lastSegmentResourceTypePlural = getLastResourceTypeFromUrl(
+    location.pathname
+  )
   const lastSegmentResourceTypeHumanReadable =
-    isDefined(lastSegmentResourceType) &&
+    isDefined(lastSegmentResourceTypePlural) &&
     isObjectKeyValidator(resourceTypePluralToHumanReadable)(
-      lastSegmentResourceType
+      lastSegmentResourceTypePlural
     )
-      ? resourceTypePluralToHumanReadable[lastSegmentResourceType].toLowerCase()
-      : lastSegmentResourceType ?? ''
+      ? resourceTypePluralToHumanReadable[
+          lastSegmentResourceTypePlural
+        ].toLowerCase()
+      : lastSegmentResourceTypePlural ?? ''
   const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
+  const { data: staticResourceTypeData } =
+    useStaticResourceType(resourceTypePlural)
+
+  /**
+   * List with all supported resource type operations
+   */
+  const supportedOperations =
+    staticResourceTypeData?.supported_operations.filter(
+      ({ operation }) => !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation)
+    ) ?? []
 
   const handleToggleHelpCenter = () => {
     if (!isOpened) open()
@@ -197,7 +226,12 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           actions={
             isDefined(submenuButtons.actions)
               ? {
-                  ...submenuButtons.actions,
+                  operations: supportedOperations.map(
+                    ({ operation, operation_human_readable: label }) => ({
+                      label,
+                      onClick: () => actionCallback(operation ?? ''),
+                    })
+                  ),
                   errors:
                     submenuButtons.actions === false
                       ? {
@@ -286,17 +320,6 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                 pathname
               )
             )
-          }}
-          actionCallback={(action) => {
-            if (!isDefined(resourceType)) return
-
-            const ACTIONABLE_RESOURCE_TYPES = Object.keys(
-              resourceActions
-            ) as unknown as TypeGuardReadonlyArray<keyof typeof resourceActions>
-
-            if (!ACTIONABLE_RESOURCE_TYPES.includes(resourceType)) return
-
-            resourceActions[resourceType](action)
           }}
           helpLink={buildHelpLinkFromUrl()}
           helpCenter={{

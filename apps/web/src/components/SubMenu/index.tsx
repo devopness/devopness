@@ -24,7 +24,6 @@ import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import type { ResourceAction } from 'src/services/hooks/resourceActions'
 import { isDefined } from 'src/utils/type-guards'
 
 enum SubMenuButtonType {
@@ -72,12 +71,7 @@ type SubmenuButton = {
 type ActionButtonsProps = {
   deploy?: SubmenuButton
   actions?: Pick<SubmenuButton, 'errors'> & {
-    start?: boolean
-    stop?: boolean
-    reload?: boolean
-    restart?: boolean
-    getStatus?: boolean
-    previousActions?: boolean
+    operations?: Pick<DropdownOption, 'label' | 'onClick'>[]
   }
 }
 
@@ -92,7 +86,6 @@ type CrudButtonsProps = {
 
 type SubmenuButtonsProps = {
   navigateCallback?: (pathname: string) => void
-  actionCallback?: (actionType: ResourceAction) => void
 } & ActionButtonsProps &
   CrudButtonsProps
 
@@ -211,10 +204,8 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 
 function ActionButtons({
   navigateCallback = () => null,
-  actionCallback = () => null,
   ...navigateButtons
-}: Pick<SubmenuButtonsProps, 'navigateCallback' | 'actionCallback'> &
-  ActionButtonsProps) {
+}: Pick<SubmenuButtonsProps, 'navigateCallback'> & ActionButtonsProps) {
   return (
     <>
       {isDefined(navigateButtons.deploy) && navigateButtons.deploy.enable && (
@@ -285,55 +276,16 @@ function ActionButtons({
                 isDefined(navigateButtons.actions.errors) ||
                 Object.keys(navigateButtons.actions).length === 0,
             }}
-            items={(
+            items={
               [
+                ...(navigateButtons.actions.operations ?? []),
                 {
-                  key: 'start',
-                  label: 'Start',
-                  onClick: () => actionCallback('start'),
-                },
-                {
-                  key: 'stop',
-                  label: 'Stop',
-                  onClick: () => actionCallback('stop'),
-                },
-                {
-                  key: 'reload',
-                  label: 'Reload',
-                  onClick: () => actionCallback('reload'),
-                },
-                {
-                  key: 'restart',
-                  label: 'Restart',
-                  onClick: () => actionCallback('restart'),
-                },
-                {
-                  key: 'getStatus',
-                  label: 'Get status',
-                  onClick: () => actionCallback('get_status'),
-                },
-                {
-                  key: 'previousActions',
                   label: 'View previous actions',
                   brokenSequence: true,
                   onClick: () => navigateCallback('actions'),
                 },
-              ] satisfies Array<
-                DropdownOption & {
-                  /**
-                   * actions key to determine whether to show, or not, this button
-                   */
-                  key: keyof NonNullable<SubMenuProps['actions']>
-                }
-              >
-            )
-              // By default, all buttons will be hidden, use actions.{button_key} to enable them
-              .filter(
-                (button) =>
-                  isDefined(navigateButtons.actions) &&
-                  navigateButtons.actions[button.key]
-              )
-              .map(({ key, ...dropdownOptions }) => dropdownOptions)}
+              ] satisfies DropdownOption[]
+            }
           />
         </WrapperDiv>
       )}

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 
+import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import { useNavigate } from '@reach/router'
 
@@ -14,6 +15,7 @@ import {
   getLastResourceTypeFromUrl,
   getResourceTypeFromUrl,
 } from 'src/helpers/resourceType'
+import type { BreadcrumbGenerator } from 'src/hooks/breadcrumb'
 import {
   breadcrumbFetchOptions,
   getPipelineIdFromParams,
@@ -293,6 +295,9 @@ function getResourceType(pathname: string) {
 
 type UseBreadcrumbCoreProps = {
   resourceType: breadcrumbResourceType
+  supportedOperations: Parameters<
+    BreadcrumbGenerator['generate']
+  >[0]['supportedOperations']
   params: Params | null
   project: ReturnType<typeof useProject>['data']
   environment: ReturnType<typeof useEnvironment>['data']
@@ -326,6 +331,7 @@ function useBreadcrumbCore({
   sourceProvider,
   providers,
   userUrls,
+  supportedOperations,
 }: UseBreadcrumbCoreProps) {
   const userSettingsResources: readonly breadcrumbResourceType[] = [
     'cloud-providers',
@@ -350,6 +356,7 @@ function useBreadcrumbCore({
     () =>
       currentBreadcrumb?.generate({
         staticData,
+        supportedOperations,
         project,
         navigate,
         userUrls,
@@ -375,6 +382,7 @@ function useBreadcrumbCore({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       currentBreadcrumb,
+      supportedOperations,
       environment,
       pipeline?.name,
       resource,
@@ -471,6 +479,17 @@ function useBreadcrumb() {
     ? resources[resourceTypePluralFromUrl].data
     : undefined
 
+  const { data: staticResourceTypeData } = useStaticResourceType(
+    resourceTypePluralFromUrl
+  )
+
+  /**
+   * List with all supported resource type operations
+   */
+  const supportedOperations = (staticResourceTypeData?.supported_operations
+    .map(({ operation }) => operation)
+    .filter(isDefined) ?? []) as UseBreadcrumbCoreProps['supportedOperations']
+
   const result = useBreadcrumbCore({
     resourceType,
     params,
@@ -486,6 +505,7 @@ function useBreadcrumb() {
     providers,
     isProjectOwner,
     navigate,
+    supportedOperations,
   })
   return result
 }

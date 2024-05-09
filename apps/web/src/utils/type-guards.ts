@@ -4,6 +4,21 @@ import type int from 'src/utils/int'
 
 type WithOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>
 
+/**
+ * Convert plural string literal to singular, removing suffix 's'
+ */
+type Singularize<S extends string> = S extends `${infer Singular}s`
+  ? Singular
+  : never
+
+/**
+ * Convert {snake, kebab}-case string literal to camelCase
+ */
+type CamelCase<S extends string> =
+  S extends `${infer Head}${'_' | '-'}${infer Tail}`
+    ? `${Head}${CamelCase<Capitalize<Tail>>}`
+    : S
+
 interface TypeGuardReadonlyArray<T> extends ReadonlyArray<T> {
   includes(searchElement: unknown, fromIndex?: number): searchElement is T
 }
@@ -80,7 +95,13 @@ type Flatten<T extends object> = object extends T
       : never
     : never
 
-export type { TypeGuardReadonlyArray, WithOptional, Flatten }
+export type {
+  TypeGuardReadonlyArray,
+  WithOptional,
+  Singularize,
+  CamelCase,
+  Flatten,
+}
 export {
   isDefined,
   isObjectKeyValidator,

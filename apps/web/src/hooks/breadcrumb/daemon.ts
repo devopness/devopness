@@ -159,11 +159,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: {
-              getStatus: true,
-              restart: true,
-              previousActions: true,
-            },
+            actions: true,
             edit: true,
             remove: true,
           },
@@ -333,9 +329,7 @@ const getDaemonsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: {
-              previousActions: true,
-            },
+            actions: true,
             edit: true,
             remove: true,
           },

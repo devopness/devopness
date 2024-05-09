@@ -169,9 +169,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           { label: 'Environment resources', list: [] },
         ],
         submenu: {
-          actions: {
-            previousActions: true,
-          },
+          actions: true,
           settings: {
             archive: !environment?.is_archived,
             unarchive: !!environment?.is_archived,
@@ -477,6 +475,7 @@ export const useEnvironmentBreadcrumb = (
         sourceProviderConnectUrls: undefined,
         credentialId: '',
         credentialName: '',
+        supportedOperations: [],
       }),
       path: location.pathname,
     })

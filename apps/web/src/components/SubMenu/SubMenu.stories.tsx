@@ -56,11 +56,14 @@ export default {
       },
     },
     actions: {
-      start: true,
-      stop: true,
-      restart: true,
-      getStatus: true,
-      previousActions: true,
+      operations: [
+        'Start',
+        'Stop',
+        'Restart',
+        'Get Status',
+      ].map((label) => ({
+        label,
+      })),
       errors: {
         message: 'Delete the errors object to enable moreActions',
       },
@@ -89,6 +92,5 @@ export default {
       },
     },
     navigateCallback: (pathname) => alert(`Navigate attempt to /${pathname}`),
-    actionCallback: (action) => alert(`Action trigger attempt to ${action}`),
   },
 } as Meta<Parameters<typeof SubMenu>[0]>

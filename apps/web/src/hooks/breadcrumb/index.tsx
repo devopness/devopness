@@ -22,6 +22,7 @@ import {
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getLastResourceTypeFromUrl as getResourceTypeToBeLinked } from 'src/helpers/resourceType'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import type { Operation } from 'src/hooks/useUserPermissions'
 import type { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -61,7 +62,7 @@ interface Route {
      */
     submenu?: {
       deploy?: boolean
-      actions?: Omit<NonNullable<SubMenuProps['actions']>, 'errors'> | false
+      actions?: boolean
       settings?: Omit<NonNullable<SubMenuProps['settings']>, 'errors'> | false
       edit?: boolean
       remove?: boolean
@@ -79,6 +80,7 @@ interface Route {
 
 interface BreadcrumbGenerateProps {
   staticData: ReturnType<typeof getStaticData>
+  supportedOperations: Operation[]
   userUrls: ReturnType<typeof useUserUrls>['data']
   project: SdkModels.Project | undefined
   projectId: string

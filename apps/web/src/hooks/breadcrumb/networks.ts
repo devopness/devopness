@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -232,9 +232,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: {
-              previousActions: true,
-            },
+            actions: true,
             edit: false,
             remove: true,
           },
@@ -502,9 +500,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: {
-              previousActions: true,
-            },
+            actions: true,
             edit: true,
             remove: true,
           },
@@ -1261,9 +1257,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: {
-              previousActions: true,
-            },
+            actions: true,
             edit: false,
             remove: true,
           },
