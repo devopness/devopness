@@ -1,5 +1,15 @@
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 
+type SchemaSupportedResourceTypes =
+  | ResourceTypePlural
+  | Exclude<
+      DevopnessResourceTypePlural,
+      'actions' | 'targets' | 'steps' | 'linked-resources'
+    >
 /**
  * Resource schemas used to know which columns should be rendered
  * To render a nem column to a resource type, it's necessary to add a new entry in this object
@@ -111,7 +121,9 @@ const RESOURCE_SCHEMAS = {
     { name: 'forward_server_address', header: 'application listening address' },
   ],
 } satisfies {
-  [label in string]: NonNullable<ResourceSummaryTableProps['schema']>
+  [label in SchemaSupportedResourceTypes]: NonNullable<
+    ResourceSummaryTableProps['schema']
+  >
 }
 
 export { RESOURCE_SCHEMAS }

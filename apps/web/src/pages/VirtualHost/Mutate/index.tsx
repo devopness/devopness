@@ -12,7 +12,7 @@ import type { DetailsStepFormData } from './DetailsStep'
 import { ReviewStep } from './ReviewStep'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
@@ -54,8 +54,8 @@ function MutateVirtualHostForm() {
   } = useVirtualHost(int(resourceId))
 
   const mutateSuccessMessage = isDefined(resourceId)
-    ? `${virtualHost?.name ?? resourceTypePluralToHumanReadable['virtual-hosts']} updated`
-    : `${resourceTypePluralToHumanReadable['virtual-hosts']} added`
+    ? `${virtualHost?.name ?? formatResourceTypePluralToHumanReadable('virtual-hosts')} updated`
+    : `${formatResourceTypePluralToHumanReadable('virtual-hosts')} added`
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
 

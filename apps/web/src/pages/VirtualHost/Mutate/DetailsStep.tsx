@@ -4,7 +4,7 @@ import type { NestedValue } from 'react-hook-form'
 
 import { Text, Input, Select, Label } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import { isDefined } from 'src/utils/type-guards'
@@ -33,20 +33,20 @@ function DetailsStep({ virtualHost }: DetailsStepPageProps) {
   return (
     <>
       <Text
-        title={`Provide ${resourceTypePluralToHumanReadable['virtual-hosts']} details`}
+        title={`Provide ${formatResourceTypePluralToHumanReadable('virtual-hosts')} details`}
         subTitle={`
-          A ${resourceTypePluralToHumanReadable['virtual-hosts'].toLowerCase()} enables
+          A ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()} enables
           access to servers and applications through public accessible URLs,
-          follow the prompts below to manage your ${resourceTypePluralToHumanReadable['virtual-hosts'].toLowerCase()}
+          follow the prompts below to manage your ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
           and define its hostname
         `}
       />
 
       <Label
         key="type_label"
-        value={`${resourceTypePluralToHumanReadable['virtual-hosts']} type`}
+        value={`${formatResourceTypePluralToHumanReadable('virtual-hosts')} type`}
         helpValue={`
-          A ${resourceTypePluralToHumanReadable['virtual-hosts']} can be: 'IP-based', which means
+          A ${formatResourceTypePluralToHumanReadable('virtual-hosts')} can be: 'IP-based', which means
           it serves an application when accessed by IP address (e.g.: http://34.237.136.146); or
           'name-based', which means the virtual host serves an application when accessed by domain
           name (e.g.: https://subdomain.example.com).
@@ -76,7 +76,7 @@ function DetailsStep({ virtualHost }: DetailsStepPageProps) {
       <Label
         key="hostname_label"
         value="Hostname"
-        helpValue={`Provide the ${formValues.type?.value === 'ip-based' ? 'IP address' : 'name'} for the ${resourceTypePluralToHumanReadable['virtual-hosts'].toLowerCase()}.`}
+        helpValue={`Provide the ${formValues.type?.value === 'ip-based' ? 'IP address' : 'name'} for the ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}.`}
       />
       <Input
         type="text"

@@ -4,7 +4,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import useCredential from 'src/services/hooks/credential'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -18,7 +18,7 @@ function CloudProviderDetails({ credentialId }: CloudProviderDetailsParams) {
   const formatDetailsToComponent = useCallback(
     (credential: SdkModels.Credential) => [
       {
-        label: resourceTypePluralToHumanReadable['cloud-providers'],
+        label: formatResourceTypePluralToHumanReadable('cloud-providers'),
         items: [
           {
             label: 'provider',
@@ -56,7 +56,8 @@ function CloudProviderDetails({ credentialId }: CloudProviderDetailsParams) {
           ? formatDetailsToComponent(credential)
           : [
               {
-                label: resourceTypePluralToHumanReadable['cloud-providers'],
+                label:
+                  formatResourceTypePluralToHumanReadable('cloud-providers'),
                 items: [],
               },
             ]

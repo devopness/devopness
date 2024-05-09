@@ -12,11 +12,12 @@ import ConfirmationStep from './Steps/Confirmation'
 
 import { Container, Steppers, Loading } from '..'
 
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
+import { formatTextToSingular } from 'src/helpers/format'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
@@ -113,8 +114,9 @@ function RemoveForm({
       : subResourceId || resourceId || collectionId
   const resourceTypeFromParams =
     subChildSubResourceType || childSubResourceType || currentResourceType
-  const resourceHumanReadable =
-    resourceTypePluralToHumanReadable[resourceTypeFromParams]
+  const resourceHumanReadable = formatTextToSingular(
+    resourceTypePluralToHumanReadablePlural[resourceTypeFromParams]
+  )
 
   const resources = useResource({
     resourceType: currentResourceType,

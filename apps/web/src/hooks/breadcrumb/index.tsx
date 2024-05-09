@@ -13,8 +13,9 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
+  environmentResourceTypePluralOptions,
   resourceTypePluralToHumanReadablePlural,
-  resourceTypePluralToSingular,
+  formatResourceTypePluralToSingular,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -228,7 +229,7 @@ const getCrumbConfigurationOption = (
       resourceTypePlural
     )
   ) {
-    const resourceType = resourceTypePluralToSingular[resourceTypePlural]
+    const resourceType = formatResourceTypePluralToSingular(resourceTypePlural)
 
     return {
       label: resourceTypePluralToHumanReadablePlural[resourceTypePlural],
@@ -298,18 +299,7 @@ const navigationModuleOptions = (
     environmentId
   )
 
-  const moduleOptions = (
-    [
-      'applications',
-      'servers',
-      'network-rules',
-      'cronjobs',
-      'ssh-keys',
-      'daemons',
-      'services',
-      'networks',
-    ] as const satisfies ResourceTypePlural[]
-  ).map(
+  const moduleOptions = environmentResourceTypePluralOptions.map(
     (resourceTypePlural) =>
       ({
         ...getDropdownModuleOption(resourceTypePlural),

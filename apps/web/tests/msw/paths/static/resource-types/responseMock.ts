@@ -2,7 +2,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 
 import { resourceTypesOptions } from './utils'
 import {
-  resourceTypePluralToHumanReadable,
+  formatResourceTypePluralToHumanReadable,
   resourceTypePluralToHumanReadablePlural,
 } from 'src/constants/resourceTypes'
 
@@ -14,7 +14,7 @@ const resourceTypesOptionsStaticMock: SdkModels.ResourceTypeRelation[] =
       -1
     ) as SdkModels.ResourceTypeRelation['resource_type'],
     resource_type_human_readable:
-      resourceTypePluralToHumanReadable[resourceType],
+      formatResourceTypePluralToHumanReadable(resourceType),
     resource_type_human_readable_plural:
       resourceTypePluralToHumanReadablePlural[resourceType],
     can_be_child_of: [],

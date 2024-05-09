@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { capitalize } from 'lodash'
 import path from 'path'
 
 import type { BreadcrumbsStyleType, Route } from '.'
@@ -11,7 +10,7 @@ import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import type { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import type { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -19,6 +18,7 @@ import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import int from 'src/utils/int'
+import type { Singularize } from 'src/utils/type-guards'
 
 const teamPaths = {
   projects: '/projects',
@@ -621,8 +621,10 @@ const handleNullableId = (id: number | string | undefined) =>
   id ? String(id) : ''
 const handleNullableResourceName = (
   name: string | undefined,
-  resource: (typeof resourceTypePluralToHumanReadable)[keyof typeof resourceTypePluralToHumanReadable]
-) => name || capitalize(resource)
+  resource: Singularize<
+    (typeof resourceTypePluralToHumanReadablePlural)[keyof typeof resourceTypePluralToHumanReadablePlural]
+  >
+) => name || resource
 
 export const useTeamBreadcrumb = (
   { ...urlParams }: Params,

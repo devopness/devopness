@@ -3,11 +3,12 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
-import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isResourceTypePlural } from 'src/utils/resourceType'
+import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (
   _key: string,
@@ -32,19 +33,22 @@ type UseVariablesProps = {
 }
 
 function useVariables(props?: UseVariablesProps) {
-  const { resourceType, resourceId, page, options } = props ?? {}
-  const resourceKey =
-    isDefined(resourceType) &&
-    isObjectKeyValidator(resourceTypePluralToSingular)(resourceType)
-      ? resourceTypePluralToSingular[resourceType]
-      : undefined
+  const {
+    resourceType: resourceTypePlural,
+    resourceId,
+    page,
+    options,
+  } = props ?? {}
+  const resourceType = isResourceTypePlural(resourceTypePlural)
+    ? formatResourceTypePluralToSingular(resourceTypePlural)
+    : undefined
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    handleFetchSWR(isDefined(resourceKey) && isDefined(resourceId), [
-      `/${resourceKey}/${resourceId}/variables?page=${page}`,
-      resourceKey,
+    handleFetchSWR(isDefined(resourceType) && isDefined(resourceId), [
+      `/${resourceType}/${resourceId}/variables?page=${page}`,
+      resourceType,
       resourceId,
       page,
     ]),
@@ -59,11 +63,11 @@ function useVariables(props?: UseVariablesProps) {
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (!isDefined(resourceId) || !isDefined(resourceKey)) return
+    if (!isDefined(resourceId) || !isDefined(resourceType)) return
 
     await apiMutate(
       () =>
-        devopnessApi.variables.addVariable(resourceId, resourceKey, variable),
+        devopnessApi.variables.addVariable(resourceId, resourceType, variable),
       callbackSuccess,
       callbackError
     )

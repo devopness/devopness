@@ -252,6 +252,12 @@ type breadcrumbResourceType = Parameters<
 
 /**
  * List of resource types to create breadcrumb from generic template
+ *
+ * TODO: after migrating all resourceType breadcrumbs to use this helper
+ *
+ * this variable can be replaced with environmentResourceTypePluralOptions
+ *
+ * @see {src/constants/resourceTypes.ts:environmentResourceTypePluralOptions}
  */
 const resourceTypePluralList = [] as const satisfies ResourceTypePlural[]
 

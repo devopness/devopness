@@ -1,4 +1,4 @@
-import { resourceTypePluralToSdkModel } from 'src/constants/resourceTypes'
+import { resourceTypePluralOptions } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -11,7 +11,7 @@ type Resource = ResourceTypePlural | DevopnessResourceTypePlural
 
 function isValidResourceType(resourceOptions: Array<Resource>) {
   const validResourceTypes: string[] =
-    resourceOptions || Object.keys(resourceTypePluralToSdkModel)
+    resourceOptions || resourceTypePluralOptions
   return (
     resourceType: Resource | Omit<string, Resource>
   ): resourceType is Resource =>
@@ -23,6 +23,15 @@ function isResourceType<T extends Resource>(resourceName: T) {
     isValidResourceType([
       resourceName,
     ])(resourceType)
+}
+
+function isResourceTypePlural(
+  resourceTypePlural:
+    | ResourceTypePlural
+    | Omit<string, ResourceTypePlural>
+    | undefined
+): resourceTypePlural is ResourceTypePlural {
+  return resourceTypePluralOptions.includes(resourceTypePlural)
 }
 
 function getResourceName(
@@ -88,6 +97,7 @@ function getOsInfoFromVersionCode<
 export {
   isValidResourceType,
   isResourceType,
+  isResourceTypePlural,
   getResourceName,
   getResourceNameUrl,
   getOsInfoFromVersionCode,

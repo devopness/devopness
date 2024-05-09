@@ -13,8 +13,8 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralOptions,
-  resourceTypePluralToHumanReadable,
-  resourceTypePluralToSingular,
+  formatResourceTypePluralToSingular,
+  formatResourceTypePluralToHumanReadable,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getColor } from 'src/helpers/theme'
@@ -132,13 +132,13 @@ function UnlinkResource() {
 
   const resourceName = getResourceName(resourceData)
   const resourceTypeHumanReadable =
-    resourceTypePluralToHumanReadable[resourceTypePlural]
+    formatResourceTypePluralToHumanReadable(resourceTypePlural)
 
   const submitForm: SubmitHandler<UnlinkResourceFormData> = () => {
     const unlinkChildArgs = {
-      resourceType: resourceTypePluralToSingular[resourceTypePlural],
+      resourceType: formatResourceTypePluralToSingular(resourceTypePlural),
       resourceId: int(resourceId),
-      childType: resourceTypePluralToSingular[childResourceTypePlural],
+      childType: formatResourceTypePluralToSingular(childResourceTypePlural),
       childId: int(childResourceId),
     }
     const unlinkParentArgs = {

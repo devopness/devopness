@@ -13,7 +13,7 @@ import Card from 'src/components/Card'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
   resourceTypePluralOptions,
-  resourceTypePluralToSingular,
+  formatResourceTypePluralToSingular,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -40,7 +40,9 @@ type ListCardsProps = {
 }
 
 const moduleColorsAndIcons = resourceTypePluralOptions
-  .map((resourceTypePlural) => resourceTypePluralToSingular[resourceTypePlural])
+  .map((resourceTypePlural) =>
+    formatResourceTypePluralToSingular(resourceTypePlural)
+  )
   .map((resourceType) => ({
     resourceType: resourceType,
     icon: resourceTypeToIcon[resourceType],

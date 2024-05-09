@@ -12,11 +12,9 @@ import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
-  resourceTypePluralOptions,
-  resourceTypePluralToHumanReadable,
-  resourceTypePluralToSdkModel,
-  resourceTypePluralToSingular,
-  resourceTypePluralToGetEnvironmentResponse,
+  formatResourceTypePluralToSingular,
+  formatResourceTypePluralToGetEnvironmentResponse,
+  formatResourceTypePluralToHumanReadable,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
@@ -29,7 +27,7 @@ import { useEnvironment } from 'src/services/hooks/environment'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { getResourceName } from 'src/utils/resourceType'
+import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -56,12 +54,10 @@ function LinkResource() {
   })
   const params = useParams<LinkResourcePageParams>()
 
-  const resourceTypePlural = resourceTypePluralOptions.includes(
-    params.resourceType
-  )
+  const resourceTypePlural = isResourceTypePlural(params.resourceType)
     ? params.resourceType
     : undefined
-  const resourceTypeToBeLinkedPlural = resourceTypePluralOptions.includes(
+  const resourceTypeToBeLinkedPlural = isResourceTypePlural(
     params.resourceTypeToBeLinked
   )
     ? params.resourceTypeToBeLinked
@@ -149,7 +145,7 @@ function LinkResource() {
     )
   }
 
-  const resourceType = resourceTypePluralToSingular[resourceTypePlural]
+  const resourceType = formatResourceTypePluralToSingular(resourceTypePlural)
   const readResourceTypePermission =
     `${resourceType}:read` as const satisfies Permission
 
@@ -166,8 +162,9 @@ function LinkResource() {
     )
   }
 
-  const resourceTypeToBeLinked =
-    resourceTypePluralToSingular[resourceTypeToBeLinkedPlural]
+  const resourceTypeToBeLinked = formatResourceTypePluralToSingular(
+    resourceTypeToBeLinkedPlural
+  )
   const readLinkResourceTypePermission =
     `${resourceTypeToBeLinked}:read` as const satisfies Permission
 
@@ -192,7 +189,7 @@ function LinkResource() {
       .filter(isDefined)
     if (
       !supportedLinkedResources.includes(
-        resourceTypePluralToSdkModel[resourceTypeToBeLinkedPlural]
+        formatResourceTypePluralToSingular(resourceTypeToBeLinkedPlural)
       )
     ) {
       return (
@@ -213,7 +210,9 @@ function LinkResource() {
     const linkChildArgs = {
       resourceType,
       resourceId: int(params.resourceId),
-      childType: resourceTypePluralToSingular[resourceTypeToBeLinkedPlural],
+      childType: formatResourceTypePluralToSingular(
+        resourceTypeToBeLinkedPlural
+      ),
       childId: childId === 'redirect' ? undefined : childId,
     }
     const linkParentArgs = {
@@ -231,7 +230,7 @@ function LinkResource() {
       isChildLink ? linkChildArgs : linkParentArgs,
       () => {
         notifySuccess(
-          `${resourceTypePluralToHumanReadable[resourceTypeToBeLinkedPlural]} successfully linked`
+          `${formatResourceTypePluralToHumanReadable(resourceTypeToBeLinkedPlural)} successfully linked`
         )
         navigate(pathToRedirect)
       },
@@ -244,10 +243,12 @@ function LinkResource() {
   const onCancel = () => navigate(pathToRedirect)
 
   const resourceName = getResourceName(resourceData)
-  const resourceTypeToBeLinkedEnvironmentKey = isObjectKeyValidator(
-    resourceTypePluralToGetEnvironmentResponse
-  )(resourceTypeToBeLinkedPlural)
-    ? resourceTypePluralToGetEnvironmentResponse[resourceTypeToBeLinkedPlural]
+  const resourceTypeToBeLinkedEnvironmentKey = isResourceTypePlural(
+    resourceTypeToBeLinkedPlural
+  )
+    ? formatResourceTypePluralToGetEnvironmentResponse(
+        resourceTypeToBeLinkedPlural
+      )
     : undefined
   const resourceToBeLinkedList =
     isDefined(environment) &&

@@ -20,7 +20,7 @@ import type {
   ResourceType,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -426,13 +426,7 @@ function ResourceDetails() {
         <ViewDetails
           data={[
             {
-              label:
-                isDefined(resourceType) &&
-                resourceType in resourceTypePluralToHumanReadable
-                  ? resourceTypePluralToHumanReadable[
-                      resourceType as keyof typeof resourceTypePluralToHumanReadable
-                    ]
-                  : 'Resource',
+              label: formatResourceTypePluralToHumanReadable(resourceType),
               items: resourceTypeSection
                 .map((callback) =>
                   isDefined(resourceData) ? callback(resourceData) : undefined

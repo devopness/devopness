@@ -2,13 +2,14 @@ import React, { useMemo, useState } from 'react'
 
 import Card from 'src/components/Card'
 import CardContainer from 'src/components/Container/Card'
-import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
-  resourceTypePluralToGetEnvironmentResponse,
+  formatResourceTypePluralToGetEnvironmentResponse,
   resourceTypeToIcon,
+  formatResourceTypePluralToSingular,
+  environmentResourceTypePluralOptions,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
@@ -74,17 +75,6 @@ function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
   )
 }
 
-const ENVIRONMENT_MODULES = [
-  'network',
-  'server',
-  'application',
-  'service',
-  'ssh-key',
-  'cronjob',
-  'daemon',
-  'network-rule',
-] as const satisfies ResourceType[]
-
 interface EnvironmentModulesPageProps {
   projectId: string
   environmentId: string
@@ -131,10 +121,11 @@ function EnvironmentModulesPage({
 
   const environmentModules: ListCardsProps['environmentModules'] = useMemo(
     () =>
-      ENVIRONMENT_MODULES.map((resourceType) => {
-        const resourceTypePlural = `${resourceType}s` as const
+      environmentResourceTypePluralOptions.map((resourceTypePlural) => {
+        const resourceType =
+          formatResourceTypePluralToSingular(resourceTypePlural)
         const resourceTypeAccessor =
-          resourceTypePluralToGetEnvironmentResponse[resourceTypePlural]
+          formatResourceTypePluralToGetEnvironmentResponse(resourceTypePlural)
 
         return {
           icon: resourceTypeToIcon[resourceType],

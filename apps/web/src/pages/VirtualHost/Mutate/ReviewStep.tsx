@@ -7,8 +7,8 @@ import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
-  resourceTypePluralToHumanReadable,
-  resourceTypePluralToSingular,
+  formatResourceTypePluralToSingular,
+  formatResourceTypePluralToHumanReadable,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -22,9 +22,9 @@ type FormData = DetailsStepFormData & ConfigurationStepFormData
 
 const RESOURCE_TYPE_PLURAL =
   'virtual-hosts' as const satisfies ResourceTypePlural
-const RESOURCE_TYPE = resourceTypePluralToSingular[RESOURCE_TYPE_PLURAL]
+const RESOURCE_TYPE = formatResourceTypePluralToSingular(RESOURCE_TYPE_PLURAL)
 const RESOURCE_TYPE_HUMAN_READABLE =
-  resourceTypePluralToHumanReadable[RESOURCE_TYPE_PLURAL]
+  formatResourceTypePluralToHumanReadable(RESOURCE_TYPE_PLURAL)
 
 function ReviewStep() {
   const formValues = useFormValues<FormData>()

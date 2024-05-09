@@ -10,7 +10,7 @@ import { Input, Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import Link from 'src/components/Link'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
@@ -37,13 +37,13 @@ type ConfigurationStepPageProps = {
 
 const ADD_NEW_APPLICATION = {
   icon: 'add',
-  label: `Create a new ${resourceTypePluralToHumanReadable['applications'].toLowerCase()}`,
+  label: `Create a new ${formatResourceTypePluralToHumanReadable('applications').toLowerCase()}`,
   value: 'redirect',
   isCreateLink: true,
 } as const satisfies OptionProps<'redirect'>
 
 const RESOURCE_TYPE =
-  resourceTypePluralToHumanReadable['virtual-hosts'].toLowerCase()
+  formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()
 
 function ConfigurationStep({
   virtualHost,
@@ -100,7 +100,7 @@ function ConfigurationStep({
   return (
     <>
       <Text
-        title={`Configure ${resourceTypePluralToHumanReadable['virtual-hosts']} settings`}
+        title={`Configure ${formatResourceTypePluralToHumanReadable('virtual-hosts')} settings`}
         subTitle={`
           Configure the application, address, and directory for your ${RESOURCE_TYPE}
           to customize its functionality according to your needs.

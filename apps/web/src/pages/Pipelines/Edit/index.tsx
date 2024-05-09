@@ -20,7 +20,7 @@ import {
 } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { useResource } from 'src/hooks/useResource'
@@ -148,7 +148,7 @@ function EditPipelineForm({
         <form onSubmit={handleSubmit(submitForm)}>
           <Text
             title="Edit Pipeline"
-            subTitle={`Edit the pipeline of your ${resourceTypePluralToHumanReadable[pipelineResourceType]}.`}
+            subTitle={`Edit the pipeline of your ${formatResourceTypePluralToHumanReadable(pipelineResourceType)}.`}
           />
 
           <Label value="Name" />

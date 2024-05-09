@@ -84,6 +84,21 @@ const routeVariations = [
       '/projects/123/environments/123/networks/123/subnets/123/linked-resources/link/servers',
     expectedResourceType: 'servers',
   },
+  {
+    route:
+      '/projects/123/environments/123/servers/add',
+    expectedResourceType: 'servers'
+  },
+  {
+    route:
+      '/projects/123/environments/123/servers/123/edit',
+    expectedResourceType: 'servers'
+  },
+  {
+    route:
+      '/projects/123/environments/123/servers/123/remove',
+    expectedResourceType: 'servers'
+  },
 ] satisfies Array<{
   route: string
   expectedResourceType: ReturnType<typeof getLastResourceTypeFromUrl>

@@ -1,4 +1,4 @@
-import { convertBytesToGB } from './format'
+import { convertBytesToGB, formatTextToSingular } from './format'
 
 describe('convertBytesToGB', () => {
   it('converts bytes as number to gigaBytes correctly', () => {
@@ -17,5 +17,15 @@ describe('convertBytesToGB', () => {
     const test = convertBytesToGB('not a number')
 
     expect(test).toEqual(0)
+  })
+})
+
+describe('formatTextToSingular', () => {
+  it('converts plural text to singular', () => {
+    expect(formatTextToSingular('applications')).toEqual('application')
+  })
+
+  it('handles empty string without errors', () => {
+    expect(formatTextToSingular('')).toEqual('')
   })
 })

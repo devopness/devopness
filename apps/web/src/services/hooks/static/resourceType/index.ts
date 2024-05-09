@@ -1,20 +1,21 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isResourceTypePlural } from 'src/utils/resourceType'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = async () =>
   devopnessApi.static.resourceTypes.listStaticResourceTypes()
 
 function useStaticResourceType(
-  resourceType:
+  resourceTypePlural:
     | ResourceTypePlural
     | DevopnessResourceTypePlural
     | Omit<string, ResourceTypePlural | DevopnessResourceTypePlural>
@@ -23,25 +24,15 @@ function useStaticResourceType(
   key = 'static/resource-types',
   options: SWRConfiguration = {}
 ) {
-  const resourceTypeSingular =
-    (resourceType as keyof typeof resourceTypePluralToSingular) in
-    resourceTypePluralToSingular
-      ? resourceTypePluralToSingular[
-          resourceType as keyof typeof resourceTypePluralToSingular
-        ]
-      : undefined
+  const resourceType = isResourceTypePlural(resourceTypePlural)
+    ? formatResourceTypePluralToSingular(resourceTypePlural)
+    : undefined
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
-  >(
-    handleFetchSWR(fetch && isDefined(resourceTypeSingular), key),
-    fetcher,
-    options
-  )
+  >(handleFetchSWR(fetch && isDefined(resourceType), key), fetcher, options)
 
-  const staticResourceType = isDefined(resourceTypeSingular)
-    ? data?.data?.find(
-        (resource) => resource.resource_type === resourceTypeSingular
-      )
+  const staticResourceType = isDefined(resourceType)
+    ? data?.data?.find((resource) => resource.resource_type === resourceType)
     : undefined
 
   return {

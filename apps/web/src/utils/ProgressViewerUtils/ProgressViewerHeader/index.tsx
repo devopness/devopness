@@ -8,7 +8,7 @@ import {
   resourceTypeToIcon,
   resourceTypeToColor,
   resourceTypePluralOptions,
-  resourceTypePluralToSingular,
+  formatResourceTypePluralToSingular,
 } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
@@ -20,7 +20,9 @@ import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const MODULE_ICONS = resourceTypePluralOptions
-  .map((resourceTypePlural) => resourceTypePluralToSingular[resourceTypePlural])
+  .map((resourceTypePlural) =>
+    formatResourceTypePluralToSingular(resourceTypePlural)
+  )
   .reduce<Record<ResourceType, ProgressViewerHeaderData['moduleIcon']>>(
     (schema, resourceType) => ({
       ...schema,
@@ -32,7 +34,7 @@ const MODULE_ICONS = resourceTypePluralOptions
     {} as Record<ResourceType, ProgressViewerHeaderData['moduleIcon']>
   )
 
-const getModuleIcon = (resourceType: SdkModels.ResourceType | undefined) =>
+const getModuleIcon = (resourceType: 'deployment' | ResourceType | undefined) =>
   isDefined(resourceType) && isObjectKeyValidator(MODULE_ICONS)(resourceType)
     ? MODULE_ICONS[resourceType]
     : MODULE_ICONS.application
@@ -69,7 +71,7 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
   const { Failed, Completed } = SdkModels.ActionStatus
 
   useEffect(() => {
-    if(!isDefined(openedAction)) return
+    if (!isDefined(openedAction)) return
 
     const isActionFinished = [
       Failed,
@@ -150,4 +152,4 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
 }
 
 export default ProgressViewerHeader
-export { buildModuleSubDescription }
+export { buildModuleSubDescription, getModuleIcon }

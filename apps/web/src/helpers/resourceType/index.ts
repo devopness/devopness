@@ -8,6 +8,7 @@ import { comparePaths } from 'src/helpers/comparePaths'
 import type { MODEL_OPERATIONS } from 'src/helpers/pageHelpUrl'
 import {
   PUBLIC_ROUTES,
+  SUPPORTED_OPERATIONS,
   OPERATIONS_ON_EXISTING_INSTANCE,
   CHILD_MODELS,
 } from 'src/helpers/pageHelpUrl'
@@ -163,8 +164,8 @@ function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
   while (
     isDefined(lastSegment) &&
     (isModelId(lastSegment) ||
-      LINKED_RESOURCES_OPERATIONS.includes(
-        lastSegment as (typeof LINKED_RESOURCES_OPERATIONS)[number]
+      SUPPORTED_OPERATIONS.includes(
+        lastSegment as (typeof SUPPORTED_OPERATIONS)[number]
       ))
   )
     lastSegment = currentPathSegments.pop()

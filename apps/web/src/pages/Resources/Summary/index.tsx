@@ -25,7 +25,7 @@ import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import {
   resourceTypePluralToHumanReadablePlural,
-  resourceTypePluralToSingular,
+  formatResourceTypePluralToSingular,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -209,7 +209,7 @@ function ResourcesSummary() {
 
     navigate(actionPathMapper[action], {
       state: {
-        [resourceTypePluralToSingular[resourceType]]: JSON.stringify(
+        [formatResourceTypePluralToSingular(resourceType)]: JSON.stringify(
           tableData.find(({ id }) => rowData.id === id)
         ),
       },

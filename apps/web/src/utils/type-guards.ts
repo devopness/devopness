@@ -19,6 +19,13 @@ type CamelCase<S extends string> =
     ? `${Head}${CamelCase<Capitalize<Tail>>}`
     : S
 
+/**
+ * Convert kebab-case string literal to snake_case
+ */
+type SnakeCase<S extends string> = S extends `${infer Head}-${infer Tail}`
+  ? `${Head}_${SnakeCase<Tail>}`
+  : S
+
 interface TypeGuardReadonlyArray<T> extends ReadonlyArray<T> {
   includes(searchElement: unknown, fromIndex?: number): searchElement is T
 }
@@ -100,6 +107,7 @@ export type {
   WithOptional,
   Singularize,
   CamelCase,
+  SnakeCase,
   Flatten,
 }
 export {

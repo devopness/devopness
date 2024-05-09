@@ -5,7 +5,7 @@ import { useParams } from '@reach/router'
 
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import useCredential from 'src/services/hooks/sourceProvider'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -19,7 +19,7 @@ function SourceProviderDetails() {
     sourceProvider: SdkModels.SourceProvider
   ) => [
     {
-      label: resourceTypePluralToHumanReadable['source-providers'],
+      label: formatResourceTypePluralToHumanReadable('source-providers'),
       items: [
         {
           label: 'Provider',
@@ -55,7 +55,8 @@ function SourceProviderDetails() {
           ? formatDetailsToComponent(sourceProvider)
           : [
               {
-                label: resourceTypePluralToHumanReadable['source-providers'],
+                label:
+                  formatResourceTypePluralToHumanReadable('source-providers'),
                 items: [],
               },
             ]

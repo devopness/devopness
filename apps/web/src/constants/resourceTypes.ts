@@ -1,8 +1,9 @@
 import { SdkModels } from '@devopness/sdk-js'
 
+import { formatTextToSingular } from 'src/helpers/format'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
-import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import type { SnakeCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 /**
@@ -42,80 +43,19 @@ type DevopnessResourceType =
  */
 type DevopnessResourceTypePlural = `${DevopnessResourceType}s`
 
-const resourceTypePluralToSingular = {
-  // ResourceTypePlural
-  applications: 'application',
-  cronjobs: 'cronjob',
-  daemons: 'daemon',
-  'network-rules': 'network-rule',
-  networks: 'network',
-  servers: 'server',
-  services: 'service',
-  'ssh-keys': 'ssh-key',
-  'ssl-certificates': 'ssl-certificate',
-  subnets: 'subnet',
-  'virtual-hosts': 'virtual-host',
-  // DevopnessResourceTypePlural
-  environments: 'environment',
-  files: 'file',
-  members: 'member',
-  pipelines: 'pipeline',
-  roles: 'role',
-  teams: 'team',
-  'team-memberships': 'team',
-  variables: 'variable',
-  projects: 'project',
-  'cloud-providers': 'cloud-provider',
-  'source-providers': 'source-provider',
-  invitations: 'invitation',
-  'user-team-invitations': 'user-team-invitation',
-  'linked-resources': 'linked-resource',
-  actions: 'action',
-  targets: 'target',
-  steps: 'step',
-} as const satisfies Record<
-  ResourceTypePlural | DevopnessResourceTypePlural,
-  string
->
+function formatResourceTypePluralToSingular<
+  Resource extends ResourceTypePlural | DevopnessResourceTypePlural,
+>(resourceTypePlural: Resource) {
+  return formatTextToSingular(resourceTypePlural)
+}
 
-// TODO: refactor this code once `resourceTypeHumanReadable` is returned on
-// API responses. See https://devopness.atlassian.net/browse/DVN-10013
-// and https://staging-api-docs.devopness.com/#tag/Static-Data-Resource-Types/operation/listStaticResourceTypes
-const resourceTypePluralToHumanReadable = {
-  // ResourceTypePlural
-  applications: 'Application',
-  cronjobs: 'Cron Job',
-  daemons: 'Daemon',
-  'network-rules': 'Network Rule',
-  services: 'Service',
-  'ssh-keys': 'SSH Key',
-  'ssl-certificates': 'SSL Certificate',
-  servers: 'Server',
-  networks: 'Network',
-  subnets: 'Subnet',
-  'virtual-hosts': 'Virtual Host',
-  // DevopnessResourceTypePlural
-  variables: 'Variable',
-  files: 'Configuration File',
-  pipelines: 'Pipeline',
-  environments: 'Environment',
-  teams: 'Team',
-  roles: 'Role',
-  members: 'Member',
-  steps: 'Pipeline Step',
-  'team-memberships': 'Team membership',
-  projects: 'Project',
-  'cloud-providers': 'Cloud Provider',
-  'source-providers': 'Source Provider',
-  invitations: 'Invitation',
-  'user-team-invitations': 'Invitation',
-  'linked-resources': 'Linked Resource',
-  actions: 'Action',
-  targets: 'Target Action',
-} as const satisfies Record<
-  ResourceTypePlural | DevopnessResourceTypePlural,
-  string
->
+function formatResourceTypePluralToHumanReadable(
+  resourceTypePlural: keyof typeof resourceTypePluralToHumanReadablePlural
+) {
+  const resourceHumanReadablePlural =
+    resourceTypePluralToHumanReadablePlural[resourceTypePlural]
+  return formatTextToSingular(resourceHumanReadablePlural)
+}
 
 // TODO: refactor this code once `resourceTypeHumanReadable` is returned on
 // API responses. See https://devopness.atlassian.net/browse/DVN-10013
@@ -254,40 +194,29 @@ const resourceTypeToBackgroundColor = {
   step: 'tailwind.white',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
-const resourceTypePluralToSdkModel = {
-  applications: SdkModels.ResourceType.Application,
-  'network-rules': SdkModels.ResourceType.NetworkRule,
-  'ssh-keys': SdkModels.ResourceType.SshKey,
-  'ssl-certificates': SdkModels.ResourceType.SslCertificate,
-  cronjobs: SdkModels.ResourceType.Cronjob,
-  daemons: SdkModels.ResourceType.Daemon,
-  servers: SdkModels.ResourceType.Server,
-  services: SdkModels.ResourceType.Service,
-  networks: SdkModels.ResourceType.Network,
-  subnets: SdkModels.ResourceType.Subnet,
-  'virtual-hosts': SdkModels.ResourceType.VirtualHost,
-} as const satisfies Record<ResourceTypePlural, ResourceType>
-
 /**
- * Mapper to access data returned in getEnvironment for a ResourceType
+ * Formats resourceType name to access data returned in getEnvironment
  *
  * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment | getEnvironment}
  */
-const resourceTypePluralToGetEnvironmentResponse = {
-  networks: 'networks',
-  servers: 'servers',
-  applications: 'applications',
-  services: 'services',
-  'ssh-keys': 'ssh_keys',
-  cronjobs: 'cron_jobs',
-  daemons: 'daemons',
-  'network-rules': 'network_rules',
-  'virtual-hosts': 'virtual_hosts',
-  'ssl-certificates': 'ssl_certificates',
-} as const satisfies {
-  [key in Exclude<ResourceTypePlural, 'subnets'>]: string
+function formatResourceTypePluralToGetEnvironmentResponse(
+  resourceTypePlural: ResourceTypePlural
+) {
+  if (resourceTypePlural === 'cronjobs') return 'cron_jobs'
+
+  return resourceTypePlural.replaceAll('-', '_') as SnakeCase<
+    Exclude<ResourceTypePlural, 'cronjobs'>
+  >
 }
 
+/**
+ * List of all resource types currently supported
+ *
+ * If you need to validate if a string is a resourceTypePlural
+ * use the helper isResourceTypePlural
+ *
+ * @see src/utils/resourceType/index.ts:isResourceTypePlural
+ */
 const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
   .map((resourceType) =>
     resourceType !== 'deployment' ? `${resourceType}s` : undefined
@@ -350,6 +279,20 @@ const resourceTypePluralWithEditDisabled = [
   'ssl-certificates',
 ] satisfies ResourceTypePlural[] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
+/**
+ * List of all visible environment resource types
+ */
+const environmentResourceTypePluralOptions = [
+  'networks',
+  'servers',
+  'applications',
+  'services',
+  'ssh-keys',
+  'cronjobs',
+  'daemons',
+  'network-rules',
+] as const satisfies ResourceTypePlural[]
+
 export type {
   ResourceType,
   ResourceTypePlural,
@@ -361,12 +304,12 @@ export {
   resourceTypeToIcon,
   resourceTypeToColor,
   resourceTypeToBackgroundColor,
-  resourceTypePluralToSingular,
-  resourceTypePluralToHumanReadable,
+  formatResourceTypePluralToSingular,
+  formatResourceTypePluralToHumanReadable,
   resourceTypePluralToHumanReadablePlural,
-  resourceTypePluralToSdkModel,
   resourceTypePluralOptions,
-  resourceTypePluralToGetEnvironmentResponse,
+  formatResourceTypePluralToGetEnvironmentResponse,
   resourceTypePluralToSettingsList,
   resourceTypePluralWithEditDisabled,
+  environmentResourceTypePluralOptions,
 }

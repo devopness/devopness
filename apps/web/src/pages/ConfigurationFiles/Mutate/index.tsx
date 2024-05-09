@@ -5,13 +5,12 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { SdkModels } from '@devopness/sdk-js'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-import { resourceTypesOptions } from 'tests-utils/msw/static/resource-types/utils'
 
 import { MutateStep, WARNING_SHOW_FILE_CONTENT } from './MutateStep'
 import type { MutateStepFormData } from './MutateStep'
 import { Container, Steppers, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -19,6 +18,7 @@ import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -43,10 +43,8 @@ function ConfigurationFileMutateForm() {
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const resourceType =
-    isDefined(resourceTypePlural) &&
-    resourceTypesOptions.includes(resourceTypePlural) &&
-    isObjectKeyValidator(resourceTypePluralToSingular)(resourceTypePlural)
-      ? resourceTypePluralToSingular[resourceTypePlural]
+    isDefined(resourceTypePlural) && isResourceTypePlural(resourceTypePlural)
+      ? formatResourceTypePluralToSingular(resourceTypePlural)
       : undefined
   const basePath =
     location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId/files/${':configFileId/edit' | 'add'}`

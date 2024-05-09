@@ -4,7 +4,7 @@ import { useNavigate } from '@reach/router'
 
 import { Alert } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
@@ -13,10 +13,10 @@ import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/V
 import { useVariables } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { getResourceName } from 'src/utils/resourceType'
+import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,
@@ -26,7 +26,7 @@ type VariablesSummaryTableProps = Pick<
 }
 
 function VariablesSummaryTable({
-  resourceType,
+  resourceType: resourceTypePlural,
   resourceId,
   type = 'variables',
 }: VariablesSummaryTableProps) {
@@ -41,7 +41,7 @@ function VariablesSummaryTable({
     isLoading: isLoadingVariableList,
   } = useBreadcrumbState(
     useVariables({
-      resourceType,
+      resourceType: resourceTypePlural,
       resourceId: int(resourceId),
       page: currentPage ?? undefined,
       options: {
@@ -62,12 +62,10 @@ function VariablesSummaryTable({
     ]
   )
 
-  const resourceTypeAPI =
-    isDefined(resourceType) &&
-    isObjectKeyValidator(resourceTypePluralToSingular)(resourceType)
-      ? resourceTypePluralToSingular[resourceType]
-      : undefined
-  if (!VARIABLE_RESOURCE_TYPES.includes(resourceTypeAPI)) {
+  const resourceType = isResourceTypePlural(resourceTypePlural)
+    ? formatResourceTypePluralToSingular(resourceTypePlural)
+    : undefined
+  if (!VARIABLE_RESOURCE_TYPES.includes(resourceType)) {
     return (
       <Alert
         alertDescription={`Resource does not support ${type}`}
@@ -105,7 +103,7 @@ function VariablesSummaryTable({
 
     navigate(actionPathMapper[action], {
       state: {
-        [resourceTypePluralToSingular[type]]: JSON.stringify(
+        [formatResourceTypePluralToSingular(type)]: JSON.stringify(
           tableData.find(({ id }) => rowData.id === id)
         ),
       },

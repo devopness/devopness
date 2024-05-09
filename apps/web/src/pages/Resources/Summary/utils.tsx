@@ -13,7 +13,7 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
-  resourceTypePluralToSingular,
+  formatResourceTypePluralToSingular,
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
@@ -39,9 +39,11 @@ function ResourceName({
 
   return (
     <CellWrapper
-      icon={resourceTypeToIcon[resourceTypePluralToSingular[resourceType]]}
+      icon={
+        resourceTypeToIcon[formatResourceTypePluralToSingular(resourceType)]
+      }
       iconBackgroundColor={getColor(
-        resourceTypeToColor[resourceTypePluralToSingular[resourceType]]
+        resourceTypeToColor[formatResourceTypePluralToSingular(resourceType)]
       )}
       value={
         <Tooltip

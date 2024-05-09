@@ -7,10 +7,11 @@ import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
-import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isResourceTypePlural } from 'src/utils/resourceType'
+import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (
   _key: string,
@@ -31,23 +32,21 @@ type UsePipelinesByResourceProps = {
 }
 
 function usePipelinesByResource({
-  resourceType,
+  resourceType: resourceTypePlural,
   resourceId,
   page,
   options = {},
 }: UsePipelinesByResourceProps) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const resourceKey = isObjectKeyValidator(resourceTypePluralToSingular)(
-    resourceType
-  )
-    ? resourceTypePluralToSingular[resourceType]
+  const resourceType = isResourceTypePlural(resourceTypePlural)
+    ? formatResourceTypePluralToSingular(resourceTypePlural)
     : undefined
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    handleFetchSWR(isDefined(resourceKey) && isDefined(resourceId), [
-      `${resourceKey}/pipelines?page=${page}`,
-      resourceKey,
+    handleFetchSWR(isDefined(resourceType) && isDefined(resourceId), [
+      `${resourceType}/pipelines?page=${page}`,
+      resourceType,
       resourceId,
       page,
     ]),
@@ -102,7 +101,7 @@ function usePipelinesByResource({
     pipeline: SdkModels.PipelineCreate
   }
   const create = async (
-    { resource: resourceType, resourceId, pipeline }: CreateData,
+    { resource: resourceTypePlural, resourceId, pipeline }: CreateData,
     callbackSuccess?: (
       response: Awaited<ReturnType<typeof devopnessApi.pipelines.addPipeline>>
     ) => any,
@@ -112,7 +111,7 @@ function usePipelinesByResource({
       () =>
         devopnessApi.pipelines.addPipeline(
           resourceId,
-          resourceTypePluralToSingular[resourceType],
+          formatResourceTypePluralToSingular(resourceTypePlural),
           pipeline
         ),
       callbackSuccess,

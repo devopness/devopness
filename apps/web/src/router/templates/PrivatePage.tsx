@@ -15,7 +15,7 @@ import Button from 'src/components/Button'
 import { useHelpCenter } from 'src/components/HelpCenter'
 import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
@@ -30,6 +30,7 @@ import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 import { useRoutes } from 'src/redux/routes'
 import { useResourceActions } from 'src/services/hooks/resourceActions'
+import { isResourceTypePlural } from 'src/utils/resourceType'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -147,15 +148,15 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const lastSegmentResourceTypePlural = getLastResourceTypeFromUrl(
     location.pathname
   )
-  const lastSegmentResourceTypeHumanReadable =
-    isDefined(lastSegmentResourceTypePlural) &&
-    isObjectKeyValidator(resourceTypePluralToHumanReadable)(
-      lastSegmentResourceTypePlural
-    )
-      ? resourceTypePluralToHumanReadable[
-          lastSegmentResourceTypePlural
-        ].toLowerCase()
-      : lastSegmentResourceTypePlural ?? ''
+  const lastSegmentResourceTypeHumanReadable = isResourceTypePlural(
+    lastSegmentResourceTypePlural
+  )
+    ? (formatResourceTypePluralToHumanReadable(
+        lastSegmentResourceTypePlural
+      ).toLowerCase() as Lowercase<
+        ReturnType<typeof formatResourceTypePluralToHumanReadable>
+      >)
+    : lastSegmentResourceTypePlural ?? ''
   const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
   const { data: staticResourceTypeData } =
     useStaticResourceType(resourceTypePlural)

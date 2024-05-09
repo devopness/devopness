@@ -14,7 +14,7 @@ import { VariableDetailsStep } from './Steps/VariableDetailsStep'
 import type { OptionProps } from 'src/components/Forms'
 import { Alert, Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { resourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -29,10 +29,13 @@ type VariableFormMutateParams = {
 
 function VariableFormMutate() {
   const navigate = useNavigate()
-  const { resourceType, variableId, resourceId } =
-    useParams<VariableFormMutateParams>()
+  const {
+    resourceType: resourceTypePlural,
+    variableId,
+    resourceId,
+  } = useParams<VariableFormMutateParams>()
 
-  const resourceTypeAPI = resourceTypePluralToSingular[resourceType]
+  const resourceType = formatResourceTypePluralToSingular(resourceTypePlural)
   const hasVariableId = Boolean(variableId)
   const resourceDetailsPath = path.join(
     location.pathname,
@@ -68,20 +71,20 @@ function VariableFormMutate() {
     isSubmitting,
     isLoading: isLoadingVariable,
   } = useVariable({
-    resourceType,
+    resourceType: resourceTypePlural,
     resourceId: int(resourceId),
     variableId: int(variableId),
   })
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
   const { data: staticResource, isLoading: isLoadingStaticData } =
-    useStaticResource(resourceTypeAPI)
+    useStaticResource(resourceType)
   const resources = useResource({
-    resourceType: resourceType,
+    resourceType: resourceTypePlural,
     resourceId: int(resourceId),
   })
   const { data: resourceData, isLoading: isLoadingResource } =
-    resources[resourceType]
+    resources[resourceTypePlural]
 
   const targetOptions: OptionProps<SdkModels.VariableTarget | undefined>[] =
     useMemo(() => {
@@ -123,7 +126,7 @@ function VariableFormMutate() {
         hidden: false,
       },
       () => {
-        notifySuccess(SUCCESS_MESSAGE[resourceTypeAPI] ?? 'Success')
+        notifySuccess(SUCCESS_MESSAGE[resourceType] ?? 'Success')
         navigate(resourceDetailsPath)
       },
       (error) => {
@@ -188,7 +191,7 @@ function VariableFormMutate() {
     )
   }
 
-  if (!isUserAllowedTo(`${resourceTypeAPI}:create`)) {
+  if (!isUserAllowedTo(`${resourceType}:create`)) {
     return (
       <Redirect
         noThrow
@@ -198,7 +201,7 @@ function VariableFormMutate() {
     )
   }
 
-  if (!SUPPORTED_RESOURCE_TYPES.includes(resourceTypeAPI)) {
+  if (!SUPPORTED_RESOURCE_TYPES.includes(resourceType)) {
     return (
       <Alert
         alertDescription="Resource does not support variables"

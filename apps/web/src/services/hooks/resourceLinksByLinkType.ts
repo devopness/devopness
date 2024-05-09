@@ -1,10 +1,10 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import { resourceTypePluralToSdkModel } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isResourceTypePlural } from 'src/utils/resourceType'
 
 interface UseResourceLinksByLinkTypeDataProps {
   resourceType:
@@ -34,7 +34,7 @@ const fetcher = async (
 
 const useResourceLinksByLinkType = (
   {
-    resourceType,
+    resourceType: resourceTypePlural,
     resourceId,
     linkType,
     page,
@@ -42,21 +42,20 @@ const useResourceLinksByLinkType = (
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
   const pageSize = 50
-  const resourceKey =
-    isDefined(resourceType) &&
-    isObjectKeyValidator(resourceTypePluralToSdkModel)(resourceType) &&
-    resourceTypePluralToSdkModel[resourceType]
+  const resourceType = isResourceTypePlural(resourceTypePlural)
+    ? formatResourceTypePluralToSingular(resourceTypePlural)
+    : undefined
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    resourceKey && resourceId && linkType && page
+    resourceType && resourceId && linkType && page
       ? [
-          resourceKey,
+          resourceType,
           resourceId,
           linkType,
           page,
           pageSize,
-          `${resourceKey}/${resourceId}/${linkType}?page=${page}`,
+          `${resourceType}/${resourceId}/${linkType}?page=${page}`,
         ]
       : undefined,
     fetcher,

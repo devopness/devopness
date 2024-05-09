@@ -5,9 +5,9 @@ import { Text, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import type {
   ResourceTypePlural,
-  resourceTypePluralToGetEnvironmentResponse,
+  formatResourceTypePluralToGetEnvironmentResponse,
 } from 'src/constants/resourceTypes'
-import { resourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useEnvironment } from 'src/services/hooks/environment'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -30,8 +30,8 @@ type LinkStepProps = {
   resourceToBeLinkedList: NonNullable<
     ReturnType<typeof useEnvironment>['data']
   >[Exclude<
-    (typeof resourceTypePluralToGetEnvironmentResponse)[keyof typeof resourceTypePluralToGetEnvironmentResponse],
-    'virtual_hosts' | 'ssl_certificates'
+    ReturnType<typeof formatResourceTypePluralToGetEnvironmentResponse>,
+    'virtual_hosts' | 'subnets' | 'ssl_certificates' | 'credentials'
   >]
 }
 
@@ -44,9 +44,9 @@ function LinkStep({
   const { control, formState } = useFormContext<LinkStepFormData>()
 
   const resourceHumanReadable =
-    resourceTypePluralToHumanReadable[resourceTypePlural]
+    formatResourceTypePluralToHumanReadable(resourceTypePlural)
   const resourceToBeLinkedHumanReadable =
-    resourceTypePluralToHumanReadable[resourceTypeToBeLinkedPlural]
+    formatResourceTypePluralToHumanReadable(resourceTypeToBeLinkedPlural)
 
   const ADD_NEW_RESOURCE = {
     icon: 'add',
