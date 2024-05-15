@@ -19,7 +19,7 @@ import {
 } from 'tests-utils/msw/static/cloud-provider-service-options/responseMock'
 import server from 'tests-utils/server'
 
-import RemoveForm from '.'
+import { RemoveResource as RemoveForm } from '.'
 import { requestSpy } from '../../../../tests/setupTests'
 import {
   resourceNameErrorMsg,

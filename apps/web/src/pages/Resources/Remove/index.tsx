@@ -7,11 +7,9 @@ import { useStaticCloudProviderServices } from '@hooks/static'
 import type { RouteComponentProps } from '@reach/router'
 import path from 'path'
 
-import type { StepperDataProps } from '../Steppers'
 import ConfirmationStep from './Steps/Confirmation'
-
-import { Container, Steppers, Loading } from '..'
-
+import { Container, Steppers, Loading } from 'src/components/Forms'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
@@ -76,6 +74,7 @@ type RemoveFormProps = {
   subChildSubResourceType?: Extract<DevopnessResourceTypePlural, 'steps'>
   subChildSubResourceId?: number
 } & Required<RouteComponentProps>
+
 function RemoveForm({
   projectId,
   collection,
@@ -287,4 +286,4 @@ function RemoveForm({
   )
 }
 export type { RemoveFormProps }
-export default RemoveForm
+export { RemoveForm as RemoveResource }

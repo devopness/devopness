@@ -401,19 +401,19 @@ function Router() {
               />
               <RouteWrapper
                 path="/:collection/:collectionId/remove"
-                Component={Forms.Remove}
+                Component={Resources.Remove}
               />
               <RouteWrapper
                 path="/:collection/:collectionId/:resourceType/:resourceId/remove"
-                Component={Forms.Remove}
+                Component={Resources.Remove}
               />
               <RouteWrapper
                 path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/remove"
-                Component={Forms.Remove}
+                Component={Resources.Remove}
               />
               <RouteWrapper
                 path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/remove"
-                Component={Forms.Remove}
+                Component={Resources.Remove}
                 fallback={
                   <Container>
                     <LoadingForm />
@@ -422,7 +422,7 @@ function Router() {
               />
               <RouteWrapper
                 path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/:subChildSubResourceType/:subChildSubResourceId/remove"
-                Component={Forms.Remove}
+                Component={Resources.Remove}
                 fallback={
                   <Container>
                     <LoadingForm />

@@ -71,7 +71,10 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
   ])
 
   return (
-    <TableWrapper smallContainer>
+    <TableWrapper
+      padding={props.padding}
+      smallContainer
+    >
       <BaseTable
         smallContainer={props.smallContainer}
         disabledTable={props?.disabledTable}

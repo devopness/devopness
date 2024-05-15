@@ -99,6 +99,10 @@ declare module 'react-table' {
      * Custom component injection to render a subline
      */
     customSubRowInjection?: (row: Row<D>) => JSX.Element
+    /**
+     * Override default table padding
+     */
+    padding?: string
   }
 
   export interface Hooks<

@@ -12,10 +12,14 @@ const Unlink = lazy(() =>
 const Summary = lazy(() =>
   import('./Summary').then((module) => ({ default: module.ResourcesSummary }))
 )
+const Remove = lazy(() =>
+  import('./Remove').then((module) => ({ default: module.RemoveResource }))
+)
 
 export default {
   Details,
   Summary,
   Link,
   Unlink,
+  Remove,
 }

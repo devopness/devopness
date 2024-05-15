@@ -130,6 +130,7 @@ function ResourceLinksTable({
           headerColor:
             operation === 'removed' ? getColor('tailwind.red.400') : undefined,
           cellOverflowVisible: true,
+          padding: '1rem 0',
         }}
       />
     </ConditionalComponent>

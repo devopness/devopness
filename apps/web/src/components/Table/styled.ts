@@ -18,6 +18,7 @@ const pseudoBorderStyled = (hoverColor?: string) => {
 
 interface TableWrapperProps {
   smallContainer?: boolean
+  padding?: string
 }
 
 export interface BaseTableProps {
@@ -46,6 +47,7 @@ export const TableWrapper = styled.div<TableWrapperProps>`
   background-color: white;
   padding-top: 42px;
   padding-bottom: ${(props) => !props.smallContainer && '42px'};
+  padding: ${(props) => props.padding};
 `
 
 export const BaseTable = styled.table<BaseTableProps>`

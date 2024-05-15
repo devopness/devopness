@@ -61,8 +61,16 @@ export default function ConfirmationStep({
     <>
       <Text
         title={`${titlePrefix} ${resource.humanReadableType}: "${resource.name}"`}
-        subTitle={`WARNING: Proceeding with this action will permanently delete this ${resource.humanReadableType} and can affect related resources. This action CANNOT BE UNDONE!`}
       />
+      <div style={{ paddingTop: '1rem' }}>
+        <ReviewContentComponent
+          content={`Proceeding with this action will permanently delete this ${resource.humanReadableType} and can affect related resources. This action CANNOT BE UNDONE!`}
+          prefix="DANGER:"
+          icon="warningCloud"
+          iconColor={getColor('tailwind.red.500')}
+          backgroundColor={getColor('tailwind.red.300')}
+        />
+      </div>
       {linkedResourceTables.map(
         ({ label, operation, shouldRenderWithEmptyData }) => (
           <ResourceLinksTable
@@ -78,67 +86,57 @@ export default function ConfirmationStep({
           />
         )
       )}
-      <ConditionalComponent condition={isDeleteOperation || hasLinkedResources}>
-        <FlexContainer
-          direction="column"
-          align="stretch"
-          gap="20px"
-        >
-          <div>
-            <Label
-              value={
-                <>
-                  Confirm deletion by typing the {resource.humanReadableType}{' '}
-                  name below: <strong>{resource.name}</strong>
-                </>
-              }
-            />
-            <Input
-              name={resourceNameInputKey}
-              type="text"
-              inputref={register({
-                required: true,
-                validate: (value) =>
-                  value === resource.name || resourceNameErrorMsg,
-              })}
-              error={errors[resourceNameInputKey]}
-              data-testid={resourceNameInputKey}
-            />
-            <ConditionalComponent condition={isDeleteOperation}>
-              <FlexContainer align="center">
-                <Controller
-                  name={confirmCheckboxInputKey}
-                  control={control}
-                  rules={{ required: true }}
-                  render={({ ref, ...field }) => (
-                    <MaterialCheckbox
-                      {...field}
-                      innerRef={ref}
-                      checked={field.value}
-                      onChange={(e) => field.onChange(e.target.checked)}
-                      error={errors[confirmCheckboxInputKey]}
-                      controlled={false}
-                    />
-                  )}
-                />
-                <Paragraph color="black">
-                  I acknowledge potential post-deletion financial implications
-                  for this <strong>{cspName}</strong> server's account related
-                  to disk volumes maintenance.
-                </Paragraph>
-              </FlexContainer>
-            </ConditionalComponent>
-          </div>
-
-          <ReviewContentComponent
-            content="This operation cannot be undone."
-            prefix="DANGER:"
-            icon="warningCloud"
-            iconColor={getColor('tailwind.red.500')}
-            backgroundColor={getColor('tailwind.red.300')}
+      <FlexContainer
+        direction="column"
+        align="stretch"
+        gap="20px"
+      >
+        <div>
+          <Label
+            value={
+              <>
+                Confirm deletion by typing the {resource.humanReadableType} name
+                below: <strong>{resource.name}</strong>
+              </>
+            }
           />
-        </FlexContainer>
-      </ConditionalComponent>
+          <Input
+            name={resourceNameInputKey}
+            type="text"
+            inputref={register({
+              required: true,
+              validate: (value) =>
+                value === resource.name || resourceNameErrorMsg,
+            })}
+            error={errors[resourceNameInputKey]}
+            data-testid={resourceNameInputKey}
+          />
+          <ConditionalComponent condition={isDeleteOperation}>
+            <FlexContainer align="center">
+              <Controller
+                name={confirmCheckboxInputKey}
+                control={control}
+                rules={{ required: true }}
+                render={({ ref, ...field }) => (
+                  <MaterialCheckbox
+                    {...field}
+                    innerRef={ref}
+                    checked={field.value}
+                    onChange={(e) => field.onChange(e.target.checked)}
+                    error={errors[confirmCheckboxInputKey]}
+                    controlled={false}
+                  />
+                )}
+              />
+              <Paragraph color="black">
+                I acknowledge potential post-deletion financial implications for
+                this <strong>{cspName}</strong> server's account related to disk
+                volumes maintenance.
+              </Paragraph>
+            </FlexContainer>
+          </ConditionalComponent>
+        </div>
+      </FlexContainer>
     </>
   )
 }
