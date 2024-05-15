@@ -239,10 +239,10 @@ function Dropdown({
                           activeColor={option.activeColor}
                           brokenSequence={option.brokenSequence}
                           onClick={(event) => {
-                            event.preventDefault()
-                            event.stopPropagation()
                             handleOptionClicked && handleOptionClicked(option)
                             if (option.onClick) {
+                              event.preventDefault()
+                              event.stopPropagation()
                               option.onClick()
                               popupState.close()
                             }

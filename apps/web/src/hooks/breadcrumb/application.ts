@@ -213,7 +213,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -246,7 +245,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -266,21 +264,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [
-            {
-              label: 'actions',
-              borderColor: getColor('tailwind.purple.500'),
-              color: getColor('tailwind.purple.500'),
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
-            },
-            {
-              label: 'add application',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-            },
-          ],
+          submenu: {
+            actions: true,
+            add: true,
+          },
         },
       }),
     },
@@ -318,7 +305,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: true,
+            actionList: true,
             edit: true,
             remove: true,
           },
@@ -353,26 +340,22 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               buttonType: ButtonType.OutlinedAuxiliary,
               notAppear: application && application.type !== 'web',
               typeAction: SubMenuButtonType.Link,
-              onClick:
+              url:
                 (!!sslCertificateId &&
                   userPermissions.includes('application:read') &&
-                  navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      sslCertificateId
-                    )
+                  path.join(
+                    data.navigateBasePath,
+                    applicationId,
+                    'ssl-certificates',
+                    sslCertificateId
                   )) ||
                 (!sslCertificateId &&
                   userPermissions.includes('application:update') &&
-                  navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      applicationId,
-                      'ssl-certificates',
-                      'add'
-                    )
+                  path.join(
+                    data.navigateBasePath,
+                    applicationId,
+                    'ssl-certificates',
+                    'add'
                   )) ||
                 undefined,
             },
@@ -380,8 +363,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               label: 'deployments',
               buttonType: ButtonType.OutlinedSecondary,
               typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                path.join(data.navigateBasePath, applicationId, 'deployments')
+              url: path.join(
+                data.navigateBasePath,
+                applicationId,
+                'deployments'
               ),
             },
           ],
@@ -439,7 +424,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Run Pipeline', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -471,7 +455,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Edit', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -503,7 +486,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Remove', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -522,7 +504,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -565,7 +546,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -588,7 +568,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -628,7 +608,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: false,
+            actionList: false,
             edit: true,
             remove: true,
           },
@@ -660,7 +640,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -707,7 +687,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Edit', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -736,7 +715,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -783,7 +762,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Remove', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -826,7 +804,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -849,7 +826,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -889,11 +866,10 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: false,
+            actionList: false,
             edit: true,
             remove: true,
           },
-          submenuButtons: [],
         },
       }),
     },
@@ -922,7 +898,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -969,7 +945,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Edit', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -998,7 +973,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -1046,7 +1021,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Remove', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1078,7 +1052,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Deploy', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1113,7 +1086,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1150,7 +1122,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: true,
+            actionList: true,
             edit: false,
             remove: true,
           },
@@ -1197,7 +1169,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Remove', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1241,7 +1212,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Run Pipeline', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1323,28 +1293,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: false,
+            actionList: false,
             edit: true,
             remove: true,
+            steps: true,
           },
-          submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedSecondary,
-              label: 'steps',
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'ssl-certificates',
-                  sslCertificateId,
-                  'pipelines',
-                  pipelineId,
-                  'steps'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -1435,7 +1388,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Edit', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1529,7 +1481,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1586,7 +1537,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1680,14 +1630,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'add step',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(path.join(location.pathname, 'add')),
-            },
-          ],
+          submenu: { deploy: true, add: true },
         },
       }),
     },
@@ -1796,7 +1739,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1841,7 +1783,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1950,7 +1891,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1996,7 +1936,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -2061,26 +2000,11 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: true,
+            actionList: true,
             edit: true,
             remove: true,
+            steps: true,
           },
-          submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedSecondary,
-              label: 'steps',
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  applicationId,
-                  'pipelines',
-                  pipelineId,
-                  'steps'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -2155,7 +2079,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -2230,7 +2153,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -2305,7 +2227,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -2382,14 +2303,8 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
+            add: true,
           },
-          submenuButtons: [
-            {
-              label: 'add step',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(path.join(location.pathname, 'add')),
-            },
-          ],
         },
       }),
     },
@@ -2477,7 +2392,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -2565,7 +2479,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -2608,7 +2521,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Link', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -2651,7 +2563,6 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Unlink', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },

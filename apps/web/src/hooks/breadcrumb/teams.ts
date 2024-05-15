@@ -8,7 +8,6 @@ import { breadcrumbFetchOptions, getProfileBreadcrumb, navigateTo } from '.'
 import type { HistoryLocationProps } from '../useLocation'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
-import type { SubMenuButtonProps } from 'src/components/SubMenu'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
@@ -62,7 +61,6 @@ interface GetStaticData {
   breadcrumbTeams: CrumbProps[]
   breadcrumbsStyle: BreadcrumbsStyleType
   isProjectOwner: boolean
-  submenuButtons: SubMenuButtonProps
 }
 type DataProps = {
   data: GetStaticData
@@ -108,17 +106,6 @@ const getStaticData = ({
     backgroundColor: getColor('lightTeams'),
   }
 
-  const submenuButtons = {
-    label: 'ADD TEAM',
-    backgroundColor: getColor('tailwind.fuchsia.600'),
-    borderColor: getColor('tailwind.fuchsia.600'),
-    typeAction: SubMenuButtonType.Link,
-    onClick: navigateTo(path.join(navigateBasePath, teamPaths.add)),
-    disabled: !isProjectOwner,
-    title: isProjectOwner
-      ? ''
-      : 'Only the owner of the project can manage teams',
-  }
   const breadcrumbTeams: CrumbProps[] = [
     profileBreadcrumb,
     {
@@ -147,7 +134,6 @@ const getStaticData = ({
     breadcrumbTeams,
     breadcrumbsStyle,
     isProjectOwner,
-    submenuButtons,
   }
 }
 
@@ -165,9 +151,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [
-          data.submenuButtons,
-        ],
+        submenu: { add: true },
       },
     }),
   },
@@ -206,12 +190,10 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             buttonType: ButtonType.OutlinedAuxiliary,
             typeAction: SubMenuButtonType.Link,
             borderColor: getColor('tailwind.purple.500'),
-            onClick: navigateTo(
-              path.join(
-                data.navigateBasePath,
-                teamId,
-                teamPaths.teamInvitations
-              )
+            url: path.join(
+              data.navigateBasePath,
+              teamId,
+              teamPaths.teamInvitations
             ),
           },
           {
@@ -221,9 +203,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             typeAction: SubMenuButtonType.Link,
             backgroundColor: getColor('tailwind.purple.500'),
             borderColor: getColor('tailwind.purple.500'),
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, teamId, teamPaths.members)
-            ),
+            url: path.join(data.navigateBasePath, teamId, teamPaths.members),
           },
         ],
       },
@@ -244,7 +224,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   {
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -271,9 +251,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             typeAction: SubMenuButtonType.Link,
             backgroundColor: getColor('tailwind.purple.500'),
             borderColor: getColor('tailwind.purple.500'),
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, teamId, teamPaths.membersAdd)
-            ),
+            url: path.join(data.navigateBasePath, teamId, teamPaths.membersAdd),
           },
         ],
       },
@@ -294,7 +272,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   {
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -324,7 +302,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -346,7 +323,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -365,7 +341,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   {
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -384,7 +360,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -403,7 +378,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   {
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -422,7 +397,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -441,7 +415,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   {
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -468,9 +442,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             typeAction: SubMenuButtonType.Link,
             backgroundColor: getColor('tailwind.purple.500'),
             borderColor: getColor('tailwind.purple.500'),
-            onClick: navigateTo(
-              path.join(data.navigateBasePath, teamId, teamPaths.membersAdd)
-            ),
+            url: path.join(data.navigateBasePath, teamId, teamPaths.membersAdd),
           },
         ],
       },
@@ -491,7 +463,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   {
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -518,7 +490,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                         teamPaths.members
                       )
                     ),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.InviteMember,
@@ -556,7 +528,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                   {
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -583,7 +555,7 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
                         teamPaths.members
                       )
                     ),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.InviteMember,
@@ -611,7 +583,6 @@ const getTeamsBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },

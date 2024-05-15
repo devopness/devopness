@@ -14,7 +14,6 @@ const routeOptions: Route = {
         list: [],
       },
     ],
-    submenuButtons: [],
     breadcrumbsStyle: {
       borderColor: '#dfe6ff',
       backgroundColor: '#FFF',

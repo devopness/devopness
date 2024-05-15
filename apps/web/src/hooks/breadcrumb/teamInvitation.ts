@@ -20,7 +20,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },

@@ -30,9 +30,8 @@ import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 import { useRoutes } from 'src/redux/routes'
 import { useResourceActions } from 'src/services/hooks/resourceActions'
-import { isResourceTypePlural } from 'src/utils/resourceType'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/type-guards'
 
 interface PrivatePageProps {}
 
@@ -43,7 +42,7 @@ function checkPermission({
   isUserAllowedTo,
 }: {
   resourceType: ReturnType<typeof getResourceTypeFromUrl>
-  operation: Extract<Operation, 'update' | 'delete'>
+  operation: Extract<Operation, 'create' | 'update' | 'delete'>
   isProjectOwner: NonNullable<ReturnType<typeof useIsProjectOwner>['data']>
   isUserAllowedTo: ReturnType<typeof useUserPermissions>['isUserAllowedTo']
 }) {
@@ -73,14 +72,18 @@ function checkPermission({
     'role',
     'member',
     'team',
-  ] satisfies Array<ResourceTypeFromUrl>
+  ] as const satisfies Array<ResourceTypeFromUrl>
 
   if (
-    OWNER_EXCLUSIVE_RESOURCES.includes(
-      resourceType as (typeof OWNER_EXCLUSIVE_RESOURCES)[number]
-    )
+    (
+      OWNER_EXCLUSIVE_RESOURCES as unknown as TypeGuardReadonlyArray<
+        (typeof OWNER_EXCLUSIVE_RESOURCES)[number]
+      >
+    ).includes(resourceType)
   ) {
     if (isProjectOwner) return undefined
+    // All users can create projects
+    if (resourceType === 'project' && operation === 'create') return undefined
 
     return { message: 'Only the owner of the project can manage.' }
   }
@@ -148,15 +151,19 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const lastSegmentResourceTypePlural = getLastResourceTypeFromUrl(
     location.pathname
   )
-  const lastSegmentResourceTypeHumanReadable = isResourceTypePlural(
+  const lastSegmentResourceTypeHumanReadable = isDefined(
     lastSegmentResourceTypePlural
   )
     ? (formatResourceTypePluralToHumanReadable(
         lastSegmentResourceTypePlural
       ).toLowerCase() as Lowercase<
-        ReturnType<typeof formatResourceTypePluralToHumanReadable>
+        ReturnType<
+          typeof formatResourceTypePluralToHumanReadable<
+            typeof lastSegmentResourceTypePlural
+          >
+        >
       >)
-    : lastSegmentResourceTypePlural ?? ''
+    : ''
   const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
   const { data: staticResourceTypeData } =
     useStaticResourceType(resourceTypePlural)
@@ -215,6 +222,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
         <Submenu
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
           navigateButtons={currentBreadcrumb.meta.submenuButtons}
+          steps={{ enable: !!submenuButtons.steps }}
           deploy={{
             enable: isDefined(submenuButtons.deploy) ? true : undefined,
             errors:
@@ -224,24 +232,36 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                   }
                 : undefined,
           }}
-          actions={
-            isDefined(submenuButtons.actions)
-              ? {
-                  operations: supportedOperations.map(
-                    ({ operation, operation_human_readable: label }) => ({
-                      label,
-                      onClick: () => actionCallback(operation ?? ''),
-                    })
-                  ),
-                  errors:
-                    submenuButtons.actions === false
-                      ? {
-                          message: `This ${lastSegmentResourceTypeHumanReadable} has no actions`,
-                        }
-                      : undefined,
-                }
-              : undefined
-          }
+          actions={{
+            enable:
+              isDefined(submenuButtons.actionList) ||
+              isDefined(submenuButtons.actions),
+            operations: submenuButtons.actionList
+              ? supportedOperations.map(
+                  ({ operation, operation_human_readable: label }) => ({
+                    label,
+                    onClick: () => actionCallback(operation ?? ''),
+                  })
+                )
+              : undefined,
+            errors:
+              submenuButtons.actionList === false ||
+              submenuButtons.actions === false
+                ? {
+                    message: `This ${lastSegmentResourceTypeHumanReadable} has no actions`,
+                  }
+                : undefined,
+          }}
+          add={{
+            enable: !!submenuButtons.add,
+            resourceTypeHumanReadable: lastSegmentResourceTypeHumanReadable,
+            errors: checkPermission({
+              resourceType,
+              operation: 'create',
+              isUserAllowedTo,
+              isProjectOwner,
+            }),
+          }}
           settings={
             isDefined(submenuButtons.settings)
               ? {
@@ -288,7 +308,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     isUserAllowedTo,
                   }),
           }}
-          navigateCallback={(pathname) => {
+          navigateUrl={(action) => {
             /**
              * Join this relative path with location.pathname
              * to create ResourceType Details path
@@ -311,15 +331,14 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                   .fill('..')
                   .join('/')) ||
               ''
-            navigate(
-              path.join(
-                location.pathname,
-                // use resource path only on deploy navigations
-                pathname.includes('run-pipeline')
-                  ? relativePathToResourceTypeDetails
-                  : '',
-                pathname
-              )
+            const pathname = action === 'deploy' ? 'run-pipeline' : action
+            return path.join(
+              location.pathname,
+              // use resource path only on deploy navigations
+              pathname === 'run-pipeline'
+                ? relativePathToResourceTypeDetails
+                : '',
+              pathname
             )
           }}
           helpLink={buildHelpLinkFromUrl()}

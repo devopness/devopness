@@ -3,8 +3,12 @@ import { SdkModels } from '@devopness/sdk-js'
 import { formatTextToSingular } from 'src/helpers/format'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
-import type { SnakeCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
+import type {
+  Singularize,
+  SnakeCase,
+  TypeGuardReadonlyArray,
+} from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 /**
  * Type of an infrastructure resource managed through a Devopness environment
@@ -49,12 +53,23 @@ function formatResourceTypePluralToSingular<
   return formatTextToSingular(resourceTypePlural)
 }
 
-function formatResourceTypePluralToHumanReadable(
-  resourceTypePlural: keyof typeof resourceTypePluralToHumanReadablePlural
-) {
-  const resourceHumanReadablePlural =
-    resourceTypePluralToHumanReadablePlural[resourceTypePlural]
-  return formatTextToSingular(resourceHumanReadablePlural)
+type ResourceTypeHumanReadable<Resource extends `${string}s`> = Singularize<
+  Resource extends keyof typeof resourceTypePluralToHumanReadablePlural
+    ? (typeof resourceTypePluralToHumanReadablePlural)[Resource]
+    : Resource
+>
+
+function formatResourceTypePluralToHumanReadable<Resource extends `${string}s`>(
+  resourceTypePlural: Resource
+): ResourceTypeHumanReadable<Resource> {
+  const resourceHumanReadablePlural = isObjectKeyValidator(
+    resourceTypePluralToHumanReadablePlural
+  )(resourceTypePlural)
+    ? resourceTypePluralToHumanReadablePlural[resourceTypePlural]
+    : resourceTypePlural
+  return formatTextToSingular(
+    resourceHumanReadablePlural
+  ) as unknown as ResourceTypeHumanReadable<Resource>
 }
 
 // TODO: refactor this code once `resourceTypeHumanReadable` is returned on

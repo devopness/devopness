@@ -1,13 +1,11 @@
 import path from 'path'
 
 import type { BreadcrumbGenerator } from './'
-import { SubMenuButtonType } from 'src/components/SubMenu'
-import { getColor } from 'src/helpers/theme'
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/profile/cloud-providers[/]?$',
-    generate: ({ staticData: data, navigate }) => ({
+    generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -20,15 +18,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenuButtons: [
-          {
-            label: 'ADD CLOUD PROVIDER',
-            backgroundColor: getColor('tailwind.purple.500'),
-            borderColor: getColor('tailwind.purple.500'),
-            typeAction: SubMenuButtonType.Link,
-            onClick: () => navigate(path.join(data.navigateBasePath, 'add')),
-          },
-        ],
+        submenu: { add: true },
       },
     }),
   },
@@ -49,7 +39,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           { label: 'Add', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -82,7 +71,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             ],
           },
         ],
-
         submenu: {
           edit: false,
           remove: true,
@@ -128,7 +116,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           { label: 'Remove', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },

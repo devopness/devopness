@@ -91,6 +91,6 @@ export default {
         message: 'Delete the errors object to enable edit',
       },
     },
-    navigateCallback: (pathname) => alert(`Navigate attempt to /${pathname}`),
+    navigateUrl: (pathname) => pathname,
   },
 } as Meta<Parameters<typeof SubMenu>[0]>

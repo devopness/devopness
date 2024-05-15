@@ -18,6 +18,7 @@ import FlexContainer from 'src/components/Container/Flex'
 import type { DropdownOption } from 'src/components/Dropdown'
 import Dropdown, { Variation } from 'src/components/Dropdown'
 import type { HelpCenter } from 'src/components/HelpCenter'
+import Link from 'src/components/Link'
 import { Popover } from 'src/components/Popover'
 import Tooltip from 'src/components/Tooltip'
 import { Analytics } from 'src/helpers/Analytics'
@@ -37,7 +38,53 @@ type HelpCenter = {
   onClose?: () => void | Promise<void>
 }
 
-interface SubMenuButtonProps extends ButtonProps {
+function GenericSubmenuButton({
+  label,
+  url,
+  enable,
+  errors,
+  ...buttonProps
+}: {
+  label: string
+  url: string
+} & SubmenuButton &
+  ButtonProps) {
+  if (!enable) return <></>
+
+  return (
+    <Tooltip
+      title={errors?.message ?? ''}
+      style={{ paddingLeft: '10px' }}
+    >
+      <WrapperDiv cursor={isDefined(errors) ? 'not-allowed' : 'auto'}>
+        <ConditionalWrapper
+          condition={!isDefined(errors)}
+          wrapper={(children) => (
+            <Link
+              to={url}
+              style={{ display: 'block', marginRight: 'auto' }}
+              hideUnderline
+            >
+              {children}
+            </Link>
+          )}
+        >
+          <Button
+            noMargin
+            typeSize="medium"
+            noPointerEvents={isDefined(errors)}
+            disabled={isDefined(errors)}
+            {...buttonProps}
+          >
+            {label}
+          </Button>
+        </ConditionalWrapper>
+      </WrapperDiv>
+    </Tooltip>
+  )
+}
+
+interface SubMenuButtonProps extends Omit<ButtonProps, 'onClick'> {
   /**
    * Supported action types
    * */
@@ -57,6 +104,7 @@ interface SubMenuButtonProps extends ButtonProps {
   notAppear?: boolean
   hideDropdownIcon?: boolean
   tooltip?: { value: string }
+  url?: string
 }
 
 type SubmenuButtonError = {
@@ -69,9 +117,14 @@ type SubmenuButton = {
 }
 
 type ActionButtonsProps = {
+  steps?: SubmenuButton
   deploy?: SubmenuButton
-  actions?: Pick<SubmenuButton, 'errors'> & {
+  actions?: SubmenuButton & {
+    /** Renders actions dropdown instead of button */
     operations?: Pick<DropdownOption, 'label' | 'onClick'>[]
+  }
+  add?: SubmenuButton & {
+    resourceTypeHumanReadable: string
   }
 }
 
@@ -85,7 +138,17 @@ type CrudButtonsProps = {
 }
 
 type SubmenuButtonsProps = {
-  navigateCallback?: (pathname: string) => void
+  navigateUrl: (
+    pathname:
+      | 'edit'
+      | 'remove'
+      | 'deploy'
+      | 'actions'
+      | 'archive'
+      | 'unarchive'
+      | 'add'
+      | 'steps'
+  ) => string
 } & ActionButtonsProps &
   CrudButtonsProps
 
@@ -97,7 +160,13 @@ type SubMenuProps = {
   /**
    * Navigation buttons
    *
-   * @deprecated use settings, edit, remove props instead
+   * @deprecated avoid duplicating button declaration
+   *
+   * move button declaration to component instead
+   *
+   * Use this for subresource buttons,
+   * not included in actions or crud
+   * groups
    */
   navigateButtons?: SubMenuButtonProps[]
   /**
@@ -116,7 +185,7 @@ type SubMenuProps = {
 function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
   const createButton = (props: SubMenuButtonProps, index: number) => {
     const {
-      onClick,
+      url: redirectUrl,
       label,
       typeAction,
       list,
@@ -162,7 +231,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
             condition={!!tooltipValue}
             wrapper={(children) => (
               <Tooltip
-                title={tooltipValue as string}
+                title={tooltipValue!}
                 style={{ marginLeft: '15px' }}
               >
                 {children}
@@ -173,17 +242,29 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
               cursor={restProps.disabled ? 'not-allowed' : 'auto'}
               padding={tooltipValue ? 'auto' : '0 0 0 15px'}
             >
-              <Button
-                id={`button_submenu_${index}`}
-                key={`button_submenu_${index}`}
-                noMargin
-                onClick={onClick}
-                typeSize="medium"
-                noPointerEvents={!!tooltipValue}
-                {...restProps}
+              <ConditionalWrapper
+                condition={!restProps.disabled}
+                wrapper={(children) => (
+                  <Link
+                    to={redirectUrl}
+                    style={{ display: 'block', marginRight: 'auto' }}
+                    hideUnderline
+                  >
+                    {children}
+                  </Link>
+                )}
               >
-                {label}
-              </Button>
+                <Button
+                  id={`button_submenu_${index}`}
+                  key={`button_submenu_${index}`}
+                  noMargin
+                  typeSize="medium"
+                  noPointerEvents={!!tooltipValue}
+                  {...restProps}
+                >
+                  {label}
+                </Button>
+              </ConditionalWrapper>
             </WrapperDiv>
           </ConditionalWrapper>
         )
@@ -203,92 +284,77 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 }
 
 function ActionButtons({
-  navigateCallback = () => null,
+  navigateUrl,
   ...navigateButtons
-}: Pick<SubmenuButtonsProps, 'navigateCallback'> & ActionButtonsProps) {
+}: Pick<SubmenuButtonsProps, 'navigateUrl'> & ActionButtonsProps) {
   return (
     <>
-      {isDefined(navigateButtons.deploy) && navigateButtons.deploy.enable && (
-        <ConditionalWrapper
-          condition={isDefined(navigateButtons.deploy.errors)}
-          wrapper={(children) => (
-            <Tooltip
-              title={
-                (isDefined(navigateButtons.deploy) &&
-                  navigateButtons.deploy.errors?.message) ||
-                ''
-              }
-              style={{ marginLeft: '15px' }}
-            >
-              {children}
-            </Tooltip>
-          )}
-        >
+      <GenericSubmenuButton
+        label="deploy"
+        url={navigateUrl('deploy')}
+        {...navigateButtons.deploy}
+        buttonType={ButtonType.Primary}
+      />
+      <GenericSubmenuButton
+        label="actions"
+        url={navigateUrl('actions')}
+        errors={navigateButtons.actions?.errors}
+        enable={
+          !!navigateButtons.actions?.enable &&
+          !isDefined(navigateButtons.actions?.operations)
+        }
+        buttonType={ButtonType.OutlinedSecondary}
+      />
+      {isDefined(navigateButtons.actions) &&
+        navigateButtons.actions.enable &&
+        isDefined(navigateButtons.actions.operations) && (
           <WrapperDiv
-            {...(isDefined(navigateButtons.deploy.errors)
-              ? {
-                  cursor: 'not-allowed',
-                  padding: 'auto',
-                }
-              : {
-                  cursor: 'auto',
-                  padding: '0 0 0 15px',
-                })}
+            cursor={
+              isDefined(navigateButtons.actions.errors) ? 'not-allowed' : 'auto'
+            }
+            padding="0 0 0 15px"
           >
-            <Button
-              noMargin
-              typeSize="medium"
-              noPointerEvents={isDefined(navigateButtons.deploy.errors)}
-              disabled={isDefined(navigateButtons.deploy.errors)}
-              onClick={() => navigateCallback('run-pipeline')}
-            >
-              Deploy
-            </Button>
+            <Dropdown
+              id="dropdown_submenu_actions"
+              label="actions"
+              variation={Variation.DefaultButton}
+              tooltip={
+                isDefined(navigateButtons.actions.errors)
+                  ? {
+                      value: navigateButtons.actions.errors.message,
+                    }
+                  : undefined
+              }
+              anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'left',
+              }}
+              buttonProps={{
+                revertOrientation: true,
+                buttonType: ButtonType.OutlinedSecondary,
+                disabled:
+                  isDefined(navigateButtons.actions.errors) ||
+                  Object.keys(navigateButtons.actions).length === 0,
+              }}
+              items={
+                [
+                  ...navigateButtons.actions.operations,
+                  {
+                    label: 'View previous actions',
+                    brokenSequence: true,
+                    url: navigateUrl('actions'),
+                  },
+                ] satisfies DropdownOption[]
+              }
+            />
           </WrapperDiv>
-        </ConditionalWrapper>
-      )}
-      {isDefined(navigateButtons.actions) && (
-        <WrapperDiv
-          cursor={
-            isDefined(navigateButtons.actions.errors) ? 'not-allowed' : 'auto'
-          }
-          padding="0 0 0 15px"
-        >
-          <Dropdown
-            id="dropdown_submenu_actions"
-            label="actions"
-            variation={Variation.DefaultButton}
-            tooltip={
-              isDefined(navigateButtons.actions.errors)
-                ? {
-                    value: navigateButtons.actions.errors.message,
-                  }
-                : undefined
-            }
-            anchorOrigin={{
-              vertical: 'bottom',
-              horizontal: 'left',
-            }}
-            buttonProps={{
-              revertOrientation: true,
-              buttonType: ButtonType.OutlinedSecondary,
-              disabled:
-                isDefined(navigateButtons.actions.errors) ||
-                Object.keys(navigateButtons.actions).length === 0,
-            }}
-            items={
-              [
-                ...(navigateButtons.actions.operations ?? []),
-                {
-                  label: 'View previous actions',
-                  brokenSequence: true,
-                  onClick: () => navigateCallback('actions'),
-                },
-              ] satisfies DropdownOption[]
-            }
-          />
-        </WrapperDiv>
-      )}
+        )}
+      <GenericSubmenuButton
+        label={`add ${navigateButtons.add?.resourceTypeHumanReadable}`}
+        url={navigateUrl('add')}
+        {...navigateButtons.add}
+        buttonType={ButtonType.Primary}
+      />
     </>
   )
 }
@@ -296,9 +362,9 @@ function ActionButtons({
 const SUBMENU_ICON_SIZE = 18
 
 function CrudButtons({
-  navigateCallback = () => null,
+  navigateUrl,
   ...navigateButtons
-}: Pick<SubmenuButtonsProps, 'navigateCallback'> & CrudButtonsProps) {
+}: Pick<SubmenuButtonsProps, 'navigateUrl'> & CrudButtonsProps) {
   return (
     <>
       {isDefined(navigateButtons.settings) && (
@@ -340,14 +406,14 @@ function CrudButtons({
                   label: 'Archive',
                   brokenSequence: true,
                   color: 'tailwind.red.500',
-                  onClick: () => navigateCallback('archive'),
+                  url: navigateUrl('archive'),
                 },
                 {
                   key: 'unarchive',
                   label: 'Unarchive',
                   brokenSequence: true,
                   color: 'tailwind.red.500',
-                  onClick: () => navigateCallback('unarchive'),
+                  url: navigateUrl('unarchive'),
                 },
               ] satisfies Array<
                 DropdownOption & {
@@ -368,68 +434,26 @@ function CrudButtons({
           />
         </WrapperDiv>
       )}
-      {isDefined(navigateButtons.edit) && navigateButtons.edit.enable && (
-        <Tooltip
-          title={
-            (isDefined(navigateButtons.edit) &&
-              navigateButtons.edit.errors?.message) ||
-            ''
-          }
-          style={{ paddingLeft: '10px' }}
-        >
-          <WrapperDiv
-            cursor={
-              isDefined(navigateButtons.edit.errors) ? 'not-allowed' : 'auto'
-            }
-          >
-            <Button
-              noMargin
-              noPadding
-              typeSize="medium"
-              noPointerEvents={isDefined(navigateButtons.edit.errors)}
-              disabled={isDefined(navigateButtons.edit.errors)}
-              icon="edit"
-              buttonType={ButtonType.Borderless}
-              color={getColor('tailwind.gray.400')}
-              onClick={() => navigateCallback('edit')}
-              iconSize={SUBMENU_ICON_SIZE}
-            >
-              edit
-            </Button>
-          </WrapperDiv>
-        </Tooltip>
-      )}
-      {isDefined(navigateButtons.remove) && navigateButtons.remove.enable && (
-        <Tooltip
-          title={
-            (isDefined(navigateButtons.remove) &&
-              navigateButtons.remove.errors?.message) ||
-            ''
-          }
-          style={{ paddingLeft: '10px' }}
-        >
-          <WrapperDiv
-            cursor={
-              isDefined(navigateButtons.remove.errors) ? 'not-allowed' : 'auto'
-            }
-          >
-            <Button
-              noMargin
-              noPadding
-              typeSize="medium"
-              noPointerEvents={isDefined(navigateButtons.remove.errors)}
-              disabled={isDefined(navigateButtons.remove.errors)}
-              icon="delete"
-              buttonType={ButtonType.Borderless}
-              color={getColor('tailwind.red.500')}
-              onClick={() => navigateCallback('remove')}
-              iconSize={SUBMENU_ICON_SIZE}
-            >
-              remove
-            </Button>
-          </WrapperDiv>
-        </Tooltip>
-      )}
+      <GenericSubmenuButton
+        label="edit"
+        url={navigateUrl('edit')}
+        {...navigateButtons.edit}
+        noPadding
+        icon="edit"
+        buttonType={ButtonType.Borderless}
+        color={getColor('tailwind.gray.400')}
+        iconSize={SUBMENU_ICON_SIZE}
+      />
+      <GenericSubmenuButton
+        label="remove"
+        url={navigateUrl('remove')}
+        {...navigateButtons.remove}
+        noPadding
+        icon="delete"
+        buttonType={ButtonType.Borderless}
+        color={getColor('tailwind.red.500')}
+        iconSize={SUBMENU_ICON_SIZE}
+      />
     </>
   )
 }
@@ -457,13 +481,13 @@ function SubMenu({
   const open = Boolean(anchorEl)
 
   const isNavigateButtonsVisible =
-    isDefined(deprecatedNavigateButtons) && deprecatedNavigateButtons.length > 0
+    (deprecatedNavigateButtons?.length ?? 0) > 0 ||
+    buttonGroupsProps.steps?.enable
   const isActionsGroupVisible =
-    (isDefined(buttonGroupsProps.deploy) && buttonGroupsProps.deploy.enable) ||
-    isDefined(buttonGroupsProps.actions)
+    buttonGroupsProps.deploy?.enable || buttonGroupsProps.actions?.enable
   const isCrudGroupVisible =
-    (isDefined(buttonGroupsProps.edit) && buttonGroupsProps.edit.enable) ||
-    (isDefined(buttonGroupsProps.remove) && buttonGroupsProps.remove.enable) ||
+    buttonGroupsProps.edit?.enable ||
+    buttonGroupsProps.remove?.enable ||
     isDefined(buttonGroupsProps.settings)
 
   const showActionsDivider = isNavigateButtonsVisible && isActionsGroupVisible
@@ -501,6 +525,12 @@ function SubMenu({
           )}
       </NavigateWrapper>
       <ButtonsWrapper>
+        <GenericSubmenuButton
+          label="steps"
+          url={buttonGroupsProps.navigateUrl('steps')}
+          {...buttonGroupsProps.steps}
+          buttonType={ButtonType.OutlinedSecondary}
+        />
         <SubMenuButtons data={deprecatedNavigateButtons} />
         {showActionsDivider && (
           <Divider

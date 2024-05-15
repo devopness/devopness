@@ -9,8 +9,6 @@ import useIsProjectOwner from '../useIsProjectOwner'
 import type { HistoryLocationProps } from '../useLocation'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import type { DropdownOption } from 'src/components/Dropdown'
-import type { SubMenuButtonProps } from 'src/components/SubMenu'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -32,7 +30,6 @@ interface GetStaticData {
   breadcrumbRoles: CrumbProps[]
   breadcrumbsStyle: BreadcrumbsStyleType
   ownerActions: DropdownOption[]
-  submenuButtons: SubMenuButtonProps
   isProjectOwner: boolean
 }
 
@@ -69,27 +66,16 @@ const getStaticData = ({
   const ownerActions = [
     {
       label: 'All roles',
-      onClick: navigateTo(navigateBasePath),
+      url: navigateBasePath,
       active: true,
-      activeColor: getColor('navigationActivePage'),
+      activeColor: getColor('tailwind.purple.400'),
     },
     {
       label: 'Add role',
-      onClick: navigateTo(path.join(navigateBasePath, 'add')),
+      url: path.join(navigateBasePath, 'add'),
     },
   ]
 
-  const submenuButtons = {
-    label: 'ADD ROLE',
-    backgroundColor: getColor('tailwind.cyan.450'),
-    borderColor: getColor('tailwind.cyan.450'),
-    typeAction: SubMenuButtonType.Link,
-    onClick: navigateTo(path.join(navigateBasePath, 'add')),
-    disabled: !isProjectOwner,
-    title: isProjectOwner
-      ? ''
-      : 'Only the owner of the project can manage roles',
-  }
   const breadcrumbRoles: CrumbProps[] = [
     profileBreadcrumb,
     {
@@ -110,7 +96,6 @@ const getStaticData = ({
     breadcrumbsStyle,
     isProjectOwner,
     ownerActions,
-    submenuButtons,
   }
 }
 
@@ -142,9 +127,7 @@ const rolesBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [
-          data.submenuButtons,
-        ],
+        submenu: { add: true },
       },
     }),
   },
@@ -180,7 +163,6 @@ const rolesBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -260,7 +242,6 @@ const rolesBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -301,7 +282,6 @@ const rolesBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },

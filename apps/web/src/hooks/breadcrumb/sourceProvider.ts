@@ -60,7 +60,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         submenuButtons: [
           {
-            label: 'ADD SOURCE PROVIDER',
+            label: 'add source provider',
             backgroundColor: getColor('tailwind.purple.500'),
             borderColor: getColor('tailwind.purple.500'),
             typeAction: SubMenuButtonType.Dropdown,
@@ -87,7 +87,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           { label: 'Add', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -151,7 +150,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },

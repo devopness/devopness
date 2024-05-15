@@ -20,7 +20,6 @@ const initialState: BreadcrumbStateType = {
   meta: {
     breadcrumbs: [],
     subcrumbs: [],
-    submenuButtons: [],
     breadcrumbsStyle: {
       borderColor: '#dfe6ff',
       backgroundColor: '#FFF',

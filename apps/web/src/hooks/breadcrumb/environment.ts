@@ -42,7 +42,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
                   {
                     label: 'Active environments',
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: 'Archived environments',
@@ -54,19 +54,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
               : [],
           },
         ],
-        submenuButtons: [
-          {
-            label: 'ADD ENVIRONMENT',
-            backgroundColor: getColor('tailwind.orange.600'),
-            borderColor: getColor('tailwind.orange.600'),
-            typeAction: SubMenuButtonType.Link,
-            onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-            disabled: !data.isProjectOwner,
-            title: data.isProjectOwner
-              ? ''
-              : 'Only the owner of the project can manage team memberships',
-          },
-        ],
+        submenu: { add: true },
       },
     }),
   },
@@ -95,7 +83,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
                   {
                     label: 'Active environments',
                     onClick: navigateTo(data.navigateBasePath),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: 'Archived environments',
@@ -107,7 +95,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
               : [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -125,7 +112,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           { label: 'Add', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -155,7 +141,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -169,7 +154,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           { label: 'Environment resources', list: [] },
         ],
         submenu: {
-          actions: true,
+          actionList: true,
           settings: {
             archive: !environment?.is_archived,
             unarchive: !!environment?.is_archived,
@@ -179,14 +164,12 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
         },
         submenuButtons: [
           {
-            label: 'TEAM MEMBERSHIPS',
+            label: 'team memberships',
             typeAction: SubMenuButtonType.Link,
-            onClick: navigateTo(
-              path.join(
-                data.navigateBasePath,
-                environmentId,
-                'team-memberships'
-              )
+            url: path.join(
+              data.navigateBasePath,
+              environmentId,
+              'team-memberships'
             ),
           },
         ],
@@ -218,7 +201,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           { label: 'Edit', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -247,7 +229,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           { label: 'Archive', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -276,13 +257,12 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           { label: 'Unarchive', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },
   {
     regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
-    generate: ({ staticData: data, environmentId }) => ({
+    generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -299,29 +279,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenuButtons: [
-          {
-            label: 'ADD TEAM MEMBERSHIP',
-            backgroundColor: getColor('primary'),
-            borderColor: getColor('primary'),
-            typeAction: SubMenuButtonType.Link,
-            onClick: navigateTo(
-              path.join(
-                data.navigateBasePath,
-                environmentId,
-                'team-memberships',
-                'add'
-              )
-            ),
-            disabled: !data.isProjectOwner,
-            tooltip: data.isProjectOwner
-              ? undefined
-              : {
-                  value:
-                    'Only the owner of the project can manage team memberships',
-                },
-          },
-        ],
+        submenu: { add: true },
       },
     }),
   },
@@ -355,7 +313,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -389,7 +346,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
                         'team-memberships'
                       )
                     ),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                   {
                     label: 'Add team membership',
@@ -401,7 +358,7 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
                         'add'
                       )
                     ),
-                    activeColor: getColor('navigationActivePage'),
+                    activeColor: getColor('tailwind.purple.400'),
                   },
                 ]
               : [],
@@ -418,7 +375,6 @@ const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenuButtons: [],
       },
     }),
   },

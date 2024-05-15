@@ -33,8 +33,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'MANAGE YOUR PLAN',
             buttonType: ButtonType.Primary,
             typeAction: SubMenuButtonType.Link,
-            onClick: () =>
-              isDefined(userUrls) && navigate(userUrls.billing_management_url),
+            url: userUrls?.billing_management_url ?? '/404',
           },
         ],
       },

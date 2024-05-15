@@ -66,31 +66,7 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenuButtons: [
-            {
-              label: 'actions',
-              borderColor: getColor('tailwind.purple.500'),
-              color: getColor('tailwind.purple.500'),
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(
-                joinPaths([
-                  location.pathname as '/projects/:id/environments/:id/:resourceType',
-                  'actions',
-                ])
-              ),
-            },
-            {
-              label: 'add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                joinPaths([
-                  location.pathname as '/projects/:id/environments/:id/:resourceType',
-                  'add',
-                ])
-              ),
-            },
-          ],
+          submenu: { actions: true, add: true },
         },
       }),
     },
@@ -132,7 +108,6 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -174,7 +149,6 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -235,7 +209,7 @@ function createBreadcrumbForResourceType(
           ],
           submenu: {
             deploy: supportedOperations.includes('deploy'),
-            actions: true,
+            actionList: true,
             edit: !resourceTypePluralWithEditDisabled.includes(
               RESOURCE_TYPE_PLURAL
             ),
@@ -308,7 +282,6 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -376,7 +349,6 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -444,7 +416,6 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -542,7 +513,6 @@ function createBreadcrumbForResourceType(
             },
             { label: 'Run Pipeline', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -726,26 +696,11 @@ function createBreadcrumbForResourceType(
                 ],
                 submenu: {
                   deploy: true,
-                  actions: settingNamePlural === 'pipelines',
+                  actionList: settingNamePlural === 'pipelines',
                   edit: true,
                   remove: true,
+                  steps: settingNamePlural === 'pipelines',
                 },
-                submenuButtons:
-                  settingNamePlural === 'pipelines'
-                    ? [
-                        {
-                          typeAction: SubMenuButtonType.Link,
-                          buttonType: ButtonType.OutlinedSecondary,
-                          label: 'steps',
-                          onClick: navigateTo(
-                            joinPaths([
-                              location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id',
-                              'steps',
-                            ])
-                          ),
-                        },
-                      ]
-                    : undefined,
               },
             }),
           },
@@ -1186,19 +1141,7 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'add step',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(
-                joinPaths([
-                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps',
-                  'add',
-                ])
-              ),
-            },
-          ],
+          submenu: { deploy: true, add: true },
         },
       }),
     },
@@ -1504,7 +1447,6 @@ function createBreadcrumbForResourceType(
             },
             { label: 'Link', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1580,7 +1522,6 @@ function createBreadcrumbForResourceType(
             },
             { label: 'Unlink', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },

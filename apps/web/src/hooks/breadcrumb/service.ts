@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
 
 import type { BreadcrumbsStyleType } from '../breadcrumb'
@@ -181,7 +181,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: true,
+            actionList: true,
             edit: false,
             remove: true,
           },
@@ -210,7 +210,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               ],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -275,7 +274,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Run Pipeline', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -340,26 +338,11 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: true,
+            actionList: true,
             edit: true,
             remove: true,
+            steps: true,
           },
-          submenuButtons: [
-            {
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedSecondary,
-              label: 'steps',
-              onClick: navigateTo(
-                path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId,
-                  'steps'
-                )
-              ),
-            },
-          ],
         },
       }),
     },
@@ -505,7 +488,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Edit', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -580,7 +562,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -623,7 +604,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -698,14 +678,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenu: { deploy: true },
-          submenuButtons: [
-            {
-              label: 'add step',
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(path.join(location.pathname, 'add')),
-            },
-          ],
+          submenu: { deploy: true, add: true },
         },
       }),
     },
@@ -793,7 +766,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -881,7 +853,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -924,7 +895,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Link', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -967,7 +937,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Unlink', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1001,7 +970,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1018,23 +986,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [
-            {
-              label: 'actions',
-              borderColor: getColor('tailwind.brown.400'),
-              color: getColor('tailwind.brown.400'),
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedSecondary,
-              onClick: navigateTo(path.join(data.navigateBasePath, 'actions')),
-            },
-            {
-              label: 'add service',
-              backgroundColor: getColor('tailwind.brown.400'),
-              borderColor: getColor('tailwind.brown.400'),
-              typeAction: SubMenuButtonType.Link,
-              onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-            },
-          ],
+          submenu: { actions: true, add: true },
         },
       }),
     },
@@ -1056,7 +1008,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1089,7 +1040,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1108,7 +1058,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1133,7 +1082,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Add service',
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                   active: true,
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
               ],
               link: {
@@ -1153,7 +1102,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1207,7 +1155,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: false,
+            actionList: false,
             edit: true,
             remove: true,
           },
@@ -1239,7 +1187,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -1281,7 +1229,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Edit', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1310,7 +1257,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add application',
@@ -1352,7 +1299,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Remove', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1377,7 +1323,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   label: 'Add service',
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                   active: true,
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
               ],
               link: {
@@ -1397,7 +1343,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Add', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1456,7 +1401,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actions: false,
+            actionList: false,
             edit: true,
             remove: true,
           },
@@ -1488,7 +1433,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add service',
@@ -1535,7 +1480,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Edit', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },
@@ -1564,7 +1508,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.blue.250'),
+                  activeColor: getColor('tailwind.purple.400'),
                 },
                 {
                   label: 'Add service',
@@ -1611,7 +1555,6 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
             },
             { label: 'Remove', list: [] },
           ],
-          submenuButtons: [],
         },
       }),
     },

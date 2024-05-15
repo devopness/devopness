@@ -7,9 +7,8 @@ import type { HistoryLocationProps } from '../useLocation'
 import type { Route, BreadcrumbsStyleType } from './'
 import { breadcrumbFetchOptions, navigateTo, getProfileBreadcrumb } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { RouteParams as Params } from 'src/constants/routes'
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
@@ -84,14 +83,7 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => [
             list: [],
           },
         ],
-        submenuButtons: [
-          {
-            color: getColor('white'),
-            label: 'ADD PROJECT',
-            typeAction: SubMenuButtonType.Link,
-            onClick: navigateTo(`${data.navigateBasePath}/add/`),
-          },
-        ],
+        submenu: { add: true },
       },
     }),
   },
@@ -116,7 +108,6 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => [
           },
           { label: 'Add', list: [] },
         ],
-        submenuButtons: [],
       },
     }),
   },
@@ -168,7 +159,6 @@ const getProjectBreadcrumb = (): BreadcrumbList[] => [
               { label: 'Edit', list: [] },
             ]
           : [],
-        submenuButtons: [],
       },
     }),
   },

@@ -181,7 +181,6 @@ export const getActionBreadcrumb = (
                 },
                 { label: `#${openedAction.id}`, list: [] },
               ],
-              submenuButtons: [],
               breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
             },
           },

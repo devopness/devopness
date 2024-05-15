@@ -33,28 +33,19 @@ const theme = {
     secondaryVariant: '#bdc4d3',
     inputFontColor: '#afb8c9',
     lightPrimary: '#786efd75',
-    lightHighlight: '#d6d3fd',
     running: '#f89532',
-    success: '#00d756',
-
-    navigationActivePage: '#cac7fc',
-    navigationActiveSection: '#f6f8ff',
 
     purple: '#786efd99',
 
     success50: '#0CD356',
-    success40: '#9EEDBB',
-    success20: '#CEF6DD',
     success10: '#EDF9EE',
 
     progress50: '#FDB762',
     progress40: '#FEE2C0',
-    progress20: '#FFF1E0',
     progress10: '#FFF6EF',
 
     failed50: '#FD595C',
     failed40: '#FEBDBE',
-    failed20: '#FFDEDE',
     failed10: '#FFE8E8',
 
     gray50: '#9198A5',
@@ -70,7 +61,6 @@ const theme = {
     lightError: '#FFDEDE',
     alert: '#fff793',
     white: '#FFFFFF',
-    none: 'none',
     stroke: '#E3E8F9',
     modalHeader: '#F3F7FE',
     background: '#f8faff',
@@ -78,17 +68,8 @@ const theme = {
 
     lightEnvironment: '#FFF6F0',
     lightTeams: '#FDF5FF',
-    lightServer: '#EBFAFB',
-    lightDaemon: '#EDF2F3',
-    lightNetworkRule: '#FFF9F0',
-    lightSshKey: '#FFF3F3',
-    lightCronJob: '#F6F4E7',
-    lightService: '#FAF8F1',
-    lightProvider: '#F5F6FF',
     lightApplications: '#f2f2fa',
     lightRoles: '#e0f7fa',
-    lightNetwork: '#F6FFFE',
-    lightSubnet: '#F6FFFE',
 
     loadingSkeleton: '#DFE4FD',
 
@@ -107,7 +88,6 @@ const theme = {
         500: '#0496f5',
         400: '#96c7fe',
         300: '#b9daff',
-        250: '#cac7fc', // navigationActivePage
         200: '#dfe4fd',
         150: '#dfe6ff',
         100: '#dcecff',
