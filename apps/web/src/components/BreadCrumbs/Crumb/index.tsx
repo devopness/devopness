@@ -21,7 +21,6 @@ import {
 } from './styled'
 import type { DropdownOption } from 'src/components/Dropdown'
 import Dropdown, { Variation } from 'src/components/Dropdown'
-import ArrowFletching from 'src/components/Shared/Arrow/Fletching'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
 import Tooltip from 'src/components/Tooltip'
 import iconLoader from 'src/helpers/iconLoader'
@@ -41,6 +40,8 @@ interface Crumb {
    */
   crumbValue: RenderedCrumbProps
 }
+
+const DROPDOWN_ICON_SIZE = 24
 
 function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
   const [
@@ -256,8 +257,8 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
                 content={
                   <span>
                     {isOpenedDropdown
-                      ? iconLoader('upArrow', 15)
-                      : iconLoader('downArrow', 15)}
+                      ? iconLoader('upArrow', DROPDOWN_ICON_SIZE)
+                      : iconLoader('downArrow', DROPDOWN_ICON_SIZE)}
                   </span>
                 }
                 anchorOrigin={{
