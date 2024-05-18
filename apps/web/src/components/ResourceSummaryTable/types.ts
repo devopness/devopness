@@ -11,7 +11,6 @@ type NavigateCallbackProps = Parameters<
 
 type TableData = {
   id: number | string | undefined
-  projectId: number | string | undefined
 } & {
   [key in string]: React.ReactNode | any
 }

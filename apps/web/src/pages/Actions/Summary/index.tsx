@@ -1,111 +1,82 @@
 import React, { useMemo } from 'react'
-import type { Column } from 'react-table'
 
-import type { SdkModels } from '@devopness/sdk-js'
-import type { RouteComponentProps } from '@reach/router'
-import path from 'path'
+import { useParams } from '@reach/router'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button from 'src/components/Button'
+import Link from 'src/components/Link'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import Status from 'src/components/Status'
-import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import {
-  resourceTypeToIcon,
   resourceTypeToColor,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import { Timer } from 'src/utils/ProgressViewerUtils/ProgressViewerTable/index'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
 
-const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
+const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
-type Override<T, R> = Omit<T, keyof R> & R
-
-type ActionsTableData = Override<
-  SdkModels.ActionRelation,
-  {
-    name: string
-    status: JSX.Element | string
-    started_at: JSX.Element
-    duration: JSX.Element
-    logs: JSX.Element
-  }
+type ActionSummaryParams = Pick<
+  RouteParams,
+  | 'environmentId'
+  | 'resourceType'
+  | 'resourceId'
+  | 'subResourceType'
+  | 'subResourceId'
+  | 'pipelineId'
+  | 'projectId'
 >
 
-interface ActionsSummaryProps extends RouteComponentProps {
-  environmentId: string
-  resourceType: ResourceTypePlural
-  resourceId?: string
-  subResourceType?: ResourceTypePlural
-  subResourceId?: string
-  pipelineId?: string
+const COLUMNS_BY_RESOURCE_ID = [
+  { name: 'action_id', header: 'action' },
+  { name: 'type_human_readable', header: 'operation' },
+  { name: 'status' },
+  { name: 'started_at', header: 'start time' },
+  { name: 'duration' },
+]
+
+const COLUMNS_BY_RESOURCE_TYPE = [
+  { name: 'action_id', header: 'action' },
+  { name: 'name' , header: 'resource' },
+  { name: 'operation' },
+  { name: 'status' },
+  { name: 'started_at', header: 'start time' },
+  { name: 'duration' },
+]
+
+const formatStartDate = (startedAt: string | null) => {
+  const createAtTooltip = formatDateTime(startedAt)
+
+  return (
+    <Tooltip
+      title={createAtTooltip}
+      enableOnlyWithEllipsisPoints
+    >
+      {createAtTooltip}
+    </Tooltip>
+  )
 }
 
-const COLUMNS_BY_RESOURCE_ID: Column<ActionsTableData>[] = [
-  { accessor: 'type_human_readable', Header: 'OPERATION' },
-  { accessor: 'status', Header: 'STATUS' },
-  { accessor: 'started_at', Header: 'START TIME' },
-  { accessor: 'duration', Header: 'DURATION' },
-  { accessor: 'logs', Header: '' },
-]
-
-const COLUMNS_BY_RESOURCE_TYPE: Column<ActionsTableData>[] = [
-  {
-    accessor: 'name',
-    Header: 'NAME',
-    Cell: ({ row }) => (
-      <CellWrapper
-        iconTooltip={row.original.resource.type_human_readable}
-        icon={
-          resourceTypeToIcon[
-            row.original.resource.type as keyof typeof resourceTypeToIcon
-          ]
-        }
-        iconBackgroundColor={getColor(
-          resourceTypeToColor[
-            row.original.resource.type as keyof typeof resourceTypeToColor
-          ]
-        )}
-        value={row.original.name}
-      />
-    ),
-  },
-  {
-    accessor: 'type_human_readable',
-    Header: 'OPERATION',
-    Cell: ({ row }) => (
-      <CellWrapper
-        value={`${row.original.resource.type_human_readable}: ${row.original.type_human_readable}`}
-      />
-    ),
-  },
-  { accessor: 'status', Header: 'STATUS' },
-  { accessor: 'started_at', Header: 'START TIME' },
-  { accessor: 'duration', Header: 'DURATION' },
-  { accessor: 'logs', Header: '' },
-]
-
-function ActionsSummary({
-  environmentId,
-  resourceType,
-  resourceId,
-  subResourceType,
-  subResourceId,
-  pipelineId,
-  path: pathProp,
-  navigate,
-}: ActionsSummaryProps) {
-  const isTargetActionsRoute = pathProp?.includes('targets') ?? false
+function ActionsSummary() {
+  const {
+    pipelineId,
+    subResourceType,
+    subResourceId,
+    resourceType,
+    resourceId,
+    environmentId,
+    projectId,
+  } = useParams<ActionSummaryParams>()
+  const isTargetActionsRoute = location.pathname?.includes('targets') ?? false
 
   const currentResourceType = pipelineId
     ? 'pipelines'
@@ -126,7 +97,7 @@ function ActionsSummary({
     isLoading,
   } = useBreadcrumbState(
     useActionsByResourceType({
-      resourceType: currentResourceType ?? 'environments',
+      resourceTypePlural: currentResourceType ?? 'environments',
       resourceId: int(currentResourceId),
       environmentId: int(environmentId),
       getTargets: isTargetActionsRoute,
@@ -139,93 +110,92 @@ function ActionsSummary({
     })
   )
 
-  const handleTableColumns = () => {
-    const byResourceType = {
-      columns: COLUMNS_BY_RESOURCE_TYPE,
-      loadingColumns: loadingTableCells.actions,
-    }
-    const byResourceId = {
-      columns: COLUMNS_BY_RESOURCE_ID,
-      loadingColumns: loadingTableCells.actions_by_resource_id,
-    }
+  const tableSchema = useMemo(() => {
+    if (isTargetActionsRoute) return COLUMNS_BY_RESOURCE_TYPE
 
-    if (isTargetActionsRoute) {
-      return byResourceType
-    }
-    return resourceId ? byResourceId : byResourceType
-  }
+    return resourceId ? COLUMNS_BY_RESOURCE_ID : COLUMNS_BY_RESOURCE_TYPE
+  }, [
+    isTargetActionsRoute,
+    resourceId,
+  ])
 
-  const tableData = useMemo(() => {
-    if (!isDefined(actions)) return []
-
-    return actions.map((data) => {
-      const getStartDate = () => {
-        const createAtTooltip = formatDateTime(data.started_at)
-        return (
-          <Tooltip
-            title={createAtTooltip}
-            enableOnlyWithEllipsisPoints
-          >
-            {createAtTooltip}
-          </Tooltip>
-        )
-      }
-      const name = data.resource?.data?.name
-
-      const newData = {
+  const tableData = useMemo(
+    () =>
+      actions?.map((data) => ({
         ...data,
+        operation: `${data.resource.type_human_readable}: ${data.type_human_readable}`,
+        action_id: (
+          <Link
+            to={joinPaths([
+              '/',
+              'actions',
+              String(data.id) as ':actionId',
+            ])}
+          >
+            #{data.id}
+          </Link>
+        ),
         status: data.status ? (
           <Status
             status={data.status}
             statusHumanReadable={data.status_human_readable}
           />
         ) : (
-          '—'
+          EMPTY_CONTENT
         ),
-        started_at: getStartDate(),
-        name: name || `${data.resource.type_human_readable} removed`,
+        started_at: formatStartDate(data.started_at),
+        name: (
+          <CellWrapper
+            iconTooltip={data.resource.type_human_readable}
+            icon={
+              resourceTypeToIcon[
+                data.resource.type as keyof typeof resourceTypeToIcon
+              ]
+            }
+            iconBackgroundColor={getColor(
+              resourceTypeToColor[
+                data.resource.type as keyof typeof resourceTypeToColor
+              ]
+            )}
+            value={
+              <Link
+                to={joinPaths([
+                  '/',
+                  'projects',
+                  String(projectId) as ':projectId',
+                  'environments',
+                  String(environmentId) as ':environmentId',
+                  `${data.resource.type as Exclude<`${typeof data.resource.type}`, 'deployment'>}s` as const,
+                  String(data.resource.data?.id) as ':resourceId',
+                ])}
+              >
+                {data.resource?.data?.name}
+              </Link>
+            }
+          />
+        ),
         duration: Timer(data),
-        logs: (
-          <Button
-            type="button"
-            typeSize="medium"
-            onClick={() => {
-              if (data.id) {
-                navigate && navigate(path.join('/', 'actions', String(data.id)))
-              }
-            }}
-          >
-            LOGS
-          </Button>
-        ),
-      }
-
-      return newData
-    })
-  }, [
-    navigate,
-    actions,
-  ])
+      })) ?? [],
+    [
+      projectId,
+      environmentId,
+      actions,
+    ]
+  )
 
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      data={tableData}
       isLoading={isLoading}
-      loadingTableCells={handleTableColumns().loadingColumns}
-      isEmpty={!actions?.length}
-      emptyData={{
-        image: EMPTY_APPLICATIONS,
+      pageCount={pageCount}
+      pagination={pagination}
+      navigateCallback={() => null}
+      emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
+      schema={tableSchema}
+      tableProps={{
+        alignEndLastColumn: false,
       }}
-      paginationData={{
-        pageCount,
-        paginationProps: pagination,
-      }}
-    >
-      <Table<ActionsTableData>
-        data={tableData}
-        columns={handleTableColumns().columns}
-        hoverColor={getColor('tailwind.blue.75')}
-      />
-    </TableWrapper>
+    />
   )
 }
 

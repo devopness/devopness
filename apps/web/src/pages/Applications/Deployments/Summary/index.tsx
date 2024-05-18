@@ -50,7 +50,7 @@ function DeploymentsSummary() {
     isLoading,
   } = useBreadcrumbState(
     useActionsByResourceType({
-      resourceType: 'applications',
+      resourceTypePlural: 'applications',
       resourceId: int(applicationId),
       page: currentPage,
       options: {

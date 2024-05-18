@@ -1,15 +1,24 @@
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import type { ResourceType } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
+import { formatTextToSingular } from 'src/helpers/format'
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isResourceTypePlural } from 'src/utils/resourceType'
+import type { Singularize, TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/type-guards'
 
-type ActionResourceType = ResourceType | 'pipeline' | 'environment'
-type ActionResourceTypePlural = `${ActionResourceType}s`
+type ActionResourceTypePlural =
+  | ResourceTypePlural
+  | Extract<DevopnessResourceTypePlural, 'pipelines' | 'environments'>
 
 const fetcher = async (
   _key: string,
-  resourceType: ActionResourceType,
+  resourceType: Singularize<ActionResourceTypePlural>,
   resourceId: number | undefined,
   environmentId: number,
   page: number | undefined,
@@ -50,47 +59,57 @@ const fetcher = async (
 }
 
 const useActionsByResourceType = ({
-  resourceType,
+  resourceTypePlural,
   resourceId,
   environmentId,
   getTargets,
   page,
   options = {},
 }: {
-  resourceType: ActionResourceTypePlural
+  resourceTypePlural:
+    | ActionResourceTypePlural
+    | Omit<string, ActionResourceTypePlural>
   resourceId: number | undefined
   page: number | null | undefined
   environmentId?: number
   getTargets?: boolean
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
 }) => {
-  const resourceKey = resourceType.slice(0, -1) as ActionResourceType
+  const resourceType =
+    isResourceTypePlural(resourceTypePlural) ||
+    (
+      [
+        'pipelines',
+        'environments',
+      ] as unknown as TypeGuardReadonlyArray<'pipelines' | 'environments'>
+    ).includes(resourceTypePlural)
+      ? formatTextToSingular(resourceTypePlural)
+      : undefined
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    page
-      ? [
-          resourceId
-            ? `actions/${resourceKey}/${resourceId}?page=${page}`
-            : `actions/${resourceKey}?page=${page}`,
-          resourceKey,
-          resourceId,
-          environmentId,
-          page,
-          Boolean(getTargets),
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(resourceType), [
+      resourceId
+        ? `actions/${resourceType}/${resourceId}?page=${page}`
+        : `actions/${resourceType}?page=${page}`,
+      resourceType,
+      resourceId,
+      environmentId,
+      page,
+      Boolean(getTargets),
+    ]),
     fetcher,
     options
   )
 
   return {
     ...data,
-    data: data?.data,
+    data: data?.data ?? [],
     pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
     isValidating,
-    isError: error,
+    isError: !!error,
+    error,
   }
 }
 

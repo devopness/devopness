@@ -84,10 +84,7 @@ function ResourceSummaryTable({
           ? () => (
               <Button
                 onClick={() => {
-                  navigateCallback('manage', {
-                    id: undefined,
-                    projectId: undefined,
-                  })
+                  navigateCallback('manage', { id: undefined })
                 }}
                 disabled={!actions?.manage}
               >
@@ -177,13 +174,14 @@ function ResourceSummaryTable({
   const uniqueColumns = useMemo(
     () => [
       ...new Map(
-        columns.map((column) => [
+        columns.slice(0, !isDefined(actions) ? -1 : undefined).map((column) => [
           column.accessor,
           column,
         ])
       ).values(),
     ],
     [
+      actions,
       columns,
     ]
   )
