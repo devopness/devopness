@@ -84,7 +84,7 @@ function GenericSubmenuButton({
   )
 }
 
-interface SubMenuButtonProps extends Omit<ButtonProps, 'onClick'> {
+type SubMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
   /**
    * Supported action types
    * */
@@ -105,7 +105,7 @@ interface SubMenuButtonProps extends Omit<ButtonProps, 'onClick'> {
   hideDropdownIcon?: boolean
   tooltip?: { value: string }
   url?: string
-}
+} & Pick<React.ComponentPropsWithoutRef<typeof Link>, 'isExternalUrl'>
 
 type SubmenuButtonError = {
   message: string
@@ -191,6 +191,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
       list,
       notAppear,
       hideDropdownIcon,
+      isExternalUrl,
       ...restProps
     } = props
     const tooltipValue = restProps?.tooltip?.value ?? restProps?.title
@@ -249,6 +250,9 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                     to={redirectUrl}
                     style={{ display: 'block', marginRight: 'auto' }}
                     hideUnderline
+                    isExternalUrl={isExternalUrl}
+                    hideExternalUrlIcon
+                    target="_self"
                   >
                     {children}
                   </Link>

@@ -22,6 +22,7 @@ export type LinkProps = Omit<
   target?: '_blank' | '_self'
   isExternalUrl?: boolean
   hideUnderline?: boolean
+  hideExternalUrlIcon?: boolean
 } & Partial<Pick<StyledLinkProps, 'showUnderlineOnHover'>>
 
 export default function Link({
@@ -38,6 +39,7 @@ export default function Link({
   isExternalUrl = false,
   hideUnderline = false,
   showUnderlineOnHover = false,
+  hideExternalUrlIcon = false,
   ...props
 }: LinkProps) {
   const ICON_SIZE = Number(fontSize.slice(0, 2))
@@ -56,7 +58,7 @@ export default function Link({
         {...props}
       >
         {children ?? to}
-        {iconLoader('openInNewWindow', ICON_SIZE)}
+        {!hideExternalUrlIcon && iconLoader('openInNewWindow', ICON_SIZE)}
       </StyledLink>
     )
   }
