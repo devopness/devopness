@@ -194,11 +194,6 @@ const paths = {
         joinPaths([
           ':resourceType',
         ]),
-        joinPaths([
-          'networks',
-          ':networkId',
-          ':resourceType',
-        ]),
       ],
     },
     pipelines: {

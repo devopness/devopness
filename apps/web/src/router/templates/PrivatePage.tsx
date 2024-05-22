@@ -233,19 +233,19 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                 : undefined,
           }}
           actions={{
-            enable:
-              isDefined(submenuButtons.actionList) ||
-              isDefined(submenuButtons.actions),
-            operations: submenuButtons.actionList
-              ? supportedOperations.map(
-                  ({ operation, operation_human_readable: label }) => ({
-                    label,
-                    onClick: () => actionCallback(operation ?? ''),
-                  })
-                )
-              : undefined,
+            enable: isDefined(submenuButtons.actions),
+            operations:
+              // only show actions (start, stop, ...) in resource details page
+              resourceTypePlural === lastSegmentResourceTypePlural &&
+              isDefined(resourceId)
+                ? supportedOperations.map(
+                    ({ operation, operation_human_readable: label }) => ({
+                      label,
+                      onClick: () => actionCallback(operation ?? ''),
+                    })
+                  )
+                : undefined,
             errors:
-              submenuButtons.actionList === false ||
               submenuButtons.actions === false
                 ? {
                     message: `This ${lastSegmentResourceTypeHumanReadable} has no actions`,

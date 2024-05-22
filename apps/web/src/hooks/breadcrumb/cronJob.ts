@@ -160,7 +160,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: true,
             remove: true,
           },
@@ -315,7 +315,7 @@ const getCronJobBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: true,
             remove: true,
             steps: true,

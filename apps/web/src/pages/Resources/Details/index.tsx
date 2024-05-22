@@ -5,7 +5,6 @@ import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
 import {
-  SETTINGS_BY_RESOURCE_TYPE,
   deploymentSection,
   detailsSection,
   resourceTypeSection,
@@ -16,11 +15,13 @@ import { ResourceTabs } from 'src/components/ResourceTabs'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import type {
-  DevopnessResourceTypePlural,
   ResourceType,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
-import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import {
+  formatResourceTypePluralToHumanReadable,
+  resourceTypePluralToSettingsList,
+} from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -46,6 +47,7 @@ import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { Redirect } from 'src/utils/router-redirect'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -292,7 +294,7 @@ function ResourceDetails() {
     params.teamMemberId ??
     params.pipelineId ??
     params.resourceId
-  const resourceType = params.roleId
+  const resourceTypePlural = params.roleId
     ? 'roles'
     : params.teamId
       ? 'teams'
@@ -303,7 +305,7 @@ function ResourceDetails() {
           : params.resourceType
 
   const { data: staticResourceData, isLoading: isLoadingStaticData } =
-    useStaticResourceType(resourceType ?? '')
+    useStaticResourceType(resourceTypePlural ?? '')
   const { data: permissions } = useStaticPermissions()
   const resourcesCanBeLinkedTo = useMemo(
     () =>
@@ -354,14 +356,15 @@ function ResourceDetails() {
     ]
   )
   const resources = useResource({
-    resourceType: resourceType ?? '',
+    resourceType: resourceTypePlural ?? '',
     resourceId: int(resourceId),
     teamId: int(teamId),
   })
   const { data: resourceData, isLoading: isLoadingResourceData } =
     useBreadcrumbState(
-      isDefined(resourceType) && resourceType in resources
-        ? resources[resourceType as keyof typeof resources]
+      isDefined(resourceTypePlural) &&
+        isObjectKeyValidator(resources)(resourceTypePlural)
+        ? resources[resourceTypePlural]
         : {
             data: undefined,
             isValidating: false,
@@ -374,7 +377,7 @@ function ResourceDetails() {
     // TODO: Refactor this useEffect to onSuccess callback
     // when useResource hook supports passing other props
     // to resources hooks
-    if (resourceType !== 'servers') return
+    if (resourceTypePlural !== 'servers') return
     if (!isDefined(resourceData)) return
 
     if ('hostname' in resourceData) {
@@ -395,21 +398,21 @@ function ResourceDetails() {
       navigate(pathToServerSetup)
     }
   }, [
-    resourceType,
+    resourceTypePlural,
     resourceData,
     navigate,
   ])
 
   if (
-    !isDefined(resourceType) ||
-    !isObjectKeyValidator(resources)(resourceType)
+    !isDefined(resourceTypePlural) ||
+    !isObjectKeyValidator(resources)(resourceTypePlural)
   )
     return (
       <Redirect
         to=".."
         alert={{
           type: 'error',
-          message: `Unsupported resourceType "${resourceType}"`,
+          message: `Unsupported resourceType "${resourceTypePlural}"`,
         }}
       />
     )
@@ -426,7 +429,8 @@ function ResourceDetails() {
         <ViewDetails
           data={[
             {
-              label: formatResourceTypePluralToHumanReadable(resourceType),
+              label:
+                formatResourceTypePluralToHumanReadable(resourceTypePlural),
               items: resourceTypeSection
                 .map((callback) =>
                   isDefined(resourceData) ? callback(resourceData) : undefined
@@ -472,16 +476,16 @@ function ResourceDetails() {
         />
       ),
     },
-    isDefined(resourceType) &&
-      SETTINGS_BY_RESOURCE_TYPE.pipeline.includes(
-        resourceType as ResourceTypePlural | DevopnessResourceTypePlural
+    isResourceTypePlural(resourceTypePlural) &&
+      resourceTypePluralToSettingsList[resourceTypePlural].includes(
+        'pipelines'
       ) && {
         resourceTypePlural: 'pipelines',
         label: 'pipelines',
         component: (
           <TabTableWrapper>
             <PipelinesSummaryTable
-              resourceType={resourceType}
+              resourceType={resourceTypePlural}
               projectId={projectId}
               environmentId={environmentId}
               resourceId={resourceId}
@@ -502,27 +506,28 @@ function ResourceDetails() {
           <TabTableWrapper>
             <LinkedResourceTable
               linkType={linkType}
-              parentResourceType={resourceType}
+              parentResourceType={resourceTypePlural}
               parentResourceId={resourceId}
               resourceType={childResourceType}
               showManageButton={
-                !!resourceTypeCanBeLinked && resourceType !== 'ssl-certificates'
+                !!resourceTypeCanBeLinked &&
+                resourceTypePlural !== 'ssl-certificates'
               }
             />
           </TabTableWrapper>
         ),
       })
     ),
-    isDefined(resourceType) &&
-      SETTINGS_BY_RESOURCE_TYPE.variable.includes(
-        resourceType as ResourceTypePlural | DevopnessResourceTypePlural
+    isResourceTypePlural(resourceTypePlural) &&
+      resourceTypePluralToSettingsList[resourceTypePlural].includes(
+        'variables'
       ) && {
         resourceTypePlural: 'variables',
         label: 'variables',
         component: (
           <TabTableWrapper>
             <VariablesSummaryTable
-              resourceType={resourceType}
+              resourceType={resourceTypePlural}
               projectId={projectId}
               environmentId={environmentId}
               resourceId={resourceId}
@@ -530,16 +535,16 @@ function ResourceDetails() {
           </TabTableWrapper>
         ),
       },
-    isDefined(resourceType) &&
-      SETTINGS_BY_RESOURCE_TYPE.file.includes(
-        resourceType as ResourceTypePlural | DevopnessResourceTypePlural
+    isResourceTypePlural(resourceTypePlural) &&
+      resourceTypePluralToSettingsList[resourceTypePlural].includes(
+        'files'
       ) && {
         resourceTypePlural: 'files',
         label: 'configuration files',
         component: (
           <TabTableWrapper>
             <FilesSummaryTable
-              resourceType={resourceType}
+              resourceType={resourceTypePlural}
               projectId={projectId}
               environmentId={environmentId}
               resourceId={resourceId}

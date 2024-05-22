@@ -16,6 +16,7 @@ type ValidPathSegment =
   | 'billing'
   | 'team-invitations'
   | `#${'details' | ResourceTypePlural | DevopnessResourceTypePlural}`
+  | `${Extract<(typeof SUPPORTED_OPERATIONS)[number], 'archive' | 'unarchive'>}d`
 
 type FullPath<Path extends string[]> = Path extends []
   ? ''

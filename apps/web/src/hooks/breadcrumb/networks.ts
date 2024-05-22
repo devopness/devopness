@@ -215,19 +215,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: false,
             remove: true,
           },
-          submenuButtons: [
-            {
-              label: 'subnets',
-              color: getColor('tailwind.gray.400'),
-              typeAction: SubMenuButtonType.Link,
-              buttonType: ButtonType.OutlinedAuxiliary,
-              url: path.join(data.navigateBasePath, networkId, 'subnets'),
-            },
-          ],
         },
       }),
     },
@@ -476,7 +467,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: true,
             remove: true,
             steps: true,
@@ -1118,7 +1109,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: 'Subnets',
               list: [],
               link: {
-                url: path.join(data.navigateBasePath, networkId, 'subnets'),
+                url: path.join(data.navigateBasePath, networkId, '#subnets'),
               },
             },
             { label: 'Add', list: [] },
@@ -1158,7 +1149,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1177,7 +1168,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: false,
             remove: true,
           },
@@ -1216,7 +1207,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1273,7 +1264,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               label: 'Subnets',
               list: [],
               link: {
-                url: path.join(data.navigateBasePath, networkId, 'subnets'),
+                url: path.join(data.navigateBasePath, networkId, '#subnets'),
               },
             },
             {
@@ -1314,7 +1305,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1378,7 +1369,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1478,7 +1469,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1560,7 +1551,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1617,7 +1608,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: false,
+            actions: false,
             edit: true,
             remove: true,
             steps: true,
@@ -1665,7 +1656,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1777,7 +1768,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -1890,7 +1881,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -2017,7 +2008,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -2144,7 +2135,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -2245,7 +2236,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {
@@ -2317,7 +2308,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 {
                   label: 'All subnets',
                   onClick: navigateTo(
-                    path.join(data.navigateBasePath, networkId, 'subnets')
+                    path.join(data.navigateBasePath, networkId, '#subnets')
                   ),
                 },
                 {

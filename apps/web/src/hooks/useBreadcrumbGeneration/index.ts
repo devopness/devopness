@@ -4,6 +4,7 @@ import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import { useNavigate } from '@reach/router'
 
+import { environmentResourceTypePluralOptions } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -28,21 +29,15 @@ import {
 } from 'src/hooks/breadcrumb/application'
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
 import { breadcrumb as cloudProviderBreadcrumbs } from 'src/hooks/breadcrumb/cloudProvider'
-import { useCronJobBreadcrumb } from 'src/hooks/breadcrumb/cronJob'
-import { useDaemonsBreadcrumb } from 'src/hooks/breadcrumb/daemon'
 import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
-import { useEnvironmentBreadcrumb } from 'src/hooks/breadcrumb/environment'
-import { useNetworkRuleBreadcrumb } from 'src/hooks/breadcrumb/networkRule'
+import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
 import { useNetworkBreadcrumb } from 'src/hooks/breadcrumb/networks'
-import { useNotFoundBreadcrumb } from 'src/hooks/breadcrumb/notFound'
-import { useProjectsBreadcrumb } from 'src/hooks/breadcrumb/projects'
-import { useRoleBreadcrumb } from 'src/hooks/breadcrumb/roles'
-import { useServersBreadcrumb } from 'src/hooks/breadcrumb/servers'
-import { useServiceBreadcrumb } from 'src/hooks/breadcrumb/service'
+import { breadcrumb as notFoundBreadcrumbs } from 'src/hooks/breadcrumb/notFound'
+import { breadcrumb as projectBreadcrumbs } from 'src/hooks/breadcrumb/projects'
+import { breadcrumb as roleBreadcrumbs } from 'src/hooks/breadcrumb/roles'
 import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/sourceProvider'
-import { useSshKeysBreadcrumb } from 'src/hooks/breadcrumb/sshKeys'
 import { breadcrumb as teamInvitationsBreadcrumbs } from 'src/hooks/breadcrumb/teamInvitation'
-import { useTeamBreadcrumb } from 'src/hooks/breadcrumb/teams'
+import { breadcrumb as teamBreadcrumbs } from 'src/hooks/breadcrumb/teams'
 import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
@@ -56,6 +51,7 @@ import { useProfile } from 'src/services/hooks/profile'
 import { useProject } from 'src/services/hooks/project'
 import { useSourceProvider } from 'src/services/hooks/sourceProvider'
 import { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
+import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
@@ -119,11 +115,6 @@ const useBreadcrumbGeneration = () => {
 
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
-  useProjectsBreadcrumb(params || {}, location)
-  useEnvironmentBreadcrumb(
-    filterParams(params, { collection: 'environments' }),
-    location
-  )
   useApplicationBreadcrumb(
     filterParams(params, {
       collection: 'environments',
@@ -132,18 +123,6 @@ const useBreadcrumbGeneration = () => {
         'pipelines',
         'variables',
         'files',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
-  useNetworkRuleBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'network-rules',
-        'pipelines',
       ],
       subResourceType: params?.subResourceType,
     }),
@@ -163,86 +142,6 @@ const useBreadcrumbGeneration = () => {
     profile,
     location
   )
-  useSshKeysBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'ssh-keys',
-        'pipelines',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
-  useServiceBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'services',
-        'pipelines',
-        'variables',
-        'files',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
-  useCronJobBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'cronjobs',
-        'pipelines',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
-  useDaemonsBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'daemons',
-        'pipelines',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
-  useServersBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'servers',
-        'pipelines',
-        'variables',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
-  useTeamBreadcrumb(
-    filterParams(params, {
-      collection: 'teams',
-      resourceTypes: [
-        'members',
-      ],
-    }),
-    profile,
-    location
-  )
-  useRoleBreadcrumb(
-    filterParams(params, { collection: 'roles' }),
-    profile,
-    location
-  )
-  useNotFoundBreadcrumb()
-
   return null
 }
 
@@ -250,22 +149,34 @@ type breadcrumbResourceType = Parameters<
   typeof getStaticData
 >[0]['resourceType']
 
-/**
- * List of resource types to create breadcrumb from generic template
- *
- * TODO: after migrating all resourceType breadcrumbs to use this helper
- *
- * this variable can be replaced with environmentResourceTypePluralOptions
- *
- * @see {src/constants/resourceTypes.ts:environmentResourceTypePluralOptions}
- */
-const resourceTypePluralList = [] as const satisfies ResourceTypePlural[]
+const IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES = [
+  'networks',
+  'applications',
+] as const satisfies ResourceTypePlural[]
 
-const BREADCRUMBS = cloudProviderBreadcrumbs.concat(
+const BREADCRUMBS = notFoundBreadcrumbs.concat(
+  cloudProviderBreadcrumbs,
   sourceProviderBreadcrumbs,
   teamInvitationsBreadcrumbs,
   billingBreadcrumbs,
-  resourceTypePluralList
+  projectBreadcrumbs,
+  environmentBreadcrumbs,
+  roleBreadcrumbs,
+  teamBreadcrumbs,
+  environmentResourceTypePluralOptions
+    .filter(
+      (
+        resourceTypePlural
+      ): resourceTypePlural is Exclude<
+        typeof resourceTypePlural,
+        (typeof IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES)[number]
+      > =>
+        !(
+          IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES as unknown as TypeGuardReadonlyArray<
+            (typeof IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES)[number]
+          >
+        ).includes(resourceTypePlural)
+    )
     .map((resourceTypePlural) =>
       createBreadcrumbForResourceType(resourceTypePlural)
     )
@@ -313,6 +224,7 @@ type UseBreadcrumbCoreProps = {
   userUrls: ReturnType<typeof useUserUrls>['data']
   providers: ReturnType<typeof useSourceProvidersUrls>['data']
   variable: ReturnType<typeof useVariable>['data']
+  member: ReturnType<typeof useTeamMember>['data']
   pipeline: ReturnType<typeof usePipeline>['data'] | undefined
   resource: UseResourceData | undefined
   isProjectOwner: boolean
@@ -331,6 +243,7 @@ function useBreadcrumbCore({
   pipeline,
   resource,
   variable,
+  member,
   isProjectOwner,
   navigate,
   credential,
@@ -376,14 +289,19 @@ function useBreadcrumbCore({
         projectName: project?.name ?? 'Project',
         resourceName: getResourceName(resource) ?? 'Resource',
         settingNames: {
-          pipelines: pipeline?.name ?? 'Pipeline',
-          files: variable?.key ?? 'Configuration file',
-          variables: variable?.key ?? 'Variable',
+          pipeline: pipeline?.name ?? 'Pipeline',
+          file: variable?.key ?? 'Configuration file',
+          variable: variable?.key ?? 'Variable',
+          member: member?.name ?? 'Member',
         },
         environment,
         environmentId: params?.environmentId ?? '',
         environmentName: environment?.name ?? 'Environment',
         teamId: '',
+        isRolePredefined:
+          isDefined(resource) &&
+          'is_predefined' in resource &&
+          !resource.is_predefined,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
@@ -418,6 +336,15 @@ const USER_URLS_PATHS = paths.profile['billing']
   .summary as unknown as TypeGuardReadonlyArray<
   (typeof paths.profile)['billing']['summary'][number]
 >
+
+const SUBRESOURCE_MAPPER = {
+  invitation: 'team',
+  member: 'team',
+} satisfies {
+  [key in NonNullable<ReturnType<typeof getResourceTypeFromUrl>>]?: NonNullable<
+    NonNullable<ReturnType<typeof getResourceTypeFromUrl>>
+  >
+}
 
 function useBreadcrumb() {
   /** call old hook while transitioning to the new pattern
@@ -469,8 +396,13 @@ function useBreadcrumb() {
   const variableId = getVariableIdFromParams({ params: params ?? {} })
   const { data: variable } = useVariable({ variableId: int(variableId) })
   const resourceTypeFromUrl = getResourceTypeFromUrl(location.pathname)
-  const resourceTypePluralFromUrl = resourceTypeFromUrl
-    ? `${resourceTypeFromUrl}s`
+  const resourceTypeFromUrlMapped =
+    isDefined(resourceTypeFromUrl) &&
+    isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypeFromUrl)
+      ? SUBRESOURCE_MAPPER[resourceTypeFromUrl]
+      : resourceTypeFromUrl
+  const resourceTypePluralFromUrl = resourceTypeFromUrlMapped
+    ? `${resourceTypeFromUrlMapped}s`
     : ''
   const resourceIdFromUrl = location.pathname
     .split(`${resourceTypePluralFromUrl}/`)
@@ -488,6 +420,11 @@ function useBreadcrumb() {
   const { data: staticResourceTypeData } = useStaticResourceType(
     resourceTypePluralFromUrl
   )
+  const { data: teamMember } = useTeamMember(
+    int(params?.teamId),
+    int(params?.teamMemberId),
+    breadcrumbFetchOptions
+  )
 
   /**
    * List with all supported resource type operations
@@ -503,6 +440,7 @@ function useBreadcrumb() {
     environment,
     profile,
     variable,
+    member: teamMember,
     resource,
     pipeline,
     credential,

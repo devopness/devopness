@@ -1,5 +1,3 @@
-import { ButtonType } from 'src/components/Button'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralToHumanReadablePlural,
@@ -208,8 +206,8 @@ function createBreadcrumbForResourceType(
             },
           ],
           submenu: {
-            deploy: supportedOperations.includes('deploy'),
-            actionList: true,
+            deploy: true,
+            actions: true,
             edit: !resourceTypePluralWithEditDisabled.includes(
               RESOURCE_TYPE_PLURAL
             ),
@@ -660,14 +658,15 @@ function createBreadcrumbForResourceType(
                     ],
                   },
                   {
-                    label: settingNames[settingNamePlural],
+                    label:
+                      settingNames[formatTextToSingular(settingNamePlural)],
                     list: [
                       {
                         label:
                           'All ' +
                           resourceTypePluralToHumanReadablePlural[
                             settingNamePlural
-                          ],
+                          ].toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
@@ -681,7 +680,7 @@ function createBreadcrumbForResourceType(
                           'Add ' +
                           formatResourceTypePluralToHumanReadable(
                             settingNamePlural
-                          ),
+                          ).toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
@@ -696,7 +695,7 @@ function createBreadcrumbForResourceType(
                 ],
                 submenu: {
                   deploy: true,
-                  actionList: settingNamePlural === 'pipelines',
+                  actions: settingNamePlural === 'pipelines',
                   edit: true,
                   remove: true,
                   steps: settingNamePlural === 'pipelines',
@@ -766,7 +765,8 @@ function createBreadcrumbForResourceType(
                     ],
                   },
                   {
-                    label: settingNames[settingNamePlural],
+                    label:
+                      settingNames[formatTextToSingular(settingNamePlural)],
                     link: {
                       url: joinPaths([
                         location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
@@ -779,7 +779,7 @@ function createBreadcrumbForResourceType(
                           'All ' +
                           resourceTypePluralToHumanReadablePlural[
                             settingNamePlural
-                          ],
+                          ].toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
@@ -793,7 +793,7 @@ function createBreadcrumbForResourceType(
                           'Add ' +
                           formatResourceTypePluralToHumanReadable(
                             settingNamePlural
-                          ),
+                          ).toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
@@ -875,7 +875,8 @@ function createBreadcrumbForResourceType(
                     ],
                   },
                   {
-                    label: settingNames[settingNamePlural],
+                    label:
+                      settingNames[formatTextToSingular(settingNamePlural)],
                     link: {
                       url: joinPaths([
                         location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
@@ -888,7 +889,7 @@ function createBreadcrumbForResourceType(
                           'All ' +
                           resourceTypePluralToHumanReadablePlural[
                             settingNamePlural
-                          ],
+                          ].toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
@@ -902,7 +903,7 @@ function createBreadcrumbForResourceType(
                           'Add ' +
                           formatResourceTypePluralToHumanReadable(
                             settingNamePlural
-                          ),
+                          ).toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
@@ -984,7 +985,8 @@ function createBreadcrumbForResourceType(
                     ],
                   },
                   {
-                    label: settingNames[settingNamePlural],
+                    label:
+                      settingNames[formatTextToSingular(settingNamePlural)],
                     link: {
                       url: joinPaths([
                         location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
@@ -997,7 +999,7 @@ function createBreadcrumbForResourceType(
                           'All ' +
                           resourceTypePluralToHumanReadablePlural[
                             settingNamePlural
-                          ],
+                          ].toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
@@ -1011,7 +1013,7 @@ function createBreadcrumbForResourceType(
                           'Add ' +
                           formatResourceTypePluralToHumanReadable(
                             settingNamePlural
-                          ),
+                          ).toLowerCase(),
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
@@ -1100,7 +1102,7 @@ function createBreadcrumbForResourceType(
               ],
             },
             {
-              label: settingNames['pipelines'],
+              label: settingNames['pipeline'],
               link: {
                 url: joinPaths([
                   location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps',
@@ -1206,7 +1208,7 @@ function createBreadcrumbForResourceType(
               ],
             },
             {
-              label: settingNames['pipelines'],
+              label: settingNames['pipeline'],
               link: {
                 url: joinPaths([
                   location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
@@ -1321,7 +1323,7 @@ function createBreadcrumbForResourceType(
               ],
             },
             {
-              label: settingNames['pipelines'],
+              label: settingNames['pipeline'],
               link: {
                 url: joinPaths([
                   location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/[0-9]+/remove',

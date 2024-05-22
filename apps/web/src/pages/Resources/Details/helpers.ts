@@ -4,11 +4,6 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
 import type { ViewDetails } from 'src/components/ViewDetails'
-import type {
-  DevopnessResourceType,
-  DevopnessResourceTypePlural,
-  ResourceTypePlural,
-} from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { ResourceStatus } from 'src/pages/Resources/Summary/utils'
@@ -452,39 +447,4 @@ const detailsSection = [
   },
 ] as const satisfies Array<ResourceDataToViewDetails>
 
-const SETTINGS_BY_RESOURCE_TYPE = {
-  variable: [
-    'servers',
-    'applications',
-    'services',
-    'virtual-hosts',
-  ],
-  file: [
-    'applications',
-    'services',
-    'virtual-hosts',
-  ],
-  pipeline: [
-    'applications',
-    'ssl-certificates',
-    'servers',
-    'network-rules',
-    'cronjobs',
-    'ssh-keys',
-    'daemons',
-    'services',
-    'networks',
-    'subnets',
-    'virtual-hosts',
-  ],
-} as Record<
-  Extract<DevopnessResourceType, 'pipeline' | 'variable' | 'file'>,
-  Array<ResourceTypePlural | DevopnessResourceTypePlural>
->
-
-export {
-  resourceTypeSection,
-  deploymentSection,
-  detailsSection,
-  SETTINGS_BY_RESOURCE_TYPE,
-}
+export { resourceTypeSection, deploymentSection, detailsSection }

@@ -133,7 +133,7 @@ const resourceTypeToIcon = {
   role: 'filledCheck',
   'source-provider': '',
   step: '',
-  team: '',
+  team: 'mdGroup',
   'team-membership': '',
   variable: '',
   invitation: '',
@@ -242,15 +242,16 @@ const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
 
 const resourceTypePluralToSettingsList = {
   applications: [
+    'pipelines',
     'variables',
     'files',
-    'pipelines',
   ],
   'ssl-certificates': [
     'pipelines',
   ],
   servers: [
     'pipelines',
+    'variables',
   ],
   'network-rules': [
     'pipelines',
@@ -265,9 +266,9 @@ const resourceTypePluralToSettingsList = {
     'pipelines',
   ],
   services: [
+    'pipelines',
     'variables',
     'files',
-    'pipelines',
   ],
   networks: [
     'pipelines',
@@ -276,11 +277,11 @@ const resourceTypePluralToSettingsList = {
     'pipelines',
   ],
   'virtual-hosts': [
+    'pipelines',
     'variables',
     'files',
-    'pipelines',
   ],
-} as const satisfies {
+} as {
   [settingName in ResourceTypePlural]: Extract<
     DevopnessResourceTypePlural,
     'pipelines' | 'variables' | 'files'

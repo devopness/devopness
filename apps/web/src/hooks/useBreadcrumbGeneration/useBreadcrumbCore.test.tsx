@@ -65,6 +65,7 @@ describe('useBreadcrumbCore', () => {
           credential: undefined,
           sourceProvider: undefined,
           variable: undefined,
+          member: undefined,
           resource: undefined,
           pipeline: undefined,
           userUrls: undefined,

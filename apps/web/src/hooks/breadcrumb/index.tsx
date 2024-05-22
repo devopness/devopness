@@ -63,7 +63,6 @@ interface Route {
      */
     submenu?: {
       deploy?: boolean
-      actionList?: boolean
       actions?: boolean
       steps?: boolean
       add?: boolean
@@ -94,9 +93,10 @@ interface BreadcrumbGenerateProps {
   environmentName: string
   resourceName: string
   settingNames: {
-    pipelines: string
-    variables: string
-    files: string
+    pipeline: string
+    variable: string
+    file: string
+    member: string
   }
   teamId: string
   credentialId: string
@@ -104,6 +104,7 @@ interface BreadcrumbGenerateProps {
   sourceProviderId: string
   sourceProviderUserNickname: string
   sourceProviderConnectUrls: ReturnType<typeof useSourceProvidersUrls>['data']
+  isRolePredefined: boolean
   navigate: NavigateFn
 }
 

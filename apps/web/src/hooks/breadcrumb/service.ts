@@ -181,7 +181,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: false,
             remove: true,
           },
@@ -338,7 +338,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: true,
             remove: true,
             steps: true,
@@ -1155,7 +1155,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: false,
+            actions: false,
             edit: true,
             remove: true,
           },
@@ -1401,7 +1401,7 @@ const getServiceBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: false,
+            actions: false,
             edit: true,
             remove: true,
           },

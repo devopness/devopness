@@ -158,7 +158,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: true,
             remove: true,
           },
@@ -709,7 +709,7 @@ const getNetworkRuleBreadcrumb = (): BreadcrumbList[] => {
           ],
           submenu: {
             deploy: true,
-            actionList: true,
+            actions: true,
             edit: true,
             remove: true,
             steps: true,
