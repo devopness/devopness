@@ -35,6 +35,7 @@ type Params =
   | 'parentResourceType'
   | 'parentResourceId'
   | 'resourceTypeToBeLinked'
+  | 'operationName'
 
 type RouteParams = {
   [param in Params]?: string
@@ -201,6 +202,10 @@ const paths = {
         joinPaths([
           baseResourceTypePath,
           'run-pipeline',
+        ]),
+        joinPaths([
+          baseResourceTypePath,
+          ':operationName',
         ]),
         joinPaths([
           baseResourceTypePath,

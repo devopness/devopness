@@ -29,7 +29,6 @@ import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 import { useRoutes } from 'src/redux/routes'
-import { useResourceActions } from 'src/services/hooks/resourceActions'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -125,11 +124,6 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
   const resourceType = getResourceTypeFromUrl(location.pathname)
   const resourceTypePlural = isDefined(resourceType) ? `${resourceType}s` : ''
-  const actionCallback = useResourceActions({
-    resourceTypePlural,
-    resourceId,
-    environmentId: params?.environmentId,
-  })
   const { data: isProjectOwner } = useIsProjectOwner()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
   const { isUserAllowedTo } = useUserPermissions({
@@ -241,7 +235,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                 ? supportedOperations.map(
                     ({ operation, operation_human_readable: label }) => ({
                       label,
-                      onClick: () => actionCallback(operation ?? ''),
+                      name: operation?.replaceAll('_', '-') ?? '',
                     })
                   )
                 : undefined,
@@ -338,7 +332,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
               pathname === 'run-pipeline'
                 ? relativePathToResourceTypeDetails
                 : '',
-              pathname
+              pathname as string
             )
           }}
           helpLink={buildHelpLinkFromUrl()}

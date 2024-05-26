@@ -121,7 +121,7 @@ type ActionButtonsProps = {
   deploy?: SubmenuButton
   actions?: SubmenuButton & {
     /** Renders actions dropdown instead of button */
-    operations?: Pick<DropdownOption, 'label' | 'onClick'>[]
+    operations?: (Pick<DropdownOption, 'label'> & { name: string })[]
   }
   add?: SubmenuButton & {
     resourceTypeHumanReadable: string
@@ -137,17 +137,19 @@ type CrudButtonsProps = {
   remove?: SubmenuButton
 }
 
+type SubmenuButtonPaths =
+  | 'edit'
+  | 'remove'
+  | 'deploy'
+  | 'actions'
+  | 'archive'
+  | 'unarchive'
+  | 'add'
+  | 'steps'
+
 type SubmenuButtonsProps = {
   navigateUrl: (
-    pathname:
-      | 'edit'
-      | 'remove'
-      | 'deploy'
-      | 'actions'
-      | 'archive'
-      | 'unarchive'
-      | 'add'
-      | 'steps'
+    pathname: SubmenuButtonPaths | Omit<string, SubmenuButtonPaths>
   ) => string
 } & ActionButtonsProps &
   CrudButtonsProps
@@ -342,7 +344,12 @@ function ActionButtons({
               }}
               items={
                 [
-                  ...navigateButtons.actions.operations,
+                  ...navigateButtons.actions.operations.map(
+                    ({ name, ...operation }) => ({
+                      url: navigateUrl(name),
+                      ...operation,
+                    })
+                  ),
                   {
                     label: 'View previous actions',
                     brokenSequence: true,

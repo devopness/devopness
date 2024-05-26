@@ -63,6 +63,7 @@ export default {
         'Get Status',
       ].map((label) => ({
         label,
+        name: label,
       })),
       errors: {
         message: 'Delete the errors object to enable moreActions',

@@ -57,6 +57,14 @@ const SUPPORTED_OPERATIONS = [
   'unlink',
   'setup',
   'run-pipeline',
+  'restart',
+  'reload',
+  'start',
+  'stop',
+  'get-status',
+  'provision',
+  'check-provisioned',
+  'pipeline-change-step-user',
 ] as const
 
 type MODEL_OPERATIONS = (typeof SUPPORTED_OPERATIONS)[number]
@@ -69,6 +77,14 @@ const OPERATIONS_ON_EXISTING_INSTANCE = [
   'archive',
   'unarchive',
   'setup',
+  'restart',
+  'reload',
+  'start',
+  'stop',
+  'get-status',
+  'provision',
+  'check-provisioned',
+  'pipeline-change-step-user',
 ] as const satisfies MODEL_OPERATIONS[]
 
 const MODEL_TO_DOC_SECTION_MAPPER = {

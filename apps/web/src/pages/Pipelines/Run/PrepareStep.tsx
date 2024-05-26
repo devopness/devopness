@@ -41,6 +41,7 @@ type PrepareStepFormData = {
 }
 
 type PrepareStepProps = {
+  isPipelineReadOnly?: boolean
   showSourceFields: boolean
   pipelines: SdkModels.PipelineRelation[] | undefined
   loading: {
@@ -125,6 +126,7 @@ const deployVariables = [
 ] as const satisfies PipelineSettingsVariable[]
 
 function PrepareStep({
+  isPipelineReadOnly,
   showSourceFields,
   pipelines,
   loading,
@@ -193,6 +195,8 @@ function PrepareStep({
             options={pipelineOptions}
             error={formState.errors?.pipeline}
             isLoading={loading?.pipelines}
+            readOnly={isPipelineReadOnly}
+            placeholder={isPipelineReadOnly ? 'Loading...' : undefined}
             {...controllerProps}
           />
         )}

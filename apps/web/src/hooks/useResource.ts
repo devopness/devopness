@@ -34,7 +34,7 @@ type UseResourceResourceType =
       | 'targets'
     >
 type UseResourceProps = {
-  resourceType: UseResourceResourceType | Omit<string, UseResourceResourceType>
+  resourceType?: UseResourceResourceType | Omit<string, UseResourceResourceType>
   resourceId?: number
   teamId?: number
 }

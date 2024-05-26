@@ -26,6 +26,7 @@ type UsePipelinesByResourceProps = {
     | ResourceTypePlural
     | DevopnessResourceTypePlural
     | Omit<string, ResourceTypePlural | DevopnessResourceTypePlural>
+    | undefined
   resourceId: number | undefined
   page?: number
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>

@@ -5,7 +5,6 @@ import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
 import loadingTableCells from 'src/assets/static/loadingTableCells'
-import * as Forms from 'src/components/Forms'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'

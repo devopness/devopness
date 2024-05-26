@@ -418,7 +418,7 @@ function createBreadcrumbForResourceType(
       }),
     },
     {
-      regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/run-pipeline[/]?$`,
+      regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/[a-z-]+[/]?$`,
       generate: ({
         staticData: data,
         projectId,
@@ -433,7 +433,7 @@ function createBreadcrumbForResourceType(
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
                 joinPaths([
-                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
                   '../..',
                 ])
               ),
@@ -449,7 +449,7 @@ function createBreadcrumbForResourceType(
               label: resourceName,
               link: {
                 url: joinPaths([
-                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
                   '../',
                 ]),
               },
@@ -459,7 +459,7 @@ function createBreadcrumbForResourceType(
                     'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
                   onClick: navigateTo(
                     joinPaths([
-                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
                       '../..',
                     ])
                   ),
@@ -468,7 +468,7 @@ function createBreadcrumbForResourceType(
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
                   onClick: navigateTo(
                     joinPaths([
-                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
                       '../..',
                       'add',
                     ])
@@ -480,7 +480,7 @@ function createBreadcrumbForResourceType(
               label: 'Pipelines',
               link: {
                 url: joinPaths([
-                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
                   '../',
                   '#pipelines',
                 ]),
@@ -490,7 +490,7 @@ function createBreadcrumbForResourceType(
                   label: 'All Pipelines',
                   onClick: navigateTo(
                     joinPaths([
-                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
                       '../',
                       '#pipelines',
                     ])
@@ -500,7 +500,7 @@ function createBreadcrumbForResourceType(
                   label: 'Add Pipeline',
                   onClick: navigateTo(
                     joinPaths([
-                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/run-pipeline',
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
                       '../',
                       'pipelines',
                       'add',

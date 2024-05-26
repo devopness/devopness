@@ -217,6 +217,22 @@ const routeVariations = [
     expectedResourceType: 'server',
   },
   {
+    route: '/projects/123/environments/123/servers/123/start',
+    expectedResourceType: 'server',
+  },
+  {
+    route: '/projects/123/environments/123/servers/123/stop',
+    expectedResourceType: 'server',
+  },
+  {
+    route: '/projects/123/environments/123/daemons/123/reload',
+    expectedResourceType: 'daemon',
+  },
+  {
+    route: '/projects/123/environments/123/services/123/stop',
+    expectedResourceType: 'service',
+  },
+  {
     route: '/projects/123/environments/123/networks/123',
     expectedResourceType: 'network',
   },

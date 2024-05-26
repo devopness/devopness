@@ -4,9 +4,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
-import type { WindowLocation, NavigateFn } from '@reach/router'
-import { useLocation } from '@reach/router'
-import path from 'path'
+import { useParams } from '@reach/router'
 
 import { PrepareStep } from './PrepareStep'
 import type { PrepareStepFormData } from './PrepareStep'
@@ -17,41 +15,47 @@ import { formatPipelineToFormOption } from './utils'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import type { IconType } from 'src/helpers/iconLoader'
+import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
+import type { Operation } from 'src/hooks/useUserPermissions'
 import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import { useRepositoryByApplication } from 'src/services/hooks/repositoryByApplication'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { joinPaths } from 'src/utils/joinPaths'
+import type { KebabCase, SnakeCase } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-type RunPipelinePageProps = {
-  projectId: string
-  environmentId: string
-  resourceId: string
-  resourceType: Exclude<ResourceTypePlural, 'virtual-hosts'>
-  subResourceId?: string
-  subResourceType?: Extract<ResourceTypePlural, 'ssl-certificates'>
-  navigate: NavigateFn
-}
+type RunPipelinePageProps = Pick<
+  RouteParams,
+  | 'projectId'
+  | 'environmentId'
+  | 'resourceType'
+  | 'resourceId'
+  | 'subResourceType'
+  | 'subResourceId'
+  | 'operationName'
+>
 
 type RunPipelineFormData = PrepareStepFormData & RunStepFormData
 
 type FormStepsData<T extends {}> = StepperDataProps<T>[]
 
-function RunPipeline({
-  navigate,
-  projectId,
-  environmentId,
-  resourceId,
-  resourceType,
-  subResourceId,
-  subResourceType,
-}: RunPipelinePageProps) {
-  const location = useLocation() as WindowLocation<{
+function RunPipeline() {
+  const {
+    projectId,
+    environmentId,
+    resourceId,
+    resourceType,
+    subResourceId,
+    subResourceType,
+    operationName,
+  } = useParams<RunPipelinePageProps>()
+  const { location, navigate } = useLocation<{
     pipeline?: string
-  }>
+  }>()
   const pipelineDefaultData: PipelineOptionData =
     location.state?.pipeline && JSON.parse(location.state?.pipeline)
   const formDefaultValues = pipelineDefaultData?.id
@@ -67,26 +71,26 @@ function RunPipeline({
   const pipelineResourceType = subResourceType ?? resourceType
   const hasSubResource = subResourceType
   const resourceDetailsPath = hasSubResource
-    ? path.join(
+    ? joinPaths([
         '/',
         'projects',
-        projectId,
+        projectId as ':projectId',
         'environments',
-        environmentId,
-        resourceType,
-        resourceId,
-        pipelineResourceType,
-        pipelineResourceId
-      )
-    : path.join(
+        environmentId as ':environmentId',
+        resourceType as ':resourceType',
+        resourceId as ':resourceId',
+        pipelineResourceType as ':subResourceType',
+        pipelineResourceId as ':subResourceId',
+      ])
+    : joinPaths([
         '/',
         'projects',
-        projectId,
+        projectId as ':projectId',
         'environments',
-        environmentId,
-        pipelineResourceType,
-        pipelineResourceId
-      )
+        environmentId as ':environmentId',
+        pipelineResourceType as ':subResourceType',
+        pipelineResourceId as ':subResourceId',
+      ])
   const selectedOperation = (
     useFormMethods.watch('pipeline') as
       | RunPipelineFormData['pipeline']
@@ -111,7 +115,10 @@ function RunPipeline({
     resourceType: pipelineResourceType,
   })
   const { data: resourceData, isLoading: isLoadingResourceData } =
-    resources[pipelineResourceType]
+    isDefined(pipelineResourceType) &&
+    isObjectKeyValidator(resources)(pipelineResourceType)
+      ? resources[pipelineResourceType]
+      : { data: undefined, isLoading: false }
   const lastLiveDeploymentActionData =
     isDefined(resourceData) && 'last_deployments' in resourceData
       ? resourceData.last_deployments.live?.action_data
@@ -123,6 +130,13 @@ function RunPipeline({
       currentPage,
       {
         onSuccess: ({ data: repository }) => {
+          const formValues = useFormMethods.getValues()
+
+          // If the user has selected a source_{ref, type},
+          // ignore last deploy data to avoid
+          // rewritting user input
+          if(isDefined(formValues.source_ref || formValues.source_type)) return
+
           const lastDeployment = lastLiveDeploymentActionData?.deployment
           if (!isDefined(lastDeployment)) return
 
@@ -169,9 +183,6 @@ function RunPipeline({
             message: error.message,
           })
         },
-        revalidateIfStale: false,
-        revalidateOnFocus: false,
-        revalidateOnReconnect: false,
       }
     )
 
@@ -184,6 +195,29 @@ function RunPipeline({
     resourceType: pipelineResourceType,
     resourceId: int(pipelineResourceId),
     page: currentPage ?? undefined,
+    options: {
+      onSuccess: ({ data }) => {
+        if (!isDefined(operationName)) return
+
+        type OperationNameRouteParam = KebabCase<Operation>
+
+        const operationNameSnakeCase = operationName.replaceAll(
+          '-',
+          '_'
+        ) as SnakeCase<OperationNameRouteParam>
+
+        const defaultPipeline = data.find(
+          ({ operation }) => operation === operationNameSnakeCase
+        )
+
+        if (!isDefined(defaultPipeline)) return
+
+        useFormMethods.setValue(
+          'pipeline',
+          formatPipelineToFormOption(defaultPipeline)
+        )
+      },
+    },
   })
 
   const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({
@@ -220,6 +254,7 @@ function RunPipeline({
       label: 'Prepare',
       component: (
         <PrepareStep
+          isPipelineReadOnly={isDefined(operationName)}
           pipelines={resourcePipelines}
           branches={repository?.branches}
           tags={repository?.tags}
@@ -242,7 +277,7 @@ function RunPipeline({
       label: 'Run',
       component: (
         <RunStep
-          environmentId={environmentId}
+          environmentId={String(environmentId)}
           basePath={resourceDetailsPath}
           lastDeployedCommit={lastDeployedCommit}
         />
