@@ -4,36 +4,8 @@ import { LazyLog } from 'react-lazylog'
 import { ContainerLazyLog } from './styled'
 import { isDefined } from 'src/utils/type-guards'
 
-interface Props {
-  text?: string
-}
-
-const calculateContainerHeight = (
-  numberOfLines: number,
-  rowHeight: number,
-  heightSearchbar: number
-) => numberOfLines * rowHeight + heightSearchbar
-
-function LoggerUtils({ text }: Props) {
-  const numberOfLinesDefault = 2
-  const heightSearchbarDefault = 50
-  const rowHeightDefault = 20
-  const defaultNumberOfVisibleLines = 17
-
-  const numberOfLines =
-    text && text?.length > 0 ? text.split('\n').length : numberOfLinesDefault
-  const numberOfVisibleLines = Math.min(
-    numberOfLines,
-    defaultNumberOfVisibleLines
-  )
-  const containerHeight = calculateContainerHeight(
-    numberOfVisibleLines,
-    rowHeightDefault,
-    heightSearchbarDefault
-  )
-
-  const loadingMessage = 'Loading...'
-  const emptyLogMessage = `Devopness could not find log entries for this action.
+const LOADING_MESSAGE = 'Loading...'
+const EMPTY_LOG_MESSAGE = `Devopness could not find log entries for this action.
 
 We're sorry! :-(
 This is very likely a problem on our side.
@@ -44,12 +16,37 @@ If the action fails again:
 1. Copy the URL of this page
 2. Ask for help on https://github.com/devopness/devopness/discussions
 `
-  const logText = isDefined(text) ? text || emptyLogMessage : loadingMessage
+
+const DEFAULT_NUMBER_OF_LINES = 2
+const MIN_NUMBER_OF_VISIBLE_LINES = 17
+
+const DEFAULT_SEARCHBAR_HEIGHT = 50
+const DEFAULT_ROW_HEIGHT = 20
+
+const getContainerHeight = (
+  numberOfLines: number,
+  rowHeight: number = DEFAULT_ROW_HEIGHT,
+  heightSearchbar: number = DEFAULT_SEARCHBAR_HEIGHT
+) => numberOfLines * rowHeight + heightSearchbar
+
+interface LoggerUtilsProps {
+  text?: string
+}
+
+function LoggerUtils({ text }: LoggerUtilsProps) {
+  const logText = isDefined(text) ? text || EMPTY_LOG_MESSAGE : LOADING_MESSAGE
+
+  const logLineCount =
+    logText.length > 0 ? logText.split('\n').length : DEFAULT_NUMBER_OF_LINES
+
+  const visibleLineCount = Math.min(logLineCount, MIN_NUMBER_OF_VISIBLE_LINES)
+
+  const containerHeight = getContainerHeight(visibleLineCount)
 
   return (
-    <ContainerLazyLog heightSearchbar={heightSearchbarDefault}>
+    <ContainerLazyLog heightSearchbar={DEFAULT_SEARCHBAR_HEIGHT}>
       <LazyLog
-        overscanRowCount={numberOfLines}
+        overscanRowCount={logLineCount}
         height={containerHeight}
         text={logText}
         enableSearch
