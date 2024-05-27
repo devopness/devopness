@@ -28,7 +28,7 @@ export const BoxLoader = styled.div`
 `
 
 export const NoOption = styled.div`
-  color: ${getColor('tailwind.gray.600')};
+  color: ${getColor('tailwind.blue.800')};
 `
 
 export const OptionSelectedWrapper = styled.div`
@@ -38,7 +38,7 @@ export const OptionSelectedWrapper = styled.div`
   width: 100%;
   font-size: 13px;
   min-width: 0;
-  color: ${getColor('tailwind.gray.600')};
+  color: ${getColor('tailwind.blue.800')};
   margin-right: 6px;
   ${ellipsisStyle}
 `

@@ -50,7 +50,7 @@ const RadioItem = styled((props: RadioItemProps) => (
     color: ${(props) =>
       props.error
         ? getColor('tailwind.red.500')
-        : getColor('tailwind.gray.600')};
+        : getColor('tailwind.blue.800')};
     font-family: Roboto;
     font-size: 13px;
     font-style: normal;

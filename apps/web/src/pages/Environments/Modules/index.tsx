@@ -43,10 +43,10 @@ function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
   }
 
   const indicatorElement = isLoadingCount
-    ? iconLoader('loading', 2, 'tailwind.gray.400')
+    ? iconLoader('loading', 2, 'tailwind.gray.600')
     : undefined
   const indicatorColor = isLoadingCount
-    ? getColor('tailwind.gray.400')
+    ? getColor('tailwind.gray.600')
     : undefined
 
   return (

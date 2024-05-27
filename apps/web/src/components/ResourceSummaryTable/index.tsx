@@ -99,8 +99,8 @@ function ResourceSummaryTable({
                 type="button"
                 typeSize="medium"
                 buttonType={ButtonType.OutlinedSecondary}
-                borderColor={getColor('tailwind.gray.400')}
-                color={getColor('tailwind.gray.400')}
+                borderColor={getColor('tailwind.gray.600')}
+                color={getColor('tailwind.gray.600')}
                 onClick={() => {
                   navigateCallback('accept', row.original)
                 }}
@@ -212,7 +212,7 @@ function ResourceSummaryTable({
       <Table<TableData>
         data={data}
         columns={uniqueColumns}
-        hoverColor={getColor('tailwind.blue.50')}
+        hoverColor={getColor('tailwind.purple.50')}
         alignEndLastColumn={Object.keys(actions ?? {}).length > 0}
         {...tableProps}
       />

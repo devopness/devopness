@@ -17,7 +17,7 @@ const actionStatusToColor = {
   failed: 'tailwind.red.500',
   queued: 'tailwind.blue.600',
   pending: 'tailwind.yellow.600',
-  skipped: 'tailwind.gray.400',
+  skipped: 'tailwind.gray.600',
   waiting: 'tailwind.yellow.600',
   completed: 'tailwind.green.600',
   'in-progress': 'tailwind.blue.600',

@@ -55,7 +55,7 @@ export default {
       control: 'select',
       options: [
         'tailwind.red.500',
-        'tailwind.gray.600',
+        'tailwind.blue.800',
         'tailwind.purple.500',
       ],
     },

@@ -170,11 +170,11 @@ const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
   return {
     badge: {
       bgColor: isProjectOwner
-        ? getColor('tailwind.gray.500')
+        ? getColor('tailwind.slate.600')
         : getColor('tailwind.orange.400'),
       textColor: isProjectOwner
         ? getColor('tailwind.white')
-        : getColor('tailwind.gray.500'),
+        : getColor('tailwind.slate.600'),
     },
     label,
     onClick: navigateTo('/projects'),

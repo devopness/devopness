@@ -33,9 +33,9 @@ export const getStatusTabColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Failed:
       return getColor('tailwind.red.200')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.gray.200')
+      return getColor('tailwind.indigo.100')
     default:
-      return getColor('tailwind.gray.200')
+      return getColor('tailwind.indigo.100')
   }
 }
 
@@ -52,9 +52,9 @@ export const getBorderColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Failed:
       return getColor('tailwind.red.300')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.gray.300')
+      return getColor('tailwind.purple.300')
     default:
-      return getColor('tailwind.gray.200')
+      return getColor('tailwind.indigo.100')
   }
 }
 
@@ -71,9 +71,9 @@ export const getIconColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Failed:
       return getColor('tailwind.red.500')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.gray.400')
+      return getColor('tailwind.gray.600')
     default:
-      return getColor('tailwind.gray.200')
+      return getColor('tailwind.indigo.100')
   }
 }
 
@@ -94,7 +94,7 @@ export const Crumb = styled.span<CrumbProps>`
   background-color: ${(props) =>
     props?.focusInCrumb && getStatusTabColor(props.status)};
   font-size: 14px;
-  color: ${getColor('tailwind.gray.600')};
+  color: ${getColor('tailwind.blue.800')};
   padding: 16px 30px 16px 30px;
   position: relative;
   transition: background-color 0.3s;
@@ -150,7 +150,7 @@ export const ModuleText = styled.span`
   grid-area: title;
   font-size: 14px;
   font-weight: bold;
-  color: ${getColor('tailwind.gray.600')};
+  color: ${getColor('tailwind.blue.800')};
 `
 
 export const SubModuleTextContainer = styled.div`

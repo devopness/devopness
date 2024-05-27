@@ -6,7 +6,7 @@ import { styled } from '@mui/material/styles'
 import { getColor } from 'src/helpers/theme'
 
 const Label = styled(FormLabel)`
-  color: ${() => getColor('tailwind.gray.600')};
+  color: ${() => getColor('tailwind.blue.800')};
   font-family: Roboto;
   font-size: 13px;
   font-style: normal;
@@ -14,7 +14,7 @@ const Label = styled(FormLabel)`
 
   // This is workaround for MUI Bug, more info in this issue https://github.com/mui/material-ui/issues/32132
   &.Mui-focused {
-    color: ${() => getColor('tailwind.gray.600')};
+    color: ${() => getColor('tailwind.blue.800')};
   }
 
   &.Mui-error {

@@ -32,6 +32,6 @@ export const QuestionIcon = styled(BsQuestionCircleFill)`
   padding-bottom: 8px;
 
   &:hover {
-    fill: ${getColor('tailwind.gray.600')};
+    fill: ${getColor('tailwind.blue.800')};
   }
 `

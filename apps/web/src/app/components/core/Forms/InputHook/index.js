@@ -32,7 +32,7 @@ function Input({
             title={tooltipDescription}
             placement="bottom-end"
             styles={{
-              backgroundColor: getColor('tailwind.gray.600'),
+              backgroundColor: getColor('tailwind.blue.800'),
               color: getColor('white'),
             }}
           >

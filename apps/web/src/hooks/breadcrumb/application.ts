@@ -329,7 +329,7 @@ const getApplicationsBreadcrumb = (): BreadcrumbList[] => {
               color:
                 data.applicationSslState === 'active'
                   ? getColor('tailwind.green.600')
-                  : getColor('tailwind.gray.400'),
+                  : getColor('tailwind.gray.600'),
               label: 'ssl',
               disabled:
                 data.applicationSslState === 'inaccessible' ||

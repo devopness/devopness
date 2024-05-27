@@ -55,7 +55,7 @@ export const ReactSelect = styled(Select)`
     }
 
     .devopness__option {
-      color: ${getColor('tailwind.gray.600')};
+      color: ${getColor('tailwind.blue.800')};
       height: 46px;
 
       &--is-selected,

@@ -404,7 +404,7 @@ function CrudButtons({
               noPadding: true,
               buttonType: ButtonType.Borderless,
               icon: 'config',
-              color: getColor('tailwind.gray.400'),
+              color: getColor('tailwind.gray.600'),
               disabled:
                 isDefined(navigateButtons.settings.errors) ||
                 Object.keys(navigateButtons.settings).length === 0,
@@ -452,7 +452,7 @@ function CrudButtons({
         noPadding
         icon="edit"
         buttonType={ButtonType.Borderless}
-        color={getColor('tailwind.gray.400')}
+        color={getColor('tailwind.gray.600')}
         iconSize={SUBMENU_ICON_SIZE}
       />
       <GenericSubmenuButton

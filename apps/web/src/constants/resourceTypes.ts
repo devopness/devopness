@@ -178,15 +178,15 @@ const resourceTypeToColor = {
 
 const resourceTypeToBackgroundColor = {
   // ResourceType
-  application: 'tailwind.blue.50',
+  application: 'tailwind.purple.50',
   cronjob: 'tailwind.yellow.125',
-  daemon: 'tailwind.cyan.50',
+  daemon: 'tailwind.stone.50',
   network: 'tailwind.cyan.10',
   'network-rule': 'tailwind.orange.10',
   server: 'tailwind.cyan.100',
   service: 'tailwind.yellow.50',
   'ssh-key': 'tailwind.red.50',
-  'ssl-certificate': 'tailwind.blue.50',
+  'ssl-certificate': 'tailwind.purple.50',
   subnet: 'tailwind.cyan.10',
   'virtual-host': 'tailwind.blue.70',
   // DevopnessResourceType

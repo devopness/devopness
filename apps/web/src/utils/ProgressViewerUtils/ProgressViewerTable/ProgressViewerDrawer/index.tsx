@@ -77,12 +77,12 @@ const getStatusColor = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.Skipped:
       return {
         background: getColor('tailwind.white'),
-        borderLine: getColor('tailwind.gray.300'),
+        borderLine: getColor('tailwind.purple.300'),
       }
     default:
       return {
         background: getColor('tailwind.white'),
-        borderLine: getColor('tailwind.gray.300'),
+        borderLine: getColor('tailwind.purple.300'),
       }
   }
 }

@@ -43,6 +43,6 @@ export const CopyClipboard = styled.span`
 
   &:hover,
   &:focus {
-    color: ${getColor('tailwind.gray.600')};
+    color: ${getColor('tailwind.blue.800')};
   }
 `

@@ -47,7 +47,7 @@ const STATUS_LIST: StatusItem[] = [
   },
   {
     status: 'skipped',
-    color: 'tailwind.gray.400',
+    color: 'tailwind.gray.600',
     icon: 'skip',
   },
 ]
@@ -57,7 +57,7 @@ const getStatusColor = (
 ): StatusItem => {
   const defaultStatusObject = {
     icon: 'more',
-    color: 'tailwind.gray.200',
+    color: 'tailwind.indigo.100',
   }
   const statusObject = STATUS_LIST.find(
     ({ status }) => status === statusName

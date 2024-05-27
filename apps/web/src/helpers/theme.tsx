@@ -3,6 +3,7 @@ import React from 'react'
 import { get, omit } from 'lodash'
 import { css } from 'styled-components'
 
+import { isObjectKeyValidator } from 'src/utils/type-guards'
 import type { Flatten } from 'src/utils/type-guards'
 
 const breakpoints = {
@@ -25,154 +26,111 @@ const mediaQueryUpTo = (breakpoint: string, styles: string) => css`
 
 const theme = {
   colors: {
-    // The following properties do not follow the updated pattern, please avoid using it; use tailwind object below instead
-    // TODO: refactor all colors to tailwind pattern and fix all code usage
-    // Task: https://devopness.atlassian.net/browse/DVN-12974 (once done, remove the comments)
-    primary: '#786efd',
-    secondary: '#2e364e',
-    secondaryVariant: '#bdc4d3',
-    inputFontColor: '#afb8c9',
-    lightPrimary: '#786efd75',
-    running: '#f89532',
-
-    purple: '#786efd99',
-
-    success50: '#0CD356',
-    success10: '#EDF9EE',
-
-    progress50: '#FDB762',
-    progress40: '#FEE2C0',
-    progress10: '#FFF6EF',
-
-    failed50: '#FD595C',
-    failed40: '#FEBDBE',
-    failed10: '#FFE8E8',
-
-    gray50: '#9198A5',
-    gray35: '#4a526a',
-    gray30: '#828795',
-    gray20: '#E3E8F9',
-    gray10: '#72798f',
-    gray5: '#42495A',
-    gray: '#ABB4C5',
-    grayBackground: '#F5F6FF',
-
-    error: '#fd595c',
-    lightError: '#FFDEDE',
-    alert: '#fff793',
-    white: '#FFFFFF',
-    stroke: '#E3E8F9',
-    modalHeader: '#F3F7FE',
-    background: '#f8faff',
+    amber: {
+      800: '#a39015',
+      500: '#fab01c',
+      400: '#fdb762', // progress50
+      300: '#fdd88e',
+      200: '#fee2c0', // progress40
+      150: '#feebc6',
+      100: '#fff1e0', // progress20
+      50: '#fff6ef', // progress10
+      10: '#fffcf5',
+    },
+    black: '#000000',
+    blue: {
+      950: '#2e364e', // secondary
+      800: '#2e374e',
+      700: '#0064a5',
+      600: '#016ee9',
+      500: '#0496f5',
+      400: '#96c7fe',
+      300: '#b9daff',
+      100: '#dcecff',
+      50: '#e8f6ff',
+    },
+    brown: {
+      400: '#b5a7a2',
+      50: '#faf8f1', // lightService
+    },
+    cyan: {
+      800: '#537e8c',
+      400: '#00d7d7',
+      300: '#02e0d1',
+      200: '#e0f7fa', // lightRoles
+      100: '#ebfafb', // lightServer
+      50: '#f6fffe', // lightNetwork | lightSubnet
+    },
+    fuchsia: {
+      600: '#d000ff',
+      10: '#fdf5ff', // lightTeams
+    },
+    gray: {
+      900: '#42495a', // gray5
+      800: '#828795', // gray30
+      615: '#9198a5', // gray50
+      600: '#9196a4',
+      500: '#b0b3bc',
+      400: '#afb8c9', // inputFontColor
+      300: '#bdc4d3', // secondaryVariant
+      200: '#f3f7fe', // modalHeader
+    },
+    green: {
+      600: '#0cd356', // success50
+      300: '#9eedbb', // success40
+      200: '#b6f2cc',
+      150: '#cef6dd', // success20
+      100: '#edf9ee', // success10
+    },
+    indigo: {
+      100: '#f5f6ff', // grayBackground | lightProvider
+      50: '#f6f8ff', // navigationActiveSection
+      10: '#f8faff', // background
+    },
+    orange: {
+      700: '#f89532', // running
+      600: '#ff8700',
+      500: '#f8bf4d',
+      400: '#fdba62',
+      100: '#f6f4e7', // lightCronJob
+      50: '#fff6f0', // lightEnvironment
+      10: '#fff9f0', // lightNetworkRule
+    },
+    purple: {
+      800: '#786efd', // primary | purple (99%) | lightPrimary (75%)
+      400: '#cac7fc', // navigationActivePage
+      300: '#dfe4fd', // loadingSkeleton
+      275: '#dfe6ff',
+      250: '#e6ecff', // navigationHover
+      100: '#f2f1ff',
+      50: '#f2f2fa', // lightApplications
+    },
+    red: {
+      500: '#fd595c', // failed50 | error
+      450: '#ff6666',
+      400: '#f67771',
+      300: '#febdbe', // failed40
+      200: '#fecdce', // failed20
+      150: '#ffdede', // lightError
+      100: '#ffe8e8', // failed10
+      50: '#fff3f3', // lightSshKey
+    },
+    slate: {
+      600: '#4a526a', // gray35
+      450: '#72798f', // gray10
+      400: '#abb4c5', // gray
+      300: '#e3e8f9', // stroke | gray20
+    },
+    stone: {
+      100: '#f6f6f6',
+      50: '#edf2f3', // lightDaemon
+    },
     transparent: 'transparent',
-
-    lightEnvironment: '#FFF6F0',
-    lightTeams: '#FDF5FF',
-    lightApplications: '#f2f2fa',
-    lightRoles: '#e0f7fa',
-
-    loadingSkeleton: '#DFE4FD',
-
-    // NOTE: the object below follows a token syntax like TailwindCSS,
-    // and will be migrated to it in the future
-    //
-    // If tailwind was added, this object is deprecated
-    //
-    // Read more @ https://devopness.slab.com/posts/colors-vk528bbn
-    tailwind: {
-      black: '#000000',
-      blue: {
-        950: '#2e364e', // secondary
-        700: '#0064a5',
-        600: '#016ee9',
-        500: '#0496f5',
-        400: '#96c7fe',
-        300: '#b9daff',
-        200: '#dfe4fd',
-        150: '#dfe6ff',
-        100: '#dcecff',
-        75: '#e6ecff', // navigationHover
-        70: '#e8f6ff',
-        50: '#f2f2fa', // lightApplications
-        25: '#f5f6ff', // grayBackground | lightProvider
-        15: '#f6f8ff', // navigationActiveSection
-        10: '#f8faff', // background
-      },
-      brown: {
-        400: '#b5a7a2',
-      },
-      cyan: {
-        950: '#537e8c',
-        450: '#00d7d7',
-        350: '#02e0d1',
-        100: '#ebfafb', // lightServer
-        50: '#edf2f3', // lightDaemon
-        10: '#f6fffe', // lightNetwork | lightSubnet
-      },
-      fuchsia: {
-        600: '#d000ff',
-        10: '#fdf5ff', // lightTeams
-      },
-      gray: {
-        600: '#2e374e',
-        500: '#4a526a',
-        450: '#72798f',
-        425: '#9198a5', // gray50
-        400: '#9196a4', // gray30
-        375: '#abb4c5', // gray
-        350: '#b0b3bc',
-        300: '#dfe4fd',
-        250: '#e3e8f9', // stroke | gray20
-        200: '#f5f6ff',
-        100: '#f6f6f6',
-      },
-      green: {
-        600: '#0cd356', // success50
-        300: '#9eedbb', // success40
-        200: '#b6f2cc',
-        150: '#cef6dd', // success20
-        100: '#edf9ee', // success10
-      },
-      orange: {
-        600: '#ff8700',
-        500: '#f8bf4d',
-        400: '#fdba62',
-        50: '#fff6f0', // lightEnvironment
-        10: '#fff9f0', // lightNetworkRule
-      },
-      purple: {
-        500: '#786efd', // primary
-        400: '#cac7fc', // navigationActivePage
-        100: '#f2f1ff',
-        50: '#f2f2fa',
-      },
-      red: {
-        500: '#fd595c', // failed50 | error
-        450: '#ff6666',
-        400: '#f67771',
-        300: '#febdbe', // failed40
-        200: '#fecdce', // failed20
-        150: '#ffdede', // lightError
-        100: '#ffe8e8',
-        50: '#fff3f3', // lightSshKey
-      },
-      transparent: 'transparent',
-      white: '#ffffff',
-      yellow: {
-        700: '#a39015',
-        600: '#fab01c',
-        400: '#fdb762', // progress50
-        300: '#fdd88e',
-        250: '#fee2c0', // progress40
-        200: '#feebc6',
-        150: '#fff1e0', // progress20
-        125: '#f6f4e7', // lightCronJob
-        100: '#fffcf5',
-        50: '#faf8f1', // lightService
-      },
+    white: '#ffffff',
+    yellow: {
+      300: '#fff793', // alert
     },
   },
-
   counterColors: [
     '#786efd',
     '#fcc139',
@@ -206,41 +164,139 @@ const theme = {
 type ColorMapper = Flatten<typeof theme.colors>
 /**
  * Type of a Color, managed through theme helper
+ *
+ * TODO: remove deprecated colors after migration to new pattern is over
+ *
+ * 1. Remove mapper colorToNewColor
+ * 1. Remove tailwind prefix
+ *
+ * @see {@link https://devopness.atlassian.net/browse/DVN-12974 | DVN-12974}
  */
-type Color = keyof ColorMapper
-type DEPRECATED_Color = Exclude<Color, `tailwind.${string}`>
-type UPDATED_Color = Extract<Color, `tailwind.${string}`>
+type Color = `tailwind.${keyof ColorMapper}` | keyof typeof colorToNewColor
 /**
  * Type of a Font, managed through theme helper
  */
 type Font = keyof typeof theme.fonts
 
-interface GetColorParamsOptions {
-  /** @deprecated use of non `tailwind.*` keys to access colors */
-  (color: DEPRECATED_Color): ColorMapper[keyof ColorMapper]
-  (color: UPDATED_Color): ColorMapper[keyof ColorMapper]
-}
+/**
+ * Maps of Color from DEPRECATED_COLOR to UPDATE_COLOR
+ *
+ * This object is being used to migrate all colors to
+ * the updated format with minimal code changes
+ *
+ * @see {@link https://devopness.atlassian.net/browse/DVN-12974 | DVN-12974}
+ */
+const colorToNewColor = {
+  'tailwind.blue.200': 'tailwind.purple.300',
+  'tailwind.blue.150': 'tailwind.purple.275',
+  'tailwind.blue.75': 'tailwind.purple.250',
+  'tailwind.blue.70': 'tailwind.blue.50',
+  'tailwind.blue.25': 'tailwind.gray.200',
+  'tailwind.blue.15': 'tailwind.indigo.50',
+  'tailwind.blue.10': 'tailwind.indigo.10',
+  'tailwind.cyan.950': 'tailwind.cyan.800',
+  'tailwind.cyan.450': 'tailwind.cyan.400',
+  'tailwind.cyan.350': 'tailwind.cyan.300',
+  'tailwind.cyan.10': 'tailwind.cyan.50',
+  'tailwind.gray.450': 'tailwind.slate.450',
+  'tailwind.gray.425': 'tailwind.gray.615',
+  'tailwind.gray.375': 'tailwind.slate.400',
+  'tailwind.gray.350': 'tailwind.gray.500',
+  'tailwind.gray.250': 'tailwind.slate.300',
+  'tailwind.gray.100': 'tailwind.stone.100',
+  'tailwind.purple.500': 'tailwind.purple.800',
+  'tailwind.yellow.700': 'tailwind.amber.800',
+  'tailwind.yellow.600': 'tailwind.amber.500',
+  'tailwind.yellow.400': 'tailwind.amber.400',
+  'tailwind.yellow.300': 'tailwind.amber.300',
+  'tailwind.yellow.250': 'tailwind.amber.200',
+  'tailwind.yellow.200': 'tailwind.amber.150',
+  'tailwind.yellow.150': 'tailwind.amber.100',
+  'tailwind.yellow.125': 'tailwind.orange.100',
+  'tailwind.yellow.100': 'tailwind.amber.10',
+  'tailwind.yellow.50': 'tailwind.brown.50',
+  primary: 'tailwind.purple.800',
+  secondary: 'tailwind.blue.950',
+  secondaryVariant: 'tailwind.gray.300',
+  inputFontColor: 'tailwind.gray.400',
+  lightPrimary: 'tailwind.purple.800',
+  running: 'tailwind.orange.700',
+  purple: 'tailwind.purple.800',
+  success50: 'tailwind.green.600',
+  success10: 'tailwind.green.100',
+  progress50: 'tailwind.amber.400',
+  progress40: 'tailwind.amber.200',
+  progress10: 'tailwind.amber.50',
+  failed50: 'tailwind.red.500',
+  failed40: 'tailwind.red.300',
+  failed10: 'tailwind.red.100',
+  gray50: 'tailwind.gray.615',
+  gray35: 'tailwind.slate.600',
+  gray30: 'tailwind.gray.800',
+  gray20: 'tailwind.slate.300',
+  gray10: 'tailwind.slate.450',
+  gray5: 'tailwind.gray.900',
+  gray: 'tailwind.slate.400',
+  grayBackground: 'tailwind.indigo.100',
+  error: 'tailwind.red.500',
+  lightError: 'tailwind.red.150',
+  alert: 'tailwind.yellow.300',
+  white: 'tailwind.white',
+  stroke: 'tailwind.slate.300',
+  modalHeader: 'tailwind.gray.200',
+  background: 'tailwind.indigo.10',
+  transparent: 'tailwind.transparent',
+  lightEnvironment: 'tailwind.orange.50',
+  lightTeams: 'tailwind.fuchsia.10',
+  lightApplications: 'tailwind.purple.50',
+  lightRoles: 'tailwind.cyan.200',
+  loadingSkeleton: 'tailwind.purple.300',
+} as const
 
-// TODO: enable this implementation after transtitioning to new pattern
-//
-// * During transition, it is more important to have a deprecation warning
-// * than to see the returned hex value; and I could not use both function
-// * patterns at the same time: deprecate function signature and infer
-// * result from param
-//
-// function getColor<TColor extends Color>(color: TColor): ColorMapper[TColor] {
-//   return get(
-//     theme,
-//     `colors.${color}`,
-//     theme.colors.primary
-//   ) as unknown as ColorMapper[TColor]
-// }
+/**
+ * Removes tailwind prefix from string literal
+ *
+ * @see {@link https://devopness.atlassian.net/browse/DVN-12974 | DVN-12974}
+ */
+type RemoveTailwindPrefix<T extends string> = T extends `tailwind.${infer S}`
+  ? S
+  : T
 
-const getColor: GetColorParamsOptions = (color) =>
-  get(theme, `colors.${color}`, theme.colors.primary)
+/**
+ * Returns hex value for Color
+ *
+ * @see {@link https://devopness.atlassian.net/browse/DVN-12974 | DVN-12974}
+ */
+type ColorOrUpdatedColor<TColor extends Color> =
+  TColor extends keyof typeof colorToNewColor
+    ? ColorMapper[RemoveTailwindPrefix<(typeof colorToNewColor)[TColor]>]
+    : TColor extends keyof ColorMapper
+      ? ColorMapper[RemoveTailwindPrefix<TColor>]
+      : ColorMapper['purple.800']
 
-const getBgColor: GetColorParamsOptions = (color) =>
-  get(theme, `colors.${color}`, theme.colors.background)
+/**
+ * @returns typed getColor helper function
+ */
+const generateGetColor =
+  (defaultColor: Color) =>
+  <TColor extends Color>(key: TColor): ColorOrUpdatedColor<TColor> => {
+    const tailwindPrefixedColorName = isObjectKeyValidator(colorToNewColor)(key)
+      ? colorToNewColor[key]
+      : key
+    const colorName = tailwindPrefixedColorName.replace(
+      'tailwind.',
+      ''
+    ) as RemoveTailwindPrefix<typeof tailwindPrefixedColorName>
+
+    return get(
+      theme,
+      `colors.${colorName}`,
+      defaultColor
+    ) as unknown as ColorOrUpdatedColor<TColor>
+  }
+
+const getColor = generateGetColor('tailwind.purple.800')
+const getBgColor = generateGetColor('tailwind.indigo.10')
 
 const getCounterColor = (index: number) => {
   const colors = theme.counterColors
@@ -250,8 +306,8 @@ const getCounterColor = (index: number) => {
 }
 
 const getPropsColor =
-  (defaultColor: UPDATED_Color = 'tailwind.purple.500') =>
-  ({ color = defaultColor }: { color?: UPDATED_Color }) =>
+  (defaultColor: Color = 'tailwind.purple.800') =>
+  ({ color = defaultColor }: { color?: Color }) =>
     getColor(color)
 
 const getMiniCardBackground = (index: number) => {
@@ -262,8 +318,8 @@ const getMiniCardBackground = (index: number) => {
 }
 
 const getPropsBackground =
-  (defaultColor: UPDATED_Color = 'tailwind.blue.10') =>
-  ({ background = defaultColor }: { background?: UPDATED_Color }) =>
+  (defaultColor: Color = 'tailwind.indigo.10') =>
+  ({ background = defaultColor }: { background?: Color }) =>
     getBgColor(background)
 
 const getFont = (font: Font = 'robotoMontserrat') =>
@@ -280,7 +336,7 @@ const propsFilter =
 
 export default theme
 
-export type { UPDATED_Color as Color, DEPRECATED_Color }
+export type { Color }
 
 export {
   breakpoints,

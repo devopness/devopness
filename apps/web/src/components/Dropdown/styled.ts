@@ -63,7 +63,7 @@ export const Text = styled.span<StyledProps>`
   text-overflow: ellipsis;
   font-weight: 500;
   font-size: 14px;
-  color: ${({ color }) => getColor(color ?? 'tailwind.gray.600')};
+  color: ${({ color }) => getColor(color ?? 'tailwind.blue.800')};
 `
 
 export const ContentBadge = styled.span<StyledProps>`
@@ -81,7 +81,7 @@ export const ContentBadge = styled.span<StyledProps>`
   font-weight: bold;
   font-size: 14px;
   // margin: 0 5px;
-  color: ${getColor('tailwind.gray.600')};
+  color: ${getColor('tailwind.blue.800')};
 
   ${(props) => props?.bgColor && colorIcon}
 `

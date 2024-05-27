@@ -43,7 +43,7 @@ const Title = styled.span`
   font-size: 1rem;
   line-height: 1rem;
   font-weight: 600;
-  color: ${getColor('tailwind.gray.600')};
+  color: ${getColor('tailwind.blue.800')};
 `
 
 const Footer = Header
