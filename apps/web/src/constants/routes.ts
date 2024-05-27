@@ -313,6 +313,13 @@ const paths = {
         'edit',
       ]),
     },
+    applications: {
+      deployments: joinPaths([
+        'applications',
+        ':applicationId',
+        'deployments',
+      ]),
+    },
   },
 } as const
 

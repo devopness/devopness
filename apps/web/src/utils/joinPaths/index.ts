@@ -10,6 +10,7 @@ import type { SUPPORTED_OPERATIONS } from 'src/helpers/pageHelpUrl'
 type ValidPathSegment =
   | `:${Params}`
   | ResourceTypePlural
+  | 'deployments'
   | DevopnessResourceTypePlural
   | (typeof SUPPORTED_OPERATIONS)[number]
   | 'profile'

@@ -618,7 +618,7 @@ function Router() {
                     Component={SSL.RedirectToDetails}
                     fallback={<ViewDetailsLoading />}
                   />
-                  {/* Environment Resource Add routes */}
+                  {/* Environment Resource Mutate routes */}
                   {[
                     {
                       path: 'networks/:networkId/subnets/add',
@@ -633,12 +633,38 @@ function Router() {
                       Component: EnvironmentTeams.New,
                     },
                     { path: 'network-rules/add', Component: NetworkRules.New },
+                    {
+                      path: 'network-rules/:networkRuleId/edit',
+                      Component: NetworkRules.Edit,
+                    },
                     { path: 'servers/add', Component: Servers.New },
+                    {
+                      path: 'servers/:serverId/setup',
+                      Component: Servers.Setup,
+                    },
+                    { path: 'servers/:serverId/edit', Component: Servers.Edit },
                     { path: 'daemons/add', Component: Daemons.New },
+                    { path: 'daemons/:daemonId/edit', Component: Daemons.Edit },
                     { path: 'ssh-keys/add', Component: SSHKeys.New },
+                    {
+                      path: 'ssh-keys/:sshKeyId/edit',
+                      Component: SSHKeys.Edit,
+                    },
                     { path: 'services/add', Component: Services.New },
+                    {
+                      path: 'services/:serviceId/edit',
+                      Component: Services.Edit,
+                    },
                     { path: 'cronjobs/add', Component: CronJobs.New },
+                    {
+                      path: 'cronjobs/:cronJobId/edit',
+                      Component: CronJobs.Edit,
+                    },
                     { path: 'applications/add', Component: Applications.New },
+                    {
+                      path: 'applications/:applicationId/edit',
+                      Component: Applications.Edit,
+                    },
                     {
                       path: 'applications/:applicationId/ssl-certificates/add',
                       Component: SSL.New,
@@ -653,6 +679,16 @@ function Router() {
                       }
                     />
                   ))}
+                  {/** Application Deployments */}
+                  <RouteWrapper
+                    path={paths.environments.applications.deployments}
+                    Component={Deployments.Summary}
+                    fallback={
+                      <LoadingTable
+                        cells={loadingTableCells.application_deployments}
+                      />
+                    }
+                  />
                   {/** Actions */}
                   {paths.environments.actions.summary.map((path) => (
                     <RouteWrapper
@@ -733,187 +769,6 @@ function Router() {
                       fallback={<ViewDetailsLoading />}
                     />
                   ))}
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="network-rules"
-                  >
-                    <NotFound
-                      default
-                      subject="network rules"
-                    />
-                    <OpenedNetworkRuleWrapper path=":networkRuleId">
-                      <RouteWrapper
-                        path="edit"
-                        Component={NetworkRules.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </OpenedNetworkRuleWrapper>
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="servers"
-                  >
-                    <NotFound
-                      default
-                      subject="servers"
-                    />
-                    <OpenedServerWrapper path=":serverId">
-                      <RouteWrapper
-                        path="/setup/"
-                        Component={Servers.Setup}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                      <RouteWrapper
-                        path="/edit"
-                        Component={Servers.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </OpenedServerWrapper>
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="daemons"
-                  >
-                    <NotFound
-                      default
-                      subject="daemon"
-                    />
-                    <OpenedDaemonWrapper path=":daemonId">
-                      <RouteWrapper
-                        path="edit"
-                        Component={Daemons.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </OpenedDaemonWrapper>
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="ssh-keys"
-                  >
-                    <NotFound
-                      default
-                      subject="SSH key"
-                    />
-                    <OpenedSSHKeyWrapper path=":sshKeyId">
-                      <RouteWrapper
-                        path="/edit"
-                        Component={SSHKeys.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </OpenedSSHKeyWrapper>
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="services"
-                  >
-                    <NotFound
-                      default
-                      subject="service"
-                    />
-                    <OpenedServiceWrapper path=":serviceId">
-                      <RouteWrapper
-                        path="/edit"
-                        Component={NotFound}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </OpenedServiceWrapper>
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="cronjobs"
-                  >
-                    <NotFound
-                      default
-                      subject="cronjob"
-                    />
-                    <OpenedCronJobWrapper path=":cronJobId">
-                      <RouteWrapper
-                        path="edit"
-                        Component={CronJobs.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-                    </OpenedCronJobWrapper>
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="ssl-certificates"
-                  >
-                    <NotFound
-                      default
-                      subject="ssl-certificates"
-                    />
-                  </PrivateRouteWrapper>
-                  <PrivateRouteWrapper
-                    as={ProjectsWrapper}
-                    path="applications"
-                  >
-                    <NotFound
-                      default
-                      subject="application"
-                    />
-                    <OpenedApplicationWrapper path=":applicationId">
-                      <RouteWrapper
-                        path="edit"
-                        Component={Applications.Edit}
-                        fallback={
-                          <Container>
-                            <LoadingForm />
-                          </Container>
-                        }
-                      />
-
-                      <PrivateRouteWrapper
-                        as={ProjectsWrapper}
-                        path="deployments"
-                      >
-                        <NotFound
-                          default
-                          subject="deployments"
-                        />
-                        <ApplicationDeploymentsWrapper path="/">
-                          <RouteWrapper
-                            path="/"
-                            Component={Deployments.Summary}
-                            fallback={
-                              <LoadingTable
-                                cells={
-                                  loadingTableCells.application_deployments
-                                }
-                              />
-                            }
-                          />
-                        </ApplicationDeploymentsWrapper>
-                      </PrivateRouteWrapper>
-                    </OpenedApplicationWrapper>
-                  </PrivateRouteWrapper>
                 </OpenedEnvironmentWrapper>
               </PrivateRouteWrapper>
             </OpenedProjectWrapper>

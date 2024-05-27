@@ -100,6 +100,10 @@ function RunPipeline() {
     errorData,
     setErrorData,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [
+    isPipelineReadOnly,
+    setIsPipelineReadOnly,
+  ] = useState(!location.pathname.includes('run-pipeline'))
   const isApplication = pipelineResourceType === 'applications'
   const { currentPage } = usePagination()
   const { data: resourceTypeStatic, isLoading: isLoadingStaticResourceType } =
@@ -135,7 +139,7 @@ function RunPipeline() {
           // If the user has selected a source_{ref, type},
           // ignore last deploy data to avoid
           // rewritting user input
-          if(isDefined(formValues.source_ref || formValues.source_type)) return
+          if (isDefined(formValues.source_ref || formValues.source_type)) return
 
           const lastDeployment = lastLiveDeploymentActionData?.deployment
           if (!isDefined(lastDeployment)) return
@@ -198,6 +202,7 @@ function RunPipeline() {
     options: {
       onSuccess: ({ data }) => {
         if (!isDefined(operationName)) return
+        if (isDefined(useFormMethods.getValues().pipeline)) return
 
         type OperationNameRouteParam = KebabCase<Operation>
 
@@ -210,12 +215,18 @@ function RunPipeline() {
           ({ operation }) => operation === operationNameSnakeCase
         )
 
-        if (!isDefined(defaultPipeline)) return
+        if (!isDefined(defaultPipeline)) {
+          setIsPipelineReadOnly(false)
+          useFormMethods.setError('pipeline', {
+            message: `pipeline operation "${operationName}" not found`,
+            type: 'validate',
+          })
+          return
+        }
 
-        useFormMethods.setValue(
-          'pipeline',
-          formatPipelineToFormOption(defaultPipeline)
-        )
+        useFormMethods.reset({
+          pipeline: formatPipelineToFormOption(defaultPipeline),
+        })
       },
     },
   })
@@ -254,7 +265,7 @@ function RunPipeline() {
       label: 'Prepare',
       component: (
         <PrepareStep
-          isPipelineReadOnly={isDefined(operationName)}
+          isPipelineReadOnly={isPipelineReadOnly}
           pipelines={resourcePipelines}
           branches={repository?.branches}
           tags={repository?.tags}
@@ -301,6 +312,7 @@ function RunPipeline() {
             value: selectedOperation ?? '',
             borderColor: '',
           }}
+          disabledNext={isLoadingResourcePipelines}
         />
       </FormProvider>
     </Container>
