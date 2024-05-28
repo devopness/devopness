@@ -191,12 +191,24 @@ function LinkedResourceTable({
         String(rowData.id),
         'unlink'
       ),
-      manage: path.join(
-        location.pathname,
-        'linked-resources',
-        'link',
-        resourceTypePlural
-      ),
+      manage:
+        /**
+         * This is a temporary fix, subnets will be moved to a first level environment resource type
+         *
+         * After that change, remove this hotfix
+         */
+        resourceTypePlural !== 'subnets'
+          ? path.join(
+              location.pathname,
+              'linked-resources',
+              'link',
+              resourceTypePlural
+            )
+          : joinPaths([
+              location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId',
+              'subnets',
+              'add',
+            ]),
     } as const satisfies {
       [action in typeof action]?: string
     }
@@ -276,7 +288,7 @@ function LinkedResourceTable({
       emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
       schema={tableSchema}
       actions={{
-        manage: showManageButton,
+        manage: showManageButton || resourceTypePlural === 'subnets',
         deploy: true,
         unlink: showManageButton,
       }}

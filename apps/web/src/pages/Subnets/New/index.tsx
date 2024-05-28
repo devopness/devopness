@@ -23,6 +23,7 @@ import useCredential from 'src/services/hooks/credential'
 import { useNetwork } from 'src/services/hooks/network/network'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 interface SubnetNewForm {
   cloudProvider: OptionProps<SdkModels.CloudProviderOptionsRelation>
@@ -118,7 +119,14 @@ function SubnetNew({ networkId }: SubnetNewProps) {
       value: 'private',
     },
   ]
-  const returnToSubnets = () => navigate('../')
+  const returnToSubnets = () =>
+    navigate(
+      joinPaths([
+        location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId/subnets/add',
+        '../../',
+        '#subnets',
+      ])
+    )
 
   const onSubmit: SubmitHandler<SubnetNewForm> = ({
     credential,
