@@ -136,10 +136,10 @@ function RunPipeline() {
         onSuccess: ({ data: repository }) => {
           const formValues = useFormMethods.getValues()
 
-          // If the user has selected a source_{ref, type},
-          // ignore last deploy data to avoid
+          // If the user has selected a source_ref (e.g: commit hash,
+          // main branch, beta tag) ignore last deploy data to avoid
           // rewritting user input
-          if (isDefined(formValues.source_ref || formValues.source_type)) return
+          if (isDefined(formValues.source_ref)) return
 
           const lastDeployment = lastLiveDeploymentActionData?.deployment
           if (!isDefined(lastDeployment)) return
@@ -151,6 +151,10 @@ function RunPipeline() {
             repository.tags.find(
               (tag) => tag.name === lastDeployment.source_ref
             )
+
+          // If the user has selected a source_ref different from last deployment
+          // ignore last deployment data
+          if (formValues.source_type?.value !== lastDeployment.source_type) return
 
           useFormMethods.setValue('source_type', {
             label:
