@@ -113,7 +113,7 @@ function RunStep({
           content={
             <ContentValue>
               {`Operation: `}
-              {pipeline.operation}
+              {pipeline.operation_human_readable}
             </ContentValue>
           }
           icon="devices"

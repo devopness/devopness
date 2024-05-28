@@ -24,11 +24,12 @@ import { isDefined } from 'src/utils/type-guards'
 
 type PrepareStepFormData = {
   pipeline: NestedValue<
-    OptionProps<{
-      name: string
-      id: number
-      operation: string
-    }>
+    OptionProps<
+      Pick<
+        SdkModels.PipelineRelation,
+        'id' | 'name' | 'operation' | 'operation_human_readable'
+      >
+    >
   >
   source_type?: NestedValue<
     OptionProps<(typeof deployVariables)[number]['name']>

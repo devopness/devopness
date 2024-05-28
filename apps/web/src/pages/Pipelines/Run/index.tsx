@@ -95,7 +95,7 @@ function RunPipeline() {
     useFormMethods.watch('pipeline') as
       | RunPipelineFormData['pipeline']
       | undefined
-  )?.value.operation
+  )?.value.operation_human_readable
   const [
     errorData,
     setErrorData,
