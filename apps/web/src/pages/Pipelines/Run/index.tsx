@@ -91,11 +91,11 @@ function RunPipeline() {
         pipelineResourceType as ':subResourceType',
         pipelineResourceId as ':subResourceId',
       ])
-  const selectedOperation = (
+  const selectedPipeline = (
     useFormMethods.watch('pipeline') as
       | RunPipelineFormData['pipeline']
       | undefined
-  )?.value.operation_human_readable
+  )?.value
   const [
     errorData,
     setErrorData,
@@ -109,7 +109,7 @@ function RunPipeline() {
   const { data: resourceTypeStatic, isLoading: isLoadingStaticResourceType } =
     useStaticResourceType(pipelineResourceType)
   const operationStatic = resourceTypeStatic?.supported_operations?.find(
-    ({ operation }) => operation === selectedOperation
+    ({ operation }) => operation === selectedPipeline?.operation
   )
   const deployVariable = operationStatic?.pipeline_settings?.variables?.find(
     ({ name }) => name === 'source_ref'
@@ -313,7 +313,7 @@ function RunPipeline() {
           error={errorData}
           confirmButton={{
             backgroundColor: '',
-            value: selectedOperation ?? '',
+            value: selectedPipeline?.operation_human_readable ?? '',
             borderColor: '',
           }}
           disabledNext={isLoadingResourcePipelines}
