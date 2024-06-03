@@ -9,7 +9,7 @@ import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import { ButtonsGrid } from './styled'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Input } from 'src/components/Forms'

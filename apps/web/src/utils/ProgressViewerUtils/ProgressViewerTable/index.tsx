@@ -11,7 +11,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import ProgressViewerDrawer from './ProgressViewerDrawer'
 import { FlexContainer, DrawerContainer } from './styled'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import Link from 'src/components/Link'

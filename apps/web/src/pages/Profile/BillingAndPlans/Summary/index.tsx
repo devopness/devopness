@@ -5,7 +5,7 @@ import type { NavigateFn, RouteComponentProps } from '@reach/router'
 import path from 'path'
 
 import { FieldWrapper, Italic, MultipleFieldWrapper } from './styled'
-import loadingTableCells from 'src/assets/static/loadingTableCells'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Input, Alert } from 'src/components/Forms'

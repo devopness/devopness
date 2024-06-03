@@ -3,7 +3,7 @@ import type { Column } from 'react-table'
 
 import path from 'path'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'

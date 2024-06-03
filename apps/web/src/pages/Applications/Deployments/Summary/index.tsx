@@ -5,7 +5,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button from 'src/components/Button'
 import { SourceAndHash } from 'src/components/SourceAndHash'

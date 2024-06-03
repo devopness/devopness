@@ -4,7 +4,7 @@ import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
 import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
 
-import loadingTableCells from 'src/assets/static/loadingTableCells'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'
