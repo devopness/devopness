@@ -129,7 +129,7 @@
     "parcel-plugin-bundle-visualiser": "^1.2.0",
     "path-browserify": "^1.0.0",
     "prettier": "^3.2.5",
-    "prettier-plugin-multiline-arrays": "^3.0.4",
+    "prettier-plugin-multiline-arrays": "^3.0.6",
     "react-docgen-typescript": "^2.2.2",
     "react-docgen-typescript-loader": "^3.7.2",
     "react-docgen-typescript-plugin": "^0.7.1",

@@ -38,6 +38,15 @@
     run-time-assertions "^1.0.0"
     type-fest "^4.12.0"
 
+"@augment-vir/common@^28.1.0":
+  version "28.1.0"
+  resolved "https://registry.yarnpkg.com/@augment-vir/common/-/common-28.1.0.tgz#56d5395d05ee0bf529076fc0d6fdace6479b668e"
+  integrity sha512-tI4bWn0y00sblWrp0fcDuF2aVxhXhaUb0/eHbTK07eR7qp0O5Yi4pufxyblEKX93B1yEbPsWqrkbX57LdER6MQ==
+  dependencies:
+    browser-or-node "^2.1.1"
+    run-time-assertions "^1.0.0"
+    type-fest "^4.12.0"
+
 "@babel/code-frame@^7.0.0", "@babel/code-frame@^7.10.4", "@babel/code-frame@^7.12.13", "@babel/code-frame@^7.22.13", "@babel/code-frame@^7.5.5", "@babel/code-frame@^7.8.3":
   version "7.22.13"
   resolved "https://registry.yarnpkg.com/@babel/code-frame/-/code-frame-7.22.13.tgz#e3c1c099402598483b7a8c46a721d1038803755e"
@@ -14964,12 +14973,12 @@ prelude-ls@^1.2.1:
   resolved "https://registry.yarnpkg.com/prelude-ls/-/prelude-ls-1.2.1.tgz#debc6489d7a6e6b0e7611888cec880337d316396"
   integrity sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==
 
-prettier-plugin-multiline-arrays@^3.0.4:
-  version "3.0.4"
-  resolved "https://registry.yarnpkg.com/prettier-plugin-multiline-arrays/-/prettier-plugin-multiline-arrays-3.0.4.tgz#c9744d005f34718476643a284a7d42dd584e0cb5"
-  integrity sha512-Oj9ZfEisLOF0did1CGXXQLTA0WEChT2pfI06pNA1PbvWqbys9a5xoys6DoZlDL+Uio0uW1XwKZkeKMAkG1EEfQ==
+prettier-plugin-multiline-arrays@^3.0.6:
+  version "3.0.6"
+  resolved "https://registry.yarnpkg.com/prettier-plugin-multiline-arrays/-/prettier-plugin-multiline-arrays-3.0.6.tgz#6608f46457d1372585088172d6ec26740d362f6c"
+  integrity sha512-FrWVa7MoDQo9b5XoLPrqIDClb0k+O8wOIsIr1DutRXhcerLY8PfIe/yYeTVD/vpRISkSXCBEYmj5Voe0wb5dEQ==
   dependencies:
-    "@augment-vir/common" "^23.3.4"
+    "@augment-vir/common" "^28.1.0"
     proxy-vir "^1.0.0"
 
 "prettier@>=2.2.1 <=2.3.0":
