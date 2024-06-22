@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
-// This importation path is a workaround on a problem addressed on this github issue:
-// https://github.com/framer/motion/issues/1525
-import { AnimatePresence } from 'framer-motion/dist/framer-motion'
+import { AnimatePresence } from 'framer-motion'
 
 import type { DropdownOption } from '../Dropdown'
 import Crumb from './Crumb'

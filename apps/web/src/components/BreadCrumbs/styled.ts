@@ -1,7 +1,5 @@
 import styled from 'styled-components'
-// This importation path is a workaround on a problem addressed on this github issue:
-// https://github.com/framer/motion/issues/1525
-import { motion } from 'framer-motion/dist/framer-motion'
+import { motion } from 'framer-motion'
 
 import { getColor } from 'src/helpers/theme'
 
