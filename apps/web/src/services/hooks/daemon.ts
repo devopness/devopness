@@ -1,6 +1,4 @@
-import { useState } from 'react'
-
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -12,7 +10,10 @@ const fetcher = async (daemonId: number) =>
 
 function useDaemon(daemonId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
     daemonId
       ? [
           daemonId,
@@ -37,9 +38,10 @@ function useDaemon(daemonId?: number, options: SWRConfiguration = {}) {
     )
   }
   return {
-    data: data?.data as SdkModels.Daemon,
+    data: data?.data,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
+    error,
     isValidating,
     isRemoving: isMutating,
     isSubmitting: isMutating,
@@ -48,4 +50,5 @@ function useDaemon(daemonId?: number, options: SWRConfiguration = {}) {
   }
 }
 
+export { useDaemon }
 export default useDaemon

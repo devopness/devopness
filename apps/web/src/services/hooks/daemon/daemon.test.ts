@@ -122,8 +122,8 @@ describe('Daemon', () => {
 
     await act(() =>
       daemon.current.create(
-        1,
         {
+          environmentId: 1,
           name: 'Daemon',
           command: 'Command',
           process_count: 1,
@@ -177,8 +177,8 @@ describe('Daemon', () => {
     })
     await act(() =>
       daemon.current.create(
-        1,
         {
+          environmentId: 1,
           name: 'Daemon',
           command: 'Command',
           process_count: 1,
@@ -230,7 +230,6 @@ describe('Daemon', () => {
 
     await act(() =>
       daemon.current.update(
-        1,
         {
           id: 1,
           name: 'Daemon Edited',
@@ -282,7 +281,6 @@ describe('Daemon', () => {
 
     await act(() =>
       daemon.current.update(
-        1,
         {
           id: 1,
           name: 'Daemon Edited',
