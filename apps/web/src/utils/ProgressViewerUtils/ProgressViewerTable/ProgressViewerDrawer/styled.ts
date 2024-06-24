@@ -35,8 +35,9 @@ export const DrawerBody = styled.div`
 
 export const DrawerTitle = styled.h2`
   font-family: ${getFont('robotoDefault')};
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: #2e364e;
   margin: 0px;
+  text-transform: uppercase;
 `

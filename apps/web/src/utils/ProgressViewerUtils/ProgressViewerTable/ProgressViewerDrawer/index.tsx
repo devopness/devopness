@@ -171,6 +171,11 @@ function ListCards({ relatedActions }: ListCardsProps) {
           showIndicator
           showViewButton
           showActionButton
+          titleProps={{
+            style: {
+              fontSize: '14px',
+            },
+          }}
         />
       ))}
     </React.Fragment>
@@ -192,7 +197,7 @@ function ProgressViewerDrawer({ active, actionData }: DrawerContainerProps) {
   return (
     <DrawerContainer active={active}>
       <DrawerHeader>
-        <DrawerTitle>Related Actions</DrawerTitle>
+        <DrawerTitle>related actions</DrawerTitle>
       </DrawerHeader>
       <DrawerBody>
         <ListCards relatedActions={relatedActions} />

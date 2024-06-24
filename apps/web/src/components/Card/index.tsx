@@ -23,6 +23,7 @@ import { getColor } from 'src/helpers/theme'
 interface CardProps {
   id?: string
   title: string
+  titleProps?: Pick<React.HTMLProps<HTMLSpanElement>, 'style'>
   avatarWrapperBackgroundColor: string
   headerBackgroundColor?: string
   headerBorderBottomColor?: string
@@ -70,7 +71,7 @@ function Card(props: CardProps) {
               title={props.title}
               enableOnlyWithEllipsisPoints
             >
-              <Title>{props.title}</Title>
+              <Title {...props.titleProps}>{props.title}</Title>
             </Tooltip>
           </EllipsisColor>
           <Indicator
