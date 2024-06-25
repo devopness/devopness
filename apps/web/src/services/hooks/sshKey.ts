@@ -1,24 +1,26 @@
-import { useState } from 'react'
-
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (sshKeyId: number) =>
-  devopnessApi.sshKeys.getSshKey(sshKeyId)
+const fetcher = (sshKeyId: number) => devopnessApi.sshKeys.getSshKey(sshKeyId)
 
-function useSshKey(sshKeyId?: number, options: SWRConfiguration = {}) {
+function useSshKey(
+  sshKeyId?: number,
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
+) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { data, error, isValidating, mutate } = useSWR(
-    sshKeyId
-      ? [
-          sshKeyId,
-          `/sshKey/${sshKeyId}`,
-        ]
-      : undefined,
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    handleFetchSWR(isDefined(sshKeyId), [
+      sshKeyId,
+      `ssh-keys/${sshKeyId}`,
+    ]),
     fetcher,
     options
   )
@@ -36,13 +38,71 @@ function useSshKey(sshKeyId?: number, options: SWRConfiguration = {}) {
     )
   }
 
+  const create = async (
+    sshKeyData: Parameters<
+      typeof devopnessApi.environments.sshKeys.addEnvironmentSshKey
+    >[1] & {
+      environmentId?: number
+    },
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.environments.sshKeys.addEnvironmentSshKey
+        >
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    const { environmentId, ...sshKeyCreateData } = sshKeyData
+    if (!isDefined(environmentId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.environments.sshKeys.addEnvironmentSshKey(
+          environmentId,
+          sshKeyCreateData
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  const update = async (
+    sshKeyData: Omit<
+      Parameters<typeof devopnessApi.sshKeys.updateSshKey>[1],
+      'id'
+    > & {
+      id?: number
+    },
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.sshKeys.updateSshKey>>
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    const { id: sshKeyId, ...sshKeyUpdateData } = sshKeyData
+    if (!isDefined(sshKeyId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.sshKeys.updateSshKey(sshKeyId, {
+          id: sshKeyId,
+          ...sshKeyUpdateData,
+        }),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
-    data: data?.data as SdkModels.SshKey,
+    data: data?.data,
     isLoading: !error && !data,
     isError: error,
     isValidating,
     isSubmitting: isMutating,
     isRemoving: isMutating,
+    isMutating,
+    create,
+    update,
     remove,
     mutate,
   }

@@ -36,7 +36,6 @@ export interface InitialStateRoot {
   servers: InitialStateServers
   staticData: any
   profile: any
-  sshKeys: any
   actions: any
   daemons: any
   cronJobs: any

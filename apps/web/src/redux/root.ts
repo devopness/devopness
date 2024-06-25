@@ -6,7 +6,6 @@ import * as applications from '../app/redux/applications'
 import * as daemons from '../app/redux/daemons'
 import * as profile from '../app/redux/profile'
 import * as projects from '../app/redux/projects'
-import * as sshKeys from '../app/redux/ssh-keys'
 import * as ssl from '../app/redux/ssl'
 import * as staticData from '../app/redux/static-data'
 import * as configFiles from '../redux/configuration-files'
@@ -34,7 +33,6 @@ export const initialState: InitialStateRoot = {
   servers: servers.initialState,
   staticData: staticData.initialState,
   profile: profile.initialState,
-  sshKeys: sshKeys.initialState,
   actions: actions.initialState,
   daemons: daemons.initialState,
   cronJobs: cronJobs.initialState,
@@ -59,7 +57,6 @@ const combinedReducer = combineReducers({
   servers: servers.reducer,
   staticData: staticData.reducer,
   profile: profile.reducer,
-  sshKeys: sshKeys.reducer,
   actions: actions.reducer,
   daemons: daemons.reducer,
   cronJobs: cronJobs.reducer,
@@ -91,7 +88,6 @@ export const rootEpic = combineEpics(
   servers.epics,
   staticData.epics,
   profile.epics,
-  sshKeys.epics,
   cronJobs.epics,
   actions.epics,
   daemons.epics,
