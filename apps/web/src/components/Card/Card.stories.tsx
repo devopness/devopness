@@ -70,9 +70,7 @@ export default {
   render: (args) => (
     <Container>
       <Card
-        onClickAction={() => {
-          alert('action button clicked')
-        }}
+        actionButtonUrl="#edit"
         actionButton="edit"
         title="Card"
         avatarWrapperBackgroundColor="primary"

@@ -16,7 +16,6 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -36,12 +35,6 @@ interface ListCardsProps {
 }
 
 function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
-  const { navigate } = useLocation()
-
-  const handleNavigateTo = (modulePath: string) => () => {
-    navigate(modulePath)
-  }
-
   const indicatorElement = isLoadingCount
     ? iconLoader('loading', 2, 'tailwind.gray.600')
     : undefined
@@ -65,7 +58,7 @@ function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
           indicator={indicatorElement ?? environmentModule.indicator}
           indicatorColor={indicatorColor}
           viewUrl={environmentModule.pathRight}
-          onClickAction={handleNavigateTo(environmentModule.pathLeft)}
+          actionButtonUrl={environmentModule.pathLeft}
           icon={environmentModule.icon}
           actionButton="add"
           hideSubtitle

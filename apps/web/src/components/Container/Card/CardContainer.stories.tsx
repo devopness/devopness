@@ -25,7 +25,7 @@ const Template: Story<TemplateArgs> = ({ amount }) => {
         ...Array(amount),
       ].map(() => (
         <Card
-          onClickAction={() => {}}
+          actionButtonUrl="#edit"
           actionButton="edit"
           showIndicator
           indicator={3}

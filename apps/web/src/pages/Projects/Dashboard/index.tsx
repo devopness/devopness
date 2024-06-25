@@ -55,9 +55,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
             actionButton="add"
             showViewButton
-            onClickAction={() =>
-              navigate(`/projects/${projectId}/environments/add/`)
-            }
+            actionButtonUrl={`/projects/${projectId}/environments/add/`}
             viewUrl={joinPaths([
               '/',
               'projects',
@@ -80,7 +78,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             avatarWrapperBackgroundColor={getColor('tailwind.fuchsia.600')}
             actionButton="add"
             showViewButton
-            onClickAction={() => navigate(`/projects/${projectId}/teams/add/`)}
+            actionButtonUrl={`/projects/${projectId}/teams/add/`}
             viewUrl={joinPaths([
               '/',
               'projects',
@@ -100,7 +98,7 @@ function Dashboard({ projectId }: DashboardProjectsProps) {
             avatarWrapperBackgroundColor={getColor('tailwind.cyan.450')}
             actionButton="add"
             showViewButton
-            onClickAction={() => navigate(`/projects/${projectId}/roles/add/`)}
+            actionButtonUrl={`/projects/${projectId}/roles/add/`}
             viewUrl={joinPaths([
               '/',
               'projects',

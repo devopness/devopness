@@ -35,7 +35,7 @@ interface CardProps {
   showViewButton?: boolean
   icon?: IconType
   viewUrl?: string
-  onClickAction?: (event: React.MouseEvent<HTMLButtonElement>) => void
+  actionButtonUrl?: string
   hideSubtitle?: boolean
   actionButton?: IconType
   actionButtonTooltip?: string
@@ -56,48 +56,57 @@ function Card(props: CardProps) {
         headerBackgroundColor={props.headerBackgroundColor}
         headerBorderBottomColor={props.headerBorderBottomColor}
       >
-        <Grid singleLineGrid={props.hideSubtitle}>
-          <AvatarWrapper
-            avatarWrapperBackgroundColor={props.avatarWrapperBackgroundColor}
-          >
-            {props.icon ? (
-              iconLoader(props.icon, 23, getColor('white'))
-            ) : (
-              <LetterAvatar>{props.title.charAt(0).toUpperCase()}</LetterAvatar>
-            )}
-          </AvatarWrapper>
-          <EllipsisColor>
+        <Link
+          to={props.viewUrl}
+          style={{
+            width: '100%',
+          }}
+          hideUnderline
+        >
+          <Grid singleLineGrid={props.hideSubtitle}>
+            <AvatarWrapper
+              avatarWrapperBackgroundColor={props.avatarWrapperBackgroundColor}
+            >
+              {props.icon ? (
+                iconLoader(props.icon, 23, getColor('white'))
+              ) : (
+                <LetterAvatar>
+                  {props.title.charAt(0).toUpperCase()}
+                </LetterAvatar>
+              )}
+            </AvatarWrapper>
+            <EllipsisColor>
+              <Tooltip
+                title={props.title}
+                enableOnlyWithEllipsisPoints
+              >
+                <Title {...props.titleProps}>{props.title}</Title>
+              </Tooltip>
+            </EllipsisColor>
+            <Indicator
+              color={props.indicatorColor}
+              visible={props.showIndicator}
+            >
+              {handleIndicator(props.indicator)}
+            </Indicator>
             <Tooltip
-              title={props.title}
+              title={`${props.subtitle}`}
               enableOnlyWithEllipsisPoints
             >
-              <Title {...props.titleProps}>{props.title}</Title>
+              <Subtitle>{props.subtitle}</Subtitle>
             </Tooltip>
-          </EllipsisColor>
-          <Indicator
-            color={props.indicatorColor}
-            visible={props.showIndicator}
-          >
-            {handleIndicator(props.indicator)}
-          </Indicator>
-          <Tooltip
-            title={`${props.subtitle}`}
-            enableOnlyWithEllipsisPoints
-          >
-            <Subtitle>{props.subtitle}</Subtitle>
-          </Tooltip>
-        </Grid>
+          </Grid>
+        </Link>
       </Header>
       <Footer showActionButton={props.showActionButton}>
         {props.showActionButton && (
           <Tooltip
             title={props.actionButtonTooltip || props.actionButton || ''}
           >
-            <IconContent
-              visible={!!props.showActionButton}
-              onClick={props.onClickAction}
-            >
-              {iconLoader(props.actionButton, 20, getColor('gray50'))}
+            <IconContent visible={!!props.showActionButton}>
+              <Link to={props.actionButtonUrl}>
+                {iconLoader(props.actionButton, 20, getColor('gray50'))}
+              </Link>
             </IconContent>
           </Tooltip>
         )}
