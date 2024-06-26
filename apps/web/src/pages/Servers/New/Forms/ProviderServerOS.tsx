@@ -5,6 +5,7 @@ import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 import { useProjects } from 'src/app/redux/projects'
 import { useStaticData } from 'src/app/redux/static-data'
 import { Input, Label, Select, Text } from 'src/components/Forms'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useEnvironments } from 'src/redux/environments'
 import { servers } from 'src/services/devopness'
@@ -170,7 +171,15 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
         </FieldWrapper>
       </MultipleFieldWrapper>
 
-      <Label value={textDefinitions.input.name.label} />
+      <Label
+        value={textDefinitions.input.name.label}
+        helpValue={`
+          The name of your ${label.server.singular}.
+          We recommend using the following format: \`${label.project.capitalized} name + ${label.environment.capitalized} name\`.
+          Adding a suffix can help ensure uniqueness.
+          This is a naming suggestion, you can choose the name as you prefer.
+        `}
+      />
       <Input
         type="text"
         name="servername"
@@ -181,7 +190,9 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
         value="Hostname"
         help
         helpValue={`
-          The hostname must not contain spaces, underscores, accented characters or uppercase letters.
+          The hostname set in the Linux operating system to uniquely identify the server.
+          Hostname is automatically generated from the \`Name\` field as it must not
+          contain spaces, underscores, accented characters, or uppercase letters.
         `}
       />
       <Input

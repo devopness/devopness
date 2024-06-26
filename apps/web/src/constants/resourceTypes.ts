@@ -1,9 +1,11 @@
 import { SdkModels } from '@devopness/sdk-js'
+import { camelCase } from 'lodash'
 
 import { formatTextToSingular } from 'src/helpers/format'
 import type { IconType } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import type {
+  CamelCase,
   Singularize,
   SnakeCase,
   TypeGuardReadonlyArray,
@@ -309,6 +311,45 @@ const environmentResourceTypePluralOptions = [
   'network-rules',
 ] as const satisfies ResourceTypePlural[]
 
+/**
+ * Pre-computed lower cased resource type human readable values
+ *
+ * @example
+ *
+ * resourceTypeHumanReadable.application.singular // => 'application'
+ *
+ * @see {src/constants/resourceTypes.ts:formatResourceTypePluralToHumanReadable}
+ * @see {src/constants/resourceTypes.ts:resourceTypePluralToHumanReadablePlural}
+ */
+const resourceTypeHumanReadable = (
+  Object.keys(
+    resourceTypePluralToHumanReadablePlural
+  ) as (keyof typeof resourceTypePluralToHumanReadablePlural)[]
+).reduce(
+  (humanReadableObj, resourceTypePlural) => ({
+    ...humanReadableObj,
+    [formatTextToSingular(
+      camelCase(resourceTypePlural) as CamelCase<typeof resourceTypePlural>
+    )]: {
+      capitalized: formatResourceTypePluralToHumanReadable(resourceTypePlural),
+      singular:
+        formatResourceTypePluralToHumanReadable(
+          resourceTypePlural
+        ).toLowerCase(),
+      plural:
+        resourceTypePluralToHumanReadablePlural[
+          resourceTypePlural
+        ].toLowerCase(),
+    },
+  }),
+  {} as Record<
+    CamelCase<
+      Singularize<keyof typeof resourceTypePluralToHumanReadablePlural>
+    >,
+    { singular: string; plural: string; capitalized: string }
+  >
+)
+
 export type {
   ResourceType,
   ResourceTypePlural,
@@ -322,6 +363,7 @@ export {
   resourceTypeToBackgroundColor,
   formatResourceTypePluralToSingular,
   formatResourceTypePluralToHumanReadable,
+  resourceTypeHumanReadable,
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralOptions,
   formatResourceTypePluralToGetEnvironmentResponse,
