@@ -22,8 +22,9 @@ export type LinkProps = Omit<
   target?: '_blank' | '_self'
   isExternalUrl?: boolean
   hideUnderline?: boolean
+  hideUnderlineOnHover?: boolean
   hideExternalUrlIcon?: boolean
-} & Partial<Pick<StyledLinkProps, 'showUnderlineOnHover'>>
+}
 
 export default function Link({
   target,
@@ -38,7 +39,7 @@ export default function Link({
   tabIndex = undefined,
   isExternalUrl = false,
   hideUnderline = false,
-  showUnderlineOnHover = false,
+  hideUnderlineOnHover = false,
   hideExternalUrlIcon = false,
   ...props
 }: LinkProps) {
@@ -54,7 +55,7 @@ export default function Link({
         color={color}
         rel={rel || 'noopener noreferrer'}
         showUnderline={!hideUnderline}
-        showUnderlineOnHover={showUnderlineOnHover}
+        showUnderlineOnHover={!hideUnderlineOnHover}
         {...props}
       >
         {children ?? to}
@@ -75,7 +76,7 @@ export default function Link({
       target={target}
       rel={rel}
       showUnderline={!hideUnderline}
-      showUnderlineOnHover={showUnderlineOnHover}
+      showUnderlineOnHover={!hideUnderlineOnHover}
       {...props}
     >
       {children}

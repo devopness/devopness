@@ -57,7 +57,10 @@ const usePipeline = (
 ) => {
   const { notifyError } = useNotifications()
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
     pipelineId
       ? [
           `pipelines/${pipelineId}/`,
@@ -182,7 +185,8 @@ const usePipeline = (
     data: data?.data as SdkModels.Pipeline,
     isLoading: !error && !data,
     isValidating,
-    isError: error,
+    isError: !!error,
+    error,
     isUpdating: isMutating,
     isSubmitting: isMutating,
     mutate,

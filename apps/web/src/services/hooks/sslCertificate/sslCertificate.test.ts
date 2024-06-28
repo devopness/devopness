@@ -1,9 +1,8 @@
 import '@testing-library/jest-dom'
 
-import { useState } from 'react'
-
 import { act, renderHook } from '@testing-library/react-hooks'
-import useSWR, { SWRHook } from 'swr'
+import type { SWRHook } from 'swr'
+import useSWR from 'swr'
 import { ReduxProviderWrapper } from 'tests-utils/custom-render'
 
 import { useSslCertificate } from './sslCertificate'
@@ -58,8 +57,8 @@ describe('Team member', () => {
       wrapper: ReduxProviderWrapper,
     })
 
-    expect(sslCertificate.current.error.message).toBe('Team member not found')
-    expect(sslCertificate.current.error.status).toBe(404)
+    expect(sslCertificate.current.error?.message).toBe('Team member not found')
+    expect(sslCertificate.current.error?.status).toBe(404)
     expect(sslCertificate.current.isError).toBeTruthy()
     expect(sslCertificate.current.isLoading).toBeFalsy()
     expect(sslCertificate.current.sslCertificate).toBeUndefined()

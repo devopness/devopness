@@ -11,10 +11,9 @@ import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
 
 type BuildAndDeployFormData = {
+  root_directory?: string
   build_command?: string
   install_dependencies_command?: string
-  entrypoint: string
-  listening_address?: string
 } & Pick<StackStepFormData, 'programming_language'>
 
 interface BuildAndDeployStepProps {
@@ -82,26 +81,44 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
     staticApplicationsDefaultCommands?.build ?? []
   const installDependenciesCommandDefaultOptions =
     staticApplicationsDefaultCommands?.dependencies ?? []
-  const isRequiredListeningAddress =
-    currentValues.programming_language?.value.requires_daemon || false
 
   return (
     <>
       <Text
         title="Define build configuration"
         subTitle={`
-        Inform how to gather and build the resources into your application to start
-        it in the way you want it.
-      `}
+          Provide the necessary directory path and commands to gather
+          and build resources into your application according to your
+          preferences.
+        `}
+      />
+
+      <Label
+        key="root_directory_label"
+        value="Root directory"
+        isOptional
+        helpValue={`
+          The directory where your application's
+          source code is located.
+        `}
+      />
+      <Input
+        type="text"
+        key="root_directory"
+        name="root_directory"
+        placeholder="/src"
+        error={formState.errors?.root_directory}
+        inputref={register({ required: false })}
       />
 
       <Label
         key="install_dependencies_command_label"
         value="Install dependencies command"
-        help
         helpValue={`
-        Indicates command that Devopness must execute to install application dependencies.
-      `}
+          The command that Devopness must execute
+          to install the necessary dependencies
+          for your application.
+        `}
       />
       <ControlledAutocomplete
         key="install_dependencies_command"
@@ -115,10 +132,11 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       <Label
         key="build_command_label"
         value="Build command"
-        help
         helpValue={`
-        The command that should be executed once during deployment to build the source code and get the application in a ready state.
-      `}
+          The command that should be executed once during
+          deployment to build the source code and get the
+          application in a ready state.
+        `}
       />
       <ControlledAutocomplete
         key="build_command"
@@ -127,44 +145,6 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         error={formState.errors?.build_command}
         defaultValue={application?.build_command ?? undefined}
         placeholder="npm run build"
-      />
-
-      <Label
-        key="entrypoint_label"
-        value="Entrypoint"
-        help
-        helpValue={`
-        Usually, in static applications, an index file is used.
-        However, depending on your app's structure, you may use a custom startup command or a custom file.
-      `}
-      />
-      <Input
-        type="text"
-        key="entrypoint"
-        name="entrypoint"
-        placeholder="e.g.: index.js or server.js or index.php or my-site.wsgi:application"
-        error={formState.errors?.entrypoint}
-        inputref={register({ required: true })}
-        defaultValue={application?.entrypoint}
-      />
-
-      <Label
-        key="listening_address_label"
-        isOptional={!isRequiredListeningAddress}
-        value="Private listening address"
-        helpValue={`
-        Combination of IP address and listen port of your application
-        that will be configured in the web server
-      `}
-      />
-      <Input
-        type="text"
-        key="listening_address"
-        name="listening_address"
-        placeholder="http://000.000.000.00:8080"
-        error={formState.errors?.listening_address}
-        inputref={register({ required: isRequiredListeningAddress })}
-        defaultValue={application?.listening_address}
       />
     </>
   )

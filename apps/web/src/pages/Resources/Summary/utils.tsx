@@ -8,6 +8,8 @@ import Link from 'src/components/Link'
 import { SourceAndHash } from 'src/components/SourceAndHash'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
+import { DetailsContent } from 'src/components/ViewDetails'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -19,32 +21,73 @@ import {
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
+import { getColor, getFont, getMiniCardBackground } from 'src/helpers/theme'
 import type { UseResourceListData } from 'src/hooks/useResourceList'
-import { formatDateTime } from 'src/utils/timeFormatters'
+import { resourceDataToDetails } from 'src/pages/Resources/Details/helpers'
 import { isDefined } from 'src/utils/type-guards'
+
+function DefaultResourceIcon({ char }: { char: string }) {
+  return (
+    <div
+      style={{
+        width: '12px',
+        height: '12px',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRadius: '5px',
+      }}
+    >
+      <span
+        style={{
+          fontSize: '12px',
+          fontWeight: '700',
+          fontFamily: getFont('robotoDefault'),
+          color: getColor('secondary'),
+          textTransform: 'uppercase',
+        }}
+      >
+        {char.toLowerCase()}
+      </span>
+    </div>
+  )
+}
 
 function ResourceName({
   resourceType,
   name,
   detailsPageUrl,
+  hideDefaultResourceIcon = false,
 }: {
   resourceType: ResourceTypePlural | DevopnessResourceTypePlural
   name: string | undefined
   detailsPageUrl: string
+  hideDefaultResourceIcon?: boolean
 }) {
   if (!isDefined(name)) {
     return undefined
   }
 
+  const icon =
+    resourceTypeToIcon[formatResourceTypePluralToSingular(resourceType)] ||
+    (!hideDefaultResourceIcon ? (
+      <DefaultResourceIcon char={name.at(0) ?? EMPTY_CONTENT} />
+    ) : undefined)
+
   return (
     <CellWrapper
-      icon={
-        resourceTypeToIcon[formatResourceTypePluralToSingular(resourceType)]
+      icon={icon}
+      iconBackgroundColor={
+        resourceType !== 'projects'
+          ? getColor(
+              resourceTypeToColor[
+                formatResourceTypePluralToSingular(resourceType)
+              ]
+            )
+          : getMiniCardBackground(
+              name.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0)
+            )
       }
-      iconBackgroundColor={getColor(
-        resourceTypeToColor[formatResourceTypePluralToSingular(resourceType)]
-      )}
       value={
         <Tooltip
           title={name}
@@ -172,13 +215,8 @@ function ResourceCurrentVersion(resource: UseResourceListData[number]) {
 
   return (
     <SourceAndHash
-      {...lastLiveDeployment.action_data}
-      tooltipOptions={{
-        title: isDefined(lastLiveDeployment.completed_at)
-          ? `Deployed at: ${formatDateTime(lastLiveDeployment.completed_at)}`
-          : undefined,
-      }}
       maxDisplayCharacters={8}
+      {...lastLiveDeployment.action_data}
     />
   )
 }
@@ -280,15 +318,57 @@ function ResourceDirection(resource: UseResourceListData[number]) {
   return undefined
 }
 
+function resourceSummaryToDetails<
+  Name extends keyof typeof resourceDataToDetails,
+>(fieldName: Name, resource: Record<Name, any>) {
+  const props = resourceDataToDetails[fieldName](resource as any)
+
+  if (!isDefined(props)) return undefined
+
+  const { label: _, ...status } = props
+
+  return <DetailsContent {...status} />
+}
+
+const ResourceLastActionStatus = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('last_action_status', resource as any)
+
+const EnvironmentTypeHumanReadable = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('type', resource as any)
+
+const ResourceCreatedByUser = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('created_by_user', resource as any)
+
+const ResourceSslCertificate = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('active', {
+    active:
+      'ssl_certificate' in resource
+        ? resource.ssl_certificate?.active
+        : undefined,
+  })
+
 function ResourceStatus(resource: UseResourceListData[number]) {
-  if ('active' in resource) {
-    return resource.active ? 'Active' : 'Inactive'
+  if ('active' in resource || 'ssl_certificate_status' in resource) {
+    return resourceSummaryToDetails('active', {
+      active:
+        'active' in resource
+          ? resource.active
+          : resource.ssl_certificate_status === 'active',
+    })
   }
 
   if ('status_human_readable' in resource) {
     return resource.status_human_readable
   }
 
+  return undefined
+}
+
+function ResourceVirtualHosts(resource: UseResourceListData[number]) {
+  if ('virtual_hosts' in resource) {
+    if (!isDefined(resource.virtual_hosts)) return undefined
+    return 'Enabled'
+  }
   return undefined
 }
 
@@ -324,6 +404,11 @@ export {
   ResourceProtocol,
   ResourceDirection,
   ResourceStatus,
+  ResourceLastActionStatus,
+  ResourceSslCertificate,
+  ResourceVirtualHosts,
+  EnvironmentTypeHumanReadable,
+  ResourceCreatedByUser,
   getResourceId,
   getResourceProjectId,
   getResourceTeam,

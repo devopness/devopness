@@ -20,13 +20,10 @@ import type { BreadcrumbGenerator } from 'src/hooks/breadcrumb'
 import {
   breadcrumbFetchOptions,
   getPipelineIdFromParams,
+  getVariableIdFromParams,
   getStaticData,
 } from 'src/hooks/breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
-import {
-  getVariableIdFromParams,
-  useApplicationBreadcrumb,
-} from 'src/hooks/breadcrumb/application'
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
 import { breadcrumb as cloudProviderBreadcrumbs } from 'src/hooks/breadcrumb/cloudProvider'
 import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
@@ -115,20 +112,6 @@ const useBreadcrumbGeneration = () => {
 
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
-  useApplicationBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'applications',
-        'pipelines',
-        'variables',
-        'files',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
   useNetworkBreadcrumb(
     filterParams(params, {
       collection: 'environments',
@@ -151,7 +134,6 @@ type breadcrumbResourceType = Parameters<
 
 const IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES = [
   'networks',
-  'applications',
 ] as const satisfies ResourceTypePlural[]
 
 const BREADCRUMBS = notFoundBreadcrumbs.concat(
@@ -410,7 +392,7 @@ function useBreadcrumb() {
     ?.split('/')
     .at(0)
   const resources = useResource({
-    resourceType: resourceTypePluralFromUrl,
+    resourceTypePlural: resourceTypePluralFromUrl,
     resourceId: int(resourceIdFromUrl),
   })
   const resource = isObjectKeyValidator(resources)(resourceTypePluralFromUrl)

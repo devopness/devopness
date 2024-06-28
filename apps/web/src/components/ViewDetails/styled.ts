@@ -13,13 +13,13 @@ export const Container = styled.div`
 
 export const DetailViewSection = styled.div`
   grid-column: 2 / 3;
+  padding-bottom: 1rem;
   border-bottom: 1px solid ${getColor('tailwind.gray.250')};
 `
 
 export const LineWrapper = styled.div`
   display: flex;
   align-items: center;
-  min-height: 42px;
 `
 
 export const Title = styled.h3`
@@ -31,7 +31,7 @@ export const Title = styled.h3`
   color: ${getColor('tailwind.blue.800')};
 `
 
-export const Paragraph = styled.p`
+export const Paragraph = styled.div`
   display: flex;
   font-family: ${getFont('robotoDefault')};
   font-size: 13px;
@@ -40,6 +40,7 @@ export const Paragraph = styled.p`
 `
 
 export const Label = styled.label`
+  display: flex;
   white-space: nowrap;
   color: ${getColor('tailwind.gray.375')};
   text-transform: capitalize;

@@ -109,6 +109,45 @@ function ResourceSummaryTable({
                 accept
               </Button>
             </ConditionalComponent>
+            <ConditionalComponent
+              condition={isDefined(actions?.['team-memberships'])}
+            >
+              <Button
+                type="button"
+                typeSize="medium"
+                onClick={() => {
+                  navigateCallback('team-memberships', row.original)
+                }}
+                disabled={!actions?.['team-memberships']}
+              >
+                team memberships
+              </Button>
+            </ConditionalComponent>
+            <ConditionalComponent condition={isDefined(actions?.invitations)}>
+              <Button
+                type="button"
+                typeSize="medium"
+                buttonType={ButtonType.OutlinedSecondary}
+                onClick={() => {
+                  navigateCallback('invitations', row.original)
+                }}
+                disabled={!actions?.invitations}
+              >
+                invitations
+              </Button>
+            </ConditionalComponent>
+            <ConditionalComponent condition={isDefined(actions?.members)}>
+              <Button
+                type="button"
+                typeSize="medium"
+                onClick={() => {
+                  navigateCallback('members', row.original)
+                }}
+                disabled={!actions?.members}
+              >
+                members
+              </Button>
+            </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.deploy)}>
               <Tooltip
                 title={disabledDeployTooltipMessage ?? ''}

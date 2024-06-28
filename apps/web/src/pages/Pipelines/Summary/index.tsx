@@ -96,6 +96,7 @@ function PipelinesSummaryTable({
             'pipelines',
             String(data.id) as ':pipelineId',
           ]),
+          hideDefaultResourceIcon: true,
         }),
         operation_type: data.operation_human_readable,
         created_at: formatDateTime(data.created_at),

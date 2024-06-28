@@ -62,6 +62,7 @@ function Card(props: CardProps) {
             width: '100%',
           }}
           hideUnderline
+          hideUnderlineOnHover
         >
           <Grid singleLineGrid={props.hideSubtitle}>
             <AvatarWrapper

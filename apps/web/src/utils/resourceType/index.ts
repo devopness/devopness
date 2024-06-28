@@ -50,6 +50,7 @@ function getResourceNameUrl(
   resourceData: UseResourceData | UseResourceListData[number]
 ) {
   if (!isDefined(resourceData)) return undefined
+
   /**
    * TODO: remove after DVN-14167 is completed
    * @see {@link https://devopness.atlassian.net/browse/DVN-14167 | DVN-14167}
@@ -57,20 +58,25 @@ function getResourceNameUrl(
   if ('domain_name' in resourceData) {
     return `http://${resourceData.domain_name}`
   }
+
   /**
    * TODO: replace this with isValidUrl(resourceData.name) ? `http://${resourceData.name}` : undefined
    *
    * Ideal solution would validate if resourceData.name is valid URL (IP or Name based)
    *
-   * For now, this condition validates if resourceData is virtual-host data and uses
+   * For now, this condition validates if resourceData is virtual-host or ssl-certificate data and uses
    * resourceData.name without further validation
    *
-   * This relies on the fact that 'forward_server_address' is a field exclusive to virtual
-   * host resource type, not found in other resource types
-  if ('forward_server_address' in resourceData) {
+   * This relies on the fact that 'application_listen_address' is a field exclusive to virtual
+   * host resource type and 'issuer' is a field exclusive to ssl-certificate resource type, not found
+   * in other resource types
+   */
+  if (
+    'application_listen_address' in resourceData ||
+    'issuer' in resourceData
+  ) {
     return `http://${resourceData.name}`
   }
-   */
   return undefined
 }
 

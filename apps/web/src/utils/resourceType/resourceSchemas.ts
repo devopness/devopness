@@ -3,6 +3,8 @@ import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
+import type { resourceDataToDetails } from 'src/pages/Resources/Details/helpers'
+import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type SchemaSupportedResourceTypes =
   | ResourceTypePlural
@@ -11,19 +13,33 @@ type SchemaSupportedResourceTypes =
       'actions' | 'targets' | 'steps' | 'linked-resources'
     >
 /**
- * Resource schemas used to know which columns should be rendered
+ * Resource schemas used to know which columns should be rendered on summary page
  * To render a nem column to a resource type, it's necessary to add a new entry in this object
  */
 const RESOURCE_SCHEMAS = {
-  projects: [],
-  environments: [],
-  teams: [],
-  'ssl-certificates': [],
+  projects: [
+    { name: 'name' },
+    { name: 'created_by_user', header: 'owner' },
+  ],
+  environments: [
+    { name: 'name' },
+    { name: 'type_human_readable', header: 'type' },
+  ],
+  teams: [
+    { name: 'name' },
+  ],
+  'ssl-certificates': [
+    { name: 'name' },
+    { name: 'issuer_human_readable', header: 'issuer' },
+    { name: 'active', header: 'status' },
+    { name: 'last_action_status' },
+  ],
   applications: [
     { name: 'name' },
     { name: 'stack' },
     { name: 'repository' },
     { name: 'current_version' },
+    { name: 'last_action_status' },
   ],
   pipelines: [
     { name: 'name' },
@@ -31,7 +47,7 @@ const RESOURCE_SCHEMAS = {
     { name: 'updated_at' },
   ],
   variables: [
-    { name: 'key' },
+    { name: 'name', header: 'key' },
     { name: 'value' },
     { name: 'target' },
     { name: 'created_at' },
@@ -41,9 +57,10 @@ const RESOURCE_SCHEMAS = {
     { name: 'created_at' },
   ],
   servers: [
-    { name: 'hostname' },
-    { name: 'provider' },
+    { name: 'name', header: 'hostname' },
+    { name: 'provider_name_human_readable', header: 'provider' },
     { name: 'ip_address' },
+    { name: 'last_action_status' },
   ],
   'network-rules': [
     { name: 'name' },
@@ -51,37 +68,44 @@ const RESOURCE_SCHEMAS = {
     { name: 'port' },
     { name: 'protocol' },
     { name: 'direction' },
+    { name: 'last_action_status' },
   ],
   cronjobs: [
     { name: 'name' },
     { name: 'command' },
-    { name: 'frequency' },
+    { name: 'pattern', header: 'frequency' },
     { name: 'run_as_user' },
+    { name: 'last_action_status' },
   ],
   'ssh-keys': [
     { name: 'name' },
     { name: 'fingerprint' },
+    { name: 'last_action_status' },
   ],
   daemons: [
     { name: 'name' },
     { name: 'command' },
     { name: 'run_as_user' },
+    { name: 'last_action_status' },
   ],
   services: [
     { name: 'name' },
     { name: 'version' },
+    { name: 'last_action_status' },
   ],
   networks: [
     { name: 'name' },
-    { name: 'provider' },
+    { name: 'provider_name_human_readable', header: 'provider' },
     { name: 'region' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
+    { name: 'last_action_status' },
   ],
   subnets: [
     { name: 'name' },
-    { name: 'region_zone', header: 'region / zone' },
+    { name: 'region', header: 'region / zone' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
     { name: 'type' },
+    { name: 'last_action_status' },
   ],
   roles: [
     { name: 'name' },
@@ -93,11 +117,11 @@ const RESOURCE_SCHEMAS = {
   ],
   'cloud-providers': [
     { name: 'name' },
-    { name: 'provider' },
+    { name: 'provider_name_human_readable', header: 'provider' },
   ],
   'source-providers': [
     { name: 'name' },
-    { name: 'provider' },
+    { name: 'provider_name_human_readable', header: 'provider' },
   ],
   invitations: [
     { name: 'email' },
@@ -116,14 +140,87 @@ const RESOURCE_SCHEMAS = {
   ],
   'virtual-hosts': [
     { name: 'name' },
-    { name: 'type' },
+    { name: 'type_human_readable', header: 'type' },
     { name: 'root_directory' },
-    { name: 'forward_server_address', header: 'application listening address' },
+    { name: 'application_listen_address' },
+    { name: 'ssl_certificate' },
+    { name: 'last_action_status' },
   ],
-} satisfies {
-  [label in SchemaSupportedResourceTypes]: NonNullable<
-    ResourceSummaryTableProps['schema']
+} as const satisfies Record<
+  SchemaSupportedResourceTypes,
+  NonNullable<
+    Array<
+      ResourceSummaryTableProps['schema'][number] & {
+        name: keyof typeof resourceDataToDetails
+      }
+    >
   >
+>
+
+/**
+ * Resource fields to be rendered on details page not defined in RESOURCE_SCHEMAS
+ */
+const RESOURCE_DETAILS_EXTRA_FIELDS = {
+  applications: [
+    'virtual_hosts',
+    'daemons',
+  ],
+  servers: [
+    'region',
+    'os_version_code',
+    'port',
+    'max_parallel_actions',
+    'status',
+  ],
+  'network-rules': [
+    'auto_generated',
+  ],
+  cronjobs: [
+    'auto_generated',
+  ],
+  daemons: [
+    'working_directory',
+    'process_count',
+    'auto_generated',
+  ],
+  services: [
+    'description',
+    'auto_generated',
+  ],
+  files: [
+    'value',
+  ],
+} as const satisfies {
+  [label in SchemaSupportedResourceTypes]?: (keyof typeof resourceDataToDetails)[]
 }
 
-export { RESOURCE_SCHEMAS }
+/**
+ * Resource fields used to know which fields should be rendered on details page
+ *
+ * Merges RESOURCE_SCHEMAS & RESOURCE_DETAILS_EXTRA_FIELDS
+ */
+const RESOURCE_FIELDS = Object.entries(RESOURCE_SCHEMAS).reduce(
+  (
+    resourceDetailsSection,
+    [
+      resourceTypePlural,
+      fields,
+    ]
+  ) => ({
+    ...resourceDetailsSection,
+    [resourceTypePlural]: [
+      ...fields.map(({ name }) => name),
+      ...(isObjectKeyValidator(RESOURCE_DETAILS_EXTRA_FIELDS)(
+        resourceTypePlural
+      )
+        ? RESOURCE_DETAILS_EXTRA_FIELDS[resourceTypePlural]
+        : []),
+    ].filter((name) => name !== 'updated_at' && name !== 'created_at'),
+  }),
+  {} as Record<
+    SchemaSupportedResourceTypes,
+    (keyof typeof resourceDataToDetails)[]
+  >
+)
+
+export { RESOURCE_SCHEMAS, RESOURCE_FIELDS }

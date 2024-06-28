@@ -10,21 +10,38 @@ import {
   Text,
 } from './styled'
 import CopyToClipboard from 'src/components/CopyToClipboard'
+import { QuestionIcon } from 'src/components/Forms/Label/styled'
 import Link from 'src/components/Link'
 import { ToggleContent } from 'src/components/ToggleContent'
+import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
 
 type DetailsContentProps = {
-  label: string
-  value: string | number | boolean | null | undefined
-  icon?: IconType
-  url?: string
+  label?: string
+  value: React.ReactNode
+  icon?:
+    | IconType
+    | {
+        name: IconType
+        size?: number
+        color?: string
+        tooltip?: string
+      }
+  url?: string | React.ComponentPropsWithoutRef<typeof Link>
+  isResourceUrl?: boolean
   copyToClipboard?: boolean
   hidden?: boolean
+  tooltip?:
+    | string
+    | {
+        label?: string
+        value?: string
+      }
 }
 
 function DetailsContent({
@@ -34,6 +51,8 @@ function DetailsContent({
   icon,
   copyToClipboard,
   hidden,
+  isResourceUrl = false,
+  tooltip,
 }: DetailsContentProps) {
   const isBoolean = typeof value === 'boolean'
   const formattedValue = (() => {
@@ -42,39 +61,100 @@ function DetailsContent({
   })()
 
   return (
-    <Paragraph>
-      <Label className="translate">
-        {label}
-        {isBoolean ? '?' : ':'}
-      </Label>
-      {isDefined(icon) && <>{iconLoader(icon)}</>}
-      <ToggleContent
-        isSensitiveContent={hidden}
-        showWarning
-      >
-        {isDefined(url) ? (
-          <Link
-            target="_blank"
-            style={{
-              wordBreak: 'break-all',
-            }}
-            isExternalUrl
-            to={url}
-          >
-            {value}
-          </Link>
-        ) : (
+    <ConditionalWrapper
+      condition={typeof tooltip === 'string'}
+      wrapper={(children) => (
+        <Tooltip title={typeof tooltip === 'string' ? tooltip : undefined}>
+          {children}
+        </Tooltip>
+      )}
+    >
+      <Paragraph>
+        {isDefined(label) && (
+          <Label className="translate">
+            {label}
+            {typeof tooltip === 'object' && isDefined(tooltip.label) && (
+              <Tooltip
+                title={tooltip.label}
+                placement="right-start"
+                styles={{
+                  color: getColor('tailwind.white'),
+                }}
+                style={{
+                  padding: '0 2px',
+                  height: '16px',
+                }}
+              >
+                <QuestionIcon />
+              </Tooltip>
+            )}
+            {isBoolean ? '?' : ':'}
+          </Label>
+        )}
+        {isDefined(icon) && (
           <ConditionalWrapper
-            condition={copyToClipboard}
+            condition={typeof icon === 'object' && isDefined(icon.tooltip)}
             wrapper={(children) => (
-              <CopyToClipboard id={label}>{children}</CopyToClipboard>
+              <Tooltip
+                title={typeof icon === 'object' ? icon.tooltip ?? '' : ''}
+              >
+                {children}
+              </Tooltip>
             )}
           >
-            <Text className="translate">{formattedValue ?? EMPTY_CONTENT}</Text>
+            {typeof icon === 'string' && <>{iconLoader(icon)}</>}
+            {typeof icon === 'object' && (
+              <>{iconLoader(icon.name, icon.size, icon.color)}</>
+            )}
           </ConditionalWrapper>
         )}
-      </ToggleContent>
-    </Paragraph>
+        <ToggleContent
+          isSensitiveContent={hidden}
+          showWarning
+        >
+          {isDefined(url) ? (
+            <Link
+              target="_blank"
+              style={{
+                wordBreak: 'break-all',
+                marginRight: 'auto',
+              }}
+              isExternalUrl={!isResourceUrl}
+              to={typeof url === 'string' ? url : undefined}
+              {...(typeof url === 'object' ? url : undefined)}
+            >
+              {value}
+            </Link>
+          ) : (
+            <ConditionalWrapper
+              condition={copyToClipboard}
+              wrapper={(children) => (
+                <CopyToClipboard id={String(label)}>{children}</CopyToClipboard>
+              )}
+            >
+              <Text className="translate">
+                {formattedValue ?? EMPTY_CONTENT}
+              </Text>
+            </ConditionalWrapper>
+          )}
+        </ToggleContent>
+        {typeof tooltip === 'object' && isDefined(tooltip.value) && (
+          <Tooltip
+            title={tooltip.value}
+            placement="right-start"
+            styles={{
+              color: getColor('tailwind.white'),
+            }}
+            style={{
+              padding: '0 2px',
+              height: '16px',
+            }}
+          >
+            <QuestionIcon />
+          </Tooltip>
+        )}
+      </Paragraph>
+    </ConditionalWrapper>
   )
 }
 
@@ -100,23 +180,30 @@ function ViewDetails({ data }: ViewDetailsProps) {
           }
         >
           {section.label && (
-            <LineWrapper>
-              <Title className="translate">{section.label}</Title>
-            </LineWrapper>
+            <>
+              <LineWrapper>
+                <Title className="translate">{section.label}</Title>
+              </LineWrapper>
+              <div style={{ padding: '1rem 0' }} />
+            </>
           )}
-          {section.items.map((item) => (
-            <LineWrapper
-              key={`row${item.label}`}
-              className="translate"
-            >
-              <DetailsContent {...item} />
-            </LineWrapper>
-          ))}
+          <div
+            style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}
+          >
+            {section.items.map((item) => (
+              <LineWrapper
+                key={`row${item.label}`}
+                className="translate"
+              >
+                <DetailsContent {...item} />
+              </LineWrapper>
+            ))}
+          </div>
         </DetailViewSection>
       ))}
     </Container>
   )
 }
 
-export { ViewDetails }
+export { ViewDetails, DetailsContent }
 export type { Details }

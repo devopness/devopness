@@ -14,11 +14,16 @@ import {
   ResourceProvider,
   ResourceRegion,
   ResourceRepository,
+  ResourceSslCertificate,
+  ResourceVirtualHosts,
   ResourceStack,
   ResourceStatus,
+  ResourceLastActionStatus,
   getResourceId,
   getResourceProjectId,
   getResourceTeam,
+  EnvironmentTypeHumanReadable,
+  ResourceCreatedByUser,
 } from './utils'
 import { Alert } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -56,6 +61,7 @@ const USER_EXCLUSIVE_RESOURCES = [
   'cloud-providers',
   'source-providers',
   'user-team-invitations',
+  'projects',
 ] as const satisfies Array<keyof ReturnType<typeof useResourceList>>
 
 const OWNER_EXCLUSIVE_RESOURCES = [
@@ -181,10 +187,13 @@ function ResourcesSummary() {
       return
     }
 
-    const basePath = joinPaths([
+    const projectDetailsPath = joinPaths([
       '/',
       'projects',
       String(projectId) as ':projectId',
+    ])
+    const resourceSummaryPath = joinPaths([
+      projectDetailsPath,
       'environments',
       String(environmentId) as ':environmentId',
       resourceType,
@@ -192,14 +201,32 @@ function ResourcesSummary() {
 
     const actionPathMapper = {
       deploy: joinPaths([
-        basePath,
+        resourceSummaryPath,
         String(rowData.id) as ':resourceId',
         'run-pipeline',
       ]),
       remove: joinPaths([
-        basePath,
+        resourceSummaryPath,
         String(rowData.id) as ':resourceId',
         'remove',
+      ]),
+      'team-memberships': joinPaths([
+        projectDetailsPath,
+        'environments',
+        String(rowData.id) as ':environmentId',
+        'team-memberships',
+      ]),
+      invitations: joinPaths([
+        projectDetailsPath,
+        'teams',
+        String(rowData.id) as ':teamId',
+        'invitations',
+      ]),
+      members: joinPaths([
+        projectDetailsPath,
+        'teams',
+        String(rowData.id) as ':teamId',
+        'members',
       ]),
     } as const satisfies {
       [key in typeof action]?: string
@@ -234,7 +261,7 @@ function ResourcesSummary() {
       stack: ResourceStack(fields),
       current_version: ResourceCurrentVersion(fields),
       repository: ResourceRepository(fields),
-      provider: ResourceProvider(fields),
+      provider_name_human_readable: ResourceProvider(fields),
       command: ResourceCommand(fields),
       region: ResourceRegion(fields),
       region_zone: ResourceRegion(fields),
@@ -242,14 +269,20 @@ function ResourcesSummary() {
       ip_address: ResourceIpAddress(fields),
       protocol: ResourceProtocol(fields),
       status: ResourceStatus(fields),
+      last_action_status: ResourceLastActionStatus(fields),
+      active: ResourceStatus(fields),
+      ssl_certificate: ResourceSslCertificate(fields),
       email: 'user' in fields ? fields.user?.email : undefined,
       // TODO: enable this after pipeline support is added
       // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
+      type: EnvironmentTypeHumanReadable(fields),
+      created_by_user: ResourceCreatedByUser(fields),
       direction: ResourceDirection(fields),
       project_name: 'project' in fields ? fields.project?.name : undefined,
       team_name: getResourceTeam(fields),
       role: 'role' in fields ? fields.role?.name : undefined,
       frequency: ResourceFrequency(fields),
+      virtual_hosts: ResourceVirtualHosts(fields),
       created_at: formatDateTime(fields.created_at),
       updated_at: formatDateTime(fields.updated_at),
     }
@@ -280,6 +313,10 @@ function ResourcesSummary() {
             undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           remove: resourceType === 'team-memberships' ? true : undefined,
+          'team-memberships':
+            resourceType === 'environments' ? true : undefined,
+          invitations: resourceType === 'teams' ? true : undefined,
+          members: resourceType === 'teams' ? true : undefined,
         }}
       />
     </>

@@ -1,3 +1,5 @@
+import { ButtonType } from 'src/components/Button'
+import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralToHumanReadablePlural,
@@ -28,17 +30,13 @@ function createBreadcrumbForResourceType(
     formatResourceTypePluralToHumanReadable(RESOURCE_TYPE_PLURAL)
 
   const RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE =
-    RESOURCE_TYPE_HUMAN_READABLE.toLowerCase() as Lowercase<
-      typeof RESOURCE_TYPE_HUMAN_READABLE
-    >
+    RESOURCE_TYPE_HUMAN_READABLE.toLowerCase()
 
   const RESOURCE_TYPE_HUMAN_READABLE_PLURAL =
     resourceTypePluralToHumanReadablePlural[RESOURCE_TYPE_PLURAL]
 
   const RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE =
-    RESOURCE_TYPE_HUMAN_READABLE_PLURAL.toLowerCase() as Lowercase<
-      typeof RESOURCE_TYPE_HUMAN_READABLE_PLURAL
-    >
+    RESOURCE_TYPE_HUMAN_READABLE_PLURAL.toLowerCase()
 
   return [
     {
@@ -213,6 +211,20 @@ function createBreadcrumbForResourceType(
             ),
             remove: supportedOperations.includes('delete'),
           },
+          submenuButtons:
+            RESOURCE_TYPE_PLURAL === 'applications'
+              ? [
+                  {
+                    label: 'deployments',
+                    buttonType: ButtonType.OutlinedSecondary,
+                    typeAction: SubMenuButtonType.Link,
+                    url: joinPaths([
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
+                      'deployments',
+                    ]),
+                  },
+                ]
+              : undefined,
         },
       }),
     },
@@ -344,6 +356,73 @@ function createBreadcrumbForResourceType(
             },
             {
               label: 'Actions',
+              list: [],
+            },
+          ],
+        },
+      }),
+    },
+    {
+      regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/deployments[/]?$`,
+      generate: ({
+        staticData: data,
+        resourceName,
+        projectId,
+        environmentId,
+      }) => ({
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+              onClick: navigateTo(
+                joinPaths([
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/deployments',
+                  '../..',
+                ])
+              ),
+              list: navigationModuleOptions(projectId, environmentId),
+              icon: {
+                name: resourceTypeToIcon[RESOURCE_TYPE],
+                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: resourceName,
+              link: {
+                url: joinPaths([
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/deployments',
+                  '../',
+                ]),
+              },
+              list: [
+                {
+                  label:
+                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  onClick: navigateTo(
+                    joinPaths([
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/deployments',
+                      '../..',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  onClick: navigateTo(
+                    joinPaths([
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/deployments',
+                      '../..',
+                      'add',
+                    ])
+                  ),
+                },
+              ],
+            },
+            {
+              label: 'Deployments',
               list: [],
             },
           ],

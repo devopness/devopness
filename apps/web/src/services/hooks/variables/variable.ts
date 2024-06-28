@@ -31,7 +31,8 @@ function useVariable({
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(isDefined(variableId), [
       `/variables/${variableId}`,
@@ -82,6 +83,7 @@ function useVariable({
     data: data?.data,
     isValidating,
     isError: !!error,
+    error,
     isRemoving: isMutating,
     isSubmitting: isSubmitting || isMutating,
     isLoading: isDefined(variableId) && !error && !data,

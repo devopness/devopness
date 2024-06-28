@@ -15,6 +15,7 @@ import { BuildingStep } from 'src/pages/NetworkRules/New'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import type { WithOptional } from 'src/utils/type-guards'
 
 interface EditNetworkRuleProps {
@@ -37,7 +38,13 @@ function EditNetworkRulesForm() {
     update: updateNetworkRule,
     isSubmitting,
   } = useNetworkRule(int(networkRuleId))
-  const returnToNetworkRule = () => navigate('../')
+  const returnToNetworkRule = () =>
+    navigate(
+      joinPaths([
+        location.pathname as '/projects/:projectId/environments/:environmentId/network-rules/:networkRuleId/edit',
+        '../',
+      ])
+    )
 
   const { dataOptions } = useStaticNetworkRules()
 

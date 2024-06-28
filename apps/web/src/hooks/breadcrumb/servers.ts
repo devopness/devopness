@@ -13,8 +13,9 @@ import {
   navigationModuleOptions,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
+  getPipelineIdFromParams,
+  getVariableIdFromParams,
 } from './'
-import { getPipelineIdFromParams, getVariableIdFromParams } from './application'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'

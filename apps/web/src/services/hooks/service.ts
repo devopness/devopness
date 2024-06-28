@@ -14,7 +14,8 @@ export default function useService(
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     serviceId
       ? [
@@ -43,7 +44,8 @@ export default function useService(
     data: data?.data,
     pageCount: data?.pageCount,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
+    error,
     isValidating,
     isSubmitting: isMutating,
     isRemoving: isMutating,

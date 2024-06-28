@@ -10,11 +10,7 @@ type ErrorOption = {
   shouldFocus?: boolean
 }
 
-type ParseApiError = (
-  error: SdkExceptions.ErrorResponseData & {
-    status?: number
-  }
-) => {
+type ParseApiError = (error: SdkExceptions.ErrorResponseData) => {
   formError: { field: string; apiMessage: string }
   fieldError: [string, ErrorOption]
 }

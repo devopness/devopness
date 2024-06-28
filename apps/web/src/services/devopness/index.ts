@@ -14,7 +14,6 @@ import services from './services'
 import socialAccounts from './social-accounts'
 import sourceProviders from './source-providers'
 import sshKeys from './ssh-keys'
-import ssl from './ssl'
 import staticData from './static-data'
 import teams from './teams'
 import users from './users'
@@ -37,7 +36,6 @@ export {
   socialAccounts,
   sourceProviders,
   sshKeys,
-  ssl,
   staticData,
   teams,
   users,

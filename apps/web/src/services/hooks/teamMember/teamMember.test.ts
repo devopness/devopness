@@ -64,8 +64,8 @@ describe('Team member', () => {
 
     const teamMember = useTeamMember(1, 1)
 
-    expect(teamMember.error.message).toBe('Team member not found')
-    expect(teamMember.error.status).toBe(404)
+    expect(teamMember.error?.message).toBe('Team member not found')
+    expect(teamMember.error?.status).toBe(404)
     expect(teamMember.isError).toBeTruthy()
     expect(teamMember.isLoading).toBeFalsy()
     expect(teamMember.teamMember).toBeUndefined()

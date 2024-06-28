@@ -31,7 +31,7 @@ type LinkStepProps = {
     ReturnType<typeof useEnvironment>['data']
   >[Exclude<
     ReturnType<typeof formatResourceTypePluralToGetEnvironmentResponse>,
-    'virtual_hosts' | 'subnets' | 'ssl_certificates' | 'credentials'
+    'subnets' | 'credentials'
   >]
 }
 

@@ -1,10 +1,10 @@
 import { lazy } from 'react'
 
 const New = lazy(() =>
-  import('./New').then((module) => ({ default: module.NewApplication }))
+  import('./Mutate').then((module) => ({ default: module.MutateApplication }))
 )
 const Edit = lazy(() =>
-  import('./Edit').then((module) => ({ default: module.EditApplication }))
+  import('./Mutate').then((module) => ({ default: module.MutateApplication }))
 )
 
 export default {

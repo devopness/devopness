@@ -66,7 +66,7 @@ function LinkResource() {
   const { data: staticResourceTypeData, isLoading: isLoadingStaticData } =
     useStaticResourceType(resourceTypePlural)
   const resources = useResource({
-    resourceType: resourceTypePlural ?? '',
+    resourceTypePlural: resourceTypePlural ?? '',
     resourceId: int(params.resourceId),
   })
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(

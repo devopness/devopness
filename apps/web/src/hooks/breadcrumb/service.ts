@@ -15,13 +15,13 @@ import {
   getPipelineIdFromParams,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
+  getVariableIdFromParams,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
 import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
-import { getVariableIdFromParams } from 'src/hooks/breadcrumb/application'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
 import useEnvironment from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'

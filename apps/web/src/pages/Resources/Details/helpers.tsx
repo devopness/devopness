@@ -1,0 +1,891 @@
+import React from 'react'
+
+import type { SdkModels } from '@devopness/sdk-js'
+import { capitalize } from 'lodash'
+
+import { AddResourceButton } from './AddResourceButton'
+import type { ViewDetails } from 'src/components/ViewDetails'
+import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
+import {
+  formatResourceTypePluralToHumanReadable,
+  resourceTypePluralToHumanReadablePlural,
+} from 'src/constants/resourceTypes'
+import { LOADING_ICON_DEFAULT_SIZE } from 'src/helpers/iconLoader'
+import type { IconType } from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import type { UseResourceData } from 'src/hooks/useResource'
+import { ResourceCurrentVersion } from 'src/pages/Resources/Summary/utils'
+import { joinPaths } from 'src/utils/joinPaths'
+import {
+  getOsInfoFromVersionCode,
+  getResourceName,
+  getResourceNameUrl,
+} from 'src/utils/resourceType'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/type-guards'
+
+const SSL_CERTIFICATE_ICONS = {
+  active: {
+    name: 'lock',
+    color: getColor('tailwind.green.600'),
+    tooltip: `
+      This ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
+      has an active ${formatResourceTypePluralToHumanReadable('ssl-certificates')}.
+      All communication with its website is encrypted using HTTPS/TLS.
+    `,
+  },
+  inactive: {
+    name: 'lockOpen',
+    color: getColor('tailwind.gray.400'),
+    tooltip: `
+      This ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
+      DOES NOT have an active ${formatResourceTypePluralToHumanReadable('ssl-certificates')}.
+    `,
+  },
+} as const
+
+type ViewDetailsProps = React.ComponentPropsWithoutRef<typeof ViewDetails>
+type ResourceDataToViewDetails = (
+  data: NonNullable<UseResourceData>
+) => ViewDetailsProps['data'][number]['items'][number] | undefined
+
+const resourceDataToDetails = {
+  target: (data) => {
+    // TODO: update this condition when variables and files are separate data strutctures
+    if ('target' in data && data.target !== 'resource-config-file') {
+      return {
+        label: 'target',
+        value: data.target,
+      }
+    }
+    return {
+      label: 'target',
+      value: undefined,
+    }
+  },
+  name: (data) => ({
+    label: 'name',
+    value: getResourceName(data),
+    url: getResourceNameUrl(data),
+  }),
+  value: (data) => {
+    if ('value' in data) {
+      return {
+        label: 'value',
+        value: data.value,
+        hidden: data.target === 'resource-config-file',
+      }
+    }
+    return {
+      label: 'value',
+      value: undefined,
+    }
+  },
+  issuer_human_readable: (data) => {
+    if ('issuer_human_readable' in data) {
+      return {
+        label: 'issuer',
+        value: data.issuer_human_readable,
+      }
+    }
+    return {
+      label: 'issuer',
+      value: undefined,
+    }
+  },
+  validation_level: (data) => {
+    if ('validation_level' in data) {
+      return {
+        label: 'validation level',
+        value: data.validation_level,
+      }
+    }
+    return {
+      label: 'validation level',
+      value: undefined,
+    }
+  },
+  active: (data) => {
+    if ('active' in data && !('hostname' in data)) {
+      return {
+        label: 'status',
+        value: isDefined(data.active)
+          ? data.active
+            ? 'Active'
+            : 'Inactive'
+          : undefined,
+        icon: isDefined(data.active)
+          ? {
+              ...SSL_CERTIFICATE_ICONS[data.active ? 'active' : 'inactive'],
+              tooltip: data.active
+                ? `This ${formatResourceTypePluralToHumanReadable('ssl-certificates')} is active. All communication using this certificate is encrypted using HTTPS/TLS.`
+                : `This ${formatResourceTypePluralToHumanReadable('ssl-certificates')} is not active. Communication is not encrypted using HTTPS/TLS.`,
+            }
+          : undefined,
+      }
+    }
+    return {
+      label: 'status',
+      value: undefined,
+    }
+  },
+  expires_at: (data) => {
+    if ('expires_at' in data) {
+      return {
+        label: 'expires at',
+        value: formatDateTime(data.expires_at),
+      }
+    }
+    return {
+      label: 'expires at',
+      value: undefined,
+    }
+  },
+  last_renewed_at: (data) => {
+    if ('last_renewed_at' in data) {
+      return {
+        label: 'last renewed at',
+        value: formatDateTime(data.last_renewed_at),
+      }
+    }
+    return {
+      label: 'last renewed at',
+      value: undefined,
+    }
+  },
+  provider_name_human_readable: (data) => {
+    if (
+      'provider_name_human_readable' in data &&
+      isDefined(data.provider_name_human_readable)
+    ) {
+      return {
+        label: 'cloud provider',
+        icon:
+          'provider_name' in data && isDefined(data.provider_name)
+            ? (data.provider_name as IconType)
+            : undefined,
+        value: data.provider_name_human_readable,
+      }
+    }
+    return {
+      label: 'cloud provider',
+      value: undefined,
+    }
+  },
+  region: (data) => {
+    if ('provision_input' in data && isDefined(data.provision_input.settings)) {
+      const provisionInputSettings = data.provision_input.settings
+
+      if ('zone' in provisionInputSettings)
+        return { label: 'region', value: provisionInputSettings.zone }
+
+      if ('region' in provisionInputSettings)
+        return { label: 'region', value: provisionInputSettings.region }
+    }
+    return {
+      label: 'region',
+      value: undefined,
+    }
+  },
+  os_version_code: (data) => {
+    if ('os_version_code' in data && isDefined(data.os_version_code)) {
+      const OS_WITHOUT_MINOR = [
+        'centos_7',
+      ] satisfies Array<`${SdkModels.CloudOsVersionCode}`>
+
+      const { name, version } = getOsInfoFromVersionCode(
+        (
+          OS_WITHOUT_MINOR as unknown as TypeGuardReadonlyArray<
+            (typeof OS_WITHOUT_MINOR)[number]
+          >
+        ).includes(data.os_version_code)
+          ? `${data.os_version_code}_noMinor`
+          : data.os_version_code
+      )
+
+      return {
+        label: 'operating system',
+        icon: name,
+        value: `${name}:${version.major}${
+          version.minor === 'noMinor' ? '' : `.${version.minor}`
+        }`,
+      }
+    }
+    return {
+      label: 'operating system',
+      value: undefined,
+    }
+  },
+  ip_address: (data) => {
+    if ('ip_address' in data) {
+      return {
+        label: 'IP',
+        value: data.ip_address,
+        copyToClipboard: true,
+      }
+    }
+    return {
+      label: 'IP',
+      value: undefined,
+    }
+  },
+  port: (data) => {
+    if ('ssh_port' in data) return { label: 'port', value: data.ssh_port }
+
+    if ('port' in data) return { label: 'port', value: data.port }
+
+    return {
+      label: 'port',
+      value: undefined,
+    }
+  },
+  operation_human_readable: (data) => {
+    if ('operation_human_readable' in data) {
+      return {
+        label: 'operation',
+        value: data.operation_human_readable,
+      }
+    }
+    return {
+      label: 'operation',
+      value: undefined,
+    }
+  },
+  max_parallel_actions: (data) => {
+    if ('max_parallel_actions' in data) {
+      return {
+        label: 'max parallel actions',
+        value: data.max_parallel_actions || 'Unlimited',
+      }
+    }
+    return {
+      label: 'max parallel actions',
+      value: undefined,
+    }
+  },
+  status: (data) => {
+    if ('status' in data) {
+      return {
+        label: 'status',
+        value: data.status,
+      }
+    }
+    return {
+      label: 'status',
+      value: undefined,
+    }
+  },
+  type: (data) => {
+    if ('type' in data) {
+      return {
+        label: 'type',
+        value: data.type,
+      }
+    }
+    return {
+      label: 'type',
+      value: undefined,
+    }
+  },
+  type_human_readable: (data) => {
+    if ('type_human_readable' in data) {
+      return {
+        label: 'type',
+        value: data.type_human_readable,
+      }
+    }
+    return {
+      label: 'type',
+      value: undefined,
+    }
+  },
+  cidr_block: (data) => {
+    if ('cidr_block' in data)
+      return { label: 'CIDR block', value: data.cidr_block }
+    if ('provision_input' in data && isDefined(data.provision_input.settings)) {
+      const provisionInputSettings = data.provision_input.settings
+      return {
+        label: 'CIDR block',
+        value:
+          'cidr_block' in provisionInputSettings
+            ? provisionInputSettings.cidr_block
+            : undefined,
+      }
+    }
+    return {
+      label: 'CIDR block',
+      value: undefined,
+    }
+  },
+  protocol: (data) => {
+    if ('protocol' in data) {
+      // This validation is because the API returns 'any' and 'any' should be transformed to 'Any', meanwhile 'tcp' and 'udp' should be transformed to 'TCP' and 'UDP'
+      // TODO: Once API implement human_readable_protocol, this validation should be removed
+      if (data.protocol === 'any')
+        return { label: 'protocol', value: capitalize(data.protocol) }
+      return { label: 'protocol', value: data.protocol.toLocaleUpperCase() }
+    }
+    return {
+      label: 'protocol',
+      value: undefined,
+    }
+  },
+  version: (data) => {
+    if ('version' in data) {
+      return {
+        label: 'version',
+        value: data.version ?? undefined,
+      }
+    }
+    return {
+      label: 'version',
+      value: undefined,
+    }
+  },
+  description: (data) => {
+    if ('description' in data) {
+      return {
+        label: 'description',
+        value: data.description ?? undefined,
+      }
+    }
+    return {
+      label: 'description',
+      value: undefined,
+    }
+  },
+  command: (data) => {
+    if ('command' in data) {
+      return {
+        label: 'command',
+        value: data.command,
+      }
+    }
+    return {
+      label: 'command',
+      value: undefined,
+    }
+  },
+  run_as_user: (data) => {
+    if ('run_as_user' in data) {
+      return {
+        label: 'run as user',
+        value: data.run_as_user,
+      }
+    }
+    return {
+      label: 'run as user',
+      value: undefined,
+    }
+  },
+  working_directory: (data) => {
+    if ('working_directory' in data) {
+      return {
+        label: 'working directory',
+        value: data.working_directory,
+      }
+    }
+    return {
+      label: 'working directory',
+      value: undefined,
+    }
+  },
+  process_count: (data) => {
+    if ('process_count' in data) {
+      return {
+        label: 'processes to keep',
+        value: data.process_count,
+      }
+    }
+    return {
+      label: 'processes to keep',
+      value: undefined,
+    }
+  },
+  direction: (data) => {
+    if ('direction' in data) {
+      return {
+        label: 'direction',
+        value: data.direction,
+      }
+    }
+    return {
+      label: 'direction',
+      value: undefined,
+    }
+  },
+  pattern: (data) => {
+    if ('pattern' in data) {
+      return {
+        label: 'frequency',
+        value: `${data.pattern_human_readable} (${data.pattern})`,
+      }
+    }
+    return {
+      label: 'frequency',
+      value: undefined,
+    }
+  },
+  auto_generated: (data) => {
+    if ('auto_generated' in data) {
+      return {
+        label: 'auto generated',
+        value: data.auto_generated,
+      }
+    }
+    return {
+      label: 'auto generated',
+      value: undefined,
+    }
+  },
+  repository: (data) => {
+    if ('repository' in data) {
+      return {
+        label: 'repository',
+        icon: data.source_provider.provider,
+        value: `${data.source_provider.provider_user_nickname}: ${data.repository}`,
+        url: `https://${data.source_provider.provider}.com/${data.repository}`,
+      }
+    }
+    return {
+      label: 'repository',
+      value: undefined,
+    }
+  },
+  stack: (data) => {
+    if ('programming_language' in data) {
+      return {
+        label: 'stack',
+        icon: data.programming_language as IconType,
+        value: `${data.programming_language}${
+          data.framework !== 'none' ? `/${data.framework}` : ''
+        }: ${data.engine_version}`,
+      }
+    }
+    return {
+      label: 'stack',
+      value: undefined,
+    }
+  },
+  fingerprint: (data) => {
+    if ('fingerprint' in data) {
+      return {
+        label: 'fingerprint',
+        value: data.fingerprint,
+      }
+    }
+    return {
+      label: 'fingerprint',
+      value: undefined,
+    }
+  },
+  email: (data) => {
+    if ('email' in data) {
+      return {
+        label: 'email',
+        value: data.email,
+      }
+    }
+    return {
+      label: 'email',
+      value: undefined,
+    }
+  },
+  install_dependencies_command: (data) => {
+    if ('install_dependencies_command' in data) {
+      return {
+        label: 'install dependencies command',
+        value: data.install_dependencies_command,
+      }
+    }
+    return {
+      label: 'install dependencies command',
+      value: undefined,
+    }
+  },
+  build_command: (data) => {
+    if ('build_command' in data) {
+      return {
+        label: 'build command',
+        value: data.build_command,
+      }
+    }
+    return {
+      label: 'build command',
+      value: undefined,
+    }
+  },
+  root_directory: (data) => {
+    if ('root_directory' in data) {
+      return {
+        label: 'root directory',
+        value: data.root_directory,
+      }
+    }
+    return {
+      label: 'root directory',
+      value: undefined,
+    }
+  },
+  default_branch: (data) => {
+    if ('default_branch' in data) {
+      return {
+        label: 'default branch',
+        value: data.default_branch,
+      }
+    }
+    return {
+      label: 'default branch',
+      value: undefined,
+    }
+  },
+  deployments_keep: (data) => {
+    if ('deployments_keep' in data) {
+      return {
+        label: 'deployments to keep',
+        value: data.deployments_keep,
+      }
+    }
+    return {
+      label: 'deployments to keep',
+      value: undefined,
+    }
+  },
+  created_at: (data) => {
+    if ('created_at' in data) {
+      return {
+        label: 'created at',
+        value: formatDateTime(data.created_at),
+      }
+    }
+    return {
+      label: 'created at',
+      value: undefined,
+    }
+  },
+  updated_at: (data) => {
+    if ('updated_at' in data) {
+      return {
+        label: 'updated at',
+        value: formatDateTime(data.updated_at),
+      }
+    }
+    return {
+      label: 'updated at',
+      value: undefined,
+    }
+  },
+  created_by_user: (data) => {
+    if ('created_by_user' in data) {
+      return {
+        label: 'created by',
+        value: data.created_by_user.name,
+      }
+    }
+    return {
+      label: 'created by',
+      value: undefined,
+    }
+  },
+  current_version: (data) => {
+    if ('last_deployments' in data) {
+      return {
+        label: 'current version',
+        value: ResourceCurrentVersion(data),
+      }
+    }
+    return {
+      label: 'current version',
+      value: undefined,
+    }
+  },
+  operation_type: (data) => {
+    if ('operation_human_readable' in data) {
+      return {
+        label: 'operation type',
+        value: data.operation_human_readable,
+      }
+    }
+    return {
+      label: 'operation type',
+      value: undefined,
+    }
+  },
+  application_listen_address: (data) => {
+    if ('application_listen_address' in data) {
+      return {
+        label: 'application listen address',
+        value: data.application_listen_address as string,
+      }
+    }
+    return {
+      label: 'application listen address',
+      value: undefined,
+    }
+  },
+  last_action_status: (data) => {
+    const label = 'last action status'
+
+    if ('last_action' in data) {
+      return {
+        label,
+        value: data.last_action
+          ? `${data.last_action.status_human_readable} (${data.last_action.type_human_readable})`
+          : undefined,
+        icon: data.last_action
+          ? {
+              name: actionStatusToIcon[data.last_action.status],
+              size:
+                actionStatusToIcon[data.last_action.status] === 'loading'
+                  ? LOADING_ICON_DEFAULT_SIZE
+                  : undefined,
+              color: getColor(actionStatusToColor[data.last_action.status]),
+            }
+          : undefined,
+        tooltip: isDefined(data.last_action?.completed_at)
+          ? `Deployed at: ${formatDateTime(data.last_action.completed_at)}`
+          : undefined,
+        url: isDefined(data.last_action)
+          ? {
+              to: joinPaths([
+                '/',
+                'actions',
+                String(data.last_action.id) as ':actionId',
+              ]),
+              hideUnderline: true,
+            }
+          : undefined,
+      }
+    }
+
+    if ('last_deployments' in data) {
+      const latestDeployment = data.last_deployments.latest
+
+      return {
+        label,
+        value: latestDeployment
+          ? `${latestDeployment.status_human_readable} (${latestDeployment.type_human_readable})`
+          : undefined,
+        tooltip: isDefined(latestDeployment?.completed_at)
+          ? `Deployed at: ${formatDateTime(latestDeployment?.completed_at)}`
+          : undefined,
+        icon: latestDeployment
+          ? {
+              name: actionStatusToIcon[latestDeployment.status],
+              size:
+                actionStatusToIcon[latestDeployment.status] === 'loading'
+                  ? LOADING_ICON_DEFAULT_SIZE
+                  : undefined,
+              color: getColor(actionStatusToColor[latestDeployment.status]),
+            }
+          : undefined,
+        url: isDefined(latestDeployment)
+          ? {
+              to: joinPaths([
+                '/',
+                'actions',
+                String(latestDeployment.id) as ':actionId',
+              ]),
+              hideUnderline: true,
+            }
+          : undefined,
+      }
+    }
+
+    return {
+      label,
+      value: undefined,
+    }
+  },
+  role: (_) => undefined,
+  project_name: (_) => undefined,
+  team_name: (_) => undefined,
+  virtual_hosts: (data) => {
+    if (!('virtual_hosts' in data))
+      return {
+        label: 'Virtual Hosts',
+        value: undefined,
+      }
+
+    if (data.virtual_hosts.length === 0) {
+      return {
+        label: 'Virtual Hosts',
+        value: (
+          <>
+            <AddResourceButton
+              resourceTypePlural="virtual-hosts"
+              url={joinPaths([
+                location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
+                '../../',
+                'virtual-hosts',
+                'add',
+                `?application-id=${data.id}`,
+              ])}
+            />
+          </>
+        ),
+      }
+    }
+
+    if (data.virtual_hosts.length === 1) {
+      const virtualHost = data.virtual_hosts[0]
+
+      return {
+        label: 'Virtual Hosts',
+        value: virtualHost.name,
+        url: joinPaths([
+          location.pathname as '/projects/:projectId/environments/:environmentId/virtual-hosts/:virtualHostId',
+          '../../',
+          'virtual-hosts',
+          String(virtualHost.id) as ':resourceId',
+        ]),
+        isResourceUrl: true,
+        icon: SSL_CERTIFICATE_ICONS[
+          virtualHost.ssl_certificate?.active ? 'active' : 'inactive'
+        ],
+      }
+    }
+
+    const resourceTypeHumanReadableLowerCase =
+      formatResourceTypePluralToHumanReadable('applications').toLowerCase()
+
+    return {
+      label: 'Virtual Hosts',
+      tooltip: {
+        value: `Number of ${resourceTypePluralToHumanReadablePlural['virtual-hosts'].toLowerCase()}
+         associated to this ${resourceTypeHumanReadableLowerCase}. Click to view the
+         ${resourceTypePluralToHumanReadablePlural['virtual-hosts'].toLowerCase()} list.`,
+      },
+      value: data.virtual_hosts.length,
+      isResourceUrl: true,
+      url: joinPaths([
+        location.pathname as '/projects/:projectId/environments/:environmentId/virtual-hosts/:virtualHostId',
+        '#virtual-hosts',
+      ]),
+    }
+  },
+  daemons: (data) => {
+    const label = 'Daemons'
+
+    if (!('daemons' in data))
+      return {
+        label,
+        value: undefined,
+      }
+
+    if (data.daemons.length === 0) {
+      return {
+        label,
+        value: (
+          <AddResourceButton
+            resourceTypePlural="daemons"
+            url={joinPaths([
+              location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
+              '../../',
+              'daemons',
+              'add',
+              `?application-id=${data.id}`,
+            ])}
+          />
+        ),
+      }
+    }
+
+    if (data.daemons.length === 1) {
+      const daemon = data.daemons[0]
+
+      return {
+        label,
+        value: daemon.name,
+        url: joinPaths([
+          location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
+          '../../',
+          'daemons',
+          String(daemon.id) as ':resourceId',
+        ]),
+        isResourceUrl: true,
+      }
+    }
+
+    return {
+      label,
+      tooltip: {
+        value: `Number of ${resourceTypePluralToHumanReadablePlural['daemons'].toLowerCase()}
+         associated to this ${formatResourceTypePluralToHumanReadable('applications').toLowerCase()}.
+         Click to view the ${resourceTypePluralToHumanReadablePlural['daemons'].toLowerCase()} list.`,
+      },
+      value: data.daemons.length,
+      isResourceUrl: true,
+      url: joinPaths([
+        location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
+        '#daemons',
+      ]),
+    }
+  },
+  ssl_certificate: (data) => {
+    if ('ssl_certificate' in data) {
+      if (isDefined(data.ssl_certificate)) {
+        return {
+          label: 'SSL Certificate',
+          value: data.ssl_certificate.name,
+          url: joinPaths([
+            location.pathname as '/projects/:projectId/environments/:environmentId/virtual-hosts/:virtualHostId',
+            '../../',
+            'ssl-certificates',
+            String(data.ssl_certificate.id) as ':resourceId',
+          ]),
+          isResourceUrl: true,
+          icon: SSL_CERTIFICATE_ICONS[
+            data.ssl_certificate?.active ? 'active' : 'inactive'
+          ],
+        }
+      }
+      return {
+        label: 'SSL Certificate',
+        value: (
+          <AddResourceButton
+            resourceTypePlural="ssl-certificates"
+            url={joinPaths([
+              location.pathname as '/projects/:projectId/environments/:environmentId/virtual-hosts/:virtualHostId',
+              '../../',
+              'ssl-certificates',
+              'add',
+              `?virtual-host-id=${data.id}`,
+            ])}
+            disabled={data.type === 'ip-based'}
+            disabledTooltip={
+              data.type === 'ip-based'
+                ? `Cannot issue an ${formatResourceTypePluralToHumanReadable('ssl-certificates').toLowerCase()}
+                   for this ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}.
+                   Only name-based ${resourceTypePluralToHumanReadablePlural['virtual-hosts'].toLowerCase()} are supported, as
+                   Let's Encrypt does not issue ${resourceTypePluralToHumanReadablePlural['ssl-certificates'].toLowerCase()}
+                   for IP addresses.`
+                : undefined
+            }
+          />
+        ),
+      }
+    }
+    return {
+      label: 'SSL Certificate',
+      value: undefined,
+    }
+  },
+} as const satisfies Record<string, ResourceDataToViewDetails>
+
+const applicationDeploymentSection = [
+  'install_dependencies_command',
+  'build_command',
+  'root_directory',
+  'default_branch',
+  'deployments_keep',
+] as const satisfies (keyof typeof resourceDataToDetails)[]
+
+const detailsSection = [
+  'created_at',
+  'updated_at',
+  'created_by_user',
+] as const satisfies (keyof typeof resourceDataToDetails)[]
+
+export { resourceDataToDetails, applicationDeploymentSection, detailsSection }

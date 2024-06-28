@@ -2,10 +2,12 @@ import path from 'path'
 
 import type {
   DevopnessResourceTypePlural,
+  ResourceType,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import type { Params } from 'src/constants/routes'
 import type { SUPPORTED_OPERATIONS } from 'src/helpers/pageHelpUrl'
+import type { Pop } from 'src/utils/type-guards'
 
 type ValidPathSegment =
   | `:${Params}`
@@ -17,18 +19,121 @@ type ValidPathSegment =
   | 'billing'
   | 'team-invitations'
   | `#${'details' | ResourceTypePlural | DevopnessResourceTypePlural}`
+  | `?${ResourceType}-id=${string}`
   | `${Extract<(typeof SUPPORTED_OPERATIONS)[number], 'archive' | 'unarchive'>}d`
 
+/**
+ * Removes trailing slash from string literal
+ *
+ * @example
+ *
+ * RemoveTrailingSlashes<'a/b/c/'>
+ * // ^? 'a/b/c'
+ */
+type RemoveTrailingSlashes<Path extends string> = Path extends `${infer Head}/`
+  ? Head
+  : Path
+
+/**
+ * Removes slash before query parameters
+ *
+ * @example
+ *
+ * RemoveSlashesBeforeParams<'a/b/c/#id'>
+ * // ^? 'a/b/c#id'
+ * RemoveSlashesBeforeParams<'a/b/c/?search=param'>
+ * // ^? 'a/b/c?search=param'
+ */
+type RemoveSlashesBeforeParams<Path extends string> =
+  Path extends `${infer Head}/#${infer Tail}`
+    ? `${Head}#${Tail}`
+    : Path extends `${infer Head}/?${infer Tail}`
+      ? `${Head}?${Tail}`
+      : Path
+
+/**
+ * Removes duplicated slashes from string literal
+ *
+ * @example
+ *
+ * RemoveDuplicatedSlashes<'a//b'>
+ * // ^? 'a/b'
+ */
+type RemoveDuplicatedSlashes<Path extends string> =
+  Path extends `${infer Head}//${infer Tail}`
+    ? `${Head}/${RemoveDuplicatedSlashes<Tail>}`
+    : Path
+
+/**
+ * Splits string in array of path segments, using slash '/' as separator
+ *
+ * Reverse operation of FullPath
+ *
+ * @example
+ *
+ * SplitPaths<"a/b/c">
+ * // ^? ["a", "b", "c"]
+ * SplitPaths<FullPath<["a", "b", "c"]>>
+ * // ^? ["a", "b", "c"]
+ *
+ * @see src/utils/joinPaths/index.ts:FullPath
+ */
+type SplitPaths<
+  Path extends string,
+  Result extends string[] = [],
+> = Path extends `${infer Head}/${infer Tail}`
+  ? SplitPaths<Tail, [...Result, Head]>
+  : Path extends ''
+    ? Result
+    : [...Result, Path]
+
+/**
+ * Minifies paths, removing segments "canceled out" by '..'
+ *
+ * @example
+ *
+ * ReducePath<'a/b/c/d/e/../../../f'>
+ * // ^? 'a/b/f'
+ */
+type ReducePath<Path extends string> =
+  Path extends `${infer Head}/${infer Body}/../${infer Tail}`
+    ? Body extends `${string}/${string}`
+      ? ReducePath<`${Head}/${FullPath<Pop<SplitPaths<Body>>>}/${Tail}`>
+      : ReducePath<`${Head}/${Tail}`>
+    : Path
+
+/**
+ * Applies multiple types at once to provide a prettier string literal
+ *
+ * @example
+ *
+ * PrettifyPath<'/projects/:id/environments/..//teams/#param/'>
+ * // ^? '/projects/:id/teams#param'
+ *
+ * @see src/utils/joinPaths/index.ts:{
+ *  RemoveSlashesBeforeParams,
+ *  RemoveDuplicatedSlashes,
+ *  RemoveTrailingSlashes
+ *  ReducePath,
+ * }
+ */
+type PrettifyPath<Path extends string> = RemoveSlashesBeforeParams<
+  RemoveDuplicatedSlashes<RemoveTrailingSlashes<ReducePath<Path>>>
+>
+
+/**
+ * Joins string array of path segments, using slash '/' as separator
+ *
+ * Reverse operation of SplitPaths
+ *
+ * @see src/utils/joinPaths/index.ts:SplitPaths
+ */
 type FullPath<Path extends string[]> = Path extends []
   ? ''
   : Path extends [infer Head extends string, ...infer Tail extends string[]]
-    ? Head extends `${infer HeadWithoutTrailingSlash}/`
-      ? FullPath<Tail> extends ''
-        ? `${HeadWithoutTrailingSlash}`
-        : `${HeadWithoutTrailingSlash}/${FullPath<Tail>}`
-      : FullPath<Tail> extends ''
-        ? `${Head}`
-        : `${Head}/${FullPath<Tail>}`
+    ? FullPath<Tail> extends ''
+      ? `${Head}`
+      : `${Head}/${FullPath<Tail>}`
     : never
 
 /**
@@ -44,8 +149,11 @@ type FullPath<Path extends string[]> = Path extends []
 function joinPaths<
   Segment extends ValidPathSegment | `${string}/${string}`,
   const Paths extends Array<Segment>,
->(paths: Paths): FullPath<Paths> {
-  return path.join(...(paths as string[])).replace('/#', '#') as FullPath<Paths>
+>(paths: Paths): PrettifyPath<FullPath<Paths>> {
+  return path
+    .join(...(paths as string[]))
+    .replace('/#', '#')
+    .replace('/?', '?') as PrettifyPath<FullPath<Paths>>
 }
 
 export type { ValidPathSegment }

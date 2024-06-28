@@ -126,6 +126,7 @@ function VariablesSummaryTable({
                 | ':variableId'
                 | ':configFileId',
             ]),
+            hideDefaultResourceIcon: true,
           }),
           created_at: formatDateTime(data.created_at),
           updated_at: formatDateTime(data.updated_at),

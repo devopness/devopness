@@ -16,7 +16,8 @@ const useEnvironment = (
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(isDefined(environmentId), [
       environmentId,
@@ -83,7 +84,8 @@ const useEnvironment = (
     isUpdating: isMutating,
     data: data?.data,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
+    error,
     isSubmitting: isMutating,
     update,
     mutate,

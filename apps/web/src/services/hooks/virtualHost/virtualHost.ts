@@ -1,4 +1,4 @@
-import type { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -16,7 +16,8 @@ function useVirtualHost(
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(isDefined(virtualHostId), [
       `/virtual-hosts/${virtualHostId}`,
@@ -30,11 +31,7 @@ function useVirtualHost(
     {
       environmentId,
       ...data
-      /**
-       * TODO: remove explicit application_id after DVN-14330 is completed
-       * @see {@link https://devopness.atlassian.net/browse/DVN-14330 | DVN-14330}
-       */
-    }: { environmentId?: number; application_id?: number | null } & Parameters<
+    }: { environmentId?: number } & Parameters<
       typeof devopnessApi.environments.virtualHosts.addEnvironmentVirtualHost
     >[1],
     callbackSuccess?: (
@@ -63,11 +60,7 @@ function useVirtualHost(
     {
       resourceId,
       ...data
-      /**
-       * TODO: remove explicit application_id after DVN-14330 is completed
-       * @see {@link https://devopness.atlassian.net/browse/DVN-14330 | DVN-14330}
-       */
-    }: { resourceId?: number; application_id?: number | null } & Omit<
+    }: { resourceId?: number } & Omit<
       Parameters<typeof devopnessApi.virtualHosts.updateVirtualHost>[1],
       'id'
     >,
@@ -108,7 +101,11 @@ function useVirtualHost(
   }
 
   return {
-    data: data?.data,
+    data: data?.data as
+      | (Awaited<ReturnType<typeof fetcher>>['data'] & {
+          ssl_certificate: SdkModels.SslCertificateRelation | null
+        })
+      | undefined,
     isLoading: !error && !data,
     isSubmitting: isMutating,
     isValidating,

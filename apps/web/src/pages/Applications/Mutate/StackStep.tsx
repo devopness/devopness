@@ -56,7 +56,6 @@ const formatLanguageRuntimes = (
     const displayable_name = languageData.name_human_readable
     const engine_versions = engineVersions
     const framework = frameworkData?.name
-    const requires_daemon = !!frameworkData?.defaults?.requires_daemon
 
     const informations = {
       name: language,
@@ -64,7 +63,6 @@ const formatLanguageRuntimes = (
       displayable_name,
       engine_versions,
       framework,
-      requires_daemon,
     }
 
     if (type === 'language') {
@@ -194,22 +192,22 @@ function StackStep({ application }: StackStepPageProps) {
   return (
     <>
       <Text
-        title="Select your application technologies"
+        title="Select your application stack"
         subTitle={`
-        Enter the name and technological specifications of
-        your application and Devopness will provide the setup
-        on the servers where the application will be available.
-      `}
+          Define the stack specifications for your application
+          and Devopness will set up the servers where the
+          application will be available.
+        `}
       />
 
       <Label
         key="programming_language_label"
         value="Stack"
-        help
         helpValue={`
-        A stack is a combination of software products and/or programming
-        languages used to create a application.
-      `}
+          A stack is a combination of software products
+          and/or programming languages used to create
+          an application.
+        `}
       />
       <Controller
         control={control}
@@ -235,8 +233,10 @@ function StackStep({ application }: StackStepPageProps) {
       <Label
         key="engine_version_label"
         value="Engine Version"
-        help
-        helpValue={`The engine version is the specific version of your stack which support your application.`}
+        helpValue={`
+          The engine version is the specific version of
+          your stack, which supports your application.
+        `}
       />
       <Controller
         control={control}

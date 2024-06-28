@@ -21,15 +21,17 @@ import { useServers } from 'src/services/hooks/servers'
 import { useServices } from 'src/services/hooks/services'
 import { useSourceProviders } from 'src/services/hooks/sourceProviders'
 import { useSshKeys } from 'src/services/hooks/sshKeys'
+import { useSslCertificates } from 'src/services/hooks/sslCertificate'
 import { useSubnets } from 'src/services/hooks/subnet'
 import { useTeamInvitations } from 'src/services/hooks/team/teamInvitationList'
 import { useTeams } from 'src/services/hooks/teamList'
 import { useTeamMembers } from 'src/services/hooks/teamMember/teamMemberList'
 import { useTeamMemberships } from 'src/services/hooks/teamMembershipList'
 import { useVariables } from 'src/services/hooks/variables'
+import { useVirtualHosts } from 'src/services/hooks/virtualHost'
 
 type UseResourceListResourceType =
-  | Exclude<ResourceTypePlural, 'ssl-certificates' | 'virtual-hosts'>
+  | ResourceTypePlural
   | Exclude<
       DevopnessResourceTypePlural,
       'steps' | 'actions' | 'targets' | 'linked-resources'
@@ -215,6 +217,20 @@ const useResourceList = ({
       Parameters<typeof useConfigFiles>[0]
     >['options'],
   })
+  const virtualHostsHook = useVirtualHosts({
+    environmentId: checkResource(resourceType, 'virtual-hosts', environmentId),
+    page: currentPage,
+    options: options as Parameters<typeof useVirtualHosts>[0]['options'],
+  })
+  const sslCertificatesHook = useSslCertificates({
+    environmentId: checkResource(
+      resourceType,
+      'ssl-certificates',
+      environmentId
+    ),
+    page: currentPage,
+    options: options as Parameters<typeof useSslCertificates>[0]['options'],
+  })
 
   return {
     projects: projectsHook,
@@ -239,6 +255,8 @@ const useResourceList = ({
     pipelines: pipelinesHook,
     variables: variablesHook,
     files: filesHook,
+    'virtual-hosts': virtualHostsHook,
+    'ssl-certificates': sslCertificatesHook,
   } satisfies {
     [key in UseResourceListResourceType]: ResourceHook
   }

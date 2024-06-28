@@ -80,7 +80,7 @@ function VariableFormMutate() {
   const { data: staticResource, isLoading: isLoadingStaticData } =
     useStaticResource(resourceType)
   const resources = useResource({
-    resourceType: resourceTypePlural,
+    resourceTypePlural: resourceTypePlural,
     resourceId: int(resourceId),
   })
   const { data: resourceData, isLoading: isLoadingResource } =

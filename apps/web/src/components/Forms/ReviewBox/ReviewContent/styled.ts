@@ -40,6 +40,7 @@ export const DetailContentValue = styled.span<DetailContentValueProps>`
   ${({ fontWeightBold }) => css`
     font-weight: ${fontWeightBold ? 'bold' : 'normal'};
   `}
+  word-break: normal;
 `
 
 export const PrefixWrapper = styled.span<{

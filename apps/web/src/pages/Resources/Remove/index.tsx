@@ -59,11 +59,12 @@ type RemoveFormProps = {
         | 'ssh-keys'
         | 'networks'
         | 'servers'
+        | 'ssl-certificates'
       >
     | Extract<DevopnessResourceTypePlural, 'members' | 'team-memberships'>
   resourceId?: number
   subResourceType?:
-    | Extract<ResourceTypePlural, 'ssl-certificates' | 'subnets'>
+    | Extract<ResourceTypePlural, 'subnets'>
     | Extract<DevopnessResourceTypePlural, 'variables' | 'pipelines' | 'files'>
   subResourceId?: number
   childSubResourceType?: Extract<
@@ -118,7 +119,7 @@ function RemoveForm({
   )
 
   const resources = useResource({
-    resourceType: currentResourceType,
+    resourceTypePlural: currentResourceType,
     resourceId: currentResourceId,
     teamId: collectionId,
   })

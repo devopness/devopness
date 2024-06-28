@@ -19,7 +19,7 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
-import iconLoader from 'src/helpers/iconLoader'
+import iconLoader, { LOADING_ICON_DEFAULT_SIZE } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
@@ -102,7 +102,7 @@ function getIndicatorIcon(status: SdkModels.ActionStatus) {
   const iconColor = isObjectKeyValidator(actionStatusToColor)(status)
     ? actionStatusToColor[status]
     : undefined
-  const iconSize = status === 'in-progress' ? 2 : 14
+  const iconSize = iconName === 'loading' ? LOADING_ICON_DEFAULT_SIZE : 14
 
   return iconLoader(iconName, iconSize, iconColor)
 }

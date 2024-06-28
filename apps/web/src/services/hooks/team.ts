@@ -24,7 +24,8 @@ const useTeam = (
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(isDefined(teamId), [
       `/teams/${teamId}`,
@@ -142,6 +143,7 @@ const useTeam = (
     pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
     isError: !!error,
+    error,
     isValidating,
     isRemoving,
     isUpdating: isMutating,

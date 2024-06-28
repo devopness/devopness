@@ -1,11 +1,11 @@
-import { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import useSWR, { SWRConfiguration } from 'swr'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
-import {
-  PIPELINE_RESOURCE_TYPES,
-  PipelineResourceTypes,
-} from 'src/constants/pipelinesResourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
+import { isResourceTypePlural } from 'src/utils/resourceType'
 
 const fetcher = async (
   resourceType: string,
@@ -26,25 +26,31 @@ const fetcher = async (
 }
 
 interface UseResourceLinksDataProps {
-  resourceType: keyof PipelineResourceTypes
+  resourceType: ResourceTypePlural
   resourceId: number | null
   page: number | null
 }
 
 const useResourceLinks = (
-  { resourceType, resourceId, page }: UseResourceLinksDataProps,
+  {
+    resourceType: resourceTypePlural,
+    resourceId,
+    page,
+  }: UseResourceLinksDataProps,
   options: SWRConfiguration = {}
 ) => {
-  const resourceKey = PIPELINE_RESOURCE_TYPES[resourceType]
+  const resourceType = isResourceTypePlural(resourceTypePlural)
+    ? formatResourceTypePluralToSingular(resourceTypePlural)
+    : undefined
   const { data, error, isValidating } = useSWR<
     ApiResponse<SdkModels.ResourceLinkRelation[]>
   >(
-    resourceKey && resourceId && page
+    resourceType && resourceId && page
       ? [
-          resourceKey,
+          resourceType,
           resourceId,
           page,
-          `${resourceKey}/${resourceId}/?page=${page}`,
+          `${resourceType}/${resourceId}/?page=${page}`,
         ]
       : undefined,
     fetcher,

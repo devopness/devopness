@@ -64,7 +64,7 @@ const useResourceLinksByLinkType = (
 
   return {
     pageCount: data?.pageCount,
-    data: data?.data || [],
+    data: data?.data ?? [],
     isLoading: !error && !data && isValidating,
     isValidating,
     isError: error,

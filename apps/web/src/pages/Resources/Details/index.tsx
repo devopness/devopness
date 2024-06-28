@@ -5,9 +5,9 @@ import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
 import {
-  deploymentSection,
+  resourceDataToDetails,
+  applicationDeploymentSection as deploymentSection,
   detailsSection,
-  resourceTypeSection,
 } from './helpers'
 import { TabTableWrapper } from './styled'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -25,6 +25,7 @@ import {
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
@@ -42,13 +43,17 @@ import {
   ResourceRegion,
   ResourceRepository,
   ResourceStack,
+  ResourceStatus,
 } from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isResourceTypePlural } from 'src/utils/resourceType'
-import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
+import {
+  RESOURCE_FIELDS,
+  RESOURCE_SCHEMAS,
+} from 'src/utils/resourceType/resourceSchemas'
 import { Redirect } from 'src/utils/router-redirect'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
@@ -109,6 +114,9 @@ const FIELD_NAME_MAPPER = {
   region_zone: [
     { name: 'region_zone', header: 'region / zone' },
   ],
+  active: [
+    { name: 'active', header: 'status' },
+  ],
 }
 
 function LinkedResourceTable({
@@ -148,7 +156,7 @@ function LinkedResourceTable({
         ?.map((resource) => ({
           resourceType: resource.resource_type as ResourceType,
           ...resource.linked_resource_data,
-          ...resource.linked_resource_data.extra_attributes?.reduce(
+          ...resource.linked_resource_data.summary_fields?.reduce(
             (schema, { field_name, value }) => ({
               ...schema,
               [field_name]: value,
@@ -166,7 +174,6 @@ function LinkedResourceTable({
   const environmentBasePath = location.pathname.split('/').slice(0, 5).join('/')
   const CHILD_RESOURCE = [
     'subnet',
-    'ssl-certificate',
   ] as const satisfies ResourceType[]
   const navigationRoot = CHILD_RESOURCE.includes(
     resourceType as (typeof CHILD_RESOURCE)[number]
@@ -230,7 +237,7 @@ function LinkedResourceTable({
     { name: 'name' },
     ...(tableData
       .at(0)
-      ?.linked_resource_data.extra_attributes?.map(
+      ?.linked_resource_data.summary_fields?.map(
         ({ field_name, field_name_human_readable }) =>
           isObjectKeyValidator(FIELD_NAME_MAPPER)(field_name)
             ? FIELD_NAME_MAPPER[field_name]
@@ -280,6 +287,8 @@ function LinkedResourceTable({
         frequency: ResourceFrequency(data as any),
         created_at: formatDateTime(data.created_at),
         updated_at: formatDateTime(data.updated_at),
+        active: ResourceStatus(data as any),
+        ssl_certificate_status: ResourceStatus(data as any),
       }))}
       navigateCallback={navigateCallback}
       isLoading={isLoading}
@@ -288,7 +297,7 @@ function LinkedResourceTable({
       emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
       schema={tableSchema}
       actions={{
-        manage: showManageButton || resourceTypePlural === 'subnets',
+        manage: showManageButton,
         deploy: true,
         unlink: showManageButton,
       }}
@@ -302,16 +311,16 @@ function ResourceDetails() {
   const { projectId, environmentId, teamId } = params
   const resourceId =
     params.roleId ??
-    params.teamId ??
     params.teamMemberId ??
+    params.teamId ??
     params.pipelineId ??
     params.resourceId
   const resourceTypePlural = params.roleId
     ? 'roles'
-    : params.teamId
-      ? 'teams'
-      : params.teamMemberId
-        ? 'members'
+    : params.teamMemberId
+      ? 'members'
+      : params.teamId
+        ? 'teams'
         : params.pipelineId
           ? 'pipelines'
           : params.resourceType
@@ -329,12 +338,6 @@ function ResourceDetails() {
             linkType: 'child',
           }))
         )
-        /**
-         * TODO: remove this filter when API is able to list ssl certificates from environment
-         *
-         * @see {@link https://api-docs.devopness.com/#tag/Environments/operation/getEnvironment getEnvironment}
-         */
-        .filter(({ resource_type }) => resource_type !== 'ssl-certificate')
         .map(
           ({
             linkType,
@@ -368,22 +371,26 @@ function ResourceDetails() {
     ]
   )
   const resources = useResource({
-    resourceType: resourceTypePlural ?? '',
+    resourceTypePlural: resourceTypePlural ?? '',
     resourceId: int(resourceId),
     teamId: int(teamId),
   })
-  const { data: resourceData, isLoading: isLoadingResourceData } =
-    useBreadcrumbState(
-      isDefined(resourceTypePlural) &&
-        isObjectKeyValidator(resources)(resourceTypePlural)
-        ? resources[resourceTypePlural]
-        : {
-            data: undefined,
-            isValidating: false,
-            isLoading: false,
-            isError: false,
-          }
-    )
+  const {
+    data: resourceData,
+    isError,
+    error,
+    isLoading: isLoadingResourceData,
+  } = useBreadcrumbState(
+    isDefined(resourceTypePlural) && resourceTypePlural in resources
+      ? resources[resourceTypePlural as keyof typeof resources]
+      : {
+          data: undefined,
+          isValidating: false,
+          isLoading: false,
+          isError: false,
+          error: undefined,
+        }
+  )
 
   useEffect(() => {
     // TODO: Refactor this useEffect to onSuccess callback
@@ -431,6 +438,17 @@ function ResourceDetails() {
 
   if (isLoadingStaticData) return <Loading />
 
+  if (isError && isDefined(error))
+    return (
+      <Redirect
+        to=".."
+        alert={{
+          type: 'error',
+          message: parseApiError(error).formError.apiMessage,
+        }}
+      />
+    )
+
   const tabsData = [
     {
       resourceTypePlural: 'details',
@@ -443,19 +461,28 @@ function ResourceDetails() {
             {
               label:
                 formatResourceTypePluralToHumanReadable(resourceTypePlural),
-              items: resourceTypeSection
-                .map((callback) =>
-                  isDefined(resourceData) ? callback(resourceData) : undefined
-                )
-                .filter(isDefined),
+              items: isObjectKeyValidator(RESOURCE_FIELDS)(resourceTypePlural)
+                ? RESOURCE_FIELDS[resourceTypePlural]
+                    .map((fieldName) =>
+                      isDefined(resourceData)
+                        ? resourceDataToDetails[fieldName](resourceData)
+                        : undefined
+                    )
+                    .filter(isDefined)
+                : [],
             },
             {
               label: 'Deployment',
-              items: deploymentSection
-                .map((callback) =>
-                  isDefined(resourceData) ? callback(resourceData) : undefined
-                )
-                .filter(isDefined),
+              items:
+                resourceTypePlural === 'applications'
+                  ? deploymentSection
+                      .map((fieldName) =>
+                        isDefined(resourceData)
+                          ? resourceDataToDetails[fieldName](resourceData)
+                          : undefined
+                      )
+                      .filter(isDefined)
+                  : [],
             },
             ...(isDefined(resourceData) &&
             'permissions' in resourceData &&
@@ -479,8 +506,10 @@ function ResourceDetails() {
             {
               label: undefined,
               items: detailsSection
-                .map((callback) =>
-                  isDefined(resourceData) ? callback(resourceData) : undefined
+                .map((fieldName) =>
+                  isDefined(resourceData)
+                    ? resourceDataToDetails[fieldName](resourceData)
+                    : undefined
                 )
                 .filter(isDefined),
             },
@@ -522,8 +551,14 @@ function ResourceDetails() {
               parentResourceId={resourceId}
               resourceType={childResourceType}
               showManageButton={
-                !!resourceTypeCanBeLinked &&
-                resourceTypePlural !== 'ssl-certificates'
+                !!resourceTypeCanBeLinked ||
+                /**
+                 * This is a temporary fix, subnets will be moved to a first level environment resource type
+                 *
+                 * After that change, remove this hotfix
+                 */
+                (resourceTypePlural === 'networks' &&
+                  childResourceType === 'subnet')
               }
             />
           </TabTableWrapper>

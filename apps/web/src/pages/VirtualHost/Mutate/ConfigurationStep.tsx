@@ -27,7 +27,7 @@ import { isDefined } from 'src/utils/type-guards'
 type ConfigurationStepFormData = {
   application?: NestedValue<OptionProps<number | 'redirect'>>
   root_directory?: string
-  forward_server_address?: string
+  application_listen_address?: string
 }
 
 type ConfigurationStepPageProps = {
@@ -49,6 +49,14 @@ function ConfigurationStep({
   virtualHost,
   environmentId,
 }: ConfigurationStepPageProps) {
+  const applicationId = int(
+    new URL(location.href).searchParams.get('application-id')
+  )
+  const [
+    isApplicationReadOnly,
+    setIsApplicationReadOnly,
+  ] = useState(false)
+
   const [
     isApplicationEditReadOnly,
     setIsApplicationEditReadOnly,
@@ -63,6 +71,19 @@ function ConfigurationStep({
     useFormContext<ConfigurationStepFormData>()
   const { data, isLoading: isLoadingApplications } = useApplications({
     environmentId: int(environmentId),
+    options: {
+      onSuccess: ({ data }) => {
+        const defaultApplication = data.find(({ id }) => id === applicationId)
+
+        if (!isDefined(defaultApplication)) return
+
+        setValue('application', {
+          label: defaultApplication.name,
+          value: defaultApplication.id,
+        })
+        setIsApplicationReadOnly(true)
+      },
+    },
   })
 
   const applicationOptions = useMemo(
@@ -139,12 +160,12 @@ function ConfigurationStep({
                 UnpackNestedValue<ConfigurationStepFormData['application']>
               >['value']
             >
-              isClearable={!isApplicationEditReadOnly}
+              isClearable={!isApplicationReadOnly && !isApplicationEditReadOnly}
               inputref={ref}
               options={applicationOptions}
               error={formState.errors?.application}
               isLoading={isLoadingApplications}
-              readOnly={isApplicationEditReadOnly}
+              readOnly={isApplicationReadOnly || isApplicationEditReadOnly}
               shouldAutoSelectSingleOption={false}
               onChange={async (e) => {
                 // await onChange is needed to trigger repository
@@ -235,14 +256,14 @@ function ConfigurationStep({
               error={formState.errors?.root_directory}
               inputref={register()}
               disabled={!isDefined(formValues.application)}
-              defaultValue={virtualHost?.root_directory}
+              defaultValue={virtualHost?.root_directory ?? undefined}
             />
           </div>
         </div>
 
         <Label
-          key="forward_server_address_label"
-          value="Application listening address"
+          key="application_listen_address_label"
+          value="Application listen address"
           isOptional
           helpValue={`
             If the virtual host application runs on background (in a container or started by a daemon),
@@ -253,12 +274,12 @@ function ConfigurationStep({
         />
         <Input
           type="text"
-          key="forward_server_address"
-          name="forward_server_address"
+          key="application_listen_address"
+          name="application_listen_address"
           placeholder="http://localhost:3000"
-          error={formState.errors?.forward_server_address}
+          error={formState.errors?.application_listen_address}
           inputref={register()}
-          defaultValue={virtualHost?.forward_server_address}
+          defaultValue={virtualHost?.application_listen_address ?? undefined}
         />
       </ConditionalComponent>
     </>

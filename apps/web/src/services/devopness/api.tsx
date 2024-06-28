@@ -1,5 +1,5 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { DevopnessApiClient } from '@devopness/sdk-js'
+import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
+import { SdkExceptions, DevopnessApiClient } from '@devopness/sdk-js'
 import type { Observable } from 'rxjs'
 import { of, from, EMPTY } from 'rxjs'
 import { catchError, map, switchMap } from 'rxjs/operators'
@@ -12,13 +12,26 @@ import {
   getCookie,
   setCookie,
   COOKIE_REFRESH_KEY,
-} from '../../helpers/cookie'
+} from 'src/helpers/cookie'
 import { setIsLogged, setPaymentRequired } from 'src/redux/auth/constants'
 import { resetState } from 'src/redux/constants'
 
 const BASE_URL = process.env.DEVOPNESS_URL_API
 
 const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
+
+const UNAUTHENTICATED_STATUS_CODE = 401
+
+/**
+ * TODO: This behavior should be fixed with a better default callback on SDK
+ * remove this custom onTokenExpired callback after DVN-15036 is completed
+ * @see {@link https://devopness.atlassian.net/browse/DVN-15036 | DVN-15036}
+ */
+devopnessApi.onTokenExpired = () => {
+  throw new SdkExceptions.ApiError({
+    status: UNAUTHENTICATED_STATUS_CODE,
+  })
+}
 
 const handleApiMutate = async <Success, Error>(
   fetcher: () => Promise<Success> | Promise<Error>,

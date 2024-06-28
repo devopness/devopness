@@ -12,7 +12,8 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR<
-    ApiResponse<SdkModels.CronJob>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     cronJobId
       ? [
@@ -74,7 +75,8 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
     isUpdating: isMutating,
     create,
     isCreating: isMutating,
-    isError: error,
+    isError: !!error,
+    error,
     isValidating,
     isRemoving: isMutating,
     isSubmitting: isMutating,

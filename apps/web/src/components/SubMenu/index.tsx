@@ -64,6 +64,7 @@ function GenericSubmenuButton({
               to={url}
               style={{ display: 'block', marginRight: 'auto' }}
               hideUnderline
+              hideUnderlineOnHover
             >
               {children}
             </Link>
@@ -255,6 +256,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                     isExternalUrl={isExternalUrl}
                     hideExternalUrlIcon
                     target="_self"
+                    hideUnderlineOnHover
                   >
                     {children}
                   </Link>

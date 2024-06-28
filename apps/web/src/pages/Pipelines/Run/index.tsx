@@ -116,7 +116,7 @@ function RunPipeline() {
   )
   const resources = useResource({
     resourceId: int(pipelineResourceId),
-    resourceType: pipelineResourceType,
+    resourceTypePlural: pipelineResourceType,
   })
   const { data: resourceData, isLoading: isLoadingResourceData } =
     isDefined(pipelineResourceType) &&
@@ -154,7 +154,8 @@ function RunPipeline() {
 
           // If the user has selected a source_ref different from last deployment
           // ignore last deployment data
-          if (formValues.source_type?.value !== lastDeployment.source_type) return
+          if (formValues.source_type?.value !== lastDeployment.source_type)
+            return
 
           useFormMethods.setValue('source_type', {
             label:

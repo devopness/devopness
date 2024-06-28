@@ -61,7 +61,7 @@ function ReviewStep() {
             content={`Root directory: ${applicationName} / ${formValues.root_directory}`}
           />
           <ReviewContentComponent
-            content={`Application listening address: ${formValues.forward_server_address}`}
+            content={`Application listen address: ${formValues.application_listen_address}`}
             icon="mapPinLine"
             iconColor={getColor('tailwind.gray.375')}
           />

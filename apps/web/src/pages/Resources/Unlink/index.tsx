@@ -73,7 +73,7 @@ function UnlinkResource() {
     mode: 'onBlur',
   })
   const resources = useResource({
-    resourceType: resourceTypePlural ?? '',
+    resourceTypePlural: resourceTypePlural ?? '',
     resourceId: int(resourceId),
   })
   const {

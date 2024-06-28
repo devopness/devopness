@@ -8,7 +8,11 @@ import useWindowSize from '../../hooks/useWindowSize'
 import { ContentChildren } from './styled'
 import { getColor } from 'src/helpers/theme'
 
-interface TooltipComponentProps extends TooltipProps {
+type Nullable<T extends object> = { [K in keyof T]: T[K] | null | undefined }
+
+interface TooltipComponentProps
+  extends Omit<TooltipProps, 'title'>,
+    Nullable<Pick<TooltipProps, 'title'>> {
   /**
    * Define component styles
    */
@@ -44,7 +48,7 @@ interface TooltipComponentProps extends TooltipProps {
 const useStylesBootstrap = (styles: any) =>
   makeStyles(() => ({ tooltip: styles }))(TooltipCore)
 
-const Tooltip = ({
+function Tooltip({
   styles = {
     backgroundColor: getColor('secondary'),
   },
@@ -54,7 +58,7 @@ const Tooltip = ({
   children,
   open,
   ...restProps
-}: TooltipComponentProps) => {
+}: TooltipComponentProps) {
   const [
     isOverflowed,
     setIsOverflow,
@@ -105,7 +109,7 @@ const Tooltip = ({
       }
       disableFocusListener
       disableTouchListener
-      title={title}
+      title={title ?? ''}
       open={open}
       {...restProps}
     >

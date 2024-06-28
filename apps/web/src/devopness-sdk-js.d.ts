@@ -14,9 +14,10 @@ declare module '@devopness/sdk-js' {
      * @see {@link https://github.com/devopness/devopness/blob/575dc3b69582a4737ff35fe3f92eb9410e2394a7/packages/sdks/javascript/src/common/Exceptions.ts#L14 ErrorResponseData}
      * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Errors Errors}
      */
-    export interface ErrorResponseData {
+    export interface ErrorResponseData extends Pick<Error, 'stack'> {
       message: string | undefined
       errors?: Record<string, Array<string>>
+      status?: number
     }
 
     /**

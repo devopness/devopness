@@ -14,6 +14,7 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
+import { joinPaths } from 'src/utils/joinPaths'
 import type { WithOptional } from 'src/utils/type-guards'
 
 type MutateNetworkRuleFormData = BuildingStepFormData
@@ -35,7 +36,13 @@ function CreateNetworkRulesForm() {
   const { add: addNetworkRule, isSubmitting } = useNetworkRule()
   const { dataOptions } = useStaticNetworkRules()
 
-  const returnToNetworkRules = () => navigate('../')
+  const returnToNetworkRules = () =>
+    navigate(
+      joinPaths([
+        location.pathname as '/projects/:projectId/environments/:environmentId/network-rules/add',
+        '../',
+      ])
+    )
 
   const useFormMethods = useForm<MutateNetworkRuleFormData>({
     defaultValues: {

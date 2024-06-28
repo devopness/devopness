@@ -1,6 +1,5 @@
 import { useStaticResource } from '@hooks/static'
 import { renderHook } from '@testing-library/react-hooks'
-import { applicationOptionsStaticMock } from 'tests-utils/msw/static/application-options/responseMock'
 import { serverOptionsStaticMock } from 'tests-utils/msw/static/server-options/responseMock'
 import { serviceOptionsStaticMock } from 'tests-utils/msw/static/service-options/responseMock'
 
@@ -13,10 +12,6 @@ describe('useStaticResource', () => {
   }
 
   const resourceTypesTestVariations: ResourceTypesTestVariations[] = [
-    {
-      resourceType: 'application',
-      expected: applicationOptionsStaticMock,
-    },
     {
       resourceType: 'server',
       expected: serverOptionsStaticMock,

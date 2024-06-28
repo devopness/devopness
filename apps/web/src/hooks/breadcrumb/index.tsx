@@ -481,6 +481,51 @@ function getPipelineIdFromParams({
   return undefined
 }
 
+function getVariableIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    | 'variableId'
+    | 'configFileId'
+    | 'childSubResourceType'
+    | 'childSubResourceId'
+    | 'subResourceType'
+    | 'subResourceId'
+    | 'resourceType'
+    | 'resourceId'
+  >
+}) {
+  const VARIABLE_RESOURCE_TYPES = [
+    'variables',
+    'files',
+  ]
+
+  const resourceType = params.resourceType as ResourceTypePlural | undefined
+  if (isDefined(resourceType) && VARIABLE_RESOURCE_TYPES.includes(resourceType))
+    return params.resourceId
+
+  const subResourceType = params.subResourceType as
+    | ResourceTypePlural
+    | undefined
+  if (
+    isDefined(subResourceType) &&
+    VARIABLE_RESOURCE_TYPES.includes(subResourceType)
+  )
+    return params.subResourceId
+
+  const childSubResourceType = params.childSubResourceType as
+    | ResourceTypePlural
+    | undefined
+  if (
+    isDefined(childSubResourceType) &&
+    VARIABLE_RESOURCE_TYPES.includes(childSubResourceType)
+  )
+    return params.childSubResourceId
+
+  return params.variableId || params.configFileId
+}
+
 function getLinkedResourceLabel() {
   const resourceTypeToBeLinked = getResourceTypeToBeLinked()
 
@@ -519,6 +564,7 @@ export {
   navigationModuleOptions,
   getStaticData,
   getPipelineIdFromParams,
+  getVariableIdFromParams,
   getResourceTypeToBeLinked,
   getLinkedResourceLabel,
   getResourceIdFromParams,

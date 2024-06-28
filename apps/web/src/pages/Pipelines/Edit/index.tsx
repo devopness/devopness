@@ -29,11 +29,11 @@ import usePipeline from 'src/services/hooks/pipeline'
 import int from 'src/utils/int'
 
 interface EditPipelineFormProps {
-  resourceType: Exclude<ResourceTypePlural, 'virtual-hosts'>
+  resourceType: ResourceTypePlural
   pipelineId: string
   environmentId: string
   resourceId: string
-  subResourceType?: Extract<ResourceTypePlural, 'ssl-certificates'>
+  subResourceType?: Extract<ResourceTypePlural, 'subnets'>
   subResourceId?: string
   navigate: NavigateFn
 }
@@ -79,7 +79,7 @@ function EditPipelineForm({
       )
     : []
   const resource = useResource({
-    resourceType: pipelineResourceType,
+    resourceTypePlural: pipelineResourceType,
     resourceId: int(pipelineResourceId),
   })[pipelineResourceType]?.data
 

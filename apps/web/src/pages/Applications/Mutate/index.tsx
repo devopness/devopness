@@ -1,10 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { Redirect } from '@reach/router'
-import path from 'path'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { Redirect, useNavigate, useParams } from '@reach/router'
 
 import type { BuildAndDeployFormData } from './BuildAndDeployStep'
 import { BuildAndDeployStep } from './BuildAndDeployStep'
@@ -12,40 +11,83 @@ import type { RepositoryStepFormData } from './RepositoryStep'
 import { RepositoryStep } from './RepositoryStep'
 import type { StackStepFormData } from './StackStep'
 import { StackStep } from './StackStep'
-import type { StructureStepFormData } from './StructureStep'
-import { StructureStep } from './StructureStep'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import type { RouteParams } from 'src/constants/routes'
+import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
+import useApplication from 'src/services/hooks/application'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined } from 'src/utils/type-guards'
 
 type MutateApplicationFormData = RepositoryStepFormData &
   StackStepFormData &
-  StructureStepFormData &
   BuildAndDeployFormData
 
-interface MutateApplicationFormProps {
-  application?: SdkModels.Application
-  submitForm: SubmitHandler<MutateApplicationFormData>
-  isLoading?: boolean
-  isSubmitting: boolean
-  formError: SdkExceptions.ErrorResponseData | null | undefined
-  /** This method is used to cancel the form */
-  onCancel: () => void
-  permission: Permission
-}
+type MutateApplicationPageProps = Pick<
+  RouteParams,
+  'environmentId' | 'applicationId'
+>
 
-function MutateApplicationForm({
-  application,
-  submitForm,
-  isLoading: isLoadingProps,
-  isSubmitting,
-  formError,
-  onCancel,
-  permission,
-}: MutateApplicationFormProps) {
-  const applicationDetailsPath = path.join(location.pathname, '..')
+function MutateApplication() {
+  const { environmentId, applicationId } =
+    useParams<MutateApplicationPageProps>()
+  const navigate = useNavigate()
+  const pathToRedirect = joinPaths([
+    location.pathname as `/projects/:id/environments/:id/applications/${':id/edit' | 'add'}`,
+    '../',
+  ])
+
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+
+  const { notifySuccess } = useNotifications()
+  const {
+    data: application,
+    create,
+    update,
+    isLoading: isLoadingApplication,
+    isSubmitting,
+  } = useApplication(int(applicationId))
+
+  const submitForm: SubmitHandler<MutateApplicationFormData> = (formData) => {
+    if (formData.source_provider?.value === 'redirect') return
+
+    const mutate = isDefined(applicationId) ? update : create
+
+    mutate(
+      {
+        environmentId: int(environmentId),
+        id: Number(applicationId),
+        name: formData.name,
+        source_provider_id: formData.source_provider.value.id,
+        repository: formData.repository.value,
+        programming_language: formData.programming_language.value.language,
+        framework: formData.programming_language.value.framework,
+        engine_version: formData.engine_version.value,
+        install_dependencies_command: formData.install_dependencies_command,
+        build_command: formData.build_command,
+        default_branch: application?.default_branch ?? 'master',
+        deployments_keep: application?.deployments_keep ?? 1,
+      },
+      () => {
+        navigate(pathToRedirect)
+        notifySuccess(
+          isDefined(applicationId)
+            ? 'Application changes was saved! Deploy it to apply the changes online!'
+            : 'Application added to project! Now you may configure pipelines and variable or just deploy it!'
+        )
+      },
+      (error) => {
+        setFormError(error)
+      }
+    )
+  }
 
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
@@ -75,8 +117,6 @@ function MutateApplicationForm({
         // Until resolved, its recommended to keep this commented
         //
         // 'repository',
-        'application_type',
-        'domain_name',
         'name',
       ],
     },
@@ -89,26 +129,18 @@ function MutateApplicationForm({
       ],
     },
     {
-      label: 'Structure',
-      component: <StructureStep application={application} />,
-      validateFields: [
-        'root_directory',
-        'public_directory',
-      ],
-    },
-    {
       label: 'Build and deploy',
       component: <BuildAndDeployStep application={application} />,
       validateFields: [
         'install_dependencies_command',
         'build_command',
-        'entrypoint',
-        'listening_address',
       ],
     },
   ]
 
-  const isLoading = isLoadingProps || isLoadingUserPermissions
+  const isLoading =
+    (isDefined(applicationId) && isLoadingApplication) ||
+    isLoadingUserPermissions
 
   if (isLoading) {
     return (
@@ -118,15 +150,21 @@ function MutateApplicationForm({
     )
   }
 
-  if (!isUserAllowedTo(permission)) {
+  const mutatePermission = `application:${
+    isDefined(applicationId) ? 'update' : 'create'
+  }` as const satisfies Permission
+
+  if (!isUserAllowedTo(mutatePermission)) {
     return (
       <Redirect
         noThrow
         replace
-        to={applicationDetailsPath}
+        to={pathToRedirect}
       />
     )
   }
+
+  const onCancel = () => navigate(pathToRedirect)
 
   return (
     <Container noTopMargin>
@@ -144,5 +182,4 @@ function MutateApplicationForm({
   )
 }
 
-export type { MutateApplicationFormData }
-export { MutateApplicationForm }
+export { MutateApplication }

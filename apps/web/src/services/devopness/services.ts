@@ -1,4 +1,4 @@
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import devopnessApi, { handleApiResponse } from './api'
 
@@ -68,16 +68,13 @@ export default {
     ),
   updateStatusServiceById: (
     serviceId: number,
-    serviceStatusUpdate: SdkModels.ServiceUpdateStatus,
+    serviceStatusUpdate: SdkModels.ServiceGetStatus,
     callbackSuccess: Function,
     callbackError: Function
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.services.updateStatusService(
-          serviceId,
-          serviceStatusUpdate
-        ),
+        devopnessApi.services.getStatusService(serviceId, serviceStatusUpdate),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }

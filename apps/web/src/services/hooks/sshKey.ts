@@ -15,7 +15,8 @@ function useSshKey(
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(isDefined(sshKeyId), [
       sshKeyId,
@@ -96,7 +97,8 @@ function useSshKey(
   return {
     data: data?.data,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
+    error,
     isValidating,
     isSubmitting: isMutating,
     isRemoving: isMutating,

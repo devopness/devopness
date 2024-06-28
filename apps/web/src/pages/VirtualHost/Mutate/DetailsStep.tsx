@@ -2,6 +2,8 @@ import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { NestedValue } from 'react-hook-form'
 
+import type { useStaticResource } from '@hooks/static'
+
 import { Text, Input, Select, Label } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
@@ -9,26 +11,33 @@ import { useFormValues } from 'src/hooks/useFormValues'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
 import { isDefined } from 'src/utils/type-guards'
 
-const virtualHostTypeOptions = [
-  { label: 'Name-based (by domain name)', value: 'name-based' },
-  { label: 'IP-based (by IP address)', value: 'ip-based' },
-] as const satisfies OptionProps[]
-
 type DetailsStepFormData = {
   type: NestedValue<
-    OptionProps<(typeof virtualHostTypeOptions)[number]['value']>
+    OptionProps<
+      NonNullable<DetailsStepPageProps['virtualHostTypes']>[number]['name']
+    >
   >
   name: string
 }
 
 type DetailsStepPageProps = {
   virtualHost: ReturnType<typeof useVirtualHost>['data']
+  virtualHostTypes:
+    | NonNullable<
+        ReturnType<typeof useStaticResource<'virtual-host'>>['data']
+      >['virtual_host_types']
+    | undefined
 }
 
-function DetailsStep({ virtualHost }: DetailsStepPageProps) {
+function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
   const { register, formState, control } = useFormContext<DetailsStepFormData>()
 
   const formValues = useFormValues<DetailsStepFormData>()
+
+  const virtualHostTypeOptions = (virtualHostTypes?.map((virtualHostType) => ({
+    label: virtualHostType.name_human_readable,
+    value: virtualHostType.name,
+  })) ?? []) satisfies OptionProps[]
 
   return (
     <>
@@ -67,9 +76,11 @@ function DetailsStep({ virtualHost }: DetailsStepPageProps) {
         )}
         rules={{ required: true }}
         defaultValue={
-          virtualHostTypeOptions.find(
-            ({ value }) => virtualHost?.type === value
-          ) ?? virtualHostTypeOptions[0]
+          isDefined(virtualHost)
+            ? virtualHostTypeOptions.find(
+                ({ value }) => virtualHost.type === value
+              )
+            : virtualHostTypeOptions.find(({ value }) => value === 'name-based')
         }
       />
 

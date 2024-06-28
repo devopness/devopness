@@ -19,7 +19,10 @@ export const useTeamMember = (
     setIsRemoving,
   ] = useState(false)
 
-  const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Member>>(
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
     teamId && teamMemberId
       ? [
           teamId,

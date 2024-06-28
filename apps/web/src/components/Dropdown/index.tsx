@@ -225,7 +225,6 @@ function Dropdown({
                             to={option.url}
                             style={{ display: 'block', marginRight: 'auto' }}
                             hideUnderline
-                            showUnderlineOnHover
                           >
                             {children}
                           </Link>

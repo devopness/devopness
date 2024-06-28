@@ -55,15 +55,17 @@ function formatResourceTypePluralToSingular<
   return formatTextToSingular(resourceTypePlural)
 }
 
-type ResourceTypeHumanReadable<Resource extends `${string}s`> = Singularize<
+type ResourceTypeHumanReadable<
+  Resource extends keyof typeof resourceTypePluralToHumanReadablePlural,
+> = Singularize<
   Resource extends keyof typeof resourceTypePluralToHumanReadablePlural
     ? (typeof resourceTypePluralToHumanReadablePlural)[Resource]
     : Resource
 >
 
-function formatResourceTypePluralToHumanReadable<Resource extends `${string}s`>(
-  resourceTypePlural: Resource
-): ResourceTypeHumanReadable<Resource> {
+function formatResourceTypePluralToHumanReadable<
+  Resource extends keyof typeof resourceTypePluralToHumanReadablePlural,
+>(resourceTypePlural: Resource): ResourceTypeHumanReadable<Resource> {
   const resourceHumanReadablePlural = isObjectKeyValidator(
     resourceTypePluralToHumanReadablePlural
   )(resourceTypePlural)
@@ -122,12 +124,12 @@ const resourceTypeToIcon = {
   service: 'fillGearFill',
   'ssh-key': 'key',
   server: 'server',
-  'ssl-certificate': 'lock',
+  'ssl-certificate': 'shieldLock',
   subnet: 'network',
   'virtual-host': 'cloudServer',
   // DevopnessResourceType
   'cloud-provider': '',
-  environment: '',
+  environment: 'cubes',
   file: '',
   member: 'mdGroup',
   pipeline: '',
@@ -155,7 +157,7 @@ const resourceTypeToColor = {
   service: 'tailwind.brown.400',
   server: 'tailwind.blue.500',
   'ssh-key': 'tailwind.red.400',
-  'ssl-certificate': 'tailwind.purple.500',
+  'ssl-certificate': 'tailwind.green.800',
   subnet: 'tailwind.cyan.350',
   'virtual-host': 'tailwind.blue.700',
   // DevopnessResourceType
@@ -188,7 +190,7 @@ const resourceTypeToBackgroundColor = {
   server: 'tailwind.cyan.100',
   service: 'tailwind.yellow.50',
   'ssh-key': 'tailwind.red.50',
-  'ssl-certificate': 'tailwind.purple.50',
+  'ssl-certificate': 'tailwind.green.125',
   subnet: 'tailwind.cyan.10',
   'virtual-host': 'tailwind.blue.70',
   // DevopnessResourceType
@@ -238,9 +240,7 @@ const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
   .map((resourceType) =>
     resourceType !== 'deployment' ? `${resourceType}s` : undefined
   )
-  .filter(isDefined) as unknown as TypeGuardReadonlyArray<
-  Exclude<ResourceTypePlural, 'virtual-hosts'>
->
+  .filter(isDefined) as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
 const resourceTypePluralToSettingsList = {
   applications: [
@@ -281,7 +281,6 @@ const resourceTypePluralToSettingsList = {
   'virtual-hosts': [
     'pipelines',
     'variables',
-    'files',
   ],
 } as {
   [settingName in ResourceTypePlural]: Extract<
@@ -309,6 +308,8 @@ const environmentResourceTypePluralOptions = [
   'cronjobs',
   'daemons',
   'network-rules',
+  'virtual-hosts',
+  'ssl-certificates',
 ] as const satisfies ResourceTypePlural[]
 
 /**

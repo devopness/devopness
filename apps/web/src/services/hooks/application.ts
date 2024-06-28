@@ -1,4 +1,4 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -14,7 +14,8 @@ function useApplication(
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
-    ApiResponse<SdkModels.Application>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     applicationId
       ? [
@@ -40,10 +41,20 @@ function useApplication(
   }
 
   const create = async (
-    environmentId: number | undefined,
-    application: SdkModels.ApplicationEnvironmentCreate,
-    callbackSuccess?: (response: ApiResponse<SdkModels.Application>) => void,
-    callbackError?: (error: Error) => void
+    {
+      environmentId,
+      ...application
+    }: { environmentId?: number } & Parameters<
+      typeof devopnessApi.environments.applications.addEnvironmentApplication
+    >[1],
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.environments.applications.addEnvironmentApplication
+        >
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     environmentId &&
       apiMutate(
@@ -58,8 +69,12 @@ function useApplication(
   }
 
   const update = async (
-    data: SdkModels.ApplicationUpdate,
-    callbackSuccess: (response: ApiResponse<void>) => void,
+    data: Parameters<typeof devopnessApi.applications.updateApplication>[1],
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.applications.updateApplication>
+      >
+    ) => void,
     callbackError?: (error: Error) => void
   ) => {
     apiMutate(
@@ -73,7 +88,8 @@ function useApplication(
     application: data,
     data: data?.data,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
+    error,
     isValidating,
     isRemoving: isMutating,
     isSubmitting: isMutating,

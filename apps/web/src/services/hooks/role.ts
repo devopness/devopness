@@ -19,7 +19,10 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
     isRemoving,
     setIsRemoving,
   ] = useState<boolean>(false)
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
     roleId
       ? [
           roleId,
@@ -72,7 +75,8 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
   return {
     data: data?.data as SdkModels.Role,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
+    error,
     isValidating,
     // TODO: once 'remove' is refactored to use 'apiMutate' from useHandleApiMutate, change this to use isMutating
     // to pick some example, see src/services/hooks/variable.ts

@@ -17,7 +17,8 @@ export default function useServer(
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     serverId
       ? [
@@ -78,7 +79,7 @@ export default function useServer(
     isLoading: !error && !data,
     isSubmitting: isMutating,
     isValidating,
-    isError: error,
+    isError: !!error,
     error,
     update,
     remove,

@@ -18,7 +18,10 @@ function useNetworkRule(
   const { notifyError, notifySuccess } = useNotifications()
   const { navigate } = useLocation()
 
-  const { data, error, isValidating, mutate } = useSWR(
+  const { data, error, isValidating, mutate } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
     networkRuleId
       ? [
           networkRuleId,
@@ -82,7 +85,8 @@ function useNetworkRule(
   return {
     data: data?.data as SdkModels.NetworkRule,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
+    error,
     isValidating,
     isRemoving: isMutating,
     isSubmitting: isMutating,

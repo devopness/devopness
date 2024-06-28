@@ -6,7 +6,6 @@ import * as applications from '../app/redux/applications'
 import * as daemons from '../app/redux/daemons'
 import * as profile from '../app/redux/profile'
 import * as projects from '../app/redux/projects'
-import * as ssl from '../app/redux/ssl'
 import * as staticData from '../app/redux/static-data'
 import * as configFiles from '../redux/configuration-files'
 import * as network from '../redux/network'
@@ -41,7 +40,6 @@ export const initialState: InitialStateRoot = {
   routes: routes.initialState,
   breadcrumb: breadcrumb.initialState,
   configFiles: configFiles.initialState,
-  ssl: ssl.initialState,
   services: services.initialState,
   log: log.initialState,
   cloudProviders: cloudProviders.initialState,
@@ -65,7 +63,6 @@ const combinedReducer = combineReducers({
   routes: routes.reducer,
   breadcrumb: breadcrumb.reducer,
   configFiles: configFiles.reducer,
-  ssl: ssl.reducer,
   services: services.reducer,
   log: log.reducer,
   cloudProviders: cloudProviders.reducer,
@@ -95,7 +92,6 @@ export const rootEpic = combineEpics(
   network.epics,
   providers.epics,
   configFiles.epics,
-  ssl.epics,
   services.epics,
   log.epics,
   cloudProviders.epics,

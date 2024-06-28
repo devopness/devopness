@@ -23,7 +23,6 @@ import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
 import Deployments from 'src/pages/Applications/Deployments'
-import SSL from 'src/pages/Applications/SSL'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
@@ -42,9 +41,11 @@ import Roles from 'src/pages/Roles'
 import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
+import SslCertificates from 'src/pages/SslCertificates'
 import { Subnet } from 'src/pages/Subnets'
 import Teams from 'src/pages/Teams'
 import Variables from 'src/pages/Variables'
+import VirtualHost from 'src/pages/VirtualHost'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
@@ -358,20 +359,10 @@ function Router() {
           </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
-            as={ProjectsWrapper}
-            path="projects"
+            as={PublicWrapper}
+            path="/projects/:projectId"
           >
-            <NotFound
-              default
-              subject="projects"
-            />
-            <RouteWrapper
-              path="/"
-              Component={Projects.Summary}
-              fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-            />
-
-            <OpenedProjectWrapper path=":projectId">
+            <OpenedProjectWrapper path="/">
               <NotFound
                 default
                 subject="project"
@@ -490,16 +481,6 @@ function Router() {
               />
 
               <RouteWrapper
-                path="environments"
-                Component={Environments.Summary}
-                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-              />
-              <RouteWrapper
-                path="teams"
-                Component={Teams.Summary}
-                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-              />
-              <RouteWrapper
                 path=":resourceType"
                 Component={Resources.Summary}
                 fallback={<ViewDetailsLoading />}
@@ -605,12 +586,7 @@ function Router() {
                     Component={Subnet.RedirectToDetails}
                     fallback={<ViewDetailsLoading />}
                   />
-                  <RouteWrapper
-                    path="ssl-certificates/:sslCertificateId"
-                    Component={SSL.RedirectToDetails}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  {/* Environment Resource Mutate routes */}
+                  {/* Environment Resource Add/Edit routes */}
                   {[
                     {
                       path: 'networks/:networkId/subnets/add',
@@ -658,8 +634,16 @@ function Router() {
                       Component: Applications.Edit,
                     },
                     {
-                      path: 'applications/:applicationId/ssl-certificates/add',
-                      Component: SSL.New,
+                      path: paths.environments.virtual_hosts.add,
+                      Component: VirtualHost.New,
+                    },
+                    {
+                      path: paths.environments.virtual_hosts.edit,
+                      Component: VirtualHost.Edit,
+                    },
+                    {
+                      path: 'ssl-certificates/add',
+                      Component: SslCertificates.New,
                     },
                   ].map((props) => (
                     <RouteWrapper
@@ -764,6 +748,17 @@ function Router() {
                 </OpenedEnvironmentWrapper>
               </PrivateRouteWrapper>
             </OpenedProjectWrapper>
+          </PrivateRouteWrapper>
+
+          <PrivateRouteWrapper
+            as={PublicWrapper}
+            path=":resourceType"
+          >
+            <RouteWrapper
+              Component={Resources.Summary}
+              fallback={<ViewDetailsLoading />}
+              path="/"
+            />
           </PrivateRouteWrapper>
 
           <Redirect

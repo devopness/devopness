@@ -46,7 +46,7 @@ const COLUMNS_BY_RESOURCE_ID = [
 
 const COLUMNS_BY_RESOURCE_TYPE = [
   { name: 'action_id', header: 'action' },
-  { name: 'name' , header: 'resource' },
+  { name: 'name', header: 'resource' },
   { name: 'operation' },
   { name: 'status' },
   { name: 'started_at', header: 'start time' },
@@ -168,6 +168,7 @@ function ActionsSummary() {
                   `${data.resource.type as Exclude<`${typeof data.resource.type}`, 'deployment'>}s` as const,
                   String(data.resource.data?.id) as ':resourceId',
                 ])}
+                hideUnderline
               >
                 {data.resource?.data?.name}
               </Link>

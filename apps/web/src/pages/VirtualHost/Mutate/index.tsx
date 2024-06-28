@@ -3,6 +3,7 @@ import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { useStaticResource } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 
 import type { ConfigurationStepFormData } from './ConfigurationStep'
@@ -31,12 +32,20 @@ function MutateVirtualHostForm() {
   const { notifySuccess } = useNotifications()
   const { resourceId, environmentId } = useParams<MutateVirtualHostParams>()
 
-  const basePath =
-    location.pathname as `/projects/:projectId/environments/:environmentId/virtual-hosts/${':virtualHostId/edit' | 'add'}`
-  const pathToRedirect = joinPaths([
-    basePath,
-    '../',
-  ])
+  const applicationId = int(
+    new URL(location.href).searchParams.get('application-id')
+  )
+  const pathToRedirect = isDefined(applicationId)
+    ? joinPaths([
+        location.pathname as '/projects/:projectId/environments/:environmentId/virtual-hosts/add',
+        '../..',
+        'applications',
+        String(applicationId) as ':resourceId',
+      ])
+    : joinPaths([
+        location.pathname as `/projects/:projectId/environments/:environmentId/virtual-hosts/${':virtualHostId/edit' | 'add'}`,
+        '../',
+      ])
   const [
     formError,
     setFormError,
@@ -44,6 +53,8 @@ function MutateVirtualHostForm() {
   const useFormMethods = useForm<MutateVirtualHostFormData>({
     mode: 'onBlur',
   })
+  const { data: staticResource, isLoading: isLoadingStaticData } =
+    useStaticResource('virtual-host')
 
   const {
     data: virtualHost,
@@ -60,7 +71,9 @@ function MutateVirtualHostForm() {
     useUserPermissions()
 
   const isLoading =
-    isLoadingUserPermissions || (isDefined(resourceId) && isLoadingVirtualHost)
+    isLoadingUserPermissions ||
+    isLoadingStaticData ||
+    (isDefined(resourceId) && isLoadingVirtualHost)
 
   if (isLoading) {
     return (
@@ -102,10 +115,8 @@ function MutateVirtualHostForm() {
             : undefined,
         type: formData.type.value,
         name: formData.name,
-        // TODO: remove expect error after API is updated to handle undefined root_directory
-        // @ts-expect-error
         root_directory: formData.root_directory,
-        forward_server_address: formData.forward_server_address,
+        application_listen_address: formData.application_listen_address,
       },
       () => {
         notifySuccess(mutateSuccessMessage)
@@ -122,7 +133,12 @@ function MutateVirtualHostForm() {
   const steppers: StepperDataProps<MutateVirtualHostFormData>[] = [
     {
       label: 'Details',
-      component: <DetailsStep virtualHost={virtualHost} />,
+      component: (
+        <DetailsStep
+          virtualHost={virtualHost}
+          virtualHostTypes={staticResource?.virtual_host_types}
+        />
+      ),
       validateFields: [
         'type',
         'name',
@@ -139,7 +155,7 @@ function MutateVirtualHostForm() {
       validateFields: [
         'application',
         'root_directory',
-        'forward_server_address',
+        'application_listen_address',
       ],
     },
     {

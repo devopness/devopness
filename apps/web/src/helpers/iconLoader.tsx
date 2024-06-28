@@ -45,6 +45,7 @@ import { MdDragHandle } from '@react-icons/all-files/md/MdDragHandle'
 import { MdEdit } from '@react-icons/all-files/md/MdEdit'
 import { MdError } from '@react-icons/all-files/md/MdError'
 import { MdGroup } from '@react-icons/all-files/md/MdGroup'
+import { MdInfo } from '@react-icons/all-files/md/MdInfo'
 import { MdKeyboardArrowDown } from '@react-icons/all-files/md/MdKeyboardArrowDown'
 import { MdKeyboardArrowLeft } from '@react-icons/all-files/md/MdKeyboardArrowLeft'
 import { MdKeyboardArrowRight } from '@react-icons/all-files/md/MdKeyboardArrowRight'
@@ -98,6 +99,9 @@ const typeHierarchySuperSVG = getImageAssetURLFor(
 )
 const javaSVG = getImageAssetURLFor('icons_svgs/java.svg')
 const rubySVG = getImageAssetURLFor('icons_svgs/ruby.svg')
+const MdOutlineShieldLockSVG = getImageAssetURLFor(
+  'icons_svgs/outline-shield-lock.svg'
+)
 
 const iconList = [
   { type: 'icon', accessor: 'unlink', component: BiUnlink },
@@ -192,9 +196,11 @@ const iconList = [
   { type: 'image', accessor: 'children', component: typeHierarchySuperSVG },
   { type: 'image', accessor: 'java', component: javaSVG },
   { type: 'image', accessor: 'ruby', component: rubySVG },
+  { type: 'image', accessor: 'shieldLock', component: MdOutlineShieldLockSVG },
   { type: 'icon', accessor: 'close', component: GrClose },
   { type: 'icon', accessor: 'eye', component: IoMdEye },
   { type: 'icon', accessor: 'eyeOff', component: IoMdEyeOff },
+  { type: 'icon', accessor: 'info', component: MdInfo },
 ] as const
 
 type IconType = (typeof iconList)[number]['accessor'] | ''
@@ -256,6 +262,20 @@ type IconLoaderProps = {
   buttonType?: ButtonType
 }
 
+/**
+ * icon 'loading' uses CircleBubble component, instead of an icon
+ * from react-icons, as such, the size prop works differently
+ * from the other icons; and bubblespinloader size that works
+ * best to visually match the default icon size is 2px.
+ *
+ * To see all icons names and components, check iconList.
+ *
+ * @see {@link src/helpers/iconLoader.tsx:iconList iconList}
+ * @see {@link src/app/components/core/Loader/CircleBubble.js:CircleBubble CircleBubble}
+ * @see {@link https://www.npmjs.com/package/react-css-loaders#bubblespinloader bubblespinloader}
+ */
+const LOADING_ICON_DEFAULT_SIZE = 2
+
 function IconLoader({
   accessorName = '',
   size = 13,
@@ -297,4 +317,4 @@ function IconLoader({
 
 export default iconLoader
 export type { IconType }
-export { iconList, IconLoader }
+export { iconList, IconLoader, LOADING_ICON_DEFAULT_SIZE }

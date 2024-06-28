@@ -19,6 +19,16 @@ type CamelCase<S extends string> =
     ? `${Head}${CamelCase<Capitalize<Tail>>}`
     : S
 
+declare global {
+  // Add types to String
+  interface String {
+    /** Converts all the alphabetic characters in a string to uppercase. */
+    toUpperCase<T extends string>(this: T): Uppercase<T>
+    /** Converts all the alphabetic characters in a string to lowercase. */
+    toLowerCase<T extends string>(this: T): Lowercase<T>
+  }
+}
+
 /**
  * Convert kebab-case string literal to snake_case
  */
@@ -37,7 +47,7 @@ interface TypeGuardReadonlyArray<T> extends ReadonlyArray<T> {
   includes(searchElement: unknown, fromIndex?: number): searchElement is T
 }
 
-function isDefined<T>(data: T | null | undefined): data is T {
+function isDefined<T>(data: T | void | null | undefined): data is T {
   return typeof data !== 'undefined' && data !== null
 }
 
@@ -68,6 +78,19 @@ function failWhenUndefined(value: any, message?: string) {
 }
 
 const typedMemo: <T>(c: T) => T = React.memo
+
+/**
+ * Array.pop() for types
+ *
+ * @example
+ *
+ * Pop<['a', 'b', 'c']>
+ * // ^? ['a', 'b']
+ *
+ * Code obtained from StackOverflow: https://stackoverflow.com/a/72299265
+ * Source code from alex-wayne @ https://stackoverflow.com/users/62076/alex-wayne
+ */
+type Pop<T extends any[]> = T extends [...infer U, any] ? U : never
 
 /**
  * Flatten an object while retaining types for all paths
@@ -116,6 +139,7 @@ export type {
   CamelCase,
   SnakeCase,
   KebabCase,
+  Pop,
   Flatten,
 }
 export {

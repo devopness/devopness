@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { Redirect } from '@reach/router'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
@@ -35,21 +35,12 @@ type RepositoryStepFormData = {
     >
   >
   repository: NestedValue<OptionProps<string>>
-  application_type: NestedValue<OptionProps<SdkModels.ApplicationType>>
-  domain_name?: string
   name: string
 }
 
 interface RepositoryStepPageProps {
   application: SdkModels.Application | undefined
 }
-
-const APPLICATION_TYPE: UnpackNestedValue<
-  RepositoryStepFormData['application_type']
->[] = [
-  { label: 'Web', value: SdkModels.ApplicationType.Web },
-  { label: 'Non-Web', value: SdkModels.ApplicationType.NonWeb },
-]
 
 const ADD_NEW_SOURCE_PROVIDER: Readonly<OptionProps<'redirect'>> = {
   icon: 'add',
@@ -100,13 +91,12 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
     setShowSourceProviderEditWarningMessage,
   ] = useState(false)
 
-  const { application_type, source_provider } =
+  const { source_provider, repository } =
     useFormValues<Partial<RepositoryStepFormData>>()
 
-  const isWeb = [
-    application?.type,
-    application_type?.value,
-  ].includes(SdkModels.ApplicationType.Web)
+  const defaultApplicationName = isDefined(application)
+    ? application.name
+    : repository?.value.split('/').at(1)?.toLowerCase() ?? ''
 
   /**
    * TODO: Handle paginated data fetching for select
@@ -170,9 +160,9 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       <Text
         title="Connect your code!"
         subTitle={`
-        Grant access to your code provider account containing the desired
-        repository of your solution to create an application on Devopness.
-      `}
+          Provide access to your code provider account containing the desired
+          repository of your solution to create an application on Devopness.
+        `}
       />
 
       <ConditionalComponent condition={showSourceProviderEditWarningMessage}>
@@ -191,10 +181,10 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
           />
         </div>
       </ConditionalComponent>
+
       <Label
         key="source_provider_label"
         value="Source provider account"
-        help
         helpValue="The source provider account used to fetch repository details"
       />
       <div style={{ display: 'flex', gap: '0.625rem' }}>
@@ -255,7 +245,6 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       <Label
         key="repository_label"
         value="Repository"
-        help
         helpValue={`
           The URL or the full name of a source provider repository
            (owner/repository) containing the application source code
@@ -357,68 +346,20 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       </div>
 
       <Label
-        key="application_type_label"
-        value="Application Type"
-        help
-        helpValue={`
-        If you want your application to be accessible on the Web,
-        Devopness will provide the installation of a web server on
-        the selected servers that will be accessible from a domain
-        name of your choice.
-      `}
+        key="name_label"
+        value="Name"
+        helpValue="The name of the application."
       />
-      <Controller
-        control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select<
-            UnpackNestedValue<
-              RepositoryStepFormData['application_type']
-            >['value']
-          >
-            inputref={ref}
-            options={APPLICATION_TYPE}
-            error={formState.errors?.application_type}
-            readOnly={isDefined(application)}
-            {...controllerProps}
-          />
-        )}
-        key="application_type"
-        name="application_type"
-        rules={{ required: true }}
-        defaultValue={
-          isDefined(application)
-            ? APPLICATION_TYPE.find(({ value }) => value === application.type)
-            : null
-        }
+      <Input
+        type="text"
+        key="name"
+        name="name"
+        placeholder="my-awesome-application"
+        error={formState.errors?.name}
+        inputref={register({ required: true })}
+        readOnly={isDefined(application)}
+        defaultValue={defaultApplicationName}
       />
-
-      <Label
-        key="domain_name_label"
-        value={isWeb ? 'Domain-name' : 'Name'}
-      />
-      {isWeb ? (
-        <Input
-          type="text"
-          key="domain_name"
-          name="domain_name"
-          placeholder="www.myawesomewebsite.com"
-          error={formState.errors?.domain_name}
-          inputref={register({ required: true })}
-          readOnly={isDefined(application)}
-          defaultValue={application?.domain_name}
-        />
-      ) : (
-        <Input
-          type="text"
-          key="name"
-          name="name"
-          placeholder="My Awesome Web site"
-          error={formState.errors?.name}
-          inputref={register({ required: true })}
-          readOnly={isDefined(application)}
-          defaultValue={application?.name}
-        />
-      )}
     </>
   )
 }

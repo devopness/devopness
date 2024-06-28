@@ -44,7 +44,6 @@ export interface InitialStateRoot {
   routes: any
   breadcrumb: any
   configFiles: InitialStateConfigFiles
-  ssl: any
   services: InitialStateServices
   log: InitialStateLog
   cloudProviders: InitialStateCloudProvider

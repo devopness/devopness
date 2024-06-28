@@ -58,7 +58,7 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
   const {
     mutate,
     data: openedEnvironment,
-    isError,
+    error,
     isLoading,
     update,
     isUpdating,
@@ -86,7 +86,7 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   const fieldList: string[] = Object.keys(getValues())
-  useFormError(isError, setError, fieldList)
+  useFormError(error, setError, fieldList)
 
   const onSubmit = async (data: FormData) => {
     Analytics.trackActionEvent('Form Submitted', { page_title: document.title })

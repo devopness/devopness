@@ -30,6 +30,9 @@ function Label({ value, helpValue, role, isOptional = false }: LabelProps) {
           styles={{
             color: getColor('tailwind.white'),
           }}
+          style={{
+            height: '16px',
+          }}
         >
           <QuestionIcon />
         </Tooltip>

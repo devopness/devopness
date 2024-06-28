@@ -2,14 +2,6 @@ import type { SdkModels } from '@devopness/sdk-js'
 
 // TODO: populate this mock with data real data
 const applicationOptionsStaticMock: SdkModels.ApplicationOptions = {
-  application_types: {
-    private_application: {
-      variable_targets: [],
-    },
-    public_application: {
-      variable_targets: [],
-    },
-  },
   language_runtimes: [
     {
       name: '',

@@ -13,7 +13,10 @@ function useSubnet(
   options: SWRConfiguration = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.Subnet>>(
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
     subnetId
       ? [
           subnetId,
@@ -56,8 +59,9 @@ function useSubnet(
     remove,
     add,
     isSubmitting: isMutating,
-    isError: error,
+    isError: !!error,
     isValidating,
+    error,
   }
 }
 

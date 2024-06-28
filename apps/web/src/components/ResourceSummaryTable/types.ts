@@ -50,6 +50,18 @@ type ResourceSummaryTableProps = {
      * show/hide unlink button (boolean: show enabled/disabled, undefined: hide)
      */
     unlink?: boolean
+    /**
+     * show/hide team-memberships button (boolean: show enabled/disabled, undefined: hide)
+     */
+    'team-memberships'?: boolean
+    /**
+     * show/hide invitations button (boolean: show enabled/disabled, undefined: hide)
+     */
+    invitations?: boolean
+    /**
+     * show/hide members button (boolean: show enabled/disabled, undefined: hide)
+     */
+    members?: boolean
   }
   /** Whether to show loading table skeleton */
   isLoading: boolean

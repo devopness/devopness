@@ -8,7 +8,7 @@ import iconLoader from 'src/helpers/iconLoader'
 import { isDefined } from 'src/utils/type-guards'
 
 interface CellWrapperProps {
-  icon?: IconType
+  icon?: IconType | Exclude<React.ReactNode, string>
   value: any
   iconSize?: number
   iconColor?: string
@@ -41,7 +41,9 @@ function CellWrapper({
             disableHoverListener={!isDefined(iconTooltip)}
           >
             <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
-              {iconLoader(icon, iconSize || 12, iconColor)}
+              {typeof icon === 'string'
+                ? iconLoader(icon as IconType, iconSize || 12, iconColor)
+                : icon}
             </TableCellIcon>
           </Tooltip>
         )

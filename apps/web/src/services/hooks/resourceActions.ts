@@ -41,18 +41,8 @@ function useResourceActions(props: {
         Capitalize<typeof resourceTypePlural>
       >
 
-    const resourceOperationUnmapped =
-      `${operation}${resourceTypeHumanReadable}` as const
-
-    /**
-     * TODO: remove override after SDK update in DVN-14605
-     *
-     * @link {https://devopness.atlassian.net/browse/DVN-14605 | DVN-14605}
-     */
     const resourceOperation =
-      resourceOperationUnmapped === 'getStatusService'
-        ? ('updateStatusService' as const)
-        : resourceOperationUnmapped
+      `${operation}${resourceTypeHumanReadable}` as const
 
     if (!isObjectKeyValidator(resourceOperations)(resourceOperation)) {
       console.error(

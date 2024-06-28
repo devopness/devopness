@@ -88,7 +88,6 @@ function checkPermission({
   }
 
   const SUBRESOURCES = {
-    'ssl-certificate': 'application',
     subnet: 'network',
   } satisfies { [key in ResourceTypeFromUrl]?: ResourceTypeFromUrl }
 
@@ -148,15 +147,9 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const lastSegmentResourceTypeHumanReadable = isDefined(
     lastSegmentResourceTypePlural
   )
-    ? (formatResourceTypePluralToHumanReadable(
+    ? formatResourceTypePluralToHumanReadable(
         lastSegmentResourceTypePlural
-      ).toLowerCase() as Lowercase<
-        ReturnType<
-          typeof formatResourceTypePluralToHumanReadable<
-            typeof lastSegmentResourceTypePlural
-          >
-        >
-      >)
+      ).toLowerCase()
     : ''
   const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
   const { data: staticResourceTypeData } =
