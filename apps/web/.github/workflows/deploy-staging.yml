@@ -26,7 +26,7 @@ jobs:
 
       - name: AWS S3 - Deploy pre-built static files to S3 bucket - CDN, Cloudfront, assets.devopness.com/static
         run: >
-          aws s3 sync ./src/assets/static/ s3://${{ secrets.S3_BUCKET_NAME_ASSETS }}/static/ 
+          aws s3 sync ./src/assets/ s3://${{ secrets.S3_BUCKET_NAME_ASSETS }}/
           --exclude 'README.md' 
           --delete
 
