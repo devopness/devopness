@@ -24,6 +24,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile-dev
+    # Set platform according to the Docker host, otherwise npm/yarn packages will pull a version
+    # compatible with container architecture instead of using host compatible packages, causing
+    # issues such as https://github.com/parcel-bundler/watcher/issues/152
+    platform: linux/amd64
+    # platform: linux/arm64/v8
     container_name: devopness-web
     ports:
       - "9000:9000"

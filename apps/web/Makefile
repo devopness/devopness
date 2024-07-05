@@ -45,6 +45,16 @@ test: build ## Run tests using dev image. Useful to reproduce CI/CD failed pipel
 	$(IMAGE):$(TAG) \
 	yarn test
 
+yarn: ## Run yarn with the provided ARGS. e.g.: `make yarn ARGS=test`
+	$(info npm - Running yarn $(ARGS)...)
+	@docker run --rm \
+	-v $(PWD):/app \
+	--name api-docs-npm \
+	-it \
+	--name web_yarn \
+	$(IMAGE):$(TAG) \
+	yarn $(ARGS)
+
 yarn-install: ## Install project dependencies
 	$(info yarn - Installing dependencies ...)
 	@docker run --rm \
