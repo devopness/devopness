@@ -47,7 +47,7 @@
     "@segment/analytics-next": "^1.70.0",
     "animate.css": "^4.1.1",
     "cidr-tools": "^6.4.2",
-    "framer-motion": "^11.2.12",
+    "framer-motion": "^11.2.13",
     "highlight.js": "^11.6.0",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^5.0.9",
