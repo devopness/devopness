@@ -5,11 +5,15 @@ import { useForm, FormProvider } from 'react-hook-form'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
-import type { ConfigurationStepFormData } from './ConfigurationStep'
-import { ConfigurationStep } from './ConfigurationStep'
+import type { DetailsStepFormData } from './DetailsStep'
+import { DetailsStep } from './DetailsStep'
+import { ReviewStep } from './ReviewStep'
+import type { WorkingDirectoryStepFormData } from './WorkingDirectoryStep'
+import { WorkingDirectoryStep } from './WorkingDirectoryStep'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -19,7 +23,7 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
-type MutateDaemonFormData = ConfigurationStepFormData
+type MutateDaemonFormData = DetailsStepFormData & WorkingDirectoryStepFormData
 type MutateDaemonParams = Pick<
   RouteParams,
   'projectId' | 'environmentId' | 'daemonId'
@@ -52,6 +56,12 @@ function MutateDaemon() {
 
       useFormMethods.reset({
         ...data,
+        application: isDefined(data.application)
+          ? {
+              label: data.application.name,
+              value: data.application.id,
+            }
+          : undefined,
         run_as_user: {
           label: data.run_as_user,
           value: data.run_as_user,
@@ -60,17 +70,34 @@ function MutateDaemon() {
     },
   })
 
+  const isEditRoute = isDefined(params.daemonId)
+  const applicationId = int(
+    new URL(location.href).searchParams.get('application-id')
+  )
   const returnToDaemon = () =>
+    navigate(
+      joinPaths(
+        isDefined(applicationId)
+          ? [
+              location.pathname as `/projects/:projectId/environments/:environmentId/daemons/${'add' | ':daemonId/edit'}`,
+              isEditRoute ? '../../..' : '../..',
+              'applications',
+              String(applicationId) as ':resourceId',
+            ]
+          : [
+              location.pathname as `/projects/:projectId/environments/:environmentId/daemons/${'add' | ':daemonId/edit'}`,
+              '../',
+            ]
+      )
+    )
+
+  const handleCancel = () =>
     navigate(
       joinPaths([
         location.pathname as `/projects/:projectId/environments/:environmentId/daemons/${'add' | ':daemonId/edit'}`,
         '../',
       ])
     )
-
-  const handleCancel = () => returnToDaemon()
-
-  const isEditRoute = isDefined(params.daemonId)
 
   const handleSubmit: SubmitHandler<MutateDaemonFormData> = (data) => {
     const mutate = isEditRoute ? update : create
@@ -84,9 +111,15 @@ function MutateDaemon() {
         working_directory: data.working_directory,
         process_count: data.process_count,
         run_as_user: data.run_as_user.value,
+        application_id:
+          data.application?.value !== 'redirect'
+            ? data.application?.value ?? null
+            : undefined,
       },
       () => {
-        notifySuccess(`${data.name} ${isEditRoute ? 'edited' : 'created'}`)
+        notifySuccess(
+          `${label.daemon} ${isEditRoute ? 'edited' : 'created'} successfully!`
+        )
         returnToDaemon()
       },
       (err) => setErrors(err)
@@ -95,9 +128,9 @@ function MutateDaemon() {
 
   const steppers: StepperDataProps<MutateDaemonFormData>[] = [
     {
-      label: 'Configuration',
+      label: 'Details',
       component: (
-        <ConfigurationStep
+        <DetailsStep
           daemon={daemon}
           project={project}
         />
@@ -108,6 +141,23 @@ function MutateDaemon() {
         'run_as_user',
         'process_count',
       ],
+    },
+    {
+      label: 'Working Directory',
+      component: (
+        <WorkingDirectoryStep
+          daemon={daemon}
+          environmentId={params.environmentId}
+        />
+      ),
+      validateFields: [
+        'working_directory',
+      ],
+    },
+    {
+      label: 'Review',
+      component: <ReviewStep />,
+      validateFields: [],
     },
   ]
 
@@ -136,4 +186,5 @@ function MutateDaemon() {
   )
 }
 
+export type { MutateDaemonFormData }
 export { MutateDaemon }

@@ -8,15 +8,14 @@ import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'
 import { isDefined } from 'src/utils/type-guards'
 
-type ConfigurationStepFormData = {
+type DetailsStepFormData = {
   name: string
   command: string
   process_count: number
   run_as_user: OptionProps<string>
-  working_directory: string
 }
 
-type BuildingStepProps = {
+type DetailsStepProps = {
   daemon: ReturnType<typeof useDaemon>['data']
   project: ReturnType<typeof useProject>['data']
 }
@@ -24,9 +23,8 @@ type BuildingStepProps = {
 const MIN_PROCESS_COUNT = 1
 const MAX_PROCESS_COUNT = 99
 
-function ConfigurationStep({ daemon, project }: BuildingStepProps) {
-  const { register, formState, control } =
-    useFormContext<ConfigurationStepFormData>()
+function DetailsStep({ daemon, project }: DetailsStepProps) {
+  const { register, formState, control } = useFormContext<DetailsStepFormData>()
 
   const userOptions = /**
    * Overriding `os_users` type because API-docs declares this field as OsUsers array,
@@ -79,19 +77,6 @@ function ConfigurationStep({ daemon, project }: BuildingStepProps) {
         error={formState.errors?.command}
         inputref={register({ required: true })}
         defaultValue={daemon?.command}
-      />
-
-      <Label
-        value="Working Directory"
-        helpValue="The directory where the user need to be to run the command"
-      />
-      <Input
-        type="text"
-        key="working_directory"
-        name="working_directory"
-        placeholder="/app"
-        error={formState.errors?.working_directory}
-        inputref={register({ required: true })}
       />
 
       <Row>
@@ -151,5 +136,5 @@ function ConfigurationStep({ daemon, project }: BuildingStepProps) {
   )
 }
 
-export type { ConfigurationStepFormData }
-export { ConfigurationStep }
+export type { DetailsStepFormData }
+export { DetailsStep }

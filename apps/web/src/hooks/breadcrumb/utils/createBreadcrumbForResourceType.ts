@@ -29,14 +29,8 @@ function createBreadcrumbForResourceType(
   const RESOURCE_TYPE_HUMAN_READABLE =
     formatResourceTypePluralToHumanReadable(RESOURCE_TYPE_PLURAL)
 
-  const RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE =
-    RESOURCE_TYPE_HUMAN_READABLE.toLowerCase()
-
   const RESOURCE_TYPE_HUMAN_READABLE_PLURAL =
     resourceTypePluralToHumanReadablePlural[RESOURCE_TYPE_PLURAL]
-
-  const RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE =
-    RESOURCE_TYPE_HUMAN_READABLE_PLURAL.toLowerCase()
 
   return [
     {
@@ -58,7 +52,7 @@ function createBreadcrumbForResourceType(
           ],
           subcrumbs: [
             {
-              label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+              label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               list: [],
             },
           ],
@@ -90,7 +84,7 @@ function createBreadcrumbForResourceType(
           ],
           subcrumbs: [
             {
-              label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+              label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               list: [],
               link: {
                 url: joinPaths([
@@ -131,7 +125,7 @@ function createBreadcrumbForResourceType(
           ],
           subcrumbs: [
             {
-              label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+              label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               list: [],
               link: {
                 url: joinPaths([
@@ -181,8 +175,7 @@ function createBreadcrumbForResourceType(
               label: resourceName,
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
@@ -191,7 +184,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
@@ -266,8 +259,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/edit',
@@ -276,7 +268,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/edit',
@@ -333,8 +325,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions',
@@ -343,7 +334,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions',
@@ -400,8 +391,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/deployments',
@@ -410,7 +400,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/deployments',
@@ -467,8 +457,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/remove',
@@ -477,7 +466,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/remove',
@@ -534,8 +523,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
@@ -544,7 +532,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
@@ -634,9 +622,7 @@ function createBreadcrumbForResourceType(
                     },
                     list: [
                       {
-                        label:
-                          'All ' +
-                          RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
@@ -645,7 +631,7 @@ function createBreadcrumbForResourceType(
                         ),
                       },
                       {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
@@ -714,9 +700,7 @@ function createBreadcrumbForResourceType(
                     },
                     list: [
                       {
-                        label:
-                          'All ' +
-                          RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
@@ -725,7 +709,7 @@ function createBreadcrumbForResourceType(
                         ),
                       },
                       {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
@@ -821,9 +805,7 @@ function createBreadcrumbForResourceType(
                     },
                     list: [
                       {
-                        label:
-                          'All ' +
-                          RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
@@ -832,7 +814,7 @@ function createBreadcrumbForResourceType(
                         ),
                       },
                       {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
@@ -931,9 +913,7 @@ function createBreadcrumbForResourceType(
                     },
                     list: [
                       {
-                        label:
-                          'All ' +
-                          RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
@@ -942,7 +922,7 @@ function createBreadcrumbForResourceType(
                         ),
                       },
                       {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
@@ -1041,9 +1021,7 @@ function createBreadcrumbForResourceType(
                     },
                     list: [
                       {
-                        label:
-                          'All ' +
-                          RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
@@ -1052,7 +1030,7 @@ function createBreadcrumbForResourceType(
                         ),
                       },
                       {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                         onClick: navigateTo(
                           joinPaths([
                             location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
@@ -1159,8 +1137,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps',
@@ -1169,7 +1146,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps',
@@ -1265,8 +1242,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
@@ -1275,7 +1251,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
@@ -1380,8 +1356,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/[0-9]+/remove',
@@ -1390,7 +1365,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/[0-9]+/remove',
@@ -1494,8 +1469,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/link/:resourceToLink',
@@ -1504,7 +1478,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/link/:resourceToLink',
@@ -1569,8 +1543,7 @@ function createBreadcrumbForResourceType(
               },
               list: [
                 {
-                  label:
-                    'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL_LOWER_CASE,
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/:resourceType/:id/unlink',
@@ -1579,7 +1552,7 @@ function createBreadcrumbForResourceType(
                   ),
                 },
                 {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE_LOWER_CASE,
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
                     joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/linked-resources/:resourceType/:id/unlink',

@@ -174,8 +174,8 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
       <Label
         value={textDefinitions.input.name.label}
         helpValue={`
-          The name of your ${label.server.singular}.
-          We recommend using the following format: \`${label.project.capitalized} name + ${label.environment.capitalized} name\`.
+          The name of your ${label.server}.
+          We recommend using the following format: \`${label.project} name + ${label.environment} name\`.
           Adding a suffix can help ensure uniqueness.
           This is a naming suggestion, you can choose the name as you prefer.
         `}

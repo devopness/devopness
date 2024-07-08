@@ -20,8 +20,8 @@ const WARNING_CONTENT = {
     backgroundColor: getColor('tailwind.yellow.200'),
     prefix: 'WARNING:',
     content:
-      `This ${label.virtualHost.singular} DOES NOT have an active ${label.sslCertificate.singular}.` +
-      `Click \`ADD ${label.sslCertificate.singular.toUpperCase()}\` link above to issue an ${label.sslCertificate.singular}.`,
+      `This ${label.virtualHost} DOES NOT have an active ${label.sslCertificate}.` +
+      `Click \`ADD ${label.sslCertificate.toUpperCase()}\` link above to issue an ${label.sslCertificate}.`,
   },
   'virtual-hosts': {
     icon: 'info',
@@ -29,10 +29,10 @@ const WARNING_CONTENT = {
     backgroundColor: getColor('tailwind.blue.100'),
     prefix: 'INFO:',
     content:
-      `This ${label.application.singular} does not have ${label.virtualHost.plural}. ` +
-      `Without a ${label.virtualHost.singular}, your ${label.application.singular} ` +
-      `may not be publicly accessible. Click \`ADD ${label.virtualHost.singular.toUpperCase()}\` to ` +
-      `add a ${label.virtualHost.singular} to this ${label.application.singular}.`,
+      `This ${label.application} does not have ${label.virtualHosts}. ` +
+      `Without a ${label.virtualHost}, your ${label.application} ` +
+      `may not be publicly accessible. Click \`ADD ${label.virtualHost.toUpperCase()}\` to ` +
+      `add a ${label.virtualHost} to this ${label.application}.`,
   },
   daemons: {
     icon: 'info',
@@ -40,10 +40,10 @@ const WARNING_CONTENT = {
     backgroundColor: getColor('tailwind.blue.100'),
     prefix: 'INFO:',
     content:
-      `This ${label.application.singular} does not have ${label.daemon.plural}. ` +
-      `You may need a ${label.daemon.singular} to keep the ${label.application.singular} running and restart automatically. ` +
-      `Click \`ADD ${label.daemon.singular.toUpperCase()}\` to ` +
-      `add a ${label.daemon.singular} to this ${label.application.singular}.`,
+      `This ${label.application} does not have ${label.daemons}. ` +
+      `You may need a ${label.daemon} to keep the ${label.application} running and restart automatically. ` +
+      `Click \`ADD ${label.daemon.toUpperCase()}\` to ` +
+      `add a ${label.daemon} to this ${label.application}.`,
   },
 } as const satisfies {
   [resourceType in ResourceTypePlural]?: React.ComponentPropsWithoutRef<

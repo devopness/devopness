@@ -46,8 +46,9 @@ export const useDaemon = (
   }
 
   const update = async (
-    daemonData: Omit<SdkModels.DaemonUpdate, 'id'> & {
+    daemonData: Omit<SdkModels.DaemonUpdate, 'id' | 'application_id'> & {
       id?: SdkModels.DaemonUpdate['id']
+      application_id?: SdkModels.DaemonUpdate['application_id'] | null
     },
     callbackSuccess: (response: ApiResponse<SdkModels.Daemon>) => void,
     callbackError?: (error: SdkExceptions.ErrorResponseData) => void
@@ -59,6 +60,12 @@ export const useDaemon = (
       () =>
         devopnessApi.daemons.updateDaemon(daemonId, {
           id: daemonId,
+          /**
+           * TODO: remove 'application_id' type override after SDK/API is updated
+           *
+           * @see {SdkModels.VirtualHostUpdate['application_id']}
+           */
+          application_id: application_id as number,
           ...daemonUpdateData,
         }),
       callbackSuccess,

@@ -8,6 +8,7 @@ import { AiOutlineSafety } from '@react-icons/all-files/ai/AiOutlineSafety'
 import { BiUnlink } from '@react-icons/all-files/bi/BiUnlink'
 import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
 import { BsQuestionCircleFill } from '@react-icons/all-files/bs/BsQuestionCircleFill'
+import { BsTerminal } from '@react-icons/all-files/bs/BsTerminal'
 import { DiCodeBadge } from '@react-icons/all-files/di/DiCodeBadge'
 import { FaCog } from '@react-icons/all-files/fa/FaCog'
 import { FaCopy } from '@react-icons/all-files/fa/FaCopy'
@@ -52,6 +53,7 @@ import { MdKeyboardArrowRight } from '@react-icons/all-files/md/MdKeyboardArrowR
 import { MdKeyboardArrowUp } from '@react-icons/all-files/md/MdKeyboardArrowUp'
 import { MdLens } from '@react-icons/all-files/md/MdLens'
 import { MdMoreHoriz } from '@react-icons/all-files/md/MdMoreHoriz'
+import { MdOutlineFolder } from '@react-icons/all-files/md/MdOutlineFolder'
 import { MdPending } from '@react-icons/all-files/md/MdPending'
 import { MdPersonOutline } from '@react-icons/all-files/md/MdPersonOutline'
 import { MdSecurity } from '@react-icons/all-files/md/MdSecurity'
@@ -61,6 +63,7 @@ import { MdTimerOff } from '@react-icons/all-files/md/MdTimerOff'
 import { MdWarning } from '@react-icons/all-files/md/MdWarning'
 import { PiCloudWarningBold } from '@react-icons/all-files/pi/PiCloudWarningBold'
 import { PiTagDuotone } from '@react-icons/all-files/pi/PiTagDuotone'
+import { PiTreeView } from '@react-icons/all-files/pi/PiTreeView'
 import { RiEye2Line } from '@react-icons/all-files/ri/RiEye2Line'
 import { RiMapPinLine } from '@react-icons/all-files/ri/RiMapPinLine'
 import { RiShieldCheckFill } from '@react-icons/all-files/ri/RiShieldCheckFill'
@@ -201,6 +204,9 @@ const iconList = [
   { type: 'icon', accessor: 'eye', component: IoMdEye },
   { type: 'icon', accessor: 'eyeOff', component: IoMdEyeOff },
   { type: 'icon', accessor: 'info', component: MdInfo },
+  { type: 'icon', accessor: 'terminal', component: BsTerminal },
+  { type: 'icon', accessor: 'treeView', component: PiTreeView },
+  { type: 'icon', accessor: 'folder', component: MdOutlineFolder },
 ] as const
 
 type IconType = (typeof iconList)[number]['accessor'] | ''

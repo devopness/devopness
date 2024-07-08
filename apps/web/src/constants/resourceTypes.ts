@@ -313,11 +313,49 @@ const environmentResourceTypePluralOptions = [
 ] as const satisfies ResourceTypePlural[]
 
 /**
- * Pre-computed lower cased resource type human readable values
+ * Apply CamelCase<S> only if S is string
+ * useful to apply utility on object keys
+ * keyof any // string | number | symbol
+ */
+type CamelCaseOnlyString<S extends string | number | symbol> = S extends string
+  ? CamelCase<S>
+  : S
+
+/**
+ * Apply Singularize<S> only if S is string
+ * useful to apply utility on object keys
+ * keyof any // string | number | symbol
+ */
+type SingularizeOnlyString<S extends string | number | symbol> =
+  S extends string ? Singularize<S> : S
+
+/**
+ * Apply CamelCase<S> for all object keys
+ */
+type CamelCasedKeys<O extends any> = {
+  [Key in keyof O as CamelCaseOnlyString<Key>]: O[Key]
+}
+
+/**
+ * Apply Singularize<S> for all object key/value pairs
+ */
+type SingularizedValues<O extends Record<string, string>> = {
+  [Key in keyof O as SingularizeOnlyString<Key>]: Singularize<O[Key]>
+}
+
+/**
+ * Pre-computed resource type human readable values
+ *
+ * resourceType keys          (project, server, sshKey )
+ * => human readable singular (Project, Server, SSH Key)
+ *
+ * resourceType plural keys (projects, servers, sshKeys )
+ * => human readable plural (Projects, Servers, SSH Keys)
  *
  * @example
  *
- * resourceTypeHumanReadable.application.singular // => 'application'
+ * resourceTypeHumanReadable.application  // => 'Application'
+ * resourceTypeHumanReadable.applications // => 'Applications'
  *
  * @see {src/constants/resourceTypes.ts:formatResourceTypePluralToHumanReadable}
  * @see {src/constants/resourceTypes.ts:resourceTypePluralToHumanReadablePlural}
@@ -329,26 +367,15 @@ const resourceTypeHumanReadable = (
 ).reduce(
   (humanReadableObj, resourceTypePlural) => ({
     ...humanReadableObj,
-    [formatTextToSingular(
-      camelCase(resourceTypePlural) as CamelCase<typeof resourceTypePlural>
-    )]: {
-      capitalized: formatResourceTypePluralToHumanReadable(resourceTypePlural),
-      singular:
-        formatResourceTypePluralToHumanReadable(
-          resourceTypePlural
-        ).toLowerCase(),
-      plural:
-        resourceTypePluralToHumanReadablePlural[
-          resourceTypePlural
-        ].toLowerCase(),
-    },
+    [formatTextToSingular(camelCase(resourceTypePlural))]:
+      formatResourceTypePluralToHumanReadable(resourceTypePlural),
+    [camelCase(resourceTypePlural)]:
+      resourceTypePluralToHumanReadablePlural[resourceTypePlural],
   }),
-  {} as Record<
-    CamelCase<
-      Singularize<keyof typeof resourceTypePluralToHumanReadablePlural>
-    >,
-    { singular: string; plural: string; capitalized: string }
-  >
+  {} as CamelCasedKeys<typeof resourceTypePluralToHumanReadablePlural> &
+    CamelCasedKeys<
+      SingularizedValues<typeof resourceTypePluralToHumanReadablePlural>
+    >
 )
 
 export type {
