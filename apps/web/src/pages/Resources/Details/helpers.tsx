@@ -872,6 +872,27 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
+  application: (data) => {
+    const label = 'Application'
+
+    if (!('application' in data) || !isDefined(data.application))
+      return {
+        label,
+        value: undefined,
+      }
+
+    return {
+      label,
+      value: data.application.name,
+      url: joinPaths([
+        location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
+        '../../',
+        'applications',
+        String(data.application.id) as ':resourceId',
+      ]),
+      isResourceUrl: true,
+    }
+  },
 } as const satisfies Record<string, ResourceDataToViewDetails>
 
 const applicationDeploymentSection = [

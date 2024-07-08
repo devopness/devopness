@@ -113,6 +113,7 @@ export const TableTr = styled.tr<TableTrProps>`
 
     &:first-child {
       padding-left: 0;
+      max-width: none;
     }
 
     ${(props) =>

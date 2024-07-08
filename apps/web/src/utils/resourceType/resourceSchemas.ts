@@ -190,6 +190,9 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
   files: [
     'value',
   ],
+  'virtual-hosts': [
+    'application',
+  ],
 } as const satisfies {
   [label in SchemaSupportedResourceTypes]?: (keyof typeof resourceDataToDetails)[]
 }
