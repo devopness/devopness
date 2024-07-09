@@ -55,7 +55,7 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
   const watchServername = watch('servername', '')
   const watchServerOs = watch('serverOs')
   const serverResourceData = serverOptions?.data?.resource_types?.find(
-    ({ devopness_resource_type }) => 'server'
+    ({ devopness_resource_type }) => devopness_resource_type === 'server'
   )
   const supportedVersions = serverResourceData?.os?.find(
     (item) => watchServerOs.value === item.code

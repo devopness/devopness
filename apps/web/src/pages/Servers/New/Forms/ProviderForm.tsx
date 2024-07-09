@@ -155,7 +155,7 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
 
     if (service && service.regions) {
       return service.regions.map((region) => ({
-        label: region.name,
+        label: `${region.name} ${region.code}`,
         value: region.code,
       }))
     }
@@ -179,7 +179,7 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
             availableInstance
           const vcpusStr = `vCPUs: ${vcpus}`
           const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
-          const defaultDiskSizeFormated = `Disk size: ${default_disk_size} GB`
+          const defaultDiskSizeFormated = `Minimum disk size: ${default_disk_size} GB`
 
           const option: OptionPropsSelectCustom = {
             label: `${name} (${family})`,
@@ -407,7 +407,15 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
           </FieldWrapper>
         </MultipleFieldWrapper>
 
-        <Label value="Instance type" />
+        <Label
+          value="Instance type"
+          helpValue={`
+            Determines the CPU, memory and networking resources
+            allocated to a server. For details on costs and
+            performance of each instance type, please refer to the
+            cloud provider documentation.
+          `}
+        />
         <Controller
           control={control}
           render={({ ref, ...controllerProps }) => (
@@ -430,8 +438,13 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
       >
         <Label
           value={`Disk size (GB)`}
-          help
-          helpValue={`Volume size must be at least ${minStorageSize} GB.`}
+          helpValue={`
+            Determines the storage capacity available to the server's operating
+            system. The suggested ${minStorageSize} GB value is
+            the minimum disk size required by the selected
+            instance type. For details on storage costs, please
+            refer to the cloud provider documentation.
+          `}
         />
         <Input
           type="number"
