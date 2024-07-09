@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 
 import { useParams } from '@reach/router'
 
+import { EmptyPage, resourceTypePluralToDescription } from './emptyPage'
 import {
   ResourceCidrBlock,
   ResourceCommand,
@@ -31,9 +32,12 @@ import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/
 import {
   resourceTypePluralToHumanReadablePlural,
   formatResourceTypePluralToSingular,
+  formatResourceTypePluralToHumanReadable,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { formatTextToSingular } from 'src/helpers/format'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
@@ -49,6 +53,7 @@ import { Redirect } from 'src/utils/router-redirect'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { capitalize } from 'lodash'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
@@ -71,6 +76,11 @@ const OWNER_EXCLUSIVE_RESOURCES = [
   'invitations',
   'teams',
 ] as const satisfies Array<keyof ReturnType<typeof useResourceList>>
+
+const TEAMS_SUBRESOURCES = [
+  'invitations',
+  'members',
+]
 
 function ResourcesSummary() {
   const { navigate } = useLocation()
@@ -287,6 +297,50 @@ function ResourcesSummary() {
       updated_at: formatDateTime(fields.updated_at),
     }
   })
+
+  if (
+    !isLoading &&
+    tableData.length === 0 &&
+    // Show empty table on profile/invitations page
+    resourceType !== 'user-team-invitations'
+  ) {
+    const resourceHumanReadable =
+      formatResourceTypePluralToHumanReadable(resourceType).toLowerCase()
+    const resourceHumanReadablePlural =
+      resourceTypePluralToHumanReadablePlural[resourceType].toLowerCase()
+
+    const isTeamSubresource = TEAMS_SUBRESOURCES.includes(resourceType)
+    const addButtonText = isTeamSubresource
+      ? 'invite member'
+      : `add ${resourceHumanReadable}`
+    const userActionText = isTeamSubresource ? 'Invite' : 'Create'
+
+    return (
+      <EmptyPage
+        icon={resourceTypeToIcon[formatTextToSingular(resourceType)]}
+        title={`${userActionText} your first ${resourceHumanReadable} on Devopness`}
+        subtitle={`Add ${resourceHumanReadablePlural} to ${resourceTypePluralToDescription[resourceType]}`}
+        description={`
+          To ${userActionText.toLowerCase()} your first ${resourceHumanReadable},
+          click \`${addButtonText.toUpperCase()}\`.
+        `}
+        buttonProps={{
+          label: addButtonText,
+          url: joinPaths(
+            isTeamSubresource
+              ? [
+                  '../',
+                  'invitations',
+                  'add',
+                ]
+              : [
+                  'add',
+                ]
+          ),
+        }}
+      />
+    )
+  }
 
   return (
     <>

@@ -20,16 +20,23 @@ import type {
 } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToHumanReadable,
+  resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSettingsList,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
 import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
+import {
+  EmptyPage,
+  resourceTypePluralToDescription,
+} from 'src/pages/Resources/Summary/emptyPage'
 import {
   ResourceCidrBlock,
   ResourceCommand,
@@ -180,6 +187,24 @@ function LinkedResourceTable({
   )
     ? location.pathname
     : environmentBasePath
+  const manageUrl =
+    /**
+     * This is a temporary fix, subnets will be moved to a first level environment resource type
+     *
+     * After that change, remove this hotfix
+     */
+    resourceTypePlural !== 'subnets'
+      ? path.join(
+          location.pathname,
+          'linked-resources',
+          'link',
+          resourceTypePlural
+        )
+      : joinPaths([
+          location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId',
+          'subnets',
+          'add',
+        ])
   const navigateCallback: Parameters<
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
@@ -198,24 +223,7 @@ function LinkedResourceTable({
         String(rowData.id),
         'unlink'
       ),
-      manage:
-        /**
-         * This is a temporary fix, subnets will be moved to a first level environment resource type
-         *
-         * After that change, remove this hotfix
-         */
-        resourceTypePlural !== 'subnets'
-          ? path.join(
-              location.pathname,
-              'linked-resources',
-              'link',
-              resourceTypePlural
-            )
-          : joinPaths([
-              location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId',
-              'subnets',
-              'add',
-            ]),
+      manage: manageUrl,
     } as const satisfies {
       [action in typeof action]?: string
     }
@@ -258,6 +266,40 @@ function LinkedResourceTable({
       RESOURCE_SCHEMAS[resourceTypePlural] ??
       []),
   ]
+
+  if (
+    isResourceTypePlural(parentResourceTypePlural) &&
+    !isLoading &&
+    tableData.length === 0
+  ) {
+    const resourceTypeHumanReadablePlural =
+      resourceTypePluralToHumanReadablePlural[resourceTypePlural].toLowerCase()
+    const parentTypeHumanReadable = formatResourceTypePluralToHumanReadable(
+      parentResourceTypePlural
+    ).toLowerCase()
+
+    return (
+      <EmptyPage
+        icon={resourceTypeToIcon[formatTextToSingular(resourceTypePlural)]}
+        title={`No ${resourceTypeHumanReadablePlural} linked to this ${parentTypeHumanReadable} yet`}
+        subtitle={
+          showManageButton
+            ? `Link ${resourceTypeHumanReadablePlural} to this ${parentTypeHumanReadable} so you can ${resourceTypePluralToDescription[resourceTypePlural]}`
+            : undefined
+        }
+        description={
+          showManageButton
+            ? `To link ${resourceTypeHumanReadablePlural} to your ${parentTypeHumanReadable}, click \`MANAGE\``
+            : `Cannot link ${resourceTypeHumanReadablePlural} to ${parentTypeHumanReadable}`
+        }
+        buttonProps={{
+          disabled: !showManageButton,
+          label: 'manage',
+          url: manageUrl,
+        }}
+      />
+    )
+  }
 
   return (
     <ResourceSummaryTable

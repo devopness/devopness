@@ -15,6 +15,8 @@ import {
   formatResourceTypePluralToSingular,
   formatResourceTypePluralToGetEnvironmentResponse,
   formatResourceTypePluralToHumanReadable,
+  resourceTypeToIcon,
+  resourceTypePluralToHumanReadablePlural,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
@@ -23,6 +25,10 @@ import { useResource } from 'src/hooks/useResource'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import NotFound from 'src/pages/404'
+import {
+  EmptyPage,
+  resourceTypePluralToDescription,
+} from 'src/pages/Resources/Summary/emptyPage'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
 import int from 'src/utils/int'
@@ -30,6 +36,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { formatTextToSingular } from 'src/helpers/format'
 
 type LinkResourcePageParams = Pick<
   RouteParams,
@@ -271,6 +278,39 @@ function LinkResource() {
       validateFields: [],
     },
   ]
+
+  if (resourceToBeLinkedList.length === 0) {
+    const resourceHumanReadable = formatResourceTypePluralToHumanReadable(
+      resourceTypeToBeLinkedPlural
+    ).toLowerCase()
+    const resourceHumanReadablePlural =
+      resourceTypePluralToHumanReadablePlural[
+        resourceTypeToBeLinkedPlural
+      ].toLowerCase()
+    const parentResourceHumanReadable =
+      formatResourceTypePluralToHumanReadable(resourceTypePlural).toLowerCase()
+
+    return (
+      <EmptyPage
+        icon={
+          resourceTypeToIcon[formatTextToSingular(resourceTypeToBeLinkedPlural)]
+        }
+        title={`No ${resourceHumanReadablePlural} to link to this ${parentResourceHumanReadable}`}
+        description={`
+          To create your first ${resourceHumanReadable},
+          click \`ADD ${resourceHumanReadable.toUpperCase()}\`.
+        `}
+        buttonProps={{
+          label: `add ${resourceHumanReadable}`,
+          url: joinPaths([
+            '../../../../..',
+            resourceTypeToBeLinkedPlural,
+            'add',
+          ]),
+        }}
+      />
+    )
+  }
 
   return (
     <Container noTopMargin>
