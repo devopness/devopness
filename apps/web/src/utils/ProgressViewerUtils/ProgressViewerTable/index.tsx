@@ -11,7 +11,6 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import ProgressViewerDrawer from './ProgressViewerDrawer'
 import { FlexContainer, DrawerContainer } from './styled'
-import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import Link from 'src/components/Link'
@@ -21,6 +20,7 @@ import CellWrapper from 'src/components/Table/CellWrapper'
 import TimerCounter from 'src/components/TimerCounter'
 import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import { resourceTypeToColor } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import currentRoute from 'src/helpers/currentRoute'
@@ -342,13 +342,9 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                   Skipped,
                 ].includes(target.status),
               fixedLine: {
-                activated:
-                  target.status === Failed || target.status === InProgress,
-                lineBackgroundColor: lineColorByStatus.row(
-                  target.status || Pending
-                ).background,
-                lineHoverColor: lineColorByStatus.row(target.status || Pending)
-                  .hover,
+                activated: true,
+                lineBackgroundColor: getColor('tailwind.purple.50'),
+                lineHoverColor: getColor('tailwind.purple.50'),
               },
               rowType: RowTypes.Row,
               order: null,
