@@ -1,49 +1,67 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-    <title>Congratulations!</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,900" rel="stylesheet" />
-    <link href="https://assets.devopness.com/static/virtual-host-landing-page.css" rel="stylesheet" />
-  </head>
-  <body>
-    <video playsinline autoplay muted loop id="myVideo" class="fixed left-0 top-0 -z-50 h-full w-full object-cover">
-      <source src="https://assets.devopness.com/videos/3-Foguete-Loop.mp4" type="video/mp4" />
-    </video>
+  <title>Configured by Devopness! 🚀</title>
 
-    <main class="bg-red h-full w-full p-10 font-montserrat text-white [&_a]:font-semibold [&_a]:decoration-white">
-      <p>
-        <a href="{{ server_virtual_hosts_url }}" class="inline-flex items-center gap-2 pb-10 hover:underline md:pb-5">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 30 30" fill="none">
-            <path d="M20.0756 3.06753C20.4272 3.41914 20.6246 3.89597 20.6246 4.39315C20.6246 4.89034 20.4272 5.36716 20.0756 5.71878L10.7944 15L20.0756 24.2813C20.4172 24.6349 20.6062 25.1085 20.6019 25.6002C20.5976 26.0918 20.4004 26.562 20.0528 26.9097C19.7052 27.2573 19.2349 27.4545 18.7433 27.4588C18.2517 27.4631 17.778 27.2741 17.4244 26.9325L6.81753 16.3257C6.46602 15.974 6.26855 15.4972 6.26855 15C6.26855 14.5028 6.46602 14.026 6.81753 13.6744L17.4244 3.06753C17.776 2.71602 18.2528 2.51855 18.75 2.51855C19.2472 2.51855 19.724 2.71602 20.0756 3.06753Z" fill="white" />
-          </svg>
-          <span class="font-sans text-base">Back to Devopness</span>
-        </a>
-      </p>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,900" rel="stylesheet" />
+  <link href="https://assets.devopness.com/static/virtual-host-landing-page.css" rel="stylesheet" />
+</head>
 
-      <h1 class="pb-5 text-2xl font-bold md:pb-7 md:text-3xl">Congratulations!</h1>
+<body>
+  <video playsinline autoplay muted loop id="myVideo" class="fixed left-0 top-0 -z-50 h-full w-full object-cover">
+    <source src="https://assets.devopness.com/videos/3-Foguete-Loop.mp4" type="video/mp4" />
+  </video>
 
-      <h2 class="pb-10 text-base sm:text-lg md:pb-14 md:text-xl"><a href="{{ server_url }}" class="underline">Server</a> and <a href="{{ virtual_host_url }}" class="underline">virtual host</a> successfully configured by <strong>Devopness</strong>! 🎉</h2>
+  <main class="bg-red h-full w-full p-10 font-montserrat text-white [&_a]:font-semibold [&_a]:decoration-white">
+    <p>
+      <a href="{{ server_virtual_hosts_url }}" class="inline-flex items-center gap-2 pb-10 hover:underline md:pb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 30 30" fill="none">
+          <path
+            d="M20.0756 3.06753C20.4272 3.41914 20.6246 3.89597 20.6246 4.39315C20.6246 4.89034 20.4272 5.36716 20.0756 5.71878L10.7944 15L20.0756 24.2813C20.4172 24.6349 20.6062 25.1085 20.6019 25.6002C20.5976 26.0918 20.4004 26.562 20.0528 26.9097C19.7052 27.2573 19.2349 27.4545 18.7433 27.4588C18.2517 27.4631 17.778 27.2741 17.4244 26.9325L6.81753 16.3257C6.46602 15.974 6.26855 15.4972 6.26855 15C6.26855 14.5028 6.46602 14.026 6.81753 13.6744L17.4244 3.06753C17.776 2.71602 18.2528 2.51855 18.75 2.51855C19.2472 2.51855 19.724 2.71602 20.0756 3.06753Z"
+            fill="white" />
+        </svg>
+        <span class="font-sans text-base">Back to Devopness</span>
+      </a>
+    </p>
 
-      <p class="inline text-sm font-medium sm:text-base md:text-lg">Let's get <a href="{{ server_applications_url }}" class="underline">your amazing applications</a> ready and make the world a better <div class="inline text-sm font-medium sm:text-base md:text-lg text-nowrap">place ...</div><br /><strong>one deploy at a time</strong>. 🚀</p>
-    </main>
+    <h1 class="pb-5 text-2xl font-bold md:pb-7 md:text-3xl">Congratulations!</h1>
 
-    <footer class="fixed bottom-5">
-      <div class="flex w-screen justify-center">
-        <div class="flex flex-col items-center">
-          <p class="inline-flex gap-4 pb-6 sm:fixed sm:bottom-5 sm:left-10 sm:pb-0">
-            <a href="https://github.com/devopness/devopness"><img src="https://assets.devopness.com/images/icons_svgs/github_white.svg" class="w-9 rounded-md bg-white/40 p-2 sm:w-10" /></a>
-            <a href="https://www.linkedin.com/company/devopness/"><img src="https://assets.devopness.com/images/icons_svgs/linkedin_white.svg" class="w-9 rounded-md bg-white/40 p-2 sm:w-10" /></a>
-          </p>
-          <p class="inline-flex items-center gap-1 font-montserrat text-xs font-medium uppercase tracking-tight text-white sm:text-sm">deployed using<img src="https://assets.devopness.com/images/logo-devopness-white.svg" alt="Devopness" class="w-20 sm:w-28" /></p>
-        </div>
+    <h2 class="pb-10 text-base sm:text-lg md:pb-14 md:text-xl"><a href="{{ server_url }}" class="underline">Server</a>
+      and <a href="{{ virtual_host_url }}" class="underline">virtual host</a> successfully configured by
+      <strong>Devopness</strong>! 🎉
+    </h2>
+
+    <p class="inline text-sm font-medium sm:text-base md:text-lg">Let's get <a href="{{ server_applications_url }}"
+        class="underline">your amazing applications</a> ready and make the world a better
+    <div class="inline text-sm font-medium sm:text-base md:text-lg text-nowrap">place ...</div><br /><strong>one deploy
+      at a time</strong>. 🚀</p>
+  </main>
+
+  <footer class="fixed bottom-5">
+    <div class="flex w-screen justify-center">
+      <div class="flex flex-col items-center">
+        <p class="inline-flex gap-4 pb-6 sm:fixed sm:bottom-5 sm:left-10 sm:pb-0">
+          <a href="https://github.com/devopness/devopness"><img
+              src="https://assets.devopness.com/images/icons_svgs/github_white.svg"
+              class="w-9 rounded-md bg-white/40 p-2 sm:w-10" /></a>
+          <a href="https://www.linkedin.com/company/devopness/"><img
+              src="https://assets.devopness.com/images/icons_svgs/linkedin_white.svg"
+              class="w-9 rounded-md bg-white/40 p-2 sm:w-10" /></a>
+        </p>
+        <p
+          class="inline-flex items-center gap-1 font-montserrat text-xs font-medium uppercase tracking-tight text-white sm:text-sm">
+          deployed using<a href="https://www.devopness.com"><img
+              src="https://assets.devopness.com/images/logo-devopness-white.svg" alt="Devopness"
+              class="w-20 sm:w-28" /></a></p>
       </div>
-    </footer>
-  </body>
-</html>
+    </div>
+  </footer>
+</body>
 
+</html>
