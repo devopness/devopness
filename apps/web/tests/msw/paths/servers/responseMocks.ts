@@ -6,6 +6,59 @@ import { userMock } from '../users/responseMock'
 
 const hostName = faker.internet.domainWord()
 const osVersion = faker.helpers.enumValue(SdkModels.CloudOsVersionCode)
+
+const getOsInfo = (
+  osVersion: SdkModels.CloudOsVersionCode
+): SdkModels.OperatingSystemVersion => {
+  switch (osVersion) {
+    case SdkModels.CloudOsVersionCode.Centos7:
+      return {
+        name: '7 (Core)',
+        code_name: 'Core',
+        version: '7',
+        os_version_code: SdkModels.CloudOsVersionCode.Centos7,
+        os_version_code_human_readable: 'CentOS 7 (Core)',
+        released_at: '2014-07-07',
+        end_standard_support_at: '2020-08-06',
+        end_of_life_at: '2024-06-30',
+      }
+    case SdkModels.CloudOsVersionCode.Ubuntu2204:
+      return {
+        name: '22.04 LTS (Jammy Jellyfish)',
+        code_name: 'Jammy Jellyfish',
+        version: '22.04',
+        os_version_code: SdkModels.CloudOsVersionCode.Ubuntu2204,
+        os_version_code_human_readable: 'Ubuntu 22.04 LTS (Jammy Jellyfish)',
+        released_at: '2022-04-21',
+        end_standard_support_at: '2027-04-01',
+        end_of_life_at: '2032-04-01',
+      }
+    case SdkModels.CloudOsVersionCode.Ubuntu2004:
+      return {
+        name: '20.04 LTS (Focal Fossa)',
+        code_name: 'Focal Fossa',
+        version: '20.04',
+        os_version_code: SdkModels.CloudOsVersionCode.Ubuntu2004,
+        os_version_code_human_readable: 'Ubuntu 20.04 LTS (Focal Fossa)',
+        released_at: '2020-04-23',
+        end_standard_support_at: '2025-04-01',
+        end_of_life_at: '2030-04-01',
+      }
+    case SdkModels.CloudOsVersionCode.Ubuntu1804:
+      return {
+        name: '18.04 LTS (Bionic Beaver)',
+        code_name: 'Bionic Beaver',
+        version: '18.04',
+        os_version_code: SdkModels.CloudOsVersionCode.Ubuntu1804,
+        os_version_code_human_readable: 'Ubuntu 18.04 LTS (Bionic Beaver)',
+        released_at: '2018-04-26',
+        end_standard_support_at: '2023-06-01',
+        end_of_life_at: '2028-04-01',
+      }
+  }
+}
+const os = getOsInfo(osVersion)
+
 const getProviderInfo = (providerName: SdkModels.StaticCloudProviderCode) => {
   switch (providerName) {
     case SdkModels.StaticCloudProviderCode.Aws:
@@ -72,6 +125,7 @@ const serverResponseMock: SdkModels.Server = {
   cloud_service_code: providerInfo.cloud_service_code,
   ip_address: faker.internet.ipv4(),
   ssh_port: 22,
+  os: os,
   os_version_code: osVersion,
   active: true,
   status: SdkModels.ActionStatus.Completed,
