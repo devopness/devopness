@@ -174,6 +174,11 @@ const useActionBreadcrumb = ({ actionId }: Params) => {
     previousActionStatus !== 'completed' &&
     action.status === 'completed'
 
+  const hasApplication =
+    isDefined(action?.resource.data) &&
+    'application' in action.resource.data &&
+    isDefined(action.resource.data.application)
+
   /**
    * On virtual-host:deploy status change to 'completed'
    * the user will be navigated to the virtual host domain
@@ -181,6 +186,7 @@ const useActionBreadcrumb = ({ actionId }: Params) => {
   if (
     isVirtualHostDeploy &&
     hasStatusChangedToCompleted &&
+    !hasApplication &&
     isDefined(action.resource.data)
   ) {
     window.location.assign(`http://${action.resource.data.name}`)
