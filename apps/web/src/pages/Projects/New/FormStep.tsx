@@ -10,7 +10,11 @@ function FormStep() {
   return (
     <>
       <ProjectHeader />
-      <Label value="Project name" />
+      <Label
+        value="Name"
+        help
+        helpValue={`The name of your project.`}
+      />
       <Input
         key="project_name"
         name="name"

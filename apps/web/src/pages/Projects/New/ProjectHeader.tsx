@@ -10,8 +10,10 @@ function ProjectHeader() {
   return (
     <>
       <Text
-        title="Add a project"
-        subTitle={`In Devopness, a project is a container used to organize teams, roles, permissions and group resources per environments..`}
+        title="Manage your resources with projects"
+        subTitle={`In Devopness, a project organizes teams, roles, permissions, 
+        and resources by environment, simplifying resource management, enhancing collaboration, 
+        and facilitating easy access to essential resources.`}
       />
       <Illustration>
         <Img src={projectImage} />

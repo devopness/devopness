@@ -76,7 +76,11 @@ function EditProjects({ projectId }: EditProjectsProps) {
       )}
       <form onSubmit={handleSubmit(onSubmit)}>
         <ProjectHeader />
-        <Label value="Project Name" />
+         <Label
+          value="Name"
+          help
+          helpValue={`The name of your project.`}
+        />
         <Input
           name="name"
           type="text"
