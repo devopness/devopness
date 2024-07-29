@@ -412,7 +412,9 @@ function StepForm<T extends FieldValues>({
           const index = steppersData.findIndex((step) =>
             step.validateFields.includes(parsedName)
           )
-          setStepCurrent(index)
+          if (index > 0) {
+            setStepCurrent(index)
+          }
           break
         }
       }

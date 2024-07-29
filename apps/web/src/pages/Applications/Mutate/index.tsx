@@ -74,6 +74,7 @@ function MutateApplication() {
         build_command: formData.build_command,
         default_branch: application?.default_branch ?? 'master',
         deployments_keep: application?.deployments_keep ?? 1,
+        root_directory: formData.root_directory ?? application?.root_directory,
       },
       () => {
         navigate(pathToRedirect)

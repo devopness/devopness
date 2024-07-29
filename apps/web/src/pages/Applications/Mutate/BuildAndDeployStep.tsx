@@ -108,6 +108,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         name="root_directory"
         placeholder="/src"
         error={formState.errors?.root_directory}
+        defaultValue={application?.root_directory ?? undefined}
         inputref={register({ required: false })}
       />
 
