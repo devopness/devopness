@@ -194,7 +194,7 @@ const resourceDataToDetails = {
         'centos_7',
       ] satisfies Array<`${SdkModels.CloudOsVersionCode}`>
 
-      const { name, version } = getOsInfoFromVersionCode(
+      const { name } = getOsInfoFromVersionCode(
         (
           OS_WITHOUT_MINOR as unknown as TypeGuardReadonlyArray<
             (typeof OS_WITHOUT_MINOR)[number]
@@ -207,9 +207,7 @@ const resourceDataToDetails = {
       return {
         label: 'operating system',
         icon: name,
-        value: `${name}:${version.major}${
-          version.minor === 'noMinor' ? '' : `.${version.minor}`
-        }`,
+        value: data.os.os_version_code_human_readable,
       }
     }
     return {
