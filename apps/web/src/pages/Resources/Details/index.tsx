@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react'
 
 import { useStaticResourceType, useStaticPermissions } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
+import { camelCase } from 'lodash'
 import path from 'path'
 
 import {
@@ -20,6 +21,7 @@ import type {
 } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToHumanReadable,
+  resourceTypeHumanReadable as label,
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSettingsList,
   resourceTypeToIcon,
@@ -63,6 +65,7 @@ import {
 } from 'src/utils/resourceType/resourceSchemas'
 import { Redirect } from 'src/utils/router-redirect'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import type { CamelCase } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
@@ -223,7 +226,7 @@ function LinkedResourceTable({
         String(rowData.id),
         'unlink'
       ),
-      manage: manageUrl,
+      link: manageUrl,
     } as const satisfies {
       [action in typeof action]?: string
     }
@@ -289,12 +292,17 @@ function LinkedResourceTable({
         }
         description={
           showManageButton
-            ? `To link ${resourceTypeHumanReadablePlural} to your ${parentTypeHumanReadable}, click \`MANAGE\``
+            ? `To link ${resourceTypeHumanReadablePlural} to your ${parentTypeHumanReadable}, click \`LINK ${label[
+                camelCase(resourceType) as CamelCase<typeof resourceType>
+              ].toUpperCase()}\``
             : `Cannot link ${resourceTypeHumanReadablePlural} to ${parentTypeHumanReadable}`
         }
         buttonProps={{
           disabled: !showManageButton,
-          label: 'manage',
+          icon: 'link',
+          label: `link ${
+            label[camelCase(resourceType) as CamelCase<typeof resourceType>]
+          }`,
           url: manageUrl,
         }}
       />
@@ -337,9 +345,12 @@ function LinkedResourceTable({
       pageCount={pageCount}
       pagination={pagination}
       emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
+      resourceTypeHumanReadable={
+        label[camelCase(resourceType) as CamelCase<typeof resourceType>]
+      }
       schema={tableSchema}
       actions={{
-        manage: showManageButton,
+        link: showManageButton,
         deploy: true,
         unlink: showManageButton,
       }}

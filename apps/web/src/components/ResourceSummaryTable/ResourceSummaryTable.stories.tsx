@@ -129,11 +129,12 @@ export default {
       },
     ],
     actions: {
-      manage: true,
+      link: true,
       accept: true,
       deploy: true,
       remove: true,
     },
+    resourceTypeHumanReadable: 'SSH Key',
     isLoading: false,
     pageCount: 2,
     pagination: {

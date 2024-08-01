@@ -3,6 +3,7 @@ import React from 'react'
 import { useNavigate } from '@reach/router'
 
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import usePagination from 'src/hooks/usePagination'
 import { ResourceName } from 'src/pages/Resources/Summary/utils'
@@ -65,7 +66,7 @@ function PipelinesSummaryTable({
         String(rowData.id) as ':pipelineId',
         'remove',
       ]),
-      manage: joinPaths([
+      add: joinPaths([
         basePath,
         'pipelines',
         'add',
@@ -106,8 +107,9 @@ function PipelinesSummaryTable({
       pageCount={pipelines?.pageCount}
       isLoading={isLoading}
       pagination={pagination}
+      resourceTypeHumanReadable={label.pipeline}
       schema={RESOURCE_SCHEMAS['pipelines']}
-      actions={{ manage: true, deploy: true, remove: true }}
+      actions={{ add: true, deploy: true, remove: true }}
     />
   )
 }

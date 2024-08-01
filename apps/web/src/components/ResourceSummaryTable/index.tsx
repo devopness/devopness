@@ -59,6 +59,7 @@ function ResourceSummaryTable({
   actions,
   tableWrapperProps,
   tableProps,
+  resourceTypeHumanReadable,
 }: ResourceSummaryTableProps) {
   const columns = (
     [
@@ -80,16 +81,32 @@ function ResourceSummaryTable({
       })),
       {
         accessor: 'actions',
-        Header: isDefined(actions?.manage)
+        Header: isDefined(actions?.link ?? actions?.add)
           ? () => (
-              <Button
-                onClick={() => {
-                  navigateCallback('manage', { id: undefined })
-                }}
-                disabled={!actions?.manage}
-              >
-                manage
-              </Button>
+              <>
+                <ConditionalComponent condition={isDefined(actions?.link)}>
+                  <Button
+                    onClick={() => {
+                      navigateCallback('link', { id: undefined })
+                    }}
+                    disabled={!actions?.link}
+                    icon="link"
+                  >
+                    link {resourceTypeHumanReadable}
+                  </Button>
+                </ConditionalComponent>
+                <ConditionalComponent condition={isDefined(actions?.add)}>
+                  <Button
+                    onClick={() => {
+                      navigateCallback('add', { id: undefined })
+                    }}
+                    disabled={!actions?.add}
+                    icon="plus"
+                  >
+                    add {resourceTypeHumanReadable}
+                  </Button>
+                </ConditionalComponent>
+              </>
             )
           : '',
         Cell: ({ row }: any) => (

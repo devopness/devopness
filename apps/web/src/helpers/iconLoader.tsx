@@ -4,6 +4,7 @@ import { AiOutlineCheck } from '@react-icons/all-files/ai/AiOutlineCheck'
 import { AiOutlineCloudServer } from '@react-icons/all-files/ai/AiOutlineCloudServer'
 import { AiOutlineDeploymentUnit } from '@react-icons/all-files/ai/AiOutlineDeploymentUnit'
 import { AiOutlineDollarCircle } from '@react-icons/all-files/ai/AiOutlineDollarCircle'
+import { AiOutlineLink } from '@react-icons/all-files/ai/AiOutlineLink'
 import { AiOutlineSafety } from '@react-icons/all-files/ai/AiOutlineSafety'
 import { BiUnlink } from '@react-icons/all-files/bi/BiUnlink'
 import { BsFillGearFill } from '@react-icons/all-files/bs/BsFillGearFill'
@@ -17,6 +18,7 @@ import { FaDatabase } from '@react-icons/all-files/fa/FaDatabase'
 import { FaGlobe } from '@react-icons/all-files/fa/FaGlobe'
 import { FaLock } from '@react-icons/all-files/fa/FaLock'
 import { FaLockOpen } from '@react-icons/all-files/fa/FaLockOpen'
+import { FaPlus } from '@react-icons/all-files/fa/FaPlus'
 import { FaRegCopy } from '@react-icons/all-files/fa/FaRegCopy'
 import { FaServer } from '@react-icons/all-files/fa/FaServer'
 import { FaSort } from '@react-icons/all-files/fa/FaSort'
@@ -107,6 +109,7 @@ const MdOutlineShieldLockSVG = getImageAssetURLFor(
 )
 
 const iconList = [
+  { type: 'icon', accessor: 'link', component: AiOutlineLink },
   { type: 'icon', accessor: 'unlink', component: BiUnlink },
   { type: 'icon', accessor: 'tag', component: PiTagDuotone },
   { type: 'icon', accessor: 'help', component: BsQuestionCircleFill },
@@ -118,6 +121,7 @@ const iconList = [
   { type: 'icon', accessor: 'self-hosted', component: FaServer },
   { type: 'icon', accessor: 'sortIcon', component: FaSort },
   { type: 'icon', accessor: 'add', component: MdAdd },
+  { type: 'icon', accessor: 'plus', component: FaPlus },
   { type: 'icon', accessor: 'downArrow', component: MdKeyboardArrowDown },
   { type: 'icon', accessor: 'upArrow', component: MdKeyboardArrowUp },
   { type: 'icon', accessor: 'leftArrow', component: MdKeyboardArrowLeft },

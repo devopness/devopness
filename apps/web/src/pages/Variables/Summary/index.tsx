@@ -4,8 +4,12 @@ import { useNavigate } from '@reach/router'
 
 import { Alert } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
+import {
+  formatResourceTypePluralToSingular,
+  resourceTypeHumanReadable,
+} from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { ResourceName } from 'src/pages/Resources/Summary/utils'
@@ -90,7 +94,7 @@ function VariablesSummaryTable({
           | ':configFileId',
         'remove',
       ]),
-      manage: joinPaths([
+      add: joinPaths([
         basePath,
         type,
         'add',
@@ -137,8 +141,11 @@ function VariablesSummaryTable({
       pageCount={pageCount}
       isLoading={isLoadingVariableList}
       pagination={pagination}
+      resourceTypeHumanReadable={
+        resourceTypeHumanReadable[formatTextToSingular(type)]
+      }
       schema={RESOURCE_SCHEMAS[type]}
-      actions={{ manage: true, deploy: true, remove: true }}
+      actions={{ add: true, deploy: true, remove: true }}
     />
   )
 }

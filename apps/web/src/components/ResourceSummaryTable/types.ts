@@ -31,9 +31,13 @@ type ResourceSummaryTableProps = {
    */
   actions?: {
     /**
-     * show/hide manage button (boolean: show enabled/disabled, undefined: hide)
+     * show/hide link button (boolean: show enabled/disabled, undefined: hide)
      */
-    manage?: boolean
+    link?: boolean
+    /**
+     * show/hide add button (boolean: show enabled/disabled, undefined: hide)
+     */
+    add?: boolean
     /**
      * show/hide accept button (boolean: show enabled/disabled, undefined: hide)
      */
@@ -78,6 +82,7 @@ type ResourceSummaryTableProps = {
   disabledDeployTooltipMessage?: string
   tableWrapperProps?: React.ComponentPropsWithoutRef<typeof TableWrapper>
   tableProps?: React.ComponentPropsWithoutRef<typeof Table>
+  resourceTypeHumanReadable?: string
 } & Pick<ReturnType<typeof usePagination>, 'pagination'>
 
 export type {
