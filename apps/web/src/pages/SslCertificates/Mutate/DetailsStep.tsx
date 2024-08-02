@@ -6,7 +6,7 @@ import { SdkModels } from '@devopness/sdk-js'
 
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Select, Text } from 'src/components/Forms'
-import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import useLocation from 'src/hooks/useLocation'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'
@@ -30,7 +30,7 @@ const SSL_CERTIFICATE_ISSUERS = [
 
 const ADD_NEW_VIRTUAL_HOST = {
   icon: 'add',
-  label: `Create a new ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}`,
+  label: `Create a new ${label.virtualHost}`,
   value: 'redirect',
   isCreateLink: true,
 } as const satisfies OptionProps<'redirect'>
@@ -103,10 +103,10 @@ function DetailsStep({ environmentId }: DetailsStepProps) {
 
       <Label
         key="virtual_host_label"
-        value={formatResourceTypePluralToHumanReadable('virtual-hosts')}
+        value={label.virtualHost}
         helpValue={`
-          A ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()} enables
-          access to servers and applications through public accessible URLs.
+          A ${label.virtualHost} enables access to ${label.servers}
+          and ${label.applications} through public accessible URLs.
         `}
       />
       <Controller
