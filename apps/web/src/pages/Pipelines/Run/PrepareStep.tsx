@@ -178,8 +178,8 @@ function PrepareStep({
   return (
     <>
       <Text
-        title="Prepare the pipeline"
-        subTitle="Choose the desired pipeline!"
+        title="Prepare the pipeline for execution"
+        subTitle="Choose a pipeline to run."
       />
       <Illustration>
         <Img src={branchStepImage} />
