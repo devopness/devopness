@@ -158,6 +158,7 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
         }}
       >
         {isDefined(props.icon) &&
+          props.icon !== '' &&
           iconLoader(props.icon, ICON_SIZE, getColor('tailwind.purple.275'))}
         <h1
           style={{

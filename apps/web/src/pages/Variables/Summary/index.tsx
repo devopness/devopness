@@ -1,17 +1,20 @@
 import React, { useMemo } from 'react'
 
 import { useNavigate } from '@reach/router'
+import { camelCase } from 'lodash'
 
 import { Alert } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   formatResourceTypePluralToSingular,
-  resourceTypeHumanReadable,
+  resourceTypeHumanReadable as label,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
+import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
 import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/Variables/utils'
 import { useVariables } from 'src/services/hooks/variables'
@@ -20,6 +23,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import type { CamelCase } from 'src/utils/type-guards'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type VariablesSummaryTableProps = Pick<
@@ -37,6 +41,7 @@ function VariablesSummaryTable({
   const navigate = useNavigate()
   const basePath =
     location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
+  const variableTypeHumanReadable = label[formatTextToSingular(type)]
 
   const { pagination, currentPage, setPageCount } = usePagination()
   const {
@@ -114,6 +119,44 @@ function VariablesSummaryTable({
     })
   }
 
+  if (!isLoadingVariableList && tableData.length === 0) {
+    const resourceTypeHumanReadable =
+      label[camelCase(resourceType) as CamelCase<typeof resourceType>]
+
+    const emptyPageSubtitle =
+      type === 'variables'
+        ? `
+      Add a ${label.variable} to this ${resourceTypeHumanReadable} to
+      set and manage key-value pairs for customizing
+      configuration settings, including target ${label.servers}
+      and other parameters.`
+        : `
+      Add a ${label.file} to your ${resourceTypeHumanReadable} to manage
+      settings and environment variables, ensuring proper setup
+      for your ${resourceTypeHumanReadable}.`
+
+    return (
+      <EmptyPage
+        icon={resourceTypeToIcon[formatTextToSingular(type)]}
+        title={`No ${variableTypeHumanReadable} linked to this ${resourceTypeHumanReadable} yet`}
+        subtitle={emptyPageSubtitle}
+        description={`
+          To add a ${variableTypeHumanReadable} to your ${resourceTypeHumanReadable},
+          click \`ADD ${variableTypeHumanReadable.toUpperCase()}\`
+        `}
+        buttonProps={{
+          icon: 'plus',
+          label: `add ${variableTypeHumanReadable}`,
+          url: joinPaths([
+            basePath,
+            'pipelines',
+            'add',
+          ]),
+        }}
+      />
+    )
+  }
+
   return (
     <ResourceSummaryTable
       data={tableData
@@ -141,9 +184,7 @@ function VariablesSummaryTable({
       pageCount={pageCount}
       isLoading={isLoadingVariableList}
       pagination={pagination}
-      resourceTypeHumanReadable={
-        resourceTypeHumanReadable[formatTextToSingular(type)]
-      }
+      resourceTypeHumanReadable={variableTypeHumanReadable}
       schema={RESOURCE_SCHEMAS[type]}
       actions={{ add: true, deploy: true, remove: true }}
     />

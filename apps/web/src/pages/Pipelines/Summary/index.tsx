@@ -1,18 +1,25 @@
 import React from 'react'
 
 import { useNavigate } from '@reach/router'
+import { camelCase } from 'lodash'
 
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import {
+  resourceTypeHumanReadable as label,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { formatTextToSingular } from 'src/helpers/format'
 import usePagination from 'src/hooks/usePagination'
+import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
 import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { getResourceName } from 'src/utils/resourceType'
+import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import type { CamelCase } from 'src/utils/type-guards'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type PipelinesSummaryTableProps = Pick<
@@ -82,6 +89,43 @@ function PipelinesSummaryTable({
         pipeline: JSON.stringify(tableData.find(({ id }) => rowData.id === id)),
       },
     })
+  }
+
+  if (!isLoading && tableData.length === 0) {
+    const resourceTypeLabel = isResourceTypePlural(pipelineResourceType)
+      ? label[
+          formatTextToSingular(
+            camelCase(pipelineResourceType) as CamelCase<
+              typeof pipelineResourceType
+            >
+          )
+        ]
+      : 'resource'
+
+    return (
+      <EmptyPage
+        icon={resourceTypeToIcon['pipeline']}
+        title={`No ${label.pipeline} linked to this ${resourceTypeLabel} yet`}
+        subtitle={`
+          Add a ${label.pipeline} to your ${resourceTypeLabel} to automate
+          its management operations and CI/CD using pre-defined steps
+          and also running your own custom commands.
+        `}
+        description={`
+          To add a ${label.pipeline} to your ${resourceTypeLabel},
+          click \`ADD ${label.pipeline.toUpperCase()}\`
+        `}
+        buttonProps={{
+          icon: 'plus',
+          label: `add ${label.pipeline}`,
+          url: joinPaths([
+            basePath,
+            'pipelines',
+            'add',
+          ]),
+        }}
+      />
+    )
   }
 
   return (
