@@ -56,7 +56,13 @@ function useNetworkRule(
   const add = async (
     environmentId: number,
     data: SdkModels.NetworkRuleEnvironmentCreate,
-    callbackSuccess?: (response: ApiResponse<void>) => void,
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.environments.networkRules.addEnvironmentNetworkRule
+        >
+      >
+    ) => void,
     callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     apiMutate(

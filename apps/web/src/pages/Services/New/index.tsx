@@ -1,83 +1,86 @@
-import React, { useEffect } from 'react'
+import React, { useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
+import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
-import type { NavigateFn } from '@reach/router'
+import { useParams } from '@reach/router'
 
 import BuildingStep from './BuildingStep'
+import type { OptionProps } from 'src/components/Forms'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
-import { useServices } from 'src/redux/services'
+import { parseApiError } from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import { useService } from 'src/services/hooks/service'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
-interface ServiceFormProps {
-  type: {
-    label: string
-    value: SdkModels.ServiceType
-  }
-  version: Record<string, string>
-  auto_start: boolean
-  initial_state: SdkModels.ServiceInitialState
-  environment: {
-    label: string
-    value: number
-    servers: Array<number>
-  }
+interface FormData {
+  type: OptionProps<SdkModels.ServiceType>
+  version: OptionProps<string>
 }
 
-interface ServiceProps {
-  projectId: number
-  environmentId: number
-  navigate: NavigateFn
-}
+type ServiceParams = Pick<RouteParams, 'environmentId'>
 
-const ServiceForm = ({ environmentId, navigate }: ServiceProps) => {
-  const { services, addService, resetServicesData } = useServices()
+function ServiceForm() {
+  const { environmentId } = useParams<ServiceParams>()
+  const { navigate } = useLocation()
+  const { triggerNotification } = useNotifications()
+  const { create, isMutating: isCreating } = useService()
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const { notifySuccess } = useNotifications()
+  const useFormMethods = useForm<FormData>({ mode: 'onBlur' })
 
-  const useFormMethods = useForm<ServiceFormProps>({ mode: 'onBlur' })
-
-  const returnToServices = () => navigate('../')
-
-  const externalStepValidation = (stepNumber: number): boolean => {
-    const formValues: ServiceFormProps = useFormMethods.getValues()
-
-    switch (stepNumber) {
-      case 1:
-        if (formValues.environment.servers.length === 0) {
-          useFormMethods.setError('environment', {
-            type: 'manual',
-            message: 'A environment must have at least one server checked.',
-          })
-          useFormMethods.setError('servers', {
-            type: 'manual',
-            message: 'You need to select a server!',
-          })
-          return false
-        }
-        return true
-      default:
-        return true
-    }
+  const onSubmit: SubmitHandler<FormData> = (formData) => {
+    create(
+      {
+        environmentId: int(environmentId),
+        type: formData.type.value,
+        initial_state: SdkModels.ServiceInitialState.Started,
+        version: formData.version.value,
+        auto_start: true,
+      },
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'service',
+          operation: 'add',
+        })
+        navigate(
+          joinPaths([
+            location.pathname as '/projects/:id/environments/:id/services/add',
+            '../',
+            String(data.id) as ':resourceId',
+          ])
+        )
+      },
+      (error) => {
+        const parsedError = parseApiError(error)
+        setFormError({
+          message: parsedError.formError.apiMessage,
+          errors: error.errors,
+        })
+        useFormMethods.setError(...parsedError.fieldError)
+      }
+    )
   }
 
-  const onSubmit: SubmitHandler<ServiceFormProps> = (formData): void => {
-    const serviceCreate: SdkModels.ServiceEnvironmentCreate = {
-      type: formData.type.value,
-      auto_start: true,
-      initial_state: SdkModels.ServiceInitialState.Started,
-      version: formData.version.value,
-    }
-
-    addService(serviceCreate, environmentId)
+  const onCancel = (): void => {
+    navigate(
+      joinPaths([
+        location.pathname as '/projects/:id/environments/:id/services/add',
+        '../',
+      ])
+    )
   }
 
-  const onCancel = () => returnToServices()
-
-  const steppers: StepperDataProps<ServiceFormProps>[] = [
+  const steppers: StepperDataProps<FormData>[] = [
     {
       label: 'Building',
       component: <BuildingStep />,
@@ -88,32 +91,16 @@ const ServiceForm = ({ environmentId, navigate }: ServiceProps) => {
     },
   ]
 
-  useEffect(() => {
-    if (services.success) {
-      notifySuccess(services.success)
-      returnToServices()
-    }
-
-    return () => {
-      resetServicesData()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    services.success,
-  ])
-
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<ServiceFormProps>
+        <Steppers<FormData>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={services.loading}
-          error={services.error}
-          success={services.success}
-          externalStepValidation={externalStepValidation}
+          submitting={isCreating}
+          error={formError}
         />
       </FormProvider>
     </Container>

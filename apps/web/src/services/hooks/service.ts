@@ -4,11 +4,12 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
+import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = async (serviceId: number) =>
   devopnessApi.services.getService(serviceId)
 
-export default function useService(
+function useService(
   serviceId?: number,
   options: SWRConfiguration = {}
 ) {
@@ -26,6 +27,37 @@ export default function useService(
     fetcher,
     options
   )
+
+  const create = async (
+    {
+      environmentId,
+      ...serviceCreate
+    }: Parameters<
+      typeof devopnessApi.environments.services.addEnvironmentService
+    >[1] & {
+      environmentId?: number | undefined
+    },
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.environments.services.addEnvironmentService
+        >
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    if (!isDefined(environmentId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.environments.services.addEnvironmentService(
+          environmentId,
+          serviceCreate
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
 
   const remove = async (
     data: { resourceId: number },
@@ -49,7 +81,12 @@ export default function useService(
     isValidating,
     isSubmitting: isMutating,
     isRemoving: isMutating,
+    isMutating,
+    create,
     remove,
     mutate,
   }
 }
+
+export default useService
+export { useService }

@@ -35,7 +35,7 @@ function MutateSshKey() {
     errors,
     setErrors,
   ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const useFormMethods = useForm<MutateSshKeyFormData>({ mode: 'onBlur' })
 
   const {
@@ -71,9 +71,29 @@ function MutateSshKey() {
         environmentId: int(params.environmentId),
         ...data,
       },
-      () => {
-        notifySuccess(`${data.name} ${isEditRoute ? 'edited' : 'created'}`)
-        returnToSshKey()
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'ssh-key',
+          operation: isEditRoute ? 'edit' : 'add',
+        })
+
+        if (isDefined(data?.id)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/ssh-keys/add',
+              '../',
+              String(data.id) as ':resourceId',
+            ])
+          )
+          return
+        }
+
+        navigate(
+          joinPaths([
+            location.pathname as `/projects/:id/environments/:id/ssh-keys/${':id/edit' | 'add'}`,
+            '../',
+          ])
+        )
       },
       (err) => setErrors(err)
     )

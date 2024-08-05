@@ -10,6 +10,7 @@ import { useNavigate, useParams } from '@reach/router'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import { useNotifications } from 'src/hooks/notification'
 import type { MutateNetworkRuleFormData } from 'src/pages/NetworkRules/New'
 import { BuildingStep } from 'src/pages/NetworkRules/New'
 import { useEnvironments } from 'src/redux/environments'
@@ -27,6 +28,7 @@ interface EditNetworkRuleProps {
 function EditNetworkRulesForm() {
   const { networkRuleId } = useParams<EditNetworkRuleProps>()
   const navigate = useNavigate()
+  const { triggerNotification } = useNotifications()
 
   const [
     formError,
@@ -75,7 +77,18 @@ function EditNetworkRulesForm() {
     updateNetworkRule(
       Number(networkRuleId),
       networkModelData,
-      undefined,
+      () => {
+        triggerNotification({
+          resourceType: 'network-rule',
+          operation: 'edit',
+        })
+        navigate(
+          joinPaths([
+            location.pathname as '/projects/:id/environments/:id/network-rules/:id/edit',
+            '../',
+          ])
+        )
+      },
       (error) => setFormError(error)
     )
   }

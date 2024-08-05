@@ -10,7 +10,6 @@ import type { DetailsStepFormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -44,8 +43,7 @@ function MutateSslCertificate() {
       ])
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
-  const { notifySuccess } = useNotifications()
-  const mutateSuccessMessage = `${formatResourceTypePluralToHumanReadable('ssl-certificates')} added`
+  const { triggerNotification } = useNotifications()
 
   const { create, isSubmitting } = useSslCertificate(undefined)
   const [
@@ -67,9 +65,41 @@ function MutateSslCertificate() {
         type: SdkModels.SslCertificateType.SingleDomain,
         validation_level: SdkModels.SslCertificateValidationLevel.DV,
       },
-      () => {
-        navigate(pathToRedirect)
-        notifySuccess(mutateSuccessMessage)
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'ssl-certificate',
+          operation: 'add',
+        })
+
+        if (isDefined(virtualHostId)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/ssl-certificates/add',
+              '../..',
+              'virtual-hosts',
+              String(virtualHostId) as ':resourceId',
+            ])
+          )
+          return
+        }
+
+        if (isDefined(data?.id)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/ssl-certificates/add',
+              '../',
+              String(data.id) as ':resourceId',
+            ])
+          )
+          return
+        }
+
+        navigate(
+          joinPaths([
+            location.pathname as '/projects/:id/environments/:id/ssl-certificates/add',
+            '../',
+          ])
+        )
       },
       (error) => setFormError(error)
     )

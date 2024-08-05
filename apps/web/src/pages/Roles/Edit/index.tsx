@@ -31,7 +31,7 @@ interface RolesFormProps {
 
 const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
   const { navigate } = useLocation()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const {
     edit,
     mutate,
@@ -87,7 +87,10 @@ const EditRoleForm = ({ projectId, roleId }: RolesFormProps) => {
       updatedRole,
       () => {
         setEditing(true)
-        notifySuccess('Updated role.')
+        triggerNotification({
+          resourceType: 'role',
+          operation: 'edit',
+        })
         mutate()
         searchParams.returnPage ? window.history.back() : backToRoleDetails()
       },

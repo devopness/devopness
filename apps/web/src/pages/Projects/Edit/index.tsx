@@ -10,6 +10,7 @@ import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 interface EditProjectsProps {
   projectId: number
@@ -32,11 +33,16 @@ function EditProjects({ projectId }: EditProjectsProps) {
     isUpdating,
     isValidating,
   } = useProject(int(projectId), { revalidateOnFocus: false })
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
 
   const { register, handleSubmit, formState, setValue, setError } = useForm()
   const backToProjects = (): void => {
-    navigate('/projects/')
+    navigate(
+      joinPaths([
+        location.pathname as '/projects/:id/edit',
+        '../',
+      ])
+    )
   }
 
   interface onSubmitProps {
@@ -47,7 +53,10 @@ function EditProjects({ projectId }: EditProjectsProps) {
     await modify.update(
       { projectId, name },
       () => {
-        notifySuccess('Project successfully updated')
+        triggerNotification({
+          resourceType: 'project',
+          operation: 'edit',
+        })
         backToProjects()
       },
       (error) => {
@@ -76,7 +85,7 @@ function EditProjects({ projectId }: EditProjectsProps) {
       )}
       <form onSubmit={handleSubmit(onSubmit)}>
         <ProjectHeader />
-         <Label
+        <Label
           value="Name"
           help
           helpValue={`The name of your project.`}

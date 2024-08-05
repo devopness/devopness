@@ -17,6 +17,7 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useRoles } from 'src/services/hooks/roles'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 export interface RolesProps {
   name: string
@@ -30,7 +31,7 @@ interface RolesFormProps {
 
 function NewRoleForm({ projectId }: RolesFormProps) {
   const { navigate } = useLocation()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { create, mutate, isCreating } = useRoles({ projectId: int(projectId) })
   const [
     formError,
@@ -92,10 +93,25 @@ function NewRoleForm({ projectId }: RolesFormProps) {
 
     await create(
       { projectId: int(projectId) as number, role: newRole },
-      () => {
-        notifySuccess('Role added')
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'role',
+          operation: 'add',
+        })
         mutate()
-        searchParams.returnPage ? window.history.back() : backToRolesList()
+
+        if (searchParams.returnPage) {
+          window.history.back()
+          return
+        }
+
+        navigate(
+          joinPaths([
+            location.pathname as '/projects/:id/teams/add',
+            '../',
+            String(data.id) as ':resourceId',
+          ])
+        )
       },
       (error: any) => {
         if (error?.errors) {

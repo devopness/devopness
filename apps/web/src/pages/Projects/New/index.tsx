@@ -10,6 +10,7 @@ import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
+import { useNotifications } from 'src/hooks/notification'
 import useProject from 'src/services/hooks/project'
 
 interface ProjectFormProps {
@@ -18,6 +19,7 @@ interface ProjectFormProps {
 
 function ProjectForm() {
   const navigate = useNavigate()
+  const { triggerNotification } = useNotifications()
   const [
     formError,
     setFormError,
@@ -49,6 +51,10 @@ function ProjectForm() {
         operation: 'create',
       })
 
+      triggerNotification({
+        resourceType: 'project',
+        operation: 'add',
+      })
       navigateToTheProject(projectId)
     }
     const onError: Parameters<typeof add>[2] = (err) => {

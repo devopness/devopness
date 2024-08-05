@@ -23,13 +23,14 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 type NewTeamPageParams = Pick<RouteParams, 'projectId'>
 
 function NewTeamForm() {
   const { projectId } = useParams<NewTeamPageParams>()
   const { register, formState, handleSubmit, setError } = useForm()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { navigate, location } = useLocation()
   const searchParams = queryString.parse(location.search)
   const { create, isCreating } = useTeam()
@@ -72,9 +73,24 @@ function NewTeamForm() {
         projectId: int(projectId) as number,
         team: newTeam,
       },
-      () => {
-        notifySuccess('Team added')
-        searchParams.returnPage ? window.history.back() : backToTeamsList()
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'team',
+          operation: 'add',
+        })
+
+        if (searchParams.returnPage) {
+          window.history.back()
+          return
+        }
+
+        navigate(
+          joinPaths([
+            location.pathname as '/projects/:id/teams/add',
+            '../',
+            String(data.id) as ':resourceId',
+          ])
+        )
       },
       (error: any) => {
         if (error?.errors) {

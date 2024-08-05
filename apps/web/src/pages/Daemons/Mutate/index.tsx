@@ -13,7 +13,6 @@ import { WorkingDirectoryStep } from './WorkingDirectoryStep'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -37,7 +36,7 @@ function MutateDaemon() {
     errors,
     setErrors,
   ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const useFormMethods = useForm<MutateDaemonFormData>({ mode: 'onBlur' })
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(params.projectId)
@@ -74,22 +73,6 @@ function MutateDaemon() {
   const applicationId = int(
     new URL(location.href).searchParams.get('application-id')
   )
-  const returnToDaemon = () =>
-    navigate(
-      joinPaths(
-        isDefined(applicationId)
-          ? [
-              location.pathname as `/projects/:projectId/environments/:environmentId/daemons/${'add' | ':daemonId/edit'}`,
-              isEditRoute ? '../../..' : '../..',
-              'applications',
-              String(applicationId) as ':resourceId',
-            ]
-          : [
-              location.pathname as `/projects/:projectId/environments/:environmentId/daemons/${'add' | ':daemonId/edit'}`,
-              '../',
-            ]
-      )
-    )
 
   const handleCancel = () =>
     navigate(
@@ -116,11 +99,50 @@ function MutateDaemon() {
             ? data.application?.value ?? null
             : undefined,
       },
-      () => {
-        notifySuccess(
-          `${label.daemon} ${isEditRoute ? 'edited' : 'created'} successfully!`
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'daemon',
+          operation: isEditRoute ? 'edit' : 'add',
+        })
+
+        if (isDefined(applicationId)) {
+          navigate(
+            joinPaths(
+              isEditRoute
+                ? [
+                    location.pathname as '/projects/:id/environments/:id/daemons/:id/edit',
+                    '../../..',
+                    'applications',
+                    String(applicationId) as ':resourceId',
+                  ]
+                : [
+                    location.pathname as '/projects/:id/environments/:id/daemons/add',
+                    '../..',
+                    'applications',
+                    String(applicationId) as ':resourceId',
+                  ]
+            )
+          )
+          return
+        }
+
+        if (isDefined(data?.id)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/daemons/add',
+              '../',
+              String(data.id) as ':resourceId',
+            ])
+          )
+          return
+        }
+
+        navigate(
+          joinPaths([
+            location.pathname as `/projects/:id/environments/:id/daemons/${':id/edit' | 'add'}`,
+            '../',
+          ])
         )
-        returnToDaemon()
       },
       (err) => setErrors(err)
     )

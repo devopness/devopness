@@ -12,6 +12,7 @@ import { BuildingStep } from './BuildingStep'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import { useNotifications } from 'src/hooks/notification'
 import { useEnvironments } from 'src/redux/environments'
 import useNetworkRule from 'src/services/hooks/networkRule'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -26,6 +27,7 @@ interface CreateNetworkRuleProps {
 function CreateNetworkRulesForm() {
   const { environmentId } = useParams<CreateNetworkRuleProps>()
   const navigate = useNavigate()
+  const { triggerNotification } = useNotifications()
 
   const [
     formError,
@@ -71,7 +73,19 @@ function CreateNetworkRulesForm() {
     addNetworkRule(
       Number(environmentId),
       networkModelData,
-      undefined,
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'network-rule',
+          operation: 'add',
+        })
+        navigate(
+          joinPaths([
+            location.pathname as '/projects/:id/environments/:id/network-rules/add',
+            '../',
+            String(data.id) as ':resourceId',
+          ])
+        )
+      },
       (error) => setFormError(error)
     )
   }

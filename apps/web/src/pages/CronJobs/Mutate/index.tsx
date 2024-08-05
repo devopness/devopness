@@ -14,6 +14,7 @@ import { useNotifications } from 'src/hooks/notification'
 import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 interface SelectOption {
   label: string
@@ -43,7 +44,7 @@ function MutateCronJob({
   const id = int(cronJobId)
   const isEditing = !!id
 
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const [
     errorData,
     setErrorData,
@@ -117,7 +118,10 @@ function MutateCronJob({
       updateCronJob(
         { ...cronJobCreateData, id },
         () => {
-          notifySuccess('Cron job updated')
+          triggerNotification({
+            resourceType: 'cronjob',
+            operation: 'edit',
+          })
           mutate()
           navigate(cronJobDetailsPath)
         },
@@ -130,9 +134,18 @@ function MutateCronJob({
         int(environmentId),
         cronJobCreateData,
         ({ data: cronJob }) => {
-          notifySuccess('Cron job created')
+          triggerNotification({
+            resourceType: 'cronjob',
+            operation: 'add',
+          })
           mutate()
-          navigate(path.join(cronJobsSummaryPath, String(cronJob.id)))
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/cronjobs/add',
+              '../',
+              String(cronJob.id) as ':resourceId',
+            ])
+          )
         },
         (error) => {
           setErrorData(error)

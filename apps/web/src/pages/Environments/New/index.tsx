@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { useForm, Controller, FormProvider } from 'react-hook-form'
 
-import type { SdkExceptions } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 
-import { useStaticData } from '../../../app/redux/static-data'
-import useFormError from '../../../hooks/useFormError'
-import { useEnvironments } from '../../../redux/environments'
 import { GridButtons, CancelButton, ConfirmButton, Img } from './styled'
+import { useStaticData } from 'src/app/redux/static-data'
 import {
   Text,
   Illustration,
@@ -18,88 +16,98 @@ import {
 } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
+import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
+import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
+import { useEnvironment } from 'src/services/hooks/environment'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 const environmentImage = getImageAssetURLFor('add-environment-image.png')
 
+type EnvironmentType = Parameters<
+  ReturnType<typeof useEnvironment>['create']
+>[0]['type']
+
 interface FormData {
-  type: {
-    label: string
-    value: any
-  }
+  type: OptionProps<EnvironmentType>
   name: string
 }
 
-interface NewEnvironmentProps {
-  projectId: string
-}
+type NewEnvironmentParams = Pick<RouteParams, 'projectId'>
 
-function NewEnvironment({ projectId }: NewEnvironmentProps) {
+function NewEnvironment() {
+  const { projectId } = useParams<NewEnvironmentParams>()
   const [
     typeOptions,
     setTypeOptions,
-  ] = useState<OptionProps[]>([])
+  ] = useState<FormData['type'][]>([])
   const { navigate } = useLocation()
   const [
-    formErrors,
-    setFormErrors,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+    formError,
+    setFormError,
+  ] = useState<string | null>(null)
   const { fetchEnvironmentOptions, staticData, resetOptions } = useStaticData()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
 
   const useFormMethods = useForm<FormData>()
-  const { register, handleSubmit, formState, setError, control, getValues } =
+  const { register, handleSubmit, formState, setError, control } =
     useFormMethods
 
-  const { addEnvironment, openedEnvironment, resetEnvironmentError } =
-    useEnvironments()
-
-  const fieldList: string[] = Object.keys(getValues())
-  useFormError(
-    openedEnvironment.error,
-    setError,
-    fieldList,
-    resetEnvironmentError
-  )
+  const { create, isMutating: isCreating } = useEnvironment()
 
   const onSubmit = (data: FormData): void => {
-    addEnvironment({
-      type: data.type.value,
-      name: data.name,
-    })
-    notifySuccess('Environment added')
-    navigate(`/projects/${projectId}/environments`)
+    create(
+      {
+        projectId: int(projectId),
+        type: data.type.value,
+        name: data.name,
+      },
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'environment',
+          operation: 'add',
+        })
+        navigate(
+          joinPaths([
+            location.pathname as '/projects/:id/environments/add',
+            '../',
+            String(data.id) as ':resourceId',
+          ])
+        )
+      },
+      (error) => {
+        const parsedError = parseApiError(error)
+        setFormError(parsedError.formError.apiMessage)
+        setError(...parsedError.fieldError)
+      }
+    )
   }
 
   const onCancel = (): void => {
-    navigate(`/projects/${projectId}/environments`)
+    navigate(
+      joinPaths([
+        location.pathname as '/projects/:id/environments/add',
+        '../',
+      ])
+    )
   }
 
   const handleTypeOptions = () => {
     const { environments } = staticData
 
     if (environments.types) {
-      const typeOptionsData = environments.types.map((type) => ({
+      const typeOptionsData = environments.types.map(({ value, ...type }) => ({
         label: type.human_readable,
+        value: value as EnvironmentType,
         ...type,
       }))
 
       setTypeOptions(typeOptionsData)
     }
   }
-
-  useEffect(() => {
-    if (openedEnvironment.error !== null) {
-      setFormErrors(openedEnvironment.error)
-    } else if (openedEnvironment.error !== null) {
-      setFormErrors(null)
-    }
-  }, [
-    openedEnvironment.error,
-    openedEnvironment.success,
-  ])
 
   useEffect(() => {
     if (staticData.environments.types) {
@@ -118,12 +126,13 @@ function NewEnvironment({ projectId }: NewEnvironmentProps) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
-    if (errors.message) {
+
+  const handleDisplayAlertError = (message?: string) => {
+    if (message) {
       return (
         <Alert
           type="error"
-          alertDescription={errors.message}
+          alertDescription={message}
         />
       )
     }
@@ -132,17 +141,17 @@ function NewEnvironment({ projectId }: NewEnvironmentProps) {
   return (
     <FormProvider {...useFormMethods}>
       <Container>
-        {formErrors !== null && handleDisplayAlertError(formErrors)}
+        {formError !== null && handleDisplayAlertError(formError)}
 
         <form onSubmit={handleSubmit(onSubmit)}>
           <Text
             title="Ease your project management by gathering its resources by environments"
             subTitle={`
-            With Devopness, you can organize project resources
-            by as many environments as you wish, possibiliting a
-            reduction of mean time to repair and better organizational
-            control and migration.
-          `}
+              With Devopness, you can organize project resources
+              by as many environments as you wish, possibiliting a
+              reduction of mean time to repair and better organizational
+              control and migration.
+            `}
           />
           <Illustration>
             <Img src={environmentImage} />
@@ -157,11 +166,10 @@ function NewEnvironment({ projectId }: NewEnvironmentProps) {
           />
           <Label
             value="Type"
-            help
             helpValue={`
-            The environment type doesn't apply any changes in your configuration,
-            it's just a tag that will help in organizing
-          `}
+              The environment type doesn't apply any changes in your configuration,
+              it's just a tag that will help in organizing
+            `}
           />
           <Controller
             control={control}
@@ -185,7 +193,7 @@ function NewEnvironment({ projectId }: NewEnvironmentProps) {
                 type="button"
                 buttonType="outlinedSecondary"
                 onClick={onCancel}
-                disabled={openedEnvironment.loading}
+                disabled={isCreating}
               >
                 CANCEL
               </Button>
@@ -193,8 +201,8 @@ function NewEnvironment({ projectId }: NewEnvironmentProps) {
             <ConfirmButton>
               <Button
                 type="submit"
-                disabled={openedEnvironment.loading}
-                loading={openedEnvironment.loading}
+                disabled={isCreating}
+                loading={isCreating}
               >
                 CONFIRM
               </Button>

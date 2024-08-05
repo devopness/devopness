@@ -46,7 +46,7 @@ function MutateApplication() {
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const {
     data: application,
     create,
@@ -76,13 +76,24 @@ function MutateApplication() {
         deployments_keep: application?.deployments_keep ?? 1,
         root_directory: formData.root_directory ?? application?.root_directory,
       },
-      () => {
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'application',
+          operation: isDefined(applicationId) ? 'edit' : 'add',
+        })
+
+        if (isDefined(data?.id)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/applications/add',
+              '../',
+              String(data.id) as ':applicationId',
+            ])
+          )
+          return
+        }
+
         navigate(pathToRedirect)
-        notifySuccess(
-          isDefined(applicationId)
-            ? 'Application changes was saved! Deploy it to apply the changes online!'
-            : 'Application added to project! Now you may configure pipelines and variable or just deploy it!'
-        )
       },
       (error) => {
         setFormError(error)

@@ -46,7 +46,7 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
     setTypeOptions,
   ] = useState<OptionProps[]>([])
   const { navigate } = useLocation()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const [
     formError,
     setFormError,
@@ -104,9 +104,12 @@ function EditEnvironment({ environmentId, projectId }: EditEnvironmentProps) {
           provider_name: 'Devopness',
           id: environmentId,
         })
-        notifySuccess('Updated environment')
+        triggerNotification({
+          resourceType: 'environment',
+          operation: 'edit',
+        })
         mutate()
-        projectOnBoarding ? backToEnvironment() : backToEnvironmentsList()
+        backToEnvironment()
         stopOnboarding()
       },
       (error) => {

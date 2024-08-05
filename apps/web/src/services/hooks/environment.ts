@@ -27,6 +27,37 @@ const useEnvironment = (
     options
   )
 
+  const create = async (
+    {
+      projectId,
+      ...environmentCreate
+    }: Parameters<
+      typeof devopnessApi.projects.environments.addProjectEnvironment
+    >[1] & {
+      projectId?: number | undefined
+    },
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<
+          typeof devopnessApi.projects.environments.addProjectEnvironment
+        >
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    if (!isDefined(projectId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.projects.environments.addProjectEnvironment(
+          projectId,
+          environmentCreate
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   const update = async (
     data: SdkModels.EnvironmentUpdate,
     callbackSuccess: (
@@ -87,12 +118,14 @@ const useEnvironment = (
     isError: !!error,
     error,
     isSubmitting: isMutating,
+    create,
     update,
     mutate,
     unarchive,
     isUnarchiving: isMutating,
     archive,
     isArchiving: isMutating,
+    isMutating,
   }
 }
 

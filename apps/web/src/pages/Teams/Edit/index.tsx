@@ -30,7 +30,7 @@ type EditTeamPageParams = Pick<RouteParams, 'projectId' | 'teamId'>
 function EditTeam() {
   const { teamId, projectId } = useParams<EditTeamPageParams>()
   const navigate = useNavigate()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const [
     formError,
     setFormError,
@@ -94,7 +94,10 @@ function EditTeam() {
         name,
       },
       () => {
-        notifySuccess('Updated team')
+        triggerNotification({
+          resourceType: 'team',
+          operation: 'edit',
+        })
         mutate()
         backToTeamsList()
       },

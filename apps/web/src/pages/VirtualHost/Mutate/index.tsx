@@ -13,7 +13,6 @@ import type { DetailsStepFormData } from './DetailsStep'
 import { ReviewStep } from './ReviewStep'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
@@ -29,7 +28,7 @@ type MutateVirtualHostFormData = DetailsStepFormData & ConfigurationStepFormData
 
 function MutateVirtualHostForm() {
   const navigate = useNavigate()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { resourceId, environmentId } = useParams<MutateVirtualHostParams>()
 
   const applicationId = int(
@@ -64,9 +63,6 @@ function MutateVirtualHostForm() {
     isLoading: isLoadingVirtualHost,
   } = useVirtualHost(int(resourceId))
 
-  const mutateSuccessMessage = isDefined(resourceId)
-    ? `${virtualHost?.name ?? formatResourceTypePluralToHumanReadable('virtual-hosts')} updated`
-    : `${formatResourceTypePluralToHumanReadable('virtual-hosts')} added`
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
 
@@ -118,9 +114,50 @@ function MutateVirtualHostForm() {
         root_directory: formData.root_directory,
         application_listen_address: formData.application_listen_address,
       },
-      () => {
-        notifySuccess(mutateSuccessMessage)
-        navigate(pathToRedirect)
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'virtual-host',
+          operation: isDefined(resourceId) ? 'edit' : 'add',
+        })
+
+        if (isDefined(applicationId)) {
+          navigate(
+            joinPaths(
+              isDefined(resourceId)
+                ? [
+                    location.pathname as '/projects/:id/environments/:id/virtual-hosts/:id/edit',
+                    '../../..',
+                    'applications',
+                    String(applicationId) as ':resourceId',
+                  ]
+                : [
+                    location.pathname as '/projects/:id/environments/:id/virtual-hosts/add',
+                    '../..',
+                    'applications',
+                    String(applicationId) as ':resourceId',
+                  ]
+            )
+          )
+          return
+        }
+
+        if (isDefined(data?.id)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/virtual-hosts/add',
+              '../',
+              String(data.id) as ':resourceId',
+            ])
+          )
+          return
+        }
+
+        navigate(
+          joinPaths([
+            location.pathname as `/projects/:id/environments/:id/virtual-hosts/${':id/edit' | 'add'}`,
+            '../',
+          ])
+        )
       },
       (error) => {
         setFormError(error)
