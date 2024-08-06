@@ -82,7 +82,7 @@ function LinkStep({
     <>
       <Text
         title={`Link a ${resourceToBeLinkedHumanReadable}`}
-        subTitle={`Choose a ${resourceToBeLinkedHumanReadable} to link to ${resourceHumanReadable} - ${resourceName}`}
+        subTitle={`Choose a ${resourceToBeLinkedHumanReadable} to link to the ${resourceHumanReadable} "${resourceName}"`}
       />
       <Label value={resourceToBeLinkedHumanReadable} />
       <Controller
@@ -92,7 +92,7 @@ function LinkStep({
             inputref={ref}
             options={resourceOptions}
             error={formState.errors?.resource}
-            placeholder={`Select a ${resourceToBeLinkedHumanReadable}`}
+            placeholder={`Select...`}
             aria-label={resourceToBeLinkedHumanReadable}
             {...controllerProps}
           />
