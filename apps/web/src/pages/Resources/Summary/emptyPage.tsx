@@ -157,9 +157,45 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
           gap: '1.875rem',
         }}
       >
-        {isDefined(props.icon) &&
-          props.icon !== '' &&
-          iconLoader(props.icon, ICON_SIZE, getColor('tailwind.purple.275'))}
+        <div
+          style={{
+            /**
+             * TODO: Remove this filter after resolving DVN-15573
+             *
+             * TL;DR
+             *   1. ssl-certificate icon (shieldLock) is rendered as <img />;
+             *   1. this how to apply color to <svg /> rendered in <img />;
+             *   1. this solution is not ideal and should be removed in the future;
+             *
+             * This `filter` allows the color to be applied even for remote svg loaded from DEVOPNESS_ASSETS_URL
+             *
+             * Q: Why is this hotfix needed?
+             * A: More info @ DVN-15573
+             *
+             * Q: Why 'brightness(0) saturate(100%)' ?
+             * A: "
+             * For this code to work well the starting color needs to be black.
+             * If your icon set isn't black you can prepend "brightness(0) saturate(100%)"
+             * to your filter property which will first turn the icon set to black.
+             * "
+             *
+             * Q: What about the rest of the filter ?
+             * A: It was generated using the tool hex-color-to-css-filter
+             * with 'tailwind.purple.275' hex as input
+             *
+             * @see {@link https://codepen.io/sosuke/pen/Pjoqqp}
+             * @see {@link https://stackoverflow.com/a/53336754}
+             * @see {@link https://isotropic.co/tool/hex-color-to-css-filter/ | hex-color-to-css-filter}
+             * @see {@link https://devopness.atlassian.net/browse/DVN-15573 | DVN-15573}
+             */
+            filter:
+              'brightness(0) saturate(100%) invert(91%) sepia(60%) saturate(5868%) hue-rotate(179deg) brightness(104%) contrast(101%)',
+          }}
+        >
+          {isDefined(props.icon) &&
+            props.icon !== '' &&
+            iconLoader(props.icon, ICON_SIZE, getColor('tailwind.purple.275'))}
+        </div>
         <h1
           style={{
             margin: '0',
