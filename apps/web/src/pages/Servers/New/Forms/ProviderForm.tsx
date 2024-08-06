@@ -155,7 +155,7 @@ function ProviderForm({ providerName, showDiskSizeInput }: ProviderFormProps) {
 
     if (service && service.regions) {
       return service.regions.map((region) => ({
-        label: `${region.name} ${region.code}`,
+        label: region.name,
         value: region.code,
       }))
     }
