@@ -85,6 +85,7 @@ const RESOURCE_SCHEMAS = {
   daemons: [
     { name: 'name' },
     { name: 'command' },
+    { name: 'working_directory' },
     { name: 'run_as_user' },
     { name: 'last_action_status' },
   ],
@@ -179,7 +180,6 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'auto_generated',
   ],
   daemons: [
-    'working_directory',
     'process_count',
     'auto_generated',
   ],

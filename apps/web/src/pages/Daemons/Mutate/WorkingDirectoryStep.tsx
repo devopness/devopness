@@ -112,7 +112,7 @@ function WorkingDirectoryStep({
       <Text
         title={`Configure ${label.daemon} directory`}
         subTitle={`
-          Configure the application and directory for your ${label.daemon}
+          Configure the ${label.application} and directory for your ${label.daemon}
           to customize its functionality according to your needs.
         `}
       />
@@ -126,10 +126,10 @@ function WorkingDirectoryStep({
             noPrefixMargin
             prefix="WARNING:"
             content={`
-              After changing the application, remember
+              After changing the ${label.application}, remember
               to redeploy the ${label.daemon}. This
               ensures that it can keep the reference
-              to the updated application directory.
+              to the updated ${label.application} directory.
             `}
           />
         </div>
@@ -137,9 +137,9 @@ function WorkingDirectoryStep({
 
       <Label
         key="application_label"
-        value="Application"
+        value={label.application}
         isOptional
-        helpValue={`The application from the current environment associated with this ${label.daemon}.`}
+        helpValue={`The ${label.application} from the current ${label.environment} associated with this ${label.daemon}.`}
       />
       <div style={{ display: 'flex', gap: '0.625rem' }}>
         <Controller
@@ -198,6 +198,7 @@ function WorkingDirectoryStep({
 
       <Label
         value="Working Directory"
+        isOptional={isDefined(application)}
         helpValue={`
           The directory from which the command will be executed.
           If the ${label.daemon} is linked to an ${label.application},
@@ -238,9 +239,9 @@ function WorkingDirectoryStep({
             type="text"
             key="working_directory"
             name="working_directory"
-            placeholder="/app"
+            placeholder={isDefined(application) ? 'app' : '/app'}
             error={formState.errors?.working_directory}
-            inputref={register({ required: true })}
+            inputref={register({ required: !isDefined(application) })}
             defaultValue={daemon?.working_directory}
           />
         </div>
