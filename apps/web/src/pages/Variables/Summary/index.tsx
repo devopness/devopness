@@ -149,7 +149,7 @@ function VariablesSummaryTable({
           label: `add ${variableTypeHumanReadable}`,
           url: joinPaths([
             basePath,
-            'pipelines',
+            type,
             'add',
           ]),
         }}
