@@ -84,8 +84,8 @@ const RESOURCE_SCHEMAS = {
   ],
   daemons: [
     { name: 'name' },
-    { name: 'command' },
     { name: 'working_directory' },
+    { name: 'command' },
     { name: 'run_as_user' },
     { name: 'last_action_status' },
   ],
