@@ -127,7 +127,7 @@ type EmptyTabProps = {
   icon: IconType | undefined
   title: string
   subtitle?: string
-  description: string
+  description?: string
   buttonProps: Omit<
     React.ComponentPropsWithoutRef<typeof Button>,
     'children'
@@ -206,20 +206,24 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
         >
           {props.title}
         </h1>
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1.25rem',
-            maxWidth: '34rem',
-            fontSize: '0.875rem',
-          }}
-        >
-          {isDefined(props.subtitle) && (
-            <p style={{ margin: '0' }}>{props.subtitle}</p>
-          )}
-          <p style={{ margin: '0' }}>{props.description}</p>
-        </div>
+        {isDefined(props.subtitle || props.description) && (
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1.25rem',
+              maxWidth: '34rem',
+              fontSize: '0.875rem',
+            }}
+          >
+            {isDefined(props.subtitle) && (
+              <p style={{ margin: '0' }}>{props.subtitle}</p>
+            )}
+            {isDefined(props.description) && (
+              <p style={{ margin: '0' }}>{props.description}</p>
+            )}
+          </div>
+        )}
         <ConditionalWrapper
           condition={!buttonProps.disabled}
           wrapper={(children) => (

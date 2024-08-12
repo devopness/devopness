@@ -28,7 +28,6 @@ import {
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
@@ -275,35 +274,102 @@ function LinkedResourceTable({
     !isLoading &&
     tableData.length === 0
   ) {
+    const resourceTypeHumanReadable = formatResourceTypePluralToHumanReadable(
+      resourceTypePlural
+    )
     const resourceTypeHumanReadablePlural =
-      resourceTypePluralToHumanReadablePlural[resourceTypePlural].toLowerCase()
+      resourceTypePluralToHumanReadablePlural[resourceTypePlural]
     const parentTypeHumanReadable = formatResourceTypePluralToHumanReadable(
       parentResourceTypePlural
-    ).toLowerCase()
+    )
+    const emptyPageProps = {
+      icon: resourceTypeToIcon[resourceType],
+      title: `No ${resourceTypeHumanReadablePlural} linked to this ${parentTypeHumanReadable} yet`,
+    }
+
+    if (
+      parentResourceTypePlural === 'virtual-hosts' &&
+      resourceType === 'application'
+    ) {
+      return (
+        <EmptyPage
+          {...emptyPageProps}
+          subtitle={`
+            Link an ${label.application} to this ${label.virtualHost} to
+            serve ${label.application} files when users visits the
+            ${label.virtualHost} address
+          `}
+          description={`
+            To link an ${label.application} to a ${label.virtualHost}, click
+            \`EDIT ${label.virtualHost.toUpperCase()}\` and go to the
+            \`Configuration\` step
+          `}
+          buttonProps={{
+            icon: 'edit',
+            label: `edit ${label.virtualHost}`,
+            url: joinPaths([
+              'edit',
+            ]),
+          }}
+        />
+      )
+    }
+
+    if (
+      parentResourceTypePlural === 'daemons' &&
+      resourceType === 'application'
+    ) {
+      return (
+        <EmptyPage
+          {...emptyPageProps}
+          subtitle={`
+            Link an ${label.application} to this ${label.daemon} to
+            run a command from the ${label.application} root directory
+          `}
+          description={`
+            To link an ${label.application} to a ${label.daemon}, click
+            \`EDIT ${label.daemon.toUpperCase()}\` and go to the 
+            \`Working Directory\` step
+          `}
+          buttonProps={{
+            icon: 'edit',
+            label: `edit ${label.daemon}`,
+            url: joinPaths([
+              'edit',
+            ]),
+          }}
+        />
+      )
+    }
+
+    if (showManageButton) {
+      return (
+        <EmptyPage
+          {...emptyPageProps}
+          subtitle={`Link ${resourceTypeHumanReadablePlural} to this ${parentTypeHumanReadable} so you can ${resourceTypePluralToDescription[resourceTypePlural]}`}
+          description={`To link ${resourceTypeHumanReadablePlural} to your ${parentTypeHumanReadable}, click \`LINK ${resourceTypeHumanReadable.toUpperCase()}\``}
+          buttonProps={{
+            icon: 'link',
+            label: `link ${resourceTypeHumanReadable}`,
+            url: manageUrl,
+          }}
+        />
+      )
+    }
 
     return (
       <EmptyPage
-        icon={resourceTypeToIcon[formatTextToSingular(resourceTypePlural)]}
-        title={`No ${resourceTypeHumanReadablePlural} linked to this ${parentTypeHumanReadable} yet`}
-        subtitle={
-          showManageButton
-            ? `Link ${resourceTypeHumanReadablePlural} to this ${parentTypeHumanReadable} so you can ${resourceTypePluralToDescription[resourceTypePlural]}`
-            : undefined
-        }
-        description={
-          showManageButton
-            ? `To link ${resourceTypeHumanReadablePlural} to your ${parentTypeHumanReadable}, click \`LINK ${label[
-                camelCase(resourceType) as CamelCase<typeof resourceType>
-              ].toUpperCase()}\``
-            : `Cannot link ${resourceTypeHumanReadablePlural} to ${parentTypeHumanReadable}`
-        }
+        {...emptyPageProps}
+        description={`To create ${resourceTypeHumanReadablePlural}, click \`ADD ${resourceTypeHumanReadable.toUpperCase()}\``}
         buttonProps={{
-          disabled: !showManageButton,
-          icon: 'link',
-          label: `link ${
-            label[camelCase(resourceType) as CamelCase<typeof resourceType>]
-          }`,
-          url: manageUrl,
+          icon: 'plus',
+          label: `add ${resourceTypeHumanReadable}`,
+          url: joinPaths([
+            location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
+            '../..',
+            resourceTypePlural,
+            'add',
+          ]),
         }}
       />
     )
