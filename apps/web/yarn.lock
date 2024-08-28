@@ -13995,10 +13995,10 @@ process@^0.11.10:
   resolved "https://registry.yarnpkg.com/process/-/process-0.11.10.tgz#7332300e840161bda3e69a1d1d91a7d4bc16f182"
   integrity sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A==
 
-product-fruits@^1.0.23:
-  version "1.0.24"
-  resolved "https://registry.yarnpkg.com/product-fruits/-/product-fruits-1.0.24.tgz#dc2296d9fc23fab3d9bd04a7ae71465468a9a710"
-  integrity sha512-fDhjaKvE7CgcWj9RsDRhUP/YvRqgi7gxWDutTtaEUFPtkyIuHj0UmyzfvIfJFwtev5Tf7Wa6dvW2eTwqb9Wr6A==
+product-fruits@^1.0.25:
+  version "1.0.26"
+  resolved "https://registry.yarnpkg.com/product-fruits/-/product-fruits-1.0.26.tgz#e30ca2b232dbd493cc5f9797576ddfab788a37a1"
+  integrity sha512-cHanmffhzJEabcw5KCysAVklPu3tnwQITos0GHzeMza36ytipPnHbEbT6g3WQsP3gqK06w7qrhF6dLsCf6wGoA==
 
 promise-inflight@^1.0.1:
   version "1.0.1"
@@ -14541,12 +14541,12 @@ react-popper@^1.3.7:
     typed-styles "^0.0.7"
     warning "^4.0.2"
 
-react-product-fruits@^2.2.5:
-  version "2.2.5"
-  resolved "https://registry.yarnpkg.com/react-product-fruits/-/react-product-fruits-2.2.5.tgz#10dd03852126747d95f86f1ba75820214254f85f"
-  integrity sha512-Vza89vQy6cW7gGxoI3+BcToxODaIbXlpyKO4Td9F4qQQqE6pLo2TF4Gpc4csNbSmRf9c55jTivhlnJMQ5ZGUQw==
+react-product-fruits@^2.2.61:
+  version "2.2.61"
+  resolved "https://registry.yarnpkg.com/react-product-fruits/-/react-product-fruits-2.2.61.tgz#f8ba0778ae58a689dcd80a6263fede28a49a6f08"
+  integrity sha512-zqmrtgwI6TLIR1g6pk9SzAutoKgC/7L1Y0ffsleymcAjSUxhHAla5A0bS2vMLq+WkgYKKH7Dl+Z9VxUywLEdeg==
   dependencies:
-    product-fruits "^1.0.23"
+    product-fruits "^1.0.25"
 
 react-redux@^7.1.0:
   version "7.2.9"
