@@ -2,7 +2,8 @@ import { useSelector, useDispatch } from 'react-redux'
 
 import * as actionCreators from './constants'
 import epics from './epics'
-import reducer, { initialState, InitialState } from './reducer'
+import type { InitialState } from './reducer'
+import reducer, { initialState } from './reducer'
 export { epics, reducer, initialState }
 
 // Setup redux hook
@@ -15,7 +16,6 @@ export const useStaticData = () => {
     fetchEnvironmentOptions: () =>
       dispatch(actionCreators.fetchEnvironmentOptions()),
     fetchServiceOptions: () => dispatch(actionCreators.fetchServiceOptions()),
-    fetchCloudProviders: () => dispatch(actionCreators.fetchCloudProviders()),
     fetchCloudProviderService: (serviceCode: string) =>
       dispatch(actionCreators.fetchCloudProviderService({ serviceCode })),
     fetchCloudProviderServiceRegions: (

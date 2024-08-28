@@ -24,7 +24,6 @@ import type { RouteParams as Params } from 'src/constants/routes'
 import { getLastResourceTypeFromUrl as getResourceTypeToBeLinked } from 'src/helpers/resourceType'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import type { Operation } from 'src/hooks/useUserPermissions'
-import type { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
@@ -99,11 +98,6 @@ interface BreadcrumbGenerateProps {
     member: string
   }
   teamId: string
-  credentialId: string
-  credentialName: string
-  sourceProviderId: string
-  sourceProviderUserNickname: string
-  sourceProviderConnectUrls: ReturnType<typeof useSourceProvidersUrls>['data']
   isRolePredefined: boolean
   navigate: NavigateFn
 }

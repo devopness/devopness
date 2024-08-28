@@ -1,7 +1,8 @@
 import React from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 
-import { NavigateFn } from '@reach/router'
+import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import { ButtonsGrid } from './styled'
@@ -22,8 +23,8 @@ type UnarchiveFormProps = {
 
 type UnarchiveFormFields = {}
 
-const UnarchiveForm = ({ navigate }: UnarchiveFormProps) => {
-  const { notifySuccess, notifyError } = useNotifications()
+function UnarchiveForm({ navigate }: UnarchiveFormProps) {
+  const { triggerNotification, notifyError } = useNotifications()
   const { handleSubmit } = useForm<UnarchiveFormFields>()
   const { openedEnvironment } = useEnvironments()
   const isLoading = openedEnvironment.loading
@@ -36,7 +37,10 @@ const UnarchiveForm = ({ navigate }: UnarchiveFormProps) => {
     await unarchive(
       int(openedEnvironment.data?.id),
       () => {
-        notifySuccess('Unarchived environment')
+        triggerNotification({
+          resourceType: 'environment',
+          operation: 'unarchive',
+        })
         mutate()
         navigate(path.join('..', '..'))
       },

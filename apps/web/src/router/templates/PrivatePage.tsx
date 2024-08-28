@@ -51,19 +51,6 @@ function checkPermission({
     ReturnType<typeof getResourceTypeFromUrl>
   >
 
-  const USER_EXCLUSIVE_RESOURCES = [
-    'cloud-provider',
-    'source-provider',
-  ] satisfies Array<ResourceTypeFromUrl>
-
-  // Skip permission check on user settings
-  if (
-    USER_EXCLUSIVE_RESOURCES.includes(
-      resourceType as (typeof USER_EXCLUSIVE_RESOURCES)[number]
-    )
-  )
-    return undefined
-
   const OWNER_EXCLUSIVE_RESOURCES = [
     'project',
     'environment',

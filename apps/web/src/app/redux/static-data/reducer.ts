@@ -2,7 +2,7 @@
  * NOTE: this file is the reducer, function which effectively changes
  * redux state.
  */
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 
 import * as actions from './constants'
 
@@ -55,7 +55,6 @@ export default (state = initialState, action: ActionProps): InitialState => {
   switch (action.type) {
     case actions.FETCH_ENVIRONMENT_OPTIONS:
     case actions.FETCH_SERVICE_OPTIONS:
-    case actions.FETCH_CLOUD_PROVIDERS:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS:
     case actions.FETCH_PERMISSIONS:
@@ -84,19 +83,6 @@ export default (state = initialState, action: ActionProps): InitialState => {
           ...state.staticData,
           services: {
             types: action.payload.types,
-          },
-          success: null,
-          loading: false,
-        },
-      }
-
-    case actions.FETCH_CLOUD_PROVIDERS_SUCCESS:
-      return {
-        staticData: {
-          ...state.staticData,
-          cloudProviders: {
-            ...state.staticData.cloudProviders,
-            providers: action.payload,
           },
           success: null,
           loading: false,
@@ -140,7 +126,6 @@ export default (state = initialState, action: ActionProps): InitialState => {
       }
 
     case actions.FETCH_SERVICE_OPTIONS_ERROR:
-    case actions.FETCH_CLOUD_PROVIDERS_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE_ERROR:
     case actions.FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS_ERROR:
     case actions.FETCH_PERMISSIONS_ERROR:

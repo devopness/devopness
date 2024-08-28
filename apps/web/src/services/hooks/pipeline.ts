@@ -174,7 +174,7 @@ const usePipeline = (
         mutate()
         return callback(response)
       } catch (err: any) {
-        const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+        const error = err as SdkExceptions.ApiError<unknown>
         notifyError(error.message)
         errorCallback && errorCallback(error)
       }

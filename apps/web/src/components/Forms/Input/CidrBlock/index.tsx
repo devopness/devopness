@@ -81,7 +81,9 @@ function CidrBlock({
               if (!block) return incorrectCidrFormatMsg
 
               if (!parentNetwork)
-                return buildParentNetworkInvalidMsg(parentNetwork)
+                return buildParentNetworkInvalidMsg(
+                  props.parentNetwork || block.cidr
+                )
             }
           },
         })}

@@ -4,8 +4,6 @@ import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
-import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 
 const fetcher = async (networkRuleId: number) =>
   devopnessApi.networkRules.getNetworkRule(networkRuleId)
@@ -15,8 +13,6 @@ function useNetworkRule(
   options: SWRConfiguration = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { notifyError, notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
 
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
@@ -32,15 +28,6 @@ function useNetworkRule(
     options
   )
 
-  const callbackSuccessDefault = (response: ApiResponse<void>) => {
-    mutate()
-    notifySuccess('Operation completed successfully')
-    navigate('../')
-  }
-  const callbackErrorDefault = (response: SdkExceptions.ApiError<any>) => {
-    notifyError(response.message)
-  }
-
   const remove = async (
     data: { resourceId: number },
     callbackSuccess: (response: ApiResponse<void>) => void,
@@ -49,8 +36,8 @@ function useNetworkRule(
     const { resourceId: networkRuleId } = data
     apiMutate(
       () => devopnessApi.networkRules.deleteNetworkRule(networkRuleId),
-      callbackSuccess || callbackSuccessDefault,
-      callbackError || callbackErrorDefault
+      callbackSuccess,
+      callbackError
     )
   }
   const add = async (
@@ -71,8 +58,8 @@ function useNetworkRule(
           environmentId,
           data
         ),
-      callbackSuccess || callbackSuccessDefault,
-      callbackError || callbackErrorDefault
+      callbackSuccess,
+      callbackError
     )
   }
   const update = async (
@@ -83,8 +70,8 @@ function useNetworkRule(
   ) => {
     apiMutate(
       () => devopnessApi.networkRules.updateNetworkRule(networkRuleId, data),
-      callbackSuccess || callbackSuccessDefault,
-      callbackError || callbackErrorDefault
+      callbackSuccess,
+      callbackError
     )
   }
 

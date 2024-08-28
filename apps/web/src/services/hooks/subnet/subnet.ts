@@ -1,54 +1,66 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../../devopness/api'
-import { useHandleApiMutate } from '../handleApiMutate'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (subnetId: number) =>
-  devopnessApi.subnets.getSubnet(subnetId)
+const fetcher = (subnetId: number) => devopnessApi.subnets.getSubnet(subnetId)
 
 function useSubnet(
   subnetId: number | null | undefined,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    subnetId
-      ? [
-          subnetId,
-          `/subnetId/${subnetId}`,
-        ]
-      : null,
+    handleFetchSWR(isDefined(subnetId), [
+      subnetId,
+      `/subnetId/${subnetId}`,
+    ]),
     fetcher,
     options
   )
 
-  const remove = async (
-    data: { resourceId: number },
-    callbackSuccess?: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+  const create = (
+    {
+      networkId,
+      ...data
+    }: { networkId?: number } & Parameters<
+      typeof devopnessApi.networks.subnets.addNetworkSubnet
+    >[1],
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.networks.subnets.addNetworkSubnet>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    const { resourceId: subnetId } = data
+    if (!isDefined(networkId)) return
 
     apiMutate(
-      () => devopnessApi.subnets.deleteSubnet(subnetId),
+      () => devopnessApi.networks.subnets.addNetworkSubnet(networkId, data),
       callbackSuccess,
       callbackError
     )
   }
 
-  const add = async (
-    networkId: number,
-    subnet: SdkModels.SubnetNetworkCreate,
-    callbackSuccess?: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+  const remove = (
+    data: { resourceId: number },
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.subnets.deleteSubnet>>
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) =>
     apiMutate(
-      () => devopnessApi.networks.subnets.addNetworkSubnet(networkId, subnet),
+      () => devopnessApi.subnets.deleteSubnet(data.resourceId),
       callbackSuccess,
       callbackError
     )
@@ -57,8 +69,9 @@ function useSubnet(
     data: data?.data,
     isLoading: !error && !data,
     remove,
-    add,
+    create,
     isSubmitting: isMutating,
+    isMutating,
     isError: !!error,
     isValidating,
     error,

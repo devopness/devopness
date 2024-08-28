@@ -56,7 +56,7 @@ function MutateApplication() {
   } = useApplication(int(applicationId))
 
   const submitForm: SubmitHandler<MutateApplicationFormData> = (formData) => {
-    if (formData.source_provider?.value === 'redirect') return
+    if (formData.credential?.value === 'add-credential') return
 
     const mutate = isDefined(applicationId) ? update : create
 
@@ -65,7 +65,7 @@ function MutateApplication() {
         environmentId: int(environmentId),
         id: Number(applicationId),
         name: formData.name,
-        source_provider_id: formData.source_provider.value.id,
+        credential_id: formData.credential.value,
         repository: formData.repository.value,
         programming_language: formData.programming_language.value.language,
         framework: formData.programming_language.value.framework,
@@ -111,24 +111,16 @@ function MutateApplication() {
   const steppers: StepperDataProps<MutateApplicationFormData>[] = [
     {
       label: 'Repository',
-      component: <RepositoryStep application={application} />,
+      component: (
+        <RepositoryStep
+          application={application}
+          environmentId={environmentId}
+        />
+      ),
       validateFields: [
-        'source_provider',
-        // TODO: TL;DR keep this commented, because validateFields re-runs validations and repository validation is slow
-        //
-        // while running validations, validateFields blocks the user navigation to next step without visual feedback,
-        // seeming like the form froze; and since repository validation now fetches data from API, its costly to
-        // validate twice or more (depending on how many times the user clicks the step's next button).
-        //
-        // Steppers component can be updated to fetch validation errors from formContext,
-        // and avoid re-running costly validations or, at least, updated to:
-        //
-        // 1. loading spinner on next button
-        // 2. disable next button while revalidating data
-        //
-        // Until resolved, its recommended to keep this commented
-        //
-        // 'repository',
+        'credential_provider',
+        'credential',
+        'repository',
         'name',
       ],
     },

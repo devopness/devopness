@@ -52,6 +52,7 @@ import {
   ResourceRepository,
   ResourceStack,
   ResourceStatus,
+  ResourceCredential,
 } from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
@@ -274,9 +275,8 @@ function LinkedResourceTable({
     !isLoading &&
     tableData.length === 0
   ) {
-    const resourceTypeHumanReadable = formatResourceTypePluralToHumanReadable(
-      resourceTypePlural
-    )
+    const resourceTypeHumanReadable =
+      formatResourceTypePluralToHumanReadable(resourceTypePlural)
     const resourceTypeHumanReadablePlural =
       resourceTypePluralToHumanReadablePlural[resourceTypePlural]
     const parentTypeHumanReadable = formatResourceTypePluralToHumanReadable(
@@ -285,6 +285,28 @@ function LinkedResourceTable({
     const emptyPageProps = {
       icon: resourceTypeToIcon[resourceType],
       title: `No ${resourceTypeHumanReadablePlural} linked to this ${parentTypeHumanReadable} yet`,
+    }
+
+    if (parentResourceTypePlural === 'networks' && resourceType === 'subnet') {
+      return (
+        <EmptyPage
+          {...emptyPageProps}
+          subtitle={`Add a ${label.subnet} to this ${label.network} so you can ${resourceTypePluralToDescription[resourceTypePlural]}`}
+          description={`
+            To add a ${label.subnet} to a ${label.network}, click
+            \`ADD ${label.subnet.toUpperCase()}\`
+          `}
+          buttonProps={{
+            icon: 'plus',
+            label: `add ${label.subnet}`,
+            url: joinPaths([
+              location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
+              'subnets',
+              'add',
+            ]),
+          }}
+        />
+      )
     }
 
     if (
@@ -328,7 +350,7 @@ function LinkedResourceTable({
           `}
           description={`
             To link an ${label.application} to a ${label.daemon}, click
-            \`EDIT ${label.daemon.toUpperCase()}\` and go to the 
+            \`EDIT ${label.daemon.toUpperCase()}\` and go to the
             \`Working Directory\` step
           `}
           buttonProps={{
@@ -405,6 +427,7 @@ function LinkedResourceTable({
         updated_at: formatDateTime(data.updated_at),
         active: ResourceStatus(data as any),
         ssl_certificate_status: ResourceStatus(data as any),
+        credential: ResourceCredential(data as any),
       }))}
       navigateCallback={navigateCallback}
       isLoading={isLoading}
@@ -624,9 +647,14 @@ function ResourceDetails() {
               : []),
             {
               label: undefined,
-              items: detailsSection
+              items: [
+                isResourceTypePlural(resourceTypePlural)
+                  ? ('last_action_status' as const)
+                  : undefined,
+                ...detailsSection,
+              ]
                 .map((fieldName) =>
-                  isDefined(resourceData)
+                  isDefined(fieldName) && isDefined(resourceData)
                     ? resourceDataToDetails[fieldName](resourceData)
                     : undefined
                 )

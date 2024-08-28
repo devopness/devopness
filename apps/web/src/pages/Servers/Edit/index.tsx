@@ -9,6 +9,8 @@ import { EditStep } from './EditStep'
 import type { EditStepFormData } from './EditStep'
 import { Container, Steppers, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import type { Permission } from 'src/hooks/useUserPermissions'
@@ -21,14 +23,12 @@ import { isDefined } from 'src/utils/type-guards'
 
 type FormData = EditStepFormData
 
-type EditPageParams = {
-  serverId: string
-}
+type EditServerParams = Pick<RouteParams, 'environmentId' | 'serverId'>
 
-function Edit() {
-  const { serverId } = useParams<EditPageParams>()
+function EditServer() {
+  const { serverId } = useParams<EditServerParams>()
   const { navigate } = useLocation()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const [
     formError,
     setFormError,
@@ -82,17 +82,22 @@ function Edit() {
     const resourceId = int(serverId)
 
     if (!isDefined(resourceId)) return
+    if (formData.credential_id?.value === 'add-credential') return
 
     update(
       resourceId,
       {
         id: resourceId,
+        credential_id: String(formData.credential_id?.value),
         ip_address: formData.ip_address,
         ssh_port: Number(formData.ssh_port),
         max_parallel_actions: Number(formData.max_parallel_actions),
       },
       () => {
-        notifySuccess('Operation completed successfully.')
+        triggerNotification({
+          resourceType: 'server',
+          operation: 'add',
+        })
         navigate(pathToRedirect)
       },
       (error) => {
@@ -105,7 +110,7 @@ function Edit() {
 
   const steppers: StepperDataProps<FormData>[] = [
     {
-      label: 'Edit Server',
+      label: `Edit ${label.server}`,
       component: <EditStep server={serverData} />,
       validateFields: [
         'ip_address',
@@ -117,7 +122,7 @@ function Edit() {
 
   return (
     <Container noTopMargin>
-      <FormProvider {...useFormMethods}>
+      <FormProvider<FormData> {...useFormMethods}>
         <Steppers<FormData>
           useFormMethods={useFormMethods}
           steppersData={steppers}
@@ -131,4 +136,5 @@ function Edit() {
   )
 }
 
-export default Edit
+export type { EditServerParams }
+export { EditServer }

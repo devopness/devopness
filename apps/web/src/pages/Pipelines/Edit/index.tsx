@@ -52,7 +52,7 @@ function EditPipelineForm({
   const useFormMethods = useForm()
   const { register, formState, handleSubmit, setError, control } =
     useFormMethods
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const {
     data: pipeline,
     modify,
@@ -112,7 +112,7 @@ function EditPipelineForm({
     await modify.update(
       newPipelineData,
       () => {
-        notifySuccess('Updated pipeline')
+        triggerNotification({ resourceType: 'pipeline', operation: 'edit' })
         mutate()
         backToResourceDetails()
       },

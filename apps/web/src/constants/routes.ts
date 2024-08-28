@@ -61,20 +61,8 @@ const paths = {
     resources: {
       summary: [
         joinPaths([
-          ':resourceType',
-        ]),
-        joinPaths([
           'teams',
           ':resourceType',
-        ]),
-      ],
-    },
-    'source-provider-urls': {
-      summary: [
-        joinPaths([
-          '/',
-          'profile',
-          'source-providers',
         ]),
       ],
     },
@@ -318,6 +306,36 @@ const paths = {
         'applications',
         ':applicationId',
         'deployments',
+      ]),
+    },
+    credentials: {
+      add: joinPaths([
+        'credentials',
+        'add',
+      ]),
+      edit: joinPaths([
+        'credentials',
+        ':credentialId',
+        'edit',
+      ]),
+    },
+    networks: {
+      add: joinPaths([
+        'networks',
+        'add',
+      ]),
+      edit: joinPaths([
+        'networks',
+        ':resourceId',
+        'edit',
+      ]),
+    },
+    subnets: {
+      add: joinPaths([
+        'networks',
+        ':networkId',
+        'subnets',
+        'add',
       ]),
     },
   },

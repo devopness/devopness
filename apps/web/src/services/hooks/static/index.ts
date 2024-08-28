@@ -1,5 +1,5 @@
 export * from './applications'
-export * from './cloudProviders'
+export * from './credentials'
 export * from './cloudProvidersServices'
 export * from './cronJobs'
 export * from './networkRules'

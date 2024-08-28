@@ -13,10 +13,10 @@ const fetcher = async (
 
 function useServerOptions(
   cloudProviderService: string,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) {
   const { data, error, isValidating } = useSWR<
-    ApiResponse<SdkModels.CloudProviderService>
+    Awaited<ReturnType<typeof fetcher>>
   >(
     cloudProviderService
       ? [
@@ -26,12 +26,14 @@ function useServerOptions(
       : undefined,
     fetcher,
     {
+      ...options,
       revalidateIfStale: false,
       revalidateOnFocus: false,
     }
   )
+
   return {
-    serverOptions: data,
+    data: data?.data,
     isLoading: !error && !data,
     isError: error,
     isValidating,

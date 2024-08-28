@@ -9,12 +9,12 @@ import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import { ButtonsGrid } from './styled'
-import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import {
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -153,7 +153,7 @@ function EnvironmentServersTable({
 }
 
 function ArchiveForm({ navigate }: ArchiveFormProps) {
-  const { notifySuccess, notifyError } = useNotifications()
+  const { triggerNotification, notifyError } = useNotifications()
   const { handleSubmit, register, errors, setError } =
     useForm<ArchiveFormFields>()
   const { openedEnvironment } = useEnvironments()
@@ -179,7 +179,10 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
     await archive(
       int(openedEnvironment.data?.id),
       () => {
-        notifySuccess('Archived environment')
+        triggerNotification({
+          resourceType: 'environment',
+          operation: 'archive',
+        })
         mutate()
         navigate(path.join('..', '..'))
       },

@@ -22,16 +22,11 @@ type LinkStepProps = {
   resourceTypePlural: ResourceTypePlural
   resourceTypeToBeLinkedPlural: ResourceTypePlural
   resourceName: ReturnType<typeof getResourceName>
-  /**
-   * TODO: remove exclude after SDK update for DVN-14112 is completed
-   *
-   * @see {@link https://devopness.atlassian.net/browse/DVN-14112 | DVN-14112}
-   */
   resourceToBeLinkedList: NonNullable<
     ReturnType<typeof useEnvironment>['data']
   >[Exclude<
     ReturnType<typeof formatResourceTypePluralToGetEnvironmentResponse>,
-    'subnets' | 'credentials'
+    'subnets'
   >]
 }
 

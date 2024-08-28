@@ -29,8 +29,6 @@ type DevopnessResourceType =
   | 'action' // @see {@link https://api-docs.devopness.com/#tag/Actions}
   | 'target' // action target @see {@link https://api-docs.devopness.com/#tag/Actions/operation/listActionsByTargetResourceType}
   | 'project'
-  | 'cloud-provider' // cloud provider credential @see {@link https://api-docs.devopness.com/#tag/Cloud-Providers-Credentials}
-  | 'source-provider' // source provider credential @see {@link https://api-docs.devopness.com/#tag/Source-Providers}
   | 'environment'
   | 'team'
   | 'invitation' // @see {@link https://api-docs.devopness.com/#tag/Teams-Invitations}
@@ -81,8 +79,6 @@ function formatResourceTypePluralToHumanReadable<
 // and https://staging-api-docs.devopness.com/#tag/Static-Data-Resource-Types/operation/listStaticResourceTypes
 const resourceTypePluralToHumanReadablePlural = {
   projects: 'Projects',
-  'cloud-providers': 'Cloud Providers',
-  'source-providers': 'Source Providers',
   invitations: 'Invitations',
   'user-team-invitations': 'Invitations',
   'linked-resources': 'Linked Resources',
@@ -97,6 +93,7 @@ const resourceTypePluralToHumanReadablePlural = {
   networks: 'Networks',
   subnets: 'Subnets',
   'virtual-hosts': 'Virtual Hosts',
+  credentials: 'Credentials',
   // DevopnessResourceTypePlural
   variables: 'Variables',
   files: 'Configuration Files',
@@ -127,15 +124,14 @@ const resourceTypeToIcon = {
   'ssl-certificate': 'shieldLock',
   subnet: 'network',
   'virtual-host': 'cloudServer',
+  credential: 'passkey',
   // DevopnessResourceType
-  'cloud-provider': '',
   environment: 'cubes',
   file: '',
   member: 'mdGroup',
   pipeline: '',
   project: '',
   role: 'filledCheck',
-  'source-provider': '',
   step: '',
   team: 'mdGroup',
   'team-membership': 'mdGroup',
@@ -160,6 +156,7 @@ const resourceTypeToColor = {
   'ssl-certificate': 'tailwind.green.800',
   subnet: 'tailwind.cyan.350',
   'virtual-host': 'tailwind.blue.700',
+  credential: 'tailwind.blue.750',
   // DevopnessResourceType
   environment: 'tailwind.orange.600',
   file: 'tailwind.blue.150',
@@ -169,8 +166,6 @@ const resourceTypeToColor = {
   team: 'tailwind.fuchsia.600',
   variable: 'tailwind.blue.150',
   project: 'tailwind.blue.150',
-  'cloud-provider': 'tailwind.purple.500',
-  'source-provider': 'tailwind.purple.500',
   invitation: 'tailwind.blue.150',
   'user-team-invitation': 'tailwind.purple.500',
   'linked-resource': 'tailwind.blue.150',
@@ -193,6 +188,7 @@ const resourceTypeToBackgroundColor = {
   'ssl-certificate': 'tailwind.green.125',
   subnet: 'tailwind.cyan.10',
   'virtual-host': 'tailwind.blue.70',
+  credential: 'tailwind.blue.25',
   // DevopnessResourceType
   environment: 'tailwind.orange.50',
   file: 'tailwind.white',
@@ -202,8 +198,6 @@ const resourceTypeToBackgroundColor = {
   team: 'tailwind.fuchsia.10',
   variable: 'tailwind.white',
   project: 'tailwind.white',
-  'cloud-provider': 'tailwind.purple.50',
-  'source-provider': 'tailwind.purple.50',
   invitation: 'tailwind.white',
   'user-team-invitation': 'tailwind.purple.50',
   'linked-resource': 'tailwind.white',
@@ -236,7 +230,10 @@ function formatResourceTypePluralToGetEnvironmentResponse(
  *
  * @see src/utils/resourceType/index.ts:isResourceTypePlural
  */
-const resourceTypePluralOptions = Object.values(SdkModels.ResourceType)
+const resourceTypePluralOptions = [
+  ...Object.values(SdkModels.ResourceType),
+  'credential',
+]
   .map((resourceType) =>
     resourceType !== 'deployment' ? `${resourceType}s` : undefined
   )
@@ -282,6 +279,9 @@ const resourceTypePluralToSettingsList = {
     'pipelines',
     'variables',
   ],
+  credentials: [
+    'pipelines',
+  ],
 } as {
   [settingName in ResourceTypePlural]: Extract<
     DevopnessResourceTypePlural,
@@ -291,7 +291,6 @@ const resourceTypePluralToSettingsList = {
 
 const resourceTypePluralWithEditDisabled = [
   'services',
-  'networks',
   'subnets',
   'ssl-certificates',
 ] satisfies ResourceTypePlural[] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
@@ -300,16 +299,17 @@ const resourceTypePluralWithEditDisabled = [
  * List of all visible environment resource types
  */
 const environmentResourceTypePluralOptions = [
+  'credentials',
   'networks',
   'servers',
   'applications',
-  'services',
-  'ssh-keys',
-  'cronjobs',
-  'daemons',
-  'network-rules',
   'virtual-hosts',
   'ssl-certificates',
+  'daemons',
+  'services',
+  'cronjobs',
+  'network-rules',
+  'ssh-keys',
 ] as const satisfies ResourceTypePlural[]
 
 /**
@@ -344,6 +344,16 @@ type SingularizedValues<O extends Record<string, string>> = {
 }
 
 /**
+ * SdkModels.Credential.type human readable format
+ */
+const CREDENTIAL_TYPE_HUMAN_READABLE = {
+  cloudProvider: 'Cloud Provider',
+  cloudProviders: 'Cloud Providers',
+  sourceProvider: 'Source Provider',
+  sourceProviders: 'Source Providers',
+} as const
+
+/**
  * Pre-computed resource type human readable values
  *
  * resourceType keys          (project, server, sshKey )
@@ -372,11 +382,17 @@ const resourceTypeHumanReadable = (
     [camelCase(resourceTypePlural)]:
       resourceTypePluralToHumanReadablePlural[resourceTypePlural],
   }),
-  {} as CamelCasedKeys<typeof resourceTypePluralToHumanReadablePlural> &
+  CREDENTIAL_TYPE_HUMAN_READABLE as CamelCasedKeys<
+    typeof resourceTypePluralToHumanReadablePlural
+  > &
     CamelCasedKeys<
       SingularizedValues<typeof resourceTypePluralToHumanReadablePlural>
-    >
+    > &
+    typeof CREDENTIAL_TYPE_HUMAN_READABLE
 )
+
+const SELF_HOSTED_SERVER_ICON_COLOR =
+  'tailwind.gray.615' as const satisfies Color
 
 export type {
   ResourceType,
@@ -398,4 +414,5 @@ export {
   resourceTypePluralToSettingsList,
   resourceTypePluralWithEditDisabled,
   environmentResourceTypePluralOptions,
+  SELF_HOSTED_SERVER_ICON_COLOR,
 }

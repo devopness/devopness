@@ -1,6 +1,5 @@
 import actions from './actions'
 import applications from './applications'
-import cloudProviders from './cloud-providers'
 import cronJobs from './cron-jobs'
 import daemons from './daemons'
 import deployments from './deployments'
@@ -12,7 +11,6 @@ import projects from './projects'
 import servers from './servers'
 import services from './services'
 import socialAccounts from './social-accounts'
-import sourceProviders from './source-providers'
 import sshKeys from './ssh-keys'
 import staticData from './static-data'
 import teams from './teams'
@@ -22,7 +20,6 @@ import variables from './variables'
 export {
   actions,
   applications,
-  cloudProviders,
   cronJobs,
   daemons,
   deployments,
@@ -34,7 +31,6 @@ export {
   servers,
   services,
   socialAccounts,
-  sourceProviders,
   sshKeys,
   staticData,
   teams,

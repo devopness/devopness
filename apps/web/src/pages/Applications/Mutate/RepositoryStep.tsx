@@ -1,53 +1,50 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState, useEffect } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import type { SdkModels } from '@devopness/sdk-js'
 import { Redirect } from '@reach/router'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
 import Button, { ButtonType } from 'src/components/Button'
 import type { OptionProps } from 'src/components/Forms'
-import { Text, Input, Label, Select } from 'src/components/Forms'
+import { Text, Input, Label, Select, Loading } from 'src/components/Forms'
+import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useRepositoriesBySourceProvider } from 'src/services/hooks/repositoriesBySourceProvider'
-import { fetcher as fetchRepository } from 'src/services/hooks/repository'
-import { useSourceProviders } from 'src/services/hooks/sourceProviders'
+import type { useApplication } from 'src/services/hooks/application'
+import { useCredentials } from 'src/services/hooks/credentials'
+import { useRepositoriesByCredential } from 'src/services/hooks/repositoriesBySourceProvider'
+import { useRepository } from 'src/services/hooks/repository'
+import { useStaticCredential } from 'src/services/hooks/static/credentials'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 type RepositoryStepFormData = {
-  source_provider: NestedValue<
+  credential_provider: NestedValue<OptionProps<string>>
+  credential: NestedValue<
     OptionProps<
-      | {
-          id: number
-          provider: string
-          user_id: number
-          created_at: string
-          updated_at: string
-          provider_user_nickname: string
-          provider_human_readable: string
-        }
-      | 'redirect'
+      | ReturnType<typeof useCredentials>['data'][number]['id']
+      | (typeof ADD_NEW_CREDENTIAL)['value']
     >
   >
   repository: NestedValue<OptionProps<string>>
   name: string
 }
 
-interface RepositoryStepPageProps {
-  application: SdkModels.Application | undefined
-}
+type RepositoryStepPageProps = {
+  application: ReturnType<typeof useApplication>['data']
+} & Pick<RouteParams, 'environmentId'>
 
-const ADD_NEW_SOURCE_PROVIDER: Readonly<OptionProps<'redirect'>> = {
-  icon: 'add',
-  label: 'Connect a new source provider account',
-  value: 'redirect',
-  isCreateLink: true,
-}
+const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
+  resourceType: 'credential',
+})
 
 function validateRepositoryFormat(field: { label: string }) {
   return (
@@ -56,31 +53,10 @@ function validateRepositoryFormat(field: { label: string }) {
   )
 }
 
-function doesRepositoryExistOnSourceProvider(
-  source_provider:
-    | UnpackNestedValue<RepositoryStepFormData>['source_provider']
-    | undefined
-) {
-  return async (field: { value: string }) => {
-    if (!isDefined(source_provider)) return true
-    if (source_provider.value === 'redirect') return true
-
-    try {
-      await fetchRepository(
-        '',
-        field.value.split('/').at(1) ?? '',
-        field.value.split('/').at(0) ?? '',
-        source_provider.value.id
-      )
-
-      return true
-    } catch (error) {
-      return `repository "${field.value}" not found in ${source_provider.value.provider_human_readable}`
-    }
-  }
-}
-
-function RepositoryStep({ application }: RepositoryStepPageProps) {
+function RepositoryStep({
+  application,
+  environmentId,
+}: RepositoryStepPageProps) {
   const [
     isSourceProviderFieldReadOnly,
     setIsSourceProviderFieldReadOnly,
@@ -91,29 +67,51 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
     setShowSourceProviderEditWarningMessage,
   ] = useState(false)
 
-  const { source_provider, repository } =
-    useFormValues<Partial<RepositoryStepFormData>>()
+  const {
+    credential,
+    credential_provider: credentialProvider,
+    repository,
+  } = useFormValues<Partial<RepositoryStepFormData>>()
 
   const defaultApplicationName = isDefined(application)
     ? application.name
     : repository?.value.split('/').at(1)?.toLowerCase() ?? ''
 
-  /**
-   * TODO: Handle paginated data fetching for select
-   */
-  const { data: userSourceProviders, isLoading: isLoadingUserSourceProviders } =
-    useSourceProviders({ shouldFetch: !isSourceProviderFieldReadOnly })
+  const { data: staticCredentials, isLoading: isLoadingUserSourceProviders } =
+    useStaticCredential({ shouldFetch: !isSourceProviderFieldReadOnly })
+
+  const { data: credentials } = useCredentials({
+    environmentId: isDefined(credentialProvider)
+      ? int(environmentId)
+      : undefined,
+    provider: credentialProvider?.value,
+    options: {
+      onError: (error) => {
+        setError('credential_provider', {
+          message: error.message,
+        })
+      },
+    },
+  })
 
   const {
     data: currentSourceProviderRepositories,
     isLoading: isLoadingRepositories,
-  } = useRepositoriesBySourceProvider(
-    !isSourceProviderFieldReadOnly &&
-      isDefined(source_provider) &&
-      source_provider.value !== 'redirect'
-      ? source_provider.value.id
-      : undefined
-  )
+  } = useRepositoriesByCredential({
+    credentialId:
+      !isSourceProviderFieldReadOnly &&
+      isDefined(credential) &&
+      credential.value !== 'add-credential'
+        ? credential.value
+        : undefined,
+    options: {
+      onError: (error) => {
+        setError('credential', {
+          message: error.message,
+        })
+      },
+    },
+  })
 
   const repositories = useMemo(
     () =>
@@ -125,34 +123,120 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       currentSourceProviderRepositories,
     ]
   )
+  const applicationProviderOptions = [
+    application?.credential,
+  ]
+    .filter(isDefined)
+    .map(({ provider }) => ({
+      label: provider.code_human_readable,
+      value: provider.code,
+      icon: provider.code,
+    }))
 
-  const sourceProviders = useMemo(() => {
+  const sourceProviderOptions = useMemo(() => {
+    const userSourceProviders = staticCredentials?.supported_providers.filter(
+      ({ type }) => type === 'source_provider'
+    )
     if (!isDefined(userSourceProviders)) return []
 
-    const formattedProviders = userSourceProviders.map((sourceProvider) => ({
-      icon: sourceProvider.provider,
-      label: `${sourceProvider.provider_human_readable} (${sourceProvider.provider_user_nickname})`,
-      value: sourceProvider,
+    return userSourceProviders.map(({ code, name }) => ({
+      icon: code,
+      label: name,
+      value: code,
+      defaultChecked: isDefined(credentialProvider)
+        ? code === credentialProvider.value
+        : undefined,
+    })) satisfies React.ComponentPropsWithoutRef<typeof RadioInput>['data']
+  }, [
+    staticCredentials,
+    credentialProvider,
+  ])
+
+  const credentialOptions = useMemo(() => {
+    const formattedCredentials = credentials.map(({ name, id }) => ({
+      label: name,
+      value: id,
     }))
 
     return [
-      ...formattedProviders,
-      ADD_NEW_SOURCE_PROVIDER,
+      ...formattedCredentials,
+      ADD_NEW_CREDENTIAL,
     ]
   }, [
-    userSourceProviders,
+    credentials,
   ])
 
-  const { formState, control, register, setValue, clearErrors, trigger } =
-    useFormContext<RepositoryStepFormData>()
+  const {
+    formState,
+    control,
+    register,
+    setValue,
+    clearErrors,
+    trigger,
+    setError,
+  } = useFormContext<RepositoryStepFormData>()
 
-  if (source_provider?.value === 'redirect') {
+  useRepository({
+    shouldFetch:
+      !isSourceProviderFieldReadOnly &&
+      isDefined(credential) &&
+      isDefined(repository),
+    credentialId:
+      credential?.value !== 'add-credential' ? credential?.value : undefined,
+    repository: repository?.value,
+    options: {
+      onError: () => {
+        setError('repository', {
+          message: `repository "${repository?.value}" not found in ${credential?.label}`,
+        })
+      },
+      shouldRetryOnError: false,
+      revalidateOnFocus: false,
+      revalidateIfStale: false,
+    },
+  })
+
+  useEffect(() => {
+    register('credential_provider', {
+      required: true,
+    })
+  }, [
+    register,
+  ])
+
+  if (
+    isDefined(application) &&
+    !isDefined(credentialProvider) &&
+    applicationProviderOptions.length === 1
+  ) {
+    setValue('credential_provider', applicationProviderOptions[0])
+  }
+
+  if (credential?.value === 'add-credential') {
     return (
       <Redirect
         noThrow
-        to="/profile/source-providers/"
+        to={
+          isDefined(application)
+            ? joinPaths([
+                location.pathname as '/projects/:id/environments/:id/applications/:id/edit',
+                '../../..',
+                'credentials',
+                'add',
+              ])
+            : joinPaths([
+                location.pathname as '/projects/:id/environments/:id/applications/add',
+                '../..',
+                'credentials',
+                'add',
+              ])
+        }
       />
     )
+  }
+
+  if (isLoadingUserSourceProviders) {
+    return <Loading />
   }
 
   return (
@@ -161,7 +245,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
         title="Connect your code!"
         subTitle={`
           Provide access to your code provider account containing the desired
-          repository of your solution to create an application on Devopness.
+          repository of your solution to create an ${label.application} on Devopness.
         `}
       />
 
@@ -173,53 +257,104 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
             backgroundColor={getColor('tailwind.yellow.200')}
             prefix="WARNING:"
             content={`
-              After changing the application source provider account or repository,
-               remember to redeploy the application and its resources.
-               This ensures that all dependent resources (cronjobs, daemons, pipelines,
-               virtual hosts) can keep their references to directories and files from
-               the updated application repository.`}
+              After changing the ${label.application}'s ${label.sourceProvider}, ${label.credential}
+               or repository, remember to redeploy the ${label.application} and its resources.
+               This ensures that all dependent resources (${label.cronjobs}, ${label.daemons},
+               ${label.pipelines}, ${label.virtualHosts}) can keep their references to
+               directories and files from the updated ${label.application} repository.
+            `}
           />
         </div>
       </ConditionalComponent>
 
       <Label
-        key="source_provider_label"
-        value="Source provider account"
-        helpValue="The source provider account used to fetch repository details"
+        key="credential_provider_label"
+        value={label.sourceProvider}
+        helpValue={`The ${label.sourceProvider} where the repository is stored`}
+      />
+      <div style={{ display: 'flex' }}>
+        <RadioInput
+          data={
+            isSourceProviderFieldReadOnly
+              ? applicationProviderOptions
+              : sourceProviderOptions
+          }
+          name="credential_provider"
+          error={formState.errors?.credential_provider}
+          inputProps={{
+            onChange: ({ target }) => {
+              const selectedCredentialType = sourceProviderOptions.find(
+                (provider) => provider.value === target.value
+              )
+
+              if (!isDefined(selectedCredentialType)) return
+
+              setValue('credential_provider', selectedCredentialType)
+              clearErrors('credential_provider')
+              setValue('credential', null)
+              clearErrors('credential')
+              trigger('credential_provider')
+            },
+            checked: isSourceProviderFieldReadOnly || undefined,
+            disabled: isSourceProviderFieldReadOnly || undefined,
+          }}
+          style={{ flex: 1 }}
+        />
+        <ConditionalComponent condition={isDefined(application)}>
+          <Button
+            type="button"
+            style={{
+              borderColor: getColor('tailwind.gray.250'),
+              backgroundColor: getColor('tailwind.blue.25'),
+            }}
+            buttonType={ButtonType.OutlinedAuxiliary}
+            onClick={() => {
+              setIsSourceProviderFieldReadOnly(false)
+              setShowSourceProviderEditWarningMessage(true)
+            }}
+          >
+            {iconLoader('edit', 18, getColor('tailwind.gray.375'))}
+          </Button>
+        </ConditionalComponent>
+      </div>
+
+      <Label
+        key="credential_label"
+        value={label.credential}
+        helpValue={`The ${label.sourceProvider} account used to fetch repository details`}
       />
       <div style={{ display: 'flex', gap: '0.625rem' }}>
         <Controller
           control={control}
           render={({ ref, onChange, ...controllerProps }) => (
             <Select<
-              UnpackNestedValue<
-                RepositoryStepFormData['source_provider']
-              >['value']
+              UnpackNestedValue<RepositoryStepFormData['credential']>['value']
             >
               inputref={ref}
-              options={sourceProviders}
-              error={formState.errors?.source_provider}
-              readOnly={isSourceProviderFieldReadOnly}
+              options={credentialOptions}
+              error={formState.errors?.credential}
+              readOnly={
+                isSourceProviderFieldReadOnly || !isDefined(credentialProvider)
+              }
               isLoading={isLoadingUserSourceProviders}
+              isClearable={
+                !isSourceProviderFieldReadOnly && isDefined(credentialProvider)
+              }
               onChange={async (e) => {
-                // await onChange is needed to trigger repository
-                // validation with the updated source provider value
-                await (onChange(e) as unknown as Promise<void>)
+                onChange(e)
                 clearErrors('repository')
-                await trigger('repository')
               }}
               {...controllerProps}
             />
           )}
-          key="source_provider"
-          name="source_provider"
+          key="credential"
+          name="credential"
           rules={{ required: true }}
           defaultValue={
-            isDefined(application)
+            isDefined(application?.credential)
               ? {
-                  icon: application.source_provider.provider,
-                  label: `${application.source_provider.provider_human_readable} (${application.source_provider.provider_user_nickname})`,
-                  value: application.source_provider,
+                  label: application.credential.name,
+                  value: application.credential.id,
                 }
               : null
           }
@@ -246,8 +381,8 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
         key="repository_label"
         value="Repository"
         helpValue={`
-          The URL or the full name of a source provider repository
-           (owner/repository) containing the application source code
+          The URL or the full name of a ${label.sourceProvider} repository
+           (owner/repository) containing the ${label.application} source code
         `}
       />
       <div style={{ display: 'flex', gap: '0.625rem' }}>
@@ -258,22 +393,20 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
               UnpackNestedValue<RepositoryStepFormData['repository']>['value']
             >
               noOptionsMessage={
-                !isDefined(source_provider)
-                  ? 'No options, please select a source provider'
+                !isDefined(credentialProvider)
+                  ? `No options, please select a ${label.sourceProvider}`
                   : undefined
               }
               placeholder={`${
-                isDefined(source_provider) &&
-                source_provider.value !== 'redirect'
-                  ? source_provider.value.provider_human_readable
-                  : ''
+                credentialProvider?.label ?? ''
               } owner/repository or paste a repository URL`}
               inputref={ref}
               options={repositories}
               error={formState.errors?.repository}
               isLoading={
-                isDefined(source_provider) &&
-                source_provider.value !== 'redirect' &&
+                isDefined(credentialProvider) &&
+                isDefined(credential) &&
+                credential.value !== 'add-credential' &&
                 isLoadingRepositories
               }
               isCreatable={true}
@@ -314,8 +447,6 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
             required: true,
             validate: {
               checkFormat: validateRepositoryFormat,
-              checkOnSourceProvider:
-                doesRepositoryExistOnSourceProvider(source_provider),
             },
           }}
           defaultValue={
@@ -348,7 +479,7 @@ function RepositoryStep({ application }: RepositoryStepPageProps) {
       <Label
         key="name_label"
         value="Name"
-        helpValue="The name of the application."
+        helpValue={`The name of the ${label.application}`}
       />
       <Input
         type="text"

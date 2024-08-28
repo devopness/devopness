@@ -1,13 +1,10 @@
 import type { InitialStateAuth } from './auth/reducer'
-import type { InitialStateCloudProvider } from './cloud-providers/reducer'
 import type { InitialStateConfigFiles } from './configuration-files/reducer'
 import type { InitialStateEnvironment } from './environments/reducer'
 import type { InitialStateLog } from './log/reducer'
 import type { InitialStateNetwork } from './network/reducer'
-import { InitialStateRole } from './roles/reducer'
 import type { InitialStateServers } from './servers/reducer'
 import type { InitialStateServices } from './services/reducer'
-import type { InitialStateProviders } from './source-providers/reducer'
 import type { InitialStateTeam } from './teams/reducer'
 
 export interface GenericData<T> {
@@ -30,7 +27,6 @@ export interface GenericDataList<T> {
 
 export interface InitialStateRoot {
   auth: InitialStateAuth
-  providers: InitialStateProviders
   projects: any
   environments: InitialStateEnvironment
   servers: InitialStateServers
@@ -46,6 +42,5 @@ export interface InitialStateRoot {
   configFiles: InitialStateConfigFiles
   services: InitialStateServices
   log: InitialStateLog
-  cloudProviders: InitialStateCloudProvider
   teams: InitialStateTeam
 }

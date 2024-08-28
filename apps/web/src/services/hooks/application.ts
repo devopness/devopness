@@ -10,7 +10,7 @@ const fetcher = async (applicationId: number) =>
 
 function useApplication(
   applicationId?: number,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
@@ -103,3 +103,4 @@ function useApplication(
 }
 
 export default useApplication
+export { useApplication }

@@ -1,26 +1,34 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (sourceProviderId: number) =>
-  devopnessApi.sourceProviders.repositories.listSourceProviderRepositories(
-    sourceProviderId
-  )
+const fetcher = async (credentialId: number) =>
+  devopnessApi.credentials.repositories.listCredentialRepositories(credentialId)
 
-function useRepositoriesBySourceProvider(
-  sourceProviderId: number | undefined,
-  options: SWRConfiguration = {}
-) {
+type UseRepositoriesByCredentialProps = {
+  credentialId: number | undefined
+  options?: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >
+}
+
+function useRepositoriesByCredential({
+  credentialId,
+  options = {},
+}: UseRepositoriesByCredentialProps) {
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
-    sourceProviderId
-      ? [
-          sourceProviderId,
-          `/source_providers/${sourceProviderId}/repositories`,
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(credentialId), [
+      credentialId,
+      `/credentials/${credentialId}/repositories`,
+    ]),
     fetcher,
     options
   )
@@ -35,4 +43,4 @@ function useRepositoriesBySourceProvider(
   }
 }
 
-export { useRepositoriesBySourceProvider }
+export { useRepositoriesByCredential }

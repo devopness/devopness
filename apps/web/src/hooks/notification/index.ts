@@ -10,24 +10,55 @@ import type {
 } from 'src/constants/resourceTypes'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { SUPPORTED_OPERATIONS } from 'src/helpers/pageHelpUrl'
-import type { CamelCase } from 'src/utils/type-guards'
+import type {
+  CamelCase,
+  SnakeCase,
+  TypeGuardReadonlyArray,
+} from 'src/utils/type-guards'
 
-type Operation = (typeof SUPPORTED_OPERATIONS)[number] | 'deploy'
+const UNTYPED_OPERATIONS_WITH_PAST_TENSE = [
+  'edit',
+  'add',
+  'remove',
+  'archive',
+  'unarchive',
+  'link',
+  'unlink',
+  'restart',
+  'reload',
+  'start',
+  'stop',
+  'provision',
+] as const satisfies (typeof SUPPORTED_OPERATIONS)[number][]
 
+const OPERATIONS_WITH_PAST_TENSE =
+  UNTYPED_OPERATIONS_WITH_PAST_TENSE as unknown as TypeGuardReadonlyArray<
+    (typeof UNTYPED_OPERATIONS_WITH_PAST_TENSE)[number]
+  >
+
+type Operation =
+  | (typeof OPERATIONS_WITH_PAST_TENSE)[number]
+  | 'deploy'
+  | 'accept'
+
+type OperationToPastTense<TOperation extends Operation> =
+  TOperation extends 'stop'
+    ? 'stopped'
+    : TOperation extends `${string}e`
+      ? `${TOperation}d`
+      : `${TOperation}ed`
 /**
- * Map resource type operations to human readable format
+ * Map resource type operations to past tense format
  *
  * @see {triggerNotification}
  */
-const operationToHumanReadable = {
-  add: 'added',
-  edit: 'edited',
-  remove: 'removed',
-  deploy: 'deployed',
-  link: 'linked',
-  unlink: 'unlinked',
-} as const satisfies {
-  [key in Operation]?: string
+function formatOperationToPastTense<TOperation extends Operation>(
+  operation: TOperation
+): OperationToPastTense<TOperation> {
+  if (operation === 'stop') return 'stopped' as OperationToPastTense<TOperation>
+  if (operation.endsWith('e'))
+    return `${operation}d` as OperationToPastTense<TOperation>
+  return `${operation}ed` as OperationToPastTense<TOperation>
 }
 
 const notifiedList: any = []
@@ -72,7 +103,7 @@ const useNotifications = () => {
    */
   const triggerNotification = <
     TResource extends ResourceType | DevopnessResourceType,
-    TOperation extends keyof typeof operationToHumanReadable,
+    TOperation extends Operation,
   >(props: {
     resourceType: TResource
     operation: TOperation
@@ -83,7 +114,9 @@ const useNotifications = () => {
       label[
         camelCase(props.resourceType) as CamelCase<typeof props.resourceType>
       ]
-    const operation = operationToHumanReadable[props.operation]
+    const operation = OPERATIONS_WITH_PAST_TENSE.includes(props.operation)
+      ? formatOperationToPastTense(props.operation)
+      : props.operation
     const message = `${resourceType} ${operation} successfully!` as const
     const notificationType = props.notificationType ?? 'toast'
 
@@ -95,9 +128,7 @@ const useNotifications = () => {
         })
         break
       default:
-        throw new Error(
-          `notification type "${notificationType}" not supported`
-        )
+        throw new Error(`notification type "${notificationType}" not supported`)
     }
 
     return message

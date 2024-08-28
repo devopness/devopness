@@ -1,12 +1,10 @@
-import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
-const fetcher = async (
-  _key: string,
+const fetcher = (
   environmentId: number,
   page?: number,
   perPage?: number,
@@ -31,7 +29,10 @@ type UseNetworksProps = {
   providerName?: string | null
   regionName?: string | null
   fetchMode?: 'environment' | 'provider' | 'region' | 'provider-region'
-  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+  options?: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >
 }
 
 function useNetworks({
@@ -58,55 +59,30 @@ function useNetworks({
   }
 
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchMode()
       ? [
-          `/environments/${environmentId}/networks?page=${page}`,
           environmentId,
           page,
           perPage,
           includeDefaultNetwork,
           providerName,
           regionName,
+          `/environments/${environmentId}/networks?page=${page}`,
         ]
       : null,
     fetcher,
     options
   )
-  const { apiMutate, isMutating } = useHandleApiMutate()
-
-  const add = async (
-    environmentId: number,
-    network: SdkModels.NetworkEnvironmentCreate,
-    callbackSuccess?: (
-      response: Awaited<
-        ReturnType<
-          typeof devopnessApi.environments.networks.addEnvironmentNetwork
-        >
-      >
-    ) => void,
-    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
-  ) => {
-    apiMutate(
-      () =>
-        devopnessApi.environments.networks.addEnvironmentNetwork(
-          environmentId,
-          network
-        ),
-      callbackSuccess,
-      callbackError
-    )
-  }
 
   return {
     data: data?.data ?? [],
     pageCount: data?.pageCount ?? 0,
     isLoading: !error && !data,
     isError: !!error,
-    isSubmitting: isMutating,
     isValidating,
-    add,
   }
 }
 

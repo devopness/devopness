@@ -24,7 +24,7 @@ import { isDefined } from 'src/utils/type-guards'
 
 type WorkingDirectoryStepFormData = {
   application?: NestedValue<OptionProps<number | 'redirect'>>
-  working_directory: string
+  working_directory?: string | null
 }
 
 type WorkingDirectoryStepProps = {
@@ -242,7 +242,7 @@ function WorkingDirectoryStep({
             placeholder={isDefined(application) ? 'app' : '/app'}
             error={formState.errors?.working_directory}
             inputref={register({ required: !isDefined(application) })}
-            defaultValue={daemon?.working_directory}
+            defaultValue={daemon?.working_directory ?? ''}
           />
         </div>
       </div>

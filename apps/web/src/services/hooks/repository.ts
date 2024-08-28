@@ -1,45 +1,60 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async (
-  _key: string,
-  repositoryName: string,
   repositoryOwner: string,
-  sourceProviderId: number
+  repositoryName: string,
+  credentialId: number
 ) =>
-  devopnessApi.sourceProviders.repositories.getSourceProviderRepository(
+  devopnessApi.credentials.repositories.getCredentialRepository(
+    credentialId,
     repositoryName,
-    repositoryOwner,
-    sourceProviderId
+    repositoryOwner
   )
 
 type UseRepositoryProps = {
   shouldFetch?: boolean
-  sourceProviderId: number | undefined
-  repositoryName: string | undefined
-  repositoryOwner: string | undefined
-  options?: SWRConfiguration
+  credentialId: number | undefined
+  /**
+   * full name of a source provider repository
+   * expected format: {repositoryOwner}/{repositoryName}
+   */
+  repository:
+    | `${string}/${string}`
+    | Omit<string, `${string}/${string}`>
+    | undefined
+  options?: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >
 }
 
 function useRepository({
   shouldFetch = true,
-  sourceProviderId,
-  repositoryName,
-  repositoryOwner,
+  credentialId,
+  repository,
   options = {},
 }: UseRepositoryProps) {
-  const { data, error } = useSWR<Awaited<ReturnType<typeof fetcher>>>(
-    () =>
-      shouldFetch && sourceProviderId && repositoryName && repositoryOwner
-        ? [
-            `source_provider/${sourceProviderId}/repository/${repositoryName}/${repositoryOwner}`,
-            repositoryName,
-            repositoryOwner,
-            sourceProviderId,
-          ]
-        : null,
+  const repositoryOwner = repository?.split('/').at(0) ?? ''
+  const repositoryName = repository?.split('/').at(1) ?? ''
+
+  const { data, error } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
+    handleFetchSWR(
+      !!shouldFetch && !!credentialId && !!repositoryName && !!repositoryOwner,
+      [
+        repositoryOwner,
+        repositoryName,
+        credentialId,
+        `credentials/${credentialId}/repository/${repositoryOwner}/${repositoryName}`,
+      ]
+    ),
     fetcher,
     options
   )

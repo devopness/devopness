@@ -6,14 +6,6 @@ const routeVariations = [
     expectedResourceType: 'projects',
   },
   {
-    route: '/profile/cloud-providers',
-    expectedResourceType: 'cloud-providers',
-  },
-  {
-    route: '/profile/source-providers',
-    expectedResourceType: 'source-providers',
-  },
-  {
     route: '/profile/teams/invitations',
     expectedResourceType: 'user-team-invitations',
   },

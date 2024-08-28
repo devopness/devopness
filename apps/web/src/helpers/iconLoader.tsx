@@ -31,6 +31,7 @@ import { FiPlusCircle } from '@react-icons/all-files/fi/FiPlusCircle'
 import { FiServer } from '@react-icons/all-files/fi/FiServer'
 import { GoGitCommit } from '@react-icons/all-files/go/GoGitCommit'
 import { GoKey } from '@react-icons/all-files/go/GoKey'
+import { GoPasskeyFill } from '@react-icons/all-files/go/GoPasskeyFill'
 import { GoSkip } from '@react-icons/all-files/go/GoSkip'
 import { GrClose } from '@react-icons/all-files/gr/GrClose'
 import { GrConnect } from '@react-icons/all-files/gr/GrConnect'
@@ -207,6 +208,7 @@ const iconList = [
   { type: 'icon', accessor: 'close', component: GrClose },
   { type: 'icon', accessor: 'eye', component: IoMdEye },
   { type: 'icon', accessor: 'eyeOff', component: IoMdEyeOff },
+  { type: 'icon', accessor: 'passkey', component: GoPasskeyFill },
   { type: 'icon', accessor: 'info', component: MdInfo },
   { type: 'icon', accessor: 'terminal', component: BsTerminal },
   { type: 'icon', accessor: 'treeView', component: PiTreeView },

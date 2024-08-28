@@ -39,8 +39,9 @@ const theme = {
     },
     black: '#000000',
     blue: {
-      950: '#2e364e', // secondary
-      800: '#2e374e',
+      950: '#2e374e', // secondary
+      800: '#2e364e',
+      750: '#37436b',
       700: '#0064a5',
       600: '#016ee9',
       500: '#0496f5',
@@ -48,6 +49,7 @@ const theme = {
       300: '#b9daff',
       100: '#dcecff',
       50: '#e8f6ff',
+      25: '#eef2ff',
     },
     brown: {
       400: '#b5a7a2',
@@ -272,7 +274,7 @@ type RemoveTailwindPrefix<T extends string> = T extends `tailwind.${infer S}`
 type ColorOrUpdatedColor<TColor extends Color> =
   TColor extends keyof typeof colorToNewColor
     ? ColorMapper[RemoveTailwindPrefix<(typeof colorToNewColor)[TColor]>]
-    : TColor extends keyof ColorMapper
+    : RemoveTailwindPrefix<TColor> extends keyof ColorMapper
       ? ColorMapper[RemoveTailwindPrefix<TColor>]
       : ColorMapper['purple.800']
 
@@ -324,8 +326,10 @@ const getPropsBackground =
   ({ background = defaultColor }: { background?: Color }) =>
     getBgColor(background)
 
-const getFont = (font: Font = 'robotoMontserrat') =>
-  get(theme, `fonts.${font}`, 'fallback')
+const getFont = <TFont extends Font = 'robotoMontserrat'>(
+  font: TFont = 'robotoMontserrat' as TFont
+): (typeof theme.fonts)[TFont] =>
+  get(theme, `fonts.${font}`, 'fallback') as (typeof theme.fonts)[TFont]
 
 /** @param opacity {number} Float (0-1) */
 const getOpacity = (color: string, opacity: number) =>

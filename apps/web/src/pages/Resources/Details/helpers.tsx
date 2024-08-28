@@ -8,10 +8,11 @@ import type { ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
   formatResourceTypePluralToHumanReadable,
+  resourceTypeHumanReadable as labels,
   resourceTypePluralToHumanReadablePlural,
 } from 'src/constants/resourceTypes'
 import { LOADING_ICON_DEFAULT_SIZE } from 'src/helpers/iconLoader'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { IconType as Icon } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { ResourceCurrentVersion } from 'src/pages/Resources/Summary/utils'
@@ -155,21 +156,45 @@ const resourceDataToDetails = {
     }
   },
   provider_name_human_readable: (data) => {
+    const label = 'cloud provider'
+
     if (
       'provider_name_human_readable' in data &&
       isDefined(data.provider_name_human_readable)
     ) {
       return {
-        label: 'cloud provider',
+        label,
         icon:
           'provider_name' in data && isDefined(data.provider_name)
-            ? (data.provider_name as IconType)
+            ? data.provider_name
             : undefined,
         value: data.provider_name_human_readable,
       }
     }
+
+    if ('provider' in data && typeof data.provider === 'object') {
+      const { code_human_readable: providerName, code: iconName } =
+        data.provider
+
+      return {
+        label: 'provider',
+        value: providerName,
+        icon: iconName,
+      }
+    }
+
+    if ('credential' in data) {
+      const provider = data.credential?.provider
+
+      return {
+        label,
+        value: provider?.code_human_readable,
+        icon: provider?.code,
+      }
+    }
+
     return {
-      label: 'cloud provider',
+      label,
       value: undefined,
     }
   },
@@ -228,15 +253,29 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
+  ssh_port: (data) => {
+    const defaultFieldSettings = {
+      label: 'SSH port',
+      value: undefined,
+    }
+
+    if ('ssh_port' in data) {
+      return { ...defaultFieldSettings, value: data.ssh_port }
+    }
+
+    return defaultFieldSettings
+  },
   port: (data) => {
-    if ('ssh_port' in data) return { label: 'port', value: data.ssh_port }
-
-    if ('port' in data) return { label: 'port', value: data.port }
-
-    return {
+    const defaultFieldSettings = {
       label: 'port',
       value: undefined,
     }
+
+    if ('port' in data) {
+      return { ...defaultFieldSettings, value: data.port }
+    }
+
+    return defaultFieldSettings
   },
   operation_human_readable: (data) => {
     if ('operation_human_readable' in data) {
@@ -437,25 +476,55 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  repository: (data) => {
-    if ('repository' in data) {
+  credential: (data) => {
+    const label = labels.credential
+
+    if (!('credential' in data)) {
       return {
-        label: 'repository',
-        icon: data.source_provider.provider,
-        value: `${data.source_provider.provider_user_nickname}: ${data.repository}`,
-        url: `https://${data.source_provider.provider}.com/${data.repository}`,
+        label,
+        value: undefined,
       }
     }
+
     return {
-      label: 'repository',
-      value: undefined,
+      label,
+      value: data.credential?.name,
+      icon: data.credential?.provider.code,
+      isResourceUrl: true,
+      url: joinPaths([
+        location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
+        '../../',
+        'credentials',
+        String(data.credential?.id) as ':resourceId',
+      ]),
+    }
+  },
+  repository: (data) => {
+    const label = 'repository'
+
+    if (!('repository' in data)) {
+      return {
+        label,
+        value: undefined,
+      }
+    }
+
+    return {
+      label,
+      icon: data.credential?.provider.code,
+      value: isDefined(data.credential)
+        ? `${data.credential.provider.code_human_readable}: ${data.repository}`
+        : data.repository,
+      url: isDefined(data.credential)
+        ? `https://${data.credential.provider.code}.com/${data.repository}`
+        : undefined,
     }
   },
   stack: (data) => {
     if ('programming_language' in data) {
       return {
         label: 'stack',
-        icon: data.programming_language as IconType,
+        icon: data.programming_language as Icon,
         value: `${data.programming_language}${
           data.framework !== 'none' ? `/${data.framework}` : ''
         }: ${data.engine_version}`,
@@ -590,7 +659,7 @@ const resourceDataToDetails = {
     if ('last_deployments' in data) {
       return {
         label: 'current version',
-        value: ResourceCurrentVersion(data),
+        value: ResourceCurrentVersion(data as any),
       }
     }
     return {

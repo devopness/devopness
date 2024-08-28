@@ -15,16 +15,6 @@ function Avatar() {
 
   const options: DropdownOption[] = [
     {
-      label: 'Cloud providers',
-      icon: { name: 'cloudServer' },
-      onClick: () => navigate('/profile/cloud-providers/'),
-    },
-    {
-      label: 'Source providers',
-      icon: { name: 'gitBranch' },
-      onClick: () => navigate('/profile/source-providers/'),
-    },
-    {
       label: 'Teams invitations',
       icon: { name: 'riTeamLine' },
       onClick: () => navigate('/profile/teams/invitations'),
@@ -62,7 +52,7 @@ function Avatar() {
   }
 
   return (
-    <ContentAvatar id='avatar'>
+    <ContentAvatar id="avatar">
       <Dropdown
         id="breadcrumb-dropdown"
         items={options}

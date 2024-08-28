@@ -34,10 +34,16 @@ const RESOURCE_SCHEMAS = {
     { name: 'active', header: 'status' },
     { name: 'last_action_status' },
   ],
+  credentials: [
+    { name: 'name' },
+    { name: 'provider_name_human_readable', header: 'provider' },
+    { name: 'type_human_readable', header: 'type' },
+  ],
   applications: [
     { name: 'name' },
     { name: 'stack' },
     { name: 'repository' },
+    { name: 'credential' },
     { name: 'current_version' },
     { name: 'last_action_status' },
   ],
@@ -59,7 +65,10 @@ const RESOURCE_SCHEMAS = {
   servers: [
     { name: 'name', header: 'hostname' },
     { name: 'provider_name_human_readable', header: 'provider' },
+    { name: 'credential' },
+    { name: 'region' },
     { name: 'ip_address' },
+    { name: 'ssh_port' },
     { name: 'last_action_status' },
   ],
   'network-rules': [
@@ -97,12 +106,15 @@ const RESOURCE_SCHEMAS = {
   networks: [
     { name: 'name' },
     { name: 'provider_name_human_readable', header: 'provider' },
+    { name: 'credential' },
     { name: 'region' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
     { name: 'last_action_status' },
   ],
   subnets: [
     { name: 'name' },
+    { name: 'provider_name_human_readable', header: 'provider' },
+    { name: 'credential' },
     { name: 'region', header: 'region / zone' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
     { name: 'type' },
@@ -115,14 +127,6 @@ const RESOURCE_SCHEMAS = {
   members: [
     { name: 'name' },
     { name: 'email' },
-  ],
-  'cloud-providers': [
-    { name: 'name' },
-    { name: 'provider_name_human_readable', header: 'provider' },
-  ],
-  'source-providers': [
-    { name: 'name' },
-    { name: 'provider_name_human_readable', header: 'provider' },
   ],
   invitations: [
     { name: 'email' },
@@ -167,9 +171,7 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'daemons',
   ],
   servers: [
-    'region',
     'os_version_code',
-    'port',
     'max_parallel_actions',
     'status',
   ],
@@ -212,7 +214,9 @@ const RESOURCE_FIELDS = Object.entries(RESOURCE_SCHEMAS).reduce(
   ) => ({
     ...resourceDetailsSection,
     [resourceTypePlural]: [
-      ...fields.map(({ name }) => name),
+      ...fields
+        .map(({ name }) => name)
+        .filter((name) => name !== 'last_action_status'),
       ...(isObjectKeyValidator(RESOURCE_DETAILS_EXTRA_FIELDS)(
         resourceTypePlural
       )

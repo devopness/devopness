@@ -98,7 +98,7 @@ function RemoveForm({
     },
     mode: 'onSubmit',
   })
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const [
     error,
     setError,
@@ -162,11 +162,12 @@ function RemoveForm({
   ]
 
   const onSubmit = () => {
-    type OnSuccess = NonNullable<Parameters<typeof remove>['1']>
-    type OnError = NonNullable<Parameters<typeof remove>['2']>
-    const onSuccess: OnSuccess = (response) => {
+    const onSuccess: NonNullable<Parameters<typeof remove>[1]> = (response) => {
       const actionId = response?.actionId
-      notifySuccess(`${resourceHumanReadable}: ${resourceName} removed`)
+      triggerNotification({
+        resourceType: formatTextToSingular(resourceTypeFromParams),
+        operation: 'remove',
+      })
       if (isValidAction(actionId))
         navigate(
           joinPaths([
@@ -186,7 +187,9 @@ function RemoveForm({
           )
         )
     }
-    const onError: OnError = (response: any) => {
+    const onError: NonNullable<Parameters<typeof remove>[2]> = (
+      response: any
+    ) => {
       setError(response)
     }
     const isToDestroyServerDisk =

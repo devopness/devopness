@@ -1,4 +1,5 @@
-import { createAction, CreateActionProps } from '../../../helpers/redux'
+import type { CreateActionProps } from '../../../helpers/redux'
+import { createAction } from '../../../helpers/redux'
 
 const duckNamePrefix = 'STATIC'
 
@@ -14,10 +15,6 @@ export const FETCH_SERVICE_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_SERVICE_OPTI
 export const FETCH_SERVER_OPTIONS = `${duckNamePrefix}/FETCH_SERVER_OPTIONS`
 export const FETCH_SERVER_OPTIONS_SUCCESS = `${duckNamePrefix}/FETCH_SERVER_OPTIONS_SUCCESS`
 export const FETCH_SERVER_OPTIONS_ERROR = `${duckNamePrefix}/FETCH_SERVER_OPTIONS_ERROR`
-
-export const FETCH_CLOUD_PROVIDERS = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS`
-export const FETCH_CLOUD_PROVIDERS_SUCCESS = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_SUCCESS`
-export const FETCH_CLOUD_PROVIDERS_ERROR = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_ERROR`
 
 export const FETCH_CLOUD_PROVIDERS_SERVICE = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_SERVICE`
 export const FETCH_CLOUD_PROVIDERS_SERVICE_SUCCESS = `${duckNamePrefix}/FETCH_CLOUD_PROVIDERS_SERVICE_SUCCESS`
@@ -47,14 +44,6 @@ export const fetchServiceOptionsSuccess = createAction(
 )
 export const fetchServiceOptionsError = createAction(
   FETCH_SERVICE_OPTIONS_ERROR
-)
-
-export const fetchCloudProviders = createAction(FETCH_CLOUD_PROVIDERS)
-export const fetchCloudProvidersSuccess = createAction(
-  FETCH_CLOUD_PROVIDERS_SUCCESS
-)
-export const fetchCloudProvidersError = createAction(
-  FETCH_CLOUD_PROVIDERS_ERROR
 )
 
 export const fetchCloudProviderService = createAction(

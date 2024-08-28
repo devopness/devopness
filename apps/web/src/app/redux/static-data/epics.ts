@@ -2,21 +2,19 @@
  * This duck epic will implement actions polling to get events updates of any
  * entity running on the server.
  */
-import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
+import type { ActionsObservable } from 'redux-observable'
+import { ofType, combineEpics } from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { staticData } from '../../../services/devopness'
+import type { Actions } from './constants'
 import {
-  Actions,
   FETCH_ENVIRONMENT_OPTIONS,
   FETCH_SERVICE_OPTIONS,
-  FETCH_CLOUD_PROVIDERS,
   fetchEnvironmentOptionsSuccess,
   fetchEnvironmentOptionsError,
   fetchServiceOptionsSuccess,
   fetchServiceOptionsError,
-  fetchCloudProvidersError,
-  fetchCloudProvidersSuccess,
   FETCH_CLOUD_PROVIDERS_SERVICE,
   FETCH_CLOUD_PROVIDERS_SERVICE_REGIONS,
   fetchCloudProviderServiceSuccess,
@@ -27,9 +25,9 @@ import {
   fetchPermissionsSuccess,
   fetchPermissionsError,
 } from './constants'
-import { ActionProps } from './reducer'
+import type { ActionProps } from './reducer'
 
-export const fetchEnvironmentOptions = (action$: ActionsObservable<Actions>) =>
+const fetchEnvironmentOptions = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(FETCH_ENVIRONMENT_OPTIONS),
     mergeMap<ActionProps, any>(() =>
@@ -40,7 +38,7 @@ export const fetchEnvironmentOptions = (action$: ActionsObservable<Actions>) =>
     )
   )
 
-export const fetchServiceOptions = (action$: ActionsObservable<Actions>) =>
+const fetchServiceOptions = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(FETCH_SERVICE_OPTIONS),
     mergeMap<ActionProps, any>(() =>
@@ -51,20 +49,7 @@ export const fetchServiceOptions = (action$: ActionsObservable<Actions>) =>
     )
   )
 
-export const fetchCloudProviders = (action$: ActionsObservable<Actions>) =>
-  action$.pipe(
-    ofType(FETCH_CLOUD_PROVIDERS),
-    mergeMap<ActionProps, any>(() =>
-      staticData.listCloudProviders(
-        fetchCloudProvidersSuccess,
-        fetchCloudProvidersError
-      )
-    )
-  )
-
-export const fetchCloudProviderService = (
-  action$: ActionsObservable<Actions>
-) =>
+const fetchCloudProviderService = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(FETCH_CLOUD_PROVIDERS_SERVICE),
     mergeMap<ActionProps, any>((action) =>
@@ -76,7 +61,7 @@ export const fetchCloudProviderService = (
     )
   )
 
-export const fetchCloudProviderServiceRegions = (
+const fetchCloudProviderServiceRegions = (
   action$: ActionsObservable<Actions>
 ) =>
   action$.pipe(
@@ -91,7 +76,7 @@ export const fetchCloudProviderServiceRegions = (
     )
   )
 
-export const fetchPermissions = (action$: ActionsObservable<Actions>) =>
+const fetchPermissions = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(FETCH_PERMISSIONS),
     mergeMap<ActionProps, any>(() =>
@@ -99,10 +84,16 @@ export const fetchPermissions = (action$: ActionsObservable<Actions>) =>
     )
   )
 
+export {
+  fetchEnvironmentOptions,
+  fetchServiceOptions,
+  fetchCloudProviderService,
+  fetchCloudProviderServiceRegions,
+  fetchPermissions,
+}
 export default combineEpics(
   fetchEnvironmentOptions,
   fetchServiceOptions,
-  fetchCloudProviders,
   fetchCloudProviderService,
   fetchCloudProviderServiceRegions,
   fetchPermissions

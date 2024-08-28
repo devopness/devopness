@@ -91,7 +91,7 @@ function MutateDaemon() {
         environmentId: int(params.environmentId),
         name: data.name,
         command: data.command,
-        working_directory: data.working_directory,
+        working_directory: data.working_directory ?? '',
         process_count: data.process_count,
         run_as_user: data.run_as_user.value,
         application_id:

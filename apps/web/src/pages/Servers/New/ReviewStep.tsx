@@ -1,9 +1,9 @@
 import React, { Fragment, useEffect, useMemo, useState } from 'react'
-import { useFormContext } from 'react-hook-form'
 import type { Column } from 'react-table'
 
-import type { SpecificationsStepProps } from './New.types'
-import { ProvidersAcronym } from './New.types'
+import { SdkModels } from '@devopness/sdk-js'
+
+import type { FormData } from '.'
 import { Grid } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
 import { Text } from 'src/components/Forms'
@@ -13,9 +13,16 @@ import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
+import {
+  resourceTypeHumanReadable as label,
+  resourceTypeToBackgroundColor,
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironments } from 'src/redux/environments'
 
 interface ProviderListActionProps {
@@ -30,30 +37,30 @@ interface ProviderListActionProps {
 const defaultSelfHostListActions: ProviderListActionProps[] = [
   {
     id: 2,
-    icon: 'server',
-    iconColor: getColor('tailwind.blue.500'),
-    provider: 'Servers',
+    icon: resourceTypeToIcon.server,
+    iconColor: getColor(resourceTypeToColor.server),
+    provider: label.servers,
     type: 'Setup',
   },
   {
     id: 3,
-    icon: 'security',
-    iconColor: getColor('tailwind.orange.500'),
-    provider: 'Network rules',
+    icon: resourceTypeToIcon['network-rule'],
+    iconColor: getColor(resourceTypeToColor['network-rule']),
+    provider: label.networkRules,
     type: 'Add SSH Port 22',
   },
   {
     id: 4,
-    icon: 'security',
-    iconColor: getColor('tailwind.orange.500'),
-    provider: 'Network rules',
+    icon: resourceTypeToIcon['network-rule'],
+    iconColor: getColor(resourceTypeToColor['network-rule']),
+    provider: label.networkRules,
     type: 'Add HTTP 80',
   },
   {
     id: 5,
-    icon: 'security',
-    iconColor: getColor('tailwind.orange.500'),
-    provider: 'Network rules',
+    icon: resourceTypeToIcon['network-rule'],
+    iconColor: getColor(resourceTypeToColor['network-rule']),
+    provider: label.networkRules,
     type: 'Add HTTPS 443',
   },
 ]
@@ -61,49 +68,49 @@ const defaultSelfHostListActions: ProviderListActionProps[] = [
 const defaultProviderListActions: ProviderListActionProps[] = [
   {
     id: 1,
-    icon: 'server',
-    iconColor: getColor('tailwind.blue.500'),
-    provider: 'Servers',
+    icon: resourceTypeToIcon.server,
+    iconColor: getColor(resourceTypeToColor.server),
+    provider: label.servers,
     type: 'Provision',
   },
   {
     id: 2,
-    icon: 'server',
-    iconColor: getColor('tailwind.blue.500'),
-    provider: 'Servers',
+    icon: resourceTypeToIcon.server,
+    iconColor: getColor(resourceTypeToColor.server),
+    provider: label.servers,
     type: 'Provision-check',
   },
   {
     id: 3,
-    icon: 'server',
-    iconColor: getColor('tailwind.blue.500'),
-    provider: 'Servers',
+    icon: resourceTypeToIcon.server,
+    iconColor: getColor(resourceTypeToColor.server),
+    provider: label.servers,
     type: 'Setup',
   },
   {
     id: 4,
-    icon: 'security',
-    iconColor: getColor('tailwind.orange.500'),
-    provider: 'Network rules',
+    icon: resourceTypeToIcon['network-rule'],
+    iconColor: getColor(resourceTypeToColor['network-rule']),
+    provider: label.networkRules,
     type: 'Add SSH Port 22',
   },
   {
     id: 5,
-    icon: 'security',
-    iconColor: getColor('tailwind.orange.500'),
-    provider: 'Network rules',
+    icon: resourceTypeToIcon['network-rule'],
+    iconColor: getColor(resourceTypeToColor['network-rule']),
+    provider: label.networkRules,
     type: 'Add HTTP 80',
   },
   {
     id: 6,
-    icon: 'security',
-    iconColor: getColor('tailwind.orange.500'),
-    provider: 'Network rules',
+    icon: resourceTypeToIcon['network-rule'],
+    iconColor: getColor(resourceTypeToColor['network-rule']),
+    provider: label.networkRules,
     type: 'Add HTTPS 443',
   },
 ]
 
-function ReviewStep({ provider }: SpecificationsStepProps) {
+function ReviewStep() {
   const [
     providerListActions,
     setProviderListActions,
@@ -111,19 +118,23 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
 
   const { openedEnvironment } = useEnvironments()
 
-  const { watch } = useFormContext()
+  const {
+    credential_provider: credentialProvider,
+    ip_address: ipAddress,
+    ssh_port: sshPort,
+    instance,
+    region,
+    hostname,
+    storage_size: storageSize,
+    network,
+    subnet,
+    server_os: serverOs,
+    os_version_code: osVersionCode,
+  } = useFormValues<FormData>()
+  const provider = credentialProvider?.value as
+    | `${SdkModels.StaticCloudProviderCode}`
+    | undefined
 
-  const provisionSettings = watch('provision_settings')
-  const ipAddress = watch('ip_address')
-  const sshPort = watch('ssh_port')
-  const watchServerOs = watch('serverOs')
-  const watchOsVersion = watch('os_version_code')
-  const instance = watch('instance')
-  const region = watch('region')
-  const hostname = watch('hostname')
-  const storageSize = watch('storage_size')
-  const network = watch('network')
-  const subnet = watch('subnet')
   const headerInformation = useMemo(
     () => ({
       hostname: hostname || EMPTY_CONTENT,
@@ -132,13 +143,6 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
     [
       hostname,
       openedEnvironment.data,
-    ]
-  )
-
-  const serverOs = useMemo(
-    () => watchServerOs?.value || EMPTY_CONTENT,
-    [
-      watchServerOs,
     ]
   )
 
@@ -155,9 +159,9 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
   )
 
   const nameIconProvider = useMemo(() => {
-    if (provider === ProvidersAcronym.SELF_HOSTED) return 'server'
-    if (provider === ProvidersAcronym.AWS) return 'aws'
-    if (provider === ProvidersAcronym.DIGITAL_OCEAN) return 'digitalocean'
+    if (provider === SdkModels.StaticCloudProviderCode.SelfHosted)
+      return 'server'
+    return provider ?? ''
   }, [
     provider,
   ])
@@ -212,7 +216,8 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
   ]
 
   useEffect(() => {
-    const isSelfHosted = provider === ProvidersAcronym.SELF_HOSTED
+    const isSelfHosted =
+      provider === SdkModels.StaticCloudProviderCode.SelfHosted
     const listActions = isSelfHosted
       ? defaultSelfHostListActions
       : defaultProviderListActions
@@ -225,93 +230,91 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
   return (
     <>
       <Text
-        title="Review server launch actions details"
+        title={`Review ${label.server} launch actions details`}
         subTitle={`
           Check your settings and also know what actions Devopness will perform
-          on your server.
+          on your ${label.server}.
         `}
       />
       <ReviewBoxComponent>
         <ReviewContentComponent
           content={`Hostname: ${headerInformation.hostname}`}
-          icon="server"
-          iconBackgroundColor={getColor('tailwind.blue.500')}
-          iconColor={getColor('white')}
+          icon={resourceTypeToIcon.server}
+          iconBackgroundColor={getColor(resourceTypeToColor.server)}
+          iconColor={getColor(resourceTypeToBackgroundColor.server)}
           fontWeightBold
         />
         <ReviewContentComponent
-          content={`Environment: ${headerInformation.environment}`}
-          icon="cubes"
-          iconBackgroundColor={getColor('tailwind.orange.600')}
-          iconColor={getColor('white')}
+          content={`${label.environment}: ${headerInformation.environment}`}
+          icon={resourceTypeToIcon.environment}
+          iconBackgroundColor={getColor(resourceTypeToColor.environment)}
+          iconColor={getColor(resourceTypeToBackgroundColor.environment)}
           fontWeightBold
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ConditionalComponent
-          condition={
-            provider === ProvidersAcronym.DIGITAL_OCEAN ||
-            provider === ProvidersAcronym.AWS ||
-            provider === ProvidersAcronym.GCP
-          }
+          condition={provider !== SdkModels.StaticCloudProviderCode.SelfHosted}
         >
           <ReviewContentComponent
-            content={`Cloud provider: ${
-              provisionSettings?.label || EMPTY_CONTENT
+            content={`${label.cloudProvider}: ${
+              credentialProvider?.label || EMPTY_CONTENT
             }`}
             icon={nameIconProvider}
-            iconColor={getColor('gray')}
+            iconColor={getColor('tailwind.slate.400')}
           />
           <ReviewContentComponent
             content={`Region: ${providers.region}`}
             icon="mapPinLine"
-            iconColor={getColor('gray')}
+            iconColor={getColor('tailwind.slate.400')}
           />
           <ReviewContentComponent
-            content={`Network: ${network?.value?.name || 'default'}`}
-            icon="network"
-            iconColor={getColor('gray')}
+            content={`${label.network}: ${(network?.value !== 'add-network' && network?.value?.name) || 'default'}`}
+            icon={resourceTypeToIcon.network}
+            iconColor={getColor('tailwind.slate.400')}
           />
           <ReviewContentComponent
-            content={`Subnet: ${subnet?.value?.name || 'default'}`}
-            icon="subnet"
-            iconColor={getColor('gray')}
+            content={`${label.subnet}: ${(subnet?.value !== 'add-subnet' && subnet?.value?.name) || 'default'}`}
+            icon={resourceTypeToIcon.subnet}
+            iconColor={getColor('tailwind.slate.400')}
           />
           <ReviewContentComponent
             content={`Instance: ${providers.instance}`}
-            icon="server"
-            iconColor={getColor('gray')}
+            icon={resourceTypeToIcon.server}
+            iconColor={getColor('tailwind.slate.400')}
           />
           <ReviewContentComponent
             content={`Details: ${providers.details}`}
             icon="storage"
-            iconColor={getColor('gray')}
+            iconColor={getColor('tailwind.slate.400')}
           />
-          <ConditionalComponent condition={provider === ProvidersAcronym.AWS}>
+          <ConditionalComponent
+            condition={provider === SdkModels.StaticCloudProviderCode.Aws}
+          >
             <ReviewContentComponent
               content={`Disk size EBS: ${storageSize}GB`}
               icon="plusCircle"
-              iconColor={getColor('gray')}
+              iconColor={getColor('tailwind.slate.400')}
             />
           </ConditionalComponent>
         </ConditionalComponent>
         <ConditionalComponent
-          condition={provider === ProvidersAcronym.SELF_HOSTED}
+          condition={provider === SdkModels.StaticCloudProviderCode.SelfHosted}
         >
           <ReviewContentComponent
             content={`Public IP Address: ${ipAddress}`}
             icon="mapPinLine"
-            iconColor={getColor('gray')}
+            iconColor={getColor('tailwind.slate.400')}
           />
           <ReviewContentComponent
             content={`SSH Port: ${sshPort}`}
             icon="outlineSafety"
-            iconColor={getColor('gray')}
+            iconColor={getColor('tailwind.slate.400')}
           />
         </ConditionalComponent>
         <ReviewContentComponent
-          content={`Server OS: ${watchServerOs?.label} ${watchOsVersion?.label}`}
-          icon={watchServerOs?.icon}
+          content={`${label.server} OS: ${serverOs?.label} ${osVersionCode?.label}`}
+          icon={serverOs?.icon}
         />
       </ReviewBoxComponent>
 
@@ -319,7 +322,7 @@ function ReviewStep({ provider }: SpecificationsStepProps) {
         <Table<ProviderListActionProps>
           columns={columns}
           data={providerListActions}
-          hoverColor={getColor('background')}
+          hoverColor={getColor('tailwind.indigo.10')}
         />
       </TableWrapper>
     </>

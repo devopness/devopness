@@ -6,8 +6,8 @@ import type {
 } from 'src/constants/resourceTypes'
 import type { Params } from 'src/constants/routes'
 import { useApplications } from 'src/services/hooks/applications'
-import { useCloudProviders } from 'src/services/hooks/cloudProviders'
 import { useConfigFiles } from 'src/services/hooks/configFiles'
+import { useCredentials } from 'src/services/hooks/credentials'
 import { useCronJobs } from 'src/services/hooks/cronJobs'
 import { useDaemons } from 'src/services/hooks/daemon/daemonList'
 import { useEnvironments } from 'src/services/hooks/environments'
@@ -19,7 +19,6 @@ import { useProjects } from 'src/services/hooks/projects'
 import { useRoles } from 'src/services/hooks/roles'
 import { useServers } from 'src/services/hooks/servers'
 import { useServices } from 'src/services/hooks/services'
-import { useSourceProviders } from 'src/services/hooks/sourceProviders'
 import { useSshKeys } from 'src/services/hooks/sshKeys'
 import { useSslCertificates } from 'src/services/hooks/sslCertificate'
 import { useSubnets } from 'src/services/hooks/subnet'
@@ -91,20 +90,6 @@ const useResourceList = ({
     page: currentPage,
     options: options as NonNullable<
       Parameters<typeof useProjects>[0]
-    >['options'],
-  })
-  const cloudProvidersHook = useCloudProviders({
-    shouldFetch: !!checkResource(resourceType, 'cloud-providers', true),
-    page: currentPage,
-    options: options as NonNullable<
-      Parameters<typeof useCloudProviders>[0]
-    >['options'],
-  })
-  const sourceProvidersHook = useSourceProviders({
-    shouldFetch: !!checkResource(resourceType, 'source-providers', true),
-    page: currentPage,
-    options: options as NonNullable<
-      Parameters<typeof useSourceProviders>[0]
     >['options'],
   })
   const applicationsHook = useApplications({
@@ -231,13 +216,16 @@ const useResourceList = ({
     page: currentPage,
     options: options as Parameters<typeof useSslCertificates>[0]['options'],
   })
+  const credentialsHook = useCredentials({
+    environmentId: checkResource(resourceType, 'credentials', environmentId),
+    page: currentPage,
+    options: options as Parameters<typeof useCredentials>[0]['options'],
+  })
 
   return {
     projects: projectsHook,
     'user-team-invitations': userTeamInvitationsHook,
     invitations: teamInvitationsHook,
-    'cloud-providers': cloudProvidersHook,
-    'source-providers': sourceProvidersHook,
     applications: applicationsHook,
     cronjobs: cronjobsHook,
     daemons: daemonsHook,
@@ -257,6 +245,7 @@ const useResourceList = ({
     files: filesHook,
     'virtual-hosts': virtualHostsHook,
     'ssl-certificates': sslCertificatesHook,
+    credentials: credentialsHook,
   } satisfies {
     [key in UseResourceListResourceType]: ResourceHook
   }

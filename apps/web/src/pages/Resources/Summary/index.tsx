@@ -20,6 +20,7 @@ import {
   ResourceStack,
   ResourceStatus,
   ResourceLastActionStatus,
+  ResourceCredential,
   getResourceId,
   getResourceProjectId,
   getResourceTeam,
@@ -53,7 +54,6 @@ import { Redirect } from 'src/utils/router-redirect'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
-import { capitalize } from 'lodash'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
@@ -63,8 +63,6 @@ type ResourcesSummaryPageParams = Pick<
 >
 
 const USER_EXCLUSIVE_RESOURCES = [
-  'cloud-providers',
-  'source-providers',
   'user-team-invitations',
   'projects',
 ] as const satisfies Array<keyof ReturnType<typeof useResourceList>>
@@ -112,7 +110,7 @@ function ResourcesSummary() {
   })
   const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
     useIsProjectOwner()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { isAccepting, accept } = useTeamInvitation()
   const [
     formError,
@@ -125,7 +123,10 @@ function ResourcesSummary() {
     accept(
       invitationId,
       () => {
-        notifySuccess('Invite accepted')
+        triggerNotification({
+          resourceType: 'user-team-invitation',
+          operation: 'accept',
+        })
         navigate(
           joinPaths([
             '/',
@@ -272,6 +273,7 @@ function ResourcesSummary() {
       current_version: ResourceCurrentVersion(fields),
       repository: ResourceRepository(fields),
       provider_name_human_readable: ResourceProvider(fields),
+      credential: ResourceCredential(fields),
       command: ResourceCommand(fields),
       region: ResourceRegion(fields),
       region_zone: ResourceRegion(fields),

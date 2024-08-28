@@ -1,106 +1,60 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import type { StepDetails } from '../New.types'
-import { ProvidersAcronym } from '../New.types'
-import { useProjects } from 'src/app/redux/projects'
-import { useStaticData } from 'src/app/redux/static-data'
-import { Input, Label, Text } from 'src/components/Forms'
-import { getRandomCharacters } from 'src/helpers/random'
-import { useEnvironments } from 'src/redux/environments'
-import { servers } from 'src/services/devopness'
+import { SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
 
-export const selfHostedStepDetails: StepDetails = {
+import type { ProvisionSettingsStepFormData } from './ProviderProvisionSettingsForm'
+import { Input, Label, Text } from 'src/components/Forms'
+import type { RouteParams } from 'src/constants/routes'
+import { useFormValues } from 'src/hooks/useFormValues'
+import type { StepDetails } from 'src/pages/Servers/New'
+import { useCredentialSettings } from 'src/services/hooks/credentials'
+import int from 'src/utils/int'
+import { isDefined } from 'src/utils/type-guards'
+
+const selfHostedStepDetails = {
   label: 'Custom',
   validateFields: [
     'ip_address',
     'ssh_port',
   ],
-}
+} as const satisfies StepDetails
 
-const SelfHostedForm = () => {
-  const providerName = ProvidersAcronym.SELF_HOSTED
-  const { openedProject } = useProjects()
-  const { openedEnvironment } = useEnvironments()
-  const { fetchCloudProviderService, staticData } = useStaticData()
+type SelfHostedStepFormData = {
+  ip_address: string
+  ssh_port: number
+} & Pick<ProvisionSettingsStepFormData, 'cloud_service'>
 
-  const { formState, register, setValue, watch } = useFormContext()
+const DEFAULT_SSH_PORT = 22
 
-  const watchServername = watch('servername', '')
-  const watchCloudService = watch('cloud_service')
+function SelfHostedForm() {
+  const { formState, register, setValue } = useFormContext()
 
-  const providerSettings = useMemo(() => {
-    const { providers } = staticData.cloudProviders
+  const { cloud_service: cloudService } =
+    useFormValues<SelfHostedStepFormData>()
+  const { environmentId } = useParams<Pick<RouteParams, 'environmentId'>>()
+  const { credentialCloudService } = useCredentialSettings({
+    environmentId: int(environmentId),
+    provider: SdkModels.StaticCloudProviderCode.SelfHosted,
+    resourceType: 'server',
+  })
 
-    if (Array.isArray(providers)) {
-      return providers.find((provider) => provider.code === providerName)
-    }
-  }, [
-    staticData.cloudProviders.providers,
-    providerName,
-  ])
-
-  const handleSetValue = (fieldName: string, value: string | number) => {
-    setValue(fieldName, value, { shouldValidate: true })
+  if (
+    isDefined(credentialCloudService) &&
+    credentialCloudService?.code !== cloudService?.value
+  ) {
+    setValue('cloud_service', {
+      label: credentialCloudService.name,
+      value: credentialCloudService.code,
+    })
   }
-
-  const handleServerNameGenerator = () => {
-    if (openedProject.data?.name && openedEnvironment.data?.name) {
-      const randomCharacters = getRandomCharacters('charactersAndNumbers')
-      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCharacters}`
-      handleSetValue('servername', newServerName)
-    }
-  }
-
-  const handleChangeHostName = (serverName: string) => {
-    const convertToHostname = servers.convertToHostname(serverName)
-    handleSetValue('hostname', convertToHostname)
-  }
-
-  useEffect(() => {
-    if (watchCloudService?.value) {
-      fetchCloudProviderService(watchCloudService.value)
-    }
-  }, [
-    watchCloudService,
-  ])
-
-  useEffect(() => {
-    if (watchServername !== null) {
-      handleChangeHostName(watchServername)
-    }
-  }, [
-    watchServername,
-  ])
-
-  useEffect(() => {
-    if (openedProject.data?.name && openedEnvironment.data?.name) {
-      handleServerNameGenerator()
-    }
-  }, [
-    openedProject.data,
-    openedEnvironment.data,
-  ])
-
-  useEffect(() => {
-    if (
-      providerSettings &&
-      providerSettings.cloud_services &&
-      providerSettings.cloud_services.length > 0
-    ) {
-      const availableCloudService = providerSettings.cloud_services[0]
-      setValue('cloud_service', {
-        label: availableCloudService.name,
-        value: availableCloudService.code,
-      })
-    }
-  }, [
-    providerSettings,
-  ])
 
   useEffect(() => {
     register('cloud_service')
-  }, [])
+  }, [
+    register,
+  ])
 
   return (
     <>
@@ -122,7 +76,6 @@ const SelfHostedForm = () => {
 
       <Label
         value="SSH Port"
-        help
         helpValue={`
           The network port used by the SSH service running on the server. Usually port 22.
         `}
@@ -131,7 +84,7 @@ const SelfHostedForm = () => {
         type="number"
         removeArrows
         name="ssh_port"
-        defaultValue={22}
+        defaultValue={DEFAULT_SSH_PORT}
         error={formState.errors?.ssh_port}
         inputref={register({ required: true })}
       />
@@ -139,4 +92,6 @@ const SelfHostedForm = () => {
   )
 }
 
+export type { SelfHostedStepFormData }
+export { selfHostedStepDetails }
 export default SelfHostedForm

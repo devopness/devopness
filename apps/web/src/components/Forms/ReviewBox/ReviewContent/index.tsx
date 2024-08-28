@@ -8,13 +8,13 @@ import {
 } from './styled'
 import FlexContainer from 'src/components/Container/Flex'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { IconType as Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 
 interface ReviewContentProps {
   content: string | JSX.Element
   fontWeightBold?: boolean
-  icon?: IconType
+  icon?: Icon | Omit<string, Icon>
   iconBackgroundColor?: string
   iconColor?: string
   iconSize?: number
@@ -41,7 +41,7 @@ function ReviewContentComponent({
     >
       {icon && (
         <ContentIcon backgroundColor={iconBackgroundColor}>
-          {iconLoader(icon, iconSize, iconColor)}
+          {iconLoader(icon as Icon, iconSize, iconColor)}
         </ContentIcon>
       )}
       <FlexContainer

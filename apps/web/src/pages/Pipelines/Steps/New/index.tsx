@@ -23,12 +23,9 @@ interface NewPipelineFormProps {
   navigate: NavigateFn
 }
 
-const NewPipelineStepForm = ({
-  pipelineId,
-  navigate,
-}: NewPipelineFormProps) => {
+function NewPipelineStepForm({ pipelineId, navigate }: NewPipelineFormProps) {
   const { register, formState, handleSubmit, setError } = useForm()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { modify, mutate, isUpdating } = usePipeline(null)
   const [
     formError,
@@ -50,7 +47,7 @@ const NewPipelineStepForm = ({
         ...newStep,
       },
       () => {
-        notifySuccess('New pipeline step added')
+        triggerNotification({ resourceType: 'step', operation: 'add' })
         mutate()
         backToPipelineStepList()
       },

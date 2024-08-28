@@ -51,7 +51,7 @@ interface StepperDataProps<T extends FieldValues> {
    * This property, which receives a list of field names that make up part of
    * each step of the form, is used to validate the fields for each step.
    */
-  validateFields: FieldName<T>[]
+  validateFields: readonly FieldName<T>[]
 }
 
 interface StepFormProps<T extends FieldValues> {

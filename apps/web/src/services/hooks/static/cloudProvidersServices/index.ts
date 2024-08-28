@@ -1,4 +1,4 @@
-import type { SdkModels, ApiResponse } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -13,16 +13,24 @@ const fetcher = async (
     cloudProviderServiceCode
   )
 
+/**
+ * @deprecated use hook `useCredentialSettings().credentialCloudService` instead
+ *
+ * @see src/services/hooks/credentials/credentialSettings.ts:useCredentialSettings
+ * @see src/pages/Servers/New/Forms/ProviderServerOS.tsx
+ * @see src/pages/Servers/New/Forms/ProviderProvisionSettingsForm.tsx
+ * @see {@link https://devopness.atlassian.net/browse/DVN-9971 | DVN-9971}
+ */
 function useStaticCloudProviderServices(
   cloudProviderServiceCode:
-    | SdkModels.ServerCloudServiceCode
-    | SdkModels.CloudProviderServiceCode
+    | `${SdkModels.CloudProviderServiceCode}`
+    | Omit<string, `${SdkModels.CloudProviderServiceCode}`>
     | undefined,
   key = 'static/cloud-providers-services',
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) {
   const { data, error, isValidating } = useSWR<
-    ApiResponse<SdkModels.CloudProviderService>
+    Awaited<ReturnType<typeof fetcher>>
   >(
     handleFetchSWR(Boolean(cloudProviderServiceCode), [
       cloudProviderServiceCode,

@@ -18,6 +18,7 @@ import {
   formatResourceTypePluralToSingular,
   resourceTypeToColor,
   resourceTypeToIcon,
+  SELF_HOSTED_SERVER_ICON_COLOR,
 } from 'src/constants/resourceTypes'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
@@ -221,41 +222,6 @@ function ResourceCurrentVersion(resource: UseResourceListData[number]) {
   )
 }
 
-function ResourceRepository(resource: UseResourceListData[number]) {
-  if (!('repository' in resource)) {
-    return undefined
-  }
-
-  if (
-    !(isDefined(resource.repository) && isDefined(resource.source_provider))
-  ) {
-    return undefined
-  }
-
-  return (
-    <CellWrapper
-      icon={resource.source_provider.provider}
-      value={
-        <Tooltip
-          title={resource.repository}
-          enableOnlyWithEllipsisPoints
-        >
-          <Link
-            target="_blank"
-            style={{
-              wordBreak: 'break-all',
-            }}
-            isExternalUrl
-            to={`https://${resource.source_provider.provider}.com/${resource.repository}`}
-          >
-            {resource.repository}
-          </Link>
-        </Tooltip>
-      }
-    />
-  )
-}
-
 function ResourceProvider(resource: UseResourceListData[number]) {
   if ('provider_name' in resource) {
     return (
@@ -264,7 +230,7 @@ function ResourceProvider(resource: UseResourceListData[number]) {
           ? iconLoader(
               resource.provider_name,
               12,
-              getColor('tailwind.blue.950')
+              getColor(SELF_HOSTED_SERVER_ICON_COLOR)
             )
           : iconLoader(
               resource.provider_name as `${SdkModels.CloudProviderCode}`
@@ -274,20 +240,10 @@ function ResourceProvider(resource: UseResourceListData[number]) {
   }
 
   if ('provider' in resource) {
+    const { code_human_readable: providerName, code: iconName } =
+      resource.provider
     return (
-      <CellWrapper value={resource.provider_human_readable}>
-        {iconLoader(resource.provider)}
-      </CellWrapper>
-    )
-  }
-
-  if ('cloud_provider' in resource) {
-    return (
-      <CellWrapper value={resource.cloud_provider.name}>
-        {iconLoader(
-          resource.cloud_provider.code as `${SdkModels.CloudProviderCode}`
-        )}
-      </CellWrapper>
+      <CellWrapper value={providerName}>{iconLoader(iconName)}</CellWrapper>
     )
   }
 
@@ -329,6 +285,12 @@ function resourceSummaryToDetails<
 
   return <DetailsContent {...status} />
 }
+
+const ResourceCredential = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('credential', resource as any)
+
+const ResourceRepository = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('repository', resource as any)
 
 const ResourceLastActionStatus = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('last_action_status', resource as any)
@@ -407,6 +369,7 @@ export {
   ResourceLastActionStatus,
   ResourceSslCertificate,
   ResourceVirtualHosts,
+  ResourceCredential,
   EnvironmentTypeHumanReadable,
   ResourceCreatedByUser,
   getResourceId,

@@ -1,164 +1,137 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
+import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import type { SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
+
 import { FieldWrapper, MultipleFieldWrapper } from '../styled'
-import { useProjects } from 'src/app/redux/projects'
-import { useStaticData } from 'src/app/redux/static-data'
+import type { OptionProps } from 'src/components/Forms'
 import { Input, Label, Select, Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import { getRandomCharacters } from 'src/helpers/random'
-import { useEnvironments } from 'src/redux/environments'
+import { useFormValues } from 'src/hooks/useFormValues'
 import { servers } from 'src/services/devopness'
-import useServerOptions from 'src/services/hooks/serverOptions'
+import { useCredentialSettings } from 'src/services/hooks/credentials'
+import useEnvironment from 'src/services/hooks/environment'
+import useProject from 'src/services/hooks/project'
+import int from 'src/utils/int'
 import { textDefinitions } from 'src/utils/text-definitions'
 
-interface ProviderServerOSProps {
-  providerName: string
+import type { FormData } from '..'
+
+import { isDefined } from 'src/utils/type-guards'
+
+type ServerOsStepFormData = {
+  server_os: NestedValue<OptionProps<string>>
+  name: string
+  hostname: string
+  os_version_code: NestedValue<OptionProps<SdkModels.CloudOsVersionCode>>
 }
 
-function ProviderServerOS({ providerName }: ProviderServerOSProps) {
-  const { formState, register, control, setValue, watch, getValues } =
-    useFormContext()
-  const { openedProject } = useProjects()
-  const { openedEnvironment } = useEnvironments()
-  const { staticData } = useStaticData()
-  const cloudService = getValues('cloud_service')?.value
-  const { serverOptions } = useServerOptions(cloudService)
+const SERVER_NAME_RANDOM_SUFFIX = getRandomCharacters('charactersAndNumbers')
 
-  const providerSettings = useMemo(() => {
-    const { providers } = staticData.cloudProviders
+function ProviderServerOS() {
+  const { projectId, environmentId } =
+    useParams<Pick<RouteParams, 'projectId' | 'environmentId'>>()
 
-    if (Array.isArray(providers)) {
-      return providers.find((provider) => provider.code === providerName)
-    }
-  }, [
-    staticData.cloudProviders.providers,
-  ])
+  const { formState, register, control, setValue } = useFormContext()
+  const {
+    credential_provider: credentialProvider,
+    name: serverName,
+    server_os: serverOs,
+    cloud_service: cloudService,
+  } = useFormValues<FormData>()
 
-  const handleSetValue = (fieldName: string, value: string | number) => {
-    setValue(fieldName, value, { shouldValidate: true })
+  const { credentialCloudService } = useCredentialSettings({
+    environmentId: int(environmentId),
+    provider: credentialProvider?.value,
+    resourceType: 'server',
+  })
+  const { data: project } = useProject(int(projectId))
+  const { data: environment } = useEnvironment(int(environmentId))
+
+  const operatingSystemList =
+    credentialCloudService?.resource_types?.find(
+      ({ devopness_resource_type }) => devopness_resource_type === 'server'
+    )?.os ?? []
+  const supportedOsVersions =
+    operatingSystemList.find((item) => serverOs?.value === item.code)
+      ?.supported_versions ?? []
+
+  if (
+    isDefined(credentialCloudService) &&
+    credentialCloudService?.code !== cloudService?.value
+  ) {
+    setValue('cloud_service', {
+      label: credentialCloudService.name,
+      value: credentialCloudService.code,
+    })
   }
 
-  const handleServerNameGenerator = () => {
-    if (openedProject.data?.name && openedEnvironment.data?.name) {
-      const randomCharacters = getRandomCharacters('charactersAndNumbers')
-      const newServerName = `${openedProject.data.name} ${openedEnvironment.data.name} ${randomCharacters}`
-      handleSetValue('servername', newServerName)
-    }
-  }
-
-  const handleChangeHostName = (serverName: string) => {
-    const convertToHostname = servers.convertToHostname(serverName)
-    handleSetValue('hostname', convertToHostname)
-  }
-
-  const watchServername = watch('servername', '')
-  const watchServerOs = watch('serverOs')
-  const serverResourceData = serverOptions?.data?.resource_types?.find(
-    ({ devopness_resource_type }) => devopness_resource_type === 'server'
-  )
-  const supportedVersions = serverResourceData?.os?.find(
-    (item) => watchServerOs.value === item.code
-  )?.supported_versions
-
-  useEffect(() => {
-    setValue('osVersion', '')
-  }, [
-    watchServerOs,
-  ])
-
-  useEffect(() => {
-    if (watchServername !== null) {
-      handleChangeHostName(watchServername)
-    }
-  }, [
-    watchServername,
-  ])
-
-  useEffect(() => {
-    if (openedProject.data?.name && openedEnvironment.data?.name) {
-      handleServerNameGenerator()
-    }
-  }, [
-    openedProject.data,
-    openedEnvironment.data,
-  ])
-
-  useEffect(() => {
-    if (
-      providerSettings &&
-      providerSettings.cloud_services &&
-      providerSettings.cloud_services.length > 0
-    ) {
-      const availableCloudService = providerSettings.cloud_services[0]
-      setValue('cloud_service', {
-        label: availableCloudService.name,
-        value: availableCloudService.code,
-      })
-    }
-  }, [
-    providerSettings,
-  ])
+  const defaultServerName =
+    isDefined(project) && isDefined(environment)
+      ? `${project.name} ${environment.name} ${SERVER_NAME_RANDOM_SUFFIX}`
+      : undefined
 
   useEffect(() => {
     register('cloud_service')
-  }, [])
+  }, [
+    register,
+  ])
 
   return (
     <>
       <Text
-        title="Name your server and choose an operating system (OS)"
+        title={`Name your ${label.server} and choose an operating system (OS)`}
         subTitle={`
           Devopness does not install any services in the background and will
-          only access your server when you request it.
+          only access your ${label.server} when you request it.
         `}
       />
       <MultipleFieldWrapper>
         <FieldWrapper size={35}>
           <Label
-            help
+            value={`${label.server} OS`}
             helpValue="Devopness currently only supports the Operating Systems listed in the selection field."
-            value="Server OS"
           />
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
                 inputref={ref}
-                options={
-                  serverResourceData?.os?.map(({ code, name }) => ({
-                    label: name,
-                    value: code,
-                    icon: code,
-                  })) || []
-                }
+                options={operatingSystemList.map(({ code, name }) => ({
+                  label: name,
+                  value: code,
+                  icon: code,
+                }))}
                 error={formState.errors?.serverOs}
                 {...controllerProps}
               />
             )}
-            key="serverOs"
-            name="serverOs"
+            key="server_os"
+            name="server_os"
             rules={{ required: true }}
             defaultValue=""
           />
         </FieldWrapper>
         <FieldWrapper size={60}>
           <Label
-            help
-            helpValue="The Operation System distribution version used in the server/virtual machine instance"
             value="OS version"
+            helpValue={`The Operation System distribution version used in the ${label.server}/virtual machine instance`}
           />
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
                 inputref={ref}
-                options={
-                  supportedVersions?.map(({ os_version_code, name }) => ({
+                options={supportedOsVersions.map(
+                  ({ os_version_code, name }) => ({
                     label: name,
                     value: os_version_code,
-                  })) || []
-                }
+                  })
+                )}
                 error={formState.errors?.os_version_code}
                 {...controllerProps}
               />
@@ -182,15 +155,15 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
       />
       <Input
         type="text"
-        name="servername"
+        name="name"
         error={formState.errors?.servername}
         inputref={register({ required: true })}
+        defaultValue={defaultServerName}
       />
       <Label
         value="Hostname"
-        help
         helpValue={`
-          The hostname set in the Linux operating system to uniquely identify the server.
+          The hostname set in the Linux operating system to uniquely identify the ${label.server}.
           Hostname is automatically generated from the \`Name\` field as it must not
           contain spaces, underscores, accented characters, or uppercase letters.
         `}
@@ -200,10 +173,12 @@ function ProviderServerOS({ providerName }: ProviderServerOSProps) {
         name="hostname"
         error={formState.errors?.hostname}
         inputref={register({ required: true })}
+        value={servers.convertToHostname(serverName ?? '')}
         readOnly
       />
     </>
   )
 }
 
+export type { ServerOsStepFormData }
 export default ProviderServerOS

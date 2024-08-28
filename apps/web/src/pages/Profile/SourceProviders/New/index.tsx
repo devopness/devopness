@@ -1,90 +1,101 @@
-import React, { useCallback, useEffect } from 'react'
-
-import { SdkModels } from '@devopness/sdk-js'
+import React, { useEffect, useMemo } from 'react'
 
 import Loader from 'src/app/components/core/Loader'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import { useSourceProviders } from 'src/redux/source-providers'
+import { useCredential } from 'src/services/hooks/credentials'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined } from 'src/utils/type-guards'
 
-const NewSourceProvider = () => {
-  const { notifyWarning, notifySuccess } = useNotifications()
+function NewSourceProvider() {
+  const { notifyError, triggerNotification } = useNotifications()
   const { navigate } = useLocation()
   const query: URLSearchParams = new URLSearchParams(location.search)
+  const projectId = query.get('project_id') || ''
+  const environmentId = query.get('environment_id') || ''
 
-  const { links, addSourceProvider, resetLinksError, resetLinksSuccess } =
-    useSourceProviders()
+  const { create: addEnvironmentCredential, isMutating: isCreating } =
+    useCredential(null)
 
-  const navigateToSourceProviders = useCallback(() => {
-    navigate('/profile/source-providers/')
-  }, [
-    navigate,
-  ])
+  const pathToSourceProviders = useMemo(
+    () =>
+      joinPaths([
+        '/',
+        'projects',
+        String(projectId) as ':projectId',
+        'environments',
+        String(environmentId) as ':environmentId',
+        'credentials',
+      ]),
+    [
+      projectId,
+      environmentId,
+    ]
+  )
 
-  const handleAddSourceProvider = useCallback(() => {
+  useEffect(() => {
     if (query.has('error')) {
-      const error = query.get('error')
-
-      error && notifyWarning(error)
-      navigateToSourceProviders()
-
+      notifyError(query.get('error') ?? '')
+      navigate(pathToSourceProviders)
       return
     }
 
-    if (!query.has('provider') && !query.has('code')) {
-      navigateToSourceProviders()
-      return
-    }
+    if (isCreating) return
 
-    const providerNames: string[] = Object.values(SdkModels.SourceProviderName)
     const provider = query.get('provider') || ''
     const code = query.get('code') || ''
 
-    if (!providerNames.includes(provider) || !code) {
-      navigateToSourceProviders()
-      return
-    }
-
-    addSourceProvider(provider as SdkModels.SourceProviderName, code)
-  }, [])
-
-  useEffect(() => {
-    handleAddSourceProvider()
-  }, [])
-
-  useEffect(() => {
-    if (links.success) {
-      resetLinksSuccess()
-
-      notifySuccess(
-        `Your ${links.selectedProvider} account was linked successfully!`
-      )
-
-      navigateToSourceProviders()
-    }
-  }, [
-    links.success,
-  ])
-
-  useEffect(() => {
-    if (links.error !== null) {
-      if (Array.isArray(links.error?.provider)) {
-        notifyWarning(links.error.provider[0])
-      } else if (Array.isArray(links.error?.provider_user_id)) {
-        notifyWarning(links.error.provider_user_id[0])
-      } else if (Array.isArray(links.error?.callback_code)) {
-        notifyWarning(links.error.callback_code[0])
+    addEnvironmentCredential(
+      {
+        environmentId: int(environmentId),
+        provider_code: provider,
+        name: provider,
+        provider_type: 'source_provider',
+        active: true,
+        settings: {
+          credential: {
+            callback_code: code,
+          },
+        },
+      },
+      ({ data }) => {
+        triggerNotification({
+          resourceType: 'credential',
+          operation: 'add',
+        })
+        navigate(
+          joinPaths([
+            '/',
+            'projects',
+            String(projectId) as ':projectId',
+            'environments',
+            String(environmentId) as ':environmentId',
+            'credentials',
+            String(data.id) as ':credentialId',
+          ])
+        )
+      },
+      (error) => {
+        const formattedErrorsMessage = isDefined(error.errors)
+          ? Object.entries(error.errors)
+              .map(
+                ([
+                  key,
+                  errors,
+                ]) => `${key}: ${errors.join(', ')}`
+              )
+              .join('')
+          : ''
+        const fullErrorMessage = `${error.message}: ${formattedErrorsMessage}`
+        notifyError(fullErrorMessage)
+        navigate(pathToSourceProviders)
       }
-
-      resetLinksError()
-
-      navigateToSourceProviders()
-    }
-  }, [
-    links.error,
-  ])
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return <Loader />
 }
 
-export default NewSourceProvider
+export { NewSourceProvider }

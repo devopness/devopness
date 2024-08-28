@@ -15,8 +15,10 @@ import { formatPipelineToFormOption } from './utils'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import type { IconType } from 'src/helpers/iconLoader'
+import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
@@ -26,7 +28,11 @@ import { useRepositoryByApplication } from 'src/services/hooks/repositoryByAppli
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { KebabCase, SnakeCase } from 'src/utils/type-guards'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import {
+  isDefined,
+  isObjectKeyValidator,
+  isValidAction,
+} from 'src/utils/type-guards'
 
 type RunPipelinePageProps = Pick<
   RouteParams,
@@ -53,6 +59,7 @@ function RunPipeline() {
     subResourceType,
     operationName,
   } = useParams<RunPipelinePageProps>()
+  const { triggerNotification } = useNotifications()
   const { location, navigate } = useLocation<{
     pipeline?: string
   }>()
@@ -254,7 +261,24 @@ function RunPipeline() {
               ? source_ref.value.name
               : undefined,
       },
-      undefined,
+      ({ actionId, data }) => {
+        triggerNotification({
+          resourceType: data.resource.type as ResourceType,
+          operation: data.type_human_readable as Parameters<
+            typeof triggerNotification
+          >[0]['operation'],
+        })
+
+        navigate(
+          isValidAction(actionId)
+            ? joinPaths([
+                '/',
+                'actions',
+                String(actionId) as ':actionId',
+              ])
+            : resourceDetailsPath
+        )
+      },
       (error) => {
         setErrorData(error)
       }

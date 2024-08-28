@@ -24,6 +24,7 @@ import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
 import Deployments from 'src/pages/Applications/Deployments'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
+import Credentials from 'src/pages/Credentials'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
 import Environments from 'src/pages/Environments'
@@ -33,7 +34,6 @@ import { Networks } from 'src/pages/Networks'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import BillingAndPlans from 'src/pages/Profile/BillingAndPlans'
-import CloudProviders from 'src/pages/Profile/CloudProviders'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Projects from 'src/pages/Projects'
 import Resources from 'src/pages/Resources'
@@ -261,11 +261,6 @@ function Router() {
               path="source-providers"
             >
               <RouteWrapper
-                path=":sourceProviderId"
-                Component={SourceProviders.Details}
-                fallback={<ViewDetailsLoading />}
-              />
-              <RouteWrapper
                 path="add"
                 Component={SourceProviders.New}
                 fallback={
@@ -274,46 +269,7 @@ function Router() {
                   </Container>
                 }
               />
-              <RouteWrapper
-                path=":sourceProviderId/remove"
-                Component={SourceProviders.Remove}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
             </PrivateRouteWrapper>
-
-            <PublicWrapper path="cloud-providers">
-              <NotFound
-                default
-                subject="cloud provider"
-              />
-              <RouteWrapper
-                path="add"
-                Component={CloudProviders.New}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-              <RouteWrapper
-                path=":credentialId/remove"
-                Component={CloudProviders.Remove}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-              <RouteWrapper
-                path=":credentialId"
-                Component={CloudProviders.Details}
-                fallback={<ViewDetailsLoading />}
-              />
-            </PublicWrapper>
           </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
@@ -589,12 +545,16 @@ function Router() {
                   {/* Environment Resource Add/Edit routes */}
                   {[
                     {
-                      path: 'networks/:networkId/subnets/add',
+                      path: paths.environments.subnets.add,
                       Component: Subnet.New,
                     },
                     {
-                      path: 'networks/add',
+                      path: paths.environments.networks.add,
                       Component: Networks.New,
+                    },
+                    {
+                      path: paths.environments.networks.edit,
+                      Component: Networks.Edit,
                     },
                     {
                       path: 'team-memberships/add',
@@ -619,10 +579,6 @@ function Router() {
                       Component: SSHKeys.Edit,
                     },
                     { path: 'services/add', Component: Services.New },
-                    {
-                      path: 'services/:serviceId/edit',
-                      Component: Services.Edit,
-                    },
                     { path: 'cronjobs/add', Component: CronJobs.New },
                     {
                       path: 'cronjobs/:cronJobId/edit',
@@ -644,6 +600,14 @@ function Router() {
                     {
                       path: 'ssl-certificates/add',
                       Component: SslCertificates.New,
+                    },
+                    {
+                      path: paths.environments.credentials.add,
+                      Component: Credentials.New,
+                    },
+                    {
+                      path: paths.environments.credentials.edit,
+                      Component: Credentials.Edit,
                     },
                   ].map((props) => (
                     <RouteWrapper

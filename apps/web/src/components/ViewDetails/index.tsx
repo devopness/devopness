@@ -16,7 +16,7 @@ import { ToggleContent } from 'src/components/ToggleContent'
 import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { IconType as Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
@@ -25,9 +25,9 @@ type DetailsContentProps = {
   label?: string
   value: React.ReactNode
   icon?:
-    | IconType
+    | (Icon | Omit<string, Icon>)
     | {
-        name: IconType
+        name: Omit<string, Icon>
         size?: number
         color?: string
         tooltip?: string
@@ -93,18 +93,26 @@ function DetailsContent({
         )}
         {isDefined(icon) && (
           <ConditionalWrapper
-            condition={typeof icon === 'object' && isDefined(icon.tooltip)}
+            condition={
+              typeof icon === 'object' &&
+              'tooltip' in icon &&
+              isDefined(icon.tooltip)
+            }
             wrapper={(children) => (
               <Tooltip
-                title={typeof icon === 'object' ? icon.tooltip ?? '' : ''}
+                title={
+                  typeof icon === 'object' && 'tooltip' in icon
+                    ? icon.tooltip ?? ''
+                    : ''
+                }
               >
                 {children}
               </Tooltip>
             )}
           >
-            {typeof icon === 'string' && <>{iconLoader(icon)}</>}
-            {typeof icon === 'object' && (
-              <>{iconLoader(icon.name, icon.size, icon.color)}</>
+            {typeof icon === 'string' && <>{iconLoader(icon as Icon)}</>}
+            {typeof icon === 'object' && 'name' in icon && (
+              <>{iconLoader(icon.name as Icon, icon.size, icon.color)}</>
             )}
           </ConditionalWrapper>
         )}

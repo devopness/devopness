@@ -107,7 +107,6 @@ const provisionInputMock: SdkModels.ServerProvisionInput = {
   subnet_id: faker.number.int({ min: 1, max: 10 }),
   cloud_service_code:
     providerInfo.cloud_service_code as unknown as SdkModels.ServerCloudServiceCode,
-  credential_id: faker.number.int({ min: 1, max: 10 }),
   settings: {
     region: 'some-region',
     instance_type: 'some-instance-type',
@@ -139,6 +138,7 @@ const serverResponseMock: SdkModels.Server = {
   project: null,
   created_by_user: userMock,
   provision_input: provisionInputMock,
+  credential: null,
   created_at: faker.date.past().toISOString(),
   updated_at: faker.date.past().toISOString(),
 }

@@ -14,11 +14,12 @@ import {
 } from './CustomComponents'
 import { ReactSelect, Container, ReactCreatableSelect } from './styled'
 import { ErrorMessageComponent } from 'src/components/ErrorMessage'
+import type { IconType as Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
 
 type OptionProps<T = unknown> = {
-  icon?: string
+  icon?: Icon | Omit<string, Icon>
   iconSize?: number
   value: T
   label: string

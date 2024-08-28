@@ -26,38 +26,6 @@ const routeVariations = [
     expectedResourceType: undefined,
   },
   {
-    route: '/profile/cloud-providers',
-    expectedResourceType: 'cloud-provider',
-  },
-  {
-    route: '/profile/cloud-providers/123',
-    expectedResourceType: 'cloud-provider',
-  },
-  {
-    route: '/profile/cloud-providers/123/edit',
-    expectedResourceType: 'cloud-provider',
-  },
-  {
-    route: '/profile/cloud-providers/123/remove',
-    expectedResourceType: 'cloud-provider',
-  },
-  {
-    route: '/profile/source-providers',
-    expectedResourceType: 'source-provider',
-  },
-  {
-    route: '/profile/source-providers/123',
-    expectedResourceType: 'source-provider',
-  },
-  {
-    route: '/profile/source-providers/123/edit',
-    expectedResourceType: 'source-provider',
-  },
-  {
-    route: '/profile/source-providers/123/remove',
-    expectedResourceType: 'source-provider',
-  },
-  {
     route: '/profile/teams/invitations',
     expectedResourceType: 'invitation',
   },

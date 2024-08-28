@@ -56,7 +56,7 @@ export const useHandleApiMutate = () => {
         if ((error as any)?.status === 402) {
           return requireUserPayment({ isPaymentRequired: true })
         }
-        return callbackError(error as SdkExceptions.ApiError<any>)
+        return callbackError(error as SdkExceptions.ApiError<unknown>)
       } finally {
         setIsMutating(false)
       }

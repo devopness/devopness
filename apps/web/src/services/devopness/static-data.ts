@@ -44,12 +44,6 @@ export default {
         ),
       ...others
     ),
-  listCloudProviders: (...others: Function[]) =>
-    handleApiResponse(
-      () =>
-        devopnessApi.static.cloudProviderOptions.listStaticCloudProviderOptions(),
-      ...others
-    ),
   listPermissions: (...others: Function[]) =>
     handleApiResponse(
       () => devopnessApi.static.permissions.listStaticPermissions(),

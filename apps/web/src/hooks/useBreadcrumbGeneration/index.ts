@@ -25,10 +25,9 @@ import {
 } from 'src/hooks/breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
-import { breadcrumb as cloudProviderBreadcrumbs } from 'src/hooks/breadcrumb/cloudProvider'
 import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
-import { useNetworkBreadcrumb } from 'src/hooks/breadcrumb/networks'
+import { useNetworkBreadcrumb as useSubnetBreadcrumb } from 'src/hooks/breadcrumb/networks'
 import { breadcrumb as notFoundBreadcrumbs } from 'src/hooks/breadcrumb/notFound'
 import { breadcrumb as projectBreadcrumbs } from 'src/hooks/breadcrumb/projects'
 import { breadcrumb as roleBreadcrumbs } from 'src/hooks/breadcrumb/roles'
@@ -41,13 +40,11 @@ import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { useRoutes } from 'src/redux/routes'
-import { useCredential } from 'src/services/hooks/credential'
+import { useCredential } from 'src/services/hooks/credentials'
 import { useEnvironment } from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import { useProfile } from 'src/services/hooks/profile'
 import { useProject } from 'src/services/hooks/project'
-import { useSourceProvider } from 'src/services/hooks/sourceProvider'
-import { useSourceProvidersUrls } from 'src/services/hooks/sourceProvidersUrls'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { useVariable } from 'src/services/hooks/variables'
@@ -112,7 +109,7 @@ const useBreadcrumbGeneration = () => {
 
   useActionBreadcrumb(params || {})
   useDeploymentBreadcrumb(params || {})
-  useNetworkBreadcrumb(
+  useSubnetBreadcrumb(
     filterParams(params, {
       collection: 'environments',
       resourceTypes: [
@@ -132,12 +129,7 @@ type breadcrumbResourceType = Parameters<
   typeof getStaticData
 >[0]['resourceType']
 
-const IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES = [
-  'networks',
-] as const satisfies ResourceTypePlural[]
-
 const BREADCRUMBS = notFoundBreadcrumbs.concat(
-  cloudProviderBreadcrumbs,
   sourceProviderBreadcrumbs,
   teamInvitationsBreadcrumbs,
   billingBreadcrumbs,
@@ -146,19 +138,6 @@ const BREADCRUMBS = notFoundBreadcrumbs.concat(
   roleBreadcrumbs,
   teamBreadcrumbs,
   environmentResourceTypePluralOptions
-    .filter(
-      (
-        resourceTypePlural
-      ): resourceTypePlural is Exclude<
-        typeof resourceTypePlural,
-        (typeof IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES)[number]
-      > =>
-        !(
-          IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES as unknown as TypeGuardReadonlyArray<
-            (typeof IGNORE_BREADCRUMB_GENERATION_RESOURCE_TYPES)[number]
-          >
-        ).includes(resourceTypePlural)
-    )
     .map((resourceTypePlural) =>
       createBreadcrumbForResourceType(resourceTypePlural)
     )
@@ -183,9 +162,6 @@ function getResourceType(pathname: string) {
   }
 
   if (formattedPathname == '/projects') return 'projects'
-  if (formattedPathname == '/profile/cloud-providers') return 'cloud-providers'
-  if (formattedPathname == '/profile/source-providers')
-    return 'source-providers'
   if (formattedPathname == '/profile/teams/invitations')
     return 'user-team-invitations'
 
@@ -202,9 +178,7 @@ type UseBreadcrumbCoreProps = {
   environment: ReturnType<typeof useEnvironment>['data']
   profile: ReturnType<typeof useProfile>['data']
   credential: ReturnType<typeof useCredential>['data']
-  sourceProvider: ReturnType<typeof useSourceProvider>['data']
   userUrls: ReturnType<typeof useUserUrls>['data']
-  providers: ReturnType<typeof useSourceProvidersUrls>['data']
   variable: ReturnType<typeof useVariable>['data']
   member: ReturnType<typeof useTeamMember>['data']
   pipeline: ReturnType<typeof usePipeline>['data'] | undefined
@@ -229,14 +203,10 @@ function useBreadcrumbCore({
   isProjectOwner,
   navigate,
   credential,
-  sourceProvider,
-  providers,
   userUrls,
   supportedOperations,
 }: UseBreadcrumbCoreProps) {
   const userSettingsResources: readonly breadcrumbResourceType[] = [
-    'cloud-providers',
-    'source-providers',
     'user-team-invitations',
     'billings',
   ] as const
@@ -261,12 +231,6 @@ function useBreadcrumbCore({
         project,
         navigate,
         userUrls,
-        credentialId: params?.credentialId ?? '',
-        credentialName: credential?.name ?? 'Credential',
-        sourceProviderId: params?.sourceProviderId ?? '',
-        sourceProviderUserNickname:
-          sourceProvider?.provider_user_nickname ?? 'Nickname',
-        sourceProviderConnectUrls: providers,
         projectId: params?.projectId ?? '',
         projectName: project?.name ?? 'Project',
         resourceName: getResourceName(resource) ?? 'Resource',
@@ -296,8 +260,6 @@ function useBreadcrumbCore({
       params,
       project,
       credential,
-      sourceProvider,
-      providers,
       userUrls,
       staticData,
     ]
@@ -308,11 +270,6 @@ function useBreadcrumbCore({
     isLoading: !isDefined(generatedBreadcrumb),
   }
 }
-
-const SOURCE_PROVIDER_URLS_PATHS = paths.profile['source-provider-urls']
-  .summary as unknown as TypeGuardReadonlyArray<
-  (typeof paths.profile)['source-provider-urls']['summary'][number]
->
 
 const USER_URLS_PATHS = paths.profile['billing']
   .summary as unknown as TypeGuardReadonlyArray<
@@ -359,15 +316,6 @@ function useBreadcrumb() {
   const { profile } = useProfile({ revalidateOnFocus: false })
   const { data: credential } = useCredential(
     int(params?.credentialId),
-    breadcrumbFetchOptions
-  )
-  const { data: providers } = useSourceProvidersUrls({
-    shouldFetch: SOURCE_PROVIDER_URLS_PATHS.map((expected) =>
-      comparePaths(expected, location.pathname)
-    ).some(Boolean),
-  })
-  const { sourceProvider } = useSourceProvider(
-    int(params?.sourceProviderId),
     breadcrumbFetchOptions
   )
   const pipelineId = getPipelineIdFromParams({ params: params ?? {} })
@@ -426,9 +374,7 @@ function useBreadcrumb() {
     resource,
     pipeline,
     credential,
-    sourceProvider,
     userUrls,
-    providers,
     isProjectOwner,
     navigate,
     supportedOperations,

@@ -27,6 +27,7 @@ import { useResource } from 'src/hooks/useResource'
 import { useEnvironment } from 'src/services/hooks/environment/environment'
 import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 interface NewPipelineFormProps {
   resourceType: ResourceTypePlural
@@ -50,7 +51,7 @@ function NewPipelineForm({
   const useFormMethods = useForm<FormValues>()
   const { register, formState, handleSubmit, setError, control } =
     useFormMethods
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { create, mutate, isCreating } = usePipelinesByResource({
     resourceType: pipelineResourceType,
     resourceId: undefined,
@@ -112,10 +113,16 @@ function NewPipelineForm({
           resourceId: int(pipelineResourceId) ?? 0,
           pipeline: newPipeline,
         },
-        () => {
-          notifySuccess('Pipeline created successfully')
+        ({ data }) => {
+          triggerNotification({ resourceType: 'pipeline', operation: 'add' })
           mutate()
-          backToResourceDetails()
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/:resourceTypePlural/:id/pipelines/add',
+              '../',
+              String(data.id) as ':pipelineId',
+            ])
+          )
         },
         (error) => {
           const parsedError = parseApiError(error)

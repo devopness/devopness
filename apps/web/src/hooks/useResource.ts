@@ -4,6 +4,7 @@ import type {
 } from 'src/constants/resourceTypes'
 import useApplication from 'src/services/hooks/application'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
+import { useCredential } from 'src/services/hooks/credentials'
 import useCronJob from 'src/services/hooks/cronJob'
 import useDaemon from 'src/services/hooks/daemon'
 import useEnvironment from 'src/services/hooks/environment'
@@ -26,8 +27,6 @@ type UseResourceResourceType =
   | Exclude<
       DevopnessResourceTypePlural,
       | 'projects'
-      | 'cloud-providers'
-      | 'source-providers'
       | 'invitations'
       | 'user-team-invitations'
       | 'linked-resources'
@@ -113,6 +112,9 @@ const useResource = ({
   const virtualHostsHook = useVirtualHost(
     checkResourceId(resourceType, 'virtual-hosts', resourceId)
   )
+  const credentialsHook = useCredential(
+    checkResourceId(resourceType, 'credentials', resourceId)
+  )
 
   return {
     applications: applicationHook,
@@ -141,6 +143,7 @@ const useResource = ({
     networks: networksHook,
     subnets: subnetsHook,
     'virtual-hosts': virtualHostsHook,
+    credentials: credentialsHook,
   } satisfies { [key in UseResourceResourceType]: any }
 }
 

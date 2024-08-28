@@ -48,7 +48,7 @@ const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
 function NewTeamMembership() {
   const { navigate } = useLocation()
   const { projectId, environmentId } = useParams<NewTeamMembershipPageParams>()
-  const { notifySuccess, notifyError } = useNotifications()
+  const { triggerNotification, notifyError } = useNotifications()
   const {
     data: teams,
     isLoading,
@@ -79,7 +79,10 @@ function NewTeamMembership() {
         roleId: data.role_id.value as number,
       },
       () => {
-        notifySuccess('Team membership added')
+        triggerNotification({
+          resourceType: 'team-membership',
+          operation: 'add',
+        })
         backToMembershipList()
       },
       (error) => {

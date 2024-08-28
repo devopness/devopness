@@ -1,0 +1,70 @@
+import { useMemo } from 'react'
+
+import type { SdkModels } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
+
+import type { ResourceType } from 'src/constants/resourceTypes'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
+
+const fetcher = (environmentId: number, providerCode: string) =>
+  devopnessApi.environments.credentials.getEnvironmentCredentialSettings(
+    environmentId,
+    providerCode
+  )
+
+type UseStaticCredentialProps = {
+  environmentId: number | undefined
+  provider:
+    | `${SdkModels.StaticCloudProviderCode}`
+    | Omit<string, `${SdkModels.StaticCloudProviderCode}`>
+    | undefined
+  resourceType?: ResourceType
+  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+}
+
+function useCredentialSettings({
+  environmentId,
+  provider,
+  resourceType,
+  options = {},
+}: UseStaticCredentialProps) {
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>
+  >(
+    handleFetchSWR(isDefined(environmentId) && isDefined(provider), [
+      environmentId,
+      provider,
+      `/environments/${environmentId}/credentials/${provider}/settings`,
+    ]),
+    fetcher,
+    options
+  )
+
+  const credentialCloudService = useMemo(() => {
+    if (!isDefined(resourceType)) return undefined
+
+    return data?.data.settings.cloud_services?.find(
+      ({ resource_types }) =>
+        !!resource_types?.some(
+          ({ devopness_resource_type }) =>
+            devopness_resource_type === resourceType
+        )
+    )
+  }, [
+    data,
+    resourceType,
+  ])
+
+  return {
+    credentialCloudService,
+    data: data?.data,
+    isLoading: !error && !data && isValidating,
+    isError: error,
+    isValidating,
+  }
+}
+
+export { useCredentialSettings, fetcher }

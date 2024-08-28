@@ -19,16 +19,14 @@ import {
   resourceTypePluralToHumanReadablePlural,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { formatTextToSingular } from 'src/helpers/format'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import NotFound from 'src/pages/404'
-import {
-  EmptyPage,
-  resourceTypePluralToDescription,
-} from 'src/pages/Resources/Summary/emptyPage'
+import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
 import int from 'src/utils/int'
@@ -36,7 +34,6 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
-import { formatTextToSingular } from 'src/helpers/format'
 
 type LinkResourcePageParams = Pick<
   RouteParams,
@@ -46,7 +43,7 @@ type LinkResourceFormData = LinkStepFormData
 
 function LinkResource() {
   const navigate = useNavigate()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { location } = useLocation()
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
@@ -236,9 +233,10 @@ function LinkResource() {
     createLinkBetweenResources(
       isChildLink ? linkChildArgs : linkParentArgs,
       () => {
-        notifySuccess(
-          `${formatResourceTypePluralToHumanReadable(resourceTypeToBeLinkedPlural)} successfully linked`
-        )
+        triggerNotification({
+          resourceType: formatTextToSingular(resourceTypeToBeLinkedPlural),
+          operation: 'link',
+        })
         navigate(pathToRedirect)
       },
       (response) => {

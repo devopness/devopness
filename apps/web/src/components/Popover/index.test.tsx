@@ -76,6 +76,6 @@ describe('Link', () => {
     expect(header).toHaveStyle('border-color: #f6f6f6')
 
     const title = getByTestId('popover-title')
-    expect(title).toHaveStyle('color: #2e374e')
+    expect(title).toHaveStyle('color: #2e364e')
   })
 })

@@ -33,9 +33,7 @@ export const useNetworkRule = (
   const remove = async (
     networkRuleId: number,
     callbackSuccess: (response: ApiResponse<void>) => void,
-    errorCallback?: (
-      response: SdkExceptions.ApiError<SdkModels.SourceProvider>
-    ) => void
+    errorCallback?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
     try {
       setIsRemoving(true)
@@ -46,7 +44,7 @@ export const useNetworkRule = (
 
       return callbackSuccess(response as Awaited<any>)
     } catch (err) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+      const error = err as SdkExceptions.ApiError<unknown>
 
       notifyError(error.message)
       setIsRemoving(false)

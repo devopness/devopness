@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 
 const New = lazy(() =>
-  import('./New').then((module) => ({ default: module.SubnetNew }))
+  import('./Mutate').then((module) => ({ default: module.MutateSubnet }))
 )
 const RedirectToDetails = lazy(() =>
   import('./RedirectToDetails').then((module) => ({

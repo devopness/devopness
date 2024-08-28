@@ -19,6 +19,7 @@ export const userEnvironmentMock: SdkModels.EnvironmentRelation[] =
     name: faker.string.sample(),
     type: typeMock,
     type_human_readable: capitalize(typeMock),
+    description: faker.string.sample(),
     project: null,
     created_at: faker.date.past().toISOString(),
     updated_at: faker.date.past().toISOString(),

@@ -25,8 +25,6 @@ const NON_RESOURCE_ROUTES = [
 ] as const
 
 const PROFILE_RESOURCE_TYPES = [
-  'cloud-provider',
-  'source-provider',
   'invitation',
 ] as const satisfies DevopnessResourceType[]
 

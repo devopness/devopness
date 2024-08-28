@@ -1,154 +1,25 @@
-import type { SdkModels } from '@devopness/sdk-js'
-
 import type { BreadcrumbGenerator } from './'
-import { SubMenuButtonType } from 'src/components/SubMenu'
-import type { IconType } from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
-import { isDefined } from 'src/utils/type-guards'
-
-interface AddProviderList {
-  label: string
-  icon: { name: IconType }
-  onClick: () => void
-}
-
-function generateAddProviderList(
-  sourceProviderConnectUrls: Parameters<
-    BreadcrumbGenerator['generate']
-  >[0]['sourceProviderConnectUrls']
-): AddProviderList[] {
-  const handleLinkProvider = (
-    providerName: `${SdkModels.SourceProviderName}`
-  ) => {
-    if (!isDefined(sourceProviderConnectUrls)) return
-
-    const selectedLinkProvider = sourceProviderConnectUrls[providerName]
-    window.location.replace(selectedLinkProvider)
-  }
-
-  return [
-    {
-      label: 'Bitbucket',
-      icon: { name: 'bitbucket' },
-      onClick: () => handleLinkProvider('bitbucket'),
-    },
-    {
-      label: 'GitLab',
-      icon: { name: 'gitlab' },
-      onClick: () => handleLinkProvider('gitlab'),
-    },
-    {
-      label: 'GitHub',
-      icon: { name: 'github' },
-      onClick: () => handleLinkProvider('github'),
-    },
-  ]
-}
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
-    regex: '/profile/source-providers[/]?$',
-    generate: ({ staticData: data, sourceProviderConnectUrls }) => ({
+    regex: '/profile/source-providers/add[/]?$',
+    generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
-          { label: 'Source Providers', list: [], onClick: () => {} },
-        ],
-        subcrumbs: [
-          { label: 'All source providers', list: [] },
-        ],
-        submenuButtons: [
           {
-            label: 'add source provider',
-            backgroundColor: getColor('tailwind.purple.500'),
-            borderColor: getColor('tailwind.purple.500'),
-            typeAction: SubMenuButtonType.Dropdown,
-            list: generateAddProviderList(sourceProviderConnectUrls),
+            label: 'Source Providers',
+            list: [],
+            onClick: () => {},
           },
         ],
-      },
-    }),
-  },
-  {
-    regex: '/profile/source-providers/add[/]?$',
-    generate: ({ staticData: data, navigate }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          { label: 'Source Providers', list: [], onClick: () => {} },
-        ],
         subcrumbs: [
           {
-            label: 'All source providers',
+            label: 'Source Providers',
             list: [],
-            onClick: () => navigate('/profile/source-providers/'),
           },
           { label: 'Add', list: [] },
-        ],
-      },
-    }),
-  },
-  {
-    regex: '/profile/source-providers/[0-9]+[/]?$',
-    generate: ({ staticData: data, navigate, sourceProviderUserNickname }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: 'Source Providers',
-            list: [],
-            onClick: () => navigate(data.navigateBasePath),
-          },
-        ],
-        subcrumbs: [
-          {
-            label: sourceProviderUserNickname,
-            list: [
-              {
-                label: 'All source providers',
-                onClick: () => navigate(data.navigateBasePath),
-              },
-            ],
-          },
-        ],
-        submenu: {
-          edit: false,
-          remove: true,
-        },
-      },
-    }),
-  },
-  {
-    regex: '/profile/source-providers/[0-9]+/remove[/]?$',
-    generate: ({ staticData: data, navigate, sourceProviderUserNickname }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: 'Source Providers',
-            list: [],
-            onClick: () => navigate(data.navigateBasePath),
-          },
-        ],
-        subcrumbs: [
-          {
-            label: sourceProviderUserNickname,
-            list: [
-              {
-                label: 'All source providers',
-                onClick: () => navigate(data.navigateBasePath),
-              },
-            ],
-            link: { url: data.navigateBasePath },
-          },
-          {
-            label: 'Remove',
-            list: [],
-          },
         ],
       },
     }),

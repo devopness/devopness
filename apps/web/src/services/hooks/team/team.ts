@@ -45,7 +45,7 @@ export const useTeam = (teamId?: number, options: SWRConfiguration = {}) => {
 
       return callbackSuccess(response as Awaited<any>)
     } catch (err) {
-      const error = err as SdkExceptions.ApiError<SdkModels.SourceProvider>
+      const error = err as SdkExceptions.ApiError<unknown>
 
       notifyError(error.message)
       setIsRemoving(false)

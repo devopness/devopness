@@ -350,6 +350,98 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
+          submenuButtons:
+            RESOURCE_TYPE_PLURAL === 'servers'
+              ? [
+                  {
+                    label: 'target actions',
+                    borderColor: getColor('tailwind.purple.500'),
+                    color: getColor('tailwind.purple.500'),
+                    buttonType: ButtonType.OutlinedAuxiliary,
+                    typeAction: SubMenuButtonType.Link,
+                    url: joinPaths([
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions',
+                      'targets',
+                    ]),
+                  },
+                ]
+              : undefined,
+        },
+      }),
+    },
+    {
+      regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/actions/targets[/]?$`,
+      generate: ({
+        staticData: data,
+        projectId,
+        environmentId,
+        resourceName,
+      }) => ({
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+              onClick: navigateTo(
+                joinPaths([
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
+                  '../../..',
+                ])
+              ),
+              list: navigationModuleOptions(projectId, environmentId),
+              icon: {
+                name: resourceTypeToIcon[RESOURCE_TYPE],
+                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+              },
+            },
+          ],
+          subcrumbs: [
+            {
+              label: resourceName,
+              link: {
+                url: joinPaths([
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
+                  '../..',
+                ]),
+              },
+              list: [
+                {
+                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                  onClick: navigateTo(
+                    joinPaths([
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
+                      '../../..',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                  onClick: navigateTo(
+                    joinPaths([
+                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
+                      '../../..',
+                      'add',
+                    ])
+                  ),
+                },
+              ],
+            },
+            {
+              label: 'Actions',
+              list: [],
+              link: {
+                url: joinPaths([
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
+                  '../',
+                ]),
+              },
+            },
+            {
+              label: 'Targets',
+              list: [],
+            },
+          ],
         },
       }),
     },

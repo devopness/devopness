@@ -1,11 +1,9 @@
 import { lazy } from 'react'
 
-const Details = lazy(() => import('./Details'))
-const New = lazy(() => import('./New'))
-const Remove = lazy(() => import('./Remove'))
+const New = lazy(() =>
+  import('./New').then((module) => ({ default: module.NewSourceProvider }))
+)
 
 export default {
-  Details,
   New,
-  Remove,
 }

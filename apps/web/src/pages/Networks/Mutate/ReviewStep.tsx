@@ -1,0 +1,78 @@
+import React from 'react'
+
+import type { FormData } from '.'
+import { Text } from 'src/components/Forms'
+import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
+import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { EMPTY_CONTENT } from 'src/constants/content'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { getColor } from 'src/helpers/theme'
+import { useFormValues } from 'src/hooks/useFormValues'
+import { useEnvironments } from 'src/redux/environments'
+
+function ReviewStep() {
+  const { openedEnvironment } = useEnvironments()
+
+  const {
+    credential_provider: credentialType,
+    region,
+    zone,
+    name,
+    cidr_block: cidrBlock,
+  } = useFormValues<FormData>()
+
+  return (
+    <>
+      <Text
+        title={`Review ${label.network} details`}
+        subTitle="Check your settings"
+      />
+      <ReviewBoxComponent>
+        <ReviewContentComponent
+          content={`${label.network} name: ${name || EMPTY_CONTENT}`}
+          icon="network"
+          iconBackgroundColor={getColor('tailwind.cyan.350')}
+          iconColor={getColor('white')}
+          fontWeightBold
+        />
+        <ReviewContentComponent
+          content={`${label.environment}: ${openedEnvironment.data?.name || EMPTY_CONTENT}`}
+          icon="cubes"
+          iconBackgroundColor={getColor('tailwind.orange.600')}
+          iconColor={getColor('white')}
+          fontWeightBold
+        />
+      </ReviewBoxComponent>
+      <ReviewBoxComponent type="default">
+        <ReviewContentComponent
+          content={`${label.cloudProvider}: ${credentialType?.label || EMPTY_CONTENT}`}
+          icon={credentialType?.value}
+          iconColor={getColor('gray')}
+        />
+      </ReviewBoxComponent>
+      <ReviewBoxComponent type="default">
+        <ReviewContentComponent
+          content={`Region: ${region?.label || EMPTY_CONTENT}`}
+          icon="mapPinLine"
+          iconColor={getColor('gray')}
+        />
+      </ReviewBoxComponent>
+      <ReviewBoxComponent type="default">
+        <ReviewContentComponent
+          content={`Zone: ${zone || EMPTY_CONTENT}`}
+          icon="faGlobe"
+          iconColor={getColor('gray')}
+        />
+      </ReviewBoxComponent>
+      <ReviewBoxComponent type="default">
+        <ReviewContentComponent
+          content={`CIDR Block: ${cidrBlock || EMPTY_CONTENT}`}
+          icon="storage"
+          iconColor={getColor('gray')}
+        />
+      </ReviewBoxComponent>
+    </>
+  )
+}
+
+export { ReviewStep }

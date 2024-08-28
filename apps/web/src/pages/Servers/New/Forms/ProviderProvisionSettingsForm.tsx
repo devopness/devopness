@@ -1,0 +1,385 @@
+import React, { useEffect, useMemo } from 'react'
+import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
+
+import { SdkModels } from '@devopness/sdk-js'
+import { useParams } from '@reach/router'
+
+import { FieldWrapper, MultipleFieldWrapper } from '../styled'
+import { Input, Label, Select, Text } from 'src/components/Forms'
+import type { OptionProps } from 'src/components/Forms'
+import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
+import SelectCustom from 'src/components/Forms/SelectCustom'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import { convertBytesToGB } from 'src/helpers/format'
+import { useFormValues } from 'src/hooks/useFormValues'
+import type { StepDetails, FormData } from 'src/pages/Servers/New'
+import { useCredentialSettings } from 'src/services/hooks/credentials'
+import { useNetworks } from 'src/services/hooks/network/networkList'
+import { useStaticCloudProviderServiceInstances } from 'src/services/hooks/static/cloudProviderServicesInstances'
+import { useSubnets } from 'src/services/hooks/subnet/subnetList'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { Redirect } from 'src/utils/router-redirect'
+import { isDefined } from 'src/utils/type-guards'
+
+type ProvisionSettingsStepFormData = {
+  region: NestedValue<OptionProps<string>>
+  network: NestedValue<
+    OptionProps<SdkModels.NetworkRelation | (typeof ADD_NEW_NETWORK)['value']>
+  >
+  subnet: NestedValue<
+    OptionProps<SdkModels.SubnetRelation | (typeof ADD_NEW_SUBNET)['value']>
+  >
+  instance: OptionPropsSelectCustom
+  storage_size: number
+  cloud_service: NestedValue<OptionProps<`${SdkModels.ServerCloudServiceCode}`>>
+}
+
+const ADD_NEW_NETWORK = buildAddNewResourceTypeOption({
+  resourceType: 'network',
+})
+
+const ADD_NEW_SUBNET = buildAddNewResourceTypeOption({
+  resourceType: 'subnet',
+})
+
+const digitalOceanStepDetails = {
+  label: 'DigitalOcean',
+  validateFields: [
+    'region',
+    'instance',
+  ],
+} as const satisfies StepDetails
+
+const awsStepDetails = {
+  label: 'Amazon Web Services',
+  validateFields: [
+    'region',
+    'instance',
+    'storage_size',
+  ],
+} as const satisfies StepDetails
+
+const gcpStepDetails = {
+  label: 'Google Cloud Platform',
+  validateFields: [
+    'region',
+    'instance',
+    'storage_size',
+  ],
+} as const satisfies StepDetails
+
+const DEFAULT_SUBNET: OptionProps = {
+  label: 'default',
+  value: null,
+}
+
+function ProviderProvisionSettingsForm() {
+  const { formState, register, control, setValue, errors } = useFormContext()
+
+  const {
+    credential_provider: credentialProvider,
+    cloud_service: cloudService,
+    region,
+    instance,
+    network,
+    subnet,
+  } = useFormValues<FormData>()
+  const providerName = credentialProvider?.value
+  const showDiskSizeInput =
+    providerName !== SdkModels.StaticCloudProviderCode.SelfHosted &&
+    providerName !== SdkModels.StaticCloudProviderCode.Digitalocean
+  const { environmentId } = useParams<Pick<RouteParams, 'environmentId'>>()
+
+  const isGCP = providerName === SdkModels.StaticCloudProviderCode.Gcp
+
+  const { data: networksData, isLoading: isLoadingNetwork } = useNetworks({
+    environmentId: int(environmentId),
+    includeDefaultNetwork: true,
+    providerName,
+    regionName: isGCP ? 'global' : region?.value,
+    fetchMode: 'provider-region',
+  })
+  const { data: instances } = useStaticCloudProviderServiceInstances({
+    regionCode: region?.value ?? '',
+    cloudProviderServiceCode: cloudService?.value ?? '',
+  })
+  const { data: subnetsData, isLoading: isLoadingSubnet } = useSubnets({
+    networkId:
+      network?.value !== 'add-network' ? int(network?.value?.id) : undefined,
+  })
+  const { credentialCloudService } = useCredentialSettings({
+    environmentId: int(environmentId),
+    provider: providerName,
+    resourceType: 'server',
+  })
+  const regionOptions =
+    credentialCloudService?.regions?.map(({ code, name }) => ({
+      value: code,
+      label: name,
+    })) ?? []
+
+  if (
+    isDefined(credentialCloudService) &&
+    credentialCloudService?.code !== cloudService?.value
+  ) {
+    setValue('cloud_service', {
+      label: credentialCloudService.name,
+      value: credentialCloudService.code,
+    })
+  }
+
+  const subnetOptionsAsFormOptions = subnetsData.map((subnet) => ({
+    value: { ...subnet },
+    label: subnet.name,
+  }))
+
+  const networkAsFormOptions = networksData.map((network) => ({
+    value: { ...network },
+    label: network.name,
+  }))
+  const defaultNetwork = networkAsFormOptions.find(
+    ({ label }) => label === 'default'
+  )
+  const subnetInputAsReadOnly =
+    !formState?.dirtyFields?.network ||
+    !Boolean(network?.value) ||
+    network?.label === 'default'
+
+  const instanceOptions = useMemo(
+    () =>
+      instances?.map((availableInstance): OptionPropsSelectCustom => {
+        const { name, family, vcpus, memory, default_disk_size } =
+          availableInstance
+        const vcpusStr = `vCPUs: ${vcpus}`
+        const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
+        const defaultDiskSizeFormated = `Minimum disk size: ${default_disk_size} GB`
+
+        const option: OptionPropsSelectCustom = {
+          label: `${name} (${family})`,
+          iconNameLabel: 'server',
+          labelDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
+          iconNameLabelDescription: 'storage',
+          value: name,
+        }
+
+        return option
+      }) ?? [],
+    [
+      instances,
+    ]
+  )
+
+  const minStorageSize = useMemo(() => {
+    const DEFAULT_MIN_STORAGE_SIZE = 0
+
+    if (!instance?.value) return DEFAULT_MIN_STORAGE_SIZE
+
+    return (
+      instances?.find(({ name }) => name === instance.value)
+        ?.default_disk_size ?? DEFAULT_MIN_STORAGE_SIZE
+    )
+  }, [
+    instances,
+    instance,
+  ])
+
+  useEffect(() => {
+    register('cloud_service')
+  }, [
+    register,
+  ])
+
+  if (network?.value === 'add-network') {
+    return (
+      <Redirect
+        to={joinPaths([
+          location.pathname as '/projects/:id/environments/:id/servers/add',
+          '../..',
+          'networks',
+          'add',
+        ])}
+      />
+    )
+  }
+
+  if (subnet?.value === 'add-subnet') {
+    return (
+      <Redirect
+        to={joinPaths([
+          location.pathname as '/projects/:id/environments/:id/servers/add',
+          '../..',
+          'networks',
+          String(network?.value.id) as ':networkId',
+          'add',
+        ])}
+      />
+    )
+  }
+
+  return (
+    <>
+      <Text
+        title={`${label.network} and resource configuration`}
+        subTitle={`
+          We suggest choosing ${label.servers} closer to who will access your data, to
+          reduce the response time between click and the action to be performed
+          for your users.
+        `}
+      />
+
+      <Label value="Region" />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <Select
+            inputref={ref}
+            options={regionOptions}
+            error={formState.errors?.region}
+            {...controllerProps}
+          />
+        )}
+        key="region"
+        name="region"
+        rules={{ required: true }}
+        defaultValue={null}
+      />
+
+      <ConditionalComponent condition={Boolean(region?.value)}>
+        <MultipleFieldWrapper>
+          <FieldWrapper size={40}>
+            <Label
+              value={label.network}
+              helpValue={`${label.network} is a isolated infrastructure where you'll deploy and manage your cloud resources.`}
+            />
+            <Controller
+              control={control}
+              render={({ ref, ...controllerProps }) => (
+                <Select<
+                  UnpackNestedValue<
+                    ProvisionSettingsStepFormData['network']
+                  >['value']
+                >
+                  inputref={ref}
+                  options={[
+                    ...networkAsFormOptions,
+                    ADD_NEW_NETWORK,
+                  ]}
+                  error={formState.errors?.network}
+                  isLoading={isLoadingNetwork}
+                  shouldAutoSelectSingleOption={!isLoadingNetwork}
+                  {...controllerProps}
+                />
+              )}
+              key="network"
+              name="network"
+              rules={{ required: true }}
+              defaultValue={!isLoadingNetwork ? defaultNetwork : null}
+            />
+          </FieldWrapper>
+
+          <FieldWrapper size={50}>
+            <Label
+              value={label.subnet}
+              helpValue={`${label.subnets} allows you to segment your ${label.network} into smaller parts. To configure your ${label.subnet}, first choose a ${label.network}.`}
+            />
+            <Controller
+              control={control}
+              render={({ ref, ...controllerProps }) => (
+                <Select<
+                  UnpackNestedValue<
+                    ProvisionSettingsStepFormData['subnet']
+                  >['value']
+                >
+                  inputref={ref}
+                  options={[
+                    ...subnetOptionsAsFormOptions,
+                    ADD_NEW_SUBNET,
+                  ]}
+                  error={formState.errors?.subnet}
+                  readOnly={subnetInputAsReadOnly}
+                  isLoading={isLoadingSubnet}
+                  shouldAutoSelectSingleOption={
+                    !isLoadingSubnet && !subnetInputAsReadOnly
+                  }
+                  {...controllerProps}
+                />
+              )}
+              key="subnet"
+              name="subnet"
+              rules={{ required: !subnetInputAsReadOnly }}
+              defaultValue={
+                !isLoadingSubnet || subnetInputAsReadOnly
+                  ? DEFAULT_SUBNET
+                  : null
+              }
+            />
+          </FieldWrapper>
+        </MultipleFieldWrapper>
+
+        <Label
+          value="Instance type"
+          helpValue={`
+            Determines the CPU, memory and networking resources
+            allocated to a ${label.server}. For details on costs and
+            performance of each instance type, please refer to the
+            cloud provider documentation.
+          `}
+        />
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <SelectCustom
+              inputref={ref}
+              options={instanceOptions}
+              error={formState.errors?.instance}
+              {...controllerProps}
+            />
+          )}
+          key="instance"
+          name="instance"
+          rules={{ required: true }}
+          defaultValue={null}
+        />
+      </ConditionalComponent>
+
+      <ConditionalComponent condition={!!showDiskSizeInput && !!minStorageSize}>
+        <Label
+          value={`Disk size (GB)`}
+          helpValue={`
+            Determines the storage capacity available to the ${label.server}'s operating
+            system. The suggested ${minStorageSize} GB value is
+            the minimum disk size required by the selected
+            instance type. For details on storage costs, please
+            refer to the cloud provider documentation.
+          `}
+        />
+        <Input
+          type="number"
+          name="storage_size"
+          defaultValue={minStorageSize}
+          error={errors?.storage_size}
+          inputref={register({
+            required: true,
+            min: {
+              value: minStorageSize,
+              message: `Volume size must be at least ${minStorageSize} GB`,
+            },
+          })}
+        />
+      </ConditionalComponent>
+    </>
+  )
+}
+
+export type { ProvisionSettingsStepFormData }
+export {
+  digitalOceanStepDetails,
+  awsStepDetails,
+  gcpStepDetails,
+  ProviderProvisionSettingsForm,
+}

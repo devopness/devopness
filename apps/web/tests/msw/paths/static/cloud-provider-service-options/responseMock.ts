@@ -1,15 +1,15 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { faker } from '@faker-js/faker'
 
 const cloudProviderServiceOptionsAWSResponseMock: SdkModels.CloudProviderService =
   {
     name: 'AWS EC2',
     code: SdkModels.CloudProviderServiceCode.AwsEc2,
-    cloud_provider: {
-      code: SdkModels.CloudProviderCode.Aws,
-      hint: 'aws',
-      logo_url: faker.image.url(),
-      name: 'Amazon Web Services',
+    provider: {
+      active: true,
+      code: SdkModels.ProviderCode.Aws,
+      code_human_readable: 'Amazon Web Service',
+      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
     regions: [],
@@ -34,11 +34,12 @@ const cloudProviderServiceCodeGCPResponseMock: SdkModels.CloudProviderService =
   {
     name: 'GCP Compute Engine',
     code: SdkModels.CloudProviderServiceCode.DigitaloceanDroplet,
-    cloud_provider: {
-      code: SdkModels.CloudProviderCode.Gcp,
-      hint: 'gcp',
-      logo_url: faker.image.url(),
-      name: 'Google Cloud Platform',
+    provider: {
+      active: true,
+      code: SdkModels.ProviderCode.Gcp,
+      code_human_readable: 'GCP Compute Engine',
+      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
     regions: [],
@@ -63,11 +64,12 @@ const cloudProviderServiceCodeDigitalOceanResponseMock: SdkModels.CloudProviderS
   {
     name: 'DigitalOcean Droplet',
     code: SdkModels.CloudProviderServiceCode.DigitaloceanDroplet,
-    cloud_provider: {
-      code: SdkModels.CloudProviderCode.Digitalocean,
-      hint: 'digitalocean',
-      logo_url: faker.image.url(),
-      name: 'DigitalOcean',
+    provider: {
+      active: true,
+      code: SdkModels.ProviderCode.Digitalocean,
+      code_human_readable: 'Digital Ocean',
+      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
     regions: [],
@@ -92,11 +94,12 @@ const cloudProviderServiceCodeSelfHostedCustomResponseMock: SdkModels.CloudProvi
   {
     name: 'Self Hosted Custom',
     code: SdkModels.CloudProviderServiceCode.SelfHostedCustom,
-    cloud_provider: {
-      code: 'self-hosted',
-      hint: 'self-hosted',
-      logo_url: faker.image.url(),
-      name: 'Self Hosted',
+    provider: {
+      active: true,
+      code: 'self-hosted' as SdkModels.ProviderCode,
+      code_human_readable: 'Self Hosted',
+      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
     regions: [],

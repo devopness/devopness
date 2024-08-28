@@ -21,18 +21,24 @@ import TimerCounter from 'src/components/TimerCounter'
 import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import loadingTableCells from 'src/constants/loadingTableCells'
-import { resourceTypeToColor } from 'src/constants/resourceTypes'
+import {
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import currentRoute from 'src/helpers/currentRoute'
 import type { IconType } from 'src/helpers/iconLoader'
+import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 import { useLog } from 'src/redux/log'
 import useActions from 'src/services/hooks/action'
 import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
+const DEFAULT_TARGET_ICON: IconType = 'server'
+const DEFAULT_TARGET_COLOR: Color = 'tailwind.purple.500'
 
 interface ProgressViewerTableProps {
   actionId: string
@@ -310,10 +316,10 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
               expanded: isExpandedDefault,
               actionTargetId: target?.current_step?.action_target_id,
               name:
-                // TODO: Once the SdkModels is updated, we can remove the @ts-ignore
-                // @ts-ignore
+                // TODO: Remove @ts-expect-error once `resource_data` type is updated in SDK
+                // @ts-expect-error
                 target?.resource_data?.hostname ||
-                // @ts-ignore
+                // @ts-expect-error
                 target?.resource_data?.name ||
                 'Target Name',
               resourceType: target?.resource_type,
@@ -389,17 +395,22 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
         if (data.row.original.rowType !== RowTypes.Row)
           return <CellWrapper value={data.value} />
 
+        const { resourceType } = data.row.original
+        const icon: IconType =
+          isDefined(resourceType) &&
+          isObjectKeyValidator(resourceTypeToIcon)(resourceType)
+            ? resourceTypeToIcon[resourceType]
+            : DEFAULT_TARGET_ICON
+        const color: Color =
+          isDefined(resourceType) &&
+          isObjectKeyValidator(resourceTypeToColor)(resourceType)
+            ? resourceTypeToColor[resourceType]
+            : DEFAULT_TARGET_COLOR
+
         return (
           <CellWrapper
-            iconBackgroundColor={getColor(
-              data.row.original.resourceType
-                ? resourceTypeToColor[
-                    data.row.original
-                      .resourceType as keyof typeof resourceTypeToColor
-                  ]
-                : 'tailwind.purple.500'
-            )}
-            icon={data.row.original.resourceType as IconType}
+            iconBackgroundColor={getColor(color)}
+            icon={icon}
             value={
               <Tooltip
                 title={data.value}

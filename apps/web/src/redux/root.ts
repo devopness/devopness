@@ -10,10 +10,8 @@ import * as staticData from '../app/redux/static-data'
 import * as configFiles from '../redux/configuration-files'
 import * as network from '../redux/network'
 import * as routes from '../redux/routes'
-import * as providers from '../redux/source-providers'
 import * as teams from '../redux/teams'
 import * as auth from './auth'
-import * as cloudProviders from './cloud-providers'
 import { RESET_STATE } from './constants'
 import * as environments from './environments'
 import * as log from './log'
@@ -26,7 +24,6 @@ import * as cronJobs from 'src/redux/cron-jobs'
 // Initial State
 export const initialState: InitialStateRoot = {
   auth: auth.initialState,
-  providers: providers.initialState,
   projects: projects.initialState,
   environments: environments.initialState,
   servers: servers.initialState,
@@ -42,14 +39,12 @@ export const initialState: InitialStateRoot = {
   configFiles: configFiles.initialState,
   services: services.initialState,
   log: log.initialState,
-  cloudProviders: cloudProviders.initialState,
   teams: teams.initialState,
 }
 
 // Reducers
 const combinedReducer = combineReducers({
   auth: auth.reducer,
-  providers: providers.reducer,
   projects: projects.reducer,
   environments: environments.reducer,
   servers: servers.reducer,
@@ -65,7 +60,6 @@ const combinedReducer = combineReducers({
   configFiles: configFiles.reducer,
   services: services.reducer,
   log: log.reducer,
-  cloudProviders: cloudProviders.reducer,
   teams: teams.reducer,
 })
 
@@ -90,10 +84,8 @@ export const rootEpic = combineEpics(
   daemons.epics,
   applications.epics,
   network.epics,
-  providers.epics,
   configFiles.epics,
   services.epics,
   log.epics,
-  cloudProviders.epics,
   teams.epics
 )

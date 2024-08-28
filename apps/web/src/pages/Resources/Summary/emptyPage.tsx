@@ -65,7 +65,7 @@ const resourceTypePluralToDescription = {
     manage and deploy resources.
   `,
   subnets: `
-    define custom network topology within a ${label.network}.
+    define custom ${label.network} topology within a ${label.network}.
   `,
   projects: `
     group your infrastructure resources
@@ -120,6 +120,11 @@ const resourceTypePluralToDescription = {
     resource deployment, as they can contain crucial
     information and settings for each ${label.environment}
     resource.
+  `,
+  credentials: `
+    connect cloud provider and source provider accounts to
+    deploy ${label.applications} and manage infrastructure
+    resources.
   `,
 } as const
 

@@ -14,9 +14,9 @@ import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   resourceTypePluralOptions,
   formatResourceTypePluralToSingular,
-  formatResourceTypePluralToHumanReadable,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { formatTextToSingular } from 'src/helpers/format'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -38,7 +38,7 @@ type UnlinkResourceFormData = UnlinkStepFormData
 function UnlinkResource() {
   const navigate = useNavigate()
   const { location } = useLocation()
-  const { notifySuccess } = useNotifications()
+  const { triggerNotification } = useNotifications()
   const { remove: removeLinkBetweenResources, isRemoving: isSubmitting } =
     useResourceLink()
   const params = useParams<UnlinkResourcePageProps>()
@@ -131,8 +131,6 @@ function UnlinkResource() {
     )
 
   const resourceName = getResourceName(resourceData)
-  const resourceTypeHumanReadable =
-    formatResourceTypePluralToHumanReadable(resourceTypePlural)
 
   const submitForm: SubmitHandler<UnlinkResourceFormData> = () => {
     const unlinkChildArgs = {
@@ -155,7 +153,10 @@ function UnlinkResource() {
     removeLinkBetweenResources(
       isChildLink ? unlinkChildArgs : unlinkParentArgs,
       () => {
-        notifySuccess(`${resourceTypeHumanReadable}: ${resourceName} unlinked`)
+        triggerNotification({
+          resourceType: formatTextToSingular(resourceTypePlural),
+          operation: 'unlink',
+        })
         navigate(pathToRedirect)
       },
       (response) => {

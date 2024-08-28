@@ -40,8 +40,6 @@ function getResourceName(
   if (!isDefined(resourceData)) return undefined
   if ('name' in resourceData) return resourceData.name
   if ('key' in resourceData) return resourceData.key
-  if ('provider_user_nickname' in resourceData)
-    return resourceData.provider_user_nickname
   if ('user' in resourceData) return resourceData.user.name
   return undefined
 }
@@ -50,14 +48,6 @@ function getResourceNameUrl(
   resourceData: UseResourceData | UseResourceListData[number]
 ) {
   if (!isDefined(resourceData)) return undefined
-
-  /**
-   * TODO: remove after DVN-14167 is completed
-   * @see {@link https://devopness.atlassian.net/browse/DVN-14167 | DVN-14167}
-   */
-  if ('domain_name' in resourceData) {
-    return `http://${resourceData.domain_name}`
-  }
 
   /**
    * TODO: replace this with isValidUrl(resourceData.name) ? `http://${resourceData.name}` : undefined
