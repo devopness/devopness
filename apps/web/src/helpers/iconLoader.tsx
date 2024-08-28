@@ -96,6 +96,7 @@ const ubuntuSVG = getImageAssetURLFor('icons_svgs/ubuntu.svg')
 const centosSVG = getImageAssetURLFor('icons_svgs/centos.svg')
 const awsSVG = getImageAssetURLFor('icons_svgs/aws.svg')
 const gcpSVG = getImageAssetURLFor('icons_svgs/gcp.svg')
+const azureSVG = getImageAssetURLFor('icons_svgs/azure.svg')
 const digitaloceanSVG = getImageAssetURLFor('icons_svgs/digitalocean.svg')
 const typeHierarchySubSVG = getImageAssetURLFor(
   'icons_svgs/type-hierarchy-sub.svg'
@@ -198,6 +199,7 @@ const iconList = [
   { type: 'image', accessor: 'ubuntu', component: ubuntuSVG },
   { type: 'image', accessor: 'centos', component: centosSVG },
   { type: 'image', accessor: 'aws', component: awsSVG },
+  { type: 'image', accessor: 'azure', component: azureSVG },
   { type: 'image', accessor: 'digitalocean', component: digitaloceanSVG },
   { type: 'image', accessor: 'gcp', component: gcpSVG },
   { type: 'image', accessor: 'parent', component: typeHierarchySubSVG },

@@ -39,6 +39,10 @@ const PLACEHOLDERS_BY_FIELD_NAME: Record<string, string | undefined> = {
   secret: 'lIzPyIPQ1WpaPFJuzfqq+gTjRxlMme9rOW5cMAkI',
   api_token: '77e027c7447f468068a7d4fea41e7149a75a94088082c66fcf555de3977f69d3',
   service_account_key: 'Paste here the credentials JSON file contents',
+  client_id: 'efd211ec-0f28-4175-81ef-6d36e1cd1830',
+  client_secret: 'uOC8Q~K-EDSnK~oNQ1X1H.GXjTA2H0HgAIh7Ec~_',
+  subscription_id: 'ff5b19ee-af22-4a0f-a4f6-885705ed1602',
+  tenant_id: 'f0110a0d-19ca-4716-a894-e4479eb1b264',
 }
 
 type CredentialStepFormData = {
@@ -70,12 +74,18 @@ const buildDocLink = (
       articleName: 'add-digitalocean-credential',
       label: 'Add DigitalOcean Credential',
     },
+    azure: {
+      articleName: 'add-azure-credential',
+      label: 'Add Microsoft Azure Credential',
+    },
     default: {
       articleName: 'add-credential',
       label: 'Add a Cloud Provider Credential',
     },
   } as const satisfies Record<
-    `${SdkModels.CloudProviderCode}` | 'default',
+    // TODO: remove hardcoded 'azure' after SDK is updated
+    // @see {@link https://devopness.atlassian.net/browse/DVN-6090}
+    `${SdkModels.CloudProviderCode}` | 'azure' | 'default',
     { articleName: string; label: string }
   >
 

@@ -24,6 +24,7 @@ const RESOURCE_SCHEMAS = {
   environments: [
     { name: 'name' },
     { name: 'type_human_readable', header: 'type' },
+    { name: 'description' },
   ],
   teams: [
     { name: 'name' },

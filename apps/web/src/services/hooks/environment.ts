@@ -1,4 +1,4 @@
-import type { SdkModels, SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -12,7 +12,10 @@ const fetcher = (environmentId: number) =>
 
 const useEnvironment = (
   environmentId?: number,
-  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
@@ -21,7 +24,7 @@ const useEnvironment = (
   >(
     handleFetchSWR(isDefined(environmentId), [
       environmentId,
-      `environment/${environmentId}`,
+      `/environments/${environmentId}`,
     ]),
     fetcher,
     options
@@ -30,7 +33,7 @@ const useEnvironment = (
   const create = async (
     {
       projectId,
-      ...environmentCreate
+      ...environmentProjectCreate
     }: Parameters<
       typeof devopnessApi.projects.environments.addProjectEnvironment
     >[1] & {
@@ -45,13 +48,11 @@ const useEnvironment = (
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (!isDefined(projectId)) return
-
     apiMutate(
       () =>
         devopnessApi.projects.environments.addProjectEnvironment(
-          projectId,
-          environmentCreate
+          projectId!,
+          environmentProjectCreate
         ),
       callbackSuccess,
       callbackError
@@ -59,8 +60,14 @@ const useEnvironment = (
   }
 
   const update = async (
-    data: SdkModels.EnvironmentUpdate,
-    callbackSuccess: (
+    {
+      id: resourceId,
+      ...environmentUpdate
+    }: { id?: number } & Omit<
+      Parameters<typeof devopnessApi.environments.updateEnvironment>[1],
+      'id'
+    >,
+    callbackSuccess?: (
       response: Awaited<
         ReturnType<typeof devopnessApi.environments.updateEnvironment>
       >
@@ -68,7 +75,11 @@ const useEnvironment = (
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
-      () => devopnessApi.environments.updateEnvironment(data.id, data),
+      () =>
+        devopnessApi.environments.updateEnvironment(resourceId!, {
+          ...environmentUpdate,
+          id: resourceId!,
+        }),
       callbackSuccess,
       callbackError
     )
@@ -83,10 +94,8 @@ const useEnvironment = (
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (!isDefined(environmentId)) return
-
     apiMutate(
-      () => devopnessApi.environments.unarchiveEnvironment(environmentId),
+      () => devopnessApi.environments.unarchiveEnvironment(environmentId!),
       callbackSuccess,
       callbackError
     )
@@ -101,10 +110,8 @@ const useEnvironment = (
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (!isDefined(environmentId)) return
-
     apiMutate(
-      () => devopnessApi.environments.archiveEnvironment(environmentId),
+      () => devopnessApi.environments.archiveEnvironment(environmentId!),
       callbackSuccess,
       callbackError
     )
