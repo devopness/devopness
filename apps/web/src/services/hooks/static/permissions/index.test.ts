@@ -17,7 +17,7 @@ describe('useStaticPermissions', () => {
       useStaticPermissions({ cacheKey: someKeyToForceReFetch })
     )
 
-    expect(result.current.data).toBeUndefined()
+    expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
@@ -41,13 +41,13 @@ describe('useStaticPermissions', () => {
       useStaticPermissions({ cacheKey: someKeyToForceReFetch })
     )
 
-    expect(result.current.data).toBeUndefined()
+    expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
     await waitForNextUpdate()
 
-    expect(result.current.data).toBeUndefined()
+    expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeFalsy()
     expect(result.current.isError).toBeTruthy()
   })
@@ -55,10 +55,13 @@ describe('useStaticPermissions', () => {
   it('should not fetch data if shouldFetch is false', async () => {
     const someKeyToForceReFetch = faker.word.words()
     const { result } = renderHook(() =>
-      useStaticPermissions({ shouldFetch: false, cacheKey: someKeyToForceReFetch })
+      useStaticPermissions({
+        shouldFetch: false,
+        cacheKey: someKeyToForceReFetch,
+      })
     )
 
-    expect(result.current.data).toBeUndefined()
+    expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeFalsy()
     expect(result.current.isError).toBeFalsy()
 

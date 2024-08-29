@@ -56,6 +56,7 @@ import { MdKeyboardArrowRight } from '@react-icons/all-files/md/MdKeyboardArrowR
 import { MdKeyboardArrowUp } from '@react-icons/all-files/md/MdKeyboardArrowUp'
 import { MdLens } from '@react-icons/all-files/md/MdLens'
 import { MdMoreHoriz } from '@react-icons/all-files/md/MdMoreHoriz'
+import { MdOutlineDescription } from '@react-icons/all-files/md/MdOutlineDescription'
 import { MdOutlineFolder } from '@react-icons/all-files/md/MdOutlineFolder'
 import { MdPending } from '@react-icons/all-files/md/MdPending'
 import { MdPersonOutline } from '@react-icons/all-files/md/MdPersonOutline'
@@ -212,6 +213,7 @@ const iconList = [
   { type: 'icon', accessor: 'eyeOff', component: IoMdEyeOff },
   { type: 'icon', accessor: 'passkey', component: GoPasskeyFill },
   { type: 'icon', accessor: 'info', component: MdInfo },
+  { type: 'icon', accessor: 'description', component: MdOutlineDescription },
   { type: 'icon', accessor: 'terminal', component: BsTerminal },
   { type: 'icon', accessor: 'treeView', component: PiTreeView },
   { type: 'icon', accessor: 'folder', component: MdOutlineFolder },

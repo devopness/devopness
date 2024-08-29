@@ -1,20 +1,25 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
-import { useHandleApiMutate } from './handleApiMutate'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-interface editMutationData extends SdkModels.RoleUpdate {
-  id: number
-}
+const fetcher = (...props: Parameters<typeof devopnessApi.roles.getRole>) =>
+  devopnessApi.roles.getRole(...props)
 
-const fetcher = async (roleId: number) => devopnessApi.roles.getRole(roleId)
-
-function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
-  const { apiMutate } = useHandleApiMutate()
+function useRole(
+  roleId: number | undefined,
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
+) {
+  const { apiMutate, isMutating } = useHandleApiMutate()
   const [
     isRemoving,
     setIsRemoving,
@@ -23,39 +28,76 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    roleId
-      ? [
-          roleId,
-          `roles/${roleId}/`,
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(roleId), [
+      roleId,
+      `/roles/${roleId}`,
+    ]),
     fetcher,
     options
   )
 
-  const edit = useCallback(
-    async (
-      data: editMutationData,
-      callbackSuccess?: () => void,
-      callbackError?: (error: Error) => void
-    ) => {
-      apiMutate(
-        () => devopnessApi.roles.updateRole(data.id, data),
-        callbackSuccess,
-        callbackError
-      )
+  const create = async (
+    {
+      projectId,
+      ...roleProjectCreate
+    }: Parameters<typeof devopnessApi.projects.roles.addProjectRole>[1] & {
+      projectId?: number | undefined
     },
-    [
-      apiMutate,
-    ]
-  )
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.projects.roles.addProjectRole>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.projects.roles.addProjectRole(
+          projectId!,
+          roleProjectCreate
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
+  const update = async (
+    {
+      id: resourceId,
+      ...roleUpdate
+    }: { id?: number } & Omit<
+      Parameters<typeof devopnessApi.roles.updateRole>[1],
+      'id'
+    >,
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.roles.updateRole>>
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.roles.updateRole(resourceId!, {
+          ...roleUpdate,
+          /**
+           * TODO: remove this expect error after SDK includes 'id' in SdkModels.RoleUpdate
+           * @see {@link https://devopness.atlassian.net/browse/DVN-15842 | DVN-15842}
+           */
+          // @ts-expect-error
+          id: resourceId!,
+        }),
+      callbackSuccess,
+      callbackError
+    )
+  }
 
   // TODO: refactor this to use 'apiMutate' from useHandleApiMutate
   // to pick some example, see src/services/hooks/variable.ts
   const remove = async (
     data: { resourceId: number },
-    callback: (response: ApiResponse<void>) => void,
-    errorCallback?: (response: SdkExceptions.ApiError<any>) => void
+    callbackSuccess: (
+      response: Awaited<ReturnType<typeof devopnessApi.roles.deleteRole>>
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     try {
       const { resourceId: roleId } = data
@@ -63,17 +105,15 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
       const response = await devopnessApi.roles.deleteRole(roleId)
       setIsRemoving(false)
       mutate()
-      return callback(response)
-    } catch (err: any) {
-      const error = err as SdkExceptions.ApiError<any>
-
+      return callbackSuccess(response)
+    } catch (error) {
       setIsRemoving(false)
-      errorCallback && errorCallback(error)
+      callbackError && callbackError(error as SdkExceptions.ApiError<unknown>)
     }
   }
 
   return {
-    data: data?.data as SdkModels.Role,
+    data: data?.data,
     isLoading: !error && !data,
     isError: !!error,
     error,
@@ -81,9 +121,12 @@ function useRole(roleId: number | undefined, options: SWRConfiguration = {}) {
     // TODO: once 'remove' is refactored to use 'apiMutate' from useHandleApiMutate, change this to use isMutating
     // to pick some example, see src/services/hooks/variable.ts
     isSubmitting: isRemoving,
+    isCreating: isMutating,
+    isMutating,
     mutate,
     remove,
-    edit,
+    create,
+    update,
     isRemoving,
   }
 }

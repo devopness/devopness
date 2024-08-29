@@ -23,7 +23,7 @@ function useStaticPermissions(props?: {
   >(handleFetchSWR(shouldFetch, cacheKey), fetcher, options)
 
   return {
-    data: data?.data,
+    data: data?.data ?? [],
     isLoading: !error && !data && isValidating,
     isError: error,
     isValidating,

@@ -194,7 +194,7 @@ const resourceTypeToBackgroundColor = {
   file: 'tailwind.white',
   member: 'tailwind.white',
   pipeline: 'tailwind.white',
-  role: 'tailwind.white',
+  role: 'tailwind.cyan.200',
   team: 'tailwind.fuchsia.10',
   variable: 'tailwind.white',
   project: 'tailwind.white',

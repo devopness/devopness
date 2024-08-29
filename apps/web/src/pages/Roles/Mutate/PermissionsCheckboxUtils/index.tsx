@@ -7,8 +7,23 @@ import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import type { listPermissionsProps } from 'src/pages/Roles/New/PermissionsStep'
+import type { Operation, Permission } from 'src/hooks/useUserPermissions'
+
+interface listPermissionsProps {
+  name: string
+  resource_type: string
+  value: {
+    resource_type: ResourceType
+    resource_type_human_readable: string
+    operation: Operation
+    operation_human_readable: string
+    permission: Permission
+  }
+  isChecked?: boolean
+  actions?: any
+}
 
 interface CheckboxTableProps {
   data: listPermissionsProps[]
@@ -31,7 +46,7 @@ function PermissionsCheckboxUtils({
   const [
     selectedPermissions,
     setSelected,
-  ] = useState<string[]>(() => {
+  ] = useState<listPermissionsProps['value'][]>(() => {
     if (checkDefaults) {
       return data
         .filter((permission) => permission.isChecked)
@@ -47,7 +62,7 @@ function PermissionsCheckboxUtils({
 
   const { formState, setValue, register, clearErrors } = useFormContext()
 
-  const handleCheckboxClick = (value: string) => {
+  const handleCheckboxClick = (value: listPermissionsProps['value']) => {
     if (formState.errors?.permissions) {
       clearErrors('permissions')
     }
@@ -117,9 +132,11 @@ function PermissionsCheckboxUtils({
         return (
           <Grid key={data.row.index}>
             <MaterialCheckbox
-              id={value}
+              id={value.permission}
               onClick={() => handleCheckboxClick(value)}
-              isChecked={selectedPermissions.includes(value)}
+              isChecked={selectedPermissions.some(
+                ({ permission }) => permission === value.permission
+              )}
               error={formState.errors?.servers}
               size="medium"
             />
@@ -148,7 +165,10 @@ function PermissionsCheckboxUtils({
   ])
 
   useEffect(() => {
-    setValue(data[0].resource_type, selectedPermissions)
+    setValue(data[0].resource_type, {
+      resource_type_human_readable: data[0].value.resource_type_human_readable,
+      permissions: selectedPermissions,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     selectedPermissions,
@@ -163,4 +183,5 @@ function PermissionsCheckboxUtils({
   )
 }
 
-export default PermissionsCheckboxUtils
+export type { listPermissionsProps }
+export { PermissionsCheckboxUtils }
