@@ -36,6 +36,7 @@ type Params =
   | 'parentResourceId'
   | 'resourceTypeToBeLinked'
   | 'operationName'
+  | 'resourceTypePlural'
 
 type RouteParams = {
   [param in Params]?: string

@@ -25,6 +25,7 @@ import {
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSettingsList,
   resourceTypeToIcon,
+  resourceTypePluralWithLinkedResourcesHidden,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -33,6 +34,7 @@ import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
+import { ChildrenSummaryTable } from 'src/pages/Credentials/ChildrenSummary'
 import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
 import {
   EmptyPage,
@@ -593,7 +595,7 @@ function ResourceDetails() {
 
   const tabsData = [
     {
-      resourceTypePlural: 'details',
+      tabId: 'details',
       label: 'details',
       component: isLoadingResourceData ? (
         <Loading />
@@ -668,7 +670,7 @@ function ResourceDetails() {
       resourceTypePluralToSettingsList[resourceTypePlural].includes(
         'pipelines'
       ) && {
-        resourceTypePlural: 'pipelines',
+        tabId: 'pipelines',
         label: 'pipelines',
         component: (
           <TabTableWrapper>
@@ -681,42 +683,45 @@ function ResourceDetails() {
           </TabTableWrapper>
         ),
       },
-    ...resourcesCanBeLinkedTo.map(
-      ({
-        linkType,
-        resourceType: childResourceType,
-        resourceTypeHumanReadablePlural,
-        resourceTypeCanBeLinked,
-      }) => ({
-        resourceTypePlural: `${childResourceType}s`,
-        label: resourceTypeHumanReadablePlural,
-        component: (
-          <TabTableWrapper>
-            <LinkedResourceTable
-              linkType={linkType}
-              parentResourceType={resourceTypePlural}
-              parentResourceId={resourceId}
-              resourceType={childResourceType}
-              showManageButton={
-                !!resourceTypeCanBeLinked ||
-                /**
-                 * This is a temporary fix, subnets will be moved to a first level environment resource type
-                 *
-                 * After that change, remove this hotfix
-                 */
-                (resourceTypePlural === 'networks' &&
-                  childResourceType === 'subnet')
-              }
-            />
-          </TabTableWrapper>
-        ),
-      })
-    ),
+    ...(isResourceTypePlural(resourceTypePlural) &&
+    !resourceTypePluralWithLinkedResourcesHidden.includes(resourceTypePlural)
+      ? resourcesCanBeLinkedTo.map(
+          ({
+            linkType,
+            resourceType: childResourceType,
+            resourceTypeHumanReadablePlural,
+            resourceTypeCanBeLinked,
+          }) => ({
+            tabId: `${childResourceType}s`,
+            label: resourceTypeHumanReadablePlural,
+            component: (
+              <TabTableWrapper>
+                <LinkedResourceTable
+                  linkType={linkType}
+                  parentResourceType={resourceTypePlural}
+                  parentResourceId={resourceId}
+                  resourceType={childResourceType}
+                  showManageButton={
+                    !!resourceTypeCanBeLinked ||
+                    /**
+                     * This is a temporary fix, subnets will be moved to a first level environment resource type
+                     *
+                     * After that change, remove this hotfix
+                     */
+                    (resourceTypePlural === 'networks' &&
+                      childResourceType === 'subnet')
+                  }
+                />
+              </TabTableWrapper>
+            ),
+          })
+        )
+      : []),
     isResourceTypePlural(resourceTypePlural) &&
       resourceTypePluralToSettingsList[resourceTypePlural].includes(
         'variables'
       ) && {
-        resourceTypePlural: 'variables',
+        tabId: 'variables',
         label: 'variables',
         component: (
           <TabTableWrapper>
@@ -733,7 +738,7 @@ function ResourceDetails() {
       resourceTypePluralToSettingsList[resourceTypePlural].includes(
         'files'
       ) && {
-        resourceTypePlural: 'files',
+        tabId: 'files',
         label: 'configuration files',
         component: (
           <TabTableWrapper>
@@ -746,15 +751,28 @@ function ResourceDetails() {
           </TabTableWrapper>
         ),
       },
+    isResourceTypePlural(resourceTypePlural) &&
+      resourceTypePluralToSettingsList[resourceTypePlural].includes(
+        'children'
+      ) && {
+        tabId: 'used-by',
+        label: 'used by',
+        component: (
+          <TabTableWrapper>
+            <ChildrenSummaryTable
+              resourceTypePlural={resourceTypePlural}
+              resourceId={resourceId}
+            />
+          </TabTableWrapper>
+        ),
+      },
   ].filter(
     Boolean as unknown as <T>(x: T | undefined | false) => x is T
   ) satisfies React.ComponentPropsWithoutRef<typeof ResourceTabs>['data']
 
   const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
-    tabsData.findIndex(
-      ({ resourceTypePlural }) => resourceTypePlural === tabAnchor
-    ),
+    tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
   )
 
@@ -765,7 +783,7 @@ function ResourceDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.resourceTypePlural}`
+        location.hash = `#${tabData.tabId}`
       }}
     />
   )

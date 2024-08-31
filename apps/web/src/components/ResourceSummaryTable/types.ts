@@ -20,7 +20,7 @@ type TableColumns = Column<TableData>[]
 type ResourceSummaryTableProps = {
   data: TableData[]
   /** Table schema defining how to handle each column */
-  schema: {
+  schema: readonly {
     /** column name, used to access fields from data and as header, if undefined */
     name: string
     /** column header, overrides name */

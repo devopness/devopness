@@ -33,7 +33,7 @@ type UseResourceListResourceType =
   | ResourceTypePlural
   | Exclude<
       DevopnessResourceTypePlural,
-      'steps' | 'actions' | 'targets' | 'linked-resources'
+      'steps' | 'actions' | 'targets' | 'linked-resources' | 'children'
     >
 
 type ResourceHook<SdkModel = unknown[]> = {

@@ -15,6 +15,7 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
+  formatResourceTypePluralToHumanReadable,
   formatResourceTypePluralToSingular,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -78,6 +79,7 @@ function ResourceName({
   return (
     <CellWrapper
       icon={icon}
+      iconTooltip={formatResourceTypePluralToHumanReadable(resourceType)}
       iconBackgroundColor={
         resourceType !== 'projects'
           ? getColor(

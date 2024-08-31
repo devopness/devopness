@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 
 import { ResourceName } from './utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -19,10 +19,6 @@ type ResourceLinksTableProps = {
   resourceId: UseResourceLinksByLinkTypeDataProps['resourceId']
   operation?: 'unlinked' | 'removed'
   shouldRenderWithEmptyData?: boolean
-  // TODO: fix this, because is just a workaround to know if the table has data
-  // the better practice is the 'ResourceLinksTable' receive your data on props
-  // like a 'Dependency Injection'
-  onHasData?: (hasData: boolean) => void
   basePath: string
 }
 
@@ -43,7 +39,6 @@ function ResourceLinksTable({
   resourceId,
   operation = 'unlinked',
   shouldRenderWithEmptyData = true,
-  onHasData,
   basePath,
 }: ResourceLinksTableProps) {
   const { pagination, currentPage, setPageCount } = usePagination({
@@ -80,15 +75,6 @@ function ResourceLinksTable({
     )
 
   const isEmptyData = !tableData.length
-
-  useEffect(() => {
-    if (onHasData) {
-      onHasData(!isEmptyData)
-    }
-  }, [
-    onHasData,
-    isEmptyData,
-  ])
 
   if (!isDefined(resourceTypePlural)) return <></>
   if (!resourceTypePluralOptions.includes(resourceTypePlural)) return <></>

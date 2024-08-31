@@ -10,11 +10,7 @@ import type {
 } from 'src/constants/resourceTypes'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { SUPPORTED_OPERATIONS } from 'src/helpers/pageHelpUrl'
-import type {
-  CamelCase,
-  SnakeCase,
-  TypeGuardReadonlyArray,
-} from 'src/utils/type-guards'
+import type { CamelCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
 
 const UNTYPED_OPERATIONS_WITH_PAST_TENSE = [
   'edit',

@@ -239,6 +239,7 @@ function useBreadcrumbCore({
           file: variable?.key ?? 'Configuration file',
           variable: variable?.key ?? 'Variable',
           member: member?.name ?? 'Member',
+          child: 'Child',
         },
         environment,
         environmentId: params?.environmentId ?? '',

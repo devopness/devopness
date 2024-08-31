@@ -32,6 +32,7 @@ type UseResourceResourceType =
       | 'linked-resources'
       | 'actions'
       | 'targets'
+      | 'children'
     >
 type UseResourceProps = {
   resourceTypePlural?:

@@ -41,11 +41,14 @@ type DevopnessResourceType =
   | 'step' // @see {@link https://api-docs.devopness.com/#tag/Pipelines-Steps}
   | 'file'
   | 'linked-resource' // @see {@link https://api-docs.devopness.com/#tag/Resource-Links}
+  | 'child' // @see {@link https://api-docs.devopness.com/#tag/Resource-Links/operation/listResourceLinksByResourceTypeAndLinkType}
 
 /**
  * Type of an Devopness resource, different from an infrastructure resource, in plural form
  */
-type DevopnessResourceTypePlural = `${DevopnessResourceType}s`
+type DevopnessResourceTypePlural =
+  | `${Exclude<DevopnessResourceType, 'child'>}s`
+  | 'children'
 
 function formatResourceTypePluralToSingular<
   Resource extends ResourceTypePlural | DevopnessResourceTypePlural,
@@ -69,6 +72,11 @@ function formatResourceTypePluralToHumanReadable<
   )(resourceTypePlural)
     ? resourceTypePluralToHumanReadablePlural[resourceTypePlural]
     : resourceTypePlural
+
+  if (resourceHumanReadablePlural === 'Children') {
+    return 'Child' as ResourceTypeHumanReadable<Resource>
+  }
+
   return formatTextToSingular(
     resourceHumanReadablePlural
   ) as unknown as ResourceTypeHumanReadable<Resource>
@@ -106,6 +114,7 @@ const resourceTypePluralToHumanReadablePlural = {
   'team-memberships': 'Team memberships',
   actions: 'Actions',
   targets: 'Target Actions',
+  children: 'Children',
 } as const satisfies Record<
   ResourceTypePlural | DevopnessResourceTypePlural,
   string
@@ -141,6 +150,7 @@ const resourceTypeToIcon = {
   'linked-resource': '',
   action: '',
   target: '',
+  child: '',
 } as const satisfies Record<ResourceType | DevopnessResourceType, IconType>
 
 const resourceTypeToColor = {
@@ -173,6 +183,7 @@ const resourceTypeToColor = {
   target: 'tailwind.blue.150',
   'team-membership': 'tailwind.blue.150',
   step: 'tailwind.blue.150',
+  child: 'tailwind.blue.150',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 const resourceTypeToBackgroundColor = {
@@ -205,6 +216,7 @@ const resourceTypeToBackgroundColor = {
   target: 'tailwind.white',
   'team-membership': 'tailwind.white',
   step: 'tailwind.white',
+  child: 'tailwind.white',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 /**
@@ -281,11 +293,12 @@ const resourceTypePluralToSettingsList = {
   ],
   credentials: [
     'pipelines',
+    'children',
   ],
 } as {
   [settingName in ResourceTypePlural]: Extract<
     DevopnessResourceTypePlural,
-    'pipelines' | 'variables' | 'files'
+    'pipelines' | 'variables' | 'files' | 'children'
   >[]
 }
 
@@ -293,6 +306,10 @@ const resourceTypePluralWithEditDisabled = [
   'services',
   'subnets',
   'ssl-certificates',
+] satisfies ResourceTypePlural[] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
+
+const resourceTypePluralWithLinkedResourcesHidden = [
+  'credentials',
 ] satisfies ResourceTypePlural[] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
 /**
@@ -354,6 +371,18 @@ const CREDENTIAL_TYPE_HUMAN_READABLE = {
 } as const
 
 /**
+ * Object with resourceTypes that the plural form is not only adding suffix 's'
+ *
+ * @example
+ *
+ * The plural of child in english is children
+ */
+const IRREGULAR_PLURALS_HUMAN_READABLE = {
+  child: 'Child',
+  children: resourceTypePluralToHumanReadablePlural.children,
+} as const
+
+/**
  * Pre-computed resource type human readable values
  *
  * resourceType keys          (project, server, sshKey )
@@ -382,13 +411,25 @@ const resourceTypeHumanReadable = (
     [camelCase(resourceTypePlural)]:
       resourceTypePluralToHumanReadablePlural[resourceTypePlural],
   }),
-  CREDENTIAL_TYPE_HUMAN_READABLE as CamelCasedKeys<
-    typeof resourceTypePluralToHumanReadablePlural
+  {
+    ...CREDENTIAL_TYPE_HUMAN_READABLE,
+    ...IRREGULAR_PLURALS_HUMAN_READABLE,
+  } as CamelCasedKeys<
+    Exclude<
+      typeof resourceTypePluralToHumanReadablePlural,
+      keyof typeof IRREGULAR_PLURALS_HUMAN_READABLE
+    >
   > &
     CamelCasedKeys<
-      SingularizedValues<typeof resourceTypePluralToHumanReadablePlural>
+      SingularizedValues<
+        Exclude<
+          typeof resourceTypePluralToHumanReadablePlural,
+          keyof typeof IRREGULAR_PLURALS_HUMAN_READABLE
+        >
+      >
     > &
-    typeof CREDENTIAL_TYPE_HUMAN_READABLE
+    typeof CREDENTIAL_TYPE_HUMAN_READABLE &
+    typeof IRREGULAR_PLURALS_HUMAN_READABLE
 )
 
 const SELF_HOSTED_SERVER_ICON_COLOR =
@@ -407,6 +448,7 @@ export {
   resourceTypeToBackgroundColor,
   formatResourceTypePluralToSingular,
   formatResourceTypePluralToHumanReadable,
+  resourceTypePluralWithLinkedResourcesHidden,
   resourceTypeHumanReadable,
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralOptions,

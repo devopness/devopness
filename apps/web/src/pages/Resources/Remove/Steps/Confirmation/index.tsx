@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import FlexContainer from 'src/components/Container/Flex'
@@ -27,32 +27,26 @@ type ConfirmationStepProps = {
   }
   isDeleteOperation: boolean
 }
-type LinkedResourceTable = {
-  label: string
-  operation: 'removed' | 'unlinked'
-  shouldRenderWithEmptyData: boolean
-}
+type LinkedResourceTable = Omit<
+  React.ComponentPropsWithoutRef<typeof ResourceLinksTable>,
+  'resourceType' | 'linkType' | 'resourceId' | 'basePath'
+>
+
 export default function ConfirmationStep({
   resource,
   cspName,
   isDeleteOperation,
 }: ConfirmationStepProps) {
   const { register, errors, control } = useFormContext()
-  const [
-    hasLinkedResources,
-    setHasLinkedResources,
-  ] = useState(false)
 
   const linkedResourceTables: LinkedResourceTable[] = [
     {
       label: 'resources that will be deleted',
       operation: 'removed',
-      shouldRenderWithEmptyData: false,
     },
     {
       label: 'resources that will be unlinked',
       operation: 'unlinked',
-      shouldRenderWithEmptyData: false,
     },
   ]
   const titlePrefix = isDeleteOperation ? 'Delete' : 'Remove'
@@ -71,21 +65,17 @@ export default function ConfirmationStep({
           backgroundColor={getColor('tailwind.red.300')}
         />
       </div>
-      {linkedResourceTables.map(
-        ({ label, operation, shouldRenderWithEmptyData }) => (
-          <ResourceLinksTable
-            key={label}
-            linkType="child"
-            resourceType={resource.type}
-            resourceId={int(resource.id)}
-            label={label}
-            onHasData={(hasData: boolean) => setHasLinkedResources(hasData)}
-            basePath={resource.baseUrl}
-            operation={operation}
-            shouldRenderWithEmptyData={shouldRenderWithEmptyData}
-          />
-        )
-      )}
+      {linkedResourceTables.map(({ label, operation }) => (
+        <ResourceLinksTable
+          key={label}
+          linkType="child"
+          resourceType={resource.type}
+          resourceId={int(resource.id)}
+          label={label}
+          basePath={resource.baseUrl}
+          operation={operation}
+        />
+      ))}
       <FlexContainer
         direction="column"
         align="stretch"

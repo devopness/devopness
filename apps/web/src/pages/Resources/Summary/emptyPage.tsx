@@ -18,7 +18,7 @@ const ICON_SIZE = 80 // size in px
  */
 const resourceTypePluralToDescription = {
   applications: `
-    manage and deploy directly by web
+    manage and deploy it using Devopness web
     interface or through automated
     workflows.
   `,

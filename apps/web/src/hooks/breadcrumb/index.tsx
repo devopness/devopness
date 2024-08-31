@@ -96,6 +96,7 @@ interface BreadcrumbGenerateProps {
     variable: string
     file: string
     member: string
+    child: string
   }
   teamId: string
   isRolePredefined: boolean
@@ -109,10 +110,10 @@ interface BreadcrumbGenerator {
 
 type BreadcrumbType =
   | ResourceType
-  | DevopnessResourceType
+  | Exclude<DevopnessResourceType, 'child'>
   | 'billing'
   | 'deployment'
-type BreadcrumbTypePlural = `${BreadcrumbType}s`
+type BreadcrumbTypePlural = `${BreadcrumbType}s` | 'children'
 
 interface BreadcrumbStaticDataProps {
   resourceType: BreadcrumbTypePlural

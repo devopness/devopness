@@ -152,6 +152,11 @@ const RESOURCE_SCHEMAS = {
     { name: 'ssl_certificate' },
     { name: 'last_action_status' },
   ],
+  children: [
+    { name: 'name', header: 'resource' },
+    { name: 'created_at' },
+    { name: 'updated_at' },
+  ],
 } as const satisfies Record<
   SchemaSupportedResourceTypes,
   NonNullable<
