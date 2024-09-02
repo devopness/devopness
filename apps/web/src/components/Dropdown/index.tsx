@@ -205,7 +205,6 @@ function Dropdown({
                   width: '200px',
                   borderRadius: '8px',
                   boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
-                  maxHeight: '420px',
                 },
               }}
               {...bindPopover(popupState)}
