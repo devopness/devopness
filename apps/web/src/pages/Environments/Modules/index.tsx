@@ -16,57 +16,11 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
+import { CardList } from 'src/pages/Projects/Dashboard'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
-
-interface ListCardsProps {
-  environmentModules: {
-    icon: IconType
-    color: any
-    backgroundColor: any
-    label: string
-    pathRight: string
-    pathLeft: string
-    indicator: number
-  }[]
-  isLoadingCount: boolean
-}
-
-function ListCards({ environmentModules, isLoadingCount }: ListCardsProps) {
-  const indicatorElement = isLoadingCount
-    ? iconLoader('loading', 2, 'tailwind.gray.600')
-    : undefined
-  const indicatorColor = isLoadingCount
-    ? getColor('tailwind.gray.600')
-    : undefined
-
-  return (
-    <React.Fragment>
-      {environmentModules.map((environmentModule) => (
-        <Card
-          id={`environment_module_card_${environmentModule.label}`}
-          key={environmentModule.label}
-          title={environmentModule.label}
-          avatarWrapperBackgroundColor={environmentModule.color}
-          headerBackgroundColor={environmentModule.backgroundColor}
-          headerBorderBottomColor={environmentModule.color}
-          showIndicator
-          showViewButton
-          showActionButton
-          indicator={indicatorElement ?? environmentModule.indicator}
-          indicatorColor={indicatorColor}
-          viewUrl={environmentModule.pathRight}
-          actionButtonUrl={environmentModule.pathLeft}
-          icon={environmentModule.icon}
-          actionButton="add"
-          hideSubtitle
-        />
-      ))}
-    </React.Fragment>
-  )
-}
 
 interface EnvironmentModulesPageProps {
   projectId: string
@@ -112,7 +66,7 @@ function EnvironmentModulesPage({
     ]
   )
 
-  const environmentModules: ListCardsProps['environmentModules'] = useMemo(
+  const environmentModules = useMemo(
     () =>
       environmentResourceTypePluralOptions.map((resourceTypePlural) => {
         const resourceType =
@@ -122,16 +76,14 @@ function EnvironmentModulesPage({
 
         return {
           icon: resourceTypeToIcon[resourceType],
-          color: getColor(resourceTypeToColor[resourceType]),
-          backgroundColor: getColor(
-            resourceTypeToBackgroundColor[resourceType]
-          ),
+          color: resourceTypeToColor[resourceType],
+          backgroundColor: resourceTypeToBackgroundColor[resourceType],
           label: resourceTypePluralToHumanReadablePlural[resourceTypePlural],
-          pathRight: joinPaths([
+          viewUrl: joinPaths([
             pathToProjectEnvironment,
             resourceTypePlural,
           ]),
-          pathLeft: joinPaths([
+          actionButtonUrl: joinPaths([
             pathToProjectEnvironment,
             resourceTypePlural,
             'add',
@@ -141,7 +93,9 @@ function EnvironmentModulesPage({
             isObjectKeyValidator(environment)(resourceTypeAccessor)
               ? environment[resourceTypeAccessor].length
               : 0,
-        }
+        } as const satisfies React.ComponentPropsWithoutRef<
+          typeof CardList
+        >['data'][number]
       }),
     [
       pathToProjectEnvironment,
@@ -151,8 +105,8 @@ function EnvironmentModulesPage({
 
   return (
     <CardContainer>
-      <ListCards
-        environmentModules={environmentModules}
+      <CardList
+        data={environmentModules}
         isLoadingCount={isLoading}
       />
     </CardContainer>

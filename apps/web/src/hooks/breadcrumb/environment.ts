@@ -10,18 +10,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          data.sharedBreadcrumbs[0],
-          {
-            label: 'Environments',
-            onClick: () => {},
-            list: [],
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-          },
-        ],
+        breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
             label: 'Active environments',
@@ -56,18 +45,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          data.sharedBreadcrumbs[0],
-          {
-            label: 'Environments',
-            onClick: () => {},
-            list: [],
-            icon: {
-              name: 'cubes',
-              bgColor: getColor('tailwind.orange.600'),
-            },
-          },
-        ],
+        breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
             label: 'Archived environments',

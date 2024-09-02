@@ -1,117 +1,150 @@
-import React, { useEffect } from 'react'
+import React, { useMemo } from 'react'
+
+import { useParams } from '@reach/router'
 
 import Card from 'src/components/Card'
-import CardLoading from 'src/components/Card/Loading'
 import CardContainer from 'src/components/Container/Card'
+import type { DevopnessResourceTypePlural } from 'src/constants/resourceTypes'
+import {
+  formatResourceTypePluralToSingular,
+  resourceTypePluralToHumanReadablePlural,
+  resourceTypeToBackgroundColor,
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import iconLoader from 'src/helpers/iconLoader'
+import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
-import useLocation from 'src/hooks/useLocation'
-import useProfile from 'src/services/hooks/profile'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { Redirect } from 'src/utils/router-redirect'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-export interface DashboardProjectsProps {
-  projectId: number
+type ProjectDashboardParams = Pick<RouteParams, 'projectId'>
+
+const PROJECT_MODULES = [
+  'environments',
+  'teams',
+  'roles',
+] as const satisfies DevopnessResourceTypePlural[]
+
+type CardListProps = {
+  data: (Pick<
+    React.ComponentPropsWithoutRef<typeof Card>,
+    'viewUrl' | 'actionButtonUrl' | 'icon'
+  > & {
+    label: string
+    color: Color
+    backgroundColor: Color
+    indicator: number
+  })[]
+  isLoadingCount: boolean
 }
 
-function Dashboard({ projectId }: DashboardProjectsProps) {
-  const { navigate } = useLocation()
-  const { data: project, isLoading: loading } = useProject(int(projectId), {
-    revalidateOnFocus: true,
-  })
-  const { profile } = useProfile({
-    revalidateOnFocus: true,
-  })
-
-  useEffect(() => {
-    if (profile && project) {
-      if (profile.id !== project.created_by_user?.id) {
-        navigate(`/projects/${projectId}/environments/`)
-      }
-    }
-  }, [
-    navigate,
-    profile,
-    project,
-    projectId,
-  ])
+function CardList({ data, isLoadingCount }: CardListProps) {
+  const indicatorElement = isLoadingCount
+    ? iconLoader('loading', 2, 'tailwind.gray.600')
+    : undefined
+  const indicatorColor = isLoadingCount
+    ? getColor('tailwind.gray.600')
+    : undefined
 
   return (
-    <>
-      {loading || !project ? (
-        <CardContainer>
-          {[
-            Array.from(Array(3)).map((_, index) => (
-              <CardLoading key={`cardloading_${index}`} />
-            )),
-          ]}
-        </CardContainer>
-      ) : (
-        <CardContainer>
+    <React.Fragment>
+      {data.map(
+        ({
+          label,
+          color: colorName,
+          backgroundColor: backgroundColorName,
+          indicator,
+          ...props
+        }) => (
           <Card
-            id="project_card_0"
-            key="environments"
-            title="Environments"
-            avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
-            actionButton="add"
+            id={`module_card_${label}`}
+            key={label}
+            title={label}
+            avatarWrapperBackgroundColor={getColor(colorName)}
+            headerBackgroundColor={getColor(backgroundColorName)}
+            headerBorderBottomColor={getColor(colorName)}
+            showIndicator
             showViewButton
-            actionButtonUrl={`/projects/${projectId}/environments/add/`}
-            viewUrl={joinPaths([
-              '/',
-              'projects',
-              String(projectId) as ':projectId',
-              'environments',
-            ])}
             showActionButton
-            headerBackgroundColor={getColor('lightEnvironment')}
-            headerBorderBottomColor={getColor('tailwind.orange.600')}
-            icon="cubes"
-            hideSubtitle
-          />
-          <Card
-            id="project_card_1"
-            key="teams"
-            title="Teams"
-            icon="mdGroup"
-            headerBackgroundColor={getColor('lightTeams')}
-            headerBorderBottomColor={getColor('tailwind.fuchsia.600')}
-            avatarWrapperBackgroundColor={getColor('tailwind.fuchsia.600')}
+            indicator={indicatorElement ?? indicator}
+            indicatorColor={indicatorColor}
             actionButton="add"
-            showViewButton
-            actionButtonUrl={`/projects/${projectId}/teams/add/`}
-            viewUrl={joinPaths([
-              '/',
-              'projects',
-              String(projectId) as ':projectId',
-              'teams',
-            ])}
-            showActionButton
             hideSubtitle
+            {...props}
           />
-          <Card
-            id="project_card_2"
-            key="roles"
-            title="Roles"
-            icon="filledCheck"
-            headerBackgroundColor={getColor('lightRoles')}
-            headerBorderBottomColor={getColor('tailwind.cyan.450')}
-            avatarWrapperBackgroundColor={getColor('tailwind.cyan.450')}
-            actionButton="add"
-            showViewButton
-            actionButtonUrl={`/projects/${projectId}/roles/add/`}
-            viewUrl={joinPaths([
-              '/',
-              'projects',
-              String(projectId) as ':projectId',
-              'roles',
-            ])}
-            showActionButton
-            hideSubtitle
-          />
-        </CardContainer>
+        )
       )}
-    </>
+    </React.Fragment>
   )
 }
 
-export default Dashboard
+function ProjectDashboard() {
+  const { projectId } = useParams<ProjectDashboardParams>()
+  const { data: project, isLoading: isLoadingProject } = useProject(
+    int(projectId)
+  )
+  const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
+    useIsProjectOwner()
+  const basePath = location.pathname as '/projects/:projectId'
+
+  const modulesData = useMemo(
+    () =>
+      PROJECT_MODULES.map((moduleName) => ({
+        label: resourceTypePluralToHumanReadablePlural[moduleName],
+        color:
+          resourceTypeToColor[formatResourceTypePluralToSingular(moduleName)],
+        backgroundColor:
+          resourceTypeToBackgroundColor[
+            formatResourceTypePluralToSingular(moduleName)
+          ],
+        icon: resourceTypeToIcon[
+          formatResourceTypePluralToSingular(moduleName)
+        ],
+        actionButtonUrl: joinPaths([
+          basePath,
+          moduleName,
+          'add',
+        ]),
+        viewUrl: joinPaths([
+          basePath,
+          moduleName,
+        ]),
+        indicator:
+          isDefined(project) && isObjectKeyValidator(project)(moduleName)
+            ? project[moduleName].length
+            : 0,
+      })),
+    [
+      basePath,
+      project,
+    ]
+  )
+
+  if (!isLoadingIsProjectOwner && !isProjectOwner) {
+    return (
+      <Redirect
+        to={joinPaths([
+          basePath,
+          'environments',
+        ])}
+      />
+    )
+  }
+
+  return (
+    <CardContainer>
+      <CardList
+        data={modulesData}
+        isLoadingCount={isLoadingProject}
+      />
+    </CardContainer>
+  )
+}
+
+export { CardList, ProjectDashboard }
