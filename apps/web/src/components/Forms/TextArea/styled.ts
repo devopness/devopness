@@ -21,7 +21,7 @@ export const Container = styled.div`
 `
 
 export const StyledTextarea = styled.textarea<PropsStyled>`
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('mono')};
   width: 100%;
   min-height: 118px;
 

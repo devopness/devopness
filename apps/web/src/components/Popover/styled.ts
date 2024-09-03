@@ -39,7 +39,7 @@ const Header = styled.div<{ justifyContent: 'space-between' | 'end' }>`
 `
 
 const Title = styled.span`
-  font-family: ${getFont('robotoMontserrat')};
+  font-family: ${getFont('montserrat')};
   font-size: 1rem;
   line-height: 1rem;
   font-weight: 600;

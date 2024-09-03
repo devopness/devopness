@@ -4,38 +4,42 @@ import { Controller, useFormContext } from 'react-hook-form'
 import type { SdkModels } from '@devopness/sdk-js'
 
 import type { OptionProps } from 'src/components/Forms'
-import { Input, Label, Select, Text } from 'src/components/Forms'
+import { Input, Label, Select, Text, TextArea } from 'src/components/Forms'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import type { useVariable } from 'src/services/hooks/variables'
+import { isDefined } from 'src/utils/type-guards'
 
-interface VariableDetailsStepProps {
+interface DetailsStepProps {
+  variable: ReturnType<typeof useVariable>['data']
   targetOptions: OptionProps[]
-  loadingOptions: boolean
-  readOnlyInformation: boolean
+  isLoadingOptions: boolean
 }
 
 type VariableTarget = SdkModels.VariableTarget
-interface VariableDetailsStepFormData {
+
+interface DetailsStepFormData {
   target: OptionProps<VariableTarget>
   configurationFile?: OptionProps<VariableTarget>
   key: string
   value: string
 }
 
-function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
+function DetailsStep({
+  variable,
   targetOptions,
-  loadingOptions,
-  readOnlyInformation,
-}: VariableDetailsStepProps) {
-  const { formState, control, watch, register } = useFormContext<FormData>()
+  isLoadingOptions,
+}: DetailsStepProps) {
+  const { formState, control, register } = useFormContext<DetailsStepFormData>()
 
-  const watchTarget = watch('target') as
-    | VariableDetailsStepFormData['target']
-    | undefined
+  const targetSelected = isDefined(variable)
+    ? targetOptions.find((option) => option.value === variable.target)
+    : undefined
 
   return (
     <>
       <Text
-        title="Variable details"
-        subTitle="Provide details for your variable"
+        title={`${label.variable} details"`}
+        subTitle={`Provide details for your ${label.variable}`}
       />
 
       <Label
@@ -48,11 +52,10 @@ function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
           <Select
             inputref={ref}
             options={targetOptions}
-            isLoading={loadingOptions}
+            isLoading={isLoadingOptions}
             error={formState.errors?.target}
             {...controllerProps}
-            value={watchTarget}
-            readOnly={readOnlyInformation}
+            readOnly={isDefined(variable)}
           />
         )}
         aria-label="target"
@@ -60,7 +63,7 @@ function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
         name="target"
         placeholder="Select..."
         rules={{ required: true }}
-        defaultValue={null}
+        defaultValue={targetSelected}
       />
 
       <Label
@@ -74,24 +77,25 @@ function VariableDetailsStep<FormData extends VariableDetailsStepFormData>({
         name="key"
         error={formState.errors?.key}
         inputref={register({ required: true })}
-        readOnly={readOnlyInformation}
+        defaultValue={variable?.key}
       />
 
       <Label
         value="Value"
         role="label"
       />
-      <Input
+      <TextArea
         type="text"
         aria-label="value"
         key="value"
         name="value"
         error={formState.errors?.value}
         inputref={register({ required: true })}
+        defaultValue={variable?.value}
       />
     </>
   )
 }
 
-export type { VariableDetailsStepFormData }
-export { VariableDetailsStep }
+export type { DetailsStepFormData }
+export { DetailsStep }

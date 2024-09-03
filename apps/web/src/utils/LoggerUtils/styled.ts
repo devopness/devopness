@@ -82,7 +82,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
 
   .react-lazylog-line {
     position: relative;
-    font-family: ${getFont('robotoMono')};
+    font-family: ${getFont('mono')};
   }
 
   .react-lazylog-line:hover {

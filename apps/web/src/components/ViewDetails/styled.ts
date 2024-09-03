@@ -25,7 +25,7 @@ export const LineWrapper = styled.div`
 export const Title = styled.h3`
   margin: 0px;
   word-break: break-all;
-  font-family: ${getFont('robotoMontserrat')};
+  font-family: ${getFont('montserrat')};
   font-size: 18px;
   font-weight: 600;
   color: ${getColor('tailwind.blue.800')};

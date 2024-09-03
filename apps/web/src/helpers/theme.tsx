@@ -157,11 +157,9 @@ const theme = {
   ],
 
   fonts: {
-    segoe: 'Segoe UI',
     robotoDefault: 'Roboto',
-    robotoMono: 'Roboto+Mono',
-    robotoMontserrat: 'Montserrat',
-    fallback: 'Helvetica Neue, Arial, sans-serif',
+    montserrat: 'Montserrat',
+    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
   },
 } as const
 
@@ -326,8 +324,8 @@ const getPropsBackground =
   ({ background = defaultColor }: { background?: Color }) =>
     getBgColor(background)
 
-const getFont = <TFont extends Font = 'robotoMontserrat'>(
-  font: TFont = 'robotoMontserrat' as TFont
+const getFont = <TFont extends Font = 'montserrat'>(
+  font: TFont = 'montserrat' as TFont
 ): (typeof theme.fonts)[TFont] =>
   get(theme, `fonts.${font}`, 'fallback') as (typeof theme.fonts)[TFont]
 

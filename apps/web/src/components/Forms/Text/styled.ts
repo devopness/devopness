@@ -16,7 +16,7 @@ export const Line = styled.div`
 export const Title = styled.h1`
   width: 100%;
   color: ${getColor('secondary')};
-  font-family: ${getFont('robotoMontserrat')};
+  font-family: ${getFont('montserrat')};
   font-size: 24px;
   font-weight: 600;
 `
