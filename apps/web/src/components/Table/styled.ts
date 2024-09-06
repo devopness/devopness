@@ -77,7 +77,6 @@ export const BaseTable = styled.table<BaseTableProps>`
 
     text-align: left;
     text-transform: uppercase;
-    font-weight: normal;
     font-size: 13px !important;
     font-weight: 500 !important;
     position: relative;
@@ -240,9 +239,13 @@ export const TableCellWrapper = styled.div`
   align-items: center;
 `
 
-export const TableCellValue = styled.div<{ overflowVisible?: boolean }>`
+export const TableCellValue = styled.div<{
+  overflowVisible?: boolean
+  width?: string
+}>`
   user-select: all;
   overflow: ${(props) => (props.overflowVisible ? 'visible' : 'hidden')};
+  width: ${(props) => props.width};
   text-overflow: ellipsis;
   white-space: nowrap;
 `

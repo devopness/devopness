@@ -1,10 +1,10 @@
-import { EmptyDataProps } from 'src/components/EmptyData'
-import { PaginationActionsProps } from 'src/components/Pagination'
-import { CellProps } from 'src/components/Table/Loading'
+import type { EmptyDataProps } from 'src/components/EmptyData'
+import type { PaginationActionsProps } from 'src/components/Pagination'
+import type { CellProps } from 'src/components/Table/Loading'
 
 export interface TableWrapperProps {
   isLoading?: boolean
-  loadingTableCells?: CellProps[]
+  loadingTableCells?: readonly CellProps[]
   isEmpty?: boolean
   emptyData?: EmptyDataProps
   paginationData?: {

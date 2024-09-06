@@ -27,7 +27,7 @@ type OptionProps<T = unknown> = {
 }
 
 type SelectComponentProps<TOption> = Omit<
-  SelectProps<OptionProps<TOption>>,
+  SelectProps<OptionProps<TOption>, true>,
   'noOptionsMessage'
 > &
   CreatableProps<OptionProps<TOption>, false> &

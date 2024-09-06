@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
+import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticPermissions } from '@hooks/static'
 import { Redirect, useParams } from '@reach/router'
+import { isEmpty } from 'lodash'
 import queryString from 'query-string'
 
 import type { DetailsStepFormData } from './DetailsStep'
@@ -16,11 +17,13 @@ import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
+import type { Permission } from 'src/hooks/useUserPermissions'
 import useRole from 'src/services/hooks/role'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -54,7 +57,67 @@ function MutateRole() {
     data: role,
     isLoading: isLoadingRole,
     isMutating,
-  } = useRole(int(roleId))
+  } = useRole(!isLoadingPermissions ? int(roleId) : undefined)
+
+  if (isDefined(role) && isEmpty(useFormMethods.getValues().permissions)) {
+    const permissions = role.permissions.reduce(
+      (permissionsPerResourceType, permission) => {
+        const [
+          resourceType,
+          operation,
+        ] = permission.split(':')
+
+        return {
+          ...permissionsPerResourceType,
+          [resourceType]: [
+            ...new Set([
+              ...(permissionsPerResourceType[resourceType] ?? []),
+              operation,
+            ]),
+          ],
+        }
+      },
+      {} as Record<string, string[]>
+    )
+
+    const staticOperationMapper = staticPermissions.reduce(
+      (operationMapper, { resource_type, human_readable, permissions }) => ({
+        ...operationMapper,
+        [resource_type]: {
+          human_readable,
+          permissions,
+        },
+      }),
+      {} as Record<
+        ResourceType,
+        {
+          human_readable: string
+          permissions: { human_readable: string; name: string }[]
+        }
+      >
+    )
+
+    const permissionsAsFormValue = (
+      Object.keys(permissions) as ResourceType[]
+    ).reduce(
+      (permissionsObject, resource_type) => ({
+        ...permissionsObject,
+        [resource_type]: {
+          human_readable: staticOperationMapper[resource_type].human_readable,
+          operations: permissions[resource_type].map((operation) => ({
+            name: operation,
+            human_readable:
+              staticOperationMapper[resource_type].permissions.find(
+                ({ name }) => name === operation
+              )?.human_readable ?? operation,
+          })),
+        },
+      }),
+      {} as UnpackNestedValue<FormData['permissions']>[number]
+    )
+
+    useFormMethods.setValue('permissions', permissionsAsFormValue)
+  }
 
   const [
     formError,
@@ -79,12 +142,19 @@ function MutateRole() {
   const submitForm: SubmitHandler<FormData> = ({
     name,
     description,
-    ...allPermissions
+    permissions: selectedPermissions,
   }) => {
-    const permissions = Object.values(allPermissions)
-      .map(({ permissions }) => permissions.map(({ permission }) => permission))
-      .flat()
-      .filter(isDefined)
+    const permissions = (
+      Object.keys(selectedPermissions) as (keyof typeof selectedPermissions)[]
+    ).reduce(
+      (fullPermissionList, resourceType) => [
+        ...fullPermissionList,
+        ...selectedPermissions[resourceType].operations.map(
+          ({ name }) => `${resourceType}:${name}` as Permission
+        ),
+      ],
+      [] as Permission[]
+    ) satisfies Permission[]
 
     const mutateHandler = isEditRoute ? update : create
 
@@ -180,11 +250,13 @@ function MutateRole() {
       label: 'Permissions',
       component: (
         <PermissionsStep
-          role={role}
-          staticPermissions={staticPermissions}
+          isEditRoute={isEditRoute}
+          permissions={staticPermissions}
         />
       ),
-      validateFields: [],
+      validateFields: [
+        'permissions'
+      ],
     },
     {
       label: 'Review',

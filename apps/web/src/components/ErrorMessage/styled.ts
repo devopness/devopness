@@ -1,8 +1,9 @@
 import styled from 'styled-components'
 
-import { getColor } from 'src/helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 export const ErrorMessage = styled.span`
+  font-family: ${getFont('robotoDefault')};
   font-size: 0.8em;
   font-weight: 400;
   margin-top: 5px;

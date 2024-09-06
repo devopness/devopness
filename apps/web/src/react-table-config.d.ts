@@ -1,4 +1,4 @@
-import {
+import type {
   UseColumnOrderInstanceProps,
   UseColumnOrderState,
   UseExpandedHooks,
@@ -95,6 +95,10 @@ declare module 'react-table' {
      * Control cell overflow
      */
     cellOverflowVisible?: boolean
+    /**
+     * Control cell width
+     */
+    cellWidth?: string
     /**
      * Custom component injection to render a subline
      */

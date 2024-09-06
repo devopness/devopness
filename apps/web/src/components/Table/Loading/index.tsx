@@ -30,7 +30,7 @@ export interface CellProps {
 }
 
 export interface LoadingProps {
-  cells: CellProps[]
+  cells: readonly CellProps[]
   lines?: number
   smallContainer?: boolean
 }
@@ -92,7 +92,7 @@ const LOADING_EFFECTS = {
 const createIntegerList = (size: number) =>
   Array.from(Array(size), (_, index) => index)
 
-const Loading = ({ cells, lines = 5, smallContainer }: LoadingProps) => {
+function Loading({ cells, lines = 5, smallContainer }: LoadingProps) {
   const linesList = createIntegerList(lines)
 
   return (

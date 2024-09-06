@@ -136,6 +136,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                       <TableCellWrapper className="cell-wrapper">
                         <TableCellValue
                           overflowVisible={props.cellOverflowVisible}
+                          width={props.cellWidth}
                         >
                           {cell.render('Cell')}
                         </TableCellValue>
