@@ -58,10 +58,12 @@ const RESOURCE_SCHEMAS = {
     { name: 'value' },
     { name: 'target' },
     { name: 'created_at' },
+    { name: 'updated_at' },
   ],
   files: [
     { name: 'name' },
     { name: 'created_at' },
+    { name: 'updated_at' },
   ],
   servers: [
     { name: 'name', header: 'hostname' },
