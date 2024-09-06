@@ -5,18 +5,19 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
-import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
 import Button from 'src/components/Button'
-import { SourceAndHash } from 'src/components/SourceAndHash'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import TimerCounter from 'src/components/TimerCounter'
 import Tooltip from 'src/components/Tooltip'
+import { DetailsContent } from 'src/components/ViewDetails'
+import loadingTableCells from 'src/constants/loadingTableCells'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
+import { resourceDataToDetails } from 'src/pages/Resources/Details/helpers'
 import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
@@ -138,21 +139,15 @@ function DeploymentsSummary() {
         accessor: 'action_data',
         Header: 'source',
         Cell: (data) => {
-          // TODO: In runtime, action_data can be null; update type or discover why
-          //
-          // e.g dev environment action #2483
-          // this deployment/action has null actionData
-          const actionData = data.row.original
-            .action_data as SdkModels.ActionDeploymentData | null
+          const { label: _, ...props } = resourceDataToDetails.current_version({
+            last_deployments: {
+              live: {
+                action_data: data.row.original.action_data,
+              },
+            },
+          } as any)
 
-          if (!isDefined(actionData)) return <Fragment>—</Fragment>
-
-          return (
-            <SourceAndHash
-              maxDisplayCharacters={8}
-              {...actionData}
-            />
-          )
+          return <DetailsContent {...props} />
         },
       },
       {

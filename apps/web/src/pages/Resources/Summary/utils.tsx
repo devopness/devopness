@@ -5,7 +5,6 @@ import { capitalize } from 'lodash'
 
 import CopyToClipboard from 'src/components/CopyToClipboard'
 import Link from 'src/components/Link'
-import { SourceAndHash } from 'src/components/SourceAndHash'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -201,29 +200,6 @@ function ResourceStack(resource: UseResourceListData[number]) {
   )
 }
 
-function ResourceCurrentVersion(resource: UseResourceListData[number]) {
-  if (!('last_deployments' in resource)) {
-    return undefined
-  }
-
-  const lastLiveDeployment = resource.last_deployments?.live
-
-  if (!isDefined(lastLiveDeployment)) {
-    return undefined
-  }
-
-  if (!isDefined(lastLiveDeployment.action_data)) {
-    return undefined
-  }
-
-  return (
-    <SourceAndHash
-      maxDisplayCharacters={8}
-      {...lastLiveDeployment.action_data}
-    />
-  )
-}
-
 function ResourceProvider(resource: UseResourceListData[number]) {
   if ('provider_name' in resource) {
     return (
@@ -287,6 +263,9 @@ function resourceSummaryToDetails<
 
   return <DetailsContent {...status} />
 }
+
+const ResourceCurrentVersion = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('current_version', resource as any)
 
 const ResourceCredential = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('credential', resource as any)

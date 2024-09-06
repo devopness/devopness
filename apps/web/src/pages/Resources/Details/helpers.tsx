@@ -656,15 +656,49 @@ const resourceDataToDetails = {
     }
   },
   current_version: (data) => {
-    if ('last_deployments' in data) {
-      return {
-        label: 'current version',
-        value: ResourceCurrentVersion(data as any),
-      }
-    }
-    return {
+    const defaultFieldSettings = {
       label: 'current version',
       value: undefined,
+    }
+
+    if (!('last_deployments' in data)) {
+      return defaultFieldSettings
+    }
+
+    const lastLiveDeployment = data.last_deployments?.live
+
+    if (!isDefined(lastLiveDeployment?.action_data)) {
+      return defaultFieldSettings
+    }
+
+    const { commit, deployment } = lastLiveDeployment.action_data
+
+    const MAX_HASH_DISPLAY_LENGTH = 8
+    const hash = commit.hash.slice(0, MAX_HASH_DISPLAY_LENGTH)
+
+    const MAX_SOURCE_REF_DISPLAY_LENGTH = 25
+    const source_ref = isDefined(deployment.source_ref)
+      ? `${deployment.source_ref.slice(0, MAX_SOURCE_REF_DISPLAY_LENGTH)}${
+          // Add ellipsis if source_ref.length exceeds MAX_SOURCE_REF_DISPLAY_LENGTH
+          deployment.source_ref.length >= MAX_SOURCE_REF_DISPLAY_LENGTH
+            ? '...'
+            : ''
+        }`
+      : undefined
+
+    const value = `${hash}${
+      deployment.source_type !== 'commit' && isDefined(source_ref)
+        ? ` (${source_ref})`
+        : ''
+    }`
+
+    return {
+      ...defaultFieldSettings,
+      value,
+      url: commit.url,
+      tooltip: {
+        value: commit.message,
+      },
     }
   },
   operation_type: (data) => {
