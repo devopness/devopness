@@ -53,8 +53,14 @@ const COLUMNS_BY_RESOURCE_TYPE = [
   { name: 'duration' },
 ]
 
-const formatStartDate = (startedAt: string | null) => {
-  const createAtTooltip = formatDateTime(startedAt)
+const formatStartDate = ({
+  startedAt,
+  triggeredBy,
+}: {
+  startedAt: string | null
+  triggeredBy: string
+}) => {
+  const createAtTooltip = `${formatDateTime(startedAt)} (by ${triggeredBy})`
 
   return (
     <Tooltip
@@ -143,7 +149,10 @@ function ActionsSummary() {
         ) : (
           EMPTY_CONTENT
         ),
-        started_at: formatStartDate(data.started_at),
+        started_at: formatStartDate({
+          startedAt: data.started_at,
+          triggeredBy: data.triggered_from.name,
+        }),
         name: (
           <CellWrapper
             iconTooltip={data.resource.type_human_readable}
