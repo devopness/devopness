@@ -13,11 +13,11 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 type ResourceLinksTableProps = {
-  linkType: 'parent' | 'child'
+  linkType: 'child'
   label?: string
   resourceType: UseResourceLinksByLinkTypeDataProps['resourceType']
   resourceId: UseResourceLinksByLinkTypeDataProps['resourceId']
-  operation?: 'unlinked' | 'removed'
+  operation: 'unlinked'
   shouldRenderWithEmptyData?: boolean
   basePath: string
 }
@@ -37,8 +37,7 @@ function ResourceLinksTable({
   label: columnLabel,
   resourceType: resourceTypePlural,
   resourceId,
-  operation = 'unlinked',
-  shouldRenderWithEmptyData = true,
+  shouldRenderWithEmptyData = false,
   basePath,
 }: ResourceLinksTableProps) {
   const { pagination, currentPage, setPageCount } = usePagination({
@@ -59,20 +58,13 @@ function ResourceLinksTable({
   )
 
   const tableData = data
+    .filter(({ can_be_unlinked }) => can_be_unlinked)
     .map((resource) => ({
       id: resource.linked_resource_data.id,
       name: resource.linked_resource_data.name,
       typeHumanReadable: resource.resource_type_human_readable,
       type: resource.resource_type as ResourceType,
-      canBeUnlinked: resource.can_be_unlinked,
     }))
-    // If operation is unlinked, filter only the resources that can be unlinked
-    // If operation is removed, filter only the resources that can not be unlinked
-    .filter(({ canBeUnlinked }) =>
-      operation === 'unlinked'
-        ? canBeUnlinked === true
-        : canBeUnlinked === false
-    )
 
   const isEmptyData = !tableData.length
 
@@ -113,8 +105,6 @@ function ResourceLinksTable({
         }}
         tableProps={{
           hoverColor: getColor('tailwind.blue.10'),
-          headerColor:
-            operation === 'removed' ? getColor('tailwind.red.400') : undefined,
           cellOverflowVisible: true,
           padding: '1rem 0',
         }}

@@ -26,6 +26,7 @@ import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import type { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { joinPaths } from 'src/utils/joinPaths'
+import { isResourceType } from 'src/utils/resourceType'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -87,7 +88,7 @@ interface BreadcrumbGenerateProps {
   project: SdkModels.Project | undefined
   projectId: string
   projectName: string
-  environment: SdkModels.Environment | undefined
+  isEnvironmentArchived: boolean
   environmentId: string
   environmentName: string
   resourceName: string
@@ -98,7 +99,6 @@ interface BreadcrumbGenerateProps {
     member: string
     child: string
   }
-  teamId: string
   isRolePredefined: boolean
   navigate: NavigateFn
 }
@@ -456,6 +456,28 @@ function getStaticData({
   }
 }
 
+function getEnvironmentIdFromParams({
+  params,
+}: {
+  params: Pick<
+    Params,
+    | 'environmentId'
+    | 'collection'
+    | 'collectionId'
+  > | null
+}) {
+  if (!isDefined(params)) return undefined
+
+  const { environmentId } = params
+
+  if (isDefined(environmentId)) return environmentId
+
+  if (isResourceType('environments')(params.collection))
+    return params.collectionId
+
+  return undefined
+}
+
 function getPipelineIdFromParams({
   params,
 }: {
@@ -466,13 +488,20 @@ function getPipelineIdFromParams({
     | 'childSubResourceId'
     | 'subResourceType'
     | 'subResourceId'
-  >
+  > | null
 }) {
+  if (!isDefined(params)) return undefined
+
   const { pipelineId } = params
+
   if (isDefined(pipelineId)) return pipelineId
-  if (params.childSubResourceType === 'pipelines')
+
+  if (isResourceType('pipelines')(params.childSubResourceType))
     return params.childSubResourceId
-  if (params.subResourceType === 'pipelines') return params.subResourceId
+
+  if (isResourceType('pipelines')(params.subResourceType))
+    return params.subResourceId
+
   return undefined
 }
 
@@ -489,8 +518,10 @@ function getVariableIdFromParams({
     | 'subResourceId'
     | 'resourceType'
     | 'resourceId'
-  >
+  > | null
 }) {
+  if (!isDefined(params)) return undefined
+
   const VARIABLE_RESOURCE_TYPES = [
     'variables',
     'files',
@@ -537,8 +568,10 @@ function getLinkedResourceLabel() {
 
 function getResourceIdFromParams(
   resourceType: ResourceTypePlural,
-  params: Params
+  params: Params | null
 ) {
+  if (!isDefined(params)) return undefined
+
   if (params.resourceType === resourceType) return params.resourceId
 
   if (params.subResourceType === resourceType) return params.subResourceId
@@ -558,6 +591,7 @@ export {
   getCrumbConfigurationOption,
   navigationModuleOptions,
   getStaticData,
+  getEnvironmentIdFromParams,
   getPipelineIdFromParams,
   getVariableIdFromParams,
   getResourceTypeToBeLinked,

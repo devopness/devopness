@@ -20,11 +20,11 @@ import {
 import server from 'tests-utils/server'
 
 import { RemoveResource as RemoveForm } from '.'
-import { requestSpy } from '../../../../tests/setupTests'
 import {
   resourceNameErrorMsg,
   resourceNameInputKey,
-} from './Steps/Confirmation'
+} from './ConfirmationStep'
+import { requestSpy } from 'src/../tests/setupTests'
 
 // This test is deactivated because is a flaky test, sometimes the test fails with timeout error
 // references that should help to fix this test:

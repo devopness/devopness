@@ -19,10 +19,10 @@ function isValidResourceType(resourceOptions: Array<Resource>) {
 }
 
 function isResourceType<T extends Resource>(resourceName: T) {
-  return (resourceType: string): resourceType is T =>
+  return (resourceType: string | undefined): resourceType is T =>
     isValidResourceType([
       resourceName,
-    ])(resourceType)
+    ])(resourceType!)
 }
 
 function isResourceTypePlural(

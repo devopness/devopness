@@ -22,6 +22,7 @@ import {
   getPipelineIdFromParams,
   getVariableIdFromParams,
   getStaticData,
+  getEnvironmentIdFromParams,
 } from 'src/hooks/breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
@@ -40,7 +41,6 @@ import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { useRoutes } from 'src/redux/routes'
-import { useCredential } from 'src/services/hooks/credentials'
 import { useEnvironment } from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import { useProfile } from 'src/services/hooks/profile'
@@ -177,7 +177,6 @@ type UseBreadcrumbCoreProps = {
   project: ReturnType<typeof useProject>['data']
   environment: ReturnType<typeof useEnvironment>['data']
   profile: ReturnType<typeof useProfile>['data']
-  credential: ReturnType<typeof useCredential>['data']
   userUrls: ReturnType<typeof useUserUrls>['data']
   variable: ReturnType<typeof useVariable>['data']
   member: ReturnType<typeof useTeamMember>['data']
@@ -202,7 +201,6 @@ function useBreadcrumbCore({
   member,
   isProjectOwner,
   navigate,
-  credential,
   userUrls,
   supportedOperations,
 }: UseBreadcrumbCoreProps) {
@@ -241,10 +239,12 @@ function useBreadcrumbCore({
           member: member?.name ?? 'Member',
           child: 'Child',
         },
-        environment,
+        isEnvironmentArchived:
+          isDefined(resource) &&
+          'is_archived' in resource &&
+          resource.is_archived,
         environmentId: params?.environmentId ?? '',
         environmentName: environment?.name ?? 'Environment',
-        teamId: '',
         isRolePredefined:
           isDefined(resource) &&
           'is_predefined' in resource &&
@@ -260,7 +260,6 @@ function useBreadcrumbCore({
       variable?.key,
       params,
       project,
-      credential,
       userUrls,
       staticData,
     ]
@@ -304,7 +303,7 @@ function useBreadcrumb() {
     breadcrumbFetchOptions
   )
   const { data: environment } = useEnvironment(
-    int(params?.environmentId),
+    int(getEnvironmentIdFromParams({ params })),
     breadcrumbFetchOptions
   )
   const { data: userUrls } = useUserUrls({
@@ -315,17 +314,14 @@ function useBreadcrumb() {
   })
   const { data: isProjectOwner } = useIsProjectOwner()
   const { profile } = useProfile({ revalidateOnFocus: false })
-  const { data: credential } = useCredential(
-    int(params?.credentialId),
-    breadcrumbFetchOptions
-  )
-  const pipelineId = getPipelineIdFromParams({ params: params ?? {} })
   const { data: pipeline } = usePipeline(
-    int(pipelineId),
+    int(getPipelineIdFromParams({ params })),
     breadcrumbFetchOptions
   )
-  const variableId = getVariableIdFromParams({ params: params ?? {} })
-  const { data: variable } = useVariable({ variableId: int(variableId) })
+  const { data: variable } = useVariable({
+    variableId: int(getVariableIdFromParams({ params })),
+    options: breadcrumbFetchOptions,
+  })
   const resourceTypeFromUrl = getResourceTypeFromUrl(location.pathname)
   const resourceTypeFromUrlMapped =
     isDefined(resourceTypeFromUrl) &&
@@ -374,7 +370,6 @@ function useBreadcrumb() {
     member: teamMember,
     resource,
     pipeline,
-    credential,
     userUrls,
     isProjectOwner,
     navigate,

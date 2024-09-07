@@ -27,28 +27,14 @@ type ConfirmationStepProps = {
   }
   isDeleteOperation: boolean
 }
-type LinkedResourceTable = Omit<
-  React.ComponentPropsWithoutRef<typeof ResourceLinksTable>,
-  'resourceType' | 'linkType' | 'resourceId' | 'basePath'
->
 
-export default function ConfirmationStep({
+function ConfirmationStep({
   resource,
   cspName,
   isDeleteOperation,
 }: ConfirmationStepProps) {
   const { register, errors, control } = useFormContext()
 
-  const linkedResourceTables: LinkedResourceTable[] = [
-    {
-      label: 'resources that will be deleted',
-      operation: 'removed',
-    },
-    {
-      label: 'resources that will be unlinked',
-      operation: 'unlinked',
-    },
-  ]
   const titlePrefix = isDeleteOperation ? 'Delete' : 'Remove'
 
   return (
@@ -65,17 +51,14 @@ export default function ConfirmationStep({
           backgroundColor={getColor('tailwind.red.300')}
         />
       </div>
-      {linkedResourceTables.map(({ label, operation }) => (
-        <ResourceLinksTable
-          key={label}
-          linkType="child"
-          resourceType={resource.type}
-          resourceId={int(resource.id)}
-          label={label}
-          basePath={resource.baseUrl}
-          operation={operation}
-        />
-      ))}
+      <ResourceLinksTable
+        label="resources that will be unlinked"
+        operation="unlinked"
+        linkType="child"
+        resourceType={resource.type}
+        resourceId={int(resource.id)}
+        basePath={resource.baseUrl}
+      />
       <FlexContainer
         direction="column"
         align="stretch"
@@ -131,4 +114,9 @@ export default function ConfirmationStep({
   )
 }
 
-export { resourceNameErrorMsg, resourceNameInputKey, confirmCheckboxInputKey }
+export {
+  ConfirmationStep,
+  resourceNameErrorMsg,
+  resourceNameInputKey,
+  confirmCheckboxInputKey,
+}

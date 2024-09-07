@@ -52,7 +52,6 @@ describe('useBreadcrumbCore', () => {
           project: undefined,
           environment: undefined,
           profile: undefined,
-          credential: undefined,
           variable: undefined,
           member: undefined,
           resource: undefined,

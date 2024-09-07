@@ -7,7 +7,7 @@ import { useStaticCloudProviderServices } from '@hooks/static'
 import type { RouteComponentProps } from '@reach/router'
 import path from 'path'
 
-import ConfirmationStep from './Steps/Confirmation'
+import { ConfirmationStep } from './ConfirmationStep'
 import { Container, Steppers, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
@@ -36,10 +36,10 @@ function getPipelineStep({
   resources: ReturnType<typeof useResource>
 }) {
   if (!isDefined(stepId)) return undefined
-  if (!isResourceType('pipelines')(resourceType)) return undefined
+  if (!isResourceType('steps')(resourceType)) return undefined
   if (!isDefined(resources)) return undefined
 
-  return resources['pipelines']?.data?.steps.find(
+  return resources.steps?.data?.steps.find(
     (step: SdkModels.Step) => step.id === stepId
   )
 }

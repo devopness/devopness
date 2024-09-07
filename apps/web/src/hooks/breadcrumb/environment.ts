@@ -1,6 +1,7 @@
 import { navigateTo } from './'
 import type { BreadcrumbGenerator } from './'
 import { SubMenuButtonType } from 'src/components/SubMenu'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 
@@ -13,18 +14,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
-            label: 'Active environments',
+            label: 'Active ' + label.environments,
             list: data.isProjectOwner
               ? [
                   {
-                    label: 'Active environments',
+                    label: 'Active ' + label.environments,
                     onClick: navigateTo(
                       location.pathname as '/projects/:projectId/environments'
                     ),
                     activeColor: getColor('tailwind.purple.400'),
                   },
                   {
-                    label: 'Archived environments',
+                    label: 'Archived ' + label.environments,
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/environments',
@@ -48,11 +49,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
-            label: 'Archived environments',
+            label: 'Archived ' + label.environments,
             list: data.isProjectOwner
               ? [
                   {
-                    label: 'Active environments',
+                    label: 'Active ' + label.environments,
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/environments/archived',
@@ -62,7 +63,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     activeColor: getColor('tailwind.purple.400'),
                   },
                   {
-                    label: 'Archived environments',
+                    label: 'Archived ' + label.environments,
                     onClick: navigateTo(
                       location.pathname as '/projects/:projectId/environments/archived'
                     ),
@@ -82,7 +83,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
-            label: 'All environments',
+            label: 'All ' + label.environments,
             list: [],
             link: {
               url: joinPaths([
@@ -107,7 +108,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: environmentName,
             list: [
               {
-                label: 'All environments',
+                label: 'All ' + label.environments,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/actions',
@@ -116,7 +117,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 ),
               },
               {
-                label: 'Add environment',
+                label: 'Add ' + label.environment,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/actions',
@@ -143,25 +144,25 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: `/projects/[0-9]+/environments/[0-9]+[/]?$`,
-    generate: ({ staticData: data, environment }) => ({
+    generate: ({ staticData: data, isEnvironmentArchived }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
-          { label: 'Environment resources', list: [] },
+          { label: label.environment + ' resources', list: [] },
         ],
         submenu: {
           actions: true,
           settings: {
-            archive: !environment?.is_archived,
-            unarchive: !!environment?.is_archived,
+            archive: !isEnvironmentArchived,
+            unarchive: isEnvironmentArchived,
           },
           edit: true,
           remove: false,
         },
         submenuButtons: [
           {
-            label: 'team memberships',
+            label: label.teamMemberships.toLowerCase(),
             typeAction: SubMenuButtonType.Link,
             url: joinPaths([
               location.pathname as '/projects/:projectId/environments/:environmentId',
@@ -174,16 +175,16 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
-    generate: ({ staticData: data, environment }) => ({
+    generate: ({ staticData: data, environmentName, }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
-            label: environment?.name ?? 'Environment',
+            label: environmentName,
             list: [
               {
-                label: 'All environments',
+                label: 'All ' + label.environments,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/edit',
@@ -192,7 +193,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 ),
               },
               {
-                label: 'Add environment',
+                label: 'Add ' + label.environment,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/edit',
@@ -225,7 +226,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: environmentName,
             list: [
               {
-                label: 'All environments',
+                label: 'All ' + label.environments,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/archive',
@@ -234,7 +235,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 ),
               },
               {
-                label: 'Add environment',
+                label: 'Add ' + label.environment,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/archive',
@@ -267,7 +268,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: environmentName,
             list: [
               {
-                label: 'All environments',
+                label: 'All ' + label.environments,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/unarchive',
@@ -276,7 +277,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 ),
               },
               {
-                label: 'Add environment',
+                label: 'Add ' + label.environment,
                 onClick: navigateTo(
                   joinPaths([
                     location.pathname as '/projects/:projectId/environments/:environmentId/unarchive',
@@ -306,14 +307,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Team memberships',
+            label: label.teamMemberships,
             onClick: () => {},
             list: [],
           },
         ],
         subcrumbs: [
           {
-            label: 'All team memberships',
+            label: 'All ' + label.teamMemberships,
             list: [],
           },
         ],
@@ -329,14 +330,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Team memberships',
+            label: label.teamMemberships,
             onClick: () => {},
             list: [],
           },
         ],
         subcrumbs: [
           {
-            label: 'All team memberships',
+            label: 'All ' + label.teamMemberships,
             list: [],
             link: {
               url: joinPaths([
@@ -356,26 +357,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex:
       '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
-    generate: ({ staticData: data, environment, teamId }) => ({
+    generate: ({ staticData: data, resourceName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Team memberships',
+            label: label.teamMemberships,
             onClick: () => {},
             list: [],
           },
         ],
         subcrumbs: [
           {
-            label:
-              environment?.teams.find((team) => team.id === Number(teamId))
-                ?.name ?? 'All team membership',
+            label: resourceName,
             list: data.isProjectOwner
               ? [
                   {
-                    label: 'All team memberships',
+                    label: 'All ' + label.teamMemberships,
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/environments/:environmentId/team-memberships/:teamMembership/remove',
@@ -385,7 +384,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     activeColor: getColor('tailwind.purple.400'),
                   },
                   {
-                    label: 'Add team membership',
+                    label: 'Add ' + label.teamMembership,
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/environments/:environmentId/team-memberships/:teamMembership/remove',
