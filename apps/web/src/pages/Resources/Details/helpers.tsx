@@ -15,7 +15,6 @@ import { LOADING_ICON_DEFAULT_SIZE } from 'src/helpers/iconLoader'
 import type { IconType as Icon } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { UseResourceData } from 'src/hooks/useResource'
-import { ResourceCurrentVersion } from 'src/pages/Resources/Summary/utils'
 import { joinPaths } from 'src/utils/joinPaths'
 import {
   getOsInfoFromVersionCode,
@@ -265,7 +264,7 @@ const resourceDataToDetails = {
 
     return defaultFieldSettings
   },
-  port: (data) => {
+  network_rule_port: (data) => {
     const defaultFieldSettings = {
       label: 'port',
       value: undefined,
@@ -324,6 +323,18 @@ const resourceDataToDetails = {
       label: 'type',
       value: undefined,
     }
+  },
+  provider_type_human_readable: (data) => {
+    const defaultFieldSettings = {
+      label: 'provider type',
+      value: undefined,
+    }
+
+    if ('provider_type_human_readable' in data) {
+      return { ...defaultFieldSettings, value: data.provider_type_human_readable }
+    }
+
+    return defaultFieldSettings
   },
   type_human_readable: (data) => {
     if ('type_human_readable' in data) {

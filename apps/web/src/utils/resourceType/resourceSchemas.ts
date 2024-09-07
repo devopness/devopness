@@ -38,7 +38,7 @@ const RESOURCE_SCHEMAS = {
   credentials: [
     { name: 'name' },
     { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'type_human_readable', header: 'type' },
+    { name: 'provider_type_human_readable', header: 'provider type' },
   ],
   applications: [
     { name: 'name' },
@@ -77,7 +77,7 @@ const RESOURCE_SCHEMAS = {
   'network-rules': [
     { name: 'name' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
-    { name: 'port' },
+    { name: 'network_rule_port', header: 'port' },
     { name: 'protocol' },
     { name: 'direction' },
     { name: 'last_action_status' },
