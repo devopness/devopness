@@ -143,7 +143,8 @@ function Select<TOption extends unknown>({
     options,
   ])
 
-  const SelectComponent = isCreatable ? ReactCreatableSelect : ReactSelect
+  const SelectComponent =
+    isCreatable && !readOnly ? ReactCreatableSelect : ReactSelect
 
   return (
     <Container>

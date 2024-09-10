@@ -249,129 +249,127 @@ function ProviderProvisionSettingsForm() {
         defaultValue={null}
       />
 
-      <ConditionalComponent condition={Boolean(region?.value)}>
-        <MultipleFieldWrapper>
-          <FieldWrapper size={40}>
-            <Label
-              value={label.network}
-              helpValue={`${label.network} is a isolated infrastructure where you'll deploy and manage your cloud resources.`}
-            />
-            <Controller
-              control={control}
-              render={({ ref, ...controllerProps }) => (
-                <Select<
-                  UnpackNestedValue<
-                    ProvisionSettingsStepFormData['network']
-                  >['value']
-                >
-                  inputref={ref}
-                  options={[
-                    ...networkAsFormOptions,
-                    ADD_NEW_NETWORK,
-                  ]}
-                  error={formState.errors?.network}
-                  isLoading={isLoadingNetwork}
-                  shouldAutoSelectSingleOption={!isLoadingNetwork}
-                  {...controllerProps}
-                />
-              )}
-              key="network"
-              name="network"
-              rules={{ required: true }}
-              defaultValue={!isLoadingNetwork ? defaultNetwork : null}
-            />
-          </FieldWrapper>
+      <MultipleFieldWrapper>
+        <FieldWrapper size={40}>
+          <Label
+            value={label.network}
+            helpValue={`${label.network} is a isolated infrastructure where you'll deploy and manage your cloud resources.`}
+          />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select<
+                UnpackNestedValue<
+                  ProvisionSettingsStepFormData['network']
+                >['value']
+              >
+                inputref={ref}
+                options={[
+                  ...networkAsFormOptions,
+                  ADD_NEW_NETWORK,
+                ]}
+                error={formState.errors?.network}
+                isLoading={isLoadingNetwork}
+                isDisabled={!isDefined(region?.value)}
+                shouldAutoSelectSingleOption={!isLoadingNetwork}
+                {...controllerProps}
+              />
+            )}
+            key="network"
+            name="network"
+            rules={{ required: true }}
+            defaultValue={!isLoadingNetwork ? defaultNetwork : null}
+          />
+        </FieldWrapper>
 
-          <FieldWrapper size={50}>
-            <Label
-              value={label.subnet}
-              helpValue={`${label.subnets} allows you to segment your ${label.network} into smaller parts. To configure your ${label.subnet}, first choose a ${label.network}.`}
-            />
-            <Controller
-              control={control}
-              render={({ ref, ...controllerProps }) => (
-                <Select<
-                  UnpackNestedValue<
-                    ProvisionSettingsStepFormData['subnet']
-                  >['value']
-                >
-                  inputref={ref}
-                  options={[
-                    ...subnetOptionsAsFormOptions,
-                    ADD_NEW_SUBNET,
-                  ]}
-                  error={formState.errors?.subnet}
-                  readOnly={subnetInputAsReadOnly}
-                  isLoading={isLoadingSubnet}
-                  shouldAutoSelectSingleOption={
-                    !isLoadingSubnet && !subnetInputAsReadOnly
-                  }
-                  {...controllerProps}
-                />
-              )}
-              key="subnet"
-              name="subnet"
-              rules={{ required: !subnetInputAsReadOnly }}
-              defaultValue={
-                !isLoadingSubnet || subnetInputAsReadOnly
-                  ? DEFAULT_SUBNET
-                  : null
-              }
-            />
-          </FieldWrapper>
-        </MultipleFieldWrapper>
+        <FieldWrapper size={50}>
+          <Label
+            value={label.subnet}
+            helpValue={`${label.subnets} allows you to segment your ${label.network} into smaller parts. To configure your ${label.subnet}, first choose a ${label.network}.`}
+          />
+          <Controller
+            control={control}
+            render={({ ref, ...controllerProps }) => (
+              <Select<
+                UnpackNestedValue<
+                  ProvisionSettingsStepFormData['subnet']
+                >['value']
+              >
+                inputref={ref}
+                options={[
+                  ...subnetOptionsAsFormOptions,
+                  ADD_NEW_SUBNET,
+                ]}
+                error={formState.errors?.subnet}
+                readOnly={subnetInputAsReadOnly}
+                isLoading={isLoadingSubnet}
+                isDisabled={!isDefined(region?.value)}
+                shouldAutoSelectSingleOption={
+                  !isLoadingSubnet && !subnetInputAsReadOnly
+                }
+                {...controllerProps}
+              />
+            )}
+            key="subnet"
+            name="subnet"
+            rules={{ required: !subnetInputAsReadOnly }}
+            defaultValue={
+              !isLoadingSubnet || subnetInputAsReadOnly ? DEFAULT_SUBNET : null
+            }
+          />
+        </FieldWrapper>
+      </MultipleFieldWrapper>
 
-        <Label
-          value="Instance type"
-          helpValue={`
+      <Label
+        value="Instance type"
+        helpValue={`
             Determines the CPU, memory and networking resources
             allocated to a ${label.server}. For details on costs and
             performance of each instance type, please refer to the
             cloud provider documentation.
           `}
-        />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <SelectCustom
-              inputref={ref}
-              options={instanceOptions}
-              error={formState.errors?.instance}
-              {...controllerProps}
-            />
-          )}
-          key="instance"
-          name="instance"
-          rules={{ required: true }}
-          defaultValue={null}
-        />
-      </ConditionalComponent>
+      />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <SelectCustom
+            inputref={ref}
+            options={instanceOptions}
+            isDisabled={!isDefined(region?.value)}
+            error={formState.errors?.instance}
+            {...controllerProps}
+          />
+        )}
+        key="instance"
+        name="instance"
+        rules={{ required: true }}
+        defaultValue={null}
+      />
 
-      <ConditionalComponent condition={!!showDiskSizeInput && !!minStorageSize}>
-        <Label
-          value={`Disk size (GB)`}
-          helpValue={`
+      <Label
+        value={`Disk size (GB)`}
+        helpValue={`
             Determines the storage capacity available to the ${label.server}'s operating
             system. The suggested ${minStorageSize} GB value is
             the minimum disk size required by the selected
             instance type. For details on storage costs, please
             refer to the cloud provider documentation.
           `}
-        />
-        <Input
-          type="number"
-          name="storage_size"
-          defaultValue={minStorageSize}
-          error={errors?.storage_size}
-          inputref={register({
-            required: true,
-            min: {
-              value: minStorageSize,
-              message: `Volume size must be at least ${minStorageSize} GB`,
-            },
-          })}
-        />
-      </ConditionalComponent>
+      />
+      <Input
+        type="number"
+        name="storage_size"
+        defaultValue={minStorageSize}
+        disabled={!showDiskSizeInput || !minStorageSize}
+        error={errors?.storage_size}
+        inputref={register({
+          required: true,
+          min: {
+            value: minStorageSize,
+            message: `Volume size must be at least ${minStorageSize} GB`,
+          },
+        })}
+      />
     </>
   )
 }

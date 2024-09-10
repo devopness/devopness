@@ -20,7 +20,7 @@ import type { RouteParams } from 'src/constants/routes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useCredentials } from 'src/services/hooks/credentials'
+import { useCredential, useCredentials } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
@@ -41,11 +41,37 @@ type CredentialStepFormData = {
 } & ProvisionSettingsStepFormData
 
 function CredentialStep() {
+  const urlSearchParams = new URL(location.href).searchParams
+  const credentialId = int(urlSearchParams.get('credential-id'))
   const { environmentId } = useParams<Pick<RouteParams, 'environmentId'>>()
 
-  const { formState, control, register, setValue, clearErrors, trigger } =
-    useFormContext<CredentialStepFormData>()
+  const {
+    formState,
+    control,
+    register,
+    setValue,
+    setError,
+    clearErrors,
+    trigger,
+  } = useFormContext<CredentialStepFormData>()
 
+  const { data: credential } = useCredential(credentialId, {
+    onSuccess: ({ data: credential }) => {
+      setValue('credential_provider', {
+        label: credential.provider.code_human_readable,
+        value: credential.provider.code,
+      })
+      setValue('credential_id', {
+        label: credential.name,
+        value: credential.id,
+      })
+    },
+    onError: ({ status }) => {
+      if (status === 404) {
+        setError('credential_id', { message: `${label.credential} not found` })
+      }
+    },
+  })
   const { credential_id, credential_provider } =
     useFormValues<CredentialStepFormData>()
 
@@ -75,9 +101,10 @@ function CredentialStep() {
     ]
   )
   const { data: credentials } = useCredentials({
-    environmentId: isDefined(credential_provider)
-      ? int(environmentId)
-      : undefined,
+    environmentId:
+      isDefined(credential_provider) && !isDefined(credential)
+        ? int(environmentId)
+        : undefined,
     type: 'cloud_provider',
     provider: credential_provider?.value,
   })
@@ -97,9 +124,11 @@ function CredentialStep() {
 
   const isCredentialDefined = isDefined(credential_id?.value)
   const isCredentialProviderDefined = isDefined(credential_provider?.value)
-  const doesOptionsIncludesSelectedCredential = isDefined(
-    credentialOptions.find(({ value }) => value === credential_id?.value)
-  )
+  const doesOptionsIncludesSelectedCredential =
+    isDefined(credential) ||
+    isDefined(
+      credentialOptions.find(({ value }) => value === credential_id?.value)
+    )
 
   if (
     isCredentialDefined &&
@@ -107,6 +136,7 @@ function CredentialStep() {
     !doesOptionsIncludesSelectedCredential
   ) {
     setValue('credential_id', null)
+    clearErrors('credential_id')
   }
 
   useEffect(() => {
@@ -130,6 +160,11 @@ function CredentialStep() {
     )
   }
 
+  const shouldEnableCredentialInput =
+    !isDefined(credential) &&
+    isDefined(credential_provider) &&
+    credential_provider.value !== SdkModels.StaticCloudProviderCode.SelfHosted
+
   return (
     <>
       <Text
@@ -146,7 +181,17 @@ function CredentialStep() {
         helpValue={`The ${label.cloudProvider} where the ${label.server} will be provisioned`}
       />
       <RadioInput
-        data={credentialProviderOptions}
+        data={
+          isDefined(credential)
+            ? [
+                {
+                  label: credential.provider.code_human_readable,
+                  value: credential.provider.code,
+                  icon: credential.provider.code,
+                },
+              ]
+            : credentialProviderOptions
+        }
         isLoading={isLoadingCredentialProviders}
         error={formState.errors?.credential_provider}
         name="credential_provider"
@@ -167,38 +212,39 @@ function CredentialStep() {
             setValue('instance', null)
             setValue('storage_size', null)
           },
+          checked: isDefined(credential) || undefined,
+          disabled: isDefined(credential) || undefined,
         }}
       />
 
-      {!isLoadingCredentialProviders &&
-        isDefined(credential_provider) &&
-        credential_provider.value !==
-          SdkModels.StaticCloudProviderCode.SelfHosted && (
-          <>
-            <Label value="Credential" />
-            <Controller
-              control={control}
-              render={({ ref, ...controllerProps }) => (
-                <Select<
-                  NonNullable<
-                    UnpackNestedValue<CredentialStepFormData['credential_id']>
-                  >['value']
-                >
-                  inputref={ref}
-                  options={credentialOptions}
-                  error={formState.errors?.credential_id}
-                  isClearable
-                  {...controllerProps}
-                />
-              )}
-              key="credential_id"
-              name="credential_id"
-              placeholder="Select..."
-              rules={{ required: true }}
-              defaultValue={null}
-            />
-          </>
+      <Label value="Credential" />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <Select<
+            NonNullable<
+              UnpackNestedValue<CredentialStepFormData['credential_id']>
+            >['value']
+          >
+            inputref={ref}
+            options={credentialOptions}
+            error={formState.errors?.credential_id}
+            isClearable
+            readOnly={isDefined(credential)}
+            isDisabled={!shouldEnableCredentialInput}
+            shouldAutoSelectSingleOption={shouldEnableCredentialInput}
+            {...controllerProps}
+          />
         )}
+        key="credential_id"
+        name="credential_id"
+        placeholder="Select..."
+        rules={{
+          required:
+            credential_provider?.value !==
+            SdkModels.StaticCloudProviderCode.SelfHosted,
+        }}
+      />
     </>
   )
 }

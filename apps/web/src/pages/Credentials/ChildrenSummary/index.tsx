@@ -164,7 +164,7 @@ function ChildrenSummaryTable({
               '../..',
               'applications',
               'add',
-              `?credential-id=${resourceId}&credential-provider=${credential.provider.code}`,
+              `?credential-id=${resourceId}`,
             ]),
           }}
         />
@@ -192,7 +192,7 @@ function ChildrenSummaryTable({
             '../..',
             'servers',
             'add',
-            `?credential-id=${resourceId}&credential-provider=${credential.provider.code}`,
+            `?credential-id=${resourceId}`,
           ]),
         }}
       />
