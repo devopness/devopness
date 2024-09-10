@@ -15,7 +15,6 @@ import { Select, Text, Label, Illustration } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useCredentials } from 'src/services/hooks/credentials'
 import type { useNetwork } from 'src/services/hooks/network/network'
@@ -56,7 +55,7 @@ function CredentialStep({ network }: CredentialStepProps) {
 
   const isNetworkCredentialDefined = isDefined(network?.credential)
   const isCredentialProviderSelected = isDefined(credentialProvider?.value)
-  const shouldShowCredentialSelect =
+  const shouldEnableCredentialSelect =
     (isNetworkCredentialDefined ? !isLoadingCredentialProviders : true) &&
     isCredentialProviderSelected
   const networkProviderOptions = [
@@ -181,33 +180,33 @@ function CredentialStep({ network }: CredentialStepProps) {
           disabled: isNetworkCredentialDefined || undefined,
         }}
       />
-      <ConditionalComponent condition={shouldShowCredentialSelect}>
-        <Label value={label.credential} />
-        <Controller
-          control={control}
-          render={({ ref, ...controllerProps }) => (
-            <Select<
-              UnpackNestedValue<CredentialStepFormData['credential']>['value']
-            >
-              inputref={ref}
-              options={credentialOptions}
-              error={formState.errors?.credential}
-              {...controllerProps}
-            />
-          )}
-          key="credential"
-          name="credential"
-          rules={{ required: true }}
-          defaultValue={
-            isDefined(network?.credential)
-              ? {
-                  label: network.credential.name,
-                  value: network.credential.id,
-                }
-              : null
-          }
-        />
-      </ConditionalComponent>
+      <Label value={label.credential} />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <Select<
+            UnpackNestedValue<CredentialStepFormData['credential']>['value']
+          >
+            inputref={ref}
+            options={credentialOptions}
+            error={formState.errors?.credential}
+            isDisabled={!shouldEnableCredentialSelect}
+            isClearable
+            {...controllerProps}
+          />
+        )}
+        key="credential"
+        name="credential"
+        rules={{ required: true }}
+        defaultValue={
+          isDefined(network?.credential)
+            ? {
+                label: network.credential.name,
+                value: network.credential.id,
+              }
+            : null
+        }
+      />
     </>
   )
 }
