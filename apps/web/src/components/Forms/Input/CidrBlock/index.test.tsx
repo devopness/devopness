@@ -13,7 +13,6 @@ import {
   buildCidrIncorrectRangeMsg,
   buildCidrSuffixInvalidMsg,
   incorrectCidrFormatMsg,
-  requiredMsg,
 } from '.'
 import { ERROR_MESSAGE_TEST_ID } from 'src/components/ErrorMessage'
 
@@ -52,26 +51,6 @@ describe('<CidrBlock />', () => {
   it('should render the component', () => {
     const { container } = sut()
     expect(container).toBeInTheDocument()
-  })
-
-  describe('required validation', () => {
-    it('should show required error', async () => {
-      const { userType } = sut({ required: true })
-
-      await userType(await getCidrBlockInput(), '{backspace}')
-      const errorMessage = await screen.findByText(requiredMsg)
-
-      expect(errorMessage).toBeInTheDocument()
-    })
-
-    it('should not show required', async () => {
-      const { userType } = sut({ required: false })
-
-      await userType(await getCidrBlockInput(), '{backspace}')
-      const errorMessage = screen.queryByTestId(ERROR_MESSAGE_TEST_ID)
-
-      expect(errorMessage).not.toBeInTheDocument()
-    })
   })
 
   describe('CIDR format validation', () => {

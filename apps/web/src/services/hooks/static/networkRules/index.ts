@@ -1,53 +1,37 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../../../devopness/api'
-import type { MutateNetworkRuleFormData } from 'src/pages/NetworkRules/New'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = async () =>
+const fetcher = () =>
   devopnessApi.static.networkRuleOptions.getStaticNetworkRuleOptions()
 
 function useStaticNetworkRules(
-  fetch: boolean = true,
+  shouldFetch: boolean = true,
   key: string = 'static/network-rules',
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
 ) {
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
-    fetch
-      ? [
-          key,
-        ]
-      : undefined,
+    handleFetchSWR(shouldFetch, [
+      key,
+    ]),
     fetcher,
     options
   )
 
-  const protocolOptions: MutateNetworkRuleFormData['protocol'][] =
-    data?.data?.protocols.map((protocol) => ({
-      label: protocol.human_readable,
-      value: {
-        protocol: protocol.value,
-        defaults: protocol.defaults,
-      },
-    })) ?? []
-  const directionOptions: MutateNetworkRuleFormData['direction'][] =
-    data?.data?.directions.map((direction) => ({
-      label: direction.human_readable,
-      value: direction.value,
-    })) ?? []
-  const dataOptions = {
-    protocols: protocolOptions,
-    directions: directionOptions,
-  }
-
   return {
     data: data?.data,
     isLoading: !error && !data,
-    isError: error,
+    isError: !!error,
     isValidating,
-    dataOptions,
   }
 }
 

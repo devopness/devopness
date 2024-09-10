@@ -1,48 +1,59 @@
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (networkRuleId: number) =>
+const fetcher = (networkRuleId: number) =>
   devopnessApi.networkRules.getNetworkRule(networkRuleId)
 
 function useNetworkRule(
   networkRuleId?: number,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
 
-  const { data, error, isValidating, mutate } = useSWR<
+  const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    networkRuleId
-      ? [
-          networkRuleId,
-          `/cronjob/${networkRuleId}`,
-        ]
-      : undefined,
+    handleFetchSWR(isDefined(networkRuleId), [
+      networkRuleId,
+      `/network-rules/${networkRuleId}`,
+    ]),
     fetcher,
     options
   )
 
   const remove = async (
-    data: { resourceId: number },
-    callbackSuccess: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    data: { resourceId?: number },
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.networkRules.deleteNetworkRule>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    const { resourceId: networkRuleId } = data
     apiMutate(
-      () => devopnessApi.networkRules.deleteNetworkRule(networkRuleId),
+      () => devopnessApi.networkRules.deleteNetworkRule(data.resourceId!),
       callbackSuccess,
       callbackError
     )
   }
+
   const add = async (
-    environmentId: number,
-    data: SdkModels.NetworkRuleEnvironmentCreate,
+    {
+      environmentId,
+      ...data
+    }: { environmentId?: number } & Parameters<
+      typeof devopnessApi.environments.networkRules.addEnvironmentNetworkRule
+    >[1],
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
@@ -50,43 +61,58 @@ function useNetworkRule(
         >
       >
     ) => void,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
       () =>
         devopnessApi.environments.networkRules.addEnvironmentNetworkRule(
-          environmentId,
+          environmentId!,
           data
         ),
       callbackSuccess,
       callbackError
     )
   }
+
   const update = async (
-    networkRuleId: number,
-    data: SdkModels.NetworkRuleUpdate,
-    callbackSuccess?: (response: ApiResponse<void>) => void,
-    callbackError?: (response: SdkExceptions.ApiError<any>) => void
+    {
+      id: resourceId,
+      ...data
+    }: { id?: number } & Omit<
+      Parameters<typeof devopnessApi.networkRules.updateNetworkRule>[1],
+      'id'
+    >,
+    callbackSuccess?: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.networkRules.updateNetworkRule>
+      >
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
-      () => devopnessApi.networkRules.updateNetworkRule(networkRuleId, data),
+      () =>
+        devopnessApi.networkRules.updateNetworkRule(resourceId!, {
+          ...data,
+          id: resourceId!,
+        }),
       callbackSuccess,
       callbackError
     )
   }
 
   return {
-    data: data?.data as SdkModels.NetworkRule,
+    data: data?.data,
     isLoading: !error && !data,
     isError: !!error,
     error,
     isValidating,
     isRemoving: isMutating,
     isSubmitting: isMutating,
+    isMutating,
     remove,
     add,
     update,
   }
 }
 
-export default useNetworkRule
+export { useNetworkRule }

@@ -1,13 +1,13 @@
 import { lazy } from 'react'
 
 const New = lazy(() =>
-  import('./New').then((module) => ({
-    default: module.CreateNetworkRulesForm,
+  import('./Mutate').then((module) => ({
+    default: module.MutateNetworkRule,
   }))
 )
 const Edit = lazy(() =>
-  import('./Edit').then((module) => ({
-    default: module.EditNetworkRulesForm,
+  import('./Mutate').then((module) => ({
+    default: module.MutateNetworkRule,
   }))
 )
 

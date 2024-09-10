@@ -18,7 +18,6 @@ type CidrBlockProps = InputProps & {
   maxCidrSuffix?: number
 }
 
-const requiredMsg = 'This field is required!'
 const incorrectCidrFormatMsg =
   'Invalid IP address range. Please use CIDR notation. Example: 10.123.0.0/26'
 const buildCidrSuffixInvalidMsg = (min: number, max: number) =>
@@ -45,11 +44,8 @@ function CidrBlock({
         data-testid={CIDR_BLOCK_TEST_ID}
         className="translate"
         ref={register({
+          required: props.required,
           validate: (value) => {
-            const isValueEmpty = value === ''
-            if (isValueEmpty && props.required) return requiredMsg
-            if (isValueEmpty && !props.required) return true
-
             let block = null
             let parentNetwork = null
 
@@ -97,7 +93,6 @@ function CidrBlock({
 
 export {
   CidrBlock as InputCidrBlock,
-  requiredMsg,
   incorrectCidrFormatMsg,
   buildCidrSuffixInvalidMsg,
   buildCidrIncorrectRangeMsg,
