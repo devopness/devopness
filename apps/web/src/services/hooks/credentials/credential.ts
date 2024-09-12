@@ -16,11 +16,12 @@ function useCredential(
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
+  const shouldFetch = isDefined(credentialId)
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(credentialId), [
+    handleFetchSWR(shouldFetch, [
       credentialId,
       `/credentials/${credentialId}`,
     ]),
@@ -106,7 +107,7 @@ function useCredential(
 
   return {
     data: data?.data,
-    isLoading: !error && !data,
+    isLoading: shouldFetch && !error && !data,
     isValidating,
     isError: !!error,
     error,

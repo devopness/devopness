@@ -56,7 +56,7 @@ function MutateApplication() {
   } = useApplication(int(applicationId))
 
   const submitForm: SubmitHandler<MutateApplicationFormData> = (formData) => {
-    if (formData.credential?.value === 'add-credential') return
+    if (formData.credential_id?.value === 'add-credential') return
 
     const mutate = isDefined(applicationId) ? update : create
 
@@ -65,7 +65,7 @@ function MutateApplication() {
         environmentId: int(environmentId),
         id: Number(applicationId),
         name: formData.name,
-        credential_id: formData.credential.value,
+        credential_id: formData.credential_id.value,
         repository: formData.repository.value,
         programming_language: formData.programming_language.value.language,
         framework: formData.programming_language.value.framework,
@@ -119,7 +119,7 @@ function MutateApplication() {
       ),
       validateFields: [
         'credential_provider',
-        'credential',
+        'credential_id',
         'repository',
         'name',
       ],

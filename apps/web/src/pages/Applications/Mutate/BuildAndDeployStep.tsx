@@ -7,6 +7,7 @@ import { useStaticApplications } from '@hooks/static'
 import type { StackStepFormData } from './StackStep'
 import { Input, Text, Label } from 'src/components/Forms'
 import { Autocomplete } from 'src/components/Forms/Input/Autocomplete'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -116,10 +117,11 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         key="install_dependencies_command_label"
         value="Install dependencies command"
         helpValue={`
-          The command that Devopness must execute
-          to install the necessary dependencies
-          for your application.
+          The command that should be executed once during
+          deployment to install the dependencies required
+          to build and run your ${label.application}.
         `}
+        isOptional
       />
       <ControlledAutocomplete
         key="install_dependencies_command"
@@ -136,8 +138,9 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         helpValue={`
           The command that should be executed once during
           deployment to build the source code and get the
-          application in a ready state.
+          ${label.application} in a ready state.
         `}
+        isOptional
       />
       <ControlledAutocomplete
         key="build_command"

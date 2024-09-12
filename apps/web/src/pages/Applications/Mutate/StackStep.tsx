@@ -8,6 +8,7 @@ import { useStaticApplications } from '@hooks/static'
 import { Text, Label } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -204,9 +205,10 @@ function StackStep({ application }: StackStepPageProps) {
         key="programming_language_label"
         value="Stack"
         helpValue={`
-          A stack is a combination of software products
-          and/or programming languages used to create
-          an application.
+          The ${label.application} stack (programming language runtime engine)
+          required to run your ${label.application}.
+          Note: If your ${label.application} is a web ${label.application}
+          that compiles its files during build and deployment, just choose \`HTML\`
         `}
       />
       <Controller
