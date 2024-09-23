@@ -110,7 +110,7 @@
     "eslint": "^8.56.0",
     "eslint-config-airbnb": "^18.2.1",
     "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-import": "^2.17.3",
+    "eslint-plugin-import": "^2.30.0",
     "eslint-plugin-import-helpers": "^1.2.1",
     "eslint-plugin-json": "^3.1.0",
     "eslint-plugin-node": "^11.1.0",
