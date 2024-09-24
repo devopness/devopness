@@ -33,7 +33,7 @@
     "tsc-project": "tsc"
   },
   "dependencies": {
-    "@devopness/sdk-js": "~2.142.2",
+    "@devopness/sdk-js": "~2.143.0",
     "@fortawesome/fontawesome-svg-core": "^6.5.1",
     "@fortawesome/free-brands-svg-icons": "^6.6.0",
     "@fortawesome/free-solid-svg-icons": "^6.6.0",
