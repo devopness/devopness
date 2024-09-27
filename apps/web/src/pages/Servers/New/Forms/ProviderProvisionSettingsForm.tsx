@@ -13,7 +13,6 @@ import SelectCustom from 'src/components/Forms/SelectCustom'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { convertBytesToGB } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { StepDetails, FormData } from 'src/pages/Servers/New'
@@ -32,7 +31,9 @@ type ProvisionSettingsStepFormData = {
     OptionProps<SdkModels.NetworkRelation | (typeof ADD_NEW_NETWORK)['value']>
   >
   subnet: NestedValue<
-    OptionProps<SdkModels.SubnetRelation | (typeof ADD_NEW_SUBNET)['value']>
+    OptionProps<
+      SdkModels.SubnetRelation | (typeof ADD_NEW_SUBNET)['value'] | null
+    >
   >
   instance: OptionPropsSelectCustom
   storage_size: number
@@ -49,37 +50,26 @@ const ADD_NEW_SUBNET = buildAddNewResourceTypeOption({
 
 const digitalOceanStepDetails = {
   label: 'DigitalOcean',
-  validateFields: [
-    'region',
-    'instance',
-  ],
 } as const satisfies StepDetails
 
 const awsStepDetails = {
   label: 'Amazon Web Services',
-  validateFields: [
-    'region',
-    'instance',
-    'storage_size',
-  ],
 } as const satisfies StepDetails
 
 const gcpStepDetails = {
   label: 'Google Cloud Platform',
-  validateFields: [
-    'region',
-    'instance',
-    'storage_size',
-  ],
 } as const satisfies StepDetails
 
-const DEFAULT_SUBNET: OptionProps = {
+const DEFAULT_SUBNET = {
   label: 'default',
   value: null,
-}
+} as const satisfies OptionProps
+
+const DEFAULT_MIN_STORAGE_SIZE = 0
 
 function ProviderProvisionSettingsForm() {
-  const { formState, register, control, setValue, errors } = useFormContext()
+  const { formState, register, control, setValue, errors, clearErrors } =
+    useFormContext()
 
   const {
     credential_provider: credentialProvider,
@@ -145,10 +135,6 @@ function ProviderProvisionSettingsForm() {
   const defaultNetwork = networkAsFormOptions.find(
     ({ label }) => label === 'default'
   )
-  const subnetInputAsReadOnly =
-    !formState?.dirtyFields?.network ||
-    !Boolean(network?.value) ||
-    network?.label === 'default'
 
   const instanceOptions = useMemo(
     () =>
@@ -175,8 +161,6 @@ function ProviderProvisionSettingsForm() {
   )
 
   const minStorageSize = useMemo(() => {
-    const DEFAULT_MIN_STORAGE_SIZE = 0
-
     if (!instance?.value) return DEFAULT_MIN_STORAGE_SIZE
 
     return (
@@ -297,25 +281,21 @@ function ProviderProvisionSettingsForm() {
               >
                 inputref={ref}
                 options={[
+                  DEFAULT_SUBNET,
                   ...subnetOptionsAsFormOptions,
                   ADD_NEW_SUBNET,
                 ]}
                 error={formState.errors?.subnet}
-                readOnly={subnetInputAsReadOnly}
                 isLoading={isLoadingSubnet}
-                isDisabled={!isDefined(region?.value)}
-                shouldAutoSelectSingleOption={
-                  !isLoadingSubnet && !subnetInputAsReadOnly
-                }
+                isDisabled={!isDefined(network?.value)}
+                shouldAutoSelectSingleOption={!isLoadingSubnet}
                 {...controllerProps}
               />
             )}
             key="subnet"
             name="subnet"
-            rules={{ required: !subnetInputAsReadOnly }}
-            defaultValue={
-              !isLoadingSubnet || subnetInputAsReadOnly ? DEFAULT_SUBNET : null
-            }
+            rules={{ required: true }}
+            defaultValue={!isLoadingSubnet ? DEFAULT_SUBNET : null}
           />
         </FieldWrapper>
       </MultipleFieldWrapper>
@@ -323,20 +303,29 @@ function ProviderProvisionSettingsForm() {
       <Label
         value="Instance type"
         helpValue={`
-            Determines the CPU, memory and networking resources
-            allocated to a ${label.server}. For details on costs and
-            performance of each instance type, please refer to the
-            cloud provider documentation.
-          `}
+          Determines the CPU, memory and networking resources
+          allocated to a ${label.server}. For details on costs and
+          performance of each instance type, please refer to the
+          cloud provider documentation.
+        `}
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ ref, onChange, ...controllerProps }) => (
           <SelectCustom
             inputref={ref}
             options={instanceOptions}
             isDisabled={!isDefined(region?.value)}
             error={formState.errors?.instance}
+            onChange={async (e) => {
+              onChange(e)
+              clearErrors('storage_size')
+              if (!isDefined(e?.value)) return
+              const storageSize =
+                instances?.find(({ name }) => name === e?.value)
+                  ?.default_disk_size ?? DEFAULT_MIN_STORAGE_SIZE
+              setValue('storage_size', storageSize)
+            }}
             {...controllerProps}
           />
         )}
@@ -349,12 +338,12 @@ function ProviderProvisionSettingsForm() {
       <Label
         value={`Disk size (GB)`}
         helpValue={`
-            Determines the storage capacity available to the ${label.server}'s operating
-            system. The suggested ${minStorageSize} GB value is
-            the minimum disk size required by the selected
-            instance type. For details on storage costs, please
-            refer to the cloud provider documentation.
-          `}
+          Determines the storage capacity available to the ${label.server}'s operating
+          system. The suggested ${minStorageSize} GB value is
+          the minimum disk size required by the selected
+          instance type. For details on storage costs, please
+          refer to the cloud provider documentation.
+        `}
       />
       <Input
         type="number"

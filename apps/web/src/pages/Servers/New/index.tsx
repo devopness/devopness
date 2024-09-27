@@ -33,7 +33,8 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
-type StepDetails = Omit<StepperDataProps<any>, 'component'>
+type StepDetails = Omit<StepperDataProps<any>, 'component' | 'validateFields'> &
+  Partial<Pick<StepperDataProps<any>, 'validateFields'>>
 
 type FormData = CredentialStepFormData &
   Partial<ProvisionSettingsStepFormData> &
@@ -171,13 +172,6 @@ function AddServer() {
 
     return {
       label: 'Cloud provider',
-      validateFields: [
-        'region',
-        'network',
-        'subnet',
-        'instance',
-        'storage_size',
-      ] satisfies StepperDataProps<FormData>['validateFields'],
     } as const
   }, [
     credentialProvider,
@@ -193,6 +187,13 @@ function AddServer() {
       ],
     },
     {
+      validateFields: [
+        'region',
+        'network',
+        'subnet',
+        'instance',
+        'storage_size',
+      ],
       ...providerSettingsOrSelfHostedConnectStepConfig,
       label:
         credentialProvider?.label ??
