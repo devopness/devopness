@@ -119,24 +119,6 @@ function ResourceCommand(resource: UseResourceListData[number]) {
   )
 }
 
-function ResourceRegion(resource: UseResourceListData[number]) {
-  if (!('provision_input' in resource)) {
-    return undefined
-  }
-
-  const settings = resource.provision_input.settings
-
-  if ('region' in settings) {
-    return settings.region
-  }
-
-  if ('zone' in settings) {
-    return settings.zone
-  }
-
-  return undefined
-}
-
 function ResourceIpAddress(resource: UseResourceListData[number]) {
   if (!('ip_address' in resource)) {
     return undefined
@@ -264,6 +246,15 @@ function resourceSummaryToDetails<
   return <DetailsContent {...status} />
 }
 
+const ResourceServerRegion = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('server_region', resource as any)
+
+const ResourceNetworkRegion = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('network_region', resource as any)
+
+const ResourceSubnetZone = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('subnet_zone', resource as any)
+
 const ResourceCurrentVersion = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('current_version', resource as any)
 
@@ -336,7 +327,9 @@ function getResourceTeam(resource: UseResourceListData[number]) {
 export {
   ResourceName,
   ResourceCommand,
-  ResourceRegion,
+  ResourceServerRegion,
+  ResourceNetworkRegion,
+  ResourceSubnetZone,
   ResourceIpAddress,
   ResourceCidrBlock,
   ResourceStack,

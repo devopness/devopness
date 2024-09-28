@@ -197,20 +197,59 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  region: (data) => {
-    if ('provision_input' in data && isDefined(data.provision_input.settings)) {
-      const provisionInputSettings = data.provision_input.settings
-
-      if ('zone' in provisionInputSettings)
-        return { label: 'region', value: provisionInputSettings.zone }
-
-      if ('region' in provisionInputSettings)
-        return { label: 'region', value: provisionInputSettings.region }
-    }
-    return {
+  server_region: (data) => {
+    const defaultFieldSettings = {
       label: 'region',
       value: undefined,
     }
+
+    if ('region' in data) {
+      return { ...defaultFieldSettings, value: data.region as string }
+    }
+
+    return defaultFieldSettings
+  },
+  network_region: (data) => {
+    const defaultFieldSettings = {
+      label: 'region',
+      value: undefined,
+    }
+
+    if (
+      !('provision_input' in data) ||
+      !isDefined(data.provision_input.settings)
+    ) {
+      return defaultFieldSettings
+    }
+
+    const provisionInputSettings = data.provision_input.settings
+
+    if ('region' in provisionInputSettings) {
+      return { ...defaultFieldSettings, value: provisionInputSettings.region }
+    }
+
+    return defaultFieldSettings
+  },
+  subnet_zone: (data) => {
+    const defaultFieldSettings = {
+      label: 'zone',
+      value: undefined,
+    }
+
+    if (
+      !('provision_input' in data) ||
+      !isDefined(data.provision_input.settings)
+    ) {
+      return defaultFieldSettings
+    }
+
+    const provisionInputSettings = data.provision_input.settings
+
+    if ('zone' in provisionInputSettings) {
+      return { ...defaultFieldSettings, value: provisionInputSettings.zone }
+    }
+
+    return defaultFieldSettings
   },
   os_version_code: (data) => {
     if ('os_version_code' in data && isDefined(data.os_version_code)) {
@@ -331,7 +370,10 @@ const resourceDataToDetails = {
     }
 
     if ('provider_type_human_readable' in data) {
-      return { ...defaultFieldSettings, value: data.provider_type_human_readable }
+      return {
+        ...defaultFieldSettings,
+        value: data.provider_type_human_readable,
+      }
     }
 
     return defaultFieldSettings
