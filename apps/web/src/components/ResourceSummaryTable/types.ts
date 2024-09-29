@@ -43,6 +43,10 @@ type ResourceSummaryTableProps = {
      */
     accept?: boolean
     /**
+     * show/hide run button (boolean: show enabled/disabled, undefined: hide)
+     */
+    run?: boolean
+    /**
      * show/hide deploy button (boolean: show enabled/disabled, undefined: hide)
      */
     deploy?: boolean

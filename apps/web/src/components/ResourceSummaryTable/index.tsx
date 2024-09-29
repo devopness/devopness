@@ -165,6 +165,27 @@ function ResourceSummaryTable({
                 members
               </Button>
             </ConditionalComponent>
+            <ConditionalComponent condition={isDefined(actions?.run)}>
+              <Tooltip
+                title={disabledDeployTooltipMessage ?? ''}
+                disableHoverListener={!!actions?.run}
+              >
+                <Button
+                  type="button"
+                  buttonType={ButtonType.OutlinedSecondary}
+                  color={getColor('tailwind.purple.800')}
+                  iconSize={ACTION_ICON_SIZE}
+                  typeSize="medium"
+                  onClick={() => {
+                    navigateCallback('run', row.original)
+                  }}
+                  disabled={!actions?.run}
+                  icon="devopness"
+                >
+                  run
+                </Button>
+              </Tooltip>
+            </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.deploy)}>
               <Tooltip
                 title={disabledDeployTooltipMessage ?? ''}
