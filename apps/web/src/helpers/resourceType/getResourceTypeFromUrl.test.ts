@@ -161,6 +161,14 @@ const routeVariations = [
     expectedResourceType: 'application',
   },
   {
+    route: '/projects/123/environments/123/applications/123/deploy',
+    expectedResourceType: 'application',
+  },
+  {
+    route: '/projects/123/environments/123/applications/123/run-pipeline',
+    expectedResourceType: 'application',
+  },
+  {
     route: '/projects/2/environments/2/applications/55/ssl-certificates/60',
     expectedResourceType: 'ssl-certificate',
   },

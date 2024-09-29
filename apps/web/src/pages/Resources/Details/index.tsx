@@ -185,14 +185,17 @@ function LinkedResourceTable({
       resourceType,
     ]
   )
-  const environmentBasePath = location.pathname.split('/').slice(0, 5).join('/')
+  const environmentBasePath = location.pathname
+    .split('/')
+    .slice(0, 5)
+    .join('/') as '/projects/:projectId/environments/:environmentId'
   const CHILD_RESOURCE = [
     'subnet',
   ] as const satisfies ResourceType[]
   const navigationRoot = CHILD_RESOURCE.includes(
     resourceType as (typeof CHILD_RESOURCE)[number]
   )
-    ? location.pathname
+    ? (location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId')
     : environmentBasePath
   const manageUrl =
     /**
@@ -215,14 +218,21 @@ function LinkedResourceTable({
   const navigateCallback: Parameters<
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
+    const deployPath =
+      resourceTypePlural === 'servers'
+        ? joinPaths([
+            location.pathname as '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId',
+            'deploy',
+          ])
+        : joinPaths([
+            environmentBasePath,
+            resourceTypePlural,
+            String(rowData.id) as ':resourceId',
+            'deploy',
+          ])
     const actionPathMapper = {
       accept: '#',
-      deploy: path.join(
-        navigationRoot,
-        resourceTypePlural,
-        String(rowData.id),
-        'run-pipeline'
-      ),
+      deploy: deployPath,
       unlink: path.join(
         location.pathname,
         'linked-resources',
