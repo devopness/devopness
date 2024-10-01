@@ -36,7 +36,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/actions[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/actions[/]?$',
-  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/run-pipeline[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/[a-z-]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/edit[/]?$',
@@ -430,10 +430,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
-        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/run-pipeline[/]?$',
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/[a-z-]+[/]?$',
       data: ({ networkId, data, networkName, subnetName, subnetId }) => ({
         regex:
-          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/run-pipeline[/]?$',
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/[a-z-]+[/]?$',
         meta: {
           breadcrumbsStyle,
           breadcrumbs: data.breadcrumbNetworks,

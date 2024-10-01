@@ -201,6 +201,11 @@ const paths = {
           baseSubResourceTypePath,
           'run-pipeline',
         ]),
+        joinPaths([
+          baseResourceTypePath,
+          baseSubResourceTypePath,
+          ':operationName',
+        ]),
       ],
       new: [
         joinPaths([

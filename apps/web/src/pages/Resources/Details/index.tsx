@@ -219,7 +219,7 @@ function LinkedResourceTable({
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
     const deployPath =
-      resourceTypePlural === 'servers'
+      resourceTypePlural === 'servers' && parentResourceTypePlural !== 'subnets'
         ? joinPaths([
             location.pathname as '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId',
             'deploy',
@@ -241,6 +241,7 @@ function LinkedResourceTable({
         'unlink'
       ),
       link: manageUrl,
+      add: manageUrl,
     } as const satisfies {
       [action in typeof action]?: string
     }
@@ -454,7 +455,8 @@ function LinkedResourceTable({
       }
       schema={tableSchema}
       actions={{
-        link: showManageButton,
+        link: resourceTypePlural !== 'subnets' ? showManageButton : undefined,
+        add: resourceTypePlural === 'subnets' ? showManageButton : undefined,
         deploy: true,
         unlink: showManageButton,
       }}
