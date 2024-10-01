@@ -19,7 +19,8 @@ type ValidPathSegment =
   | 'billing'
   | 'team-invitations'
   | `#${'details' | ResourceTypePlural | DevopnessResourceTypePlural}`
-  | `?${ResourceType}-id=${string}`
+  | `?linked-resource-type=${string}`
+  | `?${ResourceType | 'linked-resource'}-id=${string}`
   | `${Extract<(typeof SUPPORTED_OPERATIONS)[number], 'archive' | 'unarchive'>}d`
 
 /**

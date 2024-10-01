@@ -15,6 +15,7 @@ import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined } from 'src/utils/type-guards'
 
 interface SelectOption {
   label: string
@@ -41,6 +42,10 @@ function MutateCronJob({
   environmentId,
   cronJobId,
 }: MutateCronJobPageProps) {
+  const urlSearchParams = new URL(location.href).searchParams
+  const linkedResourceType = urlSearchParams.get('linked-resource-type')
+  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+
   const id = int(cronJobId)
   const isEditing = !!id
 
@@ -112,6 +117,15 @@ function MutateCronJob({
       command: cronjob.command,
       pattern: cronjob.pattern.value,
       run_as_user: cronjob.run_as_user.value,
+      linked_resources:
+        isDefined(linkedResourceType) && isDefined(linkedResourceId)
+          ? [
+              {
+                resource_type: linkedResourceType,
+                resource_id: linkedResourceId,
+              },
+            ]
+          : undefined,
     }
 
     if (isEditing)
@@ -139,6 +153,20 @@ function MutateCronJob({
             operation: 'add',
           })
           mutate()
+
+          if (isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+            navigate(
+              joinPaths([
+                location.pathname as '/projects/:id/environments/:id/cronjobs/add',
+                '../..',
+                `${linkedResourceType}s` as ':resourceType',
+                String(linkedResourceId) as ':resourceId',
+                '#cronjobs',
+              ])
+            )
+            return
+          }
+
           navigate(
             joinPaths([
               location.pathname as '/projects/:id/environments/:id/cronjobs/add',

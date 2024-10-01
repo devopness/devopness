@@ -29,6 +29,10 @@ type MutateDaemonParams = Pick<
 >
 
 function MutateDaemon() {
+  const urlSearchParams = new URL(location.href).searchParams
+  const linkedResourceType = urlSearchParams.get('linked-resource-type')
+  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+
   const params = useParams<MutateDaemonParams>()
   const daemonId = int(params.daemonId)
   const { navigate } = useLocation()
@@ -98,12 +102,34 @@ function MutateDaemon() {
           data.application?.value !== 'redirect'
             ? data.application?.value ?? null
             : undefined,
+        linked_resources:
+          isDefined(linkedResourceType) && isDefined(linkedResourceId)
+            ? [
+                {
+                  resource_type: linkedResourceType,
+                  resource_id: linkedResourceId,
+                },
+              ]
+            : undefined,
       },
       ({ data }) => {
         triggerNotification({
           resourceType: 'daemon',
           operation: isEditRoute ? 'edit' : 'add',
         })
+
+        if (!isEditRoute && isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/daemons/add',
+              '../..',
+              `${linkedResourceType}s` as ':resourceType',
+              String(linkedResourceId) as ':resourceId',
+              '#daemons',
+            ])
+          )
+          return
+        }
 
         if (isDefined(applicationId)) {
           navigate(

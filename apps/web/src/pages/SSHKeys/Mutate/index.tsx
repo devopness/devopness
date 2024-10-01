@@ -26,6 +26,10 @@ type MutateSshKeyParams = Pick<
 >
 
 function MutateSshKey() {
+  const urlSearchParams = new URL(location.href).searchParams
+  const linkedResourceType = urlSearchParams.get('linked-resource-type')
+  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+
   const params = useParams<MutateSshKeyParams>()
   const isEditRoute = isDefined(params.sshKeyId)
   const sshKeyId = int(params.sshKeyId)
@@ -70,12 +74,34 @@ function MutateSshKey() {
         id: sshKeyId,
         environmentId: int(params.environmentId),
         ...data,
+        linked_resources:
+          isDefined(linkedResourceType) && isDefined(linkedResourceId)
+            ? [
+                {
+                  resource_type: linkedResourceType,
+                  resource_id: linkedResourceId,
+                },
+              ]
+            : undefined,
       },
       ({ data }) => {
         triggerNotification({
           resourceType: 'ssh-key',
           operation: isEditRoute ? 'edit' : 'add',
         })
+
+        if (!isEditRoute && isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/ssh-keys/add',
+              '../..',
+              `${linkedResourceType}s` as ':resourceType',
+              String(linkedResourceId) as ':resourceId',
+              '#ssh-keys',
+            ])
+          )
+          return
+        }
 
         if (isDefined(data?.id)) {
           navigate(

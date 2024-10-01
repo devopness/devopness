@@ -27,9 +27,14 @@ type MutateVirtualHostParams = Pick<RouteParams, 'environmentId' | 'resourceId'>
 type MutateVirtualHostFormData = DetailsStepFormData & ConfigurationStepFormData
 
 function MutateVirtualHostForm() {
+  const urlSearchParams = new URL(location.href).searchParams
+  const linkedResourceType = urlSearchParams.get('linked-resource-type')
+  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
-  const { resourceId, environmentId } = useParams<MutateVirtualHostParams>()
+  const params = useParams<MutateVirtualHostParams>()
+  const isEditRoute = isDefined(params.resourceId)
 
   const applicationId = int(
     new URL(location.href).searchParams.get('application-id')
@@ -61,7 +66,7 @@ function MutateVirtualHostForm() {
     create,
     isSubmitting,
     isLoading: isLoadingVirtualHost,
-  } = useVirtualHost(int(resourceId))
+  } = useVirtualHost(int(params.resourceId))
 
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()
@@ -69,7 +74,7 @@ function MutateVirtualHostForm() {
   const isLoading =
     isLoadingUserPermissions ||
     isLoadingStaticData ||
-    (isDefined(resourceId) && isLoadingVirtualHost)
+    (isEditRoute && isLoadingVirtualHost)
 
   if (isLoading) {
     return (
@@ -79,7 +84,7 @@ function MutateVirtualHostForm() {
     )
   }
 
-  const mutatePermission: Permission = isDefined(resourceId)
+  const mutatePermission: Permission = isEditRoute
     ? 'virtual-host:update'
     : 'virtual-host:create'
 
@@ -99,12 +104,12 @@ function MutateVirtualHostForm() {
   const submitForm: SubmitHandler<MutateVirtualHostFormData> = async (
     formData
   ) => {
-    const handleMutate = isDefined(resourceId) ? update : create
+    const handleMutate = isEditRoute ? update : create
 
     handleMutate(
       {
-        environmentId: int(environmentId),
-        resourceId: int(resourceId),
+        environmentId: int(params.environmentId),
+        resourceId: int(params.resourceId),
         application_id:
           formData.application?.value !== 'redirect'
             ? formData.application?.value ?? null
@@ -113,17 +118,39 @@ function MutateVirtualHostForm() {
         name: formData.name,
         root_directory: formData.root_directory,
         application_listen_address: formData.application_listen_address,
+        linked_resources:
+          isDefined(linkedResourceType) && isDefined(linkedResourceId)
+            ? [
+                {
+                  resource_type: linkedResourceType,
+                  resource_id: linkedResourceId,
+                },
+              ]
+            : undefined,
       },
       ({ data }) => {
         triggerNotification({
           resourceType: 'virtual-host',
-          operation: isDefined(resourceId) ? 'edit' : 'add',
+          operation: isEditRoute ? 'edit' : 'add',
         })
+
+        if (!isEditRoute && isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/virtual-hosts/add',
+              '../..',
+              `${linkedResourceType}s` as ':resourceType',
+              String(linkedResourceId) as ':resourceId',
+              '#virtual-hosts',
+            ])
+          )
+          return
+        }
 
         if (isDefined(applicationId)) {
           navigate(
             joinPaths(
-              isDefined(resourceId)
+              isEditRoute
                 ? [
                     location.pathname as '/projects/:id/environments/:id/virtual-hosts/:id/edit',
                     '../../..',
@@ -185,7 +212,7 @@ function MutateVirtualHostForm() {
       label: 'Configuration',
       component: (
         <ConfigurationStep
-          environmentId={environmentId}
+          environmentId={params.environmentId}
           virtualHost={virtualHost}
         />
       ),

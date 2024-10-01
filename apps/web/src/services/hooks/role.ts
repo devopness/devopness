@@ -78,11 +78,6 @@ function useRole(
       () =>
         devopnessApi.roles.updateRole(resourceId!, {
           ...roleUpdate,
-          /**
-           * TODO: remove this expect error after SDK includes 'id' in SdkModels.RoleUpdate
-           * @see {@link https://devopness.atlassian.net/browse/DVN-15842 | DVN-15842}
-           */
-          // @ts-expect-error
           id: resourceId!,
         }),
       callbackSuccess,

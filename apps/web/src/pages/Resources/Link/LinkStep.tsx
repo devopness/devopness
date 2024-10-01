@@ -1,6 +1,8 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { useParams } from '@reach/router'
+
 import { Text, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import type {
@@ -8,6 +10,8 @@ import type {
   formatResourceTypePluralToGetEnvironmentResponse,
 } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import { formatTextToSingular } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useEnvironment } from 'src/services/hooks/environment'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -59,6 +63,7 @@ function LinkStep({
   ]
 
   const formValues = useFormValues<LinkStepFormData>()
+  const params = useParams<Pick<RouteParams, 'resourceType' | 'resourceId'>>()
 
   if (formValues.resource?.value === 'redirect') {
     return (
@@ -68,6 +73,7 @@ function LinkStep({
           '../../../../..',
           resourceTypeToBeLinkedPlural,
           'add',
+          `?linked-resource-type=${formatTextToSingular(params.resourceType ?? '')}&linked-resource-id=${params.resourceId}` as const,
         ])}
       />
     )

@@ -33,8 +33,14 @@ type MutateApplicationPageProps = Pick<
 >
 
 function MutateApplication() {
+  const urlSearchParams = new URL(location.href).searchParams
+  const linkedResourceType = urlSearchParams.get('linked-resource-type')
+  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+
   const { environmentId, applicationId } =
     useParams<MutateApplicationPageProps>()
+
+  const isEditRoute = isDefined(applicationId)
   const navigate = useNavigate()
   const pathToRedirect = joinPaths([
     location.pathname as `/projects/:id/environments/:id/applications/${':id/edit' | 'add'}`,
@@ -58,7 +64,7 @@ function MutateApplication() {
   const submitForm: SubmitHandler<MutateApplicationFormData> = (formData) => {
     if (formData.credential_id?.value === 'add-credential') return
 
-    const mutate = isDefined(applicationId) ? update : create
+    const mutate = isEditRoute ? update : create
 
     mutate(
       {
@@ -75,12 +81,34 @@ function MutateApplication() {
         default_branch: application?.default_branch ?? 'master',
         deployments_keep: application?.deployments_keep ?? 1,
         root_directory: formData.root_directory ?? application?.root_directory,
+        linked_resources:
+          isDefined(linkedResourceType) && isDefined(linkedResourceId)
+            ? [
+                {
+                  resource_type: linkedResourceType,
+                  resource_id: linkedResourceId,
+                },
+              ]
+            : undefined,
       },
       ({ data }) => {
         triggerNotification({
           resourceType: 'application',
-          operation: isDefined(applicationId) ? 'edit' : 'add',
+          operation: isEditRoute ? 'edit' : 'add',
         })
+
+        if (!isEditRoute && isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/applications/add',
+              '../..',
+              `${linkedResourceType}s` as ':resourceType',
+              String(linkedResourceId) as ':resourceId',
+              '#applications',
+            ])
+          )
+          return
+        }
 
         if (isDefined(data?.id)) {
           navigate(
@@ -143,8 +171,7 @@ function MutateApplication() {
   ]
 
   const isLoading =
-    (isDefined(applicationId) && isLoadingApplication) ||
-    isLoadingUserPermissions
+    (isEditRoute && isLoadingApplication) || isLoadingUserPermissions
 
   if (isLoading) {
     return (
@@ -155,7 +182,7 @@ function MutateApplication() {
   }
 
   const mutatePermission = `application:${
-    isDefined(applicationId) ? 'update' : 'create'
+    isEditRoute ? 'update' : 'create'
   }` as const satisfies Permission
 
   if (!isUserAllowedTo(mutatePermission)) {

@@ -27,9 +27,13 @@ type MutateNetworkRuleParams = Pick<
 >
 
 function MutateNetworkRule() {
+  const { location } = useLocation()
+  const urlSearchParams = new URL(location.href).searchParams
+  const linkedResourceType = urlSearchParams.get('linked-resource-type')
+  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+
   const { environmentId, networkRuleId } = useParams<MutateNetworkRuleParams>()
   const navigate = useNavigate()
-  const { location } = useLocation()
   const { triggerNotification } = useNotifications()
 
   const [
@@ -62,6 +66,15 @@ function MutateNetworkRule() {
         id: int(networkRuleId),
         direction: formData?.direction?.value,
         protocol: formData.protocol.value.protocol,
+        linked_resources:
+          isDefined(linkedResourceType) && isDefined(linkedResourceId)
+            ? [
+                {
+                  resource_type: linkedResourceType,
+                  resource_id: linkedResourceId,
+                },
+              ]
+            : undefined,
       },
       ({ data: response }) => {
         Analytics.trackActionEvent('Resource Operation', {
@@ -76,6 +89,19 @@ function MutateNetworkRule() {
           resourceType: 'network-rule',
           operation: isEditRoute ? 'edit' : 'add',
         })
+
+        if (!isEditRoute && isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/network-rules/add',
+              '../..',
+              `${linkedResourceType}s` as ':resourceType',
+              String(linkedResourceId) as ':resourceId',
+              '#network-rules',
+            ])
+          )
+          return
+        }
 
         if (isEditRoute) {
           navigate(

@@ -18,6 +18,7 @@ import useLocation from 'src/hooks/useLocation'
 import { useService } from 'src/services/hooks/service'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined } from 'src/utils/type-guards'
 
 interface FormData {
   type: OptionProps<SdkModels.ServiceType>
@@ -27,6 +28,10 @@ interface FormData {
 type ServiceParams = Pick<RouteParams, 'environmentId'>
 
 function ServiceForm() {
+  const urlSearchParams = new URL(location.href).searchParams
+  const linkedResourceType = urlSearchParams.get('linked-resource-type')
+  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+
   const { environmentId } = useParams<ServiceParams>()
   const { navigate } = useLocation()
   const { triggerNotification } = useNotifications()
@@ -46,12 +51,35 @@ function ServiceForm() {
         initial_state: SdkModels.ServiceInitialState.Started,
         version: formData.version.value,
         auto_start: true,
+        linked_resources:
+          isDefined(linkedResourceType) && isDefined(linkedResourceId)
+            ? [
+                {
+                  resource_type: linkedResourceType,
+                  resource_id: linkedResourceId,
+                },
+              ]
+            : undefined,
       },
       ({ data }) => {
         triggerNotification({
           resourceType: 'service',
           operation: 'add',
         })
+
+        if (isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+          navigate(
+            joinPaths([
+              location.pathname as '/projects/:id/environments/:id/services/add',
+              '../..',
+              `${linkedResourceType}s` as ':resourceType',
+              String(linkedResourceId) as ':resourceId',
+              '#services',
+            ])
+          )
+          return
+        }
+
         navigate(
           joinPaths([
             location.pathname as '/projects/:id/environments/:id/services/add',
