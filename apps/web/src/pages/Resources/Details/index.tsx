@@ -91,9 +91,9 @@ type ResourceDetailsProps = Pick<
 /**
  * Maps extra attributes field_name to resource summary columns
  *
- * @returns {name: string, header?: string}[], list of existing matching columns
+ * @returns list of existing matching columns
  */
-const FIELD_NAME_MAPPER = {
+const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
   programming_language: [],
   framework: [
     {
@@ -112,8 +112,11 @@ const FIELD_NAME_MAPPER = {
     },
   ],
   provider_name_human_readable: [],
-  provision_input: [
-    { name: 'region' },
+  provision_input: resourceTypePlural === 'subnets' ? [
+    { name: 'subnet_zone', header: 'zone' },
+    { name: 'cidr_block', header: 'cidr block / ip range' },
+  ] : [
+    { name: 'network_region', header: 'region' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
   ],
   pattern_human_readable: [],
@@ -125,13 +128,10 @@ const FIELD_NAME_MAPPER = {
   cidr_block: [
     { name: 'cidr_block', header: 'cidr block / ip range' },
   ],
-  region_zone: [
-    { name: 'region_zone', header: 'region / zone' },
-  ],
   active: [
     { name: 'active', header: 'status' },
   ],
-}
+})
 
 function LinkedResourceTable({
   parentResourceType: parentResourceTypePlural,
@@ -258,6 +258,8 @@ function LinkedResourceTable({
   }
 
   if (!isDefined(resourceType)) return <></>
+
+  const FIELD_NAME_MAPPER = getFieldNameMapper(resourceTypePlural)
 
   const tableSchema = [
     { name: 'name' },
