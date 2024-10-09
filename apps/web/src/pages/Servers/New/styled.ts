@@ -44,7 +44,7 @@ export const ContainerInformation = styled.section`
     'content_detail';
   grid-template-columns: 1fr;
   grid-template-rows: 84px 1fr;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
 `
 

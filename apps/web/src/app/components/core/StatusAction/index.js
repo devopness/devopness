@@ -6,7 +6,7 @@ import Component from './component'
 export default styled(Component)`
   color: ${({ type }) => getColor(type)};
   cursor: ${({ onClick }) => onClick ? 'pointer' : 'unset'};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 15px;
 
 

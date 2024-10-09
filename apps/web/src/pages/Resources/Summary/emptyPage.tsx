@@ -149,7 +149,7 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        fontFamily: getFont('robotoDefault'),
+        fontFamily: getFont('roboto'),
         color: getColor('tailwind.blue.800'),
         height: '70vh',
       }}

@@ -5,7 +5,7 @@ import { removeBlueMark } from 'src/helpers/styles'
 
 const Button = styled.button`
   min-width: 160px;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 16px;
   height: 42px;
   opacity: ${props => props.opacity || 1};

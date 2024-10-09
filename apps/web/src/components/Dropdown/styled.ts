@@ -42,7 +42,7 @@ export const MenuOption = styled.div<StyledProps>`
   grid-column-gap: 10px;
   justify-content: start;
   align-items: center;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   cursor: ${(props) => (props?.disabled ? 'not-allowed' : 'pointer')};
   height: 42px;
   padding: 0 15px;
@@ -77,7 +77,7 @@ export const ContentBadge = styled.span<StyledProps>`
   background-color: ${(props) => props?.bgColor};
   border-radius: 5px;
   text-transform: uppercase;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-weight: bold;
   font-size: 14px;
   // margin: 0 5px;

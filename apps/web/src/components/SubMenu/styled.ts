@@ -47,7 +47,7 @@ export const HelpButtonWrapper = styled.div`
 
 export const Text = styled.p`
   color: ${getColor('tailwind.blue.800')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-weight: bold;
   font-size: 14px;
   line-height: normal;

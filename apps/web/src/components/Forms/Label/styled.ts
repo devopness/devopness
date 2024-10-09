@@ -6,7 +6,7 @@ import { getColor, getFont } from 'src/helpers/theme'
 
 export const LabelElement = styled.label`
   color: ${getColor('tailwind.blue.950')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
 
   & > strong {

@@ -43,7 +43,7 @@ function DefaultResourceIcon({ char }: { char: string }) {
         style={{
           fontSize: '12px',
           fontWeight: '700',
-          fontFamily: getFont('robotoDefault'),
+          fontFamily: getFont('roboto'),
           color: getColor('secondary'),
           textTransform: 'uppercase',
         }}

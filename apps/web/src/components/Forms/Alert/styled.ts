@@ -68,7 +68,7 @@ export const Icon = styled.div<StyledProps>`
 
 export const Label = styled.label`
   color: ${getColor('tailwind.blue.950')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
   letter-spacing: 0;
   line-height: 1.5;

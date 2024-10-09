@@ -50,7 +50,7 @@ export const NavigateText = styled.span<StyledProps>`
   grid-area: text;
   font-size: 14px;
   font-weight: ${(props) => (props.last ? 500 : 'normal')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   color: ${(props) =>
     props.selected ? getColor('gray50') : getColor('tailwind.blue.800')};
 

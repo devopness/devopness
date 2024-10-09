@@ -34,7 +34,7 @@ export const ContentFlex = styled.div`
 export const CopyClipboard = styled.span`
   cursor: pointer;
   color: ${getColor('primary')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
   font-weight: bold;
   text-decoration: none;

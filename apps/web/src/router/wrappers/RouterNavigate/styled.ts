@@ -34,7 +34,7 @@ export const InitialLetter = styled.span`
   line-height: 2;
   width: 100%;
   height: 100%;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 12px;
   text-transform: uppercase;
   color: #fff;

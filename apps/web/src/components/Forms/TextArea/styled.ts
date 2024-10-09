@@ -15,7 +15,7 @@ export const Container = styled.div`
   display: flex;
   flex: 1;
   flex-direction: column;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 16px;
   ${removeBlueMark}
 `
@@ -46,7 +46,7 @@ export const StyledTextarea = styled.textarea<PropsStyled>`
   }
 
   &::placeholder {
-    font-family: ${getFont('robotoDefault')};
+    font-family: ${getFont('roboto')};
     color: ${(props) =>
       props?.hasError ? getColor('gray50') : getColor('gray')};
     height: 13px;

@@ -30,7 +30,7 @@ export const Tab = styled(MuiTab)`
   & .MuiTab-wrapper {
     color: ${getColor('tailwind.blue.950')};
     text-transform: capitalize;
-    font-family: ${getFont('robotoDefault')};
+    font-family: ${getFont('roboto')};
     font-size: 14px;
     font-weight: 500;
     line-height: 100%;

@@ -134,7 +134,7 @@ export const BaseButton = styled.button<StyledProps>`
     cursor: pointer;
     border: 1px;
     border-radius: 25px;
-    font-family: ${getFont('robotoDefault')};
+    font-family: ${getFont('roboto')};
     text-transform: uppercase;
     padding: ${noPadding ? '0' : '5px 15px'};
     nomargin: ${noMargin ? '0' : '0 15px'};

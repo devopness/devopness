@@ -23,7 +23,7 @@ function RedirectStep() {
         style={{
           display: 'flex',
           flexDirection: 'column',
-          fontFamily: getFont('robotoDefault'),
+          fontFamily: getFont('roboto'),
           fontSize: '0.875rem',
           lineHeight: '1.5',
           color: getColor('tailwind.blue.950'),

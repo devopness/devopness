@@ -6,7 +6,7 @@ import { getColor, getFont, getPropsColor, getPropsBackground } from 'src/helper
 import { removeBlueMark } from 'src/helpers/styles'
 
 export const ReactSelect = styled(Select)`
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
 
   .devopness__control, > div {
     border-radius: 20px 20px;
@@ -75,7 +75,7 @@ export const Label = styled.label`
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   text-align: left;
 `
 export const SortIcon = styled(Sort)`

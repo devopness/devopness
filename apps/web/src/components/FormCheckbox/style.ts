@@ -20,7 +20,7 @@ type ParagraphProps = {
   textAlign?: CSSProperties['textAlign']
 }
 export const Paragraph = styled.div<ParagraphProps>`
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   padding-left: 5px;
   font-size: 13px;
   margin: 0;
@@ -40,7 +40,7 @@ export const Paragraph = styled.div<ParagraphProps>`
   }
 `
 export const ErrorMsg = styled.p`
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
   align-self: flex-end;
   color: ${getColor('error')};

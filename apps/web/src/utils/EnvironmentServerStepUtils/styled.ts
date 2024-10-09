@@ -16,5 +16,5 @@ export const Grid = styled.div<GridProps>`
 `
 
 export const ErrorMessage = styled(ErrorMessageComponent)`
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
 `

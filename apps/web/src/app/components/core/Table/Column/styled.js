@@ -14,7 +14,7 @@ export const TableCell = styled.td`
 
   && {
     font-size: 13px;
-    font-family:${getFont('robotoDefault')}
+    font-family:${getFont('roboto')}
   }
 
   &:first-child{

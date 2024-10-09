@@ -29,7 +29,7 @@ export const ContentChildren = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
 
   &:hover ~ ${ContentCopyAction} {
     opacity: 1;

@@ -26,7 +26,7 @@ type ParagraphProps = {
 export const Paragraph = styled.p<ParagraphProps>`
   width: 100%;
   color: ${({ color }) => color || getColor('gray30')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
   line-height: 1.5;
 

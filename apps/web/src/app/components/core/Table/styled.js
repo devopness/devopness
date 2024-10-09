@@ -11,7 +11,7 @@ export const Table = styled.table`
   border-spacing: 0;
 
   &&& {
-    font-family: ${getFont('robotoDefault')};
+    font-family: ${getFont('roboto')};
     color: ${getColor('secondary')};
   }
 

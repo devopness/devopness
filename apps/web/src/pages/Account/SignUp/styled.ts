@@ -32,7 +32,7 @@ export const ContainerForm = styled.div`
 export const Link = styled(LinkReachRouter)`
   cursor: pointer;
   color: ${getColor('primary')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
   font-weight: bold;
   text-decoration: none;

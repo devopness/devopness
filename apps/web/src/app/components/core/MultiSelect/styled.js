@@ -5,7 +5,7 @@ export const Container = styled.div`
     & label{
     color: ${getColor('secondary')};
     font-size: 16px;
-    font-family: ${getFont('robotoDefault')};
+    font-family: ${getFont('roboto')};
     text-align: left;
   }
 `

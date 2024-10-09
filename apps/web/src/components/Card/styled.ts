@@ -158,6 +158,6 @@ export const IconContent = styled.span<IconAddProps>`
 export const LetterAvatar = styled.span`
   font-size: 23px;
   font-weight: 700;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   color: ${getColor('secondary')};
 `

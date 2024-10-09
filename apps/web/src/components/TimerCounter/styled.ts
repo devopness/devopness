@@ -13,7 +13,7 @@ export const Container = styled.div`
   border-radius: 20px;
   border: 1px solid ${getColor('gray30')};
   background: ${getColor('white')};
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   color: ${getColor('secondary')};
   font-size: 13px;
 `

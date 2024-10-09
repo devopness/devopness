@@ -77,7 +77,7 @@ function CardRadioInput({
         <span
           style={{
             color: getColor('tailwind.blue.950'),
-            fontFamily: getFont('robotoDefault'),
+            fontFamily: getFont('roboto'),
             fontSize: '0.8125rem',
             fontWeight: 500,
             letterSpacing: '0.01625rem',
@@ -164,7 +164,7 @@ function RadioInput({
       {Boolean(error) && (
         <div
           style={{
-            fontFamily: getFont('robotoDefault'),
+            fontFamily: getFont('roboto'),
           }}
         >
           <ErrorMessageComponent error={error} />

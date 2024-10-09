@@ -55,7 +55,7 @@ export const BaseTable = styled.table<BaseTableProps>`
   width: 93%;
   border-spacing: 0;
   font-size: 13px;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   color: ${getColor('tailwind.blue.950')};
 
   thead {

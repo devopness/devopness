@@ -15,7 +15,7 @@ import { removeBlueMark } from 'src/helpers/styles'
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   text-align: left;
   font-size: 16px;
   position: relative;

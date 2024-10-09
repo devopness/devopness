@@ -15,7 +15,7 @@ export interface ILink {
 
 const LinkBaseStyle = css<ILink>`
   cursor: pointer;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   text-decoration: ${({ showUnderline }) =>
     showUnderline ? 'underline' : 'none'};
   margin-right: 5px;

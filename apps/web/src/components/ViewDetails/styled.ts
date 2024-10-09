@@ -33,7 +33,7 @@ export const Title = styled.h3`
 
 export const Paragraph = styled.div`
   display: flex;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 13px;
   gap: 0.125rem;
   align-items: start;

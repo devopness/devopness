@@ -58,7 +58,7 @@ export const Container = styled.div`
   display: flex;
   flex: 1;
   flex-direction: column;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   text-align: left;
   font-size: 16px;
   position: relative;
@@ -66,7 +66,7 @@ export const Container = styled.div`
 `
 
 export const ReactSelect = styled(Select)`
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   opacity: ${handleReactSelectOpacity};
 
   .devopness__control,
@@ -145,7 +145,7 @@ export const ReactSelect = styled(Select)`
 `
 
 export const ReactCreatableSelect = styled(CreatableSelect)`
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   opacity: ${handleReactSelectOpacity};
 
   .devopness__control,

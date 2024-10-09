@@ -2,6 +2,7 @@ import React from 'react'
 
 import { get, omit } from 'lodash'
 import { css } from 'styled-components'
+import { getFont } from '@devopness/ui-react'
 
 import { isObjectKeyValidator } from 'src/utils/type-guards'
 import type { Flatten } from 'src/utils/type-guards'
@@ -155,12 +156,6 @@ const theme = {
     '#ffd7ac',
     '#fd6ef3',
   ],
-
-  fonts: {
-    robotoDefault: 'Roboto',
-    montserrat: 'Montserrat',
-    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-  },
 } as const
 
 type ColorMapper = Flatten<typeof theme.colors>
@@ -175,10 +170,6 @@ type ColorMapper = Flatten<typeof theme.colors>
  * @see {@link https://devopness.atlassian.net/browse/DVN-12974 | DVN-12974}
  */
 type Color = `tailwind.${keyof ColorMapper}` | keyof typeof colorToNewColor
-/**
- * Type of a Font, managed through theme helper
- */
-type Font = keyof typeof theme.fonts
 
 /**
  * Maps of Color from DEPRECATED_COLOR to UPDATE_COLOR
@@ -323,11 +314,6 @@ const getPropsBackground =
   (defaultColor: Color = 'tailwind.indigo.10') =>
   ({ background = defaultColor }: { background?: Color }) =>
     getBgColor(background)
-
-const getFont = <TFont extends Font = 'montserrat'>(
-  font: TFont = 'montserrat' as TFont
-): (typeof theme.fonts)[TFont] =>
-  get(theme, `fonts.${font}`, 'fallback') as (typeof theme.fonts)[TFont]
 
 /** @param opacity {number} Float (0-1) */
 const getOpacity = (color: string, opacity: number) =>

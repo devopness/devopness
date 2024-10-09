@@ -54,7 +54,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     width: 200px;
     border: none;
     border-radius: 3px;
-    font-family: ${getFont('robotoDefault')};
+    font-family: ${getFont('roboto')};
     font-size: 12px;
     outline: none;
     background-color: ${getColor('gray5')};
@@ -65,7 +65,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     }
 
     &::placeholder {
-      font-family: ${getFont('robotoDefault')};
+      font-family: ${getFont('roboto')};
       color: ${getColor('loadingSkeleton')};
     }
   }

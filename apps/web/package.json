@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@devopness/sdk-js": "~2.144.0",
+    "@devopness/ui-react": "^2.146.0",
     "@fortawesome/fontawesome-svg-core": "^6.5.1",
     "@fortawesome/free-brands-svg-icons": "^6.6.0",
     "@fortawesome/free-solid-svg-icons": "^6.6.0",

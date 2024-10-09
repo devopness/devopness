@@ -17,7 +17,7 @@ interface PropsStyled {
 
 export const ReactSelect = styled(Select)`
   ${({ isDisabled, readOnly, hasError, publicStyle }: PropsStyled) => css`
-    font-family: ${getFont('robotoDefault')};
+    font-family: ${getFont('roboto')};
     opacity: ${isDisabled || readOnly ? '0.5' : '1'};
 
     .devopness__control,
@@ -102,7 +102,7 @@ export const ReactSelect = styled(Select)`
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   text-align: left;
   font-size: 16px;
   position: relative;

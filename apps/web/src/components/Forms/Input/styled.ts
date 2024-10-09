@@ -30,7 +30,7 @@ export const Container = styled.div`
   display: flex;
   flex-direction: column;
   text-align: left;
-  font-family: ${getFont('robotoDefault')};
+  font-family: ${getFont('roboto')};
   font-size: 16px;
   position: relative;
   ${removeBlueMark}
