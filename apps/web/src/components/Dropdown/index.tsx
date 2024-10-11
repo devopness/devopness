@@ -158,7 +158,7 @@ function Dropdown({
                 gap: DEFAULT_ICON_MARGIN,
               }}
             >
-              {isDefined(buttonProps?.icon) ? (
+              {isDefined(buttonProps) && isDefined(buttonProps.icon) ? (
                 <div
                   style={{
                     width: buttonProps.iconSize ?? DEFAULT_BUTTON_ICON_SIZE,

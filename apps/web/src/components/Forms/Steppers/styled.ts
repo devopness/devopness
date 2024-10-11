@@ -33,44 +33,13 @@ export const WrapperContent = styled.section<PropsStyled>`
   height: ${({ styles }) => styles && styles.height && styles.height}px;
 `
 
-export const Button = styled.button<PropsStyled>`
+export const WrapperButton = styled.div`
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  outline: none;
-  cursor: pointer;
-  padding: ${(props: PropsStyled) =>
-    props.small || props.type === 'borderless' ? '5px 15px' : '8px 22px'};
-  margin: 0;
-  z-index: 5;
-  border-radius: 25px;
-  font-family: 'Roboto', sans-serif;
-  text-transform: uppercase;
-  height: ${(props: PropsStyled) => (props.btnForm ? '34px' : 'auto')};
-  font-size: ${(props: PropsStyled) => (props.small ? 13 : 18)}px;
-  font-weight: ${(props: PropsStyled) => (props.small ? 400 : 500)};
-  border-style: ${(props: PropsStyled) =>
-    props.type === 'borderless' ? 'none' : 'solid'};
-  border-width: ${(props: PropsStyled) => (props.small ? 1 : 2)}px;
-  border-color: ${(props: PropsStyled) =>
-    props.type === 'outlined' ? '#dfe6ff' : getPropsColor(props.color)};
-  color: ${(props: PropsStyled) =>
-    props.type ? getPropsColor(props.color) : 'white'};
-  background-color: ${(props: PropsStyled) =>
-    props.type
-      ? props.type === 'borderless'
-        ? 'transparent'
-        : 'white'
-      : getPropsColor(props.color)};
-  transition: filter 0.3s;
 
-  &:hover:enabled {
-    filter: brightness(75%);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: initial;
-  }
+  width: 100%;
+  height: 126px;
 `
 
 export const GridButtons = styled.div`

@@ -12,8 +12,6 @@ import Step from '@material-ui/core/Step'
 import Typography from '@material-ui/core/Typography'
 import clsx from 'clsx'
 
-import Alert from '../Alert'
-import Button from '../Button'
 import {
   GridButtons,
   Stepper,
@@ -25,7 +23,11 @@ import {
   useStylesMain,
   useStyleStepIconStyles,
   useStylesStep,
+  WrapperButton,
 } from './styled'
+import type { ButtonProps } from 'src/components/Button'
+import Button from 'src/components/Button'
+import Alert from 'src/components/Forms/Alert'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import useFormError from 'src/hooks/useFormError'
@@ -142,6 +144,19 @@ function StyleStepIcon({ active, icon }: StyleStepIconProps): JSX.Element {
     <div className={clsx(classes.root, { [classes.active]: active })}>
       {icon}
     </div>
+  )
+}
+
+/**
+ * Stepper component styled Form Action Button (e.g Confirm, Cancel, ...)
+ *
+ * @deprecated use Stepper instead of html form
+ */
+function FormActionButton(props: ButtonProps) {
+  return (
+    <WrapperButton>
+      <Button {...props} />
+    </WrapperButton>
   )
 }
 
@@ -302,9 +317,8 @@ function StepForm<T extends FieldValues>({
     const numberSteps = steppersData.length
     const isLastStep = stepCurrent + 1 === numberSteps || numberSteps === 1
     const confirmButton = (
-      <Button
+      <FormActionButton
         key="confirm"
-        alignEnd
         type="submit"
         disabled={stepWithError || disabledConfirm || submitting}
         loading={submitting}
@@ -316,34 +330,32 @@ function StepForm<T extends FieldValues>({
         }
       >
         {confirmButtonParam?.value || forwardButton?.value || 'Confirm'}
-      </Button>
+      </FormActionButton>
     )
     const waitingButton = (
-      <Button
+      <FormActionButton
         key="waiting"
-        alignEnd
         type="button"
         disabled
         loading
       >
         Waiting
-      </Button>
+      </FormActionButton>
     )
 
     const waitingOrConfirmButton = waitingMode ? waitingButton : confirmButton
     const nextButton = (
-      <Button
+      <FormActionButton
         key="next"
-        alignEnd
         type="button"
         onClick={handleNext}
         disabled={stepWithError || disabledNext}
-        buttonType="primary"
+        buttonType="Default"
         backgroundColor={forwardButton?.backgroundColor}
         borderColor={forwardButton?.borderColor}
       >
         {forwardButton?.value || 'Next'}
-      </Button>
+      </FormActionButton>
     )
 
     const buttonElement = isLastStep ? waitingOrConfirmButton : nextButton
@@ -543,4 +555,5 @@ StepForm.defaultProps = {
 }
 
 export type { StepperDataProps }
+export { FormActionButton }
 export default StepForm
