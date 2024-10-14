@@ -17,7 +17,7 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
@@ -185,12 +185,13 @@ function RunPipeline() {
 
           useFormMethods.setValue('source_ref', {
             label: lastDeployedRef.name,
-            iconNameLabel: lastDeployment.source_type satisfies IconType,
+            iconNameLabel: lastDeployment.source_type satisfies Icon,
             value: lastDeployedRef,
             labelDescription: `(${commit.hash.slice(0, 8)}) ${commit.message}`,
-            iconNameLabelDescription: (lastDeployment.source_type === 'branch'
-              ? 'commit'
-              : '') satisfies IconType,
+            iconNameLabelDescription:
+              lastDeployment.source_type === 'branch'
+                ? ('commit' satisfies Icon)
+                : undefined,
           })
         },
         onError: (error) => {

@@ -5,7 +5,6 @@ import type { Meta, StoryObj } from '@storybook/react'
 import Card from './'
 import CardLoading from './Loading'
 import Container from 'src/components/Forms/Container'
-import { iconList } from 'src/helpers/iconLoader'
 
 type Story = StoryObj<React.ComponentPropsWithoutRef<typeof Card>>
 
@@ -33,8 +32,6 @@ const Loading: Story = {
   ),
 }
 
-const availableIcons = iconList.map((icon) => icon.accessor)
-
 export { Default, Loading }
 // eslint-disable-next-line import/no-default-export
 export default {
@@ -55,15 +52,8 @@ export default {
       ],
     },
     icon: {
-      options: [
-        ...availableIcons,
-        undefined,
-      ],
       control: {
-        type: 'select',
-        labels: {
-          undefined: 'none',
-        },
+        type: 'text',
       },
     },
   },

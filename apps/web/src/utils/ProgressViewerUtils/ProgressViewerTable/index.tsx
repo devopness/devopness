@@ -27,7 +27,7 @@ import {
 } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import currentRoute from 'src/helpers/currentRoute'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 import { useLog } from 'src/redux/log'
@@ -37,7 +37,7 @@ import LoggerUtils from 'src/utils/LoggerUtils'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
-const DEFAULT_TARGET_ICON: IconType = 'server'
+const DEFAULT_TARGET_ICON: Icon = 'server'
 const DEFAULT_TARGET_COLOR: Color = 'tailwind.purple.500'
 
 interface ProgressViewerTableProps {
@@ -396,7 +396,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
           return <CellWrapper value={data.value} />
 
         const { resourceType } = data.row.original
-        const icon: IconType =
+        const icon: Icon | undefined =
           isDefined(resourceType) &&
           isObjectKeyValidator(resourceTypeToIcon)(resourceType)
             ? resourceTypeToIcon[resourceType]

@@ -17,7 +17,7 @@ import {
   Text,
 } from 'src/components/Forms'
 import { EMPTY_CONTENT } from 'src/constants/content'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
@@ -56,9 +56,9 @@ type PrepareStepProps = {
 function handleFormatBranchSelectData(branch: SdkModels.RepositoryBranch) {
   const option = {
     label: '',
-    iconNameLabel: 'branch' satisfies IconType,
+    iconNameLabel: 'branch' satisfies Icon,
     labelDescription: EMPTY_CONTENT,
-    iconNameLabelDescription: 'commit' satisfies IconType,
+    iconNameLabelDescription: 'commit' satisfies Icon,
     value: branch,
   }
 
@@ -141,10 +141,10 @@ function PrepareStep({
   const tagOptions =
     tags?.map((tag) => ({
       label: tag.name,
-      iconNameLabel: 'tag' satisfies IconType,
+      iconNameLabel: 'tag' satisfies Icon,
       value: tag,
       labelDescription: '',
-      iconNameLabelDescription: '' satisfies IconType,
+      iconNameLabelDescription: undefined,
     })) ?? []
   const isDeployPipeline =
     isDefined(pipeline) && pipeline.value.operation === 'deploy'

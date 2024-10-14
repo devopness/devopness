@@ -580,7 +580,6 @@ function SubMenu({
                 accessorName="help"
                 size={28}
                 color={getColor('tailwind.purple.500')}
-                asButton
                 onClick={handleClick}
                 buttonType={ButtonType.Borderless}
               />

@@ -37,7 +37,6 @@ function Popover({
       >
         {title ? <Title data-testid="popover-title">{title}</Title> : <></>}
         <IconLoader
-          asButton
           buttonType={ButtonType.Borderless}
           accessorName="close"
           size={14}

@@ -11,8 +11,7 @@ import {
   resourceTypeHumanReadable as labels,
   resourceTypePluralToHumanReadablePlural,
 } from 'src/constants/resourceTypes'
-import { LOADING_ICON_DEFAULT_SIZE } from 'src/helpers/iconLoader'
-import type { IconType as Icon } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -790,10 +789,6 @@ const resourceDataToDetails = {
         icon: data.last_action
           ? {
               name: actionStatusToIcon[data.last_action.status],
-              size:
-                actionStatusToIcon[data.last_action.status] === 'loading'
-                  ? LOADING_ICON_DEFAULT_SIZE
-                  : undefined,
               color: getColor(actionStatusToColor[data.last_action.status]),
             }
           : undefined,
@@ -827,10 +822,6 @@ const resourceDataToDetails = {
         icon: latestDeployment
           ? {
               name: actionStatusToIcon[latestDeployment.status],
-              size:
-                actionStatusToIcon[latestDeployment.status] === 'loading'
-                  ? LOADING_ICON_DEFAULT_SIZE
-                  : undefined,
               color: getColor(actionStatusToColor[latestDeployment.status]),
             }
           : undefined,

@@ -18,8 +18,8 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { IconType } from 'src/helpers/iconLoader'
-import iconLoader, { LOADING_ICON_DEFAULT_SIZE } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
@@ -95,6 +95,9 @@ const findModuleColorsAndIcons = (currentResource: SdkModels.ResourceType) => {
   return resourceModule
 }
 
+/** Indicator Icon size in pixels */
+const INDICATOR_ICON_SIZE = 14
+
 function getIndicatorIcon(status: SdkModels.ActionStatus) {
   const iconName = isObjectKeyValidator(actionStatusToIcon)(status)
     ? actionStatusToIcon[status]
@@ -102,9 +105,8 @@ function getIndicatorIcon(status: SdkModels.ActionStatus) {
   const iconColor = isObjectKeyValidator(actionStatusToColor)(status)
     ? actionStatusToColor[status]
     : undefined
-  const iconSize = iconName === 'loading' ? LOADING_ICON_DEFAULT_SIZE : 14
 
-  return iconLoader(iconName, iconSize, iconColor)
+  return iconLoader(iconName, INDICATOR_ICON_SIZE, iconColor)
 }
 
 const mountListRelatedActions = (
@@ -124,7 +126,7 @@ const mountListRelatedActions = (
       const isParent = typeOfRelatedActions === 'parent'
       const statusColor = getStatusColor(status)
 
-      const icon = (resourceModule?.icon || '') as IconType
+      const icon = resourceModule?.icon
       const avatarWrapperBackgroundColor = resourceModule?.color || ''
       const headerBackgroundColor = statusColor.background
       const headerBorderBottomColor = statusColor.borderLine

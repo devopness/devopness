@@ -2,7 +2,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { camelCase } from 'lodash'
 
 import { formatTextToSingular } from 'src/helpers/format'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import type {
   CamelCase,
@@ -136,22 +136,25 @@ const resourceTypeToIcon = {
   credential: 'passkey',
   // DevopnessResourceType
   environment: 'cubes',
-  file: '',
+  file: undefined,
   member: 'mdGroup',
-  pipeline: '',
-  project: '',
+  pipeline: undefined,
+  project: undefined,
   role: 'filledCheck',
-  step: '',
+  step: undefined,
   team: 'mdGroup',
   'team-membership': 'mdGroup',
-  variable: '',
+  variable: undefined,
   invitation: 'mdGroup',
-  'user-team-invitation': '',
-  'linked-resource': '',
-  action: '',
-  target: '',
-  child: '',
-} as const satisfies Record<ResourceType | DevopnessResourceType, IconType>
+  'user-team-invitation': undefined,
+  'linked-resource': undefined,
+  action: undefined,
+  target: undefined,
+  child: undefined,
+} as const satisfies Record<
+  ResourceType | DevopnessResourceType,
+  Icon | undefined
+>
 
 const resourceTypeToColor = {
   // ResourceType

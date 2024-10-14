@@ -4,7 +4,7 @@ import Button from 'src/components/Button'
 import Link from 'src/components/Link'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import type { IconType } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
@@ -129,7 +129,7 @@ const resourceTypePluralToDescription = {
 } as const
 
 type EmptyTabProps = {
-  icon: IconType | undefined
+  icon: Icon | undefined
   title: string
   subtitle?: string
   description?: string
@@ -197,9 +197,7 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
               'brightness(0) saturate(100%) invert(91%) sepia(60%) saturate(5868%) hue-rotate(179deg) brightness(104%) contrast(101%)',
           }}
         >
-          {isDefined(props.icon) &&
-            props.icon !== '' &&
-            iconLoader(props.icon, ICON_SIZE, getColor('tailwind.purple.275'))}
+          {iconLoader(props.icon, ICON_SIZE, getColor('tailwind.purple.275'))}
         </div>
         <h1
           style={{

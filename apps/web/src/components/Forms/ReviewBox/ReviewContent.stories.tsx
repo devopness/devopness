@@ -5,18 +5,15 @@ import type { ComponentMeta, ComponentStory } from '@storybook/react'
 import ReviewBoxComponent from '.'
 import Container from '../Container'
 import ReviewContentComponent from './ReviewContent'
-import { iconList } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
-const availableIcons = iconList.map((icon) => icon.accessor)
 export default {
   title: 'Form/ReviewContent',
   component: ReviewContentComponent,
   argTypes: {
     icon: {
       control: {
-        type: 'select',
-        options: availableIcons,
+        type: 'text',
       },
     },
     iconBackgroundColor: {
@@ -75,7 +72,6 @@ export const WithJSXContent = Template.bind({})
 Default.args = {
   content: 'this is a test',
   fontWeightBold: false,
-  icon: '',
   iconBackgroundColor: 'transparent',
   iconColor: getColor('primary'),
   iconSize: 16,
@@ -84,7 +80,6 @@ Default.args = {
 BoldText.args = {
   content: 'this is a test',
   fontWeightBold: true,
-  icon: '',
   iconBackgroundColor: 'transparent',
   iconColor: getColor('primary'),
   iconSize: 16,
