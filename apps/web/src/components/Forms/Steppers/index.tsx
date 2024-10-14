@@ -510,7 +510,7 @@ function StepForm<T extends FieldValues>({
             {handleNextAndConfirmButton()}
           </NextAndConfirmButton>
           <CancelButton hiddenButton={hiddenCancelButton}>
-            <Button
+            <FormActionButton
               key="cancel"
               type="button"
               buttonType="outlinedSecondary"
@@ -518,11 +518,11 @@ function StepForm<T extends FieldValues>({
               disabled={disabledCancel || submitting}
             >
               Cancel
-            </Button>
+            </FormActionButton>
           </CancelButton>
           <PreviousButtons>
             {stepCurrent > 0 && (
-              <Button
+              <FormActionButton
                 key="back"
                 type="button"
                 buttonType="outlinedAuxiliary"
@@ -531,7 +531,7 @@ function StepForm<T extends FieldValues>({
                 disabled={submitting}
               >
                 Previous
-              </Button>
+              </FormActionButton>
             )}
           </PreviousButtons>
         </GridButtons>
