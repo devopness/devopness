@@ -131,12 +131,13 @@
     "path-browserify": "^1.0.0",
     "prettier": "^3.3.2",
     "prettier-plugin-multiline-arrays": "^3.0.6",
+    "punycode": "^1.4.1",
     "react-docgen-typescript": "^2.2.2",
     "react-docgen-typescript-loader": "^3.7.2",
     "react-docgen-typescript-plugin": "^0.7.1",
     "react-docgen-typescript-webpack-plugin": "^1.1.0",
     "react-redux": "^7.1.0",
-    "serve": "^14.2.1",
+    "serve": "^14.2.4",
     "styled-components": "^5.3.11",
     "ts-jest": "^29.2.5",
     "typescript": "^5.5.3",
@@ -150,5 +151,8 @@
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "overrides": {
+    "punycode": "$punycode"
+  }
 }
