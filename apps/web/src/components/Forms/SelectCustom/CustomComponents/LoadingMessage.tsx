@@ -11,7 +11,7 @@ export default () => (
     <BoxLoader>
       <Loader
         variant="circleBubble"
-        color={getColor('primary')}
+        color={getColor('purple.800')}
         size={5}
         text=""
       />

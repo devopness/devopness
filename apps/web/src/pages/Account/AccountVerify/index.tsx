@@ -259,7 +259,7 @@ function AccessCredentials() {
           sm={12}
         >
           <Cover
-            backgroundColor="primary"
+            backgroundColor="purple.800"
             logo="white"
           >
             <img

@@ -20,18 +20,18 @@ const getCellColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('tailwind.blue.100')
+      return getColor('blue.100')
     case SdkModels.ActionStatus.Completed:
-      return getColor('tailwind.green.100')
+      return getColor('green.100')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('tailwind.yellow.100')
+      return getColor('amber.10')
     case SdkModels.ActionStatus.Failed:
-      return getColor('tailwind.red.100')
+      return getColor('red.100')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.white')
+      return getColor('white')
     default:
-      return getColor('tailwind.white')
+      return getColor('white')
   }
 }
 
@@ -68,7 +68,7 @@ export const SecondLine = styled.div<StatusProps>`
   grid-template-areas: 'date user status';
   align-items: center;
   min-height: 42px;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   font-size: 13px;
   padding: 0 30px;
   background-color: ${(props) => getCellColor(props.status)};

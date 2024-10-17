@@ -11,7 +11,7 @@ export const ContentCopyAction = styled.div`
   width: 12px;
   height: 12px;
   padding: 0 15px;
-  color: ${getColor('tailwind.gray.425')};
+  color: ${getColor('gray.615')};
   opacity: 0;
 
   &:hover {
@@ -19,7 +19,7 @@ export const ContentCopyAction = styled.div`
   }
 
   > svg {
-    fill: ${getColor('tailwind.gray.425')};
+    fill: ${getColor('gray.615')};
   }
 `
 

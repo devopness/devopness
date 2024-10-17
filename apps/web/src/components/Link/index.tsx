@@ -31,7 +31,7 @@ export default function Link({
   children,
   fontSize = '13px',
   fontWeight = 'normal',
-  color = 'tailwind.purple.500',
+  color = 'purple.800',
   style = {},
   rel = undefined,
   to,

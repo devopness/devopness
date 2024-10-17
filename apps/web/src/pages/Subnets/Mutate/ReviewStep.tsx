@@ -26,7 +26,7 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Subnet name: ${name}`}
           icon="network"
-          iconBackgroundColor={getColor('tailwind.cyan.350')}
+          iconBackgroundColor={getColor('cyan.300')}
           iconColor={getColor('white')}
           fontWeightBold
         />
@@ -39,21 +39,21 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Region: ${region?.label || EMPTY_CONTENT}`}
           icon="mapPinLine"
-          iconColor={getColor('gray')}
+          iconColor={getColor('slate.400')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`Zone: ${zone?.label || EMPTY_CONTENT}`}
           icon="faGlobe"
-          iconColor={getColor('gray')}
+          iconColor={getColor('slate.400')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`CIDR Block: ${cidr_block}`}
           icon="storage"
-          iconColor={getColor('gray')}
+          iconColor={getColor('slate.400')}
         />
       </ReviewBoxComponent>
     </>

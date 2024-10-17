@@ -25,13 +25,13 @@ export const ChecklistLaunch = styled.div`
 `
 
 export const Text = styled.p`
-  color: ${getPropsColor('tailwind.white')};
+  color: ${getPropsColor('white')};
   font-family: ${getFont('roboto')};
   font-size: 1.2rem;
   margin: 0px 20px;
 
   & path {
-    stroke: ${getPropsColor('tailwind.white')} !important;
+    stroke: ${getPropsColor('white')} !important;
   }
 `
 export const Hidden = styled.div`

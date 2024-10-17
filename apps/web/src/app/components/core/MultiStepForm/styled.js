@@ -34,5 +34,5 @@ export const GridItem = styled.div`
   background-color: ${getColor('white')};
   border: 1px solid;
   border-radius: 30px;
-  border-color: ${getColor('stroke')};
+  border-color: ${getColor('slate.300')};
 `

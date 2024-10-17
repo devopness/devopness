@@ -216,7 +216,7 @@ function CreditUsageTable({
       <Table<CreditUsageRowData>
         columns={columns}
         data={tableData}
-        hoverColor={getColor('lightApplications')}
+        hoverColor={getColor('purple.50')}
       />
     </TableWrapper>
   )

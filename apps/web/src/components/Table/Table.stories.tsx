@@ -88,7 +88,7 @@ const CircleText = styled.div`
   width: 24px;
   height: 24px;
   background-color: ${getColor('white')};
-  border: 1px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('slate.300')};
   border-radius: 50%;
   cursor: pointer;
 `
@@ -177,7 +177,7 @@ const columnsDefault: Column<RowData>[] = [
       <CellWrapper
         icon={row.original.icon}
         value={row.original.name}
-        iconBackgroundColor={getColor('primary')}
+        iconBackgroundColor={getColor('purple.800')}
       />
     ),
   },
@@ -212,7 +212,7 @@ function Default() {
     <Table<RowData>
       columns={columnsDefault}
       data={rowsDefault}
-      hoverColor={getColor('background')}
+      hoverColor={getColor('indigo.10')}
       disabledTable={false}
     />
   )
@@ -261,7 +261,7 @@ function Empty() {
     <Table<RowData>
       columns={columnsEmptyTable}
       data={[]}
-      hoverColor={getColor('background')}
+      hoverColor={getColor('indigo.10')}
       /** TODO: add selector to storybook controls */
       skeletonImage={SKELETON_IMAGE['applications']}
       emptyTableMessage={
@@ -285,7 +285,7 @@ function WithCheckbox() {
         <CellWrapper
           icon={row.original.icon}
           value={row.original.name}
-          iconBackgroundColor={getColor('primary')}
+          iconBackgroundColor={getColor('purple.800')}
         />
       ),
     },
@@ -327,7 +327,7 @@ function WithCheckbox() {
     <Table<RowData>
       columns={columnsWithCheckbox}
       data={rowsDefault}
-      hoverColor={getColor('background')}
+      hoverColor={getColor('indigo.10')}
     />
   )
 }
@@ -343,7 +343,7 @@ const setCustomTooltip = (items: string[]) => (
     }
     disableHover={!items.length}
     styles={{
-      backgroundColor: getColor('tailwind.orange.600'),
+      backgroundColor: getColor('orange.600'),
       color: getColor('white'),
     }}
   >
@@ -413,7 +413,7 @@ const columnsWithTooltip: Column<RowTooltipTable>[] = [
             {data.value}
           </Tooltip>
         }
-        iconBackgroundColor={getColor('primary')}
+        iconBackgroundColor={getColor('purple.800')}
       />
     ),
   },
@@ -474,7 +474,7 @@ function WithTooltip() {
     <Table<RowTooltipTable>
       columns={columnsWithTooltip}
       data={rowsWithTooltip}
-      hoverColor={getColor('background')}
+      hoverColor={getColor('indigo.10')}
     />
   )
 }
@@ -636,7 +636,7 @@ const rowsWithActionStates: WithActionStatesData[] = [
     directory: '/public',
     fixedLine: {
       activated: false,
-      lineHoverColor: getColor('success10'),
+      lineHoverColor: getColor('green.100'),
     },
   },
   {
@@ -647,7 +647,7 @@ const rowsWithActionStates: WithActionStatesData[] = [
     directory: '/public',
     fixedLine: {
       activated: false,
-      lineHoverColor: getColor('success10'),
+      lineHoverColor: getColor('green.100'),
     },
   },
   {
@@ -658,8 +658,8 @@ const rowsWithActionStates: WithActionStatesData[] = [
     directory: '/public',
     fixedLine: {
       activated: true,
-      lineBackgroundColor: getColor('progress10'),
-      lineHoverColor: getColor('progress40'),
+      lineBackgroundColor: getColor('amber.50'),
+      lineHoverColor: getColor('amber.200'),
     },
   },
   {
@@ -692,8 +692,8 @@ const rowsWithActionStates: WithActionStatesData[] = [
     directory: '/public',
     fixedLine: {
       activated: true,
-      lineBackgroundColor: getColor('failed10'),
-      lineHoverColor: getColor('failed40'),
+      lineBackgroundColor: getColor('red.100'),
+      lineHoverColor: getColor('red.300'),
     },
   },
 ]
@@ -706,7 +706,7 @@ const columnsWithActionStates: Column<WithActionStatesData>[] = [
       <CellWrapper
         icon={row.original.icon}
         value={row.original.name}
-        iconBackgroundColor={getColor('primary')}
+        iconBackgroundColor={getColor('purple.800')}
       />
     ),
   },
@@ -741,7 +741,7 @@ function WithActionStates() {
     <Table<WithActionStatesData>
       columns={columnsWithActionStates}
       data={rowsWithActionStates}
-      hoverColor={getColor('background')}
+      hoverColor={getColor('indigo.10')}
       disabledTable={false}
     />
   )
@@ -869,7 +869,7 @@ function MediumSizeTableEmpty() {
         smallContainer
         columns={getColumnsMediumSizeTableRowData(checkedRows, setCheckedRows)}
         data={[]}
-        hoverColor={getColor('background')}
+        hoverColor={getColor('indigo.10')}
         skeletonImage={SKELETON_IMAGE['applications']}
         emptyTableMessage={
           'You do not have any items created for this module. To create use the Add button above.'

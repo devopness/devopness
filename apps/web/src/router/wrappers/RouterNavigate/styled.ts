@@ -17,14 +17,14 @@ export const ContentAvatar = styled.div`
   width: 23px;
   border-radius: 50%;
   cursor: pointer;
-  background-color: ${getColor('gray35')};
+  background-color: ${getColor('slate.600')};
   color: #fff;
   border: none;
   z-index: 999;
   transition: filter 0.3s;
 
   &:hover {
-    background-color: ${getColor('tailwind.blue.800')};
+    background-color: ${getColor('blue.800')};
     filter: brightness(70%);
   }
 `

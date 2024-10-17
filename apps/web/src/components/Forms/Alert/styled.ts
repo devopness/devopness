@@ -9,33 +9,33 @@ type StyledProps = {
 const handleIconColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
-      return getColor('tailwind.red.500')
+      return getColor('red.500')
     case 'warning':
-      return getColor('tailwind.yellow.400')
+      return getColor('amber.400')
     case 'success':
-      return getColor('tailwind.green.600')
+      return getColor('green.600')
   }
 }
 
 const handleColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
-      return getColor('tailwind.red.300')
+      return getColor('red.300')
     case 'warning':
-      return getColor('tailwind.yellow.250')
+      return getColor('amber.200')
     case 'success':
-      return getColor('tailwind.green.300')
+      return getColor('green.300')
   }
 }
 
 const handleBackgroundColor = (typeAlert: string) => {
   switch (typeAlert) {
     case 'error':
-      return getColor('tailwind.red.200')
+      return getColor('red.200')
     case 'warning':
-      return getColor('tailwind.yellow.150')
+      return getColor('amber.100')
     case 'success':
-      return getColor('tailwind.green.150')
+      return getColor('green.150')
   }
 }
 
@@ -67,7 +67,7 @@ export const Icon = styled.div<StyledProps>`
 `
 
 export const Label = styled.label`
-  color: ${getColor('tailwind.blue.950')};
+  color: ${getColor('blue.950')};
   font-family: ${getFont('roboto')};
   font-size: 13px;
   letter-spacing: 0;

@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react'
 import React from 'react'
 
 import { Container, Grid } from './styled'
@@ -13,12 +13,14 @@ function CardContainer({
   className,
   id,
 }: PropsWithChildren<CardContainerProps>) {
-  return <Container
-    id={id}
-    className={className}
-  >
-    <Grid>{children}</Grid>
-  </Container>
+  return (
+    <Container
+      id={id}
+      className={className}
+    >
+      <Grid>{children}</Grid>
+    </Container>
+  )
 }
 
 export default CardContainer

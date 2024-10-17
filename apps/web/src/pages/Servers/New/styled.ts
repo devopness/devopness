@@ -57,8 +57,8 @@ export const ContentInformation = styled.article`
 
   align-items: center;
   height: 41px;
-  border-bottom: 1px solid ${getColor('gray20')};
-  color: ${getColor('tailwind.blue.800')};
+  border-bottom: 1px solid ${getColor('slate.300')};
+  color: ${getColor('blue.800')};
   font-weight: bold;
 `
 
@@ -85,7 +85,7 @@ export const ContentValue = styled.div``
 
 export const ContentDetail = styled.header<ContentDetailProps>`
   grid-area: content_detail;
-  background-color: ${getColor('grayBackground')};
+  background-color: ${getColor('indigo.100')};
 `
 
 export const DetailContentInformation = styled.article`
@@ -96,8 +96,8 @@ export const DetailContentInformation = styled.article`
 export const DetailContentInformationAlert = styled.article`
   ${gridInformations}
   min-height: 42px;
-  border-top: 1px solid ${getColor('gray20')};
-  border-bottom: 1px solid ${getColor('gray20')};
+  border-top: 1px solid ${getColor('slate.300')};
+  border-bottom: 1px solid ${getColor('slate.300')};
 `
 
 export const DetailContentValue = styled.span<DetailContentValueProps>`

@@ -9,8 +9,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: {
-          borderColor: getColor('tailwind.cyan.450'),
-          backgroundColor: getColor('lightRoles'),
+          borderColor: getColor('cyan.400'),
+          backgroundColor: getColor('cyan.200'),
         },
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
@@ -18,7 +18,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'Roles',
             icon: {
               name: 'filledCheck',
-              bgColor: getColor('tailwind.cyan.450'),
+              bgColor: getColor('cyan.400'),
             },
             onClick: navigateTo(''),
             list: [],
@@ -39,8 +39,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: {
-          borderColor: getColor('tailwind.cyan.450'),
-          backgroundColor: getColor('lightRoles'),
+          borderColor: getColor('cyan.400'),
+          backgroundColor: getColor('cyan.200'),
         },
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
@@ -48,7 +48,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'Roles',
             icon: {
               name: 'filledCheck',
-              bgColor: getColor('tailwind.cyan.450'),
+              bgColor: getColor('cyan.400'),
             },
             onClick: navigateTo(
               joinPaths([
@@ -87,8 +87,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }) => ({
       meta: {
         breadcrumbsStyle: {
-          borderColor: getColor('tailwind.cyan.450'),
-          backgroundColor: getColor('lightRoles'),
+          borderColor: getColor('cyan.400'),
+          backgroundColor: getColor('cyan.200'),
         },
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
@@ -96,7 +96,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'Roles',
             icon: {
               name: 'filledCheck',
-              bgColor: getColor('tailwind.cyan.450'),
+              bgColor: getColor('cyan.400'),
             },
             onClick: navigateTo(
               joinPaths([
@@ -143,8 +143,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data, resourceName: roleName }) => ({
       meta: {
         breadcrumbsStyle: {
-          borderColor: getColor('tailwind.cyan.450'),
-          backgroundColor: getColor('lightRoles'),
+          borderColor: getColor('cyan.400'),
+          backgroundColor: getColor('cyan.200'),
         },
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
@@ -152,7 +152,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'Roles',
             icon: {
               name: 'filledCheck',
-              bgColor: getColor('tailwind.cyan.450'),
+              bgColor: getColor('cyan.400'),
             },
             onClick: navigateTo(
               joinPaths([
@@ -205,8 +205,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     generate: ({ staticData: data, resourceName: roleName }) => ({
       meta: {
         breadcrumbsStyle: {
-          borderColor: getColor('tailwind.cyan.450'),
-          backgroundColor: getColor('lightRoles'),
+          borderColor: getColor('cyan.400'),
+          backgroundColor: getColor('cyan.200'),
         },
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
@@ -214,7 +214,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'Roles',
             icon: {
               name: 'filledCheck',
-              bgColor: getColor('tailwind.cyan.450'),
+              bgColor: getColor('cyan.400'),
             },
             onClick: navigateTo(
               joinPaths([

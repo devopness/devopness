@@ -4,21 +4,13 @@ import type { Story } from '@storybook/react'
 
 import type { ContainerProps } from '.'
 import Container from '.'
-import theme, { getColor } from 'src/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 import type { Color } from 'src/helpers/theme'
-
-const availableColors = Object.keys(theme.colors)
 
 export default {
   title: 'Form/Container',
   component: Container,
   argTypes: {
-    backgroundColor: {
-      options: availableColors,
-      control: {
-        type: 'select',
-      },
-    },
     height: 'text',
   },
 }
@@ -42,6 +34,6 @@ export const Default = Template.bind({})
 
 Default.args = {
   noTopMargin: false,
-  backgroundColor: 'tailwind.blue.500',
+  backgroundColor: 'blue.500',
   height: '200',
 }

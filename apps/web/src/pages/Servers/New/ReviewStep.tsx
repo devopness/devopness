@@ -261,32 +261,32 @@ function ReviewStep() {
               credentialProvider?.label || EMPTY_CONTENT
             }`}
             icon={nameIconProvider}
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
             content={`Region: ${providers.region}`}
             icon="mapPinLine"
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
             content={`${label.network}: ${(network?.value !== 'add-network' && network?.value?.name) || 'default'}`}
             icon={resourceTypeToIcon.network}
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
             content={`${label.subnet}: ${(subnet?.value !== 'add-subnet' && subnet?.value?.name) || 'default'}`}
             icon={resourceTypeToIcon.subnet}
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
             content={`Instance: ${providers.instance}`}
             icon={resourceTypeToIcon.server}
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
             content={`Details: ${providers.details}`}
             icon="storage"
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
           <ConditionalComponent
             condition={provider === SdkModels.StaticCloudProviderCode.Aws}
@@ -294,7 +294,7 @@ function ReviewStep() {
             <ReviewContentComponent
               content={`Disk size EBS: ${storageSize}GB`}
               icon="plusCircle"
-              iconColor={getColor('tailwind.slate.400')}
+              iconColor={getColor('slate.400')}
             />
           </ConditionalComponent>
         </ConditionalComponent>
@@ -304,12 +304,12 @@ function ReviewStep() {
           <ReviewContentComponent
             content={`Public IP Address: ${ipAddress}`}
             icon="mapPinLine"
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
             content={`SSH Port: ${sshPort}`}
             icon="outlineSafety"
-            iconColor={getColor('tailwind.slate.400')}
+            iconColor={getColor('slate.400')}
           />
         </ConditionalComponent>
         <ReviewContentComponent
@@ -322,7 +322,7 @@ function ReviewStep() {
         <Table<ProviderListActionProps>
           columns={columns}
           data={providerListActions}
-          hoverColor={getColor('tailwind.indigo.10')}
+          hoverColor={getColor('indigo.10')}
         />
       </TableWrapper>
     </>

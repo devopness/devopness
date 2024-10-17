@@ -14,7 +14,7 @@ export const Container = styled.div`
 
 export const Section = styled.div`
   grid-column: 2 / 3;
-  border-bottom: 1px solid ${getColor('stroke')};
+  border-bottom: 1px solid ${getColor('slate.300')};
 `
 
 export const Row = styled.div`

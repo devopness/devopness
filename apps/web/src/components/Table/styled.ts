@@ -10,8 +10,8 @@ const pseudoBorderStyled = (hoverColor?: string) => {
     height: 100%;
     width: 25px;
     background-color: ${hoverColor};
-    border-top: 1px solid ${getColor('tailwind.gray.250')};
-    border-bottom: 1px solid ${getColor('tailwind.gray.250')};
+    border-top: 1px solid ${getColor('slate.300')};
+    border-bottom: 1px solid ${getColor('slate.300')};
   `
   return pseudoBorder
 }
@@ -56,13 +56,13 @@ export const BaseTable = styled.table<BaseTableProps>`
   border-spacing: 0;
   font-size: 13px;
   font-family: ${getFont('roboto')};
-  color: ${getColor('tailwind.blue.950')};
+  color: ${getColor('blue.950')};
 
   thead {
     pointer-events: ${(props) => (props.disabledTable ? 'none' : 'all')};
     &:after {
       position: absolute;
-      border-bottom: 1px solid ${getColor('tailwind.gray.250')};
+      border-bottom: 1px solid ${getColor('slate.300')};
       left: -3.7%;
       width: 107.4%;
       content: '';
@@ -73,7 +73,7 @@ export const BaseTable = styled.table<BaseTableProps>`
     padding: ${(props) => (props.smallContainer ? '0px 15px' : '10px 15px')};
     height: ${(props) => (props.smallContainer ? '42px' : 'auto')};
     max-width: ${(props) => props.thMaxWidth || 'none'};
-    color: ${(props) => props.headerColor || getColor('tailwind.blue.950')};
+    color: ${(props) => props.headerColor || getColor('blue.950')};
 
     text-align: left;
     text-transform: uppercase;
@@ -102,7 +102,7 @@ export const TableTr = styled.tr<TableTrProps>`
   td {
     padding: 0 15px;
     height: 42px;
-    border-bottom: 1px solid ${getColor('tailwind.gray.250')};
+    border-bottom: 1px solid ${getColor('slate.300')};
     max-width: ${function (props) {
       return (
         props.tdMaxWidth ||
@@ -139,7 +139,7 @@ export const TableTr = styled.tr<TableTrProps>`
 
   &:first-child {
     td {
-      border-top: 1px solid ${getColor('tailwind.gray.250')};
+      border-top: 1px solid ${getColor('slate.300')};
     }
   }
 
@@ -162,7 +162,7 @@ export const TableTr = styled.tr<TableTrProps>`
         }};
         right: -26px;
         border-radius: 0 25px 25px 0;
-        border-right: 1px solid ${getColor('tailwind.gray.250')};
+        border-right: 1px solid ${getColor('slate.300')};
       }
     }
 
@@ -184,7 +184,7 @@ export const TableTr = styled.tr<TableTrProps>`
       }};
       left: -26px;
       border-radius: 25px 0 0 25px;
-      border-left: 1px solid ${getColor('tailwind.gray.250')};
+      border-left: 1px solid ${getColor('slate.300')};
     }
   }
 
@@ -199,7 +199,7 @@ export const TableTr = styled.tr<TableTrProps>`
         }};
         right: -26px;
         border-radius: 0 25px 25px 0;
-        border-right: 1px solid ${getColor('tailwind.gray.250')};
+        border-right: 1px solid ${getColor('slate.300')};
       }
     }
   }
@@ -212,7 +212,7 @@ export const TableTr = styled.tr<TableTrProps>`
       }};
       left: -26px;
       border-radius: 25px 0 0 25px;
-      border-left: 1px solid ${getColor('tailwind.gray.250')};
+      border-left: 1px solid ${getColor('slate.300')};
     }
   }
 

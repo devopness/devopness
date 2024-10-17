@@ -71,7 +71,7 @@ export const NextAndConfirmButton = styled.div`
 export const Stepper = withStyles({
   root: {
     border: 0,
-    borderBottom: `1px solid ${getColor('gray20')}`,
+    borderBottom: `1px solid ${getColor('slate.300')}`,
     color: '#FFF',
     backgroundColor: '#FFF',
     minHeight: 0,
@@ -104,10 +104,10 @@ export const useStylesMain = makeStyles(() => ({
     letterSpacing: 0,
     fontWeight: 'normal',
     fontSize: '11px',
-    color: getColor('gray'),
+    color: getColor('slate.400'),
   },
   active: {
-    color: getColor('primary'),
+    color: getColor('purple.800'),
   },
 }))
 
@@ -124,16 +124,16 @@ export const useStyleStepIconStyles = makeStyles({
     height: 12,
     margin: 0,
     padding: 0,
-    color: `${getColor('gray')}`,
-    backgroundColor: getColor('grayBackground'),
-    border: `1px solid ${getColor('gray20')}`,
+    color: `${getColor('slate.400')}`,
+    backgroundColor: getColor('indigo.100'),
+    border: `1px solid ${getColor('slate.300')}`,
     borderRadius: '50%',
     zIndex: 1,
   },
   active: {
     color: '#FFF',
-    backgroundColor: getColor('primary'),
-    border: `1px solid ${getColor('primary')}`,
+    backgroundColor: getColor('purple.800'),
+    border: `1px solid ${getColor('purple.800')}`,
     fontWeight: 'normal',
   },
 })
@@ -156,6 +156,6 @@ export const useStylesStep = makeStyles(() => ({
     paddingRight: 15,
   },
   active: {
-    borderTop: `1px solid ${getColor('primary')}`,
+    borderTop: `1px solid ${getColor('purple.800')}`,
   },
 }))

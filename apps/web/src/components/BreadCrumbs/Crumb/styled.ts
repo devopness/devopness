@@ -33,11 +33,11 @@ export const Container = styled.div<StyledProps>`
 
   &:hover {
     &:after {
-      background-color: ${getColor('background')};
+      background-color: ${getColor('indigo.10')};
     }
 
     & ${ArrowShape} {
-      fill: ${getColor('background')};
+      fill: ${getColor('indigo.10')};
     }
   }
 `
@@ -59,7 +59,7 @@ export const NodeContentContainer = styled.div`
   padding-left: 3rem;
 
   ${Container}:hover & {
-    background-color: ${getColor('background')};
+    background-color: ${getColor('indigo.10')};
   }
 `
 
@@ -89,7 +89,7 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
     font-family: ${getFont('roboto')};
     font-weight: bold;
     font-size: 14px;
-    color: ${badgeColor || getColor('tailwind.blue.800')};
+    color: ${badgeColor || getColor('blue.800')};
     margin-left: 10px;
 
     > svg {
@@ -101,7 +101,7 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
 
 export const Text = styled.span`
   grid-area: text;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   font-family: ${getFont('roboto')};
   font-weight: bold;
   font-size: 14px;
@@ -123,12 +123,12 @@ export const ContentIconArrow = styled.span<ContentIconArrowProps>`
     width: 24px;
 
     &:hover {
-      background-color: ${getColor('gray20')};
+      background-color: ${getColor('slate.300')};
     }
 
     svg {
-      color: ${getColor('tailwind.blue.800')};
-      fill: ${getColor('tailwind.blue.800')};
+      color: ${getColor('blue.800')};
+      fill: ${getColor('blue.800')};
     }
   }
 `

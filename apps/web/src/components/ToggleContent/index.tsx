@@ -27,8 +27,8 @@ function WarningShowHiddenContent() {
     <div style={{ paddingBottom: '0.625rem' }}>
       <ReviewContentComponent
         icon="warningCloud"
-        iconColor={getColor('tailwind.yellow.600')}
-        backgroundColor={getColor('tailwind.yellow.200')}
+        iconColor={getColor('amber.500')}
+        backgroundColor={getColor('amber.150')}
         prefix="WARNING:"
         content={`
           You're now revealing values that may contain secret data!

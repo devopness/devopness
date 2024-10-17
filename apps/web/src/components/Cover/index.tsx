@@ -24,7 +24,7 @@ function Cover({
   currentBreakpoint,
   className,
   logo = 'colored',
-  backgroundColor = 'tailwind.blue.10',
+  backgroundColor = 'indigo.10',
   children,
 }: PropsWithChildren<CoverProps>) {
   const viewPortMobile = breakpoints.mobile

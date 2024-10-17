@@ -28,27 +28,28 @@ export const StyledTextarea = styled.textarea<PropsStyled>`
   font-size: 13px;
   padding: 12px 15px;
   background: ${(props: PropsStyled) =>
-    getColor(props?.hasError ? 'lightError' : 'grayBackground')};
+    getColor(props?.hasError ? 'red.150' : 'indigo.100')};
   border: 1px solid
-    ${(props: PropsStyled) => getColor(props?.hasError ? 'error' : 'stroke')};
+    ${(props: PropsStyled) =>
+      getColor(props?.hasError ? 'red.500' : 'slate.300')};
   border-radius: 10px;
   box-sizing: border-box;
   overflow-y: auto;
   opacity: ${(props) => (props.readOnly ? '0.5' : '1')};
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
   resize: ${(props: PropsStyled) => (props?.noResize ? 'none' : 'vertical')};
 
   &:hover,
   &:focus {
     border-color: ${(props) =>
-      props?.hasError ? getColor('error') : getColor('primary')};
-    ${(props) => props.readOnly && `border: 1px solid ${getColor('stroke')}`}
+      props?.hasError ? getColor('red.500') : getColor('purple.800')};
+    ${(props) => props.readOnly && `border: 1px solid ${getColor('slate.300')}`}
   }
 
   &::placeholder {
     font-family: ${getFont('roboto')};
     color: ${(props) =>
-      props?.hasError ? getColor('gray50') : getColor('gray')};
+      props?.hasError ? getColor('gray.615') : getColor('slate.400')};
     height: 13px;
     font-size: 13px;
     font-size: 13px;
@@ -63,7 +64,7 @@ export const StyledTextarea = styled.textarea<PropsStyled>`
   }
   &::-webkit-scrollbar-thumb {
     border-radius: 20px;
-    background-color: ${getColor('gray50')};
+    background-color: ${getColor('gray.615')};
     border: 3px solid transparent;
     background-clip: content-box;
   }

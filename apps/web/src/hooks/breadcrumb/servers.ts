@@ -127,14 +127,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('tailwind.orange.600'),
+        bgColor: getColor('orange.600'),
       },
     },
     {
       label: 'Servers',
       icon: {
         name: 'server',
-        bgColor: getColor('tailwind.blue.500'),
+        bgColor: getColor('blue.500'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -321,7 +321,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.purple.400'),
+                  activeColor: getColor('purple.400'),
                 },
                 {
                   label: 'Add server',
@@ -387,7 +387,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.purple.400'),
+                  activeColor: getColor('purple.400'),
                 },
                 {
                   label: 'Add server',
@@ -456,7 +456,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
                   active: window.location.pathname.includes(
                     data.navigateBasePath
                   ),
-                  activeColor: getColor('tailwind.purple.400'),
+                  activeColor: getColor('purple.400'),
                 },
                 {
                   label: 'Add server',
@@ -1222,8 +1222,8 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
           submenuButtons: [
             {
               label: 'target actions',
-              borderColor: getColor('tailwind.purple.500'),
-              color: getColor('tailwind.purple.500'),
+              borderColor: getColor('purple.800'),
+              color: getColor('purple.800'),
               buttonType: ButtonType.OutlinedAuxiliary,
               typeAction: SubMenuButtonType.Link,
               url: path.join(

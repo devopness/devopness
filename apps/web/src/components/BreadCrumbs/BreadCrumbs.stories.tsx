@@ -14,7 +14,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'Environments',
     icon: {
       name: 'cubes',
-      bgColor: getColor('tailwind.orange.600'),
+      bgColor: getColor('orange.600'),
     },
     onClick: () => {},
   },
@@ -23,7 +23,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'Servers',
     icon: {
       name: 'server',
-      bgColor: getColor('tailwind.blue.500'),
+      bgColor: getColor('blue.500'),
     },
     onClick: () => {},
   },
@@ -32,7 +32,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'Applications',
     icon: {
       name: 'devices',
-      bgColor: getColor('tailwind.purple.500'),
+      bgColor: getColor('purple.800'),
     },
     onClick: () => {},
   },
@@ -41,7 +41,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'Services',
     icon: {
       name: 'fillGearFill',
-      bgColor: getColor('tailwind.brown.400'),
+      bgColor: getColor('brown.400'),
     },
     onClick: () => {},
   },
@@ -50,7 +50,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'SSH Keys',
     icon: {
       name: 'key',
-      bgColor: getColor('tailwind.red.400'),
+      bgColor: getColor('red.400'),
     },
     onClick: () => {},
   },
@@ -59,7 +59,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'Cron jobs',
     icon: {
       name: 'alarmOn',
-      bgColor: getColor('tailwind.yellow.700'),
+      bgColor: getColor('amber.800'),
     },
     onClick: () => {},
   },
@@ -68,7 +68,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'Daemons',
     icon: {
       name: 'eye2Line',
-      bgColor: getColor('tailwind.cyan.950'),
+      bgColor: getColor('cyan.800'),
     },
     onClick: () => {},
   },
@@ -77,7 +77,7 @@ const moduleOptions: DropdownOption[] = [
     label: 'Network rules',
     icon: {
       name: 'security',
-      bgColor: getColor('tailwind.orange.500'),
+      bgColor: getColor('orange.500'),
     },
     onClick: () => {},
   },

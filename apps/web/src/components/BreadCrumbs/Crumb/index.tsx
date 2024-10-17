@@ -1,10 +1,6 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
 
-import {
-  motion,
-  AnimatePresence,
-  useIsPresent,
-} from 'framer-motion'
+import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import type { RenderedCrumbProps } from '../index'
@@ -274,7 +270,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
         <ArrowHead
           onClick={handleClick}
           fill="white"
-          stroke={getColor('tailwind.gray.250')}
+          stroke={getColor('slate.300')}
         />
       </Wrapper>
     </Container>

@@ -10,20 +10,20 @@ interface SkeletonProps {
 }
 
 const skeleton = css`
-  background-color: ${getColor('loadingSkeleton')};
+  background-color: ${getColor('purple.300')};
   animation-name: color;
   animation-duration: 1.6s;
   animation-iteration-count: infinite;
 
   @keyframes color {
     0% {
-      background-color: ${getColor('loadingSkeleton')};
+      background-color: ${getColor('purple.300')};
     }
     50% {
-      background-color: ${getColor('grayBackground')};
+      background-color: ${getColor('indigo.100')};
     }
     100% {
-      background-color: ${getColor('loadingSkeleton')};
+      background-color: ${getColor('purple.300')};
     }
   }
 `

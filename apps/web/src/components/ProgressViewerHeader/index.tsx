@@ -185,7 +185,7 @@ function ProgressViewerHeader({
           moduleName="Environment"
           moduleIcon={{
             iconName: 'cubes',
-            bgColorIcon: getColor('tailwind.orange.600'),
+            bgColorIcon: getColor('orange.600'),
           }}
           registeredModuleName={environmentName}
           status={status}
@@ -247,8 +247,8 @@ function ProgressViewerHeader({
                     'checkCircle',
                     14,
                     successCounter > 0
-                      ? getColor('success50')
-                      : getColor('gray')
+                      ? getColor('green.600')
+                      : getColor('slate.400')
                   )}
                 </RoundIconWrapper>
                 {`Success: ${successCounter > 0 ? successCounter : '—'}`}
@@ -261,7 +261,9 @@ function ProgressViewerHeader({
                   {iconLoader(
                     'error',
                     14,
-                    failedCounter > 0 ? getColor('failed50') : getColor('gray')
+                    failedCounter > 0
+                      ? getColor('red.500')
+                      : getColor('slate.400')
                   )}
                 </RoundIconWrapper>
                 {`Failed: ${failedCounter > 0 ? failedCounter : '—'}`}

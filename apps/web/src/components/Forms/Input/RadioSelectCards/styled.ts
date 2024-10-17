@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import { getColor } from 'src/helpers/theme'
 
 export const StyledLabel = styled.label`
-  background-color: ${getColor('tailwind.white')};
+  background-color: ${getColor('white')};
   border-radius: 0.5rem;
   box-sizing: border-box;
   padding: 1.25rem;
@@ -10,11 +10,11 @@ export const StyledLabel = styled.label`
   cursor: pointer;
 
   &:has(input[type='radio']:not(:checked)) {
-    border: 1px solid ${getColor('tailwind.slate.300')};
+    border: 1px solid ${getColor('slate.300')};
   }
 
   &:has(input[type='radio']:checked) {
-    border: 1px solid ${getColor('tailwind.purple.800')};
+    border: 1px solid ${getColor('purple.800')};
   }
 
   &:has(input[type='radio']:disabled) {
@@ -42,7 +42,7 @@ export const StyledLabel = styled.label`
       z-index: 1;
       width: 0.75rem;
       height: 0.75rem;
-      background: ${getColor('tailwind.purple.800')};
+      background: ${getColor('purple.800')};
       border-radius: 50%;
     }
 

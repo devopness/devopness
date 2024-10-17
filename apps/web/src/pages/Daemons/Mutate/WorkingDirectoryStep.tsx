@@ -121,8 +121,8 @@ function WorkingDirectoryStep({
         <div style={{ paddingTop: '1rem' }}>
           <ReviewContentComponent
             icon="warningCloud"
-            iconColor={getColor('tailwind.yellow.600')}
-            backgroundColor={getColor('tailwind.yellow.200')}
+            iconColor={getColor('amber.500')}
+            backgroundColor={getColor('amber.150')}
             noPrefixMargin
             prefix="WARNING:"
             content={`
@@ -182,8 +182,8 @@ function WorkingDirectoryStep({
           <Button
             type="button"
             style={{
-              borderColor: getColor('tailwind.gray.250'),
-              backgroundColor: getColor('tailwind.blue.25'),
+              borderColor: getColor('slate.300'),
+              backgroundColor: getColor('gray.200'),
             }}
             buttonType={ButtonType.OutlinedAuxiliary}
             onClick={() => {
@@ -191,7 +191,7 @@ function WorkingDirectoryStep({
               setShowApplicationEditWarningMessage((enabled) => !enabled)
             }}
           >
-            {iconLoader('edit', 18, getColor('tailwind.gray.375'))}
+            {iconLoader('edit', 18, getColor('slate.400'))}
           </Button>
         </ConditionalComponent>
       </div>

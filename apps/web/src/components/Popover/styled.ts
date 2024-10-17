@@ -35,7 +35,7 @@ const Header = styled.div<{ justifyContent: 'space-between' | 'end' }>`
 
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-color: ${getColor('tailwind.gray.100')};
+  border-color: ${getColor('stone.100')};
 `
 
 const Title = styled.span`
@@ -43,7 +43,7 @@ const Title = styled.span`
   font-size: 1rem;
   line-height: 1rem;
   font-weight: 600;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 `
 
 const Footer = Header

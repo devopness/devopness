@@ -12,7 +12,7 @@ interface StyledProps {
 }
 
 const borderBottom = css`
-  border-top: 1px solid ${getColor('tailwind.gray.250')};
+  border-top: 1px solid ${getColor('slate.300')};
 `
 
 const setBackgroundActive = (color: string | undefined) => {
@@ -32,7 +32,7 @@ export const MenuContainer = styled.div<StyledProps>`
   display: flex;
   flex-direction: column;
   border-radius: 10px;
-  background-color: ${getColor('tailwind.white')};
+  background-color: ${getColor('white')};
 `
 
 export const MenuOption = styled.div<StyledProps>`
@@ -52,7 +52,7 @@ export const MenuOption = styled.div<StyledProps>`
     props?.active && !props?.disabled && setBackgroundActive(props.activeColor)}
   &:hover {
     border-radius: 0;
-    background-color: ${getColor('tailwind.blue.75')};
+    background-color: ${getColor('purple.250')};
   }
 `
 
@@ -63,7 +63,7 @@ export const Text = styled.span<StyledProps>`
   text-overflow: ellipsis;
   font-weight: 500;
   font-size: 14px;
-  color: ${({ color }) => getColor(color ?? 'tailwind.blue.800')};
+  color: ${({ color }) => getColor(color ?? 'blue.800')};
 `
 
 export const ContentBadge = styled.span<StyledProps>`
@@ -81,7 +81,7 @@ export const ContentBadge = styled.span<StyledProps>`
   font-weight: bold;
   font-size: 14px;
   // margin: 0 5px;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 
   ${(props) => props?.bgColor && colorIcon}
 `

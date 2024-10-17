@@ -23,7 +23,7 @@ const LinkBaseStyle = css<ILink>`
   :hover {
     text-decoration: ${({ showUnderlineOnHover }) =>
       showUnderlineOnHover ? 'underline' : 'none'};
-    color: ${getColor('tailwind.blue.950')};
+    color: ${getColor('blue.950')};
   }
 `
 

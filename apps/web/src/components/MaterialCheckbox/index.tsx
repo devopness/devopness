@@ -60,10 +60,10 @@ function MaterialCheckbox({
 }: CheckboxComponentProps) {
   const styles = {
     color: disabled
-      ? getColor('lightPrimary')
-      : getColor(!error ? 'primary' : 'failed50'),
-    background: error ? getColor('lightError') : 'transparent',
-    hover: error ? '' : getColor('grayBackground'),
+      ? getColor('purple.800')
+      : getColor(!error ? 'purple.800' : 'red.500'),
+    background: error ? getColor('red.150') : 'transparent',
+    hover: error ? '' : getColor('indigo.100'),
   }
 
   const classes = useStyles(styles)

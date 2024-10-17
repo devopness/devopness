@@ -21,9 +21,9 @@ const handleReactSelectBorderColorWithEvent = ({
   hasError,
 }: PropsStyled) => {
   if (readOnly || isDisabled) {
-    return `border: 1px solid ${getColor('gray20')}`
+    return `border: 1px solid ${getColor('slate.300')}`
   }
-  const colorName = hasError ? 'error' : 'primary'
+  const colorName = hasError ? 'red.500' : 'purple.800'
   return `border: 1px solid ${getColor(colorName)}`
 }
 
@@ -32,7 +32,7 @@ const handleReactSelectOpacity = ({ isDisabled, readOnly }: PropsStyled) => {
 }
 
 const handleReactSelectBackground = ({ hasError }: PropsStyled) => {
-  return getColor(hasError ? 'lightError' : 'grayBackground')
+  return getColor(hasError ? 'red.150' : 'indigo.100')
 }
 
 const handleReactSelectFontStyle = ({ publicStyle }: PropsStyled) => {
@@ -40,7 +40,7 @@ const handleReactSelectFontStyle = ({ publicStyle }: PropsStyled) => {
 }
 
 const handleReactSelectBorderColorDefault = ({ hasError }: PropsStyled) => {
-  return `1px solid ${getColor(hasError ? 'error' : 'stroke')}`
+  return `1px solid ${getColor(hasError ? 'red.500' : 'slate.300')}`
 }
 
 const handleReactSelectCursor = ({ isDisabled, readOnly }: PropsStyled) => {
@@ -51,7 +51,7 @@ const handleReactSelectDropdownIndicatorColor = ({
   readOnly,
   isDisabled,
 }: PropsStyled) => {
-  return readOnly || isDisabled ? `color: ${getColor('gray20')}` : ''
+  return readOnly || isDisabled ? `color: ${getColor('slate.300')}` : ''
 }
 
 export const Container = styled.div`
@@ -76,7 +76,7 @@ export const ReactSelect = styled(Select)`
     overflow: hidden;
     padding: 0 9px;
     font-size: 13px;
-    color: ${getColor('primary')};
+    color: ${getColor('purple.800')};
     background: ${handleReactSelectBackground};
     font-style: ${handleReactSelectFontStyle};
     border: ${handleReactSelectBorderColorDefault};
@@ -91,7 +91,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__single-value {
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
   }
 
   .devopness__control {
@@ -104,17 +104,17 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__option {
-    color: ${getColor('tailwind.blue.800')};
+    color: ${getColor('blue.800')};
     height: 34px;
     padding: 0;
 
     &--is-selected,
     &--is-focused {
-      background-color: ${getColor('primary')};
+      background-color: ${getColor('purple.800')};
       color: ${getColor('white')};
     }
     &--is-focused {
-      background-color: ${getColor('purple')};
+      background-color: ${getColor('purple.800')};
       color: ${getColor('white')};
     }
   }
@@ -125,7 +125,7 @@ export const ReactSelect = styled(Select)`
     margin: 0;
     margin-top: -2px;
     border-color: ${(props: PropsStyled) =>
-      getColor(props.hasError ? 'error' : 'primary')};
+      getColor(props.hasError ? 'red.500' : 'purple.800')};
     border-top: none;
     box-shadow: none;
   }
@@ -155,7 +155,7 @@ export const ReactCreatableSelect = styled(CreatableSelect)`
     overflow: hidden;
     padding: 0 9px;
     font-size: 13px;
-    color: ${getColor('primary')};
+    color: ${getColor('purple.800')};
     background: ${handleReactSelectBackground};
     font-style: ${handleReactSelectFontStyle};
     border: ${handleReactSelectBorderColorDefault};
@@ -170,7 +170,7 @@ export const ReactCreatableSelect = styled(CreatableSelect)`
   }
 
   .devopness__single-value {
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
   }
 
   .devopness__control {
@@ -183,17 +183,17 @@ export const ReactCreatableSelect = styled(CreatableSelect)`
   }
 
   .devopness__option {
-    color: ${getColor('tailwind.blue.800')};
+    color: ${getColor('blue.800')};
     height: 34px;
     padding: 0;
 
     &--is-selected,
     &--is-focused {
-      background-color: ${getColor('primary')};
+      background-color: ${getColor('purple.800')};
       color: ${getColor('white')};
     }
     &--is-focused {
-      background-color: ${getColor('purple')};
+      background-color: ${getColor('purple.800')};
       color: ${getColor('white')};
     }
   }
@@ -204,7 +204,7 @@ export const ReactCreatableSelect = styled(CreatableSelect)`
     margin: 0;
     margin-top: -2px;
     border-color: ${(props: PropsStyled) =>
-      getColor(props.hasError ? 'error' : 'primary')};
+      getColor(props.hasError ? 'red.500' : 'purple.800')};
     border-top: none;
     box-shadow: none;
   }

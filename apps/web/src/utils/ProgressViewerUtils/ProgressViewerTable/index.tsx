@@ -38,7 +38,7 @@ import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
 const DEFAULT_TARGET_ICON: Icon = 'server'
-const DEFAULT_TARGET_COLOR: Color = 'tailwind.purple.500'
+const DEFAULT_TARGET_COLOR: Color = 'purple.800'
 
 interface ProgressViewerTableProps {
   actionId: string
@@ -101,19 +101,19 @@ const lineColorByStatus = {
       case SdkModels.ActionStatus.Failed:
       case SdkModels.ActionStatus.Skipped:
         return {
-          background: getColor('tailwind.red.100'),
-          hover: getColor('tailwind.red.200'),
+          background: getColor('red.100'),
+          hover: getColor('red.200'),
         }
       case SdkModels.ActionStatus.Queued:
       case SdkModels.ActionStatus.InProgress:
         return {
-          background: getColor('tailwind.blue.100'),
-          hover: getColor('tailwind.blue.300'),
+          background: getColor('blue.100'),
+          hover: getColor('blue.300'),
         }
       case SdkModels.ActionStatus.Completed:
         return {
           background: 'transparent',
-          hover: getColor('tailwind.green.100'),
+          hover: getColor('green.100'),
         }
       default:
         return {
@@ -134,18 +134,18 @@ const lineColorByStatus = {
       case SdkModels.ActionStatus.Skipped:
         return {
           background: 'transparent',
-          hover: getColor('tailwind.red.100'),
+          hover: getColor('red.100'),
         }
       case SdkModels.ActionStatus.Queued:
       case SdkModels.ActionStatus.InProgress:
         return {
-          background: getColor('tailwind.blue.100'),
-          hover: getColor('tailwind.blue.300'),
+          background: getColor('blue.100'),
+          hover: getColor('blue.300'),
         }
       case SdkModels.ActionStatus.Completed:
         return {
           background: 'transparent',
-          hover: getColor('tailwind.green.100'),
+          hover: getColor('green.100'),
         }
       case SdkModels.ActionStatus.Queued:
         return {
@@ -349,8 +349,8 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
                 ].includes(target.status),
               fixedLine: {
                 activated: true,
-                lineBackgroundColor: getColor('tailwind.purple.50'),
-                lineHoverColor: getColor('tailwind.purple.50'),
+                lineBackgroundColor: getColor('purple.50'),
+                lineHoverColor: getColor('purple.50'),
               },
               rowType: RowTypes.Row,
               order: null,

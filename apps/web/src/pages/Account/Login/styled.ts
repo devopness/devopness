@@ -27,7 +27,7 @@ export const ContentFlex = styled.div`
 
 export const Link = styled(LinkReachRouter)`
   cursor: pointer;
-  color: ${getColor('primary')};
+  color: ${getColor('purple.800')};
   font-family: ${getFont('roboto')};
   font-size: 13px;
   font-weight: bold;
@@ -37,7 +37,7 @@ export const Link = styled(LinkReachRouter)`
 
   &:hover,
   &:focus {
-    color: ${getColor('tailwind.blue.800')};
+    color: ${getColor('blue.800')};
   }
 `
 

@@ -7,7 +7,7 @@ export const ErrorMessage = styled.span`
   font-size: 0.8em;
   font-weight: 400;
   margin-top: 5px;
-  color: ${getColor('error')};
+  color: ${getColor('red.500')};
   width: 100%;
   display: ${({ children }) => (children ? 'inline-block' : 'none')};
   text-align: right;

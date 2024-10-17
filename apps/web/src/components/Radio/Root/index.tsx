@@ -51,7 +51,7 @@ function Root({
         )}
       />
       <Paragraph
-        color={getColor('tailwind.red.500')}
+        color={getColor('red.500')}
         textAlign="end"
       >
         {error}

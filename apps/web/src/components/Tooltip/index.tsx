@@ -50,7 +50,7 @@ const useStylesBootstrap = (styles: any) =>
 
 function Tooltip({
   styles = {
-    backgroundColor: getColor('secondary'),
+    backgroundColor: getColor('blue.950'),
   },
   disableHover = false,
   enableOnlyWithEllipsisPoints = false,

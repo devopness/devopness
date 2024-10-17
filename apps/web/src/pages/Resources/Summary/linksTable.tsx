@@ -104,7 +104,7 @@ function ResourceLinksTable({
           height: 'min-content',
         }}
         tableProps={{
-          hoverColor: getColor('tailwind.blue.10'),
+          hoverColor: getColor('indigo.10'),
           cellOverflowVisible: true,
           padding: '1rem 0',
         }}

@@ -78,7 +78,7 @@ function DetailsContent({
                 title={tooltip.label}
                 placement="right-start"
                 styles={{
-                  color: getColor('tailwind.white'),
+                  color: getColor('white'),
                 }}
                 style={{
                   padding: '0 2px',
@@ -151,7 +151,7 @@ function DetailsContent({
             title={tooltip.value}
             placement="right-start"
             styles={{
-              color: getColor('tailwind.white'),
+              color: getColor('white'),
             }}
             style={{
               padding: '0 2px',

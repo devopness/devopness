@@ -16,8 +16,8 @@ import { isObjectKeyValidator } from 'src/utils/type-guards'
 const WARNING_CONTENT = {
   'ssl-certificates': {
     icon: 'warningCloud',
-    iconColor: getColor('tailwind.yellow.600'),
-    backgroundColor: getColor('tailwind.yellow.200'),
+    iconColor: getColor('amber.500'),
+    backgroundColor: getColor('amber.150'),
     prefix: 'WARNING:',
     content:
       `This ${label.virtualHost} DOES NOT have an active ${label.sslCertificate}.` +
@@ -25,8 +25,8 @@ const WARNING_CONTENT = {
   },
   'virtual-hosts': {
     icon: 'info',
-    iconColor: getColor('tailwind.blue.500'),
-    backgroundColor: getColor('tailwind.blue.100'),
+    iconColor: getColor('blue.500'),
+    backgroundColor: getColor('blue.100'),
     prefix: 'INFO:',
     content:
       `This ${label.application} does not have ${label.virtualHosts}. ` +
@@ -36,8 +36,8 @@ const WARNING_CONTENT = {
   },
   daemons: {
     icon: 'info',
-    iconColor: getColor('tailwind.blue.500'),
-    backgroundColor: getColor('tailwind.blue.100'),
+    iconColor: getColor('blue.500'),
+    backgroundColor: getColor('blue.100'),
     prefix: 'INFO:',
     content:
       `This ${label.application} does not have ${label.daemons}. ` +
@@ -83,7 +83,7 @@ function AddResourceButton(props: {
             noPadding
             typeSize="medium"
             buttonType={ButtonType.Borderless}
-            color={getColor('tailwind.purple.500')}
+            color={getColor('purple.800')}
             style={{
               alignItems: 'start',
               fontWeight: 500,

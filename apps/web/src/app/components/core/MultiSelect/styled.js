@@ -3,7 +3,7 @@ import { getColor, getFont } from 'src/helpers/theme'
 
 export const Container = styled.div`
     & label{
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
     font-size: 16px;
     font-family: ${getFont('roboto')};
     text-align: left;

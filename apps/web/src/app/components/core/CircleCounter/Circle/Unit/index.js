@@ -68,6 +68,6 @@ Unit.propTypes = {
 }
 
 Unit.defaultProps = {
-  color: getColor('stroke'),
+  color: getColor('slate.300'),
 }
 export default Unit

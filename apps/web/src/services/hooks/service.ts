@@ -9,10 +9,7 @@ import { isDefined } from 'src/utils/type-guards'
 const fetcher = async (serviceId: number) =>
   devopnessApi.services.getService(serviceId)
 
-function useService(
-  serviceId?: number,
-  options: SWRConfiguration = {}
-) {
+function useService(serviceId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,

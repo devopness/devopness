@@ -65,8 +65,8 @@ function DiskVolumesStep({
             </>
           }
           icon="warningCloud"
-          iconColor={getColor('tailwind.yellow.600')}
-          backgroundColor={getColor('tailwind.yellow.200')}
+          iconColor={getColor('amber.500')}
+          backgroundColor={getColor('amber.150')}
           prefix="WARNING:"
         />
       </ConditionalComponent>
@@ -75,8 +75,8 @@ function DiskVolumesStep({
           content="All persistent disks will be permanently destroyed."
           prefix="DANGER:"
           icon="warningCloud"
-          iconColor={getColor('tailwind.red.500')}
-          backgroundColor={getColor('tailwind.red.300')}
+          iconColor={getColor('red.500')}
+          backgroundColor={getColor('red.300')}
         />
       </ConditionalComponent>
     </>

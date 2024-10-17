@@ -88,8 +88,8 @@ function RunStep({
         <ReviewContentComponent
           content={`Environment: ${environment.name}`}
           icon="cubes"
-          iconBackgroundColor={getColor('tailwind.orange.600')}
-          iconColor={getColor('tailwind.white')}
+          iconBackgroundColor={getColor('orange.600')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
@@ -105,8 +105,8 @@ function RunStep({
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor={getColor('tailwind.purple.500')}
-          iconColor={getColor('tailwind.white')}
+          iconBackgroundColor={getColor('purple.800')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         <ReviewContentComponent
@@ -117,8 +117,8 @@ function RunStep({
             </ContentValue>
           }
           icon="devices"
-          iconBackgroundColor={getColor('tailwind.purple.500')}
-          iconColor={getColor('tailwind.white')}
+          iconBackgroundColor={getColor('purple.800')}
+          iconColor={getColor('white')}
           fontWeightBold
         />
         {isDefined(sourceRefName) && (
@@ -127,7 +127,7 @@ function RunStep({
               <ReviewContentComponent
                 content={`${sourceTypeName}: ${sourceRefName}`}
                 icon={sourceTypeValue ?? ''}
-                iconColor={getColor('tailwind.gray.375')}
+                iconColor={getColor('slate.400')}
                 fontWeightBold
               />
               {isDefined(sourceRefCommit) && (
@@ -153,8 +153,8 @@ function RunStep({
                           </CommitDescription>
                         }
                         icon="commit"
-                        iconBackgroundColor={getColor('tailwind.transparent')}
-                        iconColor={getColor('tailwind.gray.375')}
+                        iconBackgroundColor={getColor('transparent')}
+                        iconColor={getColor('slate.400')}
                       />
                     )}
                   {'committed_at' in sourceRefCommit &&
@@ -169,8 +169,8 @@ function RunStep({
                           </CommitedAtDescription>
                         }
                         icon="user"
-                        iconBackgroundColor={getColor('tailwind.transparent')}
-                        iconColor={getColor('tailwind.gray.375')}
+                        iconBackgroundColor={getColor('transparent')}
+                        iconColor={getColor('slate.400')}
                       />
                     )}
                 </>
@@ -181,8 +181,8 @@ function RunStep({
               lastDeployedCommit.hash.startsWith(sourceRefCommit.hash) && (
                 <BranchInformationAlert>
                   <ContentIcon
-                    backgroundColor={getColor('tailwind.transparent')}
-                    color={getColor('tailwind.orange.400')}
+                    backgroundColor={getColor('transparent')}
+                    color={getColor('orange.400')}
                   >
                     {iconLoader('warning', 13)}
                   </ContentIcon>

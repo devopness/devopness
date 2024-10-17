@@ -6,7 +6,7 @@ interface LoadingBarData {
 }
 
 const skeleton = css`
-  background-color: ${getColor('loadingSkeleton')};
+  background-color: ${getColor('purple.300')};
   animation-name: loadingSkeleton;
   animation-duration: 1.6s;
   animation-iteration-count: infinite;
@@ -14,10 +14,10 @@ const skeleton = css`
   @keyframes loadingSkeleton {
     0%,
     100% {
-      background-color: ${getColor('loadingSkeleton')};
+      background-color: ${getColor('purple.300')};
     }
     50% {
-      background-color: ${getColor('grayBackground')};
+      background-color: ${getColor('indigo.100')};
     }
   }
 `

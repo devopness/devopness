@@ -13,8 +13,8 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
 
   .react-lazylog {
     position: relative;
-    background-color: ${getColor('tailwind.blue.800')};
-    border-top: 1px solid ${getColor('gray10')};
+    background-color: ${getColor('blue.800')};
+    border-top: 1px solid ${getColor('slate.450')};
     border-bottom-left-radius: 18px;
     border-bottom-right-radius: 18px;
 
@@ -26,7 +26,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     }
     &::-webkit-scrollbar-thumb {
       border-radius: 20px;
-      background-color: ${getColor('gray50')};
+      background-color: ${getColor('gray.615')};
       border: 3px solid transparent;
       background-clip: content-box;
     }
@@ -43,7 +43,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     box-sizing: border-box;
     height: ${(props) => props.heightSearchbar}px;
     width: relative;
-    background-color: ${getColor('tailwind.blue.800')};
+    background-color: ${getColor('blue.800')};
     border-bottom: none;
   }
 
@@ -57,16 +57,16 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     font-family: ${getFont('roboto')};
     font-size: 12px;
     outline: none;
-    background-color: ${getColor('gray5')};
+    background-color: ${getColor('gray.900')};
 
     &:focus {
       background-color: white;
-      color: ${getColor('gray5')};
+      color: ${getColor('gray.900')};
     }
 
     &::placeholder {
       font-family: ${getFont('roboto')};
-      color: ${getColor('loadingSkeleton')};
+      color: ${getColor('purple.300')};
     }
   }
 
@@ -76,8 +76,8 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
   .react-lazylog-searchbar-matches {
     position: relative;
 
-    color: ${getColor('loadingSkeleton')};
-    fill: ${getColor('loadingSkeleton')};
+    color: ${getColor('purple.300')};
+    fill: ${getColor('purple.300')};
   }
 
   .react-lazylog-line {
@@ -86,7 +86,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
   }
 
   .react-lazylog-line:hover {
-    background-color: ${getColor('gray5')};
+    background-color: ${getColor('gray.900')};
   }
 
   .react-lazylog-line a {
@@ -98,6 +98,6 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
   }
 
   .react-lazylog-line span span span {
-    background-color: ${getColor('progress50')};
+    background-color: ${getColor('amber.400')};
   }
 `

@@ -32,6 +32,6 @@ export const CloseContainer = styled.div`
   top: 20px;
   cursor: pointer;
   svg {
-    color: ${getColor('tailwind.black')};
+    color: ${getColor('black')};
   }
 `

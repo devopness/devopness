@@ -114,14 +114,14 @@ const getStaticData = ({
       ),
       icon: {
         name: 'cubes',
-        bgColor: getColor('tailwind.orange.600'),
+        bgColor: getColor('orange.600'),
       },
     },
     {
       label: 'Daemons',
       icon: {
         name: 'eye2Line',
-        bgColor: getColor('tailwind.cyan.950'),
+        bgColor: getColor('cyan.800'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),

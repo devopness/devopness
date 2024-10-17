@@ -191,8 +191,8 @@ function UnlinkResource() {
           onCancel={onCancel}
           error={formError}
           confirmButton={{
-            backgroundColor: getColor('tailwind.red.450'),
-            borderColor: getColor('tailwind.white'),
+            backgroundColor: getColor('red.450'),
+            borderColor: getColor('white'),
             value: 'unlink',
           }}
         />

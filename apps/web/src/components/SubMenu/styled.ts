@@ -15,8 +15,8 @@ export const Container = styled.div`
   width: 100%;
   height: 42px;
   top: 107px;
-  background-color: ${getColor('tailwind.white')};
-  border-bottom: 1px solid ${getColor('tailwind.gray.250')};
+  background-color: ${getColor('white')};
+  border-bottom: 1px solid ${getColor('slate.300')};
   padding: 0 30px;
   box-sizing: border-box;
   position: sticky;
@@ -46,7 +46,7 @@ export const HelpButtonWrapper = styled.div`
 `
 
 export const Text = styled.p`
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   font-family: ${getFont('roboto')};
   font-weight: bold;
   font-size: 14px;

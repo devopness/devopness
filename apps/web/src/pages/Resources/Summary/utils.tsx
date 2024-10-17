@@ -44,7 +44,7 @@ function DefaultResourceIcon({ char }: { char: string }) {
           fontSize: '12px',
           fontWeight: '700',
           fontFamily: getFont('roboto'),
-          color: getColor('secondary'),
+          color: getColor('blue.950'),
           textTransform: 'uppercase',
         }}
       >

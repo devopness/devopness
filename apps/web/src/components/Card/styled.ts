@@ -37,7 +37,7 @@ const twoLineGrid = css`
     'icon title indicator'
     'icon subtitle subtitle';
   grid-gap: 0 15px;
-  color: ${getColor('gray50')};
+  color: ${getColor('gray.615')};
 `
 
 const singleLineGrid = css`
@@ -48,11 +48,11 @@ const singleLineGrid = css`
   grid-template-areas: 'icon title indicator';
   grid-gap: 0 15px;
   align-items: center;
-  color: ${getColor('gray50')};
+  color: ${getColor('gray.615')};
 `
 
 export const EllipsisColor = styled.div`
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
 `
 
 export const Container = styled.div`
@@ -60,7 +60,7 @@ export const Container = styled.div`
   height: 105px;
   width: relative;
   border-radius: 10px;
-  border: 1px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('slate.300')};
   background-color: ${getColor('white')};
   box-sizing: border-box;
   font-family: 'Roboto';
@@ -86,7 +86,7 @@ export const AvatarWrapper = styled.div<AvatarWrapperProps>`
 export const Title = styled.span`
   font-size: 16px;
   font-weight: bold;
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
   grid-area: title;
   ${ellipsisStyle}
 `
@@ -98,7 +98,7 @@ export const Grid = styled.div<GridProps>`
 export const Indicator = styled.span<IndicatorProps>`
   font-size: 16px;
   font-weight: bold;
-  color: ${({ color }) => color ?? getColor('tailwind.blue.950')};
+  color: ${({ color }) => color ?? getColor('blue.950')};
   text-align: right;
   grid-area: indicator;
   visibility: ${(props) => (props.visible ? 'visible' : 'hidden')};
@@ -106,7 +106,7 @@ export const Indicator = styled.span<IndicatorProps>`
 
 export const Subtitle = styled.span`
   font-size: 13px;
-  color: ${getColor('gray50')};
+  color: ${getColor('gray.615')};
   max-width: calc(100% - 20px);
   grid-area: subtitle;
   ${ellipsisStyle}
@@ -126,7 +126,9 @@ export const Header = styled.div<HeaderProps>`
       ? headerBackgroundColor
       : 'transparent'};
     border-bottom: 1px solid
-      ${headerBorderBottomColor ? headerBorderBottomColor : getColor('gray20')};
+      ${headerBorderBottomColor
+        ? headerBorderBottomColor
+        : getColor('slate.300')};
   `}
 `
 
@@ -159,5 +161,5 @@ export const LetterAvatar = styled.span`
   font-size: 23px;
   font-weight: 700;
   font-family: ${getFont('roboto')};
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
 `

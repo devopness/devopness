@@ -32,7 +32,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__single-value {
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
   }
 
   .devopness__control {
@@ -45,7 +45,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__option {
-    color: ${getColor('tailwind.blue.800')};
+    color: ${getColor('blue.800')};
     height: 34px;
 
     &--is-selected,
@@ -75,10 +75,10 @@ export const ReactSelect = styled(Select)`
 `
 
 export const Label = styled.label`
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   padding: 10px 0;
   font-size: 13px;
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
   font-family: ${getFont('roboto')};
 `
 
@@ -94,7 +94,7 @@ export const OptionSelected = styled.div`
   align-items: center;
   font-size: 13px;
 
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 `
 export const OptionSelectedLabel = styled.span``
 
@@ -129,5 +129,5 @@ export const Wrapper = styled.div`
 `
 
 export const NoOption = styled.div`
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 `

@@ -18,6 +18,6 @@ export default styled(Component)`
 
   & span {
     font-size: 16px;
-    color: ${getColor('inputFontColor')};
+    color: ${getColor('gray.400')};
   }
 `

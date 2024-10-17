@@ -38,7 +38,7 @@ export const IconContent = styled.div<Props>`
 
 export const Link = styled.a`
   text-decoration: none;
-  color: ${getColor('primary')};
+  color: ${getColor('purple.800')};
 `
 
 export const WrapperCommit = styled.div`

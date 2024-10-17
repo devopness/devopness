@@ -76,7 +76,7 @@ function CardRadioInput({
         </div>
         <span
           style={{
-            color: getColor('tailwind.blue.950'),
+            color: getColor('blue.950'),
             fontFamily: getFont('roboto'),
             fontSize: '0.8125rem',
             fontWeight: 500,
@@ -128,7 +128,7 @@ function RadioInput({
         }}
       >
         <CircleBubble
-          color={getColor('tailwind.purple.500')}
+          color={getColor('purple.800')}
           size={LOADING_ICON_SIZE / LOADING_ICON_SIZE_RATIO}
         />
       </div>
@@ -143,7 +143,7 @@ function RadioInput({
           gridTemplateColumns: 'repeat(auto-fill, minmax(10rem, 1fr))',
           gap: '3rem 2.5rem',
           border: Boolean(error)
-            ? `1px solid ${getColor('tailwind.red.500')}`
+            ? `1px solid ${getColor('red.500')}`
             : undefined,
           ...style,
         }}

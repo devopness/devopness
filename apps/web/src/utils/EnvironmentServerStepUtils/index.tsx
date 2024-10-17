@@ -198,7 +198,7 @@ function EnvironmentServerStepUtils({
       Cell: (data) => (
         <CellWrapper
           icon="server"
-          iconBackgroundColor={getColor('tailwind.blue.500')}
+          iconBackgroundColor={getColor('blue.500')}
           value={setTooltipInTextTable(data.row.original.name)}
         />
       ),
@@ -296,7 +296,7 @@ function EnvironmentServerStepUtils({
         <Table<ListEnvironmentServersProps>
           columns={columns}
           data={tableData}
-          hoverColor={getColor('background')}
+          hoverColor={getColor('indigo.10')}
         />
       </TableWrapper>
 

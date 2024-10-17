@@ -9,5 +9,5 @@ export const Wrapper = styled.div`
 
   width: 100%;
   height: 126px;
-  border-bottom: 1px solid ${getColor('gray20')};
+  border-bottom: 1px solid ${getColor('slate.300')};
 `

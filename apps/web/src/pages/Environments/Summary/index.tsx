@@ -48,9 +48,9 @@ function ListCards({ environmentsCardData }: ListCardsProps) {
             key={environmentCardData.title}
             title={environmentCardData.title}
             subtitle={environmentCardData.subtitle}
-            avatarWrapperBackgroundColor={getColor('tailwind.orange.600')}
-            headerBackgroundColor={getColor('lightEnvironment')}
-            headerBorderBottomColor={getColor('tailwind.orange.600')}
+            avatarWrapperBackgroundColor={getColor('orange.600')}
+            headerBackgroundColor={getColor('orange.50')}
+            headerBorderBottomColor={getColor('orange.600')}
             showViewButton
             viewUrl={environmentCardData.pathViewModules}
             icon="cubes"

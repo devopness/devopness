@@ -27,7 +27,7 @@ import { isDefined } from 'src/utils/type-guards'
 const SSL_CERTIFICATE_ICONS = {
   active: {
     name: 'lock',
-    color: getColor('tailwind.green.600'),
+    color: getColor('green.600'),
     tooltip: `
       This ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
       has an active ${formatResourceTypePluralToHumanReadable('ssl-certificates')}.
@@ -36,7 +36,7 @@ const SSL_CERTIFICATE_ICONS = {
   },
   inactive: {
     name: 'lockOpen',
-    color: getColor('tailwind.gray.400'),
+    color: getColor('gray.400'),
     tooltip: `
       This ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
       DOES NOT have an active ${formatResourceTypePluralToHumanReadable('ssl-certificates')}.

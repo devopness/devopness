@@ -104,7 +104,7 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
           <>
             <Link
               to={navigateOption?.link.url}
-              color="tailwind.blue.950"
+              color="blue.950"
               fontSize="14px"
               fontWeight={isLastNavigate ? 'bold' : 'normal'}
               isExternalUrl={false}

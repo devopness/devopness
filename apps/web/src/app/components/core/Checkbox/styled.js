@@ -31,7 +31,7 @@ export const StyledCheckbox = styled.div`
   height: 16px;
   background: ${props => (props.checked ? getColor('primary') : getColor('white'))};
   border-radius: 4px;
-  border: 1px solid ${getColor('secondaryVariant')};
+  border: 1px solid ${getColor('gray.300')};
   transition: all 150ms;
   cursor: pointer;
 

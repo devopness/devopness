@@ -28,7 +28,7 @@ function Label({ value, helpValue, role, isOptional = false }: LabelProps) {
           title={helpValue}
           placement="right-start"
           styles={{
-            color: getColor('tailwind.white'),
+            color: getColor('white'),
           }}
           style={{
             height: '16px',

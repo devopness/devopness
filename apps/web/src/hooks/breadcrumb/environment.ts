@@ -22,7 +22,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       location.pathname as '/projects/:projectId/environments'
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: 'Archived ' + label.environments,
@@ -60,7 +60,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: 'Archived ' + label.environments,
@@ -175,7 +175,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/environments/[0-9]+/edit[/]?$',
-    generate: ({ staticData: data, environmentName, }) => ({
+    generate: ({ staticData: data, environmentName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
@@ -381,7 +381,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../../',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: 'Add ' + label.teamMembership,
@@ -392,7 +392,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         'add',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                 ]
               : [],

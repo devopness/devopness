@@ -3,7 +3,7 @@ import { getColor, getFont, getOpacity } from 'src/helpers/theme'
 
 const borderStyles = css`
   border-top: 1px solid ${props => getColor(props.highlight ? 'primary' : 'stroke')};
-  border-bottom: 1px solid ${getColor('stroke')};
+  border-bottom: 1px solid ${getColor('slate.300')};
 `
 
 export const Table = styled.table`
@@ -12,7 +12,7 @@ export const Table = styled.table`
 
   &&& {
     font-family: ${getFont('roboto')};
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
   }
 
 `
@@ -41,7 +41,7 @@ export const TableHeaderRow = styled(TableRow)`
 
 export const TableHeaderCell = styled.td`
   vertical-align: bottom;
-  border-top: 1px solid ${getColor('stroke')};
+  border-top: 1px solid ${getColor('slate.300')};
   padding: 25px;
   background-color: ${({ headerColor }) => getColor(headerColor)};
 
@@ -54,7 +54,7 @@ export const TableHeaderCell = styled.td`
   &:last-child {
     border-right: 1px solid ${({ headerColor }) => headerColor
     ? getColor(headerColor)
-    : getColor('stroke')};
+    : getColor('slate.300')};
     border-radius: 0px 10px 0px  0px;
   }
 

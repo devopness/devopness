@@ -37,9 +37,9 @@ function ListCards({ teamsCardData }: ListCardsProps) {
     <React.Fragment>
       {teamsCardData.map((teamCardData: TeamCardData) => (
         <Card
-          avatarWrapperBackgroundColor={getColor('tailwind.fuchsia.600')}
-          headerBackgroundColor={getColor('lightTeams')}
-          headerBorderBottomColor={getColor('tailwind.fuchsia.600')}
+          avatarWrapperBackgroundColor={getColor('fuchsia.600')}
+          headerBackgroundColor={getColor('fuchsia.10')}
+          headerBorderBottomColor={getColor('fuchsia.600')}
           hideSubtitle
           icon="mdGroup"
           key={teamCardData.title}

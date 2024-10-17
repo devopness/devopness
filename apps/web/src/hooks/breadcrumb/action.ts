@@ -120,7 +120,7 @@ const getActionBreadcrumb = (
           list: [],
           icon: {
             name: 'cubes',
-            bgColor: getColor('tailwind.orange.600'),
+            bgColor: getColor('orange.600'),
           },
           onClick: navigateTo(
             `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`

@@ -14,7 +14,7 @@ interface StyledProps {
 
 const breakNavigate = css`
   &:after {
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
     grid-area: break;
     content: '/';
     font-size: 16px;
@@ -52,14 +52,14 @@ export const NavigateText = styled.span<StyledProps>`
   font-weight: ${(props) => (props.last ? 500 : 'normal')};
   font-family: ${getFont('roboto')};
   color: ${(props) =>
-    props.selected ? getColor('gray50') : getColor('tailwind.blue.800')};
+    props.selected ? getColor('gray.615') : getColor('blue.800')};
 
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 
   &:hover {
-    color: ${getColor('tailwind.blue.800')};
+    color: ${getColor('blue.800')};
   }
 `
 
@@ -71,9 +71,9 @@ export const NavigateIcon = styled.div`
   align-items: center;
   justify-content: center;
   grid-area: icon;
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
   transition: all ease 0.3s;
   &:hover {
-    background-color: ${getColor('gray20')};
+    background-color: ${getColor('slate.300')};
   }
 `

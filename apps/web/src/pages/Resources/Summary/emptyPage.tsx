@@ -150,7 +150,7 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
         justifyContent: 'center',
         alignItems: 'center',
         fontFamily: getFont('roboto'),
-        color: getColor('tailwind.blue.800'),
+        color: getColor('blue.800'),
         height: '70vh',
       }}
     >
@@ -186,7 +186,7 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
              *
              * Q: What about the rest of the filter ?
              * A: It was generated using the tool hex-color-to-css-filter
-             * with 'tailwind.purple.275' hex as input
+             * with 'purple.275' hex as input
              *
              * @see {@link https://codepen.io/sosuke/pen/Pjoqqp}
              * @see {@link https://stackoverflow.com/a/53336754}
@@ -197,7 +197,8 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
               'brightness(0) saturate(100%) invert(91%) sepia(60%) saturate(5868%) hue-rotate(179deg) brightness(104%) contrast(101%)',
           }}
         >
-          {iconLoader(props.icon, ICON_SIZE, getColor('tailwind.purple.275'))}
+          {isDefined(props.icon) &&
+            iconLoader(props.icon, ICON_SIZE, getColor('purple.275'))}
         </div>
         <h1
           style={{

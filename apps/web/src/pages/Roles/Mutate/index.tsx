@@ -255,7 +255,7 @@ function MutateRole() {
         />
       ),
       validateFields: [
-        'permissions'
+        'permissions',
       ],
     },
     {

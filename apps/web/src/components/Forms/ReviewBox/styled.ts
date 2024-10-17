@@ -8,9 +8,9 @@ export interface ContentDetailProps {
 const getBackgroundColor = (props: ContentDetailProps) => {
   switch (props.type) {
     case 'warning':
-      return getColor('failed10')
+      return getColor('red.100')
     case 'default':
-      return getColor('grayBackground')
+      return getColor('indigo.100')
     default:
       return getColor('white')
   }

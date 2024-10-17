@@ -115,14 +115,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('tailwind.orange.600'),
+        bgColor: getColor('orange.600'),
       },
     },
     {
       label: 'Cron jobs',
       icon: {
         name: 'alarmOn',
-        bgColor: getColor('tailwind.yellow.700'),
+        bgColor: getColor('amber.800'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),

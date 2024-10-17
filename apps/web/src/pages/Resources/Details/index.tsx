@@ -112,13 +112,16 @@ const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
     },
   ],
   provider_name_human_readable: [],
-  provision_input: resourceTypePlural === 'subnets' ? [
-    { name: 'subnet_zone', header: 'zone' },
-    { name: 'cidr_block', header: 'cidr block / ip range' },
-  ] : [
-    { name: 'network_region', header: 'region' },
-    { name: 'cidr_block', header: 'cidr block / ip range' },
-  ],
+  provision_input:
+    resourceTypePlural === 'subnets'
+      ? [
+          { name: 'subnet_zone', header: 'zone' },
+          { name: 'cidr_block', header: 'cidr block / ip range' },
+        ]
+      : [
+          { name: 'network_region', header: 'region' },
+          { name: 'cidr_block', header: 'cidr block / ip range' },
+        ],
   pattern_human_readable: [],
   pattern: [
     {

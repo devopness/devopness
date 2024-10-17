@@ -16,7 +16,7 @@ export const Crumbs = styled.div<CrumbsProps>`
   display: flex;
   max-width: 100%;
   height: 65px;
-  border: 1px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('slate.300')};
   position: relative;
 `
 

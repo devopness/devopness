@@ -35,7 +35,7 @@ export const Footer = styled.footer`
   justify-content: center;
   align-items: center;
   height: 42px;
-  border-top: 1px solid ${getColor('stroke')};
+  border-top: 1px solid ${getColor('slate.300')};
   box-sizing: border-box;
 `
 

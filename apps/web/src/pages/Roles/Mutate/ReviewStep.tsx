@@ -33,7 +33,7 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Description: ${formValues.description}`}
           icon="description"
-          iconColor={getColor('tailwind.slate.400')}
+          iconColor={getColor('slate.400')}
         />
       </ReviewBoxComponent>
 
@@ -64,7 +64,7 @@ function ReviewStep() {
                 (resourceType) => formValues.permissions?.[resourceType] ?? {}
               ) ?? []) as UnpackNestedValue<FormData['permissions']>[number][]
           }
-          hoverColor={getColor('tailwind.indigo.10')}
+          hoverColor={getColor('indigo.10')}
           alignEndLastColumn={false}
         />
       </TableWrapper>

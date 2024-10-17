@@ -15,7 +15,7 @@ export const OptionSelected = styled.div`
   align-items: center;
   font-size: 13px;
   min-width: 0;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   margin-right: 6px;
   ${ellipsisStyle}
 `
@@ -61,5 +61,5 @@ export const BoxLoader = styled.div`
 `
 
 export const NoOption = styled.div`
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 `

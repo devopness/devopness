@@ -12,7 +12,7 @@ export const Dialog = styled(CoreDialog)`
 export const Header = styled.div`
   background-color: ${getBgColor('modalHeader')};
   font-family: ${getFont('helveticaFallback')};
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
   font-weight: bold;
   font-size: 16px;
   display: flex;

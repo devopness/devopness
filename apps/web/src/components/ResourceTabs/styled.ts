@@ -9,7 +9,7 @@ export const Tabs = styled(MuiTabs)`
     position: -webkit-sticky; /* Safari */
     position: sticky;
     top: 0;
-    background-color: ${getColor('tailwind.white')};
+    background-color: ${getColor('white')};
     z-index: 998; /* same z-index as Submenu component */
   }
 
@@ -18,7 +18,7 @@ export const Tabs = styled(MuiTabs)`
   }
 
   & .MuiTabs-indicator {
-    background-color: ${getColor('tailwind.purple.500')};
+    background-color: ${getColor('purple.800')};
   }
 `
 
@@ -28,7 +28,7 @@ export const Tab = styled(MuiTab)`
   }
 
   & .MuiTab-wrapper {
-    color: ${getColor('tailwind.blue.950')};
+    color: ${getColor('blue.950')};
     text-transform: capitalize;
     font-family: ${getFont('roboto')};
     font-size: 14px;
@@ -38,7 +38,7 @@ export const Tab = styled(MuiTab)`
   }
 
   &.Mui-selected .MuiTab-wrapper {
-    color: ${getColor('tailwind.purple.500')};
+    color: ${getColor('purple.800')};
     font-weight: 600;
   }
 

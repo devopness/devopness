@@ -25,7 +25,7 @@ export const Paragraph = styled.div<ParagraphProps>`
   font-size: 13px;
   margin: 0;
 
-  color: ${(props) => props.color || getColor('secondary')};
+  color: ${(props) => props.color || getColor('blue.950')};
 
   text-align: ${(props) => props.textAlign || 'left'};
 
@@ -43,5 +43,5 @@ export const ErrorMsg = styled.p`
   font-family: ${getFont('roboto')};
   font-size: 13px;
   align-self: flex-end;
-  color: ${getColor('error')};
+  color: ${getColor('red.500')};
 `

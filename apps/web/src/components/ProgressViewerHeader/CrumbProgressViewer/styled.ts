@@ -24,18 +24,18 @@ export const getStatusTabColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('tailwind.blue.300')
+      return getColor('blue.300')
     case SdkModels.ActionStatus.Completed:
-      return getColor('tailwind.green.200')
+      return getColor('green.200')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('tailwind.yellow.200')
+      return getColor('amber.150')
     case SdkModels.ActionStatus.Failed:
-      return getColor('tailwind.red.200')
+      return getColor('red.200')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.indigo.100')
+      return getColor('indigo.100')
     default:
-      return getColor('tailwind.indigo.100')
+      return getColor('indigo.100')
   }
 }
 
@@ -43,18 +43,18 @@ export const getBorderColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('tailwind.blue.400')
+      return getColor('blue.400')
     case SdkModels.ActionStatus.Completed:
-      return getColor('tailwind.green.300')
+      return getColor('green.300')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('tailwind.yellow.300')
+      return getColor('amber.300')
     case SdkModels.ActionStatus.Failed:
-      return getColor('tailwind.red.300')
+      return getColor('red.300')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.purple.300')
+      return getColor('purple.300')
     default:
-      return getColor('tailwind.indigo.100')
+      return getColor('indigo.100')
   }
 }
 
@@ -62,18 +62,18 @@ export const getIconColor = (status: SdkModels.ActionStatus) => {
   switch (status) {
     case SdkModels.ActionStatus.Queued:
     case SdkModels.ActionStatus.InProgress:
-      return getColor('tailwind.blue.600')
+      return getColor('blue.600')
     case SdkModels.ActionStatus.Completed:
-      return getColor('tailwind.green.600')
+      return getColor('green.600')
     case SdkModels.ActionStatus.Pending:
     case SdkModels.ActionStatus.Waiting:
-      return getColor('tailwind.yellow.600')
+      return getColor('amber.500')
     case SdkModels.ActionStatus.Failed:
-      return getColor('tailwind.red.500')
+      return getColor('red.500')
     case SdkModels.ActionStatus.Skipped:
-      return getColor('tailwind.gray.600')
+      return getColor('gray.600')
     default:
-      return getColor('tailwind.indigo.100')
+      return getColor('indigo.100')
   }
 }
 
@@ -94,7 +94,7 @@ export const Crumb = styled.span<CrumbProps>`
   background-color: ${(props) =>
     props?.focusInCrumb && getStatusTabColor(props.status)};
   font-size: 14px;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   padding: 16px 30px 16px 30px;
   position: relative;
   transition: background-color 0.3s;
@@ -140,7 +140,7 @@ export const WrapperSquareIcon = styled.div<IconProps>`
 
 export const Link = styled.a`
   cursor: pointer;
-  color: ${getColor('tailwind.purple.500')};
+  color: ${getColor('purple.800')};
   font-weight: bold;
   font-size: 14px;
   text-decoration: none;
@@ -150,7 +150,7 @@ export const ModuleText = styled.span`
   grid-area: title;
   font-size: 14px;
   font-weight: bold;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 `
 
 export const SubModuleTextContainer = styled.div`

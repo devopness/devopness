@@ -14,7 +14,7 @@ export const Container = styled.div`
 export const DetailViewSection = styled.div`
   grid-column: 2 / 3;
   padding-bottom: 1rem;
-  border-bottom: 1px solid ${getColor('tailwind.gray.250')};
+  border-bottom: 1px solid ${getColor('slate.300')};
 `
 
 export const LineWrapper = styled.div`
@@ -28,7 +28,7 @@ export const Title = styled.h3`
   font-family: ${getFont('montserrat')};
   font-size: 18px;
   font-weight: 600;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 `
 
 export const Paragraph = styled.div`
@@ -42,13 +42,13 @@ export const Paragraph = styled.div`
 export const Label = styled.label`
   display: flex;
   white-space: nowrap;
-  color: ${getColor('tailwind.gray.375')};
+  color: ${getColor('slate.400')};
   text-transform: capitalize;
 `
 
 export const Text = styled.span`
   word-break: break-all;
   font-size: 13px;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   white-space: pre-wrap;
 `

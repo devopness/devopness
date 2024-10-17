@@ -38,7 +38,7 @@ export default {
     },
   },
   args: {
-    iconColor: getColor('primary'),
+    iconColor: getColor('purple.800'),
   },
 } as ComponentMeta<typeof ReviewContentComponent>
 
@@ -73,7 +73,7 @@ Default.args = {
   content: 'this is a test',
   fontWeightBold: false,
   iconBackgroundColor: 'transparent',
-  iconColor: getColor('primary'),
+  iconColor: getColor('purple.800'),
   iconSize: 16,
 }
 
@@ -81,7 +81,7 @@ BoldText.args = {
   content: 'this is a test',
   fontWeightBold: true,
   iconBackgroundColor: 'transparent',
-  iconColor: getColor('primary'),
+  iconColor: getColor('purple.800'),
   iconSize: 16,
 }
 
@@ -90,7 +90,7 @@ WithIcon.args = {
   fontWeightBold: false,
   icon: 'error',
   iconBackgroundColor: 'transparent',
-  iconColor: getColor('primary'),
+  iconColor: getColor('purple.800'),
   iconSize: 16,
 }
 
@@ -99,6 +99,6 @@ WithJSXContent.args = {
   fontWeightBold: false,
   icon: 'error',
   iconBackgroundColor: 'transparent',
-  iconColor: getColor('primary'),
+  iconColor: getColor('purple.800'),
   iconSize: 16,
 }

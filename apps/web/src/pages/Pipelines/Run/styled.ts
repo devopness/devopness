@@ -42,8 +42,8 @@ const BranchInformation = styled.article`
 `
 
 const BranchInformationAlert = styled(BranchInformation)`
-  border-top: 1px solid ${getColor('gray20')};
-  border-bottom: 1px solid ${getColor('gray20')};
+  border-top: 1px solid ${getColor('slate.300')};
+  border-bottom: 1px solid ${getColor('slate.300')};
 `
 
 const CommitDescription = styled.span`

@@ -105,23 +105,23 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         },
         submenuButtons: [
           {
-            color: getColor('tailwind.purple.500'),
+            color: getColor('purple.800'),
             label: TeamBreadcrumbLabels.Invitations.toLowerCase(),
             buttonType: ButtonType.OutlinedAuxiliary,
             typeAction: SubMenuButtonType.Link,
-            borderColor: getColor('tailwind.purple.500'),
+            borderColor: getColor('purple.800'),
             url: joinPaths([
               location.pathname as '/projects/:projectId/teams/:teamId',
               'invitations',
             ]),
           },
           {
-            color: getColor('tailwind.white'),
+            color: getColor('white'),
             label: TeamBreadcrumbLabels.Members,
             buttonType: ButtonType.OutlinedAuxiliary,
             typeAction: SubMenuButtonType.Link,
-            backgroundColor: getColor('tailwind.purple.500'),
-            borderColor: getColor('tailwind.purple.500'),
+            backgroundColor: getColor('purple.800'),
+            borderColor: getColor('purple.800'),
             url: joinPaths([
               location.pathname as '/projects/:projectId/teams/:teamId',
               'members',
@@ -193,12 +193,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         submenuButtons: [
           {
-            color: getColor('tailwind.white'),
+            color: getColor('white'),
             label: TeamBreadcrumbLabels.InviteMember,
             buttonType: ButtonType.OutlinedAuxiliary,
             typeAction: SubMenuButtonType.Link,
-            backgroundColor: getColor('tailwind.purple.500'),
-            borderColor: getColor('tailwind.purple.500'),
+            backgroundColor: getColor('purple.800'),
+            borderColor: getColor('purple.800'),
             url: joinPaths([
               location.pathname as '/projects/:projectId/teams/:teamId/invitations',
               'add',
@@ -243,7 +243,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../../..',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -358,7 +358,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -422,7 +422,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -486,7 +486,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -514,12 +514,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         submenuButtons: [
           {
-            color: getColor('tailwind.white'),
+            color: getColor('white'),
             label: TeamBreadcrumbLabels.InviteMember,
             buttonType: ButtonType.OutlinedAuxiliary,
             typeAction: SubMenuButtonType.Link,
-            backgroundColor: getColor('tailwind.purple.500'),
-            borderColor: getColor('tailwind.purple.500'),
+            backgroundColor: getColor('purple.800'),
+            borderColor: getColor('purple.800'),
             url: joinPaths([
               location.pathname as '/projects/:projectId/teams/:teamId/members',
               '../',
@@ -566,7 +566,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../..',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -599,7 +599,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.InviteMember,
@@ -658,7 +658,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../../..',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.AddTeam,
@@ -691,7 +691,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                         '../..',
                       ])
                     ),
-                    activeColor: getColor('tailwind.purple.400'),
+                    activeColor: getColor('purple.400'),
                   },
                   {
                     label: TeamBreadcrumbLabels.InviteMember,

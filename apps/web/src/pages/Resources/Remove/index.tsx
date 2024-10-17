@@ -281,8 +281,8 @@ function RemoveForm({
             value: `${
               removeOperationSettings?.operation_human_readable || 'Remove'
             } ${resourceHumanReadable}`,
-            backgroundColor: getColor('tailwind.red.500'),
-            borderColor: getColor('tailwind.red.500'),
+            backgroundColor: getColor('red.500'),
+            borderColor: getColor('red.500'),
           }}
         />
       </FormProvider>

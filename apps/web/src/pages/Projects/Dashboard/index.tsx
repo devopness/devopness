@@ -46,11 +46,9 @@ type CardListProps = {
 
 function CardList({ data, isLoadingCount }: CardListProps) {
   const indicatorElement = isLoadingCount
-    ? iconLoader('loading', 2, 'tailwind.gray.600')
+    ? iconLoader('loading', 2, 'gray.600')
     : undefined
-  const indicatorColor = isLoadingCount
-    ? getColor('tailwind.gray.600')
-    : undefined
+  const indicatorColor = isLoadingCount ? getColor('gray.600') : undefined
 
   return (
     <React.Fragment>

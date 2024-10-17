@@ -5,7 +5,7 @@ import { getColor } from 'src/helpers/theme'
 
 const Bar = (props) =>
   <BarLoader
-    color={getColor('secondaryVariant')}
+    color={getColor('gray.300')}
     size={4}
     {...props}
   />

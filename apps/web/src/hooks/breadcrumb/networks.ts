@@ -113,14 +113,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('tailwind.orange.600'),
+        bgColor: getColor('orange.600'),
       },
     },
     {
       label: 'Networks',
       icon: {
         name: 'network',
-        bgColor: getColor('tailwind.cyan.350'),
+        bgColor: getColor('cyan.300'),
         iconSize: 20,
       },
       onClick: navigateTo(navigateBasePath),

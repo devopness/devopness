@@ -133,14 +133,14 @@ const getStaticData = ({
       ),
       icon: {
         name: 'cubes',
-        bgColor: getColor('tailwind.orange.600'),
+        bgColor: getColor('orange.600'),
       },
     },
     {
       label: 'Services',
       icon: {
         name: 'fillGearFill',
-        bgColor: getColor('tailwind.brown.400'),
+        bgColor: getColor('brown.400'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
@@ -155,1411 +155,1407 @@ const getStaticData = ({
   }
 }
 
-const getServiceBreadcrumb = (): BreadcrumbList[] => {
-  return [
-    {
+const getServiceBreadcrumb = (): BreadcrumbList[] => [
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
+    data: ({ data, serviceTypeHumanReadable }) => ({
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
-      data: ({ data, serviceTypeHumanReadable }) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-            },
-          ],
-          submenu: {
-            deploy: true,
-            actions: true,
-            edit: false,
-            remove: true,
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
+              },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
           },
+        ],
+        submenu: {
+          deploy: true,
+          actions: true,
+          edit: false,
+          remove: true,
         },
-      }),
-    },
-    {
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
+    data: ({ data }) => ({
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
-      data: ({ data }) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/edit[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: 'Service',
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-            },
-          ],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: 'Service',
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
+              },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/run-pipeline[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/run-pipeline[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/run-pipeline[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(path.join(data.navigateBasePath)),
               },
-            },
-            {
-              label: 'Pipelines',
-              link: {
-                url: joinPaths([
-                  data.navigateBasePath,
-                  serviceId as ':serviceId',
-                  '#pipelines',
-                ]),
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
               },
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      'pipelines',
-                      'add',
-                    ])
-                  ),
-                },
-              ],
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            { label: 'Run Pipeline', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Pipelines',
+            link: {
+              url: joinPaths([
+                data.navigateBasePath,
+                serviceId as ':serviceId',
+                '#pipelines',
+              ]),
+            },
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
+                ),
+              },
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    'pipelines',
+                    'add',
+                  ])
+                ),
+              },
+            ],
+          },
+          { label: 'Run Pipeline', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+[/]?$',
+    data: ({
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      pipelineId,
+      pipelineName,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        pipelineId,
-        pipelineName,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(path.join(data.navigateBasePath)),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: pipelineName,
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-            },
-          ],
-          submenu: {
-            deploy: true,
-            actions: true,
-            edit: true,
-            remove: true,
-            steps: true,
           },
+          {
+            label: pipelineName,
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
+                ),
+              },
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'pipelines',
+                    'add'
+                  )
+                ),
+              },
+            ],
+          },
+        ],
+        submenu: {
+          deploy: true,
+          actions: true,
+          edit: true,
+          remove: true,
+          steps: true,
         },
-      }),
-    },
-    {
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/actions[/]?$',
+    data: ({
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      pipelineName,
+      pipelineId,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/actions[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        pipelineName,
-        pipelineId,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/actions[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(path.join(data.navigateBasePath)),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: pipelineName,
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId
+          },
+          {
+            label: pipelineName,
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
                 ),
               },
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'pipelines',
+                    'add'
+                  )
+                ),
+              },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId
+              ),
             },
-            {
-              label: 'Actions',
-              list: [],
-            },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Actions',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/edit[/]?$',
+    data: ({
+      data,
+      serviceId,
+      serviceTypeHumanReadable,
+      pipelineId,
+      pipelineName,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/edit[/]?$',
-      data: ({
-        data,
-        serviceId,
-        serviceTypeHumanReadable,
-        pipelineId,
-        pipelineName,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/edit[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(path.join(data.navigateBasePath)),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: pipelineName,
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId
+          },
+          {
+            label: pipelineName,
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId
+              ),
+            },
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
                 ),
               },
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-            },
-            { label: 'Edit', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'pipelines',
+                    'add'
+                  )
+                ),
+              },
+            ],
+          },
+          { label: 'Edit', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/remove[/]?$',
+    data: ({
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      pipelineId,
+      pipelineName,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/remove[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        pipelineId,
-        pipelineName,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(path.join(data.navigateBasePath)),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: pipelineName,
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId
+          },
+          {
+            label: pipelineName,
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
                 ),
               },
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'pipelines',
+                    'add'
+                  )
+                ),
+              },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId
+              ),
             },
-            {
-              label: 'Remove',
-              list: [],
-            },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Remove',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/add[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/add[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(path.join(data.navigateBasePath)),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(path.join(data.navigateBasePath)),
               },
-            },
-            {
-              label: 'Pipelines',
-              link: {
-                url: joinPaths([
-                  data.navigateBasePath,
-                  serviceId as ':serviceId',
-                  '#pipelines',
-                ]),
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
               },
-              list: [],
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            { label: 'Add', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Pipelines',
+            link: {
+              url: joinPaths([
+                data.navigateBasePath,
+                serviceId as ':serviceId',
+                '#pipelines',
+              ]),
+            },
+            list: [],
+          },
+          { label: 'Add', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+    data: ({
+      serviceId,
+      pipelineId,
+      data,
+      serviceTypeHumanReadable,
+      pipelineName,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps[/]?$',
-      data: ({
-        serviceId,
-        pipelineId,
-        data,
-        serviceTypeHumanReadable,
-        pipelineName,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All applications',
+                onClick: navigateTo(data.navigateBasePath),
               },
+              {
+                label: 'Add application',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: pipelineName,
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId
+          },
+          {
+            label: pipelineName,
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
                 ),
               },
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'pipelines',
+                    'add'
+                  )
+                ),
+              },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId
+              ),
             },
-            {
-              label: 'Steps',
-              list: [],
-            },
-          ],
-          submenu: { deploy: true, add: true },
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Steps',
+            list: [],
+          },
+        ],
+        submenu: { deploy: true, add: true },
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
+    data: ({
+      serviceId,
+      pipelineId,
+      data,
+      serviceTypeHumanReadable,
+      pipelineName,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
-      data: ({
-        serviceId,
-        pipelineId,
-        data,
-        serviceTypeHumanReadable,
-        pipelineName,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All applications',
+                onClick: navigateTo(data.navigateBasePath),
               },
+              {
+                label: 'Add application',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: pipelineName,
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId
+          },
+          {
+            label: pipelineName,
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
                 ),
               },
-            },
-            {
-              label: 'Steps',
-              list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId,
-                  'steps'
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'pipelines',
+                    'add'
+                  )
                 ),
               },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId
+              ),
             },
-            {
-              label: 'Remove',
-              list: [],
+          },
+          {
+            label: 'Steps',
+            list: [],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId,
+                'steps'
+              ),
             },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Remove',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
+    data: ({
+      pipelineId,
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      pipelineName,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
-      data: ({
-        pipelineId,
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        pipelineName,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All applications',
+                onClick: navigateTo(data.navigateBasePath),
               },
+              {
+                label: 'Add application',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: pipelineName,
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'pipelines',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId
+          },
+          {
+            label: pipelineName,
+            list: [
+              {
+                label: 'All Pipelines',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#pipelines',
+                  ])
                 ),
               },
-            },
-            {
-              label: 'Steps',
-              list: [],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'pipelines',
-                  pipelineId,
-                  'steps'
+              {
+                label: 'Add Pipeline',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'pipelines',
+                    'add'
+                  )
                 ),
               },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId
+              ),
             },
-            {
-              label: 'Add',
-              list: [],
+          },
+          {
+            label: 'Steps',
+            list: [],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'pipelines',
+                pipelineId,
+                'steps'
+              ),
             },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Add',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
+    data: ({ data, serviceTypeHumanReadable, serviceId }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-      data: ({ data, serviceTypeHumanReadable, serviceId }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
               },
-            },
-            {
-              label: getLinkedResourceLabel(),
-              link: {
-                url: joinPaths([
-                  data.navigateBasePath,
-                  serviceId as ':serviceId',
-                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
-                ]),
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
               },
-              list: [],
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            { label: 'Link', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: getLinkedResourceLabel(),
+            link: {
+              url: joinPaths([
+                data.navigateBasePath,
+                serviceId as ':serviceId',
+                `#${getResourceTypeToBeLinked() ?? 'details'}`,
+              ]),
+            },
+            list: [],
+          },
+          { label: 'Link', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/linked-resources/[a-z-]+/[0-9]+/unlink[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
               },
-            },
-            {
-              label: getLinkedResourceLabel(),
-              link: {
-                url: joinPaths([
-                  data.navigateBasePath,
-                  serviceId as ':serviceId',
-                  `#${getResourceTypeToBeLinked() ?? 'details'}`,
-                ]),
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
               },
-              list: [],
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            { label: 'Unlink', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: getLinkedResourceLabel(),
+            link: {
+              url: joinPaths([
+                data.navigateBasePath,
+                serviceId as ':serviceId',
+                `#${getResourceTypeToBeLinked() ?? 'details'}`,
+              ]),
+            },
+            list: [],
+          },
+          { label: 'Unlink', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
       regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: 'Remove',
-              list: [],
-            },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Remove',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
+    data: ({ data }) => ({
       regex: '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
-      data: ({ data }) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/services[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: 'All services',
-              list: [],
-            },
-          ],
-          submenu: { actions: true, add: true },
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: 'All services',
+            list: [],
+          },
+        ],
+        submenu: { actions: true, add: true },
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
+    data: ({ data }) => ({
       regex: '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
-      data: ({ data }) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/services/actions[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: 'All services',
-              list: [],
-              link: { url: data.navigateBasePath },
-            },
-            {
-              label: 'Actions',
-              list: [],
-            },
-          ],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: 'All services',
+            list: [],
+            link: { url: data.navigateBasePath },
+          },
+          {
+            label: 'Actions',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/actions[/]?$',
+    data: ({ data, serviceTypeHumanReadable, serviceId }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/actions[/]?$',
-      data: ({ data, serviceTypeHumanReadable, serviceId }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/actions[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: { url: `${data.navigateBasePath}/${serviceId}` },
-            },
-            {
-              label: 'Actions',
-              list: [],
-            },
-          ],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
+              },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: { url: `${data.navigateBasePath}/${serviceId}` },
+          },
+          {
+            label: 'Actions',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
+    data: ({ data }) => ({
       regex: '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
-      data: ({ data }) => ({
-        regex: '/projects/[0-9]+/environments/[0-9]+/services/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: 'All services',
-              list: [],
-              link: { url: data.navigateBasePath },
-            },
-            { label: 'Add', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: 'All services',
+            list: [],
+            link: { url: data.navigateBasePath },
+          },
+          { label: 'Add', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                  active: true,
-                  activeColor: getColor('tailwind.purple.400'),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
               },
-            },
-            {
-              label: 'Configuration files',
-              link: {
-                url: joinPaths([
-                  data.navigateBasePath,
-                  serviceId as ':serviceId',
-                  '#files',
-                ]),
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                active: true,
+                activeColor: getColor('purple.400'),
               },
-              list: [],
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            { label: 'Add', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Configuration files',
+            link: {
+              url: joinPaths([
+                data.navigateBasePath,
+                serviceId as ':serviceId',
+                '#files',
+              ]),
+            },
+            list: [],
+          },
+          { label: 'Add', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable, configFileKey }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable, configFileKey }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: configFileKey,
-              list: [
-                {
-                  label: 'All Configuration Files',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#files',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Configuration File',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'files', 'add')
-                  ),
-                },
-              ],
-            },
-          ],
-          submenu: {
-            deploy: true,
-            actions: false,
-            edit: true,
-            remove: true,
           },
+          {
+            label: configFileKey,
+            list: [
+              {
+                label: 'All Configuration Files',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#files',
+                  ])
+                ),
+              },
+              {
+                label: 'Add Configuration File',
+                onClick: navigateTo(
+                  path.join(data.navigateBasePath, serviceId, 'files', 'add')
+                ),
+              },
+            ],
+          },
+        ],
+        submenu: {
+          deploy: true,
+          actions: false,
+          edit: true,
+          remove: true,
         },
-      }),
-    },
-    {
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
+    data: ({
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      configFileKey,
+      configFileId,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        configFileKey,
-        configFileId,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/edit[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                  active: window.location.pathname.includes(
-                    data.navigateBasePath
-                  ),
-                  activeColor: getColor('tailwind.purple.400'),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All applications',
+                onClick: navigateTo(data.navigateBasePath),
+                active: window.location.pathname.includes(
+                  data.navigateBasePath
+                ),
+                activeColor: getColor('purple.400'),
               },
+              {
+                label: 'Add application',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: configFileKey,
-              list: [
-                {
-                  label: 'All Configuration Files',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#files',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Configuration File',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'files', 'add')
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'files',
-                  configFileId
+          },
+          {
+            label: configFileKey,
+            list: [
+              {
+                label: 'All Configuration Files',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#files',
+                  ])
                 ),
               },
+              {
+                label: 'Add Configuration File',
+                onClick: navigateTo(
+                  path.join(data.navigateBasePath, serviceId, 'files', 'add')
+                ),
+              },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'files',
+                configFileId
+              ),
             },
-            { label: 'Edit', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          { label: 'Edit', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
+    data: ({
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      configFileKey,
+      configFileId,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        configFileKey,
-        configFileId,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/files/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All applications',
-                  onClick: navigateTo(data.navigateBasePath),
-                  active: window.location.pathname.includes(
-                    data.navigateBasePath
-                  ),
-                  activeColor: getColor('tailwind.purple.400'),
-                },
-                {
-                  label: 'Add application',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All applications',
+                onClick: navigateTo(data.navigateBasePath),
+                active: window.location.pathname.includes(
+                  data.navigateBasePath
+                ),
+                activeColor: getColor('purple.400'),
               },
+              {
+                label: 'Add application',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: configFileKey,
-              list: [
-                {
-                  label: 'All Configuration Files',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#files',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Configuration File',
-                  onClick: navigateTo(
-                    path.join(data.navigateBasePath, serviceId, 'files', 'add')
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'files',
-                  configFileId
+          },
+          {
+            label: configFileKey,
+            list: [
+              {
+                label: 'All Configuration Files',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#files',
+                  ])
                 ),
               },
+              {
+                label: 'Add Configuration File',
+                onClick: navigateTo(
+                  path.join(data.navigateBasePath, serviceId, 'files', 'add')
+                ),
+              },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'files',
+                configFileId
+              ),
             },
-            { label: 'Remove', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          { label: 'Remove', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/add[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/add[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/add[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                  active: true,
-                  activeColor: getColor('tailwind.purple.400'),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
               },
-            },
-            {
-              label: 'Variables',
-              link: {
-                url: joinPaths([
-                  data.navigateBasePath,
-                  serviceId as ':serviceId',
-                  '#variables',
-                ]),
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                active: true,
+                activeColor: getColor('purple.400'),
               },
-              list: [],
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            { label: 'Add', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          {
+            label: 'Variables',
+            link: {
+              url: joinPaths([
+                data.navigateBasePath,
+                serviceId as ':serviceId',
+                '#variables',
+              ]),
+            },
+            list: [],
+          },
+          { label: 'Add', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
+    data: ({ serviceId, data, serviceTypeHumanReadable, variableKey }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
-      data: ({ serviceId, data, serviceTypeHumanReadable, variableKey }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: variableKey,
-              list: [
-                {
-                  label: 'All Variables',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#variables',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Variable',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'variables',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-            },
-          ],
-          submenu: {
-            deploy: true,
-            actions: false,
-            edit: true,
-            remove: true,
           },
+          {
+            label: variableKey,
+            list: [
+              {
+                label: 'All Variables',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#variables',
+                  ])
+                ),
+              },
+              {
+                label: 'Add Variable',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'variables',
+                    'add'
+                  )
+                ),
+              },
+            ],
+          },
+        ],
+        submenu: {
+          deploy: true,
+          actions: false,
+          edit: true,
+          remove: true,
         },
-      }),
-    },
-    {
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
+    data: ({
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      variableKey,
+      variableId,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        variableKey,
-        variableId,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/edit[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                  active: window.location.pathname.includes(
-                    data.navigateBasePath
-                  ),
-                  activeColor: getColor('tailwind.purple.400'),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
+                active: window.location.pathname.includes(
+                  data.navigateBasePath
+                ),
+                activeColor: getColor('purple.400'),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: variableKey,
-              list: [
-                {
-                  label: 'All Variables',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#variables',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Variable',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'variables',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'variables',
-                  variableId
+          },
+          {
+            label: variableKey,
+            list: [
+              {
+                label: 'All Variables',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#variables',
+                  ])
                 ),
               },
+              {
+                label: 'Add Variable',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'variables',
+                    'add'
+                  )
+                ),
+              },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'variables',
+                variableId
+              ),
             },
-            { label: 'Edit', list: [] },
-          ],
-        },
-      }),
-    },
-    {
+          },
+          { label: 'Edit', list: [] },
+        ],
+      },
+    }),
+  },
+  {
+    regex:
+      '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
+    data: ({
+      serviceId,
+      data,
+      serviceTypeHumanReadable,
+      variableKey,
+      variableId,
+    }) => ({
       regex:
         '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
-      data: ({
-        serviceId,
-        data,
-        serviceTypeHumanReadable,
-        variableKey,
-        variableId,
-      }) => ({
-        regex:
-          '/projects/[0-9]+/environments/[0-9]+/services/[0-9]+/variables/[0-9]+/remove[/]?$',
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: data.breadcrumbServices,
-          subcrumbs: [
-            {
-              label: serviceTypeHumanReadable,
-              list: [
-                {
-                  label: 'All services',
-                  onClick: navigateTo(data.navigateBasePath),
-                  active: window.location.pathname.includes(
-                    data.navigateBasePath
-                  ),
-                  activeColor: getColor('tailwind.purple.400'),
-                },
-                {
-                  label: 'Add service',
-                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
-                },
-              ],
-              link: {
-                url: path.join(data.navigateBasePath, serviceId),
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.breadcrumbServices,
+        subcrumbs: [
+          {
+            label: serviceTypeHumanReadable,
+            list: [
+              {
+                label: 'All services',
+                onClick: navigateTo(data.navigateBasePath),
+                active: window.location.pathname.includes(
+                  data.navigateBasePath
+                ),
+                activeColor: getColor('purple.400'),
               },
+              {
+                label: 'Add service',
+                onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+              },
+            ],
+            link: {
+              url: path.join(data.navigateBasePath, serviceId),
             },
-            {
-              label: variableKey,
-              list: [
-                {
-                  label: 'All Variables',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      serviceId as ':serviceId',
-                      '#variables',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Variable',
-                  onClick: navigateTo(
-                    path.join(
-                      data.navigateBasePath,
-                      serviceId,
-                      'variables',
-                      'add'
-                    )
-                  ),
-                },
-              ],
-              link: {
-                url: path.join(
-                  data.navigateBasePath,
-                  serviceId,
-                  'variables',
-                  variableId
+          },
+          {
+            label: variableKey,
+            list: [
+              {
+                label: 'All Variables',
+                onClick: navigateTo(
+                  joinPaths([
+                    data.navigateBasePath,
+                    serviceId as ':serviceId',
+                    '#variables',
+                  ])
                 ),
               },
+              {
+                label: 'Add Variable',
+                onClick: navigateTo(
+                  path.join(
+                    data.navigateBasePath,
+                    serviceId,
+                    'variables',
+                    'add'
+                  )
+                ),
+              },
+            ],
+            link: {
+              url: path.join(
+                data.navigateBasePath,
+                serviceId,
+                'variables',
+                variableId
+              ),
             },
-            { label: 'Remove', list: [] },
-          ],
-        },
-      }),
-    },
-  ]
-}
+          },
+          { label: 'Remove', list: [] },
+        ],
+      },
+    }),
+  },
+]
 
 export const useServiceBreadcrumb = (
   { projectId, ...urlParams }: Params,

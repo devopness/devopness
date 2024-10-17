@@ -10,7 +10,7 @@ const getColumnSize = ({ size }) => size
 export const TableCell = styled.td`
   padding: 0 25px;
   width: ${getColumnSize};
-  border-bottom: 1px solid ${getColor('stroke')};
+  border-bottom: 1px solid ${getColor('slate.300')};
 
   && {
     font-size: 13px;
@@ -18,10 +18,10 @@ export const TableCell = styled.td`
   }
 
   &:first-child{
-    border-left: 1px solid ${getColor('stroke')};
+    border-left: 1px solid ${getColor('slate.300')};
   }
 
   &:last-child{
-    border-right: 1px solid ${getColor('stroke')};
+    border-right: 1px solid ${getColor('slate.300')};
   }
 `

@@ -28,7 +28,7 @@ export const BoxLoader = styled.div`
 `
 
 export const NoOption = styled.div`
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
 `
 
 export const OptionSelectedWrapper = styled.div`
@@ -38,7 +38,7 @@ export const OptionSelectedWrapper = styled.div`
   width: 100%;
   font-size: 13px;
   min-width: 0;
-  color: ${getColor('tailwind.blue.800')};
+  color: ${getColor('blue.800')};
   margin-right: 6px;
   ${ellipsisStyle}
 `
@@ -51,11 +51,11 @@ export const OptionWrapper = styled.div<OptionProps>`
     isCreateLink &&
     css`
       justify-content: center;
-      border-top: 1px solid ${getColor('stroke')};
+      border-top: 1px solid ${getColor('slate.300')};
       font-weight: bold;
     `};
   height: 100%;
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
   padding-left: 15px;
 
   path,

@@ -5,7 +5,7 @@ import { BsQuestionCircleFill } from '@react-icons/all-files/bs/BsQuestionCircle
 import { getColor, getFont } from 'src/helpers/theme'
 
 export const LabelElement = styled.label`
-  color: ${getColor('tailwind.blue.950')};
+  color: ${getColor('blue.950')};
   font-family: ${getFont('roboto')};
   font-size: 13px;
 
@@ -24,13 +24,13 @@ export const ContentFlex = styled.div`
 `
 
 export const QuestionIcon = styled(BsQuestionCircleFill)`
-  fill: ${getColor('tailwind.gray.375')};
+  fill: ${getColor('slate.400')};
   width: 13px;
   height: 13px;
   transition: fill 0.2s ease-out;
   cursor: pointer;
 
   &:hover {
-    fill: ${getColor('tailwind.blue.800')};
+    fill: ${getColor('blue.800')};
   }
 `

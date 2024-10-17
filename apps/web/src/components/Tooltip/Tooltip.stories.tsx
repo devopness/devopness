@@ -245,7 +245,7 @@ const CustomTooltipCircleText = styled.div`
   width: 24px;
   height: 24px;
   background-color: ${getColor('white')};
-  border: 1px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('slate.300')};
   border-radius: 50%;
   cursor: pointer;
 `

@@ -151,7 +151,7 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
             },
           ]}
           data={tableData}
-          hoverColor={getColor('tailwind.indigo.10')}
+          hoverColor={getColor('indigo.10')}
           alignEndLastColumn={false}
           cellOverflowVisible
           cellWidth="100%"

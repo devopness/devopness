@@ -233,7 +233,7 @@ function TableRow<T extends {}>({
           {iconLoader(
             'dragHandle',
             18,
-            getColor(blockDrag ? 'gray20' : 'gray50'),
+            getColor(blockDrag ? 'slate.300' : 'gray.615'),
             1,
             'drag row'
           )}

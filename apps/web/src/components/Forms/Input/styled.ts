@@ -21,9 +21,9 @@ const handleInputTextBorderColor = (
   hasError?: boolean
 ) => {
   if (!(readOnly || disabled)) {
-    return `border: 1px solid ${getColor(hasError ? 'tailwind.red.500' : 'tailwind.purple.500')}`
+    return `border: 1px solid ${getColor(hasError ? 'red.500' : 'purple.800')}`
   }
-  return `border: 1px solid ${getColor('tailwind.gray.250')}`
+  return `border: 1px solid ${getColor('slate.300')}`
 }
 
 export const Container = styled.div`
@@ -63,11 +63,9 @@ export const InputText = styled.input<PropsStyled>`
   padding: 12px 15px;
   box-sizing: border-box;
   border: 1px solid
-    ${({ hasError }) =>
-      getColor(hasError ? 'tailwind.red.500' : 'tailwind.gray.250')};
-  background: ${({ hasError }) =>
-    getColor(hasError ? 'tailwind.red.150' : 'tailwind.blue.25')};
-  color: ${getColor('tailwind.blue.950')};
+    ${({ hasError }) => getColor(hasError ? 'red.500' : 'slate.300')};
+  background: ${({ hasError }) => getColor(hasError ? 'red.150' : 'gray.200')};
+  color: ${getColor('blue.950')};
   font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
   opacity: ${(props) => (props.disabled || props.readOnly ? '0.5' : '1')};
 
@@ -83,8 +81,7 @@ export const InputText = styled.input<PropsStyled>`
 
   &::placeholder {
     font-size: 13px;
-    color: ${({ hasError }) =>
-      getColor(hasError ? 'tailwind.gray.425' : 'tailwind.gray.375')};
+    color: ${({ hasError }) => getColor(hasError ? 'gray.615' : 'slate.400')};
     font-style: ${(props) =>
       props.publicStyle?.fontStylePlaceholder || 'normal'};
   }

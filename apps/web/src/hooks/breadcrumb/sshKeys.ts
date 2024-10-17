@@ -114,14 +114,14 @@ const getStaticData = ({
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('tailwind.orange.600'),
+        bgColor: getColor('orange.600'),
       },
     },
     {
       label: 'SSH keys',
       icon: {
         name: 'key',
-        bgColor: getColor('tailwind.red.400'),
+        bgColor: getColor('red.400'),
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),

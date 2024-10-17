@@ -191,7 +191,7 @@ function DeploymentsSummary() {
       <Table<DeploymentData>
         columns={columns}
         data={tableData}
-        hoverColor={getColor('tailwind.blue.75')}
+        hoverColor={getColor('purple.250')}
       />
     </TableWrapper>
   )

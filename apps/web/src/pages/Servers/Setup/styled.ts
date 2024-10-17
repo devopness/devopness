@@ -33,7 +33,7 @@ export const ContentFlex = styled.div`
 
 export const CopyClipboard = styled.span`
   cursor: pointer;
-  color: ${getColor('primary')};
+  color: ${getColor('purple.800')};
   font-family: ${getFont('roboto')};
   font-size: 13px;
   font-weight: bold;
@@ -43,6 +43,6 @@ export const CopyClipboard = styled.span`
 
   &:hover,
   &:focus {
-    color: ${getColor('tailwind.blue.800')};
+    color: ${getColor('blue.800')};
   }
 `

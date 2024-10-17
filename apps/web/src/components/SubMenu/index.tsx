@@ -406,7 +406,7 @@ function CrudButtons({
               noPadding: true,
               buttonType: ButtonType.Borderless,
               icon: 'config',
-              color: getColor('tailwind.gray.600'),
+              color: getColor('gray.600'),
               disabled:
                 isDefined(navigateButtons.settings.errors) ||
                 Object.keys(navigateButtons.settings).length === 0,
@@ -418,14 +418,14 @@ function CrudButtons({
                   key: 'archive',
                   label: 'Archive',
                   brokenSequence: true,
-                  color: 'tailwind.red.500',
+                  color: 'red.500',
                   url: navigateUrl('archive'),
                 },
                 {
                   key: 'unarchive',
                   label: 'Unarchive',
                   brokenSequence: true,
-                  color: 'tailwind.red.500',
+                  color: 'red.500',
                   url: navigateUrl('unarchive'),
                 },
               ] satisfies Array<
@@ -454,7 +454,7 @@ function CrudButtons({
         noPadding
         icon="edit"
         buttonType={ButtonType.Borderless}
-        color={getColor('tailwind.gray.600')}
+        color={getColor('gray.600')}
         iconSize={SUBMENU_ICON_SIZE}
       />
       <GenericSubmenuButton
@@ -464,7 +464,7 @@ function CrudButtons({
         noPadding
         icon="delete"
         buttonType={ButtonType.Borderless}
-        color={getColor('tailwind.red.500')}
+        color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
       />
     </>
@@ -549,7 +549,7 @@ function SubMenu({
           <Divider
             orientation="vertical"
             flexItem
-            color={getColor('tailwind.gray.250')}
+            color={getColor('slate.300')}
             style={{
               margin: '0 0 0 10px',
             }}
@@ -560,7 +560,7 @@ function SubMenu({
           <Divider
             orientation="vertical"
             flexItem
-            color={getColor('tailwind.gray.250')}
+            color={getColor('slate.300')}
             style={{
               margin: '0 0 0 10px',
             }}
@@ -579,7 +579,7 @@ function SubMenu({
               <IconLoader
                 accessorName="help"
                 size={28}
-                color={getColor('tailwind.purple.500')}
+                color={getColor('purple.800')}
                 onClick={handleClick}
                 buttonType={ButtonType.Borderless}
               />

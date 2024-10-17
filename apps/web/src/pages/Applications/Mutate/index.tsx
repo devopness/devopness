@@ -97,7 +97,11 @@ function MutateApplication() {
           operation: isEditRoute ? 'edit' : 'add',
         })
 
-        if (!isEditRoute && isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
+        if (
+          !isEditRoute &&
+          isDefined(linkedResourceType) &&
+          isDefined(linkedResourceId)
+        ) {
           navigate(
             joinPaths([
               location.pathname as '/projects/:id/environments/:id/applications/add',

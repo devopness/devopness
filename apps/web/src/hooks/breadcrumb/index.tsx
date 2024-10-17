@@ -164,12 +164,8 @@ const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
 
   return {
     badge: {
-      bgColor: isProjectOwner
-        ? getColor('tailwind.slate.600')
-        : getColor('tailwind.orange.400'),
-      textColor: isProjectOwner
-        ? getColor('tailwind.white')
-        : getColor('tailwind.slate.600'),
+      bgColor: isProjectOwner ? getColor('slate.600') : getColor('orange.400'),
+      textColor: isProjectOwner ? getColor('white') : getColor('slate.600'),
     },
     label,
     onClick: navigateTo('/projects'),
@@ -193,8 +189,8 @@ const getCrumbConfigurationOption = (
   const crumbDefault: CrumbConfigurationOptionProps = {
     label: 'Not Found',
     breadcrumbsStyle: {
-      borderColor: getColor('tailwind.blue.150'),
-      backgroundColor: getColor('tailwind.white'),
+      borderColor: getColor('purple.275'),
+      backgroundColor: getColor('white'),
     },
     navigationPath: '/',
     resourceType: undefined,
@@ -211,13 +207,13 @@ const getCrumbConfigurationOption = (
       label: 'Networks',
       icon: {
         name: 'network',
-        bgColor: getColor('tailwind.cyan.350'),
+        bgColor: getColor('cyan.300'),
         iconSize: 18,
       },
       resourceType: SdkModels.ResourceType.Subnet,
       breadcrumbsStyle: {
-        borderColor: getColor('tailwind.cyan.350'),
-        backgroundColor: getColor('tailwind.cyan.10'),
+        borderColor: getColor('cyan.300'),
+        backgroundColor: getColor('cyan.50'),
       },
       navigationPath: `networks/${data?.network_id}/subnets`,
     }
@@ -308,7 +304,7 @@ const navigationModuleOptions = (
           path.join(navigateBasePathEnvironment, resourceTypePlural)
         ),
         active: window.location.pathname.includes(resourceTypePlural),
-        activeColor: getColor('tailwind.blue.15'),
+        activeColor: getColor('indigo.50'),
       }) satisfies DropdownOption
   )
 
@@ -398,7 +394,7 @@ function getSharedBreadcrumbs({
       ? {
           icon: {
             name: 'cubes' as const,
-            bgColor: getColor('tailwind.orange.600'),
+            bgColor: getColor('orange.600'),
           },
           label: environment?.name ?? 'Environment',
           list: [],
@@ -459,12 +455,7 @@ function getStaticData({
 function getEnvironmentIdFromParams({
   params,
 }: {
-  params: Pick<
-    Params,
-    | 'environmentId'
-    | 'collection'
-    | 'collectionId'
-  > | null
+  params: Pick<Params, 'environmentId' | 'collection' | 'collectionId'> | null
 }) {
   if (!isDefined(params)) return undefined
 

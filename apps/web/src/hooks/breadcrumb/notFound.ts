@@ -14,8 +14,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
         ],
         breadcrumbsStyle: {
-          borderColor: getColor('tailwind.blue.150'),
-          backgroundColor: getColor('tailwind.white'),
+          borderColor: getColor('purple.275'),
+          backgroundColor: getColor('white'),
         },
       },
     }),

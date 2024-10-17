@@ -14,7 +14,7 @@ export const FormContainer = styled.div`
   width: 100%;
   border-radius: 30px;
   padding-top:42px;
-  border: 1px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('slate.300')};
   background-color: ${getColor('white')};
   grid-column: 4 / 10;
   display:grid;

@@ -78,7 +78,7 @@ CustomConfirmationButton.args = {
   disabledConfirm: false,
   submitting: false,
   forwardButton: {
-    backgroundColor: getColor('failed50'),
+    backgroundColor: getColor('red.500'),
     value: 'remove',
     borderColor: getColor('transparent'),
   },

@@ -53,14 +53,14 @@ const getDeploymentBreadcrumb = (
       list: [],
       icon: {
         name: 'cubes',
-        bgColor: getColor('tailwind.orange.600'),
+        bgColor: getColor('orange.600'),
       },
     },
     {
       label: 'Applications',
       icon: {
         name: 'devices',
-        bgColor: getColor('tailwind.purple.500'),
+        bgColor: getColor('purple.800'),
       },
       onClick: navigateTo(`${navigateBasePath}/`),
       list: navigationModuleOptions(String(project.id), String(environment.id)),

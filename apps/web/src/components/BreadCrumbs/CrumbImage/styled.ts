@@ -46,7 +46,7 @@ export const Container = styled.article<StyledProps>`
   cursor: pointer;
 
   &:hover ${ArrowShape} {
-    fill: ${getColor('background')};
+    fill: ${getColor('indigo.10')};
   }
 `
 
@@ -58,7 +58,7 @@ export const NodeContent = styled.div`
   background-color: white;
 
   ${Container}:hover & {
-    background-color: ${getColor('background')};
+    background-color: ${getColor('indigo.10')};
   }
 `
 

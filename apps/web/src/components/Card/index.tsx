@@ -106,7 +106,7 @@ function Card(props: CardProps) {
           >
             <IconContent visible={!!props.showActionButton}>
               <Link to={props.actionButtonUrl}>
-                {iconLoader(props.actionButton, 20, getColor('gray50'))}
+                {iconLoader(props.actionButton, 20, getColor('gray.615'))}
               </Link>
             </IconContent>
           </Tooltip>

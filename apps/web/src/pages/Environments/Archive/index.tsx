@@ -46,9 +46,11 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
     ignoreUrlParams: true,
   })
   const { data: staticServerResourceType } = useStaticResourceType('servers')
-  const serverTypeHumanReadable = staticServerResourceType?.resource_type_human_readable ?? label.server
+  const serverTypeHumanReadable =
+    staticServerResourceType?.resource_type_human_readable ?? label.server
   const { triggerNotification, notifyError } = useNotifications()
-  const { handleSubmit, register, errors, setError } = useForm<ArchiveFormFields>()
+  const { handleSubmit, register, errors, setError } =
+    useForm<ArchiveFormFields>()
   const { openedEnvironment } = useEnvironments()
   const isLoading = openedEnvironment.loading
   const isError = !isLoading && !!openedEnvironment.error
@@ -62,7 +64,7 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
   const shouldShowEnvironmentServersTable =
     openedEnvironment.data === undefined ||
     (openedEnvironment.data?.servers.length ?? 0) > 0
-  const servers = (openedEnvironment.data?.servers ?? []).map(server => ({
+  const servers = (openedEnvironment.data?.servers ?? []).map((server) => ({
     id: server.id,
     name: ResourceName({
       name: server.name,
@@ -126,7 +128,7 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
             { name: 'type' },
           ]}
           isLoading={false}
-          navigateCallback={() => { }}
+          navigateCallback={() => {}}
           pageCount={1}
           pagination={pagination}
           tableWrapperProps={{

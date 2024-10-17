@@ -2,20 +2,20 @@ import styled, { css } from 'styled-components'
 import { getColor } from '../../../helpers/theme'
 
 const skeleton = css`
-  background-color: ${getColor('loadingSkeleton')};
+  background-color: ${getColor('purple.300')};
   animation-name: color;
   animation-duration: 1.6s;
   animation-iteration-count: infinite;
 
   @keyframes color {
     0% {
-      background-color: ${getColor('loadingSkeleton')};
+      background-color: ${getColor('purple.300')};
     }
     50% {
-      background-color: ${getColor('grayBackground')};
+      background-color: ${getColor('indigo.100')};
     }
     100% {
-      background-color: ${getColor('loadingSkeleton')};
+      background-color: ${getColor('purple.300')};
     }
   }
 `
@@ -53,7 +53,7 @@ export const Container = styled.div`
   height: 105px;
   width: relative;
   border-radius: 10px;
-  border: 1px solid ${getColor('stroke')};
+  border: 1px solid ${getColor('slate.300')};
   background-color: ${getColor('white')};
   box-sizing: border-box;
   font-family: 'Roboto';
@@ -69,7 +69,7 @@ export const Grid = styled.div`
   grid-template-rows: 36px;
   align-items: center;
   grid-gap: 15px;
-  color: ${getColor('gray50')};
+  color: ${getColor('gray.615')};
 `
 
 export const Header = styled.div`
@@ -79,7 +79,7 @@ export const Header = styled.div`
   display: flex;
   align-items: center;
   padding: 0px 15px;
-  border-bottom: 1px solid ${getColor('gray20')};
+  border-bottom: 1px solid ${getColor('slate.300')};
   box-sizing: border-box;
 `
 

@@ -37,7 +37,7 @@ const DEFAULT_ITEMS: DropdownOption[] = [
     disabled: false,
     active: false,
     activeColor: undefined,
-    color: 'tailwind.red.500',
+    color: 'red.500',
   },
 ]
 
@@ -54,9 +54,9 @@ export default {
     color: {
       control: 'select',
       options: [
-        'tailwind.red.500',
-        'tailwind.blue.800',
-        'tailwind.purple.500',
+        'red.500',
+        'blue.800',
+        'purple.800',
       ],
     },
   },
@@ -66,7 +66,7 @@ export default {
     label: 'ADD SOURCE PROVIDER',
     buttonProps: { revertOrientation: true },
     hideDropdownIcon: false,
-    color: 'tailwind.red.500',
+    color: 'red.500',
     anchorOrigin: {
       vertical: 'bottom',
       horizontal: 'left',

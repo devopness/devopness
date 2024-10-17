@@ -53,7 +53,7 @@ const CrumbImage = ({
 
         <ArrowHead
           fill="white"
-          stroke={getColor('stroke')}
+          stroke={getColor('slate.300')}
         />
       </Container>
     </Tooltip>
@@ -75,7 +75,7 @@ const CrumbImage = ({
 
       <ArrowHead
         fill="white"
-        stroke={getColor('stroke')}
+        stroke={getColor('slate.300')}
       />
     </Container>
   )

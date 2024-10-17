@@ -30,12 +30,12 @@ export const BaseTable = styled.table<BaseTableProps>`
   border-spacing: 0;
   font-size: 13px;
   font-family: ${getFont('roboto')};
-  color: ${getColor('secondary')};
+  color: ${getColor('blue.950')};
 
   thead {
     &:after {
       position: absolute;
-      border-bottom: 1px solid ${getColor('stroke')};
+      border-bottom: 1px solid ${getColor('slate.300')};
       left: -3.7%;
       width: 107.4%;
       content: '';
@@ -66,7 +66,7 @@ export const TableTr = styled.tr<any>`
   td {
     padding: 0 15px;
     height: 42px;
-    border-bottom: 1px solid ${getColor('stroke')};
+    border-bottom: 1px solid ${getColor('slate.300')};
     max-width: ${({ numberOfColumns }) =>
       numberOfColumns ? 100 / numberOfColumns : 100}vmax;
 
@@ -81,7 +81,7 @@ export const TableTr = styled.tr<any>`
 
   &:first-child {
     td {
-      border-top: 1px solid ${getColor('stroke')};
+      border-top: 1px solid ${getColor('slate.300')};
     }
   }
 `

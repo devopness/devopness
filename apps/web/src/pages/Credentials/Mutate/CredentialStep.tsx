@@ -179,8 +179,8 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
         <div style={{ paddingTop: '1rem' }}>
           <ReviewContentComponent
             icon="warningCloud"
-            iconColor={getColor('tailwind.yellow.600')}
-            backgroundColor={getColor('tailwind.yellow.200')}
+            iconColor={getColor('amber.500')}
+            backgroundColor={getColor('amber.150')}
             prefix="WARNING:"
             content={`
               Editing these ${label.credential} settings will overwrite the current configuration, potentially disrupting access to cloud services and to existing resources.

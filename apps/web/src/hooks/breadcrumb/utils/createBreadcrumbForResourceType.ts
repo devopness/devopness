@@ -355,8 +355,8 @@ function createBreadcrumbForResourceType(
               ? [
                   {
                     label: 'target actions',
-                    borderColor: getColor('tailwind.purple.500'),
-                    color: getColor('tailwind.purple.500'),
+                    borderColor: getColor('purple.800'),
+                    color: getColor('purple.800'),
                     buttonType: ButtonType.OutlinedAuxiliary,
                     typeAction: SubMenuButtonType.Link,
                     url: joinPaths([

@@ -14,13 +14,13 @@ const actionStatusToIcon = {
 } as const satisfies Record<`${SdkModels.ActionStatus}`, IconType>
 
 const actionStatusToColor = {
-  failed: 'tailwind.red.500',
-  queued: 'tailwind.blue.600',
-  pending: 'tailwind.yellow.600',
-  skipped: 'tailwind.gray.600',
-  waiting: 'tailwind.yellow.600',
-  completed: 'tailwind.green.600',
-  'in-progress': 'tailwind.blue.600',
+  failed: 'red.500',
+  queued: 'blue.600',
+  pending: 'amber.500',
+  skipped: 'gray.600',
+  waiting: 'amber.500',
+  completed: 'green.600',
+  'in-progress': 'blue.600',
 } as const satisfies Record<`${SdkModels.ActionStatus}`, Color>
 
 export { actionStatusToIcon, actionStatusToColor }

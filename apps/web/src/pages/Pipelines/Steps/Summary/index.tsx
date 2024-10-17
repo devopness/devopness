@@ -118,7 +118,7 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
               <Button
                 type="button"
                 typeSize="medium"
-                color={getColor('gray50')}
+                color={getColor('gray.615')}
                 icon="delete"
                 buttonType={ButtonType.OutlinedAuxiliary}
                 onClick={() => handleRemoveButton(data.row.original.id)}
@@ -205,7 +205,7 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
           data={stepsData}
           onDrop={orderData}
           onDrag={setIsDragging}
-          hoverColor={getColor('lightApplications')}
+          hoverColor={getColor('purple.50')}
         />
       </TableWrapper>
     </>

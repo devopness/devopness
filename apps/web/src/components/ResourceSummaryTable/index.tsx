@@ -116,8 +116,8 @@ function ResourceSummaryTable({
                 type="button"
                 typeSize="medium"
                 buttonType={ButtonType.OutlinedSecondary}
-                borderColor={getColor('tailwind.gray.600')}
-                color={getColor('tailwind.gray.600')}
+                borderColor={getColor('gray.600')}
+                color={getColor('gray.600')}
                 onClick={() => {
                   navigateCallback('accept', row.original)
                 }}
@@ -173,7 +173,7 @@ function ResourceSummaryTable({
                 <Button
                   type="button"
                   buttonType={ButtonType.OutlinedSecondary}
-                  color={getColor('tailwind.purple.800')}
+                  color={getColor('purple.800')}
                   iconSize={ACTION_ICON_SIZE}
                   typeSize="medium"
                   onClick={() => {
@@ -210,7 +210,7 @@ function ResourceSummaryTable({
                 typeSize="medium"
                 icon="delete"
                 buttonType={ButtonType.Borderless}
-                color={getColor('tailwind.red.500')}
+                color={getColor('red.500')}
                 onClick={() => navigateCallback('remove', row.original)}
                 iconSize={ACTION_ICON_SIZE}
                 disabled={!actions?.remove}
@@ -225,7 +225,7 @@ function ResourceSummaryTable({
                 typeSize="medium"
                 icon="unlink"
                 buttonType={ButtonType.Borderless}
-                color={getColor('tailwind.red.500')}
+                color={getColor('red.500')}
                 onClick={() => navigateCallback('unlink', row.original)}
                 iconSize={ACTION_ICON_SIZE}
                 disabled={!actions?.unlink}
@@ -289,7 +289,7 @@ function ResourceSummaryTable({
       <Table<TableData>
         data={data}
         columns={uniqueColumns}
-        hoverColor={getColor('tailwind.purple.50')}
+        hoverColor={getColor('purple.50')}
         alignEndLastColumn={Object.keys(actions ?? {}).length > 0}
         {...tableProps}
       />

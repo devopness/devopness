@@ -1,5 +1,5 @@
-import moment from "moment"
-import { formatDurationTime } from "."
+import moment from 'moment'
+import { formatDurationTime } from '.'
 
 describe('Test timeFormatters', () => {
   it('Should return parsed duration for same time', () => {
@@ -10,17 +10,23 @@ describe('Test timeFormatters', () => {
   })
 
   it('Should return parsed duration for different times in the same day', () => {
-    const startTime = moment("2024-03-07T10:00:00")
-    const endTime = moment("2024-03-07T15:30:12")
-    const duration = formatDurationTime(startTime.toISOString(), endTime.toISOString())
+    const startTime = moment('2024-03-07T10:00:00')
+    const endTime = moment('2024-03-07T15:30:12')
+    const duration = formatDurationTime(
+      startTime.toISOString(),
+      endTime.toISOString()
+    )
 
     expect(duration).toEqual('330:12')
   })
 
   it('Should return parsed duration for times spanning multiple days', () => {
-    const startTime = moment("2024-03-07T18:00:23")
-    const endTime = moment("2024-03-08T10:30:00")
-    const duration = formatDurationTime(startTime.toISOString(), endTime.toISOString())
+    const startTime = moment('2024-03-07T18:00:23')
+    const endTime = moment('2024-03-08T10:30:00')
+    const duration = formatDurationTime(
+      startTime.toISOString(),
+      endTime.toISOString()
+    )
 
     expect(duration).toEqual('989:37')
   })

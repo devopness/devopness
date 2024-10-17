@@ -39,22 +39,22 @@ function ReviewStep() {
         <ReviewContentComponent
           content={`Command: ${formValues.command}`}
           icon="terminal"
-          iconColor={getColor('tailwind.slate.400')}
+          iconColor={getColor('slate.400')}
         />
         <ReviewContentComponent
           content={`Run as: ${formValues.run_as_user?.label}`}
           icon="user"
-          iconColor={getColor('tailwind.slate.400')}
+          iconColor={getColor('slate.400')}
         />
         <ReviewContentComponent
           content={`Processes: ${formValues.process_count}`}
           icon="treeView"
-          iconColor={getColor('tailwind.slate.400')}
+          iconColor={getColor('slate.400')}
         />
         <ReviewContentComponent
           content={`Working directory: ${path.join(applicationName, formValues.working_directory ?? '')}`}
           icon="folder"
-          iconColor={getColor('tailwind.slate.400')}
+          iconColor={getColor('slate.400')}
         />
       </ReviewBoxComponent>
     </>

@@ -28,21 +28,21 @@ export const ReactSelect = styled(Select)`
       overflow: hidden;
       padding: 0 9px;
       font-size: 13px;
-      color: ${getColor('primary')};
-      background: ${getColor(hasError ? 'lightError' : 'grayBackground')};
+      color: ${getColor('purple.800')};
+      background: ${getColor(hasError ? 'red.150' : 'indigo.100')};
       font-style: ${publicStyle?.fontStyleValue || 'normal'};
       border: 1px solid;
-      border-color: ${getColor(hasError ? 'error' : 'stroke')};
+      border-color: ${getColor(hasError ? 'red.500' : 'slate.300')};
       cursor: ${isDisabled || readOnly ? 'normal' : 'pointer'};
 
       &--is-focused,
       &:hover {
-        border-color: ${getColor(hasError ? 'error' : 'primary')};
+        border-color: ${getColor(hasError ? 'red.500' : 'purple.800')};
       }
     }
 
     .devopness__single-value {
-      color: ${getColor('secondary')};
+      color: ${getColor('blue.950')};
     }
 
     .devopness__control {
@@ -55,16 +55,16 @@ export const ReactSelect = styled(Select)`
     }
 
     .devopness__option {
-      color: ${getColor('tailwind.blue.800')};
+      color: ${getColor('blue.800')};
       height: 46px;
 
       &--is-selected,
       &--is-focused {
-        background-color: ${getColor('primary')};
+        background-color: ${getColor('purple.800')};
         color: ${getColor('white')};
       }
       &--is-focused {
-        background-color: ${getColor('purple')};
+        background-color: ${getColor('purple.800')};
         color: ${getColor('white')};
       }
     }
@@ -76,7 +76,7 @@ export const ReactSelect = styled(Select)`
       margin: 0;
       margin-top: -2px;
       border: 1px solid;
-      border-color: ${getColor(hasError ? 'error' : 'primary')};
+      border-color: ${getColor(hasError ? 'red.500' : 'purple.800')};
       border-top: 0px;
       box-shadow: none;
       box-sizing: border-box;
@@ -86,10 +86,10 @@ export const ReactSelect = styled(Select)`
       }
     }
     .devopness__dropdown-indicator {
-      ${readOnly || isDisabled ? `color: ${getColor('gray20')}` : ''};
+      ${readOnly || isDisabled ? `color: ${getColor('slate.300')}` : ''};
       &--is-focused,
       &:hover {
-        ${readOnly || isDisabled ? `color: ${getColor('gray20')}` : ''};
+        ${readOnly || isDisabled ? `color: ${getColor('slate.300')}` : ''};
       }
     }
 

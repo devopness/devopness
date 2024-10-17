@@ -26,7 +26,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__single-value {
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
   }
 
   .devopness__control {
@@ -39,7 +39,7 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__option {
-    color: ${getColor('secondary')};
+    color: ${getColor('blue.950')};
 
     &--is-selected, &--is-focused {
       background-color: ${getPropsColor()};
@@ -79,5 +79,5 @@ export const Container = styled.div`
   text-align: left;
 `
 export const SortIcon = styled(Sort)`
-  color: ${getColor('secondaryVariant')};
+  color: ${getColor('gray.300')};
 `

@@ -11,14 +11,14 @@ const handleDisabledErrorColorSelected = (props: RadioItemProps) => {
   const isError = props.error
 
   if (isDisabled) {
-    return getColor('tailwind.gray.250')
+    return getColor('slate.300')
   }
 
   if (isError) {
-    return getColor('tailwind.red.500')
+    return getColor('red.500')
   }
 
-  return getColor('tailwind.purple.500')
+  return getColor('purple.800')
 }
 
 const handleDisabledErrorColorUnselected = (props: RadioItemProps) => {
@@ -26,14 +26,14 @@ const handleDisabledErrorColorUnselected = (props: RadioItemProps) => {
   const isError = props.error
 
   if (isDisabled) {
-    return getColor('tailwind.gray.250')
+    return getColor('slate.300')
   }
 
   if (isError) {
-    return getColor('tailwind.red.500')
+    return getColor('red.500')
   }
 
-  return getColor('tailwind.gray.450')
+  return getColor('slate.450')
 }
 
 type RadioItemProps = {
@@ -48,9 +48,7 @@ const RadioItem = styled((props: RadioItemProps) => (
 
   & .MuiFormControlLabel-label {
     color: ${(props) =>
-      props.error
-        ? getColor('tailwind.red.500')
-        : getColor('tailwind.blue.800')};
+      props.error ? getColor('red.500') : getColor('blue.800')};
     font-family: Roboto;
     font-size: 13px;
     font-style: normal;
@@ -70,9 +68,7 @@ const RadioItem = styled((props: RadioItemProps) => (
 
   & .MuiIconButton-colorSecondary:hover {
     background-color: ${(props) =>
-      props.error
-        ? getColor('tailwind.red.100')
-        : getColor('tailwind.purple.100')};
+      props.error ? getColor('red.100') : getColor('purple.100')};
   }
 `
 
