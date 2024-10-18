@@ -90,11 +90,18 @@ function ResourcesSummary() {
     teamId,
     networkId,
   } = useParams<ResourcesSummaryPageParams>()
-  const resourceType =
-    resourceTypeParam === 'invitations' &&
-    location.pathname.startsWith('/profile')
-      ? 'user-team-invitations'
+  const isArchivedEnvironmentsRoute = location.pathname.includes(
+    '/environments/archived'
+  )
+  const isProfileRoute = location.pathname.startsWith('/profile')
+  const isProfileTeamInvitationsListRoute =
+    isProfileRoute && resourceTypeParam === 'invitations'
+  const resourceType = isProfileTeamInvitationsListRoute
+    ? 'user-team-invitations'
+    : isArchivedEnvironmentsRoute
+      ? 'environments'
       : resourceTypeParam
+
   const { pagination, currentPage, setPageCount } = usePagination()
   const resources = useResourceList({
     projectId: int(projectId),
@@ -108,6 +115,7 @@ function ResourcesSummary() {
         setPageCount(pageCount)
       },
     },
+    isArchived: isArchivedEnvironmentsRoute,
   })
   const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
     useIsProjectOwner()
@@ -256,12 +264,22 @@ function ResourcesSummary() {
   }
 
   const tableData = data.map((fields) => {
+    const detailsPageUrl = isArchivedEnvironmentsRoute
+      ? joinPaths([
+          '/',
+          'projects',
+          String(projectId) as ':projectId',
+          'environments',
+          String(getResourceId(fields)) as ':resourceId',
+        ])
+      : joinPaths([
+          String(getResourceId(fields)) as ':resourceId',
+        ])
+
     const name = ResourceName({
       resourceType,
       name: getResourceName(fields),
-      detailsPageUrl: joinPaths([
-        String(getResourceId(fields)) as ':resourceId',
-      ]),
+      detailsPageUrl,
     })
 
     return {

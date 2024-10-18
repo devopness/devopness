@@ -52,6 +52,8 @@ type UseResourceListProps = {
     | Omit<string, UseResourceListResourceType>
   page: number | null
   options?: SWRConfiguration<ResourceHook>
+  /** Control if the resource list should show archived or active resources, by default shows active resources */
+  isArchived?: boolean
 } & {
   [param in Extract<
     Params,
@@ -77,6 +79,7 @@ const useResourceList = ({
   networkId,
   page,
   options,
+  isArchived,
 }: UseResourceListProps) => {
   const currentPage = page ?? undefined
   const checkResource = <Success extends any>(
@@ -111,6 +114,7 @@ const useResourceList = ({
     projectId: checkResource(resourceType, 'environments', projectId),
     page: currentPage,
     options: options as Parameters<typeof useEnvironments>[0]['options'],
+    getArchivedEnvironments: isArchived,
   })
   const networkRulesHook = useNetworkRules({
     environmentId: checkResource(resourceType, 'network-rules', environmentId),

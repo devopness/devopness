@@ -78,6 +78,12 @@ const paths = {
     },
   },
   environments: {
+    summary: {
+      archived: joinPaths([
+        ':resourceType',
+        'archived',
+      ]),
+    },
     actions: {
       summary: [
         joinPaths([

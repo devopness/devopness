@@ -1,6 +1,5 @@
 import { lazy } from 'react'
 
-const Summary = lazy(() => import('./Summary'))
 const Archive = lazy(() => import('./Archive'))
 const New = lazy(() =>
   import('./Mutate').then((module) => ({ default: module.MutateEnvironment }))
@@ -16,7 +15,6 @@ const Modules = lazy(() =>
 const Unarchive = lazy(() => import('./Unarchive'))
 
 export default {
-  Summary,
   Archive,
   New,
   Edit,

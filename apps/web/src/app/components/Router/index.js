@@ -441,6 +441,11 @@ function Router() {
                 Component={Resources.Summary}
                 fallback={<ViewDetailsLoading />}
               />
+              <RouteWrapper
+                path={paths.environments.summary.archived}
+                Component={Resources.Summary}
+                fallback={<ViewDetailsLoading />}
+              />
 
               <PrivateRouteWrapper
                 as={ProjectsWrapper}
@@ -449,11 +454,6 @@ function Router() {
                 <NotFound
                   default
                   subject="environments"
-                />
-                <RouteWrapper
-                  path="/archived"
-                  Component={Environments.Summary}
-                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
                 />
                 <RouteWrapper
                   path="add"

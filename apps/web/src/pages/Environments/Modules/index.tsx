@@ -1,6 +1,5 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef } from 'react'
 
-import Card from 'src/components/Card'
 import CardContainer from 'src/components/Container/Card'
 import {
   resourceTypePluralToHumanReadablePlural,
@@ -11,9 +10,6 @@ import {
   formatResourceTypePluralToSingular,
   environmentResourceTypePluralOptions,
 } from 'src/constants/resourceTypes'
-import type { IconType } from 'src/helpers/iconLoader'
-import iconLoader from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import { CardList } from 'src/pages/Projects/Dashboard'
@@ -32,24 +28,20 @@ function EnvironmentModulesPage({
   environmentId,
 }: EnvironmentModulesPageProps) {
   const { notifyWarning } = useNotifications()
-  const [
-    shouldNotify,
-    setShouldNotify,
-  ] = useState(true)
+  const shouldNotify = useRef(true)
   const { data: environment, isLoading } = useBreadcrumbState(
     useEnvironment(int(environmentId), {
       revalidateOnFocus: true,
       revalidateIfStale: true,
-      onSuccess: ({ data: environmentData }) => {
-        if (shouldNotify && environmentData.is_archived) {
-          notifyWarning(
-            'Environment Archived: This environment is currently in read-only mode. Unarchive to restore full access and functionalities'
-          )
-          setShouldNotify(false)
-        }
-      },
     })
   )
+
+  if (shouldNotify.current && environment?.is_archived) {
+    notifyWarning(
+      'Environment Archived: This environment is currently in read-only mode. Unarchive to restore full access and functionalities'
+    )
+    shouldNotify.current = false
+  }
 
   const pathToProjectEnvironment = useMemo(
     () =>
