@@ -31,6 +31,19 @@
     "eslint-plugin-import-helpers"
   ],
   "rules": {
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "src/components/Button"
+            ],
+            "message": "Please use @devopness/ui-react instead."
+          }
+        ]
+      }
+    ],
     "@typescript-eslint/consistent-type-imports": "warn",
     "arrow-spacing": "warn",
     "arrow-body-style": "warn",
