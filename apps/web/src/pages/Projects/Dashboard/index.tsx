@@ -31,6 +31,8 @@ const PROJECT_MODULES = [
   'roles',
 ] as const satisfies DevopnessResourceTypePlural[]
 
+const ICON_SIZE = 13
+
 type CardListProps = {
   data: (Pick<
     React.ComponentPropsWithoutRef<typeof Card>,
@@ -46,9 +48,8 @@ type CardListProps = {
 
 function CardList({ data, isLoadingCount }: CardListProps) {
   const indicatorElement = isLoadingCount
-    ? iconLoader('loading', 2, 'gray.600')
+    ? iconLoader('loading', ICON_SIZE, getColor('gray.600'))
     : undefined
-  const indicatorColor = isLoadingCount ? getColor('gray.600') : undefined
 
   return (
     <React.Fragment>
@@ -71,7 +72,6 @@ function CardList({ data, isLoadingCount }: CardListProps) {
             showViewButton
             showActionButton
             indicator={indicatorElement ?? indicator}
-            indicatorColor={indicatorColor}
             actionButton="add"
             hideSubtitle
             {...props}
