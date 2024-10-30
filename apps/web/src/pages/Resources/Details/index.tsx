@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react'
 
+import { Tabs } from '@devopness/ui-react'
 import { useStaticResourceType, useStaticPermissions } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 import { camelCase } from 'lodash'
@@ -12,7 +13,6 @@ import {
 } from './helpers'
 import { TabTableWrapper } from './styled'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import { ResourceTabs } from 'src/components/ResourceTabs'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import type {
@@ -788,7 +788,7 @@ function ResourceDetails() {
       },
   ].filter(
     Boolean as unknown as <T>(x: T | undefined | false) => x is T
-  ) satisfies React.ComponentPropsWithoutRef<typeof ResourceTabs>['data']
+  ) satisfies React.ComponentPropsWithoutRef<typeof Tabs>['data']
 
   const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
@@ -797,7 +797,7 @@ function ResourceDetails() {
   )
 
   return (
-    <ResourceTabs
+    <Tabs
       data={tabsData}
       currentTabIndex={tabAnchorIndex}
       onTabClick={({ index }) => {
