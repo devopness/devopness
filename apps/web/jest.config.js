@@ -1,6 +1,5 @@
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 module.exports = {
-  preset: 'ts-jest/presets/js-with-ts-esm',
   setupFilesAfterEnv: [
     '<rootDir>/tests/setupTests.ts',
   ],
@@ -12,6 +11,7 @@ module.exports = {
     'ts',
     'tsx',
   ],
+
   // TODO: refactor this to get paths from tsconfig.json, so we don't have to maintain them in two places
   // See: https://kulshekhar.github.io/ts-jest/docs/getting-started/paths-mapping
   // Task: https://devopness.atlassian.net/browse/DVN-13299
@@ -28,8 +28,17 @@ module.exports = {
   transform: {
     '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
       '<rootDir>config/fileTransformer.ts',
+    '^.+\\.(t|j)sx?$': [
+      'ts-jest',
+      {},
+    ],
   },
 
+  /**
+   * TODO: Update TypeScript to ^5.6 after this issue is resolved [ts-jest#4561](https://github.com/kulshekhar/ts-jest/issues/4561)
+   *
+   * On TypeScript 5.6.3, ts-jest fails to transform modules, and causes errors
+   */
   transformIgnorePatterns: [
     '<rootDir>/node_modules/(?!(cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|react-dnd|dnd-core|@react-dnd|react-dnd-html5-backend))',
   ],

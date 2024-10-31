@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
+import type { Cell } from 'react-table'
 
 import type { useStaticPermissions } from '@hooks/static'
 import { isEmpty } from 'lodash'
@@ -121,7 +122,16 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
             {
               accessor: 'options',
               Header: LOADING_TABLE_SCHEMA[1]['name'],
-              Cell: ({ value: options, row }) => (
+              Cell: ({
+                value: options,
+                row,
+              }: Pick<
+                Cell<
+                  (typeof tableData)[number],
+                  (typeof tableData)[number]['options']
+                >,
+                'value' | 'row'
+              >) => (
                 <Select
                   isMulti
                   key={row.original.resource_type}

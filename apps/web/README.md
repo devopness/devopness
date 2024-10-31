@@ -30,7 +30,7 @@ Build dev image with development tools similar to tech stack used in CI/CD:
 # just build the dev image. Once this succeeds an image will be available
 # with dependencies already installed in `node_modules` folder
 # P.S.: if you host OS is different from container OS, the `node_modules`
-# in your host will be updated by `yarn` to use container OS versions of
+# in your host will be updated by `npm` to use container OS versions of
 # all packages
 make build
 ```
@@ -61,16 +61,12 @@ make dev
 
 # Setup and run in local machine with Node.js, without Docker
 
-- In a terminal window, run `yarn -v` and `node -v` to make sure you have the latest stable versions of Yarn and Node.js® installed. If any of those commands are not available, execute the steps below to install them:
+- In a terminal window, run `node -v` to make sure you have the latest stable versions of Node.js® installed. If the command is not available, execute the steps below:
+  - To install Node.js®, see https://nodejs.org/en/download/package-manager;
   - Then, configure `nodejs` using `npm`, and check the version installed using `node -v`;
-  - And last, install the package [`yarn`](https://yarnpkg.com/getting-started/install);
-  - In macOS system homebrew can be used:
-  ```
-  brew install yarn
-  ```
 - Clone this repo;
 - In the project root folder:
-  - Run `yarn install` in order to install all dependencies;
+  - Run `npm install` in order to install all dependencies;
   - Copy the contents of the `.env.example` file to a new `.env` file;
 - In the `.env` file, set the URL of the API server to be used by your instance of this web app.
 
@@ -84,21 +80,21 @@ DEVOPNESS_URL_API="https://staging-api.devopness.com"
 
 ## Useful commands
 
-### yarn start
+### npm run start
 
 Start the project as a `Node.js®` app in development mode.
 
-### yarn build
+### npm run build
 
 Build the application assets in production mode, without starting it.
 
-### yarn serve
+### npm run serve
 
 Start a local server loading the pre-built assets and serve the app as a static HTML site.
 
 After the app has been started, open a web browser and navigate to `http://localhost:9000`.
 
-> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json` or run command with port param example: `yarn start -p 9999`.
+> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json` or run command with port param example: `npm run start -- -p 9999`.
 
 ## Code style:
 
@@ -370,3 +366,99 @@ Before you start reporting issues or committing new features and bug fixes, plea
 ---
 
 Have a nice coding! 😎
+
+### I want to contribute to this repo, any suggestions? 💡
+
+We currently have outdated dependencies that need to be updated, and force us to use `--legacy-peer-deps` flag when installing dependencies because of peer dependencies versions being incompatible, see [.npmrc](./.npmrc).
+
+Below are listed some tech debts related to those dependencies
+
+Look for #good-first-issue or emoji :mango: for beginner contributor friendly tasks
+
+#### Material UI v4 (`@material-ui/core`)
+
+1. [Migrate components](src/components/README.md) below:
+  1. [Dropdown](src/components/Dropdown/index.tsx) - [DVN-16437](https://devopness.atlassian.net/browse/DVN-16437)
+  1. [MaterialCheckbox](src/components/MaterialCheckbox/index.tsx) - [DVN-16526](https://devopness.atlassian.net/browse/DVN-16526)
+  1. [Popover](src/components/Popover/index.tsx) - [DVN-16436](https://devopness.atlassian.net/browse/DVN-16436)
+  1. [Radio](src/components/Radio/index.ts) - [DVN-16516](https://devopness.atlassian.net/browse/DVN-16516)
+1. Update Material UI library from v4 to v6
+  1. [Material UI v4 to v5 migration](https://mui.com/material-ui/migration/migration-v4)
+  1. [Material UI v5 to v6 upgrade](https://mui.com/material-ui/migration/upgrade-to-v5)
+
+#### Reach Router (`@reach/router`)
+
+[Migrate to React Router](https://reactrouter.com/en/main/upgrading/reach) - [DVN-11440](https://devopness.atlassian.net/browse/DVN-11440)
+
+1. Migrate pages below to read data from hooks instead of props [1]
+  1. [`src/pages/404/index.tsx`](src/pages/404/index.tsx)
+  1. [`src/pages/CronJobs/Mutate/index.tsx`](src/pages/CronJobs/Mutate/index.tsx)
+  1. [`src/pages/Environments/Archive/index.tsx`](src/pages/Environments/Archive/index.tsx)
+  1. [`src/pages/Environments/Modules/index.tsx`](src/pages/Environments/Modules/index.tsx)
+  1. [`src/pages/Environments/Summary/index.tsx`](src/pages/Environments/Summary/index.tsx)
+  1. [`src/pages/Environments/Unarchive/index.tsx`](src/pages/Environments/Unarchive/index.tsx)
+  1. [`src/pages/Pipelines/Edit/index.tsx`](src/pages/Pipelines/Edit/index.tsx)
+  1. [`src/pages/Pipelines/New/index.tsx`](src/pages/Pipelines/New/index.tsx)
+  1. [`src/pages/Pipelines/Steps/New/index.tsx`](src/pages/Pipelines/Steps/New/index.tsx)
+  1. [`src/pages/Pipelines/Steps/Summary/index.tsx`](src/pages/Pipelines/Steps/Summary/index.tsx)
+  1. [`src/pages/Profile/BillingAndPlans/Summary/index.tsx`](src/pages/Profile/BillingAndPlans/Summary/index.tsx)
+  1. [`src/pages/Projects/Edit/index.tsx`](src/pages/Projects/Edit/index.tsx)
+  1. [`src/pages/Resources/Remove/index.tsx`](src/pages/Resources/Remove/index.tsx)
+  1. [`src/pages/Servers/Setup/index.tsx`](src/pages/Servers/Setup/index.tsx)
+  1. [`src/pages/Subnets/RedirectToDetails/index.tsx`](src/pages/Subnets/RedirectToDetails/index.tsx)
+1. Add `<LocationProvider/>` to App root on [`src/index.tsx#App`](src/index.tsx) [2] (read more )
+1. Install React Router v6
+
+```bash
+npm install react-router@6 react-router-dom@6
+```
+
+4. Replace `<LocationProvider/>` with `<BrowserRouter/>`
+1. Update Router [`src/app/components/Router/index.js`](src/app/components/Router/index.js)
+  1. FROM: `Router` TO: `Routes` [3]
+  1. FROM: `default` TO: `path="*"` [4]
+1. Update `<Redirect />` navigation component source
+  1. FROM: `reach/router` TO: [`src/utils/router-redirect.tsx`](src/utils/router-redirect.tsx) [5]
+
+[1] https://reactrouter.com/en/main/upgrading/reach#update-route-components-to-use-hooks
+[2] https://reactrouter.com/en/main/upgrading/reach#add-a-locationprovider
+[3] https://reactrouter.com/en/main/upgrading/reach#update-router-to-routes
+[4] https://reactrouter.com/en/main/upgrading/reach#update-default-route-prop
+[5] https://reactrouter.com/en/main/upgrading/reach#redirect-redirectto-isredirect
+
+#### React Breakpoints (`react-breakpoints`) :mango: #good-first-issue
+
+Migrate [Cover component](src/components/Cover/index.tsx) - [DVN-16530](https://devopness.atlassian.net/browse/DVN-16530)
+
+[Learn how to migrate components here](src/components/README.md)
+
+#### Storybook (@storybook/...)
+
+Remove storybook dependencies, configuration and scripts after all components are migrated over to open source repo
+
+[Learn more about component migration here](src/components/README.md)
+
+#### React Select v4 (`react-select`)
+
+1. [Upgrade React Select v4 to v5](https://react-select.com/upgrade#from-v4-to-v5)
+1. Migrate components [Select](src/components/Forms/Select/index.tsx) and [SelectCustom](src/components/Forms/SelectCustom/index.tsx) - [DVN-16494](https://devopness.atlassian.net/browse/DVN-16494)
+  1. [Learn how to migrate components here](src/components/README.md)
+
+#### React Hook Form v6 (`react-hook-forms`)
+
+1. Install React Hook Form v7
+
+```bash
+npm install react-hook-form@7
+```
+
+1. Fix Breaking Changes
+  1. See [Migration Guide v6 to v7](https://legacy.react-hook-form.com/migrate-v6-to-v7/)
+
+See [DVN-13138](https://devopness.atlassian.net/browse/DVN-13138)
+
+#### React CSS Loaders (`react-css-loaders`) :mango: #good-first-issue
+
+1. Migrate [PageLoader component](src/app/components/core/Loader/PageLoader.js) - [DVN-16540](https://devopness.atlassian.net/browse/DVN-16540)
+  1. [Learn how to migrate components here](src/components/README.md)
+1. Remove `react-css-loaders` dependency and related local files
