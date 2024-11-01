@@ -76,6 +76,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
+    "@parcel/resolver-glob": "^2.12.0",
     "@storybook/addon-actions": "^6.5.13",
     "@storybook/addon-controls": "6.5.13",
     "@storybook/addon-docs": "^6.5.13",

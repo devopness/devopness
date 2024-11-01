@@ -4,16 +4,5 @@
     "@parcel/resolver-glob",
     "parcel-resolver-storybook",
     "..."
-  ],
-  "transformers": {
-    "*.{js,mjs,jsm,jsx,es6,cjs,ts,tsx}": [
-      "@parcel/transformer-js",
-      "@parcel/transformer-react-refresh-wrap"
-    ]
-  },
-  "validators": {
-    "*.{ts,tsx}": [
-      "@parcel/validator-typescript"
-    ]
-  }
+  ]
 }
