@@ -37,7 +37,8 @@
         "patterns": [
           {
             "group": [
-              "src/components/Button"
+              "src/components/Button",
+              "src/components/Tooltip"
             ],
             "message": "Please use @devopness/ui-react instead."
           }

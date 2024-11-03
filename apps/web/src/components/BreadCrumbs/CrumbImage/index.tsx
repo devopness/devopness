@@ -1,8 +1,8 @@
 import React, { memo } from 'react'
 
+import { TooltipMuiV4 } from '../Tooltip/styled'
 import { Container, NodeContent, ContentImage } from './styled'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
-import Tooltip from 'src/components/Tooltip'
 import { getColor } from 'src/helpers/theme'
 
 export enum ImageThemes {
@@ -26,13 +26,13 @@ interface CrumbImageProps {
   imageOnClick(): void
 }
 
-const CrumbImage = ({
+function CrumbImage({
   imageOnClick,
   theme,
   animationHideAndResizeImage = false,
-}: CrumbImageProps) => {
+}: CrumbImageProps) {
   return animationHideAndResizeImage ? (
-    <Tooltip
+    <TooltipMuiV4
       title="All projects"
       placement="bottom-end"
     >
@@ -56,7 +56,7 @@ const CrumbImage = ({
           stroke={getColor('slate.300')}
         />
       </Container>
-    </Tooltip>
+    </TooltipMuiV4>
   ) : (
     <Container
       id="container-crumb"

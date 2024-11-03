@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import type { RenderedCrumbProps } from '../index'
+import { TooltipMuiV4 } from '../Tooltip/styled'
 import {
   Container,
   NodeContent,
@@ -16,7 +17,6 @@ import {
 import type { DropdownOption } from 'src/components/Dropdown'
 import Dropdown, { Variation } from 'src/components/Dropdown'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
-import Tooltip from 'src/components/Tooltip'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
@@ -175,7 +175,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
     >
       <Wrapper>
         <NodeContentContainer>
-          <Tooltip
+          <TooltipMuiV4
             title={getTooltipTitle && getTooltipTitle(crumb?.label as string)}
           >
             <NodeContent
@@ -234,7 +234,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
                 </motion.div>
               </AnimatePresence>
             </NodeContent>
-          </Tooltip>
+          </TooltipMuiV4>
           {crumbValue.list.length > 0 && (
             <ContentIconArrow
               id="content-icon-arrow"
