@@ -22,7 +22,6 @@ import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined } from 'src/utils/type-guards'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -107,6 +106,7 @@ function DeploymentsSummary() {
             <Status
               status={deploy.status}
               statusHumanReadable={deploy.status_human_readable}
+              statusReasonHumanReadable={deploy.status_reason_human_readable}
             />
           ) : (
             <Fragment>—</Fragment>

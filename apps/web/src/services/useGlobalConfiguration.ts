@@ -15,8 +15,7 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from 'src/helpers/cookie'
-import { useNotifications } from 'src/hooks/notification'
-import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
+import { useEventListener } from 'src/hooks/useEventListener'
 import { useAuth } from 'src/redux/auth'
 import { resetState } from 'src/redux/constants'
 import { users } from 'src/services/devopness'
@@ -50,9 +49,10 @@ type CacheHook = {
 
 type UseGlobalConfig = () => SWRConfiguration
 export const useGlobalConfig: UseGlobalConfig = () => {
-  const { notifyError } = useNotifications()
   const { setIsLogged, logout } = useAuth()
-  const { data: isProjectOwner } = useIsProjectOwner()
+  const { dispatchEvent: dispatchPaymentRequiredEvent } = useEventListener(
+    '@devopness-402-API-Error'
+  )
   const { profile } = useProfile()
   const { cache, mutate } = useSWRConfig()
   const callCache = cache as CacheHook
@@ -66,15 +66,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   ])
 
   const clearGlobalCache = () => mutate(() => true, undefined, false)
-  const paymentRequiredAction = () => {
-    if (isProjectOwner) {
-      navigate('/profile/billing')
-    } else {
-      notifyError(
-        'Insufficient credits assigned to this project to continue with the operation'
-      )
-    }
-  }
+
   return {
     onErrorRetry: (error, key, config, revalidate, { retryCount }) => {
       if (error.status === 404) return
@@ -96,12 +88,12 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         return swr
       },
     ],
-    onError: ({ status }) => {
+    onError: ({ status, message }) => {
       const isUnauthenticated = status === 401
       const isNotfound = status === 404
       const isPaymentRequired = status === 402
       if (isNotfound) return navigate('/404')
-      if (isPaymentRequired) return paymentRequiredAction()
+      if (isPaymentRequired) return dispatchPaymentRequiredEvent({ message })
 
       const setIsRefreshingToken = (isRefreshingToken: boolean) => {
         setCookie(

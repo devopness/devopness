@@ -7,6 +7,7 @@ import path from 'path'
 
 import Avatar from '../wrappers/RouterNavigate/Avatar'
 import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
+import { UpgradePlanBanner } from './UpgradePlanBanner'
 import { useActions } from 'src/app/redux/actions'
 import { useProfile } from 'src/app/redux/profile'
 import BreadCrumbs from 'src/components/BreadCrumbs'
@@ -333,7 +334,10 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
         />
       </Nav>
       <Suspense fallback={<LoadStarship />}>
-        <PageContainer>{children}</PageContainer>
+        <PageContainer>
+          <UpgradePlanBanner />
+          {children}
+        </PageContainer>
       </Suspense>
       <Footer>
         <Img

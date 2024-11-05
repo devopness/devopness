@@ -34,7 +34,7 @@
     "tsc-project": "tsc"
   },
   "dependencies": {
-    "@devopness/sdk-js": "~2.144.0",
+    "@devopness/sdk-js": "~2.147.0",
     "@devopness/ui-react": "^2.146.0",
     "@material-ui/core": "^4.12.4",
     "@reach/router": "^1.3.3",

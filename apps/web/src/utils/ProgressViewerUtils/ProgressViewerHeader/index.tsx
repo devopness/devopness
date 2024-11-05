@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 
@@ -12,10 +12,7 @@ import {
 } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
-import useAction from 'src/services/hooks/action'
+import type { useAction } from 'src/services/hooks/action'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -42,7 +39,8 @@ const getModuleIcon = (
     : MODULE_ICONS.application
 
 interface ProgressViewerHeaderProps {
-  actionId: string
+  action: ReturnType<typeof useAction>['data']
+  isLoading: ReturnType<typeof useAction>['isLoading']
 }
 
 const buildModuleSubDescription = (
@@ -50,42 +48,10 @@ const buildModuleSubDescription = (
   actionTypeHumanReadable: string
 ) => `${moduleName}: ${actionTypeHumanReadable}`
 
-function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
-  const [
-    pollData,
-    setPollData,
-  ] = useState(true)
-  const { navigate, location } = useLocation()
-  const { notifyError403 } = useNotifications()
-  const { openedAction, isLoading } = useBreadcrumbState(
-    useAction(actionId, {
-      refreshInterval: pollData ? 10000 : 0,
-      refreshWhenHidden: pollData,
-      onError: (error) => {
-        const isUnauthorizedAction = error.status === 403
-        if (isUnauthorizedAction) {
-          const hasValidHistory = location?.state?.previous_href
-          hasValidHistory ? navigate(-1) : navigate('/projects')
-          notifyError403(error)
-        }
-      },
-    })
-  )
-  const { Failed, Completed } = SdkModels.ActionStatus
-
-  useEffect(() => {
-    if (!isDefined(openedAction)) return
-
-    const isActionFinished = [
-      Failed,
-      Completed,
-    ].includes(openedAction.status)
-    setPollData(!isActionFinished)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    openedAction?.status,
-  ])
-
+function ProgressViewerHeader({
+  action: openedAction,
+  isLoading,
+}: ProgressViewerHeaderProps) {
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
       actionTypeHumanReadable: openedAction?.type_human_readable || '',
@@ -96,6 +62,8 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
       environmentName: openedAction?.environment?.name || '',
       status: openedAction?.status || SdkModels.ActionStatus.Pending,
       statusHumanReadable: openedAction?.status_human_readable || 'Pending',
+      statusReasonHumanReadable:
+        openedAction?.status_reason_human_readable || '',
       startedAt: formatDateTime(openedAction?.started_at),
       triggeredBy: openedAction?.triggered_from?.name || '',
       successCounter: openedAction?.summary?.targets.completed || 0,
@@ -143,6 +111,7 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
       environmentName={progressViewerHeader.environmentName}
       status={progressViewerHeader.status}
       statusHumanReadable={progressViewerHeader.statusHumanReadable}
+      statusReasonHumanReadable={progressViewerHeader.statusReasonHumanReadable}
       startedAt={progressViewerHeader.startedAt}
       triggeredBy={progressViewerHeader.triggeredBy}
       successCounter={progressViewerHeader.successCounter}
@@ -154,5 +123,4 @@ function ProgressViewerHeader({ actionId }: ProgressViewerHeaderProps) {
   )
 }
 
-export default ProgressViewerHeader
-export { buildModuleSubDescription, getModuleIcon }
+export { ProgressViewerHeader, buildModuleSubDescription, getModuleIcon }

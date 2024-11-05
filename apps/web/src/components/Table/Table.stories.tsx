@@ -587,42 +587,49 @@ const STATUS_CONTENTS: Record<`${SdkModels.ActionStatus}`, ReactElement> = {
     <Status
       status="queued"
       statusHumanReadable="Queued"
+      statusReasonHumanReadable=""
     />
   ),
   pending: (
     <Status
       status="pending"
       statusHumanReadable="Pending"
+      statusReasonHumanReadable=""
     />
   ),
   'in-progress': (
     <Status
       status="in-progress"
       statusHumanReadable="In Progress"
+      statusReasonHumanReadable=""
     />
   ),
   completed: (
     <Status
       status="completed"
       statusHumanReadable="Completed"
+      statusReasonHumanReadable=""
     />
   ),
   failed: (
     <Status
       status="failed"
       statusHumanReadable="Failed"
+      statusReasonHumanReadable=""
     />
   ),
   waiting: (
     <Status
       status="waiting"
       statusHumanReadable="Waiting"
+      statusReasonHumanReadable=""
     />
   ),
   skipped: (
     <Status
       status="skipped"
       statusHumanReadable="Skipped"
+      statusReasonHumanReadable=""
     />
   ),
 }

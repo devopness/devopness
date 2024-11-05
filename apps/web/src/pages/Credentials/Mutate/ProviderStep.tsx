@@ -6,21 +6,27 @@ import { Text, Label } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useCredential } from 'src/services/hooks/credentials'
+import type { Unwrap } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 type ProviderStepFormData = {
   provider_type: NonNullable<
     ReturnType<typeof useCredential>['data']
   >['provider_type']
-  provider: OptionProps<string>
+  provider: OptionProps<
+    NonNullable<ReturnType<typeof useCredential>['data']>['provider']['code']
+  >
 }
 
 type ProviderStepProps = {
   credential: ReturnType<typeof useCredential>['data']
   providers: Array<
-    React.ComponentPropsWithoutRef<typeof RadioInput>['data'][number] & {
-      credential_type: ProviderStepFormData['provider_type']
-    }
+    Unwrap<
+      React.ComponentPropsWithoutRef<typeof RadioInput>['data'][number] & {
+        value: ProviderStepFormData['provider']['value']
+        credential_type: ProviderStepFormData['provider_type']
+      }
+    >
   >
 }
 

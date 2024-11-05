@@ -10,9 +10,14 @@ import { typedMemo } from 'src/utils/type-guards'
 interface StatusProps {
   status: `${SdkModels.ActionStatus}`
   statusHumanReadable: string
+  statusReasonHumanReadable: string
 }
 
-function Status({ status, statusHumanReadable }: StatusProps) {
+function Status({
+  status,
+  statusHumanReadable,
+  statusReasonHumanReadable,
+}: StatusProps) {
   const icon = {
     name: actionStatusToIcon[status],
     color: getColor(actionStatusToColor[status]),
@@ -22,6 +27,9 @@ function Status({ status, statusHumanReadable }: StatusProps) {
     <DetailsContent
       value={statusHumanReadable}
       icon={icon}
+      tooltip={{
+        value: statusReasonHumanReadable,
+      }}
     />
   )
 }

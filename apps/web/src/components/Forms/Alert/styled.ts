@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 
 import { getColor, getFont } from 'src/helpers/theme'
+import type { AlertProps } from '.'
 
 type StyledProps = {
   type: string
@@ -39,15 +40,15 @@ const handleBackgroundColor = (typeAlert: string) => {
   }
 }
 
-export const Wrapper = styled.div`
+const Wrapper = styled.div<Pick<AlertProps, 'noPadding'>>`
   display: flex;
   align-items: center;
   width: 100%;
-  padding-top: 42px;
-  padding-bottom: 20px;
+  padding-top: ${(props) => (!!props.noPadding ? '' : '42px')};
+  padding-bottom: ${(props) => (!!props.noPadding ? '' : '20px')};
 `
 
-export const WrapperContent = styled.div<StyledProps>`
+const StyledContent = styled.div<StyledProps>`
   display: flex;
   align-items: center;
   width: 100%;
@@ -58,7 +59,7 @@ export const WrapperContent = styled.div<StyledProps>`
   padding: 9px 15px 8px;
 `
 
-export const Icon = styled.div<StyledProps>`
+const StyledIcon = styled.div<StyledProps>`
   height: 13px;
   width: 13px;
   padding: 0px;
@@ -66,10 +67,21 @@ export const Icon = styled.div<StyledProps>`
   color: ${(props) => handleIconColor(props.type)};
 `
 
-export const Label = styled.label`
+const StyledLabel = styled.label<{ fullWidth?: boolean }>`
   color: ${getColor('blue.950')};
   font-family: ${getFont('roboto')};
   font-size: 13px;
   letter-spacing: 0;
   line-height: 1.5;
+  white-space: pre-wrap;
+  ${(props) => (props.fullWidth ? 'width: 100%;' : '')}
 `
+
+const LabelContentWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+`
+
+export { Wrapper, StyledContent, StyledIcon, StyledLabel, LabelContentWrapper }

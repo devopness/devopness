@@ -62,6 +62,20 @@ export const FirstLine = styled.div<StatusProps>`
 `
 
 export const SecondLine = styled.div<StatusProps>`
+  display: grid;
+  align-items: center;
+  min-height: 42px;
+  color: ${getColor('blue.800')};
+  font-size: 13px;
+  padding: 0 30px;
+  background-color: ${(props) => getCellColor(props.status)};
+  border-bottom-color: ${(props) => getBorderColor(props.status)};
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  transition: all ease 0.4s;
+`
+
+export const ThirdLine = styled.div<StatusProps>`
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;

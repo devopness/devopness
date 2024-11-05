@@ -3,13 +3,15 @@ import { useState } from 'react'
 import type { SdkExceptions, ApiResponse } from '@devopness/sdk-js'
 
 import { useNotifications } from 'src/hooks/notification'
+import { useEventListener } from 'src/hooks/useEventListener'
 import useLocation from 'src/hooks/useLocation'
-import { useAuth } from 'src/redux/auth'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isValidAction } from 'src/utils/type-guards'
 
 export const useHandleApiMutate = () => {
-  const { requireUserPayment } = useAuth()
+  const { dispatchEvent: dispatchPaymentRequiredEvent } = useEventListener(
+    '@devopness-402-API-Error'
+  )
   const [
     isMutating,
     setIsMutating,
@@ -54,7 +56,8 @@ export const useHandleApiMutate = () => {
         return callbackSuccess(response)
       } catch (error) {
         if ((error as any)?.status === 402) {
-          return requireUserPayment({ isPaymentRequired: true })
+          dispatchPaymentRequiredEvent({ message: (error as any)?.message })
+          return
         }
         return callbackError(error as SdkExceptions.ApiError<unknown>)
       } finally {

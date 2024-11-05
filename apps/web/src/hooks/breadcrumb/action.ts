@@ -14,39 +14,36 @@ import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { usePrevious } from 'src/hooks/usePrevious'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
-import useAction from 'src/services/hooks/action'
+import { useAction } from 'src/services/hooks/action'
 import useProfile from 'src/services/hooks/profile'
+import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 
-const handleGetActionLabel = (action: SdkModels.Action) => {
-  const actionResource = action.resource
+const handleGetActionLabel = (action: SdkModels.Action | undefined) => {
+  const actionResource = action?.resource
 
-  if (actionResource.data) {
+  if (actionResource?.data) {
     return actionResource.data.name
   }
 
-  return actionResource.type_human_readable
+  return actionResource?.type_human_readable
 }
 
 const getActionBreadcrumb = (
   openedAction: SdkModels.Action | undefined,
   profileId: number | undefined
 ) => {
-  if (
-    !isDefined(openedAction) ||
-    !isDefined(openedAction.project) ||
-    !isDefined(openedAction.environment)
-  )
-    return undefined
-
   const navigateBasePathEnvironment =
-    `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}` as '/projects/:projectId/environments/:environmentId'
+    isDefined(openedAction?.project) && isDefined(openedAction.environment)
+      ? (`/projects/${openedAction.project.id}/environments/${openedAction.environment.id}` as '/projects/:projectId/environments/:environmentId')
+      : undefined
 
-  const actionTypeRemove = openedAction.type === SdkModels.ActionType.Remove
+  const actionTypeRemove = openedAction?.type === SdkModels.ActionType.Remove
 
-  const resourceTypeHumanReadable = openedAction.resource.type_human_readable
+  const resourceTypeHumanReadable =
+    openedAction?.resource.type_human_readable ?? 'Resource'
   // Add 's' to resource type to make it plural
   // TODO: set values dynamically using `resource_type_human_readable_plural`
   // returned by API endpoint `GET /static/resource-types`
@@ -56,36 +53,46 @@ const getActionBreadcrumb = (
     [
       'deployment',
     ] as unknown as TypeGuardReadonlyArray<'deployment'>
-  ).includes(openedAction.resource.type)
+  ).includes(openedAction?.resource.type)
     ? 'application'
-    : openedAction.resource.type
-  const resourceTypePlural = `${resourceType}s` as const
+    : openedAction?.resource.type
+  const resourceTypePlural = isDefined(resourceType)
+    ? (`${resourceType}s` as const)
+    : undefined
 
   const handleGetDropdownOptions = () => [
     {
       label: `All ${resourceTypeHumanReadablePlural}`,
-      onClick: navigateTo(
-        joinPaths([
-          navigateBasePathEnvironment,
-          resourceTypePlural,
-        ])
-      ),
+      onClick:
+        isDefined(navigateBasePathEnvironment) && isDefined(resourceTypePlural)
+          ? navigateTo(
+              joinPaths([
+                navigateBasePathEnvironment,
+                resourceTypePlural,
+              ])
+            )
+          : undefined,
     },
     {
       label: `Add ${resourceTypeHumanReadable}`,
-      onClick: navigateTo(
-        joinPaths([
-          navigateBasePathEnvironment,
-          resourceTypePlural,
-          'add',
-        ])
-      ),
+      onClick:
+        isDefined(navigateBasePathEnvironment) && isDefined(resourceTypePlural)
+          ? navigateTo(
+              joinPaths([
+                navigateBasePathEnvironment,
+                resourceTypePlural,
+                'add',
+              ])
+            )
+          : undefined,
     },
   ]
 
   const navigateCrumbSettings = getCrumbConfigurationOption(
-    `${openedAction.resource.type}s` as const,
-    openedAction.resource
+    isDefined(openedAction)
+      ? (`${openedAction.resource.type}s` as const)
+      : undefined,
+    openedAction?.resource
   )
 
   const handleBreadCrumbNavigateTo = () =>
@@ -93,65 +100,82 @@ const getActionBreadcrumb = (
       `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
     )
 
-  const isProjectOwner = openedAction.project.created_by_user.id === profileId
+  const isProjectOwner = openedAction?.project?.created_by_user.id === profileId
 
   const profileBreadcrumb = getProfileBreadcrumb({
-    ownerName: openedAction.project.created_by_user.name,
+    ownerName: openedAction?.project?.created_by_user.name ?? 'Project Owner',
     isProjectOwner,
   })
 
   return {
     regex: '/actions/[0-9]+[/]?$',
     meta: {
-      breadcrumbs: [
-        profileBreadcrumb || [],
-        {
-          badge: {
-            bgColor: getMiniCardBackground(openedAction.project.id),
-          },
-          label: `${openedAction.project.name}`,
-          list: [],
-          onClick: isProjectOwner
-            ? navigateTo(`/projects/${openedAction.project.id}/`)
-            : navigateTo(`/projects/${openedAction.project.id}/environments/`),
-        },
-        {
-          label: `${openedAction.environment.name}`,
-          list: [],
-          icon: {
-            name: 'cubes',
-            bgColor: getColor('orange.600'),
-          },
-          onClick: navigateTo(
-            `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`
-          ),
-        },
-        {
-          label: navigateCrumbSettings.label,
-          list: navigationModuleOptions(
-            String(openedAction.project.id),
-            String(openedAction.environment.id)
-          ),
-          onClick: handleBreadCrumbNavigateTo(),
-          icon: navigateCrumbSettings.icon,
-        },
-      ],
-      subcrumbs: [
-        {
-          label: handleGetActionLabel(openedAction),
-          list: handleGetDropdownOptions(),
-          link: actionTypeRemove
-            ? undefined
-            : {
-                url: joinPaths([
-                  navigateBasePathEnvironment,
-                  navigateCrumbSettings.navigationPath,
-                  String(openedAction.resource.id) as ':resourceId',
-                ]),
+      breadcrumbs:
+        isDefined(openedAction) &&
+        isDefined(openedAction.project) &&
+        isDefined(openedAction.environment)
+          ? [
+              profileBreadcrumb,
+              {
+                badge: {
+                  bgColor: getMiniCardBackground(openedAction.project.id),
+                },
+                label: `${openedAction.project.name}`,
+                list: [],
+                onClick: isProjectOwner
+                  ? navigateTo(`/projects/${openedAction.project.id}/`)
+                  : navigateTo(
+                      `/projects/${openedAction.project.id}/environments/`
+                    ),
               },
-        },
-        { label: `#${openedAction.id}`, list: [] },
-      ],
+              {
+                label: `${openedAction.environment.name}`,
+                list: [],
+                icon: {
+                  name: 'cubes',
+                  bgColor: getColor('orange.600'),
+                },
+                onClick: navigateTo(
+                  `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`
+                ),
+              },
+              {
+                label: navigateCrumbSettings.label,
+                list: navigationModuleOptions(
+                  String(openedAction.project.id),
+                  String(openedAction.environment.id)
+                ),
+                onClick: handleBreadCrumbNavigateTo(),
+                icon: navigateCrumbSettings.icon,
+              },
+            ]
+          : [],
+      subcrumbs: isDefined(openedAction)
+        ? [
+            {
+              label: handleGetActionLabel(openedAction) ?? '',
+              list: handleGetDropdownOptions(),
+              link:
+                actionTypeRemove ||
+                !isDefined(navigateBasePathEnvironment) ||
+                !isDefined(openedAction)
+                  ? undefined
+                  : {
+                      url: joinPaths([
+                        navigateBasePathEnvironment,
+                        navigateCrumbSettings.navigationPath,
+                        String(openedAction.resource.id) as ':resourceId',
+                      ]),
+                    },
+            },
+            { label: `#${openedAction?.id}`, list: [] },
+          ]
+        : [
+            {
+              label: 'Action',
+              list: [],
+            },
+          ],
       breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
     },
   } as const satisfies Route
@@ -159,7 +183,10 @@ const getActionBreadcrumb = (
 
 const useActionBreadcrumb = ({ actionId }: Params) => {
   const { profile } = useProfile(breadcrumbFetchOptions)
-  const { openedAction: action } = useAction(actionId, breadcrumbFetchOptions)
+  const { openedAction: action } = useAction(
+    int(actionId),
+    breadcrumbFetchOptions
+  )
   const { setBreadcrumb } = useBreadcrumb()
   const previousActionStatus = usePrevious(action?.status)
 

@@ -5,7 +5,11 @@ const Summary = lazy(() =>
     default: module.ActionsSummary,
   }))
 )
-const Details = lazy(() => import('./Details'))
+const Details = lazy(() =>
+  import('./Details').then((module) => ({
+    default: module.ActionDetails,
+  }))
+)
 
 export default {
   Summary,

@@ -31,7 +31,7 @@ import type { Icon } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 import { useLog } from 'src/redux/log'
-import useActions from 'src/services/hooks/action'
+import type { useAction } from 'src/services/hooks/action'
 import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
@@ -41,7 +41,7 @@ const DEFAULT_TARGET_ICON: Icon = 'server'
 const DEFAULT_TARGET_COLOR: Color = 'purple.800'
 
 interface ProgressViewerTableProps {
-  actionId: string
+  action: ReturnType<typeof useAction>['data']
 }
 
 enum RowTypes {
@@ -190,7 +190,9 @@ function Timer(
   )
 }
 
-function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
+function ProgressViewerTable({
+  action: openedAction,
+}: ProgressViewerTableProps) {
   const [
     actionLogStorage,
     setActionLogStorage,
@@ -199,8 +201,6 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
     actionStatus,
     setActionStatus,
   ] = useState<SdkModels.ActionStatus>()
-
-  const { openedAction } = useActions(actionId)
 
   const hasRelatedActions =
     !!openedAction?.parent || (openedAction?.children.length ?? 0) > 0
@@ -213,18 +213,17 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
         ({ actionTargetId, actionStepOrder, actionLogActionId }) =>
           actionTargetId === targetId &&
           actionStepOrder === stepOrder &&
-          actionLogActionId === Number(actionId)
+          actionLogActionId === openedAction?.id
       )
 
       return actionLog || null
     },
     [
       actionLogStorage,
-      actionId,
+      openedAction,
     ]
   )
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleFetchActionStepLog = (
     targetId: number,
     actionStepOrder: number
@@ -234,7 +233,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
       actionStepOrder
     )
     if (actionLogStep === null && !openedActionStepLog.loading) {
-      fetchActionStepLog(parseInt(actionId), targetId, actionStepOrder)
+      fetchActionStepLog(openedAction?.id, targetId, actionStepOrder)
     }
   }
 
@@ -247,7 +246,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
           return [
             ...actionLogStorage,
             {
-              actionLogActionId: Number(actionId),
+              actionLogActionId: Number(openedAction?.id),
               actionTargetId: target.id,
               actionStepOrder: step.order,
               actionLogOutput: step?.output || '',
@@ -354,7 +353,7 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
               },
               rowType: RowTypes.Row,
               order: null,
-              tableId: actionId,
+              tableId: openedAction?.id.toString(),
             }
 
             if (stepsTarget.length === 1) {
@@ -475,6 +474,9 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
               statusHumanReadable={
                 failedStatus.values.status.statusHumanReadable
               }
+              statusReasonHumanReadable={
+                failedStatus.values.status.statusReasonHumanReadable
+              }
             />
           )
 
@@ -482,6 +484,9 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
           <Status
             status={data.row.values.status.key}
             statusHumanReadable={data.row.values.status.statusHumanReadable}
+            statusReasonHumanReadable={
+              data.row.values.status.statusReasonHumanReadable
+            }
           />
         ) : (
           <CellWrapper value={EMPTY_CONTENT} />
@@ -618,5 +623,4 @@ function ProgressViewerTable({ actionId }: ProgressViewerTableProps) {
   )
 }
 
-export default ProgressViewerTable
-export { Timer }
+export { ProgressViewerTable, Timer }

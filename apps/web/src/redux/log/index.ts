@@ -19,7 +19,7 @@ export const useLog = () => {
       dispatch(actionCreators.fetchActionLog({ actionId })),
     resetOpenedActionLog: () => dispatch(actionCreators.resetOpenedActionLog()),
     fetchActionStepLog: (
-      actionId: number,
+      actionId: number | undefined,
       serverId: number,
       actionStepOrder: number
     ) => {

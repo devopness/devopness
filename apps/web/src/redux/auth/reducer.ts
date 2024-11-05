@@ -20,9 +20,6 @@ export interface InitialStateAuth {
   loading: {
     authKey: boolean
   }
-  paymentRequired: {
-    isPaymentRequired: boolean
-  }
   errorResponse?: any
   passwordResetLink: GenericData<any>
   resetPassword: GenericData<any>
@@ -33,9 +30,6 @@ export const initialState: InitialStateAuth = {
   isLogged: Boolean(hasRefreshCookie()),
   previousLogoutType: undefined,
   signupDone: false,
-  paymentRequired: {
-    isPaymentRequired: false,
-  },
   loading: {
     authKey: false,
   },
@@ -219,13 +213,6 @@ export default (
       return {
         ...state,
         activeUserAccount: state.activeUserAccount,
-      }
-    case actions.PAYMENT_REQUIRED:
-      return {
-        ...state,
-        paymentRequired: {
-          isPaymentRequired: action.payload.isPaymentRequired,
-        },
       }
 
     default:

@@ -1,24 +1,26 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
-import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async (actionId: number) =>
-  devopnessApi.actions.getAction(actionId)
+const fetcher = (actionId: number) => devopnessApi.actions.getAction(actionId)
 
 function useAction(
-  actionId: string | undefined | null = null,
-  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
+  actionId: number | null | undefined,
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
 ) {
-  const resourceId = int(actionId)
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(resourceId), [
-      resourceId,
+    handleFetchSWR(isDefined(actionId), [
+      actionId,
     ]),
     fetcher,
     options
@@ -26,6 +28,7 @@ function useAction(
 
   return {
     openedAction: data?.data,
+    data: data?.data,
     isLoading: !error && !data?.data,
     isValidating: isValidating,
     isError: !!error,
@@ -33,5 +36,4 @@ function useAction(
   }
 }
 
-export default useAction
 export { useAction }

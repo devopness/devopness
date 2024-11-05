@@ -18,6 +18,8 @@ const progressViewerHeaderProps: ProgressViewerHeaderData = {
   environmentName: 'Production',
   status: SdkModels.ActionStatus.InProgress,
   statusHumanReadable: 'In progress',
+  statusReasonHumanReadable:
+    'In progress: Action is running, being processed by a worker.',
   showModuleSubDescription: true,
   moduleSubDescription: [
     { content: buildModuleSubDescription(moduleName, actionTypeHumanReadable) },

@@ -145,6 +145,7 @@ function ActionsSummary() {
           <Status
             status={data.status}
             statusHumanReadable={data.status_human_readable}
+            statusReasonHumanReadable={data.status_reason_human_readable}
           />
         ) : (
           EMPTY_CONTENT

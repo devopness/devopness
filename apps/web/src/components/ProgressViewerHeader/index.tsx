@@ -12,6 +12,7 @@ import {
   GridWrapper,
   FirstLine,
   SecondLine,
+  ThirdLine,
   RoundIconWrapper,
   StatusInformation,
   Status,
@@ -63,6 +64,10 @@ interface ProgressViewerHeaderData {
    * Current action status human readable
    */
   statusHumanReadable: string
+  /**
+   * Current action status reason human readable
+   */
+  statusReasonHumanReadable: string
   /**
    * Name of the module in which action is being performed.
    */
@@ -129,6 +134,7 @@ function ProgressViewerHeader({
   moduleIcon,
   status,
   statusHumanReadable,
+  statusReasonHumanReadable,
   registeredModuleName,
   registeredModuleNameLink,
   startedAt,
@@ -202,6 +208,20 @@ function ProgressViewerHeader({
 
       <SecondLine status={status}>
         <TopicContent
+          key="statusReason"
+          justifySelf="left"
+          isDisabled={!statusReasonHumanReadable}
+        >
+          {isLoading ? (
+            <CrumbLoading widthLoadingBar={240} />
+          ) : (
+            <>Status Reason: {statusReasonHumanReadable}</>
+          )}
+        </TopicContent>
+      </SecondLine>
+
+      <ThirdLine status={status}>
+        <TopicContent
           key="startedAt"
           justifySelf="left"
           isDisabled={!(startedAt?.length > 0)}
@@ -271,7 +291,7 @@ function ProgressViewerHeader({
             </Fragment>
           )}
         </StatusInformation>
-      </SecondLine>
+      </ThirdLine>
     </GridWrapper>
   )
 }

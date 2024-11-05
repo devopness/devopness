@@ -13,7 +13,7 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from 'src/helpers/cookie'
-import { setIsLogged, setPaymentRequired } from 'src/redux/auth/constants'
+import { setIsLogged } from 'src/redux/auth/constants'
 import { resetState } from 'src/redux/constants'
 
 const BASE_URL = process.env.DEVOPNESS_URL_API
@@ -65,6 +65,11 @@ interface HandleApiResponseOptions<T> {
   handleResponse: (response: ApiResponse<T>) => ApiResponse<T> | T
 }
 
+/**
+ * @deprecated use `useHandleApiMutate`
+ *
+ * @see src/services/hooks/handleApiMutate.ts:useHandleApiMutate
+ */
 function handleApiResponse<T>(
   promise: () => Promise<ApiResponse<T>>,
   callbackSuccess?: Function,
@@ -155,7 +160,26 @@ function errorControl<T>(
     case 402:
       return of(
         callbackError(error),
-        setPaymentRequired({ isPaymentRequired: true })
+        /**
+         * Dispatches event @devopness-402-API-Error to enable UpgradePlanBanner
+         *
+         * The recommended approach would be to use hook `useEventListener`
+         * But hooks should not be called from regular JavaScript functions
+         *
+         * This ensures compatibility while migrating from `handleApiResponse` to `useHandleApiMutate`
+         *
+         * In case this event name is updated this code should be updated as well
+         *
+         * @see {@link https://react.dev/reference/rules/rules-of-hooks#only-call-hooks-from-react-functions | Rules of Hooks - React Docs}
+         * @see src/router/templates/PrivatePage.tsx:UpgradePlanBanner
+         * @see src/hooks/useEventListener.ts:useEventListener
+         * @see src/services/hooks/handleApiMutate.ts:useHandleApiMutate
+         */
+        document.dispatchEvent(
+          new CustomEvent('@devopness-402-API-Error', {
+            detail: { message: error.message },
+          })
+        )
       )
     default:
       return of(callbackError(error))

@@ -49,8 +49,10 @@ function NewSourceProvider() {
     addEnvironmentCredential(
       {
         environmentId: int(environmentId),
+        // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
         provider_code: provider,
         name: provider,
+        // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
         provider_type: 'source_provider',
         active: true,
         settings: {

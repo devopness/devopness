@@ -51,9 +51,6 @@ export const useAuth = () => {
         })
       )
     },
-    requireUserPayment: (data: { isPaymentRequired: boolean }) => {
-      return dispatch(actionCreators.requireUserPayment(data))
-    },
     activateUserAccount: (data: {
       userVerify: SdkModels.UserVerify
       isLogged: boolean

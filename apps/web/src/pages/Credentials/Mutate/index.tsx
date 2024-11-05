@@ -76,6 +76,7 @@ function MutateCredential() {
       label: name,
       icon: code,
       credential_type: type,
+      // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
     })) ?? []) satisfies React.ComponentPropsWithoutRef<
     typeof ProviderStep
   >['providers']
@@ -121,6 +122,7 @@ function MutateCredential() {
       component: (
         <ProviderStep
           credential={credential}
+          // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
           providers={providerOptions}
         />
       ),
@@ -184,6 +186,7 @@ function MutateCredential() {
         environmentId,
         active: true,
         name,
+        // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
         provider_type,
         provider_code: provider.value,
         settings: {
