@@ -306,10 +306,8 @@ function ProgressViewerTable({
                 order: step.order,
               }))
 
-            const hasManyStep = stepsTarget.length > 1
             const noPending = target.status !== Pending
-
-            const isExpandedDefault = hasOneTarget && hasManyStep && noPending
+            const isExpandedDefault = hasOneTarget && noPending
 
             const targetRow: ProgressViewerTableData = {
               expanded: isExpandedDefault,
@@ -541,6 +539,10 @@ function ProgressViewerTable({
                 Waiting,
               ].includes(status.key)
 
+            if (rowIsExpanded && actionTargetId && order) {
+              handleFetchActionStepLog(actionTargetId, order)
+            }
+
             return (
               <Button
                 type="button"
@@ -552,7 +554,7 @@ function ProgressViewerTable({
                   }
                   data.row.toggleRowExpanded()
                 }}
-                disabled={disabledButton || rowIsExpanded}
+                disabled={disabledButton}
                 revertOrientation
               >
                 LOG
