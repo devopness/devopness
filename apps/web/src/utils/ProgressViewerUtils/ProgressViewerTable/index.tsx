@@ -190,6 +190,33 @@ function Timer(
   )
 }
 
+/**
+ * Validates if action status indicates
+ * the action was processed by a worker
+ * and either failed or succeeded.
+ *
+ * @example
+ *
+ * > isStatusFinished('completed') // => true
+ * > isStatusFinished('failed') // => true
+ * > isStatusFinished('skipped') // => false [1]
+ *
+ * [1] Skipped is considered false, because
+ * a skipped action was not processed
+ * by a worker.
+ */
+function isStatusFinished(
+  status: SdkModels.ActionStatus | undefined
+): status is SdkModels.ActionStatus.Completed | SdkModels.ActionStatus.Failed {
+  return (
+    !!status &&
+    [
+      SdkModels.ActionStatus.Completed,
+      SdkModels.ActionStatus.Failed,
+    ].includes(status)
+  )
+}
+
 function ProgressViewerTable({
   action: openedAction,
 }: ProgressViewerTableProps) {
@@ -261,11 +288,8 @@ function ProgressViewerTable({
   const progressViewerTableData: ProgressViewerTableData[] | undefined =
     useMemo(() => {
       if (openedAction !== null && Array.isArray(openedAction?.targets)) {
-        const targets = openedAction?.targets
-        const hasOneTarget = targets?.length === 1
-
-        const tableData: ProgressViewerTableData[] | undefined = targets?.map(
-          (target) => {
+        const tableData: ProgressViewerTableData[] | undefined =
+          openedAction?.targets?.map((target) => {
             const stepsTarget: SdkModels.ActionStep[] = target.steps || []
             const { Pending, InProgress, Failed, Queued, Skipped } =
               SdkModels.ActionStatus
@@ -306,8 +330,16 @@ function ProgressViewerTable({
                 order: step.order,
               }))
 
-            const noPending = target.status !== Pending
-            const isExpandedDefault = hasOneTarget && noPending
+            const isSingleTarget = openedAction?.targets?.length === 1
+            const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
+
+            const isFinished = isStatusFinished(target?.status)
+            const isInProgress =
+              target.status === SdkModels.ActionStatus.InProgress
+
+            const isExpandedDefault =
+              isSingleTarget &&
+              (isSingleStep ? isFinished : isFinished || isInProgress)
 
             const targetRow: ProgressViewerTableData = {
               expanded: isExpandedDefault,
@@ -364,8 +396,7 @@ function ProgressViewerTable({
             }
 
             return targetRow
-          }
-        )
+          })
         return tableData
       }
       return []
@@ -531,18 +562,6 @@ function ProgressViewerTable({
               </Button>
             )
           } else if (showLogButton) {
-            const disabledButton =
-              !!status.key &&
-              [
-                Pending,
-                InProgress,
-                Waiting,
-              ].includes(status.key)
-
-            if (rowIsExpanded && actionTargetId && order) {
-              handleFetchActionStepLog(actionTargetId, order)
-            }
-
             return (
               <Button
                 type="button"
@@ -554,7 +573,7 @@ function ProgressViewerTable({
                   }
                   data.row.toggleRowExpanded()
                 }}
-                disabled={disabledButton}
+                disabled={!isStatusFinished(status.key)}
                 revertOrientation
               >
                 LOG
@@ -589,6 +608,27 @@ function ProgressViewerTable({
     }
   }, [
     openedActionStepLog.data,
+  ])
+
+  useEffect(() => {
+    const isSingleTarget = openedAction?.targets?.length === 1
+    const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
+    const isFinished = isStatusFinished(openedAction?.status)
+    const targetStep = openedAction?.targets?.at(0)?.steps?.at(0)
+
+    if (
+      !openedAction ||
+      !isSingleTarget ||
+      !isSingleStep ||
+      !isFinished ||
+      !targetStep
+    ) {
+      return
+    }
+
+    handleFetchActionStepLog(targetStep.action_target_id, targetStep.order)
+  }, [
+    openedAction,
   ])
 
   const layout =
