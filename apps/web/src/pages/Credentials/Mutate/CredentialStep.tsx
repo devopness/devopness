@@ -9,6 +9,7 @@ import type { ProviderStepFormData } from './ProviderStep'
 import { Text, Input } from 'src/components/Forms'
 import DynamicField from 'src/components/Forms/DynamicField'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import Link from 'src/components/Link'
 import { ToggleContentButton } from 'src/components/ToggleContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -49,12 +50,14 @@ type CredentialStepFormData = {
   name: string
 }
 
-const buildDocLink = (
-  csp:
+function DocLink({
+  cloudProviderCode,
+}: {
+  cloudProviderCode:
     | `${SdkModels.CloudProviderCode}`
     | Omit<string, `${SdkModels.CloudProviderCode}`>
     | undefined
-) => {
+}) {
   // TODO: refactor links to use 'buildHelpLinkFromUrl', task: https://devopness.atlassian.net/browse/DVN-13585
   const baseCloudProviderURI = new URL(
     path.join('/', 'docs', 'credentials'),
@@ -90,19 +93,25 @@ const buildDocLink = (
   >
 
   const cspCredentialInfo =
-    (isDefined(csp) &&
-      isObjectKeyValidator(cloudProviderLinks)(csp) &&
-      cloudProviderLinks[csp]) ||
+    (isDefined(cloudProviderCode) &&
+      isObjectKeyValidator(cloudProviderLinks)(cloudProviderCode) &&
+      cloudProviderLinks[cloudProviderCode]) ||
     cloudProviderLinks['default']
 
-  const helpLinkUrl = new URL(
+  const helpLinkHref = new URL(
     path.join(baseCloudProviderURI.pathname, cspCredentialInfo.articleName),
     baseCloudProviderURI.origin
-  )
+  ).href
 
-  return `For more information, go to "<a href="${helpLinkUrl}" rel="noopener" target="__blank">
-    ${cspCredentialInfo.label}
-  </a>" documentation.`
+  return (
+    <Link
+      isExternalUrl
+      href={helpLinkHref}
+      style={{ display: 'inline', marginRight: 0 }}
+    >
+      {cspCredentialInfo.label}
+    </Link>
+  )
 }
 
 function CredentialStep({ credential, settings }: CredentialStepProps) {
@@ -139,10 +148,13 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
     <>
       <Text
         title={`Configure your ${provider?.label} credential for secure access`}
-        subTitle={`
-          Configure the necessary details for secure and accurate integration with ${provider?.label}.
-          ${buildDocLink(provider?.value)}
-        `}
+        subTitle={
+          <>
+            Configure the necessary details for secure and accurate integration
+            with {provider?.label}. For more information, go to{' '}
+            <DocLink cloudProviderCode={provider?.value} /> documentation.
+          </>
+        }
       />
       <Input
         label={{

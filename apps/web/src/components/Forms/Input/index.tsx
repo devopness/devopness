@@ -25,7 +25,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
    * <Input type="text" inputProps={{type: 'number'}} /> // input type is number
    */
   inputProps?: React.InputHTMLAttributes<HTMLInputElement> & {
-    ref: React.Ref<HTMLInputElement>
+    ref?: React.Ref<HTMLInputElement>
   }
 }
 

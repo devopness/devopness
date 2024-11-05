@@ -1,10 +1,11 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = async (
+const fetcher = (
   userId: number,
   subscriptionId?: number,
   page?: number,
@@ -17,18 +18,19 @@ const fetcher = async (
     subscriptionId
   )
 
-type RequestParams = {
-  userId: number | null | undefined
+type UseUserEnvironmentsProps = {
+  userId: number | undefined
+  subscriptionId?: number
+  page?: number | null
+  perPage?: number
 }
-type QueryParams = {
-  subscriptionId: number | null
-  page: number | null
-  perPage: number | null
-}
-export const useUserEnvironment = (
-  { userId }: RequestParams,
-  { subscriptionId, page, perPage }: Partial<QueryParams> = {},
-  options: SWRConfiguration = {}
+
+const useUserEnvironments = (
+  { userId, subscriptionId, page, perPage }: UseUserEnvironmentsProps,
+  options?: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >
 ) => {
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
@@ -45,9 +47,14 @@ export const useUserEnvironment = (
   )
 
   return {
-    data: data,
+    ...data,
+    pageCount: data?.pageCount ?? 0,
+    data: data?.data ?? [],
     isLoading: !error && !data,
     isError: !!error,
     isValidating,
+    error,
   }
 }
+
+export { useUserEnvironments }

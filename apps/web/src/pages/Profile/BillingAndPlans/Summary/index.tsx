@@ -1,24 +1,22 @@
 import React, { useEffect, useMemo } from 'react'
-import type { Column } from 'react-table'
 
-import type { NavigateFn, RouteComponentProps } from '@reach/router'
+import { Button } from '@devopness/ui-react'
+import type { RouteComponentProps } from '@reach/router'
 import path from 'path'
 
 import { FieldWrapper, Italic, MultipleFieldWrapper } from './styled'
-import loadingTableCells from 'src/constants/loadingTableCells'
-import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Input, Alert } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import Table from 'src/components/Table'
+import Link from 'src/components/Link'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import type { HistoryLocationProps } from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useUserBilling } from 'src/services/hooks/user/userBilling'
-import { useUserEnvironment } from 'src/services/hooks/user/userEnvironment'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import { useUserEnvironments } from 'src/services/hooks/user/userEnvironments'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 interface CloudProviderOptions {
@@ -44,11 +42,27 @@ interface SubscriptionDetailsProps {
   previousPageTitle: string
 }
 
+/** The percentage that defines "the user is low on credits" */
+const CREDITS_LOW_THRESHOLD_PERCENTAGE = 20
+
 function SubscriptionDetails({
   showError,
   previousPageTitle,
   subscription,
 }: SubscriptionDetailsProps) {
+  const subscriptionLimit = subscription?.current_balance?.credits?.limit
+  const creditsRemaining = subscription?.current_balance?.credits?.remaining
+  const creditsRemainingPercentage =
+    ((creditsRemaining ?? 1) / (subscriptionLimit ?? 1)) * 100
+
+  const hasCreditsRemaining = creditsRemaining !== 0
+
+  const siteBaseUrl = new URL(process.env.DEVOPNESS_URL_SITE)
+  const pricingPageHref = new URL(
+    path.join(siteBaseUrl.pathname, 'pricing'),
+    siteBaseUrl.origin
+  ).href
+
   return (
     <form>
       {showError && (
@@ -65,8 +79,21 @@ function SubscriptionDetails({
         />
       )}
       <Text
-        title="Current monthly subscription activity"
-        subTitle={`Review your current subscription plan and track your credit usage of the current cycle to ensure it meets your needs. Explore plan options on our <a href="${process.env.DEVOPNESS_URL_SITE}/pricing" target="_blank">pricing page</a>, and easily manage your subscription by clicking 'MANAGE YOUR PLAN'.`}
+        title="Subscription Activity"
+        subTitle={
+          <>
+            Review your current subscription plan and credit usage. Explore plan
+            options on our{' '}
+            <Link
+              isExternalUrl
+              href={pricingPageHref}
+              style={{ display: 'inline', marginRight: 0 }}
+            >
+              pricing page
+            </Link>
+            .
+          </>
+        }
       />
       <Input
         label={{ value: 'Your plan name' }}
@@ -81,7 +108,7 @@ function SubscriptionDetails({
         <FieldWrapper size={48}>
           <Input
             label={{ value: 'Plan credit limit' }}
-            value={subscription?.current_balance?.credits?.limit}
+            value={subscriptionLimit}
             name="subscription_plan"
             placeholder="Select..."
             key="subscription_plan"
@@ -92,12 +119,30 @@ function SubscriptionDetails({
         <FieldWrapper size={48}>
           <Input
             label={{ value: 'Your remaining credits' }}
-            value={subscription?.current_balance?.credits?.remaining}
+            value={creditsRemaining}
             name="subscription_plan"
             placeholder="Select..."
             key="subscription_plan"
             type="text"
             readOnly
+            inputProps={{
+              style: {
+                borderColor: getColor(
+                  creditsRemainingPercentage > CREDITS_LOW_THRESHOLD_PERCENTAGE
+                    ? 'green.300'
+                    : hasCreditsRemaining
+                      ? 'amber.200'
+                      : 'red.300'
+                ),
+                backgroundColor: getColor(
+                  creditsRemainingPercentage > CREDITS_LOW_THRESHOLD_PERCENTAGE
+                    ? 'green.150'
+                    : hasCreditsRemaining
+                      ? 'amber.100'
+                      : 'red.200'
+                ),
+              },
+            }}
           />
         </FieldWrapper>
       </MultipleFieldWrapper>
@@ -121,123 +166,83 @@ function SubscriptionDetails({
   )
 }
 
-type CreditUsageRowData = Pick<
-  NonNullable<ReturnType<typeof useUserEnvironment>['data']>['data'][number],
-  'id' | 'name' | 'used_credits' | 'project'
-> & { actions: unknown }
+type CreditUsageTableProps = Partial<
+  Pick<Parameters<typeof useUserEnvironments>[0], 'userId' | 'subscriptionId'>
+>
 
-interface CreditUsageTableProps {
-  data:
-    | Array<
-        NonNullable<
-          ReturnType<typeof useUserEnvironment>['data']
-        >['data'][number]
-      >
-    | undefined
-  navigate: NavigateFn | undefined
-  paginationData: Parameters<typeof TableWrapper>[0]['paginationData']
-  isLoading: boolean
-}
+function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
+  const { pagination, currentPage, setPageCount } = usePagination()
+  const { pageCount, data, isLoading } = useUserEnvironments(
+    {
+      userId,
+      subscriptionId,
+      perPage: 10,
+      page: currentPage,
+    },
+    {
+      onSuccess: ({ pageCount }) => {
+        setPageCount(pageCount)
+      },
+    }
+  )
 
-function CreditUsageTable({
-  data,
-  navigate: navigateFromProps,
-  paginationData,
-  isLoading,
-}: CreditUsageTableProps) {
-  const navigate = navigateFromProps ?? (() => {})
-  const tableData =
-    data?.map(({ id, name, used_credits, project }) => ({
-      id,
-      name,
-      used_credits,
-      project,
-      actions: {},
-    })) ?? []
-
-  const columns = useMemo<Column<CreditUsageRowData>[]>(
-    () => [
-      {
-        accessor: 'project',
-        Header: 'project',
-        Cell: (data) => <>{data.row.original.project?.name}</>,
-      },
-      {
-        accessor: 'name',
-        Header: 'environment',
-        Cell: (data) => <>{data.row.original.name}</>,
-      },
-      {
-        accessor: 'used_credits',
-        Header: 'used credits',
-        Cell: (data) => <>{data.row.original.used_credits}</>,
-      },
-      {
-        accessor: 'actions',
-        Header: '',
-        Cell: (data) => (
-          <ActionsContainer key={data.row.id}>
+  const tableData = useMemo(
+    () =>
+      data?.map(({ id, name, used_credits, project }) => ({
+        id,
+        name,
+        used_credits,
+        project: project?.name,
+        actions: (
+          <Link
+            to={joinPaths([
+              '/',
+              'projects',
+              String(project?.id) as ':projectId',
+              'environments',
+              String(id) as ':environmentId',
+              'actions',
+            ])}
+            style={{ display: 'block', marginRight: 'auto' }}
+            hideUnderline
+            hideUnderlineOnHover
+          >
             <Button
               type="button"
               typeSize="medium"
-              buttonType={ButtonType.OutlinedSecondary}
-              onClick={() =>
-                navigate(
-                  path.join(
-                    '/',
-                    'projects',
-                    String(data.row.original.project?.id),
-                    'environments',
-                    String(data.row.original.id),
-                    'actions'
-                  )
-                )
-              }
+              buttonType="outlinedSecondary"
             >
               actions
             </Button>
-          </ActionsContainer>
+          </Link>
         ),
-      },
-    ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      })) ?? [],
     [
       data,
     ]
   )
 
   return (
-    <TableWrapper
+    <ResourceSummaryTable
+      data={tableData}
+      schema={[
+        { name: 'project' },
+        { name: 'name', header: 'environment' },
+        { name: 'used_credits' },
+        { name: 'actions' },
+      ]}
+      navigateCallback={() => {}}
       isLoading={isLoading}
-      loadingTableCells={loadingTableCells.usage_user_credits}
-      isEmpty={!data?.length}
-      paginationData={paginationData}
-    >
-      <Table<CreditUsageRowData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('purple.50')}
-      />
-    </TableWrapper>
+      pageCount={pageCount}
+      pagination={pagination}
+    />
   )
 }
 
 function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
-  const { pagination, currentPage, setPageCount } = usePagination()
   const urlSearchParams = new URLSearchParams(location.search)
   const { data: userBilling, isLoading: isLoadingSubscription } =
     useUserBilling()
-  const { data: userEnvironment, isLoading: isLoadingUserEnvironment } =
-    useUserEnvironment(
-      {
-        userId: int(userBilling?.active_subscription?.user_id),
-      },
-      {
-        subscriptionId: int(userBilling?.active_subscription?.id),
-        perPage: 10,
-        page: currentPage,
-      }
-    )
   const { notifySuccess } = useNotifications()
   const failedOperation = !!props.location?.state?.failed_operation
 
@@ -247,15 +252,6 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  useEffect(() => {
-    if (userEnvironment?.pageCount) {
-      setPageCount(userEnvironment.pageCount)
-    }
-  }, [
-    userEnvironment?.pageCount,
-    setPageCount,
-  ])
 
   if (isLoadingSubscription) {
     return (
@@ -275,13 +271,8 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
         )}
       />
       <CreditUsageTable
-        navigate={props.navigate}
-        isLoading={isLoadingUserEnvironment}
-        data={userEnvironment?.data}
-        paginationData={{
-          pageCount: userEnvironment?.pageCount || 0,
-          paginationProps: pagination,
-        }}
+        userId={int(userBilling?.active_subscription?.user_id)}
+        subscriptionId={int(userBilling?.active_subscription?.id)}
       />
     </Container>
   )

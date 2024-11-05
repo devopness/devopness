@@ -4,23 +4,17 @@ import { Wrapper, Line, Title, Paragraph } from './styled'
 
 interface TextProps {
   title: string
-  subTitle?: string
+  subTitle?: React.ReactNode
 }
 
-const Text = ({ title, subTitle }: TextProps): JSX.Element => (
-  <Wrapper>
-    <Title className="translate">{title}</Title>
-    <Paragraph
-      className="translate"
-      dangerouslySetInnerHTML={{ __html: subTitle! }}
-    />
-    <Line />
-  </Wrapper>
-)
-
-Text.defaultProps = {
-  title: '',
-  subTitle: '',
+function Text({ title = '', subTitle = '' }: TextProps) {
+  return (
+    <Wrapper>
+      <Title className="translate">{title}</Title>
+      <Paragraph className="translate">{subTitle}</Paragraph>
+      <Line />
+    </Wrapper>
+  )
 }
 
 export default Text
