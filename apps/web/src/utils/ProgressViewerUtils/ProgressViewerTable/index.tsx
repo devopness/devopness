@@ -68,6 +68,7 @@ interface ProgressViewerTableData {
   status: {
     key: SdkModels.ActionStatus | undefined
     statusHumanReadable: string | undefined
+    statusReasonHumanReadable: string | undefined
   }
   order: number | null
   disabled: boolean
@@ -302,7 +303,7 @@ function ProgressViewerTable({
                   id: step.id,
                   status: {
                     key: step.status,
-                    statusHumanReadable: step.status_human_readable || '',
+                    statusHumanReadable: step.status_human_readable ?? '',
                   },
                   started_at: step.started_at,
                   completed_at: step.completed_at,
@@ -311,7 +312,8 @@ function ProgressViewerTable({
                 },
                 status: {
                   key: step.status,
-                  statusHumanReadable: step.status_human_readable || '',
+                  statusHumanReadable: step.status_human_readable ?? '',
+                  statusReasonHumanReadable: step.status_reason_human_readable ?? '',
                 },
                 subRows: [],
                 disabled: [
@@ -366,7 +368,8 @@ function ProgressViewerTable({
               },
               status: {
                 key: target.status,
-                statusHumanReadable: target.status_human_readable || '',
+                statusHumanReadable: target.status_human_readable ?? '',
+                statusReasonHumanReadable: target.status_reason_human_readable ?? '',
               },
               subRows: subRowsTargetSteps,
               disabled:
