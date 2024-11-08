@@ -313,7 +313,8 @@ function ProgressViewerTable({
                 status: {
                   key: step.status,
                   statusHumanReadable: step.status_human_readable ?? '',
-                  statusReasonHumanReadable: step.status_reason_human_readable ?? '',
+                  statusReasonHumanReadable:
+                    step.status_reason_human_readable ?? '',
                 },
                 subRows: [],
                 disabled: [
@@ -369,7 +370,8 @@ function ProgressViewerTable({
               status: {
                 key: target.status,
                 statusHumanReadable: target.status_human_readable ?? '',
-                statusReasonHumanReadable: target.status_reason_human_readable ?? '',
+                statusReasonHumanReadable:
+                  target.status_reason_human_readable ?? '',
               },
               subRows: subRowsTargetSteps,
               disabled:
@@ -538,13 +540,13 @@ function ProgressViewerTable({
             status,
             order,
           }: RowOriginalProps<ProgressViewerTableData> = data.row.original
-          const { Pending, InProgress, Waiting } = SdkModels.ActionStatus
           const { Row, SubRow } = RowTypes
 
-          const targetIsWaiting = rowType === Row && status.key === Pending
+          const targetIsWaiting =
+            rowType === Row && status.key === SdkModels.ActionStatus.Pending
           const targetWithoutSubRows = rowType === Row && subRows.length === 0
           const showLogButton = targetWithoutSubRows || rowType === SubRow
-          const rowIsExpanded = data.row.original.expanded
+          const rowIsExpandedDefault = data.row.original.expanded
           const actionTargetId = data.row.original.actionTargetId
 
           if (targetIsWaiting || data.row.canExpand) {
@@ -558,7 +560,7 @@ function ProgressViewerTable({
                 onClick={() => {
                   data.row.toggleRowExpanded()
                 }}
-                disabled={targetIsWaiting || rowIsExpanded}
+                disabled={targetIsWaiting || rowIsExpandedDefault}
                 loading={targetIsWaiting}
               >
                 STEPS
@@ -576,7 +578,7 @@ function ProgressViewerTable({
                   }
                   data.row.toggleRowExpanded()
                 }}
-                disabled={!isStatusFinished(status.key)}
+                disabled={!isStatusFinished(status.key) || rowIsExpandedDefault}
                 revertOrientation
               >
                 LOG
