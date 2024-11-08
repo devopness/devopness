@@ -84,7 +84,7 @@
     "@storybook/addon-notes": "^5.3.21",
     "@storybook/addons": "^6.5.13",
     "@storybook/react": "^6.5.13",
-    "@testing-library/jest-dom": "^6.6.2",
+    "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "12.1.5",
     "@testing-library/react-hooks": "^8.0.1",
     "@testing-library/user-event": "^14.5.2",
