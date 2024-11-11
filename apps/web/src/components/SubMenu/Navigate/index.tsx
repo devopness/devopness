@@ -1,18 +1,16 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useState } from 'react'
 
+import type { DropdownOption } from '@devopness/ui-react'
+import { Dropdown, Tooltip, IconComponent as Icon } from '@devopness/ui-react'
 import type { PopoverOrigin } from '@material-ui/core'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
-import Tooltip from '../../../components/Tooltip'
-import iconLoader from '../../../helpers/iconLoader'
-import type { DropdownOption } from '../../Dropdown'
-import Dropdown, { Variation } from '../../Dropdown'
 import { NavigateContent, NavigateText, NavigateIcon } from './styled'
 import Link from 'src/components/Link'
 
-export interface NavigateOptionProps {
+interface NavigateOptionProps {
   label: string
-  list: DropdownOption[]
+  list: (Omit<DropdownOption, 'onClick'> & { onClick?: () => void })[]
   onClick?: Function
   link?: {
     url: string
@@ -31,119 +29,75 @@ interface NavigateProps {
 }
 
 const ANCHOR_ORIGIN: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
-const BUTTON_PROPS = { revertOrientation: true }
+const DROPDOWN_ICON_SIZE = 15
+const DROPDOWN_ICON_COLOR = 'blue.950'
 
 function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
   const [
-    optionSelected,
-    setOptionSelected,
-  ] = useState<string>('')
-  const [
-    isOpenedDropdown,
-    setIsOpenedDropdown,
-  ] = useState<boolean>(false)
-  const [
-    hasOptions,
-    setHasOptions,
-  ] = useState<boolean>(false)
-  const [
-    isTooltipOpen,
-    setIsTooltipOpen,
-  ] = useState<boolean>(false)
+    dropdownIcon,
+    setDropdownIcon,
+  ] = useState<'downArrow' | 'upArrow'>('downArrow')
+  const hasOptions = navigateOption.list.length > 0
 
-  const IconArrowPositionMemoized = useMemo(() => {
-    const icon = isOpenedDropdown ? 'upArrow' : 'downArrow'
-    return iconLoader(icon, 15)
-  }, [
-    isOpenedDropdown,
-  ])
-
-  const handleOptionClicked = useCallback((itemClicked: DropdownOption) => {
-    setOptionSelected(itemClicked?.label || '')
-  }, [])
-
-  const handleGetPopupState = useCallback(
-    (popupState: PopupStateProps): void => {
-      setIsOpenedDropdown(popupState.isOpen)
-    },
-    []
-  )
-
-  useEffect(() => {
-    if (isTooltipOpen && isOpenedDropdown) {
-      setIsTooltipOpen(false)
-    }
-  }, [
-    isTooltipOpen,
-    setIsTooltipOpen,
-    isOpenedDropdown,
-  ])
-
-  useEffect((): void => {
-    setOptionSelected(navigateOption.label)
-    setHasOptions(navigateOption.list.length > 0)
-  }, [
-    navigateOption,
-  ])
-
-  useEffect((): void => {
-    isOpenedDropdown && setIsTooltipOpen(false)
-  }, [
-    isOpenedDropdown,
-  ])
   return (
     <NavigateContent
       breakNavigate={!isLastNavigate}
       cursorPointer={!!navigateOption.onClick}
     >
-      <Tooltip
-        title={optionSelected}
-        enableOnlyWithEllipsisPoints
-      >
-        {navigateOption?.link ? (
-          <>
-            <Link
-              to={navigateOption?.link.url}
-              color="blue.950"
-              fontSize="14px"
-              fontWeight={isLastNavigate ? 'bold' : 'normal'}
-              isExternalUrl={false}
-            >
-              {optionSelected}
-            </Link>
-          </>
-        ) : (
+      {navigateOption?.link ? (
+        <Link
+          to={navigateOption?.link.url}
+          isExternalUrl={false}
+          color="blue.950"
+          fontSize="14px"
+          fontWeight={isLastNavigate ? 'bold' : 'normal'}
+        >
+          {navigateOption.label}
+        </Link>
+      ) : (
+        <Tooltip
+          title={navigateOption.label}
+          enableOnlyWithEllipsisPoints
+        >
           <NavigateText
-            selected={isOpenedDropdown || !isLastNavigate}
+            selected={!isLastNavigate}
             last={isLastNavigate}
             onClick={() => navigateOption.onClick?.()}
           >
-            {optionSelected}
+            {navigateOption.label}
           </NavigateText>
-        )}
-      </Tooltip>
-      {hasOptions && (
-        <Tooltip
-          title="Resource options"
-          open={isTooltipOpen}
-          onMouseEnter={() => setIsTooltipOpen(true)}
-          onMouseLeave={() => setIsTooltipOpen(false)}
-        >
-          <Dropdown
-            id={`dropdown${navigateOption.label}`}
-            key={`dropdown${navigateOption.label}`}
-            variation={Variation.ClickableContainer}
-            items={navigateOption.list}
-            handleGetPopupState={handleGetPopupState}
-            handleOptionClicked={handleOptionClicked}
-            content={<NavigateIcon>{IconArrowPositionMemoized}</NavigateIcon>}
-            anchorOrigin={ANCHOR_ORIGIN}
-            buttonProps={BUTTON_PROPS}
-          />
         </Tooltip>
+      )}
+      {hasOptions && (
+        <Dropdown
+          id={`dropdown${navigateOption.label}`}
+          key={`dropdown${navigateOption.label}`}
+          anchorType="content"
+          anchorOrigin={ANCHOR_ORIGIN}
+          // @ts-expect-error
+          options={navigateOption.list}
+          onToggle={(popupState: PopupStateProps) =>
+            setDropdownIcon(popupState.isOpen ? 'upArrow' : 'downArrow')
+          }
+          content={
+            <Tooltip
+              title="Resource options"
+              disableTouchListener
+            >
+              <NavigateIcon>
+                <Icon
+                  name={dropdownIcon}
+                  size={DROPDOWN_ICON_SIZE}
+                  color={DROPDOWN_ICON_COLOR}
+                />
+              </NavigateIcon>
+            </Tooltip>
+          }
+        />
       )}
     </NavigateContent>
   )
 }
 
+export type { NavigateOptionProps }
 export default Navigate

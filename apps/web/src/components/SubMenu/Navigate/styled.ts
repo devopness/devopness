@@ -1,15 +1,10 @@
 import styled, { css } from 'styled-components'
 
-import { getColor, getFont } from '../../../helpers/theme'
+import { getColor, getFont } from '@devopness/ui-react'
 
 interface NavigateContentStyledProps {
   breakNavigate: boolean
   cursorPointer?: boolean
-}
-
-interface StyledProps {
-  selected: boolean
-  last: boolean
 }
 
 const breakNavigate = css`
@@ -46,7 +41,12 @@ export const NavigateContent = styled.div<NavigateContentStyledProps>`
   }
 `
 
-export const NavigateText = styled.span<StyledProps>`
+interface NavigateTextProps {
+  selected: boolean
+  last: boolean
+}
+
+export const NavigateText = styled.span<NavigateTextProps>`
   grid-area: text;
   font-size: 14px;
   font-weight: ${(props) => (props.last ? 500 : 'normal')};
