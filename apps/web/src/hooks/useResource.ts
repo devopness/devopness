@@ -11,6 +11,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import { useNetwork } from 'src/services/hooks/network/network'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import usePipeline from 'src/services/hooks/pipeline'
+import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
 import useServer from 'src/services/hooks/server'
 import useService from 'src/services/hooks/service'
@@ -26,7 +27,6 @@ type UseResourceResourceType =
   | ResourceTypePlural
   | Exclude<
       DevopnessResourceTypePlural,
-      | 'projects'
       | 'invitations'
       | 'user-team-invitations'
       | 'linked-resources'
@@ -67,6 +67,9 @@ const useResource = ({
   )
   const daemonsHook = useDaemon(
     checkResourceId(resourceType, 'daemons', resourceId)
+  )
+  const projectsHook = useProject(
+    checkResourceId(resourceType, 'projects', resourceId)
   )
   const environmentsHook = useEnvironment(
     checkResourceId(resourceType, 'environments', resourceId)
@@ -121,6 +124,7 @@ const useResource = ({
     applications: applicationHook,
     cronjobs: cronjobHook,
     daemons: daemonsHook,
+    projects: projectsHook,
     environments: environmentsHook,
     files: filesHook,
     members: membersHook,

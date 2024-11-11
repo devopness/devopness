@@ -47,9 +47,6 @@ import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
 import PrivatePage from 'src/router/templates/PrivatePage'
-import OpenedEnvironmentWrapper from 'src/router/wrappers/OpenedEnvironmentWrapper'
-import OpenedProjectWrapper from 'src/router/wrappers/OpenedProjectWrapper'
-import ProjectsWrapper from 'src/router/wrappers/ProjectsWrapper'
 import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
 
@@ -297,7 +294,7 @@ function Router() {
             as={PublicWrapper}
             path="/projects/:projectId"
           >
-            <OpenedProjectWrapper path="/">
+            <>
               <NotFound
                 default
                 subject="project"
@@ -358,7 +355,7 @@ function Router() {
               />
 
               <PrivateRouteWrapper
-                as={ProjectsWrapper}
+                as={PublicWrapper}
                 path="teams/:teamId"
               >
                 <NotFound
@@ -427,7 +424,7 @@ function Router() {
               />
 
               <PrivateRouteWrapper
-                as={ProjectsWrapper}
+                as={PublicWrapper}
                 path="environments"
               >
                 <NotFound
@@ -444,7 +441,10 @@ function Router() {
                   }
                 />
 
-                <OpenedEnvironmentWrapper path=":environmentId">
+                <PrivateRouteWrapper
+                  as={PublicWrapper}
+                  path=":environmentId"
+                >
                   <NotFound
                     default
                     subject="environment"
@@ -688,9 +688,9 @@ function Router() {
                       fallback={<ViewDetailsLoading />}
                     />
                   ))}
-                </OpenedEnvironmentWrapper>
+                </PrivateRouteWrapper>
               </PrivateRouteWrapper>
-            </OpenedProjectWrapper>
+            </>
           </PrivateRouteWrapper>
 
           <PrivateRouteWrapper

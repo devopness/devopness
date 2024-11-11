@@ -6,6 +6,7 @@ import { useNavigate } from '@reach/router'
 import path from 'path'
 
 import Avatar from '../wrappers/RouterNavigate/Avatar'
+import { NotFoundBanner } from './NotFoundBanner'
 import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
 import { UpgradePlanBanner } from './UpgradePlanBanner'
 import { useActions } from 'src/app/redux/actions'
@@ -335,8 +336,10 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
       </Nav>
       <Suspense fallback={<LoadStarship />}>
         <PageContainer>
-          <UpgradePlanBanner />
-          {children}
+          <NotFoundBanner>
+            <UpgradePlanBanner />
+            {children}
+          </NotFoundBanner>
         </PageContainer>
       </Suspense>
       <Footer>

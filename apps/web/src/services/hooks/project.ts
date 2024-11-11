@@ -18,12 +18,16 @@ const fetcher = async (projectId: number) =>
 // with this way (using a object), add more "params" or remove them, it will be easier to maintain
 const useProject = (
   projectId?: number | undefined,
-  options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {},
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {},
   key = `/projects/${projectId}`
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(Boolean(projectId), [
       projectId,
@@ -75,7 +79,8 @@ const useProject = (
     data: data?.data,
     isLoading: !error && !data,
     isValidating,
-    isError: error,
+    isError: !!error,
+    error,
     mutate,
     add,
     modify,

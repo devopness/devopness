@@ -154,9 +154,45 @@ function errorControl<T>(
         )
       }
     case 403:
-      return of(callbackError(error))
+      return of(
+        callbackError(error),
+        /**
+         * Dispatches event @devopness-403-API-Error to enable NotFoundBanner
+         *
+         * The recommended approach would be to use hook `useEventListener`
+         * But hooks should not be called from regular JavaScript functions
+         *
+         * This ensures compatibility while migrating from `handleApiResponse` to `useHandleApiMutate`
+         *
+         * In case this event name is updated this code should be updated as well
+         *
+         * @see {@link https://react.dev/reference/rules/rules-of-hooks#only-call-hooks-from-react-functions | Rules of Hooks - React Docs}
+         * @see src/router/templates/PrivatePage.tsx:NotFoundBanner
+         * @see src/hooks/useEventListener.ts:useEventListener
+         * @see src/services/hooks/handleApiMutate.ts:useHandleApiMutate
+         */
+        document.dispatchEvent(new CustomEvent('@devopness-403-API-Error'))
+      )
     case 404:
-      return of(callbackError(error))
+      return of(
+        callbackError(error),
+        /**
+         * Dispatches event @devopness-404-API-Error to enable NotFoundBanner
+         *
+         * The recommended approach would be to use hook `useEventListener`
+         * But hooks should not be called from regular JavaScript functions
+         *
+         * This ensures compatibility while migrating from `handleApiResponse` to `useHandleApiMutate`
+         *
+         * In case this event name is updated this code should be updated as well
+         *
+         * @see {@link https://react.dev/reference/rules/rules-of-hooks#only-call-hooks-from-react-functions | Rules of Hooks - React Docs}
+         * @see src/router/templates/PrivatePage.tsx:NotFoundBanner
+         * @see src/hooks/useEventListener.ts:useEventListener
+         * @see src/services/hooks/handleApiMutate.ts:useHandleApiMutate
+         */
+        document.dispatchEvent(new CustomEvent('@devopness-404-API-Error'))
+      )
     case 402:
       return of(
         callbackError(error),

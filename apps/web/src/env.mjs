@@ -5,6 +5,7 @@ const envVariables = z.object({
   DEVOPNESS_URL_SITE: z.string().url(),
   DEVOPNESS_URL_DOCS: z.string().url(),
   DEVOPNESS_URL_PRICING: z.string().url(),
+  DEVOPNESS_URL_GITHUB_DISCUSSIONS: z.string().url().includes('github'),
   DEVOPNESS_URL_PRIVACY_POLICY: z.string().url(),
   DEVOPNESS_URL_TERMS_OF_SERVICE: z.string().url(),
   DEVOPNESS_URL_ASSETS: z.string().url().optional(),

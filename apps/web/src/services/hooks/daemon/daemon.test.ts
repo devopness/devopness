@@ -165,9 +165,9 @@ describe('Daemon', () => {
     })
     devopnessApiMock.environments.daemons.addEnvironmentDaemon.mockRejectedValue(
       {
-        status: 404,
+        status: 500,
         success: false,
-        message: 'Environment not found',
+        message: 'Server Error',
       }
     )
     const callbackSuccess = jest.fn()
@@ -269,9 +269,9 @@ describe('Daemon', () => {
       },
     })
     devopnessApiMock.daemons.updateDaemon.mockRejectedValue({
-      status: 404,
+      status: 500,
       success: false,
-      message: 'Environment not found',
+      message: 'Server Error',
     })
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()

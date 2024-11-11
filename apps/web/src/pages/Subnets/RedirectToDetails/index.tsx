@@ -1,49 +1,34 @@
-import React, { memo } from 'react'
+import React from 'react'
 
-import { Redirect } from '@reach/router'
-import path from 'path'
+import { Redirect, useParams } from '@reach/router'
 
 import Loading from 'src/components/ViewDetails/Loading'
+import type { RouteParams } from 'src/constants/routes'
 import { useSubnet } from 'src/services/hooks/subnet'
 import int from 'src/utils/int'
-import { isDefined } from 'src/utils/type-guards'
+import { joinPaths } from 'src/utils/joinPaths'
 
-type SubnetRedirectToDetailsProps = {
-  subnetId: string
-}
+type RedirectToDetailsParams = Pick<RouteParams, 'subnetId'>
 
-function RedirectToDetails({
-  subnetId,
-}: SubnetRedirectToDetailsProps): JSX.Element {
-  const { data: subnetData, isLoading, isError } = useSubnet(int(subnetId))
+function RedirectToDetails() {
+  const { subnetId } = useParams<RedirectToDetailsParams>()
+  const { data: subnetData, isLoading } = useSubnet(int(subnetId))
 
   if (isLoading) return <Loading />
-
-  if (isError || !isDefined(subnetData) || !isDefined(subnetData.network))
-    return (
-      <Redirect
-        noThrow
-        to="/404"
-      />
-    )
-
-  const redirectTo = path.join(
-    location.pathname,
-    '../..',
-    'networks',
-    String(subnetData.network.id),
-    'subnets',
-    String(subnetData.id)
-  )
 
   return (
     <Redirect
       noThrow
-      to={redirectTo}
+      to={joinPaths([
+        location.pathname as '/projects/:projectId/environments/:environmentId/subnets/:subnetId',
+        '../..',
+        'networks',
+        String(subnetData?.network?.id) as ':networkId',
+        'subnets',
+        subnetId as ':subnetId',
+      ])}
     />
   )
 }
 
-const SubnetRedirectToDetails = memo(RedirectToDetails)
-
-export { SubnetRedirectToDetails }
+export { RedirectToDetails }

@@ -9,8 +9,14 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { isValidAction } from 'src/utils/type-guards'
 
 export const useHandleApiMutate = () => {
-  const { dispatchEvent: dispatchPaymentRequiredEvent } = useEventListener(
+  const { dispatchEvent: dispatchEventPaymentRequired } = useEventListener(
     '@devopness-402-API-Error'
+  )
+  const { dispatchEvent: dispatchEventUnauthorized } = useEventListener(
+    '@devopness-403-API-Error'
+  )
+  const { dispatchEvent: dispatchEventNotFound } = useEventListener(
+    '@devopness-404-API-Error'
   )
   const [
     isMutating,
@@ -55,10 +61,19 @@ export const useHandleApiMutate = () => {
         const response = await fetcher()
         return callbackSuccess(response)
       } catch (error) {
-        if ((error as any)?.status === 402) {
-          dispatchPaymentRequiredEvent({ message: (error as any)?.message })
-          return
+        switch ((error as any)?.status) {
+          case 402:
+            return dispatchEventPaymentRequired({
+              message: (error as any)?.message,
+            })
+          case 403:
+            return dispatchEventUnauthorized()
+          case 404:
+            return dispatchEventNotFound()
+          default:
+            break
         }
+
         return callbackError(error as SdkExceptions.ApiError<unknown>)
       } finally {
         setIsMutating(false)

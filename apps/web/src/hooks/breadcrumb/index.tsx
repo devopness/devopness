@@ -364,9 +364,7 @@ function getSharedBreadcrumbs({
     location.pathname.includes('projects')
       ? {
           badge: {
-            bgColor: isDefined(project)
-              ? getMiniCardBackground(project.id)
-              : undefined,
+            bgColor: getMiniCardBackground(project?.id ?? 0),
           },
           label: project?.name ?? 'Project',
           onClick: isDefined(project)

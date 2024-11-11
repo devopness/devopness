@@ -5,7 +5,7 @@ const New = lazy(() =>
 )
 const RedirectToDetails = lazy(() =>
   import('./RedirectToDetails').then((module) => ({
-    default: module.SubnetRedirectToDetails,
+    default: module.RedirectToDetails,
   }))
 )
 

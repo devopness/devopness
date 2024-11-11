@@ -13,6 +13,18 @@ declare global {
       /** API response error message */
       message: string
     }>
+    /**
+     * Event represents Devopness API has returned 403 <Forbidden/Unauthorized>
+     *
+     * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Responses}
+     */
+    '@devopness-403-API-Error': CustomEvent
+    /**
+     * Event represents Devopness API has returned 404 <Not Found>
+     *
+     * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Responses}
+     */
+    '@devopness-404-API-Error': CustomEvent
   }
 }
 

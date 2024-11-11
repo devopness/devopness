@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { navigate } from '@reach/router'
 import type { SWRConfiguration } from 'swr'
 import { useSWRConfig } from 'swr'
 
@@ -50,8 +49,14 @@ type CacheHook = {
 type UseGlobalConfig = () => SWRConfiguration
 export const useGlobalConfig: UseGlobalConfig = () => {
   const { setIsLogged, logout } = useAuth()
-  const { dispatchEvent: dispatchPaymentRequiredEvent } = useEventListener(
+  const { dispatchEvent: dispatchEventPaymentRequired } = useEventListener(
     '@devopness-402-API-Error'
+  )
+  const { dispatchEvent: dispatchEventUnauthorized } = useEventListener(
+    '@devopness-403-API-Error'
+  )
+  const { dispatchEvent: dispatchEventNotFound } = useEventListener(
+    '@devopness-404-API-Error'
   )
   const { profile } = useProfile()
   const { cache, mutate } = useSWRConfig()
@@ -90,10 +95,13 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     ],
     onError: ({ status, message }) => {
       const isUnauthenticated = status === 401
-      const isNotfound = status === 404
       const isPaymentRequired = status === 402
-      if (isNotfound) return navigate('/404')
-      if (isPaymentRequired) return dispatchPaymentRequiredEvent({ message })
+      const isUnauthorized = status === 403
+      const isNotfound = status === 404
+
+      if (isNotfound) return dispatchEventNotFound()
+      if (isPaymentRequired) return dispatchEventPaymentRequired({ message })
+      if (isUnauthorized) return dispatchEventUnauthorized()
 
       const setIsRefreshingToken = (isRefreshingToken: boolean) => {
         setCookie(

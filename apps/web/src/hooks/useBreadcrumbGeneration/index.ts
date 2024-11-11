@@ -4,7 +4,10 @@ import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import { useNavigate } from '@reach/router'
 
-import { environmentResourceTypePluralOptions } from 'src/constants/resourceTypes'
+import {
+  environmentResourceTypePluralOptions,
+  resourceTypeHumanReadable,
+} from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -12,6 +15,7 @@ import type {
 import { paths } from 'src/constants/routes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { comparePaths } from 'src/helpers/comparePaths'
+import { formatTextToSingular } from 'src/helpers/format'
 import {
   getLastResourceTypeFromUrl,
   getResourceTypeFromUrl,
@@ -29,7 +33,6 @@ import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
 import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
 import { useNetworkBreadcrumb as useSubnetBreadcrumb } from 'src/hooks/breadcrumb/networks'
-import { breadcrumb as notFoundBreadcrumbs } from 'src/hooks/breadcrumb/notFound'
 import { breadcrumb as projectBreadcrumbs } from 'src/hooks/breadcrumb/projects'
 import { breadcrumb as roleBreadcrumbs } from 'src/hooks/breadcrumb/roles'
 import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/sourceProvider'
@@ -129,8 +132,7 @@ type breadcrumbResourceType = Parameters<
   typeof getStaticData
 >[0]['resourceType']
 
-const BREADCRUMBS = notFoundBreadcrumbs.concat(
-  sourceProviderBreadcrumbs,
+const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   teamInvitationsBreadcrumbs,
   billingBreadcrumbs,
   projectBreadcrumbs,
@@ -218,6 +220,18 @@ function useBreadcrumbCore({
       userSettingsResources.includes(resourceType) || isProjectOwner,
   })
 
+  const resourceTypeFromUrl = getResourceTypeFromUrl(location.pathname)
+  const resourceTypeFromUrlMapped =
+    isDefined(resourceTypeFromUrl) &&
+    isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypeFromUrl)
+      ? SUBRESOURCE_MAPPER[resourceTypeFromUrl]
+      : resourceTypeFromUrl
+  const fallbackResourceName =
+    isDefined(resourceTypeFromUrlMapped) &&
+    isObjectKeyValidator(resourceTypeHumanReadable)(resourceTypeFromUrlMapped)
+      ? resourceTypeHumanReadable[resourceTypeFromUrlMapped]
+      : 'Resource'
+
   const currentBreadcrumb = BREADCRUMBS.find(({ regex: route }) =>
     window.location.pathname.match(route)
   )
@@ -231,7 +245,7 @@ function useBreadcrumbCore({
         userUrls,
         projectId: params?.projectId ?? '',
         projectName: project?.name ?? 'Project',
-        resourceName: getResourceName(resource) ?? 'Resource',
+        resourceName: getResourceName(resource) ?? fallbackResourceName,
         settingNames: {
           pipeline: pipeline?.name ?? 'Pipeline',
           file: variable?.key ?? 'Configuration file',
