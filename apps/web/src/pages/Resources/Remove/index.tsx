@@ -18,7 +18,7 @@ import { getPipelineIdFromParams } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
-import NotFound from 'src/pages/404'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import { DiskVolumesStep } from 'src/pages/Servers/Remove/Steps/DiskVolume'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -256,7 +256,7 @@ function RemoveResource() {
       </Container>
     )
 
-  if (resource?.isError) return <NotFound subject="resource not found" />
+  if (resource?.isError) return <NotFound />
 
   return (
     <Container noTopMargin>

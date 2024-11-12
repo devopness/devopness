@@ -18,7 +18,7 @@ import { useNotifications } from 'src/hooks/notification'
 import Button, { ButtonType } from 'src/components/Button'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import int from 'src/utils/int'
-import NotFound from 'src/pages/404'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import type { IconType } from 'src/helpers/iconLoader'
 import useEnvironment from 'src/services/hooks/environment'
 import useLocation from 'src/hooks/useLocation'
@@ -105,7 +105,7 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
     )
   }
 
-  if (isError) return <NotFound subject="resource not found" />
+  if (isError) return <NotFound />
 
   if (isLoading)
     return (

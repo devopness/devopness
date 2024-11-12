@@ -12,7 +12,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
-import NotFound from 'src/pages/404'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import { useEnvironments } from 'src/redux/environments'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
@@ -51,7 +51,7 @@ function UnarchiveForm({ navigate }: UnarchiveFormProps) {
     )
   }
 
-  if (isError) return <NotFound subject="resource not found" />
+  if (isError) return <NotFound />
 
   if (isLoading)
     return (

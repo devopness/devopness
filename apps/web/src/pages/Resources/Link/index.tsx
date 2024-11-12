@@ -25,7 +25,7 @@ import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import NotFound from 'src/pages/404'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
@@ -99,12 +99,7 @@ function LinkResource() {
       `#${resourceTypeToBeLinkedPlural ?? 'details'}`,
     ])
 
-  if (isError)
-    return (
-      <NotFound
-        subject={`Resource ${params.resourceType} #${params.resourceId} not found`}
-      />
-    )
+  if (isError) return <NotFound />
 
   if (!isDefined(resourceTypePlural)) {
     return (

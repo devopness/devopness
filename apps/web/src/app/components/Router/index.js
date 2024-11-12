@@ -15,7 +15,7 @@ import { paths } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
-import NotFound from 'src/pages/404'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
@@ -252,10 +252,7 @@ function Router() {
             as={PublicWrapper}
             path="/actions"
           >
-            <NotFound
-              default
-              subject="action"
-            />
+            <NotFound default/>
 
             <RouteWrapper
               path=":actionId"
@@ -275,10 +272,7 @@ function Router() {
             as={PublicWrapper}
             path="/projects/add"
           >
-            <NotFound
-              default
-              subject="projects"
-            />
+            <NotFound default/>
             <RouteWrapper
               path="/"
               Component={Projects.New}
@@ -295,10 +289,7 @@ function Router() {
             path="/projects/:projectId"
           >
             <>
-              <NotFound
-                default
-                subject="project"
-              />
+              <NotFound default/>
               <RouteWrapper
                 path="/"
                 Component={Projects.Dashboard}
@@ -358,10 +349,7 @@ function Router() {
                 as={PublicWrapper}
                 path="teams/:teamId"
               >
-                <NotFound
-                  default
-                  subject="teams"
-                />
+                <NotFound default/>
 
                 <RouteWrapper
                   path="/"
@@ -427,10 +415,7 @@ function Router() {
                 as={PublicWrapper}
                 path="environments"
               >
-                <NotFound
-                  default
-                  subject="environments"
-                />
+                <NotFound default/>
                 <RouteWrapper
                   path="add"
                   Component={Environments.New}
@@ -445,10 +430,7 @@ function Router() {
                   as={PublicWrapper}
                   path=":environmentId"
                 >
-                  <NotFound
-                    default
-                    subject="environment"
-                  />
+                  <NotFound default/>
                   <RouteWrapper
                     path="/"
                     Component={Environments.Modules}

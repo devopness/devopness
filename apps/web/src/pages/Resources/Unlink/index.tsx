@@ -21,7 +21,7 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
-import NotFound from 'src/pages/404'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -120,7 +120,7 @@ function UnlinkResource() {
   const hasError = hasResourceError || hasStaticResourceError
   const isLoading = isLoadingResource || isLoadingStaticResource
 
-  if (hasError) return <NotFound subject="resource not found" />
+  if (hasError) return <NotFound />
 
   // staticResourceData is validated here to remove undefined from type
   if (isLoading || !isDefined(staticResourceData))
