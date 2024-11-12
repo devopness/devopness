@@ -708,7 +708,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
             actions: false,
             edit: true,
             remove: true,
-            steps: true,
           },
         },
       }),
@@ -1301,7 +1300,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   subnetId,
                   'pipelines',
                   pipelineId,
-                  'steps'
+                  '#steps'
                 ),
               },
             },

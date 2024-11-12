@@ -674,13 +674,6 @@ function Router() {
                     />
                   ))}
                   {/* Pipeline Steps */}
-                  {paths.environments.pipelines.steps.summary.map((path) => (
-                    <RouteWrapper
-                      path={path}
-                      Component={PipelineSteps.Summary}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
                   {paths.environments.pipelines.steps.new.map((path) => (
                     <RouteWrapper
                       path={path}

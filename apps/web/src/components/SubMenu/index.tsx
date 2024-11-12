@@ -118,7 +118,6 @@ type SubmenuButton = {
 }
 
 type ActionButtonsProps = {
-  steps?: SubmenuButton
   deploy?: SubmenuButton
   actions?: SubmenuButton & {
     /** Renders actions dropdown instead of button */
@@ -146,7 +145,6 @@ type SubmenuButtonPaths =
   | 'archive'
   | 'unarchive'
   | 'add'
-  | 'steps'
 
 type SubmenuButtonsProps = {
   navigateUrl: (
@@ -493,9 +491,7 @@ function SubMenu({
 
   const open = Boolean(anchorEl)
 
-  const isNavigateButtonsVisible =
-    (deprecatedNavigateButtons?.length ?? 0) > 0 ||
-    buttonGroupsProps.steps?.enable
+  const isNavigateButtonsVisible = (deprecatedNavigateButtons?.length ?? 0) > 0
   const isActionsGroupVisible =
     buttonGroupsProps.deploy?.enable || buttonGroupsProps.actions?.enable
   const isCrudGroupVisible =
@@ -538,12 +534,6 @@ function SubMenu({
           )}
       </NavigateWrapper>
       <ButtonsWrapper>
-        <GenericSubmenuButton
-          label="steps"
-          url={buttonGroupsProps.navigateUrl('steps')}
-          {...buttonGroupsProps.steps}
-          buttonType={ButtonType.OutlinedSecondary}
-        />
         <SubMenuButtons data={deprecatedNavigateButtons} />
         {showActionsDivider && (
           <Divider

@@ -330,7 +330,7 @@ const environmentResourceTypePluralOptions = [
   'cronjobs',
   'network-rules',
   'ssh-keys',
-] as const satisfies ResourceTypePlural[]
+] satisfies ResourceTypePlural[] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
 /**
  * Apply CamelCase<S> only if S is string

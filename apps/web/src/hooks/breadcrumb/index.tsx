@@ -64,7 +64,6 @@ interface Route {
     submenu?: {
       deploy?: boolean
       actions?: boolean
-      steps?: boolean
       add?: boolean
       settings?: Omit<NonNullable<SubMenuProps['settings']>, 'errors'> | false
       edit?: boolean

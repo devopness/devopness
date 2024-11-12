@@ -17,6 +17,7 @@ import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePipeline from 'src/services/hooks/pipeline'
 import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
 
 interface NewPipelineFormProps {
   pipelineId: string
@@ -32,7 +33,14 @@ function NewPipelineStepForm({ pipelineId, navigate }: NewPipelineFormProps) {
     setFormError,
   ] = useState<string | null>(null)
 
-  const backToPipelineStepList = () => navigate(`../`)
+  const backToPipelineStepList = () =>
+    navigate(
+      joinPaths([
+        location.pathname as '/projects/:id/environments/:id/applications/:id/pipelines/:id/steps/add',
+        '../..',
+        '#steps',
+      ])
+    )
 
   const submitForm = async ({ name, command }: Record<string, any>) => {
     const newStep: SdkModels.StepPipelineCreate = {

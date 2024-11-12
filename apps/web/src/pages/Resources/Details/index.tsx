@@ -26,6 +26,7 @@ import {
   resourceTypePluralToSettingsList,
   resourceTypeToIcon,
   resourceTypePluralWithLinkedResourcesHidden,
+  environmentResourceTypePluralOptions,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -40,6 +41,7 @@ import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
 import { ChildrenSummaryTable } from 'src/pages/Credentials/ChildrenSummary'
+import { PipelineSteps } from 'src/pages/Pipelines/Steps/Summary'
 import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
 import {
   EmptyPage,
@@ -698,37 +700,43 @@ function ResourceDetails() {
       },
     ...(isResourceTypePlural(resourceTypePlural) &&
     !resourceTypePluralWithLinkedResourcesHidden.includes(resourceTypePlural)
-      ? resourcesCanBeLinkedTo.map(
-          ({
-            linkType,
-            resourceType: childResourceType,
-            resourceTypeHumanReadablePlural,
-            resourceTypeCanBeLinked,
-          }) => ({
-            tabId: `${childResourceType}s`,
-            label: resourceTypeHumanReadablePlural,
-            component: (
-              <TabTableWrapper>
-                <LinkedResourceTable
-                  linkType={linkType}
-                  parentResourceType={resourceTypePlural}
-                  parentResourceId={resourceId}
-                  resourceType={childResourceType}
-                  showManageButton={
-                    !!resourceTypeCanBeLinked ||
-                    /**
-                     * This is a temporary fix, subnets will be moved to a first level environment resource type
-                     *
-                     * After that change, remove this hotfix
-                     */
-                    (resourceTypePlural === 'networks' &&
-                      childResourceType === 'subnet')
-                  }
-                />
-              </TabTableWrapper>
-            ),
-          })
-        )
+      ? resourcesCanBeLinkedTo
+          .map(
+            ({
+              linkType,
+              resourceType: childResourceType,
+              resourceTypeHumanReadablePlural,
+              resourceTypeCanBeLinked,
+            }) => ({
+              tabId: `${childResourceType}s` as const,
+              label: resourceTypeHumanReadablePlural,
+              component: (
+                <TabTableWrapper>
+                  <LinkedResourceTable
+                    linkType={linkType}
+                    parentResourceType={resourceTypePlural}
+                    parentResourceId={resourceId}
+                    resourceType={childResourceType}
+                    showManageButton={
+                      !!resourceTypeCanBeLinked ||
+                      /**
+                       * This is a temporary fix, subnets will be moved to a first level environment resource type
+                       *
+                       * After that change, remove this hotfix
+                       */
+                      (resourceTypePlural === 'networks' &&
+                        childResourceType === 'subnet')
+                    }
+                  />
+                </TabTableWrapper>
+              ),
+            })
+          )
+          .toSorted(
+            ({ tabId: left }, { tabId: right }) =>
+              environmentResourceTypePluralOptions.indexOf(left) -
+              environmentResourceTypePluralOptions.indexOf(right)
+          )
       : []),
     isResourceTypePlural(resourceTypePlural) &&
       resourceTypePluralToSettingsList[resourceTypePlural].includes(
@@ -779,6 +787,15 @@ function ResourceDetails() {
           </TabTableWrapper>
         ),
       },
+    resourceTypePlural === 'pipelines' && {
+      tabId: 'steps',
+      label: label.steps,
+      component: (
+        <TabTableWrapper>
+          <PipelineSteps />
+        </TabTableWrapper>
+      ),
+    },
   ].filter(
     Boolean as unknown as <T>(x: T | undefined | false) => x is T
   ) satisfies React.ComponentPropsWithoutRef<typeof Tabs>['data']

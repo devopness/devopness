@@ -1,39 +1,75 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import type { Column } from 'react-table'
 
-import path from 'path'
+import { Button, Tooltip } from '@devopness/ui-react'
+import { useStaticResourceType } from '@hooks/static'
+import { useParams } from '@reach/router'
+import styled from 'styled-components'
 
-import loadingTableCells from 'src/constants/loadingTableCells'
 import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
 import CopyToClipboard from 'src/components/CopyToClipboard'
+import Link from 'src/components/Link'
 import type { MovingDataParams } from 'src/components/Table/TableRowDragDrop'
 import TableRowDragDrop from 'src/components/Table/TableRowDragDrop'
-import Tooltip from 'src/components/Tooltip'
+import { EMPTY_CONTENT } from 'src/constants/content'
+import loadingTableCells from 'src/constants/loadingTableCells'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
+import { getResourceTypeFromUrl } from 'src/helpers/resourceType'
 import { getColor } from 'src/helpers/theme'
+import { getPipelineIdFromParams } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
+import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import usePipeline from 'src/services/hooks/pipeline'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import { int } from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { formatDateTime } from 'src/utils/timeFormatters'
 
+const ACTION_ICON_SIZE = 18
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
-interface PipelineStepsProps {
-  pipelineId: string
-}
+/**
+ * Uses id=0 to represent a step before all steps,
+ * as all step ids are positive numbers
+ *
+ * This allows to add a step as the first on pipeline
+ */
+const TRIGGER_ORDER_FIRST_STEP = 0
+
+type PipelineStepsParams = Pick<RouteParams, 'pipelineId'>
+
+const StyledDiv = styled.div`
+  table {
+    th:last-child {
+      padding-right: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    tr td:last-child {
+      padding-right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+`
 
 interface StepData {
   id: number
   name: string
   command: string
+  updated_at: string
   is_auto_generated: number
   actions?: any
   trigger_order: number
 }
 
-function PipelineSteps({ pipelineId }: PipelineStepsProps) {
+function PipelineSteps() {
+  const params = useParams<PipelineStepsParams>()
+  const pipelineId = getPipelineIdFromParams({ params })
   const { notifyError } = useNotifications()
   const [
     isDragging,
@@ -47,85 +83,138 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
     pendingUpdate,
     setPendingUpdate,
   ] = useState<number>(0)
-  const { navigate, location } = useLocation()
   const {
-    isLoading,
+    isLoading: isLoadingPipeline,
     data: pipeline,
     mutate,
     updateStep,
-  } = usePipeline(Number(pipelineId), {
+  } = usePipeline(int(pipelineId), {
     revalidateIfStale: !isDragging,
   })
-
-  const handleAddTooltipCell = (value: string) => (
-    <Tooltip
-      title={value}
-      enableOnlyWithEllipsisPoints
-    >
-      {value}
-    </Tooltip>
+  const { data: staticResourceType, isLoading: isLoadingStaticResourceType } =
+    useStaticResourceType(getResourceTypeFromUrl(location.pathname))
+  const isCustomStepsAllowed = useMemo(
+    () =>
+      !!pipeline &&
+      !!staticResourceType?.supported_operations.find(
+        ({ operation }) => pipeline?.operation === operation
+      )?.pipeline_settings?.allow_custom_steps,
+    [
+      staticResourceType,
+      pipeline,
+    ]
   )
-
-  const handleRemoveButton = (stepId: number) => {
-    const { pathname } = location
-    navigate(path.join(pathname, String(stepId), 'remove'))
-  }
+  const isLoading = isLoadingPipeline || isLoadingStaticResourceType
 
   const columns: Column<StepData>[] = useMemo(
     () => [
       {
         accessor: 'name',
-        Header: 'Steps',
-        Cell: (data) => <Fragment>{data.row.original.name || '—'}</Fragment>,
+        Header: 'name',
+        Cell: (data) =>
+          ResourceName({
+            name: data.row.original.name,
+            resourceType: 'steps',
+            detailsPageUrl: joinPaths([
+              location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id#steps',
+              'steps',
+              String(data.row.original.id) as ':pipelineStepId',
+            ]),
+            hideDefaultResourceIcon: true,
+          }),
       },
       {
         accessor: 'command',
-        Header: 'Command',
+        Header: 'command',
         Cell: (data) => {
-          if (data.row.original.command) {
-            return (
-              <CopyToClipboard id={`command${data.row.index}`}>
-                {handleAddTooltipCell(data.row.original.command)}
-              </CopyToClipboard>
-            )
-          } else {
-            return <>-</>
+          if (!data.row.original.command) {
+            return <>{EMPTY_CONTENT}</>
           }
+          return (
+            <CopyToClipboard id={`command${data.row.index}`}>
+              <Tooltip
+                title={data.row.original.command}
+                enableOnlyWithEllipsisPoints
+              >
+                {data.row.original.command}
+              </Tooltip>
+            </CopyToClipboard>
+          )
         },
       },
       {
-        accessor: 'is_auto_generated',
-        Header: '',
+        accessor: 'updated_at',
+        Header: 'updated at',
         Cell: (data) => {
-          const { is_auto_generated } = data.row.original
-          if (!is_auto_generated) {
-            return <Fragment />
+          if (!data.row.original.updated_at) {
+            return <>{EMPTY_CONTENT}</>
           }
-          return <Fragment>Auto generated Step</Fragment>
+
+          return formatDateTime(data.row.original.updated_at)
         },
       },
-
       {
         accessor: 'actions',
-        Header: '',
+        Header: () => (
+          <ConditionalWrapper
+            condition={isCustomStepsAllowed}
+            wrapper={(children) => (
+              <Link
+                to={joinPaths([
+                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id#steps',
+                  'steps',
+                  'add',
+                ])}
+                hideUnderline
+                hideUnderlineOnHover
+                style={{
+                  marginRight: 0,
+                }}
+              >
+                {children}
+              </Link>
+            )}
+          >
+            <Button
+              icon="plus"
+              disabled={!isCustomStepsAllowed}
+            >
+              add {label.step}
+            </Button>
+          </ConditionalWrapper>
+        ),
         Cell: (data) => {
           if (data.row.original.is_auto_generated || isDragging) {
-            return <ActionsContainer key={data.row.id} />
+            return <></>
           }
 
           return (
-            <ActionsContainer key={data.row.original.id}>
+            <Link
+              to={joinPaths([
+                location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id#steps',
+                'steps',
+                String(data.row.original.id) as ':pipelineStepId',
+                'remove',
+              ])}
+              hideUnderline
+              hideUnderlineOnHover
+              style={{
+                marginRight: 0,
+              }}
+            >
               <Button
-                type="button"
+                key={data.row.original.id}
+                noMargin
+                noPadding
                 typeSize="medium"
-                color={getColor('gray.615')}
                 icon="delete"
-                buttonType={ButtonType.OutlinedAuxiliary}
-                onClick={() => handleRemoveButton(data.row.original.id)}
+                buttonType="borderless"
+                color={getColor('red.500')}
+                iconSize={ACTION_ICON_SIZE}
               >
-                REMOVE
+                remove
               </Button>
-            </ActionsContainer>
+            </Link>
           )
         },
       },
@@ -133,6 +222,7 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       isDragging,
+      isCustomStepsAllowed,
     ]
   )
 
@@ -140,38 +230,41 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
     { fromIndex, toIndex }: MovingDataParams,
     sortedData: StepData[]
   ) => {
-    const itemToUpdate = pipeline?.steps[fromIndex] || {}
-    const addAfter = sortedData[toIndex - 1]?.trigger_order || 0
-    const { id, name, command, runner } = itemToUpdate
+    const itemToUpdate = pipeline?.steps.at(fromIndex)
+    const isNewFirstStep = toIndex === 0
+    const previousStepTriggerOrder = isNewFirstStep
+      ? TRIGGER_ORDER_FIRST_STEP
+      : sortedData.at(toIndex - 1)?.trigger_order
 
-    if (!itemToUpdate) return
     setPendingUpdate((pendingUpdate) => pendingUpdate + 1)
-    if (pipelineId)
-      updateStep(
-        {
-          id,
-          pipelineId: int(pipelineId) as number,
-          name,
-          command,
-          runner,
-          trigger_after: addAfter,
-        },
-        () => {
-          setStepsData(
-            sortedData.map((step) => {
-              const isUpdatedItem = step.id === id
-              return isUpdatedItem ? { ...step, trigger_order: addAfter } : step
-            })
-          )
-          setPendingUpdate((pendingUpdate) => pendingUpdate - 1)
-          if (!pendingUpdate) mutate()
-        },
-        (error) => {
-          setPendingUpdate(0)
-          mutate()
-          notifyError(error.message)
-        }
-      )
+    updateStep(
+      {
+        ...itemToUpdate,
+        pipelineId: int(pipelineId),
+        trigger_after: previousStepTriggerOrder,
+      },
+      () => {
+        setStepsData(
+          sortedData.map((step) => {
+            const isUpdatedItem = step.id === itemToUpdate?.id
+            if (!isUpdatedItem) return step
+
+            return {
+              ...step,
+              trigger_order:
+                previousStepTriggerOrder ?? TRIGGER_ORDER_FIRST_STEP,
+            }
+          })
+        )
+        setPendingUpdate((pendingUpdate) => pendingUpdate - 1)
+        if (!pendingUpdate) mutate()
+      },
+      (error) => {
+        setPendingUpdate(0)
+        mutate()
+        notifyError(error.message)
+      }
+    )
   }
 
   useEffect(() => {
@@ -191,7 +284,7 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
   ])
 
   return (
-    <>
+    <StyledDiv>
       <TableWrapper
         isLoading={isLoading}
         loadingTableCells={loadingTableCells.pipeline_steps}
@@ -208,8 +301,8 @@ function PipelineSteps({ pipelineId }: PipelineStepsProps) {
           hoverColor={getColor('purple.50')}
         />
       </TableWrapper>
-    </>
+    </StyledDiv>
   )
 }
 
-export default PipelineSteps
+export { PipelineSteps }

@@ -1,3 +1,4 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -22,13 +23,17 @@ function useStaticResourceType(
     | undefined,
   fetch: boolean = true,
   key = 'static/resource-types',
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
 ) {
   const resourceType = isResourceTypePlural(resourceTypePlural)
     ? formatResourceTypePluralToSingular(resourceTypePlural)
-    : undefined
+    : resourceTypePlural
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(handleFetchSWR(fetch && isDefined(resourceType), key), fetcher, options)
 
   const staticResourceType = isDefined(resourceType)

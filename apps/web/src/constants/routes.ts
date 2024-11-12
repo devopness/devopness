@@ -244,21 +244,6 @@ const paths = {
         ]),
       ],
       steps: {
-        summary: [
-          joinPaths([
-            baseResourceTypePath,
-            'pipelines',
-            ':pipelineId',
-            'steps',
-          ]),
-          joinPaths([
-            baseResourceTypePath,
-            baseSubResourceTypePath,
-            'pipelines',
-            ':pipelineId',
-            'steps',
-          ]),
-        ],
         new: [
           joinPaths([
             baseResourceTypePath,

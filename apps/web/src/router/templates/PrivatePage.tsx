@@ -198,7 +198,6 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
         <Submenu
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
           navigateButtons={currentBreadcrumb.meta.submenuButtons}
-          steps={{ enable: !!submenuButtons.steps }}
           deploy={{
             enable: isDefined(submenuButtons.deploy) ? true : undefined,
             errors:

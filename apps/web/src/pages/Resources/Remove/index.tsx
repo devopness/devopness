@@ -135,6 +135,7 @@ function RemoveResource() {
   const resourceName = getResourceName(resource?.data)
   const RESOURCES_WITHOUT_SUMMARY_PAGE: Array<typeof resourceTypeFromParams> = [
     'pipelines',
+    'steps',
     'variables',
     'files',
   ]
@@ -168,7 +169,7 @@ function RemoveResource() {
               | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/remove'
               | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/:subChildSubResourceType/:subChildSubResourceId/remove',
             RESOURCES_WITHOUT_SUMMARY_PAGE.includes(resourceTypeFromParams)
-              ? '../../../'
+              ? `../../../#${resourceTypeFromParams}`
               : '../../',
           ])
         )

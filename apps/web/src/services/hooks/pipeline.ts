@@ -42,10 +42,6 @@ type PipelineActions = {
   addPipelineAction: ReturnType<typeof usePipeline>['addPipelineAction']
 }
 
-interface UpdateStepProps extends SdkModels.StepPipelineUpdate {
-  pipelineId: number
-}
-
 const fetcher = async (key: string, pipelineId: number) => {
   const response = await devopnessApi.pipelines.getPipeline(pipelineId)
   return response
@@ -53,7 +49,10 @@ const fetcher = async (key: string, pipelineId: number) => {
 
 const usePipeline = (
   pipelineId?: number | null,
-  options: SWRConfiguration = {}
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
 ) => {
   const { notifyError } = useNotifications()
   const { apiMutate, isMutating } = useHandleApiMutate()
@@ -73,16 +72,22 @@ const usePipeline = (
 
   const updateStep = useCallback(
     async (
-      { pipelineId, ...data }: UpdateStepProps,
+      {
+        pipelineId,
+        ...data
+      }: Partial<Omit<SdkModels.StepPipelineUpdate, 'id'>> & {
+        id?: number
+        pipelineId?: number
+      },
       callbackSuccess: () => void,
       callbackError: (error: Error) => void
     ) => {
       handleApiMutate(
         () =>
           devopnessApi.pipelines.steps.updatePipelineStep(
-            pipelineId,
-            data.id,
-            data
+            pipelineId!,
+            data.id!,
+            data as Required<typeof data>
           ),
         callbackSuccess,
         callbackError
@@ -182,7 +187,7 @@ const usePipeline = (
   }
 
   return {
-    data: data?.data as SdkModels.Pipeline,
+    data: data?.data,
     isLoading: !error && !data,
     isValidating,
     isError: !!error,
