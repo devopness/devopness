@@ -63,7 +63,7 @@ const usePipeline = (
   >(
     pipelineId
       ? [
-          `pipelines/${pipelineId}/`,
+          `/pipelines/${pipelineId}/`,
           pipelineId,
         ]
       : null,
@@ -201,4 +201,5 @@ const usePipeline = (
 }
 
 export type { PipelineActions }
+export { usePipeline }
 export default usePipeline

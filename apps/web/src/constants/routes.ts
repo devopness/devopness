@@ -30,6 +30,8 @@ type Params =
   | 'subResourceId'
   | 'childSubResourceType'
   | 'childSubResourceId'
+  | 'subChildSubResourceType'
+  | 'subChildSubResourceId'
   | 'networkId'
   | 'subnetId'
   | 'parentResourceType'

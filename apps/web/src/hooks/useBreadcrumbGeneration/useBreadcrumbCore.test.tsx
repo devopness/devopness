@@ -56,6 +56,7 @@ describe('useBreadcrumbCore', () => {
           member: undefined,
           resource: undefined,
           pipeline: undefined,
+          pipelineStep: undefined,
           userUrls: undefined,
           isProjectOwner: true,
           navigate: jest.fn(),

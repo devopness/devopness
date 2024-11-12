@@ -174,4 +174,25 @@ function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
     | undefined
 }
 
-export { getResourceTypeFromUrl, getLastResourceTypeFromUrl }
+function getResourceIdFromUrl(
+  resourceTypePlural:
+    | DevopnessResourceTypePlural
+    | ResourceTypePlural
+    | Omit<string, DevopnessResourceTypePlural | ResourceTypePlural>
+    | undefined,
+  pathname: string = location.pathname
+) {
+  if (!resourceTypePlural) return undefined
+
+  return pathname
+    .split(resourceTypePlural as string)
+    .at(1)
+    ?.split('/')
+    .at(1)
+}
+
+export {
+  getResourceTypeFromUrl,
+  getLastResourceTypeFromUrl,
+  getResourceIdFromUrl,
+}

@@ -4,92 +4,71 @@ import { FormProvider, useForm } from 'react-hook-form'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
-import type { RouteComponentProps } from '@reach/router'
+import { useParams } from '@reach/router'
 import path from 'path'
 
 import { ConfirmationStep } from './ConfirmationStep'
 import { Container, Steppers, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
-import type {
-  DevopnessResourceTypePlural,
-  ResourceTypePlural,
-} from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import { getColor } from 'src/helpers/theme'
+import { getPipelineIdFromParams } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
+import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import NotFound from 'src/pages/404'
 import { DiskVolumesStep } from 'src/pages/Servers/Remove/Steps/DiskVolume'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { getResourceName, isResourceType } from 'src/utils/resourceType'
-import { isDefined, isValidAction } from 'src/utils/type-guards'
+import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
+import {
+  isDefined,
+  isObjectKeyValidator,
+  isValidAction,
+} from 'src/utils/type-guards'
 
-function getPipelineStep({
-  stepId,
-  resources,
-  resourceType,
-}: {
-  stepId: number | undefined
-  resourceType: ResourceTypePlural | DevopnessResourceTypePlural
-  resources: ReturnType<typeof useResource>
-}) {
-  if (!isDefined(stepId)) return undefined
-  if (!isResourceType('steps')(resourceType)) return undefined
-  if (!isDefined(resources)) return undefined
+type RemoveFormParams = Pick<
+  RouteParams,
+  | 'projectId'
+  | 'collection'
+  | 'collectionId'
+  | 'resourceType'
+  | 'resourceId'
+  | 'subResourceType'
+  | 'subResourceId'
+  | 'childSubResourceType'
+  | 'childSubResourceId'
+  | 'subChildSubResourceType'
+  | 'subChildSubResourceId'
+>
 
-  return resources.steps?.data?.steps.find(
-    (step: SdkModels.Step) => step.id === stepId
-  )
-}
+/**
+ * Use this value as a fallback for ids
+ *
+ * It will cause an error, but the request
+ * will be validated by the API
+ * and the error will be rendered on the UI
+ */
+const ID_INVALID = -1
 
-type RemoveFormProps = {
-  projectId: string
-  collection: Extract<DevopnessResourceTypePlural, 'teams' | 'roles'>
-  collectionId: number
-  resourceType?:
-    | Extract<
-        ResourceTypePlural,
-        | 'applications'
-        | 'cronjobs'
-        | 'daemons'
-        | 'network-rules'
-        | 'services'
-        | 'ssh-keys'
-        | 'networks'
-        | 'servers'
-        | 'ssl-certificates'
-      >
-    | Extract<DevopnessResourceTypePlural, 'members' | 'team-memberships'>
-  resourceId?: number
-  subResourceType?:
-    | Extract<ResourceTypePlural, 'subnets'>
-    | Extract<DevopnessResourceTypePlural, 'variables' | 'pipelines' | 'files'>
-  subResourceId?: number
-  childSubResourceType?: Extract<
-    DevopnessResourceTypePlural,
-    'pipelines' | 'steps'
-  >
-  childSubResourceId?: number
-  subChildSubResourceType?: Extract<DevopnessResourceTypePlural, 'steps'>
-  subChildSubResourceId?: number
-} & Required<RouteComponentProps>
-
-function RemoveForm({
-  projectId,
-  collection,
-  collectionId,
-  resourceType,
-  resourceId,
-  subResourceType,
-  subResourceId,
-  childSubResourceType,
-  childSubResourceId,
-  subChildSubResourceType,
-  subChildSubResourceId,
-  navigate,
-}: RemoveFormProps) {
+function RemoveResource() {
+  const { navigate } = useLocation()
+  const params = useParams<RemoveFormParams>()
+  const {
+    projectId,
+    collection,
+    collectionId,
+    resourceType,
+    resourceId,
+    subResourceType,
+    subResourceId,
+    childSubResourceType,
+    childSubResourceId,
+    subChildSubResourceType,
+    subChildSubResourceId,
+  } = params
   const useFormMethods = useForm({
     defaultValues: {
       deletePersistentDisks: 'no',
@@ -104,36 +83,43 @@ function RemoveForm({
     setError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const currentResourceType =
-    childSubResourceType === 'pipelines'
-      ? 'pipelines'
-      : subResourceType || resourceType || collection
-  const currentResourceId =
-    childSubResourceType === 'pipelines'
-      ? childSubResourceId
-      : subResourceId || resourceId || collectionId
+  const resourceIdFromParams =
+    subChildSubResourceId ??
+    childSubResourceId ??
+    subResourceId ??
+    resourceId ??
+    collectionId
   const resourceTypeFromParams =
-    subChildSubResourceType || childSubResourceType || currentResourceType
-  const resourceHumanReadable = formatTextToSingular(
-    resourceTypePluralToHumanReadablePlural[resourceTypeFromParams]
-  )
+    subChildSubResourceType ??
+    childSubResourceType ??
+    subResourceType ??
+    resourceType ??
+    collection
+  const resourceHumanReadable =
+    isDefined(resourceTypeFromParams) &&
+    isObjectKeyValidator(resourceTypePluralToHumanReadablePlural)(
+      resourceTypeFromParams
+    )
+      ? formatTextToSingular(
+          resourceTypePluralToHumanReadablePlural[resourceTypeFromParams]
+        )
+      : String(resourceTypeFromParams)
 
   const resources = useResource({
-    resourceTypePlural: currentResourceType,
-    resourceId: currentResourceId,
-    teamId: collectionId,
+    resourceTypePlural: resourceTypeFromParams,
+    resourceId: int(resourceIdFromParams),
+    teamId: int(collectionId),
+    pipelineId: int(getPipelineIdFromParams({ params })),
   })
-  const {
-    data: resourceData,
-    isError,
-    isLoading: isLoadingResourceType,
-    remove,
-    ...useResourceMethods
-  } = resources[resourceTypeFromParams]
+  const resource =
+    isDefined(resourceTypeFromParams) &&
+    isObjectKeyValidator(resources)(resourceTypeFromParams)
+      ? resources[resourceTypeFromParams]
+      : undefined
   const { data: staticData, isLoading: isLoadingStatic } =
     useStaticCloudProviderServices(
-      resourceData && 'cloud_service_code' in resourceData
-        ? resourceData.cloud_service_code
+      resource?.data && 'cloud_service_code' in resource.data
+        ? resource?.data.cloud_service_code
         : undefined
     )
 
@@ -146,15 +132,7 @@ function RemoveForm({
   const isDeleteOperation =
     removeOperationSettings?.operation_human_readable === 'Delete'
 
-  const pipelineStepIdFromParams = int(
-    subChildSubResourceId || childSubResourceId
-  )
-  const pipelineStep = getPipelineStep({
-    resources,
-    resourceType: resourceTypeFromParams,
-    stepId: pipelineStepIdFromParams,
-  })
-  const resourceName = pipelineStep?.name || getResourceName(resourceData)
+  const resourceName = getResourceName(resource?.data)
   const RESOURCES_WITHOUT_SUMMARY_PAGE: Array<typeof resourceTypeFromParams> = [
     'pipelines',
     'variables',
@@ -162,12 +140,16 @@ function RemoveForm({
   ]
 
   const onSubmit = () => {
-    const onSuccess: NonNullable<Parameters<typeof remove>[1]> = (response) => {
+    const onSuccess: NonNullable<
+      Parameters<Extract<typeof resource, { remove: any }>['remove']>[1]
+    > = (response) => {
       const actionId = response?.actionId
-      triggerNotification({
-        resourceType: formatTextToSingular(resourceTypeFromParams),
-        operation: 'remove',
-      })
+      if (isResourceTypePlural(resourceTypeFromParams)) {
+        triggerNotification({
+          resourceType: formatTextToSingular(resourceTypeFromParams),
+          operation: 'remove',
+        })
+      }
       if (isValidAction(actionId))
         navigate(
           joinPaths([
@@ -178,28 +160,36 @@ function RemoveForm({
         )
       else
         navigate(
-          path.join(
-            '..',
-            '..',
+          joinPaths([
+            location.pathname as
+              | '/:collection/:collectionId/remove'
+              | '/:collection/:collectionId/:resourceType/:resourceId/remove'
+              | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/remove'
+              | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/remove'
+              | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/:subChildSubResourceType/:subChildSubResourceId/remove',
             RESOURCES_WITHOUT_SUMMARY_PAGE.includes(resourceTypeFromParams)
-              ? '..'
-              : ''
-          )
+              ? '../../../'
+              : '../../',
+          ])
         )
     }
-    const onError: NonNullable<Parameters<typeof remove>[2]> = (
-      response: any
-    ) => {
+    const onError: NonNullable<
+      Parameters<Extract<typeof resource, { remove: any }>['remove']>[2]
+    > = (response: any) => {
       setError(response)
     }
     const isToDestroyServerDisk =
       useFormMethods.watch('deletePersistentDisks') === 'yes'
-    remove(
+
+    if (!!resource && !('remove' in resource)) return
+
+    resource?.remove(
       {
-        resourceId: Number(currentResourceId),
+        resourceId: Number(resourceIdFromParams),
         subResourceId:
-          subChildSubResourceId || childSubResourceId || collectionId,
-        environmentId: collectionId,
+          int(subChildSubResourceId ?? childSubResourceId ?? collectionId) ??
+          ID_INVALID,
+        environmentId: int(collectionId) ?? ID_INVALID,
         destroyServerDisk: isToDestroyServerDisk,
       },
       onSuccess,
@@ -211,9 +201,9 @@ function RemoveForm({
   }
 
   const providerNameHumanReadable =
-    resourceData &&
-    'provider_name_human_readable' in resourceData &&
-    resourceData.provider_name_human_readable
+    resource?.data &&
+    'provider_name_human_readable' in resource.data &&
+    resource.data.provider_name_human_readable
   const steppers: StepperDataProps<any>[] = [
     {
       label: 'Confirmation',
@@ -221,13 +211,13 @@ function RemoveForm({
         <ConfirmationStep
           cspName={providerNameHumanReadable || ''}
           resource={{
-            id: currentResourceId,
+            id: int(resourceIdFromParams),
             name: resourceName,
-            type: currentResourceType,
+            type: resourceTypeFromParams,
             baseUrl: path.join(
               '/projects',
-              projectId,
-              collection,
+              String(projectId),
+              String(collection),
               String(collectionId)
             ),
             humanReadableType: resourceHumanReadable,
@@ -256,8 +246,7 @@ function RemoveForm({
       validateFields: [],
     })
 
-  const isLoading = isLoadingResourceType || isLoadingStatic
-  const isSubmitting = useResourceMethods.isSubmitting
+  const isLoading = resource?.isLoading || isLoadingStatic
 
   if (isLoading)
     return (
@@ -265,7 +254,8 @@ function RemoveForm({
         <Loading />
       </Container>
     )
-  if (isError) return <NotFound subject="resource not found" />
+
+  if (resource?.isError) return <NotFound subject="resource not found" />
 
   return (
     <Container noTopMargin>
@@ -276,7 +266,7 @@ function RemoveForm({
           error={error}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={isSubmitting}
+          submitting={resource?.isSubmitting}
           confirmButton={{
             value: `${
               removeOperationSettings?.operation_human_readable || 'Remove'
@@ -289,5 +279,6 @@ function RemoveForm({
     </Container>
   )
 }
-export type { RemoveFormProps }
-export { RemoveForm as RemoveResource }
+
+export type { RemoveFormParams }
+export { RemoveResource }

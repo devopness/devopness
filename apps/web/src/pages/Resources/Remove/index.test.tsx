@@ -19,6 +19,7 @@ import {
 } from 'tests-utils/msw/static/cloud-provider-service-options/responseMock'
 import server from 'tests-utils/server'
 
+import type { RemoveFormParams } from '.'
 import { RemoveResource as RemoveForm } from '.'
 import { resourceNameErrorMsg, resourceNameInputKey } from './ConfirmationStep'
 import { requestSpy } from 'src/../tests/setupTests'
@@ -50,17 +51,13 @@ describe.skip('<Forms.Remove />', () => {
   describe.each(serversResponseMocks)(
     'When resource type is a $serverResponseMock.provider_name_human_readable Server',
     ({ serverResponseMock, cloudProviderServiceOptionsResponseMock }) => {
-      const pathParams: Parameters<typeof RemoveForm>[0] = {
+      const pathParams: RemoveFormParams = {
         projectId: String(1),
         // @ts-ignore Is not allowed to use 'environments' as 'collection' value, but is necessary to test this component
         collection: 'environments',
-        collectionId: 1,
+        collectionId: '1',
         resourceType: 'servers',
-        resourceId: serverResponseMock.id,
-        path: '/projects/:projectId/environments/:collectionId/servers/:resourceId/remove',
-        default: false,
-        location: mockHistory.location,
-        navigate: mockHistory.navigate,
+        resourceId: serverResponseMock.id.toString(),
       }
 
       const uri = `/projects/${pathParams.projectId}/environments/${pathParams.collectionId}/servers/${pathParams.resourceId}/remove`
@@ -72,12 +69,7 @@ describe.skip('<Forms.Remove />', () => {
         )
 
       it('should renders correctly with 2 steps (Options and Confirmation)', async () => {
-        const { queryByText } = renderWithRouter(
-          <RemoveForm
-            {...pathParams}
-            uri={uri}
-          />
-        )
+        const { queryByText } = renderWithRouter(<RemoveForm />)
 
         // Waiting for loading
         await waitFor(() => {
@@ -88,10 +80,7 @@ describe.skip('<Forms.Remove />', () => {
 
       it('should be able to navigate to next step', async () => {
         const { getByLabelText, getByTestId, user } = renderWithRouter(
-          <RemoveForm
-            {...pathParams}
-            uri={uri}
-          />
+          <RemoveForm />
         )
 
         // Waiting for loading
@@ -108,10 +97,7 @@ describe.skip('<Forms.Remove />', () => {
 
       it('should be able to navigate to previous step', async () => {
         const { getByLabelText, getByTestId, user } = renderWithRouter(
-          <RemoveForm
-            {...pathParams}
-            uri={uri}
-          />
+          <RemoveForm />
         )
         // Waiting for loading
         await waitFor(() => {
@@ -136,12 +122,7 @@ describe.skip('<Forms.Remove />', () => {
         )
       )('Options step (Step 1)', () => {
         it('should be possible to select some radio', async () => {
-          const { findAllByRole, user } = renderWithRouter(
-            <RemoveForm
-              {...pathParams}
-              uri={uri}
-            />
-          )
+          const { findAllByRole, user } = renderWithRouter(<RemoveForm />)
 
           let radios: HTMLElement[] = []
           radios = await findAllByRole('radio')
@@ -162,10 +143,7 @@ describe.skip('<Forms.Remove />', () => {
 
         it('when select "No", should render warning info', async () => {
           const { getByText, findAllByRole, user } = renderWithRouter(
-            <RemoveForm
-              {...pathParams}
-              uri={uri}
-            />
+            <RemoveForm />
           )
 
           let radios: HTMLElement[] = []
@@ -178,10 +156,7 @@ describe.skip('<Forms.Remove />', () => {
 
         it('when select "Yes", should render danger info', async () => {
           const { getByText, findAllByRole, user } = renderWithRouter(
-            <RemoveForm
-              {...pathParams}
-              uri={uri}
-            />
+            <RemoveForm />
           )
 
           let radios: HTMLElement[] = []
@@ -202,12 +177,7 @@ describe.skip('<Forms.Remove />', () => {
         )
       )('Options step (Step 1)', () => {
         it('radio buttons should be disabled with "Yes" selected', async () => {
-          const { findAllByRole } = renderWithRouter(
-            <RemoveForm
-              {...pathParams}
-              uri={uri}
-            />
-          )
+          const { findAllByRole } = renderWithRouter(<RemoveForm />)
 
           let radios: HTMLElement[] = []
           radios = await findAllByRole('radio')
@@ -221,12 +191,7 @@ describe.skip('<Forms.Remove />', () => {
 
       describe('Confirmation step (Step 2)', () => {
         const renderInStep2 = async (keepDisk = true) => {
-          const renderMethods = renderWithRouter(
-            <RemoveForm
-              {...pathParams}
-              uri={uri}
-            />
-          )
+          const renderMethods = renderWithRouter(<RemoveForm />)
 
           if (
             !keepDisk &&

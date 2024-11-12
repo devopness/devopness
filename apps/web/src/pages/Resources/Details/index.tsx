@@ -29,6 +29,11 @@ import {
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import {
+  getLastResourceTypeFromUrl,
+  getResourceIdFromUrl,
+} from 'src/helpers/resourceType'
+import { getPipelineIdFromParams } from 'src/hooks/breadcrumb'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
@@ -473,21 +478,8 @@ function ResourceDetails() {
   const params = useParams<ResourceDetailsProps>()
   const navigate = useNavigate()
   const { projectId, environmentId, teamId } = params
-  const resourceId =
-    params.roleId ??
-    params.teamMemberId ??
-    params.teamId ??
-    params.pipelineId ??
-    params.resourceId
-  const resourceTypePlural = params.roleId
-    ? 'roles'
-    : params.teamMemberId
-      ? 'members'
-      : params.teamId
-        ? 'teams'
-        : params.pipelineId
-          ? 'pipelines'
-          : params.resourceType
+  const resourceTypePlural = getLastResourceTypeFromUrl(location.pathname)
+  const resourceId = getResourceIdFromUrl(resourceTypePlural)
 
   const { data: staticResourceData, isLoading: isLoadingStaticData } =
     useStaticResourceType(resourceTypePlural ?? '')
@@ -538,6 +530,7 @@ function ResourceDetails() {
     resourceTypePlural: resourceTypePlural ?? '',
     resourceId: int(resourceId),
     teamId: int(teamId),
+    pipelineId: int(getPipelineIdFromParams({ params })),
   })
   const {
     data: resourceData,

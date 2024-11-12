@@ -11,6 +11,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import { useNetwork } from 'src/services/hooks/network/network'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import usePipeline from 'src/services/hooks/pipeline'
+import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import useProject from 'src/services/hooks/project'
 import useRole from 'src/services/hooks/role'
 import useServer from 'src/services/hooks/server'
@@ -40,6 +41,7 @@ type UseResourceProps = {
     | Omit<string, UseResourceResourceType>
   resourceId?: number
   teamId?: number
+  pipelineId?: number
 }
 
 type ResourceHooks<SdkModel> = {
@@ -52,6 +54,7 @@ const useResource = ({
   resourceTypePlural: resourceType,
   resourceId,
   teamId,
+  pipelineId,
 }: UseResourceProps) => {
   const checkResourceId = (
     resourceName: UseResourceProps['resourceTypePlural'],
@@ -87,6 +90,10 @@ const useResource = ({
   const pipelinesHook = usePipeline(
     checkResourceId(resourceType, 'pipelines', resourceId)
   )
+  const pipelineStepsHook = usePipelineStep({
+    pipelineId,
+    stepId: checkResourceId(resourceType, 'steps', resourceId),
+  })
   const rolesHook = useRole(checkResourceId(resourceType, 'roles', resourceId))
   const serversHook = useServer(
     checkResourceId(resourceType, 'servers', resourceId)
@@ -130,10 +137,7 @@ const useResource = ({
     members: membersHook,
     'network-rules': networkRulesHook,
     pipelines: pipelinesHook,
-    steps: {
-      ...pipelinesHook,
-      remove: pipelinesHook.deleteStep,
-    },
+    steps: pipelineStepsHook,
     roles: rolesHook,
     servers: serversHook,
     services: servicesHook,

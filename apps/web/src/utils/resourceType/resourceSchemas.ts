@@ -10,7 +10,7 @@ type SchemaSupportedResourceTypes =
   | ResourceTypePlural
   | Exclude<
       DevopnessResourceTypePlural,
-      'actions' | 'targets' | 'steps' | 'linked-resources'
+      'actions' | 'targets' | 'linked-resources'
     >
 /**
  * Resource schemas used to know which columns should be rendered on summary page
@@ -51,6 +51,12 @@ const RESOURCE_SCHEMAS = {
   pipelines: [
     { name: 'name' },
     { name: 'operation_type' },
+    { name: 'updated_at' },
+  ],
+  steps: [
+    { name: 'name' },
+    { name: 'command' },
+    { name: 'created_at' },
     { name: 'updated_at' },
   ],
   variables: [

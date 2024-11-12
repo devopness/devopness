@@ -14,8 +14,10 @@ import {
   navigationModuleOptions,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
+  getPipelineStepIdFromParams,
 } from './'
 import type { CrumbProps } from 'src/components/BreadCrumbs'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -23,6 +25,7 @@ import { useBreadcrumb } from 'src/redux/breadcrumb'
 import useEnvironment from 'src/services/hooks/environment'
 import { useNetwork } from 'src/services/hooks/network/network'
 import usePipeline from 'src/services/hooks/pipeline'
+import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import useProject from 'src/services/hooks/project'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
@@ -42,6 +45,7 @@ const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/edit[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps[/]?$',
+  '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/add[/]?$',
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/linked-resources/link/[a-z-]+[/]?$',
@@ -61,6 +65,8 @@ interface DataProps {
   networkName: string
   subnetId: string
   subnetName: string
+  pipelineStepName: string
+  pipelineStepId: string
 }
 
 interface BreadcrumbList {
@@ -934,6 +940,124 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     },
     {
       regex:
+        '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+[/]?$',
+      data: ({
+        networkId,
+        pipelineId,
+        data,
+        networkName,
+        pipelineName,
+        subnetName,
+        subnetId,
+        pipelineStepName,
+      }) => ({
+        regex:
+          '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+[/]?$',
+        meta: {
+          breadcrumbsStyle,
+          breadcrumbs: data.breadcrumbNetworks,
+          subcrumbs: [
+            {
+              label: networkName,
+              list: [
+                {
+                  label: 'All networks',
+                  onClick: navigateTo(data.navigateBasePath),
+                },
+                {
+                  label: 'Add network',
+                  onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
+                },
+              ],
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
+            },
+            {
+              label: subnetName,
+              list: [
+                {
+                  label: 'All subnets',
+                  onClick: navigateTo(
+                    path.join(data.navigateBasePath, networkId, '#subnets')
+                  ),
+                },
+                {
+                  label: 'Add subnet',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'subnets',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'subnets',
+                  subnetId
+                ),
+              },
+            },
+            {
+              label: pipelineName,
+              list: [
+                {
+                  label: 'All Pipelines',
+                  onClick: navigateTo(
+                    joinPaths([
+                      data.navigateBasePath,
+                      networkId as ':networkId',
+                      'subnets',
+                      subnetId as ':subnetId',
+                      '#pipelines',
+                    ])
+                  ),
+                },
+                {
+                  label: 'Add Pipeline',
+                  onClick: navigateTo(
+                    path.join(
+                      data.navigateBasePath,
+                      networkId,
+                      'subnets',
+                      subnetId,
+                      'pipelines',
+                      'add'
+                    )
+                  ),
+                },
+              ],
+              link: {
+                url: path.join(
+                  data.navigateBasePath,
+                  networkId,
+                  'subnets',
+                  subnetId,
+                  'pipelines',
+                  pipelineId
+                ),
+              },
+            },
+            {
+              label: pipelineStepName,
+              list: [],
+            },
+          ],
+          submenu: {
+            deploy: true,
+            edit: false,
+            remove: true,
+          },
+        },
+      }),
+    },
+    {
+      regex:
         '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
       data: ({
         networkId,
@@ -943,6 +1067,8 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
         pipelineName,
         subnetName,
         subnetId,
+        pipelineStepName,
+        pipelineStepId,
       }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+/steps/[0-9]+/remove[/]?$',
@@ -1037,7 +1163,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               },
             },
             {
-              label: 'Steps',
+              label: pipelineStepName,
               list: [],
               link: {
                 url: path.join(
@@ -1047,7 +1173,8 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   subnetId,
                   'pipelines',
                   pipelineId,
-                  'steps'
+                  'steps',
+                  pipelineStepId
                 ),
               },
             },
@@ -1507,6 +1634,7 @@ export const useNetworkBreadcrumb = (
   const networkId = getNetworkIdFromParams({ params: urlParams })
   const pipelineId = getPipelineIdFromParams({ params: urlParams })
   const subnetId = getSubnetIdFromParams({ params: urlParams })
+  const pipelineStepId = getPipelineStepIdFromParams({ params: urlParams })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
@@ -1520,6 +1648,11 @@ export const useNetworkBreadcrumb = (
     int(pipelineId),
     breadcrumbFetchOptions
   )
+  const { data: pipelineStep } = usePipelineStep({
+    pipelineId: int(pipelineId),
+    stepId: int(pipelineStepId),
+    options: breadcrumbFetchOptions,
+  })
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
@@ -1544,12 +1677,14 @@ export const useNetworkBreadcrumb = (
     setBreadcrumb({
       ...currentOptions.data({
         data: genericData,
-        networkId: networkId ? String(networkId) : '',
-        networkName: network?.name ?? 'Network',
-        pipelineId: pipelineId ? String(pipelineId) : '',
-        pipelineName: pipeline?.name ?? 'Pipeline',
-        subnetId: subnetId ? String(subnetId) : '',
-        subnetName: subnet?.name ?? 'Subnet',
+        networkId: networkId ?? '',
+        networkName: network?.name ?? label.network,
+        pipelineId: pipelineId ?? '',
+        pipelineName: pipeline?.name ?? label.pipeline,
+        subnetId: subnetId ?? '',
+        subnetName: subnet?.name ?? label.subnet,
+        pipelineStepName: pipelineStep?.name ?? label.step,
+        pipelineStepId: pipelineStepId ?? '',
       }),
       path: location.pathname,
     })
