@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { getColor, getFont, Link } from '@devopness/ui-react'
+import { globalHistory } from '@reach/router'
 
 import { useEventListener } from 'src/hooks/useEventListener'
 
@@ -52,7 +53,20 @@ function NotFoundBannerContent() {
         <span>
           If you need further assistance:
           <ol>
-            <li>Copy the URL of this page</li>
+            <li>
+              Copy the URL of this page:{' '}
+              <Link
+                to={window.location.href}
+                style={{
+                  fontSize: '1.25rem',
+                  lineHeight: '1.75rem',
+                  display: 'inline',
+                  marginRight: 0,
+                }}
+              >
+                {window.location.href}
+              </Link>
+            </li>
             <li>
               Ask for help on{' '}
               <Link
@@ -97,6 +111,17 @@ function NotFoundBanner({ children }: React.PropsWithChildren) {
   useEventListener('@devopness-404-API-Error', () => {
     setShowBanner(true)
   })
+
+  /** Disable Banner if user navigates to other pages, i.e using breadcrumbs */
+  useEffect(() => {
+    const historyUnsubscribe = globalHistory.listen(() => {
+      setShowBanner(false)
+    })
+
+    return () => {
+      historyUnsubscribe()
+    }
+  }, [])
 
   if (!showBanner) {
     return children
