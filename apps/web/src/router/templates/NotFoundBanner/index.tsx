@@ -70,7 +70,7 @@ function NotFoundBannerContent() {
             <li>
               Ask for help on{' '}
               <Link
-                to={process.env.DEVOPNESS_URL_GITHUB_DISCUSSIONS}
+                to={process.env.DEVOPNESS_URL_COMMUNITY_SUPPORT}
                 style={{
                   fontSize: '1.25rem',
                   lineHeight: '1.75rem',

@@ -14,19 +14,15 @@ export const GridPrivatePages = styled.div`
 
 export const Nav = styled.nav`
   grid-area: navigation;
-  position: sticky;
-  top: 0px;
-  z-index: 999;
   background: ${getColor('white')};
   height: 109px;
 `
 
 export const PageContainer = styled.main`
   grid-area: main;
-  position: relative;
   max-width: 100%;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow: hidden auto;
   height: 100%;
 
   /**
@@ -47,7 +43,7 @@ export const Footer = styled.footer`
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 42px;
+  min-height: 42px;
   border-top: 1px solid ${getColor('slate.300')};
   box-sizing: border-box;
 `

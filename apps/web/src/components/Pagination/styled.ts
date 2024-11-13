@@ -36,5 +36,5 @@ export const PaginationContent = styled.div<PaginationContentProps>`
 export const TableGridWithPagination = styled.div<TableGridWithPaginationProps>`
   display: grid;
   grid-template-rows: auto 1fr;
-  height: ${(props) => props.height || 'calc(100vh - 149px)'};
+  height: ${(props) => props.height ?? ''};
 `

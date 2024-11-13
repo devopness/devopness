@@ -261,6 +261,25 @@ const paths = {
             'add',
           ]),
         ],
+        edit: [
+          joinPaths([
+            baseResourceTypePath,
+            'pipelines',
+            ':pipelineId',
+            'steps',
+            ':pipelineStepId',
+            'edit',
+          ]),
+          joinPaths([
+            baseResourceTypePath,
+            baseSubResourceTypePath,
+            'pipelines',
+            ':pipelineId',
+            'steps',
+            ':pipelineStepId',
+            'edit',
+          ]),
+        ],
       },
     },
     variables: {

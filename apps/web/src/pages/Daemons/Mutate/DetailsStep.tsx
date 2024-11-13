@@ -67,7 +67,7 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
 
       <Label
         value="Command"
-        helpValue="The command-line usually used to run the process"
+        helpValue="The command to run when starting the daemon background process"
       />
       <Input
         type="text"

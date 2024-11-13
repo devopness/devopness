@@ -7,8 +7,8 @@ export const Container = styled.div`
   grid-column-gap: 2em;
   grid-row-gap: 42px;
 
-  margin-top: 42px;
-  margin-bottom: 42px;
+  padding-top: 42px;
+  padding-bottom: 42px;
 `
 
 export const DetailViewSection = styled.div`

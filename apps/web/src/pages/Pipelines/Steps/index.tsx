@@ -1,9 +1,13 @@
 import { lazy } from 'react'
 
-const New = lazy(() => import('./New'))
-const Details = lazy(() => import('./Details'))
+const New = lazy(() =>
+  import('./Mutate').then((module) => ({ default: module.MutatePipelineStep }))
+)
+const Edit = lazy(() =>
+  import('./Mutate').then((module) => ({ default: module.MutatePipelineStep }))
+)
 
 export default {
   New,
-  Details,
+  Edit,
 }

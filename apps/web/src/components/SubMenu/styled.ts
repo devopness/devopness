@@ -13,14 +13,11 @@ export const Container = styled.div`
   grid-template-areas: 'navigate buttons';
   align-items: center;
   width: 100%;
-  height: 42px;
-  top: 107px;
+  min-height: 42px;
   background-color: ${getColor('white')};
   border-bottom: 1px solid ${getColor('slate.300')};
   padding: 0 30px;
   box-sizing: border-box;
-  position: sticky;
-  z-index: 998;
 `
 
 export const NavigateWrapper = styled.div`

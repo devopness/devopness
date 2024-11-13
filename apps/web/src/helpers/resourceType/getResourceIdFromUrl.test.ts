@@ -36,6 +36,17 @@ const routeVariations = [
     resourceTypePlural: 'ssh-keys',
     expectedResourceId: '123',
   },
+  {
+    route: '/projects/239/environments/419/ssh-keys/123/actions/targets',
+    resourceTypePlural: 'actions',
+    expectedResourceId: undefined,
+  },
+  {
+    route:
+      '/projects/239/environments/419/ssh-keys/123/pipelines/123/steps/add',
+    resourceTypePlural: 'steps',
+    expectedResourceId: undefined,
+  },
 ] satisfies Array<{
   route: string
   resourceTypePlural: Parameters<typeof getResourceIdFromUrl>[0]

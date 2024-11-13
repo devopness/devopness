@@ -55,7 +55,7 @@ function EditPipelineForm({
   const { triggerNotification } = useNotifications()
   const {
     data: pipeline,
-    modify,
+    update,
     mutate,
     isLoading,
     isUpdating,
@@ -109,7 +109,7 @@ function EditPipelineForm({
       name,
       max_parallel_actions: int(maxParallelActions),
     }
-    await modify.update(
+    await update(
       newPipelineData,
       () => {
         triggerNotification({ resourceType: 'pipeline', operation: 'edit' })

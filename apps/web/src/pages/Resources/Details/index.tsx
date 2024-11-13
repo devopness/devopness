@@ -66,6 +66,7 @@ import {
   ResourceCredential,
 } from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -584,29 +585,15 @@ function ResourceDetails() {
   if (
     !isDefined(resourceTypePlural) ||
     !isObjectKeyValidator(resources)(resourceTypePlural)
-  )
-    return (
-      <Redirect
-        to=".."
-        alert={{
-          type: 'error',
-          message: `Unsupported resourceType "${resourceTypePlural}"`,
-        }}
-      />
-    )
+  ) {
+    return <NotFound />
+  }
 
   if (isLoadingStaticData) return <Loading />
 
-  if (isError && isDefined(error))
-    return (
-      <Redirect
-        to=".."
-        alert={{
-          type: 'error',
-          message: parseApiError(error).formError.apiMessage,
-        }}
-      />
-    )
+  if (isError && isDefined(error)) {
+    console.error(parseApiError(error).formError.apiMessage)
+  }
 
   const tabsData = [
     {

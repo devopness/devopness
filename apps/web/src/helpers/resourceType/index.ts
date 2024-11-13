@@ -14,6 +14,7 @@ import {
 } from 'src/helpers/pageHelpUrl'
 import {
   isResourceId as isModelId,
+  isResourceId,
   singularizeResourceType as singularizeModelName,
 } from 'src/helpers/pageTitle'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
@@ -184,11 +185,13 @@ function getResourceIdFromUrl(
 ) {
   if (!resourceTypePlural) return undefined
 
-  return pathname
+  const resourceId = pathname
     .split(resourceTypePlural as string)
     .at(1)
     ?.split('/')
     .at(1)
+
+  return resourceId && isResourceId(resourceId) ? resourceId : undefined
 }
 
 export {

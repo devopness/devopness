@@ -46,6 +46,7 @@ import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
+import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
 import useTeamInvitation from 'src/services/hooks/teamInvitation'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -160,16 +161,9 @@ function ResourcesSummary() {
   if (
     !isDefined(resourceType) ||
     !isObjectKeyValidator(resources)(resourceType)
-  )
-    return (
-      <Redirect
-        to=".."
-        alert={{
-          type: 'error',
-          message: `Unsupported resourceType "${resourceType}"`,
-        }}
-      />
-    )
+  ) {
+    return <NotFound />
+  }
 
   if (
     !isLoadingIsProjectOwner &&

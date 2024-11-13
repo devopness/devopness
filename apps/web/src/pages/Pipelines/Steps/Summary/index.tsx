@@ -26,6 +26,7 @@ import usePipeline from 'src/services/hooks/pipeline'
 import { int } from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 
 const ACTION_ICON_SIZE = 18
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -87,10 +88,10 @@ function PipelineSteps() {
     isLoading: isLoadingPipeline,
     data: pipeline,
     mutate,
-    updateStep,
   } = usePipeline(int(pipelineId), {
     revalidateIfStale: !isDragging,
   })
+  const { update: updateStep } = usePipelineStep()
   const { data: staticResourceType, isLoading: isLoadingStaticResourceType } =
     useStaticResourceType(getResourceTypeFromUrl(location.pathname))
   const isCustomStepsAllowed = useMemo(

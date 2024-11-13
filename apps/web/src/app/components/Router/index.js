@@ -252,7 +252,7 @@ function Router() {
             as={PublicWrapper}
             path="/actions"
           >
-            <NotFound default/>
+            <NotFound default />
 
             <RouteWrapper
               path=":actionId"
@@ -272,7 +272,7 @@ function Router() {
             as={PublicWrapper}
             path="/projects/add"
           >
-            <NotFound default/>
+            <NotFound default />
             <RouteWrapper
               path="/"
               Component={Projects.New}
@@ -289,7 +289,7 @@ function Router() {
             path="/projects/:projectId"
           >
             <>
-              <NotFound default/>
+              <NotFound default />
               <RouteWrapper
                 path="/"
                 Component={Projects.Dashboard}
@@ -349,7 +349,7 @@ function Router() {
                 as={PublicWrapper}
                 path="teams/:teamId"
               >
-                <NotFound default/>
+                <NotFound default />
 
                 <RouteWrapper
                   path="/"
@@ -415,7 +415,7 @@ function Router() {
                 as={PublicWrapper}
                 path="environments"
               >
-                <NotFound default/>
+                <NotFound default />
                 <RouteWrapper
                   path="add"
                   Component={Environments.New}
@@ -430,7 +430,7 @@ function Router() {
                   as={PublicWrapper}
                   path=":environmentId"
                 >
-                  <NotFound default/>
+                  <NotFound default />
                   <RouteWrapper
                     path="/"
                     Component={Environments.Modules}
@@ -660,7 +660,22 @@ function Router() {
                     <RouteWrapper
                       path={path}
                       Component={PipelineSteps.New}
-                      fallback={<ViewDetailsLoading />}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
+                    />
+                  ))}
+                  {paths.environments.pipelines.steps.edit.map((path) => (
+                    <RouteWrapper
+                      path={path}
+                      Component={PipelineSteps.Edit}
+                      fallback={
+                        <Container>
+                          <LoadingForm />
+                        </Container>
+                      }
                     />
                   ))}
                 </PrivateRouteWrapper>
