@@ -67,7 +67,8 @@ export const useHandleApiMutate = () => {
               message: (error as any)?.message,
             })
           case 403:
-            return dispatchEventUnauthorized()
+            dispatchEventUnauthorized()
+            break
           case 404:
             return dispatchEventNotFound()
           default:

@@ -157,7 +157,7 @@ function errorControl<T>(
       return of(
         callbackError(error),
         /**
-         * Dispatches event @devopness-403-API-Error to enable NotFoundBanner
+         * Dispatches event @devopness-403-API-Error
          *
          * The recommended approach would be to use hook `useEventListener`
          * But hooks should not be called from regular JavaScript functions

@@ -104,7 +104,7 @@ function MutatePipelineStep() {
           id: pipelineStepId ?? data.name,
         })
         triggerNotification({
-          resourceType: 'credential',
+          resourceType: 'step',
           operation: isEditRoute ? 'edit' : 'add',
         })
 

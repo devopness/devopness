@@ -2,6 +2,7 @@ import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { Label, Text, Input, TextArea } from 'src/components/Forms'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 
 type DetailsStepFormData = {
@@ -19,9 +20,9 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
   return (
     <>
       <Text
-        title="Maximize automation with custom pipeline steps"
+        title={`Maximize automation with custom ${label.steps}`}
         subTitle={`
-          Run your own commands as custom pipeline steps to
+          Run your own commands as custom ${label.steps} to
           bring consistency to each deployment, reducing
           manual work performed by your team.
         `}
@@ -30,14 +31,14 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
       <Label
         value="Name"
         helpValue={`
-          The name of the step. Useful when viewing details
+          The name of the ${label.step}. Useful when viewing details
           of an action that executed the current pipeline
         `}
       />
       <Input
         type="text"
         name="name"
-        placeholder="Step name"
+        placeholder={`${label.step} name`}
         error={formState.errors?.name}
         inputref={register({ required: true })}
         defaultValue={pipelineStep?.name}
@@ -46,7 +47,7 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
       <Label
         value="Command"
         helpValue={`
-          The command to run when executing this pipeline step
+          The command to run when executing this ${label.step}
         `}
       />
       <TextArea

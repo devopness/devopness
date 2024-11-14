@@ -46,7 +46,7 @@ function PipelinesSummaryTable({
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
   const {
-    pipelines,
+    pageCount,
     data: tableData,
     isLoading,
   } = usePipelinesByResource({
@@ -148,7 +148,7 @@ function PipelinesSummaryTable({
         updated_at: formatDateTime(data.updated_at),
       }))}
       navigateCallback={navigateCallback}
-      pageCount={pipelines?.pageCount}
+      pageCount={pageCount}
       isLoading={isLoading}
       pagination={pagination}
       resourceTypeHumanReadable={label.pipeline}

@@ -104,10 +104,6 @@ function NotFoundBanner({ children }: React.PropsWithChildren) {
     setShowBanner,
   ] = useState(false)
 
-  useEventListener('@devopness-403-API-Error', () => {
-    setShowBanner(true)
-  })
-
   useEventListener('@devopness-404-API-Error', () => {
     setShowBanner(true)
   })

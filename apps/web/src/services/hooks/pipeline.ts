@@ -4,11 +4,6 @@ import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
-import { isDefined } from 'src/utils/type-guards'
-
-type PipelineActions = {
-  addPipelineAction: ReturnType<typeof usePipeline>['addPipelineAction']
-}
 
 const fetcher = (pipelineId: number) =>
   devopnessApi.pipelines.getPipeline(pipelineId)
@@ -34,6 +29,28 @@ const usePipeline = (
     fetcher,
     options
   )
+
+  const create = async (
+    {
+      resourceType,
+      resourceId,
+      ...data
+    }: Parameters<typeof devopnessApi.pipelines.addPipeline>[2] & {
+      resourceType?: string
+      resourceId?: number
+    },
+    callbackSuccess?: (
+      response: Awaited<ReturnType<typeof devopnessApi.pipelines.addPipeline>>
+    ) => void,
+    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.pipelines.addPipeline(resourceId!, resourceType!, data),
+      callbackSuccess,
+      callbackError
+    )
+  }
 
   const update = async (
     data: Omit<
@@ -74,50 +91,19 @@ const usePipeline = (
     )
   }
 
-  const addPipelineAction = (
-    pipelineId:
-      | Parameters<typeof devopnessApi.pipelines.actions.addPipelineAction>[0]
-      | undefined,
-    actionPipelineCreate: Parameters<
-      typeof devopnessApi.pipelines.actions.addPipelineAction
-    >[1],
-    callbackSuccess?: (
-      response: Awaited<
-        ReturnType<typeof devopnessApi.pipelines.actions.addPipelineAction>
-      >
-    ) => any,
-    callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
-  ) => {
-    if (!isDefined(pipelineId)) return
-
-    apiMutate(
-      () =>
-        devopnessApi.pipelines.actions.addPipelineAction(
-          pipelineId,
-          actionPipelineCreate
-        ),
-      callbackSuccess,
-      callbackError
-    )
-  }
-
   return {
     data: data?.data,
     isLoading: !error && !data,
     isValidating,
     isError: !!error,
     error,
-    isUpdating: isMutating,
     isSubmitting: isMutating,
     mutate,
+    create,
     update,
     remove,
-    isRemoving: isMutating,
-    addPipelineAction,
-    isAddingPipelineAction: isMutating,
   }
 }
 
-export type { PipelineActions }
 export { usePipeline }
 export default usePipeline

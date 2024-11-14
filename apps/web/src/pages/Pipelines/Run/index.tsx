@@ -206,7 +206,7 @@ function RunPipeline() {
   const {
     data: resourcePipelines,
     isLoading: isLoadingResourcePipelines,
-    isCreating,
+    isSubmitting: isCreating,
     addPipelineAction,
   } = usePipelinesByResource({
     resourceType: pipelineResourceType,

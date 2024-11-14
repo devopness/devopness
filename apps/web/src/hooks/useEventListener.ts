@@ -16,6 +16,9 @@ declare global {
     /**
      * Event represents Devopness API has returned 403 <Forbidden/Unauthorized>
      *
+     * This event is dispatched on error when creating/updating a resource or
+     * accessing a page the user does not have the required permissions
+     *
      * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Responses}
      */
     '@devopness-403-API-Error': CustomEvent
