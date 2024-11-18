@@ -11,7 +11,7 @@ jobs:
     name: Build and upload to Amazon S3
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Create .env file
         run: |
@@ -31,16 +31,16 @@ jobs:
           --delete
 
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 16
-          cache: "yarn"
+          node-version: 20
+          cache: "npm"
 
       - name: Install dependencies
-        run: yarn install
+        run: npm install
 
       - name: Build app
-        run: yarn build
+        run: npm run build
 
       - name: AWS S3 - Deploy app build to S3 bucket - CDN, Cloudfront, staging-app.devopness.com
         run: aws s3 sync ./public/ s3://${{ secrets.S3_BUCKET_NAME_WEB_STAGING }}/ --delete
