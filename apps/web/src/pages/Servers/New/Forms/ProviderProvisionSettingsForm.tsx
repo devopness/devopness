@@ -86,6 +86,10 @@ function ProviderProvisionSettingsForm() {
   const { environmentId } = useParams<Pick<RouteParams, 'environmentId'>>()
 
   const isGCP = providerName === SdkModels.StaticCloudProviderCode.Gcp
+  const isNetworkDefault =
+    isDefined(network?.value) &&
+    typeof network?.value === 'object' &&
+    network?.value.id === 0
 
   const { data: networksData, isLoading: isLoadingNetwork } = useNetworks({
     environmentId: int(environmentId),
@@ -199,6 +203,7 @@ function ProviderProvisionSettingsForm() {
           '../..',
           'networks',
           String(network?.value.id) as ':networkId',
+          'subnets',
           'add',
         ])}
       />
@@ -280,11 +285,17 @@ function ProviderProvisionSettingsForm() {
                 >['value']
               >
                 inputref={ref}
-                options={[
-                  DEFAULT_SUBNET,
-                  ...subnetOptionsAsFormOptions,
-                  ADD_NEW_SUBNET,
-                ]}
+                options={
+                  isNetworkDefault
+                    ? [
+                        DEFAULT_SUBNET,
+                      ]
+                    : [
+                        DEFAULT_SUBNET,
+                        ...subnetOptionsAsFormOptions,
+                        ADD_NEW_SUBNET,
+                      ]
+                }
                 error={formState.errors?.subnet}
                 isLoading={isLoadingSubnet}
                 isDisabled={!isDefined(network?.value)}
