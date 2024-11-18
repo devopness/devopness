@@ -85,10 +85,15 @@ function isObjectKeyValidator<T extends Record<string, any>, K extends keyof T>(
 }
 
 function isValidAction(
-  actionId: ReturnType<typeof int>
-): actionId is NonNullable<ReturnType<typeof int>> {
-  return isDefined(actionId) && actionId !== -1
+  id: ReturnType<typeof int>
+): id is NonNullable<ReturnType<typeof int>> {
+  return isDefined(id) && id > 0
 }
+
+/**
+ * Check if resource id value is a valid Devopness Resource ID
+ */
+const isValidResourceId = isValidAction
 
 /**
  * Use failWhenUndefined() to assert state which your program assumes to be true
@@ -174,6 +179,7 @@ export {
   isDefined,
   isObjectKeyValidator,
   isValidAction,
+  isValidResourceId,
   failWhenUndefined,
   typedMemo,
 }

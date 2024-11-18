@@ -10,7 +10,7 @@ import {
   resourceTypeHumanReadable as label,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
+import type { RouteParams, paths } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
@@ -23,8 +23,11 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import {
+  isValidResourceId,
+  isObjectKeyValidator,
+} from 'src/utils/type-guards'
 import type { CamelCase } from 'src/utils/type-guards'
-import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,
@@ -39,8 +42,10 @@ function VariablesSummaryTable({
   type = 'variables',
 }: VariablesSummaryTableProps) {
   const navigate = useNavigate()
-  const basePath =
-    location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
+  const currentPathname = location.pathname as Exclude<
+    (typeof paths.environments.resources.details)[number],
+    `${string}/pipelines/${string}`
+  >
   const variableTypeHumanReadable = label[formatTextToSingular(type)]
 
   const { pagination, currentPage, setPageCount } = usePagination()
@@ -88,11 +93,11 @@ function VariablesSummaryTable({
   >[0]['navigateCallback'] = (action, rowData) => {
     const actionPathMapper = {
       deploy: joinPaths([
-        basePath,
+        currentPathname,
         'run-pipeline',
       ]),
       remove: joinPaths([
-        basePath,
+        currentPathname,
         type,
         String(rowData.id) as
           | ':variableId'
@@ -100,7 +105,7 @@ function VariablesSummaryTable({
         'remove',
       ]),
       add: joinPaths([
-        basePath,
+        currentPathname,
         type,
         'add',
       ]),
@@ -148,7 +153,7 @@ function VariablesSummaryTable({
           icon: 'plus',
           label: `add ${variableTypeHumanReadable}`,
           url: joinPaths([
-            basePath,
+            currentPathname,
             type,
             'add',
           ]),
@@ -159,34 +164,43 @@ function VariablesSummaryTable({
 
   return (
     <ResourceSummaryTable
-      data={tableData
-        .map((data) => ({
+      data={tableData.map((data) => {
+        const name = ResourceName({
+          name: getResourceName(data),
+          resourceType: 'variables',
+          detailsPageUrl: isValidResourceId(data.id)
+            ? joinPaths([
+                currentPathname,
+                type,
+                String(data.id) as
+                  | ':variableId'
+                  | ':configFileId',
+              ])
+            : undefined,
+          hideDefaultResourceIcon: true,
+          tooltip: data.description ?? undefined,
+        })
+
+        return {
           ...data,
           projectId: undefined,
-          key: ResourceName({
-            name: getResourceName(data),
-            resourceType: 'variables',
-            detailsPageUrl: joinPaths([
-              basePath,
-              type,
-              String(data.id) as
-                | ':variableId'
-                | ':configFileId',
-            ]),
-            hideDefaultResourceIcon: true,
-          }),
-          created_at: formatDateTime(data.created_at),
-          updated_at: formatDateTime(data.updated_at),
-        }))
-        // Copy column "key" to "name"
-        .map((data) => ({ ...data, name: data.key }))}
+          name,
+          key: name,
+          created_at: isValidResourceId(data.id)
+            ? formatDateTime(data.created_at)
+            : undefined,
+          updated_at: isValidResourceId(data.id)
+            ? formatDateTime(data.updated_at)
+            : undefined,
+        }
+      })}
       navigateCallback={navigateCallback}
       pageCount={pageCount}
       isLoading={isLoadingVariableList}
       pagination={pagination}
       resourceTypeHumanReadable={variableTypeHumanReadable}
       schema={RESOURCE_SCHEMAS[type]}
-      actions={{ add: true, deploy: true, remove: true }}
+      actions={{ add: true, remove: true }}
     />
   )
 }

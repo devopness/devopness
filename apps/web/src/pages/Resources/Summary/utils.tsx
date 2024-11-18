@@ -4,6 +4,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
 import CopyToClipboard from 'src/components/CopyToClipboard'
+import { QuestionIcon } from 'src/components/Forms/Label/styled'
 import Link from 'src/components/Link'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
@@ -20,6 +21,7 @@ import {
   resourceTypeToIcon,
   SELF_HOSTED_SERVER_ICON_COLOR,
 } from 'src/constants/resourceTypes'
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont, getMiniCardBackground } from 'src/helpers/theme'
@@ -59,11 +61,13 @@ function ResourceName({
   name,
   detailsPageUrl,
   hideDefaultResourceIcon = false,
+  tooltip,
 }: {
   resourceType: ResourceTypePlural | DevopnessResourceTypePlural
   name: string | undefined
-  detailsPageUrl: string
+  detailsPageUrl: string | undefined
   hideDefaultResourceIcon?: boolean
+  tooltip?: string
 }) {
   if (!isDefined(name)) {
     return undefined
@@ -91,17 +95,26 @@ function ResourceName({
             )
       }
       value={
-        <Tooltip
-          title={name}
-          enableOnlyWithEllipsisPoints
-        >
-          <Link
-            isExternalUrl={false}
-            to={detailsPageUrl}
+        <div style={{ display: 'flex' }}>
+          <ConditionalWrapper
+            condition={detailsPageUrl}
+            wrapper={(children) => (
+              <Link
+                isExternalUrl={false}
+                to={detailsPageUrl}
+              >
+                {children}
+              </Link>
+            )}
           >
             {name}
-          </Link>
-        </Tooltip>
+          </ConditionalWrapper>
+          {tooltip && (
+            <Tooltip title={tooltip}>
+              <QuestionIcon />
+            </Tooltip>
+          )}
+        </div>
       }
     />
   )

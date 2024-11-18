@@ -121,7 +121,7 @@ function ResourceSummaryTable({
                 onClick={() => {
                   navigateCallback('accept', row.original)
                 }}
-                disabled={!actions?.accept}
+                disabled={!actions?.accept || row.original.id === 0}
               >
                 accept
               </Button>
@@ -135,7 +135,7 @@ function ResourceSummaryTable({
                 onClick={() => {
                   navigateCallback('team-memberships', row.original)
                 }}
-                disabled={!actions?.['team-memberships']}
+                disabled={!actions?.['team-memberships'] || row.original.id === 0}
               >
                 team memberships
               </Button>
@@ -148,7 +148,7 @@ function ResourceSummaryTable({
                 onClick={() => {
                   navigateCallback('invitations', row.original)
                 }}
-                disabled={!actions?.invitations}
+                disabled={!actions?.invitations || row.original.id === 0}
               >
                 invitations
               </Button>
@@ -160,7 +160,7 @@ function ResourceSummaryTable({
                 onClick={() => {
                   navigateCallback('members', row.original)
                 }}
-                disabled={!actions?.members}
+                disabled={!actions?.members || row.original.id === 0}
               >
                 members
               </Button>
@@ -179,7 +179,7 @@ function ResourceSummaryTable({
                   onClick={() => {
                     navigateCallback('run', row.original)
                   }}
-                  disabled={!actions?.run}
+                  disabled={!actions?.run || row.original.id === 0}
                   icon="devopness"
                 >
                   run
@@ -197,7 +197,7 @@ function ResourceSummaryTable({
                   onClick={() => {
                     navigateCallback('deploy', row.original)
                   }}
-                  disabled={!actions?.deploy}
+                  disabled={!actions?.deploy || row.original.id === 0}
                 >
                   deploy
                 </Button>
@@ -213,7 +213,7 @@ function ResourceSummaryTable({
                 color={getColor('red.500')}
                 onClick={() => navigateCallback('remove', row.original)}
                 iconSize={ACTION_ICON_SIZE}
-                disabled={!actions?.remove}
+                disabled={!actions?.remove || row.original.id === 0}
               >
                 remove
               </Button>
@@ -228,7 +228,7 @@ function ResourceSummaryTable({
                 color={getColor('red.500')}
                 onClick={() => navigateCallback('unlink', row.original)}
                 iconSize={ACTION_ICON_SIZE}
-                disabled={!actions?.unlink}
+                disabled={!actions?.unlink || row.original.id === 0}
               >
                 unlink
               </Button>
