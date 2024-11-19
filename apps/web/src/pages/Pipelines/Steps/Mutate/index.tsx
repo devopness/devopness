@@ -17,7 +17,6 @@ import useLocation from 'src/hooks/useLocation'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
 
 type MutatePipelineStepFormData = DetailsStepFormData
 
@@ -118,26 +117,14 @@ function MutatePipelineStep() {
           return
         }
 
-        const pipelineDetails = joinPaths([
+        const pipelineStepsTab = joinPaths([
           currentPathname as Extract<typeof currentPathname,
             `${string}/add`>,
           '../..',
+          '#steps',
         ])
 
-        navigate(
-          joinPaths(
-            isDefined(response)
-              ? [
-                  pipelineDetails,
-                  'steps',
-                  String(response.id) as ':pipelineStepId',
-                ]
-              : [
-                  pipelineDetails,
-                  '#steps',
-                ]
-          )
-        )
+        navigate(pipelineStepsTab)
       },
       (error) => {
         setFormError(error)

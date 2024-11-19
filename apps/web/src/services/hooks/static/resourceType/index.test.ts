@@ -39,7 +39,15 @@ describe('useStaticResourceType', () => {
         expect(result.current.isError).toBeFalsy()
       })
 
-      it('should return error correctly', async () => {
+      /**
+       * TODO: fix this flaky test
+       *
+       * This test is skipped because sometimes the test fails in CI,
+       * not related to code changes
+       *
+       * @see {@link https://devopness.atlassian.net/browse/DVN-16945 | DVN-16945}
+       */
+      it.skip('should return error correctly', async () => {
         server.resetHandlers(
           rest.get(
             path.join(BASE_URL, BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS),
