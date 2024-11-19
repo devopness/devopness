@@ -1,4 +1,4 @@
-import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -61,7 +61,13 @@ function useVariable({
   }
 
   const update = async (
-    variableUpdate: SdkModels.VariableUpdate,
+    data: Omit<
+      Parameters<typeof devopnessApi.variables.updateVariable>[1],
+      'id'
+    > &
+      Partial<
+        Pick<Parameters<typeof devopnessApi.variables.updateVariable>[1], 'id'>
+      >,
     callbackSuccess?: (
       response: Awaited<
         ReturnType<typeof devopnessApi.variables.updateVariable>
@@ -69,10 +75,12 @@ function useVariable({
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (!isDefined(variableId)) return
-
     apiMutate(
-      () => devopnessApi.variables.updateVariable(variableId, variableUpdate),
+      () =>
+        devopnessApi.variables.updateVariable(data.id!, {
+          ...data,
+          id: data.id!,
+        }),
       callbackSuccess,
       callbackError
     )

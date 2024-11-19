@@ -204,6 +204,9 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'description',
     'auto_generated',
   ],
+  variables: [
+    'description',
+  ],
   files: [
     'value',
   ],

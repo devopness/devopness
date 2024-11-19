@@ -14,7 +14,7 @@ import { Alert, Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
+import type { paths, RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { useResource } from 'src/hooks/useResource'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -56,11 +56,11 @@ function MutateVariable() {
   const hasVariableId = Boolean(variableId)
   const resourceDetailsPath = hasVariableId
     ? joinPaths([
-        location.pathname as '/projects/:id/environments/:id/:resourceTypePlural/:resourceId/variables/:id/edit',
+        location.pathname as typeof paths.environments.variables.edit,
         '../',
       ])
     : joinPaths([
-        location.pathname as '/projects/:id/environments/:id/:resourceTypePlural/:resourceId/variables/add',
+        location.pathname as typeof paths.environments.variables.add,
         '../..',
         '#variables',
       ])
@@ -73,7 +73,6 @@ function MutateVariable() {
   const useFormMethods = useForm<FormData>({
     defaultValues: {
       target: undefined,
-      configurationFile: undefined,
       key: undefined,
       value: undefined,
     },
@@ -113,7 +112,7 @@ function MutateVariable() {
           variableResourceType: 'type' in resourceData ? resourceData.type : '',
           variableResourceVersion:
             'version' in resourceData
-              ? resourceData.version ?? undefined
+              ? (resourceData.version ?? undefined)
               : undefined,
         })?.map(({ name, name_human_readable }) => ({
           value: name,
@@ -125,18 +124,17 @@ function MutateVariable() {
       resourceData,
     ])
 
-  const submitForm: SubmitHandler<FormData> = async (newData) => {
+  const submitForm: SubmitHandler<FormData> = async (data) => {
     const handleMutate = hasVariableId ? update : add
 
     handleMutate(
       // 'Add' operation don't need 'id' and 'Edit' operation don't need 'resourceType/resourceId',
       // so this is a workaround, because API just ignore values that not belongs to Request Body schema (ignore additional properties)
       {
-        id: Number(variableId),
-        target: newData.target.value,
+        ...data,
+        id: int(variableId),
+        target: data.target.value,
         type: SdkModels.VariableType.Variable,
-        key: newData?.key,
-        value: newData?.value,
         hidden: false,
       },
       ({ data }) => {

@@ -6,6 +6,7 @@ import {
   ToggleContentButton,
   WarningShowHiddenContent,
 } from 'src/components/ToggleContent'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { useConfigFile } from 'src/services/hooks/configFiles/configFile'
@@ -34,18 +35,23 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
   return (
     <>
       <Text
-        title={`Copy and paste multiple environment variables from a configuration file`}
+        title={`Keep your resources always up-to-date with ${label.files}`}
         subTitle={`
-            Your file will be registered from the ${resourceType} root directory,
-            and a new deployment is required for your changes to take effect.
-            You can paste the contents of a configuration file (e.g.: ".cnf", ".env", ".toml", ".yaml")
-            or any other file that you want to be deployed to ${resourceType} your  directory.
-          `}
+          A ${label.file} contains settings that are specific to an ${label.application}.
+
+          A ${label.file} could be a ".cnf", ".env", ".toml", ".yaml" or any other file
+          that you want to be deployed to your ${label.application} directory.
+
+          The location of a ${label.file} is relative from an ${label.application} root
+          directory.
+
+          After updating a ${label.file}, please deploy your ${label.application} for
+          your changes to take effect.
+        `}
       />
 
       <Label
         value="Name"
-        help
         helpValue={`
             The file will be deployed to its relative path under the ${resourceType} root directory.
             If an existing file with the exact same path and name already exists in your
@@ -73,7 +79,6 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
       >
         <Label
           value="Value"
-          help
           helpValue={`
             Before submitting, make sure the data you enter follows
             the exact formatting of your file. If you need to edit them,

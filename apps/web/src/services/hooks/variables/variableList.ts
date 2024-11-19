@@ -41,7 +41,7 @@ function useVariables(props?: UseVariablesProps) {
   } = props ?? {}
   const resourceType = isResourceTypePlural(resourceTypePlural)
     ? formatResourceTypePluralToSingular(resourceTypePlural)
-    : undefined
+    : resourceTypePlural
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
@@ -57,17 +57,19 @@ function useVariables(props?: UseVariablesProps) {
   )
 
   const add = async (
-    variable: SdkModels.VariableCreate,
+    data: Parameters<typeof devopnessApi.variables.addVariable>[2],
     callbackSuccess?: (
       response: Awaited<ReturnType<typeof devopnessApi.variables.addVariable>>
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (!isDefined(resourceId) || !isDefined(resourceType)) return
-
     await apiMutate(
       () =>
-        devopnessApi.variables.addVariable(resourceId, resourceType, variable),
+        devopnessApi.variables.addVariable(
+          resourceId!,
+          resourceType as string,
+          data
+        ),
       callbackSuccess,
       callbackError
     )
