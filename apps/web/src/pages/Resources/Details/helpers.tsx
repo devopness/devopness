@@ -202,8 +202,59 @@ const resourceDataToDetails = {
       value: undefined,
     }
 
+    // Server Details page
+    if (
+      'provision_input' in data &&
+      isDefined(data.provision_input.settings) &&
+      'region' in data.provision_input.settings
+    ) {
+      return {
+        ...defaultFieldSettings,
+        value: data.provision_input.settings.region,
+      }
+    }
+
+    // Server Summary page
     if ('region' in data) {
       return { ...defaultFieldSettings, value: data.region as string }
+    }
+
+    return defaultFieldSettings
+  },
+  server_instance_type: (data) => {
+    const defaultFieldSettings = {
+      label: 'instance type',
+      value: undefined,
+    }
+
+    if (
+      'provision_input' in data &&
+      isDefined(data.provision_input.settings) &&
+      'instance_type' in data.provision_input.settings
+    ) {
+      return {
+        ...defaultFieldSettings,
+        value: data.provision_input.settings.instance_type,
+      }
+    }
+
+    return defaultFieldSettings
+  },
+  server_storage_size: (data) => {
+    const defaultFieldSettings = {
+      label: 'disk size',
+      value: undefined,
+    }
+
+    if (
+      'provision_input' in data &&
+      isDefined(data.provision_input.settings) &&
+      'storage_size' in data.provision_input.settings
+    ) {
+      return {
+        ...defaultFieldSettings,
+        value: `${data.provision_input.settings.storage_size} GB`,
+      }
     }
 
     return defaultFieldSettings

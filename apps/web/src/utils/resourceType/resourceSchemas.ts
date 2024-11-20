@@ -186,6 +186,8 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'daemons',
   ],
   servers: [
+    'server_instance_type',
+    'server_storage_size',
     'os_version_code',
     'max_parallel_actions',
     'status',
