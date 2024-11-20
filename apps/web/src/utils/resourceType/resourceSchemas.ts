@@ -62,7 +62,7 @@ const RESOURCE_SCHEMAS = {
   variables: [
     { name: 'name', header: 'key' },
     { name: 'value' },
-    { name: 'target' },
+    { name: 'target_human_readable', header: 'target' },
     { name: 'created_at' },
     { name: 'updated_at' },
   ],

@@ -50,12 +50,12 @@ type ResourceDataToViewDetails = (
 ) => ViewDetailsProps['data'][number]['items'][number] | undefined
 
 const resourceDataToDetails = {
-  target: (data) => {
+  target_human_readable: (data) => {
     // TODO: update this condition when variables and files are separate data strutctures
-    if ('target' in data && data.target !== 'resource-config-file') {
+    if ('target_human_readable' in data && data.target !== 'resource-config-file') {
       return {
         label: 'target',
-        value: data.target,
+        value: data.target_human_readable,
       }
     }
     return {
