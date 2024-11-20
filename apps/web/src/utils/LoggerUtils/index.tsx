@@ -1,5 +1,6 @@
 import React from 'react'
-import { LazyLog } from 'react-lazylog'
+
+import { LazyLog } from '@melloware/react-logviewer'
 
 import { ContainerLazyLog } from './styled'
 import { isDefined } from 'src/utils/type-guards'
@@ -50,6 +51,8 @@ function LoggerUtils({ text }: LoggerUtilsProps) {
         height={containerHeight}
         text={logText}
         enableSearch
+        enableLinks
+        wrapLines
         caseInsensitive
         rowHeight={20}
         selectableLines
