@@ -18,6 +18,9 @@ export const useHandleApiMutate = () => {
   const { dispatchEvent: dispatchEventNotFound } = useEventListener(
     '@devopness-404-API-Error'
   )
+  const { dispatchEvent: dispatchEventServerError } = useEventListener(
+    '@devopness-500-API-Error'
+  )
   const [
     isMutating,
     setIsMutating,
@@ -71,6 +74,8 @@ export const useHandleApiMutate = () => {
             break
           case 404:
             return dispatchEventNotFound()
+          case 500:
+            return dispatchEventServerError()
           default:
             break
         }

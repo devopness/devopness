@@ -217,6 +217,32 @@ function errorControl<T>(
           })
         )
       )
+    case 500:
+      return of(
+        callbackError(error),
+        /**
+         * Dispatches event @devopness-500-API-Error to enable ServerErrorBanner
+         *
+         * The recommended approach would be to use hook `useEventListener`
+         * But hooks should not be called from regular JavaScript functions
+         *
+         * This ensures compatibility while migrating from `handleApiResponse` to `useHandleApiMutate`
+         *
+         * In case this event name is updated this code should be updated as well
+         *
+         * @see {@link https://react.dev/reference/rules/rules-of-hooks#only-call-hooks-from-react-functions | Rules of Hooks - React Docs}
+         * @see src/router/templates/PrivatePage.tsx:NotFoundBanner
+         * @see src/hooks/useEventListener.ts:useEventListener
+         * @see src/services/hooks/handleApiMutate.ts:useHandleApiMutate
+         */
+        document.dispatchEvent(
+          new CustomEvent('@devopness-500-API-Error', {
+            detail: {
+              timestamp: new Date(),
+            },
+          })
+        )
+      )
     default:
       return of(callbackError(error))
   }

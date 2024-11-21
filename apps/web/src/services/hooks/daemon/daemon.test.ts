@@ -165,7 +165,7 @@ describe('Daemon', () => {
     })
     devopnessApiMock.environments.daemons.addEnvironmentDaemon.mockRejectedValue(
       {
-        status: 500,
+        status: 501,
         success: false,
         message: 'Server Error',
       }
@@ -269,7 +269,7 @@ describe('Daemon', () => {
       },
     })
     devopnessApiMock.daemons.updateDaemon.mockRejectedValue({
-      status: 500,
+      status: 501,
       success: false,
       message: 'Server Error',
     })

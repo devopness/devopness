@@ -1,19 +1,24 @@
 import React, { useEffect, useState } from 'react'
 
-import { getColor, getFont, Link } from '@devopness/ui-react'
+import { getColor, getFont } from '@devopness/ui-react'
 import { globalHistory } from '@reach/router'
 
 import { useEventListener } from 'src/hooks/useEventListener'
+import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTechnicalDetails'
 
 /**
  * Not Found Banner Content
  *
  * This component handles the Banner Content,
- * for event handling and focus logic see <NotFoundBanner />
+ * for event handling and focus logic see <BannerNotFound />
  *
- * @see {src/router/templates/NotFoundBanner/index.tsx:NotFoundBanner}
+ * @see {<BannerNotFound /> @ src/router/templates/BannerNotFound/index.tsx}
  */
-function NotFoundBannerContent() {
+function BannerNotFoundContent(
+  props: Partial<
+    React.ComponentPropsWithoutRef<typeof BannerErrorTechnicalDetails>
+  >
+) {
   return (
     <div
       style={{
@@ -50,39 +55,10 @@ function NotFoundBannerContent() {
           Please contact the project owner to check if you have the required
           permissions to view this page
         </span>
-        <span>
-          If you need further assistance:
-          <ol>
-            <li>
-              Copy the URL of this page:{' '}
-              <Link
-                to={window.location.href}
-                style={{
-                  fontSize: '1.25rem',
-                  lineHeight: '1.75rem',
-                  display: 'inline',
-                  marginRight: 0,
-                }}
-              >
-                {window.location.href}
-              </Link>
-            </li>
-            <li>
-              Ask for help on{' '}
-              <Link
-                to={process.env.DEVOPNESS_URL_COMMUNITY_SUPPORT}
-                style={{
-                  fontSize: '1.25rem',
-                  lineHeight: '1.75rem',
-                  display: 'inline',
-                  marginRight: 0,
-                }}
-              >
-                Devopness Community Support
-              </Link>
-            </li>
-          </ol>
-        </span>
+        <BannerErrorTechnicalDetails
+          timestamp={new Date()}
+          {...props}
+        />
       </div>
     </div>
   )
@@ -92,26 +68,27 @@ function NotFoundBannerContent() {
  * Banner to be rendered on PrivatePage Template when API response is "404 not found"
  *
  * This component handles event listening,
- * for banner content see <NotFoundBannerContent />
+ * for banner content see <BannerNotFoundContent />
  *
  * The banner content will be visible when @devopness-404-API-Error events are dispatched.
  *
- * @see {src/router/templates/NotFoundBanner/index.tsx:NotFoundBannerContent}
+ * @see {<BannerNotFoundContent /> @ src/router/templates/BannerNotFound/index.tsx}
  */
-function NotFoundBanner({ children }: React.PropsWithChildren) {
+function BannerNotFound({ children }: React.PropsWithChildren) {
   const [
-    showBanner,
-    setShowBanner,
-  ] = useState(false)
+    errorTimestamp,
+    setErrorTimestamp,
+  ] = useState<Date | undefined>(undefined)
+  const isBannerVisible = !!errorTimestamp
 
-  useEventListener('@devopness-404-API-Error', () => {
-    setShowBanner(true)
+  useEventListener('@devopness-404-API-Error', ({ detail }) => {
+    setErrorTimestamp(detail.timestamp)
   })
 
   /** Disable Banner if user navigates to other pages, i.e using breadcrumbs */
   useEffect(() => {
     const historyUnsubscribe = globalHistory.listen(() => {
-      setShowBanner(false)
+      setErrorTimestamp(undefined)
     })
 
     return () => {
@@ -119,11 +96,11 @@ function NotFoundBanner({ children }: React.PropsWithChildren) {
     }
   }, [])
 
-  if (!showBanner) {
+  if (!isBannerVisible) {
     return children
   }
 
-  return <NotFoundBannerContent />
+  return <BannerNotFoundContent timestamp={errorTimestamp} />
 }
 
-export { NotFoundBanner, NotFoundBannerContent }
+export { BannerNotFound, BannerNotFoundContent }

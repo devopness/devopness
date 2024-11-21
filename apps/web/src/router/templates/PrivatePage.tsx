@@ -6,9 +6,10 @@ import { useNavigate } from '@reach/router'
 import path from 'path'
 
 import Avatar from '../wrappers/RouterNavigate/Avatar'
-import { NotFoundBanner } from './NotFoundBanner'
+import { BannerNotFound } from './BannerNotFound'
+import { BannerServerError } from './BannerServerError'
+import { BannerUpgradePlan } from './BannerUpgradePlan'
 import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
-import { UpgradePlanBanner } from './UpgradePlanBanner'
 import { useActions } from 'src/app/redux/actions'
 import { useProfile } from 'src/app/redux/profile'
 import BreadCrumbs from 'src/components/BreadCrumbs'
@@ -335,10 +336,12 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
       </Nav>
       <Suspense fallback={<LoadStarship />}>
         <PageContainer>
-          <NotFoundBanner>
-            <UpgradePlanBanner />
-            {children}
-          </NotFoundBanner>
+          <BannerServerError>
+            <BannerNotFound>
+              <BannerUpgradePlan />
+              {children}
+            </BannerNotFound>
+          </BannerServerError>
         </PageContainer>
       </Suspense>
       <Footer>

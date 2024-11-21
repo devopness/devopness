@@ -30,11 +30,11 @@ type UpgradePlanBannerContentProps = {
  * Includes title, api error message, human readable solution and navigation button
  *
  * This component handles the Banner Content,
- * for event handling and focus logic see <UpgradePlanBanner />
+ * for event handling and focus logic see <BannerUpgradePlan />
  *
- * @see {src/router/templates/UpgradePlanBanner/index.tsx:UpgradePlanBanner}
+ * @see {<BannerUpgradePlan /> @ src/router/templates/UpgradePlanBanner/index.tsx}
  */
-function UpgradePlanBannerContent({
+function BannerUpgradePlanContent({
   buttonProps,
   ...props
 }: UpgradePlanBannerContentProps) {
@@ -124,13 +124,13 @@ const TAB_INDEX_DISABLE_KEYBOARD_FOCUS = -1
  * Banner to be rendered on PrivatePage Template when API response is "project limit exceeded"
  *
  * This component handles positioning and event listening,
- * for banner content see <UpgradePlanBannerContent />
+ * for banner content see <BannerUpgradePlanContent />
  *
  * The banner content will be visible when @devopness-402-API-Error events are dispatched.
  *
- * @see {src/router/templates/UpgradePlanBanner/index.tsx:UpgradePlanBannerContent}
+ * @see {<BannerUpgradePlanContent /> @ src/router/templates/UpgradePlanBanner/index.tsx}
  */
-function UpgradePlanBanner() {
+function BannerUpgradePlan() {
   const [
     errorMessage,
     setErrorMessage,
@@ -165,7 +165,7 @@ function UpgradePlanBanner() {
         ref={isBannerVisible ? focusOnMount : undefined}
         style={{ width: '40%', paddingTop: '2rem', paddingBottom: '2rem' }}
       >
-        <UpgradePlanBannerContent
+        <BannerUpgradePlanContent
           title="Upgrade your subscription plan"
           error={errorMessage}
           solution={`
@@ -187,4 +187,4 @@ function UpgradePlanBanner() {
   )
 }
 
-export { UpgradePlanBanner, UpgradePlanBannerContent }
+export { BannerUpgradePlan, BannerUpgradePlanContent }

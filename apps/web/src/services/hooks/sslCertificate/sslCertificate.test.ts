@@ -151,7 +151,7 @@ describe('Team member', () => {
       },
     })
     devopnessApiMock.sslCertificates.deleteSslCertificate.mockRejectedValue({
-      status: 500,
+      status: 501,
       success: false,
       message: 'Internal server error',
     })

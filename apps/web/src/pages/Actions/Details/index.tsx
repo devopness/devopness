@@ -6,7 +6,7 @@ import { useParams } from '@reach/router'
 import { DEVOPNESS_API_RESPONSES } from 'src/constants/responses'
 import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import { UpgradePlanBannerContent } from 'src/router/templates/UpgradePlanBanner'
+import { BannerUpgradePlanContent as BannerUpgradePlan } from 'src/router/templates/BannerUpgradePlan'
 import { useAction } from 'src/services/hooks/action'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -37,7 +37,7 @@ function ActionViewerContent({ action }: ActionViewerContentProps) {
 
   if (isInsufficientCreditsFail) {
     return (
-      <UpgradePlanBannerContent
+      <BannerUpgradePlan
         title="Insufficient credits to run this action"
         error="This action could not be executed as there was not enough credits on the project owner account at the moment this action was created."
         solution={`

@@ -66,7 +66,7 @@ import {
   ResourceCredential,
 } from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
-import { NotFoundBannerContent as NotFound } from 'src/router/templates/NotFoundBanner'
+import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'

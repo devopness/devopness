@@ -22,6 +22,22 @@ function formatDateTime(datetime?: string | null) {
   return formatTime(datetime ?? '', { format: 'MMMM DD, YYYY, HH:mm:ss' })
 }
 
+/**
+ * DateTime formatter to show timestamps to the user
+ *
+ * @example "November 21, 2024 at 13:46:07 GMT-3"
+ */
+const formatTimestamp = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  timeZoneName: 'shortOffset',
+  hourCycle: 'h24',
+}).format
+
 function formatDurationTime(
   startDate?: string | null,
   finalDate?: string | null
@@ -46,4 +62,4 @@ function formatDurationTime(
   return currentTimer
 }
 
-export { formatTime, formatDateTime, formatDurationTime }
+export { formatTime, formatTimestamp, formatDateTime, formatDurationTime }

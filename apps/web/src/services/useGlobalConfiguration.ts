@@ -58,6 +58,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   const { dispatchEvent: dispatchEventNotFound } = useEventListener(
     '@devopness-404-API-Error'
   )
+  const { dispatchEvent: dispatchEventServerError } = useEventListener(
+    '@devopness-500-API-Error'
+  )
   const { profile } = useProfile()
   const { cache, mutate } = useSWRConfig()
   const callCache = cache as CacheHook
@@ -94,14 +97,18 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       },
     ],
     onError: ({ status, message }) => {
-      const isUnauthenticated = status === 401
-      const isPaymentRequired = status === 402
-      const isUnauthorized = status === 403
-      const isNotfound = status === 404
-
-      if (isNotfound) return dispatchEventNotFound()
-      if (isPaymentRequired) return dispatchEventPaymentRequired({ message })
-      if (isUnauthorized) return dispatchEventUnauthorized()
+      switch (status) {
+        case 402:
+          return dispatchEventPaymentRequired({ message })
+        case 403:
+          return dispatchEventUnauthorized()
+        case 404:
+          return dispatchEventNotFound()
+        case 500:
+          return dispatchEventServerError()
+        default:
+          break
+      }
 
       const setIsRefreshingToken = (isRefreshingToken: boolean) => {
         setCookie(
@@ -117,6 +124,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         resetState()
         clearGlobalCache()
       }
+
+      const isUnauthenticated = status === 401
+
       if (isUnauthenticated && !getCookie('is_refreshing_token')) {
         setIsRefreshingToken(true)
         refreshHandler()
