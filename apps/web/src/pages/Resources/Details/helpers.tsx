@@ -6,11 +6,7 @@ import { capitalize } from 'lodash'
 import { AddResourceButton } from './AddResourceButton'
 import type { ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
-import {
-  formatResourceTypePluralToHumanReadable,
-  resourceTypeHumanReadable as labels,
-  resourceTypePluralToHumanReadablePlural,
-} from 'src/constants/resourceTypes'
+import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
 import type { Icon } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { UseResourceData } from 'src/hooks/useResource'
@@ -29,8 +25,7 @@ const SSL_CERTIFICATE_ICONS = {
     name: 'lock',
     color: getColor('green.600'),
     tooltip: `
-      This ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
-      has an active ${formatResourceTypePluralToHumanReadable('ssl-certificates')}.
+      This ${labels.virtualHost} has an active ${labels.sslCertificate}.
       All communication with its website is encrypted using HTTPS/TLS.
     `,
   },
@@ -38,8 +33,7 @@ const SSL_CERTIFICATE_ICONS = {
     name: 'lockOpen',
     color: getColor('gray.400'),
     tooltip: `
-      This ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}
-      DOES NOT have an active ${formatResourceTypePluralToHumanReadable('ssl-certificates')}.
+      This ${labels.virtualHost} DOES NOT have an active ${labels.sslCertificate}.
     `,
   },
 } as const
@@ -52,7 +46,10 @@ type ResourceDataToViewDetails = (
 const resourceDataToDetails = {
   target_human_readable: (data) => {
     // TODO: update this condition when variables and files are separate data strutctures
-    if ('target_human_readable' in data && data.target !== 'resource-config-file') {
+    if (
+      'target_human_readable' in data &&
+      data.target !== 'resource-config-file'
+    ) {
       return {
         label: 'target',
         value: data.target_human_readable,
@@ -118,8 +115,8 @@ const resourceDataToDetails = {
           ? {
               ...SSL_CERTIFICATE_ICONS[data.active ? 'active' : 'inactive'],
               tooltip: data.active
-                ? `This ${formatResourceTypePluralToHumanReadable('ssl-certificates')} is active. All communication using this certificate is encrypted using HTTPS/TLS.`
-                : `This ${formatResourceTypePluralToHumanReadable('ssl-certificates')} is not active. Communication is not encrypted using HTTPS/TLS.`,
+                ? `This ${labels.sslCertificate} is active. All communication using this certificate is encrypted using HTTPS/TLS.`
+                : `This ${labels.sslCertificate} is not active. Communication is not encrypted using HTTPS/TLS.`,
             }
           : undefined,
       }
@@ -921,6 +918,12 @@ const resourceDataToDetails = {
             />
           </>
         ),
+        tooltip: {
+          value: `This ${labels.application} does not have ${labels.virtualHosts}.
+             Without a ${labels.virtualHost}, your ${labels.application}
+             may not be publicly accessible. Click \`ADD ${labels.virtualHost.toUpperCase()}\` to
+             add a ${labels.virtualHost} to this ${labels.application}.`,
+        },
       }
     }
 
@@ -943,15 +946,13 @@ const resourceDataToDetails = {
       }
     }
 
-    const resourceTypeHumanReadableLowerCase =
-      formatResourceTypePluralToHumanReadable('applications').toLowerCase()
-
     return {
       label: 'Virtual Hosts',
       tooltip: {
-        value: `Number of ${resourceTypePluralToHumanReadablePlural['virtual-hosts'].toLowerCase()}
-         associated to this ${resourceTypeHumanReadableLowerCase}. Click to view the
-         ${resourceTypePluralToHumanReadablePlural['virtual-hosts'].toLowerCase()} list.`,
+        value: `
+          Number of ${labels.virtualHosts} associated to this ${labels.application}.
+          Click to view the ${labels.virtualHosts} list.
+        `,
       },
       value: data.virtual_hosts.length,
       isResourceUrl: true,
@@ -985,6 +986,12 @@ const resourceDataToDetails = {
             ])}
           />
         ),
+        tooltip: {
+          value: `This ${labels.application} does not have ${labels.daemons}.
+             You may need a ${labels.daemon} to keep the ${labels.application} running and restart automatically.
+             Click \`ADD ${labels.daemon.toUpperCase()}\` to
+             add a ${labels.daemon} to this ${labels.application}.`,
+        },
       }
     }
 
@@ -1007,9 +1014,10 @@ const resourceDataToDetails = {
     return {
       label,
       tooltip: {
-        value: `Number of ${resourceTypePluralToHumanReadablePlural['daemons'].toLowerCase()}
-         associated to this ${formatResourceTypePluralToHumanReadable('applications').toLowerCase()}.
-         Click to view the ${resourceTypePluralToHumanReadablePlural['daemons'].toLowerCase()} list.`,
+        value: `
+          Number of ${labels.daemons} associated to this ${labels.application}.
+          Click to view the ${labels.daemons} list.
+        `,
       },
       value: data.daemons.length,
       isResourceUrl: true,
@@ -1050,17 +1058,17 @@ const resourceDataToDetails = {
               `?virtual-host-id=${data.id}`,
             ])}
             disabled={data.type === 'ip-based'}
-            disabledTooltip={
-              data.type === 'ip-based'
-                ? `Cannot issue an ${formatResourceTypePluralToHumanReadable('ssl-certificates').toLowerCase()}
-                   for this ${formatResourceTypePluralToHumanReadable('virtual-hosts').toLowerCase()}.
-                   Only name-based ${resourceTypePluralToHumanReadablePlural['virtual-hosts'].toLowerCase()} are supported, as
-                   Let's Encrypt does not issue ${resourceTypePluralToHumanReadablePlural['ssl-certificates'].toLowerCase()}
-                   for IP addresses.`
-                : undefined
-            }
           />
         ),
+        tooltip: {
+          value:
+            data.type === 'ip-based'
+              ? `Cannot issue an ${labels.sslCertificate} for this ${labels.virtualHost}.
+                 Only name-based ${labels.virtualHosts} are supported, as Let's Encrypt
+                 does not issue ${labels.sslCertificates} for IP addresses.`
+              : `This ${labels.virtualHost} DOES NOT have an active ${labels.sslCertificate}.
+                 Click \`ADD ${labels.sslCertificate.toUpperCase()}\` to issue an ${labels.sslCertificate}.`,
+        },
       }
     }
     return {
