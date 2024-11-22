@@ -6,6 +6,7 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
+import type { CidrBlockStepFormData } from './CidrBlockStep'
 import { CidrBlockStep } from './CidrBlockStep'
 import type { CredentialStepFormData } from './CredentialStep'
 import { CredentialStep } from './CredentialStep'
@@ -30,6 +31,7 @@ import { useNetwork } from 'src/services/hooks/network/network'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import type { Unwrap } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 const addSubnetImage = getImageAssetURLFor('add-network-image.svg')
@@ -44,13 +46,15 @@ const typeOptions: OptionProps[] = [
   },
 ]
 
-type FormData = CredentialStepFormData & {
-  name: string
-  type: OptionProps<SdkModels.SubnetType>
-  region: OptionProps<string>
-  zone: OptionProps<string | undefined>
-  cidr_block: string
-}
+type FormData = Unwrap<
+  CredentialStepFormData &
+    CidrBlockStepFormData & {
+      name: string
+      type: OptionProps<SdkModels.SubnetType>
+      region: OptionProps<string>
+      zone: OptionProps<string | undefined>
+    }
+>
 
 type MutateSubnetParams = Pick<RouteParams, 'environmentId' | 'networkId'>
 
@@ -129,7 +133,7 @@ function MutateSubnet() {
           credential?.value !== 'add-credential' ? credential.value : 0,
         provision_input: {
           settings: {
-            cidr_block: cidr_block,
+            cidr_block,
             region: region?.value,
             zone: zone?.value,
           },
@@ -267,15 +271,7 @@ function MutateSubnet() {
       },
       {
         label: 'CIDR Block',
-        component: (
-          <CidrBlockStep
-            networkCidrBlock={
-              network && 'cidr_block' in network.provision_input.settings
-                ? (network.provision_input.settings.cidr_block as string)
-                : undefined
-            }
-          />
-        ),
+        component: <CidrBlockStep />,
         validateFields: [
           'cidr_block',
         ],

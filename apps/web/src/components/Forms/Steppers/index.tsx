@@ -370,7 +370,7 @@ function StepForm<T extends FieldValues>({
             .filter(
               ([
                 key,
-              ]) => !fieldList.includes(key)
+              ]) => !fieldList.some((field) => key.includes(field))
             )
             .map(
               ([

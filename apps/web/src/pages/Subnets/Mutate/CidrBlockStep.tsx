@@ -3,15 +3,15 @@ import { useFormContext } from 'react-hook-form'
 
 import { addSubnetImage } from '.'
 import { Img } from './styled'
-import { Text, Label, Illustration } from 'src/components/Forms'
-import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
+import { Text, Label, Illustration, Input } from 'src/components/Forms'
 import { textDefinitions } from 'src/utils/text-definitions'
 
-type CidrBlockStepProps = {
-  networkCidrBlock: string | undefined
+type CidrBlockStepFormData = {
+  cidr_block: string
 }
-function CidrBlockStep({ networkCidrBlock }: CidrBlockStepProps) {
-  const { formState } = useFormContext()
+
+function CidrBlockStep() {
+  const { register, formState } = useFormContext()
 
   return (
     <>
@@ -26,19 +26,19 @@ function CidrBlockStep({ networkCidrBlock }: CidrBlockStepProps) {
 
       <Label
         value="CIDR block"
-        help
         helpValue={textDefinitions.cidrBlockTooltip}
       />
-      <InputCidrBlock
+      <Input
         type="text"
         key="provision_input.settings.cidr_block"
         name="cidr_block"
         placeholder={textDefinitions.cidrBlockPlaceholder}
         error={formState.errors?.cidr_block}
-        parentNetwork={networkCidrBlock}
+        inputref={register({ required: false })}
       />
     </>
   )
 }
 
+export type { CidrBlockStepFormData }
 export { CidrBlockStep }
