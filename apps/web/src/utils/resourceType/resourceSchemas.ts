@@ -193,18 +193,18 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'status',
   ],
   'network-rules': [
-    'auto_generated',
+    'is_auto_generated',
   ],
   cronjobs: [
-    'auto_generated',
+    'is_auto_generated',
   ],
   daemons: [
     'process_count',
-    'auto_generated',
+    'is_auto_generated',
   ],
   services: [
     'description',
-    'auto_generated',
+    'is_auto_generated',
   ],
   variables: [
     'description',

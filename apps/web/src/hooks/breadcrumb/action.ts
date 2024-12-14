@@ -40,7 +40,7 @@ const getActionBreadcrumb = (
       ? (`/projects/${openedAction.project.id}/environments/${openedAction.environment.id}` as '/projects/:projectId/environments/:environmentId')
       : undefined
 
-  const actionTypeRemove = openedAction?.type === SdkModels.ActionType.Remove
+  const actionTypeRemove = openedAction?.type === SdkModels.ActionType.Delete
 
   const resourceTypeHumanReadable =
     openedAction?.resource.type_human_readable ?? 'Resource'

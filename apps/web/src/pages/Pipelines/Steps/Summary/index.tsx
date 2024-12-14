@@ -23,10 +23,11 @@ import { getPipelineIdFromParams } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
 import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import usePipeline from 'src/services/hooks/pipeline'
+import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import { int } from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { getResourceName } from 'src/utils/resourceType'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 
 const ACTION_ICON_SIZE = 18
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -114,7 +115,7 @@ function PipelineSteps() {
         Header: 'name',
         Cell: (data) =>
           ResourceName({
-            name: data.row.original.name,
+            name: getResourceName(data.row.original as any),
             resourceType: 'steps',
             detailsPageUrl: joinPaths([
               location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id#steps',
@@ -241,6 +242,8 @@ function PipelineSteps() {
     updateStep(
       {
         ...itemToUpdate,
+        name: itemToUpdate?.name ?? undefined,
+        description: itemToUpdate?.description ?? undefined,
         pipelineId: int(pipelineId),
         trigger_after: previousStepTriggerOrder,
       },

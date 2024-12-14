@@ -119,7 +119,7 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         defaultValue={
           isDefined(file)
             ? showFileContent
-              ? file.value
+              ? (file.value ?? undefined)
               : WARNING_SHOW_FILE_CONTENT
             : undefined
         }

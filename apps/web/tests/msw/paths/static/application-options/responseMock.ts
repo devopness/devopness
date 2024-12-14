@@ -14,6 +14,7 @@ const applicationOptionsStaticMock: SdkModels.ApplicationOptions = {
       frameworks: [],
     },
   ],
+  variable_targets: [],
   script_runners: [
     {
       value: '',

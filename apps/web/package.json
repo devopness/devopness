@@ -34,7 +34,7 @@
     "tsc-project": "tsc"
   },
   "dependencies": {
-    "@devopness/sdk-js": "~2.148.0",
+    "@devopness/sdk-js": "~2.151.0",
     "@devopness/ui-react": "^2.147.0",
     "@material-ui/core": "^4.12.4",
     "@melloware/react-logviewer": "~6.0.1",
@@ -43,6 +43,7 @@
     "@segment/analytics-next": "^1.76.0",
     "animate.css": "^4.1.1",
     "cidr-tools": "^6.4.2",
+    "clsx": "^2.1.1",
     "dotenv-cli": "^7.4.4",
     "framer-motion": "^11.9.0",
     "is-cidr": "^5.1.0",

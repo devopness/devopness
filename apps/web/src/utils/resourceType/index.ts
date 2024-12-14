@@ -38,7 +38,9 @@ function getResourceName(
   resourceData: UseResourceData | UseResourceListData[number]
 ) {
   if (!isDefined(resourceData)) return undefined
-  if ('name' in resourceData) return resourceData.name
+  if ('name' in resourceData && isDefined(resourceData.name))
+    return resourceData.name
+  if ('command' in resourceData) return resourceData.command
   if ('key' in resourceData) return resourceData.key
   if ('user' in resourceData) return resourceData.user.name
   return undefined

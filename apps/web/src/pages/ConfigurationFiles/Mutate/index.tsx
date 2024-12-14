@@ -124,7 +124,7 @@ function ConfigurationFileMutateForm() {
         key: newData.key,
         value:
           isDefined(file) && newData.value === WARNING_SHOW_FILE_CONTENT
-            ? file.value
+            ? (file.value ?? undefined)
             : newData.value,
         // File Value is always visible
         hidden: false,

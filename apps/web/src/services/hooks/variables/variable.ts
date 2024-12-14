@@ -63,10 +63,13 @@ function useVariable({
   const update = async (
     data: Omit<
       Parameters<typeof devopnessApi.variables.updateVariable>[1],
-      'id'
+      'id' | 'value'
     > &
       Partial<
-        Pick<Parameters<typeof devopnessApi.variables.updateVariable>[1], 'id'>
+        Pick<
+          Parameters<typeof devopnessApi.variables.updateVariable>[1],
+          'id' | 'value'
+        >
       >,
     callbackSuccess?: (
       response: Awaited<
@@ -79,6 +82,7 @@ function useVariable({
       () =>
         devopnessApi.variables.updateVariable(data.id!, {
           ...data,
+          value: data.value!,
           id: data.id!,
         }),
       callbackSuccess,

@@ -84,7 +84,7 @@ function DetailsStep({
         name="value"
         error={formState.errors?.value}
         inputref={register({ required: true })}
-        defaultValue={variable?.value}
+        defaultValue={variable?.value ?? undefined}
       />
 
       <Label

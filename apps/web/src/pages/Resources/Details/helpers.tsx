@@ -203,17 +203,20 @@ const resourceDataToDetails = {
     if (
       'provision_input' in data &&
       isDefined(data.provision_input.settings) &&
-      'region' in data.provision_input.settings
+      'region_human_readable' in data.provision_input.settings
     ) {
       return {
         ...defaultFieldSettings,
-        value: data.provision_input.settings.region,
+        value: data.provision_input.settings.region_human_readable,
       }
     }
 
     // Server Summary page
-    if ('region' in data) {
-      return { ...defaultFieldSettings, value: data.region as string }
+    if ('region_human_readable' in data) {
+      return {
+        ...defaultFieldSettings,
+        value: data.region_human_readable as string,
+      }
     }
 
     return defaultFieldSettings
@@ -271,8 +274,11 @@ const resourceDataToDetails = {
 
     const provisionInputSettings = data.provision_input.settings
 
-    if ('region' in provisionInputSettings) {
-      return { ...defaultFieldSettings, value: provisionInputSettings.region }
+    if ('region_human_readable' in provisionInputSettings) {
+      return {
+        ...defaultFieldSettings,
+        value: provisionInputSettings.region_human_readable,
+      }
     }
 
     return defaultFieldSettings
@@ -564,11 +570,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  auto_generated: (data) => {
-    if ('auto_generated' in data) {
+  is_auto_generated: (data) => {
+    if ('is_auto_generated' in data) {
       return {
         label: 'auto generated',
-        value: data.auto_generated,
+        value: data.is_auto_generated,
       }
     }
     return {

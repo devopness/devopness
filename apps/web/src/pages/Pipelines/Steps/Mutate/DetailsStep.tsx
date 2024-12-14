@@ -41,7 +41,7 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
         placeholder={`${label.step} name`}
         error={formState.errors?.name}
         inputref={register({ required: true })}
-        defaultValue={pipelineStep?.name}
+        defaultValue={pipelineStep?.name ?? undefined}
       />
 
       <Label

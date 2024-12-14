@@ -57,7 +57,13 @@ function useVariables(props?: UseVariablesProps) {
   )
 
   const add = async (
-    data: Parameters<typeof devopnessApi.variables.addVariable>[2],
+    data: Omit<
+      Parameters<typeof devopnessApi.variables.addVariable>[2],
+      'value'
+    > &
+      Partial<
+        Pick<Parameters<typeof devopnessApi.variables.addVariable>[2], 'value'>
+      >,
     callbackSuccess?: (
       response: Awaited<ReturnType<typeof devopnessApi.variables.addVariable>>
     ) => void,
@@ -68,7 +74,10 @@ function useVariables(props?: UseVariablesProps) {
         devopnessApi.variables.addVariable(
           resourceId!,
           resourceType as string,
-          data
+          {
+            ...data,
+            value: data.value!,
+          }
         ),
       callbackSuccess,
       callbackError
