@@ -135,7 +135,7 @@ function MutateVariable() {
         id: int(variableId),
         target: data.target.value,
         type: SdkModels.VariableType.Variable,
-        hidden: false,
+        hidden: data.hidden.value,
       },
       ({ data }) => {
         triggerNotification({

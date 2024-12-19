@@ -95,13 +95,16 @@ function ResourceName({
             )
       }
       value={
-        <div style={{ display: 'flex' }}>
+        <div style={{ display: 'flex', gap: '5px' }}>
           <ConditionalWrapper
             condition={detailsPageUrl}
             wrapper={(children) => (
               <Link
                 isExternalUrl={false}
                 to={detailsPageUrl}
+                style={{
+                  marginRight: 0,
+                }}
               >
                 {children}
               </Link>

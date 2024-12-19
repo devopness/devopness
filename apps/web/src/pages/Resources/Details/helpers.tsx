@@ -10,6 +10,7 @@ import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes
 import type { Icon } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { UseResourceData } from 'src/hooks/useResource'
+import { VISIBILITY_OPTIONS } from 'src/pages/Variables/Mutate/DetailsStep'
 import { joinPaths } from 'src/utils/joinPaths'
 import {
   getOsInfoFromVersionCode,
@@ -77,6 +78,22 @@ const resourceDataToDetails = {
       label: 'value',
       value: undefined,
     }
+  },
+  variable_hidden: (data) => {
+    const defaultFieldSettings = {
+      label: 'visibility',
+      value: undefined,
+    }
+
+    if ('hidden' in data) {
+      return {
+        ...defaultFieldSettings,
+        value: VISIBILITY_OPTIONS.find(({ value }) => data.hidden === value)
+          ?.label,
+      }
+    }
+
+    return defaultFieldSettings
   },
   issuer_human_readable: (data) => {
     if ('issuer_human_readable' in data) {

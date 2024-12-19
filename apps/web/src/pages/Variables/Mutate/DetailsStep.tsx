@@ -22,7 +22,13 @@ type DetailsStepFormData = {
   key: string
   value: string
   description?: string
+  hidden: OptionProps<boolean>
 }
+
+const VISIBILITY_OPTIONS = [
+  { label: 'Visible', value: false },
+  { label: 'Hidden', value: true },
+] as const satisfies NonNullable<DetailsStepFormData['hidden']>[]
 
 function DetailsStep({
   variable,
@@ -42,19 +48,19 @@ function DetailsStep({
           Use ${label.variables} to store configuration data used on resource ${label.pipelines}
         `}
         subTitle={`
-          ${label.variables} are written to its target. ${label.step} commands
-          that run in ${label.actions} can read ${label.variables} of its
-          resource. If your resource requires multiple ${label.variables} to be
-          written to a custom file (e.g.: an ${label.application} \`.env\` file),
-          please use "${label.files}" instead.
+          ${label.variables} are key/value pairs written to a "target"
+          and accessible by ${label.step} commands.
+          If a resource requires multiple ${label.variables} to be written to a
+          custom file (e.g.: an ${label.application} \`.env\` file), please use
+          "${label.files}" instead.
         `}
       />
 
       <Label
         value="Key"
         helpValue={`
-          The unique key used to identify
-          the ${label.variable} on the target.
+          The ${label.variable} name, a unique key
+          to identify the ${label.variable}
         `}
         role="label"
       />
@@ -71,9 +77,7 @@ function DetailsStep({
       <Label
         value="Value"
         helpValue={`
-          The value to be assigned to
-          this ${label.variable} when deployed
-          to its target.
+          The value assigned to this ${label.variable}
         `}
         role="label"
       />
@@ -120,6 +124,34 @@ function DetailsStep({
       />
 
       <Label
+        value="Visibility"
+        helpValue={`
+          The ${label.variable} value visibility in the action logs.
+        `}
+        role="label"
+      />
+      <Controller
+        control={control}
+        render={({ ref, ...controllerProps }) => (
+          <Select
+            inputref={ref}
+            options={VISIBILITY_OPTIONS}
+            error={formState.errors?.hidden}
+            {...controllerProps}
+          />
+        )}
+        aria-label="hidden"
+        key="hidden"
+        name="hidden"
+        placeholder="Select..."
+        rules={{ required: true }}
+        defaultValue={
+          VISIBILITY_OPTIONS.find(({ value }) => variable?.hidden === value) ??
+          VISIBILITY_OPTIONS[0]
+        }
+      />
+
+      <Label
         value="Description"
         isOptional
         helpValue={`
@@ -142,4 +174,4 @@ function DetailsStep({
 }
 
 export type { DetailsStepFormData }
-export { DetailsStep }
+export { DetailsStep, VISIBILITY_OPTIONS }

@@ -87,7 +87,9 @@
       "warn",
       {
         "args": "after-used",
-        "ignoreRestSiblings": true
+        "ignoreRestSiblings": true,
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
       }
     ],
     "ts-styled-plugin": "off",

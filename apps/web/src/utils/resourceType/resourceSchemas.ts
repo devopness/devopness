@@ -207,6 +207,7 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'is_auto_generated',
   ],
   variables: [
+    'variable_hidden',
     'description',
   ],
   files: [
