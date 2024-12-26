@@ -108,7 +108,7 @@ Check out [ESLint Editor Integration](https://eslint.org/docs/user-guide/integra
 
 ## How to create a new module using redux on the Devopness Web App
 
-> Note: Deprecated, go to section: [How to create a new module using SWR](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#how-to-create-a-new-module-using-swr)
+> Note: Deprecated, go to section: [How to create a new module using SWR on the Devopness Web App](#how-to-create-a-new-module-using-swr-on-the-devopness-web-app)
 
 Our application uses Redux as a single source of truth in terms of state management. That means one thing: every re-renderization of our application's pages must be triggered by actions registered in our Redux store. Speaking of store, our Redux Architecture was implemented following the "Duck Pattern". This is a famous pattern which helps applications escalate fast and while keeping the code maintainable. You can read more about this pattern on its [Creator's Github repository](https://github.com/erikras/ducks-modular-redux). With that said, let us get to work.
 Every single module of our application which relies on redux to re-render consists of four archives: `constants`, `reducers`, `epics` and `index`. A short abstract of each file's existence purpose is provided below:
@@ -279,14 +279,14 @@ The structure below shows how our folders are distributed in the Devopness Web A
 
 3.  To edit a item
 
-    3.1 Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section [To create a new item](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item)
+    3.1 Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section to create a new item
 
-    3.2 Create a `Function Scope` to perform item edition, similar to [create](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item), changing only the parameters that will be used
+    3.2 Create a `Function Scope` to perform item edition, similar to create, changing only the parameters that will be used
 
 4.  To delete a item
-    4.1. Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section [To create a new item](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item)
+    4.1. Check if the file `src/services/hooks/<newModule>.ts` already exists, if not, see how to create it in items 2.1. and 2.2. from the section to create a new item
 
-    4.2. Create a `Function Scope` to perform item deletion, similar to [create](https://gitlab.com/devopness/devopness-web-app/-/blob/devel/README.md#to-create-a-new-item), changing only the parameters that will be used
+    4.2. Create a `Function Scope` to perform item deletion, similar to create, changing only the parameters that will be used
 
 ## How to use `navigation` on the Devopness Web App
 
