@@ -33,6 +33,8 @@ shell: ## Run a container using dev-tools image for ad-hoc tasks and debugging
 	@docker run --rm \
 	-v $(PWD):/app \
 	-it \
+  -p 4000:4000 \
+  -p 9000:9000 \
 	--name shell_dev \
 	$(IMAGE):$(TAG) \
 	/bin/bash

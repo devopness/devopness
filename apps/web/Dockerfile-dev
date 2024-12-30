@@ -1,4 +1,4 @@
 FROM node:20-bookworm
 
 WORKDIR /app
-EXPOSE 9000
+EXPOSE 9000 4000
