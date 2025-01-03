@@ -28,7 +28,7 @@ import {
   EnvironmentTypeHumanReadable,
   ResourceCreatedByUser,
 } from './utils'
-import { Alert } from 'src/components/Forms'
+import { Alert } from '@devopness/ui-react'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import {

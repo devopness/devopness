@@ -3,7 +3,8 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import { Input, Text, Label, Alert } from 'src/components/Forms'
+import { Input, Text, Label } from 'src/components/Forms'
+import { Alert } from '@devopness/ui-react'
 import Select from 'src/components/Forms/Select'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import { textDefinitions } from 'src/utils/text-definitions'

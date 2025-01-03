@@ -3,7 +3,7 @@ import React, { useMemo } from 'react'
 import { useNavigate } from '@reach/router'
 import { camelCase } from 'lodash'
 
-import { Alert } from 'src/components/Forms'
+import { Alert } from '@devopness/ui-react'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   formatResourceTypePluralToSingular,
@@ -23,10 +23,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import {
-  isValidResourceId,
-  isObjectKeyValidator,
-} from 'src/utils/type-guards'
+import { isValidResourceId, isObjectKeyValidator } from 'src/utils/type-guards'
 import type { CamelCase } from 'src/utils/type-guards'
 
 type VariablesSummaryTableProps = Pick<

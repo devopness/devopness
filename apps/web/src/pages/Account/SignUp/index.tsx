@@ -15,14 +15,8 @@ import {
 } from './styled'
 import Cover from 'src/components/Cover'
 import { FormCheckbox } from 'src/components/FormCheckbox'
-import {
-  Input,
-  Label,
-  Button,
-  Text,
-  Container,
-  Alert,
-} from 'src/components/Forms'
+import { Input, Label, Button, Text, Container } from 'src/components/Forms'
+import { Alert } from '@devopness/ui-react'
 import Link from 'src/components/Link'
 import { Analytics } from 'src/helpers/Analytics'
 import { getAssetURLFor } from 'src/helpers/assets'

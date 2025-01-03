@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 import { Button, getColor, getFont } from '@devopness/ui-react'
 
-import { Alert } from 'src/components/Forms'
+import { Alert } from '@devopness/ui-react'
 import Link from 'src/components/Link'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { joinPaths } from 'src/utils/joinPaths'

@@ -1,4 +1,3 @@
-import Alert from './Alert'
 import Container from './Container'
 import Illustration from './Illustration'
 import Input from './Input'
@@ -21,7 +20,6 @@ export {
   Text,
   Label,
   Illustration,
-  Alert,
   TextArea,
   SelectCustom,
   Loading,

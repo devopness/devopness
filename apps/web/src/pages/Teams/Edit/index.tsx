@@ -6,7 +6,7 @@ import path from 'path'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Text, Label, Input, Container, Button } from 'src/components/Forms'
-import Alert from 'src/components/Forms/Alert'
+import { Alert } from '@devopness/ui-react'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'

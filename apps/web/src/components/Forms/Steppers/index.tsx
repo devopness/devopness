@@ -27,7 +27,7 @@ import {
 } from './styled'
 import type { ButtonProps } from 'src/components/Button'
 import Button from 'src/components/Button'
-import Alert from 'src/components/Forms/Alert'
+import { Alert } from '@devopness/ui-react'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import useFormError from 'src/hooks/useFormError'

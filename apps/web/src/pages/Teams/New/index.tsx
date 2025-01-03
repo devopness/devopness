@@ -6,14 +6,8 @@ import { useParams } from '@reach/router'
 import queryString from 'query-string'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
-import {
-  Alert,
-  Button,
-  Container,
-  Input,
-  Label,
-  Text,
-} from 'src/components/Forms'
+import { Button, Container, Input, Label, Text } from 'src/components/Forms'
+import { Alert } from '@devopness/ui-react'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'

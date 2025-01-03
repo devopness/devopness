@@ -2,7 +2,8 @@ import React from 'react'
 
 import instructionStepImage from 'assets/images/create_setupstep1.png'
 
-import { Alert, Text, Illustration } from '../../../components/Forms'
+import { Text, Illustration } from '../../../components/Forms'
+import { Alert } from '@devopness/ui-react'
 import { Img, ContentImage } from './styled'
 
 const InstructionStep = () => {
