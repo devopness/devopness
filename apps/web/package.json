@@ -52,7 +52,7 @@
     "moment": "^2.29.4",
     "normalize.css": "^8.0.1",
     "notistack": "^3.0.0-alpha.11",
-    "parcel": "^2.13.2",
+    "parcel": "^2.13.3",
     "query-string": "^8.1.0",
     "react": "~18.3.1",
     "react-animated-css": "^1.2.1",
@@ -103,6 +103,7 @@
     "@types/styled-components": "^5.1.9",
     "@typescript-eslint/eslint-plugin": "^5.33.1",
     "@typescript-eslint/parser": "^5.33.1",
+    "buffer": "^6.0.3",
     "eslint": "^8.57.1",
     "eslint-config-airbnb": "^18.2.1",
     "eslint-config-prettier": "^9.1.0",
@@ -123,7 +124,8 @@
     "prettier-plugin-multiline-arrays": "^3.0.6",
     "svgo": "^3.3.2",
     "ts-jest": "^29.2.5",
-    "typescript": "~5.5.4"
+    "typescript": "~5.5.4",
+    "util": "^0.12.5"
   },
   "resolutions": {
     "styled-components": "^5"
