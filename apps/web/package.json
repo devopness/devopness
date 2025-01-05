@@ -44,7 +44,7 @@
     "animate.css": "^4.1.1",
     "cidr-tools": "^6.4.2",
     "clsx": "^2.1.1",
-    "dotenv-cli": "^7.4.4",
+    "dotenv-cli": "^8.0.0",
     "framer-motion": "^11.9.0",
     "is-cidr": "^5.1.0",
     "lodash": "^4.17.15",
