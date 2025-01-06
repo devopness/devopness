@@ -38,7 +38,8 @@
           {
             "group": [
               "src/components/Button",
-              "src/components/Tooltip"
+              "src/components/Tooltip",
+              "src/components/Pagination"
             ],
             "message": "Please use @devopness/ui-react instead."
           }

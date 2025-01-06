@@ -1,13 +1,26 @@
 import type { PropsWithChildren } from 'react'
 import React, { memo } from 'react'
 
-import type { TableWrapperProps } from './TableWrapper.types'
+import { TableGridWithPagination } from './styled'
+import type {
+  TableGridWithPaginationProps,
+  TableWrapperProps,
+} from './TableWrapper.types'
 import EmptyData from 'src/components/EmptyData'
-import Pagination, {
-  TableGridWithPaginationComponent,
-} from 'src/components/Pagination'
+import Pagination from 'src/components/Pagination'
 import LoadingTable from 'src/components/Table/Loading'
 import useDebounce from 'src/hooks/useDebounce'
+
+function TableGridWithPaginationComponent({
+  height,
+  children,
+}: PropsWithChildren<TableGridWithPaginationProps>) {
+  return (
+    <TableGridWithPagination height={height}>
+      {children}
+    </TableGridWithPagination>
+  )
+}
 
 function TableWrapper({
   isLoading = false,
