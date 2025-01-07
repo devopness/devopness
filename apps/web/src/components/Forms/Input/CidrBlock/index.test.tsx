@@ -14,7 +14,8 @@ import {
   buildCidrSuffixInvalidMsg,
   incorrectCidrFormatMsg,
 } from '.'
-import { ERROR_MESSAGE_TEST_ID } from 'src/components/ErrorMessage'
+
+const ERROR_MESSAGE_TEST_ID = 'error-message'
 
 type CidrBlockProps = Partial<React.ComponentProps<typeof InputCidrBlock>>
 function Setup(props: CidrBlockProps) {
