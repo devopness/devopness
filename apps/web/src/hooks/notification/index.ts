@@ -101,6 +101,7 @@ const useNotifications = () => {
     TResource extends ResourceType | DevopnessResourceType,
     TOperation extends Operation,
   >(props: {
+    isPipeline?: boolean
     resourceType: TResource
     operation: TOperation
     notificationType?: 'toast'
@@ -110,10 +111,10 @@ const useNotifications = () => {
       label[
         camelCase(props.resourceType) as CamelCase<typeof props.resourceType>
       ]
-    const operation = OPERATIONS_WITH_PAST_TENSE.includes(props.operation)
+    const operation = !props.isPipeline && OPERATIONS_WITH_PAST_TENSE.includes(props.operation)
       ? formatOperationToPastTense(props.operation)
       : props.operation
-    const message = `${resourceType} ${operation} successfully!` as const
+    const message = `${resourceType} ${operation} ${props.isPipeline ? 'triggered' : ''} successfully!`
     const notificationType = props.notificationType ?? 'toast'
 
     switch (notificationType) {

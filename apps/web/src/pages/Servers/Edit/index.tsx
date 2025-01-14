@@ -96,7 +96,7 @@ function EditServer() {
       () => {
         triggerNotification({
           resourceType: 'server',
-          operation: 'add',
+          operation: 'edit',
         })
         navigate(pathToRedirect)
       },

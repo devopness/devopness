@@ -268,6 +268,7 @@ function RunPipeline() {
           operation: data.type_human_readable as Parameters<
             typeof triggerNotification
           >[0]['operation'],
+          isPipeline: true,
         })
 
         navigate(
