@@ -199,17 +199,14 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           }}
           actions={{
             enable: isDefined(submenuButtons.actions),
-            operations:
-              // only show actions (start, stop, ...) in resource details page
-              resourceTypePlural === lastSegmentResourceTypePlural &&
-              isDefined(resourceId)
-                ? supportedOperations.map(
-                    ({ operation, operation_human_readable: label }) => ({
-                      label,
-                      name: operation?.replaceAll('_', '-') ?? '',
-                    })
-                  )
-                : undefined,
+            operations: isDefined(resourceId)
+              ? supportedOperations.map(
+                  ({ operation, operation_human_readable: label }) => ({
+                    label,
+                    name: operation?.replaceAll('_', '-') ?? '',
+                  })
+                )
+              : undefined,
             errors:
               submenuButtons.actions === false
                 ? {
@@ -299,10 +296,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             const pathname = action === 'deploy' ? 'run-pipeline' : action
             return path.join(
               location.pathname,
-              // use resource path only on deploy navigations
-              pathname === 'run-pipeline'
-                ? relativePathToResourceTypeDetails
-                : '',
+              relativePathToResourceTypeDetails,
               pathname as string
             )
           }}

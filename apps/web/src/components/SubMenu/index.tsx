@@ -373,13 +373,12 @@ function CrudButtons({
   ...navigateButtons
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> & CrudButtonsProps) {
   return (
-    <>
+    <div style={{ display: 'flex', gap: '10px' }}>
       {isDefined(navigateButtons.settings) && (
         <WrapperDiv
           cursor={
             isDefined(navigateButtons.settings.errors) ? 'not-allowed' : 'auto'
           }
-          padding="0 0 0 15px"
         >
           <Dropdown
             id="dropdown_submenu_settings"
@@ -461,7 +460,7 @@ function CrudButtons({
         color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
       />
-    </>
+    </div>
   )
 }
 
@@ -540,7 +539,8 @@ function SubMenu({
             flexItem
             color={getColor('slate.300')}
             style={{
-              margin: '0 0 0 10px',
+              marginLeft: '10px',
+              marginRight: '10px',
             }}
           />
         )}
@@ -551,7 +551,8 @@ function SubMenu({
             flexItem
             color={getColor('slate.300')}
             style={{
-              margin: '0 0 0 10px',
+              marginLeft: '10px',
+              marginRight: '10px',
             }}
           />
         )}
