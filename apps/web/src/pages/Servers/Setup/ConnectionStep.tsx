@@ -22,7 +22,7 @@ interface ConnectionStepProps {
 function ConnectionStep(props: ConnectionStepProps) {
   const { notifySuccess, notifyError } = useNotifications()
 
-  const ipRef = useRef()
+  const ipRef = useRef<HTMLInputElement>(null)
   const commandRef = useRef()
 
   const { register, setValue } = props.useFormContext()

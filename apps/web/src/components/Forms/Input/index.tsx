@@ -5,18 +5,18 @@ import ErrorMessageComponent from 'src/components/ErrorMessage'
 import { Label } from 'src/components/Forms'
 import type { LabelProps } from 'src/components/Forms'
 import { typedMemo } from 'src/utils/type-guards'
+import { InputProps as DevopnessInputProps } from '@devopness/ui-react'
+import { Input as DevopnessInput } from '@devopness/ui-react'
 
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  ref?: any
-  type: React.HTMLInputTypeAttribute
-  removeArrows?: boolean
-  error?: React.ComponentPropsWithoutRef<typeof ErrorMessageComponent>['error']
+type InputProps = DevopnessInputProps & {
+  /**
+   * @deprecated use `ref` instead
+   */
   inputref?: any
+  /**
+   * @deprecated use `labelProps` instead
+   */
   label?: LabelProps
-  publicStyle?: {
-    fontStyleValue?: string
-    fontStylePlaceholder?: string
-  }
   /**
    * Props passed directly to input HTML element
    *
@@ -24,24 +24,31 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
    *
    * <Input type="text" inputProps={{type: 'number'}} /> // input type is number
    */
-  inputProps?: React.InputHTMLAttributes<HTMLInputElement> & {
+  inputProps?: DevopnessInputProps['inputProps'] & {
+    /**
+     * @deprecated use `ref` instead
+     */
     ref?: React.Ref<HTMLInputElement>
   }
 }
 
-function Input(props: InputProps) {
+/**
+ * Input Adapter Component
+ *
+ * Provides backwards compatibility for legacy code while transitioning to `@devopness/ui-react`.
+ * Main adaptations:
+ * - Supports multiple ref prop locations (root level ref, inputref, and inputProps.ref)
+ * - Maintains legacy label prop support
+ * - Preserves existing error message handling
+ */
+function Input({ ref, inputref, ...props }: InputProps) {
+  const { ref: inputPropsRef, ...inputProps } = props.inputProps ?? {}
   return (
-    <Container>
-      {props.label && <Label {...props.label} />}
-      <InputText
-        className="translate"
-        ref={props.inputref}
-        hasError={Boolean(props.error)}
-        {...props}
-        {...props.inputProps}
-      />
-      {Boolean(props.error) && <ErrorMessageComponent error={props.error} />}
-    </Container>
+    <DevopnessInput
+      {...props}
+      labelProps={props.label}
+      ref={ref ?? inputPropsRef ?? inputref}
+    />
   )
 }
 
