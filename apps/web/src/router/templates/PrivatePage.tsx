@@ -319,7 +319,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           }}
           helpLink={buildHelpLinkFromUrl()}
           helpCenter={{
-            footer: (
+            footer: process.env.PRODUCT_FRUITS_WORKSPACE_ID ? (
               <>
                 <Button
                   backgroundColor="#121126"
@@ -329,7 +329,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                   Support
                 </Button>
               </>
-            ),
+            ) : null,
             onClose: async () => await asyncClose(),
           }}
         />

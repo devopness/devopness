@@ -26,7 +26,7 @@ function HelpCenter() {
     if (isButtonTapped) handleToggleChecklist()
   }
 
-  if (!user) return null
+  if (!user || !process.env.PRODUCT_FRUITS_WORKSPACE_ID) return null
 
   return (
     <>

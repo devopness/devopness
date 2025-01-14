@@ -5,205 +5,210 @@ const DOCS_HOMEPAGE = process.env.DEVOPNESS_URL_DOCS
 const routeVariations = [
   {
     route: '/404',
-    expectedUrl: `${DOCS_HOMEPAGE}/`,
+    expectedUrl: `${DOCS_HOMEPAGE}`,
   },
   {
     route: '/sign-in',
-    expectedUrl: `${DOCS_HOMEPAGE}/`,
+    expectedUrl: `${DOCS_HOMEPAGE}`,
   },
   {
     route: '/sign-up',
-    expectedUrl: `${DOCS_HOMEPAGE}/`,
+    expectedUrl: `${DOCS_HOMEPAGE}`,
   },
   {
     route: '/actions',
-    expectedUrl: `${DOCS_HOMEPAGE}/actions/list-actions/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/actions/list-actions`,
   },
   {
     route: '/projects/123/environments/123/applications/actions',
-    expectedUrl: `${DOCS_HOMEPAGE}/actions/list-actions/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/actions/list-actions`,
   },
   {
     route: '/actions/456',
-    expectedUrl: `${DOCS_HOMEPAGE}/actions/view-action/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/actions/view-action`,
   },
   {
     route: '/projects',
-    expectedUrl: `${DOCS_HOMEPAGE}/projects/list-projects/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/list-projects`,
   },
   {
     route: '/projects/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/projects/add-project/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/add-project`,
   },
   {
     route: '/projects/123',
-    expectedUrl: `${DOCS_HOMEPAGE}/projects/view-project/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/view-project`,
   },
   {
     route: '/projects/123/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/projects/edit-project/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/projects/edit-project`,
   },
   {
     route: '/projects/123/roles',
-    expectedUrl: `${DOCS_HOMEPAGE}/roles/list-roles/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/list-roles`,
   },
   {
     route: '/projects/123/roles/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/roles/add-role/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/add-role`,
   },
   {
     route: '/projects/123/roles/123',
-    expectedUrl: `${DOCS_HOMEPAGE}/roles/view-role/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/view-role`,
   },
   {
     route: '/projects/123/roles/123/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/roles/edit-role/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/edit-role`,
   },
   {
     route: '/projects/123/roles/123/remove',
-    expectedUrl: `${DOCS_HOMEPAGE}/roles/remove-role/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/roles/remove-role`,
   },
   {
     route: '/projects/123/teams',
-    expectedUrl: `${DOCS_HOMEPAGE}/teams/list-teams/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/list-teams`,
   },
   {
     route: '/projects/101/teams/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/teams/add-team/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/add-team`,
   },
   {
     route: '/projects/1/teams/2/members',
-    expectedUrl: `${DOCS_HOMEPAGE}/teams/members/list-members/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/members/list-members`,
   },
   {
     route: '/projects/1/teams/2/members/invitations',
-    expectedUrl: `${DOCS_HOMEPAGE}/teams/members/invitations/list-invitations/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/teams/members/invitations/list-invitations`,
   },
   {
     route: '/projects/1793/environments/archived',
-    expectedUrl: `${DOCS_HOMEPAGE}/environments/list-environments/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/environments/list-environments`,
   },
   {
     route: '/projects/1793/environments/3396/archive',
-    expectedUrl: `${DOCS_HOMEPAGE}/environments/archive-environment/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/environments/archive-environment`,
   },
   {
     route: '/projects/1793/environments/3769/unarchive',
-    expectedUrl: `${DOCS_HOMEPAGE}/environments/unarchive-environment/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/environments/unarchive-environment`,
   },
   {
     route: '/projects/1793/environments/3396/team-memberships/2000/remove',
-    expectedUrl: `${DOCS_HOMEPAGE}/team-memberships/remove-team-membership/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/team-memberships/remove-team-membership`,
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps',
-    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps/list-steps/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps/list-steps`,
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps/add-step/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/steps/add-step`,
   },
   {
     route:
       '/projects/1793/environments/3396/applications/2239/linked-resources',
-    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/list-linked-resources/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/list-linked-resources`,
   },
   {
     route:
       '/projects/1793/environments/3396/applications/2239/linked-resources/link',
-    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/add-linked-resource/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/add-linked-resource`,
   },
   {
     route:
       '/projects/123/environments/456/applications/789/linked-resources/servers/123/unlink',
-    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/remove-linked-resource/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/linked-resources/remove-linked-resource`,
   },
   {
     route: '/projects/239/environments/490/servers/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/servers/add-server/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/servers/add-server`,
   },
   {
     route: '/projects/1/environments/2/daemons/3/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/daemons/edit-daemon/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/daemons/edit-daemon`,
   },
   {
     route: '/projects/2/environments/2/applications/55/files',
-    expectedUrl: `${DOCS_HOMEPAGE}/files/list-files/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/files/list-files`,
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60',
-    expectedUrl: `${DOCS_HOMEPAGE}/files/view-file/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/files/view-file`,
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/files/edit-file/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/files/edit-file`,
   },
   {
     route: '/profile/teams/invitations',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/teams/invitations/list-invitations/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/teams/invitations/list-invitations`,
   },
   {
     route: '/profile/credentials',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/list-credentials/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/list-credentials`,
   },
   {
     route: '/profile/credentials/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/add-credential/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/add-credential`,
   },
   {
     route: '/profile/credentials/123',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/view-credential/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/view-credential`,
   },
   {
     route: '/profile/credentials/123/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/edit-credential/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/edit-credential`,
   },
   {
     route: '/profile/credentials/123/remove',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/remove-credential/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/remove-credential`,
   },
   {
     route: '/profile/subscriptions',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/list-subscriptions/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/list-subscriptions`,
   },
   {
     route: '/profile/subscriptions/123',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/view-subscription/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/view-subscription`,
   },
   {
     route: '/profile/subscriptions/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/add-subscription/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/add-subscription`,
   },
   {
     route: '/profile/subscriptions/123/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/edit-subscription/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/edit-subscription`,
   },
   {
     route: '/profile/subscriptions/123/remove',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/remove-subscription/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/remove-subscription`,
   },
   {
     route: '/projects/123/environments/123/servers/123/setup',
-    expectedUrl: `${DOCS_HOMEPAGE}/servers/setup-server/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/servers/setup-server`,
   },
   {
     route: '/projects/123/environments/123/servers/123/run-pipeline',
-    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/run-pipeline/`,
+    expectedUrl: `${DOCS_HOMEPAGE}/pipelines/run-pipeline`,
   },
 ]
+
+/**
+ * Search params for embedding and theming the docs
+ */
+const SEARCH_PARAMS = '?docusaurus-data-embed&docusaurus-data-theme="light"'
 
 describe('Page Title Helper', () => {
   it('Should return default url if no route provided', () => {
     const title = buildHelpLinkFromUrl('')
 
-    expect(title).toEqual(`${DOCS_HOMEPAGE}/`)
+    expect(title).toEqual(`${DOCS_HOMEPAGE}/${SEARCH_PARAMS}`)
   })
 
   it.each(routeVariations)(
     'Should return default url if route is $route',
     ({ route, expectedUrl }) => {
       const title = buildHelpLinkFromUrl(route)
-      expect(title).toEqual(expectedUrl)
+      expect(title).toEqual(`${expectedUrl}/${SEARCH_PARAMS}`)
     }
   )
 
@@ -211,7 +216,7 @@ describe('Page Title Helper', () => {
     'Should return default url if route is $route with trailing slash',
     ({ route, expectedUrl }) => {
       const title = buildHelpLinkFromUrl(`${route}/`)
-      expect(title).toEqual(expectedUrl)
+      expect(title).toEqual(`${expectedUrl}/${SEARCH_PARAMS}`)
     }
   )
 })

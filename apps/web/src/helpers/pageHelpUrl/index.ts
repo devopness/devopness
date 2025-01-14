@@ -135,7 +135,7 @@ function buildHelpLinkFromUrl(pageUrl: string = location.pathname) {
     path.join(docsUrl.pathname, buildHelpPathname(pageUrl)),
     docsUrl.origin
   )
-  return postUrl.href + '/'
+  return postUrl.href + '/?docusaurus-data-embed&docusaurus-data-theme="light"'
 }
 
 function buildHelpPathname(pageUrl: string = location.pathname) {

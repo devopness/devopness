@@ -48,7 +48,8 @@ export default {
         list: [],
       },
     ],
-    helpLink: 'http://www.devopness.com/docs-embed',
+    helpLink:
+      'http://www.devopness.com/docs?docusaurus-data-embed&docusaurus-data-theme="light"',
     deploy: {
       enable: true, // Disable this bool or delete this object to hide remove
       errors: {

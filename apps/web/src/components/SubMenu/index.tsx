@@ -519,7 +519,10 @@ function SubMenu({
         open={open}
         footer={helpCenter?.footer}
       >
-        <iframe src={helpLink} />
+        <iframe
+          src={helpLink}
+          style={{ paddingLeft: '1rem' }}
+        />
       </Popover>
       <NavigateWrapper>
         {navigateCrumbs &&
