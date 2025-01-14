@@ -53,10 +53,19 @@ export default function Link({ isExternalUrl = false, ...props }: LinkProps) {
           to={props.to ?? DEFAULT_PROPS.to}
           style={{
             /**
-             * Disable text decoration on the wrapping anchor element since the styling
-             * should be controlled by the inner DevopnessLink component instead
+             * Using `display: contents` makes the element disappear from the DOM layout
+             * while preserving its children and their event handling.
+             *
+             * This is safe to use with ReachRouter links because:
+             * 1. Click events still bubble up through the DOM tree
+             * 2. The link's functionality is preserved since event handlers remain active
+             * 3. Only the visual container element is removed from layout
+             *
+             * References:
+             * - MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/display#contents
+             * - CSS Spec: https://www.w3.org/TR/css-display-3/#valdef-display-contents
              */
-            textDecoration: 'none',
+            display: 'contents',
           }}
         >
           {children}
