@@ -52,10 +52,7 @@ function GenericSubmenuButton({
   if (!enable) return <></>
 
   return (
-    <Tooltip
-      title={errors?.message ?? ''}
-      style={{ paddingLeft: '10px' }}
-    >
+    <Tooltip title={errors?.message ?? ''}>
       <WrapperDiv cursor={isDefined(errors) ? 'not-allowed' : 'auto'}>
         <ConditionalWrapper
           condition={!isDefined(errors)}
@@ -294,7 +291,7 @@ function ActionButtons({
   ...navigateButtons
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> & ActionButtonsProps) {
   return (
-    <>
+    <div style={{ display: 'flex', gap: '5px' }}>
       <GenericSubmenuButton
         label="deploy"
         url={navigateUrl('deploy')}
@@ -318,7 +315,6 @@ function ActionButtons({
             cursor={
               isDefined(navigateButtons.actions.errors) ? 'not-allowed' : 'auto'
             }
-            padding="0 0 0 15px"
           >
             <Dropdown
               id="dropdown_submenu_actions"
@@ -366,7 +362,7 @@ function ActionButtons({
         {...navigateButtons.add}
         buttonType={ButtonType.Primary}
       />
-    </>
+    </div>
   )
 }
 
@@ -588,4 +584,4 @@ export default SubMenu
 
 export type { SubMenuButtonProps, SubMenuProps }
 
-export { SubMenuButtonType }
+export { SubMenuButtonType, ActionButtons }

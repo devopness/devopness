@@ -8,6 +8,7 @@ import type {
 } from './types'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
+import { ActionButtons } from 'src/components/SubMenu'
 import Table from 'src/components/Table'
 import type LoadingTable from 'src/components/Table/Loading'
 import { RowVariation } from 'src/components/Table/Loading'
@@ -50,6 +51,7 @@ function ResourceSummaryTable({
   data,
   isLoading,
   navigateCallback,
+  navigateUrl,
   pageCount,
   pagination,
   emptyTableImage,
@@ -111,6 +113,17 @@ function ResourceSummaryTable({
           : '',
         Cell: ({ row }: any) => (
           <ActionsContainer key={row.id}>
+            <ConditionalComponent condition={isDefined(actions?.actions)}>
+              <ActionButtons
+                navigateUrl={(pathname) =>
+                  navigateUrl?.(pathname, row.original) ?? ''
+                }
+                actions={{
+                  enable: true,
+                  operations: actions?.actions,
+                }}
+              />
+            </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.accept)}>
               <Button
                 type="button"
@@ -135,7 +148,9 @@ function ResourceSummaryTable({
                 onClick={() => {
                   navigateCallback('team-memberships', row.original)
                 }}
-                disabled={!actions?.['team-memberships'] || row.original.id === 0}
+                disabled={
+                  !actions?.['team-memberships'] || row.original.id === 0
+                }
               >
                 team memberships
               </Button>

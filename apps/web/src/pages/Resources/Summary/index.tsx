@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 
+import { Alert } from '@devopness/ui-react'
+import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
 
 import { EmptyPage, resourceTypePluralToDescription } from './emptyPage'
@@ -28,14 +30,15 @@ import {
   EnvironmentTypeHumanReadable,
   ResourceCreatedByUser,
 } from './utils'
-import { Alert } from '@devopness/ui-react'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
+import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import {
   resourceTypePluralToHumanReadablePlural,
   formatResourceTypePluralToSingular,
   formatResourceTypePluralToHumanReadable,
   resourceTypeToIcon,
+  RESOURCES_WITH_ACTIONS,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -126,6 +129,22 @@ function ResourcesSummary() {
     formError,
     setFormError,
   ] = useState<string | null>(null)
+  const { data: staticResourceTypeData } = useStaticResourceType(resourceType)
+
+  /**
+   * List with all supported resource type operations
+   */
+  const supportedOperations =
+    staticResourceTypeData?.supported_operations.filter(
+      ({ operation }) => !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation)
+    ) ?? []
+
+  const resourceOperations = supportedOperations.map(
+    ({ operation, operation_human_readable: label }) => ({
+      label,
+      name: operation?.replaceAll('_', '-') ?? '',
+    })
+  )
 
   const handleAcceptInvitation = (invitationId: string, projectId: string) => {
     if (isAccepting) return
@@ -376,9 +395,21 @@ function ResourcesSummary() {
           resourceTypePluralToHumanReadablePlural[resourceType]
         )}
         schema={RESOURCE_SCHEMAS[resourceType]}
+        navigateUrl={(operation, { id }) =>
+          joinPaths([
+            location.pathname as '/',
+            String(id) as ':resourceId',
+            operation as '/',
+          ])
+        }
         actions={{
+          actions: RESOURCES_WITH_ACTIONS.includes(resourceType)
+            ? resourceOperations
+            : undefined,
           deploy:
-            (isDefined(environmentId) && resourceType !== 'team-memberships') ||
+            (isDefined(environmentId) &&
+              resourceType !== 'team-memberships' &&
+              !RESOURCES_WITH_ACTIONS.includes(resourceType)) ||
             undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           remove: resourceType === 'team-memberships' ? true : undefined,

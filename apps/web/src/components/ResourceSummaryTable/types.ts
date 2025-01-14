@@ -1,7 +1,9 @@
+import type React from 'react'
 import type { Column } from 'react-table'
 
 import type { ResourceSummaryTable } from '.'
 import type TableWrapper from 'src/common/TableWrapper'
+import type { ActionButtons } from 'src/components/SubMenu'
 import type Table from 'src/components/Table'
 import type usePagination from 'src/hooks/usePagination'
 
@@ -43,6 +45,10 @@ type ResourceSummaryTableProps = {
      */
     accept?: boolean
     /**
+     * show/hide actions button (array of strings: show enabled/disabled according to array length, undefined: hide)
+     */
+    actions?: { name: string }[]
+    /**
      * show/hide run button (boolean: show enabled/disabled, undefined: hide)
      */
     run?: boolean
@@ -80,6 +86,14 @@ type ResourceSummaryTableProps = {
     >,
     rowData: TableData
   ) => void
+  navigateUrl?: (
+    ...props: [
+      ...Parameters<
+        React.ComponentPropsWithoutRef<typeof ActionButtons>['navigateUrl']
+      >,
+      TableData,
+    ]
+  ) => string
   pageCount: number | null | undefined
   emptyTableImage?: string
   emptyTableMessage?: string

@@ -18,6 +18,7 @@ import Button from 'src/components/Button'
 import { useHelpCenter } from 'src/components/HelpCenter'
 import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
+import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -92,18 +93,6 @@ function checkPermission({
 
   return undefined
 }
-
-/**
- * List of operations that should not be included in ACTIONS dropdown menu
- */
-const IGNORED_OPERATIONS_ACTIONS_MENU = [
-  'custom',
-  'deploy',
-  'delete',
-  'provision',
-  'check_provisioned',
-  'setup',
-] satisfies Operation[] as unknown as TypeGuardReadonlyArray<Operation>
 
 function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const navigate = useNavigate()
