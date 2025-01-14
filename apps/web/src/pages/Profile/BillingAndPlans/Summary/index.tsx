@@ -87,7 +87,7 @@ function SubscriptionDetails({
             options on our{' '}
             <Link
               isExternalUrl
-              href={pricingPageHref}
+              to={pricingPageHref}
               style={{ display: 'inline', marginRight: 0 }}
             >
               pricing page

@@ -106,7 +106,7 @@ function DocLink({
   return (
     <Link
       isExternalUrl
-      href={helpLinkHref}
+      to={helpLinkHref}
       style={{ display: 'inline', marginRight: 0 }}
     >
       {cspCredentialInfo.label}

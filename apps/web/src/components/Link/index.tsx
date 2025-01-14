@@ -1,85 +1,81 @@
-import type { HTMLProps } from 'react'
 import React from 'react'
 
-import type { ILink as StyledLinkProps } from './styled'
-import { StyledLink, ReachLink } from './styled'
-import iconLoader from 'src/helpers/iconLoader'
-import type { Color } from 'src/helpers/theme'
+import { Link as DevopnessLink } from '@devopness/ui-react'
+import type { LinkProps as DevopnessLinkProps } from '@devopness/ui-react'
+import { Link as ReachRouterLink } from '@reach/router'
 
-export type LinkProps = Omit<
-  HTMLProps<HTMLAnchorElement>,
-  'color' | 'ref' | 'as'
-> & {
-  children?: React.ReactNode
-  color?: Color
+import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
+
+/**
+ * Default props for the Link component
+ */
+const DEFAULT_PROPS = {
+  to: '',
+  style: {
+    fontSize: '13px',
+    fontWeight: 'normal',
+  },
+  color: 'purple.800',
+  rel: 'noopener noreferrer',
+  target: '_blank',
+} as const
+
+export type LinkProps = DevopnessLinkProps & {
+  /**
+   * @deprecated use `style.fontSize` instead
+   * @default '13px'
+   */
   fontSize?: '13px' | '14px'
+  /**
+   * @deprecated use `style.fontWeight` instead
+   * @default 'normal'
+   */
   fontWeight?: 'normal' | 'bold'
-  style?: React.CSSProperties
-  rel?: string | undefined
-  to?: string
-  className?: string
-  tabIndex?: number | undefined
-  target?: '_blank' | '_self'
+  /**
+   * Defines if the navigation will be optimized for routing inside the application
+   */
   isExternalUrl?: boolean
-  hideUnderline?: boolean
-  hideUnderlineOnHover?: boolean
-  hideExternalUrlIcon?: boolean
 }
 
-export default function Link({
-  target,
-  children,
-  fontSize = '13px',
-  fontWeight = 'normal',
-  color = 'purple.800',
-  style = {},
-  rel = undefined,
-  to,
-  className,
-  tabIndex = undefined,
-  isExternalUrl = false,
-  hideUnderline = false,
-  hideUnderlineOnHover = false,
-  hideExternalUrlIcon = false,
-  ...props
-}: LinkProps) {
-  const ICON_SIZE = Number(fontSize.slice(0, 2))
-  if (isExternalUrl) {
-    return (
-      <StyledLink
-        target={target || '_blank'}
-        style={style}
-        href={to || undefined}
-        fontSize={fontSize}
-        fontWeight={fontWeight}
-        color={color}
-        rel={rel || 'noopener noreferrer'}
-        showUnderline={!hideUnderline}
-        showUnderlineOnHover={!hideUnderlineOnHover}
-        {...props}
-      >
-        {children ?? to}
-        {!hideExternalUrlIcon && iconLoader('openInNewWindow', ICON_SIZE)}
-      </StyledLink>
-    )
-  }
-
+/**
+ * Link Component
+ *
+ * Wraps `@devopness/ui-react` Link
+ *
+ * Adds ReachLink Wrapper for usage in internal routing
+ */
+export default function Link({ isExternalUrl = false, ...props }: LinkProps) {
   return (
-    <ReachLink
-      to={to || ''}
-      className={className}
-      tabIndex={tabIndex}
-      style={style}
-      fontSize={fontSize}
-      fontWeight={fontWeight}
-      color={color}
-      target={target}
-      rel={rel}
-      showUnderline={!hideUnderline}
-      showUnderlineOnHover={!hideUnderlineOnHover}
-      {...props}
+    <ConditionalWrapper
+      condition={!isExternalUrl}
+      wrapper={(children) => (
+        <ReachRouterLink
+          to={props.to ?? DEFAULT_PROPS.to}
+          style={{
+            /**
+             * Disable text decoration on the wrapping anchor element since the styling
+             * should be controlled by the inner DevopnessLink component instead
+             */
+            textDecoration: 'none',
+          }}
+        >
+          {children}
+        </ReachRouterLink>
+      )}
     >
-      {children}
-    </ReachLink>
+      <DevopnessLink
+        {...DEFAULT_PROPS}
+        {...props}
+        style={{
+          ...DEFAULT_PROPS.style,
+          ...props.style,
+          fontSize: props.fontSize ?? props.style?.fontSize,
+          fontWeight: props.fontWeight ?? props.style?.fontWeight,
+        }}
+        hideExternalUrlIcon={props.hideExternalUrlIcon ?? !isExternalUrl}
+      >
+        {props.children ?? props.to}
+      </DevopnessLink>
+    </ConditionalWrapper>
   )
 }
