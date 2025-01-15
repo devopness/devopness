@@ -62,6 +62,7 @@
     "react-dnd-html5-backend": "16.0.1",
     "react-dom": "~18.3.1",
     "react-draggable": "^4.4.6",
+    "react-error-boundary": "^5.0.0",
     "react-hook-form": "^6.15.4",
     "react-product-fruits": "^2.2.61",
     "react-redux": "^7.1.0",

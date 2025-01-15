@@ -3,6 +3,7 @@ import 'babel-polyfill'
 import React from 'react'
 import ReactBreakpoints from 'react-breakpoints'
 import ReactDOM from 'react-dom'
+import { ErrorBoundary } from 'react-error-boundary'
 import { Provider } from 'react-redux'
 
 import { SnackbarProvider } from 'notistack'
@@ -13,6 +14,7 @@ import Router from './app/components/Router'
 import { generateStore } from './redux/store'
 import iconLoader from 'src/helpers/iconLoader'
 import { IconContainer } from 'src/hooks/notification/styled'
+import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 
 const store = generateStore()
 
@@ -41,7 +43,9 @@ function App() {
             warning: <IconContainer>{iconLoader('warning', 16)}</IconContainer>,
           }}
         >
-          <Router />
+          <ErrorBoundary fallback={<BannerErrorBoundary />}>
+            <Router />
+          </ErrorBoundary>
         </SnackbarProvider>
       </ReactBreakpoints>
     </Provider>

@@ -1,11 +1,13 @@
 import type { PropsWithChildren } from 'react'
 import React, { Suspense, useEffect } from 'react'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@reach/router'
 import path from 'path'
 
 import Avatar from '../wrappers/RouterNavigate/Avatar'
+import { BannerErrorBoundary } from './BannerErrorBoundary'
 import { BannerNotFound } from './BannerNotFound'
 import { BannerServerError } from './BannerServerError'
 import { BannerUpgradePlan } from './BannerUpgradePlan'
@@ -318,14 +320,16 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
         />
       </Nav>
       <Suspense fallback={<LoadStarship />}>
-        <PageContainer>
-          <BannerServerError>
-            <BannerNotFound>
-              <BannerUpgradePlan />
-              {children}
-            </BannerNotFound>
-          </BannerServerError>
-        </PageContainer>
+        <ErrorBoundary fallback={<BannerErrorBoundary />}>
+          <PageContainer>
+            <BannerServerError>
+              <BannerNotFound>
+                <BannerUpgradePlan />
+                {children}
+              </BannerNotFound>
+            </BannerServerError>
+          </PageContainer>
+        </ErrorBoundary>
       </Suspense>
       <Footer>
         <Img

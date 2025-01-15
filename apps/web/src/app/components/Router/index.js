@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
 import PropTypes from 'prop-types'
@@ -15,7 +16,6 @@ import { paths } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
-import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
@@ -46,6 +46,8 @@ import VirtualHost from 'src/pages/VirtualHost'
 import { useAuth } from 'src/redux/auth'
 import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
+import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
+import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
@@ -130,7 +132,9 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
 
   return (
     <Suspense fallback={fallbackComponent}>
-      <Component {...props} />
+      <ErrorBoundary fallback={<BannerErrorBoundary />}>
+        <Component {...props} />
+      </ErrorBoundary>
     </Suspense>
   )
 }
