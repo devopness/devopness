@@ -50,7 +50,7 @@ enum RowTypes {
 }
 
 interface ProgressViewerTableData {
-  name: string
+  name: string | null
   actionTargetId: number | undefined
   duration: {
     id: number | undefined
