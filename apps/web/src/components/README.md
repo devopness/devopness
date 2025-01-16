@@ -45,6 +45,9 @@ New contributions to Devopness Component library should be made to package [@dev
     1. Follow contributting guidelines of [devopness/devopness](https://github.com/devopness/devopness)
 1. Involve the community to review and approve your PR
     1. After the PR is merged, a new version of [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react) will be published to npm registry
+1. Post update in #announcement channel on Slack
+    1. Follow the template available at [[TEMPLATE] Changelog Announcement](https://devopness.slab.com/posts/template-changelog-announcement-nnekiy9b)
+1. Update [Production Storybook instance](https://dogfood-app.devopness.com/projects/25/environments/78/applications/159) to the latest version
 1. Update web app dependency [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react) to the latest version
 1. Remove local component code and use the open source version, keeping imports to avoid breaking existing code
 1. Update ESLint rule [no-restricted-imports](https://eslint.org/docs/latest/rules/no-restricted-imports#group) group option to include path to recently migrated component, to deprecate import through `"src/components/<component_name>"`
