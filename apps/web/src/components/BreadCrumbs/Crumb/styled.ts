@@ -1,7 +1,6 @@
 import styled, { css } from 'styled-components'
 
 import { getColor, getFont } from '../../../helpers/theme'
-import { ArrowShape } from 'src/components/Shared/Arrow/styled'
 
 interface StyledProps {
   zIndex: number
@@ -36,7 +35,7 @@ export const Container = styled.div<StyledProps>`
       background-color: ${getColor('indigo.10')};
     }
 
-    & ${ArrowShape} {
+    & svg {
       fill: ${getColor('indigo.10')};
     }
   }

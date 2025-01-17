@@ -2,7 +2,6 @@ import styled, { keyframes } from 'styled-components'
 
 import { getColor } from 'src/helpers/theme'
 import { getImageAssetURLFor } from 'src/helpers/assets'
-import { ArrowShape } from 'src/components/Shared/Arrow/styled'
 
 import { ImageThemes } from '.'
 
@@ -45,7 +44,7 @@ export const Container = styled.article<StyledProps>`
   position: relative;
   cursor: pointer;
 
-  &:hover ${ArrowShape} {
+  &:hover svg {
     fill: ${getColor('indigo.10')};
   }
 `
