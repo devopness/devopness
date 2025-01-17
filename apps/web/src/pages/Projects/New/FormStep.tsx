@@ -12,7 +12,6 @@ function FormStep() {
       <ProjectHeader />
       <Label
         value="Name"
-        help
         helpValue={`The name of your project.`}
       />
       <Input

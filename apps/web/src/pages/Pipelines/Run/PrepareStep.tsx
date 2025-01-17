@@ -184,10 +184,7 @@ function PrepareStep({
       <Illustration>
         <Img src={branchStepImage} />
       </Illustration>
-      <Label
-        value="Pipeline"
-        role="label"
-      />
+      <Label value="Pipeline" />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
@@ -210,10 +207,7 @@ function PrepareStep({
       />
       {showSourceFields && isDeployPipeline && (
         <>
-          <Label
-            value="Source"
-            role="label"
-          />
+          <Label value="Source" />
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
@@ -249,8 +243,6 @@ function PrepareStep({
                 <React.Fragment key={name}>
                   <Label
                     value={human_readable}
-                    role="label"
-                    help={hint !== undefined}
                     helpValue={hint}
                   />
                   <Controller

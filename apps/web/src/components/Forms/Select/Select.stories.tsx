@@ -1,20 +1,19 @@
 import React from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
+import { Label } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react'
 
 import Select from '.'
 import Container from '../Container'
-import Label from '../Label'
 
-function Default({ error, help, helpValue, ...args }: any) {
+function Default({ error, helpValue, ...args }: any) {
   const useFormMethods = useForm()
   return (
     <FormProvider {...useFormMethods}>
       <Container>
         <Label
           value="Providers"
-          help={help}
           helpValue={helpValue as string | undefined}
         />
         <Select
@@ -60,7 +59,6 @@ function SelectHelp({ error, ...args }: any) {
 }
 
 SelectHelp.args = {
-  help: true,
   helpValue: 'Help here!',
 }
 

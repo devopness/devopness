@@ -114,7 +114,6 @@ const ForgotPassword = (): JSX.Element => {
                 />
                 <Label
                   value="Email address"
-                  help
                   helpValue="Your must have access to this email address to retrieve your password."
                 />
                 <Input

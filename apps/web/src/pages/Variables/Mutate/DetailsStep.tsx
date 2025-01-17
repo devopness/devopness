@@ -62,7 +62,6 @@ function DetailsStep({
           The ${label.variable} name, a unique key
           to identify the ${label.variable}
         `}
-        role="label"
       />
       <Input
         type="text"
@@ -79,7 +78,6 @@ function DetailsStep({
         helpValue={`
           The value assigned to this ${label.variable}
         `}
-        role="label"
       />
       <TextArea
         type="text"
@@ -101,7 +99,6 @@ function DetailsStep({
           are used by ${label.services} in execution in your ${label.servers},
           such as database services, web servers, etc
         `}
-        role="label"
       />
       <Controller
         control={control}
@@ -128,7 +125,6 @@ function DetailsStep({
         helpValue={`
           The ${label.variable} value visibility in the action logs.
         `}
-        role="label"
       />
       <Controller
         control={control}

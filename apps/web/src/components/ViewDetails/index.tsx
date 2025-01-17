@@ -10,7 +10,6 @@ import {
   Text,
 } from './styled'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-import { QuestionIcon } from 'src/components/Forms/Label/styled'
 import Link from 'src/components/Link'
 import { ToggleContent } from 'src/components/ToggleContent'
 import Tooltip from 'src/components/Tooltip'
@@ -19,6 +18,7 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { IconType as Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
+import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
 
 type DetailsContentProps = {
@@ -102,7 +102,7 @@ function DetailsContent({
               <Tooltip
                 title={
                   typeof icon === 'object' && 'tooltip' in icon
-                    ? icon.tooltip ?? ''
+                    ? (icon.tooltip ?? '')
                     : ''
                 }
               >

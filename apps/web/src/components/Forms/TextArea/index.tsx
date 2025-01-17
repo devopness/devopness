@@ -1,7 +1,9 @@
 import React, { TextareaHTMLAttributes } from 'react'
 
+import type { LabelProps } from '@devopness/ui-react'
+import { Label } from '@devopness/ui-react'
+
 import ErrorMessageComponent from '../../ErrorMessage'
-import Label, { LabelProps } from '../Label'
 import { Container, StyledTextarea } from './styled'
 
 export interface TextAreaProps

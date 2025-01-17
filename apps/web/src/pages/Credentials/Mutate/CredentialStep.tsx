@@ -159,7 +159,6 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       <Input
         label={{
           value: 'Name',
-          help: true,
           helpValue: 'A name to easily identify your credential',
         }}
         key="name"

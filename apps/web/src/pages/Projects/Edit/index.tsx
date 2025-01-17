@@ -87,7 +87,6 @@ function EditProjects({ projectId }: EditProjectsProps) {
         <ProjectHeader />
         <Label
           value="Name"
-          help
           helpValue={`The name of your project.`}
         />
         <Input

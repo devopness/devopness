@@ -34,6 +34,15 @@
     "no-restricted-imports": [
       "warn",
       {
+        "paths": [
+          {
+            "name": "src/components/Forms",
+            "importNames": [
+              "Label"
+            ],
+            "message": "Please use @devopness/ui-react instead."
+          }
+        ],
         "patterns": [
           {
             "group": [

@@ -4,7 +4,6 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
 import CopyToClipboard from 'src/components/CopyToClipboard'
-import { QuestionIcon } from 'src/components/Forms/Label/styled'
 import Link from 'src/components/Link'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
@@ -27,6 +26,7 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont, getMiniCardBackground } from 'src/helpers/theme'
 import type { UseResourceListData } from 'src/hooks/useResourceList'
 import { resourceDataToDetails } from 'src/pages/Resources/Details/helpers'
+import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
 
 function DefaultResourceIcon({ char }: { char: string }) {

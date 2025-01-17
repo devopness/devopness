@@ -2,11 +2,11 @@ import type { ComponentPropsWithoutRef } from 'react'
 import React from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
+import type { LabelProps } from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { InputCidrBlock } from '.'
 import { Container, Label } from 'src/components/Forms'
-import type { LabelProps } from 'src/components/Forms/Label'
 
 function FormWrapper({ children }: { children: React.ReactNode }) {
   const methods = useForm({ mode: 'all' })

@@ -1,8 +1,9 @@
+import type { LabelProps } from '@devopness/ui-react'
+import { Label } from '@devopness/ui-react'
+
 import Container from './Container'
 import Illustration from './Illustration'
 import Input from './Input'
-import type { LabelProps } from './Label'
-import Label from './Label'
 import Loading from './Loading'
 import type { OptionProps } from './Select'
 import Select from './Select'

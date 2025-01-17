@@ -52,8 +52,9 @@ function BuildingStep({
 
       <Label
         value="Name"
-        help={!isEditing}
-        helpValue={textDefinitions.editableName('cron job')}
+        helpValue={
+          !isEditing ? textDefinitions.editableName('cron job') : undefined
+        }
       />
       <Input
         type="text"
@@ -65,7 +66,6 @@ function BuildingStep({
       />
 
       <Label
-        help
         helpValue="The actual command/script to run."
         value="Command"
       />
@@ -82,7 +82,6 @@ function BuildingStep({
         <>
           <Label
             value="Run as"
-            help
             helpValue={`
           We recommend running your Cron jobs
           under a system user account that has
@@ -114,7 +113,6 @@ function BuildingStep({
         <>
           <Label
             value="Frequency"
-            help
             helpValue={`
           All daily basis tasks run at 00:00,
           machines configurated by devopness use

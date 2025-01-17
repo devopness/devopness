@@ -1,11 +1,11 @@
 import React from 'react'
 
+import { Label } from '@devopness/ui-react'
 import type { Meta, Story } from '@storybook/react'
 
 import type { TextAreaProps } from '.'
 import TextArea from '.'
 import Container from '../Container'
-import Label from '../Label'
 
 export default {
   title: 'Form/TextArea',
@@ -27,7 +27,6 @@ const Template: Story<TemplateArgs> = ({ hasError, error, ...props }) => (
   <Container>
     <Label
       value="Example"
-      help
       helpValue="Help here!"
     />
     <TextArea

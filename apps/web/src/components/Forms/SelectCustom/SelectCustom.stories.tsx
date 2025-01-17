@@ -1,12 +1,12 @@
 import React from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
+import { Label } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react'
 
 import type { OptionProps } from '.'
 import SelectCustom from '.'
 import Container from '../Container'
-import Label from '../Label'
 
 const options: OptionProps[] = [
   {
@@ -34,14 +34,13 @@ const options: OptionProps[] = [
   },
 ]
 
-function Default({ error, help, helpValue, ...args }: any) {
+function Default({ error, helpValue, ...args }: any) {
   const useFormMethods = useForm()
   return (
     <FormProvider {...useFormMethods}>
       <Container>
         <Label
           value="Select a Branch"
-          help={help}
           helpValue={helpValue as string | undefined}
         />
         <SelectCustom
@@ -75,7 +74,6 @@ function SelectHelp({ error, ...args }: any) {
 }
 
 SelectHelp.args = {
-  help: true,
   helpValue: 'Help here!',
 }
 

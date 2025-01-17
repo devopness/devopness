@@ -150,7 +150,6 @@ function SubscriptionDetails({
       <Input
         label={{
           value: 'Expiration date',
-          help: true,
           helpValue:
             'The date when your subscription cycle ends and your credits will be renewed according to your active subscription plan limits.',
         }}
