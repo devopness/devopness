@@ -60,6 +60,18 @@ function ProviderServerOS() {
     operatingSystemList.find((item) => serverOs?.value === item.code)
       ?.supported_versions ?? []
 
+  useEffect(() => {
+    if (supportedOsVersions.length > 0) {
+      setValue('os_version_code', {
+        label: supportedOsVersions[0].name,
+        value: supportedOsVersions[0].os_version_code,
+      })
+    }
+  }, [
+    supportedOsVersions,
+    setValue,
+  ])
+
   if (
     isDefined(credentialCloudService) &&
     credentialCloudService?.code !== cloudService?.value
@@ -84,17 +96,16 @@ function ProviderServerOS() {
   return (
     <>
       <Text
-        title={`Name your ${label.server} and choose an operating system (OS)`}
+        title={`Choose an operating system (OS) and name the ${label.server}`}
         subTitle={`
-          Devopness does not install any services in the background and will
-          only access your ${label.server} when you request it.
-        `}
+          Select the operating system version to be used on the new ${label.server} and give the ${label.server}
+          a name to uniquely identify it in the cloud provider.`}
       />
       <MultipleFieldWrapper>
         <FieldWrapper size={35}>
           <Label
             value={`${label.server} OS`}
-            helpValue="Devopness currently only supports the Operating Systems listed in the selection field."
+            helpValue={`The Operating System distribution version used in the ${label.server}/Virtual machine instance.`}
           />
           <Controller
             control={control}
@@ -119,7 +130,7 @@ function ProviderServerOS() {
         <FieldWrapper size={60}>
           <Label
             value="OS version"
-            helpValue={`The Operation System distribution version used in the ${label.server}/virtual machine instance`}
+            helpValue={`OS Version impacts in software compatibility, performance and updates. Choose based on your needs and support lifecycle.`}
           />
           <Controller
             control={control}
