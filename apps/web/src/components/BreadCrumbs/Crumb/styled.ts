@@ -35,7 +35,8 @@ export const Container = styled.div<StyledProps>`
       background-color: ${getColor('indigo.10')};
     }
 
-    & svg {
+    /** Styles for the arrow separator between breadcrumbs */
+    & .arrow-head svg {
       fill: ${getColor('indigo.10')};
     }
   }

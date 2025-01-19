@@ -296,6 +296,7 @@ function LinkResource() {
         buttonProps={{
           label: `add ${resourceHumanReadable}`,
           url: joinPaths([
+            basePath,
             '../../../../..',
             resourceTypeToBeLinkedPlural,
             'add',

@@ -267,11 +267,22 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
             </ContentIconArrow>
           )}
         </NodeContentContainer>
-        <ArrowHead
-          onClick={handleClick}
-          fill="white"
-          stroke={getColor('slate.300')}
-        />
+        {/**
+         * Arrow separator between breadcrumbs with click handler
+         *
+         * The div is necessary to apply styles to the arrow head
+         * @see {@link src/components/BreadCrumbs/Crumb/styled.ts}
+         */}
+        <div
+          className="arrow-head"
+          style={{ display: 'contents' }}
+        >
+          <ArrowHead
+            onClick={handleClick}
+            fill="white"
+            stroke={getColor('slate.300')}
+          />
+        </div>
       </Wrapper>
     </Container>
   )

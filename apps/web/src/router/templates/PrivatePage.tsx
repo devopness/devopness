@@ -25,6 +25,7 @@ import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceT
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
+import { relativePathToResourceTypeDetails } from 'src/helpers/relativePathToResourceTypeDetails'
 import {
   getLastResourceTypeFromUrl,
   getResourceTypeFromUrl,
@@ -273,32 +274,24 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                   }),
           }}
           navigateUrl={(action) => {
-            /**
-             * Join this relative path with location.pathname
-             * to create ResourceType Details path
-             *
-             * Extracts the path segments after the
-             * resourceType from pathname and replace
-             * every segment with '..'
-             *
-             * e.g: '.../applications/123/pipelines/123/steps'
-             * relativePathToResourceTypeDetails = '../../..'
-             */
-            const relativePathToResourceTypeDetails =
-              (isDefined(resourceType) &&
-                location.pathname
-                  .split(resourceType)
-                  .at(1)
-                  ?.split('/')
-                  .slice(2)
-                  .filter(Boolean)
-                  .fill('..')
-                  .join('/')) ||
-              ''
+            const isParentResourceAction = !(
+              [
+                'add',
+                'archive',
+                'edit',
+                'remove',
+                'unarchive',
+              ] as unknown as TypeGuardReadonlyArray<typeof action>
+            ).includes(action)
             const pathname = action === 'deploy' ? 'run-pipeline' : action
             return path.join(
               location.pathname,
-              relativePathToResourceTypeDetails,
+              isParentResourceAction
+                ? relativePathToResourceTypeDetails({
+                    resourceType,
+                    pathname: location.pathname,
+                  })
+                : '',
               pathname as string
             )
           }}

@@ -358,6 +358,7 @@ function LinkedResourceTable({
             icon: 'edit',
             label: `edit ${label.virtualHost}`,
             url: joinPaths([
+              location.pathname as '/projects/:id/environments/:id/virtual-hosts/:id',
               'edit',
             ]),
           }}
@@ -385,6 +386,7 @@ function LinkedResourceTable({
             icon: 'edit',
             label: `edit ${label.daemon}`,
             url: joinPaths([
+              location.pathname as '/projects/:id/environments/:id/daemons/:id',
               'edit',
             ]),
           }}

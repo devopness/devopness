@@ -286,6 +286,7 @@ function ResourcesSummary() {
           String(getResourceId(fields)) as ':resourceId',
         ])
       : joinPaths([
+          location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
           String(getResourceId(fields)) as ':resourceId',
         ])
 
@@ -363,11 +364,13 @@ function ResourcesSummary() {
           url: joinPaths(
             isTeamSubresource
               ? [
+                  location.pathname as `/projects/:projectId/teams/:teamId/:resourceType`,
                   '../',
                   'invitations',
                   'add',
                 ]
               : [
+                  location.pathname as `/`,
                   'add',
                 ]
           ),
