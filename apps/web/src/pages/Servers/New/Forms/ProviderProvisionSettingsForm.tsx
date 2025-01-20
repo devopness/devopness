@@ -213,15 +213,20 @@ function ProviderProvisionSettingsForm() {
   return (
     <>
       <Text
-        title={`${label.network} and resource configuration`}
+        title={`Region and machine configuration`}
         subTitle={`
-          We suggest choosing ${label.servers} closer to who will access your data, to
-          reduce the response time between click and the action to be performed
-          for your users.
+          Choose the region and ${label.network} on which the ${label.server} will be provisioned,
+          and set the hardware and storage specifications.
         `}
       />
 
-      <Label value="Region" />
+      <Label
+        value="Region"
+        helpValue={`
+          The region impacts performance in response time to user ${label.actions} and ${label.server} maintenance costs.
+          Choose based on your priorities.
+        `}
+      />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
