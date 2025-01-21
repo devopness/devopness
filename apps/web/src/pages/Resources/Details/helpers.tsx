@@ -20,6 +20,7 @@ import {
 import { formatDateTime } from 'src/utils/timeFormatters'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+import { comparePaths } from 'src/helpers/comparePaths'
 
 const SSL_CERTIFICATE_ICONS = {
   active: {
@@ -656,17 +657,43 @@ const resourceDataToDetails = {
       }
     }
 
+    const resourceDetailsPathname = '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId'
+
+    const currentPathname = location.pathname as
+      | `/projects/:projectId/environments/:environmentId/:resourceType`
+      | typeof resourceDetailsPathname
+
+    const isResourceDetailsPage = comparePaths(
+      resourceDetailsPathname,
+      currentPathname,
+    )
+
     return {
       label,
       value: data.credential?.name,
       icon: data.credential?.provider.code,
       isResourceUrl: true,
-      url: joinPaths([
-        location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
-        '../../',
-        'credentials',
-        String(data.credential?.id) as ':resourceId',
-      ]),
+      url: joinPaths(
+        isResourceDetailsPage
+          ? [
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceId`
+              >,
+              '../../',
+              'credentials',
+              String(data.credential?.id) as ':credentialId',
+            ]
+          : [
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceType`
+              >,
+              '../',
+              'credentials',
+              String(data.credential?.id) as ':credentialId',
+            ]
+      ),
     }
   },
   repository: (data) => {
