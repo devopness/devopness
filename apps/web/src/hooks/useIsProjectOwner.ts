@@ -4,25 +4,32 @@ import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
 export function useIsProjectOwner() {
-  const { profile, isLoading: isProfileLoading } = useProfile({
+  const {
+    profile,
+    isLoading: isProfileLoading,
+    isError: isProfileError,
+  } = useProfile({
     revalidateOnFocus: true,
   })
   const { routes } = useRoutes()
 
-  const { data: project, isLoading: isProjectLoading } = useProject(
-    int(routes.params?.projectId),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const {
+    data: project,
+    isLoading: isProjectLoading,
+    isError: isProjectError,
+  } = useProject(int(routes.params?.projectId), {
+    revalidateOnFocus: true,
+  })
 
+  const isError = isProfileError || isProjectError
+  const isLoading = isProfileLoading || isProjectLoading
   const isProjectOwner =
     !!project && !!profile && project.created_by_user?.id === profile.id
-  const isLoading = isProfileLoading || isProjectLoading
 
   return {
     data: isProjectOwner,
     isLoading,
+    isError,
   }
 }
 

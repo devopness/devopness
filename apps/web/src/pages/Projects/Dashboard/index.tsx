@@ -31,7 +31,7 @@ const PROJECT_MODULES = [
   'roles',
 ] as const satisfies DevopnessResourceTypePlural[]
 
-const ICON_SIZE = 13
+const ICON_SIZE = 16
 
 type CardListProps = {
   data: (Pick<
@@ -43,13 +43,20 @@ type CardListProps = {
     backgroundColor: Color
     indicator: number
   })[]
-  isLoadingCount: boolean
+  isLoading: boolean
+  isError: boolean
 }
 
-function CardList({ data, isLoadingCount }: CardListProps) {
+function CardList({
+  data,
+  isLoading: isLoadingCount,
+  isError: isErrorCount,
+}: CardListProps) {
   const indicatorElement = isLoadingCount
     ? iconLoader('loading', ICON_SIZE, getColor('gray.600'))
-    : undefined
+    : isErrorCount
+      ? iconLoader('error', ICON_SIZE, getColor('red.500'))
+      : undefined
 
   return (
     <React.Fragment>
@@ -84,11 +91,16 @@ function CardList({ data, isLoadingCount }: CardListProps) {
 
 function ProjectDashboard() {
   const { projectId } = useParams<ProjectDashboardParams>()
-  const { data: project, isLoading: isLoadingProject } = useProject(
-    int(projectId)
-  )
-  const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
-    useIsProjectOwner()
+  const {
+    data: project,
+    isLoading: isLoadingProject,
+    isError: isErrorProject,
+  } = useProject(int(projectId))
+  const {
+    data: isProjectOwner,
+    isLoading: isLoadingIsProjectOwner,
+    isError: isErrorIsProjectOwner,
+  } = useIsProjectOwner()
   const basePath = location.pathname as '/projects/:projectId'
 
   const modulesData = useMemo(
@@ -124,7 +136,7 @@ function ProjectDashboard() {
     ]
   )
 
-  if (!isLoadingIsProjectOwner && !isProjectOwner) {
+  if (!isLoadingIsProjectOwner && !isErrorIsProjectOwner && !isProjectOwner) {
     return (
       <Redirect
         to={joinPaths([
@@ -139,7 +151,8 @@ function ProjectDashboard() {
     <CardContainer>
       <CardList
         data={modulesData}
-        isLoadingCount={isLoadingProject}
+        isLoading={isLoadingProject}
+        isError={isErrorProject}
       />
     </CardContainer>
   )

@@ -29,7 +29,11 @@ function EnvironmentModulesPage({
 }: EnvironmentModulesPageProps) {
   const { notifyWarning } = useNotifications()
   const shouldNotify = useRef(true)
-  const { data: environment, isLoading } = useBreadcrumbState(
+  const {
+    data: environment,
+    isLoading,
+    isError,
+  } = useBreadcrumbState(
     useEnvironment(int(environmentId), {
       revalidateOnFocus: true,
       revalidateIfStale: true,
@@ -99,7 +103,8 @@ function EnvironmentModulesPage({
     <CardContainer>
       <CardList
         data={environmentModules}
-        isLoadingCount={isLoading}
+        isLoading={isLoading}
+        isError={isError}
       />
     </CardContainer>
   )

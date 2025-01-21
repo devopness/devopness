@@ -114,6 +114,7 @@ export const Subtitle = styled.span`
 
 export const Header = styled.div<HeaderProps>`
   display: flex;
+  align-items: start;
   flex-direction: row;
   height: 63px;
   max-height: 63px;
