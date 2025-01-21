@@ -191,4 +191,5 @@ export {
   serverResponseSelfHostedMock,
   serverResponseGcpMock,
   serverResponseDigitaloceanMock,
+  getOsInfo,
 }

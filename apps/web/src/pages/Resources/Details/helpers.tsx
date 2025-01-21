@@ -4,7 +4,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
 import { AddResourceButton } from './AddResourceButton'
-import type { ViewDetails } from 'src/components/ViewDetails'
+import type { IconProps, ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
 import type { Icon } from 'src/helpers/iconLoader'
@@ -38,6 +38,37 @@ const SSL_CERTIFICATE_ICONS = {
     `,
   },
 } as const
+
+const OS_SUPPORT_CYCLE_ICONS = {
+  supported: {
+    name: 'checkCircle',
+    color: getColor('green.600'),
+  },
+  unsupported: {
+    name: 'warning',
+    color: getColor('amber.400'),
+  },
+  endOfLife: {
+    name: 'error',
+    color: getColor('red.500'),
+  },
+} as const satisfies Record<string, IconProps>
+
+function getSupportStatus(
+  versionInfo: SdkModels.OperatingSystemVersion
+): keyof typeof OS_SUPPORT_CYCLE_ICONS {
+  const now = new Date()
+  const standardSupportEnd = new Date(versionInfo.end_standard_support_at)
+  const endOfLifeDate = new Date(versionInfo.end_of_life_at)
+
+  if (now < standardSupportEnd) {
+    return 'supported'
+  } else if (now < endOfLifeDate) {
+    return 'unsupported'
+  } else {
+    return 'endOfLife'
+  }
+}
 
 type ViewDetailsProps = React.ComponentPropsWithoutRef<typeof ViewDetails>
 type ResourceDataToViewDetails = (
@@ -337,10 +368,26 @@ const resourceDataToDetails = {
           : data.os_version_code
       )
 
+      const status = getSupportStatus(data.os)
+      const statusConfig = OS_SUPPORT_CYCLE_ICONS[status]
+      const statusDate =
+        status === 'supported'
+          ? data.os.end_standard_support_at
+          : data.os.end_of_life_at
+
       return {
         label: 'operating system',
         icon: name,
         value: data.os.os_version_code_human_readable,
+        statusIcon: statusConfig,
+        tooltip: {
+          value:
+            status === 'supported'
+              ? `This version is supported until ${formatDateTime(data.os.end_standard_support_at)}`
+              : status === 'unsupported'
+                ? `This version is not currently supported and it will reach end of life in ${formatDateTime(data.os.end_of_life_at)}`
+                : `This version has reached end of life in ${formatDateTime(data.os.end_of_life_at)}`,
+        },
       }
     }
     return {
@@ -1136,4 +1183,9 @@ const detailsSection = [
   'created_by_user',
 ] as const satisfies (keyof typeof resourceDataToDetails)[]
 
-export { resourceDataToDetails, applicationDeploymentSection, detailsSection }
+export {
+  resourceDataToDetails,
+  applicationDeploymentSection,
+  detailsSection,
+  OS_SUPPORT_CYCLE_ICONS,
+}

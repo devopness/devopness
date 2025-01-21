@@ -21,17 +21,19 @@ import { getColor } from 'src/helpers/theme'
 import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
 
+type IconProps =
+  | (Icon | Omit<string, Icon>)
+  | {
+      name: Omit<string, Icon>
+      size?: number
+      color?: string
+      tooltip?: string
+    }
+
 type DetailsContentProps = {
   label?: string
   value: React.ReactNode
-  icon?:
-    | (Icon | Omit<string, Icon>)
-    | {
-        name: Omit<string, Icon>
-        size?: number
-        color?: string
-        tooltip?: string
-      }
+  icon?: IconProps
   url?: string | React.ComponentPropsWithoutRef<typeof Link>
   isResourceUrl?: boolean
   copyToClipboard?: boolean
@@ -42,6 +44,7 @@ type DetailsContentProps = {
         label?: string
         value?: string
       }
+  statusIcon?: IconProps
 }
 
 function DetailsContent({
@@ -52,6 +55,7 @@ function DetailsContent({
   copyToClipboard,
   hidden,
   isResourceUrl = false,
+  statusIcon,
   tooltip,
 }: DetailsContentProps) {
   const isBoolean = typeof value === 'boolean'
@@ -146,6 +150,40 @@ function DetailsContent({
             </ConditionalWrapper>
           )}
         </ToggleContent>
+        {isDefined(statusIcon) && (
+          <ConditionalWrapper
+            condition={
+              typeof statusIcon === 'object' &&
+              'tooltip' in statusIcon &&
+              isDefined(statusIcon.tooltip)
+            }
+            wrapper={(children) => (
+              <Tooltip
+                title={
+                  typeof statusIcon === 'object' && 'tooltip' in statusIcon
+                    ? (statusIcon.tooltip ?? '')
+                    : ''
+                }
+              >
+                {children}
+              </Tooltip>
+            )}
+          >
+            {typeof statusIcon === 'string' && (
+              <>{iconLoader(statusIcon as Icon)}</>
+            )}
+            {typeof statusIcon === 'object' && 'name' in statusIcon && (
+              <>
+                {iconLoader(
+                  statusIcon.name as Icon,
+                  statusIcon.size,
+                  statusIcon.color
+                )}
+              </>
+            )}
+          </ConditionalWrapper>
+        )}
+
         {typeof tooltip === 'object' && isDefined(tooltip.value) && (
           <Tooltip
             title={tooltip.value}
@@ -214,4 +252,4 @@ function ViewDetails({ data }: ViewDetailsProps) {
 }
 
 export { ViewDetails, DetailsContent }
-export type { Details }
+export type { Details, IconProps }
