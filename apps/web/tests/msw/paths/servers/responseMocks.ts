@@ -55,6 +55,17 @@ const getOsInfo = (
         end_standard_support_at: '2023-06-01',
         end_of_life_at: '2028-04-01',
       }
+    case SdkModels.CloudOsVersionCode.Ubuntu2404:
+      return {
+        name: '24.04 LTS (Noble Numbat)',
+        code_name: 'Noble Numbat',
+        version: '24.04',
+        os_version_code: SdkModels.CloudOsVersionCode.Ubuntu2404,
+        os_version_code_human_readable: 'Ubuntu 24.04 LTS (Noble Numbat)',
+        released_at: '2024-04-25',
+        end_standard_support_at: '2029-04-01',
+        end_of_life_at: '2034-04-01',
+      }
   }
 }
 const os = getOsInfo(osVersion)
