@@ -650,14 +650,15 @@ const resourceDataToDetails = {
   credential: (data) => {
     const label = labels.credential
 
-    if (!('credential' in data)) {
+    if (!('credential' in data) || !isDefined(data.credential)) {
       return {
         label,
         value: undefined,
       }
     }
 
-    const resourceDetailsPathname = '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId'
+    const resourceDetailsPathname =
+      '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId'
 
     const currentPathname = location.pathname as
       | `/projects/:projectId/environments/:environmentId/:resourceType`
@@ -665,7 +666,7 @@ const resourceDataToDetails = {
 
     const isResourceDetailsPage = comparePaths(
       resourceDetailsPathname,
-      currentPathname,
+      currentPathname
     )
 
     return {
@@ -676,19 +677,15 @@ const resourceDataToDetails = {
       url: joinPaths(
         isResourceDetailsPage
           ? [
-              currentPathname as Extract<
-                typeof currentPathname,
-                `${string}/:resourceId`
-              >,
+              currentPathname as Extract<typeof currentPathname,
+                `${string}/:resourceId`>,
               '../../',
               'credentials',
               String(data.credential?.id) as ':credentialId',
             ]
           : [
-              currentPathname as Extract<
-                typeof currentPathname,
-                `${string}/:resourceType`
-              >,
+              currentPathname as Extract<typeof currentPathname,
+                `${string}/:resourceType`>,
               '../',
               'credentials',
               String(data.credential?.id) as ':credentialId',
