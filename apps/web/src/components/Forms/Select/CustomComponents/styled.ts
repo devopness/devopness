@@ -55,7 +55,6 @@ export const OptionWrapper = styled.div<OptionProps>`
       font-weight: bold;
     `};
   height: 100%;
-  color: ${getColor('blue.950')};
   padding-left: 15px;
 
   path,

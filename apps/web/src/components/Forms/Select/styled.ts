@@ -104,15 +104,11 @@ export const ReactSelect = styled(Select)`
   }
 
   .devopness__option {
-    color: ${getColor('blue.800')};
+    color: ${getColor('blue.950')};
     height: 34px;
     padding: 0;
 
     &--is-selected,
-    &--is-focused {
-      background-color: ${getColor('purple.800')};
-      color: ${getColor('white')};
-    }
     &--is-focused {
       background-color: ${getColor('purple.800')};
       color: ${getColor('white')};
@@ -183,15 +179,11 @@ export const ReactCreatableSelect = styled(CreatableSelect)`
   }
 
   .devopness__option {
-    color: ${getColor('blue.800')};
+    color: ${getColor('blue.950')};
     height: 34px;
     padding: 0;
 
     &--is-selected,
-    &--is-focused {
-      background-color: ${getColor('purple.800')};
-      color: ${getColor('white')};
-    }
     &--is-focused {
       background-color: ${getColor('purple.800')};
       color: ${getColor('white')};
