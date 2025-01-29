@@ -147,12 +147,11 @@ function ProviderProvisionSettingsForm() {
           availableInstance
         const vcpusStr = `vCPUs: ${vcpus}`
         const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
-        const defaultDiskSizeFormated = `Minimum disk size: ${default_disk_size} GB`
 
         const option: OptionPropsSelectCustom = {
           label: `${name} (${family})`,
           iconNameLabel: 'server',
-          labelDescription: `${vcpusStr}, ${memoryFormated}, ${defaultDiskSizeFormated}`,
+          labelDescription: `${vcpusStr}, ${memoryFormated}`,
           iconNameLabelDescription: 'storage',
           value: name,
         }

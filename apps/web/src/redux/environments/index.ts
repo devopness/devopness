@@ -24,8 +24,18 @@ export const useEnvironments = () => {
   }
 
   const projectId = getParameter('/projects/[0-9]+')
+  const environmentId = getParameter('/environments/[0-9]+')
 
   const dispatch = useDispatch()
+
+  if (
+    environmentId &&
+    !openedEnvironment.data &&
+    !openedEnvironment.loading &&
+    !openedEnvironment.error
+  ) {
+    dispatch(actionCreators.fetchEnvironmentById(parseInt(environmentId, 10)))
+  }
 
   const actions = {
     addEnvironment: (data: any) =>

@@ -21,6 +21,7 @@ interface ReviewContentProps {
   prefix?: string
   backgroundColor?: string
   noPrefixMargin?: boolean
+  isIconAfterLabel?: boolean
 }
 
 function ReviewContentComponent({
@@ -33,13 +34,22 @@ function ReviewContentComponent({
   prefix,
   backgroundColor,
   noPrefixMargin = false,
+  isIconAfterLabel = false,
 }: ReviewContentProps) {
+  const splitContent =
+    typeof content === 'string' && isIconAfterLabel
+      ? content.split(/:(.*)/s)
+      : null
+  const labelContent = splitContent ? splitContent[0] + ':' : content
+  const valueContent = splitContent ? splitContent[1]?.trim() : ''
+
   return (
     <DetailContentInformation
       backgroundColor={backgroundColor}
       noIcon={!icon}
+      isIconAfterLabel={isIconAfterLabel}
     >
-      {icon && (
+      {!isIconAfterLabel && icon && (
         <ContentIcon backgroundColor={iconBackgroundColor}>
           {iconLoader(icon as Icon, iconSize, iconColor)}
         </ContentIcon>
@@ -54,8 +64,16 @@ function ReviewContentComponent({
               <DetailContentValue fontWeightBold>{prefix}</DetailContentValue>
             </PrefixWrapper>
           </ConditionalComponent>
-          {content}
+          {labelContent}
         </DetailContentValue>
+        {isIconAfterLabel && icon && (
+          <ContentIcon backgroundColor={iconBackgroundColor}>
+            {iconLoader(icon as Icon, iconSize, iconColor)}
+          </ContentIcon>
+        )}
+        {valueContent && (
+          <DetailContentValue>{valueContent}</DetailContentValue>
+        )}
       </FlexContainer>
     </DetailContentInformation>
   )

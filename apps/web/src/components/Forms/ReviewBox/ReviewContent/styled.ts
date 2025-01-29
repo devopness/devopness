@@ -6,6 +6,7 @@ interface DetailContentValueProps {
 
 interface DetailContentInformationProps {
   noIcon?: boolean
+  isIconAfterLabel?: boolean
   backgroundColor?: string
 }
 
@@ -21,12 +22,11 @@ interface StyledProps {
   backgroundColor?: string
   color?: string
 }
-
 export const DetailContentInformation = styled.article<DetailContentInformationProps>`
   ${gridInformation}
-  ${({ noIcon }) => css`
-    grid-template-columns: ${noIcon ? 'auto' : '20px auto'};
-    padding-left: ${noIcon ? '15px' : '5px'};
+  ${({ noIcon, isIconAfterLabel }) => css`
+    grid-template-columns: ${noIcon || isIconAfterLabel ? 'auto' : '20px auto'};
+    padding-left: ${noIcon || isIconAfterLabel ? '10px' : '5px'};
   `}
   background-color: ${(props) =>
     props?.backgroundColor && props.backgroundColor};
