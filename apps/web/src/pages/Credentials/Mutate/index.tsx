@@ -126,7 +126,9 @@ function MutateCredential() {
           providers={providerOptions}
         />
       ),
-      validateFields: [],
+      validateFields: [
+        'provider',
+      ],
     },
     isSourceCredential
       ? {

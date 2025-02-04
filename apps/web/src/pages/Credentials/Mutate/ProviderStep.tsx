@@ -31,7 +31,7 @@ type ProviderStepProps = {
 }
 
 function ProviderStep({ credential, providers }: ProviderStepProps) {
-  const { formState, register, setValue } =
+  const { formState, register, setValue, clearErrors } =
     useFormContext<ProviderStepFormData>()
 
   useEffect(() => {
@@ -77,6 +77,10 @@ function ProviderStep({ credential, providers }: ProviderStepProps) {
 
             setValue('provider', selectedProvider)
             setValue('provider_type', selectedProvider.credential_type)
+            clearErrors([
+              'provider',
+              'provider_type',
+            ])
           },
           disabled: isDefined(credential),
           defaultChecked: isDefined(credential) ? true : undefined,

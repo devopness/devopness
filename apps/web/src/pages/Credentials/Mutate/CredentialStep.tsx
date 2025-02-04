@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import type { UseFormMethods } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 
@@ -144,6 +144,25 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
     setShowSettingsEditWarningMessage,
   ] = useState(false)
 
+  /**
+   * Default name for new credentials using the format:
+   * {provider}-YYYY-MM-DD-HH-mm (e.g. aws-2024-03-20-13-21)
+   *
+   * Updates whenever provider changes to help users maintain consistent naming
+   * across different cloud providers.
+   */
+  const defaultCredentialName = useMemo(() => {
+    const timestamp = new Date()
+      .toISOString()
+      .slice(0, 16)
+      .replace('T', '-')
+      .replace(':', '-')
+    const providerName = provider?.value || 'csp'
+    return `${providerName}-${timestamp}`
+  }, [
+    provider,
+  ])
+
   return (
     <>
       <Text
@@ -155,19 +174,6 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
             <DocLink cloudProviderCode={provider?.value} /> documentation.
           </>
         }
-      />
-      <Input
-        label={{
-          value: 'Name',
-          helpValue: 'A name to easily identify your credential',
-        }}
-        key="name"
-        name="name"
-        type="text"
-        placeholder="Company X cloud provider key"
-        inputref={formMethods.register({ required: true })}
-        error={formMethods.errors?.name}
-        defaultValue={credential?.name}
       />
 
       <ConditionalComponent condition={isDefined(credential)}>
@@ -232,6 +238,25 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
           )
         )}
       </ConditionalComponent>
+
+      {/* 
+        Name input field for the credential.
+        - Uses key={defaultCredentialName} to force re-render when provider changes
+        - This ensures the default name updates in the UI when switching providers
+        - For existing credentials (editing mode), keeps the original name
+      */}
+      <Input
+        label={{
+          value: 'Name',
+          helpValue: 'A name to easily identify your credential',
+        }}
+        key={defaultCredentialName}
+        name="name"
+        type="text"
+        inputref={formMethods.register({ required: true })}
+        error={formMethods.errors?.name}
+        defaultValue={credential?.name ?? defaultCredentialName}
+      />
     </>
   )
 }
