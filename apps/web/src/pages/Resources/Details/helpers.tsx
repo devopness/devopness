@@ -103,6 +103,7 @@ const resourceDataToDetails = {
       return {
         label: 'value',
         value: data.value,
+        copyToClipboard: data.target !== 'resource-config-file',
         hidden: data.target === 'resource-config-file',
       }
     }

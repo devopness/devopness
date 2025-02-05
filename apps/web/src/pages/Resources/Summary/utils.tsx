@@ -314,6 +314,9 @@ function ResourceStatus(resource: UseResourceListData[number]) {
   return undefined
 }
 
+const ResourceValue = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('value', resource as any)
+
 function ResourceVirtualHosts(resource: UseResourceListData[number]) {
   if ('virtual_hosts' in resource) {
     if (!isDefined(resource.virtual_hosts)) return undefined
@@ -358,6 +361,7 @@ export {
   ResourceStatus,
   ResourceLastActionStatus,
   ResourceSslCertificate,
+  ResourceValue,
   ResourceVirtualHosts,
   ResourceCredential,
   EnvironmentTypeHumanReadable,

@@ -15,7 +15,7 @@ import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
-import { ResourceName } from 'src/pages/Resources/Summary/utils'
+import { ResourceName, ResourceValue } from 'src/pages/Resources/Summary/utils'
 import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/Variables/utils'
 import { useVariables } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
@@ -189,6 +189,7 @@ function VariablesSummaryTable({
           updated_at: isValidResourceId(data.id)
             ? formatDateTime(data.updated_at)
             : undefined,
+          value: ResourceValue(data),
         }
       })}
       navigateCallback={navigateCallback}
