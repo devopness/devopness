@@ -78,7 +78,7 @@ function MutateApplication() {
         engine_version: formData.engine_version.value,
         install_dependencies_command: formData.install_dependencies_command,
         build_command: formData.build_command,
-        default_branch: application?.default_branch ?? 'master',
+        default_branch: application?.default_branch ?? 'main',
         deployments_keep: application?.deployments_keep ?? 1,
         root_directory: formData.root_directory ?? application?.root_directory,
         linked_resources:
