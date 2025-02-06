@@ -421,10 +421,14 @@ function StepForm<T extends FieldValues>({
         const parsedName = splittedName[splittedName.length - 1] as FieldName<T>
 
         if (fieldList.includes(parsedName)) {
+          /**
+           * Default return value of Array.findIndex when no element is found.
+           */
+          const ELEMENT_NOT_FOUND = -1
           const index = steppersData.findIndex((step) =>
             step.validateFields.includes(parsedName)
           )
-          if (index > 0) {
+          if (index > ELEMENT_NOT_FOUND) {
             setStepCurrent(index)
           }
           break
