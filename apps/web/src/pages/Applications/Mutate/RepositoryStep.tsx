@@ -73,7 +73,7 @@ function RepositoryStep({
 
   const defaultApplicationName = isDefined(application)
     ? application.name
-    : formValues.repository?.value.split('/').at(1)?.toLowerCase() ?? ''
+    : (formValues.repository?.value.split('/').at(1)?.toLowerCase() ?? '')
 
   const { data: credential, isLoading: isLoadingCredential } = useCredential(
     credentialId,
@@ -315,8 +315,12 @@ function RepositoryStep({
 
               setValue('credential_provider', selectedCredentialType)
               clearErrors('credential_provider')
+
               setValue('credential_id', null)
               clearErrors('credential_id')
+              setValue('repository', null)
+              clearErrors('repository')
+
               trigger('credential_provider')
             },
             checked: isSourceProviderFieldReadOnly || undefined,
@@ -370,6 +374,7 @@ function RepositoryStep({
               }
               onChange={async (e) => {
                 onChange(e)
+                setValue('repository', null)
                 clearErrors('repository')
               }}
               {...controllerProps}
