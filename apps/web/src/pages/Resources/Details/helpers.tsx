@@ -510,11 +510,18 @@ const resourceDataToDetails = {
     }
   },
   cidr_block: (data) => {
-    if ('cidr_block' in data)
-      return { label: 'CIDR block', value: data.cidr_block }
+    if ('cidr_block' in data) {
+      return {
+        copyToClipboard: true,
+        label: 'CIDR block',
+        value: data.cidr_block,
+      }
+    }
+
     if ('provision_input' in data && isDefined(data.provision_input.settings)) {
       const provisionInputSettings = data.provision_input.settings
       return {
+        copyToClipboard: true,
         label: 'CIDR block',
         value:
           'cidr_block' in provisionInputSettings
@@ -522,6 +529,7 @@ const resourceDataToDetails = {
             : undefined,
       }
     }
+
     return {
       label: 'CIDR block',
       value: undefined,
@@ -567,6 +575,7 @@ const resourceDataToDetails = {
   command: (data) => {
     if ('command' in data) {
       return {
+        copyToClipboard: true,
         label: 'command',
         value: data.command,
       }

@@ -3,7 +3,6 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
-import CopyToClipboard from 'src/components/CopyToClipboard'
 import Link from 'src/components/Link'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
@@ -123,60 +122,6 @@ function ResourceName({
   )
 }
 
-function ResourceCommand(resource: UseResourceListData[number]) {
-  if (!('command' in resource)) {
-    return undefined
-  }
-
-  return (
-    <CopyToClipboard id={`command_${resource.id}`}>
-      {resource.command}
-    </CopyToClipboard>
-  )
-}
-
-function ResourceIpAddress(resource: UseResourceListData[number]) {
-  if (!('ip_address' in resource)) {
-    return undefined
-  }
-
-  if (!isDefined(resource.ip_address)) {
-    return undefined
-  }
-
-  return (
-    <CopyToClipboard id={`ip_${resource.id}`}>
-      {resource.ip_address}
-    </CopyToClipboard>
-  )
-}
-
-function ResourceCidrBlock(resource: UseResourceListData[number]) {
-  if ('cidr_block' in resource) {
-    return (
-      <CopyToClipboard id={`cidr_block_${resource.id}`}>
-        {resource.cidr_block}
-      </CopyToClipboard>
-    )
-  }
-
-  if ('provision_input' in resource) {
-    const settings = resource.provision_input.settings
-
-    if (!('cidr_block' in settings)) {
-      return undefined
-    }
-
-    return (
-      <CopyToClipboard id={`cidr_block_${resource.id}`}>
-        {settings.cidr_block}
-      </CopyToClipboard>
-    )
-  }
-
-  return undefined
-}
-
 function ResourceStack(resource: UseResourceListData[number]) {
   if (!('programming_language' in resource)) {
     return undefined
@@ -261,6 +206,15 @@ function resourceSummaryToDetails<
 
   return <DetailsContent {...status} />
 }
+
+const ResourceCidrBlock = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('cidr_block', resource as any)
+
+const ResourceCommand = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('command', resource as any)
+
+const ResourceIpAddress = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('ip_address', resource as any)
 
 const ResourceServerRegion = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('server_region', resource as any)
