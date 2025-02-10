@@ -1,4 +1,5 @@
 import React from 'react'
+import uniqueId from 'lodash/uniqueId'
 
 import {
   Container,
@@ -29,63 +30,6 @@ type IconProps =
       color?: string
       tooltip?: string
     }
-
-/**
- * Generates a short unique identifier from a React node value and optional label.
- *
- * The ID is created by converting the string representation of the value (and label if provided)
- * to a 6-character base64 string with padding characters removed.
- *
- * @param value - The React node to generate an ID from. Can be a string, number, boolean,
- *                React element, array, or object with toString method.
- * @param label - Optional label to prepend to the value before generating the ID
- * @returns A 6-character string ID derived from the input value/label
- */
-const getStringId = (value: React.ReactNode, label?: string) => {
-  /**
-   * Generates a short unique ID from a string by:
-   * 1. Converting the string to base64 using `btoa()`
-   * 2. Removing base64 padding characters (/, +, =)
-   * 3. Taking first 6 characters of the result
-   */
-  const generateId = (str: string) =>
-    btoa(str).replace(/[/+=]/g, '').slice(0, 6)
-
-  const getValueString = (val: React.ReactNode) => {
-    if (val === null || val === undefined) return ''
-    if (
-      typeof val === 'boolean' ||
-      typeof val === 'number' ||
-      typeof val === 'string'
-    ) {
-      return String(val)
-    }
-    if (React.isValidElement(val)) {
-      // Recursively handle children to extract text
-      return getValueString(val.props.children)
-    }
-    if (Array.isArray(val)) {
-      return val.map((item): string => getValueString(item)).join('')
-    }
-    // Handle objects that might have a toString method, otherwise return empty string
-    if (typeof val === 'object') {
-      if (
-        val &&
-        'toString' in val &&
-        typeof val.toString === 'function' &&
-        val.toString !== Object.prototype.toString
-      ) {
-        return val.toString()
-      }
-      return ''
-    }
-    return ''
-  }
-
-  const valueStr = getValueString(value)
-  const baseStr = label ? `${label}-${valueStr}` : valueStr
-  return generateId(baseStr)
-}
 
 type DetailsContentProps = {
   label?: string
@@ -198,7 +142,7 @@ function DetailsContent({
             <ConditionalWrapper
               condition={copyToClipboard && isDefined(formattedValue)}
               wrapper={(children) => (
-                <CopyToClipboard id={getStringId(formattedValue, label)}>
+                <CopyToClipboard id={uniqueId(label)}>
                   {children}
                 </CopyToClipboard>
               )}
