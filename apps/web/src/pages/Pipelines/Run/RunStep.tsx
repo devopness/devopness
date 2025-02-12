@@ -2,64 +2,38 @@ import React from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import path from 'path'
 
-import type { PrepareStepFormData } from './PrepareStep'
+import type { RunPipelineFormData } from '.'
 import {
   BranchInformationAlert,
   CommitDescription,
   CommitedAtDescription,
   ContentIcon,
-  ContentValue,
 } from './styled'
 import { Text } from 'src/components/Forms'
-import Container from 'src/components/Forms/Container'
-import LoadingForm from 'src/components/Forms/Loading'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import Link from 'src/components/Link'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
-import useEnvironment from 'src/services/hooks/environment'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
-type RunStepFormData = PrepareStepFormData
-
 type RunStepProps = {
-  basePath: string
-  environmentId: string
+  formTitlePrefix: string
   lastDeployedCommit?: Pick<SdkModels.ActionDeploymentCommit, 'hash'>
+  resourceName: string
 }
 
 function RunStep({
-  basePath,
-  environmentId,
+  formTitlePrefix,
   lastDeployedCommit,
+  resourceName,
 }: RunStepProps) {
-  const {
-    pipeline: pipelineField,
-    source_type: sourceTypeField,
-    source_ref: sourceRefField,
-  } = useFormValues<Partial<UnpackNestedValue<RunStepFormData>>>()
-  const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
-    int(environmentId)
-  )
+  const { source_type: sourceTypeField, source_ref: sourceRefField } =
+    useFormValues<Partial<UnpackNestedValue<RunPipelineFormData>>>()
 
-  const isLoading =
-    !isDefined(pipelineField) || isLoadingEnvironment || !environment
-
-  if (isLoading) {
-    return (
-      <Container>
-        <LoadingForm />
-      </Container>
-    )
-  }
-
-  const pipeline = pipelineField.value
   const sourceTypeName = sourceTypeField?.label
   const sourceTypeValue = sourceTypeField?.value
   const sourceRefName =
@@ -80,55 +54,15 @@ function RunStep({
 
   return (
     <>
-      <Text
-        title="Ready to run pipeline?"
-        subTitle="Verify the information provided below to ensure the accurate execution of the pipeline operation."
-      />
-      <ReviewBoxComponent>
-        <ReviewContentComponent
-          content={`Environment: ${environment.name}`}
-          icon="cubes"
-          iconBackgroundColor={getColor('orange.600')}
-          iconColor={getColor('white')}
-          fontWeightBold
-        />
-        <ReviewContentComponent
-          content={
-            <ContentValue>
-              {`Pipeline: `}
-              <Link
-                isExternalUrl={false}
-                to={path.join(basePath, 'pipelines', String(pipeline.id))}
-              >
-                {pipeline.name}
-              </Link>
-            </ContentValue>
-          }
-          icon="devices"
-          iconBackgroundColor={getColor('purple.800')}
-          iconColor={getColor('white')}
-          fontWeightBold
-        />
-        <ReviewContentComponent
-          content={
-            <ContentValue>
-              {`Operation: `}
-              {pipeline.operation_human_readable}
-            </ContentValue>
-          }
-          icon="devices"
-          iconBackgroundColor={getColor('purple.800')}
-          iconColor={getColor('white')}
-          fontWeightBold
-        />
+      <Text title={`${formTitlePrefix}: "${resourceName}"`} />
+      <>
         {isDefined(sourceRefName) && (
-          <>
+          <ReviewBoxComponent>
             <ReviewBoxComponent type="default">
               <ReviewContentComponent
                 content={`${sourceTypeName}: ${sourceRefName}`}
                 icon={sourceTypeValue ?? ''}
                 iconColor={getColor('slate.400')}
-                fontWeightBold
               />
               {isDefined(sourceRefCommit) && (
                 <>
@@ -192,12 +126,11 @@ function RunStep({
                   </CommitDescription>
                 </BranchInformationAlert>
               )}
-          </>
+          </ReviewBoxComponent>
         )}
-      </ReviewBoxComponent>
+      </>
     </>
   )
 }
 
-export type { RunStepFormData }
 export { RunStep }

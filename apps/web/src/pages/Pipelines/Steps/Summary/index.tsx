@@ -95,17 +95,25 @@ function PipelineSteps() {
   const { update: updateStep } = usePipelineStep()
   const { data: staticResourceType, isLoading: isLoadingStaticResourceType } =
     useStaticResourceType(getResourceTypeFromUrl(location.pathname))
-  const isCustomStepsAllowed = useMemo(
-    () =>
-      !!pipeline &&
-      !!staticResourceType?.supported_operations.find(
-        ({ operation }) => pipeline?.operation === operation
-      )?.pipeline_settings?.allow_custom_steps,
-    [
-      staticResourceType,
-      pipeline,
-    ]
-  )
+  const isCustomStepsAllowed = useMemo(() => {
+    if (!pipeline || !staticResourceType) return false
+
+    const pipelineSettings = staticResourceType.supported_operations.find(
+      ({ operation }) => pipeline.operation === operation
+    )?.pipeline_settings
+
+    const isOperationUserManaged = !!(
+      // TODO: Remove this once the pipeline_settings is updated in SDK-JS
+      // @ts-expect-error: allow_custom_steps was replaced by is_user_managed
+      pipelineSettings?.is_user_managed ??
+      pipelineSettings?.allow_custom_steps
+    )
+
+    return isOperationUserManaged
+  }, [
+    staticResourceType,
+    pipeline,
+  ])
   const isLoading = isLoadingPipeline || isLoadingStaticResourceType
 
   const columns: Column<StepData>[] = useMemo(

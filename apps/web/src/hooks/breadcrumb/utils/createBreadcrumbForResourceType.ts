@@ -585,6 +585,7 @@ function createBreadcrumbForResourceType(
         projectId,
         environmentId,
         resourceName,
+        resourceOperation,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -636,40 +637,7 @@ function createBreadcrumbForResourceType(
                 },
               ],
             },
-            {
-              label: 'Pipelines',
-              link: {
-                url: joinPaths([
-                  location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
-                  '../',
-                  '#pipelines',
-                ]),
-              },
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
-                      '../',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    joinPaths([
-                      location.pathname as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
-                      '../',
-                      'pipelines',
-                      'add',
-                    ])
-                  ),
-                },
-              ],
-            },
-            { label: 'Run Pipeline', list: [] },
+            { label: resourceOperation, list: [] },
           ],
         },
       }),

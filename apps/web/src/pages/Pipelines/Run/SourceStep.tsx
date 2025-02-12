@@ -1,5 +1,5 @@
-import React from 'react'
-import type { NestedValue } from 'react-hook-form'
+import React, { useMemo } from 'react'
+import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
@@ -17,18 +17,22 @@ import {
   Text,
 } from 'src/components/Forms'
 import { EMPTY_CONTENT } from 'src/constants/content'
+import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
+import { joinPaths } from 'src/utils/joinPaths'
+import { Redirect } from 'src/utils/router-redirect'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
-type PrepareStepFormData = {
-  pipeline: NestedValue<
+type SourceStepFormData = {
+  pipeline?: NestedValue<
     OptionProps<
-      Pick<
-        SdkModels.PipelineRelation,
-        'id' | 'name' | 'operation' | 'operation_human_readable'
-      >
+      | Pick<
+          SdkModels.PipelineRelation,
+          'id' | 'name' | 'operation' | 'operation_human_readable'
+        >
+      | (typeof ADD_NEW_PIPELINE)['value']
     >
   >
   source_type?: NestedValue<
@@ -41,8 +45,8 @@ type PrepareStepFormData = {
     | string
 }
 
-type PrepareStepProps = {
-  isPipelineReadOnly?: boolean
+type SourceStepProps = {
+  formTitlePrefix: string
   showSourceFields: boolean
   pipelines: SdkModels.PipelineRelation[] | undefined
   loading: {
@@ -74,6 +78,10 @@ function handleFormatBranchSelectData(branch: SdkModels.RepositoryBranch) {
 
   return option
 }
+
+const ADD_NEW_PIPELINE = buildAddNewResourceTypeOption({
+  resourceType: 'pipeline',
+})
 
 type VariableValidation = {
   required?: boolean
@@ -126,17 +134,25 @@ const deployVariables = [
   },
 ] as const satisfies PipelineSettingsVariable[]
 
-function PrepareStep({
-  isPipelineReadOnly,
+function SourceStep({
+  formTitlePrefix,
   showSourceFields,
   pipelines,
   loading,
   branches,
   tags,
-}: PrepareStepProps) {
-  const { source_type, pipeline } = useFormValues<PrepareStepFormData>()
-  const { formState, control } = useFormContext<PrepareStepFormData>()
-  const pipelineOptions = pipelines?.map(formatPipelineToFormOption) ?? []
+}: SourceStepProps) {
+  const { source_type, pipeline } = useFormValues<SourceStepFormData>()
+  const { formState, control } = useFormContext<SourceStepFormData>()
+  const pipelineOptions = useMemo(
+    () => [
+      ...(pipelines?.map(formatPipelineToFormOption) ?? []),
+      ADD_NEW_PIPELINE,
+    ],
+    [
+      pipelines,
+    ]
+  )
   const branchOptions = branches?.map(handleFormatBranchSelectData) ?? []
   const tagOptions =
     tags?.map((tag) => ({
@@ -147,7 +163,9 @@ function PrepareStep({
       iconNameLabelDescription: undefined,
     })) ?? []
   const isDeployPipeline =
-    isDefined(pipeline) && pipeline.value.operation === 'deploy'
+    isDefined(pipeline) &&
+    pipeline.value !== ADD_NEW_PIPELINE.value &&
+    pipeline.value.operation === 'deploy'
 
   type SelectCustomProps = Omit<Parameters<typeof SelectCustom>[0], 'name'>
   const variableOptions = {
@@ -175,12 +193,22 @@ function PrepareStep({
     return variableOptions[name]
   }
 
+  if (pipeline?.value === ADD_NEW_PIPELINE.value) {
+    return (
+      <Redirect
+        to={joinPaths([
+          location.pathname as '/projects/:id/environments/:id/:resourceType/:id/:operation',
+          '../',
+          'pipelines',
+          'add',
+        ])}
+      />
+    )
+  }
+
   return (
     <>
-      <Text
-        title="Prepare the pipeline for execution"
-        subTitle="Choose a pipeline to run."
-      />
+      <Text title={`${formTitlePrefix}: Select Source`} />
       <Illustration>
         <Img src={branchStepImage} />
       </Illustration>
@@ -188,13 +216,15 @@ function PrepareStep({
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
-          <Select
+          <Select<
+            UnpackNestedValue<
+              NonNullable<SourceStepFormData['pipeline']>
+            >['value']
+          >
             inputref={ref}
             options={pipelineOptions}
             error={formState.errors?.pipeline}
             isLoading={loading?.pipelines}
-            readOnly={isPipelineReadOnly}
-            placeholder={isPipelineReadOnly ? 'Loading...' : undefined}
             {...controllerProps}
           />
         )}
@@ -203,7 +233,7 @@ function PrepareStep({
         key="pipeline"
         placeholder="Select..."
         rules={{ required: true }}
-        defaultValue={null}
+        defaultValue={pipelineOptions.at(0)}
       />
       {showSourceFields && isDeployPipeline && (
         <>
@@ -301,5 +331,5 @@ function PrepareStep({
   )
 }
 
-export type { PrepareStepFormData }
-export { handleFormatBranchSelectData, PrepareStep }
+export type { SourceStepFormData }
+export { handleFormatBranchSelectData, SourceStep }

@@ -87,6 +87,10 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
     model = currentPathSegments.pop() ?? ''
   }
 
+  /**
+   * TODO: refactor this to avoid the need to keep OPERATIONS_ON_EXISTING_INSTANCE updated
+   * @see https://devopness.atlassian.net/browse/DVN-17628
+   */
   if (
     OPERATIONS_ON_EXISTING_INSTANCE.includes(
       lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]

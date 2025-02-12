@@ -91,6 +91,7 @@ interface BreadcrumbGenerateProps {
   environmentId: string
   environmentName: string
   resourceName: string
+  resourceOperation: string
   settingNames: {
     pipeline: string
     step: string

@@ -5,28 +5,32 @@ import { useForm, FormProvider } from 'react-hook-form'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
+import startCase from 'lodash/startCase'
 
-import { PrepareStep } from './PrepareStep'
-import type { PrepareStepFormData } from './PrepareStep'
-import type { RunStepFormData } from './RunStep'
 import { RunStep } from './RunStep'
+import { SourceStep } from './SourceStep'
+import type { SourceStepFormData } from './SourceStep'
 import type { PipelineOptionData } from './utils'
 import { formatPipelineToFormOption } from './utils'
-import { Container } from 'src/components/Forms'
+import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
+import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { formatTextToSingular } from 'src/helpers/format'
 import type { Icon } from 'src/helpers/iconLoader'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import type { Operation } from 'src/hooks/useUserPermissions'
+import { BannerNotFoundContent as BannerNotFound } from 'src/router/templates/BannerNotFound'
 import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import { useRepositoryByApplication } from 'src/services/hooks/repositoryByApplication'
+import { useResourceActions } from 'src/services/hooks/resourceActions'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { getResourceName } from 'src/utils/resourceType'
 import type { KebabCase, SnakeCase } from 'src/utils/type-guards'
 import {
   isDefined,
@@ -45,7 +49,7 @@ type RunPipelinePageProps = Pick<
   | 'operationName'
 >
 
-type RunPipelineFormData = PrepareStepFormData & RunStepFormData
+type RunPipelineFormData = SourceStepFormData
 
 type FormStepsData<T extends {}> = StepperDataProps<T>[]
 
@@ -57,8 +61,9 @@ function RunPipeline() {
     resourceType,
     subResourceId,
     subResourceType,
-    operationName,
+    ...params
   } = useParams<RunPipelinePageProps>()
+  const operationName = params.operationName ?? 'deploy'
   const { triggerNotification } = useNotifications()
   const { location, navigate } = useLocation<{
     pipeline?: string
@@ -107,16 +112,15 @@ function RunPipeline() {
     errorData,
     setErrorData,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const [
-    isPipelineReadOnly,
-    setIsPipelineReadOnly,
-  ] = useState(!location.pathname.includes('run-pipeline'))
   const isApplication = pipelineResourceType === 'applications'
-  const { currentPage } = usePagination()
   const { data: resourceTypeStatic, isLoading: isLoadingStaticResourceType } =
     useStaticResourceType(pipelineResourceType)
+  const pipelineOperation =
+    isDefined(selectedPipeline) && selectedPipeline !== 'add-pipeline'
+      ? selectedPipeline.operation
+      : operationName.replaceAll('-', '_')
   const operationStatic = resourceTypeStatic?.supported_operations?.find(
-    ({ operation }) => operation === selectedPipeline?.operation
+    ({ operation }) => operation === pipelineOperation
   )
   const deployVariable = operationStatic?.pipeline_settings?.variables?.find(
     ({ name }) => name === 'source_ref'
@@ -138,7 +142,7 @@ function RunPipeline() {
   const { data: repository, isLoading: isLoadingRepository } =
     useRepositoryByApplication(
       isApplication && deployVariable ? int(pipelineResourceId) : undefined,
-      currentPage,
+      null,
       {
         onSuccess: ({ data: repository }) => {
           const formValues = useFormMethods.getValues()
@@ -148,8 +152,10 @@ function RunPipeline() {
           // rewritting user input
           if (isDefined(formValues.source_ref)) return
 
-          const lastDeployment = lastLiveDeploymentActionData?.deployment
-          if (!isDefined(lastDeployment)) return
+          const lastDeployment = lastLiveDeploymentActionData?.deployment ?? {
+            source_ref: 'main',
+            source_type: 'branch',
+          }
 
           const lastDeployedRef =
             repository.branches.find(
@@ -202,19 +208,16 @@ function RunPipeline() {
         },
       }
     )
-
   const {
     data: resourcePipelines,
     isLoading: isLoadingResourcePipelines,
-    isSubmitting: isCreating,
+    isSubmitting: isSubmittingPipelineAction,
     addPipelineAction,
   } = usePipelinesByResource({
     resourceType: pipelineResourceType,
     resourceId: int(pipelineResourceId),
-    page: currentPage ?? undefined,
     options: {
       onSuccess: ({ data }) => {
-        if (!isDefined(operationName)) return
         if (isDefined(useFormMethods.getValues().pipeline)) return
 
         type OperationNameRouteParam = KebabCase<Operation>
@@ -228,14 +231,7 @@ function RunPipeline() {
           ({ operation }) => operation === operationNameSnakeCase
         )
 
-        if (!isDefined(defaultPipeline)) {
-          setIsPipelineReadOnly(false)
-          useFormMethods.setError('pipeline', {
-            message: `pipeline operation "${operationName}" not found`,
-            type: 'validate',
-          })
-          return
-        }
+        if (!isDefined(defaultPipeline)) return
 
         useFormMethods.reset({
           pipeline: formatPipelineToFormOption(defaultPipeline),
@@ -243,43 +239,62 @@ function RunPipeline() {
       },
     },
   })
+  const {
+    create: handleResourceAction,
+    isMutating: isSubmittingResourceAction,
+  } = useResourceActions({
+    environmentId: int(environmentId),
+    resourceId: int(pipelineResourceId),
+    resourceTypePlural: pipelineResourceType,
+  })
 
   const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({
     pipeline,
     source_ref,
     source_type,
   }) => {
-    addPipelineAction(
-      pipeline.value.id,
+    if (pipeline?.value === 'add-pipeline') return
+
+    const submitHandler = isDefined(pipeline?.value)
+      ? addPipelineAction
+      : handleResourceAction
+
+    submitHandler(
       {
-        source_type: isDefined(source_type)
-          ? (source_type.value satisfies `${SdkModels.SourceType}` as SdkModels.SourceType)
-          : undefined,
+        id: pipeline?.value.id,
+        operation: operationName,
         source_ref:
           typeof source_ref === 'string'
             ? source_ref
             : isDefined(source_ref)
               ? source_ref.value.name
               : undefined,
+        source_type: isDefined(source_type)
+          ? (source_type.value satisfies `${SdkModels.SourceType}` as SdkModels.SourceType)
+          : undefined,
       },
-      ({ actionId, data }) => {
+      ({ data, actionId }) => {
         triggerNotification({
-          resourceType: data.resource.type as ResourceType,
-          operation: data.type_human_readable as Parameters<
+          resourceType: (data
+            ? data.resource.type
+            : pipelineResourceType) as ResourceType,
+          operation: (data
+            ? data.type_human_readable
+            : operationName) as Parameters<
             typeof triggerNotification
           >[0]['operation'],
           isPipeline: true,
         })
 
-        navigate(
-          isValidAction(actionId)
-            ? joinPaths([
-                '/',
-                'actions',
-                String(actionId) as ':actionId',
-              ])
-            : resourceDetailsPath
-        )
+        if (isValidAction(actionId)) {
+          navigate(
+            joinPaths([
+              '/',
+              'actions',
+              String(actionId) as ':actionId',
+            ])
+          )
+        }
       },
       (error) => {
         setErrorData(error)
@@ -291,42 +306,90 @@ function RunPipeline() {
     navigate(resourceDetailsPath)
   }
 
-  const formSteps: FormStepsData<RunPipelineFormData> = [
-    {
-      label: 'Prepare',
-      component: (
-        <PrepareStep
-          isPipelineReadOnly={isPipelineReadOnly}
-          pipelines={resourcePipelines}
-          branches={repository?.branches}
-          tags={repository?.tags}
-          showSourceFields={isDefined(deployVariable)}
-          loading={{
-            pipelines: isLoadingResourcePipelines,
-            variables:
-              isLoadingStaticResourceType ||
-              isLoadingRepository ||
-              isLoadingResourceData,
-          }}
-        />
-      ),
-      validateFields: [
-        'pipeline',
-        'source_ref',
-      ],
-    },
+  const isOperationUserManaged = !!(
+    (
+      // TODO: Remove this once the pipeline_settings is updated in SDK-JS
+      // @ts-expect-error: allow_custom_steps was replaced by is_user_managed
+      operationStatic?.pipeline_settings?.is_user_managed ??
+      operationStatic?.pipeline_settings?.allow_custom_steps
+    )
+  )
+  const operationPipelines = resourcePipelines.filter(
+    ({ operation }) => operation === operationName
+  )
+  const hasMultiplePipelines = operationPipelines.length > 1
+  const shouldShowSourceFields = isDefined(deployVariable)
+  const shouldShowSourceStep =
+    hasMultiplePipelines || isOperationUserManaged || shouldShowSourceFields
+
+  const resourceTypeHumanReadableLabel = isDefined(pipelineResourceType)
+    ? resourceTypeHumanReadable[
+        formatTextToSingular(
+          pipelineResourceType as keyof typeof resourceTypeHumanReadable
+        )
+      ]
+    : ''
+  const operationHumanReadableLabel = startCase(
+    operationName.replaceAll('-', ' ')
+  )
+  const formSharedTitle = `${operationHumanReadableLabel} ${resourceTypeHumanReadableLabel}`
+
+  const formSteps = [
+    shouldShowSourceStep
+      ? {
+          label: 'Source',
+          component: (
+            <SourceStep
+              formTitlePrefix={formSharedTitle}
+              pipelines={resourcePipelines}
+              branches={repository?.branches}
+              tags={repository?.tags}
+              showSourceFields={shouldShowSourceFields}
+              loading={{
+                pipelines: isLoadingResourcePipelines,
+                variables:
+                  isLoadingStaticResourceType ||
+                  isLoadingRepository ||
+                  isLoadingResourceData,
+              }}
+            />
+          ),
+          validateFields: [
+            'pipeline',
+            'source_ref',
+          ] as const,
+        }
+      : undefined,
     {
       label: 'Run',
       component: (
         <RunStep
-          environmentId={String(environmentId)}
-          basePath={resourceDetailsPath}
+          formTitlePrefix={formSharedTitle}
           lastDeployedCommit={lastDeployedCommit}
+          resourceName={getResourceName(resourceData) ?? 'Resource'}
         />
       ),
       validateFields: [],
     },
-  ]
+  ].filter(isDefined) satisfies FormStepsData<RunPipelineFormData>
+
+  const isLoading = isLoadingStaticResourceType || isLoadingResourcePipelines
+
+  if (isLoading) {
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
+  }
+
+  const isSupportedOperation = isDefined(operationStatic)
+
+  if (!isSupportedOperation) {
+    return <BannerNotFound timestamp={new Date()} />
+  }
+
+  const isSubmitting = isSubmittingPipelineAction || isSubmittingResourceAction
 
   return (
     <Container noTopMargin>
@@ -336,19 +399,19 @@ function RunPipeline() {
           steppersData={formSteps}
           onSubmit={onFormSubmit}
           onCancel={onFormCancel}
-          submitting={isCreating}
+          submitting={isSubmitting}
           error={errorData}
           confirmButton={{
             backgroundColor: '',
-            value: selectedPipeline?.operation_human_readable ?? '',
+            value: operationHumanReadableLabel,
             borderColor: '',
           }}
-          disabledNext={isLoadingResourcePipelines}
         />
       </FormProvider>
     </Container>
   )
 }
 
+export type { RunPipelineFormData }
 export * from './utils'
 export { RunPipeline }

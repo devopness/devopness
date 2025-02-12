@@ -2,7 +2,10 @@ import { camelCase } from 'lodash'
 
 import type { OptionProps } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import type { ResourceType } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceType,
+  ResourceType,
+} from 'src/constants/resourceTypes'
 import type { CamelCase } from 'src/utils/type-guards'
 
 /**
@@ -24,11 +27,9 @@ const DEFAULT_CREATE_NEW_OPTION_PARAMS = {
  *
  * @see {src/components/Forms/Select/index.tsx:Select}
  */
-function buildAddNewResourceTypeOption<TResourceType extends ResourceType>({
-  resourceType,
-}: {
-  resourceType: TResourceType
-}) {
+function buildAddNewResourceTypeOption<
+  TResourceType extends ResourceType | DevopnessResourceType,
+>({ resourceType }: { resourceType: TResourceType }) {
   const resourceTypeHumanReadable =
     label[camelCase(resourceType) as CamelCase<typeof resourceType>]
 

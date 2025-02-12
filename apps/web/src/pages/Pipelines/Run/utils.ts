@@ -2,11 +2,14 @@ import type { UnpackNestedValue } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import type { PrepareStepFormData } from './PrepareStep'
+import type { SourceStepFormData } from './SourceStep'
 
 export type PipelineOptionData = Pick<
   SdkModels.PipelineRelation,
-  keyof UnpackNestedValue<PrepareStepFormData['pipeline']>['value']
+  keyof Exclude<
+    UnpackNestedValue<NonNullable<SourceStepFormData['pipeline']>['value']>,
+    'add-pipeline'
+  >
 >
 
 export function formatPipelineToFormOption({

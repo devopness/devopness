@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import startCase from 'lodash/startCase'
 import path from 'path'
 
 import type { HistoryLocationProps } from '../useLocation'
@@ -63,6 +64,7 @@ interface DataProps {
   pipelineName: string
   networkId: string
   networkName: string
+  resourceOperation: string
   subnetId: string
   subnetName: string
   pipelineStepName: string
@@ -437,7 +439,14 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
     {
       regex:
         '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/[a-z-]+[/]?$',
-      data: ({ networkId, data, networkName, subnetName, subnetId }) => ({
+      data: ({
+        networkId,
+        data,
+        networkName,
+        resourceOperation,
+        subnetName,
+        subnetId,
+      }) => ({
         regex:
           '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/[a-z-]+[/]?$',
         meta: {
@@ -490,46 +499,7 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            {
-              label: 'Pipelines',
-              link: {
-                url: joinPaths([
-                  data.navigateBasePath,
-                  networkId as ':networkId',
-                  'subnets',
-                  subnetId as ':subnetId',
-                  '#pipelines',
-                ]),
-              },
-              list: [
-                {
-                  label: 'All Pipelines',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      networkId as ':networkId',
-                      'subnets',
-                      subnetId as ':subnetId',
-                      '#pipelines',
-                    ])
-                  ),
-                },
-                {
-                  label: 'Add Pipeline',
-                  onClick: navigateTo(
-                    joinPaths([
-                      data.navigateBasePath,
-                      networkId as ':networkId',
-                      'subnets',
-                      subnetId as ':subnetId',
-                      'pipelines',
-                      'add',
-                    ])
-                  ),
-                },
-              ],
-            },
-            { label: 'Run Pipeline', list: [] },
+            { label: resourceOperation, list: [] },
           ],
         },
       }),
@@ -1724,6 +1694,34 @@ export const useNetworkBreadcrumb = (
     )
     if (!currentOptions) return
 
+    /**
+     * Converts the last segment of the URL path into a human-readable operation name.
+     *
+     * For example:
+     * - URL "/some/path/add-user" becomes "Add User"
+     * - URL "/some/path/delete-item" becomes "Delete Item"
+     *
+     * @returns {string} The formatted operation name, or "Operation" if no path segment exists
+     *
+     * How it works:
+     * 1. window.location.pathname - Gets the current URL path
+     * 2. split('/') - Splits the path into segments using '/' as separator
+     * 3. filter(Boolean) - Removes empty segments
+     * 4. at(-1) - Gets the last segment
+     * 5. replaceAll('-', ' ') - Replaces all dashes with spaces
+     * 6. startCase() - Capitalizes first letter of each word
+     * 7. ?? 'Operation' - Falls back to "Operation" if the path is empty/undefined
+     */
+    const resourceOperationFromUrl = startCase(
+      window.location.pathname
+        .split('/')
+        .filter(Boolean)
+        .at(-1)
+        ?.replaceAll('-', ' ') ?? 'Operation'
+    )
+    const resourceOperation =
+      pipeline?.operation_human_readable ?? resourceOperationFromUrl
+
     const genericData = getStaticData({
       project,
       environment,
@@ -1739,6 +1737,7 @@ export const useNetworkBreadcrumb = (
         networkName: network?.name ?? label.network,
         pipelineId: pipelineId ?? '',
         pipelineName: pipeline?.name ?? label.pipeline,
+        resourceOperation,
         subnetId: subnetId ?? '',
         subnetName: subnet?.name ?? label.subnet,
         pipelineStepName: pipelineStep?.name ?? label.step,

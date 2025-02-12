@@ -201,6 +201,14 @@ const routeVariations = [
     expectedResourceType: 'server',
   },
   {
+    route: '/projects/123/environments/123/servers/123/configure',
+    expectedResourceType: 'server',
+  },
+  {
+    route: '/projects/123/environments/123/servers/123/rotate-key',
+    expectedResourceType: 'server',
+  },
+  {
     route: '/projects/123/environments/123/daemons/123/reload',
     expectedResourceType: 'daemon',
   },

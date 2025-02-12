@@ -55,10 +55,10 @@ function usePipelinesByResource({
   )
 
   const addPipelineAction = (
-    pipelineId: Parameters<
-      typeof devopnessApi.pipelines.actions.addPipelineAction
-    >[0],
-    actionPipelineCreate: Parameters<
+    {
+      id,
+      ...actionPipelineCreate
+    }: { id?: number } & Parameters<
       typeof devopnessApi.pipelines.actions.addPipelineAction
     >[1],
     callbackSuccess?: (
@@ -71,7 +71,7 @@ function usePipelinesByResource({
     apiMutate(
       () =>
         devopnessApi.pipelines.actions.addPipelineAction(
-          pipelineId,
+          id!,
           actionPipelineCreate
         ),
       callbackSuccess,
