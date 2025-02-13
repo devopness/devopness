@@ -65,7 +65,7 @@ function PipelinesSummaryTable({
     const actionPathMapper = {
       run: joinPaths([
         basePath,
-        'run-pipeline',
+        'deploy',
       ]),
       remove: joinPaths([
         basePath,

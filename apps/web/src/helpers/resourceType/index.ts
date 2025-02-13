@@ -46,7 +46,6 @@ const RESOURCE_SETTINGS_SUFFIXES = [
   'steps',
   'deployments',
   'variables',
-  'run-pipeline',
 ]
 
 function getResourceTypeFromUrl(pageUrl: string = location.pathname) {

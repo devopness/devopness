@@ -233,7 +233,9 @@ function SourceStep({
         key="pipeline"
         placeholder="Select..."
         rules={{ required: true }}
-        defaultValue={pipelineOptions.at(0)}
+        defaultValue={pipelineOptions
+          .filter(({ value }) => value !== ADD_NEW_PIPELINE.value)
+          .at(0)}
       />
       {showSourceFields && isDeployPipeline && (
         <>

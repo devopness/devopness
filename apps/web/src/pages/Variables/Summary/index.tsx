@@ -91,7 +91,7 @@ function VariablesSummaryTable({
     const actionPathMapper = {
       deploy: joinPaths([
         currentPathname,
-        'run-pipeline',
+        'deploy',
       ]),
       remove: joinPaths([
         currentPathname,

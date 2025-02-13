@@ -9,7 +9,6 @@ const resource_type = faker.helpers.enumValue(SdkModels.ResourceType)
 const pipelineResponseMock: SdkModels.Pipeline = {
   id: 1,
   name: faker.string.alpha(),
-  is_auto_generated: faker.datatype.boolean(),
   environment_id: 1,
   max_parallel_actions: faker.number.int({ min: 0, max: 10 }),
   // TODO: change to get from enum, array, etc.

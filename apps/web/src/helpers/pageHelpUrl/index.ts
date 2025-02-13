@@ -34,7 +34,6 @@ const ROUTES_REDIRECT_TO_DOCS_HOME = [
 const MODEL_TO_FIXED_ROUTE_MAPPER = {
   actions: path.join('actions', 'list-actions'),
   unlink: path.join('linked-resources', 'remove-linked-resource'),
-  'run-pipeline': path.join('pipelines', 'run-pipeline'),
 } as const
 
 const MODELS_TO_INCLUDE_PARENT_MODEL: readonly MODEL_TYPES[] = [
@@ -57,7 +56,6 @@ const SUPPORTED_OPERATIONS = [
   'unlink',
   'setup',
   'deploy',
-  'run-pipeline',
   'restart',
   'reload',
   'start',

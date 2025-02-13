@@ -283,7 +283,6 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                 'unarchive',
               ] as unknown as TypeGuardReadonlyArray<typeof action>
             ).includes(action)
-            const pathname = action === 'deploy' ? 'run-pipeline' : action
             return path.join(
               location.pathname,
               isParentResourceAction
@@ -292,7 +291,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     pathname: location.pathname,
                   })
                 : '',
-              pathname as string
+              action as string
             )
           }}
           helpLink={buildHelpLinkFromUrl()}

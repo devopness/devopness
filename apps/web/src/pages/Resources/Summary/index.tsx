@@ -236,7 +236,7 @@ function ResourcesSummary() {
       deploy: joinPaths([
         resourceSummaryPath,
         String(rowData.id) as ':resourceId',
-        'run-pipeline',
+        'deploy',
       ]),
       remove: joinPaths([
         resourceSummaryPath,

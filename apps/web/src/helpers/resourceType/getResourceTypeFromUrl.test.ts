@@ -165,10 +165,6 @@ const routeVariations = [
     expectedResourceType: 'application',
   },
   {
-    route: '/projects/123/environments/123/applications/123/run-pipeline',
-    expectedResourceType: 'application',
-  },
-  {
     route: '/projects/2/environments/2/applications/55/ssl-certificates/60',
     expectedResourceType: 'ssl-certificate',
   },
@@ -225,7 +221,7 @@ const routeVariations = [
     expectedResourceType: 'subnet',
   },
   {
-    route: '/projects/123/environments/123/virtual-hosts/123/run-pipeline',
+    route: '/projects/123/environments/123/virtual-hosts/123/deploy',
     expectedResourceType: 'virtual-host',
   },
   {

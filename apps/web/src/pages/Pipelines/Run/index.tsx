@@ -11,7 +11,7 @@ import { RunStep } from './RunStep'
 import { SourceStep } from './SourceStep'
 import type { SourceStepFormData } from './SourceStep'
 import type { PipelineOptionData } from './utils'
-import { formatPipelineToFormOption } from './utils'
+import { findLastDeployedRef, formatPipelineToFormOption } from './utils'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -147,42 +147,44 @@ function RunPipeline() {
         onSuccess: ({ data: repository }) => {
           const formValues = useFormMethods.getValues()
 
-          // If the user has selected a source_ref (e.g: commit hash,
-          // main branch, beta tag) ignore last deploy data to avoid
-          // rewritting user input
+          // Skip if user has already selected a source_ref
+          // to avoid rewritting user input
           if (isDefined(formValues.source_ref)) return
 
-          const lastDeployment = lastLiveDeploymentActionData?.deployment ?? {
-            source_ref: 'main',
-            source_type: 'branch',
-          }
+          const lastDeployment =
+            lastLiveDeploymentActionData?.deployment ??
+            ({
+              source_ref: 'main',
+              source_type: 'branch',
+            } as NonNullable<typeof lastLiveDeploymentActionData>['deployment'])
 
-          const lastDeployedRef =
-            repository.branches.find(
-              (branch) => branch.name === lastDeployment.source_ref
-            ) ||
-            repository.tags.find(
-              (tag) => tag.name === lastDeployment.source_ref
-            )
+          const lastDeployedRef = findLastDeployedRef({
+            repository,
+            lastDeployment,
+            defaultBranch:
+              isDefined(resourceData) && 'default_branch' in resourceData
+                ? resourceData.default_branch
+                : 'main',
+          })
 
-          // If the user has selected a source_ref different from last deployment
-          // ignore last deployment data
+          // Skip if user selected a source_type different from last deployment
           if (formValues.source_type?.value !== lastDeployment.source_type)
             return
 
+          // Set the source type in the form
           useFormMethods.setValue('source_type', {
-            label:
-              lastDeployment.source_type[0].toUpperCase() +
-              lastDeployment.source_type.slice(1),
+            label: startCase(lastDeployment.source_type),
             value: lastDeployment.source_type,
           })
 
+          // Skip if last deployed reference is not found or last deployment is a commit
           if (
             !isDefined(lastDeployedRef) ||
             lastDeployment.source_type === 'commit'
           )
             return
 
+          // Set the source reference in the form
           const commit =
             lastDeployedRef.commit as SdkModels.RepositoryTagCommit &
               Partial<
@@ -306,14 +308,8 @@ function RunPipeline() {
     navigate(resourceDetailsPath)
   }
 
-  const isOperationUserManaged = !!(
-    (
-      // TODO: Remove this once the pipeline_settings is updated in SDK-JS
-      // @ts-expect-error: allow_custom_steps was replaced by is_user_managed
-      operationStatic?.pipeline_settings?.is_user_managed ??
-      operationStatic?.pipeline_settings?.allow_custom_steps
-    )
-  )
+  const isOperationUserManaged =
+    !!operationStatic?.pipeline_settings?.is_user_managed
   const operationPipelines = resourcePipelines.filter(
     ({ operation }) => operation === operationName
   )
