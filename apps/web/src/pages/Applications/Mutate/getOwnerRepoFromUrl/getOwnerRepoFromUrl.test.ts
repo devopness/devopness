@@ -33,6 +33,18 @@ const happyPathVariations = [
     url: 'https://github.com/devopness/devopness.git',
     expectedResult: 'devopness/devopness',
   },
+  {
+    url: 'https://github.com/SouJunior/stars-webapp/tree/master',
+    expectedResult: 'SouJunior/stars-webapp',
+  },
+  {
+    url: 'gitlab.com/owner/repo',
+    expectedResult: 'owner/repo',
+  },
+  {
+    url: 'https://github.com/owner/repo/tree/develop',
+    expectedResult: 'owner/repo',
+  },
 ]
 
 const unhappyPathVariations = [
@@ -46,6 +58,10 @@ const unhappyPathVariations = [
   },
   {
     url: 'https://github.com/',
+    expectedException: TypeError,
+  },
+  {
+    url: 'invalid.url/only-one-segment',
     expectedException: TypeError,
   },
 ]

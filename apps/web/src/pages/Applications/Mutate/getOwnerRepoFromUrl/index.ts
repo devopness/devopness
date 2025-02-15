@@ -1,3 +1,26 @@
+const GIT_EXTENSION_PATTERN = /\.git$/
+const HTTPS_PREFIX = 'https://'
+
+/**
+ * Attempts to parse a string as a URL and extract its pathname
+ * @param urlString - The string to parse as URL
+ * @returns The pathname without .git extension, or the original string if parsing fails
+ */
+function tryParseUrl(urlString: string): string {
+  try {
+    return new URL(urlString).pathname.replace(GIT_EXTENSION_PATTERN, '')
+  } catch {
+    try {
+      return new URL(`${HTTPS_PREFIX}${urlString}`).pathname.replace(
+        GIT_EXTENSION_PATTERN,
+        ''
+      )
+    } catch {
+      return urlString
+    }
+  }
+}
+
 /**
  * Format url to {owner}/{repo}
  *
@@ -15,15 +38,14 @@
  *
  */
 function getOwnerRepoFromUrl(urlOrRepo: string) {
-  let urlOrRepoWithoutDomain = urlOrRepo
+  // Only attempt URL parsing if the string contains a dot (indicating a domain)
+  const urlOrRepoWithoutDomain = urlOrRepo.includes('.')
+    ? tryParseUrl(urlOrRepo)
+    : urlOrRepo
 
-  try {
-    urlOrRepoWithoutDomain = new URL(urlOrRepo).pathname.replace(/\.git$/, '')
-  } catch (error) {
-    // Ignore URL errors, considering user may have sent a valid "{owner}/{repo}" input
+  if (urlOrRepoWithoutDomain.length === 0) {
+    throw TypeError(`Empty URL pathname`)
   }
-
-  if (urlOrRepoWithoutDomain.length === 0) throw TypeError(`Empty URL pathname`)
 
   // split pathname in segments, removing empty segments
   // e.g trailing and leading slashes
@@ -31,13 +53,11 @@ function getOwnerRepoFromUrl(urlOrRepo: string) {
 
   if (urlSegments.length < 2) {
     throw TypeError(
-      `Invalid format: expected "{username}/{repo}" or URL, received "${urlSegments.join(
-        '/'
-      )}"`
+      `Invalid format: expected "{username}/{repo}" or URL, received "${urlSegments.join('/')}"`
     )
   }
 
-  const userRepo = `${urlSegments.at(-2)}/${urlSegments.at(-1)}`
+  const userRepo = `${urlSegments.at(0)}/${urlSegments.at(1)}`
 
   return userRepo
 }
