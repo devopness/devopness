@@ -5,6 +5,7 @@ import { useForm, FormProvider } from 'react-hook-form'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
+import camelCase from 'lodash/camelCase'
 import startCase from 'lodash/startCase'
 
 import { RunStep } from './RunStep'
@@ -318,13 +319,14 @@ function RunPipeline() {
   const shouldShowSourceStep =
     hasMultiplePipelines || isOperationUserManaged || shouldShowSourceFields
 
-  const resourceTypeHumanReadableLabel = isDefined(pipelineResourceType)
-    ? resourceTypeHumanReadable[
-        formatTextToSingular(
-          pipelineResourceType as keyof typeof resourceTypeHumanReadable
-        )
-      ]
-    : ''
+  const pipelineResourceTypeSingular = isDefined(pipelineResourceType)
+    ? camelCase(formatTextToSingular(pipelineResourceType))
+    : undefined
+  const resourceTypeHumanReadableLabel =
+    isDefined(pipelineResourceTypeSingular) &&
+    isObjectKeyValidator(resourceTypeHumanReadable)(pipelineResourceTypeSingular)
+      ? resourceTypeHumanReadable[pipelineResourceTypeSingular]
+      : 'Resource'
   const operationHumanReadableLabel = startCase(
     operationName.replaceAll('-', ' ')
   )
