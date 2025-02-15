@@ -128,6 +128,7 @@ function ConfigurationFileMutateForm() {
             : newData.value,
         // File Value is always visible
         hidden: false,
+        description: newData.description,
       },
       () => {
         const message = isObjectKeyValidator(successMessage)(resourceType)

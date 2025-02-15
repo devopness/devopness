@@ -212,6 +212,7 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
   ],
   files: [
     'value',
+    'description',
   ],
   'virtual-hosts': [
     'application',

@@ -15,6 +15,7 @@ import { isDefined } from 'src/utils/type-guards'
 type MutateStepFormData = {
   key: string
   value: string
+  description?: string
 }
 
 type MutateStepProps = {
@@ -123,6 +124,24 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
               : WARNING_SHOW_FILE_CONTENT
             : undefined
         }
+      />
+
+      <Label
+        value="Description"
+        isOptional
+        helpValue={`
+                The ${label.file} description.
+                This is useful to add some context to the file and its purpose.
+              `}
+      />
+      <TextArea
+        type="text"
+        key="description"
+        name="description"
+        placeholder={`Add a description to this ${label.file}`}
+        error={formState.errors?.description}
+        defaultValue={file?.description ?? undefined}
+        inputref={register()}
       />
     </>
   )
