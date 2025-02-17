@@ -45,7 +45,7 @@
     "clsx": "^2.1.1",
     "dotenv-cli": "^8.0.0",
     "framer-motion": "^11.9.0",
-    "is-cidr": "^5.1.0",
+    "is-cidr": "^5.1.1",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^5.0.9",
     "moment": "^2.29.4",
