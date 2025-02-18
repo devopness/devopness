@@ -8,6 +8,7 @@ import type {
 } from './types'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
+import Link from 'src/components/Link'
 import { ActionButtons } from 'src/components/SubMenu'
 import Table from 'src/components/Table'
 import type LoadingTable from 'src/components/Table/Loading'
@@ -113,7 +114,37 @@ function ResourceSummaryTable({
           : '',
         Cell: ({ row }: any) => (
           <ActionsContainer key={row.id}>
-            <ConditionalComponent condition={isDefined(actions?.actions)}>
+            <ConditionalComponent
+              condition={
+                isDefined(actions?.actions) && actions.actions.length === 1
+              }
+            >
+              <Link
+                hideUnderline
+                hideUnderlineOnHover
+                to={
+                  isDefined(navigateUrl) && isDefined(actions?.actions?.at(0))
+                    ? navigateUrl(actions.actions[0].name, row.original)
+                    : ''
+                }
+              >
+                <Button
+                  type="button"
+                  typeSize="medium"
+                >
+                  {isDefined(actions?.actions?.at(0)) &&
+                  'label' in actions.actions[0] &&
+                  typeof actions.actions[0].label === 'string'
+                    ? actions.actions[0].label
+                    : (actions?.actions?.at(0)?.name.replace('-', ' ') ?? '')}
+                </Button>
+              </Link>
+            </ConditionalComponent>
+            <ConditionalComponent
+              condition={
+                isDefined(actions?.actions) && actions.actions.length > 1
+              }
+            >
               <ActionButtons
                 navigateUrl={(pathname) =>
                   navigateUrl?.(pathname, row.original) ?? ''
@@ -203,8 +234,12 @@ function ResourceSummaryTable({
             </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.deploy)}>
               <Tooltip
-                title={disabledDeployTooltipMessage ?? ''}
-                disableHoverListener={!!actions?.deploy}
+                title={
+                  isDefined(actions?.deploy) && !actions.deploy
+                    ? (disabledDeployTooltipMessage ??
+                      'This resource cannot be deployed')
+                    : undefined
+                }
               >
                 <Button
                   type="button"
@@ -219,34 +254,50 @@ function ResourceSummaryTable({
               </Tooltip>
             </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.remove)}>
-              <Button
-                noMargin
-                noPadding
-                typeSize="medium"
-                icon="delete"
-                buttonType={ButtonType.Borderless}
-                color={getColor('red.500')}
-                onClick={() => navigateCallback('remove', row.original)}
-                iconSize={ACTION_ICON_SIZE}
-                disabled={!actions?.remove || row.original.id === 0}
+              <Tooltip
+                title={
+                  isDefined(actions?.remove) && !actions.remove
+                    ? 'This resource cannot be removed'
+                    : undefined
+                }
               >
-                remove
-              </Button>
+                <Button
+                  noMargin
+                  noPadding
+                  typeSize="medium"
+                  icon="delete"
+                  buttonType={ButtonType.Borderless}
+                  color={getColor('red.500')}
+                  onClick={() => navigateCallback('remove', row.original)}
+                  iconSize={ACTION_ICON_SIZE}
+                  disabled={!actions?.remove || row.original.id === 0}
+                >
+                  remove
+                </Button>
+              </Tooltip>
             </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.unlink)}>
-              <Button
-                noMargin
-                noPadding
-                typeSize="medium"
-                icon="unlink"
-                buttonType={ButtonType.Borderless}
-                color={getColor('red.500')}
-                onClick={() => navigateCallback('unlink', row.original)}
-                iconSize={ACTION_ICON_SIZE}
-                disabled={!actions?.unlink || row.original.id === 0}
+              <Tooltip
+                title={
+                  isDefined(actions?.unlink) && !actions.unlink
+                    ? 'This resource cannot be unlinked'
+                    : undefined
+                }
               >
-                unlink
-              </Button>
+                <Button
+                  noMargin
+                  noPadding
+                  typeSize="medium"
+                  icon="unlink"
+                  buttonType={ButtonType.Borderless}
+                  color={getColor('red.500')}
+                  onClick={() => navigateCallback('unlink', row.original)}
+                  iconSize={ACTION_ICON_SIZE}
+                  disabled={!actions?.unlink || row.original.id === 0}
+                >
+                  unlink
+                </Button>
+              </Tooltip>
             </ConditionalComponent>
           </ActionsContainer>
         ),

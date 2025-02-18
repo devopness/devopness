@@ -284,12 +284,8 @@ const resourceTypePluralToSettingsList = {
     'variables',
     'files',
   ],
-  networks: [
-    'pipelines',
-  ],
-  subnets: [
-    'pipelines',
-  ],
+  networks: [],
+  subnets: [],
   'virtual-hosts': [
     'pipelines',
     'variables',
@@ -437,14 +433,6 @@ const resourceTypeHumanReadable = (
 
 const SELF_HOSTED_SERVER_ICON_COLOR = 'gray.615' as const satisfies Color
 
-/**
- * List of resource types that have actions dropdown on summary page
- */
-const RESOURCES_WITH_ACTIONS = [
-  'servers',
-  'credentials',
-] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
-
 export type {
   ResourceType,
   ResourceTypePlural,
@@ -467,5 +455,4 @@ export {
   resourceTypePluralWithEditDisabled,
   environmentResourceTypePluralOptions,
   SELF_HOSTED_SERVER_ICON_COLOR,
-  RESOURCES_WITH_ACTIONS,
 }

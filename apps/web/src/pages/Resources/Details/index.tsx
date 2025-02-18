@@ -145,17 +145,23 @@ const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
 })
 
 function LinkedResourceTable({
+  linkType,
+  parentResourceId,
   parentResourceType: parentResourceTypePlural,
   resourceType,
-  parentResourceId,
   showManageButton,
-  linkType,
+  supportedOperations,
 }: Pick<RouteParams, 'parentResourceType' | 'parentResourceId'> & {
-  resourceType: ResourceType
-  showManageButton: boolean
   linkType: NonNullable<
     Parameters<typeof useResourceLinksByLinkType>[0]['linkType']
   >
+  resourceType: ResourceType
+  showManageButton: boolean
+  supportedOperations: NonNullable<
+    NonNullable<
+      ReturnType<typeof useStaticResourceType>['data']
+    >['supported_operations'][number]['operation']
+  >[]
 }) {
   const resourceTypePlural = `${resourceType}s` as ResourceTypePlural
   const navigate = useNavigate()
@@ -174,6 +180,34 @@ function LinkedResourceTable({
         setPageCount(pageCount)
       },
     }
+  )
+  const canResourceTypeBeUnlinked = useMemo(
+    /**
+     * TODO: disable/enable unlink button based on the row content
+     *
+     * Currently, ResourceSummaryTable only supports disabling
+     * the unlink button for all rows at once.
+     *
+     * This is a workaround to enable/disable the unlink button
+     * based on the row content.
+     *
+     * This works because:
+     * 1. All the rows render content for the same resource type;
+     * 2. The unlink behavior is defined by resource type, not by resource.
+     *
+     * This will affect tables that render multiple ResourceLinkRelation
+     *
+     * The desirable solution would be to have a way to disable the unlink
+     * button for each row individually, like `data[0].rowProps.actions.unlink == false`
+     *
+     * @see {@link src/components/ResourceSummaryTable/index.tsx}
+     * @see {SdkModels.ResourceLinkRelation}
+     * @see {@link https://devopness.atlassian.net/browse/DVN-17642 | DVN-17642}
+     */
+    () => data.at(0)?.can_be_unlinked,
+    [
+      data,
+    ]
   )
   const tableData = useMemo(
     () =>
@@ -472,8 +506,8 @@ function LinkedResourceTable({
       actions={{
         link: resourceTypePlural !== 'subnets' ? showManageButton : undefined,
         add: resourceTypePlural === 'subnets' ? showManageButton : undefined,
-        deploy: true,
-        unlink: showManageButton,
+        deploy: supportedOperations.includes('deploy'),
+        unlink: canResourceTypeBeUnlinked,
       }}
     />
   )
@@ -489,6 +523,15 @@ function ResourceDetails() {
   const { data: staticResourceData, isLoading: isLoadingStaticData } =
     useStaticResourceType(resourceTypePlural ?? '')
   const { data: permissions } = useStaticPermissions()
+  const resourceSupportedOperations = useMemo(
+    () =>
+      staticResourceData?.supported_operations
+        .map(({ operation }) => operation)
+        .filter(isDefined) ?? [],
+    [
+      staticResourceData,
+    ]
+  )
   const resourcesCanBeLinkedTo = useMemo(
     () =>
       staticResourceData?.can_be_parent_of
@@ -716,6 +759,7 @@ function ResourceDetails() {
                       (resourceTypePlural === 'networks' &&
                         childResourceType === 'subnet')
                     }
+                    supportedOperations={resourceSupportedOperations}
                   />
                 </TabTableWrapper>
               ),

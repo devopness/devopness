@@ -38,7 +38,6 @@ import {
   formatResourceTypePluralToSingular,
   formatResourceTypePluralToHumanReadable,
   resourceTypeToIcon,
-  RESOURCES_WITH_ACTIONS,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -133,10 +132,14 @@ function ResourcesSummary() {
 
   /**
    * List with all supported resource type operations
+   *
+   * Allows deploy to be shown in ACTIONS dropdown in resource list pages
    */
   const supportedOperations =
     staticResourceTypeData?.supported_operations.filter(
-      ({ operation }) => !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation)
+      ({ operation }) =>
+        !IGNORED_OPERATIONS_ACTIONS_MENU.includes(operation) ||
+        operation === 'deploy'
     ) ?? []
 
   const resourceOperations = supportedOperations.map(
@@ -406,14 +409,8 @@ function ResourcesSummary() {
           ])
         }
         actions={{
-          actions: RESOURCES_WITH_ACTIONS.includes(resourceType)
-            ? resourceOperations
-            : undefined,
-          deploy:
-            (isDefined(environmentId) &&
-              resourceType !== 'team-memberships' &&
-              !RESOURCES_WITH_ACTIONS.includes(resourceType)) ||
-            undefined,
+          actions:
+            resourceOperations.length > 0 ? resourceOperations : undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           remove: resourceType === 'team-memberships' ? true : undefined,
           'team-memberships':

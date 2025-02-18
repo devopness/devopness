@@ -198,7 +198,7 @@ function createBreadcrumbForResourceType(
             },
           ],
           submenu: {
-            deploy: true,
+            deploy: supportedOperations.includes('deploy'),
             actions: true,
             edit: !resourceTypePluralWithEditDisabled.includes(
               RESOURCE_TYPE_PLURAL
