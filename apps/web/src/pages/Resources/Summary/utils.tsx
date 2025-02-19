@@ -20,7 +20,6 @@ import {
   SELF_HOSTED_SERVER_ICON_COLOR,
 } from 'src/constants/resourceTypes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont, getMiniCardBackground } from 'src/helpers/theme'
 import type { UseResourceListData } from 'src/hooks/useResourceList'
@@ -54,6 +53,76 @@ function DefaultResourceIcon({ char }: { char: string }) {
     </div>
   )
 }
+
+function resourceSummaryToDetails<
+  Name extends keyof typeof resourceDataToDetails,
+>(fieldName: Name, resource: Record<Name, any>) {
+  const props = resourceDataToDetails[fieldName](resource as any)
+
+  if (!isDefined(props)) return undefined
+
+  const { label: _, ...status } = props
+
+  return <DetailsContent {...status} />
+}
+
+const EnvironmentTypeHumanReadable = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('type', resource as any)
+
+function getResourceId(resource: UseResourceListData[number]) {
+  if ('id' in resource) return resource.id
+  if ('user' in resource) return resource.user.id
+  return undefined
+}
+
+function getResourceProjectId(resource: UseResourceListData[number]) {
+  if ('project_id' in resource) return resource.project_id ?? undefined
+  if ('project' in resource) return resource.project?.id ?? undefined
+  return undefined
+}
+
+function getResourceTeam(resource: UseResourceListData[number]) {
+  if ('team' in resource) return resource.team?.name
+  if ('name' in resource) return resource.name
+  return undefined
+}
+
+const ResourceCidrBlock = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('cidr_block', resource as any)
+
+const ResourceCommand = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('command', resource as any)
+
+const ResourceCreatedByUser = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('created_by_user', resource as any)
+
+const ResourceCredential = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('credential', resource as any)
+
+const ResourceCurrentVersion = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('current_version', resource as any)
+
+function ResourceDirection(resource: UseResourceListData[number]) {
+  if ('direction' in resource) {
+    return capitalize(resource.direction)
+  }
+
+  return undefined
+}
+
+function ResourceFrequency(resource: UseResourceListData[number]) {
+  if ('pattern' in resource) {
+    return `${resource.pattern_human_readable} (${resource.pattern})`
+  }
+
+  return undefined
+}
+
+const ResourceIpAddress = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('ip_address', resource as any)
+
+const ResourceLastActionStatus = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('last_action_status', resource as any)
 
 function ResourceName({
   resourceType,
@@ -122,6 +191,20 @@ function ResourceName({
   )
 }
 
+const ResourceNetworkRegion = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('network_region', resource as any)
+
+const ResourceNetworkRulePort = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('network_rule_port', resource as any)
+
+function ResourceProtocol(resource: UseResourceListData[number]) {
+  if ('protocol' in resource) {
+    return resource.protocol.toUpperCase()
+  }
+
+  return undefined
+}
+
 function ResourceProvider(resource: UseResourceListData[number]) {
   if ('provider_name' in resource) {
     return (
@@ -150,80 +233,11 @@ function ResourceProvider(resource: UseResourceListData[number]) {
   return undefined
 }
 
-function ResourceFrequency(resource: UseResourceListData[number]) {
-  if ('pattern' in resource) {
-    return `${resource.pattern_human_readable} (${resource.pattern})`
-  }
-
-  return undefined
-}
-
-function ResourceProtocol(resource: UseResourceListData[number]) {
-  if ('protocol' in resource) {
-    return resource.protocol.toUpperCase()
-  }
-
-  return undefined
-}
-
-function ResourceDirection(resource: UseResourceListData[number]) {
-  if ('direction' in resource) {
-    return capitalize(resource.direction)
-  }
-
-  return undefined
-}
-
-function resourceSummaryToDetails<
-  Name extends keyof typeof resourceDataToDetails,
->(fieldName: Name, resource: Record<Name, any>) {
-  const props = resourceDataToDetails[fieldName](resource as any)
-
-  if (!isDefined(props)) return undefined
-
-  const { label: _, ...status } = props
-
-  return <DetailsContent {...status} />
-}
-
-const ResourceCidrBlock = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('cidr_block', resource as any)
-
-const ResourceCommand = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('command', resource as any)
-
-const ResourceIpAddress = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('ip_address', resource as any)
-
-const ResourceStack = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('stack', resource as any)
-
-const ResourceServerRegion = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('server_region', resource as any)
-
-const ResourceNetworkRegion = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('network_region', resource as any)
-
-const ResourceSubnetZone = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('subnet_zone', resource as any)
-
-const ResourceCurrentVersion = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('current_version', resource as any)
-
-const ResourceCredential = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('credential', resource as any)
-
 const ResourceRepository = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('repository', resource as any)
 
-const ResourceLastActionStatus = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('last_action_status', resource as any)
-
-const EnvironmentTypeHumanReadable = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('type', resource as any)
-
-const ResourceCreatedByUser = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('created_by_user', resource as any)
+const ResourceServerRegion = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('server_region', resource as any)
 
 const ResourceSslCertificate = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('active', {
@@ -232,6 +246,9 @@ const ResourceSslCertificate = (resource: UseResourceListData[number]) =>
         ? resource.ssl_certificate?.active
         : undefined,
   })
+
+const ResourceStack = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('stack', resource as any)
 
 function ResourceStatus(resource: UseResourceListData[number]) {
   if ('active' in resource || 'ssl_certificate_status' in resource) {
@@ -250,6 +267,9 @@ function ResourceStatus(resource: UseResourceListData[number]) {
   return undefined
 }
 
+const ResourceSubnetZone = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('subnet_zone', resource as any)
+
 const ResourceValue = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('value', resource as any)
 
@@ -261,48 +281,31 @@ function ResourceVirtualHosts(resource: UseResourceListData[number]) {
   return undefined
 }
 
-function getResourceId(resource: UseResourceListData[number]) {
-  if ('id' in resource) return resource.id
-  if ('user' in resource) return resource.user.id
-  return undefined
-}
-
-function getResourceProjectId(resource: UseResourceListData[number]) {
-  if ('project_id' in resource) return resource.project_id ?? undefined
-  if ('project' in resource) return resource.project?.id ?? undefined
-  return undefined
-}
-
-function getResourceTeam(resource: UseResourceListData[number]) {
-  if ('team' in resource) return resource.team?.name
-  if ('name' in resource) return resource.name
-  return undefined
-}
-
 export {
-  ResourceName,
-  ResourceCommand,
-  ResourceServerRegion,
-  ResourceNetworkRegion,
-  ResourceSubnetZone,
-  ResourceIpAddress,
-  ResourceCidrBlock,
-  ResourceStack,
-  ResourceCurrentVersion,
-  ResourceRepository,
-  ResourceProvider,
-  ResourceFrequency,
-  ResourceProtocol,
-  ResourceDirection,
-  ResourceStatus,
-  ResourceLastActionStatus,
-  ResourceSslCertificate,
-  ResourceValue,
-  ResourceVirtualHosts,
-  ResourceCredential,
   EnvironmentTypeHumanReadable,
-  ResourceCreatedByUser,
   getResourceId,
   getResourceProjectId,
   getResourceTeam,
+  ResourceCidrBlock,
+  ResourceCommand,
+  ResourceCreatedByUser,
+  ResourceCredential,
+  ResourceCurrentVersion,
+  ResourceDirection,
+  ResourceFrequency,
+  ResourceIpAddress,
+  ResourceLastActionStatus,
+  ResourceName,
+  ResourceNetworkRegion,
+  ResourceNetworkRulePort,
+  ResourceProtocol,
+  ResourceProvider,
+  ResourceRepository,
+  ResourceServerRegion,
+  ResourceSslCertificate,
+  ResourceStack,
+  ResourceStatus,
+  ResourceSubnetZone,
+  ResourceValue,
+  ResourceVirtualHosts,
 }
