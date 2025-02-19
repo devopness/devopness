@@ -73,8 +73,8 @@ function MutateApplication() {
         name: formData.name,
         credential_id: formData.credential_id.value,
         repository: formData.repository.value,
-        programming_language: formData.programming_language.value.language,
-        framework: formData.programming_language.value.framework,
+        programming_language: formData.programming_language.value.name,
+        framework: formData.framework.value,
         engine_version: formData.engine_version.value,
         install_dependencies_command: formData.install_dependencies_command,
         build_command: formData.build_command,
@@ -157,7 +157,7 @@ function MutateApplication() {
       ],
     },
     {
-      label: 'Stack',
+      label: 'Build Stack',
       component: <StackStep application={application} />,
       validateFields: [
         'programming_language',
@@ -168,8 +168,9 @@ function MutateApplication() {
       label: 'Build and deploy',
       component: <BuildAndDeployStep application={application} />,
       validateFields: [
-        'install_dependencies_command',
         'build_command',
+        'framework',
+        'install_dependencies_command',
       ],
     },
   ]

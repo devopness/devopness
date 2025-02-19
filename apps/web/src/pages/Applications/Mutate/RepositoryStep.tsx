@@ -266,10 +266,10 @@ function RepositoryStep({
   return (
     <>
       <Text
-        title="Connect your code!"
+        title="Connect your code repository"
         subTitle={`
-          Provide access to your code provider account containing the desired
-          repository of your solution to create an ${label.application} on Devopness.
+          Select the Git repository where your ${label.application} source code
+          is hosted and give your ${label.application} an unique name.
         `}
       />
 
@@ -512,7 +512,11 @@ function RepositoryStep({
       <Label
         key="name_label"
         value="Name"
-        helpValue={`The name of the ${label.application}`}
+        helpValue={`A name to easily identify your ${label.application}
+          Pro tips: in non-production ${label.environments}, it may be helpful to add the ${label.environment} prefix to your ${label.application} name.
+          Example: if you have an ${label.application} “app.example.com” in production, you could also have “dev-app.example.com” in Dev ${label.environment} and “staging-app.example.com” in Staging ${label.environment}.
+          All ${label.applications} could have their own ${label.virtualHosts} and be accessible via their own subdomains.
+          That makes it more productive for you and your team to test the ${label.application} remotely even before deploying to production.`}
       />
       <Input
         type="text"

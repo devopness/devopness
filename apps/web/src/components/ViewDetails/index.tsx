@@ -39,6 +39,13 @@ type DetailsContentProps = {
   isResourceUrl?: boolean
   copyToClipboard?: boolean
   hidden?: boolean
+  /**
+   * When true, long text will show an ellipsis
+   * when it overflows the container and show
+   * full content in tooltip on hover
+   * @default false
+   */
+  disableTextWrap?: boolean
   tooltip?:
     | string
     | {
@@ -58,6 +65,7 @@ function DetailsContent({
   isResourceUrl = false,
   statusIcon,
   tooltip,
+  disableTextWrap = false,
 }: DetailsContentProps) {
   const isBoolean = typeof value === 'boolean'
   const formattedValue = (() => {
@@ -147,7 +155,18 @@ function DetailsContent({
                 </CopyToClipboard>
               )}
             >
-              <Text className="translate">
+              <Text
+                className="translate"
+                style={
+                  disableTextWrap
+                    ? {
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                      }
+                    : undefined
+                }
+              >
                 {formattedValue ?? EMPTY_CONTENT}
               </Text>
             </ConditionalWrapper>

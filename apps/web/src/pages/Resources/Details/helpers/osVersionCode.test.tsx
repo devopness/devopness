@@ -1,9 +1,10 @@
+import { SdkModels } from '@devopness/sdk-js'
 import {
   getOsInfo,
   serverResponseMock,
 } from 'tests-utils/msw/servers/responseMocks'
-import { OS_SUPPORT_CYCLE_ICONS, resourceDataToDetails } from './helpers'
-import { SdkModels } from '@devopness/sdk-js'
+
+import { OS_SUPPORT_CYCLE_ICONS, resourceDataToDetails } from '.'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 /**
@@ -13,7 +14,7 @@ import { formatDateTime } from 'src/utils/timeFormatters'
  * - Unsupported (between standard support end and endOfLife)
  * - endOfLife (past end of life date)
  */
-describe('OS Support Cycle', () => {
+describe('resourceDataToDetails', () => {
   // Fixed date for consistent test results across all OS versions
   const mockNow = new Date('2025-01-20')
 

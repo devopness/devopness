@@ -3,7 +3,7 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
-import { AddResourceButton } from './AddResourceButton'
+import { AddResourceButton } from '../AddResourceButton'
 import type { IconProps, ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
@@ -725,18 +725,48 @@ const resourceDataToDetails = {
     }
   },
   stack: (data) => {
-    if ('programming_language' in data) {
+    const defaultFieldSettings = {
+      label: 'stack',
+      /**
+       * This is a temporary prop to keep the layout consistent
+       *
+       * This will become the default behavior in the future
+       * When successfully implemented, this should be removed
+       *
+       * @see {@link https://devopness.atlassian.net/browse/DVN-17677 | DVN-17677}
+       */
+      disableTextWrap: true,
+      value: undefined,
+    }
+
+    if (!('programming_language' in data)) {
+      return defaultFieldSettings
+    }
+
+    if (data.framework === 'none') {
+      if (data.engine_version === 'none') {
+        return {
+          ...defaultFieldSettings,
+          icon: data.programming_language as Icon,
+          value: data.programming_language_human_readable,
+        }
+      }
+
       return {
-        label: 'stack',
+        ...defaultFieldSettings,
         icon: data.programming_language as Icon,
-        value: `${data.programming_language}${
-          data.framework !== 'none' ? `/${data.framework}` : ''
-        }: ${data.engine_version}`,
+        value: `${data.programming_language_human_readable} ${data.engine_version}`,
       }
     }
+
+    const frameworkHumanReadable = data.framework_human_readable
+    const programmingLanguageHumanReadable =
+      data.programming_language_human_readable
+
     return {
-      label: 'stack',
-      value: undefined,
+      ...defaultFieldSettings,
+      icon: `${data.programming_language}-${data.framework}` as Icon,
+      value: `${frameworkHumanReadable} (${programmingLanguageHumanReadable} ${data.engine_version})`,
     }
   },
   fingerprint: (data) => {

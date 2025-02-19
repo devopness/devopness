@@ -122,27 +122,6 @@ function ResourceName({
   )
 }
 
-function ResourceStack(resource: UseResourceListData[number]) {
-  if (!('programming_language' in resource)) {
-    return undefined
-  }
-
-  const resourceStack = `${resource.programming_language}/${resource.framework}`
-  return (
-    <CellWrapper
-      icon={resource.programming_language.toLowerCase() as IconType}
-      value={
-        <Tooltip
-          title={resourceStack}
-          enableOnlyWithEllipsisPoints
-        >
-          {resourceStack}
-        </Tooltip>
-      }
-    />
-  )
-}
-
 function ResourceProvider(resource: UseResourceListData[number]) {
   if ('provider_name' in resource) {
     return (
@@ -215,6 +194,9 @@ const ResourceCommand = (resource: UseResourceListData[number]) =>
 
 const ResourceIpAddress = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('ip_address', resource as any)
+
+const ResourceStack = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('stack', resource as any)
 
 const ResourceServerRegion = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('server_region', resource as any)

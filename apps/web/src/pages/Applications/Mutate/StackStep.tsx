@@ -5,7 +5,9 @@ import { Controller, useFormContext } from 'react-hook-form'
 import type { SdkModels } from '@devopness/sdk-js'
 import { useStaticApplications } from '@hooks/static'
 
+import type { BuildAndDeployFormData } from './BuildAndDeployStep'
 import { Text, Label } from 'src/components/Forms'
+import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -17,116 +19,9 @@ type StackStepFormData = {
   programming_language: NestedValue<
     OptionProps<{
       name: string
-      language: string
-      displayable_name: string
-      engine_versions: OptionProps<string>[]
-      framework: string
-      requires_daemon: boolean
+      name_human_readable: string
     }>
   >
-}
-
-const formatLanguageRuntimes = (
-  languagesRuntimes: SdkModels.LanguageRuntime[]
-) => {
-  const formatEngineOptions = (
-    engines: SdkModels.LanguageRuntimeEngineVersions[]
-  ) => {
-    if (engines.length === 0) {
-      return [
-        { label: 'None', value: 'none' },
-      ]
-    }
-
-    return engines
-      .map(({ version }) => version)
-      .filter(isDefined)
-      .map((version) => ({
-        label: version,
-        value: version,
-      }))
-  }
-
-  const formatLanguageOrFramework = (
-    type: 'language' | 'framework',
-    languageData: SdkModels.LanguageRuntime,
-    frameworkData: SdkModels.LanguageRuntimeFramework,
-    engineVersions: ReturnType<typeof formatEngineOptions>
-  ) => {
-    const language = languageData.name
-    const displayable_name = languageData.name_human_readable
-    const engine_versions = engineVersions
-    const framework = frameworkData?.name
-
-    const informations = {
-      name: language,
-      language,
-      displayable_name,
-      engine_versions,
-      framework,
-    }
-
-    if (type === 'language') {
-      return informations
-    } else if (type === 'framework') {
-      return {
-        ...informations,
-        displayable_name: `${languageData.name_human_readable} / ${frameworkData.name_human_readable}`,
-      }
-    }
-  }
-
-  const languagesAndFrameworksList = languagesRuntimes.map((languageData) => {
-    const frameworksList = languageData.frameworks
-
-    const engineVersions = formatEngineOptions(languageData.engine_versions)
-
-    const frameworks = frameworksList
-      .filter((frameworkData) => frameworkData.name !== 'none')
-      .map((frameworkData) =>
-        formatLanguageOrFramework(
-          'framework',
-          languageData,
-          frameworkData,
-          engineVersions
-        )
-      )
-
-    const frameworkNone = frameworksList.find(
-      (framework) => framework.name === 'none'
-    )
-
-    const language =
-      frameworkNone &&
-      formatLanguageOrFramework(
-        'language',
-        languageData,
-        frameworkNone,
-        engineVersions
-      )
-
-    return { language, frameworks }
-  })
-
-  const languages = languagesAndFrameworksList
-    .map((item) => item.language)
-    .filter(isDefined)
-
-  const frameworks = languagesAndFrameworksList
-    .filter((item) => item.frameworks.length)
-    .map((item) => item.frameworks.filter(isDefined))
-    .reduce(
-      (acc, item) => [
-        ...acc,
-        ...item,
-      ],
-      []
-    )
-
-  return [
-    ...languages,
-    ...frameworks,
-  ]
 }
 
 interface StackStepPageProps {
@@ -135,69 +30,127 @@ interface StackStepPageProps {
 
 function StackStep({ application }: StackStepPageProps) {
   const { data: staticApplications } = useStaticApplications()
-  const languagesAndFrameworks = useMemo(() => {
-    if (!isDefined(staticApplications)) return []
-    if (!isDefined(staticApplications.language_runtimes)) return []
+  const {
+    programming_language: programmingLanguageSelected,
+    engine_version: engineVersionSelected,
+  } = useFormValues<StackStepFormData>()
+  const { formState, control, setValue, clearErrors } = useFormContext<
+    StackStepFormData &
+      Pick<
+        BuildAndDeployFormData,
+        'build_command' | 'install_dependencies_command' | 'root_directory'
+      >
+  >()
 
-    const languagesAndFrameworks = staticApplications.language_runtimes
+  const supportedLanguagesOptions = useMemo(() => {
+    if (!staticApplications?.language_runtimes) return []
 
-    if (languagesAndFrameworks.length === 0) return []
-
-    const resultFormatLanguageRuntimes = formatLanguageRuntimes(
-      languagesAndFrameworks
-    )
-
-    const languagesAndFrameworksSelectOptions =
-      resultFormatLanguageRuntimes.map((item) => ({
-        icon: item.name,
-        label: item.displayable_name,
-        value: item,
-      }))
-
-    return languagesAndFrameworksSelectOptions
+    return staticApplications.language_runtimes.map((lang) => ({
+      icon: lang.name,
+      label: lang.name_human_readable,
+      value: {
+        name: lang.name,
+        name_human_readable: lang.name_human_readable,
+      },
+    }))
   }, [
     staticApplications,
   ])
 
-  const { programming_language: programmingLanguageSelected } =
-    useFormValues<StackStepFormData>()
+  const applicationLanguageOption = useMemo(() => {
+    if (!application) return undefined
 
-  const { formState, control, setValue } = useFormContext<StackStepFormData>()
-
-  useEffect(() => {
-    if (!isDefined(application)) return
-
-    const languageOrFrameworkCurrent = languagesAndFrameworks.find(
-      (item) =>
-        item.value.language === application.programming_language &&
-        item.value.framework === application.framework
+    return supportedLanguagesOptions.filter(
+      ({ value }) => value.name === application.programming_language
     )
-
-    if (languageOrFrameworkCurrent) {
-      setValue('programming_language', languageOrFrameworkCurrent)
-
-      if (application.engine_version) {
-        const versionCurrent =
-          languageOrFrameworkCurrent.value.engine_versions.find(
-            (version) => version.value === application.engine_version
-          )
-        versionCurrent && setValue('engine_version', versionCurrent)
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     application,
-    languagesAndFrameworks,
+    supportedLanguagesOptions,
   ])
+
+  const engineVersionOptions = useMemo(() => {
+    if (
+      !programmingLanguageSelected ||
+      !staticApplications?.language_runtimes
+    ) {
+      return []
+    }
+
+    const selectedLanguage = staticApplications.language_runtimes.find(
+      (lang) => lang.name === programmingLanguageSelected.value.name
+    )
+
+    if (!selectedLanguage?.engine_versions) {
+      return []
+    }
+
+    return selectedLanguage.engine_versions
+      .filter((version): version is { version: string } => !!version.version)
+      .map(
+        ({ version }) =>
+          ({
+            label: version,
+            value: version,
+          }) satisfies OptionProps<string>
+      )
+  }, [
+    programmingLanguageSelected,
+    staticApplications,
+  ])
+
+  useEffect(() => {
+    if (!isDefined(application) || !staticApplications?.language_runtimes)
+      return
+
+    const languageRuntime = staticApplications.language_runtimes.find(
+      (lang) => lang.name === application.programming_language
+    )
+
+    if (!languageRuntime) return
+
+    setValue('programming_language', {
+      icon: languageRuntime.name,
+      label: languageRuntime.name_human_readable,
+      value: {
+        name: languageRuntime.name,
+        name_human_readable: languageRuntime.name_human_readable,
+      },
+    })
+
+    if (!application.engine_version) return
+
+    const engineVersion = languageRuntime.engine_versions.find(
+      ({ version }) => version === application.engine_version
+    )
+
+    if (!engineVersion) return
+
+    setValue('engine_version', {
+      label: engineVersion.version,
+      value: engineVersion.version,
+    })
+  }, [
+    application,
+    staticApplications,
+    setValue,
+  ])
+
+  if (
+    programmingLanguageSelected &&
+    engineVersionSelected === null &&
+    engineVersionOptions.length > 0
+  ) {
+    setValue('engine_version', engineVersionOptions.at(0))
+  }
 
   return (
     <>
       <Text
-        title="Select your application stack"
+        title={`Select your ${label.application} stack`}
         subTitle={`
-          Define the stack specifications for your application
-          and Devopness will set up the servers where the
-          application will be available.
+          Select the stack and engine version used to build your ${label.application}.
+          Devopness will automatically configure the build ${label.servers} for you
+          to make sure the required stack is available.
         `}
       />
 
@@ -205,39 +158,72 @@ function StackStep({ application }: StackStepPageProps) {
         key="programming_language_label"
         value="Stack"
         helpValue={`
-          The ${label.application} stack (programming language runtime engine)
-          required to run your ${label.application}.
-          Note: If your ${label.application} is a web ${label.application}
-          that compiles its files during build and deployment, just choose \`HTML\`
+          The tech stack (programming language runtime engine) needed to
+          build and run your ${label.application}.
+          If your ${label.application} does not require any building and
+          consists only of static files (like a simple HTML site), 
+          choose \`HTML (static)\`. 
+          For all other ${label.applications} that need to install dependencies,
+          compile or build during deployment, select the appropriate stack.   
         `}
       />
       <Controller
         control={control}
-        render={({ ref, onChange, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={languagesAndFrameworks}
+        render={({ onChange }) => (
+          <RadioInput
+            data={(applicationLanguageOption ?? supportedLanguagesOptions).map(
+              ({ value, ...language }) => ({
+                ...language,
+                value: value.name,
+                defaultChecked:
+                  isDefined(application) &&
+                  application.programming_language === value.name,
+              })
+            )}
+            name="programming_language"
             error={formState.errors?.programming_language}
-            readOnly={isDefined(application)}
-            onChange={(args: any) => {
-              setValue('engine_version', null)
-              onChange(args)
+            inputProps={{
+              onChange: ({ target }) => {
+                const selectedLanguage = supportedLanguagesOptions.find(
+                  (lang) => lang.value.name === target.value
+                )
+                if (!selectedLanguage) return
+
+                setValue('programming_language', selectedLanguage)
+                clearErrors('programming_language')
+
+                setValue('engine_version', null)
+                clearErrors('engine_version')
+
+                setValue('root_directory', '')
+                clearErrors('root_directory')
+
+                setValue('install_dependencies_command', '')
+                clearErrors('install_dependencies_command')
+
+                setValue('build_command', '')
+                clearErrors('build_command')
+
+                onChange(selectedLanguage)
+              },
+              disabled: isDefined(application),
             }}
-            {...controllerProps}
           />
         )}
         key="programming_language"
         name="programming_language"
         rules={{ required: true }}
-        defaultValue={null}
       />
 
       <Label
         key="engine_version_label"
         value="Engine Version"
         helpValue={`
-          The engine version is the specific version of
-          your stack, which supports your application.
+          The engine version refers to the specific version of the selected 
+          tech stack (e.g., runtime or language version) that will be used to 
+          build and run your ${label.application}. 
+          Make sure to choose the version that matches your
+          ${label.application}'s requirements.
         `}
       />
       <Controller
@@ -245,15 +231,16 @@ function StackStep({ application }: StackStepPageProps) {
         render={({ ref, ...controllerProps }) => (
           <Select
             inputref={ref}
-            options={programmingLanguageSelected?.value.engine_versions || []}
+            options={engineVersionOptions}
             error={formState.errors?.engine_version}
+            isDisabled={!programmingLanguageSelected}
             {...controllerProps}
           />
         )}
         key="engine_version"
         name="engine_version"
         rules={{ required: true }}
-        defaultValue={null}
+        defaultValue={engineVersionOptions.at(0)}
       />
     </>
   )

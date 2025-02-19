@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react'
 import type { Column } from 'react-table'
 
+import { StyledTooltipTextWrapper } from './styled'
 import type {
   ResourceSummaryTableProps,
   TableColumns,
@@ -74,7 +75,9 @@ function ResourceSummaryTable({
 
           return (
             <Tooltip
-              title={value}
+              title={
+                <StyledTooltipTextWrapper>{value}</StyledTooltipTextWrapper>
+              }
               enableOnlyWithEllipsisPoints
             >
               {value}
