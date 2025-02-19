@@ -55,15 +55,8 @@ type RunPipelineFormData = SourceStepFormData
 type FormStepsData<T extends {}> = StepperDataProps<T>[]
 
 function RunPipeline() {
-  const {
-    projectId,
-    environmentId,
-    resourceId,
-    resourceType,
-    subResourceId,
-    subResourceType,
-    ...params
-  } = useParams<RunPipelinePageProps>()
+  const { projectId, environmentId, resourceId, subResourceId, ...params } =
+    useParams<RunPipelinePageProps>()
   const operationName = params.operationName ?? 'deploy'
   const { triggerNotification } = useNotifications()
   const { location, navigate } = useLocation<{
@@ -81,8 +74,9 @@ function RunPipeline() {
     defaultValues: formDefaultValues,
   })
   const pipelineResourceId = subResourceId ?? resourceId
-  const pipelineResourceType = subResourceType ?? resourceType
-  const hasSubResource = subResourceType
+  const pipelineResourceTypePlural =
+    params.subResourceType ?? params.resourceType
+  const hasSubResource = params.subResourceType
   const resourceDetailsPath = hasSubResource
     ? joinPaths([
         '/',
@@ -90,9 +84,9 @@ function RunPipeline() {
         projectId as ':projectId',
         'environments',
         environmentId as ':environmentId',
-        resourceType as ':resourceType',
+        params.resourceType as ':resourceType',
         resourceId as ':resourceId',
-        pipelineResourceType as ':subResourceType',
+        pipelineResourceTypePlural as ':subResourceType',
         pipelineResourceId as ':subResourceId',
       ])
     : joinPaths([
@@ -101,7 +95,7 @@ function RunPipeline() {
         projectId as ':projectId',
         'environments',
         environmentId as ':environmentId',
-        pipelineResourceType as ':subResourceType',
+        pipelineResourceTypePlural as ':subResourceType',
         pipelineResourceId as ':subResourceId',
       ])
   const selectedPipeline = (
@@ -113,9 +107,9 @@ function RunPipeline() {
     errorData,
     setErrorData,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const isApplication = pipelineResourceType === 'applications'
+  const isApplication = pipelineResourceTypePlural === 'applications'
   const { data: resourceTypeStatic, isLoading: isLoadingStaticResourceType } =
-    useStaticResourceType(pipelineResourceType)
+    useStaticResourceType(pipelineResourceTypePlural)
   const pipelineOperation =
     isDefined(selectedPipeline) && selectedPipeline !== 'add-pipeline'
       ? selectedPipeline.operation
@@ -128,12 +122,12 @@ function RunPipeline() {
   )
   const resources = useResource({
     resourceId: int(pipelineResourceId),
-    resourceTypePlural: pipelineResourceType,
+    resourceTypePlural: pipelineResourceTypePlural,
   })
   const { data: resourceData, isLoading: isLoadingResourceData } =
-    isDefined(pipelineResourceType) &&
-    isObjectKeyValidator(resources)(pipelineResourceType)
-      ? resources[pipelineResourceType]
+    isDefined(pipelineResourceTypePlural) &&
+    isObjectKeyValidator(resources)(pipelineResourceTypePlural)
+      ? resources[pipelineResourceTypePlural]
       : { data: undefined, isLoading: false }
   const lastLiveDeploymentActionData =
     isDefined(resourceData) && 'last_deployments' in resourceData
@@ -217,7 +211,7 @@ function RunPipeline() {
     isSubmitting: isSubmittingPipelineAction,
     addPipelineAction,
   } = usePipelinesByResource({
-    resourceType: pipelineResourceType,
+    resourceType: pipelineResourceTypePlural,
     resourceId: int(pipelineResourceId),
     options: {
       onSuccess: ({ data }) => {
@@ -248,7 +242,7 @@ function RunPipeline() {
   } = useResourceActions({
     environmentId: int(environmentId),
     resourceId: int(pipelineResourceId),
-    resourceTypePlural: pipelineResourceType,
+    resourceTypePlural: pipelineResourceTypePlural,
   })
 
   const onFormSubmit: SubmitHandler<RunPipelineFormData> = ({
@@ -280,7 +274,7 @@ function RunPipeline() {
         triggerNotification({
           resourceType: (data
             ? data.resource.type
-            : pipelineResourceType) as ResourceType,
+            : pipelineResourceTypePlural) as ResourceType,
           operation: (data
             ? data.type_human_readable
             : operationName) as Parameters<
@@ -319,12 +313,14 @@ function RunPipeline() {
   const shouldShowSourceStep =
     hasMultiplePipelines || isOperationUserManaged || shouldShowSourceFields
 
-  const pipelineResourceTypeSingular = isDefined(pipelineResourceType)
-    ? camelCase(formatTextToSingular(pipelineResourceType))
+  const pipelineResourceTypeSingular = isDefined(pipelineResourceTypePlural)
+    ? camelCase(formatTextToSingular(pipelineResourceTypePlural))
     : undefined
   const resourceTypeHumanReadableLabel =
     isDefined(pipelineResourceTypeSingular) &&
-    isObjectKeyValidator(resourceTypeHumanReadable)(pipelineResourceTypeSingular)
+    isObjectKeyValidator(resourceTypeHumanReadable)(
+      pipelineResourceTypeSingular
+    )
       ? resourceTypeHumanReadable[pipelineResourceTypeSingular]
       : 'Resource'
   const operationHumanReadableLabel = startCase(
@@ -365,6 +361,8 @@ function RunPipeline() {
           formTitlePrefix={formSharedTitle}
           lastDeployedCommit={lastDeployedCommit}
           resourceName={getResourceName(resourceData) ?? 'Resource'}
+          operationName={operationName}
+          resourceTypePlural={pipelineResourceTypePlural}
         />
       ),
       validateFields: [],

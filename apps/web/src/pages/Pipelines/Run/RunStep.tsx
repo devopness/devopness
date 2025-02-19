@@ -19,17 +19,23 @@ import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
+import { getOperationSubtitle, getOperationWarning } from './utils'
+import { Alert } from '@devopness/ui-react'
 
 type RunStepProps = {
   formTitlePrefix: string
   lastDeployedCommit?: Pick<SdkModels.ActionDeploymentCommit, 'hash'>
+  operationName: string
   resourceName: string
+  resourceTypePlural: string | undefined
 }
 
 function RunStep({
   formTitlePrefix,
   lastDeployedCommit,
   resourceName,
+  operationName,
+  resourceTypePlural,
 }: RunStepProps) {
   const { source_type: sourceTypeField, source_ref: sourceRefField } =
     useFormValues<Partial<UnpackNestedValue<RunPipelineFormData>>>()
@@ -52,9 +58,20 @@ function RunStep({
         ? { hash: sourceRefField }
         : undefined
 
+  const warning = getOperationWarning(operationName, resourceTypePlural)
+
   return (
     <>
-      <Text title={`${formTitlePrefix}: "${resourceName}"`} />
+      <Text
+        title={`${formTitlePrefix}: "${resourceName}"`}
+        subTitle={getOperationSubtitle(operationName)}
+      />
+      {warning && (
+        <Alert
+          type={warning.type}
+          alertDescription={warning.description}
+        />
+      )}
       <>
         {isDefined(sourceRefName) && (
           <ReviewBoxComponent>
