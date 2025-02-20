@@ -142,24 +142,51 @@ function ProviderProvisionSettingsForm() {
 
   const instanceOptions = useMemo(
     () =>
-      instances?.map((availableInstance): OptionPropsSelectCustom => {
-        const { name, family, vcpus, memory, default_disk_size } =
-          availableInstance
-        const vcpusStr = `vCPUs: ${vcpus}`
-        const memoryFormated = `Memory: ${convertBytesToGB(memory)} GB`
+      instances?.map(
+        ({
+          family,
+          memory,
+          name,
+          price_currency,
+          price_hourly,
+          price_monthly,
+          vcpus,
+        }) => {
+          const formattedOption = {
+            label: `${name} (${family})`,
+            iconNameLabel: 'server',
+            labelDescription: `vCPUs: ${vcpus}, Memory: ${convertBytesToGB(memory)} GB`,
+            iconNameLabelDescription: 'storage',
+            value: name,
+          } as const satisfies OptionPropsSelectCustom
 
-        const option: OptionPropsSelectCustom = {
-          label: `${name} (${family})`,
-          iconNameLabel: 'server',
-          labelDescription: `${vcpusStr}, ${memoryFormated}`,
-          iconNameLabelDescription: 'storage',
-          value: name,
+          // TODO: Remove this GCP condition once pricing is fixed in DVN-17698 (https://devopness.atlassian.net/browse/DVN-17698)
+          if (isGCP) {
+            return formattedOption
+          }
+
+          const priceHourlyFormatted =
+            price_hourly > 0
+              ? `Price (${price_currency}): ${price_hourly}/hour`
+              : ''
+
+          const priceFormatted =
+            priceHourlyFormatted && price_monthly > 0
+              ? `${priceHourlyFormatted} (~${price_monthly}/month)`
+              : priceHourlyFormatted
+
+          if (!priceFormatted) {
+            return formattedOption
+          }
+          return {
+            ...formattedOption,
+            labelDescription: `${formattedOption.labelDescription}, ${priceFormatted}`,
+          } as const satisfies OptionPropsSelectCustom
         }
-
-        return option
-      }) ?? [],
+      ) ?? [],
     [
       instances,
+      isGCP,
     ]
   )
 
