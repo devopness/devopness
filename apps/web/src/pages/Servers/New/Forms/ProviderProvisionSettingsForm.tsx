@@ -255,11 +255,20 @@ function ProviderProvisionSettingsForm() {
       />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ ref, onChange, ...controllerProps }) => (
           <Select
             inputref={ref}
             options={regionOptions}
             error={formState.errors?.region}
+            onChange={(...props) => {
+              setValue('network', undefined)
+              clearErrors('network')
+
+              setValue('subnet', undefined)
+              clearErrors('subnet')
+
+              onChange(...props)
+            }}
             {...controllerProps}
           />
         )}
@@ -322,7 +331,6 @@ function ProviderProvisionSettingsForm() {
                         DEFAULT_SUBNET,
                       ]
                     : [
-                        DEFAULT_SUBNET,
                         ...subnetOptionsAsFormOptions,
                         ADD_NEW_SUBNET,
                       ]
