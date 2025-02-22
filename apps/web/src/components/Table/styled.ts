@@ -192,7 +192,28 @@ export const TableTr = styled.tr<TableTrProps>`
     position: relative;
     background-color: ${(props) => props.lineHoverColor || props.hoverColor};
 
-    &:last-child {
+    &:first-child:last-child {
+      &:before {
+        ${function ({ lineHoverColor, hoverColor }) {
+          return pseudoBorderStyled(lineHoverColor || hoverColor)
+        }};
+        left: -26px;
+        border-radius: 25px 0 0 25px;
+        border-left: 1px solid ${getColor('slate.300')};
+      }
+
+      &:after {
+        ${function ({ lineHoverColor, hoverColor }) {
+          return pseudoBorderStyled(lineHoverColor || hoverColor)
+        }};
+        right: -26px;
+        border-radius: 0 25px 25px 0;
+        border-right: 1px solid ${getColor('slate.300')};
+        content: '';
+      }
+    }
+
+    &:last-child:not(:first-child) {
       &:before {
         ${function ({ lineHoverColor, hoverColor }) {
           return pseudoBorderStyled(lineHoverColor || hoverColor)
@@ -204,7 +225,7 @@ export const TableTr = styled.tr<TableTrProps>`
     }
   }
 
-  &:hover .normal-td:first-child,
+  &:hover .normal-td:first-child:not(:last-child),
   &.indented:hover td:nth-child(2) {
     &:before {
       ${function ({ lineHoverColor, hoverColor }) {

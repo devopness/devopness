@@ -50,6 +50,21 @@ type DevopnessResourceTypePlural =
   | `${Exclude<DevopnessResourceType, 'child'>}s`
   | 'children'
 
+/**
+ * List of resource types that can be targets for resource actions
+ *
+ * This constant defines which resource types can be selected as targets
+ * when performing actions on other resources. For example, when deploying
+ * an application, you can select specific servers as targets.
+ *
+ * @example
+ * - Servers can be targets (e.g., for application deployments)
+ * - Networks cannot be targets
+ */
+const ALLOWED_TARGET_RESOURCE_TYPES = [
+  'server',
+] satisfies ResourceType[] as unknown as TypeGuardReadonlyArray<ResourceType>
+
 function formatResourceTypePluralToSingular<
   Resource extends ResourceTypePlural | DevopnessResourceTypePlural,
 >(resourceTypePlural: Resource) {
@@ -441,6 +456,7 @@ export type {
 }
 
 export {
+  ALLOWED_TARGET_RESOURCE_TYPES,
   resourceTypeToIcon,
   resourceTypeToColor,
   resourceTypeToBackgroundColor,

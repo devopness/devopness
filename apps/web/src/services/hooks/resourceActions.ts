@@ -99,7 +99,13 @@ function useResourceActions<
   const create = (
     {
       operation: operationParam,
-    }: { operation: TOperation | Omit<string, Operation> },
+      servers,
+    }: {
+      operation: TOperation | Omit<string, Operation>
+    } & Pick<
+      Parameters<typeof devopnessApi.pipelines.actions.addPipelineAction>[1],
+      'servers'
+    >,
     callbackSuccess?: (
       response: Awaited<ReturnType<SafeApiMethod<TResourceType, TOperation>>>
     ) => void,
@@ -152,10 +158,16 @@ function useResourceActions<
         (
           resourceOperations[resourceOperation] as (
             id: Number,
-            params: { environment_id: Number }
+            params: { environment_id: number } & Pick<
+              Parameters<
+                typeof devopnessApi.pipelines.actions.addPipelineAction
+              >[1],
+              'servers'
+            >
           ) => Promise<unknown>
         )(props.resourceId!, {
           environment_id: props.environmentId!,
+          servers,
         }),
       callbackSuccess,
       callbackError

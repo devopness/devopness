@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, FormProvider } from 'react-hook-form'
 
@@ -11,13 +11,18 @@ import startCase from 'lodash/startCase'
 import { RunStep } from './RunStep'
 import { SourceStep } from './SourceStep'
 import type { SourceStepFormData } from './SourceStep'
+import { TargetStep } from './TargetStep'
+import type { TargetStepFormData } from './TargetStep'
 import type { PipelineOptionData } from './utils'
 import { findLastDeployedRef, formatPipelineToFormOption } from './utils'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
-import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
+import {
+  ALLOWED_TARGET_RESOURCE_TYPES,
+  resourceTypeHumanReadable,
+} from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import type { Icon } from 'src/helpers/iconLoader'
@@ -26,9 +31,11 @@ import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { BannerNotFoundContent as BannerNotFound } from 'src/router/templates/BannerNotFound'
+import useEnvironment from 'src/services/hooks/environment'
 import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import { useRepositoryByApplication } from 'src/services/hooks/repositoryByApplication'
 import { useResourceActions } from 'src/services/hooks/resourceActions'
+import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
@@ -50,7 +57,7 @@ type RunPipelinePageProps = Pick<
   | 'operationName'
 >
 
-type RunPipelineFormData = SourceStepFormData
+type RunPipelineFormData = SourceStepFormData & TargetStepFormData
 
 type FormStepsData<T extends {}> = StepperDataProps<T>[]
 
@@ -77,24 +84,23 @@ function RunPipeline() {
   const pipelineResourceTypePlural =
     params.subResourceType ?? params.resourceType
   const hasSubResource = params.subResourceType
-  const resourceDetailsPath = hasSubResource
+  const environmentUrl = joinPaths([
+    '/',
+    'projects',
+    projectId as ':projectId',
+    'environments',
+    environmentId as ':environmentId',
+  ])
+  const resourceDetailsUrl = hasSubResource
     ? joinPaths([
-        '/',
-        'projects',
-        projectId as ':projectId',
-        'environments',
-        environmentId as ':environmentId',
+        environmentUrl,
         params.resourceType as ':resourceType',
         resourceId as ':resourceId',
         pipelineResourceTypePlural as ':subResourceType',
         pipelineResourceId as ':subResourceId',
       ])
     : joinPaths([
-        '/',
-        'projects',
-        projectId as ':projectId',
-        'environments',
-        environmentId as ':environmentId',
+        environmentUrl,
         pipelineResourceTypePlural as ':subResourceType',
         pipelineResourceId as ':subResourceId',
       ])
@@ -249,12 +255,22 @@ function RunPipeline() {
     pipeline,
     source_ref,
     source_type,
+    targets,
   }) => {
+    if (targets?.some(({ value }) => value === 'add-server')) return
     if (pipeline?.value === 'add-pipeline') return
 
     const submitHandler = isDefined(pipeline?.value)
       ? addPipelineAction
       : handleResourceAction
+
+    const isValidTarget = (value: unknown): value is number =>
+      typeof value === 'number'
+
+    const validTargetIds =
+      targets
+        ?.map(({ value }) => (value !== 'add-server' ? value.id : undefined))
+        .filter(isValidTarget) ?? undefined
 
     submitHandler(
       {
@@ -269,6 +285,7 @@ function RunPipeline() {
         source_type: isDefined(source_type)
           ? (source_type.value satisfies `${SdkModels.SourceType}` as SdkModels.SourceType)
           : undefined,
+        servers: validTargetIds,
       },
       ({ data, actionId }) => {
         triggerNotification({
@@ -300,7 +317,7 @@ function RunPipeline() {
   }
 
   const onFormCancel = () => {
-    navigate(resourceDetailsPath)
+    navigate(resourceDetailsUrl)
   }
 
   const isOperationUserManaged =
@@ -328,6 +345,32 @@ function RunPipeline() {
   )
   const formSharedTitle = `${operationHumanReadableLabel} ${resourceTypeHumanReadableLabel}`
 
+  const canHaveTargetServers =
+    isDefined(resourceTypeStatic) &&
+    resourceTypeStatic.can_be_child_of.some(({ resource_type }) =>
+      ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type)
+    )
+  const shouldShowTargetsStep = canHaveTargetServers
+  const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
+    shouldShowTargetsStep ? int(environmentId) : undefined
+  )
+  const { data: resourceLinks, isLoading: isLoadingResourceLinks } =
+    useResourceLinksByLinkType({
+      resourceType: pipelineResourceTypePlural,
+      resourceId: shouldShowTargetsStep ? int(pipelineResourceId) : undefined,
+      linkType: 'parent',
+      page: 1,
+    })
+  const defaultTargets = useMemo(
+    () =>
+      resourceLinks?.filter(({ resource_type }) =>
+        ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type)
+      ),
+    [
+      resourceLinks,
+    ]
+  )
+
   const formSteps = [
     shouldShowSourceStep
       ? {
@@ -354,14 +397,31 @@ function RunPipeline() {
           ] as const,
         }
       : undefined,
+    shouldShowTargetsStep
+      ? {
+          label: 'Servers',
+          component: (
+            <TargetStep
+              defaultTargets={defaultTargets}
+              environment={environment}
+              environmentUrl={environmentUrl}
+              formTitlePrefix={formSharedTitle}
+            />
+          ),
+          validateFields: [
+            'targets',
+          ],
+        }
+      : undefined,
     {
       label: 'Run',
       component: (
         <RunStep
+          environmentUrl={environmentUrl}
           formTitlePrefix={formSharedTitle}
           lastDeployedCommit={lastDeployedCommit}
-          resourceName={getResourceName(resourceData) ?? 'Resource'}
           operationName={operationName}
+          resourceName={getResourceName(resourceData) ?? 'Resource'}
           resourceTypePlural={pipelineResourceTypePlural}
         />
       ),
@@ -369,7 +429,11 @@ function RunPipeline() {
     },
   ].filter(isDefined) satisfies FormStepsData<RunPipelineFormData>
 
-  const isLoading = isLoadingStaticResourceType || isLoadingResourcePipelines
+  const isLoading =
+    isLoadingStaticResourceType ||
+    isLoadingResourcePipelines ||
+    (shouldShowTargetsStep && isLoadingEnvironment) ||
+    (shouldShowTargetsStep && isLoadingResourceLinks)
 
   if (isLoading) {
     return (
