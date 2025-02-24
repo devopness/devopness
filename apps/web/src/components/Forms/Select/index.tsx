@@ -123,7 +123,7 @@ function Select<TOption extends unknown>({
   const shouldGetFirstOption =
     shouldAutoSelectSingleOption &&
     !readOnly &&
-    (options.length === 1 || options.at(1)?.isCreateLink)
+    options.filter((option) => !option.isCreateLink).length === 1
 
   useEffect(() => {
     if (!isDefined(restProps.name)) return
