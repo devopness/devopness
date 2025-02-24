@@ -61,6 +61,7 @@ const BuildingStep = () => {
   }
 
   const watchFieldType: ServiceType = watch('type')
+  const watchFieldVersion = watch('version')
 
   useEffect(() => {
     if (watchFieldType) {
@@ -87,6 +88,14 @@ const BuildingStep = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  if (
+    watchFieldType &&
+    watchFieldVersion === null &&
+    supportedVersions.length > 0
+  ) {
+    setValue('version', supportedVersions.at(0))
+  }
 
   return (
     <>
@@ -115,7 +124,6 @@ const BuildingStep = () => {
                 const selectedType = typeOptions.find(
                   (type) => type.value === target.value
                 )
-                console.log('Selected type:', selectedType)
                 onChange(selectedType)
                 setValue('version', null)
               },
