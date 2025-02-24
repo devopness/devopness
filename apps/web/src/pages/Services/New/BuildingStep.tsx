@@ -5,6 +5,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 
 import { useStaticData } from 'src/app/redux/static-data'
 import { Label, Select, Text } from 'src/components/Forms'
+import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 
 interface SelectOption {
   label: string
@@ -13,6 +14,7 @@ interface SelectOption {
 
 interface ServiceType extends SdkModels.StaticServiceType {
   label: string
+  icon: string
 }
 
 const BuildingStep = () => {
@@ -35,6 +37,7 @@ const BuildingStep = () => {
     const typeOptions: ServiceType[] = types.map(
       (type: SdkModels.StaticServiceType) => ({
         label: type.human_readable,
+        icon: type.value,
         ...type,
       })
     )
@@ -98,12 +101,26 @@ const BuildingStep = () => {
       <Label value="Service" />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
-          <Select
-            inputref={ref}
-            options={typeOptions}
+        render={({ onChange, ref }) => (
+          <RadioInput
+            data={typeOptions.map((type) => ({
+              label: type.human_readable,
+              value: type.value,
+              icon: type.value,
+            }))}
+            name="type"
             error={formState.errors?.type}
-            {...controllerProps}
+            inputProps={{
+              onChange: ({ target }) => {
+                const selectedType = typeOptions.find(
+                  (type) => type.value === target.value
+                )
+                console.log('Selected type:', selectedType)
+                onChange(selectedType)
+                setValue('version', null)
+              },
+              ref,
+            }}
           />
         )}
         key="type"
