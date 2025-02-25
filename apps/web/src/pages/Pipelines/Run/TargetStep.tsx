@@ -83,7 +83,14 @@ function TargetStep({
   )
 
   useEffect(() => {
-    register('targets', { required: true })
+    register('targets', {
+      required: true,
+      validate: (value) => {
+        if (value.length === 0) {
+          return 'At least one server is required'
+        }
+      },
+    })
   }, [
     register,
   ])
