@@ -160,11 +160,6 @@ function ProviderProvisionSettingsForm() {
             value: name,
           } as const satisfies OptionPropsSelectCustom
 
-          // TODO: Remove this GCP condition once pricing is fixed in DVN-17698 (https://devopness.atlassian.net/browse/DVN-17698)
-          if (isGCP) {
-            return formattedOption
-          }
-
           const priceHourlyFormatted =
             price_hourly > 0
               ? `Price (${price_currency}): ${price_hourly}/hour`
