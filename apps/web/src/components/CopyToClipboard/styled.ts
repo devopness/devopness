@@ -3,6 +3,7 @@ import styled from 'styled-components'
 import { getColor, getFont } from 'src/helpers/theme'
 
 export const ContentMain = styled.div`
+  width: 100%;
   display: flex;
   align-items: center;
 `

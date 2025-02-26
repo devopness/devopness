@@ -573,16 +573,28 @@ const resourceDataToDetails = {
     }
   },
   command: (data) => {
-    if ('command' in data) {
-      return {
-        copyToClipboard: true,
-        label: 'command',
-        value: data.command,
-      }
-    }
-    return {
+    const defaultFieldSettings = {
       label: 'command',
+      /**
+       * This is a temporary prop to keep the layout consistent
+       *
+       * This will become the default behavior in the future
+       * When successfully implemented, this should be removed
+       *
+       * @see {@link https://devopness.atlassian.net/browse/DVN-17677 | DVN-17677}
+       */
+      disableTextWrap: true,
       value: undefined,
+    }
+
+    if (!('command' in data)) {
+      return defaultFieldSettings
+    }
+
+    return {
+      ...defaultFieldSettings,
+      copyToClipboard: true,
+      value: data.command,
     }
   },
   run_as_user: (data) => {

@@ -19,6 +19,7 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { IconType as Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
+import { getTextContent } from 'src/utils/getTextContent'
 import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -132,6 +133,11 @@ function DetailsContent({
         <ToggleContent
           isSensitiveContent={hidden}
           showWarning
+          containerProps={{
+            style: {
+              width: '100%',
+            },
+          }}
         >
           {isDefined(url) ? (
             <Link
@@ -155,20 +161,25 @@ function DetailsContent({
                 </CopyToClipboard>
               )}
             >
-              <Text
-                className="translate"
-                style={
-                  disableTextWrap
-                    ? {
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                      }
-                    : undefined
-                }
+              <Tooltip
+                title={getTextContent(formattedValue)}
+                enableOnlyWithEllipsisPoints
               >
-                {formattedValue ?? EMPTY_CONTENT}
-              </Text>
+                <Text
+                  className="translate"
+                  style={
+                    disableTextWrap
+                      ? {
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                        }
+                      : undefined
+                  }
+                >
+                  {formattedValue ?? EMPTY_CONTENT}
+                </Text>
+              </Tooltip>
             </ConditionalWrapper>
           )}
         </ToggleContent>
