@@ -102,6 +102,8 @@ type ResourceDetailsProps = Pick<
  * @returns list of existing matching columns
  */
 const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
+  // Hide credential column in tab list
+  credential: [],
   programming_language: [],
   framework: [
     {

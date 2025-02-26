@@ -44,7 +44,6 @@ const RESOURCE_SCHEMAS = {
     { name: 'name' },
     { name: 'stack' },
     { name: 'repository' },
-    { name: 'credential' },
     { name: 'current_version' },
     { name: 'last_action_status' },
   ],
@@ -74,7 +73,6 @@ const RESOURCE_SCHEMAS = {
   servers: [
     { name: 'name', header: 'hostname' },
     { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'credential' },
     { name: 'server_region', header: 'region' },
     { name: 'ip_address' },
     { name: 'ssh_port' },
@@ -115,7 +113,6 @@ const RESOURCE_SCHEMAS = {
   networks: [
     { name: 'name' },
     { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'credential' },
     { name: 'network_region', header: 'region' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
     { name: 'last_action_status' },
@@ -123,7 +120,6 @@ const RESOURCE_SCHEMAS = {
   subnets: [
     { name: 'name' },
     { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'credential' },
     { name: 'network_region', header: 'region' },
     { name: 'subnet_zone', header: 'zone' },
     { name: 'cidr_block', header: 'cidr block / ip range' },
@@ -182,18 +178,9 @@ const RESOURCE_SCHEMAS = {
  */
 const RESOURCE_DETAILS_EXTRA_FIELDS = {
   applications: [
+    'credential',
     'virtual_hosts',
     'daemons',
-  ],
-  servers: [
-    'server_instance_type',
-    'server_storage_size',
-    'os_version_code',
-    'max_parallel_actions',
-    'status',
-  ],
-  'network-rules': [
-    'is_auto_generated',
   ],
   cronjobs: [
     'is_auto_generated',
@@ -202,16 +189,33 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'process_count',
     'is_auto_generated',
   ],
+  files: [
+    'value',
+    'description',
+  ],
+  'networks': [
+    'credential',
+  ],
+  'network-rules': [
+    'is_auto_generated',
+  ],
+  servers: [
+    'credential',
+    'server_instance_type',
+    'server_storage_size',
+    'os_version_code',
+    'max_parallel_actions',
+    'status',
+  ],
   services: [
     'description',
     'is_auto_generated',
   ],
+  subnets: [
+    'credential',
+  ],
   variables: [
     'variable_hidden',
-    'description',
-  ],
-  files: [
-    'value',
     'description',
   ],
   'virtual-hosts': [
