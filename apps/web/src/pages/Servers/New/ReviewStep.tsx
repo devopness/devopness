@@ -17,6 +17,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironments } from 'src/redux/environments'
+import { servers } from 'src/services/devopness'
 
 function ReviewStep() {
   const { openedEnvironment } = useEnvironments()
@@ -27,7 +28,7 @@ function ReviewStep() {
     ssh_port: sshPort,
     instance,
     region,
-    hostname,
+    name,
     storage_size: storageSize,
     network,
     subnet,
@@ -40,11 +41,11 @@ function ReviewStep() {
 
   const headerInformation = useMemo(
     () => ({
-      hostname: hostname || EMPTY_CONTENT,
+      hostname: servers.convertToHostname(name ?? '') || EMPTY_CONTENT,
       environment: openedEnvironment.data?.name || EMPTY_CONTENT,
     }),
     [
-      hostname,
+      name,
       openedEnvironment.data,
     ]
   )

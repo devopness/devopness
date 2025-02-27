@@ -3,11 +3,13 @@ import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { getColor, getFont, getOpacity } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 import type { OptionProps } from 'src/components/Forms'
 import { Input, Label, Select, Text } from 'src/components/Forms'
+import { DetailsContent } from 'src/components/ViewDetails'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getRandomCharacters } from 'src/helpers/random'
@@ -26,7 +28,6 @@ import { isDefined } from 'src/utils/type-guards'
 type ServerOsStepFormData = {
   server_os: NestedValue<OptionProps<string>>
   name: string
-  hostname: string
   os_version_code: NestedValue<OptionProps<SdkModels.CloudOsVersionCode>>
 }
 
@@ -38,10 +39,10 @@ function ProviderServerOS() {
 
   const { formState, register, control, setValue } = useFormContext()
   const {
+    cloud_service: cloudService,
     credential_provider: credentialProvider,
     name: serverName,
     server_os: serverOs,
-    cloud_service: cloudService,
   } = useFormValues<FormData>()
 
   const { credentialCloudService } = useCredentialSettings({
@@ -167,25 +168,32 @@ function ProviderServerOS() {
       <Input
         type="text"
         name="name"
-        error={formState.errors?.servername}
+        error={formState.errors?.name ?? formState.errors?.hostname}
         inputref={register({ required: true })}
         defaultValue={defaultServerName}
       />
-      <Label
-        value="Hostname"
-        helpValue={`
-          The hostname set in the Linux operating system to uniquely identify the ${label.server}.
-          Hostname is automatically generated from the \`Name\` field as it must not
-          contain spaces, underscores, accented characters, or uppercase letters.
-        `}
-      />
-      <Input
-        type="text"
-        name="hostname"
-        error={formState.errors?.hostname}
-        inputref={register({ required: true })}
-        value={servers.convertToHostname(serverName ?? '')}
-        readOnly
+      {/** Spacer */}
+      <div style={{ height: '0.5rem' }} />
+      <DetailsContent
+        label="Hostname"
+        value={
+          <span
+            style={{
+              color: getOpacity(getColor('blue.800'), 0.5),
+              fontFamily: getFont('roboto'),
+              fontSize: '13px',
+            }}
+          >
+            {servers.convertToHostname(serverName ?? '')}
+          </span>
+        }
+        tooltip={{
+          label: `
+            The hostname set in the Linux operating system to uniquely identify the ${label.server}.
+            Hostname is automatically generated from the \`Name\` field as it must not
+            contain spaces, underscores, accented characters, or uppercase letters.
+          `,
+        }}
       />
     </>
   )
