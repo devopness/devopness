@@ -97,14 +97,41 @@ type ResourceDetailsProps = Pick<
 >
 
 /**
- * Maps extra attributes field_name to resource summary columns
+ * Maps API field names to resource summary table columns with optional header customization.
  *
- * @returns list of existing matching columns
+ * This function takes a resource type (plural form) and returns a mapping object that defines
+ * how API field names should be displayed, or not displayed, in the resource summary table.
+ *
+ * @example
+ * // For subnets, maps provision_input to multiple columns:
+ * getFieldNameMapper('subnets').provision_input
+ * // Returns:
+ * [
+ *   { name: 'subnet_zone', header: 'zone' },
+ *   { name: 'cidr_block', header: 'cidr block / ip range' }
+ * ]
+ *
+ * // For framework field, maps to a stack column:
+ * getFieldNameMapper('applications').framework
+ * // Returns: [{ name: 'stack' }]
+ *
+ * // For programming_language field, hides the column:
+ * getFieldNameMapper('applications').programming_language
+ * // Returns: []
+ *
+ * @param resourceTypePlural - The plural form of the resource type (e.g., 'subnets', 'applications')
+ * @returns A mapping object where each key is a field_name and value is an array of column definitions
+ *          Each column definition can include:
+ *          - name: The column identifier
+ *          - header: Optional custom header text (defaults to name if not provided)
  */
 const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
   // Hide credential column in tab list
   credential: [],
+  engine_version: [],
+  framework_human_readable: [],
   programming_language: [],
+  programming_language_human_readable: [],
   framework: [
     {
       name: 'stack',
