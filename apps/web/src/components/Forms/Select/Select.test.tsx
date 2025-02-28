@@ -8,9 +8,23 @@ import '@testing-library/jest-dom'
 import Select from '.'
 
 // Test wrapper to provide form context
-function FormWrapper({ children }: { children: React.ReactNode }) {
+function FormWrapper({
+  children,
+  setValue,
+}: {
+  children: React.ReactNode
+  setValue?: ReturnType<typeof useForm>['setValue']
+}) {
   const methods = useForm()
-  return <FormProvider {...methods}>{children}</FormProvider>
+
+  return (
+    <FormProvider
+      {...methods}
+      setValue={setValue ?? methods.setValue}
+    >
+      {children}
+    </FormProvider>
+  )
 }
 
 const mockOptions = [
@@ -177,9 +191,13 @@ describe('Select', () => {
       await user.type(input, 'Option 1')
 
       // Target the option text within the dropdown menu
-      const option1 = screen.getByText('Option 1', { selector: '.devopness__option span' })
+      const option1 = screen.getByText('Option 1', {
+        selector: '.devopness__option span',
+      })
       expect(option1).toBeInTheDocument()
-      expect(screen.queryByText('Option 2', { selector: '.devopness__option span' })).not.toBeInTheDocument()
+      expect(
+        screen.queryByText('Option 2', { selector: '.devopness__option span' })
+      ).not.toBeInTheDocument()
     })
   })
 
@@ -198,8 +216,58 @@ describe('Select', () => {
         </FormWrapper>
       )
 
-      const container = screen.getByRole('textbox').closest('.devopness__control')
+      const container = screen
+        .getByRole('textbox')
+        .closest('.devopness__control')
       expect(container).toBeInTheDocument()
+    })
+  })
+
+  describe('form value updates', () => {
+    it('updates form value correctly for single select', async () => {
+      const mockSetValue = jest.fn()
+
+      render(
+        <FormWrapper setValue={mockSetValue}>
+          <Select
+            name="test-select"
+            options={[
+              { value: '1', label: 'Option 1' },
+            ]}
+          />
+        </FormWrapper>
+      )
+
+      await waitFor(() => {
+        expect(mockSetValue).toHaveBeenCalledTimes(1)
+        expect(mockSetValue).toHaveBeenCalledWith('test-select', {
+          value: '1',
+          label: 'Option 1',
+        })
+      })
+    })
+
+    it('updates form value correctly for multi select', async () => {
+      const mockSetValue = jest.fn()
+
+      render(
+        <FormWrapper setValue={mockSetValue}>
+          <Select
+            isMulti
+            name="test-select"
+            options={[
+              { value: '1', label: 'Option 1' },
+            ]}
+          />
+        </FormWrapper>
+      )
+
+      await waitFor(() => {
+        expect(mockSetValue).toHaveBeenCalledTimes(1)
+        expect(mockSetValue).toHaveBeenCalledWith('test-select', [
+          { value: '1', label: 'Option 1' },
+        ])
+      })
     })
   })
 })

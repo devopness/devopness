@@ -137,10 +137,18 @@ function Select<TOption extends unknown>({
     if (Boolean(value)) return
 
     clearErrors(restProps.name)
-    setValue(restProps.name, option)
+    setValue(
+      restProps.name,
+      restProps.isMulti
+        ? [
+            option,
+          ]
+        : option
+    )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     options,
+    shouldGetFirstOption,
   ])
 
   const SelectComponent =

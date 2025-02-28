@@ -63,6 +63,17 @@ export const Container = styled.div`
   font-size: 16px;
   position: relative;
   ${removeBlueMark}
+
+  /**
+   * Hide the last div if it contains a hidden input
+   *
+   * This is a workaround to hide the extra input field
+   * being show for named Multi Selects while maintaining
+   * its functionality
+   */
+  > div > div:last-child:not(.devopness__control):has(input[type="hidden"]) {
+    display: none !important;
+  }
 `
 
 export const ReactSelect = styled(Select)`

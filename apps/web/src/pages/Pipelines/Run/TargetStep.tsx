@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useMemo } from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 
@@ -82,19 +82,6 @@ function TargetStep({
     ]
   )
 
-  useEffect(() => {
-    register('targets', {
-      required: true,
-      validate: (value) => {
-        if (value.length === 0) {
-          return 'At least one server is required'
-        }
-      },
-    })
-  }, [
-    register,
-  ])
-
   const currentValues = useFormValues<TargetStepFormData>()
 
   if (!isDefined(currentValues.targets)) {
@@ -133,7 +120,18 @@ function TargetStep({
       >
         defaultValue={defaultTargetsOptions}
         error={formState.errors?.targets}
+        inputref={
+          register('targets', {
+            required: true,
+            validate: (value) => {
+              if (value.length === 0) {
+                return 'At least one server is required'
+              }
+            },
+          }) as unknown as React.MutableRefObject<any>
+        }
         isMulti
+        name="targets"
         options={targets}
         onChange={(value) => {
           setValue('targets', value)
