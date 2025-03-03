@@ -32,8 +32,10 @@ import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 import { useLog } from 'src/redux/log'
 import type { useAction } from 'src/services/hooks/action'
+import { isActionStatusFinished } from 'src/utils/isActionStatusFinished'
 import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
+import { shouldExpandLogsByDefault } from 'src/utils/shouldExpandActionLogsByDefault'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
@@ -191,33 +193,6 @@ function Timer(
   )
 }
 
-/**
- * Validates if action status indicates
- * the action was processed by a worker
- * and either failed or succeeded.
- *
- * @example
- *
- * > isStatusFinished('completed') // => true
- * > isStatusFinished('failed') // => true
- * > isStatusFinished('skipped') // => false [1]
- *
- * [1] Skipped is considered false, because
- * a skipped action was not processed
- * by a worker.
- */
-function isStatusFinished(
-  status: SdkModels.ActionStatus | undefined
-): status is SdkModels.ActionStatus.Completed | SdkModels.ActionStatus.Failed {
-  return (
-    !!status &&
-    [
-      SdkModels.ActionStatus.Completed,
-      SdkModels.ActionStatus.Failed,
-    ].includes(status)
-  )
-}
-
 function ProgressViewerTable({
   action: openedAction,
 }: ProgressViewerTableProps) {
@@ -295,8 +270,18 @@ function ProgressViewerTable({
             const { Pending, InProgress, Failed, Queued, Skipped } =
               SdkModels.ActionStatus
 
+            const isSingleTarget = openedAction?.targets?.length === 1
+            const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
+
+            const shouldExpandLogs = shouldExpandLogsByDefault({
+              isSingleTarget,
+              isSingleStep,
+              targetStatus: target.status,
+            })
+
             const subRowsTargetSteps: ProgressViewerTableData[] =
               stepsTarget.map((step) => ({
+                expanded: step.status === Failed && shouldExpandLogs,
                 name: step.name,
                 actionTargetId: step.action_target_id,
                 duration: {
@@ -333,19 +318,8 @@ function ProgressViewerTable({
                 order: step.order,
               }))
 
-            const isSingleTarget = openedAction?.targets?.length === 1
-            const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
-
-            const isFinished = isStatusFinished(target?.status)
-            const isInProgress =
-              target.status === SdkModels.ActionStatus.InProgress
-
-            const isExpandedDefault =
-              isSingleTarget &&
-              (isSingleStep ? isFinished : isFinished || isInProgress)
-
             const targetRow: ProgressViewerTableData = {
-              expanded: isExpandedDefault,
+              expanded: shouldExpandLogs,
               actionTargetId: target?.current_step?.action_target_id,
               name:
                 // TODO: Remove @ts-expect-error once `resource_data` type is updated in SDK
@@ -578,7 +552,9 @@ function ProgressViewerTable({
                   }
                   data.row.toggleRowExpanded()
                 }}
-                disabled={!isStatusFinished(status.key) || rowIsExpandedDefault}
+                disabled={
+                  !isActionStatusFinished(status.key) || rowIsExpandedDefault
+                }
                 revertOrientation
               >
                 LOG
@@ -615,23 +591,46 @@ function ProgressViewerTable({
     openedActionStepLog.data,
   ])
 
+  /**
+   * "Wow Effect"
+   * > "The logs were loaded so fast, it's like they were already there"
+   *
+   * This useEffect is used to fetch the logs for the target step of finished actions
+   * or for the failed steps from all targets.
+   *
+   * It's called only when the action is finished.
+   */
   useEffect(() => {
-    const isSingleTarget = openedAction?.targets?.length === 1
-    const isSingleStep = openedAction?.targets?.at(0)?.total_steps === 1
-    const isFinished = isStatusFinished(openedAction?.status)
-    const targetStep = openedAction?.targets?.at(0)?.steps?.at(0)
+    const isFinished = isActionStatusFinished(openedAction?.status)
 
-    if (
-      !openedAction ||
-      !isSingleTarget ||
-      !isSingleStep ||
-      !isFinished ||
-      !targetStep
-    ) {
-      return
-    }
+    if (!openedAction || !isFinished) return
 
-    handleFetchActionStepLog(targetStep.action_target_id, targetStep.order)
+    /**
+     * The total steps count is the same for all targets
+     * So we can use the first target to check if the action is single or multi-step
+     */
+    const isSingleStep = openedAction.targets?.at(0)?.total_steps === 1
+
+    openedAction.targets
+      ?.map((target) => {
+        /**
+         * For single step actions, fetch the log for the target's first step
+         * So whenever the user clicks on the expander button, the LOGS
+         * will already be loaded
+         */
+        if (isSingleStep) return target.steps?.at(0)
+
+        /**
+         * For multi-step actions, fetch the logs for the target's failed step
+         */
+        return target.steps?.find(
+          (step) => step.status === SdkModels.ActionStatus.Failed
+        )
+      })
+      .filter(isDefined)
+      .forEach((step) => {
+        handleFetchActionStepLog(step.action_target_id, step.order)
+      })
   }, [
     openedAction,
   ])
