@@ -23,6 +23,7 @@ import {
   ResourceVirtualHosts,
   ResourceStack,
   ResourceStatus,
+  ResourceTeamsCount,
   ResourceLastActionStatus,
   ResourceCredential,
   getResourceId,
@@ -247,12 +248,6 @@ function ResourcesSummary() {
         String(rowData.id) as ':resourceId',
         'remove',
       ]),
-      'team-memberships': joinPaths([
-        projectDetailsPath,
-        'environments',
-        String(rowData.id) as ':environmentId',
-        'team-memberships',
-      ]),
       invitations: joinPaths([
         projectDetailsPath,
         'teams',
@@ -329,6 +324,7 @@ function ResourcesSummary() {
       created_by_user: ResourceCreatedByUser(fields),
       direction: ResourceDirection(fields),
       project_name: 'project' in fields ? fields.project?.name : undefined,
+      teams_count: ResourceTeamsCount(fields),
       team_name: getResourceTeam(fields),
       role: 'role' in fields ? fields.role?.name : undefined,
       frequency: ResourceFrequency(fields),
@@ -415,8 +411,6 @@ function ResourcesSummary() {
             resourceOperations.length > 0 ? resourceOperations : undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           remove: resourceType === 'team-memberships' ? true : undefined,
-          'team-memberships':
-            resourceType === 'environments' ? true : undefined,
           invitations: resourceType === 'teams' ? true : undefined,
           members: resourceType === 'teams' ? true : undefined,
         }}

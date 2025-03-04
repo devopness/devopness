@@ -1243,6 +1243,33 @@ const resourceDataToDetails = {
       isResourceUrl: true,
     }
   },
+  teams_count: (data) => {
+    const defaultFieldSettings = {
+      label: 'Teams',
+      value: undefined,
+    }
+
+    if ('team_memberships' in data && Array.isArray(data.team_memberships)) {
+      return {
+        ...defaultFieldSettings,
+        isResourceUrl: true,
+        url: joinPaths([
+          location.pathname as '/projects/:projectId/environments',
+          String(data.id) as ':environmentId',
+          'team-memberships',
+        ]),
+        tooltip: {
+          value: `
+            Number of ${labels.teams} associated to this ${labels.environment}.
+            Click to view the ${labels.teams} list.
+          `,
+        },
+        value: data.team_memberships.length,
+      }
+    }
+
+    return defaultFieldSettings
+  },
 } as const satisfies Record<string, ResourceDataToViewDetails>
 
 const applicationDeploymentSection = [

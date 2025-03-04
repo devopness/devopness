@@ -227,6 +227,7 @@ function DetailsContent({
             style={{
               padding: '0 2px',
               height: '16px',
+              overflow: 'visible',
             }}
           >
             <QuestionIcon />

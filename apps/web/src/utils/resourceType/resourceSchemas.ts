@@ -25,6 +25,7 @@ const RESOURCE_SCHEMAS = {
     { name: 'name' },
     { name: 'type_human_readable', header: 'type' },
     { name: 'description' },
+    { name: 'teams_count', header: 'teams' },
   ],
   teams: [
     { name: 'name' },
@@ -193,7 +194,7 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'value',
     'description',
   ],
-  'networks': [
+  networks: [
     'credential',
   ],
   'network-rules': [

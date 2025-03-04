@@ -1,7 +1,11 @@
 import { navigateTo } from './'
 import type { BreadcrumbGenerator } from './'
 import { SubMenuButtonType } from 'src/components/SubMenu'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import {
+  resourceTypeHumanReadable as label,
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 
@@ -308,6 +312,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.teamMemberships,
+            icon: {
+              name: resourceTypeToIcon['team'],
+              bgColor: getColor(resourceTypeToColor['team']),
+            },
             onClick: () => {},
             list: [],
           },
@@ -331,6 +339,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.teamMemberships,
+            icon: {
+              name: resourceTypeToIcon['team'],
+              bgColor: getColor(resourceTypeToColor['team']),
+            },
             onClick: () => {},
             list: [],
           },
@@ -364,6 +376,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.teamMemberships,
+            icon: {
+              name: resourceTypeToIcon['team'],
+              bgColor: getColor(resourceTypeToColor['team']),
+            },
             onClick: () => {},
             list: [],
           },

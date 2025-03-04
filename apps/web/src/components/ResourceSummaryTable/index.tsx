@@ -173,22 +173,6 @@ function ResourceSummaryTable({
                 accept
               </Button>
             </ConditionalComponent>
-            <ConditionalComponent
-              condition={isDefined(actions?.['team-memberships'])}
-            >
-              <Button
-                type="button"
-                typeSize="medium"
-                onClick={() => {
-                  navigateCallback('team-memberships', row.original)
-                }}
-                disabled={
-                  !actions?.['team-memberships'] || row.original.id === 0
-                }
-              >
-                team memberships
-              </Button>
-            </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.invitations)}>
               <Button
                 type="button"

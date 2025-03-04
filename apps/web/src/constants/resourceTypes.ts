@@ -199,7 +199,7 @@ const resourceTypeToColor = {
   'linked-resource': 'purple.275',
   action: 'purple.275',
   target: 'purple.275',
-  'team-membership': 'purple.275',
+  'team-membership': 'fuchsia.600',
   step: 'purple.275',
   child: 'purple.275',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
@@ -232,7 +232,7 @@ const resourceTypeToBackgroundColor = {
   'linked-resource': 'white',
   action: 'white',
   target: 'white',
-  'team-membership': 'white',
+  'team-membership': 'fuchsia.10',
   step: 'white',
   child: 'white',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
