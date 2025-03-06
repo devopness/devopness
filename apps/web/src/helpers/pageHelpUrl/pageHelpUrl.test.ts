@@ -183,8 +183,8 @@ const routeVariations = [
     expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/remove-subscription`,
   },
   {
-    route: '/projects/123/environments/123/servers/123/setup',
-    expectedUrl: `${DOCS_HOMEPAGE}/servers/setup-server`,
+    route: '/projects/123/environments/123/servers/123/connect',
+    expectedUrl: `${DOCS_HOMEPAGE}/servers/connect-server`,
   },
 ]
 

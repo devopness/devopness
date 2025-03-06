@@ -88,7 +88,7 @@ type SafeApiMethod<
  */
 function useResourceActions<
   TResourceType extends ResourceTypePlural,
-  TOperation extends Operation,
+  TOperation extends Exclude<Operation, 'connect'>,
 >(props: {
   environmentId?: number
   resourceId?: number

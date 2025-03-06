@@ -32,7 +32,7 @@ import { servers } from 'src/services/devopness'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isValidAction as isValidId } from 'src/utils/type-guards'
 
 type StepDetails = Omit<StepperDataProps<any>, 'component' | 'validateFields'> &
   Partial<Pick<StepperDataProps<any>, 'validateFields'>>
@@ -114,7 +114,7 @@ function AddServer() {
           provider_name: server.provider_name_human_readable,
         })
 
-        if (isDefined(actionId)) {
+        if (isValidId(actionId)) {
           navigate(
             joinPaths([
               '/',
@@ -134,7 +134,7 @@ function AddServer() {
             String(environmentId) as ':environmentId',
             'servers',
             String(server.id) as ':serverId',
-            'setup',
+            'connect',
           ])
         )
       },

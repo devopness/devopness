@@ -647,8 +647,8 @@ function ResourceDetails() {
       ].includes(resourceData.status)
       if (serverFinishedProcess) return
 
-      const pathToServerSetup = path.join(location.pathname, 'setup')
-      navigate(pathToServerSetup)
+      const pathToServerConnect = path.join(location.pathname, 'connect')
+      navigate(pathToServerConnect)
     }
   }, [
     resourceTypePlural,

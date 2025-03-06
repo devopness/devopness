@@ -34,7 +34,7 @@ const IGNORED_OPERATIONS_ACTIONS_MENU = [
   'delete',
   'provision',
   'check_provisioned',
-  'setup',
+  'connect',
 ] satisfies Operation[] as unknown as TypeGuardReadonlyArray<Operation>
 
 export {

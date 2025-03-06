@@ -185,7 +185,7 @@ const routeVariations = [
     expectedResourceType: 'server',
   },
   {
-    route: '/projects/123/environments/123/servers/123/setup',
+    route: '/projects/123/environments/123/servers/123/connect',
     expectedResourceType: 'server',
   },
   {

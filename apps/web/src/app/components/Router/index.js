@@ -532,8 +532,8 @@ function Router() {
                     },
                     { path: 'servers/add', Component: Servers.New },
                     {
-                      path: 'servers/:serverId/setup',
-                      Component: Servers.Setup,
+                      path: 'servers/:serverId/connect',
+                      Component: Servers.Connect,
                     },
                     { path: 'servers/:serverId/edit', Component: Servers.Edit },
                     { path: 'daemons/add', Component: Daemons.New },

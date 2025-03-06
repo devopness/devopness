@@ -36,7 +36,7 @@ const pathVariations = [
     expected: '..',
   },
   {
-    pathname: '/projects/123/environments/456/servers/789/setup',
+    pathname: '/projects/123/environments/456/servers/789/connect',
     resourceType: 'servers',
     expected: '..',
   },

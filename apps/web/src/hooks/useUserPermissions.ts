@@ -22,7 +22,7 @@ type Operation =
   | 'provision'
   | 'check_provisioned'
   | 'pipeline_change_step_user'
-  | 'setup'
+  | 'connect'
 /**
  * Type of a Permission granted for a Role
  */

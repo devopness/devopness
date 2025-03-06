@@ -86,10 +86,10 @@ type ActionEventParams = {
   }
   /** Dispatched from NoActiveServers page when a user clicks a button to redirect to server creation */
   'Server Add Button Clicked': {}
-  /** Server Manual Setup related events */
-  'Server Setup Connection Server IP Clipboard Button Clicked': {}
-  'Server Setup Connection Command Clipboard Button Clicked': {}
-  'Server Setup Connection Successful': {}
+  /** Self Hosted Server related events */
+  'Server Connect Successful': {
+    id: string | number | undefined
+  }
 }
 
 class Analytics {
