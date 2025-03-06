@@ -105,6 +105,31 @@ export const ReactSelect = styled(Select)`
     color: ${getColor('blue.950')};
   }
 
+  .devopness__multi-value {
+    background-color: ${getColor('indigo.100')};
+    border-radius: 20px;
+    border: 1px solid ${getColor('purple.800')};
+    margin: 2px;
+
+    &__label {
+      color: ${getColor('purple.800')};
+      font-size: 14px;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    &__remove {
+      color: ${getColor('purple.800')};
+      padding: 0 6px;
+      border-radius: 0 20px 20px 0;
+
+      &:hover {
+        background-color: ${getColor('red.500')};
+        color: ${getColor('white')};
+      }
+    }
+  }
+
   .devopness__control {
     box-shadow: none;
 
