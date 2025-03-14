@@ -37,7 +37,7 @@
     "@devopness/sdk-js": "2.157.0",
     "@devopness/ui-react": "2.155.0",
     "@material-ui/core": "^4.12.4",
-    "@melloware/react-logviewer": "~6.1.2",
+    "@melloware/react-logviewer": "~6.2.0",
     "@reach/router": "^1.3.3",
     "@segment/analytics-next": "^1.77.0",
     "animate.css": "^4.1.1",
