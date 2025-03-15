@@ -1,47 +1,45 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import type { SubmitHandler } from 'react-hook-form'
 
 import { useStaticResourceType } from '@hooks/static'
 import path from 'path'
-import type { NavigateFn } from '@reach/router'
+import { useParams } from '@reach/router'
 
 import { ButtonsGrid } from './styled'
 import { joinPaths } from 'src/utils/joinPaths'
 import { parseApiError } from 'src/hooks/useFormError'
 import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import {
+  resourceTypeHumanReadable as label,
+  MAX_RESOURCES_PER_PAGE,
+} from 'src/constants/resourceTypes'
 import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
-import { useEnvironments } from 'src/redux/environments'
 import { useNotifications } from 'src/hooks/notification'
 import Button, { ButtonType } from 'src/components/Button'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import int from 'src/utils/int'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import type { IconType } from 'src/helpers/iconLoader'
-import useEnvironment from 'src/services/hooks/environment'
+import {
+  useEnvironment,
+  useEnvironments,
+} from 'src/services/hooks/environments'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-
-type ArchiveFormProps = {
-  navigate: NavigateFn
-}
+import { RouteParams } from 'src/constants/routes'
+import { isDefined } from 'src/utils/type-guards'
+import { useServers } from 'src/services/hooks/servers'
 
 type ArchiveFormFields = {
   environmentName: string
 }
 
-interface RowData {
-  id: number
-  icon: IconType
-  name: string
-  type: 'server'
-  typeHumanReadable: string
-  actions?: React.ReactNode
-}
+type ArchiveFormParams = Pick<RouteParams, 'projectId' | 'environmentId'>
 
-function ArchiveForm({ navigate }: ArchiveFormProps) {
+function ArchiveForm() {
+  const { navigate } = useLocation()
+  const params = useParams<ArchiveFormParams>()
   const { pagination } = usePagination({
     ignoreUrlParams: true,
   })
@@ -51,32 +49,52 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
   const { triggerNotification, notifyError } = useNotifications()
   const { handleSubmit, register, errors, setError } =
     useForm<ArchiveFormFields>()
-  const { openedEnvironment } = useEnvironments()
-  const isLoading = openedEnvironment.loading
-  const isError = !isLoading && !!openedEnvironment.error
-  const { archive, isArchiving, mutate } = useEnvironment()
+  const {
+    data: environmentList,
+    isError,
+    isLoading,
+  } = useEnvironments({
+    projectId: int(params.projectId),
+  })
+  const {
+    data: environment,
+    archive,
+    isArchiving,
+    mutate,
+  } = useEnvironment(int(params.environmentId))
+  const { data: servers, isLoading: isLoadingServers } = useServers({
+    environmentId: int(params.environmentId),
+    perPage: MAX_RESOURCES_PER_PAGE,
+  })
   const { location } = useLocation()
   const environmentPathname = joinPaths([
     location.pathname as '/projects/:projectId/environments/:environmentId/archive',
     '../',
   ])
-  const environmentName = openedEnvironment.data?.name ?? label.environment
+  const environmentName = environment?.name ?? label.environment
   const shouldShowEnvironmentServersTable =
-    openedEnvironment.data === undefined ||
-    (openedEnvironment.data?.servers.length ?? 0) > 0
-  const servers = (openedEnvironment.data?.servers ?? []).map((server) => ({
-    id: server.id,
-    name: ResourceName({
-      name: server.name,
-      resourceType: `servers`,
-      detailsPageUrl: joinPaths([
-        environmentPathname,
-        `servers` as const,
-        String(server.id) as ':resourceId',
-      ]),
-    }),
-    type: serverTypeHumanReadable,
-  }))
+    !isLoadingServers && servers.length > 0
+  const tableData = useMemo(
+    () =>
+      servers.map((server) => ({
+        id: server.id,
+        name: ResourceName({
+          name: server.name,
+          resourceType: `servers`,
+          detailsPageUrl: joinPaths([
+            environmentPathname,
+            `servers` as const,
+            String(server.id) as ':resourceId',
+          ]),
+        }),
+        type: serverTypeHumanReadable,
+      })) ?? [],
+    [
+      environmentPathname,
+      servers,
+      serverTypeHumanReadable,
+    ]
+  )
 
   const onSubmit: SubmitHandler<ArchiveFormFields> = async ({
     environmentName: inputName,
@@ -88,8 +106,9 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
       })
       return
     }
+
     await archive(
-      int(openedEnvironment.data?.id),
+      int(environment?.id),
       () => {
         triggerNotification({
           resourceType: 'environment',
@@ -105,14 +124,17 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
     )
   }
 
-  if (isError) return <NotFound />
+  if (isError) {
+    return <NotFound />
+  }
 
-  if (isLoading)
+  if (isLoading) {
     return (
       <Container>
         <Loading />
       </Container>
     )
+  }
 
   return (
     <Container>
@@ -122,12 +144,12 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
       />
       <ConditionalComponent condition={shouldShowEnvironmentServersTable}>
         <ResourceSummaryTable
-          data={servers}
+          data={tableData}
           schema={[
             { name: 'name' },
             { name: 'type' },
           ]}
-          isLoading={false}
+          isLoading={isLoadingServers}
           navigateCallback={() => {}}
           pageCount={1}
           pagination={pagination}
@@ -137,7 +159,7 @@ function ArchiveForm({ navigate }: ArchiveFormProps) {
         />
       </ConditionalComponent>
 
-      <ConditionalComponent condition={!!openedEnvironment.data?.name}>
+      <ConditionalComponent condition={isDefined(environmentName)}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Label
             value={

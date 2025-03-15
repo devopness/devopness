@@ -16,7 +16,7 @@ import Steppers from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
-import { useDaemon } from 'src/services/hooks/daemon/daemon'
+import { useDaemon } from 'src/services/hooks/daemons'
 import { useProject } from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -100,7 +100,7 @@ function MutateDaemon() {
         run_as_user: data.run_as_user.value,
         application_id:
           data.application?.value !== 'redirect'
-            ? data.application?.value ?? null
+            ? (data.application?.value ?? null)
             : undefined,
         linked_resources:
           isDefined(linkedResourceType) && isDefined(linkedResourceId)

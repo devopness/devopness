@@ -364,7 +364,7 @@ function Router() {
                 <RouteWrapper
                   path="edit"
                   Component={Teams.Edit}
-                  fallback={<CardLoadEffectGenerator numberOfCards={3} />}
+                  fallback={<ViewDetailsLoading />}
                 />
 
                 <RouteWrapper
@@ -438,7 +438,7 @@ function Router() {
                   <RouteWrapper
                     path="/"
                     Component={Environments.Modules}
-                    fallback={<CardLoadEffectGenerator numberOfCards={8} />}
+                    fallback={<CardLoadEffectGenerator numberOfCards={11} />}
                   />
 
                   <RouteWrapper

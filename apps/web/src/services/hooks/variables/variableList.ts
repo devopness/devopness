@@ -1,4 +1,4 @@
-import type { SdkModels, SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
@@ -11,15 +11,16 @@ import { isResourceTypePlural } from 'src/utils/resourceType'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (
-  _key: string,
   resourceType: string,
   resourceId: number,
-  page?: number
+  page?: number,
+  perPage?: number
 ) =>
   devopnessApi.variables.listVariablesByResourceType(
     resourceId,
     resourceType,
-    page
+    page,
+    perPage
   )
 
 type UseVariablesProps = {
@@ -29,7 +30,11 @@ type UseVariablesProps = {
     | undefined
   resourceId: number | undefined
   page?: number
-  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
+  perPage?: number
+  options?: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >
 }
 
 function useVariables(props?: UseVariablesProps) {
@@ -37,6 +42,7 @@ function useVariables(props?: UseVariablesProps) {
     resourceType: resourceTypePlural,
     resourceId,
     page,
+    perPage,
     options,
   } = props ?? {}
   const resourceType = isResourceTypePlural(resourceTypePlural)
@@ -44,13 +50,15 @@ function useVariables(props?: UseVariablesProps) {
     : resourceTypePlural
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(isDefined(resourceType) && isDefined(resourceId), [
-      `/${resourceType}/${resourceId}/variables?page=${page}`,
       resourceType,
       resourceId,
       page,
+      perPage,
+      `/${resourceType}/${resourceId}/variables?page=${page}&perPage=${perPage}`,
     ]),
     fetcher,
     options
@@ -85,13 +93,15 @@ function useVariables(props?: UseVariablesProps) {
   }
 
   return {
-    data: data?.data ?? [],
-    pageCount: data?.pageCount ?? 0,
-    isSubmitting: isMutating,
-    isLoading: !error && !data,
-    isError: !!error,
-    isValidating,
     add,
+    data: data?.data ?? [],
+    error,
+    isError: !!error,
+    isLoading: !error && !data,
+    isMutating,
+    isSubmitting: isMutating,
+    isValidating,
+    pageCount: data?.pageCount ?? 0,
   }
 }
 

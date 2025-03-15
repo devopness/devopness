@@ -1,32 +1,29 @@
+import { useParams } from '@reach/router'
 import React, { useMemo, useRef } from 'react'
 
 import CardContainer from 'src/components/Container/Card'
+import type {
+  ResourceType,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import {
-  resourceTypePluralToHumanReadablePlural,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
-  formatResourceTypePluralToGetEnvironmentResponse,
   resourceTypeToIcon,
-  formatResourceTypePluralToSingular,
-  environmentResourceTypePluralOptions,
 } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import { CardList } from 'src/pages/Projects/Dashboard'
-import useEnvironment from 'src/services/hooks/environment'
+import { useEnvironment } from 'src/services/hooks/environments'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-interface EnvironmentModulesPageProps {
-  projectId: string
-  environmentId: string
-}
+type EnvironmentModulesParams = Pick<RouteParams, 'projectId' | 'environmentId'>
 
-function EnvironmentModulesPage({
-  projectId,
-  environmentId,
-}: EnvironmentModulesPageProps) {
+function EnvironmentModulesPage() {
+  const params = useParams<EnvironmentModulesParams>()
   const { notifyWarning } = useNotifications()
   const shouldNotify = useRef(true)
   const {
@@ -34,7 +31,7 @@ function EnvironmentModulesPage({
     isLoading,
     isError,
   } = useBreadcrumbState(
-    useEnvironment(int(environmentId), {
+    useEnvironment(int(params.environmentId), {
       revalidateOnFocus: true,
       revalidateIfStale: true,
     })
@@ -52,52 +49,54 @@ function EnvironmentModulesPage({
       joinPaths([
         '/',
         'projects',
-        projectId as ':projectId',
+        params.projectId as ':projectId',
         'environments',
-        environmentId as ':environmentId',
+        params.environmentId as ':environmentId',
       ]),
     [
-      projectId,
-      environmentId,
+      params.projectId,
+      params.environmentId,
     ]
   )
 
   const environmentModules = useMemo(
     () =>
-      environmentResourceTypePluralOptions.map((resourceTypePlural) => {
-        const resourceType =
-          formatResourceTypePluralToSingular(resourceTypePlural)
-        const resourceTypeAccessor =
-          formatResourceTypePluralToGetEnvironmentResponse(resourceTypePlural)
-
-        return {
-          icon: resourceTypeToIcon[resourceType],
-          color: resourceTypeToColor[resourceType],
-          backgroundColor: resourceTypeToBackgroundColor[resourceType],
-          label: resourceTypePluralToHumanReadablePlural[resourceTypePlural],
-          viewUrl: joinPaths([
-            pathToProjectEnvironment,
-            resourceTypePlural,
-          ]),
-          actionButtonUrl: joinPaths([
-            pathToProjectEnvironment,
-            resourceTypePlural,
-            'add',
-          ]),
-          indicator:
-            isDefined(environment) &&
-            isObjectKeyValidator(environment)(resourceTypeAccessor)
-              ? environment[resourceTypeAccessor].length
-              : 0,
-        } as const satisfies React.ComponentPropsWithoutRef<
-          typeof CardList
-        >['data'][number]
-      }),
+      environment?.resource_summary?.map(
+        ({
+          resource_type,
+          resource_type_plural,
+          resource_type_human_readable_plural,
+          summary,
+        }) =>
+          ({
+            icon: resourceTypeToIcon[resource_type as ResourceType],
+            color: resourceTypeToColor[resource_type as ResourceType],
+            backgroundColor:
+              resourceTypeToBackgroundColor[resource_type as ResourceType],
+            label: resource_type_human_readable_plural,
+            viewUrl: joinPaths([
+              pathToProjectEnvironment,
+              resource_type_plural as ResourceTypePlural,
+            ]),
+            actionButtonUrl: joinPaths([
+              pathToProjectEnvironment,
+              resource_type_plural as ResourceTypePlural,
+              'add',
+            ]),
+            indicator: summary.count,
+          }) as const satisfies React.ComponentPropsWithoutRef<
+            typeof CardList
+          >['data'][number]
+      ),
     [
       pathToProjectEnvironment,
       environment,
     ]
   )
+
+  if (!environmentModules) {
+    return <CardLoadEffectGenerator numberOfCards={11} />
+  }
 
   return (
     <CardContainer>

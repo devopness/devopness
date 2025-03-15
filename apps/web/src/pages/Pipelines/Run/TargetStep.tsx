@@ -7,23 +7,23 @@ import { Label, Select, Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
-import type useEnvironment from 'src/services/hooks/environment'
 import type useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
+import { useServers } from 'src/services/hooks/servers'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
 type TargetStepProps = {
   defaultTargets: ReturnType<typeof useResourceLinksByLinkType>['data']
-  environment: ReturnType<typeof useEnvironment>['data']
   environmentUrl: '/projects/:projectId/environments/:environmentId'
   formTitlePrefix: string
+  servers: ReturnType<typeof useServers>['data']
 }
 
 type TargetStepFormData = {
   targets?: UnpackNestedValue<
     OptionProps<
-      | NonNullable<TargetStepProps['environment']>['servers'][number]
+      | ReturnType<typeof useServers>['data'][number]
       | (typeof ADD_NEW_TARGET)['value']
     >[]
   >
@@ -42,16 +42,16 @@ const ADD_NEW_TARGET = buildAddNewResourceTypeOption({
  */
 function TargetStep({
   defaultTargets,
-  environment,
   environmentUrl,
   formTitlePrefix,
+  servers,
 }: TargetStepProps) {
   const { clearErrors, formState, register, setValue } =
     useFormContext<TargetStepFormData>()
 
   const targets = useMemo(
     () => [
-      ...(environment?.servers.map(
+      ...(servers.map(
         (server) =>
           ({
             label: server.name,
@@ -64,7 +64,7 @@ function TargetStep({
       ADD_NEW_TARGET,
     ],
     [
-      environment,
+      servers,
     ]
   )
 

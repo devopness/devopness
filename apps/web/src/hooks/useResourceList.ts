@@ -9,25 +9,27 @@ import { useApplications } from 'src/services/hooks/applications'
 import { useConfigFiles } from 'src/services/hooks/configFiles'
 import { useCredentials } from 'src/services/hooks/credentials'
 import { useCronJobs } from 'src/services/hooks/cronJobs'
-import { useDaemons } from 'src/services/hooks/daemon/daemonList'
+import { useDaemons } from 'src/services/hooks/daemons'
 import { useEnvironments } from 'src/services/hooks/environments'
-import { useNetworks } from 'src/services/hooks/network/networkList'
+import { useNetworks } from 'src/services/hooks/networks'
 import { useNetworkRules } from 'src/services/hooks/networkRules'
-import { usePipelinesByResource as usePipelines } from 'src/services/hooks/pipelinesByResource'
-import { useUserTeamInvitations } from 'src/services/hooks/profileTeamInvitationList'
+import { usePipelinesByResource as usePipelines } from 'src/services/hooks/pipelines'
+import { useUserTeamInvitations } from 'src/services/hooks/userTeamInvitations'
 import { useProjects } from 'src/services/hooks/projects'
 import { useRoles } from 'src/services/hooks/roles'
 import { useServers } from 'src/services/hooks/servers'
 import { useServices } from 'src/services/hooks/services'
 import { useSshKeys } from 'src/services/hooks/sshKeys'
-import { useSslCertificates } from 'src/services/hooks/sslCertificate'
-import { useSubnets } from 'src/services/hooks/subnet'
-import { useTeamInvitations } from 'src/services/hooks/team/teamInvitationList'
-import { useTeams } from 'src/services/hooks/teamList'
-import { useTeamMembers } from 'src/services/hooks/teamMember/teamMemberList'
-import { useTeamMemberships } from 'src/services/hooks/teamMembershipList'
+import { useSslCertificates } from 'src/services/hooks/sslCertificates'
+import { useSubnets } from 'src/services/hooks/subnets'
+import {
+  useTeams,
+  useTeamInvitations,
+  useTeamMembers,
+  useTeamMemberships,
+} from 'src/services/hooks/teams'
 import { useVariables } from 'src/services/hooks/variables'
-import { useVirtualHosts } from 'src/services/hooks/virtualHost'
+import { useVirtualHosts } from 'src/services/hooks/virtualHosts'
 
 type UseResourceListResourceType =
   | ResourceTypePlural
@@ -51,6 +53,7 @@ type UseResourceListProps = {
     | UseResourceListResourceType
     | Omit<string, UseResourceListResourceType>
   page: number | null
+  perPage?: number
   options?: SWRConfiguration<ResourceHook>
   /** Control if the resource list should show archived or active resources, by default shows active resources */
   isArchived?: boolean
@@ -78,6 +81,7 @@ const useResourceList = ({
   teamId,
   networkId,
   page,
+  perPage,
   options,
   isArchived,
 }: UseResourceListProps) => {
@@ -91,6 +95,7 @@ const useResourceList = ({
   const projectsHook = useProjects({
     shouldFetch: !!checkResource(resourceType, 'projects', true),
     page: currentPage,
+    perPage: perPage,
     options: options as NonNullable<
       Parameters<typeof useProjects>[0]
     >['options'],
@@ -98,62 +103,74 @@ const useResourceList = ({
   const applicationsHook = useApplications({
     environmentId: checkResource(resourceType, 'applications', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useApplications>[0]['options'],
   })
   const cronjobsHook = useCronJobs({
     environmentId: checkResource(resourceType, 'cronjobs', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useCronJobs>[0]['options'],
   })
   const daemonsHook = useDaemons({
     environmentId: checkResource(resourceType, 'daemons', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useDaemons>[0]['options'],
   })
   const environmentsHook = useEnvironments({
     projectId: checkResource(resourceType, 'environments', projectId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useEnvironments>[0]['options'],
     getArchivedEnvironments: isArchived,
   })
   const networkRulesHook = useNetworkRules({
     environmentId: checkResource(resourceType, 'network-rules', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useNetworkRules>[0]['options'],
   })
   const rolesHook = useRoles({
     projectId: checkResource(resourceType, 'roles', projectId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useRoles>[0]['options'],
   })
   const serversHook = useServers({
     environmentId: checkResource(resourceType, 'servers', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useServers>[0]['options'],
   })
   const servicesHook = useServices({
     environmentId: checkResource(resourceType, 'services', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useServices>[0]['options'],
   })
   const sshKeysHook = useSshKeys({
     environmentId: checkResource(resourceType, 'ssh-keys', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useSshKeys>[0]['options'],
   })
   const teamsHook = useTeams({
     projectId: checkResource(resourceType, 'teams', projectId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useTeams>[0]['options'],
   })
   const teamInvitationsHook = useTeamInvitations({
     teamId: checkResource(resourceType, 'invitations', teamId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useTeamInvitations>[0]['options'],
   })
   const teamMembersHook = useTeamMembers({
     teamId: checkResource(resourceType, 'members', teamId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useTeamMembers>[0]['options'],
   })
   const teamMembershipsHook = useTeamMemberships({
@@ -163,6 +180,7 @@ const useResourceList = ({
       environmentId
     ),
     page: currentPage,
+    perPage: perPage,
     options: options as NonNullable<
       Parameters<typeof useTeamMemberships>[0]
     >['options'],
@@ -170,6 +188,7 @@ const useResourceList = ({
   const userTeamInvitationsHook = useUserTeamInvitations({
     shouldFetch: !!checkResource(resourceType, 'user-team-invitations', true),
     page: currentPage,
+    perPage: perPage,
     options: options as NonNullable<
       Parameters<typeof useUserTeamInvitations>[0]
     >['options'],
@@ -177,23 +196,27 @@ const useResourceList = ({
   const networksHook = useNetworks({
     environmentId: checkResource(resourceType, 'networks', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useNetworks>[0]['options'],
   })
   const subnetsHook = useSubnets({
     networkId: checkResource(resourceType, 'subnets', networkId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useSubnets>[0]['options'],
   })
   const pipelinesHook = usePipelines({
     resourceType: parentResourceType ?? '',
     resourceId: checkResource(resourceType, 'pipelines', parentResourceId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof usePipelines>[0]['options'],
   })
   const variablesHook = useVariables({
     resourceType: parentResourceType ?? '',
     resourceId: checkResource(resourceType, 'variables', parentResourceId),
     page: currentPage,
+    perPage: perPage,
     options: options as NonNullable<
       Parameters<typeof useVariables>[0]
     >['options'],
@@ -202,6 +225,7 @@ const useResourceList = ({
     resourceType: parentResourceType ?? '',
     resourceId: checkResource(resourceType, 'variables', parentResourceId),
     page: currentPage,
+    perPage: perPage,
     options: options as NonNullable<
       Parameters<typeof useConfigFiles>[0]
     >['options'],
@@ -209,6 +233,7 @@ const useResourceList = ({
   const virtualHostsHook = useVirtualHosts({
     environmentId: checkResource(resourceType, 'virtual-hosts', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useVirtualHosts>[0]['options'],
   })
   const sslCertificatesHook = useSslCertificates({
@@ -218,11 +243,13 @@ const useResourceList = ({
       environmentId
     ),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useSslCertificates>[0]['options'],
   })
   const credentialsHook = useCredentials({
     environmentId: checkResource(resourceType, 'credentials', environmentId),
     page: currentPage,
+    perPage: perPage,
     options: options as Parameters<typeof useCredentials>[0]['options'],
   })
 

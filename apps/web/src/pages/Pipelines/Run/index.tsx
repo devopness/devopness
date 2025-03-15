@@ -21,6 +21,7 @@ import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   ALLOWED_TARGET_RESOURCE_TYPES,
+  MAX_RESOURCES_PER_PAGE,
   resourceTypeHumanReadable,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
@@ -31,7 +32,6 @@ import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { BannerNotFoundContent as BannerNotFound } from 'src/router/templates/BannerNotFound'
-import useEnvironment from 'src/services/hooks/environment'
 import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import { useRepositoryByApplication } from 'src/services/hooks/repositoryByApplication'
 import { useResourceActions } from 'src/services/hooks/resourceActions'
@@ -45,6 +45,7 @@ import {
   isObjectKeyValidator,
   isValidAction,
 } from 'src/utils/type-guards'
+import { useServers } from 'src/services/hooks/servers'
 
 type RunPipelinePageProps = Pick<
   RouteParams,
@@ -351,9 +352,10 @@ function RunPipeline() {
       ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type)
     )
   const shouldShowTargetsStep = canHaveTargetServers
-  const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
-    shouldShowTargetsStep ? int(environmentId) : undefined
-  )
+  const { data: servers, isLoading: isLoadingServers } = useServers({
+    environmentId: shouldShowTargetsStep ? int(environmentId) : undefined,
+    perPage: MAX_RESOURCES_PER_PAGE,
+  })
   const { data: resourceLinks, isLoading: isLoadingResourceLinks } =
     useResourceLinksByLinkType({
       resourceType: pipelineResourceTypePlural,
@@ -403,9 +405,9 @@ function RunPipeline() {
           component: (
             <TargetStep
               defaultTargets={defaultTargets}
-              environment={environment}
               environmentUrl={environmentUrl}
               formTitlePrefix={formSharedTitle}
+              servers={servers}
             />
           ),
           validateFields: [
@@ -432,8 +434,8 @@ function RunPipeline() {
   const isLoading =
     isLoadingStaticResourceType ||
     isLoadingResourcePipelines ||
-    (shouldShowTargetsStep && isLoadingEnvironment) ||
-    (shouldShowTargetsStep && isLoadingResourceLinks)
+    (shouldShowTargetsStep && isLoadingResourceLinks) ||
+    (shouldShowTargetsStep && isLoadingServers)
 
   if (isLoading) {
     return (

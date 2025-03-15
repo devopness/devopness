@@ -1,0 +1,63 @@
+import '@testing-library/jest-dom'
+import { renderHook } from '@testing-library/react-hooks'
+import useSWR from 'swr'
+
+import { useProjects } from './projectList'
+
+jest.mock('swr')
+
+const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
+
+describe('useProjects', () => {
+  const mockData = {
+    data: [
+      {
+        id: 1,
+        name: 'Test Project',
+      },
+    ],
+    pageCount: 1,
+  }
+
+  it('should return projects data successfully', () => {
+    useSWRMock.mockReturnValue({
+      data: mockData,
+      error: undefined,
+      isValidating: false,
+      mutate: jest.fn(),
+    })
+
+    const { result } = renderHook(() => useProjects({ page: 1, perPage: 10 }))
+
+    expect(result.current.data).toHaveLength(1)
+    expect(result.current.data[0].name).toBe('Test Project')
+  })
+
+  it('should not fetch when shouldFetch is false', () => {
+    useSWRMock.mockReturnValue({
+      data: undefined,
+      error: undefined,
+      isValidating: false,
+      mutate: jest.fn(),
+    })
+    const { result } = renderHook(() => useProjects({ shouldFetch: false }))
+
+    expect(result.current.data).toHaveLength(0)
+    expect(result.current.isLoading).toBeTruthy()
+  })
+
+  it('should handle error state', () => {
+    const mockError = { message: 'Failed to fetch', status: 500 }
+    useSWRMock.mockReturnValue({
+      data: undefined,
+      error: mockError,
+      isValidating: false,
+      mutate: jest.fn(),
+    })
+
+    const { result } = renderHook(() => useProjects())
+
+    expect(result.current.error).toBe(mockError)
+    expect(result.current.isError).toBeTruthy()
+  })
+})

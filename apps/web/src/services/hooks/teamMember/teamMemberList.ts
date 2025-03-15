@@ -1,39 +1,4 @@
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
-import devopnessApi from 'src/services/devopness/api'
-import { handleFetchSWR } from 'src/utils/handleFetchSWR'
-import { isDefined } from 'src/utils/type-guards'
-
-const fetcher = (_key: string, teamId: number, page?: number) =>
-  devopnessApi.teams.members.listTeamMembers(teamId, page)
-
-type UseTeamMembersProps = {
-  teamId: number | undefined
-  page?: number
-  options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
-}
-
-function useTeamMembers({ teamId, page, options = {} }: UseTeamMembersProps) {
-  const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>
-  >(
-    handleFetchSWR(isDefined(teamId), [
-      `/teams/${teamId}?page=${page}`,
-      teamId,
-      page,
-    ]),
-    fetcher,
-    options
-  )
-
-  return {
-    data: data?.data ?? [],
-    pageCount: data?.pageCount ?? 0,
-    isLoading: !error && !data,
-    isError: !!error,
-    isValidating,
-  }
-}
-
-export { useTeamMembers }
+/**
+ * @deprecated Please use `useTeamMembers` from `src/services/hooks/teams`
+ */
+export { useTeamMembers } from 'src/services/hooks/teams'

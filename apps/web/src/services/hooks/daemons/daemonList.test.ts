@@ -51,8 +51,8 @@ describe('Daemon', () => {
       useDaemons({ environmentId: 1 })
     )
 
-    expect(daemonList.current.error.message).toBe('Internal server error')
-    expect(daemonList.current.error.status).toBe(500)
+    expect(daemonList.current.error?.message).toBe('Internal server error')
+    expect(daemonList.current.error?.status).toBe(500)
     expect(daemonList.current.isError).toBeTruthy()
     expect(daemonList.current.isLoading).toBeFalsy()
     expect(daemonList.current.data.length).toBe(0)

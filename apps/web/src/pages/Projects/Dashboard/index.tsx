@@ -4,10 +4,12 @@ import { useParams } from '@reach/router'
 
 import Card from 'src/components/Card'
 import CardContainer from 'src/components/Container/Card'
-import type { DevopnessResourceTypePlural } from 'src/constants/resourceTypes'
+import type {
+  DevopnessResourceTypePlural,
+  ResourceType,
+  ResourceTypePlural,
+} from 'src/constants/resourceTypes'
 import {
-  formatResourceTypePluralToSingular,
-  resourceTypePluralToHumanReadablePlural,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -21,15 +23,9 @@ import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 
 type ProjectDashboardParams = Pick<RouteParams, 'projectId'>
-
-const PROJECT_MODULES = [
-  'environments',
-  'teams',
-  'roles',
-] as const satisfies DevopnessResourceTypePlural[]
 
 const ICON_SIZE = 16
 
@@ -105,31 +101,30 @@ function ProjectDashboard() {
 
   const modulesData = useMemo(
     () =>
-      PROJECT_MODULES.map((moduleName) => ({
-        label: resourceTypePluralToHumanReadablePlural[moduleName],
-        color:
-          resourceTypeToColor[formatResourceTypePluralToSingular(moduleName)],
-        backgroundColor:
-          resourceTypeToBackgroundColor[
-            formatResourceTypePluralToSingular(moduleName)
-          ],
-        icon: resourceTypeToIcon[
-          formatResourceTypePluralToSingular(moduleName)
-        ],
-        actionButtonUrl: joinPaths([
-          basePath,
-          moduleName,
-          'add',
-        ]),
-        viewUrl: joinPaths([
-          basePath,
-          moduleName,
-        ]),
-        indicator:
-          isDefined(project) && isObjectKeyValidator(project)(moduleName)
-            ? project[moduleName].length
-            : 0,
-      })),
+      project?.resource_summary?.map(
+        ({
+          resource_type,
+          resource_type_plural,
+          resource_type_human_readable_plural,
+          summary,
+        }) => ({
+          label: resource_type_human_readable_plural,
+          color: resourceTypeToColor[resource_type as ResourceType],
+          backgroundColor:
+            resourceTypeToBackgroundColor[resource_type as ResourceType],
+          icon: resourceTypeToIcon[resource_type as ResourceType],
+          actionButtonUrl: joinPaths([
+            basePath,
+            resource_type_plural as ResourceTypePlural,
+            'add',
+          ]),
+          viewUrl: joinPaths([
+            basePath,
+            resource_type_plural as ResourceTypePlural,
+          ]),
+          indicator: summary.count,
+        })
+      ),
     [
       basePath,
       project,
@@ -145,6 +140,10 @@ function ProjectDashboard() {
         ])}
       />
     )
+  }
+
+  if (!modulesData) {
+    return <CardLoadEffectGenerator numberOfCards={3} />
   }
 
   return (

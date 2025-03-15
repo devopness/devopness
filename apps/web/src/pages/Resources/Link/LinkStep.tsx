@@ -5,18 +5,15 @@ import { useParams } from '@reach/router'
 
 import { Text, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
-import type {
-  ResourceTypePlural,
-  formatResourceTypePluralToGetEnvironmentResponse,
-} from 'src/constants/resourceTypes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
-import type { useEnvironment } from 'src/services/hooks/environment'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { getResourceName } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
+import type { useResourceList } from 'src/hooks/useResourceList'
 
 type LinkStepFormData = {
   resource: OptionProps<number | 'redirect'>
@@ -26,12 +23,10 @@ type LinkStepProps = {
   resourceTypePlural: ResourceTypePlural
   resourceTypeToBeLinkedPlural: ResourceTypePlural
   resourceName: ReturnType<typeof getResourceName>
-  resourceToBeLinkedList: NonNullable<
-    ReturnType<typeof useEnvironment>['data']
-  >[Exclude<
-    ReturnType<typeof formatResourceTypePluralToGetEnvironmentResponse>,
+  resourceToBeLinkedList: ReturnType<typeof useResourceList>[Exclude<
+    ResourceTypePlural,
     'subnets'
-  >]
+  >]['data']
 }
 
 function LinkStep({

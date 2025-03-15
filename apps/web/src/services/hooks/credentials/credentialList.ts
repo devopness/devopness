@@ -8,11 +8,10 @@ import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (
   parentResourceId: number,
-  page: number,
-  perPage: number,
+  page?: number,
+  perPage?: number,
   provider?: string,
-  type?: string,
-  _key?: string
+  type?: string
 ) =>
   devopnessApi.environments.credentials.listEnvironmentCredentials(
     parentResourceId,
@@ -63,10 +62,11 @@ function useCredentials({
 
   return {
     data: data?.data ?? [],
-    pageCount: data?.pageCount ?? 0,
-    isLoading: !error && !data,
+    error,
     isError: !!error,
+    isLoading: !error && !data,
     isValidating,
+    pageCount: data?.pageCount ?? 0,
   }
 }
 

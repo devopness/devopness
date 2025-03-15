@@ -446,6 +446,17 @@ const resourceTypeHumanReadable = (
     typeof IRREGULAR_PLURALS_HUMAN_READABLE
 )
 
+/**
+ * Maximum number of resources per page
+ *
+ * > "By default 20 items are returned per page.
+ * > A custom page size up to 100 can be set
+ * > with the per_page parameter"
+ *
+ * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Responses | Pagination}
+ */
+const MAX_RESOURCES_PER_PAGE = 100
+
 const SELF_HOSTED_SERVER_ICON_COLOR = 'gray.615' as const satisfies Color
 
 export type {
@@ -470,5 +481,6 @@ export {
   resourceTypePluralToSettingsList,
   resourceTypePluralWithEditDisabled,
   environmentResourceTypePluralOptions,
+  MAX_RESOURCES_PER_PAGE,
   SELF_HOSTED_SERVER_ICON_COLOR,
 }

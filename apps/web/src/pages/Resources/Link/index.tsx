@@ -13,10 +13,10 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToSingular,
-  formatResourceTypePluralToGetEnvironmentResponse,
   formatResourceTypePluralToHumanReadable,
   resourceTypeToIcon,
   resourceTypePluralToHumanReadablePlural,
+  MAX_RESOURCES_PER_PAGE,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -27,13 +27,14 @@ import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
-import { useEnvironment } from 'src/services/hooks/environment'
+import { useEnvironment } from 'src/services/hooks/environments'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { useResourceList } from 'src/hooks/useResourceList'
 
 type LinkResourcePageParams = Pick<
   RouteParams,
@@ -73,6 +74,28 @@ function LinkResource() {
     resourceTypePlural: resourceTypePlural ?? '',
     resourceId: int(params.resourceId),
   })
+  const {
+    data: resourceToBeLinkedList,
+    isLoading: isLoadingResourceToBeLinkedList,
+  } = useResourceList({
+    /**
+     * TODO: Remove this check after subnets are moved to environment resource type,
+     * instead of being a network subresource type
+     */
+    resourceType:
+      isResourceTypePlural(resourceTypeToBeLinkedPlural) &&
+      resourceTypeToBeLinkedPlural !== 'subnets'
+        ? resourceTypeToBeLinkedPlural
+        : '',
+    environmentId: int(params.environmentId),
+    page: 1,
+    perPage: MAX_RESOURCES_PER_PAGE,
+  })[
+    resourceTypeToBeLinkedPlural as Exclude<
+      NonNullable<typeof resourceTypeToBeLinkedPlural>,
+      'subnets'
+    >
+  ]
   const { data: environment, isLoading: isLoadingEnvironment } = useEnvironment(
     int(params.environmentId)
   )
@@ -134,7 +157,8 @@ function LinkResource() {
     isLoadingUserPermissions ||
     isLoadingResourceData ||
     isLoadingStaticData ||
-    isLoadingEnvironment
+    isLoadingEnvironment ||
+    isLoadingResourceToBeLinkedList
 
   if (isLoading) {
     return (
@@ -243,19 +267,6 @@ function LinkResource() {
   const onCancel = () => navigate(pathToRedirect)
 
   const resourceName = getResourceName(resourceData)
-  const resourceTypeToBeLinkedEnvironmentKey = isResourceTypePlural(
-    resourceTypeToBeLinkedPlural
-  )
-    ? formatResourceTypePluralToGetEnvironmentResponse(
-        resourceTypeToBeLinkedPlural
-      )
-    : undefined
-  const resourceToBeLinkedList =
-    isDefined(environment) &&
-    isDefined(resourceTypeToBeLinkedEnvironmentKey) &&
-    isObjectKeyValidator(environment)(resourceTypeToBeLinkedEnvironmentKey)
-      ? environment[resourceTypeToBeLinkedEnvironmentKey]
-      : []
 
   const steppers: StepperDataProps<LinkResourceFormData>[] = [
     {
