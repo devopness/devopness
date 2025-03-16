@@ -1,19 +1,24 @@
 import React from 'react'
 
 import CardLoading from 'src/components/Card/Loading'
-import CardContainer from 'src/components/Container/Card'
+import {
+  StyledCardListContainer,
+  StyledGrid,
+} from 'src/pages/Projects/Dashboard/styled'
 
 interface CardLoadProps {
   numberOfCards: number
 }
 export function CardLoadEffectGenerator({ numberOfCards }: CardLoadProps) {
   return (
-    <CardContainer>
-      {[
-        Array.from(Array(numberOfCards)).map((_, index) => (
-          <CardLoading key={index} />
-        )),
-      ]}
-    </CardContainer>
+    <StyledCardListContainer>
+      <StyledGrid>
+        {[
+          Array.from(Array(numberOfCards)).map((_, index) => (
+            <CardLoading key={index} />
+          )),
+        ]}
+      </StyledGrid>
+    </StyledCardListContainer>
   )
 }

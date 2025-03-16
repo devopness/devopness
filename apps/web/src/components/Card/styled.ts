@@ -1,63 +1,11 @@
-import styled, { css } from 'styled-components'
-import { getColor, getFont } from '../../helpers/theme'
-import { CardProps } from '.'
+import styled from 'styled-components'
 
-interface HeaderProps {
-  headerBackgroundColor: string | undefined
-  headerBorderBottomColor?: string
-}
+import { getColor, getFont } from '@devopness/ui-react'
+import type { CardProps } from '.'
 
-interface IndicatorProps {
-  visible?: boolean
-}
-interface GridProps {
-  singleLineGrid?: boolean
-}
-
-interface AvatarWrapperProps {
-  avatarWrapperBackgroundColor: string
-}
-
-interface IconAddProps {
-  visible: boolean
-}
-
-const ellipsisStyle = css`
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-`
-
-const twoLineGrid = css`
-  width: 100%;
-  display: grid;
-  grid-template-columns: 36px calc(100% - 85px) 20px;
-  grid-template-rows: 18px 18px;
-  grid-template-areas:
-    'icon title indicator'
-    'icon subtitle subtitle';
-  grid-gap: 0 15px;
-  color: ${getColor('gray.615')};
-`
-
-const singleLineGrid = css`
-  width: 100%;
-  display: grid;
-  grid-template-columns: 36px calc(100% - 85px) 20px;
-  grid-template-rows: 36px;
-  grid-template-areas: 'icon title indicator';
-  grid-gap: 0 15px;
-  align-items: center;
-  color: ${getColor('gray.615')};
-`
-
-export const EllipsisColor = styled.div`
-  color: ${getColor('blue.950')};
-`
-
-export const Container = styled.div`
+const StyledContainer = styled.div`
   display: flex;
-  height: 105px;
+  min-height: 105px;
   width: relative;
   border-radius: 10px;
   border: 1px solid ${getColor('slate.300')};
@@ -69,98 +17,141 @@ export const Container = styled.div`
   align-items: center;
 `
 
-export const AvatarWrapper = styled.div<AvatarWrapperProps>`
-  min-width: 36px;
-  min-height: 36px;
-  max-width: 36px;
-  max-height: 36px;
-  display: flex;
-  justify-content: center;
+const StyledAvatar = styled.div<NonNullable<CardProps['avatarProps']>>`
   align-items: center;
-  box-sizing: border-box;
-  grid-area: icon;
+  background-color: ${({ backgroundColor }) => getColor(backgroundColor)};
   border-radius: 5px;
-  background-color: ${(props) => props.avatarWrapperBackgroundColor};
+  box-sizing: border-box;
+  display: flex;
+  grid-area: icon;
+  justify-content: center;
+  height: 36px;
+  width: 36px;
 `
 
-export const Title = styled.span`
-  font-size: 16px;
-  font-weight: bold;
+const StyledTitle = styled.span`
   color: ${getColor('blue.950')};
-  grid-area: title;
-  ${ellipsisStyle}
-`
-
-export const Grid = styled.div<GridProps>`
-  ${(props) => (props?.singleLineGrid ? singleLineGrid : twoLineGrid)}
-`
-
-export const Indicator = styled.span<IndicatorProps>`
   font-size: 16px;
   font-weight: bold;
-  color: ${({ color }) => color ?? getColor('blue.950')};
-  text-align: right;
-  grid-area: indicator;
-  visibility: ${(props) => (props.visible ? 'visible' : 'hidden')};
+  grid-area: title;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `
 
-export const Subtitle = styled.span`
-  font-size: 13px;
+const StyledSubtitle = styled.span`
   color: ${getColor('gray.615')};
-  max-width: calc(100% - 20px);
+  font-size: 13px;
   grid-area: subtitle;
-  ${ellipsisStyle}
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `
 
-export const Header = styled.div<HeaderProps>`
-  display: flex;
-  align-items: start;
-  flex-direction: row;
-  height: 63px;
-  max-height: 63px;
-  width: 100%;
-  max-width: 100%;
-  padding: 14px 15px 0 15px;
-  box-sizing: border-box;
-  ${({ headerBackgroundColor, headerBorderBottomColor }) => css`
-    background-color: ${headerBackgroundColor
-      ? headerBackgroundColor
-      : 'transparent'};
-    border-bottom: 1px solid
-      ${headerBorderBottomColor
-        ? headerBorderBottomColor
-        : getColor('slate.300')};
-  `}
+const StyledIndicator = styled.span`
+  color: ${getColor('blue.950')};
+  font-size: 16px;
+  font-weight: bold;
+  grid-area: indicator;
+  text-align: right;
 `
 
-export const Footer = styled.div<Pick<CardProps, 'showActionButton'>>`
-  display: flex;
-  flex-direction: row;
+const StyledHeader = styled.div<NonNullable<CardProps['headerProps']>>`
   align-items: center;
-  justify-content: ${({ showActionButton }) =>
-    showActionButton ? 'space-between' : 'end'};
-  height: 42px;
-  max-width: 100%;
-  width: 100%;
-  padding: 15px 0 15px 15px;
+  background-color: ${({ backgroundColor }) =>
+    getColor(backgroundColor ?? 'transparent')};
+  border-bottom: 1px solid
+    ${({ borderBottomColor }) => getColor(borderBottomColor ?? 'slate.300')};
   box-sizing: border-box;
+  color: ${getColor('gray.615')};
+  display: grid;
+  grid-gap: 0 15px;
+  grid-template-areas: 'icon title indicator';
+  grid-template-columns: 36px calc(100% - 85px) 20px;
+  grid-template-rows: 36px;
+  height: 63px;
+  padding: 14px 15px 0 15px;
+  width: 100%;
 `
 
-export const IconContent = styled.span<IconAddProps>`
-  cursor: pointer;
-  transition: filter 0.3s;
-  width: 20px;
-  height: 20px;
-  display: ${(props) => (props.visible !== false ? 'block' : 'none')};
+const StyledFooter = styled.div<{
+  showBorder?: boolean
+}>`
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  height: 42px;
+  justify-content: center;
+  max-width: 100%;
+  padding-bottom: 15px;
+  padding-left: 15px;
+  padding-right: 0;
+  padding-top: 15px;
+  width: 100%;
 
-  &:hover {
-    filter: brightness(75%);
+  border-top: ${({ showBorder }) =>
+    showBorder ? `1px solid ${getColor('slate.300')}` : 'none'};
+
+  /**
+   * When the footer has only one child, add a hover effect to footer
+   */
+  &:has(*:only-child) {
+    padding-left: 0;
+
+    &:hover {
+      background-color: ${getColor('indigo.10')};
+    }
+  }
+
+  /* If there are 2 or more direct children, use space-between */
+  &:has(:nth-child(2)) {
+    justify-content: space-between;
+    /**
+     * The padding-left/right should be the same as StyledHeader's padding-left/right
+     */
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  /* When there's only one child, make it fill the entire row */
+  > *:only-child {
+    width: 100%;
+
+    /**
+     * When the child is a link, make it fill the entire row
+     *
+     * Remember that the private link component is nested twice
+     * (one for the RouterLink and one for the visible HTML Anchor)
+     */
+    & > a > a {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
   }
 `
 
-export const LetterAvatar = styled.span`
+const StyledFooterLabel = styled.span`
+  text-transform: uppercase;
+`
+
+const StyledLetterAvatar = styled.span`
   font-size: 23px;
   font-weight: 700;
   font-family: ${getFont('roboto')};
   color: ${getColor('blue.950')};
 `
+
+export {
+  StyledAvatar,
+  StyledContainer,
+  StyledFooter,
+  StyledFooterLabel,
+  StyledHeader,
+  StyledIndicator,
+  StyledLetterAvatar,
+  StyledSubtitle,
+  StyledTitle,
+}

@@ -5,11 +5,9 @@ const Dashboard = lazy(() =>
 )
 const Edit = lazy(() => import('./Edit'))
 const New = lazy(() => import('./New'))
-const Summary = lazy(() => import('./Summary'))
 
 export default {
   Dashboard,
   Edit,
   New,
-  Summary,
 }

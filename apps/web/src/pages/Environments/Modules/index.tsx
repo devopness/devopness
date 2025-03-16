@@ -1,7 +1,7 @@
-import { useParams } from '@reach/router'
 import React, { useMemo, useRef } from 'react'
 
-import CardContainer from 'src/components/Container/Card'
+import { useParams } from '@reach/router'
+
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -12,10 +12,10 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
-import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
-import { CardList } from 'src/pages/Projects/Dashboard'
+import type { CardListProps } from 'src/pages/Projects/Dashboard/CardList'
+import { CardContent, CardList } from 'src/pages/Projects/Dashboard/CardList'
 import { useEnvironment } from 'src/services/hooks/environments'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -69,43 +69,56 @@ function EnvironmentModulesPage() {
           summary,
         }) =>
           ({
-            icon: resourceTypeToIcon[resource_type as ResourceType],
-            color: resourceTypeToColor[resource_type as ResourceType],
             backgroundColor:
               resourceTypeToBackgroundColor[resource_type as ResourceType],
-            label: resource_type_human_readable_plural,
-            viewUrl: joinPaths([
-              pathToProjectEnvironment,
-              resource_type_plural as ResourceTypePlural,
-            ]),
-            actionButtonUrl: joinPaths([
-              pathToProjectEnvironment,
-              resource_type_plural as ResourceTypePlural,
-              'add',
-            ]),
+            children: (
+              <CardContent
+                basePath={joinPaths([
+                  pathToProjectEnvironment,
+                  resource_type_plural as ResourceTypePlural,
+                ])}
+                parentResourceId={params.environmentId}
+                resourceTypePlural={resource_type_plural as ResourceTypePlural}
+              />
+            ),
+            color: resourceTypeToColor[resource_type as ResourceType],
+            footer: [
+              {
+                label: {
+                  content: 'view all',
+                  style: {
+                    fontSize: '0.813rem',
+                  },
+                },
+                url: joinPaths([
+                  pathToProjectEnvironment,
+                  resource_type_plural as ResourceTypePlural,
+                ]),
+              },
+            ],
+            icon: resourceTypeToIcon[resource_type as ResourceType],
             indicator: summary.count,
-          }) as const satisfies React.ComponentPropsWithoutRef<
-            typeof CardList
-          >['data'][number]
-      ),
+            label: resource_type_human_readable_plural,
+            url: joinPaths([
+              pathToProjectEnvironment,
+              resource_type_plural as ResourceTypePlural,
+            ]),
+          }) as const satisfies CardListProps['data'][number]
+      ) ?? [],
     [
-      pathToProjectEnvironment,
       environment,
+      params.environmentId,
+      pathToProjectEnvironment,
     ]
   )
 
-  if (!environmentModules) {
-    return <CardLoadEffectGenerator numberOfCards={11} />
-  }
-
   return (
-    <CardContainer>
-      <CardList
-        data={environmentModules}
-        isLoading={isLoading}
-        isError={isError}
-      />
-    </CardContainer>
+    <CardList
+      data={environmentModules}
+      isLoading={isLoading}
+      isError={isError}
+      loadingCardsCount={11}
+    />
   )
 }
 
