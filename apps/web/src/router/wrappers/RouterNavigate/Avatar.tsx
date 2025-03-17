@@ -15,18 +15,20 @@ function Avatar() {
 
   const options: DropdownOption[] = [
     {
-      label: 'Teams invitations',
       icon: { name: 'riTeamLine' },
+      label: 'Teams invitations',
       onClick: () => navigate('/profile/teams/invitations'),
+      url: '/profile/teams/invitations',
     },
     {
-      label: 'Billing & plans',
       icon: { name: 'aiOutlineDollarCircle' },
+      label: 'Billing & plans',
       onClick: () => navigate('/profile/billing'),
+      url: '/profile/billing',
     },
     {
-      label: 'Sign out',
       icon: { name: 'logout' },
+      label: 'Sign out',
       onClick: () => logout({ logoutType: LogoutType.UserInitiated }),
     },
   ]
