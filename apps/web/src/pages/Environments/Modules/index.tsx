@@ -61,50 +61,61 @@ function EnvironmentModulesPage() {
 
   const environmentModules = useMemo(
     () =>
-      environment?.resource_summary?.map(
-        ({
-          resource_type,
-          resource_type_plural,
-          resource_type_human_readable_plural,
-          summary,
-        }) =>
+      environment?.resource_summary
+        ?.filter(
+          /**
+           * Disable team-membership module on environment details view
+           *
+           * Otherwise, it would be included as a environment module card
+           */
+          ({ resource_type }) => resource_type !== 'team-membership'
+        )
+        .map(
           ({
-            backgroundColor:
-              resourceTypeToBackgroundColor[resource_type as ResourceType],
-            children: (
-              <CardContent
-                basePath={joinPaths([
-                  pathToProjectEnvironment,
-                  resource_type_plural as ResourceTypePlural,
-                ])}
-                parentResourceId={params.environmentId}
-                resourceTypePlural={resource_type_plural as ResourceTypePlural}
-              />
-            ),
-            color: resourceTypeToColor[resource_type as ResourceType],
-            footer: [
-              {
-                label: {
-                  content: 'view all',
-                  style: {
-                    fontSize: '0.813rem',
+            resource_type,
+            resource_type_plural,
+            resource_type_human_readable_plural,
+            summary,
+          }) =>
+            ({
+              backgroundColor:
+                resourceTypeToBackgroundColor[resource_type as ResourceType],
+              children: (
+                <CardContent
+                  basePath={joinPaths([
+                    pathToProjectEnvironment,
+                    resource_type_plural as ResourceTypePlural,
+                  ])}
+                  parentResourceId={params.environmentId}
+                  resourceTypePlural={
+                    resource_type_plural as ResourceTypePlural
+                  }
+                />
+              ),
+              color: resourceTypeToColor[resource_type as ResourceType],
+              footer: [
+                {
+                  label: {
+                    content: 'view all',
+                    style: {
+                      fontSize: '0.813rem',
+                    },
                   },
+                  url: joinPaths([
+                    pathToProjectEnvironment,
+                    resource_type_plural as ResourceTypePlural,
+                  ]),
                 },
-                url: joinPaths([
-                  pathToProjectEnvironment,
-                  resource_type_plural as ResourceTypePlural,
-                ]),
-              },
-            ],
-            icon: resourceTypeToIcon[resource_type as ResourceType],
-            indicator: summary.count,
-            label: resource_type_human_readable_plural,
-            url: joinPaths([
-              pathToProjectEnvironment,
-              resource_type_plural as ResourceTypePlural,
-            ]),
-          }) as const satisfies CardListProps['data'][number]
-      ) ?? [],
+              ],
+              icon: resourceTypeToIcon[resource_type as ResourceType],
+              indicator: summary.count,
+              label: resource_type_human_readable_plural,
+              url: joinPaths([
+                pathToProjectEnvironment,
+                resource_type_plural as ResourceTypePlural,
+              ]),
+            }) as const satisfies CardListProps['data'][number]
+        ) ?? [],
     [
       environment,
       params.environmentId,

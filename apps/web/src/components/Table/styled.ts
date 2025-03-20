@@ -255,9 +255,12 @@ export const ButtonWrapper = styled.div`
   width: 100%;
 `
 
-export const TableCellWrapper = styled.div`
+export const TableCellWrapper = styled.div<{
+  alignColumn?: 'left' | 'center' | 'right'
+}>`
   display: flex;
   align-items: center;
+  justify-content: ${(props) => props.alignColumn ?? 'left'};
 `
 
 export const TableCellValue = styled.div<{

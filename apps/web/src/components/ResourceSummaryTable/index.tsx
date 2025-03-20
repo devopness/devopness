@@ -19,6 +19,8 @@ import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
+import { getTextContent } from 'src/utils/getTextContent'
+import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
 
 const ACTION_ICON_SIZE = 18
@@ -37,7 +39,7 @@ function generateLoadingSkeleton({
   return data.map(
     ({ accessor, Header }) =>
       ({
-        name: typeof Header === 'function' ? '' : String(Header),
+        name: typeof Header === 'function' ? '' : getTextContent(Header),
         rowVariation:
           accessor !== 'actions'
             ? RowVariation.BAR_EFFECT
@@ -67,18 +69,38 @@ function ResourceSummaryTable({
 }: ResourceSummaryTableProps) {
   const columns = (
     [
-      ...schema.map(({ name, header }) => ({
+      ...schema.map(({ alignColumn, name, header, tooltip }) => ({
         accessor: name,
-        Header: header,
+        alignColumn,
+        Header: !isDefined(tooltip) ? (
+          header
+        ) : (
+          <>
+            <span>{header}</span>
+            <Tooltip
+              title={tooltip}
+              placement="right-start"
+              styles={{
+                color: getColor('white'),
+              }}
+              style={{
+                padding: '0 2px',
+                height: '1rem',
+              }}
+            >
+              <QuestionIcon />
+            </Tooltip>
+          </>
+        ),
         Cell: ({ value }: any) => {
           if (!isDefined(value)) return <>{EMPTY_CONTENT}</>
 
           return (
             <Tooltip
+              enableOnlyWithEllipsisPoints
               title={
                 <StyledTooltipTextWrapper>{value}</StyledTooltipTextWrapper>
               }
-              enableOnlyWithEllipsisPoints
             >
               {value}
             </Tooltip>

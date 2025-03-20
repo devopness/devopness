@@ -1,3 +1,4 @@
+/* eslint-disable import/group-exports */
 import type {
   UseColumnOrderInstanceProps,
   UseColumnOrderState,
@@ -171,6 +172,7 @@ declare module 'react-table' {
       lineHoverColor?: string
     }
   }
+
   export interface Row<
     D extends Record<string, unknown> = Record<string, unknown>,
   > extends UseExpandedRowProps<D>,
@@ -178,5 +180,15 @@ declare module 'react-table' {
       UseRowSelectRowProps<D>,
       UseRowStateRowProps<D> {
     original: RowOriginalProps<D>
+  }
+
+  export interface ColumnInstance<D extends object = {}>
+    extends Omit<ColumnInterface<D>, 'id'>,
+      ColumnInterfaceBasedOnValue<D>,
+      UseTableColumnProps<D> {
+    /**
+     * Align column to the left, center or right
+     */
+    alignColumn?: 'left' | 'center' | 'right'
   }
 }

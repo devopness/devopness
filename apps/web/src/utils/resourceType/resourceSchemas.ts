@@ -3,6 +3,7 @@ import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { resourceDataToDetails } from 'src/pages/Resources/Details/helpers'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
 
@@ -24,8 +25,16 @@ const RESOURCE_SCHEMAS = {
   environments: [
     { name: 'name' },
     { name: 'type_human_readable', header: 'type' },
+    {
+      alignColumn: 'right',
+      name: 'team-memberships',
+      header: 'teams',
+      tooltip: `
+        Number of ${label.teams} in the ${label.environment}.
+        Click to view all ${label.teams}.
+      `,
+    },
     { name: 'description' },
-    { name: 'teams_count', header: 'teams' },
   ],
   teams: [
     { name: 'name' },

@@ -92,7 +92,9 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                   {...headerGroup.getHeaderProps()}
                   {...(isIndented && i === 0 ? { colSpan: 2 } : {})}
                 >
-                  {headerGroup.render('Header')}
+                  <TableCellWrapper alignColumn={headerGroup.alignColumn}>
+                    {headerGroup.render('Header')}
+                  </TableCellWrapper>
                 </th>
               ))}
             </tr>
@@ -133,7 +135,10 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                         ? { colSpan: 2 }
                         : {})}
                     >
-                      <TableCellWrapper className="cell-wrapper">
+                      <TableCellWrapper
+                        alignColumn={cell.column.alignColumn}
+                        className="cell-wrapper"
+                      >
                         <TableCellValue
                           overflowVisible={props.cellOverflowVisible}
                           width={props.cellWidth}

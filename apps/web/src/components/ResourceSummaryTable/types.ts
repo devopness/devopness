@@ -23,10 +23,14 @@ type ResourceSummaryTableProps = {
   data: TableData[]
   /** Table schema defining how to handle each column */
   schema: readonly {
-    /** column name, used to access fields from data and as header, if undefined */
-    name: string
+    /** whether to align the column header to the left, center or right */
+    alignColumn?: 'left' | 'center' | 'right'
     /** column header, overrides name */
     header?: string
+    /** column name, used to access fields from data and as header, if undefined */
+    name: string
+    /** column tooltip, used to add a tooltip to the column header */
+    tooltip?: string
   }[]
   /**
    * Used to show/hide and enable/disable action buttons

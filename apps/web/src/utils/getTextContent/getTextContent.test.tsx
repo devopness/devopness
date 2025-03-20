@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { getTextContent } from '.'
+import { DetailsContent } from 'src/components/ViewDetails'
 
 describe('getTextContent', () => {
   // Test handling of falsy values
@@ -63,6 +64,29 @@ describe('getTextContent', () => {
         </div>
       )
       expect(getTextContent(element)).toBe('Count: 42')
+    })
+
+    it('handles elements with falsy values', () => {
+      const element = <div>{false}</div>
+      expect(getTextContent(element)).toBe('false')
+
+      const numberElement = <div>{0}</div>
+      expect(getTextContent(numberElement)).toBe('0')
+    })
+
+    it('handles elements with no children and defined value', () => {
+      const element = (
+        <DetailsContent
+          label="Test"
+          value="Test"
+        />
+      )
+
+      expect(getTextContent(element)).toBe('Test')
+
+      const inputElement = <input value="Test" />
+
+      expect(getTextContent(inputElement)).toBe('Test')
     })
   })
 

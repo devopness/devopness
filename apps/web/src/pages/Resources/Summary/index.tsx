@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 
 import { Alert } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
@@ -6,34 +6,34 @@ import { useParams } from '@reach/router'
 
 import { EmptyPage, resourceTypePluralToDescription } from './emptyPage'
 import {
+  EnvironmentTypeHumanReadable,
+  getResourceId,
+  getResourceProjectId,
+  getResourceTeam,
   ResourceCidrBlock,
   ResourceCommand,
+  ResourceCreatedByUser,
+  ResourceCredential,
   ResourceCurrentVersion,
   ResourceDirection,
   ResourceFrequency,
   ResourceIpAddress,
+  ResourceLastActionStatus,
   ResourceName,
-  ResourceProtocol,
-  ResourceProvider,
-  ResourceServerRegion,
   ResourceNetworkRegion,
   ResourceNetworkRulePort,
+  ResourceProtocol,
+  ResourceProvider,
   ResourceRepository,
+  ResourceServerRegion,
   ResourceSslCertificate,
-  ResourceVirtualHosts,
   ResourceStack,
   ResourceStatus,
-  ResourceTeamsCount,
-  ResourceLastActionStatus,
-  ResourceCredential,
-  getResourceId,
-  getResourceProjectId,
-  getResourceTeam,
-  EnvironmentTypeHumanReadable,
-  ResourceCreatedByUser,
+  ResourceVirtualHosts,
 } from './utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
+import { DetailsContent } from 'src/components/ViewDetails'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import {
   resourceTypePluralToHumanReadablePlural,
@@ -182,6 +182,59 @@ function ResourcesSummary() {
     )
   }
 
+  /**
+   * Combines the base resource schema with additional summary columns if available
+   * Base schema comes from RESOURCE_SCHEMAS[resourceType]
+   * Additional columns are derived from resource_summary data if present
+   */
+  const resourceTableSchema = useMemo(() => {
+    if (
+      !isDefined(resourceType) ||
+      !isObjectKeyValidator(resources)(resourceType)
+    ) {
+      return []
+    }
+
+    const { data: resourceData } = resources[resourceType]
+    const isEnvironmentsView = resourceType === 'environments'
+    /**
+     * Disable summary columns on environments view
+     *
+     * Otherwise, all the environment modules would be included
+     * in the summary table, making it too crowded
+     */
+    const shouldIncludeSummaryColumns = !isEnvironmentsView
+
+    const firstResource = resourceData[0]
+    const hasSummaryData =
+      isDefined(firstResource) && 'resource_summary' in firstResource
+
+    if (hasSummaryData && shouldIncludeSummaryColumns) {
+      const additionalSummaryColumns =
+        firstResource.resource_summary?.map(
+          ({ resource_type_plural, resource_type_human_readable_plural }) => ({
+            alignColumn: 'right' as const,
+            name: resource_type_plural,
+            header: resource_type_human_readable_plural,
+            tooltip: `
+              Number of ${resource_type_human_readable_plural}.
+              Click to view all ${resource_type_human_readable_plural}.
+            `,
+          })
+        ) ?? []
+
+      return [
+        ...RESOURCE_SCHEMAS[resourceType],
+        ...additionalSummaryColumns,
+      ]
+    }
+
+    return RESOURCE_SCHEMAS[resourceType]
+  }, [
+    resources,
+    resourceType,
+  ])
+
   if (
     !isDefined(resourceType) ||
     !isObjectKeyValidator(resources)(resourceType)
@@ -295,8 +348,30 @@ function ResourcesSummary() {
       detailsPageUrl,
     })
 
+    const summaryFields =
+      'resource_summary' in fields
+        ? fields.resource_summary?.reduce(
+            (summaryFields, { resource_type_plural, summary }) => ({
+              ...summaryFields,
+              [resource_type_plural]: (
+                <DetailsContent
+                  isResourceUrl
+                  url={joinPaths([
+                    location.pathname as '/',
+                    String(getResourceId(fields)) as ':resourceId',
+                    resource_type_plural as ':resourceTypePlural',
+                  ])}
+                  value={summary.count}
+                />
+              ),
+            }),
+            {} as Record<string, React.ReactNode>
+          )
+        : undefined
+
     return {
       ...fields,
+      ...summaryFields,
       id: getResourceId(fields),
       projectId: getResourceProjectId(fields),
       name,
@@ -324,7 +399,6 @@ function ResourcesSummary() {
       created_by_user: ResourceCreatedByUser(fields),
       direction: ResourceDirection(fields),
       project_name: 'project' in fields ? fields.project?.name : undefined,
-      teams_count: ResourceTeamsCount(fields),
       team_name: getResourceTeam(fields),
       role: 'role' in fields ? fields.role?.name : undefined,
       frequency: ResourceFrequency(fields),
@@ -398,7 +472,7 @@ function ResourcesSummary() {
         disabledDeployTooltipMessage={textDefinitions.deploy.button.disabledTooltip(
           resourceTypePluralToHumanReadablePlural[resourceType]
         )}
-        schema={RESOURCE_SCHEMAS[resourceType]}
+        schema={resourceTableSchema}
         navigateUrl={(operation, { id }) =>
           joinPaths([
             location.pathname as '/',

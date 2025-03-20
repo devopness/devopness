@@ -39,9 +39,13 @@ describe('int', () => {
   it('Should assure that given an invalid string containing number it returns undefined', () => {
     const startingWithNumber = int('12invalid')
     const endingWithNumber = int('invalid90')
+    const uuid = int('123e4567-e89b-12d3-a456-426614174000')
+    const commitHash = int('75e4dcd0')
 
     expect(startingWithNumber).toStrictEqual(undefined)
     expect(endingWithNumber).toStrictEqual(undefined)
+    expect(uuid).toStrictEqual(undefined)
+    expect(commitHash).toStrictEqual(undefined)
   })
   it('Should assure that given falsy value it returns undefined', () => {
     const nullValue = int(null)

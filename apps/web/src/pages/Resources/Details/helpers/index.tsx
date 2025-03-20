@@ -7,6 +7,7 @@ import { AddResourceButton } from '../AddResourceButton'
 import type { IconProps, ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
+import { comparePaths } from 'src/helpers/comparePaths'
 import type { Icon } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { UseResourceData } from 'src/hooks/useResource'
@@ -20,7 +21,6 @@ import {
 import { formatDateTime } from 'src/utils/timeFormatters'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
-import { comparePaths } from 'src/helpers/comparePaths'
 
 const SSL_CERTIFICATE_ICONS = {
   active: {
@@ -890,16 +890,28 @@ const resourceDataToDetails = {
     }
   },
   created_by_user: (data) => {
+    const defaultFieldSettings = {
+      label: 'created by',
+      /**
+       * This is a temporary prop to keep the layout consistent
+       *
+       * This will become the default behavior in the future
+       * When successfully implemented, this should be removed
+       *
+       * @see {@link https://devopness.atlassian.net/browse/DVN-17677 | DVN-17677}
+       */
+      disableTextWrap: true,
+      value: undefined,
+    }
+
     if ('created_by_user' in data) {
       return {
-        label: 'created by',
+        ...defaultFieldSettings,
         value: data.created_by_user.name,
       }
     }
-    return {
-      label: 'created by',
-      value: undefined,
-    }
+
+    return defaultFieldSettings
   },
   current_version: (data) => {
     const defaultFieldSettings = {
@@ -1243,33 +1255,7 @@ const resourceDataToDetails = {
       isResourceUrl: true,
     }
   },
-  teams_count: (data) => {
-    const defaultFieldSettings = {
-      label: 'Teams',
-      value: undefined,
-    }
-
-    if ('team_memberships' in data && Array.isArray(data.team_memberships)) {
-      return {
-        ...defaultFieldSettings,
-        isResourceUrl: true,
-        url: joinPaths([
-          location.pathname as '/projects/:projectId/environments',
-          String(data.id) as ':environmentId',
-          'team-memberships',
-        ]),
-        tooltip: {
-          value: `
-            Number of ${labels.teams} associated to this ${labels.environment}.
-            Click to view the ${labels.teams} list.
-          `,
-        },
-        value: data.team_memberships.length,
-      }
-    }
-
-    return defaultFieldSettings
-  },
+  'team-memberships': (_) => undefined,
 } as const satisfies Record<string, ResourceDataToViewDetails>
 
 const applicationDeploymentSection = [
