@@ -36,7 +36,6 @@ function ProjectForm() {
 
     const onSuccess: Parameters<typeof add>[1] = (response) => {
       const projectId = response.data.id
-      const firstEnvironmentId = response.data.environments[0].id
 
       Analytics.trackActionEvent('Resource Operation', {
         name: 'server',
@@ -44,19 +43,13 @@ function ProjectForm() {
         id: projectId,
         provider_name: 'Devopness',
       })
-      Analytics.trackActionEvent('Resource Operation', {
-        name: 'environment',
-        provider_name: 'Devopness',
-        id: firstEnvironmentId,
-        operation: 'create',
-      })
-
       triggerNotification({
         resourceType: 'project',
         operation: 'add',
       })
       navigateToTheProject(projectId)
     }
+
     const onError: Parameters<typeof add>[2] = (err) => {
       setFormError(err)
     }
