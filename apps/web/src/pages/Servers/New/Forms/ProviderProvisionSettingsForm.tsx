@@ -13,7 +13,7 @@ import SelectCustom from 'src/components/Forms/SelectCustom'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { convertBytesToGB } from 'src/helpers/format'
+import { convertMegabytesToGB } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { StepDetails, FormData } from 'src/pages/Servers/New'
 import { useCredentialSettings } from 'src/services/hooks/credentials'
@@ -155,7 +155,7 @@ function ProviderProvisionSettingsForm() {
           const formattedOption = {
             label: `${name} (${family})`,
             iconNameLabel: 'server',
-            labelDescription: `vCPUs: ${vcpus}, Memory: ${convertBytesToGB(memory)} GB`,
+            labelDescription: `vCPUs: ${vcpus}, Memory: ${convertMegabytesToGB(memory)} GB`,
             iconNameLabelDescription: 'storage',
             value: name,
           } as const satisfies OptionPropsSelectCustom
