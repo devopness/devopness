@@ -184,9 +184,6 @@ function ResourceSummaryTable({
               <Button
                 type="button"
                 typeSize="medium"
-                buttonType={ButtonType.OutlinedSecondary}
-                borderColor={getColor('gray.600')}
-                color={getColor('gray.600')}
                 onClick={() => {
                   navigateCallback('accept', row.original)
                 }}
@@ -218,6 +215,21 @@ function ResourceSummaryTable({
                 disabled={!actions?.members || row.original.id === 0}
               >
                 members
+              </Button>
+            </ConditionalComponent>
+            <ConditionalComponent condition={isDefined(actions?.reject)}>
+              <Button
+                noMargin
+                noPadding
+                typeSize="medium"
+                icon="delete"
+                buttonType={ButtonType.Borderless}
+                color={getColor('red.500')}
+                onClick={() => navigateCallback('reject', row.original)}
+                iconSize={ACTION_ICON_SIZE}
+                disabled={!actions?.reject || row.original.id === 0}
+              >
+                reject
               </Button>
             </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.run)}>

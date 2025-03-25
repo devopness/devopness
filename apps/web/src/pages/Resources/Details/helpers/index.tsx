@@ -1,15 +1,19 @@
 import React from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import type { Icon } from '@devopness/ui-react'
+import { getColor } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
 
 import { AddResourceButton } from '../AddResourceButton'
 import type { IconProps, ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
+import {
+  invitationStatusToColor,
+  invitationStatusToIcon,
+} from 'src/constants/invitation'
 import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
 import { comparePaths } from 'src/helpers/comparePaths'
-import type { Icon } from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { VISIBILITY_OPTIONS } from 'src/pages/Variables/Mutate/DetailsStep'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -492,6 +496,27 @@ const resourceDataToDetails = {
       return {
         ...defaultFieldSettings,
         value: data.provider_type_human_readable,
+      }
+    }
+
+    return defaultFieldSettings
+  },
+  team_invitation_status: (data) => {
+    const defaultFieldSettings = {
+      label: 'status',
+      value: undefined,
+    }
+
+    if ('team' in data) {
+      return {
+        ...defaultFieldSettings,
+        value: data.status_human_readable,
+        icon: data.status
+          ? {
+              name: invitationStatusToIcon[data.status],
+              color: getColor(invitationStatusToColor[data.status]),
+            }
+          : undefined,
       }
     }
 

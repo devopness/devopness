@@ -45,6 +45,7 @@ const MODELS_TO_INCLUDE_PARENT_MODEL: readonly MODEL_TYPES[] = [
 ] as const
 
 const SUPPORTED_OPERATIONS = [
+  'accept',
   'list',
   'view',
   'edit',
@@ -56,6 +57,7 @@ const SUPPORTED_OPERATIONS = [
   'unlink',
   'connect',
   'deploy',
+  'reject',
   'restart',
   'reload',
   'start',

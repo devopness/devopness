@@ -13,6 +13,7 @@ import type { SUPPORTED_OPERATIONS } from 'src/helpers/pageHelpUrl'
 import type { CamelCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
 
 const UNTYPED_OPERATIONS_WITH_PAST_TENSE = [
+  'accept',
   'edit',
   'add',
   'remove',
@@ -20,6 +21,7 @@ const UNTYPED_OPERATIONS_WITH_PAST_TENSE = [
   'unarchive',
   'link',
   'unlink',
+  'reject',
   'restart',
   'reload',
   'start',
@@ -32,10 +34,7 @@ const OPERATIONS_WITH_PAST_TENSE =
     (typeof UNTYPED_OPERATIONS_WITH_PAST_TENSE)[number]
   >
 
-type Operation =
-  | (typeof OPERATIONS_WITH_PAST_TENSE)[number]
-  | 'deploy'
-  | 'accept'
+type Operation = (typeof OPERATIONS_WITH_PAST_TENSE)[number] | 'deploy'
 
 type OperationToPastTense<TOperation extends Operation> =
   TOperation extends 'stop'
@@ -43,6 +42,7 @@ type OperationToPastTense<TOperation extends Operation> =
     : TOperation extends `${string}e`
       ? `${TOperation}d`
       : `${TOperation}ed`
+
 /**
  * Map resource type operations to past tense format
  *
@@ -111,9 +111,10 @@ const useNotifications = () => {
       label[
         camelCase(props.resourceType) as CamelCase<typeof props.resourceType>
       ]
-    const operation = !props.isPipeline && OPERATIONS_WITH_PAST_TENSE.includes(props.operation)
-      ? formatOperationToPastTense(props.operation)
-      : props.operation
+    const operation =
+      !props.isPipeline && OPERATIONS_WITH_PAST_TENSE.includes(props.operation)
+        ? formatOperationToPastTense(props.operation)
+        : props.operation
     const message = `${resourceType} ${operation} ${props.isPipeline ? 'triggered' : ''} successfully!`
     const notificationType = props.notificationType ?? 'toast'
 

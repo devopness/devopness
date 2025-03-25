@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useCallback } from 'react'
 
 import { Alert } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
@@ -29,6 +29,7 @@ import {
   ResourceSslCertificate,
   ResourceStack,
   ResourceStatus,
+  ResourceTeamInvitationStatus,
   ResourceVirtualHosts,
 } from './utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -40,6 +41,7 @@ import {
   formatResourceTypePluralToSingular,
   formatResourceTypePluralToHumanReadable,
   resourceTypeToIcon,
+  resourceTypeHumanReadable as label,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -51,7 +53,7 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import useTeamInvitation from 'src/services/hooks/teamInvitation'
+import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
@@ -125,7 +127,11 @@ function ResourcesSummary() {
   const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
     useIsProjectOwner()
   const { triggerNotification } = useNotifications()
-  const { isAccepting, accept } = useTeamInvitation()
+  const {
+    isMutating: isMutatingTeamInvitation,
+    accept,
+    reject,
+  } = useTeamInvitation()
   const [
     formError,
     setFormError,
@@ -152,7 +158,7 @@ function ResourcesSummary() {
   )
 
   const handleAcceptInvitation = (invitationId: string, projectId: string) => {
-    if (isAccepting) return
+    if (isMutatingTeamInvitation) return
 
     accept(
       invitationId,
@@ -170,8 +176,52 @@ function ResourcesSummary() {
           ])
         )
       },
-      (error: any) => {
-        if (error?.errors) {
+      (error) => {
+        if (error.errors) {
+          const parsedError = parseApiError(error)
+          setFormError(parsedError.formError.apiMessage)
+        } else {
+          setFormError(String(error))
+        }
+      }
+    )
+  }
+
+  /**
+   * Invalidates the resource list cache, refetches the data and optimistically update the list
+   * after an invitation is rejected
+   *
+   * This way we can show the expected updated invitations list
+   * while waiting for the server updated response
+   */
+  const revalidateInvitationsList = useCallback(
+    (invitationId: string) =>
+      resources['user-team-invitations'].mutate({
+        data: resources['user-team-invitations'].data.filter(
+          ({ id }) => id !== invitationId
+        ),
+        pageCount: resources['user-team-invitations'].pageCount,
+        status: 200,
+      }),
+    [
+      resources,
+    ]
+  )
+
+  const handleRejectInvitation = (invitationId?: string) => {
+    if (isMutatingTeamInvitation) return
+
+    reject(
+      invitationId,
+      () => {
+        triggerNotification({
+          resourceType: 'user-team-invitation',
+          operation: 'reject',
+        })
+        revalidateInvitationsList(invitationId!)
+      },
+      (error) => {
+        if (error.errors) {
           const parsedError = parseApiError(error)
 
           setFormError(parsedError.formError.apiMessage)
@@ -275,6 +325,13 @@ function ResourcesSummary() {
       if (!isDefined(rowData.id) && !isDefined(rowData.projectId)) return
 
       handleAcceptInvitation(String(rowData.id), String(rowData.projectId))
+      return
+    }
+
+    if (action === 'reject') {
+      if (!isDefined(rowData.id) && !isDefined(rowData.projectId)) return
+
+      handleRejectInvitation(String(rowData.id))
       return
     }
 
@@ -395,6 +452,7 @@ function ResourcesSummary() {
       email: 'user' in fields ? fields.user?.email : undefined,
       // TODO: enable this after pipeline support is added
       // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
+      team_invitation_status: ResourceTeamInvitationStatus(fields),
       type: EnvironmentTypeHumanReadable(fields),
       created_by_user: ResourceCreatedByUser(fields),
       direction: ResourceDirection(fields),
@@ -414,12 +472,14 @@ function ResourcesSummary() {
     // Show empty table on profile/invitations page
     resourceType !== 'user-team-invitations'
   ) {
-    const resourceHumanReadable =
-      formatResourceTypePluralToHumanReadable(resourceType).toLowerCase()
-    const resourceHumanReadablePlural =
-      resourceTypePluralToHumanReadablePlural[resourceType].toLowerCase()
-
     const isTeamSubresource = TEAMS_SUBRESOURCES.includes(resourceType)
+    const resourceHumanReadable = isTeamSubresource
+      ? label.member.toLowerCase()
+      : formatResourceTypePluralToHumanReadable(resourceType).toLowerCase()
+    const resourceHumanReadablePlural = isTeamSubresource
+      ? label.members.toLowerCase()
+      : resourceTypePluralToHumanReadablePlural[resourceType].toLowerCase()
+
     const addButtonText = isTeamSubresource
       ? 'invite member'
       : `add ${resourceHumanReadable}`
@@ -469,6 +529,11 @@ function ResourcesSummary() {
         pagination={pagination}
         navigateCallback={navigateCallback}
         emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
+        emptyTableMessage={
+          resourceType === 'user-team-invitations'
+            ? `No ${label.userTeamInvitations} found`
+            : undefined
+        }
         disabledDeployTooltipMessage={textDefinitions.deploy.button.disabledTooltip(
           resourceTypePluralToHumanReadablePlural[resourceType]
         )}
@@ -484,6 +549,7 @@ function ResourcesSummary() {
           actions:
             resourceOperations.length > 0 ? resourceOperations : undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
+          reject: resourceType === 'user-team-invitations' ? true : undefined,
           remove: resourceType === 'team-memberships' ? true : undefined,
           invitations: resourceType === 'teams' ? true : undefined,
           members: resourceType === 'teams' ? true : undefined,

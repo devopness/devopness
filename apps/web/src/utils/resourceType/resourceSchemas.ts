@@ -147,13 +147,13 @@ const RESOURCE_SCHEMAS = {
   invitations: [
     { name: 'email' },
     { name: 'created_at' },
-    { name: 'status' },
+    { name: 'team_invitation_status', header: 'status' },
   ],
   'user-team-invitations': [
     { name: 'project_name' },
     { name: 'team_name' },
     { name: 'created_at' },
-    { name: 'status' },
+    { name: 'team_invitation_status', header: 'status' },
   ],
   'team-memberships': [
     { name: 'team_name' },

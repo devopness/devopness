@@ -53,6 +53,10 @@ type ResourceSummaryTableProps = {
      */
     actions?: { name: string }[]
     /**
+     * show/hide reject button (boolean: show enabled/disabled, undefined: hide)
+     */
+    reject?: boolean
+    /**
      * show/hide run button (boolean: show enabled/disabled, undefined: hide)
      */
     run?: boolean

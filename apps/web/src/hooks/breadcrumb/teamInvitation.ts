@@ -1,4 +1,11 @@
+import { getColor } from '@devopness/ui-react'
+
 import type { BreadcrumbGenerator } from '.'
+import {
+  resourceTypePluralToHumanReadablePlural as label,
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
@@ -9,7 +16,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Teams',
+            label: label.teams,
+            icon: {
+              name: resourceTypeToIcon.team,
+              bgColor: getColor(resourceTypeToColor.team),
+            },
             onClick: () => {},
             list: [],
           },

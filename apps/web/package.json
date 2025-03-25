@@ -34,7 +34,7 @@
     "tsc-project": "tsc"
   },
   "dependencies": {
-    "@devopness/sdk-js": "2.158.0",
+    "@devopness/sdk-js": "2.160.0",
     "@devopness/ui-react": "2.155.0",
     "@material-ui/core": "^4.12.4",
     "@melloware/react-logviewer": "~6.2.0",

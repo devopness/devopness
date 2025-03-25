@@ -270,6 +270,9 @@ function ResourceStatus(resource: UseResourceListData[number]) {
 const ResourceSubnetZone = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('subnet_zone', resource as any)
 
+const ResourceTeamInvitationStatus = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('team_invitation_status', resource as any)
+
 const ResourceValue = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('value', resource as any)
 
@@ -306,6 +309,7 @@ export {
   ResourceStack,
   ResourceStatus,
   ResourceSubnetZone,
+  ResourceTeamInvitationStatus,
   ResourceValue,
   ResourceVirtualHosts,
 }

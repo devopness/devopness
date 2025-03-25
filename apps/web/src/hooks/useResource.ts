@@ -1,7 +1,10 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
+
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
+import type devopnessApi from 'src/services/devopness/api'
 import useApplication from 'src/services/hooks/application'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 import { useCredential } from 'src/services/hooks/credentials'
@@ -28,12 +31,7 @@ type UseResourceResourceType =
   | ResourceTypePlural
   | Exclude<
       DevopnessResourceTypePlural,
-      | 'invitations'
-      | 'user-team-invitations'
-      | 'linked-resources'
-      | 'actions'
-      | 'targets'
-      | 'children'
+      'linked-resources' | 'actions' | 'targets' | 'children'
     >
 type UseResourceProps = {
   resourceTypePlural?:
@@ -49,6 +47,16 @@ type ResourceHooks<SdkModel> = {
 }
 type UseResourceData<T = ReturnType<typeof useResource>> =
   T extends ResourceHooks<infer DataType> ? DataType : never
+
+type ResourceHook<SdkModel = unknown> = {
+  data: SdkModel
+  error: SdkExceptions.ErrorResponseData | undefined
+  isError: boolean
+  isLoading: boolean
+  isSubmitting: boolean
+  isValidating: boolean
+  remove: Function
+}
 
 const useResource = ({
   resourceTypePlural: resourceType,
@@ -131,9 +139,49 @@ const useResource = ({
     applications: applicationHook,
     cronjobs: cronjobHook,
     daemons: daemonsHook,
-    projects: projectsHook,
-    environments: environmentsHook,
+    projects: {
+      ...projectsHook,
+      /**
+       * Projects are not removable
+       *
+       * Added here for type consistency
+       */
+      remove: () => {},
+    },
+    environments: {
+      ...environmentsHook,
+      /**
+       * Environments are not removable
+       *
+       * Added here for type consistency
+       */
+      remove: () => {},
+    },
     files: filesHook,
+    /**
+     * Team invitations (Teams > Invitations)
+     *
+     * Currently only used in the resource list page
+     *
+     * Added here for type consistency
+     *
+     * @see {useResourceList}
+     */
+    invitations: {
+      data: undefined as
+        | Awaited<
+            ReturnType<
+              typeof devopnessApi.teams.invitations.listTeamInvitations
+            >
+          >['data'][number]
+        | undefined,
+      error: undefined,
+      isError: false,
+      isLoading: false,
+      isSubmitting: false,
+      isValidating: false,
+      remove: () => {},
+    },
     members: membersHook,
     'network-rules': networkRulesHook,
     pipelines: pipelinesHook,
@@ -144,6 +192,30 @@ const useResource = ({
     'ssh-keys': sshKeysHook,
     'ssl-certificates': sslCertificatesHook,
     teams: teamsHook,
+    /**
+     * User team invitations (Profile > Team Invitations)
+     *
+     * Currently only used in the resource list page
+     *
+     * Added here for type consistency
+     *
+     * @see {useResourceList}
+     */
+    'user-team-invitations': {
+      data: undefined as
+        | Awaited<
+            ReturnType<
+              typeof devopnessApi.users.teamInvitations.listUserTeamInvitations
+            >
+          >['data'][number]
+        | undefined,
+      error: undefined,
+      isError: false,
+      isLoading: false,
+      isSubmitting: false,
+      isValidating: false,
+      remove: () => {},
+    },
     variables: variablesHook,
     'team-memberships': {
       ...teamsByEnvironmentHook,
@@ -153,7 +225,7 @@ const useResource = ({
     subnets: subnetsHook,
     'virtual-hosts': virtualHostsHook,
     credentials: credentialsHook,
-  } satisfies { [key in UseResourceResourceType]: any }
+  } satisfies { [key in UseResourceResourceType]: ResourceHook }
 }
 
 export type { UseResourceProps, UseResourceData }
