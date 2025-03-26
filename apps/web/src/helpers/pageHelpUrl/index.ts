@@ -4,10 +4,9 @@ import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
-import {
-  isResourceId as isModelId,
-  singularizeResourceType as singularizeModelName,
-} from 'src/helpers/pageTitle'
+import { singularizeResourceType as singularizeModelName } from 'src/helpers/pageTitle'
+import { isResourceId as isModelId } from 'src/utils/isResourceId'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 type MODEL_TYPES =
@@ -101,9 +100,9 @@ const MODEL_TO_DOC_SECTION_MAPPER = {
 // e.g: parentModel/model/childModel -> (parentModel + model)/childModel
 // e.g: teams/:id/members/invitations -> teams/members/invitations, parentModel is 'teams/members'
 // e.g: profile/teams/invitations -> users/teams/invitations, parentModel is 'users/teams'
-const CHILD_MODELS: readonly MODEL_TYPES[] = [
+const CHILD_MODELS = [
   'invitations',
-] as const
+] satisfies MODEL_TYPES[] as unknown as TypeGuardReadonlyArray<'invitations'>
 
 function isModelOperation(
   modelOperation: MODEL_OPERATIONS | Omit<string, MODEL_OPERATIONS>
@@ -197,7 +196,7 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
     parentModel = MODEL_TO_DOC_SECTION_MAPPER[parentModel]
   }
 
-  if (CHILD_MODELS.includes(lastSegment as MODEL_TYPES)) {
+  if (CHILD_MODELS.includes(lastSegment)) {
     parentModel = path.join(parentModel ?? '', model)
     model = lastSegment
   }

@@ -1,6 +1,6 @@
 import type {
-  DevopnessResourceType,
-  ResourceType,
+  DevopnessResourceTypePlural,
+  ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -13,21 +13,25 @@ import { isDefined } from 'src/utils/type-guards'
  * // Returns: '../..' (to navigate back to applications/456)
  *
  * @param pathname - The current URL path (e.g., '/projects/123/applications/456/pipelines')
- * @param resourceType - The resource type to navigate back to (e.g., 'applications')
+ * @param resourceTypePlural - The resource type plural to navigate back to (e.g., 'applications')
  * @returns A string of '../' segments to navigate back to the resource details, or empty string if invalid
  */
 function relativePathToResourceTypeDetails({
   pathname,
-  resourceType,
+  resourceTypePlural,
 }: {
   pathname: string
-  resourceType: DevopnessResourceType | ResourceType | undefined
+  resourceTypePlural:
+    | DevopnessResourceTypePlural
+    | ResourceTypePlural
+    | Omit<string, DevopnessResourceTypePlural | ResourceTypePlural>
+    | undefined
 }) {
   // Early return if no resource type provided
-  if (!isDefined(resourceType)) return ''
+  if (!isDefined(resourceTypePlural)) return ''
 
   // Split path at the resource type to get segments after it
-  const pathSegments = pathname.split(resourceType)
+  const pathSegments = pathname.split(resourceTypePlural as string)
   const pathSegmentsAfterResourceType = pathSegments.at(1)
 
   // Return empty if resource type not found in path

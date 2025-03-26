@@ -6,12 +6,10 @@ import { useBreadcrumbCore } from '.'
 
 const routeVariations = [
   {
-    resourceType: 'billings',
     route: '/profile/billing',
     subcrumbLabel: 'Subscription plan',
   },
   {
-    resourceType: 'team-invitations',
     route: '/profile/teams/invitations',
     subcrumbLabel: 'Invitations',
   },
@@ -38,16 +36,13 @@ describe('useBreadcrumbCore', () => {
 
   it.each(routeVariations)(
     'Should be able to return breadcrumb if route is $route',
-    async ({ resourceType, route, subcrumbLabel }) => {
+    async ({ route, subcrumbLabel }) => {
       window.location.href = new URL(route, 'http://127.0.0.1').href
 
       const {
         result: { current },
       } = renderHook(() =>
         useBreadcrumbCore({
-          resourceType: resourceType as Parameters<
-            typeof useBreadcrumbCore
-          >[0]['resourceType'],
           params: {},
           project: undefined,
           environment: undefined,

@@ -1,7 +1,5 @@
 import type {
-  DevopnessResourceType,
   DevopnessResourceTypePlural,
-  ResourceType,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { comparePaths } from 'src/helpers/comparePaths'
@@ -12,22 +10,18 @@ import {
   OPERATIONS_ON_EXISTING_INSTANCE,
   CHILD_MODELS,
 } from 'src/helpers/pageHelpUrl'
-import {
-  isResourceId as isModelId,
-  isResourceId,
-  singularizeResourceType as singularizeModelName,
-} from 'src/helpers/pageTitle'
+import { isResourceId as isModelId, isResourceId } from 'src/utils/isResourceId'
+import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const NON_RESOURCE_ROUTES = [
   ...PUBLIC_ROUTES,
   '404',
-  'billing',
 ] as const
 
 const PROFILE_RESOURCE_TYPES = [
-  'invitation',
-] as const satisfies DevopnessResourceType[]
+  'invitations',
+] satisfies DevopnessResourceTypePlural[] as unknown as TypeGuardReadonlyArray<'invitations'>
 
 const ACTION_SUFFIXES = [
   'actions',
@@ -48,7 +42,38 @@ const RESOURCE_SETTINGS_SUFFIXES = [
   'variables',
 ]
 
-function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
+/**
+ * Extracts the plural form of the resource type from a URL path.
+ *
+ * This function analyzes a URL path and determines the resource type by:
+ * - Removing trailing slashes
+ * - Handling special routes (404, billing, etc.)
+ * - Processing action routes (e.g., /actions/123)
+ * - Managing linked resources
+ * - Supporting nested resources
+ *
+ * @param pageUrl - The URL path to analyze. Defaults to current location pathname
+ * @returns The plural form of the resource type, or undefined if not found
+ *
+ * @example
+ * ```ts
+ * // Basic resource routes
+ * getResourceTypePluralFromUrl('/projects/123') // returns 'projects'
+ * getResourceTypePluralFromUrl('/servers/456/actions') // returns 'servers'
+ *
+ * // Nested resource routes
+ * getResourceTypePluralFromUrl('/projects/123/environments/456') // returns 'environments'
+ *
+ * // Special routes
+ * getResourceTypePluralFromUrl('/404') // returns undefined
+ * getResourceTypePluralFromUrl('/billing') // returns undefined
+ *
+ * // Action routes
+ * getResourceTypePluralFromUrl('/actions/123') // returns undefined
+ * getResourceTypePluralFromUrl('/projects/123/actions/targets') // returns 'projects'
+ * ```
+ */
+function getResourceTypePluralFromUrl(pageUrl: string = location.pathname) {
   const currentPathSegments = pageUrl.substring(1).split('/')
 
   // strip blank segments at the end
@@ -60,16 +85,24 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
 
   let lastSegment = currentPathSegments.pop()
 
-  if (!isDefined(lastSegment)) return undefined
+  if (!isDefined(lastSegment)) {
+    return undefined
+  }
 
   if (
     NON_RESOURCE_ROUTES.includes(
       lastSegment as (typeof NON_RESOURCE_ROUTES)[number]
     )
-  )
+  ) {
     return undefined
+  }
 
   let model = currentPathSegments.pop() ?? lastSegment
+
+  // handle profile routes
+  if (model === 'profile') {
+    return lastSegment as 'billing'
+  }
 
   // handle action routes
   if (ACTION_SUFFIXES.includes(model)) {
@@ -78,7 +111,9 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
   }
 
   // handle action details route e.g: /actions/123
-  if (model === '') return undefined
+  if (model === '') {
+    return undefined
+  }
 
   // handle resource action list route e.g: /:resourceType/:resourceId/actions
   if (lastSegment === 'actions' && isModelId(model)) {
@@ -94,8 +129,9 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
     OPERATIONS_ON_EXISTING_INSTANCE.includes(
       lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
     )
-  )
+  ) {
     model = currentPathSegments.pop() ?? ''
+  }
 
   // remove linked-resources data from URL: e.g model/:id/linked-resources/servers/123/unlink
   if (
@@ -114,25 +150,31 @@ function getResourceTypeFromUrl(pageUrl: string = location.pathname) {
   }
 
   // handle routes with parent models, e.g: parentModel/:id/model
-  if (isModelId(model)) model = lastSegment
+  if (isModelId(model)) {
+    model = lastSegment
+  }
 
   while (
     isDefined(model) &&
     (isModelId(model) || RESOURCE_SETTINGS_SUFFIXES.includes(model))
-  )
+  ) {
     model = currentPathSegments.pop() ?? ''
+  }
 
   if (
-    CHILD_MODELS.includes(lastSegment as (typeof CHILD_MODELS)[number]) ||
-    PROFILE_RESOURCE_TYPES.includes(
-      singularizeModelName(
-        lastSegment
-      ) as (typeof PROFILE_RESOURCE_TYPES)[number]
-    )
-  )
-    return singularizeModelName(lastSegment) as DevopnessResourceType
+    CHILD_MODELS.includes(lastSegment) ||
+    PROFILE_RESOURCE_TYPES.includes(lastSegment)
+  ) {
+    if (pageUrl.startsWith('/profile')) {
+      return 'user-team-invitations'
+    }
 
-  return singularizeModelName(model) as ResourceType | DevopnessResourceType
+    return 'invitations'
+  }
+
+  return model as
+    | ResourceTypePlural
+    | Exclude<DevopnessResourceTypePlural, 'children'>
 }
 
 const STATIC_URL_TO_RESOURCE_TYPE = {
@@ -198,7 +240,7 @@ function getResourceIdFromUrl(
 }
 
 export {
-  getResourceTypeFromUrl,
+  getResourceTypePluralFromUrl,
   getLastResourceTypeFromUrl,
   getResourceIdFromUrl,
 }

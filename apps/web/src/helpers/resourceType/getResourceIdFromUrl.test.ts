@@ -47,6 +47,12 @@ const routeVariations = [
     resourceTypePlural: 'steps',
     expectedResourceId: undefined,
   },
+  {
+    route:
+      '/projects/123/teams/123/invitations/ec1005d1-5101-4246-81d5-9f381f7fd33a/remove',
+    resourceTypePlural: 'invitations',
+    expectedResourceId: 'ec1005d1-5101-4246-81d5-9f381f7fd33a',
+  },
 ] satisfies Array<{
   route: string
   resourceTypePlural: Parameters<typeof getResourceIdFromUrl>[0]

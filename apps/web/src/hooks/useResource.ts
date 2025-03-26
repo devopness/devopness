@@ -24,6 +24,7 @@ import { useSslCertificate } from 'src/services/hooks/sslCertificate/sslCertific
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
+import { useTeamInvitation } from 'src/services/hooks/teams'
 import { useVariable } from 'src/services/hooks/variables'
 import { useVirtualHost } from 'src/services/hooks/virtualHost'
 
@@ -37,10 +38,14 @@ type UseResourceProps = {
   resourceTypePlural?:
     | UseResourceResourceType
     | Omit<string, UseResourceResourceType>
-  resourceId?: number
+  resourceId?: string | number
   teamId?: number
   pipelineId?: number
 }
+
+type ResourceIdType<T extends UseResourceResourceType> = T extends 'invitations'
+  ? string
+  : number
 
 type ResourceHooks<SdkModel> = {
   [key in UseResourceResourceType]: { data: SdkModel }
@@ -59,80 +64,97 @@ type ResourceHook<SdkModel = unknown> = {
 }
 
 const useResource = ({
-  resourceTypePlural: resourceType,
+  resourceTypePlural,
   resourceId,
   teamId,
   pipelineId,
 }: UseResourceProps) => {
-  const checkResourceId = (
+  const checkResourceId = <T extends UseResourceResourceType>(
     resourceName: UseResourceProps['resourceTypePlural'],
-    expectedResource: UseResourceResourceType,
-    resourceId?: number
-  ) => (resourceName === expectedResource ? resourceId : undefined)
+    expectedResource: T,
+    resourceId?: string | number
+  ): ResourceIdType<T> | undefined => {
+    if (resourceName === expectedResource) {
+      return resourceId as ResourceIdType<T>
+    }
+    return undefined
+  }
 
   const applicationHook = useApplication(
-    checkResourceId(resourceType, 'applications', resourceId)
+    checkResourceId(resourceTypePlural, 'applications', resourceId)
   )
   const cronjobHook = useCronJob(
-    checkResourceId(resourceType, 'cronjobs', resourceId)
+    checkResourceId(resourceTypePlural, 'cronjobs', resourceId)
   )
   const daemonsHook = useDaemon(
-    checkResourceId(resourceType, 'daemons', resourceId)
+    checkResourceId(resourceTypePlural, 'daemons', resourceId)
   )
   const projectsHook = useProject(
-    checkResourceId(resourceType, 'projects', resourceId)
+    checkResourceId(resourceTypePlural, 'projects', resourceId)
   )
   const environmentsHook = useEnvironment(
-    checkResourceId(resourceType, 'environments', resourceId)
+    checkResourceId(resourceTypePlural, 'environments', resourceId)
   )
   const filesHook = useConfigFile({
-    variableId: checkResourceId(resourceType, 'files', resourceId),
+    variableId: checkResourceId(resourceTypePlural, 'files', resourceId),
+  })
+  const teamInvitationHook = useTeamInvitation({
+    teamId,
+    teamInvitationId: checkResourceId(
+      resourceTypePlural,
+      'invitations',
+      resourceId
+    ),
   })
   const membersHook = useTeamMember(
     teamId,
-    checkResourceId(resourceType, 'members', resourceId)
+    checkResourceId(resourceTypePlural, 'members', resourceId)
   )
   const networkRulesHook = useNetworkRule(
-    checkResourceId(resourceType, 'network-rules', resourceId)
+    checkResourceId(resourceTypePlural, 'network-rules', resourceId)
   )
   const pipelinesHook = usePipeline(
-    checkResourceId(resourceType, 'pipelines', resourceId)
+    checkResourceId(resourceTypePlural, 'pipelines', resourceId)
   )
   const pipelineStepsHook = usePipelineStep({
     pipelineId,
-    stepId: checkResourceId(resourceType, 'steps', resourceId),
+    stepId: checkResourceId(resourceTypePlural, 'steps', resourceId),
   })
-  const rolesHook = useRole(checkResourceId(resourceType, 'roles', resourceId))
+  const rolesHook = useRole(
+    checkResourceId(resourceTypePlural, 'roles', resourceId)
+  )
   const serversHook = useServer(
-    checkResourceId(resourceType, 'servers', resourceId)
+    checkResourceId(resourceTypePlural, 'servers', resourceId)
   )
   const servicesHook = useService(
-    checkResourceId(resourceType, 'services', resourceId)
+    checkResourceId(resourceTypePlural, 'services', resourceId)
   )
   const sshKeysHook = useSshKey(
-    checkResourceId(resourceType, 'ssh-keys', resourceId)
+    checkResourceId(resourceTypePlural, 'ssh-keys', resourceId)
   )
   const sslCertificatesHook = useSslCertificate(
-    checkResourceId(resourceType, 'ssl-certificates', resourceId)
+    checkResourceId(resourceTypePlural, 'ssl-certificates', resourceId)
   )
-  const teamsHook = useTeam(checkResourceId(resourceType, 'teams', resourceId))
+  const teamsHook = useTeam(
+    checkResourceId(resourceTypePlural, 'teams', resourceId)
+  )
   const variablesHook = useVariable({
-    variableId: checkResourceId(resourceType, 'variables', resourceId),
+    variableId: checkResourceId(resourceTypePlural, 'variables', resourceId),
   })
   const teamsByEnvironmentHook = useTeam(
-    checkResourceId(resourceType, 'team-memberships', resourceId)
+    checkResourceId(resourceTypePlural, 'team-memberships', resourceId)
   )
   const networksHook = useNetwork(
-    checkResourceId(resourceType, 'networks', resourceId)
+    checkResourceId(resourceTypePlural, 'networks', resourceId)
   )
   const subnetsHook = useSubnet(
-    checkResourceId(resourceType, 'subnets', resourceId)
+    checkResourceId(resourceTypePlural, 'subnets', resourceId)
   )
   const virtualHostsHook = useVirtualHost(
-    checkResourceId(resourceType, 'virtual-hosts', resourceId)
+    checkResourceId(resourceTypePlural, 'virtual-hosts', resourceId)
   )
   const credentialsHook = useCredential(
-    checkResourceId(resourceType, 'credentials', resourceId)
+    checkResourceId(resourceTypePlural, 'credentials', resourceId)
   )
 
   return {
@@ -158,30 +180,7 @@ const useResource = ({
       remove: () => {},
     },
     files: filesHook,
-    /**
-     * Team invitations (Teams > Invitations)
-     *
-     * Currently only used in the resource list page
-     *
-     * Added here for type consistency
-     *
-     * @see {useResourceList}
-     */
-    invitations: {
-      data: undefined as
-        | Awaited<
-            ReturnType<
-              typeof devopnessApi.teams.invitations.listTeamInvitations
-            >
-          >['data'][number]
-        | undefined,
-      error: undefined,
-      isError: false,
-      isLoading: false,
-      isSubmitting: false,
-      isValidating: false,
-      remove: () => {},
-    },
+    invitations: teamInvitationHook,
     members: membersHook,
     'network-rules': networkRulesHook,
     pipelines: pipelinesHook,

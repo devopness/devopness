@@ -1,255 +1,260 @@
-import { getResourceTypeFromUrl } from '.'
+import { getResourceTypePluralFromUrl } from '.'
 
 const routeVariations = [
   {
     route: '/404',
-    expectedResourceType: undefined,
+    expectedResourceTypePlural: undefined,
   },
   {
     route: '/sign-in',
-    expectedResourceType: undefined,
+    expectedResourceTypePlural: undefined,
   },
   {
     route: '/sign-up',
-    expectedResourceType: undefined,
+    expectedResourceTypePlural: undefined,
   },
   {
     route: '/actions',
-    expectedResourceType: undefined,
+    expectedResourceTypePlural: undefined,
   },
   {
     route: '/actions/456',
-    expectedResourceType: undefined,
+    expectedResourceTypePlural: undefined,
   },
   {
     route: '/profile/billing',
-    expectedResourceType: undefined,
+    expectedResourceTypePlural: 'billing',
   },
   {
     route: '/profile/teams/invitations',
-    expectedResourceType: 'invitation',
+    expectedResourceTypePlural: 'user-team-invitations',
   },
   {
     route: '/projects',
-    expectedResourceType: 'project',
+    expectedResourceTypePlural: 'projects',
   },
   {
     route: '/projects/add',
-    expectedResourceType: 'project',
+    expectedResourceTypePlural: 'projects',
   },
   {
     route: '/projects/123',
-    expectedResourceType: 'project',
+    expectedResourceTypePlural: 'projects',
   },
   {
     route: '/projects/100/edit',
-    expectedResourceType: 'project',
+    expectedResourceTypePlural: 'projects',
   },
   {
     route: '/projects/123/roles',
-    expectedResourceType: 'role',
+    expectedResourceTypePlural: 'roles',
   },
   {
     route: '/projects/123/roles/add',
-    expectedResourceType: 'role',
+    expectedResourceTypePlural: 'roles',
   },
   {
     route: '/projects/123/roles/123',
-    expectedResourceType: 'role',
+    expectedResourceTypePlural: 'roles',
   },
   {
     route: '/projects/123/roles/123/edit',
-    expectedResourceType: 'role',
+    expectedResourceTypePlural: 'roles',
   },
   {
     route: '/projects/123/roles/123/remove',
-    expectedResourceType: 'role',
+    expectedResourceTypePlural: 'roles',
   },
   {
     route: '/projects/101/teams/add',
-    expectedResourceType: 'team',
+    expectedResourceTypePlural: 'teams',
   },
   {
     route: '/projects/123/teams',
-    expectedResourceType: 'team',
+    expectedResourceTypePlural: 'teams',
   },
   {
     route: '/projects/101/teams/add',
-    expectedResourceType: 'team',
+    expectedResourceTypePlural: 'teams',
   },
   {
     route: '/projects/101/teams/2/members',
-    expectedResourceType: 'member',
+    expectedResourceTypePlural: 'members',
   },
   {
     route: '/projects/101/teams/2/members/invitations',
-    expectedResourceType: 'invitation',
+    expectedResourceTypePlural: 'invitations',
   },
   {
     route: '/projects/123/environments/add',
-    expectedResourceType: 'environment',
+    expectedResourceTypePlural: 'environments',
   },
   {
     route: '/projects/1793/environments/archived',
-    expectedResourceType: 'environment',
+    expectedResourceTypePlural: 'environments',
   },
   {
     route: '/projects/1793/environments/3396/archive',
-    expectedResourceType: 'environment',
+    expectedResourceTypePlural: 'environments',
   },
   {
     route: '/projects/1793/environments/3769/unarchive',
-    expectedResourceType: 'environment',
+    expectedResourceTypePlural: 'environments',
   },
   {
     route: '/projects/239/environments/419/ssh-keys/',
-    expectedResourceType: 'ssh-key',
+    expectedResourceTypePlural: 'ssh-keys',
   },
   {
     route: '/projects/239/environments/419/ssh-keys/actions/',
-    expectedResourceType: 'ssh-key',
+    expectedResourceTypePlural: 'ssh-keys',
   },
   {
     route: '/projects/239/environments/419/ssh-keys/123/actions/targets',
-    expectedResourceType: 'ssh-key',
+    expectedResourceTypePlural: 'ssh-keys',
   },
   {
     route: '/projects/123/environments/123/applications/actions',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route:
       '/projects/1793/environments/3396/applications/2239/linked-resources',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route:
       '/projects/1793/environments/3396/applications/2239/linked-resources/link',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route:
       '/projects/123/environments/456/applications/789/linked-resources/servers/123/unlink',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/deployments',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/files',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/files/60/edit',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/pipelines/60/steps/add',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/123/environments/123/applications/123/deploy',
-    expectedResourceType: 'application',
+    expectedResourceTypePlural: 'applications',
   },
   {
     route: '/projects/2/environments/2/applications/55/ssl-certificates/60',
-    expectedResourceType: 'ssl-certificate',
+    expectedResourceTypePlural: 'ssl-certificates',
   },
   {
     route: '/projects/1/environments/2/daemons/3/edit',
-    expectedResourceType: 'daemon',
+    expectedResourceTypePlural: 'daemons',
   },
   {
     route: '/projects/1/environments/2/daemons/3/edit',
-    expectedResourceType: 'daemon',
+    expectedResourceTypePlural: 'daemons',
   },
   {
     route: '/projects/1793/environments/3396/team-memberships/2000/remove',
-    expectedResourceType: 'team-membership',
+    expectedResourceTypePlural: 'team-memberships',
   },
   {
     route: '/projects/239/environments/490/servers/add',
-    expectedResourceType: 'server',
+    expectedResourceTypePlural: 'servers',
   },
   {
     route: '/projects/123/environments/123/servers/123/connect',
-    expectedResourceType: 'server',
+    expectedResourceTypePlural: 'servers',
   },
   {
     route: '/projects/123/environments/123/servers/123/start',
-    expectedResourceType: 'server',
+    expectedResourceTypePlural: 'servers',
   },
   {
     route: '/projects/123/environments/123/servers/123/stop',
-    expectedResourceType: 'server',
+    expectedResourceTypePlural: 'servers',
   },
   {
     route: '/projects/123/environments/123/servers/123/configure',
-    expectedResourceType: 'server',
+    expectedResourceTypePlural: 'servers',
   },
   {
     route: '/projects/123/environments/123/servers/123/rotate-key',
-    expectedResourceType: 'server',
+    expectedResourceTypePlural: 'servers',
   },
   {
     route: '/projects/123/environments/123/daemons/123/reload',
-    expectedResourceType: 'daemon',
+    expectedResourceTypePlural: 'daemons',
   },
   {
     route: '/projects/123/environments/123/services/123/stop',
-    expectedResourceType: 'service',
+    expectedResourceTypePlural: 'services',
   },
   {
     route: '/projects/123/environments/123/networks/123',
-    expectedResourceType: 'network',
+    expectedResourceTypePlural: 'networks',
   },
   {
     route: '/projects/123/environments/123/networks/123/subnets/123',
-    expectedResourceType: 'subnet',
+    expectedResourceTypePlural: 'subnets',
   },
   {
     route: '/projects/123/environments/123/virtual-hosts/123/deploy',
-    expectedResourceType: 'virtual-host',
+    expectedResourceTypePlural: 'virtual-hosts',
   },
   {
     route: '/projects/123/environments/123/virtual-hosts/123/actions',
-    expectedResourceType: 'virtual-host',
+    expectedResourceTypePlural: 'virtual-hosts',
   },
   {
     route:
       '/projects/123/environments/123/virtual-hosts/123/linked-resources/link/servers',
-    expectedResourceType: 'virtual-host',
+    expectedResourceTypePlural: 'virtual-hosts',
+  },
+  {
+    route:
+      '/projects/123/teams/123/invitations/ec1005d1-5101-4246-81d5-9f381f7fd33a/remove',
+    expectedResourceTypePlural: 'invitations',
   },
 ] satisfies Array<{
   route: string
-  expectedResourceType: ReturnType<typeof getResourceTypeFromUrl>
+  expectedResourceTypePlural: ReturnType<typeof getResourceTypePluralFromUrl>
 }>
 
 describe('getResourceTypeFromUrl helper', () => {
   it('Should return undefined if no route provided', () => {
-    const resourceType = getResourceTypeFromUrl('')
+    const resourceTypePlural = getResourceTypePluralFromUrl('')
 
-    expect(resourceType).toEqual(undefined)
+    expect(resourceTypePlural).toEqual(undefined)
   })
 
   it.each(routeVariations)(
     'Should return default url if route is $route with trailing slash',
-    ({ route, expectedResourceType }) => {
-      const resourceType = getResourceTypeFromUrl(`${route}/`)
-      expect(resourceType).toEqual(expectedResourceType)
+    ({ route, expectedResourceTypePlural }) => {
+      const resourceTypePlural = getResourceTypePluralFromUrl(`${route}/`)
+      expect(resourceTypePlural).toEqual(expectedResourceTypePlural)
     }
   )
 })

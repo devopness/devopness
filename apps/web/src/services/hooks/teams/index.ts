@@ -1,3 +1,4 @@
+export { useTeamInvitation } from './teamInvitation'
 export { useTeamInvitations } from './teamInvitationList'
 export { useTeams } from './teamList'
 export { useTeamMember } from './teamMember'

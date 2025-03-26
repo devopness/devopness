@@ -209,6 +209,80 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
+    regex: '/projects/[0-9]+/teams/[0-9]+/invitations/[0-9a-f-]+/remove[/]?$',
+    generate: ({ staticData: data, resourceName: teamName }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: resourceTypePluralToHumanReadablePlural['teams'],
+            icon: {
+              name: resourceTypeToIcon['team'],
+              bgColor: getColor(resourceTypeToColor['team']),
+            },
+            onClick: navigateTo(
+              joinPaths([
+                location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
+                '../../../../',
+              ])
+            ),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: teamName,
+            list: data.isProjectOwner
+              ? [
+                  {
+                    label: TeamBreadcrumbLabels.AllTeams,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
+                        '../../../../',
+                      ])
+                    ),
+                    activeColor: getColor('purple.400'),
+                  },
+                  {
+                    label: TeamBreadcrumbLabels.AddTeam,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
+                        '../../../../',
+                        'add',
+                      ])
+                    ),
+                  },
+                ]
+              : [],
+            link: {
+              url: joinPaths([
+                location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
+                '../../../',
+              ]),
+            },
+          },
+          {
+            label: TeamBreadcrumbLabels.Invitations,
+            list: [],
+            link: {
+              url: joinPaths([
+                location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
+                '../../',
+              ]),
+            },
+          },
+          {
+            label: TeamBreadcrumbLabels.Remove,
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
     regex: '/projects/[0-9]+/teams/[0-9]+/invitations/add[/]?$',
     generate: ({ staticData: data, resourceName: teamName }) => ({
       meta: {

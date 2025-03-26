@@ -40,6 +40,7 @@ function getResourceName(
   if (!isDefined(resourceData)) return undefined
   if ('name' in resourceData && isDefined(resourceData.name))
     return resourceData.name
+  if ('team' in resourceData) return resourceData.email
   if ('command' in resourceData) return resourceData.command
   if ('key' in resourceData) return resourceData.key
   if ('user' in resourceData) return resourceData.user.name

@@ -108,6 +108,8 @@ function ResourcesSummary() {
     : isArchivedEnvironmentsRoute
       ? 'environments'
       : resourceTypeParam
+  const isTeamSubresource =
+    isDefined(resourceType) && TEAMS_SUBRESOURCES.includes(resourceType)
 
   const { pagination, currentPage, setPageCount } = usePagination()
   const resources = useResourceList({
@@ -223,7 +225,6 @@ function ResourcesSummary() {
       (error) => {
         if (error.errors) {
           const parsedError = parseApiError(error)
-
           setFormError(parsedError.formError.apiMessage)
         } else {
           setFormError(String(error))
@@ -340,12 +341,19 @@ function ResourcesSummary() {
       'projects',
       String(projectId) as ':projectId',
     ])
-    const resourceSummaryPath = joinPaths([
-      projectDetailsPath,
-      'environments',
-      String(environmentId) as ':environmentId',
-      resourceType,
-    ])
+    const resourceSummaryPath = isTeamSubresource
+      ? joinPaths([
+          projectDetailsPath,
+          'teams',
+          String(teamId) as ':teamId',
+          resourceType,
+        ])
+      : joinPaths([
+          projectDetailsPath,
+          'environments',
+          String(environmentId) as ':environmentId',
+          resourceType,
+        ])
 
     const actionPathMapper = {
       deploy: joinPaths([
@@ -472,7 +480,6 @@ function ResourcesSummary() {
     // Show empty table on profile/invitations page
     resourceType !== 'user-team-invitations'
   ) {
-    const isTeamSubresource = TEAMS_SUBRESOURCES.includes(resourceType)
     const resourceHumanReadable = isTeamSubresource
       ? label.member.toLowerCase()
       : formatResourceTypePluralToHumanReadable(resourceType).toLowerCase()
@@ -550,7 +557,12 @@ function ResourcesSummary() {
             resourceOperations.length > 0 ? resourceOperations : undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           reject: resourceType === 'user-team-invitations' ? true : undefined,
-          remove: resourceType === 'team-memberships' ? true : undefined,
+          remove: [
+            'team-memberships',
+            'invitations',
+          ].includes(resourceType)
+            ? true
+            : undefined,
           invitations: resourceType === 'teams' ? true : undefined,
           members: resourceType === 'teams' ? true : undefined,
         }}

@@ -1,3 +1,5 @@
+import { isResourceId } from 'src/utils/isResourceId'
+
 const capitalize = (text: string) => {
   if (!text || text.length === 0) {
     return ''
@@ -9,17 +11,6 @@ const capitalize = (text: string) => {
   })
   return words.join(' ').trim()
 }
-
-const isNumber = (a: string) => {
-  if (!a) {
-    return false
-  }
-  return Number(a) === +a
-}
-
-const isResourceId = (a: string) =>
-  // TO DO: add support for resource ids of type UUID, as not only digits are used by Devopness
-  isNumber(a)
 
 const singularizeResourceType = (resourceType: string) => {
   let result = resourceType
@@ -122,9 +113,4 @@ const setPageTitle = (newTitle: string): void => {
   document.title = newTitle
 }
 
-export {
-  isResourceId,
-  singularizeResourceType,
-  buildPageTitleFromUrl,
-  setPageTitle,
-}
+export { singularizeResourceType, buildPageTitleFromUrl, setPageTitle }

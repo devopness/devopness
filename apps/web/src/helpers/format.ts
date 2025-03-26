@@ -31,7 +31,7 @@ function convertMegabytesToGB(megabytes: number | string | null | undefined) {
  *
  * @see {Singularize}
  */
-const formatTextToSingular = <S extends string>(text: S) =>
-  text.slice(0, -1) as Singularize<S>
+const formatTextToSingular = <S extends string>(text: S | undefined) =>
+  text?.slice(0, -1) as Singularize<S>
 
 export { convertMegabytesToGB, formatTextToSingular }

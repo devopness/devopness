@@ -7,7 +7,7 @@ import { useStaticResourceType } from '@hooks/static'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Input, Text, Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { getResourceTypeFromUrl } from 'src/helpers/resourceType'
+import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import type { usePipeline } from 'src/services/hooks/pipeline'
 
 /**
@@ -59,9 +59,8 @@ type DetailsStepProps = {
 function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
   const { formState, control, register } = useFormContext<DetailsStepFormData>()
 
-  const { data, isLoading } = useStaticResourceType(
-    getResourceTypeFromUrl(location.pathname)
-  )
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+  const { data, isLoading } = useStaticResourceType(resourceTypePlural)
   const operationOptions =
     data?.supported_operations
       .filter(

@@ -24,11 +24,12 @@ import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { formatTextToSingular } from 'src/helpers/format'
 import { buildHelpLinkFromUrl } from 'src/helpers/pageHelpUrl'
 import { relativePathToResourceTypeDetails } from 'src/helpers/relativePathToResourceTypeDetails'
 import {
   getLastResourceTypeFromUrl,
-  getResourceTypeFromUrl,
+  getResourceTypePluralFromUrl,
 } from 'src/helpers/resourceType'
 import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
@@ -42,29 +43,29 @@ import { isDefined } from 'src/utils/type-guards'
 interface PrivatePageProps {}
 
 function checkPermission({
-  resourceType,
+  resourceTypePlural,
   operation,
   isProjectOwner,
   isUserAllowedTo,
 }: {
-  resourceType: ReturnType<typeof getResourceTypeFromUrl>
+  resourceTypePlural: ReturnType<typeof getResourceTypePluralFromUrl>
   operation: Extract<Operation, 'create' | 'update' | 'delete'>
   isProjectOwner: NonNullable<ReturnType<typeof useIsProjectOwner>['data']>
   isUserAllowedTo: ReturnType<typeof useUserPermissions>['isUserAllowedTo']
 }) {
-  if (!isDefined(resourceType)) return undefined
+  if (!isDefined(resourceTypePlural)) return undefined
 
   type ResourceTypeFromUrl = NonNullable<
-    ReturnType<typeof getResourceTypeFromUrl>
+    ReturnType<typeof getResourceTypePluralFromUrl>
   >
 
   const OWNER_EXCLUSIVE_RESOURCES = [
-    'project',
-    'environment',
-    'team-membership',
-    'role',
-    'member',
-    'team',
+    'projects',
+    'environments',
+    'team-memberships',
+    'roles',
+    'members',
+    'teams',
   ] as const satisfies Array<ResourceTypeFromUrl>
 
   if (
@@ -72,27 +73,28 @@ function checkPermission({
       OWNER_EXCLUSIVE_RESOURCES as unknown as TypeGuardReadonlyArray<
         (typeof OWNER_EXCLUSIVE_RESOURCES)[number]
       >
-    ).includes(resourceType)
+    ).includes(resourceTypePlural)
   ) {
     if (isProjectOwner) return undefined
     // All users can create projects
-    if (resourceType === 'project' && operation === 'create') return undefined
+    if (resourceTypePlural === 'projects' && operation === 'create')
+      return undefined
 
     return { message: 'Only the owner of the project can manage.' }
   }
 
   const SUBRESOURCES = {
-    subnet: 'network',
+    subnets: 'networks',
   } satisfies { [key in ResourceTypeFromUrl]?: ResourceTypeFromUrl }
 
-  if (
-    !isUserAllowedTo(
-      `${
-        SUBRESOURCES[resourceType as keyof typeof SUBRESOURCES] ?? resourceType
-      }:${operation}`
-    )
+  const resourceType = formatTextToSingular(
+    SUBRESOURCES[resourceTypePlural as keyof typeof SUBRESOURCES] ??
+      resourceTypePlural
   )
+
+  if (!isUserAllowedTo(`${resourceType}:${operation}`)) {
     return { message: 'Only users with required permissions can manage.' }
+  }
 
   return undefined
 }
@@ -103,8 +105,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
     routes: { params },
   } = useRoutes()
   const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
-  const resourceType = getResourceTypeFromUrl(location.pathname)
-  const resourceTypePlural = isDefined(resourceType) ? `${resourceType}s` : ''
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
   const { data: isProjectOwner } = useIsProjectOwner()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
   const { isUserAllowedTo } = useUserPermissions({
@@ -221,7 +222,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             enable: !!submenuButtons.add,
             resourceTypeHumanReadable: lastSegmentResourceTypeHumanReadable,
             errors: checkPermission({
-              resourceType,
+              resourceTypePlural,
               operation: 'create',
               isUserAllowedTo,
               isProjectOwner,
@@ -236,7 +237,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                       ? {
                           message: `This ${lastSegmentResourceTypeHumanReadable} has no settings`,
                         }
-                      : resourceType === 'environment' && !isProjectOwner
+                      : resourceTypePlural === 'environments' && !isProjectOwner
                         ? {
                             message:
                               'Only the owner of the project can manage.',
@@ -253,7 +254,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     message: `This ${lastSegmentResourceTypeHumanReadable} cannot be edited`,
                   }
                 : checkPermission({
-                    resourceType,
+                    resourceTypePlural,
                     operation: 'update',
                     isUserAllowedTo,
                     isProjectOwner,
@@ -267,7 +268,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     message: `This ${lastSegmentResourceTypeHumanReadable} cannot be removed`,
                   }
                 : checkPermission({
-                    resourceType,
+                    resourceTypePlural,
                     operation: 'delete',
                     isProjectOwner,
                     isUserAllowedTo,
@@ -287,7 +288,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
               location.pathname,
               isParentResourceAction
                 ? relativePathToResourceTypeDetails({
-                    resourceType,
+                    resourceTypePlural,
                     pathname: location.pathname,
                   })
                 : '',

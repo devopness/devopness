@@ -56,11 +56,8 @@ describe.skip('<Forms.Remove />', () => {
         // @ts-ignore Is not allowed to use 'environments' as 'collection' value, but is necessary to test this component
         collection: 'environments',
         collectionId: '1',
-        resourceType: 'servers',
-        resourceId: serverResponseMock.id.toString(),
       }
 
-      const uri = `/projects/${pathParams.projectId}/environments/${pathParams.collectionId}/servers/${pathParams.resourceId}/remove`
       const serverCloudProviderServicesStaticData =
         cloudProviderServiceOptionsResponseMock?.resource_types?.find(
           (resourceTypeData) =>
@@ -284,7 +281,7 @@ describe.skip('<Forms.Remove />', () => {
           expect(button).toBeDisabled()
         })
 
-        const baseUrl = `${process.env.DEVOPNESS_URL_API}/servers/${pathParams.resourceId}?destroy_server_disks=`
+        const baseUrl = `${process.env.DEVOPNESS_URL_API}/servers/${serverResponseMock.id}?destroy_server_disks=`
         const deleteServerVariations = [
           {
             description:

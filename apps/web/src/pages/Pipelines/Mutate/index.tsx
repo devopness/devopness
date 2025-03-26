@@ -11,9 +11,10 @@ import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { paths } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
+import { formatTextToSingular } from 'src/helpers/format'
 import {
   getResourceIdFromUrl,
-  getResourceTypeFromUrl,
+  getResourceTypePluralFromUrl,
 } from 'src/helpers/resourceType'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -36,8 +37,8 @@ function MutatePipeline() {
   const currentPathname = location.pathname as
     | (typeof paths.environments.pipelines.new)[number]
     | (typeof paths.environments.pipelines.edit)[number]
-  const resourceType = getResourceTypeFromUrl(location.pathname)
-  const resourceId = getResourceIdFromUrl(resourceType, location.pathname)
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+  const resourceId = getResourceIdFromUrl(resourceTypePlural, location.pathname)
   const pipelineId = getResourceIdFromUrl('pipelines', location.pathname)
   const isEditRoute = !!pipelineId
 
@@ -103,7 +104,7 @@ function MutatePipeline() {
         max_parallel_actions: int(data.max_parallel_actions),
         operation: data.operation.value,
         id: int(pipelineId),
-        resourceType,
+        resourceType: formatTextToSingular(resourceTypePlural),
         resourceId: int(resourceId),
       },
       ({ data: response }) => {

@@ -17,8 +17,8 @@ import { paths } from 'src/constants/routes'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { comparePaths } from 'src/helpers/comparePaths'
 import {
-  getLastResourceTypeFromUrl,
-  getResourceTypeFromUrl,
+  getResourceIdFromUrl,
+  getResourceTypePluralFromUrl,
 } from 'src/helpers/resourceType'
 import type { BreadcrumbGenerator } from 'src/hooks/breadcrumb'
 import {
@@ -130,10 +130,6 @@ const useBreadcrumbGeneration = () => {
   return null
 }
 
-type breadcrumbResourceType = Parameters<
-  typeof getStaticData
->[0]['resourceType']
-
 const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   teamInvitationsBreadcrumbs,
   billingBreadcrumbs,
@@ -152,28 +148,7 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
     )
 )
 
-function getResourceType(pathname: string) {
-  const formattedPathname = pathname.endsWith('/')
-    ? pathname.slice(0, -1)
-    : pathname
-
-  if (formattedPathname === '/profile/billing') return 'billings'
-
-  const resourceType = getLastResourceTypeFromUrl()
-
-  if (isDefined(resourceType)) {
-    return resourceType
-  }
-
-  if (formattedPathname == '/projects') return 'projects'
-  if (formattedPathname == '/profile/teams/invitations')
-    return 'user-team-invitations'
-
-  return '' as breadcrumbResourceType
-}
-
 type UseBreadcrumbCoreProps = {
-  resourceType: breadcrumbResourceType
   supportedOperations: Parameters<
     BreadcrumbGenerator['generate']
   >[0]['supportedOperations']
@@ -195,7 +170,6 @@ type UseBreadcrumbCoreProps = {
  * `useBreadcrumb` core functionalities, created for testing purposes
  */
 function useBreadcrumbCore({
-  resourceType,
   params,
   project,
   environment,
@@ -210,26 +184,25 @@ function useBreadcrumbCore({
   userUrls,
   supportedOperations,
 }: UseBreadcrumbCoreProps) {
-  const userSettingsResources: readonly breadcrumbResourceType[] = [
-    'user-team-invitations',
-    'billings',
-  ] as const
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
 
   const staticData = getStaticData({
-    resourceType,
+    resourceTypePlural,
     project,
     environment,
     ownerName: profile?.name,
     isProjectOwner:
-      userSettingsResources.includes(resourceType) || isProjectOwner,
+      [
+        'user-team-invitations',
+        'billings',
+      ].includes(resourceTypePlural!) || isProjectOwner,
   })
 
-  const resourceTypeFromUrl = getResourceTypeFromUrl(location.pathname)
   const resourceTypeFromUrlMapped =
-    isDefined(resourceTypeFromUrl) &&
-    isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypeFromUrl)
-      ? SUBRESOURCE_MAPPER[resourceTypeFromUrl]
-      : resourceTypeFromUrl
+    isDefined(resourceTypePlural) &&
+    isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypePlural)
+      ? SUBRESOURCE_MAPPER[resourceTypePlural]
+      : resourceTypePlural
   const fallbackResourceName =
     isDefined(resourceTypeFromUrlMapped) &&
     isObjectKeyValidator(label)(resourceTypeFromUrlMapped)
@@ -329,12 +302,12 @@ const USER_URLS_PATHS = paths.profile['billing']
 >
 
 const SUBRESOURCE_MAPPER = {
-  invitation: 'team',
-  member: 'team',
+  invitations: 'teams',
+  members: 'teams',
 } satisfies {
-  [key in NonNullable<ReturnType<typeof getResourceTypeFromUrl>>]?: NonNullable<
-    NonNullable<ReturnType<typeof getResourceTypeFromUrl>>
-  >
+  [key in NonNullable<
+    ReturnType<typeof getResourceTypePluralFromUrl>
+  >]?: NonNullable<NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>>
 }
 
 function useBreadcrumb() {
@@ -342,8 +315,6 @@ function useBreadcrumb() {
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
    */
   useBreadcrumbGeneration()
-
-  const resourceType = getResourceType(location.pathname)
 
   const navigate = useNavigate()
   const {
@@ -379,20 +350,16 @@ function useBreadcrumb() {
     variableId: int(getVariableIdFromParams({ params })),
     options: breadcrumbFetchOptions,
   })
-  const resourceTypeFromUrl = getResourceTypeFromUrl(location.pathname)
-  const resourceTypeFromUrlMapped =
-    isDefined(resourceTypeFromUrl) &&
-    isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypeFromUrl)
-      ? SUBRESOURCE_MAPPER[resourceTypeFromUrl]
-      : resourceTypeFromUrl
-  const resourceTypePluralFromUrl = resourceTypeFromUrlMapped
-    ? `${resourceTypeFromUrlMapped}s`
-    : ''
-  const resourceIdFromUrl = location.pathname
-    .split(`${resourceTypePluralFromUrl}/`)
-    .at(1)
-    ?.split('/')
-    .at(0)
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+  const resourceTypePluralFromUrl =
+    isDefined(resourceTypePlural) &&
+    isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypePlural)
+      ? SUBRESOURCE_MAPPER[resourceTypePlural]
+      : resourceTypePlural
+  const resourceIdFromUrl = getResourceIdFromUrl(
+    resourceTypePluralFromUrl,
+    location.pathname
+  )
   const resources = useResource({
     resourceTypePlural: resourceTypePluralFromUrl,
     resourceId: int(resourceIdFromUrl),
@@ -418,7 +385,6 @@ function useBreadcrumb() {
     .filter(isDefined) ?? []) as UseBreadcrumbCoreProps['supportedOperations']
 
   const result = useBreadcrumbCore({
-    resourceType,
     params,
     project,
     environment,
@@ -436,4 +402,4 @@ function useBreadcrumb() {
   return result
 }
 
-export { getResourceType, useBreadcrumbCore, useBreadcrumb }
+export { useBreadcrumbCore, useBreadcrumb }

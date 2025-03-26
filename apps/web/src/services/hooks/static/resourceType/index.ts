@@ -2,14 +2,13 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
+import { formatTextToSingular } from 'src/helpers/format'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
-import { isResourceTypePlural } from 'src/utils/resourceType'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = async () =>
@@ -28,9 +27,9 @@ function useStaticResourceType(
     SdkExceptions.ErrorResponseData
   > = {}
 ) {
-  const resourceType = isResourceTypePlural(resourceTypePlural)
-    ? formatResourceTypePluralToSingular(resourceTypePlural)
-    : resourceTypePlural
+  const resourceType = isDefined(resourceTypePlural)
+    ? formatTextToSingular(resourceTypePlural as string)
+    : undefined
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData

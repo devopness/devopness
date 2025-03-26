@@ -115,10 +115,10 @@ type BreadcrumbType =
   | Exclude<DevopnessResourceType, 'child'>
   | 'billing'
   | 'deployment'
-type BreadcrumbTypePlural = `${BreadcrumbType}s` | 'children'
+type BreadcrumbTypePlural = `${Exclude<BreadcrumbType, 'billing'>}s` | 'billing'
 
 interface BreadcrumbStaticDataProps {
-  resourceType: BreadcrumbTypePlural
+  resourceTypePlural: BreadcrumbTypePlural | undefined
   project: SdkModels.Project | undefined
   environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
@@ -261,7 +261,7 @@ const getCrumbConfigurationOption = (
     }
   }
 
-  if (resourceTypePlural === 'billings') {
+  if (resourceTypePlural === 'billing') {
     const resourceType = 'team'
 
     return {
@@ -314,16 +314,14 @@ const navigationModuleOptions = (
 }
 
 const GET_BASE_PATH = {
-  project: () => '/projects',
+  projects: () => '/projects',
   billing: () => '/profile/billing',
-  environment: ({ project }: { project?: SdkModels.Project }) =>
+  environments: ({ project }: { project?: SdkModels.Project }) =>
     isDefined(project)
       ? path.join('/', 'projects', String(project.id), 'environments')
       : '',
-  'cloud-provider': () => '/profile/cloud-providers',
-  'source-provider': () => '/profile/source-providers',
-  'user-team-invitation': () => '/profile/team/invitations',
-  'virtual-host': ({
+  'user-team-invitations': () => '/profile/team/invitations',
+  'virtual-hosts': ({
     project,
     environment,
   }: {
@@ -343,12 +341,17 @@ const GET_BASE_PATH = {
 } as const
 
 function getBaseNavigationPath(
-  resourceType: BreadcrumbTypePlural | Omit<string, BreadcrumbTypePlural>
+  resourceTypePlural:
+    | keyof typeof GET_BASE_PATH
+    | Omit<string, keyof typeof GET_BASE_PATH>
+    | undefined
 ) {
   const keys = Object.keys(GET_BASE_PATH) as unknown as TypeGuardReadonlyArray<
     keyof typeof GET_BASE_PATH
   >
-  if (keys.includes(resourceType)) return GET_BASE_PATH[resourceType]
+  if (keys.includes(resourceTypePlural)) {
+    return GET_BASE_PATH[resourceTypePlural]
+  }
 
   return () => ''
 }
@@ -416,20 +419,18 @@ function getSharedBreadcrumbs({
 }
 
 function getStaticData({
-  resourceType: resourceTypePlural,
+  resourceTypePlural,
   project,
   environment,
   isProjectOwner,
   ownerName,
 }: BreadcrumbStaticDataProps) {
-  const resourceType = resourceTypePlural.slice(0, -1) as BreadcrumbType
-
   const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypePlural)
   const profileBreadcrumb = getProfileBreadcrumb({
     ownerName: project?.created_by_user?.name ?? ownerName,
     isProjectOwner,
   })
-  const navigateBasePath = getBaseNavigationPath(resourceType)({
+  const navigateBasePath = getBaseNavigationPath(resourceTypePlural)({
     project,
   })
   const sharedBreadcrumbs = [

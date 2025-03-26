@@ -17,7 +17,7 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import { getResourceTypeFromUrl } from 'src/helpers/resourceType'
+import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import { getColor } from 'src/helpers/theme'
 import { getPipelineIdFromParams } from 'src/hooks/breadcrumb'
 import { useNotifications } from 'src/hooks/notification'
@@ -93,8 +93,9 @@ function PipelineSteps() {
     revalidateIfStale: !isDragging,
   })
   const { update: updateStep } = usePipelineStep()
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
   const { data: staticResourceType, isLoading: isLoadingStaticResourceType } =
-    useStaticResourceType(getResourceTypeFromUrl(location.pathname))
+    useStaticResourceType(resourceTypePlural)
   const isCustomStepsAllowed = useMemo(() => {
     if (!pipeline || !staticResourceType) return false
 

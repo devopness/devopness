@@ -81,7 +81,8 @@ function isDefined<T>(data: T | void | null | undefined): data is T {
 function isObjectKeyValidator<T extends Record<string, any>, K extends keyof T>(
   object: T
 ) {
-  return (key: K | Omit<string, K>): key is K => (key as string) in object
+  return (key: K | Omit<string, K> | undefined): key is K =>
+    (key as string) in object
 }
 
 function isValidAction(
