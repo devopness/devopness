@@ -1,10 +1,9 @@
 import React from 'react'
 
-import { IconComponent as Icon } from '@devopness/ui-react'
+import type { CardProps } from '@devopness/ui-react'
+import { Card, IconComponent as Icon } from '@devopness/ui-react'
 
 import { StyledCardListContainer, StyledGrid } from './CardList.styled'
-import { Card } from 'src/components/Card'
-import type { CardProps } from 'src/components/Card'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import type { Color } from 'src/helpers/theme'
 

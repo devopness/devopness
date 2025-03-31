@@ -1,7 +1,8 @@
 import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { IconComponent as Icon } from '@devopness/ui-react'
+import type { CardProps } from '@devopness/ui-react'
+import { Card, IconComponent as Icon } from '@devopness/ui-react'
 
 import {
   DrawerContainer,
@@ -9,8 +10,6 @@ import {
   DrawerBody,
   DrawerTitle,
 } from './styled'
-import type { CardProps } from 'src/components/Card'
-import Card from 'src/components/Card'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
   resourceTypePluralOptions,
