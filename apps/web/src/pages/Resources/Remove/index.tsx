@@ -13,8 +13,8 @@ import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceT
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import {
+  getLastResourceTypeFromUrl,
   getResourceIdFromUrl,
-  getResourceTypePluralFromUrl,
 } from 'src/helpers/resourceType'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
@@ -69,7 +69,7 @@ function RemoveResource() {
     setError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+  const resourceTypePlural = getLastResourceTypeFromUrl(location.pathname)
   const resourceIdFromUrl = getResourceIdFromUrl(
     resourceTypePlural,
     location.pathname

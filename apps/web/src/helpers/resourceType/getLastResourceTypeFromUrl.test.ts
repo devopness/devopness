@@ -34,6 +34,14 @@ const routeVariations = [
     expectedResourceType: 'files',
   },
   {
+    route: '/projects/123/environments/123/applications/123/files/123/remove',
+    expectedResourceType: 'files',
+  },
+  {
+    route: '/projects/123/environments/123/applications/123/variables/123/remove',
+    expectedResourceType: 'variables',
+  },
+  {
     route: '/projects/123/environments/123/applications/123/pipelines/123',
     expectedResourceType: 'pipelines',
   },
