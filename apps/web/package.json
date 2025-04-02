@@ -51,7 +51,7 @@
     "moment": "^2.29.4",
     "normalize.css": "^8.0.1",
     "notistack": "^3.0.2",
-    "parcel": "^2.14.1",
+    "parcel": "^2.14.4",
     "query-string": "^8.1.0",
     "react": "~18.3.1",
     "react-animated-css": "^1.2.1",
