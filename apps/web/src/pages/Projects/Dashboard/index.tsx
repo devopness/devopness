@@ -67,19 +67,25 @@ function ProjectDashboard() {
                     fontSize: '0.813rem',
                   },
                 },
-                url: joinPaths([
-                  basePath,
-                  resource_type_plural as ResourceTypePlural,
-                ]),
+                url: {
+                  target: '_self',
+                  to: joinPaths([
+                    basePath,
+                    resource_type_plural as ResourceTypePlural,
+                  ]),
+                },
               },
             ],
             icon: resourceTypeToIcon[resource_type as ResourceType],
             indicator: summary.count,
             label: resource_type_human_readable_plural,
-            url: joinPaths([
-              basePath,
-              resource_type_plural as ResourceTypePlural,
-            ]),
+            url: {
+              target: '_self',
+              to: joinPaths([
+                basePath,
+                resource_type_plural as ResourceTypePlural,
+              ]),
+            },
           }) satisfies CardListProps['data'][number]
       ) ?? [],
     [

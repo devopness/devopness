@@ -101,19 +101,25 @@ function EnvironmentModulesPage() {
                       fontSize: '0.813rem',
                     },
                   },
-                  url: joinPaths([
-                    pathToProjectEnvironment,
-                    resource_type_plural as ResourceTypePlural,
-                  ]),
+                  url: {
+                    target: '_self',
+                    to: joinPaths([
+                      pathToProjectEnvironment,
+                      resource_type_plural as ResourceTypePlural,
+                    ]),
+                  },
                 },
               ],
               icon: resourceTypeToIcon[resource_type as ResourceType],
               indicator: summary.count,
               label: resource_type_human_readable_plural,
-              url: joinPaths([
-                pathToProjectEnvironment,
-                resource_type_plural as ResourceTypePlural,
-              ]),
+              url: {
+                target: '_self',
+                to: joinPaths([
+                  pathToProjectEnvironment,
+                  resource_type_plural as ResourceTypePlural,
+                ]),
+              },
             }) as const satisfies CardListProps['data'][number]
         ) ?? [],
     [

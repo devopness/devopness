@@ -172,11 +172,14 @@ function ListCards({ relatedActions }: ListCardsProps) {
         <Card
           {...action}
           key={`${action.title}_${actionId}`}
-          url={joinPaths([
-            '/',
-            'actions',
-            String(actionId) as ':actionId',
-          ])}
+          url={{
+            target: '_self',
+            to: joinPaths([
+              '/',
+              'actions',
+              String(actionId) as ':actionId',
+            ]),
+          }}
           footer={[
             ...(action.footer ?? []),
             {
@@ -186,11 +189,14 @@ function ListCards({ relatedActions }: ListCardsProps) {
                   fontSize: '0.813rem',
                 },
               },
-              url: joinPaths([
-                '/',
-                'actions',
-                String(actionId) as ':actionId',
-              ]),
+              url: {
+                target: '_self',
+                to: joinPaths([
+                  '/',
+                  'actions',
+                  String(actionId) as ':actionId',
+                ]),
+              },
             },
           ]}
         />
