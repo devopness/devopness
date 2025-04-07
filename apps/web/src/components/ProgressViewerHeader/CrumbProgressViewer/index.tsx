@@ -126,7 +126,7 @@ const iconSwitcher = (status: SdkModels.ActionStatus) => {
     case SdkModels.ActionStatus.InProgress:
       return iconLoader('loading', 14, getIconColor(status))
     case SdkModels.ActionStatus.Completed:
-      return iconLoader('checkCircle', 14, getIconColor(status))
+      return iconLoader('success', 14, getIconColor(status))
     case SdkModels.ActionStatus.Failed:
       return iconLoader('error', 14, getIconColor(status))
     case SdkModels.ActionStatus.Queued:

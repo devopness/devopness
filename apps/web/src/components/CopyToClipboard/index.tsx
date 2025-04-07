@@ -56,10 +56,10 @@ function CopyToClipboard(props: CopyToClipboardProps) {
         setIsCopied(true)
       })
       .catch((error) => {
+        setTooltipMessage('Error!')
         throw new Error(
           `CopyToClipboard: unable to copy: ${JSON.stringify(error)}`
         )
-        setTooltipMessage('Error!')
       })
   }
 
@@ -76,9 +76,7 @@ function CopyToClipboard(props: CopyToClipboardProps) {
             onClick={handleCopyToClipboard}
             onMouseOut={handleResetCopyState}
           >
-            {isCopied
-              ? iconLoader('copy', ICON_SIZE)
-              : iconLoader('outlineCopy', ICON_SIZE)}
+            {iconLoader(isCopied ? 'copy' : 'copyOutline', ICON_SIZE)}
           </CopyAction>
         </Tooltip>
       </ContentCopyAction>

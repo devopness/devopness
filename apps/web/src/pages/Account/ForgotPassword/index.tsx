@@ -139,7 +139,7 @@ const ForgotPassword = (): JSX.Element => {
                       type="button"
                       buttonType="outlinedAuxiliary"
                       onClick={() => navigate('/signin/')}
-                      icon="leftArrow"
+                      icon="arrowLeft"
                     >
                       Back
                     </Button>

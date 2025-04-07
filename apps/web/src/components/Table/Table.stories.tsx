@@ -508,7 +508,7 @@ const columnsWithSteps: Column<WithStepsTableData>[] = [
     id: 'expander', // Make sure it has an ID
     Header: '',
     Cell: (data: any) => {
-      const rowIsExpandedIcon = data.row.isExpanded ? 'upArrow' : 'downArrow'
+      const rowIsExpandedIcon = data.row.isExpanded ? 'arrowUp' : 'arrowDown'
       const { rowType } = data.row.original
 
       if (rowType === 'subRow') {

@@ -134,7 +134,7 @@ function Dropdown({
     popupTrigger: any,
     popupState: PopupStateProps
   ) => {
-    const dropdownIcon = popupState.isOpen ? 'upArrow' : 'downArrow'
+    const dropdownIcon = popupState.isOpen ? 'arrowUp' : 'arrowDown'
     if (props.variation === Variation.DefaultButton) {
       return (
         <ConditionalWrapper

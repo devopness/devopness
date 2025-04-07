@@ -38,14 +38,14 @@ function ReviewStep() {
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`Region: ${region?.label || EMPTY_CONTENT}`}
-          icon="mapPinLine"
+          icon="mapPin"
           iconColor={getColor('slate.400')}
         />
       </ReviewBoxComponent>
       <ReviewBoxComponent type="default">
         <ReviewContentComponent
           content={`Zone: ${zone?.label || EMPTY_CONTENT}`}
-          icon="faGlobe"
+          icon="globe"
           iconColor={getColor('slate.400')}
         />
       </ReviewBoxComponent>

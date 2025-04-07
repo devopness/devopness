@@ -18,6 +18,6 @@ export default (
   >
 ) => (
   <components.DropdownIndicator {...args}>
-    {iconLoader('sortIcon')}
+    {iconLoader('sort')}
   </components.DropdownIndicator>
 )

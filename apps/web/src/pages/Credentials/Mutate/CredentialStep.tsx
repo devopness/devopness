@@ -195,7 +195,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       <ConditionalComponent condition={showSettingsEditWarningMessage}>
         <div style={{ paddingTop: '1rem' }}>
           <ReviewContentComponent
-            icon="warningCloud"
+            icon="cloudWarning"
             iconColor={getColor('amber.500')}
             backgroundColor={getColor('amber.150')}
             prefix="WARNING:"

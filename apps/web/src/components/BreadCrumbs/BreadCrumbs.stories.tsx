@@ -40,7 +40,7 @@ const moduleOptions: DropdownOption[] = [
     brokenSequence: false,
     label: 'Services',
     icon: {
-      name: 'fillGearFill',
+      name: 'gear',
       bgColor: getColor('brown.400'),
     },
     onClick: () => {},
@@ -58,7 +58,7 @@ const moduleOptions: DropdownOption[] = [
     brokenSequence: false,
     label: 'Cron jobs',
     icon: {
-      name: 'alarmOn',
+      name: 'alarm',
       bgColor: getColor('amber.800'),
     },
     onClick: () => {},
@@ -67,7 +67,7 @@ const moduleOptions: DropdownOption[] = [
     brokenSequence: false,
     label: 'Daemons',
     icon: {
-      name: 'eye2Line',
+      name: 'eyeOutline',
       bgColor: getColor('cyan.800'),
     },
     onClick: () => {},

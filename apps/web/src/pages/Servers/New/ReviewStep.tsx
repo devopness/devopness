@@ -109,7 +109,7 @@ function ReviewStep() {
           />
           <ReviewContentComponent
             content={`Region: ${providers.region}`}
-            icon="mapPinLine"
+            icon="mapPin"
             iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
@@ -143,12 +143,12 @@ function ReviewStep() {
         >
           <ReviewContentComponent
             content={`Public IP Address: ${ipAddress}`}
-            icon="mapPinLine"
+            icon="mapPin"
             iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
             content={`SSH Port: ${sshPort}`}
-            icon="outlineSafety"
+            icon="shieldOutline"
             iconColor={getColor('slate.400')}
           />
         </ConditionalComponent>

@@ -9,14 +9,14 @@ import { getColor } from 'src/helpers/theme'
 const DEFAULT_HIDDEN_CONTENT_PLACEHOLDER = '*****'
 
 const DEFAULT_REVEAL_CONTENT_PROPS = {
-  icon: 'eye',
+  icon: 'eyeOpen',
   text: 'reveal value',
 } as const satisfies NonNullable<
   ToggleContentProps['buttonProps']
 >['revealContentProps']
 
 const DEFAULT_HIDE_CONTENT_PROPS = {
-  icon: 'eyeOff',
+  icon: 'eyeClosed',
   text: 'hide value',
 } as const satisfies NonNullable<
   ToggleContentProps['buttonProps']
@@ -26,7 +26,7 @@ function WarningShowHiddenContent() {
   return (
     <div style={{ paddingBottom: '0.625rem' }}>
       <ReviewContentComponent
-        icon="warningCloud"
+        icon="cloudWarning"
         iconColor={getColor('amber.500')}
         backgroundColor={getColor('amber.150')}
         prefix="WARNING:"
@@ -62,11 +62,11 @@ function ToggleContentButton({
   const buttonIcon =
     props.icon ??
     (showContent
-      ? hideContentProps?.icon ?? DEFAULT_HIDE_CONTENT_PROPS.icon
-      : revealContentProps?.icon ?? DEFAULT_REVEAL_CONTENT_PROPS.icon)
+      ? (hideContentProps?.icon ?? DEFAULT_HIDE_CONTENT_PROPS.icon)
+      : (revealContentProps?.icon ?? DEFAULT_REVEAL_CONTENT_PROPS.icon))
   const buttonText = showContent
-    ? hideContentProps?.text ?? DEFAULT_HIDE_CONTENT_PROPS.text
-    : revealContentProps?.text ?? DEFAULT_REVEAL_CONTENT_PROPS.text
+    ? (hideContentProps?.text ?? DEFAULT_HIDE_CONTENT_PROPS.text)
+    : (revealContentProps?.text ?? DEFAULT_REVEAL_CONTENT_PROPS.text)
 
   return (
     <Button

@@ -2,7 +2,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import type { Color, Icon } from '@devopness/ui-react'
 
 const invitationStatusToIcon = {
-  accepted: 'checkCircle',
+  accepted: 'success',
   expired: 'error',
   pending: 'lens',
 } as const satisfies Record<`${SdkModels.TeamInvitationStatus}`, Icon>

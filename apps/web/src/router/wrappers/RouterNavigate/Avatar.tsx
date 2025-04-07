@@ -15,13 +15,13 @@ function Avatar() {
 
   const options: DropdownOption[] = [
     {
-      icon: { name: 'riTeamLine' },
+      icon: { name: 'teamOutline' },
       label: 'Teams invitations',
       onClick: () => navigate('/profile/teams/invitations'),
       url: '/profile/teams/invitations',
     },
     {
-      icon: { name: 'aiOutlineDollarCircle' },
+      icon: { name: 'currencyCircle' },
       label: 'Billing & plans',
       onClick: () => navigate('/profile/billing'),
       url: '/profile/billing',

@@ -21,9 +21,7 @@ export default {
   },
 }
 
-const successIcon = (
-  <IconContainer>{iconLoader('checkCircle', 16)}</IconContainer>
-)
+const successIcon = <IconContainer>{iconLoader('success', 16)}</IconContainer>
 const warningIcon = <IconContainer>{iconLoader('warning', 16)}</IconContainer>
 const errorIcon = <IconContainer>{iconLoader('error', 16)}</IconContainer>
 

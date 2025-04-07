@@ -1,32 +1,36 @@
 import type { BreadcrumbGenerator } from '.'
 import { navigateTo } from '.'
+import {
+  resourceTypeHumanReadable as label,
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
+
+const icon = {
+  name: resourceTypeToIcon.role,
+  bgColor: getColor(resourceTypeToColor.role),
+}
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/projects/[0-9]+/roles[/]?$',
     generate: ({ staticData: data }) => ({
       meta: {
-        breadcrumbsStyle: {
-          borderColor: getColor('cyan.400'),
-          backgroundColor: getColor('cyan.200'),
-        },
+        breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Roles',
-            icon: {
-              name: 'filledCheck',
-              bgColor: getColor('cyan.400'),
-            },
-            onClick: navigateTo(''),
+            label: label.roles,
+            icon,
+            onClick: () => {},
             list: [],
           },
         ],
         subcrumbs: [
           {
-            label: 'All roles',
+            label: `All ${label.roles}`,
             list: [],
           },
         ],
@@ -38,18 +42,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     regex: '/projects/[0-9]+/roles/add[/]?$',
     generate: ({ staticData: data }) => ({
       meta: {
-        breadcrumbsStyle: {
-          borderColor: getColor('cyan.400'),
-          backgroundColor: getColor('cyan.200'),
-        },
+        breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Roles',
-            icon: {
-              name: 'filledCheck',
-              bgColor: getColor('cyan.400'),
-            },
+            label: label.roles,
+            icon,
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/add',
@@ -61,14 +59,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         subcrumbs: [
           {
-            label: 'All roles',
+            label: `All ${label.roles}`,
             list: [],
-            link: {
-              url: joinPaths([
+            onClick: navigateTo(
+              joinPaths([
                 location.pathname as '/projects/:projectId/roles/add',
                 '../',
-              ]),
-            },
+              ])
+            ),
           },
           {
             label: 'Add',
@@ -86,18 +84,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       resourceName: roleName,
     }) => ({
       meta: {
-        breadcrumbsStyle: {
-          borderColor: getColor('cyan.400'),
-          backgroundColor: getColor('cyan.200'),
-        },
+        breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Roles',
-            icon: {
-              name: 'filledCheck',
-              bgColor: getColor('cyan.400'),
-            },
+            label: label.roles,
+            icon,
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId',
@@ -113,19 +105,23 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: data.isProjectOwner
               ? [
                   {
-                    label: 'All roles',
-                    url: joinPaths([
-                      location.pathname as '/projects/:projectId/roles/:roleId',
-                      '../',
-                    ]),
+                    label: `All ${label.roles}`,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/roles/:roleId',
+                        '../',
+                      ])
+                    ),
                   },
                   {
-                    label: 'Add role',
-                    url: joinPaths([
-                      location.pathname as '/projects/:projectId/roles/:roleId',
-                      '../',
-                      'add',
-                    ]),
+                    label: `Add ${label.role}`,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/roles/:roleId',
+                        '../',
+                        'add',
+                      ])
+                    ),
                   },
                 ]
               : [],
@@ -142,18 +138,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
     generate: ({ staticData: data, resourceName: roleName }) => ({
       meta: {
-        breadcrumbsStyle: {
-          borderColor: getColor('cyan.400'),
-          backgroundColor: getColor('cyan.200'),
-        },
+        breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Roles',
-            icon: {
-              name: 'filledCheck',
-              bgColor: getColor('cyan.400'),
-            },
+            label: label.roles,
+            icon,
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId/edit',
@@ -169,28 +159,32 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: data.isProjectOwner
               ? [
                   {
-                    label: 'All roles',
-                    url: joinPaths([
-                      location.pathname as '/projects/:projectId/roles/:roleId/edit',
-                      '../..',
-                    ]),
+                    label: `All ${label.roles}`,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/roles/:roleId/edit',
+                        '../..',
+                      ])
+                    ),
                   },
                   {
-                    label: 'Add role',
-                    url: joinPaths([
-                      location.pathname as '/projects/:projectId/roles/:roleId/edit',
-                      '../..',
-                      'add',
-                    ]),
+                    label: `Add ${label.role}`,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/roles/:roleId/edit',
+                        '../..',
+                        'add',
+                      ])
+                    ),
                   },
                 ]
               : [],
-            link: {
-              url: joinPaths([
+            onClick: navigateTo(
+              joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId/edit',
                 '../',
-              ]),
-            },
+              ])
+            ),
           },
           {
             label: 'Edit',
@@ -204,18 +198,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
     generate: ({ staticData: data, resourceName: roleName }) => ({
       meta: {
-        breadcrumbsStyle: {
-          borderColor: getColor('cyan.400'),
-          backgroundColor: getColor('cyan.200'),
-        },
+        breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: 'Roles',
-            icon: {
-              name: 'filledCheck',
-              bgColor: getColor('cyan.400'),
-            },
+            label: label.roles,
+            icon,
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId/remove',
@@ -231,28 +219,32 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: data.isProjectOwner
               ? [
                   {
-                    label: 'All roles',
-                    url: joinPaths([
-                      location.pathname as '/projects/:projectId/roles/:roleId/remove',
-                      '../..',
-                    ]),
+                    label: `All ${label.roles}`,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/roles/:roleId/remove',
+                        '../..',
+                      ])
+                    ),
                   },
                   {
-                    label: 'Add role',
-                    url: joinPaths([
-                      location.pathname as '/projects/:projectId/roles/:roleId/remove',
-                      '../..',
-                      'add',
-                    ]),
+                    label: `Add ${label.role}`,
+                    onClick: navigateTo(
+                      joinPaths([
+                        location.pathname as '/projects/:projectId/roles/:roleId/remove',
+                        '../..',
+                        'add',
+                      ])
+                    ),
                   },
                 ]
               : [],
-            link: {
-              url: joinPaths([
+            onClick: navigateTo(
+              joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId/remove',
                 '../',
-              ]),
-            },
+              ])
+            ),
           },
           {
             label: 'Remove',

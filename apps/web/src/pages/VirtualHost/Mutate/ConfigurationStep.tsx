@@ -131,7 +131,7 @@ function ConfigurationStep({
       <ConditionalComponent condition={showApplicationEditWarningMessage}>
         <div style={{ paddingTop: '1rem' }}>
           <ReviewContentComponent
-            icon="warningCloud"
+            icon="cloudWarning"
             iconColor={getColor('amber.500')}
             backgroundColor={getColor('amber.150')}
             noPrefixMargin

@@ -528,7 +528,7 @@ function ProgressViewerTable({
               <Button
                 type="button"
                 typeSize="medium"
-                icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
+                icon={data.row.isExpanded ? 'arrowUp' : 'arrowDown'}
                 revertOrientation
                 buttonType={ButtonType.OutlinedAuxiliary}
                 onClick={() => {
@@ -545,7 +545,7 @@ function ProgressViewerTable({
               <Button
                 type="button"
                 typeSize="medium"
-                icon={data.row.isExpanded ? 'upArrow' : 'downArrow'}
+                icon={data.row.isExpanded ? 'arrowUp' : 'arrowDown'}
                 onClick={() => {
                   if (actionTargetId && order) {
                     handleFetchActionStepLog(actionTargetId, order)

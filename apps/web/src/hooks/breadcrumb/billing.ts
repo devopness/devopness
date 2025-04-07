@@ -17,7 +17,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             onClick: () => navigate(staticData.navigateBasePath),
             list: [],
             icon: {
-              name: 'mdGroup',
+              name: 'group',
               bgColor: getColor('fuchsia.600'),
             },
           },

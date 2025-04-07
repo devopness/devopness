@@ -36,7 +36,7 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
   const [
     dropdownIcon,
     setDropdownIcon,
-  ] = useState<'downArrow' | 'upArrow'>('downArrow')
+  ] = useState<'arrowDown' | 'arrowUp'>('arrowDown')
   const hasOptions = navigateOption.list.length > 0
 
   return (
@@ -77,7 +77,7 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
           // @ts-expect-error
           options={navigateOption.list}
           onToggle={(popupState: PopupStateProps) =>
-            setDropdownIcon(popupState.isOpen ? 'upArrow' : 'downArrow')
+            setDropdownIcon(popupState.isOpen ? 'arrowUp' : 'arrowDown')
           }
           content={
             <Tooltip

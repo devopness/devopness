@@ -250,9 +250,10 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
                 handleOptionClicked={handleCrumbClicked}
                 content={
                   <span>
-                    {isOpenedDropdown
-                      ? iconLoader('upArrow', DROPDOWN_ICON_SIZE)
-                      : iconLoader('downArrow', DROPDOWN_ICON_SIZE)}
+                    {iconLoader(
+                      isOpenedDropdown ? 'arrowUp' : 'arrowDown',
+                      DROPDOWN_ICON_SIZE
+                    )}
                   </span>
                 }
                 anchorOrigin={{

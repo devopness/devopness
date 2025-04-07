@@ -264,7 +264,7 @@ function ProgressViewerHeader({
               >
                 <RoundIconWrapper>
                   {iconLoader(
-                    'checkCircle',
+                    'success',
                     14,
                     successCounter > 0
                       ? getColor('green.600')

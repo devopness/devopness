@@ -62,7 +62,7 @@ function ReviewStep() {
           />
           <ReviewContentComponent
             content={`Application listen address: ${formValues.application_listen_address}`}
-            icon="mapPinLine"
+            icon="mapPin"
             iconColor={getColor('slate.400')}
           />
         </ConditionalComponent>

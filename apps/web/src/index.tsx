@@ -36,9 +36,7 @@ function App() {
           }}
           autoHideDuration={5000}
           iconVariant={{
-            success: (
-              <IconContainer>{iconLoader('checkCircle', 16)}</IconContainer>
-            ),
+            success: <IconContainer>{iconLoader('success', 16)}</IconContainer>,
             error: <IconContainer>{iconLoader('error', 16)}</IconContainer>,
             warning: <IconContainer>{iconLoader('warning', 16)}</IconContainer>,
           }}

@@ -11,7 +11,7 @@ const actionStatusToIcon = {
   pending: 'lens',
   skipped: 'skip',
   waiting: 'pending',
-  completed: 'checkCircle',
+  completed: 'success',
   'in-progress': 'loading',
 } as const satisfies Record<`${SdkModels.ActionStatus}`, IconType>
 

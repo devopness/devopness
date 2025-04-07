@@ -46,7 +46,7 @@ function ConfirmationStep({
         <ReviewContentComponent
           content={`Proceeding with this action will permanently delete this ${resource.humanReadableType} and can affect related resources. This action CANNOT BE UNDONE!`}
           prefix="DANGER:"
-          icon="warningCloud"
+          icon="cloudWarning"
           iconColor={getColor('red.500')}
           backgroundColor={getColor('red.300')}
         />

@@ -64,7 +64,7 @@ function DiskVolumesStep({
               <CSPStrong>{cspName}</CSPStrong> documentation.
             </>
           }
-          icon="warningCloud"
+          icon="cloudWarning"
           iconColor={getColor('amber.500')}
           backgroundColor={getColor('amber.150')}
           prefix="WARNING:"
@@ -74,7 +74,7 @@ function DiskVolumesStep({
         <ReviewContentComponent
           content="All persistent disks will be permanently destroyed."
           prefix="DANGER:"
-          icon="warningCloud"
+          icon="cloudWarning"
           iconColor={getColor('red.500')}
           backgroundColor={getColor('red.300')}
         />
