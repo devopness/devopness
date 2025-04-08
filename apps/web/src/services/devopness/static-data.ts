@@ -4,29 +4,29 @@ export default {
   listApplicationOptions: (...others: Function[]) =>
     handleApiResponse(
       () =>
-        devopnessApi.static.applicationOptions.getStaticApplicationOptions(),
+        devopnessApi.static.getStaticApplicationOptions(),
       ...others
     ),
   listCronJobOptions: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.cronJobOptions.getStaticCronJobOptions(),
+      () => devopnessApi.static.getStaticCronJobOptions(),
       ...others
     ),
   listEnvironmentOptions: (...others: Function[]) =>
     handleApiResponse(
       () =>
-        devopnessApi.static.environmentOptions.getStaticEnvironmentOptions(),
+        devopnessApi.static.getStaticEnvironmentOptions(),
       ...others
     ),
   listServiceOptions: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.serviceOptions.getStaticServiceOptions(),
+      () => devopnessApi.static.getStaticServiceOptions(),
       ...others
     ),
   getCloudProviderService: (serviceCode: string, ...others: Function[]) =>
     handleApiResponse(
       () =>
-        devopnessApi.static.cloudProviderServices.getStaticCloudProviderService(
+        devopnessApi.static.getStaticCloudProviderService(
           serviceCode
         ),
       ...others
@@ -38,7 +38,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.static.cloudProviderServiceInstances.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode(
+        devopnessApi.static.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode(
           serviceCode,
           regionCode
         ),
@@ -46,7 +46,7 @@ export default {
     ),
   listPermissions: (...others: Function[]) =>
     handleApiResponse(
-      () => devopnessApi.static.permissions.listStaticPermissions(),
+      () => devopnessApi.static.listStaticPermissions(),
       ...others
     ),
 }

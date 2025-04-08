@@ -6,7 +6,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = (
-  userId: number,
+  userId: string,
   subscriptionId?: number,
   page?: number,
   perPage?: number
@@ -19,7 +19,7 @@ const fetcher = (
   )
 
 type UseUserEnvironmentsProps = {
-  userId: number | undefined
+  userId: string | undefined
   subscriptionId?: number
   page?: number | null
   perPage?: number

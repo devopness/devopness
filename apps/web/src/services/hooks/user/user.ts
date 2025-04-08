@@ -21,7 +21,7 @@ export const useUser = (options: SWRConfiguration = {}) => {
   )
 
   const update = async (
-    userId: number,
+    userId: string,
     userData: SdkModels.UserUpdate,
     callbackSuccess: (response: ApiResponse<void>) => void,
     callbackError: (error: Error) => void

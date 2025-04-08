@@ -5,7 +5,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async () =>
-  devopnessApi.static.permissions.listStaticPermissions()
+  devopnessApi.static.listStaticPermissions()
 
 function useStaticPermissions(props?: {
   shouldFetch?: boolean

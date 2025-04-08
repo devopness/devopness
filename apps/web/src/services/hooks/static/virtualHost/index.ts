@@ -5,7 +5,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = () =>
-  devopnessApi.static.virtualHostOptions.getStaticVirtualHostOptions()
+  devopnessApi.static.getStaticVirtualHostOptions()
 
 function useStaticVirtualHost(
   fetch: boolean = true,

@@ -6,7 +6,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = (serviceCode: string, regionCode: string, _key: string) =>
-  devopnessApi.static.cloudProviderServiceInstances.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode(
+  devopnessApi.static.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode(
     serviceCode,
     regionCode
   )

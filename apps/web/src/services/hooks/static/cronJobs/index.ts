@@ -6,7 +6,7 @@ import devopnessApi from '../../../devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async () =>
-  devopnessApi.static.cronJobOptions.getStaticCronJobOptions()
+  devopnessApi.static.getStaticCronJobOptions()
 
 function useStaticCronJobs(
   fetch: boolean = true,

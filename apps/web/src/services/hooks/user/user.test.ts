@@ -95,11 +95,12 @@ describe('User', () => {
 
     await act(() =>
       user.current.update(
-        1,
+        '1',
         {
-          id: 1,
+          id: '1',
           name: 'User name updated',
           email: 'user@email.com',
+          url_slug: 'user_slug',
         },
         callbackSuccess,
         callbackError
@@ -107,10 +108,11 @@ describe('User', () => {
     )
 
     expect(devopnessApiMock.users.updateUser).toBeCalledTimes(1)
-    expect(devopnessApiMock.users.updateUser).toBeCalledWith(1, {
-      id: 1,
+    expect(devopnessApiMock.users.updateUser).toBeCalledWith('1', {
+      id: '1',
       name: 'User name updated',
       email: 'user@email.com',
+      url_slug: 'user_slug',
     })
     expect(callbackSuccess).toBeCalledTimes(1)
     expect(callbackError).not.toBeCalled()
@@ -143,11 +145,12 @@ describe('User', () => {
 
     await act(() =>
       user.current.update(
-        1,
+        '1',
         {
-          id: 1,
+          id: '1',
           name: 'User name updated',
           email: 'user@email.com',
+          url_slug: 'user_slug',
         },
         callbackSuccess,
         callbackError
@@ -155,10 +158,11 @@ describe('User', () => {
     )
 
     expect(devopnessApiMock.users.updateUser).toBeCalledTimes(1)
-    expect(devopnessApiMock.users.updateUser).toBeCalledWith(1, {
-      id: 1,
+    expect(devopnessApiMock.users.updateUser).toBeCalledWith('1', {
+      id: '1',
       name: 'User name updated',
       email: 'user@email.com',
+      url_slug: 'user_slug',
     })
     expect(callbackSuccess).not.toBeCalled()
     expect(callbackError).toBeCalledTimes(1)

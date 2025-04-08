@@ -9,7 +9,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 const fetcher = async (
   cloudProviderServiceCode: SdkModels.CloudProviderServiceCode
 ) =>
-  devopnessApi.static.cloudProviderServices.getStaticCloudProviderService(
+  devopnessApi.static.getStaticCloudProviderService(
     cloudProviderServiceCode
   )
 

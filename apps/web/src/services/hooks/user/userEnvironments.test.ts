@@ -5,7 +5,7 @@ import { useUserEnvironments } from './userEnvironments'
 
 describe('useUserEnvironment', () => {
   it('should return data correctly', async () => {
-    const requestParams = { userId: 1, page: 1, perPage: 10 }
+    const requestParams = { userId: '1', page: 1, perPage: 10 }
 
     const { result, waitForNextUpdate } = renderHook(() =>
       useUserEnvironments(requestParams)
@@ -25,7 +25,7 @@ describe('useUserEnvironment', () => {
   })
 
   it('should return error correctly', async () => {
-    const requestParams = { userId: 2, page: 1, perPage: 10 }
+    const requestParams = { userId: '2', page: 1, perPage: 10 }
 
     const { result, waitForNextUpdate } = renderHook(() =>
       useUserEnvironments(requestParams)

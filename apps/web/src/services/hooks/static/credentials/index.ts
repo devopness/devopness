@@ -5,7 +5,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = (_key: string) =>
-  devopnessApi.static.credentialOptions.getStaticCredentialOptions()
+  devopnessApi.static.getStaticCredentialOptions()
 
 type UseStaticCredentialProps = {
   shouldFetch?: boolean

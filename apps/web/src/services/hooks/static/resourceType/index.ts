@@ -12,7 +12,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = async () =>
-  devopnessApi.static.resourceTypes.listStaticResourceTypes()
+  devopnessApi.static.listStaticResourceTypes()
 
 function useStaticResourceType(
   resourceTypePlural:

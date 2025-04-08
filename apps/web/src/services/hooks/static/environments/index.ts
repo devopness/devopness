@@ -6,7 +6,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = () =>
-  devopnessApi.static.environmentOptions.getStaticEnvironmentOptions()
+  devopnessApi.static.getStaticEnvironmentOptions()
 
 type UseStaticEnvironmentProps = {
   shouldFetch?: boolean

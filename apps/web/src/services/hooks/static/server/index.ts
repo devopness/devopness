@@ -5,7 +5,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async () =>
-  devopnessApi.static.serverOptions.getStaticServerOptions()
+  devopnessApi.static.getStaticServerOptions()
 
 function useStaticServer(
   fetch: boolean = true,

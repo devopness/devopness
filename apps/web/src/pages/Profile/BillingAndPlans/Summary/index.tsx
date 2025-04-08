@@ -271,7 +271,7 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
         )}
       />
       <CreditUsageTable
-        userId={int(userBilling?.active_subscription?.user_id)}
+        userId={userBilling?.active_subscription?.user_id?.toString()}
         subscriptionId={int(userBilling?.active_subscription?.id)}
       />
     </Container>
