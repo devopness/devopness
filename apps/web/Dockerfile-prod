@@ -1,12 +1,18 @@
-FROM node:18 as builder
+# Parcel requires NodeJS to be installed
+# So we cannot use the oven/bun image
+# Read more @ https://github.com/parcel-bundler/parcel/issues/9707
+FROM node:22-bookworm as builder
+
+# Install Bun
+RUN npm install -g bun
 
 WORKDIR /app
 COPY . .
 
-RUN yarn install 
-RUN yarn build 
+RUN bun install
+RUN bun run build
 
-FROM nginx:1.21.6-alpine
+FROM nginx:1.25-alpine
 
 EXPOSE 80
 WORKDIR /usr/share/nginx/

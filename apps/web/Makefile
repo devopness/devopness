@@ -1,4 +1,4 @@
-IMAGE=devopness-web-dev
+IMAGE=devopness-web-app
 TAG ?= latest
 
 .PHONY: all build
@@ -6,8 +6,7 @@ TAG ?= latest
 all: build
 
 build: ## Build image to be used during development on local environment
-	@docker build -f Dockerfile-dev -t $(IMAGE) .
-	@make yarn-install
+	@docker buildx build -f Dockerfile-dev -t $(IMAGE):$(TAG) .
 
 # TO DO: build production mode, to be server as HTML and node as a Node.js application
 # build-prod: IMAGE=devopness-web-prod
@@ -33,8 +32,8 @@ shell: ## Run a container using dev-tools image for ad-hoc tasks and debugging
 	@docker run --rm \
 	-v $(PWD):/app \
 	-it \
-  -p 4000:4000 \
-  -p 9000:9000 \
+	-p 4000:4000 \
+	-p 9000:9000 \
 	--name shell_dev \
 	$(IMAGE):$(TAG) \
 	/bin/bash
@@ -45,25 +44,25 @@ test: build ## Run tests using dev image. Useful to reproduce CI/CD failed pipel
 	-it \
 	--name web_test \
 	$(IMAGE):$(TAG) \
-	yarn test
+	bun run test
 
-yarn: ## Run yarn with the provided ARGS. e.g.: `make yarn ARGS=test`
-	$(info npm - Running yarn $(ARGS)...)
+bun: ## Run bun with the provided ARGS. e.g.: `make bun ARGS=test`
+	$(info npm - Running bun $(ARGS)...)
 	@docker run --rm \
 	-v $(PWD):/app \
 	--name api-docs-npm \
 	-it \
-	--name web_yarn \
+	--name web_bun \
 	$(IMAGE):$(TAG) \
-	yarn $(ARGS)
+	bun $(ARGS)
 
-yarn-install: ## Install project dependencies
-	$(info yarn - Installing dependencies ...)
+install: ## Install project dependencies
+	$(info bun - Installing dependencies ...)
 	@docker run --rm \
 	-v $(PWD):/app \
 	-it \
-	--name web_yarn_install \
-    $(IMAGE):$(TAG) yarn
+	--name web_bun_install \
+    $(IMAGE):$(TAG) bun install
 
 help: ## Show this help.
 # `help' function obtained from GitHub gist: https://gist.github.com/prwhite/8168133?permalink_comment_id=4160123#gistcomment-4160123

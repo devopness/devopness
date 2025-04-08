@@ -19,8 +19,6 @@ This project is the `Devopness` frontend web application.
   ```
   xcode-select --install
   ```
-- [Node.js](https://nodejs.org) - Required as `husky` needs `npx` available on git pre-commit hooks
-  - [nvm](https://github.com/nvm-sh/nvm/blob/master/README.md#installing-and-updating) is recommended, as it makes it easier to switch between `Node.js` versions
 
 ## Setup local environment
 
@@ -63,10 +61,11 @@ make dev
 
 - In a terminal window, run `node -v` to make sure you have the latest stable versions of Node.js® installed. If the command is not available, execute the steps below:
   - To install Node.js®, see https://nodejs.org/en/download/package-manager;
-  - Then, configure `nodejs` using `npm`, and check the version installed using `node -v`;
+  - Check the version installed using `node -v`;
+  - Install Bun, see https://bun.sh/docs/installation;
 - Clone this repo;
 - In the project root folder:
-  - Run `npm install` in order to install all dependencies;
+  - Run `bun install` in order to install all dependencies;
   - Copy the contents of the `.env.example` file to a new `.env` file;
 - In the `.env` file, set the URL of the API server to be used by your instance of this web app.
 
@@ -80,21 +79,21 @@ DEVOPNESS_URL_API="https://staging-api.devopness.com"
 
 ## Useful commands
 
-### npm run start
+### bun run start
 
 Start the project as a `Node.js®` app in development mode.
 
-### npm run build
+### bun run build
 
 Build the application assets in production mode, without starting it.
 
-### npm run serve
+### bun run serve
 
 Start a local server loading the pre-built assets and serve the app as a static HTML site.
 
 After the app has been started, open a web browser and navigate to `http://localhost:9000`.
 
-> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json` or run command with port param example: `npm run start -- -p 9999`.
+> If you want to change the local server URL port from `9000` to another port number, simply edit the `start` script defined in `package.json` or run command with port param example: `bun run start -- -p 9999`.
 
 ## Code style:
 

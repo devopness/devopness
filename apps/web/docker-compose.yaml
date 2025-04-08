@@ -22,7 +22,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile-dev
-    # Set platform according to the Docker host, otherwise npm/yarn packages will pull a version
+    # Set platform according to the Docker host, otherwise the package manager will pull a version
     # compatible with container architecture instead of using host compatible packages, causing
     # issues such as https://github.com/parcel-bundler/watcher/issues/152
     platform: linux/amd64
@@ -34,4 +34,4 @@ services:
       - .:/app
     networks:
       - devopness-web
-    command: yarn start
+    command: bun run start
