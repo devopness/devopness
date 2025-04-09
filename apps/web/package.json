@@ -52,7 +52,7 @@
     "normalize.css": "^8.0.1",
     "notistack": "^3.0.2",
     "parcel": "^2.14.4",
-    "query-string": "^8.1.0",
+    "query-string": "^9.1.1",
     "react": "~18.3.1",
     "react-animated-css": "^1.2.1",
     "react-breakpoints": "^3.0.3",
