@@ -10,7 +10,7 @@ const teamMemberResponseMock: SdkModels.Member = {
   team: {
     id: 1,
     name: faker.internet.displayName(),
-    photo_url: faker.internet.avatar(),
+    photo_url: faker.image.avatar(),
     created_at: faker.date.past().toDateString(),
     updated_at: new Date().toDateString(),
   },
