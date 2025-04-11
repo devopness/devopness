@@ -13,6 +13,9 @@ This project is the `Devopness` frontend web application.
 ## Prerequisites
 
 - [Docker](https://www.docker.com/products/docker-desktop/)
+- [Docker Buildx](https://github.com/docker/buildx)
+  - The docker buildx command is a Docker extension that provides advanced capabilities for building Docker images via BuildKit. It is a newer and more functional replacement for docker build.
+  - [Docker Build Concepts](https://docs.docker.com/build/concepts/overview/)
 - [make](https://www.gnu.org/software/make/)
   - `make` is pre-installed in most Linux systems.
   - In `macOS` it is included as part of the `Xcode` command line utils. It can be installed with the following command:
