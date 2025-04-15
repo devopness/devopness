@@ -18,7 +18,7 @@ services:
   #     - devopness-web
 
   web:
-    image: devopness-web:${DEVOPNESS_WEB_IMAGE_TAG:-dev}
+    image: ${DEVOPNESS_WEB_IMAGE_NAME:-devopness-web}:${DEVOPNESS_WEB_IMAGE_TAG:-dev}
     build:
       context: .
       dockerfile: Dockerfile-dev

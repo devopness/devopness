@@ -17,7 +17,9 @@ build: ## Build image to be used during development on local environment
 dev: TAG=dev
 dev: build ## Start development environment
 	$(info Starting development environment...)
-	@docker compose up -d
+	@DEVOPNESS_WEB_IMAGE_NAME=${IMAGE} DEVOPNESS_WEB_IMAGE_TAG=${TAG} \
+	docker compose up -d
+
 	$(info Dev environment is ready! Yaaay! Web app is initializing. This may take a few minutes...)
 	docker compose logs web
 

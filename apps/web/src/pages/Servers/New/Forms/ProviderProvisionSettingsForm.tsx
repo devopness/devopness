@@ -394,7 +394,9 @@ function ProviderProvisionSettingsForm() {
         type="number"
         name="storage_size"
         defaultValue={minStorageSize}
-        disabled={!showDiskSizeInput || !minStorageSize}
+        // Using `readOnly`, instead of `disabled`, as disabled would prevent the value from being
+        // added to the payload when a form is submitted.
+        readOnly={!showDiskSizeInput || !minStorageSize}
         error={errors?.storage_size}
         inputref={register({
           required: true,
