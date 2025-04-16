@@ -10,7 +10,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.services.listEnvironmentServices(projectId),
+        devopnessApi.services.listEnvironmentServices(projectId),
       callbackSuccess,
       callbackError,
       { handleResponse: (response) => response }
@@ -34,7 +34,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.services.addEnvironmentService(
+        devopnessApi.services.addEnvironmentService(
           environmentId,
           serviceCreate
         ),

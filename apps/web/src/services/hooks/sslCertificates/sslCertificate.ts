@@ -42,12 +42,12 @@ export const useSslCertificate = (
       environmentId,
       ...data
     }: { environmentId?: number } & Parameters<
-      typeof devopnessApi.environments.sslCertificates.addEnvironmentSslCertificate
+      typeof devopnessApi.sslCertificates.addEnvironmentSslCertificate
     >[1],
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.sslCertificates.addEnvironmentSslCertificate
+          typeof devopnessApi.sslCertificates.addEnvironmentSslCertificate
         >
       >
     ) => void,
@@ -57,7 +57,7 @@ export const useSslCertificate = (
 
     apiMutate(
       () =>
-        devopnessApi.environments.sslCertificates.addEnvironmentSslCertificate(
+        devopnessApi.sslCertificates.addEnvironmentSslCertificate(
           environmentId,
           data
         ),

@@ -22,7 +22,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.sshKeys.addEnvironmentSshKey(
+        devopnessApi.sshKeys.addEnvironmentSshKey(
           environmentId,
           sshKeyCreate
         ),

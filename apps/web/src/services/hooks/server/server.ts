@@ -38,7 +38,7 @@ export default function useServer(
   ) => {
     apiMutate(
       () =>
-        devopnessApi.environments.servers.addEnvironmentServer(
+        devopnessApi.servers.addEnvironmentServer(
           environmentId,
           data
         ),

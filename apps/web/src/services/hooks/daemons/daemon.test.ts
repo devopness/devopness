@@ -110,7 +110,7 @@ describe('Daemon', () => {
         },
       },
     })
-    devopnessApiMock.environments.daemons.addEnvironmentDaemon.mockReturnValue({
+    devopnessApiMock.daemons.addEnvironmentDaemon.mockReturnValue({
       status: 201,
       success: true,
     })
@@ -136,10 +136,10 @@ describe('Daemon', () => {
     )
 
     expect(
-      devopnessApiMock.environments.daemons.addEnvironmentDaemon
+      devopnessApiMock.daemons.addEnvironmentDaemon
     ).toBeCalledTimes(1)
     expect(
-      devopnessApiMock.environments.daemons.addEnvironmentDaemon
+      devopnessApiMock.daemons.addEnvironmentDaemon
     ).toBeCalledWith(1, {
       name: 'Daemon',
       command: 'Command',
@@ -163,7 +163,7 @@ describe('Daemon', () => {
         },
       },
     })
-    devopnessApiMock.environments.daemons.addEnvironmentDaemon.mockRejectedValue(
+    devopnessApiMock.daemons.addEnvironmentDaemon.mockRejectedValue(
       {
         status: 501,
         success: false,
@@ -191,10 +191,10 @@ describe('Daemon', () => {
     )
 
     expect(
-      devopnessApiMock.environments.daemons.addEnvironmentDaemon
+      devopnessApiMock.daemons.addEnvironmentDaemon
     ).toBeCalledTimes(1)
     expect(
-      devopnessApiMock.environments.daemons.addEnvironmentDaemon
+      devopnessApiMock.daemons.addEnvironmentDaemon
     ).toBeCalledWith(1, {
       name: 'Daemon',
       command: 'Command',

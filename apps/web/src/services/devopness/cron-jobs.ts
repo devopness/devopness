@@ -22,7 +22,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.cronjobs.addEnvironmentCronJob(
+        devopnessApi.cronjobs.addEnvironmentCronJob(
           environmentId,
           cronJobCreate
         ),

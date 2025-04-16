@@ -7,7 +7,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (environmentId: number, page?: number, perPage?: number) =>
-  devopnessApi.environments.daemons.listEnvironmentDaemons(
+  devopnessApi.daemons.listEnvironmentDaemons(
     environmentId,
     page,
     perPage

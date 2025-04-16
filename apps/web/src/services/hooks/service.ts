@@ -30,14 +30,14 @@ function useService(serviceId?: number, options: SWRConfiguration = {}) {
       environmentId,
       ...serviceCreate
     }: Parameters<
-      typeof devopnessApi.environments.services.addEnvironmentService
+      typeof devopnessApi.services.addEnvironmentService
     >[1] & {
       environmentId?: number | undefined
     },
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.services.addEnvironmentService
+          typeof devopnessApi.services.addEnvironmentService
         >
       >
     ) => void,
@@ -47,7 +47,7 @@ function useService(serviceId?: number, options: SWRConfiguration = {}) {
 
     apiMutate(
       () =>
-        devopnessApi.environments.services.addEnvironmentService(
+        devopnessApi.services.addEnvironmentService(
           environmentId,
           serviceCreate
         ),

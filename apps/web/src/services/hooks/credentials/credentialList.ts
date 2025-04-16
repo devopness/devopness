@@ -13,7 +13,7 @@ const fetcher = (
   provider?: string,
   type?: string
 ) =>
-  devopnessApi.environments.credentials.listEnvironmentCredentials(
+  devopnessApi.credentials.listEnvironmentCredentials(
     parentResourceId,
     page,
     perPage,

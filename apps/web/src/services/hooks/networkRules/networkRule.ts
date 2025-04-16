@@ -52,12 +52,12 @@ function useNetworkRule(
       environmentId,
       ...data
     }: { environmentId?: number } & Parameters<
-      typeof devopnessApi.environments.networkRules.addEnvironmentNetworkRule
+      typeof devopnessApi.networkRules.addEnvironmentNetworkRule
     >[1],
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.networkRules.addEnvironmentNetworkRule
+          typeof devopnessApi.networkRules.addEnvironmentNetworkRule
         >
       >
     ) => void,
@@ -65,7 +65,7 @@ function useNetworkRule(
   ) => {
     apiMutate(
       () =>
-        devopnessApi.environments.networkRules.addEnvironmentNetworkRule(
+        devopnessApi.networkRules.addEnvironmentNetworkRule(
           environmentId!,
           data
         ),

@@ -45,12 +45,12 @@ function useApplication(
       environmentId,
       ...application
     }: { environmentId?: number } & Parameters<
-      typeof devopnessApi.environments.applications.addEnvironmentApplication
+      typeof devopnessApi.applications.addEnvironmentApplication
     >[1],
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.applications.addEnvironmentApplication
+          typeof devopnessApi.applications.addEnvironmentApplication
         >
       >
     ) => void,
@@ -59,7 +59,7 @@ function useApplication(
     environmentId &&
       apiMutate(
         () =>
-          devopnessApi.environments.applications.addEnvironmentApplication(
+          devopnessApi.applications.addEnvironmentApplication(
             environmentId,
             application
           ),

@@ -8,7 +8,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (environmentId: number, page?: number, perPage?: number) =>
-  devopnessApi.environments.servers.listEnvironmentServers(
+  devopnessApi.servers.listEnvironmentServers(
     environmentId,
     page,
     perPage
@@ -50,7 +50,7 @@ function useServers({
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.servers.addEnvironmentServer
+          typeof devopnessApi.servers.addEnvironmentServer
         >
       >
     ) => void,
@@ -60,7 +60,7 @@ function useServers({
 
     apiMutate(
       () =>
-        devopnessApi.environments.servers.addEnvironmentServer(
+        devopnessApi.servers.addEnvironmentServer(
           environmentId,
           data
         ),

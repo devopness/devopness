@@ -10,7 +10,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (environmentId: number, providerCode: string) =>
-  devopnessApi.environments.credentials.getEnvironmentCredentialSettings(
+  devopnessApi.credentials.getEnvironmentCredentialSettings(
     environmentId,
     providerCode
   )

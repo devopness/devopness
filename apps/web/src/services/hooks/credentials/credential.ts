@@ -34,12 +34,12 @@ function useCredential(
       environmentId,
       ...data
     }: { environmentId?: number } & Parameters<
-      typeof devopnessApi.environments.credentials.addEnvironmentCredential
+      typeof devopnessApi.credentials.addEnvironmentCredential
     >[1],
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.credentials.addEnvironmentCredential
+          typeof devopnessApi.credentials.addEnvironmentCredential
         >
       >
     ) => void,
@@ -49,7 +49,7 @@ function useCredential(
 
     apiMutate(
       () =>
-        devopnessApi.environments.credentials.addEnvironmentCredential(
+        devopnessApi.credentials.addEnvironmentCredential(
           environmentId,
           data
         ),

@@ -34,7 +34,7 @@
     "type-check": "tsc-files --noEmit --pretty"
   },
   "dependencies": {
-    "@devopness/sdk-js": "2.162.1",
+    "@devopness/sdk-js": "2.163.0",
     "@devopness/ui-react": "2.161.1",
     "@material-ui/core": "^4.12.4",
     "@melloware/react-logviewer": "~6.2.0",

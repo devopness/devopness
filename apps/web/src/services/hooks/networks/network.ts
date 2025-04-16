@@ -35,12 +35,12 @@ function useNetwork(
       environmentId,
       ...data
     }: { environmentId?: number } & Parameters<
-      typeof devopnessApi.environments.networks.addEnvironmentNetwork
+      typeof devopnessApi.networks.addEnvironmentNetwork
     >[1],
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.networks.addEnvironmentNetwork
+          typeof devopnessApi.networks.addEnvironmentNetwork
         >
       >
     ) => void,
@@ -50,7 +50,7 @@ function useNetwork(
 
     apiMutate(
       () =>
-        devopnessApi.environments.networks.addEnvironmentNetwork(
+        devopnessApi.networks.addEnvironmentNetwork(
           environmentId,
           data
         ),

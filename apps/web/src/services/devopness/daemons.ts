@@ -22,7 +22,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.daemons.addEnvironmentDaemon(
+        devopnessApi.daemons.addEnvironmentDaemon(
           projectId,
           daemonEnvironmentCreate
         ),

@@ -4,7 +4,7 @@
     "": {
       "name": "devopness-web",
       "dependencies": {
-        "@devopness/sdk-js": "2.162.1",
+        "@devopness/sdk-js": "2.163.0",
         "@devopness/ui-react": "2.161.1",
         "@material-ui/core": "^4.12.4",
         "@melloware/react-logviewer": "~6.2.0",
@@ -389,7 +389,7 @@
 
     "@date-vir/duration": ["@date-vir/duration@7.3.1", "", { "dependencies": { "@types/luxon": "^3.4.2", "luxon": "^3.5.0", "type-fest": "^4.37.0" } }, "sha512-MRXg2dz021QdOYx4TRcDFJ1PhiNIr8HsZ73uFot5+yMbE0oMdqEDpetzm3PAYvSrYrC3L/qxr8+cnh6FUr+cRw=="],
 
-    "@devopness/sdk-js": ["@devopness/sdk-js@2.162.1", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.8.4", "parse-link-header": "^2.0.0" } }, "sha512-YBPcnkJ9sDQiKjtpm9r2uOVlgO52U8WOC5VlvttOK5f/b3tCYfpvNSLadeYNsIzvTJhl3c+A7TsfSkUPTuZU/A=="],
+    "@devopness/sdk-js": ["@devopness/sdk-js@2.163.0", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.8.4", "parse-link-header": "^2.0.0" } }, "sha512-hMG2kvLmwKzfv5ya9MwqmWuZCee06b2Td1o+gBvDFfcb7dZBFZZ/T8ImkSRVkD2iJiXf8TPapTHIhhtiNLlh7A=="],
 
     "@devopness/ui-react": ["@devopness/ui-react@2.161.1", "", { "dependencies": { "@mui/material": "^6.4.10", "@mui/styled-engine-sc": "^6.4.9", "ldrs": "^1.1.6", "lodash": "^4.17.21", "material-ui-popup-state": "^5.3.4", "path-browserify": "^1.0.1", "react-icons": "^5.5.0", "styled-components": "^6.1.17" }, "peerDependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" } }, "sha512-7/yys5zNZNKgKHno36iQP8R/PDxuFDuyvbu1WBPSJ1O0/5dajlwtpPJj68N23zUSQxJx2aeXSa6mT5M5/k1toA=="],
 

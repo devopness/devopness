@@ -10,7 +10,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.applications.listEnvironmentApplications(
+        devopnessApi.applications.listEnvironmentApplications(
           environmentId
         ),
       callbackSuccess,
@@ -36,7 +36,7 @@ export default {
   ) => {
     return handleApiResponse(
       () =>
-        devopnessApi.environments.applications.addEnvironmentApplication(
+        devopnessApi.applications.addEnvironmentApplication(
           environmentId,
           application
         ),

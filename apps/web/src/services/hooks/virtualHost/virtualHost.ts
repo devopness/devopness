@@ -32,12 +32,12 @@ function useVirtualHost(
       environmentId,
       ...data
     }: { environmentId?: number } & Parameters<
-      typeof devopnessApi.environments.virtualHosts.addEnvironmentVirtualHost
+      typeof devopnessApi.virtualHosts.addEnvironmentVirtualHost
     >[1],
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.virtualHosts.addEnvironmentVirtualHost
+          typeof devopnessApi.virtualHosts.addEnvironmentVirtualHost
         >
       >
     ) => void,
@@ -47,7 +47,7 @@ function useVirtualHost(
 
     apiMutate(
       () =>
-        devopnessApi.environments.virtualHosts.addEnvironmentVirtualHost(
+        devopnessApi.virtualHosts.addEnvironmentVirtualHost(
           environmentId,
           data
         ),

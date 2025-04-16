@@ -36,7 +36,7 @@ export const useDaemon = (
 
     apiMutate(
       () =>
-        devopnessApi.environments.daemons.addEnvironmentDaemon(
+        devopnessApi.daemons.addEnvironmentDaemon(
           environmentId,
           daemonCreateData
         ),

@@ -12,7 +12,7 @@ const fetcher = (
   providerName?: string,
   regionName?: string
 ) =>
-  devopnessApi.environments.networks.listEnvironmentNetworks(
+  devopnessApi.networks.listEnvironmentNetworks(
     environmentId,
     page,
     perPage,

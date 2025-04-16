@@ -41,14 +41,14 @@ function useSshKey(
 
   const create = async (
     sshKeyData: Parameters<
-      typeof devopnessApi.environments.sshKeys.addEnvironmentSshKey
+      typeof devopnessApi.sshKeys.addEnvironmentSshKey
     >[1] & {
       environmentId?: number
     },
     callbackSuccess?: (
       response: Awaited<
         ReturnType<
-          typeof devopnessApi.environments.sshKeys.addEnvironmentSshKey
+          typeof devopnessApi.sshKeys.addEnvironmentSshKey
         >
       >
     ) => void,
@@ -59,7 +59,7 @@ function useSshKey(
 
     apiMutate(
       () =>
-        devopnessApi.environments.sshKeys.addEnvironmentSshKey(
+        devopnessApi.sshKeys.addEnvironmentSshKey(
           environmentId,
           sshKeyCreateData
         ),

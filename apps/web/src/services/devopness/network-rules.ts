@@ -22,7 +22,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.networkRules.addEnvironmentNetworkRule(
+        devopnessApi.networkRules.addEnvironmentNetworkRule(
           environmentId,
           networkRuleCreate
         ),

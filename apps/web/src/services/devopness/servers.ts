@@ -11,7 +11,7 @@ export default {
   ) =>
     handleApiResponse(
       () =>
-        devopnessApi.environments.servers.addEnvironmentServer(
+        devopnessApi.servers.addEnvironmentServer(
           environmentId,
           serverCreate
         ),

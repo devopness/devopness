@@ -7,7 +7,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (parentResourceId: number, page?: number, perPage?: number) =>
-  devopnessApi.environments.sslCertificates.listEnvironmentSslCertificates(
+  devopnessApi.sslCertificates.listEnvironmentSslCertificates(
     parentResourceId,
     page,
     perPage

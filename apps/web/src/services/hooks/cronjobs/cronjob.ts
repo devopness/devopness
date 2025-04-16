@@ -59,7 +59,7 @@ function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
     environmentId &&
       apiMutate(
         () =>
-          devopnessApi.environments.cronjobs.addEnvironmentCronJob(
+          devopnessApi.cronjobs.addEnvironmentCronJob(
             environmentId,
             daemonData
           ),
