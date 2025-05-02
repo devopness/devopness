@@ -228,7 +228,7 @@ function AddResource({
             disabled={isDefined(userPermissionsErrors)}
             style={{
               alignItems: 'start',
-              cursor: isDefined(userPermissionsErrors) ? 'not-allowed' : 'auto',
+              cursor: isDefined(userPermissionsErrors) ? 'not-allowed' : 'pointer',
               fontSize: '0.813rem',
               height: 'auto',
             }}
