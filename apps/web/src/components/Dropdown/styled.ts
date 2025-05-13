@@ -89,7 +89,6 @@ export const ContentBadge = styled.span<StyledProps>`
 export const ClickableContainer = styled.div<StyledProps>`
   cursor: pointer;
   display: flex;
-  height: 100%;
 `
 
 export const Grid = styled.div<StyledProps>`

@@ -7,10 +7,14 @@ const StyledCardListContainer = styled.section`
 
 const StyledGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: 1fr;
   grid-gap: 42px 30px;
   padding-bottom: 42px;
   width: 100%;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
 `
 
 export { StyledCardListContainer, StyledGrid }

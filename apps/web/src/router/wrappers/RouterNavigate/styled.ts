@@ -10,18 +10,17 @@ export const Nav = styled.div`
 `
 
 export const ContentAvatar = styled.div`
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  height: 23px;
-  width: 23px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 28px;
+  min-width: 28px;
   border-radius: 50%;
   cursor: pointer;
   background-color: ${getColor('slate.600')};
   color: #fff;
   border: none;
-  z-index: 999;
-  transition: filter 0.3s;
 
   &:hover {
     background-color: ${getColor('blue.800')};
@@ -30,12 +29,8 @@ export const ContentAvatar = styled.div`
 `
 
 export const InitialLetter = styled.span`
-  text-align: center;
-  line-height: 2;
-  width: 100%;
-  height: 100%;
   font-family: ${getFont('roboto')};
-  font-size: 12px;
+  font-size: 16px;
   text-transform: uppercase;
   color: #fff;
 `

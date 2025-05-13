@@ -15,7 +15,7 @@ export const GridPrivatePages = styled.div`
 export const Nav = styled.nav`
   grid-area: navigation;
   background: ${getColor('white')};
-  height: 109px;
+  position: relative;
 `
 
 export const PageContainer = styled.main`
@@ -39,7 +39,7 @@ export const PageContainer = styled.main`
 `
 
 export const Footer = styled.footer`
-  grid-area: footer;
+  position: sticky;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -50,4 +50,15 @@ export const Footer = styled.footer`
 
 export const Img = styled.img`
   height: 16px;
+`
+
+export const AvatarContainer = styled.div`
+  display: none;
+
+  @media (min-width: 600px) {
+    display: block;
+    position: absolute;
+    right: 30px;
+    top: 20px;
+  }
 `

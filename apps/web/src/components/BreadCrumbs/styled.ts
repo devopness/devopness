@@ -4,9 +4,15 @@ import { motion } from 'framer-motion'
 import { getColor } from 'src/helpers/theme'
 
 export const Container = styled.div`
+  display: none;
   position: relative;
   overflow: hidden;
+
+  @media (min-width: 600px) {
+    display: block;
+  }
 `
+
 
 interface CrumbsProps {
   backgroundColor: string
@@ -16,12 +22,10 @@ export const Crumbs = styled.div<CrumbsProps>`
   display: flex;
   max-width: 100%;
   height: 65px;
-  border: 1px solid ${getColor('slate.300')};
   position: relative;
 `
 
 interface BorderProps {
-  color: string
   isLoading: boolean
 }
 
@@ -30,10 +34,8 @@ export const Border = styled(motion.div)<BorderProps>`
   top: calc(100% - 1px);
   height: 1px;
   width: ${({ isLoading }) => !isLoading && '100%'};
-  background-color: ${({ color }) => color};
 `
 interface LoadingLineProps {
-  color: string
   isLoading: boolean
 }
 
@@ -44,7 +46,6 @@ export const LoadingLine = styled(motion.div)<LoadingLineProps>`
   height: 2px;
   z-index: 10;
   width: ${(props) => !props.isLoading && '100%'};
-  background-color: ${(props) => props.color};
 `
 
 interface BackgroundProps {

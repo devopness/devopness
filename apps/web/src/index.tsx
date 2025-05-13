@@ -2,7 +2,7 @@ import 'babel-polyfill'
 
 import React from 'react'
 import ReactBreakpoints from 'react-breakpoints'
-import ReactDOM from 'react-dom'
+import ReactDOM from 'react-dom/client'
 import { ErrorBoundary } from 'react-error-boundary'
 import { Provider } from 'react-redux'
 
@@ -50,4 +50,6 @@ function App() {
   )
 }
 
-ReactDOM.render(<App />, document.getElementById('root'))
+
+const root = ReactDOM.createRoot(document.getElementById('root')!);
+root.render(<App />);

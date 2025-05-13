@@ -11,7 +11,7 @@ import { BannerErrorBoundary } from './BannerErrorBoundary'
 import { BannerNotFound } from './BannerNotFound'
 import { BannerServerError } from './BannerServerError'
 import { BannerUpgradePlan } from './BannerUpgradePlan'
-import { GridPrivatePages, Nav, PageContainer, Footer, Img } from './styled'
+import { GridPrivatePages, Nav, PageContainer, Footer, Img, AvatarContainer } from './styled'
 import { useActions } from 'src/app/redux/actions'
 import { useProfile } from 'src/app/redux/profile'
 import BreadCrumbs from 'src/components/BreadCrumbs'
@@ -39,6 +39,7 @@ import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
 import { useRoutes } from 'src/redux/routes'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+import Header from '../../components/Header'
 
 interface PrivatePageProps {}
 
@@ -173,13 +174,11 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   return (
     <GridPrivatePages>
       <Nav>
-        <Avatar />
         <BreadCrumbs
           isLoading={isLoading}
           backgroundColor={
             currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
           }
-          borderColor={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
           navigateCrumbs={currentBreadcrumb.meta.breadcrumbs}
           animationHideAndResizeImage={
             currentBreadcrumb.meta.breadcrumbs.length > 1
@@ -188,6 +187,13 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           imageOnClick={() => {
             navigate('/projects/')
           }}
+        />
+        <AvatarContainer>
+          <Avatar />
+        </AvatarContainer>
+        <Header
+          currentCrumb={currentBreadcrumb.meta.breadcrumbs[currentBreadcrumb.meta.breadcrumbs.length - 1]}
+          colorTheme={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
         />
         <Submenu
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}

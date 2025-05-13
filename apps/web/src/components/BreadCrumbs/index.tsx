@@ -74,7 +74,6 @@ interface BreadCrumbProps {
    * Primary color:
    * changes the color of the edges
    */
-  borderColor: string
   /**
    * Secondary color:
    * changes the background-color
@@ -145,7 +144,6 @@ const bottleLineVariants = {
 
 export function BreadCrumbs({
   navigateCrumbs,
-  borderColor,
   backgroundColor,
   animationHideAndResizeImage,
   theme,
@@ -221,8 +219,6 @@ export function BreadCrumbs({
         <AnimatePresence>
           <Border
             isLoading={isLoading}
-            key={borderColor}
-            color={borderColor}
             variants={borderVariants}
             initial="hidden"
             animate="show"
@@ -232,8 +228,6 @@ export function BreadCrumbs({
         <AnimatePresence>
           <LoadingLine
             isLoading={isLoading}
-            key={borderColor}
-            color={borderColor}
             initial={bottleLineVariants.loading.initial}
             animate={bottleLineVariants.loading.animate}
             transition={{

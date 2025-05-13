@@ -11,6 +11,7 @@ import {
   ButtonsWrapper,
   WrapperDiv,
   HelpButtonWrapper,
+  ContainerIcon
 } from './styled'
 import type { ButtonProps } from 'src/components/Button'
 import Button, { ButtonType } from 'src/components/Button'
@@ -26,6 +27,8 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
+import { useNavigate } from '@reach/router'
+import { IconComponent, iconLoader } from '@devopness/ui-react'
 
 enum SubMenuButtonType {
   Link = 'link',
@@ -476,6 +479,7 @@ function SubMenu({
     setAnchorEl,
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
+  const navigate = useNavigate()
 
   const handleClick = () => {
     Analytics.trackActionEvent('Help Button Clicked', {
@@ -499,7 +503,7 @@ function SubMenu({
     (isNavigateButtonsVisible || isActionsGroupVisible) && isCrudGroupVisible
 
   return (
-    <Container>
+    <Container style={{ borderBottom: '1px solid #E3E3E3', borderTop: '1px solid #E3E3E3'}}>
       <Popover
         title="Help Documentation"
         anchorEl={anchorEl}
@@ -520,6 +524,18 @@ function SubMenu({
         />
       </Popover>
       <NavigateWrapper>
+        <ContainerIcon >
+          <Button
+            buttonType="borderless"
+            iconSize={33}
+            icon="home"
+            noMargin
+            noIconMargin
+            noPadding
+            onClick={() => navigate('/projects')}
+            color={getColor('purple.800')}
+          />
+        </ContainerIcon>
         {navigateCrumbs &&
           navigateCrumbs.map(
             (navigateOption: NavigateOptionProps, index: number) => (

@@ -104,7 +104,6 @@ export default {
   title: 'BreadCrumbs',
   component: BreadCrumbs,
   argTypes: {
-    borderColor: { control: 'color' },
     backgroundColor: { control: 'color' },
     isLoading: { control: 'boolean' },
     optionsSize: {
@@ -129,7 +128,6 @@ Default.args = {
     newCrumb,
     modules,
   ],
-  borderColor: '#dfe6ff',
   backgroundColor: '#FFF',
   animationHideAndResizeImage: false,
   theme: ImageThemes.Purple,
