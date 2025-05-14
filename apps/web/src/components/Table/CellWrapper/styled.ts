@@ -11,7 +11,6 @@ export const TableCellWrapper = styled.div`
 
 export const TableCellValue = styled.div`
   user-select: all;
-  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `

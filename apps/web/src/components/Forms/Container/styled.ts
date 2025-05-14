@@ -18,6 +18,11 @@ export const ContainerStyled = styled.div<Props>`
   margin-top: ${(props) => (props?.noTopMargin ? '0px' : '42px')};
   padding-left: 30px;
   padding-right: 30px;
+
+  @media (max-width: 640px) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 `
 
 export const WrapperContent = styled.section<Props>`

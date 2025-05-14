@@ -41,18 +41,26 @@ interface TableTrProps {
 }
 
 export const TableWrapper = styled.div<TableWrapperProps>`
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
   background-color: white;
   padding-top: 42px;
+  padding-left: 8px;
+  padding-right: 8px;
   padding-bottom: ${(props) => !props.smallContainer && '42px'};
   padding: ${(props) => props.padding};
 `
 
+export const ScrollContainer = styled.div`
+  width: 100vw;
+
+  @media (max-width: 640px) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+`
+
 export const BaseTable = styled.table<BaseTableProps>`
-  position: relative;
-  width: 93%;
+ position: relative;
+  width: 90%;
   border-spacing: 0;
   font-size: 13px;
   font-family: ${getFont('roboto')};
@@ -268,7 +276,6 @@ export const TableCellValue = styled.div<{
   width?: string
 }>`
   user-select: all;
-  overflow: ${(props) => (props.overflowVisible ? 'visible' : 'hidden')};
   width: ${(props) => props.width};
   text-overflow: ellipsis;
   white-space: nowrap;

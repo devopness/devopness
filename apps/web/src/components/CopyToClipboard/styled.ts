@@ -27,7 +27,6 @@ export const ContentCopyAction = styled.div`
 export const ContentChildren = styled.span`
   user-select: all;
   max-width: calc(100% - 42px);
-  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: ${getFont('roboto')};

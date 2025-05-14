@@ -4,7 +4,7 @@ import styled from 'styled-components'
 
 const StyledCardListContainer = styled.section`
   padding: 0px 30px;
-  padding-top: 42px;
+  padding-top: 10px;
 `
 
 const StyledGrid = styled.div`
