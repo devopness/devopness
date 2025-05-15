@@ -26,11 +26,17 @@ export const IconContent = styled.div<IconContentProps>`
 
 export const FlexContainer = styled.div`
   display: flex;
+  justify-content: space-between;
+
+  @media (max-width: 640px) {
+    gap: 16px;
+    flex-direction: column;
+  }
 `
 
 export const DrawerContainer = styled.main<
   Pick<DrawerContainerProps, 'active'>
 >`
-  width: ${({ active }) => (active ? 'calc(100vw - 320px)' : '100vw')};
+  width: 100%;
   box-sizing: border-box;
 `

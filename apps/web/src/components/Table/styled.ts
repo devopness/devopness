@@ -43,16 +43,21 @@ interface TableTrProps {
 export const TableWrapper = styled.div<TableWrapperProps>`
   background-color: white;
   padding-top: 42px;
-  padding-left: 8px;
+  padding-left: 32px;
   padding-right: 8px;
   padding-bottom: ${(props) => !props.smallContainer && '42px'};
   padding: ${(props) => props.padding};
+
+    @media (max-width: 640px) {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
 `
 
 export const ScrollContainer = styled.div`
-  width: 100vw;
 
   @media (max-width: 640px) {
+    width: 100vw;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -60,7 +65,7 @@ export const ScrollContainer = styled.div`
 
 export const BaseTable = styled.table<BaseTableProps>`
  position: relative;
-  width: 90%;
+  width: 97%;
   border-spacing: 0;
   font-size: 13px;
   font-family: ${getFont('roboto')};
