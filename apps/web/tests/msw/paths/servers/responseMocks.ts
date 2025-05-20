@@ -138,7 +138,7 @@ const serverResponseMock: SdkModels.Server = {
   os: os,
   os_version_code: osVersion,
   active: true,
-  status: SdkModels.ActionStatus.Completed,
+  status: SdkModels.ServerStatus.Running,
   max_parallel_actions: faker.number.int({ min: 0, max: 10 }),
   blueprint: blueprintMock,
   // TODO: create a server last action mock
@@ -195,12 +195,12 @@ const serverResponseDigitaloceanMock: SdkModels.Server = {
 }
 
 export {
-  serverResponseMock,
-  serverResponseAWSMock,
   blueprintMock,
-  provisionInputMock,
-  serverResponseSelfHostedMock,
-  serverResponseGcpMock,
-  serverResponseDigitaloceanMock,
   getOsInfo,
+  provisionInputMock,
+  serverResponseAWSMock,
+  serverResponseDigitaloceanMock,
+  serverResponseGcpMock,
+  serverResponseMock,
+  serverResponseSelfHostedMock,
 }

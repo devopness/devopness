@@ -144,6 +144,7 @@ function ProviderProvisionSettingsForm() {
     () =>
       instances?.map(
         ({
+          architecture,
           family,
           memory,
           name,
@@ -152,10 +153,12 @@ function ProviderProvisionSettingsForm() {
           price_monthly,
           vcpus,
         }) => {
+          const memoryInGB = convertMegabytesToGB(memory)
+
           const formattedOption = {
             label: `${name} (${family})`,
             iconNameLabel: 'server',
-            labelDescription: `vCPUs: ${vcpus}, Memory: ${convertMegabytesToGB(memory)} GB`,
+            labelDescription: `Architecture: ${architecture}, vCPUs: ${vcpus}, Memory: ${memoryInGB} GB`,
             iconNameLabelDescription: 'storage',
             value: name,
           } as const satisfies OptionPropsSelectCustom

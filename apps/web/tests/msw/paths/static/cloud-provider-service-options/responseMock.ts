@@ -8,7 +8,7 @@ const cloudProviderServiceOptionsAWSResponseMock: SdkModels.CloudProviderService
       active: true,
       code: SdkModels.ProviderCode.Aws,
       code_human_readable: 'Amazon Web Service',
-      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type: SdkModels.ProviderType.CloudProvider,
       type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
@@ -38,7 +38,7 @@ const cloudProviderServiceCodeGCPResponseMock: SdkModels.CloudProviderService =
       active: true,
       code: SdkModels.ProviderCode.Gcp,
       code_human_readable: 'GCP Compute Engine',
-      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type: SdkModels.ProviderType.CloudProvider,
       type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
@@ -68,7 +68,7 @@ const cloudProviderServiceCodeDigitalOceanResponseMock: SdkModels.CloudProviderS
       active: true,
       code: SdkModels.ProviderCode.Digitalocean,
       code_human_readable: 'Digital Ocean',
-      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type: SdkModels.ProviderType.CloudProvider,
       type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
@@ -98,7 +98,7 @@ const cloudProviderServiceCodeSelfHostedCustomResponseMock: SdkModels.CloudProvi
       active: true,
       code: 'self-hosted' as SdkModels.ProviderCode,
       code_human_readable: 'Self Hosted',
-      type: SdkModels.ProviderRelationTypeEnum.CloudProvider,
+      type: SdkModels.ProviderType.CloudProvider,
       type_human_readable: 'Cloud Provider',
     },
     // TODO: create regions mock
@@ -120,8 +120,8 @@ const cloudProviderServiceCodeSelfHostedCustomResponseMock: SdkModels.CloudProvi
   }
 
 export {
-  cloudProviderServiceOptionsAWSResponseMock,
   cloudProviderServiceCodeDigitalOceanResponseMock,
   cloudProviderServiceCodeGCPResponseMock,
   cloudProviderServiceCodeSelfHostedCustomResponseMock,
+  cloudProviderServiceOptionsAWSResponseMock,
 }
