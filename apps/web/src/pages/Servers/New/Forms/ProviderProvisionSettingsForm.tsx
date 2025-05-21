@@ -158,14 +158,14 @@ function ProviderProvisionSettingsForm() {
           const formattedOption = {
             label: `${name} (${family})`,
             iconNameLabel: 'server',
-            labelDescription: `Architecture: ${architecture}, vCPUs: ${vcpus}, Memory: ${memoryInGB} GB`,
+            labelDescription: `${vcpus} vCPUs (${architecture}), ${memoryInGB} GB Memory`,
             iconNameLabelDescription: 'storage',
             value: name,
           } as const satisfies OptionPropsSelectCustom
 
           const priceHourlyFormatted =
             price_hourly > 0
-              ? `Price (${price_currency}): ${price_hourly}/hour`
+              ? `${price_currency} ${price_hourly}/hour`
               : ''
 
           const priceFormatted =
