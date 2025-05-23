@@ -123,6 +123,10 @@ export const TableTr = styled.tr<TableTrProps>`
       )
     }};
 
+    @media (max-width: 768px) {
+      max-width: none;
+    }
+
     &:first-child {
       padding-left: 0;
       max-width: none;
@@ -274,6 +278,7 @@ export const TableCellWrapper = styled.div<{
   display: flex;
   align-items: center;
   justify-content: ${(props) => props.alignColumn ?? 'left'};
+  overflow: hidden;
 `
 
 export const TableCellValue = styled.div<{
@@ -284,4 +289,6 @@ export const TableCellValue = styled.div<{
   width: ${(props) => props.width};
   text-overflow: ellipsis;
   white-space: nowrap;
+  ${(props) => props.overflowVisible && `overflow: visible;`}
+  overflow: hidden;
 `
