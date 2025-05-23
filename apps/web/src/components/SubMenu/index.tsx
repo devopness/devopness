@@ -1,6 +1,7 @@
 import React, { Fragment, useMemo } from 'react'
 
 import { Divider } from '@material-ui/core'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { types } from 'util'
 
 import type { NavigateOptionProps } from './Navigate'
@@ -8,7 +9,9 @@ import Navigate from './Navigate'
 import {
   Container,
   NavigateWrapper,
-  ButtonsWrapper,
+  ButtonsWrapperDesktop,
+  ButtonsWrapperMobile,
+  ContainerMobilePopover,
   WrapperDiv,
   HelpButtonWrapper,
   ContainerIcon
@@ -28,7 +31,10 @@ import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
 import { useNavigate } from '@reach/router'
-import { IconComponent, iconLoader } from '@devopness/ui-react'
+import PopoverPopupState from '../MaterialUI/PopoverPopupState'
+import AccordionExpand from '../MaterialUI/Accordion'
+
+const SUBMENU_ICON_SIZE = 18
 
 enum SubMenuButtonType {
   Link = 'link',
@@ -39,50 +45,6 @@ enum SubMenuButtonType {
 type HelpCenter = {
   footer?: React.ReactNode
   onClose?: () => void | Promise<void>
-}
-
-function GenericSubmenuButton({
-  label,
-  url,
-  enable,
-  errors,
-  ...buttonProps
-}: {
-  label: string
-  url: string
-} & SubmenuButton &
-  ButtonProps) {
-  if (!enable) return <></>
-
-  return (
-    <Tooltip title={errors?.message ?? ''}>
-      <WrapperDiv cursor={isDefined(errors) ? 'not-allowed' : 'auto'}>
-        <ConditionalWrapper
-          condition={!isDefined(errors)}
-          wrapper={(children) => (
-            <Link
-              to={url}
-              style={{ display: 'block', marginRight: 'auto' }}
-              hideUnderline
-              hideUnderlineOnHover
-            >
-              {children}
-            </Link>
-          )}
-        >
-          <Button
-            noMargin
-            typeSize="medium"
-            noPointerEvents={isDefined(errors)}
-            disabled={isDefined(errors)}
-            {...buttonProps}
-          >
-            {label}
-          </Button>
-        </ConditionalWrapper>
-      </WrapperDiv>
-    </Tooltip>
-  )
 }
 
 type SubMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
@@ -176,6 +138,57 @@ type SubMenuProps = {
   helpLink: string
   helpCenter?: HelpCenter
 } & SubmenuButtonsProps
+
+function GenericSubmenuButton({
+  label,
+  url,
+  enable,
+  errors,
+  ...buttonProps
+}: {
+  label: string
+  url: string
+} & SubmenuButton &
+  ButtonProps) {
+  const isMobile = useMediaQuery('(max-width:600px)')
+  if (!enable) return <></>
+
+  return (
+    <Tooltip 
+      title={errors?.message ?? ''}   
+      style={{
+        width: isMobile ? '100%' : 'auto',
+        display: isMobile ? "flex" : "",
+      }}>
+      <WrapperDiv cursor={isDefined(errors) ? 'not-allowed' : 'auto'} style={{width: "100%"}}>
+        <ConditionalWrapper
+          condition={!isDefined(errors)}
+          wrapper={(children) => (
+            <Link
+              to={url}
+              style={{ display: 'flex', marginRight: 'auto', width: "100%" }}
+              hideUnderline
+              hideUnderlineOnHover
+            >
+              {children}
+            </Link>
+          )}
+        >
+          <Button
+            noMargin
+            typeSize="medium"
+            style={{ width: "100%", display: "flex"}}
+            noPointerEvents={isDefined(errors)}
+            disabled={isDefined(errors)}
+            {...buttonProps}
+          >
+            {label}
+          </Button>
+        </ConditionalWrapper>
+      </WrapperDiv>
+    </Tooltip>
+  )
+}
 
 /**
  * TODO: Remove this function if it remains after DVN-1789
@@ -291,10 +304,11 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 
 function ActionButtons({
   navigateUrl,
+  styles,
   ...navigateButtons
-}: Pick<SubmenuButtonsProps, 'navigateUrl'> & ActionButtonsProps) {
+}: Pick<SubmenuButtonsProps, 'navigateUrl'> & ActionButtonsProps & { styles?: React.CSSProperties }) {
   return (
-    <div style={{ display: 'flex', gap: '5px' }}>
+    <div style={{ display: 'flex', gap: '5px', ...(styles || {}) }}>
       <GenericSubmenuButton
         label="deploy"
         url={navigateUrl('deploy')}
@@ -340,17 +354,19 @@ function ActionButtons({
                 disabled:
                   isDefined(navigateButtons.actions.errors) ||
                   Object.keys(navigateButtons.actions).length === 0,
+                style: {width: "100%"}
               }}
               items={
                 [
                   ...navigateButtons.actions.operations.map(
-                    ({ name, ...operation }) => ({
+                    ({ name, label ,...operation }) => ({
                       url: navigateUrl(name),
+                      label: label?.toUpperCase(),
                       ...operation,
                     })
                   ),
                   {
-                    label: 'View previous actions',
+                    label: 'VIEW PREVIOUS ACTIONS',
                     brokenSequence: true,
                     url: navigateUrl('actions'),
                   },
@@ -369,14 +385,13 @@ function ActionButtons({
   )
 }
 
-const SUBMENU_ICON_SIZE = 18
-
 function CrudButtons({
   navigateUrl,
+  styles,
   ...navigateButtons
-}: Pick<SubmenuButtonsProps, 'navigateUrl'> & CrudButtonsProps) {
+}: Pick<SubmenuButtonsProps, 'navigateUrl'> & CrudButtonsProps & { styles?: React.CSSProperties }) {
   return (
-    <div style={{ display: 'flex', gap: '10px' }}>
+    <div style={{ display: 'flex', gap: '10px', ...(styles || {}) }}>
       {isDefined(navigateButtons.settings) && (
         <WrapperDiv
           cursor={
@@ -402,7 +417,7 @@ function CrudButtons({
               noPadding: true,
               buttonType: ButtonType.Borderless,
               icon: 'config',
-              color: getColor('gray.600'),
+              color: getColor('blue.800'),
               disabled:
                 isDefined(navigateButtons.settings.errors) ||
                 Object.keys(navigateButtons.settings).length === 0,
@@ -412,14 +427,14 @@ function CrudButtons({
               [
                 {
                   key: 'archive',
-                  label: 'Archive',
+                  label: 'ARCHIVE',
                   brokenSequence: true,
                   color: 'red.500',
                   url: navigateUrl('archive'),
                 },
                 {
                   key: 'unarchive',
-                  label: 'Unarchive',
+                  label: 'UNARCHIVE',
                   brokenSequence: true,
                   color: 'red.500',
                   url: navigateUrl('unarchive'),
@@ -449,8 +464,9 @@ function CrudButtons({
         {...navigateButtons.edit}
         noPadding
         icon="edit"
+        iconColor={getColor("blue.800")}
         buttonType={ButtonType.Borderless}
-        color={getColor('gray.600')}
+        color={getColor('blue.800')}
         iconSize={SUBMENU_ICON_SIZE}
       />
       <GenericSubmenuButton
@@ -463,6 +479,85 @@ function CrudButtons({
         color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
       />
+    </div>
+  )
+}
+
+function SubMenuIndividualButton({
+  typeAction,
+  label,
+  list,
+  url,
+  tooltip,
+  isExternalUrl,
+  hideDropdownIcon,
+  ...rest
+}: SubMenuButtonProps) {
+  const tooltipValue = tooltip?.value ?? rest.title
+
+  if (rest.notAppear) return null
+
+  if (typeAction === 'dropdown') {
+    return (
+      <WrapperDiv cursor="auto">
+        <Dropdown
+          tooltip={tooltip}
+          id={`dropdown_submenu_individual`}
+          variation={Variation.DefaultButton}
+          label={label}
+          items={list}
+          hideLabel={!label}
+          hideDropdownIcon={hideDropdownIcon}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+          buttonProps={{ revertOrientation: true, ...rest }}
+        />
+      </WrapperDiv>
+    )
+  }
+
+  return (
+    <ConditionalWrapper
+      condition={!!tooltipValue}
+      wrapper={(children) => <Tooltip title={tooltipValue!}>{children}</Tooltip>}
+    >
+      <WrapperDiv cursor="auto" style={{ width: "100%" }}>
+        <ConditionalWrapper
+          condition={!rest.disabled}
+          wrapper={(children) => (
+            <Link
+              to={url}
+              isExternalUrl={isExternalUrl}
+              hideExternalUrlIcon
+              target="_self"
+              hideUnderline
+              hideUnderlineOnHover
+              style={{ width: "100%", marginRight: "0" }}
+            >
+              {children}
+            </Link>
+          )}
+        >
+          <Button
+            noMargin
+            typeSize="medium"
+            noPointerEvents={!!tooltipValue}
+            {...rest}
+            style={{ width: "100%" }}
+          >
+            {label}
+          </Button>
+        </ConditionalWrapper>
+      </WrapperDiv>
+    </ConditionalWrapper>
+  )
+}
+
+function ThreeDots () {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "4px"}}>
+      <div style={{ width: "3px", height: "3px", backgroundColor: "black", borderRadius: "100%"}}></div>
+      <div style={{ width: "3px", height: "3px", backgroundColor: "black", borderRadius: "100%"}}></div>
+      <div style={{ width: "3px", height: "3px", backgroundColor: "black", borderRadius: "100%"}}></div>
     </div>
   )
 }
@@ -480,6 +575,7 @@ function SubMenu({
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
+  const { navigateUrl } = buttonGroupsProps
 
   const handleClick = () => {
     Analytics.trackActionEvent('Help Button Clicked', {
@@ -502,40 +598,160 @@ function SubMenu({
   const showCrudDivider =
     (isNavigateButtonsVisible || isActionsGroupVisible) && isCrudGroupVisible
 
-  return (
-    <Container style={{ borderBottom: '1px solid #E3E3E3', borderTop: '1px solid #E3E3E3'}}>
-      <Popover
-        title="Help Documentation"
-        anchorEl={anchorEl}
-        onClose={async () => {
-          const isAsyncOnClose = types.isAsyncFunction(helpCenter?.onClose)
-          if (helpCenter?.onClose && !types.isAsyncFunction)
-            helpCenter.onClose()
-          else if (helpCenter?.onClose && isAsyncOnClose)
-            await helpCenter?.onClose()
-          setAnchorEl(null)
-        }}
-        open={open}
-        footer={helpCenter?.footer}
-      >
-        <iframe
-          src={helpLink}
-          style={{ paddingLeft: '1rem' }}
+  
+  const getIndividualNavigateButtons = (data?: SubMenuButtonProps[]) => {
+    if (!data || !Array.isArray(data)) return []
+
+    return data.map((btn, index) => (
+      <SubMenuIndividualButton key={`navigate_btn_${index}`} {...btn} />
+    ))
+  }
+
+  const getIndividualActionButtons = (
+    navigateUrl: SubmenuButtonsProps['navigateUrl'],
+    actions: ActionButtonsProps
+  ) => {
+    const buttons = []
+
+    if (actions.deploy?.enable) {
+      buttons.push(
+        <GenericSubmenuButton
+          key="deploy"
+          label="Deploy"
+          url={navigateUrl('deploy')}
+          {...actions.deploy}
+          buttonType={ButtonType.Primary}
         />
-      </Popover>
-      <NavigateWrapper>
-        <ContainerIcon >
-          <Button
-            buttonType="borderless"
-            iconSize={33}
-            icon="home"
-            noMargin
-            noIconMargin
-            noPadding
-            onClick={() => navigate('/projects')}
-            color={getColor('purple.800')}
+      )
+    }
+
+    if (actions.actions?.enable) {
+      if (!isDefined(actions.actions.operations)) {
+        buttons.push(
+          <GenericSubmenuButton
+            key="actions"
+            label="Actions"
+            url={navigateUrl('actions')}
+            {...actions.actions}
+            buttonType={ButtonType.OutlinedSecondary}
           />
-        </ContainerIcon>
+        )
+      } else {
+        buttons.push(
+          <AccordionExpand
+            key="actions_accordion"
+            label="Actions"
+            disabled={isDefined(actions.actions.errors)}
+            tooltip={actions.actions.errors?.message}
+            items={[
+              ...(actions.actions.operations ?? []).map(({ name, ...op }) => ({
+                url: navigateUrl(name),
+                ...op,
+              })),
+              {
+                label: 'View previous actions',
+                brokenSequence: true,
+                url: navigateUrl('actions'),
+              },
+            ]}
+          />
+        )
+      }
+    }
+
+    if (actions.add?.enable) {
+      buttons.push(
+        <GenericSubmenuButton
+          key="add"
+          label={`Add ${actions.add.resourceTypeHumanReadable}`}
+          url={navigateUrl('add')}
+          {...actions.add}
+          buttonType={ButtonType.Primary}
+        />
+      )
+    }
+
+    return buttons
+  }
+
+  const getIndividualCrudButtons = (
+    navigateUrl: SubmenuButtonsProps['navigateUrl'],
+    crud: CrudButtonsProps
+  ) => {
+    const buttons = []
+
+    if (isDefined(crud.settings) && (crud.settings.archive || crud.settings.unarchive)) {
+      const items = []
+
+      if (crud.settings.archive) {
+        items.push({
+          label: 'Archive',
+          url: navigateUrl('archive'),
+          icon: { name: 'delete', iconSize: 18 },
+          color: 'red.500',
+        } as DropdownOption)
+      }
+
+      if (crud.settings.unarchive) {
+        items.push({
+          label: 'Archive',
+          url: navigateUrl('archive'),
+          icon: { name: 'delete', iconSize: 18 },
+          color: 'red.500',
+        } as DropdownOption)
+      }
+
+      buttons.push(
+        <AccordionExpand
+          key="settings_accordion"
+          label="Settings"
+          disabled={isDefined(crud.settings.errors)}
+          tooltip={crud.settings.errors?.message}
+          items={items}
+        />
+      )
+    }
+
+    if (crud.edit?.enable) {
+      buttons.push(
+        <GenericSubmenuButton
+          key="edit"
+          label="Edit"
+          url={navigateUrl('edit')}
+          {...crud.edit}
+          noPadding
+          icon="edit"
+          buttonType={ButtonType.Borderless}
+          color={getColor('blue.800')}
+          iconSize={18}
+          style={{ justifyContent: 'start' }}
+        />
+      )
+    }
+
+    if (crud.remove?.enable) {
+      buttons.push(
+        <GenericSubmenuButton
+          key="remove"
+          label="Remove"
+          url={navigateUrl('remove')}
+          {...crud.remove}
+          noPadding
+          icon="delete"
+          buttonType={ButtonType.Borderless}
+          color={getColor('red.500')}
+          iconSize={18}
+          style={{ justifyContent: 'start' }}
+        />
+      )
+    }
+
+    return buttons
+  }
+
+  function NavigateCrumbs () {
+    return (
+      <NavigateWrapper>
         {navigateCrumbs &&
           navigateCrumbs.map(
             (navigateOption: NavigateOptionProps, index: number) => (
@@ -547,7 +763,12 @@ function SubMenu({
             )
           )}
       </NavigateWrapper>
-      <ButtonsWrapper>
+    )
+  }
+  
+  function ButtonsDesktop () {
+    return (
+      <ButtonsWrapperDesktop>
         <SubMenuButtons data={deprecatedNavigateButtons} />
         {showActionsDivider && (
           <Divider
@@ -592,7 +813,85 @@ function SubMenu({
             </Tooltip>
           </FlexContainer>
         </HelpButtonWrapper>
-      </ButtonsWrapper>
+      </ButtonsWrapperDesktop>
+    )
+  }
+  
+  function ButtonsMobile () {
+    return (
+      <ButtonsWrapperMobile>
+        <PopoverPopupState trigger={<ThreeDots />}>
+          <ContainerMobilePopover>
+            {
+              [
+                ...getIndividualNavigateButtons(deprecatedNavigateButtons),
+                ...getIndividualActionButtons(navigateUrl, buttonGroupsProps),
+                ...getIndividualCrudButtons(navigateUrl, buttonGroupsProps),
+                <HelpButtonWrapper
+                  id="simple-popover"
+                  ref={anchorRef}
+                >
+                  <FlexContainer
+                    justify="center"
+                    align="center"
+                    gap="10px"
+                  >
+                    <Tooltip title="Help">
+                      <IconLoader
+                        accessorName="help"
+                        size={18}
+                        color={getColor('purple.800')}
+                        onClick={handleClick}
+                        buttonType={ButtonType.Borderless}
+                      />
+                    </Tooltip>
+                    <span style={{ fontFamily: "Roboto", fontSize: "13px" }}>HELP</span>
+                  </FlexContainer>
+                </HelpButtonWrapper>
+              ]
+            }
+          </ContainerMobilePopover>
+        </PopoverPopupState>
+      </ButtonsWrapperMobile>
+    )
+  }
+
+  return (
+    <Container style={{ borderBottom: '1px solid #E3E3E3', borderTop: '1px solid #E3E3E3'}}>
+      <Popover
+        title="Help Documentation"
+        anchorEl={anchorEl}
+        onClose={async () => {
+          const isAsyncOnClose = types.isAsyncFunction(helpCenter?.onClose)
+          if (helpCenter?.onClose && !types.isAsyncFunction)
+            helpCenter.onClose()
+          else if (helpCenter?.onClose && isAsyncOnClose)
+            await helpCenter?.onClose()
+          setAnchorEl(null)
+        }}
+        open={open}
+        footer={helpCenter?.footer}
+      >
+        <iframe
+          src={helpLink}
+          style={{ paddingLeft: '1rem' }}
+        />
+      </Popover>
+      <ContainerIcon >
+        <Button
+          buttonType="borderless"
+          iconSize={33}
+          icon="home"
+          noMargin
+          noIconMargin
+          noPadding
+          onClick={() => navigate('/projects')}
+          color={getColor('purple.800')}
+        />
+      </ContainerIcon>
+      <NavigateCrumbs />
+      <ButtonsDesktop />
+      <ButtonsMobile />
     </Container>
   )
 }

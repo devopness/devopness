@@ -1,16 +1,17 @@
 import React, { useState } from 'react'
 
-import type { DropdownOption } from '@devopness/ui-react'
-import { Dropdown, Tooltip, IconComponent as Icon } from '@devopness/ui-react'
+import { Tooltip, IconComponent as Icon } from '@devopness/ui-react'
 import type { PopoverOrigin } from '@material-ui/core'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import { NavigateContent, NavigateText, NavigateIcon } from './styled'
 import Link from 'src/components/Link'
+import Dropdown, { type DropdownOption as LocalDropdownOption, Variation } from 'src/components/Dropdown'
+import type { DropdownOption as UIDropdownOption } from '@devopness/ui-react'
 
 interface NavigateOptionProps {
   label: string
-  list: (Omit<DropdownOption, 'onClick'> & { onClick?: () => void })[]
+  list: (Omit<UIDropdownOption, 'onClick'> & { onClick?: () => void })[]
   onClick?: Function
   link?: {
     url: string
@@ -38,6 +39,19 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
     setDropdownIcon,
   ] = useState<'arrowDown' | 'arrowUp'>('arrowDown')
   const hasOptions = navigateOption.list.length > 0
+
+  const mappedOptions: LocalDropdownOption[] = navigateOption.list.map(option => {
+    const mappedOption: LocalDropdownOption = {
+      label: option.label,
+      onClick: option.onClick,
+      tooltip: option.tooltip as string,
+      color: option.color,
+      url: option.url,
+      brokenSequence: option.brokenSequence
+    }
+
+    return mappedOption
+  })
 
   return (
     <NavigateContent
@@ -72,11 +86,10 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
         <Dropdown
           id={`dropdown${navigateOption.label}`}
           key={`dropdown${navigateOption.label}`}
-          anchorType="content"
+          variation={Variation.ClickableContainer}
           anchorOrigin={ANCHOR_ORIGIN}
-          // @ts-expect-error
-          options={navigateOption.list}
-          onToggle={(popupState: PopupStateProps) =>
+          items={mappedOptions}
+          handleGetPopupState={(popupState: PopupStateProps) =>
             setDropdownIcon(popupState.isOpen ? 'arrowUp' : 'arrowDown')
           }
           content={

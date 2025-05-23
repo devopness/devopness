@@ -62,7 +62,7 @@ export const Text = styled.span<StyledProps>`
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13px;
   color: ${({ color }) => getColor(color ?? 'blue.800')};
 `
 

@@ -37,12 +37,33 @@ export const NavigateWrapper = styled.div`
   min-width: 0;
 `
 
-export const ButtonsWrapper = styled.div`
+export const ButtonsWrapperDesktop = styled.div`
   display: flex;
   align-items: center;
   flex-shrink: 0;
   min-width: 0;
   gap: 8px;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+`
+
+export const ButtonsWrapperMobile = styled.div`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: flex;
+    justify-content: flex-end;
+  }
+`
+
+export const ContainerMobilePopover = styled.div`
+  display: flex;
+  align-items: start;
+  padding: 16px;
+  gap: 8px;
+  flex-direction: column;
 `
 
 export const WrapperDiv = styled.div<WrapperDivProps>`
@@ -51,7 +72,6 @@ export const WrapperDiv = styled.div<WrapperDivProps>`
 `
 
 export const HelpButtonWrapper = styled.div`
-  padding-left: 0.9375rem; /* 0.9375rem => 15px */
   display: flex;
   align-items: center;
   justify-content: center;

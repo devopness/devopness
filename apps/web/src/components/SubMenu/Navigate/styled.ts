@@ -18,12 +18,9 @@ const breakNavigate = css`
 `
 
 export const NavigateContent = styled.div<NavigateContentStyledProps>`
-  display: grid;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  grid-template-areas: 'text icon break';
-  grid-template-columns: auto auto auto;
-  grid-column-gap: 5px;
-  margin-right: 10px;
   cursor: ${({ cursorPointer }) => (cursorPointer ? 'pointer' : 'default')};
 
   ${(props) => {

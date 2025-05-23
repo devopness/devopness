@@ -123,6 +123,9 @@ interface DropdownProps {
   tooltip?: { value: string }
 }
 
+// TODO - Migrate all uses of this dropdown to the dropdown component from devopness-ui.
+// To do this, create a variation of the dropdown(in devopness-ui) that supports only an icon and an optional text label,
+// without border or background, making only the icon clickable.
 function Dropdown({
   handleGetPopupState,
   handleOptionClicked,
