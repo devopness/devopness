@@ -32,7 +32,7 @@ type CredentialStepFormData = {
   credential: NestedValue<
     OptionProps<
       | ReturnType<typeof useCredentials>['data'][number]['id']
-      | (typeof ADD_NEW_CREDENTIAL)['value']
+      | (ReturnType<typeof buildAddNewResourceTypeOption>)['value']
     >
   >
 } & RegionStepFormData
@@ -44,7 +44,7 @@ type CredentialStepProps = {
 function CredentialStep({ network }: CredentialStepProps) {
   const { environmentId } =
     useParams<Pick<MutateNetworkParams, 'environmentId'>>()
-  const { register, control, formState, setValue, clearErrors, trigger } =
+  const { register, control, formState, setValue, clearErrors, trigger, watch } =
     useFormContext<CredentialStepFormData>()
   const { credential_provider: credentialProvider, credential } =
     useFormValues<CredentialStepFormData>()
@@ -52,6 +52,8 @@ function CredentialStep({ network }: CredentialStepProps) {
     data: staticCredentialData,
     isLoading: isLoadingCredentialProviders,
   } = useStaticCredential()
+
+  const selectedCredentialProvider = watch('credential_provider')
 
   const isNetworkCredentialDefined = isDefined(network?.credential)
   const isCredentialProviderSelected = isDefined(credentialProvider?.value)
@@ -92,15 +94,23 @@ function CredentialStep({ network }: CredentialStepProps) {
     provider: credentialProvider?.value,
   })
   const credentialOptions = useMemo(
-    () => [
-      ...credentials.map(({ id, name }) => ({
-        value: id,
-        label: name,
-      })),
-      ADD_NEW_CREDENTIAL,
-    ],
+    () => {
+      const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
+        resourceType: 'credential',
+        customLabel: `${selectedCredentialProvider?.label} credential` || '',
+      })
+
+      return [
+        ...credentials.map(({ id, name }) => ({
+          value: id,
+          label: name,
+        })),
+        ADD_NEW_CREDENTIAL,
+      ]
+    },
     [
       credentials,
+      selectedCredentialProvider?.label
     ]
   )
 
@@ -109,7 +119,7 @@ function CredentialStep({ network }: CredentialStepProps) {
       required: true,
     })
   }, [
-    register,
+    register
   ])
 
   if (

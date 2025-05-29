@@ -62,7 +62,7 @@ function MutateApplication() {
   } = useApplication(int(applicationId))
 
   const submitForm: SubmitHandler<MutateApplicationFormData> = (formData) => {
-    if (formData.credential_id?.value === 'add-credential') return
+    if (typeof formData?.credential_id?.value !== 'number') return
 
     const mutate = isEditRoute ? update : create
 

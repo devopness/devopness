@@ -97,7 +97,7 @@ function MutateNetwork() {
         environmentId: int(environmentId),
         name,
         credential_id:
-          credential?.value !== 'add-credential' ? credential.value : 0,
+          typeof credential?.value === 'number' ? credential.value : 0,
         provision_input: {
           cloud_service_code:
             cloudServiceCode as SdkModels.ServerCloudServiceCode,

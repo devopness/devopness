@@ -26,16 +26,12 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
-const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
-  resourceType: 'credential',
-})
-
 type CredentialStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>
   credential_id?: NestedValue<
     OptionProps<
       | ReturnType<typeof useCredentials>['data'][number]['id']
-      | (typeof ADD_NEW_CREDENTIAL)['value']
+      | (ReturnType<typeof buildAddNewResourceTypeOption>)['value']
     >
   >
 } & ProvisionSettingsStepFormData
@@ -52,8 +48,11 @@ function CredentialStep() {
     setValue,
     setError,
     clearErrors,
+    watch,
     trigger,
   } = useFormContext<CredentialStepFormData>()
+
+  const credentialProvider = watch('credential_provider')
 
   const { data: credential } = useCredential(credentialId, {
     onSuccess: ({ data: credential }) => {
@@ -110,15 +109,23 @@ function CredentialStep() {
   })
 
   const credentialOptions = useMemo(
-    () => [
-      ...credentials.map((credential) => ({
-        value: credential.id,
-        label: credential.name,
-      })),
-      ADD_NEW_CREDENTIAL,
-    ],
+    () => {
+      const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
+        resourceType: 'credential',
+        customLabel: `${credentialProvider?.label} credential` || '',
+      })
+
+      return [
+        ...credentials.map((credential) => ({
+          value: credential.id,
+          label: credential.name,
+        })),
+        ADD_NEW_CREDENTIAL,
+      ]
+    },
     [
       credentials,
+      credentialProvider?.label,
     ]
   )
 

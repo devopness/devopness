@@ -29,14 +29,20 @@ const DEFAULT_CREATE_NEW_OPTION_PARAMS = {
  */
 function buildAddNewResourceTypeOption<
   TResourceType extends ResourceType | DevopnessResourceType,
->({ resourceType }: { resourceType: TResourceType }) {
+>({
+  resourceType,
+  customLabel,
+}: {
+  resourceType: TResourceType
+  customLabel?: string
+}) {
   const resourceTypeHumanReadable =
     label[camelCase(resourceType) as CamelCase<typeof resourceType>]
 
   return {
     ...DEFAULT_CREATE_NEW_OPTION_PARAMS,
     value: `add-${resourceType}`,
-    label: `Create a new ${resourceTypeHumanReadable}`,
+    label: `Create a new ${customLabel || resourceTypeHumanReadable}`,
   } as const satisfies OptionProps
 }
 

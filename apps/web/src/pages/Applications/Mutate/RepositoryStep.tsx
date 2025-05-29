@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext, useWatch } from 'react-hook-form'
 
 import { Redirect } from '@reach/router'
 
@@ -31,7 +31,7 @@ type RepositoryStepFormData = {
   credential_id: NestedValue<
     OptionProps<
       | ReturnType<typeof useCredentials>['data'][number]['id']
-      | (typeof ADD_NEW_CREDENTIAL)['value']
+      | (ReturnType<typeof buildAddNewResourceTypeOption>)['value']
     >
   >
   repository: NestedValue<OptionProps<string>>
@@ -41,10 +41,6 @@ type RepositoryStepFormData = {
 type RepositoryStepPageProps = {
   application: ReturnType<typeof useApplication>['data']
 } & Pick<RouteParams, 'environmentId'>
-
-const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
-  resourceType: 'credential',
-})
 
 function validateRepositoryFormat(field: { label: string }) {
   return (
@@ -116,12 +112,25 @@ function RepositoryStep({
   })
 
   const {
+    formState,
+    control,
+    register,
+    setValue,
+    clearErrors,
+    trigger,
+    watch,
+    setError,
+  } = useFormContext<RepositoryStepFormData>()
+
+  const credentialProvider = watch('credential_provider')
+
+  const {
     data: currentSourceProviderRepositories,
     isLoading: isLoadingRepositories,
   } = useRepositoriesByCredential({
     credentialId:
       isDefined(formValues.credential_id) &&
-      formValues.credential_id.value !== 'add-credential'
+      typeof formValues.credential_id.value === 'number'
         ? formValues.credential_id.value
         : undefined,
     options: {
@@ -132,6 +141,7 @@ function RepositoryStep({
       },
     },
   })
+
 
   const repositories = useMemo(
     () =>
@@ -178,23 +188,20 @@ function RepositoryStep({
       value: id,
     }))
 
+    const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
+      resourceType: 'credential',
+      customLabel: `${credentialProvider?.label} credential` || ''
+    })
+
+
     return [
       ...formattedCredentials,
       ADD_NEW_CREDENTIAL,
     ]
   }, [
     credentials,
+    credentialProvider?.label
   ])
-
-  const {
-    formState,
-    control,
-    register,
-    setValue,
-    clearErrors,
-    trigger,
-    setError,
-  } = useFormContext<RepositoryStepFormData>()
 
   useRepository({
     shouldFetch:
@@ -202,7 +209,7 @@ function RepositoryStep({
       isDefined(formValues.credential_id) &&
       isDefined(formValues.repository),
     credentialId:
-      formValues.credential_id?.value !== 'add-credential'
+      typeof formValues?.credential_id?.value === 'number'
         ? formValues.credential_id?.value
         : undefined,
     repository: formValues.repository?.value,
@@ -272,6 +279,7 @@ function RepositoryStep({
           is hosted and give your ${label.application} an unique name.
         `}
       />
+
 
       <ConditionalComponent condition={showSourceProviderEditWarningMessage}>
         <div style={{ paddingTop: '1rem' }}>
