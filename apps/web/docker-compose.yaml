@@ -1,24 +1,7 @@
-networks:
-  devopness-web:
-    name: devopness-web
-
 services:
-  # TO DO: setup nginx so we can test/run app in production mode served as HTML instead of Node.js
-  # nginx:
-  #   image: nginx:1.22.0
-  #   container_name: devopness-web-nginx
-  #   ports:
-  #     - "80:80"
-  #   volumes:
-  #     - .:/var/www/devopness-web
-  #     - ./docs/devopness-web.conf:/etc/nginx/conf.d/devopness-web.conf
-  #   depends_on:
-  #     - web
-  #   networks:
-  #     - devopness-web
-
   web:
-    image: ${DEVOPNESS_WEB_IMAGE_NAME:-devopness-web}:${DEVOPNESS_WEB_IMAGE_TAG:-dev}
+    image: ${DEVOPNESS_WEB_IMAGE_NAME:-devopness-web-app}:${DEVOPNESS_WEB_IMAGE_TAG:-dev}
+    pull_policy: if_not_present
     build:
       context: .
       dockerfile: Dockerfile-dev
@@ -32,6 +15,11 @@ services:
       - "9000:9000"
     volumes:
       - .:/app
-    networks:
-      - devopness-web
     command: bun run start
+    # TODO: add healthcheck for single containet, without `depends_on > condition`
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:9000"]
+    #   interval: 30s
+    #   timeout: 10s
+    #   retries: 3
+    #   start_period: 40s

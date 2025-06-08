@@ -22,7 +22,7 @@
     "format:eslint": "bun run fix:eslint src/**/*.ts src/**/*.tsx",
     "format:prettier": "bun run fix:prettier src/**/*.ts src/**/*.tsx",
     "serve": "serve -s ./public -l 9000",
-    "start": "bun run check:env && parcel src/assets/index.html -p 9000 --dist-dir public --open",
+    "start": "bun run check:env && parcel src/assets/index.html -p 9000 --dist-dir public --log-level verbose --open",
     "storybook": "start-storybook -p 6006 -c .storybook",
     "storybook-static-build": "NODE_ENV=production build-storybook -c .storybook -o ./storybook-static",
     "storybook-static-serve": "serve -l 4000 ./storybook-static",

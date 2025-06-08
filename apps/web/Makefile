@@ -6,7 +6,7 @@ TAG ?= latest
 all: build
 
 build: ## Build image to be used during development on local environment
-	@docker buildx build -f Dockerfile-dev -t $(IMAGE):$(TAG) .
+	@docker buildx build --platform linux/amd64 -f Dockerfile-dev -t $(IMAGE):$(TAG) .
 
 # TO DO: build production mode, to be server as HTML and node as a Node.js application
 # build-prod: IMAGE=devopness-web-prod
@@ -14,7 +14,10 @@ build: ## Build image to be used during development on local environment
 # 	@docker build -f Dockerfile-prod -t $(IMAGE) .
 #     "docker:build-as-html": "docker build -f Dockerfile-prod . -t devopness-web",
 
+# Sets `ARGS=install` to achieve the same as `make bun ARGS=install`
 dev: TAG=dev
+dev: ARGS=install
+dev: bun
 dev: build ## Start development environment
 	$(info Starting development environment...)
 	@DEVOPNESS_WEB_IMAGE_NAME=${IMAGE} DEVOPNESS_WEB_IMAGE_TAG=${TAG} \
@@ -30,16 +33,20 @@ dev: build ## Start development environment
 #   -p 3000:3000
 # 	-...
 
+shell: TAG=dev
 shell: ## Run a container using dev-tools image for ad-hoc tasks and debugging
 	@docker run --rm \
 	-v $(PWD):/app \
 	-it \
-	-p 4000:4000 \
-	-p 9000:9000 \
+	-p 3100:3000 \
+	-p 4100:4000 \
+	-p 6106:6006 \
+	-p 9100:9000 \
 	--name shell_dev \
 	$(IMAGE):$(TAG) \
 	/bin/bash
 
+test: TAG=dev
 test: build ## Run tests using dev image. Useful to reproduce CI/CD failed pipelines
 	@docker run --rm \
 	-v $(PWD):/app \
@@ -48,6 +55,7 @@ test: build ## Run tests using dev image. Useful to reproduce CI/CD failed pipel
 	$(IMAGE):$(TAG) \
 	bun run test
 
+bun: TAG=dev
 bun: ## Run bun with the provided ARGS. e.g.: `make bun ARGS=test`
 	$(info npm - Running bun $(ARGS)...)
 	@docker run --rm \
@@ -58,6 +66,7 @@ bun: ## Run bun with the provided ARGS. e.g.: `make bun ARGS=test`
 	$(IMAGE):$(TAG) \
 	bun $(ARGS)
 
+install: TAG=dev
 install: ## Install project dependencies
 	$(info bun - Installing dependencies ...)
 	@docker run --rm \

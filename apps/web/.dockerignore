@@ -1,1 +1,13 @@
 node_modules
+.DS_Store
+
+# We are not supposed to need `GitHub` specific files inside web app containers
+.git
+.github
+.gitignore
+
+.parcel-cache
+public
+docker*
+Docker*
+Makefile
