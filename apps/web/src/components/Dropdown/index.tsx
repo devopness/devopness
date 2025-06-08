@@ -41,6 +41,11 @@ interface DropdownOption {
    * Description of the option.
    * */
   label?: string
+
+  /**
+   * Style of the option.
+   * */
+  style?: React.CSSProperties
   /**
    * Callback is triggered when the option is clicked.
    * */
@@ -225,7 +230,8 @@ function Dropdown({
                         wrapper={(children) => (
                           <Link
                             to={option.url}
-                            style={{ display: 'block', marginRight: 'auto' }}
+                            isExternalUrl={option.url?.startsWith('http')}
+                            style={option.style || { display: 'block', marginRight: 'auto' }}
                             hideUnderline
                           >
                             {children}

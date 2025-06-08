@@ -27,6 +27,14 @@ function Avatar() {
       url: '/profile/billing',
     },
     {
+      // TODO: update `ui-react` package to add Discord icon
+      // For now using `group`/`team` icon
+      icon: { name: 'group' },
+      label: 'Join our Discord',
+      url: process.env.DEVOPNESS_URL_COMMUNITY_DISCORD,
+      style: { marginRight: 'auto' }
+    },
+    {
       icon: { name: 'logout' },
       label: 'Sign out',
       onClick: () => logout({ logoutType: LogoutType.UserInitiated }),
