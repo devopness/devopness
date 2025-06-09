@@ -48,7 +48,7 @@
     "framer-motion": "^12.12.1",
     "is-cidr": "^5.1.1",
     "lodash": "^4.17.15",
-    "material-ui-popup-state": "^5.3.4",
+    "material-ui-popup-state": "^5.3.6",
     "moment": "^2.29.4",
     "normalize.css": "^8.0.1",
     "notistack": "^3.0.2",
