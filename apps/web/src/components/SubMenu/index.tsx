@@ -11,10 +11,10 @@ import {
   NavigateWrapper,
   ButtonsWrapperDesktop,
   ButtonsWrapperMobile,
-  ContainerMobilePopover,
+  PopoverContainerMobile,
   WrapperDiv,
   HelpButtonWrapper,
-  ContainerIcon
+  ContainerIcon,
 } from './styled'
 import type { ButtonProps } from 'src/components/Button'
 import Button, { ButtonType } from 'src/components/Button'
@@ -154,19 +154,23 @@ function GenericSubmenuButton({
   if (!enable) return <></>
 
   return (
-    <Tooltip 
-      title={errors?.message ?? ''}   
+    <Tooltip
+      title={errors?.message ?? ''}
       style={{
         width: isMobile ? '100%' : 'auto',
-        display: isMobile ? "flex" : "",
-      }}>
-      <WrapperDiv cursor={isDefined(errors) ? 'not-allowed' : 'auto'} style={{width: "100%"}}>
+        display: isMobile ? 'flex' : '',
+      }}
+    >
+      <WrapperDiv
+        cursor={isDefined(errors) ? 'not-allowed' : 'auto'}
+        style={{ width: '100%' }}
+      >
         <ConditionalWrapper
           condition={!isDefined(errors)}
           wrapper={(children) => (
             <Link
               to={url}
-              style={{ display: 'flex', marginRight: 'auto', width: "100%" }}
+              style={{ display: 'flex', marginRight: 'auto', width: '100%' }}
               hideUnderline
               hideUnderlineOnHover
             >
@@ -177,7 +181,7 @@ function GenericSubmenuButton({
           <Button
             noMargin
             typeSize="medium"
-            style={{ width: "100%", display: "flex"}}
+            style={{ width: '100%', display: 'flex' }}
             noPointerEvents={isDefined(errors)}
             disabled={isDefined(errors)}
             {...buttonProps}
@@ -306,7 +310,8 @@ function ActionButtons({
   navigateUrl,
   styles,
   ...navigateButtons
-}: Pick<SubmenuButtonsProps, 'navigateUrl'> & ActionButtonsProps & { styles?: React.CSSProperties }) {
+}: Pick<SubmenuButtonsProps, 'navigateUrl'> &
+  ActionButtonsProps & { styles?: React.CSSProperties }) {
   return (
     <div style={{ display: 'flex', gap: '5px', ...(styles || {}) }}>
       <GenericSubmenuButton
@@ -354,12 +359,12 @@ function ActionButtons({
                 disabled:
                   isDefined(navigateButtons.actions.errors) ||
                   Object.keys(navigateButtons.actions).length === 0,
-                style: {width: "100%"}
+                style: { width: '100%' },
               }}
               items={
                 [
                   ...navigateButtons.actions.operations.map(
-                    ({ name, label ,...operation }) => ({
+                    ({ name, label, ...operation }) => ({
                       url: navigateUrl(name),
                       label: label?.toUpperCase(),
                       ...operation,
@@ -389,7 +394,8 @@ function CrudButtons({
   navigateUrl,
   styles,
   ...navigateButtons
-}: Pick<SubmenuButtonsProps, 'navigateUrl'> & CrudButtonsProps & { styles?: React.CSSProperties }) {
+}: Pick<SubmenuButtonsProps, 'navigateUrl'> &
+  CrudButtonsProps & { styles?: React.CSSProperties }) {
   return (
     <div style={{ display: 'flex', gap: '10px', ...(styles || {}) }}>
       {isDefined(navigateButtons.settings) && (
@@ -464,7 +470,7 @@ function CrudButtons({
         {...navigateButtons.edit}
         noPadding
         icon="edit"
-        iconColor={getColor("blue.800")}
+        iconColor={getColor('blue.800')}
         buttonType={ButtonType.Borderless}
         color={getColor('blue.800')}
         iconSize={SUBMENU_ICON_SIZE}
@@ -518,9 +524,14 @@ function SubMenuIndividualButton({
   return (
     <ConditionalWrapper
       condition={!!tooltipValue}
-      wrapper={(children) => <Tooltip title={tooltipValue!}>{children}</Tooltip>}
+      wrapper={(children) => (
+        <Tooltip title={tooltipValue!}>{children}</Tooltip>
+      )}
     >
-      <WrapperDiv cursor="auto" style={{ width: "100%" }}>
+      <WrapperDiv
+        cursor="auto"
+        style={{ width: '100%' }}
+      >
         <ConditionalWrapper
           condition={!rest.disabled}
           wrapper={(children) => (
@@ -531,7 +542,7 @@ function SubMenuIndividualButton({
               target="_self"
               hideUnderline
               hideUnderlineOnHover
-              style={{ width: "100%", marginRight: "0" }}
+              style={{ width: '100%', marginRight: '0' }}
             >
               {children}
             </Link>
@@ -542,7 +553,7 @@ function SubMenuIndividualButton({
             typeSize="medium"
             noPointerEvents={!!tooltipValue}
             {...rest}
-            style={{ width: "100%" }}
+            style={{ width: '100%' }}
           >
             {label}
           </Button>
@@ -552,12 +563,33 @@ function SubMenuIndividualButton({
   )
 }
 
-function ThreeDots () {
+function ThreeDots() {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "4px"}}>
-      <div style={{ width: "3px", height: "3px", backgroundColor: "black", borderRadius: "100%"}}></div>
-      <div style={{ width: "3px", height: "3px", backgroundColor: "black", borderRadius: "100%"}}></div>
-      <div style={{ width: "3px", height: "3px", backgroundColor: "black", borderRadius: "100%"}}></div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+      <div
+        style={{
+          width: '3px',
+          height: '3px',
+          backgroundColor: 'black',
+          borderRadius: '100%',
+        }}
+      ></div>
+      <div
+        style={{
+          width: '3px',
+          height: '3px',
+          backgroundColor: 'black',
+          borderRadius: '100%',
+        }}
+      ></div>
+      <div
+        style={{
+          width: '3px',
+          height: '3px',
+          backgroundColor: 'black',
+          borderRadius: '100%',
+        }}
+      ></div>
     </div>
   )
 }
@@ -598,12 +630,14 @@ function SubMenu({
   const showCrudDivider =
     (isNavigateButtonsVisible || isActionsGroupVisible) && isCrudGroupVisible
 
-  
   const getIndividualNavigateButtons = (data?: SubMenuButtonProps[]) => {
     if (!data || !Array.isArray(data)) return []
 
     return data.map((btn, index) => (
-      <SubMenuIndividualButton key={`navigate_btn_${index}`} {...btn} />
+      <SubMenuIndividualButton
+        key={`navigate_btn_${index}`}
+        {...btn}
+      />
     ))
   }
 
@@ -680,7 +714,10 @@ function SubMenu({
   ) => {
     const buttons = []
 
-    if (isDefined(crud.settings) && (crud.settings.archive || crud.settings.unarchive)) {
+    if (
+      isDefined(crud.settings) &&
+      (crud.settings.archive || crud.settings.unarchive)
+    ) {
       const items = []
 
       if (crud.settings.archive) {
@@ -749,7 +786,7 @@ function SubMenu({
     return buttons
   }
 
-  function NavigateCrumbs () {
+  function NavigateCrumbs() {
     return (
       <NavigateWrapper>
         {navigateCrumbs &&
@@ -765,8 +802,8 @@ function SubMenu({
       </NavigateWrapper>
     )
   }
-  
-  function ButtonsDesktop () {
+
+  function ButtonsDesktop() {
     return (
       <ButtonsWrapperDesktop>
         <SubMenuButtons data={deprecatedNavigateButtons} />
@@ -816,48 +853,53 @@ function SubMenu({
       </ButtonsWrapperDesktop>
     )
   }
-  
-  function ButtonsMobile () {
+
+  function ButtonsMobile() {
     return (
       <ButtonsWrapperMobile>
         <PopoverPopupState trigger={<ThreeDots />}>
-          <ContainerMobilePopover>
-            {
-              [
-                ...getIndividualNavigateButtons(deprecatedNavigateButtons),
-                ...getIndividualActionButtons(navigateUrl, buttonGroupsProps),
-                ...getIndividualCrudButtons(navigateUrl, buttonGroupsProps),
-                <HelpButtonWrapper
-                  id="simple-popover"
-                  ref={anchorRef}
+          <PopoverContainerMobile>
+            {[
+              ...getIndividualNavigateButtons(deprecatedNavigateButtons),
+              ...getIndividualActionButtons(navigateUrl, buttonGroupsProps),
+              ...getIndividualCrudButtons(navigateUrl, buttonGroupsProps),
+              <HelpButtonWrapper
+                id="simple-popover"
+                ref={anchorRef}
+              >
+                <FlexContainer
+                  justify="center"
+                  align="center"
+                  gap="10px"
                 >
-                  <FlexContainer
-                    justify="center"
-                    align="center"
-                    gap="10px"
-                  >
-                    <Tooltip title="Help">
-                      <IconLoader
-                        accessorName="help"
-                        size={18}
-                        color={getColor('purple.800')}
-                        onClick={handleClick}
-                        buttonType={ButtonType.Borderless}
-                      />
-                    </Tooltip>
-                    <span style={{ fontFamily: "Roboto", fontSize: "13px" }}>HELP</span>
-                  </FlexContainer>
-                </HelpButtonWrapper>
-              ]
-            }
-          </ContainerMobilePopover>
+                  <Tooltip title="Help">
+                    <IconLoader
+                      accessorName="help"
+                      size={18}
+                      color={getColor('purple.800')}
+                      onClick={handleClick}
+                      buttonType={ButtonType.Borderless}
+                    />
+                  </Tooltip>
+                  <span style={{ fontFamily: 'Roboto', fontSize: '13px' }}>
+                    HELP
+                  </span>
+                </FlexContainer>
+              </HelpButtonWrapper>,
+            ]}
+          </PopoverContainerMobile>
         </PopoverPopupState>
       </ButtonsWrapperMobile>
     )
   }
 
   return (
-    <Container style={{ borderBottom: '1px solid #E3E3E3', borderTop: '1px solid #E3E3E3'}}>
+    <Container
+      style={{
+        borderBottom: '1px solid #E3E3E3',
+        borderTop: '1px solid #E3E3E3',
+      }}
+    >
       <Popover
         title="Help Documentation"
         anchorEl={anchorEl}
@@ -877,7 +919,7 @@ function SubMenu({
           style={{ paddingLeft: '1rem' }}
         />
       </Popover>
-      <ContainerIcon >
+      <ContainerIcon>
         <Button
           buttonType="borderless"
           iconSize={33}

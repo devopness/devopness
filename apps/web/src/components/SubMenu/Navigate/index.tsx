@@ -6,7 +6,10 @@ import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import { NavigateContent, NavigateText, NavigateIcon } from './styled'
 import Link from 'src/components/Link'
-import Dropdown, { type DropdownOption as LocalDropdownOption, Variation } from 'src/components/Dropdown'
+import Dropdown, {
+  type DropdownOption as LocalDropdownOption,
+  Variation,
+} from 'src/components/Dropdown'
 import type { DropdownOption as UIDropdownOption } from '@devopness/ui-react'
 
 interface NavigateOptionProps {
@@ -40,18 +43,20 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
   ] = useState<'arrowDown' | 'arrowUp'>('arrowDown')
   const hasOptions = navigateOption.list.length > 0
 
-  const mappedOptions: LocalDropdownOption[] = navigateOption.list.map(option => {
-    const mappedOption: LocalDropdownOption = {
-      label: option.label,
-      onClick: option.onClick,
-      tooltip: option.tooltip as string,
-      color: option.color,
-      url: option.url,
-      brokenSequence: option.brokenSequence
-    }
+  const mappedOptions: LocalDropdownOption[] = navigateOption.list.map(
+    (option) => {
+      const mappedOption: LocalDropdownOption = {
+        label: option.label,
+        onClick: option.onClick,
+        tooltip: option.tooltip as string,
+        color: option.color,
+        url: option.url,
+        brokenSequence: option.brokenSequence,
+      }
 
-    return mappedOption
-  })
+      return mappedOption
+    }
+  )
 
   return (
     <NavigateContent

@@ -58,7 +58,7 @@ export const ButtonsWrapperMobile = styled.div`
   }
 `
 
-export const ContainerMobilePopover = styled.div`
+export const PopoverContainerMobile = styled.div`
   display: flex;
   align-items: start;
   padding: 16px;
