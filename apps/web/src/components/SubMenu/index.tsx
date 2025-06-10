@@ -1,24 +1,21 @@
 import React, { Fragment, useMemo } from 'react'
 
-import { Divider } from '@material-ui/core'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
+import { useNavigate } from '@reach/router'
 import { types } from 'util'
 
+import { DesktopButtons } from './DesktopButton'
+import { MobileButton } from './MobileButton'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
 import {
   Container,
   NavigateWrapper,
-  ButtonsWrapperDesktop,
-  ButtonsWrapperMobile,
-  PopoverContainerMobile,
   WrapperDiv,
-  HelpButtonWrapper,
-  ContainerIcon,
+  ContainerIcon
 } from './styled'
 import type { ButtonProps } from 'src/components/Button'
 import Button, { ButtonType } from 'src/components/Button'
-import FlexContainer from 'src/components/Container/Flex'
 import type { DropdownOption } from 'src/components/Dropdown'
 import Dropdown, { Variation } from 'src/components/Dropdown'
 import type { HelpCenter } from 'src/components/HelpCenter'
@@ -27,12 +24,8 @@ import { Popover } from 'src/components/Popover'
 import Tooltip from 'src/components/Tooltip'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
-import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
-import { useNavigate } from '@reach/router'
-import PopoverPopupState from '../MaterialUI/PopoverPopupState'
-import AccordionExpand from '../MaterialUI/Accordion'
 
 const SUBMENU_ICON_SIZE = 18
 
@@ -607,7 +600,6 @@ function SubMenu({
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
-  const { navigateUrl } = buttonGroupsProps
 
   const handleClick = () => {
     Analytics.trackActionEvent('Help Button Clicked', {
@@ -630,161 +622,6 @@ function SubMenu({
   const showCrudDivider =
     (isNavigateButtonsVisible || isActionsGroupVisible) && isCrudGroupVisible
 
-  const getIndividualNavigateButtons = (data?: SubMenuButtonProps[]) => {
-    if (!data || !Array.isArray(data)) return []
-
-    return data.map((btn, index) => (
-      <SubMenuIndividualButton
-        key={`navigate_btn_${index}`}
-        {...btn}
-      />
-    ))
-  }
-
-  const getIndividualActionButtons = (
-    navigateUrl: SubmenuButtonsProps['navigateUrl'],
-    actions: ActionButtonsProps
-  ) => {
-    const buttons = []
-
-    if (actions.deploy?.enable) {
-      buttons.push(
-        <GenericSubmenuButton
-          key="deploy"
-          label="Deploy"
-          url={navigateUrl('deploy')}
-          {...actions.deploy}
-          buttonType={ButtonType.Primary}
-        />
-      )
-    }
-
-    if (actions.actions?.enable) {
-      if (!isDefined(actions.actions.operations)) {
-        buttons.push(
-          <GenericSubmenuButton
-            key="actions"
-            label="Actions"
-            url={navigateUrl('actions')}
-            {...actions.actions}
-            buttonType={ButtonType.OutlinedSecondary}
-          />
-        )
-      } else {
-        buttons.push(
-          <AccordionExpand
-            key="actions_accordion"
-            label="Actions"
-            disabled={isDefined(actions.actions.errors)}
-            tooltip={actions.actions.errors?.message}
-            items={[
-              ...(actions.actions.operations ?? []).map(({ name, ...op }) => ({
-                url: navigateUrl(name),
-                ...op,
-              })),
-              {
-                label: 'View previous actions',
-                brokenSequence: true,
-                url: navigateUrl('actions'),
-              },
-            ]}
-          />
-        )
-      }
-    }
-
-    if (actions.add?.enable) {
-      buttons.push(
-        <GenericSubmenuButton
-          key="add"
-          label={`Add ${actions.add.resourceTypeHumanReadable}`}
-          url={navigateUrl('add')}
-          {...actions.add}
-          buttonType={ButtonType.Primary}
-        />
-      )
-    }
-
-    return buttons
-  }
-
-  const getIndividualCrudButtons = (
-    navigateUrl: SubmenuButtonsProps['navigateUrl'],
-    crud: CrudButtonsProps
-  ) => {
-    const buttons = []
-
-    if (
-      isDefined(crud.settings) &&
-      (crud.settings.archive || crud.settings.unarchive)
-    ) {
-      const items = []
-
-      if (crud.settings.archive) {
-        items.push({
-          label: 'Archive',
-          url: navigateUrl('archive'),
-          icon: { name: 'delete', iconSize: 18 },
-          color: 'red.500',
-        } as DropdownOption)
-      }
-
-      if (crud.settings.unarchive) {
-        items.push({
-          label: 'Archive',
-          url: navigateUrl('archive'),
-          icon: { name: 'delete', iconSize: 18 },
-          color: 'red.500',
-        } as DropdownOption)
-      }
-
-      buttons.push(
-        <AccordionExpand
-          key="settings_accordion"
-          label="Settings"
-          disabled={isDefined(crud.settings.errors)}
-          tooltip={crud.settings.errors?.message}
-          items={items}
-        />
-      )
-    }
-
-    if (crud.edit?.enable) {
-      buttons.push(
-        <GenericSubmenuButton
-          key="edit"
-          label="Edit"
-          url={navigateUrl('edit')}
-          {...crud.edit}
-          noPadding
-          icon="edit"
-          buttonType={ButtonType.Borderless}
-          color={getColor('blue.800')}
-          iconSize={18}
-          style={{ justifyContent: 'start' }}
-        />
-      )
-    }
-
-    if (crud.remove?.enable) {
-      buttons.push(
-        <GenericSubmenuButton
-          key="remove"
-          label="Remove"
-          url={navigateUrl('remove')}
-          {...crud.remove}
-          noPadding
-          icon="delete"
-          buttonType={ButtonType.Borderless}
-          color={getColor('red.500')}
-          iconSize={18}
-          style={{ justifyContent: 'start' }}
-        />
-      )
-    }
-
-    return buttons
-  }
 
   function NavigateCrumbs() {
     return (
@@ -800,96 +637,6 @@ function SubMenu({
             )
           )}
       </NavigateWrapper>
-    )
-  }
-
-  function ButtonsDesktop() {
-    return (
-      <ButtonsWrapperDesktop>
-        <SubMenuButtons data={deprecatedNavigateButtons} />
-        {showActionsDivider && (
-          <Divider
-            orientation="vertical"
-            flexItem
-            color={getColor('slate.300')}
-            style={{
-              marginLeft: '10px',
-              marginRight: '10px',
-            }}
-          />
-        )}
-        <ActionButtons {...buttonGroupsProps} />
-        {showCrudDivider && (
-          <Divider
-            orientation="vertical"
-            flexItem
-            color={getColor('slate.300')}
-            style={{
-              marginLeft: '10px',
-              marginRight: '10px',
-            }}
-          />
-        )}
-        <CrudButtons {...buttonGroupsProps} />
-        <HelpButtonWrapper
-          id="simple-popover"
-          ref={anchorRef}
-        >
-          <FlexContainer
-            justify="center"
-            align="center"
-          >
-            <Tooltip title="Help">
-              <IconLoader
-                accessorName="help"
-                size={28}
-                color={getColor('purple.800')}
-                onClick={handleClick}
-                buttonType={ButtonType.Borderless}
-              />
-            </Tooltip>
-          </FlexContainer>
-        </HelpButtonWrapper>
-      </ButtonsWrapperDesktop>
-    )
-  }
-
-  function ButtonsMobile() {
-    return (
-      <ButtonsWrapperMobile>
-        <PopoverPopupState trigger={<ThreeDots />}>
-          <PopoverContainerMobile>
-            {[
-              ...getIndividualNavigateButtons(deprecatedNavigateButtons),
-              ...getIndividualActionButtons(navigateUrl, buttonGroupsProps),
-              ...getIndividualCrudButtons(navigateUrl, buttonGroupsProps),
-              <HelpButtonWrapper
-                id="simple-popover"
-                ref={anchorRef}
-              >
-                <FlexContainer
-                  justify="center"
-                  align="center"
-                  gap="10px"
-                >
-                  <Tooltip title="Help">
-                    <IconLoader
-                      accessorName="help"
-                      size={18}
-                      color={getColor('purple.800')}
-                      onClick={handleClick}
-                      buttonType={ButtonType.Borderless}
-                    />
-                  </Tooltip>
-                  <span style={{ fontFamily: 'Roboto', fontSize: '13px' }}>
-                    HELP
-                  </span>
-                </FlexContainer>
-              </HelpButtonWrapper>,
-            ]}
-          </PopoverContainerMobile>
-        </PopoverPopupState>
-      </ButtonsWrapperMobile>
     )
   }
 
@@ -932,14 +679,14 @@ function SubMenu({
         />
       </ContainerIcon>
       <NavigateCrumbs />
-      <ButtonsDesktop />
-      <ButtonsMobile />
+      <DesktopButtons isShowActionsDivider={!!showActionsDivider} isShowCrudDivider={showCrudDivider} handleClick={handleClick} {...buttonGroupsProps} navigateButtons={deprecatedNavigateButtons} ref={anchorRef}  />
+      <MobileButton handleClick={handleClick} {...buttonGroupsProps} navigateButtons={deprecatedNavigateButtons} ref={anchorRef} />
     </Container>
   )
 }
 
 export default SubMenu
 
-export type { SubMenuButtonProps, SubMenuProps }
+export type { SubMenuButtonProps, SubMenuProps, SubmenuButtonsProps, CrudButtonsProps, ActionButtonsProps }
 
-export { SubMenuButtonType, ActionButtons }
+export { SubMenuButtonType, ActionButtons, SubMenuButtons, CrudButtons, GenericSubmenuButton, ThreeDots, SubMenuIndividualButton }
