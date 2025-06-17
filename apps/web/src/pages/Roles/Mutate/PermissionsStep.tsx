@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
-import type { Cell } from 'react-table'
+import type { Cell, Column } from 'react-table'
 
 import type { useStaticPermissions } from '@hooks/static'
 import { isEmpty } from 'lodash'
@@ -101,6 +101,64 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
       .map((resourceType) => resourceTypeToPermissionOptionsList[resourceType])
       .filter(isDefined) ?? []
 
+  const columns: Column<(typeof tableData)[number]>[] = useMemo(
+    () => [
+      {
+        accessor: 'human_readable',
+        Header: LOADING_TABLE_SCHEMA[0]['name'],
+      },
+      {
+        accessor: 'options',
+        Header: LOADING_TABLE_SCHEMA[1]['name'],
+        Cell: ({
+          value: options,
+          row,
+        }: Pick<
+          Cell<
+            (typeof tableData)[number],
+            (typeof tableData)[number]['options']
+          >,
+          'value' | 'row'
+        >) => (
+          <Select
+            isMulti
+            key={row.original.resource_type}
+            options={options}
+            onChange={(selectedOptions) => {
+              clearErrors('permissions')
+              setValue('permissions', {
+                ...selectedPermissions,
+                [row.original.resource_type]: {
+                  human_readable: row.original.human_readable,
+                  resource_type: row.original.resource_type,
+                  operations: selectedOptions.map(({ label, value }) => ({
+                    human_readable: label,
+                    name: value,
+                  })),
+                },
+              })
+            }}
+            defaultValue={selectedPermissions?.[
+              row.original.resource_type
+            ]?.operations.map(({ human_readable, name }) => ({
+              label: human_readable ?? '',
+              value: name,
+            }))}
+            menuPortalTarget={
+              typeof window !== 'undefined' ? document.body : null
+            }
+            menuPosition="fixed"
+          />
+        ),
+      },
+    ],
+    [
+      clearErrors,
+      selectedPermissions,
+      setValue,
+    ]
+  )
+
   return (
     <StyledWrapper width="25rem">
       <Text
@@ -114,52 +172,7 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
         isLoading={isEditRoute && !isDefined(selectedPermissions)}
       >
         <Table<(typeof tableData)[number]>
-          columns={[
-            {
-              accessor: 'human_readable',
-              Header: LOADING_TABLE_SCHEMA[0]['name'],
-            },
-            {
-              accessor: 'options',
-              Header: LOADING_TABLE_SCHEMA[1]['name'],
-              Cell: ({
-                value: options,
-                row,
-              }: Pick<
-                Cell<
-                  (typeof tableData)[number],
-                  (typeof tableData)[number]['options']
-                >,
-                'value' | 'row'
-              >) => (
-                <Select
-                  isMulti
-                  key={row.original.resource_type}
-                  options={options}
-                  onChange={(selectedOptions) => {
-                    clearErrors('permissions')
-                    setValue('permissions', {
-                      ...selectedPermissions,
-                      [row.original.resource_type]: {
-                        human_readable: row.original.human_readable,
-                        resource_type: row.original.resource_type,
-                        operations: selectedOptions.map(({ label, value }) => ({
-                          human_readable: label,
-                          name: value,
-                        })),
-                      },
-                    })
-                  }}
-                  defaultValue={selectedPermissions?.[
-                    row.original.resource_type
-                  ]?.operations.map(({ human_readable, name }) => ({
-                    label: human_readable ?? '',
-                    value: name,
-                  }))}
-                />
-              ),
-            },
-          ]}
+          columns={columns}
           data={tableData}
           hoverColor={getColor('indigo.10')}
           alignEndLastColumn={false}
