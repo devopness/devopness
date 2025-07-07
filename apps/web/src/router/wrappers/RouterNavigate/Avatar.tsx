@@ -1,8 +1,9 @@
 import React, { memo } from 'react'
 
+import { Dropdown } from '@devopness/ui-react'
+import type { DropdownOption } from '@devopness/ui-react'
+
 import { useProfile } from '../../../app/redux/profile'
-import type { DropdownOption } from '../../../components/Dropdown'
-import Dropdown, { Variation } from '../../../components/Dropdown'
 import { useAuth } from '../../../redux/auth'
 import { LogoutType } from '../../../redux/auth/reducer'
 import { ContentAvatar, InitialLetter } from './styled'
@@ -15,29 +16,30 @@ function Avatar() {
 
   const options: DropdownOption[] = [
     {
-      icon: { name: 'teamOutline' },
+      badge: { icon: true, name: 'teamOutline', color: 'black' },
       label: 'Teams invitations',
       onClick: () => navigate('/profile/teams/invitations'),
       url: '/profile/teams/invitations',
+      linkProps: { hideExternalUrlIcon: true, color: 'black' },
     },
     {
-      icon: { name: 'currencyCircle' },
+      badge: { icon: true, name: 'currencyCircle', color: 'black' },
       label: 'Billing & plans',
       onClick: () => navigate('/profile/billing'),
       url: '/profile/billing',
+      linkProps: { hideExternalUrlIcon: true, color: 'black' },
     },
     {
-      // TODO: update `ui-react` package to add Discord icon
-      // For now using `group`/`team` icon
-      icon: { name: 'group' },
+      badge: { icon: true, name: 'discord', color: 'black' },
       label: 'Join our Discord',
       url: process.env.DEVOPNESS_URL_COMMUNITY_DISCORD,
-      style: { marginRight: 'auto' }
+      linkProps: { color: 'black', style: { display: 'flex' } },
     },
     {
-      icon: { name: 'logout' },
+      badge: { icon: true, name: 'logout', color: 'black' },
       label: 'Sign out',
       onClick: () => logout({ logoutType: LogoutType.UserInitiated }),
+      linkProps: { hideExternalUrlIcon: true, color: 'black' },
     },
   ]
 
@@ -65,8 +67,8 @@ function Avatar() {
     <ContentAvatar id="avatar">
       <Dropdown
         id="breadcrumb-dropdown"
-        items={options}
-        variation={Variation.ClickableContainer}
+        options={options}
+        anchorType="content"
         content={<InitialLetter>{getProfileNameInitials()}</InitialLetter>}
         transformOrigin={{
           vertical: 'top',
