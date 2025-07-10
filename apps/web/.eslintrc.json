@@ -31,6 +31,12 @@
     "eslint-plugin-import-helpers"
   ],
   "rules": {
+    "object-curly-newline": [
+      "warn",
+      {
+        "ObjectExpression": { "multiline": true, "minProperties": 1 }
+      }
+    ],
     "no-restricted-imports": [
       "warn",
       {

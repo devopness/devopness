@@ -1,10 +1,13 @@
 import { SdkModels } from '@devopness/sdk-js'
+import type { DropdownOption } from '@devopness/ui-react'
 import type { NavigateOptions, NavigateFn } from '@reach/router'
 import { navigate } from '@reach/router'
 import path from 'path'
 
-import type { CrumbProps, CrumbAvatar } from 'src/components/BreadCrumbs'
-import type { DropdownOption } from 'src/components/Dropdown'
+import type {
+  BreadCrumbOption,
+  RenderedCrumbProps,
+} from 'src/components/BreadCrumbs'
 import type { SubMenuButtonProps, SubMenuProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type {
@@ -53,7 +56,7 @@ interface Route {
     /**
      * Breadcrumbs settings
      */
-    breadcrumbs: CrumbProps[]
+    breadcrumbs: BreadCrumbOption[]
     /**
      * Subcrumbs settings
      */
@@ -150,24 +153,26 @@ interface GetProfileBreadcrumbProps {
 
 interface GetProfileBreadcrumbParamsOptions {
   /** @deprecated use `getProfileBreadcrumb({ ownerName, isProjectOwner })` instead */
-  (props: GetProfileBreadcrumbProps): CrumbProps
+  (props: GetProfileBreadcrumbProps): BreadCrumbOption
 
-  (props: Omit<GetProfileBreadcrumbProps, 'project'>): CrumbProps
+  (props: Omit<GetProfileBreadcrumbProps, 'project'>): BreadCrumbOption
 }
 
 const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
   ownerName,
   isProjectOwner,
   ...props
-}): CrumbProps => {
+}): BreadCrumbOption => {
   const label =
     ('project' in props ? props.project?.created_by_user.name : ownerName) ??
     'Username'
 
   return {
     badge: {
-      bgColor: isProjectOwner ? getColor('slate.600') : getColor('orange.400'),
-      textColor: isProjectOwner ? getColor('white') : getColor('slate.600'),
+      backgroundColor: isProjectOwner
+        ? getColor('slate.600')
+        : getColor('orange.400'),
+      color: isProjectOwner ? getColor('white') : getColor('slate.600'),
     },
     label,
     onClick: navigateTo('/projects'),
@@ -180,8 +185,7 @@ interface CrumbConfigurationOptionProps {
   resourceType: BreadcrumbType | undefined
   breadcrumbsStyle: BreadcrumbsStyleType
   navigationPath: Parameters<typeof joinPaths>[0][number]
-  icon?: CrumbAvatar
-  badge?: CrumbAvatar
+  badge?: BreadCrumbOption['badge']
 }
 
 const getCrumbConfigurationOption = (
@@ -207,10 +211,11 @@ const getCrumbConfigurationOption = (
     const data = resourceData?.data as SdkModels.SubnetRelation
     return {
       label: 'Networks',
-      icon: {
+      badge: {
+        icon: true,
         name: 'network',
-        bgColor: getColor('cyan.300'),
-        iconSize: 18,
+        backgroundColor: getColor('cyan.300'),
+        size: 18,
       },
       resourceType: SdkModels.ResourceType.Subnet,
       breadcrumbsStyle: {
@@ -230,9 +235,10 @@ const getCrumbConfigurationOption = (
 
     return {
       label: resourceTypePluralToHumanReadablePlural[resourceTypePlural],
-      icon: {
+      badge: {
+        icon: true,
         name: resourceTypeToIcon[resourceType],
-        bgColor: getColor(resourceTypeToColor[resourceType]),
+        backgroundColor: getColor(resourceTypeToColor[resourceType]),
       },
       resourceType: resourceType,
       breadcrumbsStyle: {
@@ -248,9 +254,10 @@ const getCrumbConfigurationOption = (
 
     return {
       label: resourceTypePluralToHumanReadablePlural[`${resourceType}s`],
-      icon: {
+      badge: {
+        icon: true,
         name: resourceTypeToIcon[resourceType],
-        bgColor: getColor(resourceTypeToColor[resourceType]),
+        backgroundColor: getColor(resourceTypeToColor[resourceType]),
       },
       resourceType: SdkModels.ResourceType.Deployment,
       breadcrumbsStyle: {
@@ -283,9 +290,11 @@ const navigationModuleOptions = (
   environmentId: string
 ): DropdownOption[] => {
   const getDropdownModuleOption = (resourceTypePlural: ResourceTypePlural) => {
-    const { label, icon, badge } =
-      getCrumbConfigurationOption(resourceTypePlural)
-    return { label, icon, badge }
+    const { label, badge } = getCrumbConfigurationOption(resourceTypePlural)
+    return {
+      label,
+      badge,
+    }
   }
 
   const navigateBasePathEnvironment = path.join(
@@ -302,11 +311,14 @@ const navigationModuleOptions = (
         ...getDropdownModuleOption(resourceTypePlural),
         brokenSequence: false,
         url: path.join(navigateBasePathEnvironment, resourceTypePlural),
+        linkProps: {
+          hideExternalUrlIcon: true,
+        },
         onClick: navigateTo(
           path.join(navigateBasePathEnvironment, resourceTypePlural)
         ),
-        active: window.location.pathname.includes(resourceTypePlural),
-        activeColor: getColor('indigo.50'),
+        isActive: window.location.pathname.includes(resourceTypePlural),
+        activeBackgroundColor: 'indigo.50',
       }) satisfies DropdownOption
   )
 
@@ -364,57 +376,63 @@ function getSharedBreadcrumbs({
   project: SdkModels.Project | undefined
   environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
-}): CrumbProps[] {
-  return [
-    location.pathname.includes('projects')
+}): RenderedCrumbProps[] {
+  const projectBreadcrumb: RenderedCrumbProps | undefined =
+    location.pathname.includes('projects') && project
       ? {
           badge: {
-            bgColor: getMiniCardBackground(project?.id ?? 0),
+            backgroundColor: getMiniCardBackground(project.id),
           },
-          label: project?.name ?? 'Project',
-          onClick: isDefined(project)
-            ? isProjectOwner
-              ? navigateTo(
-                  joinPaths([
-                    '/',
-                    'projects',
-                    String(project.id) as ':projectId',
-                  ])
-                )
-              : navigateTo(
-                  joinPaths([
-                    '/',
-                    'projects',
-                    String(project.id) as ':projectId',
-                    'environments',
-                  ])
-                )
-            : () => {},
+          label: project.name,
+          onClick: isProjectOwner
+            ? navigateTo(
+                joinPaths([
+                  '/',
+                  'projects',
+                  String(project.id) as ':projectId',
+                ])
+              )
+            : navigateTo(
+                joinPaths([
+                  '/',
+                  'projects',
+                  String(project.id) as ':projectId',
+                  'environments',
+                ])
+              ),
           list: [],
+          queue: 0,
+          zIndex: 1,
         }
-      : undefined,
-    location.pathname.includes('environments')
+      : undefined
+
+  const environmentBreadcrumb: RenderedCrumbProps | undefined =
+    location.pathname.includes('environments') && environment && project
       ? {
-          icon: {
-            name: 'cubes' as const,
-            bgColor: getColor('orange.600'),
+          badge: {
+            icon: true,
+            name: 'cubes',
+            backgroundColor: getColor('orange.600'),
           },
-          label: environment?.name ?? 'Environment',
+          label: environment.name,
           list: [],
-          onClick:
-            isDefined(project) && isDefined(environment)
-              ? navigateTo(
-                  joinPaths([
-                    '/',
-                    'projects',
-                    String(project.id) as ':projectId',
-                    'environments',
-                    String(environment.id) as ':environmentId',
-                  ])
-                )
-              : () => {},
+          onClick: navigateTo(
+            joinPaths([
+              '/',
+              'projects',
+              String(project.id) as ':projectId',
+              'environments',
+              String(environment.id) as ':environmentId',
+            ])
+          ),
+          queue: 0,
+          zIndex: 1,
         }
-      : undefined,
+      : undefined
+
+  return [
+    projectBreadcrumb,
+    environmentBreadcrumb,
   ].filter(isDefined)
 }
 

@@ -1,138 +1,121 @@
 import React, { useEffect, useState } from 'react'
 
+import type { DropdownOption } from '@devopness/ui-react'
 import { AnimatePresence } from 'framer-motion'
 
-import type { DropdownOption } from '../Dropdown'
 import Crumb from './Crumb'
 import type { ImageThemes } from './CrumbImage'
 import CrumbImage from './CrumbImage'
 import { Container, Crumbs, Border, LoadingLine, Background } from './styled'
-import type { IconType } from 'src/helpers/iconLoader'
-import type { getColor, getMiniCardBackground } from 'src/helpers/theme'
 
-interface CrumbAvatar {
+interface BreadCrumbOption extends DropdownOption {
   /**
-   * icon name
-   */
-  name?: IconType
-  /**
-   * Style background color
-   */
-  bgColor?:
-    | ReturnType<typeof getMiniCardBackground>
-    | ReturnType<typeof getColor>
-  /**
-   * Style text color
-   */
-  textColor?: string
-  /**
-   * Style icon size
-   */
-  iconSize?: number
-}
-
-interface CrumbProps {
-  /**
-   * Standard description
-   */
-  label: string
-  /**
-   * Crumb on click
-   */
-  onClick: Function
-  /**
-   * Crumb icon
-   */
-  icon?: CrumbAvatar
-  /**
-   * Crumb badge avatar with first letter of the crumb
-   */
-  badge?: CrumbAvatar
-  /**
-   * Listing of alternate paths
+   * List of alternative options for dropdown in breadcrumb
    */
   list: DropdownOption[]
+  /**
+   * Click handler for breadcrumb item
+   */
+  onClick: () => void | Promise<void>
 }
 
-interface RenderedCrumbProps extends CrumbProps {
+interface RenderedCrumbProps extends BreadCrumbOption {
   /**
-   * Cascading effect animation queueing used to calculate the delay to trigger the enter animation
+   * Animation queue delay used to stagger entry animations
    */
   queue: number
   /**
-   * Programmatically defined CSS zIndex
+   * Programmatically assigned z-index for layering crumbs
    */
   zIndex: number
 }
 
 interface BreadCrumbProps {
   /**
-   * Listing of bread crumbs
+   * Array of breadcrumb items without animation/zIndex props
    */
-  navigateCrumbs: CrumbProps[]
+  navigateCrumbs: Omit<BreadCrumbOption, 'queue' | 'zIndex'>[]
   /**
-   * Primary color:
-   * changes the color of the edges
-   */
-  /**
-   * Secondary color:
-   * changes the background-color
+   * Background color of the breadcrumb container
    */
   backgroundColor: string
   /**
-   * Enable/Disable animation hide and resize of image
+   * Enable/disable animation for hiding and resizing the image
    */
   animationHideAndResizeImage: boolean
   /**
-   * Default themes.
-   * options: 'purple'; 'dark';
+   * Theme used for the breadcrumb image (e.g. 'purple', 'dark')
    */
   theme: ImageThemes
   /**
-   * Call method by clicking on the image crumb
+   * Handler invoked on clicking the breadcrumb image
    */
   imageOnClick(): void
-
+  /**
+   * Loading state flag to show loading animation
+   */
   isLoading?: boolean
 }
 
-const handleCrumbList = (navigateCrumbs: RenderedCrumbProps[]) =>
-  navigateCrumbs.map((crumb, index) => (
+const handleCrumbList = (crumbs: RenderedCrumbProps[]) =>
+  crumbs.map((crumb, index) => (
     <Crumb
       key={`crumb${index + 1}`}
       index={index + 1}
-      totalCrumbs={navigateCrumbs.length + 1}
+      totalCrumbs={crumbs.length + 1}
       crumbValue={crumb}
     />
   ))
 
 const borderVariants = {
-  hidden: { x: '-100%' },
+  hidden: {
+    x: '-100%',
+  },
   show: {
     x: '0%',
-    transition: { type: 'spring', stiffness: 25, damping: 10 },
+    transition: {
+      type: 'spring',
+      stiffness: 25,
+      damping: 10,
+    },
   },
   hide: {
     x: '100%',
-    transition: { type: 'spring', stiffness: 90, damping: 20 },
+    transition: {
+      type: 'spring',
+      stiffness: 90,
+      damping: 20,
+    },
   },
 }
 
 const backgroundVariants = {
-  hidden: { x: '-100%' },
+  hidden: {
+    x: '-100%',
+  },
   show: {
     x: '0%',
-    transition: { type: 'spring', stiffness: 30, delay: 0.1 },
+    transition: {
+      type: 'spring',
+      stiffness: 30,
+      delay: 0.1,
+    },
   },
   hide: {
     opacity: 0,
-    transition: { duration: 0.3 },
+    transition: {
+      duration: 0.3,
+    },
   },
 }
 
 const bottleLineVariants = {
   loading: {
-    initial: { left: 0, width: '15%', transform: '0%' },
+    initial: {
+      left: 0,
+      width: '15%',
+      transform: '0%',
+    },
     animate: {
       translateX: [
         '-80%',
@@ -153,16 +136,15 @@ export function BreadCrumbs({
   const [
     renderedNavigateCrumbs,
     setRenderedNavigateCrumbs,
-  ] = useState([] as RenderedCrumbProps[])
+  ] = useState<RenderedCrumbProps[]>([])
 
   useEffect(() => {
     if (navigateCrumbs.length === renderedNavigateCrumbs.length) {
       const crumbs = navigateCrumbs.map((crumb, index) => ({
         ...crumb,
         queue: 0,
-        zIndex: renderedNavigateCrumbs[index].zIndex,
+        zIndex: renderedNavigateCrumbs[index]?.zIndex ?? 1,
       }))
-
       setRenderedNavigateCrumbs(crumbs)
     } else if (navigateCrumbs.length < renderedNavigateCrumbs.length) {
       const crumbs = navigateCrumbs.map((crumb, index) => ({
@@ -170,7 +152,6 @@ export function BreadCrumbs({
         queue: 0,
         zIndex: renderedNavigateCrumbs.length - index,
       }))
-
       setRenderedNavigateCrumbs(crumbs)
     } else if (navigateCrumbs.length > renderedNavigateCrumbs.length) {
       const diff = navigateCrumbs.length - renderedNavigateCrumbs.length
@@ -179,7 +160,6 @@ export function BreadCrumbs({
         queue: Math.max(index + diff - navigateCrumbs.length, 0),
         zIndex: navigateCrumbs.length - index,
       }))
-
       setRenderedNavigateCrumbs(crumbs)
     }
   }, [
@@ -242,7 +222,9 @@ export function BreadCrumbs({
       <svg
         width="0"
         height="0"
-        style={{ display: 'inherit' }}
+        style={{
+          display: 'inherit',
+        }}
       >
         <defs>
           <clipPath
@@ -257,5 +239,5 @@ export function BreadCrumbs({
   )
 }
 
-export type { CrumbAvatar, CrumbProps, RenderedCrumbProps, BreadCrumbProps }
+export type { BreadCrumbOption, BreadCrumbProps, RenderedCrumbProps }
 export default BreadCrumbs

@@ -12,17 +12,38 @@ import {
   ClickableContainer,
   ContentBadge,
 } from './styled'
-import type { CrumbAvatar } from 'src/components/BreadCrumbs'
 import type { ButtonProps } from 'src/components/Button'
 import Button, { DEFAULT_BUTTON_ICON_SIZE } from 'src/components/Button'
 import Link from 'src/components/Link'
 import Tooltip from 'src/components/Tooltip'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
-import type { Color } from 'src/helpers/theme'
+import type { IconType } from 'src/helpers/iconLoader'
+import type { Color, getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
 
 const DEFAULT_ICON_MARGIN = 10
+
+interface CrumbAvatar {
+  /**
+   * icon name
+   */
+  name?: IconType
+  /**
+   * Style background color
+   */
+  bgColor?:
+    | ReturnType<typeof getMiniCardBackground>
+    | ReturnType<typeof getColor>
+  /**
+   * Style text color
+   */
+  textColor?: string
+  /**
+   * Style icon size
+   */
+  iconSize?: number
+}
 
 interface DropdownOption {
   /**
@@ -197,7 +218,9 @@ function Dropdown({
       popupId="demo-popup-popover"
     >
       {(popupState: PopupStateProps) => {
-        const popupTrigger = { ...bindTrigger(popupState) }
+        const popupTrigger = {
+          ...bindTrigger(popupState),
+        }
 
         if (popupState.anchorEl) {
           handleGetPopupState && handleGetPopupState(popupState)
@@ -231,7 +254,12 @@ function Dropdown({
                           <Link
                             to={option.url}
                             isExternalUrl={option.url?.startsWith('http')}
-                            style={option.style || { display: 'block', marginRight: 'auto' }}
+                            style={
+                              option.style || {
+                                display: 'block',
+                                marginRight: 'auto',
+                              }
+                            }
                             hideUnderline
                           >
                             {children}

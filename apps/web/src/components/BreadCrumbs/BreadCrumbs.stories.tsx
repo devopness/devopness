@@ -1,83 +1,91 @@
 import React from 'react'
 
+import type { DropdownOption } from '@devopness/ui-react'
 import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
-import type { CrumbProps } from '.'
+import type { BreadCrumbOption } from '.'
 import BreadCrumbs from '.'
 import { getColor } from '../../helpers/theme'
-import type { DropdownOption } from '../Dropdown'
 import { ImageThemes } from './CrumbImage'
 
 const moduleOptions: DropdownOption[] = [
   {
     brokenSequence: false,
     label: 'Environments',
-    icon: {
+    badge: {
+      icon: true,
       name: 'cubes',
-      bgColor: getColor('orange.600'),
+      backgroundColor: getColor('orange.600'),
     },
     onClick: () => {},
   },
   {
     brokenSequence: false,
     label: 'Servers',
-    icon: {
+    badge: {
+      icon: true,
       name: 'server',
-      bgColor: getColor('blue.500'),
+      backgroundColor: getColor('blue.500'),
     },
     onClick: () => {},
   },
   {
     brokenSequence: false,
     label: 'Applications',
-    icon: {
+    badge: {
+      icon: true,
       name: 'devices',
-      bgColor: getColor('purple.800'),
+      backgroundColor: getColor('purple.800'),
     },
     onClick: () => {},
   },
   {
     brokenSequence: false,
     label: 'Services',
-    icon: {
+    badge: {
+      icon: true,
       name: 'gear',
-      bgColor: getColor('brown.400'),
+      backgroundColor: getColor('brown.400'),
     },
     onClick: () => {},
   },
   {
     brokenSequence: false,
     label: 'SSH Keys',
-    icon: {
+    badge: {
+      icon: true,
       name: 'key',
-      bgColor: getColor('red.400'),
+      backgroundColor: getColor('red.400'),
     },
     onClick: () => {},
   },
   {
     brokenSequence: false,
     label: 'Cron jobs',
-    icon: {
+    badge: {
+      icon: true,
       name: 'alarm',
-      bgColor: getColor('amber.800'),
+      backgroundColor: getColor('amber.800'),
     },
     onClick: () => {},
   },
   {
     brokenSequence: false,
     label: 'Daemons',
-    icon: {
+    badge: {
+      icon: true,
       name: 'eyeOutline',
-      bgColor: getColor('cyan.800'),
+      backgroundColor: getColor('cyan.800'),
     },
     onClick: () => {},
   },
   {
     brokenSequence: false,
     label: 'Network rules',
-    icon: {
+    badge: {
+      icon: true,
       name: 'security',
-      bgColor: getColor('orange.500'),
+      backgroundColor: getColor('orange.500'),
     },
     onClick: () => {},
   },
@@ -88,13 +96,13 @@ const moduleOptions: DropdownOption[] = [
   },
 ]
 
-const modules: CrumbProps = {
+const modules: BreadCrumbOption = {
   label: 'Modules',
   onClick: () => {},
   list: moduleOptions,
 }
 
-const newCrumb: CrumbProps = {
+const newCrumb: BreadCrumbOption = {
   label: 'Crumb 01',
   onClick: () => {},
   list: [],
@@ -104,8 +112,12 @@ export default {
   title: 'BreadCrumbs',
   component: BreadCrumbs,
   argTypes: {
-    backgroundColor: { control: 'color' },
-    isLoading: { control: 'boolean' },
+    backgroundColor: {
+      control: 'color',
+    },
+    isLoading: {
+      control: 'boolean',
+    },
     optionsSize: {
       control: 'select',
       options: [

@@ -9,7 +9,7 @@ import {
   getCrumbConfigurationOption,
   navigationModuleOptions,
 } from './'
-import type { CrumbProps } from 'src/components/BreadCrumbs'
+import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { useBreadcrumb } from 'src/redux/breadcrumb'
@@ -29,15 +29,18 @@ const getDeploymentBreadcrumb = (
 
   if (!application || !project?.id || !environment?.id) return []
 
-  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
+  const profileBreadcrumb = getProfileBreadcrumb({
+    project,
+    isProjectOwner,
+  })
   const navigateBasePath =
     `/projects/${project.id}/environments/${environment.id}/applications` as const
 
-  const breadcrumbApplications: CrumbProps[] = [
+  const breadcrumbApplications: BreadCrumbOption[] = [
     profileBreadcrumb,
     {
       badge: {
-        bgColor: getMiniCardBackground(project.id),
+        backgroundColor: getMiniCardBackground(project.id),
       },
       label: `${project.name}`,
       onClick: isProjectOwner
@@ -51,16 +54,18 @@ const getDeploymentBreadcrumb = (
         `/projects/${project.id}/environments/${environment.id}/`
       ),
       list: [],
-      icon: {
+      badge: {
+        icon: true,
         name: 'cubes',
-        bgColor: getColor('orange.600'),
+        backgroundColor: getColor('orange.600'),
       },
     },
     {
       label: 'Applications',
-      icon: {
+      badge: {
+        icon: true,
         name: 'devices',
-        bgColor: getColor('purple.800'),
+        backgroundColor: getColor('purple.800'),
       },
       onClick: navigateTo(`${navigateBasePath}/`),
       list: navigationModuleOptions(String(project.id), String(environment.id)),
@@ -90,9 +95,14 @@ const getDeploymentBreadcrumb = (
             ],
             onClick: navigateTo(`${navigateBasePath}/${application.id}/`),
           },
-          { label: 'Deployments', list: [] },
+          {
+            label: 'Deployments',
+            list: [],
+          },
         ],
-        submenu: { deploy: true },
+        submenu: {
+          deploy: true,
+        },
       },
     },
   ]
@@ -126,7 +136,10 @@ export const useDeploymentBreadcrumb = ({
         location.pathname.match(regex)
       )
       if (currentOptions) {
-        setBreadcrumb({ ...currentOptions, path: location.pathname })
+        setBreadcrumb({
+          ...currentOptions,
+          path: location.pathname,
+        })
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

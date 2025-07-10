@@ -118,7 +118,9 @@ const getActionBreadcrumb = (
               profileBreadcrumb,
               {
                 badge: {
-                  bgColor: getMiniCardBackground(openedAction.project.id),
+                  backgroundColor: getMiniCardBackground(
+                    openedAction.project.id
+                  ),
                 },
                 label: `${openedAction.project.name}`,
                 list: [],
@@ -131,9 +133,10 @@ const getActionBreadcrumb = (
               {
                 label: `${openedAction.environment.name}`,
                 list: [],
-                icon: {
+                badge: {
+                  icon: true,
                   name: 'cubes',
-                  bgColor: getColor('orange.600'),
+                  backgroundColor: getColor('orange.600'),
                 },
                 onClick: navigateTo(
                   `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`
@@ -146,7 +149,7 @@ const getActionBreadcrumb = (
                   String(openedAction.environment.id)
                 ),
                 onClick: handleBreadCrumbNavigateTo(),
-                icon: navigateCrumbSettings.icon,
+                badge: navigateCrumbSettings.badge,
               },
             ]
           : [],
@@ -168,7 +171,10 @@ const getActionBreadcrumb = (
                       ]),
                     },
             },
-            { label: `#${openedAction?.id}`, list: [] },
+            {
+              label: `#${openedAction?.id}`,
+              list: [],
+            },
           ]
         : [
             {
@@ -228,7 +234,10 @@ const useActionBreadcrumb = ({ actionId }: Params) => {
     )
       return
 
-    setBreadcrumb({ ...actionBreadcrumb, path: location.pathname })
+    setBreadcrumb({
+      ...actionBreadcrumb,
+      path: location.pathname,
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     action,

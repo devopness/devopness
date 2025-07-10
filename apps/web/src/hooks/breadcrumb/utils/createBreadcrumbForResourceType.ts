@@ -45,9 +45,10 @@ function createBreadcrumbForResourceType(
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: () => {},
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -57,7 +58,10 @@ function createBreadcrumbForResourceType(
               list: [],
             },
           ],
-          submenu: { actions: true, add: true },
+          submenu: {
+            actions: true,
+            add: true,
+          },
         },
       }),
     },
@@ -77,9 +81,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -118,9 +123,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -165,9 +171,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -243,9 +250,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -309,9 +317,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -391,9 +400,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -467,9 +477,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -533,9 +544,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -600,9 +612,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -637,7 +650,10 @@ function createBreadcrumbForResourceType(
                 },
               ],
             },
-            { label: resourceOperation, list: [] },
+            {
+              label: resourceOperation,
+              list: [],
+            },
           ],
         },
       }),
@@ -717,7 +733,10 @@ function createBreadcrumbForResourceType(
                     },
                     list: [],
                   },
-                  { label: 'Add', list: [] },
+                  {
+                    label: 'Add',
+                    list: [],
+                  },
                 ],
               },
             }),
@@ -1187,9 +1206,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -1303,9 +1323,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -1433,9 +1454,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -1568,9 +1590,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -1702,9 +1725,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -1750,7 +1774,10 @@ function createBreadcrumbForResourceType(
               },
               list: [],
             },
-            { label: 'Link', list: [] },
+            {
+              label: 'Link',
+              list: [],
+            },
           ],
         },
       }),
@@ -1776,9 +1803,10 @@ function createBreadcrumbForResourceType(
                 ])
               ),
               list: navigationModuleOptions(projectId, environmentId),
-              icon: {
+              badge: {
+                icon: true,
                 name: resourceTypeToIcon[RESOURCE_TYPE],
-                bgColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
+                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
               },
             },
           ],
@@ -1824,7 +1852,10 @@ function createBreadcrumbForResourceType(
               },
               list: [],
             },
-            { label: 'Unlink', list: [] },
+            {
+              label: 'Unlink',
+              list: [],
+            },
           ],
         },
       }),

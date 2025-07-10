@@ -1,12 +1,13 @@
-import { Container, HeaderTitle, ContentBadge, ContainerTitle } from './styled'
-import Avatar from '../../router/wrappers/RouterNavigate/Avatar'
 import { Button } from '@devopness/ui-react'
-import { CrumbProps } from '../BreadCrumbs'
+
+import Avatar from '../../router/wrappers/RouterNavigate/Avatar'
+import type { BreadCrumbOption } from '../BreadCrumbs'
+import { Container, HeaderTitle, ContentBadge, ContainerTitle } from './styled'
 import iconLoader from 'src/helpers/iconLoader'
 import useLocation from 'src/hooks/useLocation'
 
 type HeaderProps = {
-  currentCrumb?: CrumbProps
+  currentCrumb?: BreadCrumbOption
   colorTheme: string
 }
 
@@ -16,8 +17,12 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
 
   // Fallback values
   const label = currentCrumb?.label || 'Devopness'
-  const iconName = currentCrumb?.icon?.name || undefined
-  const badgeBgColor = currentCrumb?.icon?.bgColor || '#ccc'
+  const iconName = currentCrumb?.badge?.icon
+    ? currentCrumb?.badge.name
+    : undefined
+  const badgeBgColor = currentCrumb?.badge?.icon
+    ? currentCrumb?.badge?.backgroundColor
+    : '#ccc'
   const hasIcon = Boolean(iconName)
 
   return (
@@ -42,7 +47,13 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
             {iconLoader(iconName, 14)}
           </ContentBadge>
         )}
-        <HeaderTitle style={{ color: validatedColor }}>{label}</HeaderTitle>
+        <HeaderTitle
+          style={{
+            color: validatedColor,
+          }}
+        >
+          {label}
+        </HeaderTitle>
       </ContainerTitle>
       <Avatar />
     </Container>

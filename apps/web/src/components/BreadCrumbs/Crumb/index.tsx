@@ -1,9 +1,12 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
 
+import type { DropdownOption } from '@devopness/ui-react'
+import { Dropdown } from '@devopness/ui-react'
 import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
-import type { RenderedCrumbProps } from '../index'
+import type { RenderedCrumbProps } from '..'
+
 import { TooltipMuiV4 } from '../Tooltip/styled'
 import {
   Container,
@@ -14,34 +17,32 @@ import {
   ContentIconArrow,
   Wrapper,
 } from './styled'
-import type { DropdownOption } from 'src/components/Dropdown'
-import Dropdown, { Variation } from 'src/components/Dropdown'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
-interface Crumb {
+interface CrumbProps {
   /**
-   * Size crumbs
+   * Total number of crumbs
    */
   totalCrumbs: number
   /**
-   * Index crumb
+   * Index of this crumb
    */
   index: number
   /**
-   * current crumb
+   * Current crumb data, includes label, icon, list, etc
    */
   crumbValue: RenderedCrumbProps
 }
 
 const DROPDOWN_ICON_SIZE = 24
 
-function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
+function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
   const [
     crumb,
     setCrumb,
-  ] = useState<DropdownOption | RenderedCrumbProps>()
+  ] = useState<DropdownOption>()
   const [
     isOpenedDropdown,
     setIsOpenedDropdown,
@@ -56,14 +57,9 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
     setIsOpenedDropdown(popupState.isOpen)
   }
 
-  const handleCrumbClicked = useCallback(
-    (crumbClicked: DropdownOption) => {
-      setCrumb(crumbClicked)
-    },
-    [
-      crumb,
-    ]
-  )
+  const handleCrumbClicked = useCallback((crumbClicked: DropdownOption) => {
+    setCrumb(crumbClicked)
+  }, [])
 
   useEffect(() => {
     setCrumb(crumbValue)
@@ -113,10 +109,14 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
   const contentAnimation = isPresent ? 'show' : animationHide
 
   const contentIconAnimationVariants = {
-    hidden: { opacity: 0 },
+    hidden: {
+      opacity: 0,
+    },
     show: {
       opacity: 1,
-      transition: { delay: 0.25 + 0.12 * crumbValue.queue },
+      transition: {
+        delay: 0.25 + 0.12 * crumbValue.queue,
+      },
     },
     hide: {
       opacity: 0,
@@ -127,10 +127,14 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
   }
 
   const contentLabelAnimationVariants = {
-    hidden: { opacity: 0 },
+    hidden: {
+      opacity: 0,
+    },
     show: {
       opacity: 1,
-      transition: { delay: 0.45 + 0.12 * crumbValue.queue },
+      transition: {
+        delay: 0.45 + 0.12 * crumbValue.queue,
+      },
     },
     hide: {
       opacity: 0,
@@ -176,7 +180,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
       <Wrapper>
         <NodeContentContainer>
           <TooltipMuiV4
-            title={getTooltipTitle && getTooltipTitle(crumb?.label as string)}
+            title={getTooltipTitle && getTooltipTitle(crumb?.label || '')}
           >
             <NodeContent
               id="node-content"
@@ -188,36 +192,45 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
             >
               <AnimatePresence>
                 <motion.div
-                  style={{ opacity: 0 }}
+                  style={{
+                    opacity: 0,
+                  }}
                   variants={contentIconAnimationVariants}
                   initial="hidden"
                   animate={contentAnimation}
                   exit="hide"
                 >
-                  {crumb?.badge?.bgColor && (
+                  {crumb?.badge && !crumb.badge.icon && (
                     <ContentBadge
                       id="content-badge"
                       className="content-badge"
-                      badgeBgColor={crumb?.badge?.bgColor}
-                      badgeColor={crumb?.badge?.textColor}
+                      badgeBgColor={
+                        crumb.badge.backgroundColor ?? 'transparent'
+                      }
+                      badgeColor={crumb.badge.color ?? 'inherit'}
                     >
-                      {crumb?.label ? crumb?.label[0] : null}
+                      {crumb?.label?.[0] ?? null}
                     </ContentBadge>
                   )}
-                  {crumb?.icon?.bgColor && crumb.icon?.name && (
+
+                  {crumb?.badge?.icon && (
                     <ContentBadge
                       id="content-icon"
                       className="content-icon"
-                      badgeBgColor={crumb.icon?.bgColor}
+                      badgeBgColor={
+                        crumb.badge.backgroundColor ?? 'transparent'
+                      }
                     >
-                      {iconLoader(crumb.icon.name, crumb.icon.iconSize || 14)}
+                      {iconLoader(crumb.badge.name, crumb.badge.size || 14)}
                     </ContentBadge>
                   )}
                 </motion.div>
               </AnimatePresence>
               <AnimatePresence>
                 <motion.div
-                  style={{ opacity: 0 }}
+                  style={{
+                    opacity: 0,
+                  }}
                   variants={contentLabelAnimationVariants}
                   initial="hidden"
                   animate={contentAnimation}
@@ -235,7 +248,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
               </AnimatePresence>
             </NodeContent>
           </TooltipMuiV4>
-          {crumbValue.list.length > 0 && (
+          {crumbValue.list?.length > 0 && (
             <ContentIconArrow
               id="content-icon-arrow"
               className="content-icon-arrow"
@@ -243,11 +256,8 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
             >
               <Dropdown
                 id="default-dropdown"
-                items={crumbValue.list}
-                variation={Variation.ClickableContainer}
-                buttonProps={{ revertOrientation: true }}
-                handleGetPopupState={handleGetPopupState}
-                handleOptionClicked={handleCrumbClicked}
+                options={crumbValue.list}
+                anchorType="content"
                 content={
                   <span>
                     {iconLoader(
@@ -256,6 +266,8 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
                     )}
                   </span>
                 }
+                onToggle={handleGetPopupState}
+                onSelect={handleCrumbClicked}
                 anchorOrigin={{
                   vertical: 'bottom',
                   horizontal: 'left',
@@ -268,6 +280,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
             </ContentIconArrow>
           )}
         </NodeContentContainer>
+
         {/**
          * Arrow separator between breadcrumbs with click handler
          *
@@ -276,7 +289,9 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: Crumb) {
          */}
         <div
           className="arrow-head"
-          style={{ display: 'contents' }}
+          style={{
+            display: 'contents',
+          }}
         >
           <ArrowHead
             onClick={handleClick}

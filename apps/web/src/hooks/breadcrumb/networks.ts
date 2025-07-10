@@ -17,7 +17,7 @@ import {
   getResourceTypeToBeLinked,
   getPipelineStepIdFromParams,
 } from './'
-import type { CrumbProps } from 'src/components/BreadCrumbs'
+import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
@@ -55,7 +55,7 @@ const ROUTES = [
 
 interface GetStaticDataType {
   navigateBasePath: '/projects/:projectId/environments/:environmentId/networks'
-  breadcrumbNetworks: CrumbProps[]
+  breadcrumbNetworks: BreadCrumbOption[]
 }
 
 interface DataProps {
@@ -99,13 +99,16 @@ const getStaticData = ({
     environmentId as ':environmentId',
     'networks',
   ])
-  const profileBreadcrumb = getProfileBreadcrumb({ project, isProjectOwner })
+  const profileBreadcrumb = getProfileBreadcrumb({
+    project,
+    isProjectOwner,
+  })
 
-  const breadcrumbNetworks: CrumbProps[] = [
+  const breadcrumbNetworks: BreadCrumbOption[] = [
     profileBreadcrumb,
     {
       badge: {
-        bgColor: getMiniCardBackground(Number(projectId)),
+        backgroundColor: getMiniCardBackground(Number(projectId)),
       },
       label: project?.name ?? 'Project',
       onClick: isProjectOwner
@@ -119,24 +122,29 @@ const getStaticData = ({
         path.join('/', 'projects', projectId, 'environments', environmentId)
       ),
       list: [],
-      icon: {
+      badge: {
+        icon: true,
         name: 'cubes',
-        bgColor: getColor('orange.600'),
+        backgroundColor: getColor('orange.600'),
       },
     },
     {
       label: 'Networks',
-      icon: {
+      badge: {
+        icon: true,
         name: 'network',
-        bgColor: getColor('cyan.300'),
-        iconSize: 20,
+        backgroundColor: getColor('cyan.300'),
+        size: 20,
       },
       onClick: navigateTo(navigateBasePath),
       list: navigationModuleOptions(projectId, environmentId),
     },
   ]
 
-  return { navigateBasePath, breadcrumbNetworks }
+  return {
+    navigateBasePath,
+    breadcrumbNetworks,
+  }
 }
 
 const getNetworkBreadcrumb = (): BreadcrumbList[] => {
@@ -174,7 +182,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               list: [],
             },
           ],
-          submenu: { actions: true, add: true },
+          submenu: {
+            actions: true,
+            add: true,
+          },
         },
       }),
     },
@@ -211,7 +222,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 url: path.join(data.navigateBasePath, networkId, '#subnets'),
               },
             },
-            { label: 'Add', list: [] },
+            {
+              label: 'Add',
+              list: [],
+            },
           ],
         },
       }),
@@ -330,7 +344,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            { label: 'Remove', list: [] },
+            {
+              label: 'Remove',
+              list: [],
+            },
           ],
         },
       }),
@@ -357,7 +374,9 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              link: { url: path.join(data.navigateBasePath, networkId) },
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
             },
             {
               label: 'Subnets',
@@ -396,7 +415,9 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                   onClick: navigateTo(path.join(data.navigateBasePath, 'add')),
                 },
               ],
-              link: { url: path.join(data.navigateBasePath, networkId) },
+              link: {
+                url: path.join(data.navigateBasePath, networkId),
+              },
             },
             {
               label: subnetName,
@@ -499,7 +520,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 ),
               },
             },
-            { label: resourceOperation, list: [] },
+            {
+              label: resourceOperation,
+              list: [],
+            },
           ],
         },
       }),
@@ -573,7 +597,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [],
             },
-            { label: 'Add', list: [] },
+            {
+              label: 'Add',
+              list: [],
+            },
           ],
         },
       }),
@@ -583,7 +610,6 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
         'projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets/[0-9]+/pipelines/[0-9]+[/]?$',
       data: ({
         data,
-        pipelineId,
         pipelineName,
         networkId,
         networkName,
@@ -1445,7 +1471,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
                 },
               ],
             },
-            { label: 'Edit', list: [] },
+            {
+              label: 'Edit',
+              list: [],
+            },
           ],
         },
       }),
@@ -1517,7 +1546,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [],
             },
-            { label: 'Link', list: [] },
+            {
+              label: 'Link',
+              list: [],
+            },
           ],
         },
       }),
@@ -1591,7 +1623,10 @@ const getNetworkBreadcrumb = (): BreadcrumbList[] => {
               },
               list: [],
             },
-            { label: 'Unlink', list: [] },
+            {
+              label: 'Unlink',
+              list: [],
+            },
           ],
         },
       }),
@@ -1659,10 +1694,18 @@ export const useNetworkBreadcrumb = (
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId
-  const networkId = getNetworkIdFromParams({ params: urlParams })
-  const pipelineId = getPipelineIdFromParams({ params: urlParams })
-  const subnetId = getSubnetIdFromParams({ params: urlParams })
-  const pipelineStepId = getPipelineStepIdFromParams({ params: urlParams })
+  const networkId = getNetworkIdFromParams({
+    params: urlParams,
+  })
+  const pipelineId = getPipelineIdFromParams({
+    params: urlParams,
+  })
+  const subnetId = getSubnetIdFromParams({
+    params: urlParams,
+  })
+  const pipelineStepId = getPipelineStepIdFromParams({
+    params: urlParams,
+  })
 
   const { data: project } = useProject(int(projectId), breadcrumbFetchOptions)
   const { data: environment } = useEnvironment(
