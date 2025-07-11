@@ -1,23 +1,18 @@
 import React, { Fragment, useMemo } from 'react'
 
+import type { DropdownOption } from '@devopness/ui-react'
+import { Dropdown } from '@devopness/ui-react'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
-import { useNavigate } from '@reach/router'
+import { navigate, useNavigate } from '@reach/router'
 import { types } from 'util'
 
 import { DesktopButtons } from './DesktopButton'
 import { MobileButton } from './MobileButton'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
-import {
-  Container,
-  NavigateWrapper,
-  WrapperDiv,
-  ContainerIcon
-} from './styled'
+import { Container, NavigateWrapper, WrapperDiv, ContainerIcon } from './styled'
 import type { ButtonProps } from 'src/components/Button'
 import Button, { ButtonType } from 'src/components/Button'
-import type { DropdownOption } from 'src/components/Dropdown'
-import Dropdown, { Variation } from 'src/components/Dropdown'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import Link from 'src/components/Link'
 import { Popover } from 'src/components/Popover'
@@ -156,14 +151,20 @@ function GenericSubmenuButton({
     >
       <WrapperDiv
         cursor={isDefined(errors) ? 'not-allowed' : 'auto'}
-        style={{ width: '100%' }}
+        style={{
+          width: '100%',
+        }}
       >
         <ConditionalWrapper
           condition={!isDefined(errors)}
           wrapper={(children) => (
             <Link
               to={url}
-              style={{ display: 'flex', marginRight: 'auto', width: '100%' }}
+              style={{
+                display: 'flex',
+                marginRight: 'auto',
+                width: '100%',
+              }}
               hideUnderline
               hideUnderlineOnHover
             >
@@ -174,7 +175,10 @@ function GenericSubmenuButton({
           <Button
             noMargin
             typeSize="medium"
-            style={{ width: '100%', display: 'flex' }}
+            style={{
+              width: '100%',
+              display: 'flex',
+            }}
             noPointerEvents={isDefined(errors)}
             disabled={isDefined(errors)}
             {...buttonProps}
@@ -218,12 +222,12 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
             padding="0 0 0 15px"
           >
             <Dropdown
-              tooltip={restProps.tooltip}
+              tooltip={tooltipValue}
               id={`dropdown_submenu${index}`}
               key={`dropdown_submenu${index}`}
-              variation={Variation.DefaultButton}
+              anchorType="button"
               label={label}
-              items={list}
+              options={list}
               hideLabel={!label}
               hideDropdownIcon={hideDropdownIcon}
               anchorOrigin={{
@@ -244,7 +248,9 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
             wrapper={(children) => (
               <Tooltip
                 title={tooltipValue!}
-                style={{ marginLeft: '15px' }}
+                style={{
+                  marginLeft: '15px',
+                }}
               >
                 {children}
               </Tooltip>
@@ -259,7 +265,10 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                 wrapper={(children) => (
                   <Link
                     to={redirectUrl}
-                    style={{ display: 'block', marginRight: 'auto' }}
+                    style={{
+                      display: 'block',
+                      marginRight: 'auto',
+                    }}
                     hideUnderline
                     isExternalUrl={isExternalUrl}
                     hideExternalUrlIcon
@@ -306,7 +315,13 @@ function ActionButtons({
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> &
   ActionButtonsProps & { styles?: React.CSSProperties }) {
   return (
-    <div style={{ display: 'flex', gap: '5px', ...(styles || {}) }}>
+    <div
+      style={{
+        display: 'flex',
+        gap: '5px',
+        ...(styles || {}),
+      }}
+    >
       <GenericSubmenuButton
         label="deploy"
         url={navigateUrl('deploy')}
@@ -334,13 +349,11 @@ function ActionButtons({
             <Dropdown
               id="dropdown_submenu_actions"
               label="actions"
-              variation={Variation.DefaultButton}
+              anchorType="button"
               tooltip={
                 isDefined(navigateButtons.actions.errors)
-                  ? {
-                      value: navigateButtons.actions.errors.message,
-                    }
-                  : undefined
+                  ? navigateButtons.actions.errors.message
+                  : ''
               }
               anchorOrigin={{
                 vertical: 'bottom',
@@ -352,21 +365,31 @@ function ActionButtons({
                 disabled:
                   isDefined(navigateButtons.actions.errors) ||
                   Object.keys(navigateButtons.actions).length === 0,
-                style: { width: '100%' },
+                style: {
+                  width: '100%',
+                },
               }}
-              items={
+              options={
                 [
                   ...navigateButtons.actions.operations.map(
                     ({ name, label, ...operation }) => ({
                       url: navigateUrl(name),
                       label: label?.toUpperCase(),
+                      linkProps: {
+                        hideExternalUrlIcon: true,
+                        target: '_self' as const,
+                      },
                       ...operation,
                     })
                   ),
                   {
                     label: 'VIEW PREVIOUS ACTIONS',
                     brokenSequence: true,
-                    url: navigateUrl('actions'),
+                    linkProps: {
+                      hideExternalUrlIcon: true,
+                      target: '_self' as const,
+                    },
+                    onClick: () => navigate(navigateUrl('actions')),
                   },
                 ] satisfies DropdownOption[]
               }
@@ -390,7 +413,13 @@ function CrudButtons({
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> &
   CrudButtonsProps & { styles?: React.CSSProperties }) {
   return (
-    <div style={{ display: 'flex', gap: '10px', ...(styles || {}) }}>
+    <div
+      style={{
+        display: 'flex',
+        gap: '10px',
+        ...(styles || {}),
+      }}
+    >
       {isDefined(navigateButtons.settings) && (
         <WrapperDiv
           cursor={
@@ -400,13 +429,12 @@ function CrudButtons({
           <Dropdown
             id="dropdown_submenu_settings"
             label="settings"
-            variation={Variation.DefaultButton}
-            tooltip={{
-              value:
-                (isDefined(navigateButtons.settings) &&
-                  navigateButtons.settings.errors?.message) ||
-                '',
-            }}
+            anchorType="button"
+            tooltip={
+              isDefined(navigateButtons.settings)
+                ? navigateButtons.settings.errors?.message
+                : ''
+            }
             anchorOrigin={{
               vertical: 'bottom',
               horizontal: 'left',
@@ -422,21 +450,29 @@ function CrudButtons({
                 Object.keys(navigateButtons.settings).length === 0,
               iconSize: SUBMENU_ICON_SIZE,
             }}
-            items={(
+            options={(
               [
                 {
                   key: 'archive',
                   label: 'ARCHIVE',
                   brokenSequence: true,
                   color: 'red.500',
-                  url: navigateUrl('archive'),
+                  linkProps: {
+                    hideExternalUrlIcon: true,
+                    target: '_self' as const,
+                  },
+                  onClick: () => navigate(navigateUrl('archive')),
                 },
                 {
                   key: 'unarchive',
                   label: 'UNARCHIVE',
                   brokenSequence: true,
                   color: 'red.500',
-                  url: navigateUrl('unarchive'),
+                  linkProps: {
+                    hideExternalUrlIcon: true,
+                    target: '_self' as const,
+                  },
+                  onClick: () => navigate(navigateUrl('unarchive')),
                 },
               ] satisfies Array<
                 DropdownOption & {
@@ -500,15 +536,21 @@ function SubMenuIndividualButton({
     return (
       <WrapperDiv cursor="auto">
         <Dropdown
-          tooltip={tooltip}
+          tooltip={tooltipValue}
           id={`dropdown_submenu_individual`}
-          variation={Variation.DefaultButton}
+          anchorType="button"
           label={label}
-          items={list}
+          options={list}
           hideLabel={!label}
           hideDropdownIcon={hideDropdownIcon}
-          anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-          buttonProps={{ revertOrientation: true, ...rest }}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left',
+          }}
+          buttonProps={{
+            revertOrientation: true,
+            ...rest,
+          }}
         />
       </WrapperDiv>
     )
@@ -523,7 +565,9 @@ function SubMenuIndividualButton({
     >
       <WrapperDiv
         cursor="auto"
-        style={{ width: '100%' }}
+        style={{
+          width: '100%',
+        }}
       >
         <ConditionalWrapper
           condition={!rest.disabled}
@@ -535,7 +579,10 @@ function SubMenuIndividualButton({
               target="_self"
               hideUnderline
               hideUnderlineOnHover
-              style={{ width: '100%', marginRight: '0' }}
+              style={{
+                width: '100%',
+                marginRight: '0',
+              }}
             >
               {children}
             </Link>
@@ -546,7 +593,9 @@ function SubMenuIndividualButton({
             typeSize="medium"
             noPointerEvents={!!tooltipValue}
             {...rest}
-            style={{ width: '100%' }}
+            style={{
+              width: '100%',
+            }}
           >
             {label}
           </Button>
@@ -558,7 +607,13 @@ function SubMenuIndividualButton({
 
 function ThreeDots() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '4px',
+      }}
+    >
       <div
         style={{
           width: '3px',
@@ -622,7 +677,6 @@ function SubMenu({
   const showCrudDivider =
     (isNavigateButtonsVisible || isActionsGroupVisible) && isCrudGroupVisible
 
-
   function NavigateCrumbs() {
     return (
       <NavigateWrapper>
@@ -663,7 +717,9 @@ function SubMenu({
       >
         <iframe
           src={helpLink}
-          style={{ paddingLeft: '1rem' }}
+          style={{
+            paddingLeft: '1rem',
+          }}
         />
       </Popover>
       <ContainerIcon>
@@ -679,14 +735,40 @@ function SubMenu({
         />
       </ContainerIcon>
       <NavigateCrumbs />
-      <DesktopButtons isShowActionsDivider={!!showActionsDivider} isShowCrudDivider={showCrudDivider} handleClick={handleClick} {...buttonGroupsProps} navigateButtons={deprecatedNavigateButtons} ref={anchorRef}  />
-      <MobileButton handleClick={handleClick} {...buttonGroupsProps} navigateButtons={deprecatedNavigateButtons} ref={anchorRef} />
+      <DesktopButtons
+        isShowActionsDivider={!!showActionsDivider}
+        isShowCrudDivider={showCrudDivider}
+        handleClick={handleClick}
+        {...buttonGroupsProps}
+        navigateButtons={deprecatedNavigateButtons}
+        ref={anchorRef}
+      />
+      <MobileButton
+        handleClick={handleClick}
+        {...buttonGroupsProps}
+        navigateButtons={deprecatedNavigateButtons}
+        ref={anchorRef}
+      />
     </Container>
   )
 }
 
 export default SubMenu
 
-export type { SubMenuButtonProps, SubMenuProps, SubmenuButtonsProps, CrudButtonsProps, ActionButtonsProps }
+export type {
+  SubMenuButtonProps,
+  SubMenuProps,
+  SubmenuButtonsProps,
+  CrudButtonsProps,
+  ActionButtonsProps,
+}
 
-export { SubMenuButtonType, ActionButtons, SubMenuButtons, CrudButtons, GenericSubmenuButton, ThreeDots, SubMenuIndividualButton }
+export {
+  SubMenuButtonType,
+  ActionButtons,
+  SubMenuButtons,
+  CrudButtons,
+  GenericSubmenuButton,
+  ThreeDots,
+  SubMenuIndividualButton,
+}

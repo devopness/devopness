@@ -381,25 +381,27 @@ function getSharedBreadcrumbs({
     location.pathname.includes('projects') && project
       ? {
           badge: {
-            backgroundColor: getMiniCardBackground(project.id),
+            backgroundColor: getMiniCardBackground(project?.id ?? 0),
           },
-          label: project.name,
-          onClick: isProjectOwner
-            ? navigateTo(
-                joinPaths([
-                  '/',
-                  'projects',
-                  String(project.id) as ':projectId',
-                ])
-              )
-            : navigateTo(
-                joinPaths([
-                  '/',
-                  'projects',
-                  String(project.id) as ':projectId',
-                  'environments',
-                ])
-              ),
+          label: project?.name ?? 'Project',
+          onClick: isDefined(project)
+            ? isProjectOwner
+              ? navigateTo(
+                  joinPaths([
+                    '/',
+                    'projects',
+                    String(project.id) as ':projectId',
+                  ])
+                )
+              : navigateTo(
+                  joinPaths([
+                    '/',
+                    'projects',
+                    String(project.id) as ':projectId',
+                    'environments',
+                  ])
+                )
+            : () => {},
           list: [],
           queue: 0,
           zIndex: 1,
@@ -414,17 +416,20 @@ function getSharedBreadcrumbs({
             name: 'cubes',
             backgroundColor: getColor('orange.600'),
           },
-          label: environment.name,
+          label: environment?.name ?? 'Environment',
           list: [],
-          onClick: navigateTo(
-            joinPaths([
-              '/',
-              'projects',
-              String(project.id) as ':projectId',
-              'environments',
-              String(environment.id) as ':environmentId',
-            ])
-          ),
+          onClick:
+            isDefined(project) && isDefined(environment)
+              ? navigateTo(
+                  joinPaths([
+                    '/',
+                    'projects',
+                    String(project.id) as ':projectId',
+                    'environments',
+                    String(environment.id) as ':environmentId',
+                  ])
+                )
+              : () => {},
           queue: 0,
           zIndex: 1,
         }

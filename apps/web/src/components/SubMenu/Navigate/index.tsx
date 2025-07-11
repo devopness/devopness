@@ -1,16 +1,15 @@
 import React, { useState } from 'react'
 
-import { Tooltip, IconComponent as Icon } from '@devopness/ui-react'
+import { Tooltip, Dropdown, IconComponent as Icon } from '@devopness/ui-react'
+import type {
+  DropdownOption as LocalDropdownOption,
+  DropdownOption as UIDropdownOption,
+} from '@devopness/ui-react'
 import type { PopoverOrigin } from '@material-ui/core'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import { NavigateContent, NavigateText, NavigateIcon } from './styled'
 import Link from 'src/components/Link'
-import Dropdown, {
-  type DropdownOption as LocalDropdownOption,
-  Variation,
-} from 'src/components/Dropdown'
-import type { DropdownOption as UIDropdownOption } from '@devopness/ui-react'
 
 interface NavigateOptionProps {
   label: string
@@ -32,7 +31,10 @@ interface NavigateProps {
   navigateOption: NavigateOptionProps
 }
 
-const ANCHOR_ORIGIN: PopoverOrigin = { vertical: 'bottom', horizontal: 'left' }
+const ANCHOR_ORIGIN: PopoverOrigin = {
+  vertical: 'bottom',
+  horizontal: 'left',
+}
 const DROPDOWN_ICON_SIZE = 15
 const DROPDOWN_ICON_COLOR = 'blue.950'
 
@@ -51,6 +53,9 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
         tooltip: option.tooltip as string,
         color: option.color,
         url: option.url,
+        linkProps: {
+          hideExternalUrlIcon: true,
+        },
         brokenSequence: option.brokenSequence,
       }
 
@@ -91,10 +96,10 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
         <Dropdown
           id={`dropdown${navigateOption.label}`}
           key={`dropdown${navigateOption.label}`}
-          variation={Variation.ClickableContainer}
+          anchorType="content"
           anchorOrigin={ANCHOR_ORIGIN}
-          items={mappedOptions}
-          handleGetPopupState={(popupState: PopupStateProps) =>
+          options={mappedOptions}
+          onToggle={(popupState: PopupStateProps) =>
             setDropdownIcon(popupState.isOpen ? 'arrowUp' : 'arrowDown')
           }
           content={
