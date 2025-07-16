@@ -1,7 +1,8 @@
 import React from 'react'
 
+import { RingLoader } from '@devopness/ui-react'
+
 import { StyledLabel } from './styled'
-import CircleBubble from 'src/app/components/core/Loader/CircleBubble'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
 import type { IconType as Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
@@ -107,8 +108,8 @@ type RadioInputProps = Unwrap<
     }
 >
 
-const LOADING_ICON_SIZE = 50
-const LOADING_ICON_SIZE_RATIO = 8
+const LOADING_ICON_SIZE = 60
+const LOADING_ICON_SIZE_RATIO = 2
 
 function RadioInput({
   data,
@@ -127,7 +128,7 @@ function RadioInput({
           alignItems: 'center',
         }}
       >
-        <CircleBubble
+        <RingLoader
           color={getColor('purple.800')}
           size={LOADING_ICON_SIZE / LOADING_ICON_SIZE_RATIO}
         />

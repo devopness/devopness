@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from 'react'
 
-import Loader from 'src/app/components/core/Loader'
+import { Loader } from '@devopness/ui-react'
+
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useCredential } from 'src/services/hooks/credentials'

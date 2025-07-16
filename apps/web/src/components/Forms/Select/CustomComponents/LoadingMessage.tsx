@@ -1,16 +1,15 @@
 import React from 'react'
 
-import { getColor } from 'src/helpers/theme'
-
-import Loader from 'src/app/components/core/Loader'
+import { Loader } from '@devopness/ui-react'
 
 import { Wrapper, BoxLoader } from './styled'
+import { getColor } from 'src/helpers/theme'
 
 export default () => (
   <Wrapper>
     <BoxLoader>
       <Loader
-        variant="circleBubble"
+        variant="ring"
         color={getColor('purple.800')}
         size={5}
         text=""

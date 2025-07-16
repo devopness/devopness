@@ -5,7 +5,7 @@
       "name": "devopness-web",
       "dependencies": {
         "@devopness/sdk-js": "^2.164.1",
-        "@devopness/ui-react": "^2.164.1",
+        "@devopness/ui-react": "^2.165.0",
         "@material-ui/core": "^4.12.4",
         "@melloware/react-logviewer": "~6.2.0",
         "@mui/icons-material": "^7.1.0",
@@ -393,7 +393,7 @@
 
     "@devopness/sdk-js": ["@devopness/sdk-js@2.164.1", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.9.0", "parse-link-header": "^2.0.0" } }, "sha512-RqDwLQFaV4ANc/rsjRLziGVwQ0bYEp2zyTeQmj/n7nHAHTyW2KP6nesb3RIvPnC9pcex1ZWOdVYfMoIqEB13oA=="],
 
-    "@devopness/ui-react": ["@devopness/ui-react@2.164.1", "", { "dependencies": { "@mui/material": "^6.5.0", "@mui/styled-engine-sc": "^6.4.9", "ldrs": "^1.1.7", "lodash": "^4.17.21", "material-ui-popup-state": "^5.3.6", "path-browserify": "^1.0.1", "react-icons": "^5.5.0", "styled-components": "^6.1.19" }, "peerDependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" } }, "sha512-WO82P50ZwSqVAGVK5rac2Igcxwj7nC5rWo9RVyFGaQX07ehDk4E6aLoJAywBDmAH9zT2EUWWh+CUlicfXawFBg=="],
+    "@devopness/ui-react": ["@devopness/ui-react@2.165.0", "", { "dependencies": { "@mui/material": "^6.5.0", "@mui/styled-engine-sc": "^6.4.9", "ldrs": "^1.1.7", "lodash": "^4.17.21", "material-ui-popup-state": "^5.3.6", "path-browserify": "^1.0.1", "react-icons": "^5.5.0", "react-spinners": "^0.17.0", "styled-components": "^6.1.19" }, "peerDependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" } }, "sha512-goy0sfz0oKmOtTHWJVxqkJJVpXnWQFoIoXF5gLFO7vSGMYbE5Iot9EZJpvlu3eOAmqR+Lx7YdFC9bUTHEhO/Qw=="],
 
     "@discoveryjs/json-ext": ["@discoveryjs/json-ext@0.5.7", "", {}, "sha512-dBVuXR082gk3jsFp7Rd/JI4kytwGHecnCoTtXFb7DB6CNHp4rg5k1bhg0nWdLGLnOV71lmDzGQaLMy8iPLY0pw=="],
 
@@ -2976,6 +2976,8 @@
     "react-refresh": ["react-refresh@0.11.0", "", {}, "sha512-F27qZr8uUqwhWZboondsPx8tnC3Ct3SxZA3V5WyEvujRyyNv0VYPhoBg1gZ8/MV5tubQp76Trw8lTv9hzRBa+A=="],
 
     "react-select": ["react-select@4.3.1", "", { "dependencies": { "@babel/runtime": "^7.12.0", "@emotion/cache": "^11.4.0", "@emotion/react": "^11.1.1", "memoize-one": "^5.0.0", "prop-types": "^15.6.0", "react-input-autosize": "^3.0.0", "react-transition-group": "^4.3.0" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0", "react-dom": "^16.8.0 || ^17.0.0" } }, "sha512-HBBd0dYwkF5aZk1zP81Wx5UsLIIT2lSvAY2JiJo199LjoLHoivjn9//KsmvQMEFGNhe58xyuOITjfxKCcGc62Q=="],
+
+    "react-spinners": ["react-spinners@0.17.0", "", { "peerDependencies": { "react": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-L/8HTylaBmIWwQzIjMq+0vyaRXuoAevzWoD35wKpNTxxtYXWZp+xtgkfD7Y4WItuX0YvdxMPU79+7VhhmbmuTQ=="],
 
     "react-string-replace": ["react-string-replace@1.1.1", "", {}, "sha512-26TUbLzLfHQ5jO5N7y3Mx88eeKo0Ml0UjCQuX4BMfOd/JX+enQqlKpL1CZnmjeBRvQE8TR+ds9j1rqx9CxhKHQ=="],
 
