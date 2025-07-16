@@ -11,7 +11,7 @@ export default () => (
       <Loader
         variant="ring"
         color={getColor('purple.800')}
-        size={5}
+        size={30}
         text=""
       />
     </BoxLoader>

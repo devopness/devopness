@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo } from 'react'
 
-import { Loader } from '@devopness/ui-react'
+import { PageLoader } from '@devopness/ui-react'
 
+import { getAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useCredential } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+const GIF_SPACESHIP = getAssetURLFor('images/devopness_spaceship.gif')
 
 function NewSourceProvider() {
   const { notifyError, triggerNotification } = useNotifications()
@@ -98,7 +101,7 @@ function NewSourceProvider() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  return <Loader />
+  return <PageLoader imageSrc={GIF_SPACESHIP} />
 }
 
 export { NewSourceProvider }
