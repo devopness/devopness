@@ -1,7 +1,0 @@
-node_modules/*
-package.json
-*styled.ts
-public/*
-coverage/*
-!.storybook
-yarn.lock
