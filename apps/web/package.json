@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@devopness/sdk-js": "^2.164.1",
-    "@devopness/ui-react": "^2.165.0",
+    "@devopness/ui-react": "^2.166.0",
     "@material-ui/core": "^4.12.4",
     "@melloware/react-logviewer": "~6.2.0",
     "@mui/icons-material": "^7.1.0",

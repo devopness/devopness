@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 
 import { Grid } from '@material-ui/core'
 import { navigate } from '@reach/router'
+import { iconLoader } from '@devopness/ui-react'
 
 import Cover from '../../../components/Cover'
 import {
@@ -120,7 +121,8 @@ const ForgotPassword = (): JSX.Element => {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="your@mail.com"
+                  icon={iconLoader('email')}
+                  placeholder="Enter your email address"
                   error={errors?.email}
                   inputref={register({ required: true })}
                 />

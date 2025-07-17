@@ -16,7 +16,7 @@ import {
 import Cover from 'src/components/Cover'
 import { FormCheckbox } from 'src/components/FormCheckbox'
 import { Input, Label, Button, Text, Container } from 'src/components/Forms'
-import { Alert } from '@devopness/ui-react'
+import { Alert, iconLoader } from '@devopness/ui-react'
 import Link from 'src/components/Link'
 import { Analytics } from 'src/helpers/Analytics'
 import { getAssetURLFor } from 'src/helpers/assets'
@@ -200,6 +200,8 @@ function SignUp() {
                 <Input
                   name="email"
                   type="email"
+                  icon={iconLoader('email')}
+                  placeholder="Enter your email address"
                   error={errors?.email}
                   inputref={register({ required: true })}
                 />

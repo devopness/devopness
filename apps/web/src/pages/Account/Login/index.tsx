@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import { Grid } from '@material-ui/core'
+import { iconLoader } from '@devopness/ui-react'
 import { useLocation } from '@reach/router'
 import queryString from 'query-string'
 
@@ -168,9 +169,11 @@ function Login() {
                 <Label value="Email address" />
                 <Input
                   type="email"
+                  icon={iconLoader('email')}
                   tabIndex={1}
                   name="email"
                   autoComplete="email"
+                  placeholder="Enter your email address"
                   error={errors?.email}
                   inputref={register({ required: true })}
                 />
@@ -191,7 +194,9 @@ function Login() {
                   tabIndex={2}
                   name="password"
                   type="password"
+                  icon={iconLoader('lock')}
                   autoComplete="current-password"
+                  placeholder="Enter your password"
                   error={errors?.password}
                   inputref={register({ required: true })}
                 />
