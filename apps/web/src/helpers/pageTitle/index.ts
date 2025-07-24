@@ -43,9 +43,6 @@ const buildPageTitleFromUrl = (pageUrl: string): string => {
   const lastUrlSegment = routeParts[routeParts.length - 1] ?? ''
 
   switch (lastUrlSegment) {
-    case '404':
-      baseResourceType = 'Not found'
-      break
     case 'actions':
       subResourceType = lastUrlSegment
       baseResourceType = routeParts[resourceIdPositions[0] + 1]

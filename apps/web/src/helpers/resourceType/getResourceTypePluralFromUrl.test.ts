@@ -2,10 +2,6 @@ import { getResourceTypePluralFromUrl } from '.'
 
 const routeVariations = [
   {
-    route: '/404',
-    expectedResourceTypePlural: undefined,
-  },
-  {
     route: '/sign-in',
     expectedResourceTypePlural: undefined,
   },

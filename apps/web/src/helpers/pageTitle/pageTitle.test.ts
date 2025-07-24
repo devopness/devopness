@@ -2,10 +2,6 @@ import { buildPageTitleFromUrl } from '.'
 
 const routeVariations = [
   {
-    route: '/404',
-    expectedPageName: 'Not found',
-  },
-  {
     route: '/sign-in',
     expectedPageName: 'Sign In',
   },

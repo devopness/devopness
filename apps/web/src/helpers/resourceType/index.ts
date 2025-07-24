@@ -16,7 +16,6 @@ import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const NON_RESOURCE_ROUTES = [
   ...PUBLIC_ROUTES,
-  '404',
 ] as const
 
 const PROFILE_RESOURCE_TYPES = [
