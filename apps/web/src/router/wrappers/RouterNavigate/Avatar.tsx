@@ -3,15 +3,13 @@ import React, { memo } from 'react'
 import { Dropdown } from '@devopness/ui-react'
 import type { DropdownOption } from '@devopness/ui-react'
 
-import { useProfile } from '../../../app/redux/profile'
-import { useAuth } from '../../../redux/auth'
-import { LogoutType } from '../../../redux/auth/reducer'
 import { ContentAvatar, InitialLetter } from './styled'
 import useLocation from 'src/hooks/useLocation'
+import { useAuth } from 'src/services/clerk/auth'
 
 function Avatar() {
-  const { logout } = useAuth()
-  const { profile } = useProfile()
+  const { user, logout } = useAuth()
+
   const { navigate } = useLocation()
 
   const options: DropdownOption[] = [
@@ -38,30 +36,13 @@ function Avatar() {
     {
       badge: { icon: true, name: 'logout', color: 'black' },
       label: 'Sign out',
-      onClick: () => logout({ logoutType: LogoutType.UserInitiated }),
+      onClick: async () => await logout(),
       linkProps: { hideExternalUrlIcon: true, color: 'black' },
     },
   ]
 
-  const getProfileNameInitials = (): string => {
-    let initials = ''
-
-    if (profile.data && profile.data?.name) {
-      const nameList: string[] = profile.data.name.split(' ')
-
-      const [
-        firstName,
-      ] = nameList
-
-      if (nameList.length >= 2) {
-        const lastName = nameList[nameList.length - 1]
-        initials = firstName[0] + lastName[0]
-      } else {
-        initials = firstName[0]
-      }
-    }
-    return initials
-  }
+  const getProfileNameInitials = (): string =>
+    user?.username ? user.username[0].toUpperCase() : ''
 
   return (
     <ContentAvatar id="avatar">

@@ -1,54 +1,44 @@
-import { useEffect } from 'react'
-
-import type { SdkModels } from '@devopness/sdk-js'
+import { useEffect, useRef, useCallback } from 'react'
 import type { SWRConfiguration } from 'swr'
 import { useSWRConfig } from 'swr'
 
-import devopnessApi from './devopness/api'
-import { useProfile } from 'src/app/redux/profile'
-import {
-  hasRefreshCookie,
-  deleteCookies,
-  cookieHandler,
-  getCookie,
-  setCookie,
-  COOKIE_REFRESH_KEY,
-} from 'src/helpers/cookie'
 import { useEventListener } from 'src/hooks/useEventListener'
-import { useAuth } from 'src/redux/auth'
-import { resetState } from 'src/redux/constants'
-import { users } from 'src/services/devopness'
-
-const refreshHandler = async () => {
-  const options: SdkModels.UserRefreshToken = {
-    refresh_token: getCookie(COOKIE_REFRESH_KEY),
-  }
-  const promise = await users.newRefreshToken(options)
-
-  return promise
-}
-
-const setNewApiAccessToken = (newApiAccessToken: string): void => {
-  devopnessApi.accessToken = newApiAccessToken
-}
-
-const timeout = (cb: Function) => {
-  setTimeout(() => {
-    const isRefreshingToken = !!getCookie('is_refreshing_token')
-    isRefreshingToken ? timeout(cb) : cb()
-  }, 1000)
-}
-
-type CacheHook = {
-  clear: () => void
-  delete: () => void
-  get: () => void
-  set: () => void
-}
+import { useAuth } from 'src/services/clerk/auth'
+import devopnessApi from './devopness/api'
 
 type UseGlobalConfig = () => SWRConfiguration
+
+/**
+ * Sets a limit on how many consecutive 401 (unauthorized) responses are allowed
+ * before forcing a logout.
+ *
+ * This helps prevent multiple unnecessary token refresh attempts in cases where
+ * the token is technically refreshed and set successfully, but the API keeps
+ * responding with 401 — indicating that the token is not valid for that API.
+ *
+ * Example: 1st 401 → tries to refresh the token; 2nd 401 → logs the user out.
+ */
+const MAX_ATTEMPTS_REFRESH_TOKEN = 2
+
 export const useGlobalConfig: UseGlobalConfig = () => {
-  const { setIsLogged, logout } = useAuth()
+  const { isLogged, isLoaded, getToken, logout } = useAuth()
+  const { mutate } = useSWRConfig()
+
+  /**
+   * Flag to prevent multiple concurrent token refresh attempts, which can lead to race conditions.
+   */
+  const isRefreshingToken = useRef(false)
+
+  /**
+   * Map to track consecutive auth failures by SWR key
+   */
+  const authFailureCountByKey = useRef<{ [key: string]: number }>({})
+
+  /**
+   * Ref to control whether a critical logout was triggered, to avoid multiple
+   */
+  const isCriticalLogoutDispatched = useRef(false)
+
   const { dispatchEvent: dispatchEventPaymentRequired } = useEventListener(
     '@devopness-402-API-Error'
   )
@@ -61,45 +51,213 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   const { dispatchEvent: dispatchEventServerError } = useEventListener(
     '@devopness-500-API-Error'
   )
-  const { profile } = useProfile()
-  const { cache, mutate } = useSWRConfig()
-  const callCache = cache as CacheHook
 
-  useEffect(() => {
-    if (!profile.data?.id) {
-      callCache.clear()
-    }
+  /**
+   * Predicate function passed to SWR’s `mutate` to target all cached keys.
+   *
+   * SWR calls this function for each key in the cache. Since it always returns `true`,
+   * it effectively selects the entire cache for mutation.
+   *
+   * In this case, it's used to clear all cache entries (without triggering immediate revalidation),
+   * which is especially useful during logout to prevent unnecessary fetches with invalid credentials.
+   */
+  const shouldRevalidateAllKeysPredicate = () => true
+
+  /**
+   * This argument tells SWR not to replace the current cache with any new data.
+   *
+   * By setting it to `undefined`, we’re only invalidating the cache based on the predicate,
+   * without updating it with new values.
+   */
+  const newDataToMutate = undefined
+
+  /**
+   * This argument controls whether SWR should automatically trigger a fetch (revalidation)
+   * for the affected keys immediately after this `mutate` call.
+   *
+   * When set to `false`, it means "do NOT automatically revalidate immediately after this mutation."
+   *
+   * This is crucial on logout, as trying to revalidate immediately would likely result in 401 errors,
+   * since the user is no longer authenticated. We're only clearing the cache, not refetching.
+   */
+  const disableRevalidationImmediately = false
+
+  /**
+   * Helper function to clear all SWR cache entries.
+   */
+  const clearGlobalCache = useCallback(() => {
+    mutate(
+      shouldRevalidateAllKeysPredicate,
+      newDataToMutate,
+      disableRevalidationImmediately
+    )
+    authFailureCountByKey.current = {} // Reset error counter when clearing cache
   }, [
-    !!profile.data?.id,
+    mutate,
   ])
 
-  const clearGlobalCache = () => mutate(() => true, undefined, false)
+  /**
+   * Forces a full logout, clears the cache, and resets internal states.
+   */
+  const performLogout = useCallback(async () => {
+    if (isCriticalLogoutDispatched.current) {
+      return
+    }
+    isCriticalLogoutDispatched.current = true
+
+    // TODO: Add a notification to inform the user about the logout
+    // notifyError('Your session has expired. Please log in again.')
+    /* 
+      When the notification is triggered here a redirect occurs to the login page, which causes
+      the notification to be displayed briefly before the page is reloaded and with this 
+      the user can't see the notification properly.
+      So we need to investigate a better way to handle this notification
+    */
+
+    await logout()
+    clearGlobalCache()
+    isCriticalLogoutDispatched.current = false // Reset after logout is complete
+  }, [
+    logout,
+    clearGlobalCache,
+  ])
+
+  /**
+   * Middleware to proactively update `devopnessApi.accessToken` with the latest Clerk token.
+   * This runs before each SWR fetch, helping to minimize initial 401 errors
+   * by ensuring the API client always has a current token.
+   */
+  const authMiddleware = useCallback(
+    (useSWRNext: any) => (key: any, fetcher: any, config: any) => {
+      const wrappedFetcher = useCallback(
+        async (...args: any[]) => {
+          if (!isLoaded || !isLogged) {
+            return null
+          }
+
+          let currentToken = devopnessApi.accessToken
+
+          if (!currentToken) {
+            try {
+              currentToken = (await getToken()) as string
+              if (currentToken) {
+                devopnessApi.accessToken = currentToken
+              } else {
+                throw new Error('No authentication token available.') // Rethrow error so SWR knows the request failed
+              }
+            } catch (err) {
+              throw err // Rethrow error so SWR knows the request failed
+            }
+          }
+
+          try {
+            const response = await fetcher(...args)
+            // If the request was successful, reset the 401 counter for this key
+            return response
+          } catch (error: any) {
+            throw error
+          }
+        },
+        [
+          isLoaded,
+          isLogged,
+          getToken,
+        ]
+      )
+
+      return useSWRNext(key, wrappedFetcher, config)
+    },
+    [
+      isLoaded,
+      isLogged,
+      getToken,
+    ]
+  )
+
+  /**
+   * Handles 401 (Unauthorized) errors by attempting to refresh the Clerk token.
+   * If successful, it re-triggers the original SWR fetch. If refresh fails, it signs out the user.
+   * @param key The SWR key of the fetch that resulted in a 401 error.
+   */
+  const refreshTokenAndHandleLogout = async (key: string) => {
+    authFailureCountByKey.current[key] =
+      (authFailureCountByKey.current[key] || 0) + 1
+
+    if (authFailureCountByKey.current[key] >= MAX_ATTEMPTS_REFRESH_TOKEN) {
+      await performLogout()
+    }
+
+    if (!isRefreshingToken.current && isLogged) {
+      isRefreshingToken.current = true
+
+      try {
+        const newToken = await getToken()
+
+        if (newToken) {
+          devopnessApi.accessToken = newToken
+
+          mutate(key) // Re-trigger the SWR fetch that failed with 401
+        } else {
+          // If `getToken()` resolves but returns no token, it indicates an unexpected state. Sign out.
+          await performLogout()
+        }
+      } catch (_) {
+        // If `getToken()` throws, it indicates an unexpected state. Sign out.
+        await performLogout()
+      } finally {
+        isRefreshingToken.current = false
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (isLoaded && !isLogged) {
+      clearGlobalCache()
+      isCriticalLogoutDispatched.current = false
+    }
+  }, [
+    isLoaded,
+    isLogged,
+    clearGlobalCache,
+  ])
 
   return {
-    onErrorRetry: (error, key, config, revalidate, { retryCount }) => {
+    onErrorRetry: (error, _key, _config, revalidate, { retryCount }) => {
       if (error.status === 404) return
-      const isRefreshingToken = !!getCookie('is_refreshing_token')
-      if (error.status === 401 && isRefreshingToken && hasRefreshCookie()) {
-        return timeout(() => revalidate({ retryCount }))
+
+      if (error.status === 401) {
+        if (isCriticalLogoutDispatched.current) {
+          return
+        }
+
+        // Let the fetcher handle the refresh and retries.
+        // If the fetcher failed and already forced a logout, there's no need to retry here.
+        // If the fetcher just tried to refresh and returned a 401, SWR will retry.
+        // To avoid loops, `MAX_ATTEMPTS_REFRESH_TOKEN` in the fetcher is key.
+        // You can add a small delay here if you want to give the token time to be updated in devopnessApi.
+        if (retryCount >= 1) return // Allow 1 retry after an initial 401
+
+        setTimeout(() => revalidate({ retryCount }), 500)
+        return
       }
 
-      if (retryCount >= 20) return
-      if (!hasRefreshCookie()) return
+      // For other errors, retry up to 3 times with a delay
+      if (retryCount >= 3) return
 
       setTimeout(() => revalidate({ retryCount }), 1000)
     },
+
     use: [
-      (useSWRNext) => (key, fetcher, config) => {
-        const accessToken = getCookie('access_token')
-        setNewApiAccessToken(accessToken)
-        const swr = useSWRNext(key, fetcher, config)
-        return swr
-      },
+      authMiddleware,
     ],
-    onError: ({ status, message }) => {
-      switch (status) {
+
+    onError: async (error, key) => {
+      switch (error.status) {
+        case 401:
+          await refreshTokenAndHandleLogout(key)
+          break
         case 402:
-          return dispatchEventPaymentRequired({ message })
+          return dispatchEventPaymentRequired({ message: error.message })
         case 403:
           return dispatchEventUnauthorized()
         case 404:
@@ -108,39 +266,6 @@ export const useGlobalConfig: UseGlobalConfig = () => {
           return dispatchEventServerError()
         default:
           break
-      }
-
-      const setIsRefreshingToken = (isRefreshingToken: boolean) => {
-        setCookie(
-          'is_refreshing_token',
-          isRefreshingToken ? isRefreshingToken.toString() : ''
-        )
-      }
-
-      if (!hasRefreshCookie()) {
-        deleteCookies()
-        setIsLogged(false)
-        logout()
-        resetState()
-        clearGlobalCache()
-      }
-
-      const isUnauthenticated = status === 401
-
-      if (isUnauthenticated && !getCookie('is_refreshing_token')) {
-        setIsRefreshingToken(true)
-        refreshHandler()
-          .then(({ data }) => {
-            cookieHandler(data)
-            setIsRefreshingToken(false)
-            setCookie('is_refreshing_token', '')
-          })
-          .catch(() => {
-            setIsRefreshingToken(false)
-            deleteCookies()
-            resetState()
-            clearGlobalCache()
-          })
       }
     },
   }

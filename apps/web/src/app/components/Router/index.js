@@ -1,9 +1,15 @@
-import React, { Suspense } from 'react'
+import React, { Suspense, useEffect, useRef } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 
-import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
+import {
+  Router as ReachRouter,
+  Redirect,
+  useLocation,
+  useParams,
+} from '@reach/router'
 import PropTypes from 'prop-types'
 import { SWRConfig } from 'swr'
+import { useAuth } from 'src/services/clerk/auth'
 
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
@@ -43,14 +49,14 @@ import { Subnet } from 'src/pages/Subnets'
 import Teams from 'src/pages/Teams'
 import Variables from 'src/pages/Variables'
 import VirtualHost from 'src/pages/VirtualHost'
-import { useAuth } from 'src/redux/auth'
-import { LogoutType } from 'src/redux/auth/reducer'
 import { useRoutes } from 'src/redux/routes'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
+import { setCookie, getCookie } from 'src/helpers/cookie'
+import { get } from 'lodash'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -66,8 +72,6 @@ const RouteWrapperProps = {
 const PUBLIC_ROUTES = [
   { component: Account.Login, path: 'signin' },
   { component: Account.SignUp, path: 'signup' },
-  { component: Account.ForgotPassword, path: 'forgot-password' },
-  { component: Account.AccountVerify, path: 'account/verify' },
 ]
 
 const trackPageView = (pageName) => {
@@ -81,7 +85,7 @@ const trackPageView = (pageName) => {
 }
 
 function App({ children, location }) {
-  const { isLogged } = useAuth()
+  const { isLogged, isLoaded } = useAuth()
   const values = useGlobalConfig()
 
   const isPrivateRoute =
@@ -89,8 +93,6 @@ function App({ children, location }) {
       `^/(${PUBLIC_ROUTES.map(({ path }) => path).join('|')})/?$`
     ).test(location.pathname) === false
 
-  // This `App` method is called multiple times for each route, should be
-  // called only once(?)
   trackPageView(location.pathname)
 
   return (
@@ -110,24 +112,22 @@ function App({ children, location }) {
 function PublicRouteWrapper({ as: Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
   const { isLogged } = useAuth()
-  const isVerifyAccount = location.pathname.includes('account/verify')
-  if (isLogged && !isVerifyAccount) {
-    const previousPathname = props.location.state?.previous_pathname
-    const previousSearch = props.location.state?.previous_search
-    const redirectTo =
-      props.location.state?.redirect_to ||
-      previousPathname ||
-      previousSearch ||
-      '/'
-    if (redirectTo) {
-      return (
-        <Redirect
-          noThrow
-          to={redirectTo}
-          location={{ search: previousSearch }}
-        />
-      )
-    }
+
+  if (isLogged) {
+    /**
+     * By default after logging into the web app, users are redirected to the home page (`/`)
+     * The exception is when user try to access a private route, is redirected to the login
+     * page and after login, is redirected back to the desired private route. This specific
+     * case is not handled here, but handled by `ClerkSignIn` >  `fallback` URL
+     */
+    const redirectTo = '/'
+
+    return (
+      <Redirect
+        noThrow
+        to={redirectTo}
+      />
+    )
   }
 
   return (
@@ -165,28 +165,44 @@ function RouteWrapper({ Component, fallback, ...props }) {
 
 function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
-  const { isLogged, previousLogoutType } = useAuth()
+  const { isLogged, isLoaded } = useAuth()
+
+  const currentPath = location.pathname + location.search
+
+  /**
+   * We only update currentPath if the route being visited is not the
+   * default landing page for logged in users.
+   *
+   * Reason:
+   * Currently the web app usually redirects user from the last visited
+   * route to `/projects` and only after that the user is logged out.
+   *
+   * To prevent replace the `redirect_path` cookie that keeps the
+   * path of the actual last page visited by users before log out, we
+   * ignore the default route here.
+   */
+  const isDefaultRoute =
+    currentPath === '/projects' || currentPath === '/projects/'
+
+  /**
+   * Prevents sensitive data (e.g. session token in `__clerk_handshake`)
+   * from being exposed in the `redirect_path` cookie
+   */
+  const containsClerkHandshake = currentPath.includes('__clerk_handshake')
+
+  if (!isDefaultRoute && !containsClerkHandshake) {
+    setCookie('redirect_path', currentPath, 1)
+  }
+
+  if (!isLoaded) {
+    return fallbackComponent
+  }
 
   if (!isLogged) {
-    /*
-      If the user initiated the previous logout, then PublicRouteWrapper will redirect him
-      to "/projects" upon new login instead of sending him back to the last accessed in-app URL,
-      that is what happens when the user is forcibly logged out
-     */
-    const redirectTo =
-      previousLogoutType === LogoutType.UserInitiated
-        ? { redirect_to: '/projects' }
-        : {}
     return (
       <Redirect
         noThrow
         to="/signin"
-        state={{
-          previous_href: props.location.href,
-          previous_pathname: props.location.pathname,
-          previous_search: props.location.search,
-          ...redirectTo,
-        }}
         location={{ search: '' }}
         replace
       />

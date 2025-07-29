@@ -13,7 +13,6 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from 'src/helpers/cookie'
-import { setIsLogged } from 'src/redux/auth/constants'
 import { resetState } from 'src/redux/constants'
 
 const BASE_URL = process.env.DEVOPNESS_URL_API
@@ -48,10 +47,6 @@ const handleApiMutate = async <Success, Error>(
   }
 }
 
-const setApiAccessToken = (newToken: string) => {
-  devopnessApi.accessToken = newToken
-}
-
 const refreshHandler = () => {
   const options: SdkModels.UserRefreshToken = {
     refresh_token: getCookie(COOKIE_REFRESH_KEY),
@@ -78,10 +73,6 @@ function handleApiResponse<T>(
     handleResponse: (response: ApiResponse<T>) => response?.data,
   } as HandleApiResponseOptions<T>
 ): Observable<ApiResponse<T>> {
-  const accessToken = getCookie('access_token')
-
-  setApiAccessToken(accessToken)
-
   // returns the result of the promise if no process callback is informed
   if (!(callbackSuccess && callbackError)) {
     return from(promise())
@@ -124,11 +115,7 @@ function errorControl<T>(
     case 401:
       if (!hasRefreshCookie() && !getIsRefreshingToken()) {
         deleteCookies()
-        return of(
-          callbackError(error),
-          resetState(),
-          setIsLogged({ isLogged: false })
-        )
+        return of(callbackError(error), resetState())
       } else {
         if (getIsRefreshingToken()) {
           setTimeout(retryGetToken, timeoutRequest)
@@ -145,11 +132,7 @@ function errorControl<T>(
           catchError((error: SdkExceptions.ApiError<T>) => {
             setCookie('is_refreshing_token', '')
             deleteCookies()
-            return of(
-              callbackError(error),
-              resetState(),
-              setIsLogged({ isLogged: false })
-            )
+            return of(callbackError(error), resetState())
           })
         )
       }
@@ -249,11 +232,5 @@ function errorControl<T>(
 }
 
 export type { HandleApiResponseOptions }
-export {
-  setApiAccessToken,
-  handleApiResponse,
-  refreshHandler,
-  handleApiMutate,
-  BASE_URL,
-}
+export { handleApiResponse, refreshHandler, handleApiMutate, BASE_URL }
 export default devopnessApi

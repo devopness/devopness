@@ -12,6 +12,7 @@ const envVariables = z.object({
   ANALYTICS_SEGMENT_WRITE_KEY: z.string().optional(),
   PRODUCT_FRUITS_WORKSPACE_ID: z.string().optional(),
   PRODUCT_FRUITS_CHECKLIST_ID: z.string().optional(),
+  CLERK_PUBLISHABLE_KEY: z.string(),
 })
 
 const shouldSkipValidation =

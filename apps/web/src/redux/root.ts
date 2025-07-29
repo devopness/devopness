@@ -11,7 +11,6 @@ import * as configFiles from '../redux/configuration-files'
 import * as network from '../redux/network'
 import * as routes from '../redux/routes'
 import * as teams from '../redux/teams'
-import * as auth from './auth'
 import { RESET_STATE } from './constants'
 import * as environments from './environments'
 import * as log from './log'
@@ -23,7 +22,6 @@ import * as cronJobs from 'src/redux/cron-jobs'
 
 // Initial State
 export const initialState: InitialStateRoot = {
-  auth: auth.initialState,
   projects: projects.initialState,
   environments: environments.initialState,
   servers: servers.initialState,
@@ -44,7 +42,6 @@ export const initialState: InitialStateRoot = {
 
 // Reducers
 const combinedReducer = combineReducers({
-  auth: auth.reducer,
   projects: projects.reducer,
   environments: environments.reducer,
   servers: servers.reducer,
@@ -73,7 +70,6 @@ export const rootReducer = (state: any = initialState, action: any) => {
 
 // Epics
 export const rootEpic = combineEpics(
-  auth.epics,
   projects.epics,
   environments.epics,
   servers.epics,

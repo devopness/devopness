@@ -1,63 +1,42 @@
-import { Link as LinkReachRouter } from '@reach/router'
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
-import { getFont, getColor, getPropsBackground } from '../../../helpers/theme'
+export const Main = styled.main`
+  display: grid;
+  grid-template-columns: 1fr;
+  height: 100vh;
 
-export const MainContainer = styled.div`
-  overflow: hidden;
+  @media (min-width: 960px) {
+    grid-template-columns: 0.5fr 1fr;
+  }
+`
 
-  & h5 {
-    @media (max-height: 768px) {
-      padding: 20px 15%;
+export const CoverBlock = styled.div`
+  display: none;
+
+  @media (min-width: 960px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+
+    img.starship {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
     }
   }
 `
 
-export const Switch = styled.div`
-  position: relative;
-  display: flex;
+export const FormBlock = styled.div`
+  background-color: white;
+  display: grid;
+  align-items: center;
   justify-content: center;
-  align-self: end;
-  max-width: 100%;
-  max-height: 100%;
-  background-color: ${getPropsBackground()};
 `
 
-export const ContainerForm = styled.div`
-  display: grid;
-  align-items: center;
-  height: 100%;
-`
-
-export const Link = styled(LinkReachRouter)`
-  cursor: pointer;
-  color: ${getColor('purple.800')};
-  font-family: ${getFont('roboto')};
-  font-size: 13px;
-  font-weight: bold;
-  text-decoration: none;
-  letter-spacing: 0;
-  padding-bottom: 10px;
-
-  &:hover,
-  &:focus {
-    color: ${getColor('blue.800')};
-  }
-`
-
-export const GridButtons = styled.div`
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-column-gap: 30px;
-  align-items: center;
-`
-
-export const LeftButton = styled.div`
-  grid-column: 1 / 4;
-  grid-row: 1 / 2;
-`
-
-export const RightButton = styled.div`
-  grid-column: 6 / 7;
-  grid-row: 1 / 2;
+export const FormContent = styled.div`
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
 `

@@ -11,9 +11,16 @@ import { BannerErrorBoundary } from './BannerErrorBoundary'
 import { BannerNotFound } from './BannerNotFound'
 import { BannerServerError } from './BannerServerError'
 import { BannerUpgradePlan } from './BannerUpgradePlan'
-import { GridPrivatePages, Nav, PageContainer, Footer, Img, AvatarContainer } from './styled'
+import {
+  GridPrivatePages,
+  Nav,
+  PageContainer,
+  Footer,
+  Img,
+  AvatarContainer,
+} from './styled'
 import { useActions } from 'src/app/redux/actions'
-import { useProfile } from 'src/app/redux/profile'
+import { useUser } from 'src/services/hooks/user/user'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import Button from 'src/components/Button'
@@ -40,6 +47,7 @@ import { useRoutes } from 'src/redux/routes'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 import Header from '../../components/Header'
+import { mutate } from 'swr'
 
 interface PrivatePageProps {}
 
@@ -113,7 +121,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
     shouldFetch: isDefined(params?.environmentId),
   })
   const { isPolling, startPolling, stopPolling } = useActions()
-  const { profile, fetchProfile } = useProfile()
+  const { user, isValidating } = useUser()
   /** call old breadcrumb hook while transitioning to the new pattern
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
    */
@@ -159,8 +167,12 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
     const page = (children as any).props?.location.pathname
     Analytics.trackPageView(page)
 
-    if (!profile.data) {
-      fetchProfile()
+    if (!user && !isValidating) {
+      // If user data isn't available on the first try and no request is currently happening,
+      // we ask SWR to re-fetch the data by passing the 'users/current' key.
+      // This is the key tied to the useUser hook’s fetcher, so calling mutate with it
+      // tells SWR to try again to get the current user info.
+      mutate('users/current')
     }
 
     if (!isPolling) {
@@ -192,7 +204,11 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           <Avatar />
         </AvatarContainer>
         <Header
-          currentCrumb={currentBreadcrumb.meta.breadcrumbs[currentBreadcrumb.meta.breadcrumbs.length - 1]}
+          currentCrumb={
+            currentBreadcrumb.meta.breadcrumbs[
+              currentBreadcrumb.meta.breadcrumbs.length - 1
+            ]
+          }
           colorTheme={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
         />
         <Submenu

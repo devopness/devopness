@@ -1,4 +1,3 @@
-import type { InitialStateAuth } from './auth/reducer'
 import type { InitialStateConfigFiles } from './configuration-files/reducer'
 import type { InitialStateEnvironment } from './environments/reducer'
 import type { InitialStateLog } from './log/reducer'
@@ -26,7 +25,6 @@ export interface GenericDataList<T> {
 }
 
 export interface InitialStateRoot {
-  auth: InitialStateAuth
   projects: any
   environments: InitialStateEnvironment
   servers: InitialStateServers
