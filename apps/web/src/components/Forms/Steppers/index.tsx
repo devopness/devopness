@@ -221,7 +221,16 @@ function StepForm<T extends FieldValues>({
   ])
 
   const getStepFields = () => {
-    const { validateFields }: StepperDataProps<T> = steppersData[stepCurrent]
+    const currentStepData = steppersData[stepCurrent]
+    // This check is necessary to prevent a TypeError if the step data is unexpectedly undefined.
+    // This can happen if 'steppersData' changes structure (e.g., a step is removed)
+    // while 'stepCurrent' still points to an old, now invalid, index.
+    // Returning an empty array ensures the form validation process continues safely.
+    if (!currentStepData) {
+      return []
+    }
+
+    const { validateFields }: StepperDataProps<T> = currentStepData
 
     const stepFields: any[] = validateFields.filter((fieldName) =>
       fieldList.includes(fieldName)
