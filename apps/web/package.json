@@ -46,7 +46,7 @@
     "cidr-tools": "^6.4.2",
     "clsx": "^2.1.1",
     "dotenv-cli": "^8.0.0",
-    "framer-motion": "^12.12.1",
+    "framer-motion": "^12.23.12",
     "is-cidr": "^5.1.1",
     "lodash": "^4.17.15",
     "material-ui-popup-state": "^5.3.6",

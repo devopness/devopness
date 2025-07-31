@@ -2,7 +2,7 @@ import React, { memo, useCallback, useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown } from '@devopness/ui-react'
-import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
+import { motion, AnimatePresence, useIsPresent, Variants } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import type { RenderedCrumbProps } from '..'
@@ -67,7 +67,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
     crumbValue,
   ])
 
-  const containerAnimationVariants = {
+  const containerAnimationVariants: Variants = {
     hidden: {
       scale: 0.5,
       x: `-${(index + 1) * 100}%`,
@@ -85,7 +85,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
         stiffness: 250,
         damping: 22,
         delay: 0.15 * crumbValue.queue,
-      } as any,
+      },
     },
     hide: {
       scale: 0.5,
@@ -108,7 +108,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
 
   const contentAnimation = isPresent ? 'show' : animationHide
 
-  const contentIconAnimationVariants = {
+  const contentIconAnimationVariants: Variants = {
     hidden: {
       opacity: 0,
     },
@@ -126,7 +126,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
     },
   }
 
-  const contentLabelAnimationVariants = {
+  const contentLabelAnimationVariants: Variants = {
     hidden: {
       opacity: 0,
     },

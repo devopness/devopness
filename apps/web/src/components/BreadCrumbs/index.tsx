@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, Variants } from 'framer-motion'
 
 import Crumb from './Crumb'
 import type { ImageThemes } from './CrumbImage'
@@ -67,7 +67,7 @@ const handleCrumbList = (crumbs: RenderedCrumbProps[]) =>
     />
   ))
 
-const borderVariants = {
+const borderVariants: Variants = {
   hidden: {
     x: '-100%',
   },
@@ -89,7 +89,7 @@ const borderVariants = {
   },
 }
 
-const backgroundVariants = {
+const backgroundVariants: Variants = {
   hidden: {
     x: '-100%',
   },
