@@ -107,9 +107,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
     // TODO: Add a notification to inform the user about the logout
     // notifyError('Your session has expired. Please log in again.')
-    /* 
+    /*
       When the notification is triggered here a redirect occurs to the login page, which causes
-      the notification to be displayed briefly before the page is reloaded and with this 
+      the notification to be displayed briefly before the page is reloaded and with this
       the user can't see the notification properly.
       So we need to investigate a better way to handle this notification
     */
@@ -195,6 +195,8 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
         if (newToken) {
           devopnessApi.accessToken = newToken
+
+          authFailureCountByKey.current = {} // Reset error counter after successful refresh
 
           mutate(key) // Re-trigger the SWR fetch that failed with 401
         } else {
