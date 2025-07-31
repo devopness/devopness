@@ -35,5 +35,6 @@ export const useAuth = () => {
     user,
     getToken,
     logout: signOut,
+    token: devopnessApi.accessToken,
   }
 }

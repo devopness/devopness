@@ -57,6 +57,7 @@ import int from 'src/utils/int'
 import { getResourceName } from 'src/utils/resourceType'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import { breadcrumb as oauthAuthorizeBreadcrumbs } from 'src/hooks/breadcrumb/oauthAuthorize'
 
 const useBreadcrumbGeneration = () => {
   const {
@@ -137,6 +138,7 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   environmentBreadcrumbs,
   roleBreadcrumbs,
   teamBreadcrumbs,
+  oauthAuthorizeBreadcrumbs,
   environmentResourceTypePluralOptions
     .map((resourceTypePlural) =>
       createBreadcrumbForResourceType(resourceTypePlural)

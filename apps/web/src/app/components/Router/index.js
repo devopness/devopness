@@ -34,6 +34,7 @@ import Environments from 'src/pages/Environments'
 import EnvironmentTeams from 'src/pages/Environments/Teams'
 import NetworkRules from 'src/pages/NetworkRules'
 import { Networks } from 'src/pages/Networks'
+import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import BillingAndPlans from 'src/pages/Profile/BillingAndPlans'
@@ -231,6 +232,21 @@ function Router() {
               key={path}
             />
           ))}
+
+          <PrivateRouteWrapper
+            as={PublicWrapper}
+            path="oauth"
+          >
+            <RouteWrapper
+              path="authorize"
+              Component={OAuth.Authorize}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+          </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
             as={PublicWrapper}
