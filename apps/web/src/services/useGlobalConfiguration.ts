@@ -135,20 +135,13 @@ export const useGlobalConfig: UseGlobalConfig = () => {
             return null
           }
 
-          let currentToken = devopnessApi.accessToken
+          const currentToken = await getToken()
 
           if (!currentToken) {
-            try {
-              currentToken = (await getToken()) as string
-              if (currentToken) {
-                devopnessApi.accessToken = currentToken
-              } else {
-                throw new Error('No authentication token available.') // Rethrow error so SWR knows the request failed
-              }
-            } catch (err) {
-              throw err // Rethrow error so SWR knows the request failed
-            }
+            throw new Error('No authentication token available.')
           }
+
+          devopnessApi.accessToken = currentToken
 
           try {
             const response = await fetcher(...args)
