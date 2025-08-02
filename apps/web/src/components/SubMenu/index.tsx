@@ -10,7 +10,13 @@ import { DesktopButtons } from './DesktopButton'
 import { MobileButton } from './MobileButton'
 import type { NavigateOptionProps } from './Navigate'
 import Navigate from './Navigate'
-import { Container, NavigateWrapper, WrapperDiv, ContainerIcon } from './styled'
+import {
+  Container,
+  NavigateWrapper,
+  WrapperDiv,
+  ContainerIcon,
+  DropdownSubmenuActions,
+} from './styled'
 import type { ButtonProps } from 'src/components/Button'
 import Button, { ButtonType } from 'src/components/Button'
 import type { HelpCenter } from 'src/components/HelpCenter'
@@ -346,7 +352,7 @@ function ActionButtons({
               isDefined(navigateButtons.actions.errors) ? 'not-allowed' : 'auto'
             }
           >
-            <Dropdown
+            <DropdownSubmenuActions
               id="dropdown_submenu_actions"
               label="actions"
               anchorType="button"
@@ -374,7 +380,7 @@ function ActionButtons({
                   ...navigateButtons.actions.operations.map(
                     ({ name, label, ...operation }) => ({
                       url: navigateUrl(name),
-                      label: label?.toUpperCase(),
+                      label: label,
                       linkProps: {
                         hideExternalUrlIcon: true,
                         target: '_self' as const,
@@ -383,7 +389,7 @@ function ActionButtons({
                     })
                   ),
                   {
-                    label: 'VIEW PREVIOUS ACTIONS',
+                    label: 'View previous actions',
                     brokenSequence: true,
                     linkProps: {
                       hideExternalUrlIcon: true,
@@ -454,7 +460,7 @@ function CrudButtons({
               [
                 {
                   key: 'archive',
-                  label: 'ARCHIVE',
+                  label: 'Archive',
                   brokenSequence: true,
                   color: 'red.500',
                   linkProps: {
@@ -465,7 +471,7 @@ function CrudButtons({
                 },
                 {
                   key: 'unarchive',
-                  label: 'UNARCHIVE',
+                  label: 'Unarchive',
                   brokenSequence: true,
                   color: 'red.500',
                   linkProps: {

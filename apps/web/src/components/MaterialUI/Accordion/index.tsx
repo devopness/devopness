@@ -39,7 +39,7 @@ export default function AccordionExpand({
           fontSize: '13px',
         }}
       >
-        {label.toUpperCase()}
+        {label}
       </span>
     </StyledAccordionSummary>
   )
@@ -73,11 +73,6 @@ export default function AccordionExpand({
                   }
                 }}
               >
-                {option.badge && (
-                  <ContentBadge bgColor={option.color}>
-                    {option.label?.[0]}
-                  </ContentBadge>
-                )}
                 {option.label && (
                   <Tooltip title={option.label}>
                     <Text
@@ -87,7 +82,7 @@ export default function AccordionExpand({
                       }}
                       color={option.color}
                     >
-                      {option.label.toUpperCase()}
+                      {option.label}
                     </Text>
                   </Tooltip>
                 )}

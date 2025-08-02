@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { getColor, getFont } from '../../helpers/theme'
+import { Dropdown } from '@devopness/ui-react'
 
 interface WrapperDivProps {
   cursor: 'not-allowed' | 'auto'
@@ -16,7 +17,6 @@ export const Container = styled.div`
   min-height: 42px;
   padding: 0 30px;
   box-sizing: border-box;
-
 
   @media (max-width: 640px) {
     display: flex;
@@ -92,5 +92,11 @@ export const ContainerIcon = styled.div`
 
   @media (min-width: 600px) {
     display: none;
+  }
+`
+
+export const DropdownSubmenuActions = styled(Dropdown)`
+  div#dropdown_submenu_actions {
+    width: 300px;
   }
 `
