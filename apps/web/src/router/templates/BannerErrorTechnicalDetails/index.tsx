@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { Link } from '@devopness/ui-react'
+import { TruncatedLink } from './styled'
 
 import { formatTimestamp } from 'src/utils/timeFormatters'
 
@@ -36,17 +37,9 @@ function BannerErrorTechnicalDetails({
       <ul>
         <li>
           URL:{' '}
-          <Link
-            to={window.location.href}
-            style={{
-              fontSize: '1.25rem',
-              lineHeight: '1.75rem',
-              display: 'inline',
-              marginRight: 0,
-            }}
-          >
+          <TruncatedLink to={window.location.href}>
             {window.location.href}
-          </Link>
+          </TruncatedLink>
         </li>
         <li>Date and time: {formatTimestamp(timestamp)}</li>
       </ul>

@@ -145,7 +145,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
           try {
             const response = await fetcher(...args)
-            // If the request was successful, reset the 401 counter for this key
+
             return response
           } catch (error: any) {
             throw error
@@ -204,6 +204,51 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       }
     }
   }
+
+  /**
+   * This useEffect hook sets up a background process to proactively refresh the Clerk session token.
+   *
+   * The getToken() function is called every 55 seconds to ensure the token remains valid and
+   * the user's session stays active, even if no API requests are being made. This prevents
+   * the token from expiring and avoids a stream of 401 Unauthorized errors on subsequent requests.
+   *
+   * This approach complements the authMiddleware, which handles token retrieval immediately before
+   * each SWR fetch, ensuring the application is always using a fresh token.
+   */
+  useEffect(() => {
+    if (!isLoaded || !isLogged) {
+      return
+    }
+
+    const renewTokenAndLogTime = async () => {
+      try {
+        const token = await getToken({ skipCache: true })
+        if (token) {
+          devopnessApi.accessToken = token
+        }
+      } finally {
+        // Re-schedule the next token refresh
+        scheduleRenew()
+      }
+    }
+
+    const scheduleRenew = () => {
+      const timerId = setTimeout(renewTokenAndLogTime, 55 * 1000)
+      return timerId
+    }
+
+    // Schedule the first token refresh
+    const timerId = scheduleRenew()
+
+    // Clear the timer when the component unmounts
+    return () => {
+      clearTimeout(timerId)
+    }
+  }, [
+    isLoaded,
+    isLogged,
+    getToken,
+  ])
 
   useEffect(() => {
     if (isLoaded && !isLogged) {
