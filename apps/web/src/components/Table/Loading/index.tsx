@@ -7,7 +7,7 @@ import {
   ButtonWrapper,
   LoadingWrapper,
 } from './styled'
-import Skeleton from 'src/components/Skeleton'
+import { Skeleton } from '@devopness/ui-react'
 
 export enum RowVariation {
   TWO_BUTTONS_EFFECT = 'TWO_BUTTONS_EFFECT',

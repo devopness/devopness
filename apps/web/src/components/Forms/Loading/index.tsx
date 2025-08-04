@@ -7,7 +7,7 @@ import {
   Line,
   WrapperButton,
 } from './styled'
-import Skeleton from 'src/components/Skeleton'
+import { Skeleton } from '@devopness/ui-react'
 
 interface LoadingProps {
   ariaLabel?: string

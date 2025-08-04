@@ -10,7 +10,7 @@ import {
   StyledResourceName,
 } from './CardContent.styled'
 import Link from 'src/components/Link'
-import Skeleton from 'src/components/Skeleton'
+import { Skeleton } from '@devopness/ui-react'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -228,7 +228,9 @@ function AddResource({
             disabled={isDefined(userPermissionsErrors)}
             style={{
               alignItems: 'start',
-              cursor: isDefined(userPermissionsErrors) ? 'not-allowed' : 'pointer',
+              cursor: isDefined(userPermissionsErrors)
+                ? 'not-allowed'
+                : 'pointer',
               fontSize: '0.813rem',
               height: 'auto',
             }}

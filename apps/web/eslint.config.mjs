@@ -76,6 +76,7 @@ export default tseslint.config(
                 'src/components/Pagination',
                 'src/components/ErrorMessage',
                 'src/components/Dropdown',
+                'src/components/Skeleton',
               ],
               message: 'Please use @devopness/ui-react instead.',
             },

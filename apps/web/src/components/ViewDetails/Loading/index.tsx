@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { Container, Section, Row } from './styled'
-import Skeleton from 'src/components/Skeleton'
+import { Skeleton } from '@devopness/ui-react'
 
 function ViewDetailsLoading() {
   return (
