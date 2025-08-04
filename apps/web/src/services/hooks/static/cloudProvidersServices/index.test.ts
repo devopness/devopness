@@ -41,19 +41,35 @@ describe('useStaticCloudProvidersServices', () => {
         expectedData: cloudProviderServiceCodeDigitalOceanResponseMock,
       },
     ]
+
   describe.each(cloudProviderServiceCodeTestVariations)(
     'when "cloudProviderServiceCode" is "$cloudProviderServiceCode"',
     ({ cloudProviderServiceCode, expectedData }) => {
       it('should return data correctly', async () => {
-        const someKeyToForceReFetch = faker.word.words()
-        const { result, waitForNextUpdate } = renderHook(() =>
-          useStaticCloudProviderServices(
-            cloudProviderServiceCode,
-            someKeyToForceReFetch
+        // To ensure test isolation and reliability, a specific mock handler is defined for this test.
+        // This approach prevents contamination from other test cases, guaranteeing that the API call
+        // receives the expected successful response.
+        server.use(
+          rest.get(
+            path.join(
+              BASE_URL,
+              BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS
+            ),
+            (_, res, ctx) => {
+              return res(ctx.json(expectedData))
+            }
           )
         )
 
-        expect(result.current.data?.data).toBeUndefined()
+        const someKeyToForceReFetch = faker.word.words()
+        const { result, waitForNextUpdate } = renderHook(() => {
+          return useStaticCloudProviderServices(
+            cloudProviderServiceCode,
+            someKeyToForceReFetch
+          )
+        })
+
+        expect(result.current.data).toBeUndefined()
         expect(result.current.isLoading).toBeTruthy()
         expect(result.current.isError).toBeFalsy()
 
@@ -80,7 +96,6 @@ describe('useStaticCloudProvidersServices', () => {
         )
 
         const someKeyToForceReFetch = faker.word.words()
-
         const { result, waitForNextUpdate } = renderHook(() =>
           useStaticCloudProviderServices(
             cloudProviderServiceCode,

@@ -30,6 +30,7 @@ describe('useTeamInvitation', () => {
     }
 
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -55,6 +56,7 @@ describe('useTeamInvitation', () => {
     }
 
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,
@@ -75,6 +77,7 @@ describe('useTeamInvitation', () => {
 
   it('should handle loading state', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,

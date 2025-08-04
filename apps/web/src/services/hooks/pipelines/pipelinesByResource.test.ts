@@ -36,6 +36,7 @@ describe('usePipelinesByResource', () => {
 
   it('should return pipelines data successfully', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -55,6 +56,7 @@ describe('usePipelinesByResource', () => {
 
   it('should handle addPipelineAction', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -75,6 +77,7 @@ describe('usePipelinesByResource', () => {
 
   it('should not fetch when required parameters are missing', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,

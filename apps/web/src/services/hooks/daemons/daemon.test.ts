@@ -6,6 +6,7 @@ import useSWR from 'swr'
 import { ReduxProviderWrapper } from '../../../../tests/custom-render'
 import devopnessApi from '../../devopness/api'
 import { useDaemon } from './daemon'
+import tr from 'zod/v4/locales/tr.cjs'
 
 jest.mock('src/services/devopness/api')
 jest.mock('swr')
@@ -16,6 +17,7 @@ const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
 describe('Daemon', () => {
   it('should be able to return a daemon', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -40,6 +42,7 @@ describe('Daemon', () => {
 
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       mutate: jest.fn(),
       isValidating: false,
       error: {
@@ -62,6 +65,7 @@ describe('Daemon', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,
@@ -80,6 +84,7 @@ describe('Daemon', () => {
 
   it('should not be able to return data without id', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,
@@ -100,6 +105,7 @@ describe('Daemon', () => {
 
   it('should be able to create a daemon', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -135,12 +141,8 @@ describe('Daemon', () => {
       )
     )
 
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledTimes(1)
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledWith(1, {
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toBeCalledTimes(1)
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toBeCalledWith(1, {
       name: 'Daemon',
       command: 'Command',
       process_count: 1,
@@ -153,6 +155,7 @@ describe('Daemon', () => {
 
   it('should not be able to create a daemon', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -163,13 +166,11 @@ describe('Daemon', () => {
         },
       },
     })
-    devopnessApiMock.daemons.addEnvironmentDaemon.mockRejectedValue(
-      {
-        status: 501,
-        success: false,
-        message: 'Server Error',
-      }
-    )
+    devopnessApiMock.daemons.addEnvironmentDaemon.mockRejectedValue({
+      status: 501,
+      success: false,
+      message: 'Server Error',
+    })
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
     const { result: daemon } = renderHook(() => useDaemon(1), {
@@ -190,12 +191,8 @@ describe('Daemon', () => {
       )
     )
 
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledTimes(1)
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledWith(1, {
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toBeCalledTimes(1)
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toBeCalledWith(1, {
       name: 'Daemon',
       command: 'Command',
       process_count: 1,
@@ -208,6 +205,7 @@ describe('Daemon', () => {
 
   it('should be able to update a daemon', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -258,6 +256,7 @@ describe('Daemon', () => {
 
   it('should not be able to update a daemon', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,

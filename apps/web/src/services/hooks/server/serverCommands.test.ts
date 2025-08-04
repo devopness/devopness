@@ -35,6 +35,7 @@ describe('useServerCommands', () => {
   describe('successful scenarios', () => {
     it('should return data correctly when serverId is provided', () => {
       useSWRMock.mockReturnValue({
+        isLoading: false,
         isValidating: false,
         mutate: jest.fn(),
         error: undefined,
@@ -80,6 +81,7 @@ describe('useServerCommands', () => {
       }
 
       useSWRMock.mockReturnValue({
+        isLoading: false,
         mutate: jest.fn(),
         isValidating: false,
         error: errorMock,
@@ -112,6 +114,7 @@ describe('useServerCommands', () => {
   describe('loading states', () => {
     it('should return loading state while fetching data', () => {
       useSWRMock.mockReturnValue({
+        isLoading: true,
         mutate: jest.fn(),
         isValidating: true,
         error: undefined,
@@ -133,6 +136,7 @@ describe('useServerCommands', () => {
   describe('edge cases and configuration', () => {
     it('should not fetch data when serverId is undefined', () => {
       useSWRMock.mockReturnValue({
+        isLoading: true,
         mutate: jest.fn(),
         isValidating: false,
         error: undefined,

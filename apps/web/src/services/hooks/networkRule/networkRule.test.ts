@@ -24,6 +24,7 @@ const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
 describe('Network rules', () => {
   it('should be able to return a network rules', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -50,6 +51,7 @@ describe('Network rules', () => {
 
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       mutate: jest.fn(),
       isValidating: false,
       error: {
@@ -74,6 +76,7 @@ describe('Network rules', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,
@@ -94,6 +97,7 @@ describe('Network rules', () => {
 
   it('should be able to remove a network rules', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -138,6 +142,7 @@ describe('Network rules', () => {
 
   it('should not be able to remove a network rules', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,

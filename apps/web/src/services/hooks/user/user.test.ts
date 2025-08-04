@@ -15,6 +15,7 @@ const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
 describe('User', () => {
   it('should be able to return current user', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -37,6 +38,7 @@ describe('User', () => {
 
   it('should be able to return an error', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       mutate: jest.fn(),
       isValidating: false,
       error: {
@@ -57,6 +59,7 @@ describe('User', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,
@@ -73,6 +76,7 @@ describe('User', () => {
 
   it('should be able to update a user when data is sent correctly', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -120,6 +124,7 @@ describe('User', () => {
 
   it('should NOT be able to update a user when the user is not found in the API', async () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,

@@ -22,6 +22,7 @@ describe('useSshKeys', () => {
 
   it('should return SSH keys data successfully', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -38,6 +39,7 @@ describe('useSshKeys', () => {
 
   it('should not fetch when environmentId is undefined', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,
@@ -54,6 +56,7 @@ describe('useSshKeys', () => {
   it('should handle error state', () => {
     const mockError = { message: 'Failed to fetch', status: 500 }
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,

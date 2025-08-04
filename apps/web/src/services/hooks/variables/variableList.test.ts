@@ -39,6 +39,7 @@ describe('useVariables', () => {
 
   it('should return variables data successfully', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -80,6 +81,7 @@ describe('useVariables', () => {
       isMutating: false,
     })
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -114,6 +116,7 @@ describe('useVariables', () => {
 
   it('should not fetch when required parameters are missing', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,

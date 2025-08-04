@@ -22,6 +22,7 @@ describe('useEnvironments', () => {
 
   it('should return environments data successfully', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -39,6 +40,7 @@ describe('useEnvironments', () => {
 
   it('should handle archived environments', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -65,6 +67,7 @@ describe('useEnvironments', () => {
     }
 
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,

@@ -40,6 +40,7 @@ describe('useCronJob', () => {
 
   it('should return cron job data successfully', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -60,6 +61,7 @@ describe('useCronJob', () => {
     }
 
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,

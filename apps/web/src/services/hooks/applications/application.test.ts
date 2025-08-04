@@ -36,6 +36,7 @@ describe('useApplication', () => {
 
   it('should return application data successfully', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -57,6 +58,7 @@ describe('useApplication', () => {
     }
 
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,
@@ -72,6 +74,7 @@ describe('useApplication', () => {
 
   it('should handle loading state', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,

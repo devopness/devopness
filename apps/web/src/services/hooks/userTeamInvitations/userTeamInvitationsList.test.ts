@@ -26,6 +26,7 @@ describe('useUserTeamInvitations', () => {
 
   it('should return team invitations data successfully', () => {
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -42,6 +43,7 @@ describe('useUserTeamInvitations', () => {
 
   it('should not fetch when shouldFetch is false', () => {
     useSWRMock.mockReturnValue({
+      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,
@@ -58,6 +60,7 @@ describe('useUserTeamInvitations', () => {
   it('should handle error state', () => {
     const mockError = { message: 'Failed to fetch', status: 500 }
     useSWRMock.mockReturnValue({
+      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,
