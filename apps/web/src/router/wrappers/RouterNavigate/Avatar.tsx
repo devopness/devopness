@@ -6,6 +6,7 @@ import type { DropdownOption } from '@devopness/ui-react'
 import { ContentAvatar, InitialLetter } from './styled'
 import useLocation from 'src/hooks/useLocation'
 import { useAuth } from 'src/services/clerk/auth'
+import { Tooltip } from '@devopness/ui-react'
 
 function Avatar() {
   const { user, logout } = useAuth()
@@ -50,7 +51,11 @@ function Avatar() {
         id="breadcrumb-dropdown"
         options={options}
         anchorType="content"
-        content={<InitialLetter>{getProfileNameInitials()}</InitialLetter>}
+        content={
+          <Tooltip title={user?.emailAddresses[0].emailAddress}>
+            <InitialLetter>{getProfileNameInitials()}</InitialLetter>
+          </Tooltip>
+        }
         transformOrigin={{
           vertical: 'top',
           horizontal: 'right',
