@@ -72,7 +72,7 @@
     "react-redux": "^7.1.0",
     "react-select": "^4.2.1",
     "react-table": "^7.8.0",
-    "redux": "^4.0.4",
+    "redux": "^5.0.1",
     "redux-observable": "^1.1.0",
     "rxjs": "^6.5.2",
     "serve": "^14.2.4",
