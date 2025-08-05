@@ -211,6 +211,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
               ...getIndividualActionButtons(navigateUrl, buttonGroupProps),
               ...getIndividualCrudButtons(navigateUrl, buttonGroupProps),
               <HelpButtonWrapper
+                key="help-button"
                 id="simple-popover"
                 ref={ref}
               >

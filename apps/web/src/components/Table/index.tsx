@@ -18,7 +18,7 @@ import {
   TableIndentation,
   TableCellWrapper,
   TableCellValue,
-  ScrollContainer
+  ScrollContainer,
 } from './styled'
 
 type TableProps<T extends object = {}> = TableOptions<T> &
@@ -86,32 +86,47 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
           {...tableInstance.getTableProps()}
         >
           <thead>
-            {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => (
-              <tr {...headerGroup.getHeaderGroupProps()}>
-                {headerGroup.headers.map((headerGroup: HeaderGroup<T>, i) => (
-                  <th
-                    className="translate"
-                    {...headerGroup.getHeaderProps()}
-                    {...(isIndented && i === 0 ? { colSpan: 2 } : {})}
-                  >
-                    <TableCellWrapper alignColumn={headerGroup.alignColumn}>
-                      {headerGroup.render('Header')}
-                    </TableCellWrapper>
-                  </th>
-                ))}
-              </tr>
-            ))}
+            {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => {
+              const { key: headerGroupKey, ...restOfHeaderGroupProps } =
+                headerGroup.getHeaderGroupProps()
+              return (
+                <tr
+                  key={headerGroupKey}
+                  {...restOfHeaderGroupProps}
+                >
+                  {headerGroup.headers.map((header: HeaderGroup<T>, i) => {
+                    const headerProps = header.getHeaderProps()
+                    const { key: headerKey, ...restOfHeaderProps } = headerProps
+
+                    return (
+                      <th
+                        key={headerKey}
+                        className="translate"
+                        {...restOfHeaderProps}
+                        {...(isIndented && i === 0 ? { colSpan: 2 } : {})}
+                      >
+                        <TableCellWrapper alignColumn={header.alignColumn}>
+                          {header.render('Header')}
+                        </TableCellWrapper>
+                      </th>
+                    )
+                  })}
+                </tr>
+              )
+            })}
           </thead>
 
           <tbody {...tableInstance.getTableBodyProps()}>
             {tableInstance.rows.map((row: Row<T>) => {
               tableInstance.prepareRow(row)
-              const rowProps: TableRowProps = row.getRowProps()
+              const { key, ...restOfRowProps } = row.getRowProps()
+
               const isIndentedSubrow =
                 isIndented &&
                 row.original.rowType?.toLocaleLowerCase() === 'subrow'
+
               return (
-                <Fragment key={`fragment-${rowProps.key}`}>
+                <Fragment key={key}>
                   <TableTr
                     lineBackgroundColor={
                       row.original?.fixedLine?.lineBackgroundColor
@@ -124,33 +139,40 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                     disabledRow={row.original?.disabled || props.disabledTable}
                     className={isIndentedSubrow ? 'indented' : ''}
                     alignEndLastColumn={props?.alignEndLastColumn ?? true}
-                    {...rowProps}
+                    {...restOfRowProps}
                   >
                     {isIndentedSubrow ? <TableIndentation /> : null}
-                    {row.cells.map((cell: Cell<T, any>, i) => (
-                      <td
-                        className="translate normal-td"
-                        {...cell.getCellProps()}
-                        {...(isIndented &&
-                        row.original.rowType === 'row' &&
-                        i === 0
-                          ? { colSpan: 2 }
-                          : {})}
-                      >
-                        <TableCellWrapper
-                          alignColumn={cell.column.alignColumn}
-                          className="cell-wrapper"
+
+                    {row.cells.map((cell: Cell<T, any>, i) => {
+                      const { key: cellKey, ...restOfCellProps } =
+                        cell.getCellProps()
+                      return (
+                        <td
+                          key={cellKey}
+                          className="translate normal-td"
+                          {...restOfCellProps}
+                          {...(isIndented &&
+                          row.original.rowType === 'row' &&
+                          i === 0
+                            ? { colSpan: 2 }
+                            : {})}
                         >
-                          <TableCellValue
-                            overflowVisible={props.cellOverflowVisible}
-                            width={props.cellWidth}
+                          <TableCellWrapper
+                            alignColumn={cell.column.alignColumn}
+                            className="cell-wrapper"
                           >
-                            {cell.render('Cell')}
-                          </TableCellValue>
-                        </TableCellWrapper>
-                      </td>
-                    ))}
+                            <TableCellValue
+                              overflowVisible={props.cellOverflowVisible}
+                              width={props.cellWidth}
+                            >
+                              {cell.render('Cell')}
+                            </TableCellValue>
+                          </TableCellWrapper>
+                        </td>
+                      )
+                    })}
                   </TableTr>
+
                   {row.subRows?.length === 0 &&
                     row.isExpanded &&
                     props.customSubRowInjection && (
@@ -159,6 +181,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                         className="expanded-tr"
                       >
                         {isIndented ? <TableIndentation /> : null}
+
                         <td
                           key={`expanded-td-${row.index}`}
                           colSpan={tableInstance.visibleColumns.length}

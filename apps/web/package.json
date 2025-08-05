@@ -29,7 +29,7 @@
     "storybook": "start-storybook -p 6006 -c .storybook",
     "storybook-static-build": "NODE_ENV=production build-storybook -c .storybook -o ./storybook-static",
     "storybook-static-serve": "serve -l 4000 ./storybook-static",
-    "test": "dotenv -e .env -- jest",
+    "test": "TZ=GMT dotenv -e .env -- jest",
     "test:staged": "dotenv -e .env -- jest --findRelatedTests --passWithNoTests --testTimeout=10000",
     "test:watch": "bun run test --watch",
     "tsc-files": "node ./ts-check.js",

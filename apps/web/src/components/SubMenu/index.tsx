@@ -320,6 +320,8 @@ function ActionButtons({
   ...navigateButtons
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> &
   ActionButtonsProps & { styles?: React.CSSProperties }) {
+  const { resourceTypeHumanReadable, ...addProps } = navigateButtons.add ?? {}
+
   return (
     <div
       style={{
@@ -403,9 +405,9 @@ function ActionButtons({
           </WrapperDiv>
         )}
       <GenericSubmenuButton
-        label={`add ${navigateButtons.add?.resourceTypeHumanReadable}`}
+        label={`add ${resourceTypeHumanReadable ?? ''}`}
         url={navigateUrl('add')}
-        {...navigateButtons.add}
+        {...addProps}
         buttonType={ButtonType.Primary}
       />
     </div>
