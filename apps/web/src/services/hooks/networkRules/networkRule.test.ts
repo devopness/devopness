@@ -29,7 +29,6 @@ describe('useNetworkRule', () => {
 
   it('should be able to return a network rules', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: {
         data: {
           id: 1,
@@ -57,7 +56,6 @@ describe('useNetworkRule', () => {
     }
 
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: undefined,
       error: mockError,
       mutate: jest.fn(),
@@ -75,7 +73,6 @@ describe('useNetworkRule', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
-      isLoading: true,
       data: undefined,
       error: undefined,
       mutate: jest.fn(),
@@ -117,7 +114,6 @@ describe('useNetworkRule', () => {
     })
 
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: {
         data: {
           id: 1,
@@ -174,7 +170,6 @@ describe('useNetworkRule', () => {
     })
 
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: {
         data: {
           id: 1,

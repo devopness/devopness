@@ -22,7 +22,6 @@ describe('useCredentials', () => {
 
   it('should return credentials data successfully', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -48,7 +47,6 @@ describe('useCredentials', () => {
 
   it('should use default pagination values', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -68,7 +66,6 @@ describe('useCredentials', () => {
     }
 
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,

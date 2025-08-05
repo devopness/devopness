@@ -23,7 +23,6 @@ describe('useNetworkRules', () => {
 
   it('should return network rules data successfully', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -42,7 +41,6 @@ describe('useNetworkRules', () => {
   it('should handle error state', () => {
     const mockError = { message: 'Failed to fetch', status: 500 }
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,

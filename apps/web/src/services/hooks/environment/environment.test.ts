@@ -11,7 +11,6 @@ const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
 describe('Environment', () => {
   it('should be able to return a environment', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -34,7 +33,6 @@ describe('Environment', () => {
 
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       mutate: jest.fn(),
       isValidating: false,
       error: {
@@ -57,7 +55,6 @@ describe('Environment', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
-      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,

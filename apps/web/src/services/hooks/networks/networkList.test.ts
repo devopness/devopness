@@ -22,7 +22,6 @@ describe('useNetworks', () => {
 
   it('should return networks data successfully', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -47,7 +46,6 @@ describe('useNetworks', () => {
 
   it('should handle different fetch modes', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -73,7 +71,6 @@ describe('useNetworks', () => {
     }
 
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,

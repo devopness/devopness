@@ -13,7 +13,6 @@ const useSWRMock = useSWR as jest.MockedFunction<SWRHook>
 describe('User urls', () => {
   it('should be able to return user urls', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -36,7 +35,6 @@ describe('User urls', () => {
 
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       mutate: jest.fn(),
       isValidating: false,
       error: {
@@ -57,7 +55,6 @@ describe('User urls', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
-      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,

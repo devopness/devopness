@@ -11,7 +11,6 @@ const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
 describe('Daemon', () => {
   it('should be able to return a daemon', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -39,7 +38,6 @@ describe('Daemon', () => {
 
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       mutate: jest.fn(),
       isValidating: false,
       error: {
@@ -62,7 +60,6 @@ describe('Daemon', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
-      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,

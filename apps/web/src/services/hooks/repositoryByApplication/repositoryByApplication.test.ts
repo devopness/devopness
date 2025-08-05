@@ -21,7 +21,6 @@ describe('useStaticNetworkRules', () => {
     } satisfies ReturnType<typeof useRepositoryByApplication>['data']
 
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,

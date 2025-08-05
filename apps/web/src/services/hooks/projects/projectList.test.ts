@@ -21,7 +21,6 @@ describe('useProjects', () => {
 
   it('should return projects data successfully', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -36,7 +35,6 @@ describe('useProjects', () => {
 
   it('should not fetch when shouldFetch is false', () => {
     useSWRMock.mockReturnValue({
-      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,
@@ -51,7 +49,6 @@ describe('useProjects', () => {
   it('should handle error state', () => {
     const mockError = { message: 'Failed to fetch', status: 500 }
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: undefined,
       error: mockError,
       isValidating: false,

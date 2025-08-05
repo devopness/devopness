@@ -39,7 +39,6 @@ describe('useSubnets', () => {
 
   it('should return subnets data successfully', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
@@ -68,7 +67,6 @@ describe('useSubnets', () => {
       isMutating: false,
     })
     useSWRMock.mockReturnValue({
-      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,
@@ -100,7 +98,6 @@ describe('useSubnets', () => {
 
   it('should not fetch when networkId is undefined', () => {
     useSWRMock.mockReturnValue({
-      isLoading: true,
       data: undefined,
       error: undefined,
       isValidating: false,

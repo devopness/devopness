@@ -14,7 +14,6 @@ const devopnessApiMock = devopnessApi as jest.MockedFunction<any>
 describe('Team', () => {
   it('should be able to return a team', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -37,7 +36,6 @@ describe('Team', () => {
 
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       mutate: jest.fn(),
       isValidating: false,
       error: {
@@ -58,7 +56,6 @@ describe('Team', () => {
 
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
-      isLoading: true,
       mutate: jest.fn(),
       isValidating: false,
       error: undefined,
@@ -75,7 +72,6 @@ describe('Team', () => {
 
   it('should be able to remove a team', async () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -110,7 +106,6 @@ describe('Team', () => {
 
   it('should not be able to remove a team', async () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -146,7 +141,6 @@ describe('Team', () => {
 
   it('should be able to edit a team', async () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,
@@ -195,7 +189,6 @@ describe('Team', () => {
 
   it('should not be able to edit a team', async () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       isValidating: false,
       mutate: jest.fn(),
       error: undefined,

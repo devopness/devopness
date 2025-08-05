@@ -36,7 +36,6 @@ describe('useServers', () => {
 
   it('should return servers data successfully', () => {
     useSWRMock.mockReturnValue({
-      isLoading: false,
       data: mockData,
       error: undefined,
       isValidating: false,
