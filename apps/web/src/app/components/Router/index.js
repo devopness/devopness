@@ -609,6 +609,7 @@ function Router() {
                     },
                   ].map((props) => (
                     <RouteWrapper
+                      key={props.path}
                       {...props}
                       fallback={
                         <Container>
@@ -630,6 +631,7 @@ function Router() {
                   {/** Actions */}
                   {paths.environments.actions.summary.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Actions.Summary}
                       fallback={
@@ -640,6 +642,7 @@ function Router() {
                   {/** Resources */}
                   {paths.environments.resources.details.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Resources.Details}
                       fallback={<ViewDetailsLoading />}
@@ -647,6 +650,7 @@ function Router() {
                   ))}
                   {paths.environments.resources.summary.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Resources.Summary}
                       fallback={<ViewDetailsLoading />}
@@ -654,6 +658,7 @@ function Router() {
                   ))}
                   {paths.environments.resources.link.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Resources.Link}
                       fallback={<ViewDetailsLoading />}
@@ -661,6 +666,7 @@ function Router() {
                   ))}
                   {paths.environments.resources.unlink.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Resources.Unlink}
                       fallback={<ViewDetailsLoading />}
@@ -669,6 +675,7 @@ function Router() {
                   {/* Pipelines */}
                   {paths.environments.pipelines.run.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Pipelines.Run}
                       fallback={
@@ -680,6 +687,7 @@ function Router() {
                   ))}
                   {paths.environments.pipelines.new.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Pipelines.New}
                       fallback={<ViewDetailsLoading />}
@@ -687,6 +695,7 @@ function Router() {
                   ))}
                   {paths.environments.pipelines.edit.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={Pipelines.Edit}
                       fallback={<ViewDetailsLoading />}
@@ -695,6 +704,7 @@ function Router() {
                   {/* Pipeline Steps */}
                   {paths.environments.pipelines.steps.new.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={PipelineSteps.New}
                       fallback={
@@ -706,6 +716,7 @@ function Router() {
                   ))}
                   {paths.environments.pipelines.steps.edit.map((path) => (
                     <RouteWrapper
+                      key={path}
                       path={path}
                       Component={PipelineSteps.Edit}
                       fallback={

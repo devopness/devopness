@@ -18,7 +18,33 @@ In the future we might want to set up a separate writeKey for testing purposes
 */
 
 const segmentWriteKey = process.env.ANALYTICS_SEGMENT_WRITE_KEY ?? ''
-const segmentAnalytics = AnalyticsBrowser.load({ writeKey: segmentWriteKey })
+
+// Only initialize segmentAnalytics if the writeKey is defined, to prevent 404 and invalid writeKey errors
+// when initializing the web app in dev mode
+const segmentAnalyticsInstance = segmentWriteKey && segmentWriteKey != ''
+  ? AnalyticsBrowser.load({ writeKey: segmentWriteKey })
+  : null
+
+// Create a `segmentAnalytics` wrapper, so it is never null, preventing errors
+// on `Analytics/index.test.ts` as Jest type checker fails when it notices it
+// could be null when a key is not defined in the `.env` file
+const segmentAnalytics = {
+  track: (...args: Parameters<typeof AnalyticsBrowser.prototype.track>) => {
+    segmentAnalyticsInstance?.track(...args)
+  },
+  page: (...args: Parameters<typeof AnalyticsBrowser.prototype.page>) => {
+    segmentAnalyticsInstance?.page(...args)
+  },
+  identify: (...args: Parameters<typeof AnalyticsBrowser.prototype.identify>) => {
+    segmentAnalyticsInstance?.identify(...args)
+  },
+  group: (...args: Parameters<typeof AnalyticsBrowser.prototype.group>) => {
+    segmentAnalyticsInstance?.group(...args)
+  },
+  reset: () => {
+    segmentAnalyticsInstance?.reset()
+  }
+}
 
 function handlePageTitle(pageTitle: string) {
   const TITLE_SUFFIX = ' - Devopness'
