@@ -25,7 +25,6 @@ export interface GenericDataList<T> {
 }
 
 export interface InitialStateRoot {
-  projects: any
   environments: InitialStateEnvironment
   servers: InitialStateServers
   staticData: any
