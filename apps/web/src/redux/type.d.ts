@@ -29,7 +29,6 @@ export interface InitialStateRoot {
   environments: InitialStateEnvironment
   servers: InitialStateServers
   staticData: any
-  profile: any
   actions: any
   daemons: any
   cronJobs: any

@@ -4,7 +4,6 @@ import { combineEpics } from 'redux-observable'
 import * as actions from '../app/redux/actions'
 import * as applications from '../app/redux/applications'
 import * as daemons from '../app/redux/daemons'
-import * as profile from '../app/redux/profile'
 import * as projects from '../app/redux/projects'
 import * as staticData from '../app/redux/static-data'
 import * as configFiles from '../redux/configuration-files'
@@ -26,7 +25,6 @@ export const initialState: InitialStateRoot = {
   environments: environments.initialState,
   servers: servers.initialState,
   staticData: staticData.initialState,
-  profile: profile.initialState,
   actions: actions.initialState,
   daemons: daemons.initialState,
   cronJobs: cronJobs.initialState,
@@ -46,7 +44,6 @@ const combinedReducer = combineReducers({
   environments: environments.reducer,
   servers: servers.reducer,
   staticData: staticData.reducer,
-  profile: profile.reducer,
   actions: actions.reducer,
   daemons: daemons.reducer,
   cronJobs: cronJobs.reducer,
@@ -74,7 +71,6 @@ export const rootEpic = combineEpics(
   environments.epics,
   servers.epics,
   staticData.epics,
-  profile.epics,
   cronJobs.epics,
   actions.epics,
   daemons.epics,
