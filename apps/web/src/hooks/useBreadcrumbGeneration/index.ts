@@ -166,6 +166,7 @@ type UseBreadcrumbCoreProps = {
   resource: UseResourceData | undefined
   isProjectOwner: boolean
   navigate: NavigateFn
+  windowInstance: Window
 }
 
 /**
@@ -185,8 +186,14 @@ function useBreadcrumbCore({
   navigate,
   userUrls,
   supportedOperations,
+  // We explicitly pass `windowInstance` as a param to avoid relying on the global `window.location`,
+  // which cannot be mocked in recent versions of jsdom (see: https://github.com/jsdom/jsdom/issues/3492).
+  // This adjustment was necessary to ensure the hook could be reliably tested without environment hacks.
+  windowInstance,
 }: UseBreadcrumbCoreProps) {
-  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+  const resourceTypePlural = getResourceTypePluralFromUrl(
+    windowInstance.location.pathname
+  )
 
   const staticData = getStaticData({
     resourceTypePlural,
@@ -212,7 +219,7 @@ function useBreadcrumbCore({
       : 'Resource'
 
   const currentBreadcrumb = BREADCRUMBS.find(({ regex: route }) =>
-    window.location.pathname.match(route)
+    windowInstance.location.pathname.match(route)
   )
   /**
    * Converts the last segment of the URL path into a human-readable operation name.
@@ -233,7 +240,7 @@ function useBreadcrumbCore({
    * 7. ?? 'Operation' - Falls back to "Operation" if the path is empty/undefined
    */
   const resourceOperationFromUrl = startCase(
-    window.location.pathname
+    windowInstance.location.pathname
       .split('/')
       .filter(Boolean)
       .at(-1)
@@ -400,6 +407,7 @@ function useBreadcrumb() {
     isProjectOwner,
     navigate,
     supportedOperations,
+    windowInstance: window,
   })
   return result
 }

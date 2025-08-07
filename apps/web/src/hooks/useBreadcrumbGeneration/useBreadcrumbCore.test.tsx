@@ -16,28 +16,17 @@ const routeVariations = [
 ]
 
 describe('useBreadcrumbCore', () => {
-  let originalWindowLocation = window.location
-
-  beforeEach(() => {
-    Object.defineProperty(window, 'location', {
-      configurable: true,
-      enumerable: true,
-      value: new URL(window.location.href),
-    })
-  })
-
-  afterEach(() => {
-    Object.defineProperty(window, 'location', {
-      configurable: true,
-      enumerable: true,
-      value: originalWindowLocation,
-    })
-  })
-
   it.each(routeVariations)(
     'Should be able to return breadcrumb if route is $route',
     async ({ route, subcrumbLabel }) => {
-      window.location.href = new URL(route, 'http://127.0.0.1').href
+      const mockWindowInstance = {
+        ...window,
+        location: {
+          ...window.location,
+          href: `http://127.0.0.1${route}`,
+          pathname: route,
+        },
+      } as unknown as Window
 
       const {
         result: { current },
@@ -56,6 +45,7 @@ describe('useBreadcrumbCore', () => {
           isProjectOwner: true,
           navigate: jest.fn(),
           supportedOperations: [],
+          windowInstance: mockWindowInstance,
         })
       )
 
