@@ -27,11 +27,8 @@ export interface GenericDataList<T> {
 export interface InitialStateRoot {
   environments: InitialStateEnvironment
   servers: InitialStateServers
-  staticData: any
   actions: any
-  daemons: any
   cronJobs: any
-  applications: any
   network: InitialStateNetwork
   routes: any
   breadcrumb: any

@@ -3,9 +3,11 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import { useStaticData } from 'src/app/redux/static-data'
 import { Label, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
+import { useStaticServices } from '@hooks/static'
+import LoadStarship from 'src/components/LoadStarship'
+import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 
 interface SelectOption {
   label: string
@@ -19,31 +21,20 @@ interface ServiceType extends SdkModels.StaticServiceType {
 
 const BuildingStep = () => {
   const [
-    typeOptions,
-    setTypeOptions,
-  ] = useState<ServiceType[]>([])
-  const [
     supportedVersions,
     setSupportedVersions,
   ] = useState<SelectOption[]>([])
-
   const { control, formState, watch, setValue } = useFormContext()
 
-  const { fetchServiceOptions, staticData, resetOptions } = useStaticData()
+  const { data: staticServices, isLoading, isError } = useStaticServices(true)
 
-  const handleSetServiceOptions = (
-    types: SdkModels.StaticServiceType[]
-  ): void => {
-    const typeOptions: ServiceType[] = types.map(
-      (type: SdkModels.StaticServiceType) => ({
+  const typeOptions: ServiceType[] = staticServices
+    ? staticServices.types.map((type: SdkModels.StaticServiceType) => ({
         label: type.human_readable,
         icon: type.value,
         ...type,
-      })
-    )
-
-    setTypeOptions(typeOptions)
-  }
+      }))
+    : []
 
   const handleSupportedVersions = (service: ServiceType): void => {
     setValue('version', null)
@@ -67,27 +58,9 @@ const BuildingStep = () => {
     if (watchFieldType) {
       handleSupportedVersions(watchFieldType)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     watchFieldType,
   ])
-
-  useEffect(() => {
-    if (staticData.services.types !== null) {
-      handleSetServiceOptions(staticData.services.types)
-    }
-  }, [
-    staticData.services.types,
-  ])
-
-  useEffect(() => {
-    fetchServiceOptions()
-
-    return () => {
-      resetOptions()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   if (
     watchFieldType &&
@@ -95,6 +68,14 @@ const BuildingStep = () => {
     supportedVersions.length > 0
   ) {
     setValue('version', supportedVersions.at(0))
+  }
+
+  if (isLoading) {
+    return <LoadStarship fullContainer />
+  }
+
+  if (isError) {
+    return <BannerErrorBoundary />
   }
 
   return (
