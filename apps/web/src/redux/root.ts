@@ -1,7 +1,6 @@
 import { combineReducers } from 'redux'
 import { combineEpics } from 'redux-observable'
 
-import * as actions from '../app/redux/actions'
 import * as configFiles from '../redux/configuration-files'
 import * as network from '../redux/network'
 import * as routes from '../redux/routes'
@@ -19,7 +18,6 @@ import * as cronJobs from 'src/redux/cron-jobs'
 export const initialState: InitialStateRoot = {
   environments: environments.initialState,
   servers: servers.initialState,
-  actions: actions.initialState,
   cronJobs: cronJobs.initialState,
   network: network.initialState,
   routes: routes.initialState,
@@ -34,7 +32,6 @@ export const initialState: InitialStateRoot = {
 const combinedReducer = combineReducers({
   environments: environments.reducer,
   servers: servers.reducer,
-  actions: actions.reducer,
   cronJobs: cronJobs.reducer,
   network: network.reducer,
   routes: routes.reducer,
@@ -58,7 +55,6 @@ export const rootEpic = combineEpics(
   environments.epics,
   servers.epics,
   cronJobs.epics,
-  actions.epics,
   network.epics,
   configFiles.epics,
   services.epics,

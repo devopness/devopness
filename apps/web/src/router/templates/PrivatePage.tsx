@@ -19,7 +19,7 @@ import {
   Img,
   AvatarContainer,
 } from './styled'
-import { useActions } from 'src/app/redux/actions'
+import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
@@ -120,7 +120,15 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const { isUserAllowedTo } = useUserPermissions({
     shouldFetch: isDefined(params?.environmentId),
   })
-  const { isPolling, startPolling, stopPolling } = useActions()
+
+  // SWR's built-in polling mechanism is enabled here to refresh data
+  // every 10 seconds, ensuring the list of actions is always up-to-date.
+  useActions({
+    fetch: true,
+    options: {
+      refreshInterval: 10000,
+    },
+  })
   const { user, isValidating } = useUser()
   /** call old breadcrumb hook while transitioning to the new pattern
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
@@ -173,13 +181,6 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
       // This is the key tied to the useUser hook’s fetcher, so calling mutate with it
       // tells SWR to try again to get the current user info.
       mutate('users/current')
-    }
-
-    if (!isPolling) {
-      startPolling()
-    }
-    return () => {
-      stopPolling()
     }
   }, [])
 
