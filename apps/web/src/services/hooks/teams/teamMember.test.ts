@@ -139,10 +139,10 @@ describe('Team member', () => {
       callbackError
     )
 
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledTimes(1)
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledWith(1, 1)
-    expect(callbackSuccess).toBeCalledTimes(1)
-    expect(callbackError).not.toBeCalled()
+    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledWith(1, 1)
+    expect(callbackSuccess).toHaveBeenCalledTimes(1)
+    expect(callbackError).not.toHaveBeenCalled()
   })
 
   it('should not be able to remove a team member', async () => {
@@ -194,9 +194,9 @@ describe('Team member', () => {
       callbackError
     )
 
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledTimes(1)
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toBeCalledWith(1, 1)
-    expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalledTimes(1)
+    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledWith(1, 1)
+    expect(callbackSuccess).not.toHaveBeenCalled()
+    expect(callbackError).toHaveBeenCalledTimes(1)
   })
 })

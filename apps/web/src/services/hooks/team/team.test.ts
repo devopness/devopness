@@ -98,10 +98,10 @@ describe('Team', () => {
 
     await act(() => team.current.remove(1, callbackSuccess, callbackError))
 
-    expect(devopnessApiMock.teams.deleteTeam).toBeCalledTimes(1)
-    expect(devopnessApiMock.teams.deleteTeam).toBeCalledWith(1)
-    expect(callbackSuccess).toBeCalledTimes(1)
-    expect(callbackError).not.toBeCalled()
+    expect(devopnessApiMock.teams.deleteTeam).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.teams.deleteTeam).toHaveBeenCalledWith(1)
+    expect(callbackSuccess).toHaveBeenCalledTimes(1)
+    expect(callbackError).not.toHaveBeenCalled()
   })
 
   it('should not be able to remove a team', async () => {
@@ -133,10 +133,10 @@ describe('Team', () => {
 
     await act(() => team.current.remove(1, callbackSuccess, callbackError))
 
-    expect(devopnessApiMock.teams.deleteTeam).toBeCalledTimes(1)
-    expect(devopnessApiMock.teams.deleteTeam).toBeCalledWith(1)
-    expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalledTimes(1)
+    expect(devopnessApiMock.teams.deleteTeam).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.teams.deleteTeam).toHaveBeenCalledWith(1)
+    expect(callbackSuccess).not.toHaveBeenCalled()
+    expect(callbackError).toHaveBeenCalledTimes(1)
   })
 
   it('should be able to edit a team', async () => {
@@ -178,13 +178,13 @@ describe('Team', () => {
       )
     )
 
-    expect(devopnessApiMock.teams.updateTeam).toBeCalledTimes(1)
-    expect(devopnessApiMock.teams.updateTeam).toBeCalledWith(1, {
+    expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledWith(1, {
       id: 1,
       name: 'Team altered name',
     })
-    expect(callbackSuccess).toBeCalledTimes(1)
-    expect(callbackError).not.toBeCalled()
+    expect(callbackSuccess).toHaveBeenCalledTimes(1)
+    expect(callbackError).not.toHaveBeenCalled()
   })
 
   it('should not be able to edit a team', async () => {
@@ -226,12 +226,12 @@ describe('Team', () => {
       )
     )
 
-    expect(devopnessApiMock.teams.updateTeam).toBeCalledTimes(1)
-    expect(devopnessApiMock.teams.updateTeam).toBeCalledWith(1, {
+    expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledWith(1, {
       id: 1,
       name: 'Team altered name',
     })
-    expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalledTimes(1)
+    expect(callbackSuccess).not.toHaveBeenCalled()
+    expect(callbackError).toHaveBeenCalledTimes(1)
   })
 })

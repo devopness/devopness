@@ -107,15 +107,15 @@ describe('User', () => {
       )
     )
 
-    expect(devopnessApiMock.users.updateUser).toBeCalledTimes(1)
-    expect(devopnessApiMock.users.updateUser).toBeCalledWith('1', {
+    expect(devopnessApiMock.users.updateUser).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.users.updateUser).toHaveBeenCalledWith('1', {
       id: '1',
       name: 'User name updated',
       email: 'user@email.com',
       url_slug: 'user_slug',
     })
-    expect(callbackSuccess).toBeCalledTimes(1)
-    expect(callbackError).not.toBeCalled()
+    expect(callbackSuccess).toHaveBeenCalledTimes(1)
+    expect(callbackError).not.toHaveBeenCalled()
   })
 
   it('should NOT be able to update a user when the user is not found in the API', async () => {
@@ -157,14 +157,14 @@ describe('User', () => {
       )
     )
 
-    expect(devopnessApiMock.users.updateUser).toBeCalledTimes(1)
-    expect(devopnessApiMock.users.updateUser).toBeCalledWith('1', {
+    expect(devopnessApiMock.users.updateUser).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.users.updateUser).toHaveBeenCalledWith('1', {
       id: '1',
       name: 'User name updated',
       email: 'user@email.com',
       url_slug: 'user_slug',
     })
-    expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalledTimes(1)
+    expect(callbackSuccess).not.toHaveBeenCalled()
+    expect(callbackError).toHaveBeenCalledTimes(1)
   })
 })

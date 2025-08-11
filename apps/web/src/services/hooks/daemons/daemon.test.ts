@@ -91,7 +91,7 @@ describe('Daemon', () => {
       wrapper: ReduxProviderWrapper,
     })
 
-    expect(devopnessApiMock.daemons.getDaemon).not.toBeCalled()
+    expect(devopnessApiMock.daemons.getDaemon).not.toHaveBeenCalled()
     expect(daemon.current.error).toBeUndefined()
     expect(daemon.current.isError).toBeFalsy()
     expect(daemon.current.isLoading).toBeFalsy()
@@ -137,18 +137,18 @@ describe('Daemon', () => {
 
     expect(
       devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledTimes(1)
+    ).toHaveBeenCalledTimes(1)
     expect(
       devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledWith(1, {
+    ).toHaveBeenCalledWith(1, {
       name: 'Daemon',
       command: 'Command',
       process_count: 1,
       run_as_user: 'user',
       working_directory: '/directory',
     })
-    expect(callbackSuccess).toBeCalledTimes(1)
-    expect(callbackError).not.toBeCalled()
+    expect(callbackSuccess).toHaveBeenCalledTimes(1)
+    expect(callbackError).not.toHaveBeenCalled()
   })
 
   it('should not be able to create a daemon', async () => {
@@ -192,18 +192,18 @@ describe('Daemon', () => {
 
     expect(
       devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledTimes(1)
+    ).toHaveBeenCalledTimes(1)
     expect(
       devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toBeCalledWith(1, {
+    ).toHaveBeenCalledWith(1, {
       name: 'Daemon',
       command: 'Command',
       process_count: 1,
       run_as_user: 'user',
       working_directory: '/directory',
     })
-    expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalledTimes(1)
+    expect(callbackSuccess).not.toHaveBeenCalled()
+    expect(callbackError).toHaveBeenCalledTimes(1)
   })
 
   it('should be able to update a daemon', async () => {
@@ -243,8 +243,8 @@ describe('Daemon', () => {
       )
     )
 
-    expect(devopnessApiMock.daemons.updateDaemon).toBeCalledTimes(1)
-    expect(devopnessApiMock.daemons.updateDaemon).toBeCalledWith(1, {
+    expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledWith(1, {
       id: 1,
       name: 'Daemon Edited',
       command: 'Command Edited',
@@ -252,8 +252,8 @@ describe('Daemon', () => {
       run_as_user: 'user',
       working_directory: '/directory/path',
     })
-    expect(callbackSuccess).toBeCalledTimes(1)
-    expect(callbackError).not.toBeCalled()
+    expect(callbackSuccess).toHaveBeenCalledTimes(1)
+    expect(callbackError).not.toHaveBeenCalled()
   })
 
   it('should not be able to update a daemon', async () => {
@@ -294,8 +294,8 @@ describe('Daemon', () => {
       )
     )
 
-    expect(devopnessApiMock.daemons.updateDaemon).toBeCalledTimes(1)
-    expect(devopnessApiMock.daemons.updateDaemon).toBeCalledWith(1, {
+    expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledTimes(1)
+    expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledWith(1, {
       id: 1,
       name: 'Daemon Edited',
       command: 'Command Edited',
@@ -303,7 +303,7 @@ describe('Daemon', () => {
       run_as_user: 'user',
       working_directory: '/directory/path',
     })
-    expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalledTimes(1)
+    expect(callbackSuccess).not.toHaveBeenCalled()
+    expect(callbackError).toHaveBeenCalledTimes(1)
   })
 })

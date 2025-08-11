@@ -121,12 +121,12 @@ describe('Team member', () => {
 
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate
-    ).toBeCalledTimes(1)
+    ).toHaveBeenCalledTimes(1)
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate
-    ).toBeCalledWith(1)
-    expect(callbackSuccess).toBeCalledTimes(1)
-    expect(callbackError).not.toBeCalled()
+    ).toHaveBeenCalledWith(1)
+    expect(callbackSuccess).toHaveBeenCalledTimes(1)
+    expect(callbackError).not.toHaveBeenCalled()
   })
 
   it('should not be able to remove a team member', async () => {
@@ -171,11 +171,11 @@ describe('Team member', () => {
     )
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate
-    ).toBeCalledTimes(1)
+    ).toHaveBeenCalledTimes(1)
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate
-    ).toBeCalledWith(1)
-    expect(callbackSuccess).not.toBeCalled()
-    expect(callbackError).toBeCalled()
+    ).toHaveBeenCalledWith(1)
+    expect(callbackSuccess).not.toHaveBeenCalled()
+    expect(callbackError).toHaveBeenCalled()
   })
 })
