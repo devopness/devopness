@@ -1,11 +1,9 @@
 import { createStore, compose, applyMiddleware } from 'redux'
-import { createEpicMiddleware, type Epic } from 'redux-observable'
-import type { InitialStateRoot } from './type'
-import type { CreateActionProps } from 'src/helpers/redux'
+import { createEpicMiddleware } from 'redux-observable'
 
-import { initialState, rootEpic, rootReducer } from './root'
+import { initialState, rootReducer } from './root'
 
-const epicMiddleware = createEpicMiddleware<any, any>()
+const epicMiddleware = createEpicMiddleware()
 
 declare global {
   interface Window {
@@ -21,6 +19,5 @@ export const generateStore = () => {
     initialState,
     composeEnhancers(applyMiddleware(epicMiddleware))
   )
-  epicMiddleware.run(rootEpic)
   return store
 }

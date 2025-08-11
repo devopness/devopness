@@ -1,5 +1,4 @@
 import type { InitialStateConfigFiles } from './configuration-files/reducer'
-import type { InitialStateLog } from './log/reducer'
 import type { InitialStateNetwork } from './network/reducer'
 import type { InitialStateServers } from './servers/reducer'
 import type { InitialStateServices } from './services/reducer'
@@ -26,5 +25,4 @@ export interface GenericDataList<T> {
 export interface InitialStateRoot {
   routes: any
   breadcrumb: any
-  log: InitialStateLog
 }

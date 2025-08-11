@@ -30,7 +30,7 @@ import currentRoute from 'src/helpers/currentRoute'
 import type { Icon } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
-import { useLog } from 'src/redux/log'
+import { useLog } from 'src/services/hooks/log'
 import type { useAction } from 'src/services/hooks/action'
 import { isActionStatusFinished } from 'src/utils/isActionStatusFinished'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -49,6 +49,11 @@ interface ProgressViewerTableProps {
 enum RowTypes {
   Row = 'row',
   SubRow = 'subrow',
+}
+
+interface LogReference {
+  targetId: number
+  order: number
 }
 
 interface ProgressViewerTableData {
@@ -205,11 +210,20 @@ function ProgressViewerTable({
     setActionStatus,
   ] = useState<SdkModels.ActionStatus>()
 
+  const [
+    selectedLog,
+    setSelectedLog,
+  ] = useState<LogReference | null>(null)
+
   const hasRelatedActions =
     !!openedAction?.parent || (openedAction?.children.length ?? 0) > 0
 
-  const { openedActionStepLog, fetchActionStepLog, resetOpenedActionStepLog } =
-    useLog()
+  const { data: openedActionStepLog } = useLog(
+    openedAction?.id,
+    selectedLog?.targetId ?? 0,
+    selectedLog?.order ?? 0
+  )
+
   const findActionLogStep = useCallback(
     (targetId: number, stepOrder: number): ActionLog | null => {
       const actionLog = actionLogStorage.find(
@@ -235,14 +249,14 @@ function ProgressViewerTable({
       targetId,
       actionStepOrder
     )
-    if (actionLogStep === null && !openedActionStepLog.loading) {
-      fetchActionStepLog(openedAction?.id, targetId, actionStepOrder)
+    if (actionLogStep === null) {
+      setSelectedLog({ targetId, order: actionStepOrder })
     }
   }
 
   const handleActionLogStorage = () => {
-    if (openedActionStepLog.data) {
-      const { target, step } = openedActionStepLog.data
+    if (openedActionStepLog) {
+      const { target, step } = openedActionStepLog
 
       setActionLogStorage((actionLogStorage: ActionLog[]) => {
         if (target?.id && step?.order) {
@@ -580,15 +594,11 @@ function ProgressViewerTable({
   ])
 
   useEffect(() => {
-    if (openedActionStepLog.data !== null) {
+    if (openedActionStepLog !== null) {
       handleActionLogStorage()
     }
-
-    return () => {
-      resetOpenedActionStepLog()
-    }
   }, [
-    openedActionStepLog.data,
+    openedActionStepLog,
   ])
 
   /**

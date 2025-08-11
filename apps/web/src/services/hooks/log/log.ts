@@ -1,0 +1,44 @@
+import type { SdkExceptions } from '@devopness/sdk-js'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
+
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import { isDefined } from 'src/utils/type-guards'
+
+const fetcher = (actionId: number, targetId: number, actionStepOrder: number) =>
+  devopnessApi.logs.getActionLog(actionId, actionStepOrder, targetId)
+
+const useLog = (
+  actionId: number | undefined,
+  targetId: number,
+  actionStepOrder: number,
+  options: SWRConfiguration<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  > = {}
+) => {
+  const { data, error, isValidating } = useSWR<
+    Awaited<ReturnType<typeof fetcher>>,
+    SdkExceptions.ErrorResponseData
+  >(
+    handleFetchSWR(isDefined(actionId), [
+      actionId,
+      targetId,
+      actionStepOrder,
+      `action/${actionId}/targets/${targetId}/steps/${actionStepOrder}/logs`,
+    ]),
+    fetcher,
+    options
+  )
+
+  return {
+    data: data?.data,
+    isLoading: !error && !data?.data,
+    isValidating: isValidating,
+    isError: !!error,
+    error,
+  }
+}
+
+export { useLog }

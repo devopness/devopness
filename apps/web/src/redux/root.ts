@@ -3,23 +3,19 @@ import { combineEpics, Epic } from 'redux-observable'
 
 import * as routes from '../redux/routes'
 import { RESET_STATE } from './constants'
-import * as log from './log'
 import type { InitialStateRoot } from './type'
-import type { CreateActionProps } from 'src/helpers/redux'
 import * as breadcrumb from 'src/redux/breadcrumb'
 
 // Initial State
 export const initialState: InitialStateRoot = {
   routes: routes.initialState,
   breadcrumb: breadcrumb.initialState,
-  log: log.initialState,
 }
 
 //Reducers
 const combinedReducer = combineReducers({
   routes: routes.reducer,
   breadcrumb: breadcrumb.reducer,
-  log: log.reducer,
 })
 
 export const rootReducer = (state: any = initialState, action: any) => {
@@ -29,6 +25,3 @@ export const rootReducer = (state: any = initialState, action: any) => {
   }
   return combinedReducer(state, action)
 }
-
-// Epics
-export const rootEpic: Epic<any, any> = combineEpics(log.epics)
