@@ -1,45 +1,27 @@
 import { combineReducers } from 'redux'
-import { combineEpics } from 'redux-observable'
+import { combineEpics, Epic } from 'redux-observable'
 
-import * as configFiles from '../redux/configuration-files'
-import * as network from '../redux/network'
 import * as routes from '../redux/routes'
-import * as teams from '../redux/teams'
 import { RESET_STATE } from './constants'
 import * as environments from './environments'
 import * as log from './log'
-import * as servers from './servers'
-import * as services from './services'
 import type { InitialStateRoot } from './type'
 import * as breadcrumb from 'src/redux/breadcrumb'
-import * as cronJobs from 'src/redux/cron-jobs'
 
 // Initial State
 export const initialState: InitialStateRoot = {
   environments: environments.initialState,
-  servers: servers.initialState,
-  cronJobs: cronJobs.initialState,
-  network: network.initialState,
   routes: routes.initialState,
   breadcrumb: breadcrumb.initialState,
-  configFiles: configFiles.initialState,
-  services: services.initialState,
   log: log.initialState,
-  teams: teams.initialState,
 }
 
-// Reducers
+//Reducers
 const combinedReducer = combineReducers({
   environments: environments.reducer,
-  servers: servers.reducer,
-  cronJobs: cronJobs.reducer,
-  network: network.reducer,
   routes: routes.reducer,
   breadcrumb: breadcrumb.reducer,
-  configFiles: configFiles.reducer,
-  services: services.reducer,
   log: log.reducer,
-  teams: teams.reducer,
 })
 
 export const rootReducer = (state: any = initialState, action: any) => {
@@ -51,13 +33,7 @@ export const rootReducer = (state: any = initialState, action: any) => {
 }
 
 // Epics
-export const rootEpic = combineEpics(
+export const rootEpic: Epic<any, any> = combineEpics(
   environments.epics,
-  servers.epics,
-  cronJobs.epics,
-  network.epics,
-  configFiles.epics,
-  services.epics,
-  log.epics,
-  teams.epics
+  log.epics
 )

@@ -3,7 +3,7 @@ import { createEpicMiddleware } from 'redux-observable'
 
 import { initialState, rootEpic, rootReducer } from './root'
 
-const epicMiddleware = createEpicMiddleware()
+const epicMiddleware = createEpicMiddleware<any, any>()
 
 declare global {
   interface Window {
