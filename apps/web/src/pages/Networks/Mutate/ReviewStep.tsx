@@ -8,10 +8,15 @@ import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useEnvironments } from 'src/redux/environments'
+import { useEnvironment } from 'src/services/hooks/environment'
+import int from 'src/utils/int'
 
 function ReviewStep() {
-  const { openedEnvironment } = useEnvironments()
+  const { data: environment } = useEnvironment(
+    int(
+      new URL(window.location.href).pathname.match(/environments\/(\d+)/)?.[1]
+    )
+  )
 
   const {
     credential_provider: credentialType,
@@ -36,7 +41,7 @@ function ReviewStep() {
           fontWeightBold
         />
         <ReviewContentComponent
-          content={`${label.environment}: ${openedEnvironment.data?.name || EMPTY_CONTENT}`}
+          content={`${label.environment}: ${environment?.name || EMPTY_CONTENT}`}
           icon="cubes"
           iconBackgroundColor={getColor('orange.600')}
           iconColor={getColor('white')}

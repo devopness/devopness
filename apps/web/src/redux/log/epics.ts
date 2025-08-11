@@ -1,7 +1,14 @@
-import { ofType, combineEpics, ActionsObservable } from 'redux-observable'
+import {
+  ofType,
+  combineEpics,
+  ActionsObservable,
+  type Epic,
+} from 'redux-observable'
 import { mergeMap } from 'rxjs/operators'
 
 import { CreateActionProps } from '../../helpers/redux'
+import type { Observable } from 'rxjs'
+import type { InitialStateRoot } from '../type'
 import { logs } from '../../services/devopness'
 import {
   Actions,
@@ -16,29 +23,39 @@ import {
   FETCH_ACTION_STEP_LOG,
 } from './constants'
 
-export const fetchActionLog = (action$: ActionsObservable<Actions>) =>
+export const fetchActionLog: Epic<
+  CreateActionProps,
+  CreateActionProps,
+  InitialStateRoot
+> = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(FETCH_ACTION_LOG),
-    mergeMap<CreateActionProps, any>((action) =>
-      logs.getActionLog(
-        action.payload?.actionId,
-        fetchActionLogDone,
-        fetchActionLogError
-      )
+    mergeMap(
+      (action: CreateActionProps) =>
+        logs.getActionLog(
+          (action as any).payload?.actionId,
+          fetchActionLogDone,
+          fetchActionLogError
+        ) as unknown as Observable<CreateActionProps>
     )
   )
 
-export const fetchActionStepLog = (action$: ActionsObservable<Actions>) =>
+export const fetchActionStepLog: Epic<
+  CreateActionProps,
+  CreateActionProps,
+  InitialStateRoot
+> = (action$: ActionsObservable<Actions>) =>
   action$.pipe(
     ofType(FETCH_ACTION_STEP_LOG),
-    mergeMap<CreateActionProps, any>((action) =>
-      logs.getActionStepLog(
-        action.payload?.actionId,
-        action.payload?.serverId,
-        action.payload?.actionStepOrder,
-        fetchActionStepLogDone,
-        fetchActionStepLogError
-      )
+    mergeMap(
+      (action: CreateActionProps) =>
+        logs.getActionStepLog(
+          (action as any).payload?.actionId,
+          (action as any).payload?.serverId,
+          (action as any).payload?.actionStepOrder,
+          fetchActionStepLogDone,
+          fetchActionStepLogError
+        ) as unknown as Observable<CreateActionProps>
     )
   )
 

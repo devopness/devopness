@@ -1,5 +1,7 @@
 import { createStore, compose, applyMiddleware } from 'redux'
-import { createEpicMiddleware } from 'redux-observable'
+import { createEpicMiddleware, type Epic } from 'redux-observable'
+import type { InitialStateRoot } from './type'
+import type { CreateActionProps } from 'src/helpers/redux'
 
 import { initialState, rootEpic, rootReducer } from './root'
 

@@ -32,7 +32,7 @@ type CredentialStepFormData = {
   credential: NestedValue<
     OptionProps<
       | ReturnType<typeof useCredentials>['data'][number]['id']
-      | (ReturnType<typeof buildAddNewResourceTypeOption>)['value']
+      | ReturnType<typeof buildAddNewResourceTypeOption>['value']
     >
   >
 } & RegionStepFormData
@@ -44,8 +44,15 @@ type CredentialStepProps = {
 function CredentialStep({ network }: CredentialStepProps) {
   const { environmentId } =
     useParams<Pick<MutateNetworkParams, 'environmentId'>>()
-  const { register, control, formState, setValue, clearErrors, trigger, watch } =
-    useFormContext<CredentialStepFormData>()
+  const {
+    register,
+    control,
+    formState,
+    setValue,
+    clearErrors,
+    trigger,
+    watch,
+  } = useFormContext<CredentialStepFormData>()
   const { credential_provider: credentialProvider, credential } =
     useFormValues<CredentialStepFormData>()
   const {
@@ -93,33 +100,30 @@ function CredentialStep({ network }: CredentialStepProps) {
     type: 'cloud_provider',
     provider: credentialProvider?.value,
   })
-  const credentialOptions = useMemo(
-    () => {
-      const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
-        resourceType: 'credential',
-        customLabel: `${selectedCredentialProvider?.label} credential` || '',
-      })
+  const credentialOptions = useMemo(() => {
+    const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
+      resourceType: 'credential',
+      customLabel: `${selectedCredentialProvider?.label} credential` || '',
+    })
 
-      return [
-        ...credentials.map(({ id, name }) => ({
-          value: id,
-          label: name,
-        })),
-        ADD_NEW_CREDENTIAL,
-      ]
-    },
-    [
-      credentials,
-      selectedCredentialProvider?.label
+    return [
+      ...credentials.map(({ id, name }) => ({
+        value: id,
+        label: name,
+      })),
+      ADD_NEW_CREDENTIAL,
     ]
-  )
+  }, [
+    credentials,
+    selectedCredentialProvider?.label,
+  ])
 
   useEffect(() => {
     register('credential_provider', {
       required: true,
     })
   }, [
-    register
+    register,
   ])
 
   if (

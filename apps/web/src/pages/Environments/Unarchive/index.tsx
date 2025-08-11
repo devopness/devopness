@@ -13,8 +13,7 @@ import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import { useEnvironments } from 'src/redux/environments'
-import useEnvironment from 'src/services/hooks/environment'
+import { useEnvironment } from 'src/services/hooks/environment'
 import int from 'src/utils/int'
 
 type UnarchiveFormProps = {
@@ -26,16 +25,23 @@ type UnarchiveFormFields = {}
 function UnarchiveForm({ navigate }: UnarchiveFormProps) {
   const { triggerNotification, notifyError } = useNotifications()
   const { handleSubmit } = useForm<UnarchiveFormFields>()
-  const { openedEnvironment } = useEnvironments()
-  const isLoading = openedEnvironment.loading
-  const isError = !isLoading && !!openedEnvironment.error
-  const { unarchive, isUnarchiving, mutate } = useEnvironment()
+  const environmentId = int(
+    new URL(window.location.href).pathname.match(/environments\/(\d+)/)?.[1]
+  )
+  const {
+    data: environment,
+    isLoading,
+    isError,
+    unarchive,
+    isUnarchiving,
+    mutate,
+  } = useEnvironment(environmentId)
   const { location } = useLocation()
-  const environmentName = openedEnvironment.data?.name ?? 'Environment'
+  const environmentName = environment?.name ?? 'Environment'
 
   const onSubmit: SubmitHandler<UnarchiveFormFields> = async () => {
     await unarchive(
-      int(openedEnvironment.data?.id),
+      int(environment?.id),
       () => {
         triggerNotification({
           resourceType: 'environment',
@@ -66,7 +72,7 @@ function UnarchiveForm({ navigate }: UnarchiveFormProps) {
         title={`Unarchive environment ${environmentName}`}
         subTitle="Unarchiving an environment brings back the ability to manage its resources and run pipelines. It also restores team members access to the environment, as archived environments can only be accessed by the project owner."
       />
-      <ConditionalComponent condition={!!openedEnvironment.data?.name}>
+      <ConditionalComponent condition={!!environment?.name}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <ButtonsGrid>
             <Button

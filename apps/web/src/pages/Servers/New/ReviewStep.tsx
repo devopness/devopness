@@ -16,11 +16,16 @@ import {
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useEnvironments } from 'src/redux/environments'
+import { useEnvironment } from 'src/services/hooks/environment'
+import int from 'src/utils/int'
 import { servers } from 'src/services/devopness'
 
 function ReviewStep() {
-  const { openedEnvironment } = useEnvironments()
+  const { data: environment } = useEnvironment(
+    int(
+      new URL(window.location.href).pathname.match(/environments\/(\d+)/)?.[1]
+    )
+  )
 
   const {
     credential_provider: credentialProvider,
@@ -42,11 +47,11 @@ function ReviewStep() {
   const headerInformation = useMemo(
     () => ({
       hostname: servers.convertToHostname(name ?? '') || EMPTY_CONTENT,
-      environment: openedEnvironment.data?.name || EMPTY_CONTENT,
+      environment: environment?.name || EMPTY_CONTENT,
     }),
     [
       name,
-      openedEnvironment.data,
+      environment,
     ]
   )
 
