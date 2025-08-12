@@ -1,9 +1,6 @@
-import { createStore, compose, applyMiddleware } from 'redux'
-import { createEpicMiddleware } from 'redux-observable'
+import { createStore, compose } from 'redux'
 
 import { initialState, rootReducer } from './root'
-
-const epicMiddleware = createEpicMiddleware()
 
 declare global {
   interface Window {
@@ -14,10 +11,6 @@ declare global {
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose
 
 export const generateStore = () => {
-  const store = createStore(
-    rootReducer,
-    initialState,
-    composeEnhancers(applyMiddleware(epicMiddleware))
-  )
+  const store = createStore(rootReducer, initialState, composeEnhancers())
   return store
 }

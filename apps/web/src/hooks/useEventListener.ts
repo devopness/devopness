@@ -84,10 +84,14 @@ function useEventListener<
       savedHandler.current(event)
     }
 
-    document.addEventListener(eventName, listener as any, options)
+    document.addEventListener(eventName, listener as EventListener, options)
 
     return () => {
-      document.removeEventListener(eventName, listener as any, options)
+      document.removeEventListener(
+        eventName,
+        listener as EventListener,
+        options
+      )
     }
   }, [
     eventName,

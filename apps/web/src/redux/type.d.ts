@@ -24,5 +24,4 @@ export interface GenericDataList<T> {
 
 export interface InitialStateRoot {
   routes: any
-  breadcrumb: any
 }

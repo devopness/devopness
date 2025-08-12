@@ -11,9 +11,9 @@ import {
   navigationModuleOptions,
 } from './'
 import type { RouteParams as Params } from 'src/constants/routes'
+import { useBreadcrumb } from 'src/context/breadcrumb.context'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
 import { usePrevious } from 'src/hooks/usePrevious'
-import { useBreadcrumb } from 'src/redux/breadcrumb'
 import { useAction } from 'src/services/hooks/action'
 import useProfile from 'src/services/hooks/profile'
 import int from 'src/utils/int'

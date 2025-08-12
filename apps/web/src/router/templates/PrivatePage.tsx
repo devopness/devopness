@@ -42,7 +42,7 @@ import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import { useBreadcrumb as useBreadcrumbFromRedux } from 'src/redux/breadcrumb'
+import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
 import { useRoutes } from 'src/redux/routes'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
@@ -133,9 +133,9 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   /** call old breadcrumb hook while transitioning to the new pattern
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
    */
-  const { currentBreadcrumb: reduxBreadcrumb } = useBreadcrumbFromRedux()
+  const { currentBreadcrumb: contextBreadcrumb } = useBreadcrumbFromContext()
   const { data: hookBreadcrumb } = useBreadcrumb()
-  const currentBreadcrumb = hookBreadcrumb || reduxBreadcrumb
+  const currentBreadcrumb = hookBreadcrumb || contextBreadcrumb
   const {
     edit: enableEdit,
     remove: enableRemove,
@@ -151,7 +151,8 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
         lastSegmentResourceTypePlural
       ).toLowerCase()
     : ''
-  const isLoading = reduxBreadcrumb.isLoading || reduxBreadcrumb.isValidating
+  const isLoading =
+    contextBreadcrumb.isLoading || contextBreadcrumb.isValidating
   const { data: staticResourceTypeData } =
     useStaticResourceType(resourceTypePlural)
 
@@ -172,7 +173,8 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
     // Here analytics is tracking direct access to a page by typing the browser
     // URL or reloading the current browser window. Navigation to a page is
     // tracked in other parts of the code that calls `Analytics.track`
-    const page = (children as any).props?.location.pathname
+    const page = (children as { props?: { location?: { pathname?: string } } })
+      .props?.location?.pathname
     Analytics.trackPageView(page)
 
     if (!user && !isValidating) {

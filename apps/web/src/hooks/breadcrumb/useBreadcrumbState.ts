@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { useBreadcrumb } from 'src/redux/breadcrumb'
+import { useBreadcrumb } from 'src/context/breadcrumb.context'
 
 type BreadcrumbStateProps = {
   isValidating: boolean
@@ -18,18 +18,21 @@ export const useBreadcrumbState = <T extends BreadcrumbStateProps>(
     setBreadcrumbValidating(data.isValidating)
   }, [
     data.isValidating,
+    setBreadcrumbValidating,
   ])
 
   useEffect(() => {
     setBreadcrumbLoading(data.isLoading)
   }, [
     data.isLoading,
+    setBreadcrumbLoading,
   ])
 
   useEffect(() => {
     setBreadcrumbError(!!data.isError)
   }, [
     data.isError,
+    setBreadcrumbError,
   ])
   return data
 }
