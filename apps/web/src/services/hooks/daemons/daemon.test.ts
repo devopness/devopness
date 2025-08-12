@@ -2,8 +2,8 @@ import '@testing-library/jest-dom'
 
 import { act, renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
+import { ContextProvidersWrapper } from 'tests-utils/custom-render'
 
-import { ReduxProviderWrapper } from '../../../../tests/custom-render'
 import devopnessApi from '../../devopness/api'
 import { useDaemon } from './daemon'
 
@@ -28,7 +28,7 @@ describe('Daemon', () => {
     })
 
     const { result: daemon } = renderHook(() => useDaemon(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     expect(daemon.current.error).toBeUndefined()
@@ -50,7 +50,7 @@ describe('Daemon', () => {
     })
 
     const { result: daemon } = renderHook(() => useDaemon(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     expect(daemon.current.error.message).toBe('Daemon not found')
@@ -69,7 +69,7 @@ describe('Daemon', () => {
     })
 
     const { result: daemon } = renderHook(() => useDaemon(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     expect(daemon.current.error).toBeUndefined()
@@ -88,7 +88,7 @@ describe('Daemon', () => {
     devopnessApiMock.daemons.getDaemon.mockReturnValue()
 
     const { result: daemon } = renderHook(() => useDaemon(), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     expect(devopnessApiMock.daemons.getDaemon).not.toHaveBeenCalled()
@@ -117,7 +117,7 @@ describe('Daemon', () => {
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
     const { result: daemon } = renderHook(() => useDaemon(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     await act(() =>
@@ -135,18 +135,19 @@ describe('Daemon', () => {
       )
     )
 
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toHaveBeenCalledTimes(1)
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toHaveBeenCalledWith(1, {
-      name: 'Daemon',
-      command: 'Command',
-      process_count: 1,
-      run_as_user: 'user',
-      working_directory: '/directory',
-    })
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toHaveBeenCalledTimes(
+      1
+    )
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toHaveBeenCalledWith(
+      1,
+      {
+        name: 'Daemon',
+        command: 'Command',
+        process_count: 1,
+        run_as_user: 'user',
+        working_directory: '/directory',
+      }
+    )
     expect(callbackSuccess).toHaveBeenCalledTimes(1)
     expect(callbackError).not.toHaveBeenCalled()
   })
@@ -163,17 +164,15 @@ describe('Daemon', () => {
         },
       },
     })
-    devopnessApiMock.daemons.addEnvironmentDaemon.mockRejectedValue(
-      {
-        status: 501,
-        success: false,
-        message: 'Server Error',
-      }
-    )
+    devopnessApiMock.daemons.addEnvironmentDaemon.mockRejectedValue({
+      status: 501,
+      success: false,
+      message: 'Server Error',
+    })
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
     const { result: daemon } = renderHook(() => useDaemon(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
     await act(() =>
       daemon.current.create(
@@ -190,18 +189,19 @@ describe('Daemon', () => {
       )
     )
 
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toHaveBeenCalledTimes(1)
-    expect(
-      devopnessApiMock.daemons.addEnvironmentDaemon
-    ).toHaveBeenCalledWith(1, {
-      name: 'Daemon',
-      command: 'Command',
-      process_count: 1,
-      run_as_user: 'user',
-      working_directory: '/directory',
-    })
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toHaveBeenCalledTimes(
+      1
+    )
+    expect(devopnessApiMock.daemons.addEnvironmentDaemon).toHaveBeenCalledWith(
+      1,
+      {
+        name: 'Daemon',
+        command: 'Command',
+        process_count: 1,
+        run_as_user: 'user',
+        working_directory: '/directory',
+      }
+    )
     expect(callbackSuccess).not.toHaveBeenCalled()
     expect(callbackError).toHaveBeenCalledTimes(1)
   })
@@ -225,7 +225,7 @@ describe('Daemon', () => {
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
     const { result: daemon } = renderHook(() => useDaemon(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     await act(() =>
@@ -276,7 +276,7 @@ describe('Daemon', () => {
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
     const { result: daemon } = renderHook(() => useDaemon(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     await act(() =>

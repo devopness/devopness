@@ -1,7 +1,5 @@
-/* eslint-disable import/export */
 import React from 'react'
 import ReactBreakpoints from 'react-breakpoints'
-import { Provider } from 'react-redux'
 
 import {
   createHistory,
@@ -13,11 +11,9 @@ import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SnackbarProvider } from 'notistack'
 
+import { ContextProviders } from 'src/context'
 import iconLoader from 'src/helpers/iconLoader'
 import { IconContainer } from 'src/hooks/notification/styled'
-import { generateStore } from 'src/redux/store'
-
-const store = generateStore()
 
 const breakpoints = {
   mobile: 320,
@@ -26,11 +22,15 @@ const breakpoints = {
 
 function AllTheProviders({ children }: { children: React.ReactNode }) {
   return (
-    <Provider store={store}>
+    <ContextProviders>
+      {' '}
+      {/* Provedor global que inclui todos os seus contextos */}
       <ReactBreakpoints breakpoints={breakpoints}>
         <SnackbarProvider
           maxSnack={3}
-          style={{ fontFamily: 'Roboto' }}
+          style={{
+            fontFamily: 'Roboto',
+          }}
           anchorOrigin={{
             vertical: 'bottom',
             horizontal: 'left',
@@ -45,15 +45,13 @@ function AllTheProviders({ children }: { children: React.ReactNode }) {
           {children}
         </SnackbarProvider>
       </ReactBreakpoints>
-    </Provider>
+    </ContextProviders>
   )
 }
 
-interface WrapperProps {
-  children: React.ReactNode
-}
-export function ReduxProviderWrapper({ children }: WrapperProps) {
-  return <Provider store={store}>{children}</Provider>
+// A função foi renomeada e ajustada para usar o novo provedor
+function ContextProvidersWrapper({ children }: { children: React.ReactNode }) {
+  return <ContextProviders>{children}</ContextProviders>
 }
 
 const customRender = (
@@ -62,7 +60,13 @@ const customRender = (
 ) => {
   const user = userEvent.setup()
 
-  return { ...render(ui, { wrapper: AllTheProviders, ...options }), user }
+  return {
+    ...render(ui, {
+      wrapper: AllTheProviders,
+      ...options,
+    }),
+    user,
+  }
 }
 
 const mockHistory = createHistory(createMemorySource('/'))
@@ -83,5 +87,10 @@ const renderWithRouter = (ui: React.ReactElement) => {
 }
 
 export * from '@testing-library/react'
-// eslint-disable-next-line import/group-exports
-export { customRender as render, renderWithRouter, mockHistory }
+
+export {
+  customRender as render,
+  renderWithRouter,
+  mockHistory,
+  ContextProvidersWrapper,
+}

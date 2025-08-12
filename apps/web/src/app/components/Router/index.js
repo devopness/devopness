@@ -50,7 +50,7 @@ import { Subnet } from 'src/pages/Subnets'
 import Teams from 'src/pages/Teams'
 import Variables from 'src/pages/Variables'
 import VirtualHost from 'src/pages/VirtualHost'
-import { useRoutes } from 'src/redux/routes'
+import { useRoutes } from 'src/context/routes.context'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
@@ -145,14 +145,14 @@ PublicRouteWrapper.propTypes = RouteWrapperProps
 function RouteWrapper({ Component, fallback, ...props }) {
   const params = useParams()
   const {
-    routes: { params: paramsRedux },
+    routes: { params: paramsContext },
     setPath,
   } = useRoutes()
   // TODO: this is a workaround for an issue with @reach-router
   // It was supposed to use the useParams hook, but it returns null
   // on PrivatePage component, it's recommended to migrate to
   // react router v6
-  if (JSON.stringify(paramsRedux) !== JSON.stringify(params)) {
+  if (JSON.stringify(paramsContext) !== JSON.stringify(params)) {
     setPath(params)
   }
 

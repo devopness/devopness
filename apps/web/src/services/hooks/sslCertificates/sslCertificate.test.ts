@@ -3,7 +3,7 @@ import '@testing-library/jest-dom'
 import { act, renderHook } from '@testing-library/react-hooks'
 import type { SWRHook } from 'swr'
 import useSWR from 'swr'
-import { ReduxProviderWrapper } from 'tests-utils/custom-render'
+import { ContextProvidersWrapper } from 'tests-utils/custom-render'
 
 import { useSslCertificate } from './sslCertificate'
 import devopnessApi from 'src/services/devopness/api'
@@ -33,7 +33,7 @@ describe('Team member', () => {
       },
     })
     const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     expect(sslCertificate.current.error).toBeUndefined()
@@ -54,7 +54,7 @@ describe('Team member', () => {
       data: undefined,
     })
     const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     expect(sslCertificate.current.error?.message).toBe('Team member not found')
@@ -72,7 +72,7 @@ describe('Team member', () => {
       data: undefined,
     })
     const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     expect(sslCertificate.current.error).toBeUndefined()
@@ -110,11 +110,13 @@ describe('Team member', () => {
     const callbackError = jest.fn()
 
     const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     await sslCertificate.current.remove(
-      { resourceId: 1 },
+      {
+        resourceId: 1,
+      },
       callbackSuccess,
       callbackError
     )
@@ -159,12 +161,14 @@ describe('Team member', () => {
     const callbackError = jest.fn()
 
     const { result: sslCertificate } = renderHook(() => useSslCertificate(1), {
-      wrapper: ReduxProviderWrapper,
+      wrapper: ContextProvidersWrapper,
     })
 
     await act(() =>
       sslCertificate.current.remove(
-        { resourceId: 1 },
+        {
+          resourceId: 1,
+        },
         callbackSuccess,
         callbackError
       )

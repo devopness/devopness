@@ -13,11 +13,12 @@ import {
   setCookie,
   COOKIE_REFRESH_KEY,
 } from 'src/helpers/cookie'
-import { resetState } from 'src/redux/constants'
 
 const BASE_URL = process.env.DEVOPNESS_URL_API
 
-const devopnessApi = new DevopnessApiClient({ baseURL: BASE_URL })
+const devopnessApi = new DevopnessApiClient({
+  baseURL: BASE_URL,
+})
 
 const UNAUTHENTICATED_STATUS_CODE = 401
 
@@ -115,7 +116,7 @@ function errorControl<T>(
     case 401:
       if (!hasRefreshCookie() && !getIsRefreshingToken()) {
         deleteCookies()
-        return of(callbackError(error), resetState())
+        return of(callbackError(error))
       } else {
         if (getIsRefreshingToken()) {
           setTimeout(retryGetToken, timeoutRequest)
@@ -132,7 +133,7 @@ function errorControl<T>(
           catchError((error: SdkExceptions.ApiError<T>) => {
             setCookie('is_refreshing_token', '')
             deleteCookies()
-            return of(callbackError(error), resetState())
+            return of(callbackError(error))
           })
         )
       }
@@ -196,7 +197,9 @@ function errorControl<T>(
          */
         document.dispatchEvent(
           new CustomEvent('@devopness-402-API-Error', {
-            detail: { message: error.message },
+            detail: {
+              message: error.message,
+            },
           })
         )
       )

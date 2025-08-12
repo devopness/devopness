@@ -1,5 +1,5 @@
 import type { ResourceType } from 'src/constants/resourceTypes'
-import { useRoutes } from 'src/redux/routes'
+import { useRoutes } from 'src/context/routes.context'
 import useEnvironment from 'src/services/hooks/environment'
 import int from 'src/utils/int'
 import { failWhenUndefined } from 'src/utils/type-guards'
@@ -32,7 +32,9 @@ type UseUserPermissionsProps = {
   shouldFetch?: boolean
 }
 function useUserPermissions(
-  { shouldFetch }: UseUserPermissionsProps = { shouldFetch: true }
+  { shouldFetch }: UseUserPermissionsProps = {
+    shouldFetch: true,
+  }
 ) {
   const { routes } = useRoutes()
   const environmentId =

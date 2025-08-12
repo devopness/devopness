@@ -1,4 +1,4 @@
-import { useRoutes } from 'src/redux/routes'
+import { useRoutes } from 'src/context/routes.context'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
