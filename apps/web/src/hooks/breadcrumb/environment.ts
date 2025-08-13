@@ -41,7 +41,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               : [],
           },
         ],
-        submenu: { add: true },
+        submenu: {
+          add: true,
+        },
       },
     }),
   },
@@ -96,7 +98,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               ]),
             },
           },
-          { label: 'Add', list: [] },
+          {
+            label: 'Add',
+            list: [],
+          },
         ],
       },
     }),
@@ -153,7 +158,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
-          { label: label.environment + ' resources', list: [] },
+          {
+            label: label.environment + ' resources',
+            list: [],
+          },
         ],
         submenu: {
           actions: true,
@@ -167,7 +175,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         submenuButtons: [
           {
             label: label.teamMemberships.toLowerCase(),
-            typeAction: SubMenuButtonType.Link,
+            typeAction: SubMenuButtonType.NavigationLink,
             url: joinPaths([
               location.pathname as '/projects/:projectId/environments/:environmentId',
               'team-memberships',
@@ -214,7 +222,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               ]),
             },
           },
-          { label: 'Edit', list: [] },
+          {
+            label: 'Edit',
+            list: [],
+          },
         ],
       },
     }),
@@ -256,7 +267,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               ]),
             },
           },
-          { label: 'Archive', list: [] },
+          {
+            label: 'Archive',
+            list: [],
+          },
         ],
       },
     }),
@@ -298,7 +312,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               ]),
             },
           },
-          { label: 'Unarchive', list: [] },
+          {
+            label: 'Unarchive',
+            list: [],
+          },
         ],
       },
     }),
@@ -326,7 +343,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenu: { add: true },
+        submenu: {
+          add: true,
+        },
       },
     }),
   },

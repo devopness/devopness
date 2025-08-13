@@ -14,7 +14,7 @@ import {
   getIconColor,
   SubModuleText,
 } from './styled'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import ArrowHead from 'src/components/Shared/Arrow/Head'
 import Tooltip from 'src/components/Tooltip'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -157,7 +157,7 @@ function CrumbProgressViewer({
   moduleIcon,
   children,
 }: CrumbProgressViewerProps) {
-  const WrapperIcon = () => {
+  function WrapperIcon() {
     if (typeWrapperIcon === 'wrapperSquareIcon' && moduleIcon?.iconName) {
       return (
         <WrapperSquareIcon color={moduleIcon.bgColorIcon}>
@@ -193,7 +193,7 @@ function CrumbProgressViewer({
                 <ModuleText>
                   {registeredModuleNameLink ? (
                     <Fragment>
-                      <Link
+                      <NavigationLink
                         target="_blank"
                         fontSize="14px"
                         fontWeight="bold"
@@ -201,7 +201,7 @@ function CrumbProgressViewer({
                         to={registeredModuleNameLink}
                       >
                         {registeredModuleName}
-                      </Link>
+                      </NavigationLink>
                     </Fragment>
                   ) : (
                     mountModuleDescription(moduleName, registeredModuleName)
@@ -220,7 +220,7 @@ function CrumbProgressViewer({
                       (subModuleDescription, index) => {
                         if (subModuleDescription.link)
                           return (
-                            <Link
+                            <NavigationLink
                               key={index}
                               target="_blank"
                               fontSize="14px"
@@ -228,7 +228,7 @@ function CrumbProgressViewer({
                               to={subModuleDescription.link}
                             >
                               {subModuleDescription.content}
-                            </Link>
+                            </NavigationLink>
                           )
                         return (
                           <SubModuleText key={index}>
@@ -248,7 +248,9 @@ function CrumbProgressViewer({
         <ArrowHead
           fill={focusInCrumb ? getStatusTabColor(status) : 'transparent'}
           stroke={getBorderColor(status)}
-          style={{ transition: 'all linear 0.3s' }}
+          style={{
+            transition: 'all linear 0.3s',
+          }}
         />
       </ConditionalComponent>
     </Fragment>

@@ -218,7 +218,7 @@ function createBreadcrumbForResourceType(
                   {
                     label: 'deployments',
                     buttonType: ButtonType.OutlinedSecondary,
-                    typeAction: SubMenuButtonType.Link,
+                    typeAction: SubMenuButtonType.NavigationLink,
                     url: joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
                       'deployments',
@@ -368,7 +368,7 @@ function createBreadcrumbForResourceType(
                     borderColor: getColor('purple.800'),
                     color: getColor('purple.800'),
                     buttonType: ButtonType.OutlinedAuxiliary,
-                    typeAction: SubMenuButtonType.Link,
+                    typeAction: SubMenuButtonType.NavigationLink,
                     url: joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions',
                       'targets',

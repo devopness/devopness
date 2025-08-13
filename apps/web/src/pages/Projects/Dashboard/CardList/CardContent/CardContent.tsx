@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 
-import { Alert, Button, getColor, Tooltip } from '@devopness/ui-react'
+import { Alert, Button, getColor, Tooltip, Skeleton } from '@devopness/ui-react'
 import { camelCase } from 'lodash'
 
 import {
@@ -9,8 +9,7 @@ import {
   StyledResourceList,
   StyledResourceName,
 } from './CardContent.styled'
-import Link from 'src/components/Link'
-import { Skeleton } from '@devopness/ui-react'
+import NavigationLink from 'src/components/NavigationLink'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -108,7 +107,10 @@ function CardContent({
   if (isError) {
     return (
       <StyledResourceList
-        style={{ alignItems: 'center', minHeight: '9.875rem' }}
+        style={{
+          alignItems: 'center',
+          minHeight: '9.875rem',
+        }}
       >
         <Alert
           alertDescription={`Failed to load ${resourceTypePluralHumanReadable}`}
@@ -201,23 +203,28 @@ function AddResource({
   return (
     <StyledAddResourceContainer>
       <span
-        style={{ color: getColor('blue.950') }}
+        style={{
+          color: getColor('blue.950'),
+        }}
       >{`No ${label[resourceTypePlural]}`}</span>
       <Tooltip title={userPermissionsErrors?.message ?? ''}>
         <ConditionalWrapper
           condition={!isDefined(userPermissionsErrors)}
           wrapper={(children) => (
-            <Link
+            <NavigationLink
               hideUnderline
               hideUnderlineOnHover
-              style={{ display: 'block', marginRight: 'auto' }}
+              style={{
+                display: 'block',
+                marginRight: 'auto',
+              }}
               to={joinPaths([
                 basePath as '/',
                 'add',
               ])}
             >
               {children}
-            </Link>
+            </NavigationLink>
           )}
         >
           <Button
@@ -300,7 +307,7 @@ function ResourceItem({
       title={resource.name}
       disableHover={!isOverflowing}
     >
-      <Link
+      <NavigationLink
         hideUnderline
         to={joinPaths([
           basePath as '/',
@@ -316,7 +323,7 @@ function ResourceItem({
         <StyledResourceName ref={elementRef}>
           {resource.name}
         </StyledResourceName>
-      </Link>
+      </NavigationLink>
     </Tooltip>
   )
 }

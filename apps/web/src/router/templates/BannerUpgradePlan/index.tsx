@@ -1,9 +1,8 @@
 import React, { useState } from 'react'
 
-import { Button, getColor, getFont } from '@devopness/ui-react'
+import { Button, getColor, getFont, Alert } from '@devopness/ui-react'
 
-import { Alert } from '@devopness/ui-react'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
@@ -85,7 +84,7 @@ function BannerUpgradePlanContent({
           />
           <p>{props.solution}</p>
         </div>
-        <Link
+        <NavigationLink
           to={buttonProps?.url}
           hideUnderline
           hideUnderlineOnHover
@@ -97,7 +96,7 @@ function BannerUpgradePlanContent({
           >
             {buttonProps?.label}
           </Button>
-        </Link>
+        </NavigationLink>
       </div>
     </div>
   )
@@ -163,7 +162,11 @@ function BannerUpgradePlan() {
         tabIndex={TAB_INDEX_DISABLE_KEYBOARD_FOCUS}
         // Use focusOnMount only when div is visible on page
         ref={isBannerVisible ? focusOnMount : undefined}
-        style={{ width: '40%', paddingTop: '2rem', paddingBottom: '2rem' }}
+        style={{
+          width: '40%',
+          paddingTop: '2rem',
+          paddingBottom: '2rem',
+        }}
       >
         <BannerUpgradePlanContent
           title="Upgrade your subscription plan"

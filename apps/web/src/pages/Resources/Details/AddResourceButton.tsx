@@ -1,7 +1,7 @@
 import React from 'react'
 
 import Button, { ButtonType } from 'src/components/Button'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
@@ -16,14 +16,17 @@ function AddResourceButton(props: {
     <ConditionalWrapper
       condition={!props.disabled}
       wrapper={(children) => (
-        <Link
+        <NavigationLink
           to={props.url}
-          style={{ display: 'block', marginRight: 'auto' }}
+          style={{
+            display: 'block',
+            marginRight: 'auto',
+          }}
           hideUnderline
           hideUnderlineOnHover
         >
           {children}
-        </Link>
+        </NavigationLink>
       )}
     >
       <Button

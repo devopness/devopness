@@ -1,4 +1,5 @@
 import React from 'react'
+
 import uniqueId from 'lodash/uniqueId'
 
 import {
@@ -11,7 +12,7 @@ import {
   Text,
 } from './styled'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { ToggleContent } from 'src/components/ToggleContent'
 import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -36,7 +37,7 @@ type DetailsContentProps = {
   label?: string
   value: React.ReactNode
   icon?: IconProps
-  url?: string | React.ComponentPropsWithoutRef<typeof Link>
+  url?: string | React.ComponentPropsWithoutRef<typeof NavigationLink>
   isResourceUrl?: boolean
   copyToClipboard?: boolean
   hidden?: boolean
@@ -140,7 +141,7 @@ function DetailsContent({
           }}
         >
           {isDefined(url) ? (
-            <Link
+            <NavigationLink
               target="_blank"
               style={{
                 wordBreak: 'break-all',
@@ -151,7 +152,7 @@ function DetailsContent({
               {...(typeof url === 'object' ? url : undefined)}
             >
               {value}
-            </Link>
+            </NavigationLink>
           ) : (
             <ConditionalWrapper
               condition={copyToClipboard && isDefined(formattedValue)}
@@ -264,11 +265,19 @@ function ViewDetails({ data }: ViewDetailsProps) {
               <LineWrapper>
                 <Title className="translate">{section.label}</Title>
               </LineWrapper>
-              <div style={{ padding: '1rem 0' }} />
+              <div
+                style={{
+                  padding: '1rem 0',
+                }}
+              />
             </>
           )}
           <div
-            style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '2rem',
+            }}
           >
             {section.items.map((item) => (
               <LineWrapper

@@ -16,7 +16,7 @@ import TableWrapper from 'src/common/TableWrapper'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import Table from 'src/components/Table'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import iconLoader from 'src/helpers/iconLoader'
@@ -68,7 +68,9 @@ function RunStep({
             >)
         : undefined
       : typeof sourceRefField === 'string'
-        ? { hash: sourceRefField }
+        ? {
+            hash: sourceRefField,
+          }
         : undefined
 
   const warning = getOperationWarning(operationName, resourceTypePlural)
@@ -103,7 +105,7 @@ function RunStep({
                         content={
                           <CommitDescription>
                             {`Commit: `}
-                            <Link
+                            <NavigationLink
                               isExternalUrl
                               target="_blank"
                               to={sourceRefCommit.url}
@@ -112,7 +114,7 @@ function RunStep({
                               {isDefined(sourceRefCommit.message)
                                 ? `(${sourceRefCommit.hash.slice(0, 8)})`
                                 : sourceRefCommit.hash}
-                            </Link>
+                            </NavigationLink>
                             {sourceRefCommit.message}
                           </CommitDescription>
                         }

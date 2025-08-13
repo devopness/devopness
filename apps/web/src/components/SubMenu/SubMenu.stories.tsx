@@ -14,7 +14,7 @@ export default {
   args: {
     navigateButtons: [
       {
-        typeAction: SubMenuButtonType.Link,
+        typeAction: SubMenuButtonType.NavigationLink,
         label: 'SSL Certificates',
         icon: 'lock',
         buttonType: ButtonType.OutlinedAuxiliary,
@@ -25,25 +25,56 @@ export default {
       {
         label: 'Devopness Web App',
         list: [
-          { brokenSequence: false, label: 'Devopness Web App' },
-          { brokenSequence: true, label: 'Devopness Backend' },
-          { brokenSequence: false, label: 'All Projects' },
+          {
+            brokenSequence: false,
+            label: 'Devopness Web App',
+          },
+          {
+            brokenSequence: true,
+            label: 'Devopness Backend',
+          },
+          {
+            brokenSequence: false,
+            label: 'All Projects',
+          },
         ],
       },
       {
-        link: { url: 'http://www.devopness.com' },
+        link: {
+          url: 'http://www.devopness.com',
+        },
         label: 'Configuration Files',
         list: [
-          { brokenSequence: false, label: 'Pipeline' },
-          { brokenSequence: false, label: 'Configuration Files' },
-          { brokenSequence: false, label: 'SSL Certificates' },
-          { brokenSequence: false, label: 'Deployments' },
-          { brokenSequence: true, label: 'Deploy' },
-          { brokenSequence: false, label: 'All Modules' },
+          {
+            brokenSequence: false,
+            label: 'Pipeline',
+          },
+          {
+            brokenSequence: false,
+            label: 'Configuration Files',
+          },
+          {
+            brokenSequence: false,
+            label: 'SSL Certificates',
+          },
+          {
+            brokenSequence: false,
+            label: 'Deployments',
+          },
+          {
+            brokenSequence: true,
+            label: 'Deploy',
+          },
+          {
+            brokenSequence: false,
+            label: 'All Modules',
+          },
         ],
       },
       {
-        link: { url: 'http://www.devopness.com' },
+        link: {
+          url: 'http://www.devopness.com',
+        },
         label: 'USER_DATABASE',
         list: [],
       },

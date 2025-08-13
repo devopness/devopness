@@ -3,7 +3,7 @@ import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { ResourceSummaryTable } from './'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { SourceAndHash } from 'src/components/SourceAndHash'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
@@ -70,7 +70,7 @@ export default {
                 title={'owner/repo'}
                 enableOnlyWithEllipsisPoints
               >
-                <Link
+                <NavigationLink
                   target="_blank"
                   style={{
                     wordBreak: 'break-all',
@@ -79,7 +79,7 @@ export default {
                   to="https://github.com/owner/repo"
                 >
                   "owner/repo"
-                </Link>
+                </NavigationLink>
               </Tooltip>
             }
           />

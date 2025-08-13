@@ -47,7 +47,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenu: { add: true },
+        submenu: {
+          add: true,
+        },
       },
     }),
   },
@@ -108,7 +110,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             color: getColor('purple.800'),
             label: TeamBreadcrumbLabels.Invitations.toLowerCase(),
             buttonType: ButtonType.OutlinedAuxiliary,
-            typeAction: SubMenuButtonType.Link,
+            typeAction: SubMenuButtonType.NavigationLink,
             borderColor: getColor('purple.800'),
             url: joinPaths([
               location.pathname as '/projects/:projectId/teams/:teamId',
@@ -119,7 +121,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             color: getColor('white'),
             label: TeamBreadcrumbLabels.Members,
             buttonType: ButtonType.OutlinedAuxiliary,
-            typeAction: SubMenuButtonType.Link,
+            typeAction: SubMenuButtonType.NavigationLink,
             backgroundColor: getColor('purple.800'),
             borderColor: getColor('purple.800'),
             url: joinPaths([
@@ -196,7 +198,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             color: getColor('white'),
             label: TeamBreadcrumbLabels.InviteMember,
             buttonType: ButtonType.OutlinedAuxiliary,
-            typeAction: SubMenuButtonType.Link,
+            typeAction: SubMenuButtonType.NavigationLink,
             backgroundColor: getColor('purple.800'),
             borderColor: getColor('purple.800'),
             url: joinPaths([
@@ -591,7 +593,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             color: getColor('white'),
             label: TeamBreadcrumbLabels.InviteMember,
             buttonType: ButtonType.OutlinedAuxiliary,
-            typeAction: SubMenuButtonType.Link,
+            typeAction: SubMenuButtonType.NavigationLink,
             backgroundColor: getColor('purple.800'),
             borderColor: getColor('purple.800'),
             url: joinPaths([

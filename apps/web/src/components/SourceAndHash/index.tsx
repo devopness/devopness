@@ -2,9 +2,9 @@ import React from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import Link from '../Link'
 import Tooltip from '../Tooltip'
 import { SourceAndHashSpan } from './styled'
+import NavigationLink from 'src/components/NavigationLink'
 import { isDefined } from 'src/utils/type-guards'
 
 type SourceAndHashProps = {
@@ -39,7 +39,7 @@ function SourceAndHash({
       {...tooltipOptions}
       title={<>{tooltipOptions?.title || commit.message}</>}
     >
-      <Link
+      <NavigationLink
         target="_blank"
         isExternalUrl
         to={commit.url}
@@ -48,7 +48,7 @@ function SourceAndHash({
         {isDefined(source_ref) && deployment.source_type !== 'commit' && (
           <SourceAndHashSpan>({source_ref})</SourceAndHashSpan>
         )}
-      </Link>
+      </NavigationLink>
     </Tooltip>
   )
 }

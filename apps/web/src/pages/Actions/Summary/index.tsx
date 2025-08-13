@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 
 import { useParams } from '@reach/router'
 
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import Status from 'src/components/Status'
 import CellWrapper from 'src/components/Table/CellWrapper'
@@ -37,20 +37,48 @@ type ActionSummaryParams = Pick<
 >
 
 const COLUMNS_BY_RESOURCE_ID = [
-  { name: 'action_id', header: 'action' },
-  { name: 'type_human_readable', header: 'operation' },
-  { name: 'status' },
-  { name: 'started_at', header: 'start time' },
-  { name: 'duration' },
+  {
+    name: 'action_id',
+    header: 'action',
+  },
+  {
+    name: 'type_human_readable',
+    header: 'operation',
+  },
+  {
+    name: 'status',
+  },
+  {
+    name: 'started_at',
+    header: 'start time',
+  },
+  {
+    name: 'duration',
+  },
 ]
 
 const COLUMNS_BY_RESOURCE_TYPE = [
-  { name: 'action_id', header: 'action' },
-  { name: 'name', header: 'resource' },
-  { name: 'operation' },
-  { name: 'status' },
-  { name: 'started_at', header: 'start time' },
-  { name: 'duration' },
+  {
+    name: 'action_id',
+    header: 'action',
+  },
+  {
+    name: 'name',
+    header: 'resource',
+  },
+  {
+    name: 'operation',
+  },
+  {
+    name: 'status',
+  },
+  {
+    name: 'started_at',
+    header: 'start time',
+  },
+  {
+    name: 'duration',
+  },
 ]
 
 const formatStartDate = ({
@@ -131,7 +159,7 @@ function ActionsSummary() {
         ...data,
         operation: `${data.resource.type_human_readable}: ${data.type_human_readable}`,
         action_id: (
-          <Link
+          <NavigationLink
             to={joinPaths([
               '/',
               'actions',
@@ -139,7 +167,7 @@ function ActionsSummary() {
             ])}
           >
             #{data.id}
-          </Link>
+          </NavigationLink>
         ),
         status: data.status ? (
           <Status
@@ -168,7 +196,7 @@ function ActionsSummary() {
               ]
             )}
             value={
-              <Link
+              <NavigationLink
                 to={joinPaths([
                   '/',
                   'projects',
@@ -181,7 +209,7 @@ function ActionsSummary() {
                 hideUnderline
               >
                 {data.resource?.data?.name}
-              </Link>
+              </NavigationLink>
             }
           />
         ),

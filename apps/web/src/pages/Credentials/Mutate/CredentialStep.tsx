@@ -9,7 +9,7 @@ import type { ProviderStepFormData } from './ProviderStep'
 import { Text, Input } from 'src/components/Forms'
 import DynamicField from 'src/components/Forms/DynamicField'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { ToggleContentButton } from 'src/components/ToggleContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -104,13 +104,16 @@ function DocLink({
   ).href
 
   return (
-    <Link
+    <NavigationLink
       isExternalUrl
       to={helpLinkHref}
-      style={{ display: 'inline', marginRight: 0 }}
+      style={{
+        display: 'inline',
+        marginRight: 0,
+      }}
     >
       {cspCredentialInfo.label}
-    </Link>
+    </NavigationLink>
   )
 }
 
@@ -179,7 +182,9 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       <ConditionalComponent condition={isDefined(credential)}>
         <ToggleContentButton
           showContent={showSettingsEditWarningMessage}
-          hideContentProps={{ text: `overwrite ${label.credential} settings` }}
+          hideContentProps={{
+            text: `overwrite ${label.credential} settings`,
+          }}
           revealContentProps={{
             text: `overwrite ${label.credential} settings`,
           }}
@@ -193,7 +198,11 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       </ConditionalComponent>
 
       <ConditionalComponent condition={showSettingsEditWarningMessage}>
-        <div style={{ paddingTop: '1rem' }}>
+        <div
+          style={{
+            paddingTop: '1rem',
+          }}
+        >
           <ReviewContentComponent
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
@@ -232,14 +241,16 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
               sensitive={sensitive}
               form={genericFormMethods}
               error={genericFormMethods.errors[name]}
-              label={{ value: name_human_readable }}
+              label={{
+                value: name_human_readable,
+              }}
               placeholder={placeholder}
             />
           )
         )}
       </ConditionalComponent>
 
-      {/* 
+      {/*
         Name input field for the credential.
         - Uses key={defaultCredentialName} to force re-render when provider changes
         - This ensures the default name updates in the UI when switching providers
@@ -253,7 +264,9 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
         key={defaultCredentialName}
         name="name"
         type="text"
-        inputref={formMethods.register({ required: true })}
+        inputref={formMethods.register({
+          required: true,
+        })}
         error={formMethods.errors?.name}
         defaultValue={credential?.name ?? defaultCredentialName}
       />

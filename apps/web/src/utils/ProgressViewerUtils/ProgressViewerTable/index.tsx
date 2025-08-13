@@ -13,7 +13,7 @@ import ProgressViewerDrawer from './ProgressViewerDrawer'
 import { FlexContainer, DrawerContainer } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
@@ -30,8 +30,8 @@ import currentRoute from 'src/helpers/currentRoute'
 import type { Icon } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
-import { useLog } from 'src/services/hooks/log'
 import type { useAction } from 'src/services/hooks/action'
+import { useLog } from 'src/services/hooks/log'
 import { isActionStatusFinished } from 'src/utils/isActionStatusFinished'
 import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
@@ -250,7 +250,10 @@ function ProgressViewerTable({
       actionStepOrder
     )
     if (actionLogStep === null) {
-      setSelectedLog({ targetId, order: actionStepOrder })
+      setSelectedLog({
+        targetId,
+        order: actionStepOrder,
+      })
     }
   }
 
@@ -437,7 +440,7 @@ function ProgressViewerTable({
                 title={data.value}
                 enableOnlyWithEllipsisPoints
               >
-                <Link
+                <NavigationLink
                   isExternalUrl={false}
                   to={joinPaths([
                     '/',
@@ -458,7 +461,7 @@ function ProgressViewerTable({
                   ])}
                 >
                   {data.value}
-                </Link>
+                </NavigationLink>
               </Tooltip>
             }
           />

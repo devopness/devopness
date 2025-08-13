@@ -20,7 +20,7 @@ import {
 import type { ButtonProps } from 'src/components/Button'
 import Button, { ButtonType } from 'src/components/Button'
 import type { HelpCenter } from 'src/components/HelpCenter'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { Popover } from 'src/components/Popover'
 import Tooltip from 'src/components/Tooltip'
 import { Analytics } from 'src/helpers/Analytics'
@@ -31,7 +31,7 @@ import { isDefined } from 'src/utils/type-guards'
 const SUBMENU_ICON_SIZE = 18
 
 enum SubMenuButtonType {
-  Link = 'link',
+  NavigationLink = 'link',
   Dialog = 'dialog',
   Dropdown = 'dropdown',
 }
@@ -62,7 +62,7 @@ type SubMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
   hideDropdownIcon?: boolean
   tooltip?: { value: string }
   url?: string
-} & Pick<React.ComponentPropsWithoutRef<typeof Link>, 'isExternalUrl'>
+} & Pick<React.ComponentPropsWithoutRef<typeof NavigationLink>, 'isExternalUrl'>
 
 type SubmenuButtonError = {
   message: string
@@ -164,7 +164,7 @@ function GenericSubmenuButton({
         <ConditionalWrapper
           condition={!isDefined(errors)}
           wrapper={(children) => (
-            <Link
+            <NavigationLink
               to={url}
               style={{
                 display: 'flex',
@@ -175,7 +175,7 @@ function GenericSubmenuButton({
               hideUnderlineOnHover
             >
               {children}
-            </Link>
+            </NavigationLink>
           )}
         >
           <Button
@@ -269,7 +269,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
               <ConditionalWrapper
                 condition={!restProps.disabled}
                 wrapper={(children) => (
-                  <Link
+                  <NavigationLink
                     to={redirectUrl}
                     style={{
                       display: 'block',
@@ -282,7 +282,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                     hideUnderlineOnHover
                   >
                     {children}
-                  </Link>
+                  </NavigationLink>
                 )}
               >
                 <Button
@@ -580,7 +580,7 @@ function SubMenuIndividualButton({
         <ConditionalWrapper
           condition={!rest.disabled}
           wrapper={(children) => (
-            <Link
+            <NavigationLink
               to={url}
               isExternalUrl={isExternalUrl}
               hideExternalUrlIcon
@@ -593,7 +593,7 @@ function SubMenuIndividualButton({
               }}
             >
               {children}
-            </Link>
+            </NavigationLink>
           )}
         >
           <Button

@@ -7,7 +7,7 @@ import React, {
 
 import MaterialCheckbox from '../MaterialCheckbox'
 import { FormCheckboxContainer, Paragraph, ErrorMsg } from './style'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 
 export type ContentProps = {
   text: string
@@ -54,14 +54,14 @@ export const FormCheckbox = forwardRef(
             {content.map(({ text, link, isExternalUrl }, i) => {
               if (link)
                 return (
-                  <Link
+                  <NavigationLink
                     isExternalUrl={!!isExternalUrl}
                     to={link}
                     target="_blank"
                     key={`text_${i}`}
                   >
                     {text}
-                  </Link>
+                  </NavigationLink>
                 )
               return <p key={`text_${i}`}>{text}</p>
             })}

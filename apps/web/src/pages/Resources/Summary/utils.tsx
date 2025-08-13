@@ -3,7 +3,7 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { capitalize } from 'lodash'
 
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import Tooltip from 'src/components/Tooltip'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -163,11 +163,16 @@ function ResourceName({
             )
       }
       value={
-        <div style={{ display: 'flex', gap: '5px' }}>
+        <div
+          style={{
+            display: 'flex',
+            gap: '5px',
+          }}
+        >
           <ConditionalWrapper
             condition={detailsPageUrl}
             wrapper={(children) => (
-              <Link
+              <NavigationLink
                 isExternalUrl={false}
                 to={detailsPageUrl}
                 style={{
@@ -175,7 +180,7 @@ function ResourceName({
                 }}
               >
                 {children}
-              </Link>
+              </NavigationLink>
             )}
           >
             {name}

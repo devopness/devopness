@@ -1,7 +1,7 @@
 import React from 'react'
 
 import Button from 'src/components/Button'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { Icon } from 'src/helpers/iconLoader'
@@ -221,23 +221,35 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
             }}
           >
             {isDefined(props.subtitle) && (
-              <p style={{ margin: '0' }}>{props.subtitle}</p>
+              <p
+                style={{
+                  margin: '0',
+                }}
+              >
+                {props.subtitle}
+              </p>
             )}
             {isDefined(props.description) && (
-              <p style={{ margin: '0' }}>{props.description}</p>
+              <p
+                style={{
+                  margin: '0',
+                }}
+              >
+                {props.description}
+              </p>
             )}
           </div>
         )}
         <ConditionalWrapper
           condition={!buttonProps.disabled}
           wrapper={(children) => (
-            <Link
+            <NavigationLink
               to={buttonProps.url}
               hideUnderline
               hideUnderlineOnHover
             >
               {children}
-            </Link>
+            </NavigationLink>
           )}
         >
           <Button

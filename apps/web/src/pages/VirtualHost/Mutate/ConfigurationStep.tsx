@@ -9,7 +9,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import { Input, Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -88,7 +88,10 @@ function ConfigurationStep({
 
   const applicationOptions = useMemo(
     () => [
-      ...data.map(({ id, name }) => ({ label: name, value: id })),
+      ...data.map(({ id, name }) => ({
+        label: name,
+        value: id,
+      })),
       ADD_NEW_APPLICATION,
     ],
     [
@@ -129,7 +132,11 @@ function ConfigurationStep({
       />
 
       <ConditionalComponent condition={showApplicationEditWarningMessage}>
-        <div style={{ paddingTop: '1rem' }}>
+        <div
+          style={{
+            paddingTop: '1rem',
+          }}
+        >
           <ReviewContentComponent
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
@@ -151,7 +158,12 @@ function ConfigurationStep({
         isOptional
         helpValue={`The application from the current environment associated with this ${RESOURCE_TYPE}.`}
       />
-      <div style={{ display: 'flex', gap: '0.625rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.625rem',
+        }}
+      >
         <Controller
           control={control}
           render={({ ref, onChange, ...controllerProps }) => (
@@ -219,14 +231,20 @@ function ConfigurationStep({
           isOptional
           helpValue={`The document root location, within the application directory, that contains the public files to be served when a user visits this ${RESOURCE_TYPE}.`}
         />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+          }}
+        >
           <RootDirectoryPrefix>
             <ConditionalWrapper
               condition={
                 isDefined(application) && application.value !== 'redirect'
               }
               wrapper={(children) => (
-                <Link
+                <NavigationLink
                   isExternalUrl
                   to={
                     isDefined(application) && application.value !== 'redirect'
@@ -240,14 +258,18 @@ function ConfigurationStep({
                   }
                 >
                   {children}
-                </Link>
+                </NavigationLink>
               )}
             >
               {applicationName}
             </ConditionalWrapper>
             {' /'}
           </RootDirectoryPrefix>
-          <div style={{ flex: '1' }}>
+          <div
+            style={{
+              flex: '1',
+            }}
+          >
             <Input
               type="text"
               key="root_directory"

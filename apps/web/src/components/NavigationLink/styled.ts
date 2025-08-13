@@ -1,6 +1,6 @@
 import { getColor, getFont } from '@devopness/ui-react'
-import styled from 'styled-components'
 import { Link } from '@reach/router'
+import styled from 'styled-components'
 
 // FAQ: why $ prefix on props?
 //   A: Styled Component v5.1 Transient prop format

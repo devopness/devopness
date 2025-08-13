@@ -5,12 +5,11 @@ import Tooltip from '@mui/material/Tooltip'
 
 import {
   Text,
-  ContentBadge,
   StyledAccordion,
   StyledAccordionSummary,
   StyledAccordionDetails,
 } from './styled'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 
 interface AccordionExpandProps {
   label: string
@@ -90,7 +89,7 @@ export default function AccordionExpand({
             )
 
             return option.url ? (
-              <Link
+              <NavigationLink
                 key={`link-${index}`}
                 to={option.url}
                 style={{
@@ -99,7 +98,7 @@ export default function AccordionExpand({
                 hideUnderline
               >
                 {content}
-              </Link>
+              </NavigationLink>
             ) : (
               content
             )

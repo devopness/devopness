@@ -9,7 +9,7 @@ import type {
 } from './types'
 import TableWrapper from 'src/common/TableWrapper'
 import Button, { ButtonType } from 'src/components/Button'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { ActionButtons } from 'src/components/SubMenu'
 import Table from 'src/components/Table'
 import type LoadingTable from 'src/components/Table/Loading'
@@ -115,7 +115,9 @@ function ResourceSummaryTable({
                 <ConditionalComponent condition={isDefined(actions?.link)}>
                   <Button
                     onClick={() => {
-                      navigateCallback('link', { id: undefined })
+                      navigateCallback('link', {
+                        id: undefined,
+                      })
                     }}
                     disabled={!actions?.link}
                     icon="link"
@@ -126,7 +128,9 @@ function ResourceSummaryTable({
                 <ConditionalComponent condition={isDefined(actions?.add)}>
                   <Button
                     onClick={() => {
-                      navigateCallback('add', { id: undefined })
+                      navigateCallback('add', {
+                        id: undefined,
+                      })
                     }}
                     disabled={!actions?.add}
                     icon="plus"
@@ -144,7 +148,7 @@ function ResourceSummaryTable({
                 isDefined(actions?.actions) && actions.actions.length === 1
               }
             >
-              <Link
+              <NavigationLink
                 hideUnderline
                 hideUnderlineOnHover
                 to={
@@ -163,7 +167,7 @@ function ResourceSummaryTable({
                     ? actions.actions[0].label
                     : (actions?.actions?.at(0)?.name.replace('-', ' ') ?? '')}
                 </Button>
-              </Link>
+              </NavigationLink>
             </ConditionalComponent>
             <ConditionalComponent
               condition={
@@ -351,7 +355,11 @@ function ResourceSummaryTable({
   )
 
   const loadingSkeleton = useMemo(
-    () => generateLoadingSkeleton({ data: uniqueColumns, actions }),
+    () =>
+      generateLoadingSkeleton({
+        data: uniqueColumns,
+        actions,
+      }),
     [
       uniqueColumns,
       actions,

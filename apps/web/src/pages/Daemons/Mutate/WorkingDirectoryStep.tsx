@@ -6,7 +6,7 @@ import Button, { ButtonType } from 'src/components/Button'
 import { Text, Label, Input, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -82,7 +82,10 @@ function WorkingDirectoryStep({
 
   const applicationOptions = useMemo(
     () => [
-      ...data.map(({ id, name }) => ({ label: name, value: id })),
+      ...data.map(({ id, name }) => ({
+        label: name,
+        value: id,
+      })),
       ADD_NEW_APPLICATION,
     ],
     [
@@ -118,7 +121,11 @@ function WorkingDirectoryStep({
       />
 
       <ConditionalComponent condition={showApplicationEditWarningMessage}>
-        <div style={{ paddingTop: '1rem' }}>
+        <div
+          style={{
+            paddingTop: '1rem',
+          }}
+        >
           <ReviewContentComponent
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
@@ -141,7 +148,12 @@ function WorkingDirectoryStep({
         isOptional
         helpValue={`The ${label.application} from the current ${label.environment} associated with this ${label.daemon}.`}
       />
-      <div style={{ display: 'flex', gap: '0.625rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.625rem',
+        }}
+      >
         <Controller
           control={control}
           render={({ ref, onChange, ...controllerProps }) => (
@@ -206,13 +218,19 @@ function WorkingDirectoryStep({
           directory.
         `}
       />
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+        }}
+      >
         <ConditionalComponent condition={isDefined(application)}>
           <RootDirectoryPrefix>
             <ConditionalWrapper
               condition={application?.value !== 'redirect'}
               wrapper={(children) => (
-                <Link
+                <NavigationLink
                   isExternalUrl
                   to={
                     isDefined(application) && application.value !== 'redirect'
@@ -226,7 +244,7 @@ function WorkingDirectoryStep({
                   }
                 >
                   {children}
-                </Link>
+                </NavigationLink>
               )}
             >
               {application?.label}
@@ -234,14 +252,20 @@ function WorkingDirectoryStep({
             {' /'}
           </RootDirectoryPrefix>
         </ConditionalComponent>
-        <div style={{ flex: '1' }}>
+        <div
+          style={{
+            flex: '1',
+          }}
+        >
           <Input
             type="text"
             key="working_directory"
             name="working_directory"
             placeholder={isDefined(application) ? 'app' : '/app'}
             error={formState.errors?.working_directory}
-            inputref={register({ required: !isDefined(application) })}
+            inputref={register({
+              required: !isDefined(application),
+            })}
             defaultValue={daemon?.working_directory ?? ''}
           />
         </div>

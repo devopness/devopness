@@ -1,14 +1,13 @@
 import React, { useEffect, useMemo } from 'react'
 
-import { Button } from '@devopness/ui-react'
+import { Button, Alert } from '@devopness/ui-react'
 import type { RouteComponentProps } from '@reach/router'
 import path from 'path'
 
 import { FieldWrapper, Italic, MultipleFieldWrapper } from './styled'
 import { Text, Container, Input } from 'src/components/Forms'
-import { Alert } from '@devopness/ui-react'
 import LoadingForm from 'src/components/Forms/Loading'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
@@ -85,19 +84,24 @@ function SubscriptionDetails({
           <>
             Review your current subscription plan and credit usage. Explore plan
             options on our{' '}
-            <Link
+            <NavigationLink
               isExternalUrl
               to={pricingPageHref}
-              style={{ display: 'inline', marginRight: 0 }}
+              style={{
+                display: 'inline',
+                marginRight: 0,
+              }}
             >
               pricing page
-            </Link>
+            </NavigationLink>
             .
           </>
         }
       />
       <Input
-        label={{ value: 'Your plan name' }}
+        label={{
+          value: 'Your plan name',
+        }}
         value={subscription?.plan_name}
         name="plan_name"
         placeholder="Select..."
@@ -108,7 +112,9 @@ function SubscriptionDetails({
       <MultipleFieldWrapper>
         <FieldWrapper size={48}>
           <Input
-            label={{ value: 'Plan credit limit' }}
+            label={{
+              value: 'Plan credit limit',
+            }}
             value={subscriptionLimit}
             name="subscription_plan"
             placeholder="Select..."
@@ -119,7 +125,9 @@ function SubscriptionDetails({
         </FieldWrapper>
         <FieldWrapper size={48}>
           <Input
-            label={{ value: 'Your remaining credits' }}
+            label={{
+              value: 'Your remaining credits',
+            }}
             value={creditsRemaining}
             name="subscription_plan"
             placeholder="Select..."
@@ -194,7 +202,7 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
         used_credits,
         project: project?.name,
         actions: (
-          <Link
+          <NavigationLink
             to={joinPaths([
               '/',
               'projects',
@@ -203,7 +211,10 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
               String(id) as ':environmentId',
               'actions',
             ])}
-            style={{ display: 'block', marginRight: 'auto' }}
+            style={{
+              display: 'block',
+              marginRight: 'auto',
+            }}
             hideUnderline
             hideUnderlineOnHover
           >
@@ -214,7 +225,7 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
             >
               actions
             </Button>
-          </Link>
+          </NavigationLink>
         ),
       })) ?? [],
     [
@@ -226,10 +237,19 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
     <ResourceSummaryTable
       data={tableData}
       schema={[
-        { name: 'project' },
-        { name: 'name', header: 'environment' },
-        { name: 'used_credits' },
-        { name: 'actions' },
+        {
+          name: 'project',
+        },
+        {
+          name: 'name',
+          header: 'environment',
+        },
+        {
+          name: 'used_credits',
+        },
+        {
+          name: 'actions',
+        },
       ]}
       navigateCallback={() => {}}
       isLoading={isLoading}

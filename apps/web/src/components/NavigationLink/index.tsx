@@ -2,6 +2,7 @@ import React from 'react'
 
 import { Link as DevopnessLink } from '@devopness/ui-react'
 import type { LinkProps as DevopnessLinkProps } from '@devopness/ui-react'
+
 import { ReachRouterLink } from './styled'
 
 /**
@@ -42,7 +43,10 @@ export type LinkProps = DevopnessLinkProps & {
  *
  * Adds ReachLink Wrapper for usage in internal routing
  */
-export default function Link({ isExternalUrl = false, ...props }: LinkProps) {
+export default function NavigationLink({
+  isExternalUrl = false,
+  ...props
+}: LinkProps) {
   return isExternalUrl ? (
     <DevopnessLink
       {...DEFAULT_PROPS}

@@ -8,7 +8,7 @@ import styled from 'styled-components'
 
 import TableWrapper from 'src/common/TableWrapper'
 import CopyToClipboard from 'src/components/CopyToClipboard'
-import Link from 'src/components/Link'
+import NavigationLink from 'src/components/NavigationLink'
 import type { MovingDataParams } from 'src/components/Table/TableRowDragDrop'
 import TableRowDragDrop from 'src/components/Table/TableRowDragDrop'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -71,7 +71,9 @@ interface StepData {
 
 function PipelineSteps() {
   const params = useParams<PipelineStepsParams>()
-  const pipelineId = getPipelineIdFromParams({ params })
+  const pipelineId = getPipelineIdFromParams({
+    params,
+  })
   const { notifyError } = useNotifications()
   const [
     isDragging,
@@ -165,7 +167,7 @@ function PipelineSteps() {
           <ConditionalWrapper
             condition={isCustomStepsAllowed}
             wrapper={(children) => (
-              <Link
+              <NavigationLink
                 to={joinPaths([
                   location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id#steps',
                   'steps',
@@ -178,7 +180,7 @@ function PipelineSteps() {
                 }}
               >
                 {children}
-              </Link>
+              </NavigationLink>
             )}
           >
             <Button
@@ -195,7 +197,7 @@ function PipelineSteps() {
           }
 
           return (
-            <Link
+            <NavigationLink
               to={joinPaths([
                 location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id#steps',
                 'steps',
@@ -220,12 +222,12 @@ function PipelineSteps() {
               >
                 remove
               </Button>
-            </Link>
+            </NavigationLink>
           )
         },
       },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
     [
       isDragging,
       isCustomStepsAllowed,

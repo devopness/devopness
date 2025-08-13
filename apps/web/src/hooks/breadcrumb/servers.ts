@@ -1275,7 +1275,7 @@ const getServersBreadcrumb = (): BreadcrumbList[] => {
               borderColor: getColor('purple.800'),
               color: getColor('purple.800'),
               buttonType: 'outlinedAuxiliary',
-              typeAction: SubMenuButtonType.Link,
+              typeAction: SubMenuButtonType.NavigationLink,
               url: path.join(
                 data.navigateBasePath,
                 serverId,
