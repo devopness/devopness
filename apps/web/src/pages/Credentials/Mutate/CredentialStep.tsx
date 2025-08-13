@@ -81,14 +81,17 @@ function DocLink({
       articleName: 'add-azure-credential',
       label: 'Add Microsoft Azure Credential',
     },
+    hetzner: {
+      articleName: 'add-hetzner-credential',
+      label: 'Add Hetzner Credential',
+    },
     default: {
       articleName: 'add-credential',
       label: 'Add a Cloud Provider Credential',
     },
   } as const satisfies Record<
-    // TODO: remove hardcoded 'azure' after SDK is updated
-    // @see {@link https://devopness.atlassian.net/browse/DVN-6090}
-    `${SdkModels.CloudProviderCode}` | 'azure' | 'default',
+    // TODO: remove hardcoded 'hetzner' after SDK is updated
+    `${SdkModels.CloudProviderCode}` | 'hetzner' | 'default',
     { articleName: string; label: string }
   >
 

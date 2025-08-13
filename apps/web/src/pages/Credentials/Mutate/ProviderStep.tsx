@@ -60,7 +60,7 @@ function ProviderStep({ credential, providers }: ProviderStepProps) {
         helpValue={`
           The provider on which this ${label.credential} will be used.
           A provider can be a "cloud provider" (such as AWS, Azure,
-          DigitalOcean, Google Cloud, etc) or a "git provider"/"source
+          DigitalOcean, Google Cloud, Hetzner, etc) or a "git provider"/"source
           provider" (such as "Bitbucket", "GitHub", "GitLab", etc).
         `}
       />
