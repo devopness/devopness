@@ -5,7 +5,7 @@ const { Resolver } = require('@parcel/plugin')
 module.exports = new Resolver({
   async resolve({ specifier }) {
     if (specifier === 'react-dom/client') {
-      let specifier = 'react-dom/index.js'
+      let specifier = 'react-dom'
       return {
         filePath: __dirname + '/react.js',
         code: `
