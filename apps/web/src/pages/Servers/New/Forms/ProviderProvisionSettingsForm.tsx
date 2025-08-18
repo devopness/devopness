@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
 
 import { FieldWrapper, MultipleFieldWrapper } from '../styled'
@@ -15,7 +15,7 @@ import type { RouteParams } from 'src/constants/routes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { convertMegabytesToGB } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
-import type { StepDetails, FormData } from 'src/pages/Servers/New'
+import type { FormData } from 'src/pages/Servers/New'
 import { useCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetworks } from 'src/services/hooks/network/networkList'
 import { useStaticCloudProviderServiceInstances } from 'src/services/hooks/static/cloudProviderServicesInstances'
@@ -48,18 +48,6 @@ const ADD_NEW_SUBNET = buildAddNewResourceTypeOption({
   resourceType: 'subnet',
 })
 
-const digitalOceanStepDetails = {
-  label: 'DigitalOcean',
-} as const satisfies StepDetails
-
-const awsStepDetails = {
-  label: 'Amazon Web Services',
-} as const satisfies StepDetails
-
-const gcpStepDetails = {
-  label: 'Google Cloud Platform',
-} as const satisfies StepDetails
-
 const DEFAULT_SUBNET = {
   label: 'default',
   value: null,
@@ -80,12 +68,40 @@ function ProviderProvisionSettingsForm() {
     subnet,
   } = useFormValues<FormData>()
   const providerName = credentialProvider?.value
-  const showDiskSizeInput =
-    providerName !== SdkModels.StaticCloudProviderCode.SelfHosted &&
-    providerName !== SdkModels.StaticCloudProviderCode.Digitalocean
   const { environmentId } = useParams<Pick<RouteParams, 'environmentId'>>()
 
-  const isGCP = providerName === SdkModels.StaticCloudProviderCode.Gcp
+  const { credentialCloudService } = useCredentialSettings({
+    environmentId: int(environmentId),
+    provider: providerName,
+    resourceType: 'server',
+  })
+
+  /**
+   * The application needs to determine if the `storage_size` configuration
+   * is supported for a given provider before enabling the user to change the Disk Size input.
+   *
+   * By performing this check, we ensure consistent
+   * logic across the codebase and avoid duplicated or hardcoded validations.
+   */
+  const showDiskSizeInput = credentialCloudService?.resource_types?.some(
+    (resourceType) =>
+      resourceType.input_settings.some(
+        (setting) => setting.name === 'storage_size'
+      )
+  )
+
+  /**
+   * Determines whether the "network" resource type for the current cloud service
+   * has a global scope or not.
+   *
+   * - Some providers (e.g., GCP) define networks as global resources (not tied to a region)
+   * - Others (e.g., AWS, DigitalOcean) define networks as region-specific
+   */
+  const isProviderNetworkResourceGlobal =
+    credentialCloudService?.resource_types?.some(
+      (rt) => rt.devopness_resource_type === 'network' && rt.scope === 'global'
+    ) ?? false
+
   const isNetworkDefault =
     isDefined(network?.value) &&
     typeof network?.value === 'object' &&
@@ -95,7 +111,7 @@ function ProviderProvisionSettingsForm() {
     environmentId: int(environmentId),
     includeDefaultNetwork: true,
     providerName,
-    regionName: isGCP ? 'global' : region?.value,
+    regionName: isProviderNetworkResourceGlobal ? 'global' : region?.value,
     fetchMode: 'provider-region',
   })
   const { data: instances } = useStaticCloudProviderServiceInstances({
@@ -106,11 +122,7 @@ function ProviderProvisionSettingsForm() {
     networkId:
       network?.value !== 'add-network' ? int(network?.value?.id) : undefined,
   })
-  const { credentialCloudService } = useCredentialSettings({
-    environmentId: int(environmentId),
-    provider: providerName,
-    resourceType: 'server',
-  })
+
   const regionOptions =
     credentialCloudService?.regions?.map(({ code, name }) => ({
       value: code,
@@ -128,12 +140,16 @@ function ProviderProvisionSettingsForm() {
   }
 
   const subnetOptionsAsFormOptions = subnetsData.map((subnet) => ({
-    value: { ...subnet },
+    value: {
+      ...subnet,
+    },
     label: subnet.name,
   }))
 
   const networkAsFormOptions = networksData.map((network) => ({
-    value: { ...network },
+    value: {
+      ...network,
+    },
     label: network.name,
   }))
   const defaultNetwork = networkAsFormOptions.find(
@@ -164,9 +180,7 @@ function ProviderProvisionSettingsForm() {
           } as const satisfies OptionPropsSelectCustom
 
           const priceHourlyFormatted =
-            price_hourly > 0
-              ? `${price_currency} ${price_hourly}/hour`
-              : ''
+            price_hourly > 0 ? `${price_currency} ${price_hourly}/hour` : ''
 
           const priceFormatted =
             priceHourlyFormatted && price_monthly > 0
@@ -184,7 +198,6 @@ function ProviderProvisionSettingsForm() {
       ) ?? [],
     [
       instances,
-      isGCP,
     ]
   )
 
@@ -272,7 +285,9 @@ function ProviderProvisionSettingsForm() {
         )}
         key="region"
         name="region"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
 
@@ -304,7 +319,9 @@ function ProviderProvisionSettingsForm() {
             )}
             key="network"
             name="network"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={!isLoadingNetwork ? defaultNetwork : null}
           />
         </FieldWrapper>
@@ -342,7 +359,9 @@ function ProviderProvisionSettingsForm() {
             )}
             key="subnet"
             name="subnet"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={!isLoadingSubnet ? DEFAULT_SUBNET : null}
           />
         </FieldWrapper>
@@ -379,7 +398,9 @@ function ProviderProvisionSettingsForm() {
         )}
         key="instance"
         name="instance"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
 
@@ -414,9 +435,4 @@ function ProviderProvisionSettingsForm() {
 }
 
 export type { ProvisionSettingsStepFormData }
-export {
-  digitalOceanStepDetails,
-  awsStepDetails,
-  gcpStepDetails,
-  ProviderProvisionSettingsForm,
-}
+export { ProviderProvisionSettingsForm }

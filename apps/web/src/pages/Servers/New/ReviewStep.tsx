@@ -16,9 +16,9 @@ import {
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
+import { servers } from 'src/services/devopness'
 import { useEnvironment } from 'src/services/hooks/environment'
 import int from 'src/utils/int'
-import { servers } from 'src/services/devopness'
 
 function ReviewStep() {
   const { data: environment } = useEnvironment(
@@ -138,7 +138,7 @@ function ReviewStep() {
             iconColor={getColor('slate.400')}
           />
           <ReviewContentComponent
-            content={`${provider === SdkModels.StaticCloudProviderCode.Aws ? 'Disk size EBS:' : 'Disk size:'} ${storageSize}GB`}
+            content={`Disk size: ${storageSize} GB`}
             icon="plusCircle"
             iconColor={getColor('slate.400')}
           />

@@ -104,7 +104,10 @@ const providerInfo = getProviderInfo(
 )
 
 const blueprintMock: SdkModels.ServerBlueprint = {
-  id: faker.number.int({ min: 1, max: 10 }),
+  id: faker.number.int({
+    min: 1,
+    max: 10,
+  }),
   name: faker.string.sample(),
   type: 'server',
   spec: {
@@ -115,14 +118,20 @@ const blueprintMock: SdkModels.ServerBlueprint = {
   updated_at: faker.date.past().toISOString(),
 }
 const provisionInputMock: SdkModels.ServerProvisionInput = {
-  subnet_id: faker.number.int({ min: 1, max: 10 }),
+  subnet_id: faker.number.int({
+    min: 1,
+    max: 10,
+  }),
   cloud_service_code:
-    providerInfo.cloud_service_code as unknown as SdkModels.ServerCloudServiceCode,
+    providerInfo?.cloud_service_code as SdkModels.ServerCloudServiceCode,
   settings: {
     region: 'some-region',
     instance_type: 'some-instance-type',
     os_version_code: osVersion,
-    storage_size: faker.number.int({ min: 1, max: 10 }),
+    storage_size: faker.number.int({
+      min: 1,
+      max: 10,
+    }),
   },
 }
 const serverResponseMock: SdkModels.Server = {
@@ -130,16 +139,21 @@ const serverResponseMock: SdkModels.Server = {
   created_by: 1,
   name: hostName,
   hostname: hostName,
-  provider_name: providerInfo.provider_name,
-  provider_name_human_readable: providerInfo.provider_name_human_readable,
-  cloud_service_code: providerInfo.cloud_service_code,
+  provider_name: providerInfo?.provider_name as string,
+  provider_name_human_readable:
+    providerInfo?.provider_name_human_readable as string,
+  cloud_service_code:
+    providerInfo?.cloud_service_code as SdkModels.ServerCloudServiceCode,
   ip_address: faker.internet.ipv4(),
   ssh_port: 22,
   os: os,
   os_version_code: osVersion,
   active: true,
   status: SdkModels.ServerStatus.Running,
-  max_parallel_actions: faker.number.int({ min: 0, max: 10 }),
+  max_parallel_actions: faker.number.int({
+    min: 0,
+    max: 10,
+  }),
   blueprint: blueprintMock,
   // TODO: create a server last action mock
   last_action: null,

@@ -4,16 +4,12 @@ import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
+import { useStaticCredential } from '@hooks/static'
 import { useParams } from '@reach/router'
 
 import type { CredentialStepFormData } from './CredentialStep'
 import { CredentialStep } from './CredentialStep'
 import type { ProvisionSettingsStepFormData } from './Forms/ProviderProvisionSettingsForm'
-import {
-  awsStepDetails,
-  digitalOceanStepDetails,
-  gcpStepDetails,
-} from './Forms/ProviderProvisionSettingsForm'
 import type { ServerOsStepFormData } from './Forms/ProviderServerOS'
 import type { SelfHostedStepFormData } from './Forms/SelfHostedForm'
 import { selfHostedStepDetails } from './Forms/SelfHostedForm'
@@ -58,7 +54,9 @@ function AddServer() {
     environmentId: int(environmentId),
   })
 
-  const useFormMethods = useForm<FormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<FormData>({
+    mode: 'onBlur',
+  })
 
   const onSubmit: SubmitHandler<FormData> = (formData) => {
     const selfHostedServerCreateData = {
@@ -151,31 +149,36 @@ function AddServer() {
   const credentialProvider = useFormMethods.watch('credential_provider') as
     | FormData['credential_provider']
     | undefined
+
+  const { data: staticCredentialData } = useStaticCredential()
+
+  /**
+   * Determines the correct StepDetails configuration for the selected provider.
+   * Self-hosted providers require a specific configuration (Custom label and explicit field validation).
+   * For all other providers, the label is dynamically resolved from the supported_providers list returned
+   * by useStaticCredential to ensure consistency and avoid hardcoding.
+   */
   const providerSettingsOrSelfHostedConnectStepConfig = useMemo(() => {
-    if (
+    if (!credentialProvider?.value) {
+      return {
+        label: 'Cloud provider',
+      } as const
+    } else if (
       credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
     ) {
       return selfHostedStepDetails
-    } else if (
-      credentialProvider?.value === SdkModels.StaticCloudProviderCode.Aws
-    ) {
-      return awsStepDetails
-    } else if (
-      credentialProvider?.value === SdkModels.StaticCloudProviderCode.Gcp
-    ) {
-      return gcpStepDetails
-    } else if (
-      credentialProvider?.value ===
-      SdkModels.StaticCloudProviderCode.Digitalocean
-    ) {
-      return digitalOceanStepDetails
     }
 
+    const matchedProvider = staticCredentialData?.supported_providers.find(
+      (p) => p.code === credentialProvider.value
+    )
+
     return {
-      label: 'Cloud provider',
+      label: matchedProvider?.name ?? 'Cloud provider',
     } as const
   }, [
     credentialProvider,
+    staticCredentialData,
   ])
 
   const steppers: StepperDataProps<FormData>[] = [

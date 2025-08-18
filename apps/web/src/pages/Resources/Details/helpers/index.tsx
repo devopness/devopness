@@ -353,7 +353,10 @@ const resourceDataToDetails = {
     const provisionInputSettings = data.provision_input.settings
 
     if ('zone' in provisionInputSettings) {
-      return { ...defaultFieldSettings, value: provisionInputSettings.zone }
+      return {
+        ...defaultFieldSettings,
+        value: provisionInputSettings.zone,
+      }
     }
 
     return defaultFieldSettings
@@ -421,7 +424,10 @@ const resourceDataToDetails = {
     }
 
     if ('ssh_port' in data) {
-      return { ...defaultFieldSettings, value: data.ssh_port }
+      return {
+        ...defaultFieldSettings,
+        value: data.ssh_port,
+      }
     }
 
     return defaultFieldSettings
@@ -433,7 +439,10 @@ const resourceDataToDetails = {
     }
 
     if ('port' in data) {
-      return { ...defaultFieldSettings, value: data.port }
+      return {
+        ...defaultFieldSettings,
+        value: data.port,
+      }
     }
 
     return defaultFieldSettings
@@ -565,8 +574,14 @@ const resourceDataToDetails = {
       // This validation is because the API returns 'any' and 'any' should be transformed to 'Any', meanwhile 'tcp' and 'udp' should be transformed to 'TCP' and 'UDP'
       // TODO: Once API implement human_readable_protocol, this validation should be removed
       if (data.protocol === 'any')
-        return { label: 'protocol', value: capitalize(data.protocol) }
-      return { label: 'protocol', value: data.protocol.toLocaleUpperCase() }
+        return {
+          label: 'protocol',
+          value: capitalize(data.protocol),
+        }
+      return {
+        label: 'protocol',
+        value: data.protocol.toLocaleUpperCase(),
+      }
     }
     return {
       label: 'protocol',
@@ -932,7 +947,7 @@ const resourceDataToDetails = {
     if ('created_by_user' in data) {
       return {
         ...defaultFieldSettings,
-        value: data.created_by_user.name,
+        value: data.created_by_user?.name,
       }
     }
 
