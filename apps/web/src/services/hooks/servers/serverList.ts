@@ -8,11 +8,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (environmentId: number, page?: number, perPage?: number) =>
-  devopnessApi.servers.listEnvironmentServers(
-    environmentId,
-    page,
-    perPage
-  )
+  devopnessApi.servers.listEnvironmentServers(environmentId, page, perPage)
 
 type UseServersProps = {
   environmentId: number | undefined
@@ -49,9 +45,7 @@ function useServers({
     data: SdkModels.ServerEnvironmentCreate,
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.servers.addEnvironmentServer
-        >
+        ReturnType<typeof devopnessApi.servers.addEnvironmentServer>
       >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
@@ -59,18 +53,18 @@ function useServers({
     if (!isDefined(environmentId)) return
 
     apiMutate(
-      () =>
-        devopnessApi.servers.addEnvironmentServer(
-          environmentId,
-          data
-        ),
+      () => devopnessApi.servers.addEnvironmentServer(environmentId, data),
       callbackSuccess,
       callbackError
     )
   }
 
+  const convertToHostname = (serverName: string) =>
+    devopnessApi.servers.convertToHostname(serverName)
+
   return {
     add,
+    convertToHostname,
     data: data?.data ?? [],
     error,
     isError: !!error,

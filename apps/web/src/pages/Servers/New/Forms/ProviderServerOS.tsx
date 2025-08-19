@@ -14,10 +14,10 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { servers } from 'src/services/devopness'
 import { useCredentialSettings } from 'src/services/hooks/credentials'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
+import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { textDefinitions } from 'src/utils/text-definitions'
 
@@ -52,11 +52,15 @@ function ProviderServerOS() {
   })
   const { data: project } = useProject(int(projectId))
   const { data: environment } = useEnvironment(int(environmentId))
+  const { convertToHostname } = useServers({
+    environmentId: undefined,
+  })
 
   const operatingSystemList =
     credentialCloudService?.resource_types?.find(
       ({ devopness_resource_type }) => devopness_resource_type === 'server'
     )?.os ?? []
+
   const supportedOsVersions =
     operatingSystemList.find((item) => serverOs?.value === item.code)
       ?.supported_versions ?? []
@@ -124,7 +128,9 @@ function ProviderServerOS() {
             )}
             key="server_os"
             name="server_os"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue=""
           />
         </FieldWrapper>
@@ -150,7 +156,9 @@ function ProviderServerOS() {
             )}
             key="os_version_code"
             name="os_version_code"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue=""
           />
         </FieldWrapper>
@@ -169,11 +177,17 @@ function ProviderServerOS() {
         type="text"
         name="name"
         error={formState.errors?.name ?? formState.errors?.hostname}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={defaultServerName}
       />
       {/** Spacer */}
-      <div style={{ height: '0.5rem' }} />
+      <div
+        style={{
+          height: '0.5rem',
+        }}
+      />
       <DetailsContent
         label="Hostname"
         value={
@@ -184,7 +198,7 @@ function ProviderServerOS() {
               fontSize: '13px',
             }}
           >
-            {servers.convertToHostname(serverName ?? '')}
+            {convertToHostname(serverName ?? '')}
           </span>
         }
         tooltip={{

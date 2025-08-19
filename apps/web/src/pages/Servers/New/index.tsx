@@ -24,7 +24,6 @@ import type { RouteParams } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import useLocation from 'src/hooks/useLocation'
 import { DEFAULT_SERVER_MAX_PARALLEL_ACTIONS } from 'src/pages/Servers/Edit/EditStep'
-import { servers } from 'src/services/devopness'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -50,7 +49,7 @@ function AddServer() {
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const { navigate } = useLocation()
 
-  const { add, isSubmitting } = useServers({
+  const { add, isSubmitting, convertToHostname } = useServers({
     environmentId: int(environmentId),
   })
 
@@ -60,7 +59,7 @@ function AddServer() {
 
   const onSubmit: SubmitHandler<FormData> = (formData) => {
     const selfHostedServerCreateData = {
-      hostname: servers.convertToHostname(formData.name ?? ''),
+      hostname: convertToHostname(formData.name ?? ''),
       ip_address: formData.ip_address,
       ssh_port: formData.ssh_port,
       max_parallel_actions: DEFAULT_SERVER_MAX_PARALLEL_ACTIONS,
@@ -75,7 +74,7 @@ function AddServer() {
     } as const satisfies SdkModels.ServerEnvironmentCreate
 
     const cspServerCreateData = {
-      hostname: servers.convertToHostname(formData.name ?? ''),
+      hostname: convertToHostname(formData.name ?? ''),
       blueprint: [],
       max_parallel_actions: DEFAULT_SERVER_MAX_PARALLEL_ACTIONS,
       credential_id:

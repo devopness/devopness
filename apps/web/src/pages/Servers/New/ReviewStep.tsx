@@ -16,8 +16,8 @@ import {
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { servers } from 'src/services/devopness'
 import { useEnvironment } from 'src/services/hooks/environment'
+import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 
 function ReviewStep() {
@@ -26,6 +26,9 @@ function ReviewStep() {
       new URL(window.location.href).pathname.match(/environments\/(\d+)/)?.[1]
     )
   )
+  const { convertToHostname } = useServers({
+    environmentId: undefined,
+  })
 
   const {
     credential_provider: credentialProvider,
@@ -46,12 +49,13 @@ function ReviewStep() {
 
   const headerInformation = useMemo(
     () => ({
-      hostname: servers.convertToHostname(name ?? '') || EMPTY_CONTENT,
+      hostname: convertToHostname(name ?? '') || EMPTY_CONTENT,
       environment: environment?.name || EMPTY_CONTENT,
     }),
     [
       name,
       environment,
+      convertToHostname,
     ]
   )
 
