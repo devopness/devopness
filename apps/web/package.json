@@ -44,7 +44,7 @@
     "@melloware/react-logviewer": "~6.3.2",
     "@mui/icons-material": "^7.3.0",
     "@reach/router": "^1.3.3",
-    "@segment/analytics-next": "^1.79.0",
+    "@segment/analytics-next": "^1.81.1",
     "animate.css": "^4.1.1",
     "cidr-tools": "^6.4.2",
     "clsx": "^2.1.1",
