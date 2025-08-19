@@ -1,6 +1,10 @@
 import React, { memo, useCallback, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-import type { NamedProps } from 'react-select'
+import type {
+  Props as NamedProps,
+  GroupBase,
+  SelectComponentsConfig,
+} from 'react-select'
 import { createFilter } from 'react-select'
 
 import {
@@ -53,7 +57,9 @@ const reactSelectCustomComponents = {
   NoOptionsMessage,
   Placeholder,
   LoadingIndicator: () => null,
-}
+} as unknown as Partial<
+  SelectComponentsConfig<OptionProps, boolean, GroupBase<OptionProps>>
+>
 
 function SelectCustom({
   className,
@@ -110,6 +116,19 @@ function SelectCustom({
       fontSize: '13px',
       fontStyle: publicStyle?.fontStylePlaceholder,
     }),
+
+    valueContainer: (provided: any) => ({
+      ...provided,
+      display: 'flex',
+      flexWrap: 'nowrap',
+      overflow: 'hidden',
+    }),
+
+    input: (provided: any) => ({
+      ...provided,
+      flexShrink: 1,
+      minWidth: '2px',
+    }),
   }
 
   const customTheme = useCallback(
@@ -129,7 +148,7 @@ function SelectCustom({
     ignoreAccents: true,
     trim: true,
     stringify: (option) =>
-      `${option.data.label} ${option.data.labelDescription}`,
+      `${(option.data as OptionProps).label} ${(option.data as OptionProps).labelDescription}`,
     matchFrom: 'any',
   })
 
@@ -157,13 +176,13 @@ function SelectCustom({
   return (
     <Container>
       <ReactSelect
-        inputRef={inputref}
+        {...(restProps as any)}
         classNamePrefix="devopness"
         className={`translate ${className || ''}`}
-        styles={customStyles}
+        styles={customStyles as any}
         theme={customTheme}
-        components={reactSelectCustomComponents}
-        filterOption={customFilter}
+        components={reactSelectCustomComponents as any}
+        filterOption={customFilter as any}
         hasError={Boolean(error)}
         blurInputOnSelect
         isSearchable={!readOnly}
@@ -173,7 +192,6 @@ function SelectCustom({
         defaultValue={shouldGetFirstOption ? options.at(0) : defaultValue}
         options={restProps.isLoading ? [] : options}
         placeholder={placeholder ?? 'Select...'}
-        {...restProps}
       />
 
       {Boolean(error) && <ErrorMessageComponent error={error} />}

@@ -126,15 +126,18 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
             options={options}
             onChange={(selectedOptions) => {
               clearErrors('permissions')
+              if (!selectedOptions) return
               setValue('permissions', {
                 ...selectedPermissions,
                 [row.original.resource_type]: {
                   human_readable: row.original.human_readable,
                   resource_type: row.original.resource_type,
-                  operations: selectedOptions.map(({ label, value }) => ({
-                    human_readable: label,
-                    name: value,
-                  })),
+                  operations: Array.isArray(selectedOptions)
+                    ? selectedOptions.map(({ label, value }) => ({
+                        human_readable: label,
+                        name: value,
+                      }))
+                    : [],
                 },
               })
             }}

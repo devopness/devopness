@@ -2,20 +2,15 @@ import React from 'react'
 
 import {
   components,
-  OptionsType,
   OptionProps as OptionReactSelectProps,
-  GroupTypeBase,
+  GroupBase,
 } from 'react-select'
 
 import iconLoader from 'src/helpers/iconLoader'
+import type { OptionProps } from '../index'
 
-import { OptionProps } from '../index'
 export default (
-  args: OptionReactSelectProps<
-    OptionsType<OptionProps>,
-    boolean,
-    GroupTypeBase<OptionsType<OptionProps>>
-  >
+  args: OptionReactSelectProps<OptionProps, boolean, GroupBase<OptionProps>>
 ) => (
   <components.DropdownIndicator {...args}>
     {iconLoader('sort')}

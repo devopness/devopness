@@ -7,7 +7,7 @@ import type { Meta } from '@storybook/react'
 import Select from '.'
 import Container from '../Container'
 
-function Default({ error, helpValue, ...args }: any) {
+const Default = ({ error, helpValue, ...args }: any) => {
   const useFormMethods = useForm()
   return (
     <FormProvider {...useFormMethods}>
@@ -26,7 +26,7 @@ function Default({ error, helpValue, ...args }: any) {
   )
 }
 
-function SelectError(args: any) {
+const SelectError = (args: any) => {
   return Default(args)
 }
 
@@ -34,7 +34,7 @@ SelectError.args = {
   error: '{ "type": "required" }',
 }
 
-function SelectIcon(args: any) {
+const SelectIcon = (args: any) => {
   return Default(args)
 }
 
@@ -46,7 +46,7 @@ SelectIcon.args = {
   ],
 }
 
-function SelectLoading(args: any) {
+const SelectLoading = (args: any) => {
   return Default(args)
 }
 
@@ -54,7 +54,7 @@ SelectLoading.args = {
   isLoading: true,
 }
 
-function SelectHelp({ error, ...args }: any) {
+const SelectHelp = ({ error, ...args }: any) => {
   return Default(args)
 }
 
@@ -62,7 +62,7 @@ SelectHelp.args = {
   helpValue: 'Help here!',
 }
 
-function SelectCreateLink(args: any) {
+const SelectCreateLink = (args: any) => {
   return Default(args)
 }
 

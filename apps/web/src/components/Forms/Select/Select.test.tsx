@@ -8,13 +8,13 @@ import '@testing-library/jest-dom'
 import Select from '.'
 
 // Test wrapper to provide form context
-function FormWrapper({
+const FormWrapper = ({
   children,
   setValue,
 }: {
   children: React.ReactNode
   setValue?: ReturnType<typeof useForm>['setValue']
-}) {
+}) => {
   const methods = useForm()
 
   return (
@@ -46,7 +46,7 @@ describe('Select', () => {
       )
 
       expect(screen.getByText('Select...')).toBeInTheDocument()
-      expect(screen.getByRole('textbox')).toBeInTheDocument()
+      expect(screen.getByRole('combobox')).toBeInTheDocument()
     })
 
     it('with custom placeholder', () => {
@@ -88,8 +88,8 @@ describe('Select', () => {
         </FormWrapper>
       )
 
-      const input = screen.getByRole('textbox')
-      expect(input).toHaveAttribute('readonly')
+      const input = screen.getByRole('combobox')
+      expect(input).toHaveAttribute('aria-readonly', 'true')
     })
   })
 
@@ -167,7 +167,7 @@ describe('Select', () => {
         </FormWrapper>
       )
 
-      const input = screen.getByRole('textbox')
+      const input = screen.getByRole('combobox')
       await user.type(input, 'New Option')
 
       expect(screen.getByText('Create "New Option"')).toBeInTheDocument()
@@ -187,7 +187,7 @@ describe('Select', () => {
         </FormWrapper>
       )
 
-      const input = screen.getByRole('textbox')
+      const input = screen.getByRole('combobox')
       await user.type(input, 'Option 1')
 
       // Target the option text within the dropdown menu
@@ -217,7 +217,7 @@ describe('Select', () => {
       )
 
       const container = screen
-        .getByRole('textbox')
+        .getByRole('combobox')
         .closest('.devopness__control')
       expect(container).toBeInTheDocument()
     })

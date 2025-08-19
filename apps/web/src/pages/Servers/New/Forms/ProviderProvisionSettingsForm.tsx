@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
+import type { MultiValue } from 'react-select'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
@@ -384,12 +385,19 @@ function ProviderProvisionSettingsForm() {
             options={instanceOptions}
             isDisabled={!isDefined(region?.value)}
             error={formState.errors?.instance}
-            onChange={async (e) => {
+            onChange={async (e: OptionPropsSelectCustom | MultiValue<OptionPropsSelectCustom> | null) => {
               onChange(e)
               clearErrors('storage_size')
-              if (!isDefined(e?.value)) return
+              if (!e) return
+              let value: string | undefined
+              if (Array.isArray(e)) {
+                value = (e[0] as OptionPropsSelectCustom)?.value
+              } else {
+                value = (e as OptionPropsSelectCustom).value
+              }
+              if (!isDefined(value)) return
               const storageSize =
-                instances?.find(({ name }) => name === e?.value)
+                instances?.find(({ name }) => name === value)
                   ?.default_disk_size ?? DEFAULT_MIN_STORAGE_SIZE
               setValue('storage_size', storageSize)
             }}

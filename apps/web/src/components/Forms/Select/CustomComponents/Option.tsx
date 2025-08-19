@@ -1,17 +1,17 @@
 import React, { memo } from 'react'
+import type {OptionProps as OptionReactSelectProps,
+  GroupBase} from 'react-select';
 import {
-  components,
-  OptionsType,
-  OptionProps as OptionReactSelectProps,
-  GroupTypeBase,
+  components
 } from 'react-select'
 
-import { OptionProps } from '../index'
+import type { OptionProps } from '../index'
 import { OptionWrapper, OptionLabel } from './styled'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
+import { iconLoader } from '@devopness/ui-react'
+import type { Icon } from '@devopness/ui-react'
 
 interface OptionConfigurationProps {
-  iconName: IconType
+  iconName?: Icon | Omit<string, Icon>
   option: string
   iconSize?: number
 }
@@ -25,22 +25,18 @@ export const OptionBody = ({ optionConfiguration }: OptionBodyProps) => {
 
   return (
     <>
-      {iconName && iconLoader(iconName, iconSize || 13, '', 0.5)}
+      {iconName && typeof iconName === 'string' && iconLoader(iconName as Icon, iconSize || 13, '', 0.5, '')}
       <OptionLabel>{option}</OptionLabel>
     </>
   )
 }
 
 const Option = ({
-  data,
+    data,
   ...args
-}: OptionReactSelectProps<
-  OptionsType<OptionProps>,
-  boolean,
-  GroupTypeBase<OptionsType<OptionProps>>
->) => {
-  const optionConfiguration = {
-    iconName: data.icon,
+}: OptionReactSelectProps<OptionProps, boolean, GroupBase<OptionProps>>) => {
+  const optionConfiguration: OptionConfigurationProps = {
+    iconName: data.icon as Icon,
     iconSize: data.iconSize || 18,
     option: data.label,
   }

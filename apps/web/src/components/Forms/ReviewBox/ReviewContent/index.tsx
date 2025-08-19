@@ -8,7 +8,7 @@ import {
 } from './styled'
 import FlexContainer from 'src/components/Container/Flex'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import type { IconType as Icon } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 
 interface ReviewContentProps {

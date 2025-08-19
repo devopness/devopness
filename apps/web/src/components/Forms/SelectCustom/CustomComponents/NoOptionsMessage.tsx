@@ -1,18 +1,18 @@
 import React from 'react'
-import {
-  OptionsType,
+import type {
+  Options,
   OptionProps as OptionReactSelectProps,
-  GroupTypeBase,
+  GroupBase,
 } from 'react-select'
 
-import { OptionProps } from '../index'
+import type { OptionProps } from '../index'
 import { Wrapper, NoOption } from './styled'
 
 export default (
   args: OptionReactSelectProps<
-    OptionsType<OptionProps>,
+    Options<OptionProps>,
     boolean,
-    GroupTypeBase<OptionsType<OptionProps>>
+    GroupBase<Options<OptionProps>>
   >
 ) => {
   const inputValue = args.selectProps.inputValue

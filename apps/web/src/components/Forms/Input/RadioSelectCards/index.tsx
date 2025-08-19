@@ -4,7 +4,7 @@ import { RingLoader } from '@devopness/ui-react'
 
 import { StyledLabel } from './styled'
 import ErrorMessageComponent from 'src/components/ErrorMessage'
-import type { IconType as Icon } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont } from 'src/helpers/theme'
 import type { Unwrap } from 'src/utils/type-guards'

@@ -1,20 +1,20 @@
 import React from 'react'
 import type {
-  OptionsType,
+  Options,
   OptionProps as OptionReactSelectProps,
-  GroupTypeBase,
+  GroupBase,
 } from 'react-select'
 
 import type { OptionProps } from '../index'
 import { Wrapper, NoOption as NoOptionDiv } from './styled'
 
 type NoOptionsMessageProps = OptionReactSelectProps<
-  OptionsType<OptionProps>,
+  Options<OptionProps>,
   boolean,
-  GroupTypeBase<OptionsType<OptionProps>>
+  GroupBase<Options<OptionProps>>
 >
 
-function NoOptionsMessage(props: NoOptionsMessageProps) {
+const NoOptionsMessage = (props: NoOptionsMessageProps) => {
   const defaultErrorMessage = 'No options...'
   const noOptionsMessage =
     props.selectProps.noOptionsMessage ??

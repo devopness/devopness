@@ -1,8 +1,12 @@
 import React, { useCallback, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-import type { NamedProps as SelectProps } from 'react-select'
+import type {
+  Props as SelectProps,
+  GroupBase,
+  SelectComponentsConfig,
+  StylesConfig,
+} from 'react-select'
 import { createFilter } from 'react-select'
-import type { CreatableProps } from 'react-select/creatable'
 
 import {
   Option,
@@ -14,7 +18,7 @@ import {
 } from './CustomComponents'
 import { ReactSelect, Container, ReactCreatableSelect } from './styled'
 import { ErrorMessageComponent } from 'src/components/ErrorMessage'
-import type { IconType as Icon } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
 
@@ -27,10 +31,9 @@ type OptionProps<T = unknown> = {
 }
 
 type SelectComponentProps<TOption> = Omit<
-  SelectProps<OptionProps<TOption>, true>,
+  SelectProps<OptionProps<TOption>, boolean, GroupBase<OptionProps<TOption>>>,
   'noOptionsMessage'
 > &
-  CreatableProps<OptionProps<TOption>, false> &
   Pick<Parameters<typeof ErrorMessageComponent>[0], 'error'> & {
     inputref?: React.RefObject<HTMLSelectElement>
     options: OptionProps<TOption>[]
@@ -51,6 +54,10 @@ type SelectComponentProps<TOption> = Omit<
     noOptionsMessage?:
       | string
       | ((obj: { inputValue: string }) => React.ReactNode)
+    /** Format the label for create option */
+    formatCreateLabel?: (inputValue: string) => string
+    /** Handle create option */
+    onCreateOption?: (inputValue: string) => void
   }
 
 const reactSelectCustomComponents = {
@@ -99,6 +106,18 @@ function Select<TOption extends unknown>({
       fontSize: '13px',
       fontStyle: restProps.publicStyle?.fontStylePlaceholder,
     }),
+    valueContainer: (provided: any) => ({
+      ...provided,
+      display: 'flex',
+      flexWrap: 'nowrap',
+      overflow: 'hidden',
+    }),
+
+    input: (provided: any) => ({
+      ...provided,
+      flexShrink: 1,
+      minWidth: '2px',
+    }),
   }
 
   const customTheme = useCallback(
@@ -123,7 +142,8 @@ function Select<TOption extends unknown>({
   const shouldGetFirstOption =
     shouldAutoSelectSingleOption &&
     !readOnly &&
-    options.filter((option) => !option.isCreateLink).length === 1
+    options.filter((option) => !(option as OptionProps<TOption>).isCreateLink)
+      .length === 1
 
   useEffect(() => {
     if (!isDefined(restProps.name)) return
@@ -131,7 +151,7 @@ function Select<TOption extends unknown>({
     const option = options.at(0)
 
     if (!isDefined(option)) return
-    if (option?.isCreateLink) return
+    if ((option as OptionProps<TOption>)?.isCreateLink) return
 
     const value = values[restProps.name]
     if (Boolean(value)) return
@@ -161,13 +181,21 @@ function Select<TOption extends unknown>({
         classNamePrefix="devopness"
         className={`translate ${className || ''}`}
         theme={customTheme}
-        components={reactSelectCustomComponents}
+        components={
+          reactSelectCustomComponents as unknown as SelectComponentsConfig<
+            unknown,
+            boolean,
+            GroupBase<unknown>
+          >
+        }
         isSearchable={!readOnly}
         menuIsOpen={readOnly ? false : menuIsOpen}
-        styles={customStyles}
+        styles={
+          customStyles as StylesConfig<unknown, boolean, GroupBase<unknown>>
+        }
         readOnly={readOnly}
         hasError={Boolean(error)}
-        filterOption={customFilter}
+        filterOption={customFilter as any}
         blurInputOnSelect
         defaultValue={shouldGetFirstOption ? options.at(0) : defaultValue}
         options={restProps.isLoading ? [] : options}
@@ -180,7 +208,7 @@ function Select<TOption extends unknown>({
                   : noOptionsMessage
             : noOptionsMessage
         }
-        {...restProps}
+        {...(restProps as any)}
       />
       {Boolean(error) && <ErrorMessageComponent error={error} />}
     </Container>

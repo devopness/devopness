@@ -1,25 +1,25 @@
 import React, { memo } from 'react'
+import type {OptionProps as OptionReactSelectProps,
+  GroupBase} from 'react-select';
 import {
-  components,
-  OptionsType,
-  OptionProps as OptionReactSelectProps,
-  GroupTypeBase,
+  components
 } from 'react-select'
 
-import { OptionProps } from '../index'
+import type { OptionProps } from '../index'
 import { OptionValue, FirstOption, SecondOption } from './styled'
-import iconLoader, { IconType } from 'src/helpers/iconLoader'
+import type { Icon } from 'src/helpers/iconLoader';
+import iconLoader from 'src/helpers/iconLoader'
 
 export interface OptionConfigurationProps extends Omit<OptionProps, 'value'> {
-  hideFirstIcon: any
-  hideSecondIcon: any
+  hideFirstIcon?: boolean
+  hideSecondIcon?: boolean
 }
 
 interface OptionBodyProps {
   optionConfiguration: OptionConfigurationProps
 }
 
-export const OptionBody = ({ optionConfiguration }: OptionBodyProps) => {
+export function OptionBody({ optionConfiguration }: OptionBodyProps) {
   const {
     hideFirstIcon,
     label,
@@ -34,37 +34,33 @@ export const OptionBody = ({ optionConfiguration }: OptionBodyProps) => {
       <OptionValue>
         {!hideFirstIcon &&
           iconNameLabel &&
-          iconLoader(iconNameLabel as IconType, 13, '', 0.5)}
+          iconLoader(iconNameLabel as Icon, 13, '', 0.5)}
         <FirstOption>{label}</FirstOption>
       </OptionValue>
       <OptionValue>
         {!hideSecondIcon &&
           iconNameLabelDescription &&
-          iconLoader(iconNameLabelDescription as IconType, 13, '', 0.5)}
+          iconLoader(iconNameLabelDescription as Icon, 13, '', 0.5)}
         <SecondOption>{labelDescription}</SecondOption>
       </OptionValue>
     </>
   )
 }
 
-const Option = ({
+function Option({
   data,
   ...args
-}: OptionReactSelectProps<
-  OptionsType<OptionProps>,
-  boolean,
-  GroupTypeBase<OptionsType<OptionProps>>
->) => {
-  const iconNameLabel: string = data.iconNameLabel
+}: OptionReactSelectProps<OptionProps, boolean, GroupBase<OptionProps>>) {
+  const iconNameLabel = data.iconNameLabel
   const label: string = data.label
   const labelDescription: string = data.labelDescription
-  const iconNameLabelDescription: string = data.iconNameLabelDescription
+  const iconNameLabelDescription = data.iconNameLabelDescription
 
-  const { hideFirstIcon, hideSecondIcon } = args.selectProps
+  const { hideFirstIcon, hideSecondIcon } = (args.selectProps as any) ?? {}
 
   const optionConfiguration: OptionConfigurationProps = {
-    hideFirstIcon,
-    hideSecondIcon,
+    hideFirstIcon: Boolean(hideFirstIcon),
+    hideSecondIcon: Boolean(hideSecondIcon),
     label,
     iconNameLabel,
     labelDescription,
