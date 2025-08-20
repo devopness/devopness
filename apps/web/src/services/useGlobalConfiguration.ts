@@ -1,10 +1,11 @@
 import { useEffect, useRef, useCallback } from 'react'
+
 import type { SWRConfiguration } from 'swr'
 import { useSWRConfig } from 'swr'
 
+import devopnessApi from './devopness/api'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { useAuth } from 'src/services/clerk/auth'
-import devopnessApi from './devopness/api'
 
 type UseGlobalConfig = () => SWRConfiguration
 
@@ -94,6 +95,8 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     authFailureCountByKey.current = {} // Reset error counter when clearing cache
   }, [
     mutate,
+    newDataToMutate,
+    disableRevalidationImmediately,
   ])
 
   /**
@@ -128,37 +131,35 @@ export const useGlobalConfig: UseGlobalConfig = () => {
    * by ensuring the API client always has a current token.
    */
   const authMiddleware = useCallback(
-    (useSWRNext: any) => (key: any, fetcher: any, config: any) => {
-      const wrappedFetcher = useCallback(
-        async (...args: any[]) => {
-          if (!isLoaded || !isLogged) {
-            return null
+    (SWRNext: any) => (key: any, fetcher: any, config: any) => {
+      const wrappedFetcher = async (...args: any[]) => {
+        if (!isLoaded || !isLogged) {
+          return null
+        }
+
+        const currentToken = await getToken()
+
+        if (!currentToken) {
+          throw new Error('No authentication token available.')
+        }
+
+        devopnessApi.accessToken = currentToken
+
+        try {
+          const response = await fetcher(...args)
+
+          // If the request was successful, reset the error count for this key
+          if (key && authFailureCountByKey.current[key]) {
+            authFailureCountByKey.current[key] = 0
           }
 
-          const currentToken = await getToken()
+          return response
+        } catch (error: any) {
+          throw error
+        }
+      }
 
-          if (!currentToken) {
-            throw new Error('No authentication token available.')
-          }
-
-          devopnessApi.accessToken = currentToken
-
-          try {
-            const response = await fetcher(...args)
-
-            return response
-          } catch (error: any) {
-            throw error
-          }
-        },
-        [
-          isLoaded,
-          isLogged,
-          getToken,
-        ]
-      )
-
-      return useSWRNext(key, wrappedFetcher, config)
+      return SWRNext(key, wrappedFetcher, config)
     },
     [
       isLoaded,
@@ -188,8 +189,6 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
         if (newToken) {
           devopnessApi.accessToken = newToken
-
-          authFailureCountByKey.current = {} // Reset error counter after successful refresh
 
           mutate(key) // Re-trigger the SWR fetch that failed with 401
         } else {
@@ -222,7 +221,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
     const renewTokenAndLogTime = async () => {
       try {
-        const token = await getToken({ skipCache: true })
+        const token = await getToken({
+          skipCache: true,
+        })
         if (token) {
           devopnessApi.accessToken = token
         }
@@ -277,14 +278,26 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         // You can add a small delay here if you want to give the token time to be updated in devopnessApi.
         if (retryCount >= 1) return // Allow 1 retry after an initial 401
 
-        setTimeout(() => revalidate({ retryCount }), 500)
+        setTimeout(
+          () =>
+            revalidate({
+              retryCount,
+            }),
+          500
+        )
         return
       }
 
       // For other errors, retry up to 3 times with a delay
       if (retryCount >= 3) return
 
-      setTimeout(() => revalidate({ retryCount }), 1000)
+      setTimeout(
+        () =>
+          revalidate({
+            retryCount,
+          }),
+        1000
+      )
     },
 
     use: [
@@ -297,7 +310,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
           await refreshTokenAndHandleLogout(key)
           break
         case 402:
-          return dispatchEventPaymentRequired({ message: error.message })
+          return dispatchEventPaymentRequired({
+            message: error.message,
+          })
         case 403:
           return dispatchEventUnauthorized()
         case 404:
