@@ -81,7 +81,7 @@
     "@parcel/optimizer-svgo": "^2.15.4",
     "@parcel/resolver-glob": "^2.15.4",
     "@storybook/addon-actions": "^9.0.8",
-    "@storybook/addon-controls": "6.5.13",
+    "@storybook/addon-controls": "7.6.20",
     "@storybook/addon-docs": "^6.5.13",
     "@storybook/addon-links": "^9.1.2",
     "@storybook/addon-notes": "^5.3.21",
