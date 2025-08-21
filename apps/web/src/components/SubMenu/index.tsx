@@ -1,7 +1,7 @@
 import React, { Fragment, useMemo } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { Dropdown } from '@devopness/ui-react'
+import { Dropdown, Link } from '@devopness/ui-react'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { navigate, useNavigate } from '@reach/router'
 import { types } from 'util'
@@ -663,6 +663,7 @@ function SubMenu({
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
+  const helpLinkWithoutQueryParams = helpLink.split('?')[0]
 
   const handleClick = () => {
     Analytics.trackActionEvent('Help Button Clicked', {
@@ -721,7 +722,12 @@ function SubMenu({
           setAnchorEl(null)
         }}
         open={open}
-        footer={helpCenter?.footer}
+        footer={
+          <>
+            {helpCenter?.footer}
+            <Link to={helpLinkWithoutQueryParams}>Open in a new window</Link>
+          </>
+        }
       >
         <iframe
           src={helpLink}
