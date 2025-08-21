@@ -37,7 +37,7 @@
     "type-check": "tsc-files --noEmit --pretty"
   },
   "dependencies": {
-    "@clerk/clerk-react": "^5.41.0",
+    "@clerk/clerk-react": "^5.43.0",
     "@devopness/sdk-js": "^2.164.6",
     "@devopness/ui-react": "^2.169.0",
     "@material-ui/core": "^4.12.4",
