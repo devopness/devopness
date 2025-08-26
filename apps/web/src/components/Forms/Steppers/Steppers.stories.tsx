@@ -11,9 +11,15 @@ export default {
   title: 'Form/Stepper',
   component: Steppers,
   argTypes: {
-    disabledNext: { contro: 'boolean' },
-    disabledConfirm: { contro: 'boolean' },
-    submitting: { contro: 'boolean' },
+    disabledNext: {
+      contro: 'boolean',
+    },
+    disabledConfirm: {
+      contro: 'boolean',
+    },
+    submitting: {
+      contro: 'boolean',
+    },
   },
 } as ComponentMeta<typeof Steppers>
 
@@ -49,8 +55,16 @@ export const Default = Template.bind({})
 
 Default.args = {
   steppersData: [
-    { label: 'Step', component: <Fragment />, validateFields: [] },
-    { label: 'Very large label', component: <Fragment />, validateFields: [] },
+    {
+      label: 'Step',
+      component: <Fragment />,
+      validateFields: [],
+    },
+    {
+      label: 'Very large label',
+      component: <Fragment />,
+      validateFields: [],
+    },
   ],
   onSubmit: () => {},
   disabledNext: false,
@@ -70,8 +84,16 @@ export const CustomConfirmationButton = Template.bind({})
 
 CustomConfirmationButton.args = {
   steppersData: [
-    { label: 'Step', component: <Fragment />, validateFields: [] },
-    { label: 'Very large label', component: <Fragment />, validateFields: [] },
+    {
+      label: 'Step',
+      component: <Fragment />,
+      validateFields: [],
+    },
+    {
+      label: 'Very large label',
+      component: <Fragment />,
+      validateFields: [],
+    },
   ],
   onSubmit: () => {},
   disabledNext: false,

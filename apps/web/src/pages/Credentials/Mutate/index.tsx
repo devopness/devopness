@@ -33,7 +33,9 @@ type Params = Pick<RouteParams, 'projectId' | 'environmentId' | 'credentialId'>
 function MutateCredential() {
   const { triggerNotification } = useNotifications()
   const { location, navigate } = useLocation()
-  const useFormMethods = useForm<MutateCredentialFormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<MutateCredentialFormData>({
+    mode: 'onBlur',
+  })
   const credentialType = useFormMethods.watch('provider_type')
   const isSourceCredential = credentialType === 'source_provider'
   const params = useParams<Params>()

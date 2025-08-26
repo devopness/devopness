@@ -20,7 +20,9 @@ function FormStep() {
         type="text"
         placeholder="Company X Project"
         error={errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
       />
     </>
   )

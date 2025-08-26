@@ -27,7 +27,12 @@ describe('useProjects', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useProjects({ page: 1, perPage: 10 }))
+    const { result } = renderHook(() =>
+      useProjects({
+        page: 1,
+        perPage: 10,
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test Project')
@@ -40,14 +45,21 @@ describe('useProjects', () => {
       isValidating: false,
       mutate: jest.fn(),
     })
-    const { result } = renderHook(() => useProjects({ shouldFetch: false }))
+    const { result } = renderHook(() =>
+      useProjects({
+        shouldFetch: false,
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()
   })
 
   it('should handle error state', () => {
-    const mockError = { message: 'Failed to fetch', status: 500 }
+    const mockError = {
+      message: 'Failed to fetch',
+      status: 500,
+    }
     useSWRMock.mockReturnValue({
       data: undefined,
       error: mockError,

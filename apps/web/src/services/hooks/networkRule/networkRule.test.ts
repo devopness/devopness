@@ -130,8 +130,12 @@ describe('Network rules', () => {
 
     await networkRules.remove(1, callbackSuccess, callbackError)
 
-    expect(devopnessApiMock.networkRules.deleteNetworkRule).toHaveBeenCalledTimes(1)
-    expect(devopnessApiMock.networkRules.deleteNetworkRule).toHaveBeenCalledWith(1)
+    expect(
+      devopnessApiMock.networkRules.deleteNetworkRule
+    ).toHaveBeenCalledTimes(1)
+    expect(
+      devopnessApiMock.networkRules.deleteNetworkRule
+    ).toHaveBeenCalledWith(1)
     expect(callbackSuccess).toHaveBeenCalledTimes(1)
     expect(callbackError).not.toHaveBeenCalled()
   })
@@ -181,8 +185,12 @@ describe('Network rules', () => {
 
     await networkRules.remove(1, callbackSuccess, callbackError)
 
-    expect(devopnessApiMock.networkRules.deleteNetworkRule).toHaveBeenCalledTimes(1)
-    expect(devopnessApiMock.networkRules.deleteNetworkRule).toHaveBeenCalledWith(1)
+    expect(
+      devopnessApiMock.networkRules.deleteNetworkRule
+    ).toHaveBeenCalledTimes(1)
+    expect(
+      devopnessApiMock.networkRules.deleteNetworkRule
+    ).toHaveBeenCalledWith(1)
     expect(callbackSuccess).not.toHaveBeenCalled()
     expect(callbackError).toHaveBeenCalledTimes(1)
   })

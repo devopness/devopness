@@ -181,7 +181,9 @@ function SourceStep({
   >
 
   const getVariableOptions = (name: string | undefined) => {
-    const defaultOptions: SelectCustomProps = { options: [] }
+    const defaultOptions: SelectCustomProps = {
+      options: [],
+    }
 
     if (!isDefined(name)) return defaultOptions
 
@@ -232,7 +234,9 @@ function SourceStep({
         aria-label="pipeline"
         key="pipeline"
         placeholder="Select..."
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={pipelineOptions
           .filter(({ value }) => value !== ADD_NEW_PIPELINE.value)
           .at(0)}
@@ -262,7 +266,9 @@ function SourceStep({
             aria-label="source_type"
             key="source_type"
             placeholder="Select..."
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={{
               label: deployVariables[0].human_readable,
               value: deployVariables[0].name,

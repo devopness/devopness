@@ -32,7 +32,11 @@ describe('useRoles', () => {
     })
 
     const { result } = renderHook(() =>
-      useRoles({ projectId: 1, page: 1, perPage: 10 })
+      useRoles({
+        projectId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -46,14 +50,21 @@ describe('useRoles', () => {
       isValidating: false,
       mutate: jest.fn(),
     })
-    const { result } = renderHook(() => useRoles({ projectId: undefined }))
+    const { result } = renderHook(() =>
+      useRoles({
+        projectId: undefined,
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()
   })
 
   it('should handle error state', () => {
-    const mockError = { message: 'Failed to fetch', status: 500 }
+    const mockError = {
+      message: 'Failed to fetch',
+      status: 500,
+    }
     useSWRMock.mockReturnValue({
       data: undefined,
       error: mockError,
@@ -61,7 +72,11 @@ describe('useRoles', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useRoles({ projectId: 1 }))
+    const { result } = renderHook(() =>
+      useRoles({
+        projectId: 1,
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()

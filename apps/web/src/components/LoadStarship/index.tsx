@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 
-import effectLoadStarshipDevopnessGif from 'src/assets/images/effect_load_starship_devopness.gif'
 import { Container, Gif } from './styled'
+import effectLoadStarshipDevopnessGif from 'src/assets/images/effect_load_starship_devopness.gif'
 
 interface LoadStarshipProps {
   fullContainer?: boolean

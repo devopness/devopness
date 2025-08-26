@@ -130,7 +130,10 @@ function MutateCronJob({
 
     if (isEditing)
       updateCronJob(
-        { ...cronJobCreateData, id },
+        {
+          ...cronJobCreateData,
+          id,
+        },
         () => {
           triggerNotification({
             resourceType: 'cronjob',

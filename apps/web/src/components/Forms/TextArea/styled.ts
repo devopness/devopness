@@ -1,9 +1,8 @@
 import styled, { css } from 'styled-components'
 
-import { getColor, getFont } from '../../../helpers/theme'
-import { removeBlueMark } from '../../../helpers/styles'
-
 import expandArea from '../../../assets/images/expand_area.svg'
+import { removeBlueMark } from '../../../helpers/styles'
+import { getColor, getFont } from '../../../helpers/theme'
 
 interface PropsStyled {
   hasError?: boolean

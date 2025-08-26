@@ -10,7 +10,6 @@ import PropTypes from 'prop-types'
 import MaterialCheckbox from '../MaterialCheckbox/index'
 import { Grid } from '../MaterialCheckbox/styled'
 
-// eslint-disable-next-line storybook/default-exports
 interface TableComponentRowDataProps {
   id: string
 }
@@ -28,12 +27,12 @@ interface RowCheckboxComponentProps {
   setSelected: any
 }
 
-export const HeadCheckbox = ({
+export function HeadCheckbox({
   data,
   selected,
   setSelected,
   stroke = false,
-}: HeadCheckboxComponentProps) => {
+}: HeadCheckboxComponentProps) {
   const headCheckboxSelected = (list: TableComponentRowDataProps[]) => {
     if (list.every((e) => selected.includes(e.id))) return true
     return false
@@ -60,11 +59,11 @@ export const HeadCheckbox = ({
   )
 }
 
-export const RowCheckbox = ({
+export function RowCheckbox({
   data,
   selected,
   setSelected,
-}: RowCheckboxComponentProps) => {
+}: RowCheckboxComponentProps) {
   const rowCheckboxSelected = (id: string) => {
     if (selected.find((e: string) => e === id)) return true
     return false

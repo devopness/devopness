@@ -198,7 +198,9 @@ function MutateRole() {
             errors: error.errors,
           })
         } else {
-          setFormError({ message: String(error) })
+          setFormError({
+            message: String(error),
+          })
         }
       }
     )

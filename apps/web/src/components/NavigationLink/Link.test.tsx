@@ -121,7 +121,10 @@ describe('Link', () => {
   it('render correctly with new style', () => {
     render(
       <LinkComponent
-        style={{ color: 'red', backgroundColor: 'blue' }}
+        style={{
+          color: 'red',
+          backgroundColor: 'blue',
+        }}
         isExternalUrl
         to={MockLink.href}
       />

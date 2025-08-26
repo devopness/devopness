@@ -29,7 +29,11 @@ describe('useServices', () => {
     })
 
     const { result } = renderHook(() =>
-      useServices({ environmentId: 1, page: 1, perPage: 10 })
+      useServices({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -44,7 +48,9 @@ describe('useServices', () => {
       mutate: jest.fn(),
     })
     const { result } = renderHook(() =>
-      useServices({ environmentId: undefined })
+      useServices({
+        environmentId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)
@@ -52,7 +58,10 @@ describe('useServices', () => {
   })
 
   it('should handle error state', () => {
-    const mockError = { message: 'Failed to fetch', status: 500 }
+    const mockError = {
+      message: 'Failed to fetch',
+      status: 500,
+    }
     useSWRMock.mockReturnValue({
       data: undefined,
       error: mockError,
@@ -60,7 +69,11 @@ describe('useServices', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useServices({ environmentId: 1 }))
+    const { result } = renderHook(() =>
+      useServices({
+        environmentId: 1,
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()

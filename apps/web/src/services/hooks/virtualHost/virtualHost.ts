@@ -36,9 +36,7 @@ function useVirtualHost(
     >[1],
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.virtualHosts.addEnvironmentVirtualHost
-        >
+        ReturnType<typeof devopnessApi.virtualHosts.addEnvironmentVirtualHost>
       >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void

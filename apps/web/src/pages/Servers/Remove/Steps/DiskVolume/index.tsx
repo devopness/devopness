@@ -38,7 +38,9 @@ function DiskVolumesStep({
       <Container>
         <Radio.Root
           label="Delete persistent disks after deleting server?"
-          rules={{ required: true }}
+          rules={{
+            required: true,
+          }}
           name="deletePersistentDisks"
           control={control}
         >

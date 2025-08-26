@@ -29,16 +29,12 @@ function useService(serviceId?: number, options: SWRConfiguration = {}) {
     {
       environmentId,
       ...serviceCreate
-    }: Parameters<
-      typeof devopnessApi.services.addEnvironmentService
-    >[1] & {
+    }: Parameters<typeof devopnessApi.services.addEnvironmentService>[1] & {
       environmentId?: number | undefined
     },
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.services.addEnvironmentService
-        >
+        ReturnType<typeof devopnessApi.services.addEnvironmentService>
       >
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void

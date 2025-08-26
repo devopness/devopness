@@ -34,7 +34,9 @@ function CidrBlockStep() {
         name="cidr_block"
         placeholder={textDefinitions.cidrBlockPlaceholder}
         error={formState.errors?.cidr_block}
-        inputref={register({ required: false })}
+        inputref={register({
+          required: false,
+        })}
       />
     </>
   )

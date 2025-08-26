@@ -102,7 +102,9 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
         key="operation"
         name="operation"
         placeholder="Select..."
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={operationOptions.find(
           (option) => option.value === pipeline?.operation
         )}
@@ -120,7 +122,9 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
         type="text"
         name="name"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={pipeline?.name}
       />
 
@@ -141,7 +145,9 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
         placeholder="0 (Unlimited), 1 (an action at a time) ... "
         error={formState.errors?.max_parallel_actions}
         defaultValue={pipeline?.max_parallel_actions}
-        inputref={register({ validate: validateMaxParallelActions })}
+        inputref={register({
+          validate: validateMaxParallelActions,
+        })}
       />
     </>
   )

@@ -30,7 +30,9 @@ function ConnectServer() {
   const { data: commands, isLoading: isCommandsLoading } = useServerCommands({
     serverId: int(params.serverId),
   })
-  const useFormMethods = useForm({ mode: 'onBlur' })
+  const useFormMethods = useForm({
+    mode: 'onBlur',
+  })
 
   const onCancel = () => {
     navigate(

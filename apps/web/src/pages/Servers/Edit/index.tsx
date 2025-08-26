@@ -48,7 +48,9 @@ function EditServer() {
     isSubmitting,
   } = useServer(int(serverId))
 
-  const useFormMethods = useForm<FormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<FormData>({
+    mode: 'onBlur',
+  })
 
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()

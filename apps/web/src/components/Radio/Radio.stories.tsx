@@ -1,6 +1,6 @@
 /* eslint-disable react/function-component-definition */
 /* eslint-disable import/exports-last */
-/* eslint-disable import/group-exports */
+
 /* eslint-disable import/no-default-export */
 import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
@@ -56,10 +56,15 @@ const Template: Story = ({
   disabled,
   direction,
 }: any) => {
-  const fakeData = Array.from({ length: numberLabels }, (_, i) => ({
-    label: `Option ${i + 1}`,
-    value: `option-${i + 1}`,
-  }))
+  const fakeData = Array.from(
+    {
+      length: numberLabels,
+    },
+    (_, i) => ({
+      label: `Option ${i + 1}`,
+      value: `option-${i + 1}`,
+    })
+  )
 
   const formMethods = useForm({
     defaultValues: {
@@ -113,7 +118,13 @@ const Template: Story = ({
           />
         ))}
       </Radio.Root>
-      <Button style={{ marginTop: '10px' }}>Submit</Button>
+      <Button
+        style={{
+          marginTop: '10px',
+        }}
+      >
+        Submit
+      </Button>
     </form>
   )
 }

@@ -7,14 +7,18 @@ import { Radio } from '.'
 
 function Template() {
   const { control } = useForm({
-    defaultValues: { radio: 'yes' },
+    defaultValues: {
+      radio: 'yes',
+    },
   })
 
   return (
     <Radio.Root
       control={control}
       name="radio"
-      rules={{ required: true }}
+      rules={{
+        required: true,
+      }}
       label="Some label"
     >
       <Radio.Item

@@ -120,7 +120,13 @@ function ActionDetails() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+      }}
+    >
       <ProgressViewerHeader
         action={action}
         isLoading={isLoading}

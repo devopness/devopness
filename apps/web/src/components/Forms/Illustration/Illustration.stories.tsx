@@ -1,9 +1,10 @@
 import React from 'react'
 
-import { Meta, Story } from '@storybook/react'
+import type { Meta, Story } from '@storybook/react'
 import styled from 'styled-components'
 
-import Illustration, { IllustrationProps } from '.'
+import type { IllustrationProps } from '.'
+import Illustration from '.'
 import { getImageAssetURLFor } from '../../../helpers/assets'
 import Container from '../Container'
 const imageOptions = {
@@ -49,17 +50,15 @@ interface TemplateArgs extends IllustrationProps {
   image: keyof typeof imageOptions
 }
 
-const Template: Story<TemplateArgs> = (args) => {
-  return (
-    <Container>
-      <Illustration>
-        <WrapperContainer>
-          <Img src={imageOptions[args.image]} />
-        </WrapperContainer>
-      </Illustration>
-    </Container>
-  )
-}
+const Template: Story<TemplateArgs> = (args) => (
+  <Container>
+    <Illustration>
+      <WrapperContainer>
+        <Img src={imageOptions[args.image]} />
+      </WrapperContainer>
+    </Illustration>
+  </Container>
+)
 
 export const Default = Template.bind({})
 

@@ -12,13 +12,13 @@ interface CounterProps {
   startTimer?: boolean
 }
 
-const Counter = ({
+function Counter({
   timerStartDate,
   timerFinalDate,
   resetTimer,
   stopTimer,
   startTimer,
-}: CounterProps): JSX.Element => {
+}: CounterProps): JSX.Element {
   const [
     intervalEventCounter,
     setIntervalEventCounter,

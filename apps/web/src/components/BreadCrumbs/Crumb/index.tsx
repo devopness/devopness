@@ -2,7 +2,8 @@ import React, { memo, useCallback, useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown } from '@devopness/ui-react'
-import { motion, AnimatePresence, useIsPresent, Variants } from 'framer-motion'
+import type { Variants } from 'framer-motion'
+import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import type { RenderedCrumbProps } from '..'

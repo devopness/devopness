@@ -15,7 +15,7 @@ const Grid = styled.div`
   align-items: center;
 `
 
-export const Default = () => {
+export function Default() {
   const [
     isActiveFirst,
     setActiveFirst,

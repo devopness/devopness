@@ -1,6 +1,5 @@
-import styled, { css } from 'styled-components'
-
 import { getColor, getFont } from '@devopness/ui-react'
+import styled, { css } from 'styled-components'
 
 interface NavigateContentStyledProps {
   breakNavigate: boolean

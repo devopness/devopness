@@ -8,13 +8,13 @@ import '@testing-library/jest-dom'
 import Select from '.'
 
 // Test wrapper to provide form context
-const FormWrapper = ({
+function FormWrapper({
   children,
   setValue,
 }: {
   children: React.ReactNode
   setValue?: ReturnType<typeof useForm>['setValue']
-}) => {
+}) {
   const methods = useForm()
 
   return (
@@ -28,9 +28,18 @@ const FormWrapper = ({
 }
 
 const mockOptions = [
-  { value: '1', label: 'Option 1' },
-  { value: '2', label: 'Option 2' },
-  { value: '3', label: 'Option 3' },
+  {
+    value: '1',
+    label: 'Option 1',
+  },
+  {
+    value: '2',
+    label: 'Option 2',
+  },
+  {
+    value: '3',
+    label: 'Option 3',
+  },
 ]
 
 describe('Select', () => {
@@ -69,7 +78,9 @@ describe('Select', () => {
           <Select
             name="test-select"
             options={mockOptions}
-            error={{ message: 'This field is required' }}
+            error={{
+              message: 'This field is required',
+            }}
           />
         </FormWrapper>
       )
@@ -96,7 +107,10 @@ describe('Select', () => {
   describe('auto-select behavior', () => {
     it('automatically selects single option when shouldAutoSelectSingleOption is true', async () => {
       const singleOption = [
-        { value: '1', label: 'Only Option' },
+        {
+          value: '1',
+          label: 'Only Option',
+        },
       ]
 
       render(
@@ -116,7 +130,11 @@ describe('Select', () => {
 
     it('does not automatically select single option when the only option is a create link', async () => {
       const singleOption = [
-        { value: '1', label: 'Only Option', isCreateLink: true },
+        {
+          value: '1',
+          label: 'Only Option',
+          isCreateLink: true,
+        },
       ]
 
       render(
@@ -136,7 +154,10 @@ describe('Select', () => {
 
     it('does not auto-select when shouldAutoSelectSingleOption is false', () => {
       const singleOption = [
-        { value: '1', label: 'Only Option' },
+        {
+          value: '1',
+          label: 'Only Option',
+        },
       ]
 
       render(
@@ -196,7 +217,9 @@ describe('Select', () => {
       })
       expect(option1).toBeInTheDocument()
       expect(
-        screen.queryByText('Option 2', { selector: '.devopness__option span' })
+        screen.queryByText('Option 2', {
+          selector: '.devopness__option span',
+        })
       ).not.toBeInTheDocument()
     })
   })
@@ -232,7 +255,10 @@ describe('Select', () => {
           <Select
             name="test-select"
             options={[
-              { value: '1', label: 'Option 1' },
+              {
+                value: '1',
+                label: 'Option 1',
+              },
             ]}
           />
         </FormWrapper>
@@ -256,7 +282,10 @@ describe('Select', () => {
             isMulti
             name="test-select"
             options={[
-              { value: '1', label: 'Option 1' },
+              {
+                value: '1',
+                label: 'Option 1',
+              },
             ]}
           />
         </FormWrapper>
@@ -265,7 +294,10 @@ describe('Select', () => {
       await waitFor(() => {
         expect(mockSetValue).toHaveBeenCalledTimes(1)
         expect(mockSetValue).toHaveBeenCalledWith('test-select', [
-          { value: '1', label: 'Option 1' },
+          {
+            value: '1',
+            label: 'Option 1',
+          },
         ])
       })
     })

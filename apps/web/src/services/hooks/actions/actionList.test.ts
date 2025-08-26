@@ -11,8 +11,16 @@ const useSWRMock = useSWR as jest.MockedFunction<typeof useSWR>
 describe('useActions', () => {
   const mockActionData = {
     data: [
-      { id: 1, type: 'deploy', status: 'pending' },
-      { id: 2, type: 'delete', status: 'failed' },
+      {
+        id: 1,
+        type: 'deploy',
+        status: 'pending',
+      },
+      {
+        id: 2,
+        type: 'delete',
+        status: 'failed',
+      },
     ],
   }
 
@@ -28,7 +36,11 @@ describe('useActions', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useActions({ fetch: true }))
+    const { result } = renderHook(() =>
+      useActions({
+        fetch: true,
+      })
+    )
 
     expect(result.current.data).toEqual(mockActionData.data)
     expect(result.current.data).toHaveLength(2)
@@ -44,7 +56,11 @@ describe('useActions', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useActions({ fetch: true }))
+    const { result } = renderHook(() =>
+      useActions({
+        fetch: true,
+      })
+    )
 
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.data).toBeUndefined()
@@ -64,7 +80,11 @@ describe('useActions', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useActions({ fetch: true }))
+    const { result } = renderHook(() =>
+      useActions({
+        fetch: true,
+      })
+    )
 
     expect(result.current.isError).toBeTruthy()
     expect(result.current.error).toBe(mockError)
@@ -82,7 +102,11 @@ describe('useActions', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useActions({ fetch: false }))
+    const { result } = renderHook(() =>
+      useActions({
+        fetch: false,
+      })
+    )
 
     expect(useSWRMock).toHaveBeenCalledWith(
       null,

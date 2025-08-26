@@ -220,10 +220,22 @@ function Default() {
 
 function Loading() {
   const headers = [
-    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
-    { name: 'Framework', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'Language', rowVariation: RowVariation.BAR_EFFECT },
-    { name: 'Public Directory', rowVariation: RowVariation.BAR_EFFECT },
+    {
+      name: 'Name',
+      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+    },
+    {
+      name: 'Framework',
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
+    {
+      name: 'Language',
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
+    {
+      name: 'Public Directory',
+      rowVariation: RowVariation.BAR_EFFECT,
+    },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,
@@ -792,9 +804,24 @@ function MediumSizeTableDefaultWithCheckbox() {
   ]
 
   const MediumSizeTableRowData: MediumSizeTableRowData[] = [
-    { name: { value: 'Machine 1', icon: 'aws' } },
-    { name: { value: 'Machine 2', icon: 'server' } },
-    { name: { value: 'Machine 3', icon: 'digitalocean' } },
+    {
+      name: {
+        value: 'Machine 1',
+        icon: 'aws',
+      },
+    },
+    {
+      name: {
+        value: 'Machine 2',
+        icon: 'server',
+      },
+    },
+    {
+      name: {
+        value: 'Machine 3',
+        icon: 'digitalocean',
+      },
+    },
   ]
 
   return (
@@ -845,7 +872,10 @@ const getColumnsMediumSizeTableRowData = (
 
 function MediumSizeTableLoading() {
   const headers = [
-    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: 'Name',
+      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+    },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,
@@ -904,7 +934,10 @@ export default {
   title: 'Table',
   component: LoadingTable,
   cells: [
-    { name: 'Name', rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR },
+    {
+      name: 'Name',
+      rowVariation: RowVariation.CHECKBOX_EFFECT_WITH_BAR,
+    },
     {
       name: '',
       rowVariation: RowVariation.ONE_BUTTON_EFFECT,

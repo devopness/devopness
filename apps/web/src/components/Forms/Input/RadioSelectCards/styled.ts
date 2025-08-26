@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+
 import { getColor } from 'src/helpers/theme'
 
 export const StyledLabel = styled.label`

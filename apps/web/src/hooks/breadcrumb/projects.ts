@@ -22,7 +22,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenu: { add: true },
+        submenu: {
+          add: true,
+        },
       },
     }),
   },
@@ -50,7 +52,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               ]),
             },
           },
-          { label: 'Add', list: [] },
+          {
+            label: 'Add',
+            list: [],
+          },
         ],
       },
     }),
@@ -92,7 +97,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               ]),
             },
           },
-          { label: 'Edit', list: [] },
+          {
+            label: 'Edit',
+            list: [],
+          },
         ],
       },
     }),
@@ -104,7 +112,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
-          { label: 'Project resources', list: [] },
+          {
+            label: 'Project resources',
+            list: [],
+          },
         ],
         submenu: {
           edit: true,

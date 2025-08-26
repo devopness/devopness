@@ -1,5 +1,5 @@
-import styled from 'styled-components'
 import { motion } from 'framer-motion'
+import styled from 'styled-components'
 
 import { getColor } from 'src/helpers/theme'
 
@@ -12,7 +12,6 @@ export const Container = styled.div`
     display: block;
   }
 `
-
 
 interface CrumbsProps {
   backgroundColor: string

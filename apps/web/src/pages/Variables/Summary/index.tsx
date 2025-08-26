@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react'
 
+import { Alert } from '@devopness/ui-react'
 import { useNavigate } from '@reach/router'
 import { camelCase } from 'lodash'
 
-import { Alert } from '@devopness/ui-react'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   formatResourceTypePluralToSingular,
@@ -198,7 +198,10 @@ function VariablesSummaryTable({
       pagination={pagination}
       resourceTypeHumanReadable={variableTypeHumanReadable}
       schema={RESOURCE_SCHEMAS[type]}
-      actions={{ add: true, remove: true }}
+      actions={{
+        add: true,
+        remove: true,
+      }}
     />
   )
 }

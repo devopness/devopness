@@ -33,7 +33,10 @@ describe('useUserTeamInvitations', () => {
     })
 
     const { result } = renderHook(() =>
-      useUserTeamInvitations({ page: 1, perPage: 10 })
+      useUserTeamInvitations({
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -48,7 +51,9 @@ describe('useUserTeamInvitations', () => {
       mutate: jest.fn(),
     })
     const { result } = renderHook(() =>
-      useUserTeamInvitations({ shouldFetch: false })
+      useUserTeamInvitations({
+        shouldFetch: false,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)
@@ -56,7 +61,10 @@ describe('useUserTeamInvitations', () => {
   })
 
   it('should handle error state', () => {
-    const mockError = { message: 'Failed to fetch', status: 500 }
+    const mockError = {
+      message: 'Failed to fetch',
+      status: 500,
+    }
     useSWRMock.mockReturnValue({
       data: undefined,
       error: mockError,

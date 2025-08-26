@@ -1,4 +1,5 @@
 import moment from 'moment'
+
 import { formatDurationTime } from '.'
 
 describe('Test timeFormatters', () => {

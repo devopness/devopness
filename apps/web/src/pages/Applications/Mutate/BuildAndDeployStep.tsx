@@ -240,7 +240,9 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         )}
         key="framework"
         name="framework"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
       />
 
       <Label
@@ -260,7 +262,9 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         name="root_directory"
         error={formState.errors?.root_directory}
         defaultValue={application?.root_directory}
-        inputref={register({ required: false })}
+        inputref={register({
+          required: false,
+        })}
       />
 
       <Label

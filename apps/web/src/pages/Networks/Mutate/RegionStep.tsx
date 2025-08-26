@@ -51,7 +51,9 @@ function RegionStep({ inputs }: RegionStepProps) {
             )}
             key={id}
             name={key}
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={initialValue || null}
           />
         </>

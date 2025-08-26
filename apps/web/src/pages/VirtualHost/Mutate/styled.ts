@@ -1,5 +1,6 @@
-import { getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
+
+import { getFont } from 'src/helpers/theme'
 
 export const RootDirectoryPrefix = styled.p`
   display: flex;

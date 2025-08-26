@@ -83,15 +83,33 @@ export default {
   title: 'Form/Select-Custom',
   component: SelectCustom,
   argTypes: {
-    placeholder: { control: 'text' },
-    className: { control: 'text' },
-    isLoading: { control: 'boolean' },
-    hideFirstIcon: { control: 'boolean' },
-    hideSecondIcon: { control: 'boolean' },
-    disabled: { control: 'boolean' },
-    readOnly: { control: 'boolean' },
-    shouldAutoSelectSingleOption: { control: 'boolean' },
-    openMenu: { control: 'boolean' },
+    placeholder: {
+      control: 'text',
+    },
+    className: {
+      control: 'text',
+    },
+    isLoading: {
+      control: 'boolean',
+    },
+    hideFirstIcon: {
+      control: 'boolean',
+    },
+    hideSecondIcon: {
+      control: 'boolean',
+    },
+    disabled: {
+      control: 'boolean',
+    },
+    readOnly: {
+      control: 'boolean',
+    },
+    shouldAutoSelectSingleOption: {
+      control: 'boolean',
+    },
+    openMenu: {
+      control: 'boolean',
+    },
     error: {
       control: 'radio',
       options: [

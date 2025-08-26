@@ -49,9 +49,7 @@ function useApplication(
     >[1],
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.applications.addEnvironmentApplication
-        >
+        ReturnType<typeof devopnessApi.applications.addEnvironmentApplication>
       >
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void

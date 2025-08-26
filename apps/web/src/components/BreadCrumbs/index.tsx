@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { AnimatePresence, Variants } from 'framer-motion'
+import type { Variants } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 
 import Crumb from './Crumb'
 import type { ImageThemes } from './CrumbImage'

@@ -5,7 +5,9 @@ import { ErrorBoundary } from 'react-error-boundary'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@reach/router'
 import path from 'path'
+import { mutate } from 'swr'
 
+import Header from '../../components/Header'
 import Avatar from '../wrappers/RouterNavigate/Avatar'
 import { BannerErrorBoundary } from './BannerErrorBoundary'
 import { BannerNotFound } from './BannerNotFound'
@@ -19,8 +21,6 @@ import {
   Img,
   AvatarContainer,
 } from './styled'
-import { useActions } from 'src/services/hooks/actions'
-import { useUser } from 'src/services/hooks/user/user'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import Button from 'src/components/Button'
@@ -29,6 +29,8 @@ import LoadStarship from 'src/components/LoadStarship'
 import Submenu from 'src/components/SubMenu'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
+import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -42,12 +44,10 @@ import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
-import { useRoutes } from 'src/context/routes.context'
+import { useActions } from 'src/services/hooks/actions'
+import { useUser } from 'src/services/hooks/user/user'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
-import Header from '../../components/Header'
-import { mutate } from 'swr'
 
 interface PrivatePageProps {}
 
@@ -89,7 +89,9 @@ function checkPermission({
     if (resourceTypePlural === 'projects' && operation === 'create')
       return undefined
 
-    return { message: 'Only the owner of the project can manage.' }
+    return {
+      message: 'Only the owner of the project can manage.',
+    }
   }
 
   const SUBRESOURCES = {
@@ -102,7 +104,9 @@ function checkPermission({
   )
 
   if (!isUserAllowedTo(`${resourceType}:${operation}`)) {
-    return { message: 'Only users with required permissions can manage.' }
+    return {
+      message: 'Only users with required permissions can manage.',
+    }
   }
 
   return undefined

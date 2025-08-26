@@ -211,7 +211,9 @@ function CredentialStep({ network }: CredentialStepProps) {
         )}
         key="credential"
         name="credential"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={
           isDefined(network?.credential)
             ? {

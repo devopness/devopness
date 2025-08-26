@@ -36,7 +36,9 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
         name="name"
         placeholder="My subnet"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
       />
 
       <Label value="Type" />
@@ -52,7 +54,9 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
         )}
         key="type"
         name="type"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
     </>

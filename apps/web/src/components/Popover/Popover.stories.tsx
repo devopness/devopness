@@ -38,8 +38,12 @@ function Default(args: any) {
     (newAnchorOrigin: PopoverOrigin, newTransformOrigin: PopoverOrigin) =>
     (event: React.MouseEvent<HTMLButtonElement>) => {
       setAnchorEl(event.currentTarget)
-      setAnchorOrigin({ ...newAnchorOrigin })
-      setTransformOrigin({ ...newTransformOrigin })
+      setAnchorOrigin({
+        ...newAnchorOrigin,
+      })
+      setTransformOrigin({
+        ...newTransformOrigin,
+      })
     }
   const handleClose = () => {
     setAnchorEl(null)
@@ -57,7 +61,13 @@ function Default(args: any) {
   }, [])
 
   return (
-    <Box sx={{ width: 1000, paddingY: 200, paddingX: 200 }}>
+    <Box
+      sx={{
+        width: 1000,
+        paddingY: 200,
+        paddingX: 200,
+      }}
+    >
       <>
         <Popover
           id={id}

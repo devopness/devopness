@@ -1,13 +1,13 @@
 import '@testing-library/jest-dom'
 import { renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
-
-import { useServers } from './serverList'
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import {
   provisionInputMock,
   serverResponseMock,
 } from 'tests-utils/msw/servers/responseMocks'
+
+import { useServers } from './serverList'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
 jest.mock('swr')
 jest.mock('src/services/hooks/handleApiMutate')
@@ -43,7 +43,11 @@ describe('useServers', () => {
     })
 
     const { result } = renderHook(() =>
-      useServers({ environmentId: 1, page: 1, perPage: 10 })
+      useServers({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -51,7 +55,11 @@ describe('useServers', () => {
   })
 
   it('should handle add server', async () => {
-    const { result } = renderHook(() => useServers({ environmentId: 1 }))
+    const { result } = renderHook(() =>
+      useServers({
+        environmentId: 1,
+      })
+    )
 
     await result.current.add(
       {
@@ -68,7 +76,9 @@ describe('useServers', () => {
 
   it('should not add server when environmentId is undefined', async () => {
     const { result } = renderHook(() =>
-      useServers({ environmentId: undefined })
+      useServers({
+        environmentId: undefined,
+      })
     )
 
     await result.current.add(

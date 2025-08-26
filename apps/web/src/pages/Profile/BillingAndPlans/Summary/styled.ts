@@ -18,8 +18,4 @@ const FieldWrapper = styled.div<FieldWrapperProps>`
   width: ${({ size }) => `${size}%`};
 `
 
-export {
-  MultipleFieldWrapper,
-  Italic,
-  FieldWrapper,
-}
+export { MultipleFieldWrapper, Italic, FieldWrapper }

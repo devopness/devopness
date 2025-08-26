@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { TableGridWithPaginationProps } from './TableWrapper.types'
+import type { TableGridWithPaginationProps } from './TableWrapper.types'
 
 const TableGridWithPagination = styled.div<TableGridWithPaginationProps>`
   display: grid;

@@ -1,8 +1,9 @@
 import React from 'react'
 
-import { Meta, Story } from '@storybook/react'
+import type { Meta, Story } from '@storybook/react'
 
-import { FormCheckbox, FormCheckboxProps } from '.'
+import type { FormCheckboxProps } from '.'
+import { FormCheckbox } from '.'
 
 const contentDetail = `
 [
@@ -34,21 +35,24 @@ export default {
   },
   decorators: [
     (Story) => (
-      <div style={{ width: '410px', height: '47px' }}>
+      <div
+        style={{
+          width: '410px',
+          height: '47px',
+        }}
+      >
         <Story />
       </div>
     ),
   ],
 } as Meta<FormCheckboxProps>
 
-const Template: Story<FormCheckboxProps> = ({ content, error }) => {
-  return (
-    <FormCheckbox
-      content={content}
-      error={error}
-    />
-  )
-}
+const Template: Story<FormCheckboxProps> = ({ content, error }) => (
+  <FormCheckbox
+    content={content}
+    error={error}
+  />
+)
 
 export const Default = Template.bind({})
 

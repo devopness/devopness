@@ -103,7 +103,11 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                         key={headerKey}
                         className="translate"
                         {...restOfHeaderProps}
-                        {...(isIndented && i === 0 ? { colSpan: 2 } : {})}
+                        {...(isIndented && i === 0
+                          ? {
+                              colSpan: 2,
+                            }
+                          : {})}
                       >
                         <TableCellWrapper alignColumn={header.alignColumn}>
                           {header.render('Header')}
@@ -154,7 +158,9 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                           {...(isIndented &&
                           row.original.rowType === 'row' &&
                           i === 0
-                            ? { colSpan: 2 }
+                            ? {
+                                colSpan: 2,
+                              }
                             : {})}
                         >
                           <TableCellWrapper

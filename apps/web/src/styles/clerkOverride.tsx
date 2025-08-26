@@ -1,5 +1,5 @@
-import { createGlobalStyle } from 'styled-components'
 import { getColor } from '@devopness/ui-react'
+import { createGlobalStyle } from 'styled-components'
 
 const ClerkOverrides = createGlobalStyle`
   /* === Form Container (card) === */

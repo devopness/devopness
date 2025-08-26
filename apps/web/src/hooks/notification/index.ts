@@ -134,7 +134,9 @@ const useNotifications = () => {
 
   const notifyResponseErrors = (errorResponse: any) => {
     const errorList = [
-      { ...errorResponse.errors },
+      {
+        ...errorResponse.errors,
+      },
     ]
 
     errorList.map((values) =>

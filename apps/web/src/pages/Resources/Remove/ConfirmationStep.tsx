@@ -42,7 +42,11 @@ function ConfirmationStep({
       <Text
         title={`${titlePrefix} ${resource.humanReadableType}: "${resource.name}"`}
       />
-      <div style={{ paddingTop: '1rem' }}>
+      <div
+        style={{
+          paddingTop: '1rem',
+        }}
+      >
         <ReviewContentComponent
           content={`Proceeding with this action will permanently delete this ${resource.humanReadableType} and can affect related resources. This action CANNOT BE UNDONE!`}
           prefix="DANGER:"
@@ -89,7 +93,9 @@ function ConfirmationStep({
               <Controller
                 name={confirmCheckboxInputKey}
                 control={control}
-                rules={{ required: true }}
+                rules={{
+                  required: true,
+                }}
                 render={({ ref, ...field }) => (
                   <MaterialCheckbox
                     {...field}

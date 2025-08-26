@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { useStaticServices } from '@hooks/static'
 
 import { Label, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
-import { useStaticServices } from '@hooks/static'
 import LoadStarship from 'src/components/LoadStarship'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 
@@ -19,7 +19,7 @@ interface ServiceType extends SdkModels.StaticServiceType {
   icon: string
 }
 
-const BuildingStep = () => {
+function BuildingStep() {
   const [
     supportedVersions,
     setSupportedVersions,
@@ -114,7 +114,9 @@ const BuildingStep = () => {
         )}
         key="type"
         name="type"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
 
@@ -131,7 +133,9 @@ const BuildingStep = () => {
         )}
         key="version"
         name="version"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
     </>

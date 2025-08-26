@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+
 import { getFont, getPropsColor } from 'src/helpers/theme'
 
 export const ChecklistContainer = styled.div`

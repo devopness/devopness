@@ -56,7 +56,13 @@ export { Default }
 export default {
   title: 'Form/Input/Radio',
   component: RadioInput,
-  parameters: { docs: { source: { type: 'code' } } },
+  parameters: {
+    docs: {
+      source: {
+        type: 'code',
+      },
+    },
+  },
   render: (args) => (
     <Container>
       <RadioInput {...args} />

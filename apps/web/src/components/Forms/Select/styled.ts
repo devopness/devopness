@@ -1,9 +1,10 @@
-import styled from 'styled-components'
 import Select from 'react-select'
 import CreatableSelect from 'react-select/creatable'
 
-import { getColor, getFont } from 'src/helpers/theme'
+import styled from 'styled-components'
+
 import { removeBlueMark } from 'src/helpers/styles'
+import { getColor, getFont } from 'src/helpers/theme'
 
 interface PropsStyled {
   isDisabled?: boolean
@@ -27,32 +28,26 @@ const handleReactSelectBorderColorWithEvent = ({
   return `border: 1px solid ${getColor(colorName)}`
 }
 
-const handleReactSelectOpacity = ({ isDisabled, readOnly }: PropsStyled) => {
-  return isDisabled || readOnly ? '0.5' : '1'
-}
+const handleReactSelectOpacity = ({ isDisabled, readOnly }: PropsStyled) =>
+  isDisabled || readOnly ? '0.5' : '1'
 
-const handleReactSelectBackground = ({ hasError }: PropsStyled) => {
-  return getColor(hasError ? 'red.150' : 'indigo.100')
-}
+const handleReactSelectBackground = ({ hasError }: PropsStyled) =>
+  getColor(hasError ? 'red.150' : 'indigo.100')
 
-const handleReactSelectFontStyle = ({ publicStyle }: PropsStyled) => {
-  return publicStyle?.fontStyleValue || 'normal'
-}
+const handleReactSelectFontStyle = ({ publicStyle }: PropsStyled) =>
+  publicStyle?.fontStyleValue || 'normal'
 
-const handleReactSelectBorderColorDefault = ({ hasError }: PropsStyled) => {
-  return `1px solid ${getColor(hasError ? 'red.500' : 'slate.300')}`
-}
+const handleReactSelectBorderColorDefault = ({ hasError }: PropsStyled) =>
+  `1px solid ${getColor(hasError ? 'red.500' : 'slate.300')}`
 
-const handleReactSelectCursor = ({ isDisabled, readOnly }: PropsStyled) => {
-  return isDisabled || readOnly ? 'normal' : 'pointer'
-}
+const handleReactSelectCursor = ({ isDisabled, readOnly }: PropsStyled) =>
+  isDisabled || readOnly ? 'normal' : 'pointer'
 
 const handleReactSelectDropdownIndicatorColor = ({
   readOnly,
   isDisabled,
-}: PropsStyled) => {
-  return readOnly || isDisabled ? `color: ${getColor('slate.300')}` : ''
-}
+}: PropsStyled) =>
+  readOnly || isDisabled ? `color: ${getColor('slate.300')}` : ''
 
 export const Container = styled.div`
   display: flex;

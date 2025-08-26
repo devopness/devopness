@@ -112,7 +112,7 @@ function ChildrenSummaryTable({
         ? formatResourceTypePluralToHumanReadable(resourceTypePlural)
         : 'Resource'
       const resourceTypeIcon = isResourceTypePlural(resourceTypePlural)
-        ? resourceTypeToIcon[formatTextToSingular(resourceTypePlural)] ?? ''
+        ? (resourceTypeToIcon[formatTextToSingular(resourceTypePlural)] ?? '')
         : undefined
 
       return (

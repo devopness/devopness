@@ -3,9 +3,18 @@ import { Analytics, segmentAnalytics } from '.'
 describe('Test Analytics', () => {
   describe('Analytics.trackActionEvent', () => {
     it.each([
-      { pageName: 'Home', expected: 'Home' },
-      { pageName: 'Home - Devopness', expected: 'Home' },
-      { pageName: 'Home - Devopness - Devopness', expected: 'Home' },
+      {
+        pageName: 'Home',
+        expected: 'Home',
+      },
+      {
+        pageName: 'Home - Devopness',
+        expected: 'Home',
+      },
+      {
+        pageName: 'Home - Devopness - Devopness',
+        expected: 'Home',
+      },
     ])(
       "if has '- Devopness' in 'page_name' eventProperties should remove them ($pageName)",
       ({ pageName, expected }) => {
@@ -26,8 +35,12 @@ describe('Test Analytics', () => {
     )
 
     it.each([
-      { environment_type: 'development' },
-      { environment_type: 'staging' },
+      {
+        environment_type: 'development',
+      },
+      {
+        environment_type: 'staging',
+      },
     ] as const)(
       'should call segmentAnalytics.track with given eventProperties',
       (eventProperties) => {

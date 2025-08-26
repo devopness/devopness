@@ -2,9 +2,9 @@ import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Alert } from '@devopness/ui-react'
 
 import { Input, Text, Label } from 'src/components/Forms'
-import { Alert } from '@devopness/ui-react'
 import Select from 'src/components/Forms/Select'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import { textDefinitions } from 'src/utils/text-definitions'
@@ -62,7 +62,9 @@ function BuildingStep({
         name="name"
         placeholder="My cron job"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
       />
 
       <Label
@@ -75,7 +77,9 @@ function BuildingStep({
         name="command"
         placeholder='echo "Painless DevOps to everyone!"'
         error={formState.errors?.command}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
       />
 
       {userOptions && (
@@ -103,7 +107,9 @@ function BuildingStep({
             key="run_as_user"
             name="run_as_user"
             placeholder="Select a user"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={null}
           />
         </>
@@ -131,7 +137,9 @@ function BuildingStep({
             key="pattern"
             name="pattern"
             placeholder="Select a frequency"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={null}
           />
         </>

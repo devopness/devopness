@@ -25,7 +25,9 @@ function ProjectForm() {
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const useFormMethods = useForm<ProjectFormProps>({ mode: 'onChange' })
+  const useFormMethods = useForm<ProjectFormProps>({
+    mode: 'onChange',
+  })
 
   const { add, isSubmitting: submitting } = useProject()
 

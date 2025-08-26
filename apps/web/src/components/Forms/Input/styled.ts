@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 
-import { getColor, getFont } from 'src/helpers/theme'
 import { removeBlueMark } from 'src/helpers/styles'
+import { getColor, getFont } from 'src/helpers/theme'
 
 interface PropsStyled {
   disabled?: boolean

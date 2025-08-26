@@ -29,7 +29,11 @@ describe('useSslCertificates', () => {
     })
 
     const { result } = renderHook(() =>
-      useSslCertificates({ environmentId: 1, page: 1, perPage: 10 })
+      useSslCertificates({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -45,7 +49,9 @@ describe('useSslCertificates', () => {
       mutate: jest.fn(),
     })
     const { result } = renderHook(() =>
-      useSslCertificates({ environmentId: undefined })
+      useSslCertificates({
+        environmentId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)
@@ -53,7 +59,10 @@ describe('useSslCertificates', () => {
   })
 
   it('should handle error state', () => {
-    const mockError = { message: 'Failed to fetch', status: 500 }
+    const mockError = {
+      message: 'Failed to fetch',
+      status: 500,
+    }
     useSWRMock.mockReturnValue({
       data: undefined,
       error: mockError,
@@ -62,7 +71,9 @@ describe('useSslCertificates', () => {
     })
 
     const { result } = renderHook(() =>
-      useSslCertificates({ environmentId: 1 })
+      useSslCertificates({
+        environmentId: 1,
+      })
     )
 
     expect(result.current.error).toBe(mockError)

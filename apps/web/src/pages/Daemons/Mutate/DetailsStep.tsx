@@ -61,7 +61,9 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
         name="name"
         placeholder="Name your daemon"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={daemon?.name}
       />
 
@@ -75,7 +77,9 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
         name="command"
         placeholder="php artisan horizon"
         error={formState.errors?.command}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={daemon?.command}
       />
 
@@ -105,7 +109,9 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
             key="run_as_user"
             name="run_as_user"
             placeholder="Select a user"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={userOptions?.at(0) ?? null}
           />
         </RowItem>

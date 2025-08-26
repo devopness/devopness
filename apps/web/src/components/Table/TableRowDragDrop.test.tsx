@@ -1,6 +1,7 @@
 import React from 'react'
 
-import { fireEvent, render, RenderResult, within } from '@testing-library/react'
+import type { RenderResult } from '@testing-library/react'
+import { fireEvent, render, within } from '@testing-library/react'
 
 import TableRowDragDrop from './TableRowDragDrop'
 import {
@@ -94,8 +95,8 @@ describe('drag and drop table', () => {
     const tableHeader = component.container.getElementsByTagName('thead')[0]
     const headersContent = mockedTableColumns.map(({ Header }) => Header)
 
-    headersContent.map((cellText) => {
-      return expect(within(tableHeader).getByText(cellText as string))
-    })
+    headersContent.map((cellText) =>
+      expect(within(tableHeader).getByText(cellText as string))
+    )
   })
 })

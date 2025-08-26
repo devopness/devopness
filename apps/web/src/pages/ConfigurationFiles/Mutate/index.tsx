@@ -70,7 +70,9 @@ function ConfigurationFileMutateForm() {
     variableId: int(configFileId),
   })
 
-  const useFormMethods = useForm<FormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<FormData>({
+    mode: 'onBlur',
+  })
 
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
     useUserPermissions()

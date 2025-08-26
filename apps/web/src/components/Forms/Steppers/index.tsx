@@ -141,7 +141,11 @@ function StyleStepIcon({ active, icon }: StyleStepIconProps): JSX.Element {
   const classes = useStyleStepIconStyles()
 
   return (
-    <div className={clsx(classes.root, { [classes.active]: active })}>
+    <div
+      className={clsx(classes.root, {
+        [classes.active]: active,
+      })}
+    >
       {icon}
     </div>
   )
@@ -158,7 +162,9 @@ function FormActionButton(props: Omit<ButtonProps, 'noMargin'>) {
       <Button
         {...props}
         noMargin
-        style={{ borderWidth: '1px' }}
+        style={{
+          borderWidth: '1px',
+        }}
       />
     </WrapperButton>
   )

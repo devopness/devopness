@@ -23,7 +23,9 @@ type MutatePipelineStepFormData = DetailsStepFormData
 function MutatePipelineStep() {
   const { navigate } = useLocation()
   const { triggerNotification } = useNotifications()
-  const useFormMethods = useForm<MutatePipelineStepFormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<MutatePipelineStepFormData>({
+    mode: 'onBlur',
+  })
   const [
     formError,
     setFormError,

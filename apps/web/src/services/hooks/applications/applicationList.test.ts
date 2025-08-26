@@ -28,7 +28,11 @@ describe('useApplications', () => {
     })
 
     const { result } = renderHook(() =>
-      useApplications({ environmentId: 1, page: 1, perPage: 10 })
+      useApplications({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -52,7 +56,11 @@ describe('useApplications', () => {
     })
 
     const { result } = renderHook(() =>
-      useApplications({ environmentId: 1, page: 1, perPage: 10 })
+      useApplications({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.error).toBe(mockError)
@@ -69,7 +77,11 @@ describe('useApplications', () => {
     })
 
     const { result } = renderHook(() =>
-      useApplications({ environmentId: 1, page: 1, perPage: 10 })
+      useApplications({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.isLoading).toBeTruthy()
@@ -78,7 +90,9 @@ describe('useApplications', () => {
 
   it('should not fetch when environmentId is undefined', () => {
     const { result } = renderHook(() =>
-      useApplications({ environmentId: undefined })
+      useApplications({
+        environmentId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)

@@ -33,7 +33,9 @@ function DetailsStep({ role }: DetailsStepProps) {
         key="name"
         name="name"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={role?.name}
       />
 

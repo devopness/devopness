@@ -1,6 +1,6 @@
-import styled from 'styled-components'
-import Popper from '@mui/material/Popper'
 import { autocompleteClasses } from '@mui/material/Autocomplete'
+import Popper from '@mui/material/Popper'
+import styled from 'styled-components'
 
 export const AutocompletePopper = styled(Popper)`
   & .${autocompleteClasses.listbox} .${autocompleteClasses.option} {

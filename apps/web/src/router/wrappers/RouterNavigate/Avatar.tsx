@@ -1,12 +1,11 @@
 import React, { memo } from 'react'
 
-import { Dropdown } from '@devopness/ui-react'
+import { Dropdown, Tooltip } from '@devopness/ui-react'
 import type { DropdownOption } from '@devopness/ui-react'
 
 import { ContentAvatar, InitialLetter } from './styled'
 import useLocation from 'src/hooks/useLocation'
 import { useAuth } from 'src/services/clerk/auth'
-import { Tooltip } from '@devopness/ui-react'
 
 function Avatar() {
   const { user, logout } = useAuth()
@@ -15,30 +14,60 @@ function Avatar() {
 
   const options: DropdownOption[] = [
     {
-      badge: { icon: true, name: 'teamOutline', color: 'black' },
+      badge: {
+        icon: true,
+        name: 'teamOutline',
+        color: 'black',
+      },
       label: 'Teams invitations',
       onClick: () => navigate('/profile/teams/invitations'),
       url: '/profile/teams/invitations',
-      linkProps: { hideExternalUrlIcon: true, color: 'black' },
+      linkProps: {
+        hideExternalUrlIcon: true,
+        color: 'black',
+      },
     },
     {
-      badge: { icon: true, name: 'currencyCircle', color: 'black' },
+      badge: {
+        icon: true,
+        name: 'currencyCircle',
+        color: 'black',
+      },
       label: 'Billing & plans',
       onClick: () => navigate('/profile/billing'),
       url: '/profile/billing',
-      linkProps: { hideExternalUrlIcon: true, color: 'black' },
+      linkProps: {
+        hideExternalUrlIcon: true,
+        color: 'black',
+      },
     },
     {
-      badge: { icon: true, name: 'discord', color: 'black' },
+      badge: {
+        icon: true,
+        name: 'discord',
+        color: 'black',
+      },
       label: 'Join our Discord',
       url: process.env.DEVOPNESS_URL_COMMUNITY_DISCORD,
-      linkProps: { color: 'black', style: { display: 'flex' } },
+      linkProps: {
+        color: 'black',
+        style: {
+          display: 'flex',
+        },
+      },
     },
     {
-      badge: { icon: true, name: 'logout', color: 'black' },
+      badge: {
+        icon: true,
+        name: 'logout',
+        color: 'black',
+      },
       label: 'Sign out',
       onClick: async () => await logout(),
-      linkProps: { hideExternalUrlIcon: true, color: 'black' },
+      linkProps: {
+        hideExternalUrlIcon: true,
+        color: 'black',
+      },
     },
   ]
 

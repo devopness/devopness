@@ -127,7 +127,9 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
         key="name"
         name="name"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         placeholder={textDefinitions.name.placeholder}
         defaultValue={networkRule?.name}
       />
@@ -151,7 +153,9 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             )}
             key="direction"
             name="direction"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
           />
         </FieldWrapper>
         <FieldWrapper size={45}>
@@ -172,7 +176,9 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             )}
             key="protocol"
             name="protocol"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
           />
         </FieldWrapper>
       </MultipleFieldWrapper>
@@ -188,7 +194,9 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             key="cidr_block"
             name="cidr_block"
             placeholder="10.108.0.0/20"
-            inputref={register({ required: true })}
+            inputref={register({
+              required: true,
+            })}
             minCidrSuffix={0}
             maxCidrSuffix={32}
             defaultValue={networkRule?.cidr_block}
@@ -209,7 +217,9 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             defaultValue={
               networkRule?.port ?? protocol?.value.defaults.port ?? undefined
             }
-            inputref={register({ required: true })}
+            inputref={register({
+              required: true,
+            })}
           />
         </FieldWrapper>
       </MultipleFieldWrapper>

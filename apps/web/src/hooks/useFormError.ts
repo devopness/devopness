@@ -19,10 +19,16 @@ const parseApiError: ParseApiError = (error) => {
   const apiMessage = error.message ?? ''
   if (error.status === 403) {
     return {
-      formError: { field: '', apiMessage },
+      formError: {
+        field: '',
+        apiMessage,
+      },
       fieldError: [
         apiMessage,
-        { type: 'api', message: apiMessage },
+        {
+          type: 'api',
+          message: apiMessage,
+        },
       ],
     }
   } else {
@@ -32,10 +38,16 @@ const parseApiError: ParseApiError = (error) => {
 
     if (!parsedError || !Object.keys(parsedError).length)
       return {
-        formError: { field: '', apiMessage },
+        formError: {
+          field: '',
+          apiMessage,
+        },
         fieldError: [
           apiMessage,
-          { type: 'api', message: apiMessage },
+          {
+            type: 'api',
+            message: apiMessage,
+          },
         ],
       }
 
@@ -48,10 +60,16 @@ const parseApiError: ParseApiError = (error) => {
     const parsedName = splitedName[splitedName.length - 1]
 
     return {
-      formError: { field: name, apiMessage },
+      formError: {
+        field: name,
+        apiMessage,
+      },
       fieldError: [
         parsedName,
-        { type: 'api', message: message[0] },
+        {
+          type: 'api',
+          message: message[0],
+        },
       ],
     }
   }
@@ -90,7 +108,10 @@ const useFormError = (
         const parsedName = splitedName[splitedName.length - 1]
 
         if (validateFields.includes(parsedName)) {
-          setError(parsedName, { type: 'api', message: message[0] })
+          setError(parsedName, {
+            type: 'api',
+            message: message[0],
+          })
         }
       }
     )

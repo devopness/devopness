@@ -65,7 +65,9 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         name="key"
         placeholder="name.file"
         error={formState.errors?.key}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={file?.key}
       />
 
@@ -113,7 +115,9 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         key="value"
         name="value"
         error={formState.errors?.value}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         placeholder={`var_1: "example1"
               sub_var_2: "example2"\nvar_3: "example3"\nvar_4: "example4"`}
         readOnly={isDefined(file) ? !showFileContent : false}

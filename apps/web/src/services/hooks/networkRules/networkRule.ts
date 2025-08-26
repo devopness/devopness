@@ -56,9 +56,7 @@ function useNetworkRule(
     >[1],
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.networkRules.addEnvironmentNetworkRule
-        >
+        ReturnType<typeof devopnessApi.networkRules.addEnvironmentNetworkRule>
       >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void

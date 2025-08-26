@@ -1,5 +1,5 @@
-import styled from 'styled-components'
 import { getColor } from '@devopness/ui-react'
+import styled from 'styled-components'
 
 export const Main = styled.main`
   display: grid;

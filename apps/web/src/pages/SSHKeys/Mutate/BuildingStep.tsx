@@ -52,7 +52,9 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
         name="name"
         placeholder="MacBook"
         error={errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={sshKey?.name}
       />
 
@@ -75,7 +77,9 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
             ? 'The public SSH key is hidden for security reasons'
             : undefined
         }
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         error={errors?.public_key}
       />
 
@@ -90,7 +94,9 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
         placeholder="devopness"
         value="devopness"
         error={errors?.to_os_user}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         readOnly
       />
     </>

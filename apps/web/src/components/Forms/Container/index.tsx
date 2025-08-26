@@ -11,12 +11,14 @@ export interface ContainerProps {
   children?: React.ReactNode
 }
 
-const Container = (props: ContainerProps) => (
-  <React.Fragment>
-    <ContainerStyled noTopMargin={props?.noTopMargin}>
-      <WrapperContent styles={props?.styles}>{props.children}</WrapperContent>
-    </ContainerStyled>
-  </React.Fragment>
-)
+function Container(props: ContainerProps) {
+  return (
+    <React.Fragment>
+      <ContainerStyled noTopMargin={props?.noTopMargin}>
+        <WrapperContent styles={props?.styles}>{props.children}</WrapperContent>
+      </ContainerStyled>
+    </React.Fragment>
+  )
+}
 
 export default Container

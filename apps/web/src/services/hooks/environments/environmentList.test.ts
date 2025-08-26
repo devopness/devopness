@@ -29,7 +29,11 @@ describe('useEnvironments', () => {
     })
 
     const { result } = renderHook(() =>
-      useEnvironments({ projectId: 1, page: 1, perPage: 10 })
+      useEnvironments({
+        projectId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -71,7 +75,11 @@ describe('useEnvironments', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useEnvironments({ projectId: 1 }))
+    const { result } = renderHook(() =>
+      useEnvironments({
+        projectId: 1,
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -80,7 +88,9 @@ describe('useEnvironments', () => {
 
   it('should not fetch when projectId is undefined', () => {
     const { result } = renderHook(() =>
-      useEnvironments({ projectId: undefined })
+      useEnvironments({
+        projectId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)

@@ -172,7 +172,10 @@ function MutateNetwork() {
             id: `scope_${scope}_input_region`,
             label: 'Region',
             key: 'region',
-            initialValue: { label: 'Global', value: 'global' },
+            initialValue: {
+              label: 'Global',
+              value: 'global',
+            },
             options: [],
           },
         ]

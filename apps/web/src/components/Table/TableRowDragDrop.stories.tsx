@@ -12,12 +12,19 @@ export default {
 export const TableDraggableRow = {
   title: 'Drag and drop table',
   component: TableRowDragDrop,
-  argTypes: { onDrop: { action: 'dropped: ', onDrag: 'drag: ' } },
+  argTypes: {
+    onDrop: {
+      action: 'dropped: ',
+      onDrag: 'drag: ',
+    },
+  },
 
   args: {
     data: mockedTableData.map((item, index) => ({
       ...item,
-      blockDrag: !!(index % 2) && { message: `Row ${index + 1} is blocked!` },
+      blockDrag: !!(index % 2) && {
+        message: `Row ${index + 1} is blocked!`,
+      },
     })),
     columns: mockedTableColumns,
     onDrag: () => {},

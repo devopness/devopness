@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+
 import { getColor, getFont } from 'src/helpers/theme'
 
 export const Container = styled.div`

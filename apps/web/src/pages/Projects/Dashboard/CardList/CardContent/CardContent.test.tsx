@@ -7,8 +7,14 @@ import { CardContent } from './CardContent'
 
 const mockResourceList = {
   data: [
-    { id: 1, name: 'Resource 1' },
-    { id: 2, name: 'Resource 2' },
+    {
+      id: 1,
+      name: 'Resource 1',
+    },
+    {
+      id: 2,
+      name: 'Resource 2',
+    },
   ],
   isLoading: false,
   isError: false,
@@ -39,8 +45,14 @@ describe('CardContent', () => {
   beforeEach(() => {
     // Reset mocks before each test
     mockResourceList.data = [
-      { id: 1, name: 'Resource 1' },
-      { id: 2, name: 'Resource 2' },
+      {
+        id: 1,
+        name: 'Resource 1',
+      },
+      {
+        id: 2,
+        name: 'Resource 2',
+      },
     ]
     mockResourceList.isLoading = false
     mockResourceList.isError = false

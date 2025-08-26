@@ -22,7 +22,9 @@ const progressViewerHeaderProps: ProgressViewerHeaderData = {
     'In progress: Action is running, being processed by a worker.',
   showModuleSubDescription: true,
   moduleSubDescription: [
-    { content: buildModuleSubDescription(moduleName, actionTypeHumanReadable) },
+    {
+      content: buildModuleSubDescription(moduleName, actionTypeHumanReadable),
+    },
   ],
   registeredModuleNameLink: 'sssss',
   startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),

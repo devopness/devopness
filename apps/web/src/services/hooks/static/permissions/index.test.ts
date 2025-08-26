@@ -14,7 +14,9 @@ describe('useStaticPermissions', () => {
   it('should return data correctly', async () => {
     const someKeyToForceReFetch = faker.word.words()
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticPermissions({ cacheKey: someKeyToForceReFetch })
+      useStaticPermissions({
+        cacheKey: someKeyToForceReFetch,
+      })
     )
 
     expect(result.current.data.length).toEqual(0)
@@ -38,7 +40,9 @@ describe('useStaticPermissions', () => {
     const someKeyToForceReFetch = faker.word.words()
 
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticPermissions({ cacheKey: someKeyToForceReFetch })
+      useStaticPermissions({
+        cacheKey: someKeyToForceReFetch,
+      })
     )
 
     expect(result.current.data.length).toEqual(0)

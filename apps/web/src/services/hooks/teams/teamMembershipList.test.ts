@@ -3,8 +3,8 @@ import { renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
 
 import { useTeamMemberships } from './teamMembershipList'
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
 jest.mock('swr')
 jest.mock('src/services/hooks/handleApiMutate')
@@ -95,7 +95,11 @@ describe('useTeamMemberships', () => {
     )
 
     await result.current.linkTeam(
-      { environmentId: 1, teamId: 2, roleId: 3 },
+      {
+        environmentId: 1,
+        teamId: 2,
+        roleId: 3,
+      },
       callbackSuccess,
       callbackError
     )
@@ -124,7 +128,10 @@ describe('useTeamMemberships', () => {
   })
 
   it('should handle error state', () => {
-    const mockError = { message: 'Failed to fetch', status: 500 }
+    const mockError = {
+      message: 'Failed to fetch',
+      status: 500,
+    }
     useSWRMock.mockReturnValue({
       data: undefined,
       error: mockError,

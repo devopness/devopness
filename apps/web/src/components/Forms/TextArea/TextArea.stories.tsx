@@ -11,11 +11,21 @@ export default {
   title: 'Form/TextArea',
   component: TextArea,
   argTypes: {
-    readOnly: { control: 'boolean' },
-    disabled: { control: 'boolean' },
-    placeholder: { control: 'text' },
-    noResize: { control: 'boolean' },
-    hasError: { control: 'boolean' },
+    readOnly: {
+      control: 'boolean',
+    },
+    disabled: {
+      control: 'boolean',
+    },
+    placeholder: {
+      control: 'text',
+    },
+    noResize: {
+      control: 'boolean',
+    },
+    hasError: {
+      control: 'boolean',
+    },
   },
 } as Meta
 
@@ -41,7 +51,9 @@ export const Default = Template.bind({})
 Default.args = {
   readOnly: false,
   disabled: false,
-  error: { message: 'Please enter a message in the textarea.' },
+  error: {
+    message: 'Please enter a message in the textarea.',
+  },
   placeholder: 'Example',
   noResize: false,
   hasError: false,

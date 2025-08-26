@@ -3,8 +3,8 @@ import { renderHook } from '@testing-library/react-hooks'
 import useSWR from 'swr'
 
 import { useNetworkRule } from './networkRule'
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
 jest.mock('swr')
 jest.mock('src/services/hooks/handleApiMutate')
@@ -131,7 +131,9 @@ describe('useNetworkRule', () => {
     const { result } = renderHook(() => useNetworkRule(1))
 
     await result.current.remove(
-      { resourceId: 1 },
+      {
+        resourceId: 1,
+      },
       callbackSuccess,
       callbackError
     )
@@ -187,7 +189,9 @@ describe('useNetworkRule', () => {
     const { result } = renderHook(() => useNetworkRule(1))
 
     await result.current.remove(
-      { resourceId: 1 },
+      {
+        resourceId: 1,
+      },
       callbackSuccess,
       callbackError
     )

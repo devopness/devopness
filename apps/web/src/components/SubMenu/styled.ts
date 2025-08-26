@@ -1,6 +1,7 @@
-import styled from 'styled-components'
-import { getColor, getFont } from '../../helpers/theme'
 import { Dropdown } from '@devopness/ui-react'
+import styled from 'styled-components'
+
+import { getColor, getFont } from '../../helpers/theme'
 
 interface WrapperDivProps {
   cursor: 'not-allowed' | 'auto'

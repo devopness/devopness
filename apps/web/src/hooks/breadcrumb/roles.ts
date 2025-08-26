@@ -34,7 +34,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenu: { add: true },
+        submenu: {
+          add: true,
+        },
       },
     }),
   },

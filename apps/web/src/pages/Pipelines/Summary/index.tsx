@@ -153,7 +153,11 @@ function PipelinesSummaryTable({
       pagination={pagination}
       resourceTypeHumanReadable={label.pipeline}
       schema={RESOURCE_SCHEMAS['pipelines']}
-      actions={{ add: true, run: true, remove: true }}
+      actions={{
+        add: true,
+        run: true,
+        remove: true,
+      }}
     />
   )
 }

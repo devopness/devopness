@@ -1,4 +1,5 @@
-import React, { TextareaHTMLAttributes } from 'react'
+import type { TextareaHTMLAttributes } from 'react'
+import React from 'react'
 
 import type { LabelProps } from '@devopness/ui-react'
 import { Label } from '@devopness/ui-react'
@@ -23,7 +24,7 @@ export interface TextAreaProps
   label?: LabelProps
 }
 
-const TextArea = (props: TextAreaProps): JSX.Element => {
+function TextArea(props: TextAreaProps): JSX.Element {
   return (
     <Container className={props.className}>
       {!!props.label && <Label {...props.label} />}

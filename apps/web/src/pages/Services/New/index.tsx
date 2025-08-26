@@ -41,7 +41,9 @@ function ServiceForm() {
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const useFormMethods = useForm<FormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<FormData>({
+    mode: 'onBlur',
+  })
 
   const onSubmit: SubmitHandler<FormData> = (formData) => {
     create(

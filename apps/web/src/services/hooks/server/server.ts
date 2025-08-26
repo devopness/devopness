@@ -37,11 +37,7 @@ export default function useServer(
     callbackError?: (response: SdkExceptions.ApiError<any>) => void
   ) => {
     apiMutate(
-      () =>
-        devopnessApi.servers.addEnvironmentServer(
-          environmentId,
-          data
-        ),
+      () => devopnessApi.servers.addEnvironmentServer(environmentId, data),
       callbackSuccess,
       callbackError
     )

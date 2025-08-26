@@ -19,7 +19,9 @@ function formatTime(time: string, options: FormatTimeOptionsProps) {
 }
 
 function formatDateTime(datetime?: string | null) {
-  return formatTime(datetime ?? '', { format: 'MMMM DD, YYYY, HH:mm:ss' })
+  return formatTime(datetime ?? '', {
+    format: 'MMMM DD, YYYY, HH:mm:ss',
+  })
 }
 
 /**
@@ -54,7 +56,10 @@ function formatDurationTime(
   // NOTE: the same relation is seen in moment.duration().seconds()
   const currentTimer = `${Math.floor(duration.asMinutes()).toLocaleString(
     undefined,
-    { minimumIntegerDigits: 2, useGrouping: false }
+    {
+      minimumIntegerDigits: 2,
+      useGrouping: false,
+    }
   )}:${duration.seconds().toLocaleString(undefined, {
     minimumIntegerDigits: 2,
     signDisplay: 'never',

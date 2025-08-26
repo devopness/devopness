@@ -29,7 +29,11 @@ describe('useCronJobs', () => {
     })
 
     const { result } = renderHook(() =>
-      useCronJobs({ environmentId: 1, page: 1, perPage: 10 })
+      useCronJobs({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -51,7 +55,11 @@ describe('useCronJobs', () => {
     })
 
     const { result } = renderHook(() =>
-      useCronJobs({ environmentId: 1, page: 1, perPage: 10 })
+      useCronJobs({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.error).toBe(mockError)
@@ -68,7 +76,11 @@ describe('useCronJobs', () => {
     })
 
     const { result } = renderHook(() =>
-      useCronJobs({ environmentId: 1, page: 1, perPage: 10 })
+      useCronJobs({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.isLoading).toBeTruthy()
@@ -77,7 +89,9 @@ describe('useCronJobs', () => {
 
   it('should not fetch when environmentId is undefined', () => {
     const { result } = renderHook(() =>
-      useCronJobs({ environmentId: undefined })
+      useCronJobs({
+        environmentId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)

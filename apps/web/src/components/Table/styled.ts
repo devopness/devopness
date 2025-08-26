@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components'
+
 import { getColor, getFont } from 'src/helpers/theme'
 
 const pseudoBorderStyled = (hoverColor?: string) => {
@@ -48,14 +49,13 @@ export const TableWrapper = styled.div<TableWrapperProps>`
   padding-bottom: ${(props) => !props.smallContainer && '42px'};
   padding: ${(props) => props.padding};
 
-    @media (max-width: 640px) {
-      padding-left: 8px;
-      padding-right: 8px;
-    }
+  @media (max-width: 640px) {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
 `
 
 export const ScrollContainer = styled.div`
-
   @media (max-width: 640px) {
     width: 100vw;
     overflow-x: auto;
@@ -64,7 +64,7 @@ export const ScrollContainer = styled.div`
 `
 
 export const BaseTable = styled.table<BaseTableProps>`
- position: relative;
+  position: relative;
   width: 97%;
   border-spacing: 0;
   font-size: 13px;

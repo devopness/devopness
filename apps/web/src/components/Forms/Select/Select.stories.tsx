@@ -7,7 +7,7 @@ import type { Meta } from '@storybook/react'
 import Select from '.'
 import Container from '../Container'
 
-const Default = ({ error, helpValue, ...args }: any) => {
+function Default({ error, helpValue, ...args }: any) {
   const useFormMethods = useForm()
   return (
     <FormProvider {...useFormMethods}>
@@ -26,45 +26,47 @@ const Default = ({ error, helpValue, ...args }: any) => {
   )
 }
 
-const SelectError = (args: any) => {
-  return Default(args)
-}
+const SelectError = (args: any) => Default(args)
 
 SelectError.args = {
   error: '{ "type": "required" }',
 }
 
-const SelectIcon = (args: any) => {
-  return Default(args)
-}
+const SelectIcon = (args: any) => Default(args)
 
 SelectIcon.args = {
   options: [
-    { icon: 'github', value: 'GitHub', label: 'GitHub' },
-    { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
-    { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
+    {
+      icon: 'github',
+      value: 'GitHub',
+      label: 'GitHub',
+    },
+    {
+      icon: 'gitlab',
+      value: 'Gitlab',
+      label: 'Gitlab',
+    },
+    {
+      icon: 'bitbucket',
+      value: 'Bitbucket',
+      label: 'Bitbucket',
+    },
   ],
 }
 
-const SelectLoading = (args: any) => {
-  return Default(args)
-}
+const SelectLoading = (args: any) => Default(args)
 
 SelectLoading.args = {
   isLoading: true,
 }
 
-const SelectHelp = ({ error, ...args }: any) => {
-  return Default(args)
-}
+const SelectHelp = ({ error, ...args }: any) => Default(args)
 
 SelectHelp.args = {
   helpValue: 'Help here!',
 }
 
-const SelectCreateLink = (args: any) => {
-  return Default(args)
-}
+const SelectCreateLink = (args: any) => Default(args)
 
 const createLinkIcons = [
   'add',
@@ -76,9 +78,21 @@ const createLinkIcons = [
 
 SelectCreateLink.args = {
   options: [
-    { icon: 'github', value: 'GitHub', label: 'GitHub' },
-    { icon: 'gitlab', value: 'Gitlab', label: 'Gitlab' },
-    { icon: 'bitbucket', value: 'Bitbucket', label: 'Bitbucket' },
+    {
+      icon: 'github',
+      value: 'GitHub',
+      label: 'GitHub',
+    },
+    {
+      icon: 'gitlab',
+      value: 'Gitlab',
+      label: 'Gitlab',
+    },
+    {
+      icon: 'bitbucket',
+      value: 'Bitbucket',
+      label: 'Bitbucket',
+    },
     {
       icon: createLinkIcons[0],
       value: 'Connect a new source provider account',
@@ -101,14 +115,30 @@ export default {
   title: 'Form/Selects',
   component: Select,
   argTypes: {
-    placeholder: { control: 'text' },
-    className: { control: 'text' },
-    isDisabled: { control: 'boolean' },
-    readOnly: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-    isCreatable: { control: 'boolean' },
-    shouldAutoSelectSingleOption: { control: 'boolean' },
-    menuIsOpen: { control: 'boolean' },
+    placeholder: {
+      control: 'text',
+    },
+    className: {
+      control: 'text',
+    },
+    isDisabled: {
+      control: 'boolean',
+    },
+    readOnly: {
+      control: 'boolean',
+    },
+    isLoading: {
+      control: 'boolean',
+    },
+    isCreatable: {
+      control: 'boolean',
+    },
+    shouldAutoSelectSingleOption: {
+      control: 'boolean',
+    },
+    menuIsOpen: {
+      control: 'boolean',
+    },
     error: {
       control: 'radio',
       options: [
@@ -121,9 +151,18 @@ export default {
   args: {
     placeholder: 'Select...',
     options: [
-      { value: 'GitHub', label: 'GitHub' },
-      { value: 'Gitlab', label: 'Gitlab' },
-      { value: 'Bitbucket', label: 'Bitbucket' },
+      {
+        value: 'GitHub',
+        label: 'GitHub',
+      },
+      {
+        value: 'Gitlab',
+        label: 'Gitlab',
+      },
+      {
+        value: 'Bitbucket',
+        label: 'Bitbucket',
+      },
     ],
     publicStyle: {
       fontStyleValue: 'normal',

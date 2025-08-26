@@ -36,6 +36,7 @@ import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import { useRepositoryByApplication } from 'src/services/hooks/repositoryByApplication'
 import { useResourceActions } from 'src/services/hooks/resourceActions'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
+import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
@@ -45,7 +46,6 @@ import {
   isObjectKeyValidator,
   isValidAction,
 } from 'src/utils/type-guards'
-import { useServers } from 'src/services/hooks/servers'
 
 type RunPipelinePageProps = Pick<
   RouteParams,
@@ -135,7 +135,10 @@ function RunPipeline() {
     isDefined(pipelineResourceTypePlural) &&
     isObjectKeyValidator(resources)(pipelineResourceTypePlural)
       ? resources[pipelineResourceTypePlural]
-      : { data: undefined, isLoading: false }
+      : {
+          data: undefined,
+          isLoading: false,
+        }
   const lastLiveDeploymentActionData =
     isDefined(resourceData) && 'last_deployments' in resourceData
       ? resourceData.last_deployments.live?.action_data

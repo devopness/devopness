@@ -9,7 +9,9 @@ import { InputCidrBlock } from '.'
 import { Container, Label } from 'src/components/Forms'
 
 function FormWrapper({ children }: { children: React.ReactNode }) {
-  const methods = useForm({ mode: 'all' })
+  const methods = useForm({
+    mode: 'all',
+  })
 
   return <FormProvider {...methods}>{children}</FormProvider>
 }
@@ -41,7 +43,13 @@ export default {
     minCidrSuffix: 16,
     maxCidrSuffix: 28,
   },
-  parameters: { docs: { source: { type: 'code' } } },
+  parameters: {
+    docs: {
+      source: {
+        type: 'code',
+      },
+    },
+  },
   render: ({ label, minCidrSuffix, maxCidrSuffix, ...args }) => (
     <FormWrapper>
       <Container>

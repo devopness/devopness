@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import EmptyDataComponent from '.'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -33,8 +33,12 @@ export default {
   title: 'EmptyData',
   component: EmptyDataComponent,
   argTypes: {
-    smallContainer: { control: 'boolean' },
-    message: { control: 'text' },
+    smallContainer: {
+      control: 'boolean',
+    },
+    message: {
+      control: 'text',
+    },
     image: {
       options: optionsImage,
       control: {

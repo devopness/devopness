@@ -4,8 +4,8 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -60,7 +60,9 @@ function useTeamMemberships(props?: UseTeamMembershipsProps) {
           devopnessApi.environments.teams.linkTeamToEnvironment(
             data.environmentId,
             data.teamId,
-            { role_id: data.roleId }
+            {
+              role_id: data.roleId,
+            }
           ),
         callbackSuccess,
         callbackError

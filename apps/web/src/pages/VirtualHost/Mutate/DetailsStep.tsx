@@ -74,7 +74,9 @@ function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
             {...controllerProps}
           />
         )}
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={
           isDefined(virtualHost)
             ? virtualHostTypeOptions.find(
@@ -99,7 +101,9 @@ function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
             : 'www.my-awesome-application.com'
         }
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={virtualHost?.name}
       />
     </>

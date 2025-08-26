@@ -21,9 +21,12 @@ const segmentWriteKey = process.env.ANALYTICS_SEGMENT_WRITE_KEY ?? ''
 
 // Only initialize segmentAnalytics if the writeKey is defined, to prevent 404 and invalid writeKey errors
 // when initializing the web app in dev mode
-const segmentAnalyticsInstance = segmentWriteKey && segmentWriteKey != ''
-  ? AnalyticsBrowser.load({ writeKey: segmentWriteKey })
-  : null
+const segmentAnalyticsInstance =
+  segmentWriteKey && segmentWriteKey != ''
+    ? AnalyticsBrowser.load({
+        writeKey: segmentWriteKey,
+      })
+    : null
 
 // Create a `segmentAnalytics` wrapper, so it is never null, preventing errors
 // on `Analytics/index.test.ts` as Jest type checker fails when it notices it
@@ -35,7 +38,9 @@ const segmentAnalytics = {
   page: (...args: Parameters<typeof AnalyticsBrowser.prototype.page>) => {
     segmentAnalyticsInstance?.page(...args)
   },
-  identify: (...args: Parameters<typeof AnalyticsBrowser.prototype.identify>) => {
+  identify: (
+    ...args: Parameters<typeof AnalyticsBrowser.prototype.identify>
+  ) => {
     segmentAnalyticsInstance?.identify(...args)
   },
   group: (...args: Parameters<typeof AnalyticsBrowser.prototype.group>) => {
@@ -43,7 +48,7 @@ const segmentAnalytics = {
   },
   reset: () => {
     segmentAnalyticsInstance?.reset()
-  }
+  },
 }
 
 function handlePageTitle(pageTitle: string) {

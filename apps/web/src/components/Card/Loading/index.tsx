@@ -1,4 +1,5 @@
 import React from 'react'
+
 import {
   AvatarLoading,
   LoadingIcon,
@@ -10,19 +11,21 @@ import {
   Footer,
 } from './styled'
 
-const CardLoading = () => (
-  <Container>
-    <Header>
-      <Grid>
-        <AvatarLoading />
-        <LoadingBar />
-      </Grid>
-    </Header>
-    <Footer>
-      <LoadingIcon />
-      <LoadingBarLink />
-    </Footer>
-  </Container>
-)
+function CardLoading() {
+  return (
+    <Container>
+      <Header>
+        <Grid>
+          <AvatarLoading />
+          <LoadingBar />
+        </Grid>
+      </Header>
+      <Footer>
+        <LoadingIcon />
+        <LoadingBarLink />
+      </Footer>
+    </Container>
+  )
+}
 
 export default CardLoading

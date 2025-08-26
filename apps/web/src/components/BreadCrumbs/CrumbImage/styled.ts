@@ -1,9 +1,8 @@
 import styled, { keyframes } from 'styled-components'
 
-import { getColor } from 'src/helpers/theme'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-
 import { ImageThemes } from '.'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { getColor } from 'src/helpers/theme'
 
 const logoDevopness = getImageAssetURLFor('logo_devopness_symbol.png')
 const logoDevopnessComplete = getImageAssetURLFor('logo_devopness_complete.png')

@@ -5,9 +5,9 @@ import type { OptionProps } from '../index'
 import { OptionBody } from './Option'
 import { OptionSelectedWrapper } from './styled'
 
-const SingleOption = ({
+function SingleOption({
   data,
-}: SingleValueProps<OptionProps, boolean, GroupBase<OptionProps>>) => {
+}: SingleValueProps<OptionProps, boolean, GroupBase<OptionProps>>) {
   const optionConfiguration = {
     iconName: data.icon,
     iconSize: data.iconSize || 18,

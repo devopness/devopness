@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Alert } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 import queryString from 'query-string'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 import { Button, Container, Input, Label, Text } from 'src/components/Forms'
-import { Alert } from '@devopness/ui-react'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
@@ -124,7 +124,9 @@ function NewTeamForm() {
             name="name"
             placeholder="Developers"
             error={formState.errors?.name}
-            inputref={register({ required: true })}
+            inputref={register({
+              required: true,
+            })}
           />
           <GridButtons>
             <CancelButton>

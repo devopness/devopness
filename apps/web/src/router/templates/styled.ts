@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+
 import { getColor } from '../../helpers/theme'
 
 export const GridPrivatePages = styled.div`

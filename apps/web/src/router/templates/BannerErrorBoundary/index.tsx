@@ -49,11 +49,11 @@ function BannerErrorBoundary() {
     <div style={styles.container}>
       <div style={styles.banner}>
         <h1 style={styles.title}>Devopness client error</h1>
-        <p style={styles.message}>
-          We're sorry, something went wrong! :-( 
-        </p>
+        <p style={styles.message}>We're sorry, something went wrong! :-(</p>
         <Button
-          style={{ alignSelf: 'center' }}
+          style={{
+            alignSelf: 'center',
+          }}
           onClick={handleRetry}
         >
           Try Again

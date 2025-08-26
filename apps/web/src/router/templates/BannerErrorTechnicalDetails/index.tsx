@@ -1,8 +1,8 @@
 import React from 'react'
 
 import { Link } from '@devopness/ui-react'
-import { TruncatedLink } from './styled'
 
+import { TruncatedLink } from './styled'
 import { formatTimestamp } from 'src/utils/timeFormatters'
 
 /**

@@ -67,7 +67,10 @@ function DetailsStep({ environmentId }: DetailsStepProps) {
 
   const virtualHostOptions = useMemo(
     () => [
-      ...data.map(({ id, name }) => ({ label: name, value: id })),
+      ...data.map(({ id, name }) => ({
+        label: name,
+        value: id,
+      })),
       ADD_NEW_VIRTUAL_HOST,
     ],
     [
@@ -127,7 +130,9 @@ function DetailsStep({ environmentId }: DetailsStepProps) {
         )}
         key="virtualHost"
         name="virtualHost"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
 
@@ -153,7 +158,9 @@ function DetailsStep({ environmentId }: DetailsStepProps) {
         )}
         key="issuer"
         name="issuer"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={SSL_CERTIFICATE_ISSUERS[0]}
       />
     </>

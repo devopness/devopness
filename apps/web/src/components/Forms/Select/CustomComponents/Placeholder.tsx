@@ -4,9 +4,9 @@ import { components } from 'react-select'
 
 import type { OptionProps } from '../index'
 
-export const Placeholder = (
+export function Placeholder(
   args: PlaceholderProps<OptionProps, boolean, GroupBase<OptionProps>>
-) => {
+) {
   const selectProps = args.selectProps as any
   const hasError = Boolean(Object.keys(selectProps).includes('error'))
   if (hasError && selectProps.error) {

@@ -47,9 +47,7 @@ function useSshKey(
     },
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.sshKeys.addEnvironmentSshKey
-        >
+        ReturnType<typeof devopnessApi.sshKeys.addEnvironmentSshKey>
       >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void

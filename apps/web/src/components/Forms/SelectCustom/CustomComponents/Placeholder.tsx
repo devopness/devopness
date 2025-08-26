@@ -7,7 +7,9 @@ import type { OptionProps } from '../index'
 export function Placeholder(
   args: PlaceholderProps<OptionProps, boolean, GroupBase<OptionProps>>
 ) {
-  const hasError = Boolean(Object.keys(args.selectProps as any).includes('error'))
+  const hasError = Boolean(
+    Object.keys(args.selectProps as any).includes('error')
+  )
   if (hasError && (args.selectProps as any).error) {
     const error = (args.selectProps as any).error
     const isTypeRequired =

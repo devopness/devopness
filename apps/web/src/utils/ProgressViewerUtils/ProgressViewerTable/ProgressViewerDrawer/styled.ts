@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { DrawerContainerProps } from './'
+import type { DrawerContainerProps } from './'
 import { getFont } from 'src/helpers/theme'
 
 export const DrawerContainer = styled.aside<

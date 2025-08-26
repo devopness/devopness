@@ -134,13 +134,20 @@ describe('Team member', () => {
     const teamMember = useTeamMember(1, 1)
 
     await teamMember.remove(
-      { resourceId: 1, subResourceId: 1 },
+      {
+        resourceId: 1,
+        subResourceId: 1,
+      },
       callbackSuccess,
       callbackError
     )
 
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledTimes(1)
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledWith(1, 1)
+    expect(
+      devopnessApiMock.teams.members.deleteTeamMember
+    ).toHaveBeenCalledTimes(1)
+    expect(
+      devopnessApiMock.teams.members.deleteTeamMember
+    ).toHaveBeenCalledWith(1, 1)
     expect(callbackSuccess).toHaveBeenCalledTimes(1)
     expect(callbackError).not.toHaveBeenCalled()
   })
@@ -189,13 +196,20 @@ describe('Team member', () => {
     const teamMember = useTeamMember(1, 1)
 
     await teamMember.remove(
-      { resourceId: 1, subResourceId: 1 },
+      {
+        resourceId: 1,
+        subResourceId: 1,
+      },
       callbackSuccess,
       callbackError
     )
 
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledTimes(1)
-    expect(devopnessApiMock.teams.members.deleteTeamMember).toHaveBeenCalledWith(1, 1)
+    expect(
+      devopnessApiMock.teams.members.deleteTeamMember
+    ).toHaveBeenCalledTimes(1)
+    expect(
+      devopnessApiMock.teams.members.deleteTeamMember
+    ).toHaveBeenCalledWith(1, 1)
     expect(callbackSuccess).not.toHaveBeenCalled()
     expect(callbackError).toHaveBeenCalledTimes(1)
   })

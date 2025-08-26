@@ -77,7 +77,11 @@ describe('useNetworks', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useNetworks({ environmentId: 1 }))
+    const { result } = renderHook(() =>
+      useNetworks({
+        environmentId: 1,
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -85,7 +89,9 @@ describe('useNetworks', () => {
 
   it('should not fetch when required parameters are missing', () => {
     const { result } = renderHook(() =>
-      useNetworks({ environmentId: undefined })
+      useNetworks({
+        environmentId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)

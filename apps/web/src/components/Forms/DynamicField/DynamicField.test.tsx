@@ -31,9 +31,13 @@ describe('DynamicField', () => {
         defaultValue={null}
         name="test"
         form={form}
-        validation={{ ...validation }}
+        validation={{
+          ...validation,
+        }}
       />,
-      { wrapper: ReactHookFormWrapper }
+      {
+        wrapper: ReactHookFormWrapper,
+      }
     )
 
     const element = screen.getByTestId('rendered-field')
@@ -48,9 +52,14 @@ describe('DynamicField', () => {
         defaultValue={null}
         name="test"
         form={form}
-        validation={{ ...validation, type: 'number' }}
+        validation={{
+          ...validation,
+          type: 'number',
+        }}
       />,
-      { wrapper: ReactHookFormWrapper }
+      {
+        wrapper: ReactHookFormWrapper,
+      }
     )
 
     const element = screen.getByTestId('rendered-field')
@@ -65,9 +74,14 @@ describe('DynamicField', () => {
         defaultValue={null}
         name="test"
         form={form}
-        validation={{ ...validation, type: 'text' }}
+        validation={{
+          ...validation,
+          type: 'text',
+        }}
       />,
-      { wrapper: ReactHookFormWrapper }
+      {
+        wrapper: ReactHookFormWrapper,
+      }
     )
 
     const element = screen.getByTestId('rendered-field')
@@ -82,9 +96,14 @@ describe('DynamicField', () => {
         defaultValue={null}
         name="test"
         form={form}
-        validation={{ ...validation, type: 'boolean' }}
+        validation={{
+          ...validation,
+          type: 'boolean',
+        }}
       />,
-      { wrapper: ReactHookFormWrapper }
+      {
+        wrapper: ReactHookFormWrapper,
+      }
     )
 
     const element = screen.getByText('Select...')
@@ -98,10 +117,16 @@ describe('DynamicField', () => {
         defaultValue={null}
         name="test"
         form={form}
-        validation={{ ...validation }}
-        label={{ value: 'testing' }}
+        validation={{
+          ...validation,
+        }}
+        label={{
+          value: 'testing',
+        }}
       />,
-      { wrapper: ReactHookFormWrapper }
+      {
+        wrapper: ReactHookFormWrapper,
+      }
     )
 
     const label = screen.getByText('testing')

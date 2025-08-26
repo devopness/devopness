@@ -1,5 +1,7 @@
-import React, { RefObject } from 'react'
-import { Controller, UseFormMethods } from 'react-hook-form'
+import type { RefObject } from 'react'
+import React from 'react'
+import type { UseFormMethods } from 'react-hook-form'
+import { Controller } from 'react-hook-form'
 
 import TextArea from '../TextArea'
 import { Input, Select } from 'src/components/Forms'
@@ -72,14 +74,20 @@ const MapField = ({ type, ...props }: MapFieldProps) =>
       <Select
         {...props}
         options={[
-          { label: 'Yes', value: true },
-          { label: 'No', value: false },
+          {
+            label: 'Yes',
+            value: true,
+          },
+          {
+            label: 'No',
+            value: false,
+          },
         ]}
       />
     ),
   })[type]
 
-export const DynamicField = ({
+export function DynamicField({
   defaultValue,
   name,
   sensitive,
@@ -88,7 +96,7 @@ export const DynamicField = ({
   error,
   label,
   placeholder,
-}: DynamicFieldProps) => {
+}: DynamicFieldProps) {
   const validationMessage = `The ${label?.value} value must be between ${min} and ${max}`
   const validation = {
     number: {
@@ -135,20 +143,18 @@ export const DynamicField = ({
       name={name}
       rules={validation[type]}
       defaultValue={defaultValue ?? ''}
-      render={({ ref, ...props }) => {
-        return (
-          <MapField
-            label={label}
-            type={type}
-            inputref={ref}
-            error={error}
-            sensitive={sensitive}
-            placeholder={placeholder}
-            data-testid="rendered-field"
-            {...props}
-          />
-        )
-      }}
+      render={({ ref, ...props }) => (
+        <MapField
+          label={label}
+          type={type}
+          inputref={ref}
+          error={error}
+          sensitive={sensitive}
+          placeholder={placeholder}
+          data-testid="rendered-field"
+          {...props}
+        />
+      )}
     />
   )
 }

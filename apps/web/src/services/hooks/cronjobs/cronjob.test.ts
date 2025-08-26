@@ -113,7 +113,9 @@ describe('useCronJob', () => {
       const { result } = renderHook(() => useCronJob(1))
 
       await result.current.remove(
-        { resourceId: 1 },
+        {
+          resourceId: 1,
+        },
         mockCallbackSuccess,
         mockCallbackError
       )

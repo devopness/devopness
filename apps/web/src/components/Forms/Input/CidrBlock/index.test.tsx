@@ -56,7 +56,9 @@ describe('<CidrBlock />', () => {
 
   describe('CIDR format validation', () => {
     const shouldShowIncorrectCidrFormatMsgVariations = [
-      faker.string.alpha({ length: 10 }),
+      faker.string.alpha({
+        length: 10,
+      }),
       faker.internet.ipv6(),
       faker.internet.ipv4(),
       faker.internet.ipv4() + '/-30',

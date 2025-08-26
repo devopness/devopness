@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+
 import { getFont, getColor } from '../../helpers/theme'
 
 interface ContainerLazyLogProps {

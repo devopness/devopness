@@ -19,8 +19,14 @@ import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
 
 const LOADING_TABLE_SCHEMA = [
-  { name: 'resource type', rowVariation: RowVariation.BAR_EFFECT },
-  { name: 'permissions', rowVariation: RowVariation.BAR_EFFECT },
+  {
+    name: 'resource type',
+    rowVariation: RowVariation.BAR_EFFECT,
+  },
+  {
+    name: 'permissions',
+    rowVariation: RowVariation.BAR_EFFECT,
+  },
 ] as const
 
 type PermissionRelation = ReturnType<

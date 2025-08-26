@@ -1,4 +1,4 @@
-import { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import { camelCase } from 'lodash'
 
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'

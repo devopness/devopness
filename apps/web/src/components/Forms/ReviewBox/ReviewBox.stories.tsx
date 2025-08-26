@@ -15,7 +15,9 @@ export default {
         'default',
         'warning',
       ],
-      control: { type: 'radio' },
+      control: {
+        type: 'radio',
+      },
     },
   },
 } as ComponentMeta<typeof ReviewBoxComponent>

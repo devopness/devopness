@@ -212,7 +212,9 @@ function StackStep({ application }: StackStepPageProps) {
         )}
         key="programming_language"
         name="programming_language"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
       />
 
       <Label
@@ -239,7 +241,9 @@ function StackStep({ application }: StackStepPageProps) {
         )}
         key="engine_version"
         name="engine_version"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={engineVersionOptions.at(0)}
       />
     </>

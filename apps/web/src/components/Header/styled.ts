@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components'
+
 import { getFont, getColor } from 'src/helpers/theme'
 
 interface ContentBadgeProps {

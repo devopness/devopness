@@ -1,12 +1,10 @@
 import React from 'react'
 
-import { Container, InputText } from './styled'
-import ErrorMessageComponent from 'src/components/ErrorMessage'
-import { Label } from 'src/components/Forms'
+import type { InputProps as DevopnessInputProps } from '@devopness/ui-react'
+import { Input as DevopnessInput } from '@devopness/ui-react'
+
 import type { LabelProps } from 'src/components/Forms'
 import { typedMemo } from 'src/utils/type-guards'
-import { InputProps as DevopnessInputProps } from '@devopness/ui-react'
-import { Input as DevopnessInput } from '@devopness/ui-react'
 
 type InputProps = DevopnessInputProps & {
   /**

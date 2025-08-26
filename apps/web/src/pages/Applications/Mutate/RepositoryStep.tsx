@@ -31,7 +31,7 @@ type RepositoryStepFormData = {
   credential_id: NestedValue<
     OptionProps<
       | ReturnType<typeof useCredentials>['data'][number]['id']
-      | (ReturnType<typeof buildAddNewResourceTypeOption>)['value']
+      | ReturnType<typeof buildAddNewResourceTypeOption>['value']
     >
   >
   repository: NestedValue<OptionProps<string>>
@@ -95,7 +95,9 @@ function RepositoryStep({
   )
 
   const { data: staticCredentials, isLoading: isLoadingUserSourceProviders } =
-    useStaticCredential({ shouldFetch: !isSourceProviderFieldReadOnly })
+    useStaticCredential({
+      shouldFetch: !isSourceProviderFieldReadOnly,
+    })
 
   const { data: credentials } = useCredentials({
     environmentId: isDefined(formValues.credential_provider)
@@ -141,7 +143,6 @@ function RepositoryStep({
       },
     },
   })
-
 
   const repositories = useMemo(
     () =>
@@ -190,9 +191,8 @@ function RepositoryStep({
 
     const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
       resourceType: 'credential',
-      customLabel: `${credentialProvider?.label} credential` || ''
+      customLabel: `${credentialProvider?.label} credential` || '',
     })
-
 
     return [
       ...formattedCredentials,
@@ -200,7 +200,7 @@ function RepositoryStep({
     ]
   }, [
     credentials,
-    credentialProvider?.label
+    credentialProvider?.label,
   ])
 
   useRepository({
@@ -280,9 +280,12 @@ function RepositoryStep({
         `}
       />
 
-
       <ConditionalComponent condition={showSourceProviderEditWarningMessage}>
-        <div style={{ paddingTop: '1rem' }}>
+        <div
+          style={{
+            paddingTop: '1rem',
+          }}
+        >
           <ReviewContentComponent
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
@@ -304,7 +307,11 @@ function RepositoryStep({
         value={label.sourceProvider}
         helpValue={`The ${label.sourceProvider} where the repository is stored`}
       />
-      <div style={{ display: 'flex' }}>
+      <div
+        style={{
+          display: 'flex',
+        }}
+      >
         <RadioInput
           data={
             isSourceProviderFieldReadOnly
@@ -334,7 +341,9 @@ function RepositoryStep({
             checked: isSourceProviderFieldReadOnly || undefined,
             disabled: isSourceProviderFieldReadOnly || undefined,
           }}
-          style={{ flex: 1 }}
+          style={{
+            flex: 1,
+          }}
         />
         <ConditionalComponent condition={isDefined(application)}>
           <Button
@@ -359,7 +368,12 @@ function RepositoryStep({
         value={label.credential}
         helpValue={`The ${label.sourceProvider} account used to fetch repository details`}
       />
-      <div style={{ display: 'flex', gap: '0.625rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.625rem',
+        }}
+      >
         <Controller
           control={control}
           render={({ ref, onChange, ...controllerProps }) => (
@@ -390,7 +404,9 @@ function RepositoryStep({
           )}
           key="credential_id"
           name="credential_id"
-          rules={{ required: true }}
+          rules={{
+            required: true,
+          }}
           defaultValue={
             isDefined(application?.credential)
               ? {
@@ -426,7 +442,12 @@ function RepositoryStep({
            (owner/repository) containing the ${label.application} source code
         `}
       />
-      <div style={{ display: 'flex', gap: '0.625rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.625rem',
+        }}
+      >
         <Controller
           control={control}
           render={({ ref, onChange, ...controllerProps }) => (
@@ -532,7 +553,9 @@ function RepositoryStep({
         name="name"
         placeholder="my-awesome-application"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         readOnly={isDefined(application)}
         defaultValue={defaultApplicationName}
       />

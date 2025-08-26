@@ -23,13 +23,14 @@ function RedirectStep({ clientName }: RedirectStepProps) {
         }}
       >
         <p>
-          By confirming, you authorize "{clientName}" to access your Devopness account and
-          manage your cloud infrastructure securely.
+          By confirming, you authorize "{clientName}" to access your Devopness
+          account and manage your cloud infrastructure securely.
         </p>
 
         <p>
-          This includes all operations supported by Devopness, such as provisioning resources, deploying apps, and performing
-          CI/CD tasks on your behalf.
+          This includes all operations supported by Devopness, such as
+          provisioning resources, deploying apps, and performing CI/CD tasks on
+          your behalf.
         </p>
 
         <p>Click the "CONFIRM" button below to proceed.</p>

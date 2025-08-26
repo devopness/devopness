@@ -68,7 +68,13 @@ describe('usePipelinesByResource', () => {
       })
     )
 
-    await result.current.addPipelineAction({ id: 1 }, jest.fn(), jest.fn())
+    await result.current.addPipelineAction(
+      {
+        id: 1,
+      },
+      jest.fn(),
+      jest.fn()
+    )
 
     expect(mockApiMutate).toHaveBeenCalled()
   })

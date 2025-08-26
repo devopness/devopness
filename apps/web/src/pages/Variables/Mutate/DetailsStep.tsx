@@ -26,8 +26,14 @@ type DetailsStepFormData = {
 }
 
 const VISIBILITY_OPTIONS = [
-  { label: 'Visible', value: false },
-  { label: 'Hidden', value: true },
+  {
+    label: 'Visible',
+    value: false,
+  },
+  {
+    label: 'Hidden',
+    value: true,
+  },
 ] as const satisfies NonNullable<DetailsStepFormData['hidden']>[]
 
 function DetailsStep({
@@ -69,7 +75,9 @@ function DetailsStep({
         key="key"
         name="key"
         error={formState.errors?.key}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={variable?.key}
       />
 
@@ -85,7 +93,9 @@ function DetailsStep({
         key="value"
         name="value"
         error={formState.errors?.value}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={variable?.value ?? undefined}
       />
 
@@ -116,7 +126,9 @@ function DetailsStep({
         key="target"
         name="target"
         placeholder="Select..."
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={targetSelected}
       />
 
@@ -140,7 +152,9 @@ function DetailsStep({
         key="hidden"
         name="hidden"
         placeholder="Select..."
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={
           VISIBILITY_OPTIONS.find(({ value }) => variable?.hidden === value) ??
           VISIBILITY_OPTIONS[0]

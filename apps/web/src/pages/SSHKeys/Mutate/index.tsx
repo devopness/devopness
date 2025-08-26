@@ -40,7 +40,9 @@ function MutateSshKey() {
     setErrors,
   ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
   const { triggerNotification } = useNotifications()
-  const useFormMethods = useForm<MutateSshKeyFormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<MutateSshKeyFormData>({
+    mode: 'onBlur',
+  })
 
   const {
     data: sshKey,

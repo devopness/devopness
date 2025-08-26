@@ -152,12 +152,24 @@ const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
   provision_input:
     resourceTypePlural === 'subnets'
       ? [
-          { name: 'subnet_zone', header: 'zone' },
-          { name: 'cidr_block', header: 'cidr block / ip range' },
+          {
+            name: 'subnet_zone',
+            header: 'zone',
+          },
+          {
+            name: 'cidr_block',
+            header: 'cidr block / ip range',
+          },
         ]
       : [
-          { name: 'network_region', header: 'region' },
-          { name: 'cidr_block', header: 'cidr block / ip range' },
+          {
+            name: 'network_region',
+            header: 'region',
+          },
+          {
+            name: 'cidr_block',
+            header: 'cidr block / ip range',
+          },
         ],
   pattern_human_readable: [],
   pattern: [
@@ -166,10 +178,16 @@ const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
     },
   ],
   cidr_block: [
-    { name: 'cidr_block', header: 'cidr block / ip range' },
+    {
+      name: 'cidr_block',
+      header: 'cidr block / ip range',
+    },
   ],
   active: [
-    { name: 'active', header: 'status' },
+    {
+      name: 'active',
+      header: 'status',
+    },
   ],
 })
 
@@ -336,7 +354,9 @@ function LinkedResourceTable({
   const FIELD_NAME_MAPPER = getFieldNameMapper(resourceTypePlural)
 
   const tableSchema = [
-    { name: 'name' },
+    {
+      name: 'name',
+    },
     ...(tableData
       .at(0)
       ?.linked_resource_data.summary_fields?.map(
@@ -564,7 +584,10 @@ function ResourceDetails() {
   const resourcesCanBeLinkedTo = useMemo(
     () =>
       staticResourceData?.can_be_parent_of
-        .map((parentResource) => ({ ...parentResource, linkType: 'parent' }))
+        .map((parentResource) => ({
+          ...parentResource,
+          linkType: 'parent',
+        }))
         .concat(
           staticResourceData.can_be_child_of.map((childResource) => ({
             ...childResource,
@@ -607,7 +630,11 @@ function ResourceDetails() {
     resourceTypePlural: resourceTypePlural ?? '',
     resourceId: int(resourceId),
     teamId: int(teamId),
-    pipelineId: int(getPipelineIdFromParams({ params })),
+    pipelineId: int(
+      getPipelineIdFromParams({
+        params,
+      })
+    ),
   })
   const {
     data: resourceData,

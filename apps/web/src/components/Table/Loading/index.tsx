@@ -1,5 +1,7 @@
 import React from 'react'
 
+import { Skeleton } from '@devopness/ui-react'
+
 import {
   TableWrapper,
   BaseTable,
@@ -7,7 +9,6 @@ import {
   ButtonWrapper,
   LoadingWrapper,
 } from './styled'
-import { Skeleton } from '@devopness/ui-react'
 
 export enum RowVariation {
   TWO_BUTTONS_EFFECT = 'TWO_BUTTONS_EFFECT',

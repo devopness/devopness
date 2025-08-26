@@ -13,20 +13,19 @@ interface CrumbLoadingProps {
   typeWrapperIcon?: 'wrapperRoundIcon' | 'wrapperSquareIcon'
 }
 
-const CrumbLoading = ({
-  widthLoadingBar,
-  typeWrapperIcon,
-}: CrumbLoadingProps) => (
-  <Fragment>
-    {typeWrapperIcon ? (
-      typeWrapperIcon === 'wrapperRoundIcon' ? (
-        <LoadingRoundIcon />
-      ) : (
-        <LoadingSquareIcon />
-      )
-    ) : null}
-    <LoadingBar widthLoadingBar={widthLoadingBar} />
-  </Fragment>
-)
+function CrumbLoading({ widthLoadingBar, typeWrapperIcon }: CrumbLoadingProps) {
+  return (
+    <Fragment>
+      {typeWrapperIcon ? (
+        typeWrapperIcon === 'wrapperRoundIcon' ? (
+          <LoadingRoundIcon />
+        ) : (
+          <LoadingSquareIcon />
+        )
+      ) : null}
+      <LoadingBar widthLoadingBar={widthLoadingBar} />
+    </Fragment>
+  )
+}
 
 export default memo(CrumbLoading)

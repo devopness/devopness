@@ -1,5 +1,5 @@
-import styled from 'styled-components'
 import { Link } from '@devopness/ui-react'
+import styled from 'styled-components'
 
 const TruncatedLink = styled(Link)`
   font-size: '1.25rem';

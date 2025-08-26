@@ -1,12 +1,13 @@
 import React from 'react'
 
-import { ContentDetail, ContentDetailProps } from './styled'
+import type { ContentDetailProps } from './styled'
+import { ContentDetail } from './styled'
 
 interface ReviewBoxProps extends ContentDetailProps {
   children: React.ReactNode
 }
 
-const ReviewBoxComponent = ({ children, ...props }: ReviewBoxProps) => {
+function ReviewBoxComponent({ children, ...props }: ReviewBoxProps) {
   return <ContentDetail {...props}>{children}</ContentDetail>
 }
 

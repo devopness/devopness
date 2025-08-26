@@ -1,7 +1,8 @@
 import React from 'react'
-import { FormProvider, useForm, UseFormMethods } from 'react-hook-form'
+import type { UseFormMethods } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import DynamicField from '.'
 import Container from '../Container'
@@ -38,7 +39,9 @@ Default.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: { value: 'Default' },
+  label: {
+    value: 'Default',
+  },
   validation: {
     max: 30,
     min: 0,
@@ -51,7 +54,9 @@ TextInput.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: { value: 'Text Input' },
+  label: {
+    value: 'Text Input',
+  },
   validation: {
     max: 30,
     min: 0,
@@ -64,7 +69,9 @@ NumberInput.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: { value: 'Number Input' },
+  label: {
+    value: 'Number Input',
+  },
   validation: {
     max: 30,
     min: 0,
@@ -77,7 +84,9 @@ TextArea.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: { value: 'TextArea field' },
+  label: {
+    value: 'TextArea field',
+  },
   validation: {
     max: 30,
     min: 0,
@@ -90,7 +99,9 @@ Boolean.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: { value: 'Boolean field' },
+  label: {
+    value: 'Boolean field',
+  },
   validation: {
     max: 30,
     min: 0,

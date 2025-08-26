@@ -1,11 +1,12 @@
 import React from 'react'
 
-import { FlexContainerWrapper, FlexContainerWrapperProps } from './styled'
+import type { FlexContainerWrapperProps } from './styled'
+import { FlexContainerWrapper } from './styled'
 
 type FlexContainerProps = {
   children: React.ReactNode
 } & FlexContainerWrapperProps
-const FlexContainer = ({ children, ...props }: FlexContainerProps) => {
+function FlexContainer({ children, ...props }: FlexContainerProps) {
   return <FlexContainerWrapper {...props}>{children}</FlexContainerWrapper>
 }
 

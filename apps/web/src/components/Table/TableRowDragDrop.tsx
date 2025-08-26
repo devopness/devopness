@@ -50,9 +50,7 @@ function TableRowDragDrop<T extends object = {}>({
     moving,
     setMoving,
   ] = useState<MovingDataParams | null>(null)
-  const getRowId = useCallback((row: any) => {
-    return row.id
-  }, [])
+  const getRowId = useCallback((row: any) => row.id, [])
 
   const {
     getTableProps,
@@ -194,7 +192,10 @@ function TableRow<T extends {}>({
     preview,
   ] = useDrag({
     type: DND_ITEM_TYPE,
-    item: { type: DND_ITEM_TYPE, index },
+    item: {
+      type: DND_ITEM_TYPE,
+      index,
+    },
     collect: (monitor) => ({
       isDragging: monitor.isDragging(),
     }),
@@ -217,7 +218,9 @@ function TableRow<T extends {}>({
     <Fragment key={`fragment-${rowProps.key}`}>
       <TableTr
         ref={dropRef}
-        style={{ opacity }}
+        style={{
+          opacity,
+        }}
         lineBackgroundColor={row.original?.fixedLine?.lineBackgroundColor}
         lineHoverColor={row.original?.fixedLine?.lineHoverColor}
         fixedLineEnabled={row.original?.fixedLine?.activated}
@@ -238,9 +241,9 @@ function TableRow<T extends {}>({
             'drag row'
           )}
         </td>
-        {row.cells.map((cell: Cell<T, any>) => {
-          return <td {...cell.getCellProps()}>{cell.render('Cell')}</td>
-        })}
+        {row.cells.map((cell: Cell<T, any>) => (
+          <td {...cell.getCellProps()}>{cell.render('Cell')}</td>
+        ))}
       </TableTr>
     </Fragment>
   )

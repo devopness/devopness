@@ -1,6 +1,5 @@
-import styled from 'styled-components'
-
 import { getColor } from '@devopness/ui-react'
+import styled from 'styled-components'
 
 const StyledPre = styled.pre`
   display: block;

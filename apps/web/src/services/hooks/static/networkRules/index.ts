@@ -5,8 +5,7 @@ import useSWR from 'swr'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = () =>
-  devopnessApi.static.getStaticNetworkRuleOptions()
+const fetcher = () => devopnessApi.static.getStaticNetworkRuleOptions()
 
 function useStaticNetworkRules(
   shouldFetch: boolean = true,

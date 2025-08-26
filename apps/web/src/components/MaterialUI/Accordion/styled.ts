@@ -1,9 +1,10 @@
+import MuiAccordion from '@mui/material/Accordion'
+import MuiAccordionDetails from '@mui/material/AccordionDetails'
+import MuiAccordionSummary from '@mui/material/AccordionSummary'
 import styled, { css } from 'styled-components'
+
 import type { Color } from 'src/helpers/theme'
 import { getColor, getFont } from 'src/helpers/theme'
-import MuiAccordion from '@mui/material/Accordion'
-import MuiAccordionSummary from '@mui/material/AccordionSummary'
-import MuiAccordionDetails from '@mui/material/AccordionDetails'
 
 interface StyledProps {
   brokenSequence?: boolean

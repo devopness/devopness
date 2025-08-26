@@ -3,33 +3,33 @@ import { useForm } from 'react-hook-form'
 import type { SubmitHandler } from 'react-hook-form'
 
 import { useStaticResourceType } from '@hooks/static'
-import path from 'path'
 import { useParams } from '@reach/router'
+import path from 'path'
 
 import { ButtonsGrid } from './styled'
-import { joinPaths } from 'src/utils/joinPaths'
-import { parseApiError } from 'src/hooks/useFormError'
-import { ResourceName } from 'src/pages/Resources/Summary/utils'
+import Button, { ButtonType } from 'src/components/Button'
+import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,
   MAX_RESOURCES_PER_PAGE,
 } from 'src/constants/resourceTypes'
-import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
-import { useNotifications } from 'src/hooks/notification'
-import Button, { ButtonType } from 'src/components/Button'
+import type { RouteParams } from 'src/constants/routes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import int from 'src/utils/int'
+import { useNotifications } from 'src/hooks/notification'
+import { parseApiError } from 'src/hooks/useFormError'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import {
   useEnvironment,
   useEnvironments,
 } from 'src/services/hooks/environments'
-import useLocation from 'src/hooks/useLocation'
-import usePagination from 'src/hooks/usePagination'
-import { RouteParams } from 'src/constants/routes'
-import { isDefined } from 'src/utils/type-guards'
 import { useServers } from 'src/services/hooks/servers'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined } from 'src/utils/type-guards'
 
 type ArchiveFormFields = {
   environmentName: string
@@ -146,8 +146,12 @@ function ArchiveForm() {
         <ResourceSummaryTable
           data={tableData}
           schema={[
-            { name: 'name' },
-            { name: 'type' },
+            {
+              name: 'name',
+            },
+            {
+              name: 'type',
+            },
           ]}
           isLoading={isLoadingServers}
           navigateCallback={() => {}}
@@ -173,7 +177,9 @@ function ArchiveForm() {
             name="environmentName"
             type="text"
             error={errors?.environmentName}
-            inputref={register({ required: true })}
+            inputref={register({
+              required: true,
+            })}
           />
           <ButtonsGrid>
             <Button

@@ -10,10 +10,10 @@ import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceT
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
+import type { useResourceList } from 'src/hooks/useResourceList'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { getResourceName } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
-import type { useResourceList } from 'src/hooks/useResourceList'
 
 type LinkStepFormData = {
   resource: OptionProps<number | 'redirect'>
@@ -95,7 +95,9 @@ function LinkStep({
         )}
         key="resource"
         name="resource"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
     </>

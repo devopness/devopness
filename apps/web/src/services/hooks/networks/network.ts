@@ -39,9 +39,7 @@ function useNetwork(
     >[1],
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.networks.addEnvironmentNetwork
-        >
+        ReturnType<typeof devopnessApi.networks.addEnvironmentNetwork>
       >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
@@ -49,11 +47,7 @@ function useNetwork(
     if (!isDefined(environmentId)) return
 
     apiMutate(
-      () =>
-        devopnessApi.networks.addEnvironmentNetwork(
-          environmentId,
-          data
-        ),
+      () => devopnessApi.networks.addEnvironmentNetwork(environmentId, data),
       callbackSuccess,
       callbackError
     )

@@ -11,8 +11,7 @@ import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 
-const fetcher = async () =>
-  devopnessApi.static.listStaticResourceTypes()
+const fetcher = async () => devopnessApi.static.listStaticResourceTypes()
 
 function useStaticResourceType(
   resourceTypePlural:

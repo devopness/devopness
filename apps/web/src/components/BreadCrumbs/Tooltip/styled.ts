@@ -1,6 +1,6 @@
-import MuiTooltip from '@material-ui/core/Tooltip'
 import { getColor, getFont } from '@devopness/ui-react'
 import { withStyles } from '@material-ui/core'
+import MuiTooltip from '@material-ui/core/Tooltip'
 
 /**
  * Material UI v4 - Tooltip

@@ -28,7 +28,9 @@ const Default: Story = {
     statusHumanReadable: 'In progress',
     showModuleSubDescription: true,
     moduleSubDescription: [
-      { content: 'Branch: fea/DFE-103_UI_Component_View_devopness' },
+      {
+        content: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+      },
     ],
     registeredModuleNameLink: 'sssss',
     startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),

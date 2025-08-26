@@ -80,7 +80,9 @@ const useLocation = <T extends {}>() => {
   useEffect(() => {
     const removeListener = globalHistory.listen(
       ({ location }: HistoryListenerParameter) => {
-        const newState = Object.assign({}, initialState, { location })
+        const newState = Object.assign({}, initialState, {
+          location,
+        })
         setState(newState)
       }
     )

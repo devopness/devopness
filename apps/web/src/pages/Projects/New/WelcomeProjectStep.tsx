@@ -5,7 +5,7 @@ import welcomeImage from 'assets/images/create_projectstep1.png'
 import { Text, Illustration } from '../../../components/Forms'
 import { Img } from './styled'
 
-const WelcomeProjectStep = () => {
+function WelcomeProjectStep() {
   return (
     <>
       <Text

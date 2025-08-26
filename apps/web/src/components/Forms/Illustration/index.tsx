@@ -6,8 +6,8 @@ export type IllustrationProps = {
   children: React.ReactNode
 }
 
-const Illustration = (props: IllustrationProps) => (
-  <Wrapper>{props.children}</Wrapper>
-)
+function Illustration(props: IllustrationProps) {
+  return <Wrapper>{props.children}</Wrapper>
+}
 
 export default Illustration

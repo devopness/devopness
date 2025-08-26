@@ -385,7 +385,12 @@ function ProviderProvisionSettingsForm() {
             options={instanceOptions}
             isDisabled={!isDefined(region?.value)}
             error={formState.errors?.instance}
-            onChange={async (e: OptionPropsSelectCustom | MultiValue<OptionPropsSelectCustom> | null) => {
+            onChange={async (
+              e:
+                | OptionPropsSelectCustom
+                | MultiValue<OptionPropsSelectCustom>
+                | null
+            ) => {
               onChange(e)
               clearErrors('storage_size')
               if (!e) return

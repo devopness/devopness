@@ -19,7 +19,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'Source Providers',
             list: [],
           },
-          { label: 'Add', list: [] },
+          {
+            label: 'Add',
+            list: [],
+          },
         ],
       },
     }),

@@ -97,8 +97,14 @@ function ResourceLinksTable({
         pagination={pagination}
         emptyTableMessage={EMPTY_DATA_MESSAGE[linkType]}
         schema={[
-          { name: 'name', header: columnLabel || HEADER_TITLE[linkType] },
-          { name: 'typeHumanReadable', header: 'type' },
+          {
+            name: 'name',
+            header: columnLabel || HEADER_TITLE[linkType],
+          },
+          {
+            name: 'typeHumanReadable',
+            header: 'type',
+          },
         ]}
         tableWrapperProps={{
           height: 'min-content',

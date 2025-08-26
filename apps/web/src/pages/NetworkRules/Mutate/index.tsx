@@ -83,7 +83,7 @@ function MutateNetworkRule() {
           provider_name: 'Devopness',
           id: isDefined(response?.id)
             ? response.id
-            : networkRuleId ?? formData.name,
+            : (networkRuleId ?? formData.name),
         })
         triggerNotification({
           resourceType: 'network-rule',

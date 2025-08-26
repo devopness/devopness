@@ -1,8 +1,11 @@
 import React from 'react'
-import type { OptionProps as OptionReactSelectProps, GroupBase } from 'react-select'
+import type {
+  OptionProps as OptionReactSelectProps,
+  GroupBase,
+} from 'react-select'
 
 import type { OptionProps } from '../index'
-import type { OptionConfigurationProps } from './Option';
+import type { OptionConfigurationProps } from './Option'
 import { OptionBody } from './Option'
 import { OptionSelected } from './styled'
 
@@ -13,7 +16,9 @@ export default ({
   const iconNameLabel = (data as any).iconNameLabel as string | undefined
   const label: string = (data as any).label
   const labelDescription: string = (data as any).labelDescription
-  const iconNameLabelDescription = (data as any).iconNameLabelDescription as string | undefined
+  const iconNameLabelDescription = (data as any).iconNameLabelDescription as
+    | string
+    | undefined
 
   const { hideFirstIcon, hideSecondIcon } = (args.selectProps as any) ?? {}
 

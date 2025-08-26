@@ -89,7 +89,9 @@ function CredentialStep({ provider, credentialOptions }: CredentialStep) {
         )}
         key="credential"
         name="credential"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={null}
       />
     </>

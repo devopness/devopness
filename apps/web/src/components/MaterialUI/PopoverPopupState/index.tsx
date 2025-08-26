@@ -1,18 +1,28 @@
-import { Button } from '@devopness/ui-react';
-import Popover from '@mui/material/Popover';
-import PopupState, { bindTrigger, bindPopover } from 'material-ui-popup-state';
+import { Button } from '@devopness/ui-react'
+import Popover from '@mui/material/Popover'
+import PopupState, { bindTrigger, bindPopover } from 'material-ui-popup-state'
 
 type PropoverPopupState = {
-  trigger: React.ReactNode,
+  trigger: React.ReactNode
   children: React.ReactNode
 }
 
-export default function PopoverPopupState({ trigger, children }: PropoverPopupState) {
+export default function PopoverPopupState({
+  trigger,
+  children,
+}: PropoverPopupState) {
   return (
-    <PopupState variant="popover" popupId="demo-popup-popover">
+    <PopupState
+      variant="popover"
+      popupId="demo-popup-popover"
+    >
       {(popupState) => (
         <div>
-          <Button {...bindTrigger(popupState)} noMargin={true} buttonType="borderless">
+          <Button
+            {...bindTrigger(popupState)}
+            noMargin={true}
+            buttonType="borderless"
+          >
             {trigger}
           </Button>
           <Popover
@@ -31,5 +41,5 @@ export default function PopoverPopupState({ trigger, children }: PropoverPopupSt
         </div>
       )}
     </PopupState>
-  );
+  )
 }

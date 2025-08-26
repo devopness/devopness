@@ -1,13 +1,12 @@
 import React from 'react'
-
-import {
-  components,
+import type {
   OptionProps as OptionReactSelectProps,
   GroupBase,
 } from 'react-select'
+import { components } from 'react-select'
 
-import iconLoader from 'src/helpers/iconLoader'
 import type { OptionProps } from '../index'
+import iconLoader from 'src/helpers/iconLoader'
 
 export default (
   args: OptionReactSelectProps<OptionProps, boolean, GroupBase<OptionProps>>

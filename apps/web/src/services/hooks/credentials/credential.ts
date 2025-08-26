@@ -38,9 +38,7 @@ function useCredential(
     >[1],
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<
-          typeof devopnessApi.credentials.addEnvironmentCredential
-        >
+        ReturnType<typeof devopnessApi.credentials.addEnvironmentCredential>
       >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
@@ -49,10 +47,7 @@ function useCredential(
 
     apiMutate(
       () =>
-        devopnessApi.credentials.addEnvironmentCredential(
-          environmentId,
-          data
-        ),
+        devopnessApi.credentials.addEnvironmentCredential(environmentId, data),
       callbackSuccess,
       callbackError
     )

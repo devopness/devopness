@@ -8,10 +8,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async (
   cloudProviderServiceCode: SdkModels.CloudProviderServiceCode
-) =>
-  devopnessApi.static.getStaticCloudProviderService(
-    cloudProviderServiceCode
-  )
+) => devopnessApi.static.getStaticCloudProviderService(cloudProviderServiceCode)
 
 /**
  * @deprecated use hook `useCredentialSettings().credentialCloudService` instead

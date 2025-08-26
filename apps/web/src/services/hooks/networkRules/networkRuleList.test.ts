@@ -30,7 +30,11 @@ describe('useNetworkRules', () => {
     })
 
     const { result } = renderHook(() =>
-      useNetworkRules({ environmentId: 1, page: 1, perPage: 10 })
+      useNetworkRules({
+        environmentId: 1,
+        page: 1,
+        perPage: 10,
+      })
     )
 
     expect(result.current.data).toHaveLength(1)
@@ -39,7 +43,10 @@ describe('useNetworkRules', () => {
   })
 
   it('should handle error state', () => {
-    const mockError = { message: 'Failed to fetch', status: 500 }
+    const mockError = {
+      message: 'Failed to fetch',
+      status: 500,
+    }
     useSWRMock.mockReturnValue({
       data: undefined,
       error: mockError,
@@ -47,7 +54,11 @@ describe('useNetworkRules', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useNetworkRules({ environmentId: 1 }))
+    const { result } = renderHook(() =>
+      useNetworkRules({
+        environmentId: 1,
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -55,7 +66,9 @@ describe('useNetworkRules', () => {
 
   it('should not fetch when environmentId is undefined', () => {
     const { result } = renderHook(() =>
-      useNetworkRules({ environmentId: undefined })
+      useNetworkRules({
+        environmentId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)

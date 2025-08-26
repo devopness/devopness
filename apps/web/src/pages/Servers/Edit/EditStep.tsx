@@ -203,7 +203,9 @@ function EditStep({ server }: EditStepProps) {
         key="credential_id"
         name="credential_id"
         placeholder="Select..."
-        rules={{ required: !isServerSelfHosted }}
+        rules={{
+          required: !isServerSelfHosted,
+        }}
         defaultValue={
           isDefined(server?.credential)
             ? {
@@ -224,7 +226,9 @@ function EditStep({ server }: EditStepProps) {
         name="hostname"
         type="text"
         error={errors?.hostname}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={server?.hostname}
         readOnly
       />
@@ -237,7 +241,9 @@ function EditStep({ server }: EditStepProps) {
         name="ip_address"
         type="text"
         error={errors?.ip_address}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={server?.ip_address}
       />
 
@@ -254,7 +260,9 @@ function EditStep({ server }: EditStepProps) {
         type="number"
         removeArrows
         error={errors?.ssh_port}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         readOnly={
           server?.provider_name !== SdkModels.StaticCloudProviderCode.SelfHosted
         }
@@ -282,7 +290,9 @@ function EditStep({ server }: EditStepProps) {
         }
         placeholder="0 (Unlimited), 1 (an action at a time) ... "
         error={errors?.max_parallel_actions}
-        inputref={register({ validate: validateMaxParallelActions })}
+        inputref={register({
+          validate: validateMaxParallelActions,
+        })}
       />
     </>
   )

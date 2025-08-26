@@ -71,7 +71,9 @@ function SelfHostedForm() {
         type="text"
         name="ip_address"
         error={formState.errors?.ip_address}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
       />
 
       <Label
@@ -86,7 +88,9 @@ function SelfHostedForm() {
         name="ssh_port"
         defaultValue={DEFAULT_SSH_PORT}
         error={formState.errors?.ssh_port}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
       />
     </>
   )

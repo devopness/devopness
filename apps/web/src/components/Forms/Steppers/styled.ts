@@ -1,9 +1,10 @@
-import styled from 'styled-components'
-import { makeStyles, withStyles } from '@material-ui/core/styles'
-import StepperCore from '@material-ui/core/Stepper'
 import StepLabelCore from '@material-ui/core/StepLabel'
+import StepperCore from '@material-ui/core/Stepper'
+import { makeStyles, withStyles } from '@material-ui/core/styles'
+import styled from 'styled-components'
 
-import { Color, getColor, getPropsColor } from 'src/helpers/theme'
+import type { Color } from 'src/helpers/theme'
+import { getColor, getPropsColor } from 'src/helpers/theme'
 
 interface PropsStyled {
   key?: string

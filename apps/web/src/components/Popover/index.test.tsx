@@ -12,14 +12,21 @@ const MockPopover = {
 
 describe('Link', () => {
   it.each([
-    { isOpen: true },
-    { isOpen: false },
+    {
+      isOpen: true,
+    },
+    {
+      isOpen: false,
+    },
   ])('render correctly when isOpen = $isOpen', ({ isOpen }) => {
     render(
       <Popover
         open={isOpen}
         anchorReference="anchorPosition"
-        anchorPosition={{ top: 200, left: 400 }}
+        anchorPosition={{
+          top: 200,
+          left: 400,
+        }}
         title={MockPopover.title}
       >
         <iframe src={MockPopover.href} />
@@ -36,8 +43,12 @@ describe('Link', () => {
   })
 
   it.each([
-    { isOpen: true },
-    { isOpen: false },
+    {
+      isOpen: true,
+    },
+    {
+      isOpen: false,
+    },
   ])(
     'render correctly without props.children when isOpen = $isOpen',
     ({ isOpen }) => {
@@ -45,7 +56,10 @@ describe('Link', () => {
         <Popover
           open={isOpen}
           anchorReference="anchorPosition"
-          anchorPosition={{ top: 200, left: 400 }}
+          anchorPosition={{
+            top: 200,
+            left: 400,
+          }}
           title={MockPopover.title}
         />
       )
@@ -65,7 +79,10 @@ describe('Link', () => {
       <Popover
         open={true}
         anchorReference="anchorPosition"
-        anchorPosition={{ top: 200, left: 400 }}
+        anchorPosition={{
+          top: 200,
+          left: 400,
+        }}
         title={MockPopover.title}
       >
         <iframe src={MockPopover.href} />

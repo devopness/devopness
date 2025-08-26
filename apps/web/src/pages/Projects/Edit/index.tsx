@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
+import { Alert } from '@devopness/ui-react'
+
 import ProjectHeader from '../New/ProjectHeader'
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Label, Input, Container, Button } from 'src/components/Forms'
-import { Alert } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -32,7 +33,9 @@ function EditProjects({ projectId }: EditProjectsProps) {
     modify,
     isUpdating,
     isValidating,
-  } = useProject(int(projectId), { revalidateOnFocus: false })
+  } = useProject(int(projectId), {
+    revalidateOnFocus: false,
+  })
   const { triggerNotification } = useNotifications()
 
   const { register, handleSubmit, formState, setValue, setError } = useForm()
@@ -51,7 +54,10 @@ function EditProjects({ projectId }: EditProjectsProps) {
   const onSubmit = async ({ name }: onSubmitProps) => {
     setFormError(null)
     await modify.update(
-      { projectId, name },
+      {
+        projectId,
+        name,
+      },
       () => {
         triggerNotification({
           resourceType: 'project',

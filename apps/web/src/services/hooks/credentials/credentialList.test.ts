@@ -53,7 +53,11 @@ describe('useCredentials', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useCredentials({ environmentId: 1 }))
+    const { result } = renderHook(() =>
+      useCredentials({
+        environmentId: 1,
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.isError).toBeFalsy()
@@ -72,7 +76,11 @@ describe('useCredentials', () => {
       mutate: jest.fn(),
     })
 
-    const { result } = renderHook(() => useCredentials({ environmentId: 1 }))
+    const { result } = renderHook(() =>
+      useCredentials({
+        environmentId: 1,
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -81,7 +89,9 @@ describe('useCredentials', () => {
 
   it('should not fetch when environmentId is undefined', () => {
     const { result } = renderHook(() =>
-      useCredentials({ environmentId: undefined })
+      useCredentials({
+        environmentId: undefined,
+      })
     )
 
     expect(result.current.data).toHaveLength(0)

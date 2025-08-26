@@ -1,12 +1,13 @@
 import { useState, useEffect, useMemo } from 'react'
-
-import { Container, Steppers } from 'src/components/Forms'
 import { useForm, FormProvider } from 'react-hook-form'
-import { StepperDataProps } from 'src/components/Forms/Steppers'
-import { RedirectStep } from './RedirectStep'
-import { useAuth } from 'src/services/clerk/auth'
+
 import { useLocation } from '@reach/router'
+
+import { RedirectStep } from './RedirectStep'
+import { Container, Steppers } from 'src/components/Forms'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { BannerErrorBoundary as NotFound } from 'src/router/templates/BannerErrorBoundary'
+import { useAuth } from 'src/services/clerk/auth'
 
 type OauthAuthorizeFormData = {}
 
@@ -16,7 +17,9 @@ const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize`
 function Authorize() {
   const location = useLocation()
   const { token } = useAuth()
-  const useFormMethods = useForm<OauthAuthorizeFormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<OauthAuthorizeFormData>({
+    mode: 'onBlur',
+  })
 
   const [
     error,
@@ -100,7 +103,7 @@ function Authorize() {
         ]) => url.searchParams.append(key, value)
       )
 
-      // TODO: refactor to invoke this endpoint using Devopness SDK-JS, 
+      // TODO: refactor to invoke this endpoint using Devopness SDK-JS,
       // once the API expose this endpoints in the OpenAPI spec
       const response = await fetch(url.toString(), {
         method: 'GET',

@@ -53,7 +53,9 @@ function DetailsStep({ inputSettings, network }: DetailsStepProps) {
         name="name"
         placeholder="my-network"
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={network?.name}
         readOnly={isDefined(network)}
       />

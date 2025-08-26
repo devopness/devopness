@@ -73,7 +73,9 @@ function DetailsStep({ environment }: DetailsStepProps) {
         placeholder="Production"
         error={formState.errors?.name}
         defaultValue={environment?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
       />
 
       <Label
@@ -97,7 +99,9 @@ function DetailsStep({ environment }: DetailsStepProps) {
         )}
         key="type"
         name="type"
-        rules={{ required: true }}
+        rules={{
+          required: true,
+        }}
         defaultValue={
           isDefined(environment)
             ? {

@@ -160,7 +160,7 @@ type Flatten<T extends object> = object extends T
             : never
         ) => void
       } extends Record<keyof T, (y: infer O) => void>
-    ? O extends infer _ // eslint-disable-line @typescript-eslint/no-unused-vars
+    ? O extends infer _
       ? { [K in keyof O]: O[K] }
       : never
     : never

@@ -37,7 +37,10 @@ function Redirect({ alert, to, replace, state }: RedirectProps) {
   >
 
   useEffect(() => {
-    navigate(to, { replace, state })
+    navigate(to, {
+      replace,
+      state,
+    })
 
     return () => {
       if (!isDefined(alert)) return

@@ -41,7 +41,9 @@ function MutateDaemon() {
     setErrors,
   ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
   const { triggerNotification } = useNotifications()
-  const useFormMethods = useForm<MutateDaemonFormData>({ mode: 'onBlur' })
+  const useFormMethods = useForm<MutateDaemonFormData>({
+    mode: 'onBlur',
+  })
   const { data: project, isLoading: isLoadingProject } = useProject(
     int(params.projectId)
   )

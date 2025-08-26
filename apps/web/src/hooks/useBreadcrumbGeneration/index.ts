@@ -15,6 +15,7 @@ import {
 } from 'src/constants/resourceTypes'
 import { paths } from 'src/constants/routes'
 import type { RouteParams as Params } from 'src/constants/routes'
+import { useRoutes } from 'src/context/routes.context'
 import { comparePaths } from 'src/helpers/comparePaths'
 import {
   getResourceIdFromUrl,
@@ -34,6 +35,7 @@ import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
 import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
 import { useNetworkBreadcrumb as useSubnetBreadcrumb } from 'src/hooks/breadcrumb/networks'
+import { breadcrumb as oauthAuthorizeBreadcrumbs } from 'src/hooks/breadcrumb/oauthAuthorize'
 import { breadcrumb as projectBreadcrumbs } from 'src/hooks/breadcrumb/projects'
 import { breadcrumb as roleBreadcrumbs } from 'src/hooks/breadcrumb/roles'
 import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/sourceProvider'
@@ -44,7 +46,6 @@ import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import type { UseResourceData } from 'src/hooks/useResource'
-import { useRoutes } from 'src/context/routes.context'
 import { useEnvironment } from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
@@ -57,14 +58,15 @@ import int from 'src/utils/int'
 import { getResourceName } from 'src/utils/resourceType'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
-import { breadcrumb as oauthAuthorizeBreadcrumbs } from 'src/hooks/breadcrumb/oauthAuthorize'
 
 const useBreadcrumbGeneration = () => {
   const {
     routes: { params },
   } = useRoutes()
   const { location } = useLocation()
-  const { profile } = useProfile({ revalidateOnFocus: false })
+  const { profile } = useProfile({
+    revalidateOnFocus: false,
+  })
   const filterParams = (
     params: Params | null,
     expectedResources: {
@@ -100,14 +102,21 @@ const useBreadcrumbGeneration = () => {
         params.resourceType as (typeof expectedResources.resourceTypes)[number]
       )
     ) {
-      return { ...params, resourceId: undefined, subResourceId: undefined }
+      return {
+        ...params,
+        resourceId: undefined,
+        subResourceId: undefined,
+      }
     }
 
     if (
       params?.subResourceType !== expectedResources?.subResourceType &&
       params?.subResourceType
     ) {
-      return { ...params, subResourceId: undefined }
+      return {
+        ...params,
+        subResourceId: undefined,
+      }
     }
 
     return params || {}
@@ -335,7 +344,11 @@ function useBreadcrumb() {
     breadcrumbFetchOptions
   )
   const { data: environment } = useEnvironment(
-    int(getEnvironmentIdFromParams({ params })),
+    int(
+      getEnvironmentIdFromParams({
+        params,
+      })
+    ),
     breadcrumbFetchOptions
   )
   const { data: userUrls } = useUserUrls({
@@ -345,18 +358,36 @@ function useBreadcrumb() {
     options: breadcrumbFetchOptions,
   })
   const { data: isProjectOwner } = useIsProjectOwner()
-  const { profile } = useProfile({ revalidateOnFocus: false })
+  const { profile } = useProfile({
+    revalidateOnFocus: false,
+  })
   const { data: pipeline } = usePipeline(
-    int(getPipelineIdFromParams({ params })),
+    int(
+      getPipelineIdFromParams({
+        params,
+      })
+    ),
     breadcrumbFetchOptions
   )
   const { data: pipelineStep } = usePipelineStep({
-    pipelineId: int(getPipelineIdFromParams({ params })),
-    stepId: int(getPipelineStepIdFromParams({ params })),
+    pipelineId: int(
+      getPipelineIdFromParams({
+        params,
+      })
+    ),
+    stepId: int(
+      getPipelineStepIdFromParams({
+        params,
+      })
+    ),
     options: breadcrumbFetchOptions,
   })
   const { data: variable } = useVariable({
-    variableId: int(getVariableIdFromParams({ params })),
+    variableId: int(
+      getVariableIdFromParams({
+        params,
+      })
+    ),
     options: breadcrumbFetchOptions,
   })
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)

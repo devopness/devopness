@@ -24,7 +24,11 @@ const DEFAULT_HIDE_CONTENT_PROPS = {
 
 function WarningShowHiddenContent() {
   return (
-    <div style={{ paddingBottom: '0.625rem' }}>
+    <div
+      style={{
+        paddingBottom: '0.625rem',
+      }}
+    >
       <ReviewContentComponent
         icon="cloudWarning"
         iconColor={getColor('amber.500')}

@@ -86,7 +86,11 @@ describe.skip('<Forms.Remove />', () => {
           expect(getByTestId('step2').attributes).toHaveProperty('disabled')
         })
 
-        await user.click(getByLabelText('Next', { selector: 'button' }))
+        await user.click(
+          getByLabelText('Next', {
+            selector: 'button',
+          })
+        )
 
         expect(getByTestId('step1').attributes).toHaveProperty('disabled')
         expect(getByTestId('step2').attributes).not.toHaveProperty('disabled')
@@ -102,12 +106,20 @@ describe.skip('<Forms.Remove />', () => {
           expect(getByTestId('step2').attributes).toHaveProperty('disabled')
         })
 
-        await user.click(getByLabelText('Next', { selector: 'button' }))
+        await user.click(
+          getByLabelText('Next', {
+            selector: 'button',
+          })
+        )
 
         expect(getByTestId('step1').attributes).toHaveProperty('disabled')
         expect(getByTestId('step2').attributes).not.toHaveProperty('disabled')
 
-        await user.click(getByLabelText('Previous', { selector: 'button' }))
+        await user.click(
+          getByLabelText('Previous', {
+            selector: 'button',
+          })
+        )
 
         expect(getByTestId('step1').attributes).not.toHaveProperty('disabled')
         expect(getByTestId('step2').attributes).toHaveProperty('disabled')
@@ -202,7 +214,9 @@ describe.skip('<Forms.Remove />', () => {
           }
 
           await renderMethods.user.click(
-            await renderMethods.findByLabelText('Next', { selector: 'button' })
+            await renderMethods.findByLabelText('Next', {
+              selector: 'button',
+            })
           )
 
           return renderMethods
@@ -223,7 +237,9 @@ describe.skip('<Forms.Remove />', () => {
           expect(queryByText('This field is required!')).toBeNull()
 
           await user.click(
-            getByLabelText('Delete Server', { selector: 'button' })
+            getByLabelText('Delete Server', {
+              selector: 'button',
+            })
           )
 
           expect(getByText('This field is required!')).toBeInTheDocument()
@@ -233,7 +249,9 @@ describe.skip('<Forms.Remove />', () => {
           const { queryByText, getByLabelText, getByTestId, user } =
             await renderInStep2()
 
-          const button = getByLabelText('Delete Server', { selector: 'button' })
+          const button = getByLabelText('Delete Server', {
+            selector: 'button',
+          })
 
           expect(queryByText(resourceNameErrorMsg)).toBeNull()
           expect(button).not.toBeDisabled()
@@ -249,7 +267,9 @@ describe.skip('<Forms.Remove />', () => {
           const { queryByText, getByLabelText, getByTestId, getByRole, user } =
             await renderInStep2()
 
-          const button = getByLabelText('Delete Server', { selector: 'button' })
+          const button = getByLabelText('Delete Server', {
+            selector: 'button',
+          })
           const checkbox = getByRole('checkbox')
 
           await user.type(getByTestId(resourceNameInputKey), 'wrong value')
@@ -270,7 +290,9 @@ describe.skip('<Forms.Remove />', () => {
           const { getByLabelText, getByTestId, queryByText, user } =
             await renderInStep2()
 
-          const button = getByLabelText('Delete Server', { selector: 'button' })
+          const button = getByLabelText('Delete Server', {
+            selector: 'button',
+          })
 
           await user.type(
             getByTestId(resourceNameInputKey),
@@ -306,7 +328,9 @@ describe.skip('<Forms.Remove />', () => {
             )
             await user.click(getByRole('checkbox'))
             await user.click(
-              getByLabelText('Delete Server', { selector: 'button' })
+              getByLabelText('Delete Server', {
+                selector: 'button',
+              })
             )
 
             expect(requestSpy).toHaveBeenCalledWith(
@@ -361,7 +385,9 @@ describe.skip('<Forms.Remove />', () => {
                 (_, res, ctx) =>
                   res(
                     ctx.status(500),
-                    ctx.json({ message: 'Internal Server Error' })
+                    ctx.json({
+                      message: 'Internal Server Error',
+                    })
                   )
               )
             )
@@ -372,7 +398,9 @@ describe.skip('<Forms.Remove />', () => {
             )
             await user.click(getByRole('checkbox'))
             await user.click(
-              getByLabelText('Delete Server', { selector: 'button' })
+              getByLabelText('Delete Server', {
+                selector: 'button',
+              })
             )
 
             expect(requestSpy).toHaveBeenCalledWith(

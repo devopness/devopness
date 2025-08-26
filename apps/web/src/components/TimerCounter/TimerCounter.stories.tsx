@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import TimerCounter from './'
 
@@ -8,11 +8,21 @@ export default {
   title: 'TimerCounter',
   component: TimerCounter,
   argTypes: {
-    timerStartDate: { control: 'object' },
-    timerFinalDate: { control: 'object' },
-    startTimer: { control: 'boolean' },
-    stopTimer: { control: 'boolean' },
-    resetTimer: { control: 'boolean' },
+    timerStartDate: {
+      control: 'object',
+    },
+    timerFinalDate: {
+      control: 'object',
+    },
+    startTimer: {
+      control: 'boolean',
+    },
+    stopTimer: {
+      control: 'boolean',
+    },
+    resetTimer: {
+      control: 'boolean',
+    },
   },
 } as ComponentMeta<typeof TimerCounter>
 

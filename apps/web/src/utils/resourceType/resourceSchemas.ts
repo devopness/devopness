@@ -19,12 +19,22 @@ type SchemaSupportedResourceTypes =
  */
 const RESOURCE_SCHEMAS = {
   projects: [
-    { name: 'name' },
-    { name: 'created_by_user', header: 'owner' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'created_by_user',
+      header: 'owner',
+    },
   ],
   environments: [
-    { name: 'name' },
-    { name: 'type_human_readable', header: 'type' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'type_human_readable',
+      header: 'type',
+    },
     {
       alignColumn: 'right',
       name: 'team-memberships',
@@ -34,143 +44,348 @@ const RESOURCE_SCHEMAS = {
         Click to view all ${label.teams}.
       `,
     },
-    { name: 'description' },
+    {
+      name: 'description',
+    },
   ],
   teams: [
-    { name: 'name' },
+    {
+      name: 'name',
+    },
   ],
   'ssl-certificates': [
-    { name: 'name' },
-    { name: 'issuer_human_readable', header: 'issuer' },
-    { name: 'active', header: 'status' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'issuer_human_readable',
+      header: 'issuer',
+    },
+    {
+      name: 'active',
+      header: 'status',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   credentials: [
-    { name: 'name' },
-    { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'provider_type_human_readable', header: 'provider type' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'provider_name_human_readable',
+      header: 'provider',
+    },
+    {
+      name: 'provider_type_human_readable',
+      header: 'provider type',
+    },
   ],
   applications: [
-    { name: 'name' },
-    { name: 'stack' },
-    { name: 'repository' },
-    { name: 'current_version' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'stack',
+    },
+    {
+      name: 'repository',
+    },
+    {
+      name: 'current_version',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   pipelines: [
-    { name: 'name' },
-    { name: 'operation_type' },
-    { name: 'updated_at' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'operation_type',
+    },
+    {
+      name: 'updated_at',
+    },
   ],
   steps: [
-    { name: 'name' },
-    { name: 'command' },
-    { name: 'created_at' },
-    { name: 'updated_at' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'command',
+    },
+    {
+      name: 'created_at',
+    },
+    {
+      name: 'updated_at',
+    },
   ],
   variables: [
-    { name: 'name', header: 'key' },
-    { name: 'value' },
-    { name: 'target_human_readable', header: 'target' },
-    { name: 'created_at' },
-    { name: 'updated_at' },
+    {
+      name: 'name',
+      header: 'key',
+    },
+    {
+      name: 'value',
+    },
+    {
+      name: 'target_human_readable',
+      header: 'target',
+    },
+    {
+      name: 'created_at',
+    },
+    {
+      name: 'updated_at',
+    },
   ],
   files: [
-    { name: 'name' },
-    { name: 'created_at' },
-    { name: 'updated_at' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'created_at',
+    },
+    {
+      name: 'updated_at',
+    },
   ],
   servers: [
-    { name: 'name', header: 'hostname' },
-    { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'server_region', header: 'region' },
-    { name: 'ip_address' },
-    { name: 'ssh_port' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+      header: 'hostname',
+    },
+    {
+      name: 'provider_name_human_readable',
+      header: 'provider',
+    },
+    {
+      name: 'server_region',
+      header: 'region',
+    },
+    {
+      name: 'ip_address',
+    },
+    {
+      name: 'ssh_port',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   'network-rules': [
-    { name: 'name' },
-    { name: 'cidr_block', header: 'cidr block / ip range' },
-    { name: 'network_rule_port', header: 'port' },
-    { name: 'protocol' },
-    { name: 'direction' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'cidr_block',
+      header: 'cidr block / ip range',
+    },
+    {
+      name: 'network_rule_port',
+      header: 'port',
+    },
+    {
+      name: 'protocol',
+    },
+    {
+      name: 'direction',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   cronjobs: [
-    { name: 'name' },
-    { name: 'command' },
-    { name: 'pattern', header: 'frequency' },
-    { name: 'run_as_user' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'command',
+    },
+    {
+      name: 'pattern',
+      header: 'frequency',
+    },
+    {
+      name: 'run_as_user',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   'ssh-keys': [
-    { name: 'name' },
-    { name: 'fingerprint' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'fingerprint',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   daemons: [
-    { name: 'name' },
-    { name: 'working_directory' },
-    { name: 'command' },
-    { name: 'run_as_user' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'working_directory',
+    },
+    {
+      name: 'command',
+    },
+    {
+      name: 'run_as_user',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   services: [
-    { name: 'name' },
-    { name: 'version' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'version',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   networks: [
-    { name: 'name' },
-    { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'network_region', header: 'region' },
-    { name: 'cidr_block', header: 'cidr block / ip range' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'provider_name_human_readable',
+      header: 'provider',
+    },
+    {
+      name: 'network_region',
+      header: 'region',
+    },
+    {
+      name: 'cidr_block',
+      header: 'cidr block / ip range',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   subnets: [
-    { name: 'name' },
-    { name: 'provider_name_human_readable', header: 'provider' },
-    { name: 'network_region', header: 'region' },
-    { name: 'subnet_zone', header: 'zone' },
-    { name: 'cidr_block', header: 'cidr block / ip range' },
-    { name: 'type' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'provider_name_human_readable',
+      header: 'provider',
+    },
+    {
+      name: 'network_region',
+      header: 'region',
+    },
+    {
+      name: 'subnet_zone',
+      header: 'zone',
+    },
+    {
+      name: 'cidr_block',
+      header: 'cidr block / ip range',
+    },
+    {
+      name: 'type',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   roles: [
-    { name: 'name' },
-    { name: 'description' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'description',
+    },
   ],
   members: [
-    { name: 'name' },
-    { name: 'email' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'email',
+    },
   ],
   invitations: [
-    { name: 'email' },
-    { name: 'created_at' },
-    { name: 'team_invitation_status', header: 'status' },
+    {
+      name: 'email',
+    },
+    {
+      name: 'created_at',
+    },
+    {
+      name: 'team_invitation_status',
+      header: 'status',
+    },
   ],
   'user-team-invitations': [
-    { name: 'project_name' },
-    { name: 'team_name' },
-    { name: 'created_at' },
-    { name: 'team_invitation_status', header: 'status' },
+    {
+      name: 'project_name',
+    },
+    {
+      name: 'team_name',
+    },
+    {
+      name: 'created_at',
+    },
+    {
+      name: 'team_invitation_status',
+      header: 'status',
+    },
   ],
   'team-memberships': [
-    { name: 'team_name' },
-    { name: 'role' },
+    {
+      name: 'team_name',
+    },
+    {
+      name: 'role',
+    },
   ],
   'virtual-hosts': [
-    { name: 'name' },
-    { name: 'type_human_readable', header: 'type' },
-    { name: 'root_directory' },
-    { name: 'application_listen_address' },
-    { name: 'ssl_certificate' },
-    { name: 'last_action_status' },
+    {
+      name: 'name',
+    },
+    {
+      name: 'type_human_readable',
+      header: 'type',
+    },
+    {
+      name: 'root_directory',
+    },
+    {
+      name: 'application_listen_address',
+    },
+    {
+      name: 'ssl_certificate',
+    },
+    {
+      name: 'last_action_status',
+    },
   ],
   children: [
-    { name: 'name', header: 'resource' },
-    { name: 'created_at' },
-    { name: 'updated_at' },
+    {
+      name: 'name',
+      header: 'resource',
+    },
+    {
+      name: 'created_at',
+    },
+    {
+      name: 'updated_at',
+    },
   ],
 } as const satisfies Record<
   SchemaSupportedResourceTypes,

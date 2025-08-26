@@ -69,7 +69,10 @@ export const useSslCertificate = (
   return {
     // TODO: remove this workaround after API returns issuer_human_readable
     data: isDefined(data)
-      ? { issuer_human_readable: "Let's Encrypt", ...data.data }
+      ? {
+          issuer_human_readable: "Let's Encrypt",
+          ...data.data,
+        }
       : undefined,
     error: error,
     isError: !!error,

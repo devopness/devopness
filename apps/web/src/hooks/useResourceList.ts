@@ -11,10 +11,9 @@ import { useCredentials } from 'src/services/hooks/credentials'
 import { useCronJobs } from 'src/services/hooks/cronJobs'
 import { useDaemons } from 'src/services/hooks/daemons'
 import { useEnvironments } from 'src/services/hooks/environments'
-import { useNetworks } from 'src/services/hooks/networks'
 import { useNetworkRules } from 'src/services/hooks/networkRules'
+import { useNetworks } from 'src/services/hooks/networks'
 import { usePipelinesByResource as usePipelines } from 'src/services/hooks/pipelines'
-import { useUserTeamInvitations } from 'src/services/hooks/userTeamInvitations'
 import { useProjects } from 'src/services/hooks/projects'
 import { useRoles } from 'src/services/hooks/roles'
 import { useServers } from 'src/services/hooks/servers'
@@ -28,6 +27,7 @@ import {
   useTeamMembers,
   useTeamMemberships,
 } from 'src/services/hooks/teams'
+import { useUserTeamInvitations } from 'src/services/hooks/userTeamInvitations'
 import { useVariables } from 'src/services/hooks/variables'
 import { useVirtualHosts } from 'src/services/hooks/virtualHosts'
 

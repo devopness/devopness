@@ -1,6 +1,6 @@
-import { z } from 'zod'
+import type { z } from 'zod'
 
-import { envVariables } from './env.mjs'
+import type { envVariables } from './env.mjs'
 
 declare global {
   namespace NodeJS {

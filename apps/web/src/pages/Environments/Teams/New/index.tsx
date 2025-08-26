@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useForm, Controller, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { Alert } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Text, Label, Container, Button } from 'src/components/Forms'
-import { Alert } from '@devopness/ui-react'
 import Select from 'src/components/Forms/Select'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
@@ -54,9 +54,13 @@ function NewTeamMembership() {
     data: teams,
     isLoading,
     error,
-  } = useTeams({ projectId: int(projectId) })
+  } = useTeams({
+    projectId: int(projectId),
+  })
   const { linkTeam } = useTeamMemberships()
-  const { data: roles } = useRoles({ projectId: int(projectId) })
+  const { data: roles } = useRoles({
+    projectId: int(projectId),
+  })
   const [
     formErrors,
     setFormErrors,
@@ -165,7 +169,9 @@ function NewTeamMembership() {
             )}
             key="team_id"
             name="team_id"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={null}
           />
           <Label value="Role" />
@@ -182,7 +188,9 @@ function NewTeamMembership() {
             )}
             key="role_id"
             name="role_id"
-            rules={{ required: true }}
+            rules={{
+              required: true,
+            }}
             defaultValue={null}
           />
           <GridButtons>

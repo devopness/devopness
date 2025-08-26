@@ -43,7 +43,11 @@ describe('useServerCommands', () => {
         },
       })
 
-      const { result } = renderHook(() => useServerCommands({ serverId: 1 }))
+      const { result } = renderHook(() =>
+        useServerCommands({
+          serverId: 1,
+        })
+      )
 
       expect(result.current.error).toBeUndefined()
       expect(result.current.isError).toBeFalsy()
@@ -53,7 +57,11 @@ describe('useServerCommands', () => {
 
     it('should call SDK getServerCommands with correct serverId', () => {
       const serverId = 123
-      renderHook(() => useServerCommands({ serverId }))
+      renderHook(() =>
+        useServerCommands({
+          serverId,
+        })
+      )
 
       // Verify that the fetcher function is called with the correct serverId
       const fetcherFn = useSWRMock.mock.calls[0][1]
@@ -86,7 +94,11 @@ describe('useServerCommands', () => {
         data: undefined,
       })
 
-      const { result } = renderHook(() => useServerCommands({ serverId: 1 }))
+      const { result } = renderHook(() =>
+        useServerCommands({
+          serverId: 1,
+        })
+      )
 
       expect(result.current.isError).toBeTruthy()
       expect(result.current.isLoading).toBeFalsy()
@@ -98,7 +110,11 @@ describe('useServerCommands', () => {
       devopnessApiMock.servers.getServerCommands.mockRejectedValue(error)
 
       const serverId = 123
-      renderHook(() => useServerCommands({ serverId }))
+      renderHook(() =>
+        useServerCommands({
+          serverId,
+        })
+      )
 
       // Verify that the fetcher function handles the error
       const fetcherFn = useSWRMock.mock.calls[0][1]
@@ -118,7 +134,11 @@ describe('useServerCommands', () => {
         data: undefined,
       })
 
-      const { result } = renderHook(() => useServerCommands({ serverId: 1 }))
+      const { result } = renderHook(() =>
+        useServerCommands({
+          serverId: 1,
+        })
+      )
 
       expect(result.current.error).toBeUndefined()
       expect(result.current.isError).toBeFalsy()
@@ -140,7 +160,9 @@ describe('useServerCommands', () => {
       })
 
       const { result } = renderHook(() =>
-        useServerCommands({ serverId: undefined })
+        useServerCommands({
+          serverId: undefined,
+        })
       )
 
       expect(result.current.error).toBeUndefined()

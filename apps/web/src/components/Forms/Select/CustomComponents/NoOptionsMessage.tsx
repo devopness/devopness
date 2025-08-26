@@ -14,7 +14,7 @@ type NoOptionsMessageProps = OptionReactSelectProps<
   GroupBase<Options<OptionProps>>
 >
 
-const NoOptionsMessage = (props: NoOptionsMessageProps) => {
+function NoOptionsMessage(props: NoOptionsMessageProps) {
   const defaultErrorMessage = 'No options...'
   const noOptionsMessage =
     props.selectProps.noOptionsMessage ??

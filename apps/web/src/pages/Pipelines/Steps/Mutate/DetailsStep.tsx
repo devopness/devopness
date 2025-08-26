@@ -40,7 +40,9 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
         name="name"
         placeholder={`${label.step} name`}
         error={formState.errors?.name}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={pipelineStep?.name ?? undefined}
       />
 
@@ -57,7 +59,9 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
         name="command"
         placeholder='echo "start application"'
         error={formState.errors?.command}
-        inputref={register({ required: true })}
+        inputref={register({
+          required: true,
+        })}
         defaultValue={pipelineStep?.command}
       />
     </>

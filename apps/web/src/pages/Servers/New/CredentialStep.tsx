@@ -31,7 +31,7 @@ type CredentialStepFormData = {
   credential_id?: NestedValue<
     OptionProps<
       | ReturnType<typeof useCredentials>['data'][number]['id']
-      | (ReturnType<typeof buildAddNewResourceTypeOption>)['value']
+      | ReturnType<typeof buildAddNewResourceTypeOption>['value']
     >
   >
 } & ProvisionSettingsStepFormData
@@ -67,7 +67,9 @@ function CredentialStep() {
     },
     onError: ({ status }) => {
       if (status === 404) {
-        setError('credential_id', { message: `${label.credential} not found` })
+        setError('credential_id', {
+          message: `${label.credential} not found`,
+        })
       }
     },
   })
@@ -108,26 +110,23 @@ function CredentialStep() {
     provider: credential_provider?.value,
   })
 
-  const credentialOptions = useMemo(
-    () => {
-      const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
-        resourceType: 'credential',
-        customLabel: `${credentialProvider?.label} credential` || '',
-      })
+  const credentialOptions = useMemo(() => {
+    const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
+      resourceType: 'credential',
+      customLabel: `${credentialProvider?.label} credential` || '',
+    })
 
-      return [
-        ...credentials.map((credential) => ({
-          value: credential.id,
-          label: credential.name,
-        })),
-        ADD_NEW_CREDENTIAL,
-      ]
-    },
-    [
-      credentials,
-      credentialProvider?.label,
+    return [
+      ...credentials.map((credential) => ({
+        value: credential.id,
+        label: credential.name,
+      })),
+      ADD_NEW_CREDENTIAL,
     ]
-  )
+  }, [
+    credentials,
+    credentialProvider?.label,
+  ])
 
   const isCredentialDefined = isDefined(credential_id?.value)
   const isCredentialProviderDefined = isDefined(credential_provider?.value)

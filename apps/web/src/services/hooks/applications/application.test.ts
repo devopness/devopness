@@ -141,7 +141,9 @@ describe('useApplication', () => {
       const { result } = renderHook(() => useApplication(1))
 
       await result.current.remove(
-        { resourceId: 1 },
+        {
+          resourceId: 1,
+        },
         mockCallbackSuccess,
         mockCallbackError
       )

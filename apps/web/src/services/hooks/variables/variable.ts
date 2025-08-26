@@ -27,7 +27,10 @@ function useVariable({
   variableId,
   options = {},
 }: UseVariableProps) {
-  const { add, isSubmitting } = useVariables({ resourceType, resourceId })
+  const { add, isSubmitting } = useVariables({
+    resourceType,
+    resourceId,
+  })
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR<
