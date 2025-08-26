@@ -8,7 +8,7 @@
         "@devopness/sdk-js": "^2.164.6",
         "@devopness/ui-react": "^2.170.0",
         "@material-ui/core": "^4.12.4",
-        "@melloware/react-logviewer": "~6.3.2",
+        "@melloware/react-logviewer": "~6.3.4",
         "@mui/icons-material": "^7.3.1",
         "@reach/router": "^1.3.3",
         "@segment/analytics-next": "^1.81.1",
@@ -633,7 +633,7 @@
 
     "@mdx-js/util": ["@mdx-js/util@1.6.22", "", {}, "sha512-H1rQc1ZOHANWBvPcW+JpGwr+juXSxM8Q8YCkm3GhZd8REu1fHR3z99CErO1p9pkcfcxZnMdIZdIsXkOHY0NilA=="],
 
-    "@melloware/react-logviewer": ["@melloware/react-logviewer@6.3.2", "", { "dependencies": { "hotkeys-js": "3.13.15", "mitt": "3.0.1", "react-string-replace": "1.1.1", "virtua": "0.41.5" }, "peerDependencies": { "react": ">=17.0.0", "react-dom": ">=17.0.0" } }, "sha512-+cNGEI1nZkqxvkTXrD5jZ46QEm77dn+uyHLbWypgiz1Kxerndp+wsC016WNU2dztsGcYIPUi39G1Yor/xJIrZg=="],
+    "@melloware/react-logviewer": ["@melloware/react-logviewer@6.3.4", "", { "dependencies": { "hotkeys-js": "3.13.15", "immutable": "5.1.3", "mitt": "3.0.1", "react-string-replace": "1.1.1", "virtua": "0.41.5" }, "peerDependencies": { "react": ">=17.0.0", "react-dom": ">=17.0.0" } }, "sha512-WmprkFZXVYc2uBvXDzo4yKub8MPsf2JPTZNDkZk3Q16zP+bX5mkfBHn+Ak2WcTLBtIqxZIto65Gc+PqTn4pcvw=="],
 
     "@mischnic/json-sourcemap": ["@mischnic/json-sourcemap@0.1.1", "", { "dependencies": { "@lezer/common": "^1.0.0", "@lezer/lr": "^1.0.0", "json5": "^2.2.1" } }, "sha512-iA7+tyVqfrATAIsIRWQG+a7ZLLD0VaOCKV2Wd/v4mqIU3J9c4jx9p7S0nw1XH3gJCKNBOOwACOPYYSUu9pgT+w=="],
 
@@ -2304,6 +2304,8 @@
     "iferr": ["iferr@0.1.5", "", {}, "sha512-DUNFN5j7Tln0D+TxzloUjKB+CtVu6myn0JEFak6dG18mNt9YkQ6lzGCdafwofISZ1lLF3xRHJ98VKy9ynkcFaA=="],
 
     "ignore": ["ignore@7.0.5", "", {}, "sha512-Hs59xBNfUIunMFgWAbGX5cq6893IbWg4KnrjbYwX3tx0ztorVgTDA6B2sxf8ejHJ4wz8BqGUMYlnzNBer5NvGg=="],
+
+    "immutable": ["immutable@5.1.3", "", {}, "sha512-+chQdDfvscSF1SJqv2gn4SRO2ZyS3xL3r7IW/wWEEzrzLisnOlKiQu5ytC/BVNcS15C39WT2Hg/bjKjDMcu+zg=="],
 
     "import-fresh": ["import-fresh@3.3.1", "", { "dependencies": { "parent-module": "^1.0.0", "resolve-from": "^4.0.0" } }, "sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ=="],
 
