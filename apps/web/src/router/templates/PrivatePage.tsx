@@ -75,6 +75,8 @@ function checkPermission({
     'roles',
     'members',
     'teams',
+    'api-tokens',
+    'personal-access-tokens',
   ] as const satisfies Array<ResourceTypeFromUrl>
 
   if (
@@ -87,6 +89,13 @@ function checkPermission({
     if (isProjectOwner) return undefined
     // All users can create projects
     if (resourceTypePlural === 'projects' && operation === 'create')
+      return undefined
+
+    // All users can manage tokens
+    if (
+      resourceTypePlural === 'api-tokens' ||
+      resourceTypePlural === 'personal-access-tokens'
+    )
       return undefined
 
     return {
@@ -143,6 +152,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const {
     edit: enableEdit,
     remove: enableRemove,
+    revoke: enableRevoke,
     ...submenuButtons
   } = currentBreadcrumb.meta.submenu ?? {}
   const lastSegmentResourceTypePlural = getLastResourceTypeFromUrl(
@@ -295,6 +305,20 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
               enableRemove === false
                 ? {
                     message: `This ${lastSegmentResourceTypeHumanReadable} cannot be removed`,
+                  }
+                : checkPermission({
+                    resourceTypePlural,
+                    operation: 'delete',
+                    isProjectOwner,
+                    isUserAllowedTo,
+                  }),
+          }}
+          revoke={{
+            enable: isDefined(enableRevoke) ? true : undefined,
+            errors:
+              enableRevoke === false
+                ? {
+                    message: `This ${lastSegmentResourceTypeHumanReadable} cannot be revoked`,
                   }
                 : checkPermission({
                     resourceTypePlural,

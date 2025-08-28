@@ -199,6 +199,25 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
         )
       }
 
+      if (crud.revoke?.enable) {
+        buttons.push(
+          <GenericSubmenuButton
+            key="revoke"
+            label="Revoke"
+            url={navigateUrl('revoke')}
+            {...crud.revoke}
+            noPadding
+            icon="delete"
+            buttonType={ButtonType.Borderless}
+            color={getColor('red.500')}
+            iconSize={18}
+            style={{
+              justifyContent: 'start',
+            }}
+          />
+        )
+      }
+
       return buttons
     }
 

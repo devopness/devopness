@@ -34,7 +34,11 @@ const OPERATIONS_WITH_PAST_TENSE =
     (typeof UNTYPED_OPERATIONS_WITH_PAST_TENSE)[number]
   >
 
-type Operation = (typeof OPERATIONS_WITH_PAST_TENSE)[number] | 'deploy'
+type Operation =
+  | (typeof OPERATIONS_WITH_PAST_TENSE)[number]
+  | 'deploy'
+  | 'renew'
+  | 'revoke'
 
 type OperationToPastTense<TOperation extends Operation> =
   TOperation extends 'stop'

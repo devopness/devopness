@@ -2,43 +2,44 @@ import { joinPaths } from 'src/utils/joinPaths'
 
 type Params =
   | 'actionId'
-  | 'credentialId'
-  | 'projectId'
   | 'applicationId'
-  | 'sslCertificateId'
-  | 'environmentId'
-  | 'networkRuleId'
+  | 'childSubResourceId'
+  | 'childSubResourceType'
+  | 'collection'
+  | 'collectionId'
+  | 'configFileId'
+  | 'credentialId'
   | 'cronJobId'
   | 'daemonId'
-  | 'serviceId'
-  | 'serverId'
-  | 'sshKeyId'
-  | 'configFileId'
-  | 'sourceProviderId'
-  | 'resourceId'
+  | 'environmentId'
+  | 'networkId'
+  | 'networkRuleId'
+  | 'operationName'
+  | 'parentResourceId'
+  | 'parentResourceType'
   | 'pipelineId'
   | 'pipelineStepId'
+  | 'projectId'
+  | 'resource'
+  | 'resourceId'
+  | 'resourceType'
+  | 'resourceTypePlural'
+  | 'resourceTypeToBeLinked'
+  | 'roleId'
+  | 'serverId'
+  | 'serviceId'
+  | 'sourceProviderId'
+  | 'sshKeyId'
+  | 'sslCertificateId'
+  | 'subChildSubResourceId'
+  | 'subChildSubResourceType'
+  | 'subnetId'
+  | 'subResourceId'
+  | 'subResourceType'
   | 'teamId'
   | 'teamMemberId'
-  | 'roleId'
+  | 'tokenId'
   | 'variableId'
-  | 'resource'
-  | 'resourceType'
-  | 'collectionId'
-  | 'collection'
-  | 'subResourceType'
-  | 'subResourceId'
-  | 'childSubResourceType'
-  | 'childSubResourceId'
-  | 'subChildSubResourceType'
-  | 'subChildSubResourceId'
-  | 'networkId'
-  | 'subnetId'
-  | 'parentResourceType'
-  | 'parentResourceId'
-  | 'resourceTypeToBeLinked'
-  | 'operationName'
-  | 'resourceTypePlural'
 
 type RouteParams = {
   [param in Params]?: string
@@ -61,6 +62,21 @@ const baseSubResourceTypePath = joinPaths([
 
 const paths = {
   profile: {
+    personalTokens: {
+      summary: [
+        joinPaths([
+          '/',
+          'profile',
+          'personal-access-tokens',
+        ]),
+        joinPaths([
+          '/',
+          'profile',
+          'personal-access-tokens',
+          ':tokenId',
+        ]),
+      ],
+    },
     resources: {
       summary: [
         joinPaths([

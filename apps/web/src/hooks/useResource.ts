@@ -16,6 +16,7 @@ import { useNetworkRule } from 'src/services/hooks/networkRule'
 import usePipeline from 'src/services/hooks/pipeline'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import useProject from 'src/services/hooks/project'
+import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import useRole from 'src/services/hooks/role'
 import useServer from 'src/services/hooks/server'
 import useService from 'src/services/hooks/service'
@@ -156,6 +157,9 @@ const useResource = ({
   const credentialsHook = useCredential(
     checkResourceId(resourceTypePlural, 'credentials', resourceId)
   )
+  const projectApiTokenHook = useProjectAPIToken(
+    checkResourceId(resourceTypePlural, 'api-tokens', resourceId)
+  )
 
   return {
     applications: applicationHook,
@@ -224,6 +228,14 @@ const useResource = ({
     subnets: subnetsHook,
     'virtual-hosts': virtualHostsHook,
     credentials: credentialsHook,
+    'api-tokens': projectApiTokenHook,
+    // TODO: Replace `projectApiTokenHook` with `personalApiTokenHook`.
+    // Currently we are reusing the Project API Tokens hook as a temporary solution
+    // to display Personal Access Tokens data. This replacement will be done in a future PR,
+    // as the correct hook (`personalApiTokenHook`) will handle fetching and managing
+    // Personal Access Tokens specifically, ensuring consistency with the new API
+    // and properly separating the logic between PATs and Project Tokens.
+    'personal-access-tokens': projectApiTokenHook,
   } satisfies { [key in UseResourceResourceType]: ResourceHook }
 }
 

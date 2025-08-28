@@ -17,7 +17,9 @@ type ValidPathSegment =
   | (typeof SUPPORTED_OPERATIONS)[number]
   | 'profile'
   | 'billing'
+  | 'tokens'
   | 'team-invitations'
+  | 'api-tokens'
   | `#${'details' | ResourceTypePlural | DevopnessResourceTypePlural}`
   | `?linked-resource-type=${string}`
   | `?${ResourceType | 'linked-resource'}-id=${string}`

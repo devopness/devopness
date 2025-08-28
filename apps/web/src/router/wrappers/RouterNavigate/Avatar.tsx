@@ -19,7 +19,7 @@ function Avatar() {
         name: 'teamOutline',
         color: 'black',
       },
-      label: 'Teams invitations',
+      label: 'Teams Invitations',
       onClick: () => navigate('/profile/teams/invitations'),
       url: '/profile/teams/invitations',
       linkProps: {
@@ -33,7 +33,7 @@ function Avatar() {
         name: 'currencyCircle',
         color: 'black',
       },
-      label: 'Billing & plans',
+      label: 'Billing & Plans',
       onClick: () => navigate('/profile/billing'),
       url: '/profile/billing',
       linkProps: {

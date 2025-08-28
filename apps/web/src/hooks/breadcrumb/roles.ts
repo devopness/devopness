@@ -23,7 +23,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.roles,
-            icon,
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
             onClick: () => {},
             list: [],
           },
@@ -49,7 +53,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.roles,
-            icon,
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/add',
@@ -91,7 +99,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.roles,
-            icon,
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId',
@@ -145,7 +157,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.roles,
-            icon,
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId/edit',
@@ -205,7 +221,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.roles,
-            icon,
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
             onClick: navigateTo(
               joinPaths([
                 location.pathname as '/projects/:projectId/roles/:roleId/remove',

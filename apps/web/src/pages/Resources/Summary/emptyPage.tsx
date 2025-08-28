@@ -126,6 +126,21 @@ const resourceTypePluralToDescription = {
     deploy ${label.applications} and manage infrastructure
     resources.
   `,
+  'api-tokens': `
+  Authenticate and interact with Devopness
+  API and SDKs securely. A Project ${label.apiToken}
+  is a secure way to use our API, restricting the token scope to a single project.
+`,
+
+  'personal-access-tokens': `
+  Authenticate and interact with Devopness
+  API and SDKs securely. A ${label.apiToken} allows
+  controlled and automated access to resources.
+  Project API Tokens grant access only to a specific
+  project, while Personal Access Tokens provide
+  access to all your projects and any projects
+  you have been invited to as a team member.
+`,
 } as const
 
 type EmptyTabProps = {

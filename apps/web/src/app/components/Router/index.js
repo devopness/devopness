@@ -31,6 +31,8 @@ import Credentials from 'src/pages/Credentials'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
 import Environments from 'src/pages/Environments'
+import { ProjectTokens } from 'src/pages/Projects/Tokens'
+import { ProfileTokens } from 'src/pages/Profile/Tokens'
 import EnvironmentTeams from 'src/pages/Environments/Teams'
 import NetworkRules from 'src/pages/NetworkRules'
 import { Networks } from 'src/pages/Networks'
@@ -261,6 +263,7 @@ function Router() {
                 </Container>
               }
             />
+
             {paths.profile.resources.summary.map((path) => (
               <RouteWrapper
                 key={path}
@@ -341,6 +344,43 @@ function Router() {
                   </Container>
                 }
               />
+
+              <RouteWrapper
+                path="api-tokens"
+                Component={ProjectTokens.Summary}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
+
+              <RouteWrapper
+                path="api-tokens/add"
+                Component={ProjectTokens.New}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
+
+              <RouteWrapper
+                path="api-tokens/:tokenId"
+                Component={ProjectTokens.Details}
+                fallback={<ViewDetailsLoading />}
+              />
+
+              <RouteWrapper
+                path="api-tokens/:tokenId/revoke"
+                Component={ProjectTokens.Revoke}
+                fallback={
+                  <Container>
+                    <LoadingForm />
+                  </Container>
+                }
+              />
+
               <RouteWrapper
                 path="/:collection/:collectionId/remove"
                 Component={Resources.Remove}

@@ -53,7 +53,10 @@ type CardContentProps = {
    * The Card content resource type plural
    */
   resourceTypePlural:
-    | Extract<DevopnessResourceTypePlural, 'environments' | 'teams' | 'roles'>
+    | Extract<
+        DevopnessResourceTypePlural,
+        'environments' | 'teams' | 'roles' | 'api-tokens'
+      >
     | ResourceTypePlural
 }
 
@@ -99,6 +102,7 @@ function CardContent({
       'environments',
       'teams',
       'roles',
+      'api-tokens',
     ] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
   ).includes(resourceTypePlural)
   const isLoading =

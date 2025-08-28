@@ -23,6 +23,11 @@ enum TeamBreadcrumbLabels {
   Member = 'Member',
 }
 
+const icon = {
+  name: resourceTypeToIcon.team,
+  bgColor: getColor(resourceTypeToColor.team),
+}
+
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/projects/[0-9]+/teams[/]?$',
@@ -33,9 +38,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(''),
             list: [],
@@ -62,9 +68,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -142,9 +149,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -219,9 +227,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -293,9 +302,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -367,9 +377,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -408,9 +419,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -472,9 +484,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -536,9 +549,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -616,9 +630,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([
@@ -708,9 +723,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: resourceTypePluralToHumanReadablePlural['teams'],
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
             },
             onClick: navigateTo(
               joinPaths([

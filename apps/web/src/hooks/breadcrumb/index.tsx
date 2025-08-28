@@ -71,6 +71,7 @@ interface Route {
       settings?: Omit<NonNullable<SubMenuProps['settings']>, 'errors'> | false
       edit?: boolean
       remove?: boolean
+      revoke?: boolean
     }
     /**
      * Button settings in the submenu
@@ -88,6 +89,7 @@ interface BreadcrumbGenerateProps {
   supportedOperations: Operation[]
   userUrls: ReturnType<typeof useUserUrls>['data']
   project: SdkModels.Project | undefined
+  projectToken: SdkModels.ApiToken | undefined
   projectId: string
   projectName: string
   isEnvironmentArchived: boolean

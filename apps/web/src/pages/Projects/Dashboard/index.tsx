@@ -111,7 +111,7 @@ function ProjectDashboard() {
       data={modulesData}
       isLoading={isLoadingProject}
       isError={isErrorProject}
-      loadingCardsCount={3}
+      loadingCardsCount={4}
     />
   )
 }

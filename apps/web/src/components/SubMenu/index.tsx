@@ -91,11 +91,13 @@ type CrudButtonsProps = {
   }
   edit?: SubmenuButton
   remove?: SubmenuButton
+  revoke?: SubmenuButton
 }
 
 type SubmenuButtonPaths =
   | 'edit'
   | 'remove'
+  | 'revoke'
   | 'deploy'
   | 'actions'
   | 'archive'
@@ -522,6 +524,16 @@ function CrudButtons({
         color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
       />
+      <GenericSubmenuButton
+        label="revoke"
+        url={navigateUrl('revoke')}
+        {...navigateButtons.revoke}
+        noPadding
+        icon="delete"
+        buttonType={ButtonType.Borderless}
+        color={getColor('red.500')}
+        iconSize={SUBMENU_ICON_SIZE}
+      />
     </div>
   )
 }
@@ -680,6 +692,7 @@ function SubMenu({
   const isCrudGroupVisible =
     buttonGroupsProps.edit?.enable ||
     buttonGroupsProps.remove?.enable ||
+    buttonGroupsProps.revoke?.enable ||
     isDefined(buttonGroupsProps.settings)
 
   const showActionsDivider = isNavigateButtonsVisible && isActionsGroupVisible

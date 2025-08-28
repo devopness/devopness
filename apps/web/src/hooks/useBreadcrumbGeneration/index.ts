@@ -31,6 +31,7 @@ import {
   getPipelineStepIdFromParams,
 } from 'src/hooks/breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
+import { breadcrumb as apiTokensBreadcrumbs } from 'src/hooks/breadcrumb/apiTokens'
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
 import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
@@ -51,6 +52,7 @@ import usePipeline from 'src/services/hooks/pipeline'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import { useProfile } from 'src/services/hooks/profile'
 import { useProject } from 'src/services/hooks/project'
+import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { useVariable } from 'src/services/hooks/variables'
@@ -148,6 +150,7 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   roleBreadcrumbs,
   teamBreadcrumbs,
   oauthAuthorizeBreadcrumbs,
+  apiTokensBreadcrumbs,
   environmentResourceTypePluralOptions
     .map((resourceTypePlural) =>
       createBreadcrumbForResourceType(resourceTypePlural)
@@ -165,6 +168,7 @@ type UseBreadcrumbCoreProps = {
   >[0]['supportedOperations']
   params: Params | null
   project: ReturnType<typeof useProject>['data']
+  projectToken: ReturnType<typeof useProjectAPIToken>['data']
   environment: ReturnType<typeof useEnvironment>['data']
   profile: ReturnType<typeof useProfile>['data']
   userUrls: ReturnType<typeof useUserUrls>['data']
@@ -195,6 +199,7 @@ function useBreadcrumbCore({
   navigate,
   userUrls,
   supportedOperations,
+  projectToken,
   // We explicitly pass `windowInstance` as a param to avoid relying on the global `window.location`,
   // which cannot be mocked in recent versions of jsdom (see: https://github.com/jsdom/jsdom/issues/3492).
   // This adjustment was necessary to ensure the hook could be reliably tested without environment hacks.
@@ -263,6 +268,7 @@ function useBreadcrumbCore({
       currentBreadcrumb?.generate({
         staticData,
         supportedOperations,
+        projectToken,
         project,
         navigate,
         userUrls,
@@ -342,6 +348,10 @@ function useBreadcrumb() {
   const { data: project } = useProject(
     int(params?.projectId),
     breadcrumbFetchOptions
+  )
+  const { data: projectToken } = useProjectAPIToken(
+    int(params?.projectId),
+    params?.tokenId
   )
   const { data: environment } = useEnvironment(
     int(
@@ -434,6 +444,7 @@ function useBreadcrumb() {
     resource,
     pipeline,
     pipelineStep,
+    projectToken,
     userUrls,
     isProjectOwner,
     navigate,

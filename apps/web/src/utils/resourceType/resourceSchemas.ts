@@ -387,6 +387,42 @@ const RESOURCE_SCHEMAS = {
       name: 'updated_at',
     },
   ],
+  'api-tokens': [
+    {
+      name: 'name',
+    },
+    {
+      name: 'role',
+    },
+    {
+      name: 'status',
+    },
+    {
+      name: 'expires_at',
+      header: 'expiration',
+    },
+    {
+      name: 'created_at',
+    },
+  ],
+  'personal-access-tokens': [
+    {
+      name: 'name',
+    },
+    {
+      name: 'role',
+    },
+    {
+      name: 'status',
+    },
+    {
+      name: 'expires_at',
+      header: 'expiration',
+    },
+    {
+      name: 'created_at',
+    },
+  ],
 } as const satisfies Record<
   SchemaSupportedResourceTypes,
   NonNullable<

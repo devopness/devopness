@@ -75,6 +75,29 @@ install: ## Install project dependencies
 	--name web_bun_install \
     $(IMAGE):$(TAG) bun install
 
+lint: TAG=dev
+lint: ## Run linters
+	$(info Running linters ...)
+	@docker run --rm \
+	-v $(PWD):/app \
+	-it \
+	--name devopness_web_app_lint \
+    $(IMAGE):$(TAG) \
+    bun run check:prettier src/**/\*.ts src/**/\*.tsx && \
+    bun run check:eslint src/**/\*.ts src/**/\*.tsx && \
+    bunx tsc --noEmit
+
+format: TAG=dev
+format: ## Run formatters
+	$(info Running formatters ...)
+	@docker run --rm \
+	-v $(PWD):/app \
+	-it \
+	--name devopness_web_app_format \
+    $(IMAGE):$(TAG) \
+    bun run check:prettier src/**/\*.ts src/**/\*.tsx --write && \
+    bun run check:eslint src/**/\*.ts src/**/\*.tsx --fix
+
 help: ## Show this help.
 # `help' function obtained from GitHub gist: https://gist.github.com/prwhite/8168133?permalink_comment_id=4160123#gistcomment-4160123
 	@echo Devopness Web App - Dev environment

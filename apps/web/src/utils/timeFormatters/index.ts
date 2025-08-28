@@ -10,6 +10,15 @@ interface FormatTimeOptionsProps {
   format: string
 }
 
+enum ApiTokenExpirationInterval {
+  // constants to define # of days in each pre-defined interval
+  DAYS_IN_WEEK = 7,
+  DAYS_IN_MONTH = 30,
+  DAYS_IN_QUARTER = 90,
+  DAYS_IN_SEMESTER = 180,
+  DAYS_IN_YEAR = 365,
+}
+
 function formatTime(time: string, options: FormatTimeOptionsProps) {
   if (!time) {
     return EMPTY_CONTENT
@@ -67,4 +76,46 @@ function formatDurationTime(
   return currentTimer
 }
 
-export { formatTime, formatTimestamp, formatDateTime, formatDurationTime }
+/**
+ * Returns a formatted expiration label including both the duration (e.g., "7 days")
+ * and the exact expiration date based on the current date.
+ *
+ * @param days - Number of days until expiration.
+ * @returns A string with the expiration period and calculated date
+ *          (e.g., "7 days (Sep 03, 2025)").
+ *
+ * @example
+ * formatAPITokenExpirationLabel(7)
+ * // "7 days (Sep 03, 2025)"
+ */
+function formatAPITokenExpirationLabel(days: number): string {
+  if (!days || days <= 0) return EMPTY_CONTENT
+
+  const expirationDate = moment().add(days, 'days').format('MMM DD, YYYY')
+  return `${days} days (${expirationDate})`
+}
+
+/**
+ * Returns the expiration datetime based on the chosen expiration period.
+ *
+ * @param days - Number of days until expiration.
+ * @returns A string with the expiration datetime in "YYYY-MM-DD HH:mm:ss".
+ *
+ * @example
+ * getAPITokenExpirationDate(7)
+ * // "2025-09-03 15:21:00"
+ */
+function getAPITokenExpirationDate(days: number): string {
+  if (!days || days <= 0) return ''
+  return moment().add(days, 'days').format('YYYY-MM-DD HH:mm:ss')
+}
+
+export {
+  formatTime,
+  formatTimestamp,
+  formatDateTime,
+  formatDurationTime,
+  formatAPITokenExpirationLabel,
+  getAPITokenExpirationDate,
+  ApiTokenExpirationInterval,
+}

@@ -1,0 +1,36 @@
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import {
+  resourceTypePluralToHumanReadablePlural,
+  resourceTypeToIcon,
+  formatResourceTypePluralToSingular,
+} from 'src/constants/resourceTypes'
+import { formatTextToSingular } from 'src/helpers/format'
+import {
+  EmptyPage,
+  resourceTypePluralToDescription,
+} from 'src/pages/Resources/Summary/emptyPage'
+
+type EmptyTokenStateProps = {
+  url: string
+  resourceType: ResourceTypePlural
+}
+
+function EmptyTokenState({ url, resourceType }: EmptyTokenStateProps) {
+  const singularResourceType = formatResourceTypePluralToSingular(resourceType)
+  const plural = resourceTypePluralToHumanReadablePlural[resourceType]
+
+  return (
+    <EmptyPage
+      icon={resourceTypeToIcon[singularResourceType]}
+      title={`Create your first Project ${formatTextToSingular(plural)} on Devopness`}
+      subtitle={`Add ${plural} to ${resourceTypePluralToDescription[resourceType]}`}
+      description={`To create your first ${formatTextToSingular(plural).toLocaleLowerCase()}, click \`ADD ${formatTextToSingular(plural).toUpperCase()}\`.`}
+      buttonProps={{
+        label: `add ${formatTextToSingular(plural)}`,
+        url,
+      }}
+    />
+  )
+}
+
+export { EmptyTokenState }
