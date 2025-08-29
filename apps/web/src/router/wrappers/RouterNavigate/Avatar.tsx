@@ -44,6 +44,20 @@ function Avatar() {
     {
       badge: {
         icon: true,
+        name: 'key',
+        color: 'black',
+      },
+      label: 'Personal Access Tokens',
+      onClick: () => navigate('/profile/personal-access-tokens'),
+      url: '/profile/personal-access-tokens',
+      linkProps: {
+        hideExternalUrlIcon: true,
+        color: 'black',
+      },
+    },
+    {
+      badge: {
+        icon: true,
         name: 'discord',
         color: 'black',
       },
@@ -78,6 +92,19 @@ function Avatar() {
     <ContentAvatar id="avatar">
       <Dropdown
         id="breadcrumb-dropdown"
+        popoverProps={{
+          slotProps: {
+            paper: {
+              style: {
+                marginTop: '10px',
+                backgroundColor: '#FFF',
+                minWidth: '200px',
+                borderRadius: '8px',
+                boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+              },
+            },
+          },
+        }}
         options={options}
         anchorType="content"
         content={

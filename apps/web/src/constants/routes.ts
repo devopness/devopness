@@ -39,6 +39,7 @@ type Params =
   | 'teamId'
   | 'teamMemberId'
   | 'tokenId'
+  | 'personalAccessTokenId'
   | 'variableId'
 
 type RouteParams = {
@@ -73,7 +74,7 @@ const paths = {
           '/',
           'profile',
           'personal-access-tokens',
-          ':tokenId',
+          ':personalAccessTokenId',
         ]),
       ],
     },

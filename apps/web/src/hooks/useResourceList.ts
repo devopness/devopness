@@ -28,6 +28,7 @@ import {
   useTeamMembers,
   useTeamMemberships,
 } from 'src/services/hooks/teams'
+import { useUserTokens } from 'src/services/hooks/user'
 import { useUserTeamInvitations } from 'src/services/hooks/userTeamInvitations'
 import { useVariables } from 'src/services/hooks/variables'
 import { useVirtualHosts } from 'src/services/hooks/virtualHosts'
@@ -259,6 +260,11 @@ const useResourceList = ({
     perPage: perPage,
     options: options as Parameters<typeof useProjectAPITokens>[0]['options'],
   })
+  const personalApiTokensHook = useUserTokens({
+    page: currentPage,
+    perPage: perPage,
+    options: options as Parameters<typeof useUserTokens>[0]['options'],
+  })
 
   return {
     projects: projectsHook,
@@ -285,13 +291,7 @@ const useResourceList = ({
     'ssl-certificates': sslCertificatesHook,
     credentials: credentialsHook,
     'api-tokens': projectApiTokensHook,
-    // TODO: Replace `projectApiTokensHook` with `personalApiTokensHook`.
-    // Currently we are reusing the Project API Tokens hook as a temporary solution
-    // to display Personal Access Tokens data. This replacement will be done in a future PR,
-    // as the correct hook (`personalApiTokenHook`) will handle fetching and managing
-    // Personal Access Tokens specifically, ensuring consistency with the new API
-    // and properly separating the logic between PATs and Project Tokens.
-    'personal-access-tokens': projectApiTokensHook,
+    'personal-access-tokens': personalApiTokensHook,
   } satisfies {
     [key in UseResourceListResourceType]: ResourceHook
   }

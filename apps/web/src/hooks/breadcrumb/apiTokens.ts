@@ -15,6 +15,11 @@ const icon = {
   bgColor: getColor(resourceTypeToColor['api-token']),
 }
 
+const personalAccessTokenIcon = {
+  name: resourceTypeToIcon['personal-access-token'],
+  bgColor: getColor(resourceTypeToColor['personal-access-token']),
+}
+
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/projects/[0-9]+/api-tokens[/]?$',
@@ -223,6 +228,182 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             link: {
               url: joinPaths([
                 location.pathname as '/projects/:projectId/api-tokens/:tokenId/revoke',
+                '../..',
+              ]),
+            },
+          },
+          {
+            label: 'Revoke',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+
+  // Profile tokens
+
+  {
+    regex: '/profile/personal-access-tokens[/]?$',
+    generate: ({ staticData: data }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: label.personalAccessTokens,
+            badge: {
+              icon: true,
+              name: personalAccessTokenIcon.name,
+              backgroundColor: personalAccessTokenIcon.bgColor,
+            },
+            onClick: () => {},
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: `All ${label.personalAccessTokens}`,
+            list: [],
+          },
+        ],
+        submenu: {
+          add: true,
+        },
+      },
+    }),
+  },
+  {
+    regex: '/profile/personal-access-tokens/add[/]?$',
+    generate: ({ staticData: data }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: label.personalAccessTokens,
+            badge: {
+              icon: true,
+              name: personalAccessTokenIcon.name,
+              backgroundColor: personalAccessTokenIcon.bgColor,
+            },
+            onClick: navigateTo(
+              joinPaths([
+                location.pathname as '/profile/personal-access-tokens/add',
+                '../',
+              ])
+            ),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: `All ${label.personalAccessTokens}`,
+            list: [],
+            link: {
+              url: joinPaths([
+                location.pathname as '/profile/personal-access-tokens/add',
+                '../',
+              ]),
+            },
+          },
+          {
+            label: 'Add',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/profile/personal-access-tokens/[0-9a-fA-F-]+[/]?$',
+    generate: ({ staticData: data, resourceName: tokenName, userToken }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: label.personalAccessTokens,
+            badge: {
+              icon: true,
+              name: personalAccessTokenIcon.name,
+              backgroundColor: personalAccessTokenIcon.bgColor,
+            },
+            onClick: navigateTo(
+              joinPaths([
+                location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId',
+                '../',
+              ])
+            ),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: userToken?.name ?? tokenName,
+            list: [
+              {
+                label: `All ${label.personalAccessTokens}`,
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId',
+                    '../',
+                  ])
+                ),
+              },
+              {
+                label: `Add ${label.personalAccessToken}`,
+                onClick: navigateTo(
+                  joinPaths([
+                    location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId',
+                    '../',
+                    'add',
+                  ])
+                ),
+              },
+            ],
+          },
+        ],
+        submenu: {
+          revoke:
+            userToken?.status === SdkModels.ApiTokenStatus.Revoked ||
+            userToken?.status === SdkModels.ApiTokenStatus.Expired
+              ? false
+              : true,
+        },
+      },
+    }),
+  },
+  {
+    regex: '/profile/personal-access-tokens/[0-9a-fA-F-]+/revoke[/]?$',
+    generate: ({ staticData: data }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: label.personalAccessTokens,
+            badge: {
+              icon: true,
+              name: personalAccessTokenIcon.name,
+              backgroundColor: personalAccessTokenIcon.bgColor,
+            },
+            onClick: navigateTo(
+              joinPaths([
+                location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId/revoke',
+                '../..',
+              ])
+            ),
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: `All ${label.personalAccessTokens}`,
+            list: [],
+            link: {
+              url: joinPaths([
+                location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId/revoke',
                 '../..',
               ]),
             },

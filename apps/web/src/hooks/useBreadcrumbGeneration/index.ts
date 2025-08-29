@@ -54,6 +54,7 @@ import { useProfile } from 'src/services/hooks/profile'
 import { useProject } from 'src/services/hooks/project'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
+import { useUserToken } from 'src/services/hooks/user'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
@@ -169,6 +170,7 @@ type UseBreadcrumbCoreProps = {
   params: Params | null
   project: ReturnType<typeof useProject>['data']
   projectToken: ReturnType<typeof useProjectAPIToken>['data']
+  userToken: ReturnType<typeof useUserToken>['data']
   environment: ReturnType<typeof useEnvironment>['data']
   profile: ReturnType<typeof useProfile>['data']
   userUrls: ReturnType<typeof useUserUrls>['data']
@@ -200,6 +202,7 @@ function useBreadcrumbCore({
   userUrls,
   supportedOperations,
   projectToken,
+  userToken,
   // We explicitly pass `windowInstance` as a param to avoid relying on the global `window.location`,
   // which cannot be mocked in recent versions of jsdom (see: https://github.com/jsdom/jsdom/issues/3492).
   // This adjustment was necessary to ensure the hook could be reliably tested without environment hacks.
@@ -269,6 +272,7 @@ function useBreadcrumbCore({
         staticData,
         supportedOperations,
         projectToken,
+        userToken,
         project,
         navigate,
         userUrls,
@@ -349,10 +353,14 @@ function useBreadcrumb() {
     int(params?.projectId),
     breadcrumbFetchOptions
   )
+
   const { data: projectToken } = useProjectAPIToken(
     int(params?.projectId),
     params?.tokenId
   )
+
+  const { data: userToken } = useUserToken(params?.personalAccessTokenId)
+
   const { data: environment } = useEnvironment(
     int(
       getEnvironmentIdFromParams({
@@ -445,6 +453,7 @@ function useBreadcrumb() {
     pipeline,
     pipelineStep,
     projectToken,
+    userToken,
     userUrls,
     isProjectOwner,
     navigate,

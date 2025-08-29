@@ -133,13 +133,10 @@ const resourceTypePluralToDescription = {
 `,
 
   'personal-access-tokens': `
-  Authenticate and interact with Devopness
-  API and SDKs securely. A ${label.apiToken} allows
-  controlled and automated access to resources.
-  Project API Tokens grant access only to a specific
-  project, while Personal Access Tokens provide
-  access to all your projects and any projects
-  you have been invited to as a team member.
+  allow secure authentication
+  with the Devopness API and SDKs, granting access
+  to all your ${label.projects.toLowerCase()} and any shared ${label.projects.toLowerCase()}
+  where you are a team member.
 `,
 } as const
 

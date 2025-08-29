@@ -26,6 +26,7 @@ import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useTeamInvitation } from 'src/services/hooks/teams'
+import { useUserToken } from 'src/services/hooks/user'
 import { useVariable } from 'src/services/hooks/variables'
 import { useVirtualHost } from 'src/services/hooks/virtualHost'
 
@@ -44,7 +45,9 @@ type UseResourceProps = {
   pipelineId?: number
 }
 
-type ResourceIdType<T extends UseResourceResourceType> = T extends 'invitations'
+type ResourceIdType<T extends UseResourceResourceType> = T extends
+  | 'invitations'
+  | 'personal-access-tokens'
   ? string
   : number
 
@@ -160,6 +163,9 @@ const useResource = ({
   const projectApiTokenHook = useProjectAPIToken(
     checkResourceId(resourceTypePlural, 'api-tokens', resourceId)
   )
+  const personalApiTokenHook = useUserToken(
+    checkResourceId(resourceTypePlural, 'personal-access-tokens', resourceId)
+  )
 
   return {
     applications: applicationHook,
@@ -229,13 +235,7 @@ const useResource = ({
     'virtual-hosts': virtualHostsHook,
     credentials: credentialsHook,
     'api-tokens': projectApiTokenHook,
-    // TODO: Replace `projectApiTokenHook` with `personalApiTokenHook`.
-    // Currently we are reusing the Project API Tokens hook as a temporary solution
-    // to display Personal Access Tokens data. This replacement will be done in a future PR,
-    // as the correct hook (`personalApiTokenHook`) will handle fetching and managing
-    // Personal Access Tokens specifically, ensuring consistency with the new API
-    // and properly separating the logic between PATs and Project Tokens.
-    'personal-access-tokens': projectApiTokenHook,
+    'personal-access-tokens': personalApiTokenHook,
   } satisfies { [key in UseResourceResourceType]: ResourceHook }
 }
 

@@ -35,6 +35,7 @@ describe('useBreadcrumbCore', () => {
           params: {},
           project: undefined,
           projectToken: undefined,
+          userToken: undefined,
           environment: undefined,
           profile: undefined,
           variable: undefined,

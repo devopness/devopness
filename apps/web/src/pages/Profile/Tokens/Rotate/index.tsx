@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
-import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { Alert, Label, Button } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
 
@@ -10,24 +10,22 @@ import { Text, Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
-import { FormStep } from 'src/pages/Profile/Tokens/Renew/FormStep'
-import { StyledPre } from 'src/pages/Profile/Tokens/Renew/styled'
-import { Status } from 'src/pages/Profile/Tokens/styled'
-import type {
-  UserPersonalAccessTokenAllowedExpiration,
-  UserPersonalAccessToken,
-} from 'src/services/hooks/user'
-import { useUserTokens } from 'src/services/hooks/user'
+import { FormStep } from 'src/pages/Profile/Tokens/Rotate/FormStep'
+import { StyledPre } from 'src/pages/Profile/Tokens/Rotate/styled'
+import { Status } from 'src/pages/Profile/Tokens/TokenStatus'
+import { useUserToken } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 interface TokenFormProps {
-  expiration: object & { value: UserPersonalAccessTokenAllowedExpiration }
+  expiration: object & { value: string; label: string }
 }
 
-type RenewTokenFormParams = Pick<RouteParams, 'tokenId'>
+type RenewTokenFormParams = Pick<RouteParams, 'personalAccessTokenId'>
 
-function RenewTokenForm() {
-  const { tokenId } = useParams<RenewTokenFormParams>() as { tokenId: string }
+function RotateTokenForm() {
+  const { personalAccessTokenId } = useParams<RenewTokenFormParams>() as {
+    personalAccessTokenId: string
+  }
 
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
@@ -38,9 +36,9 @@ function RenewTokenForm() {
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const [
-    renewedToken,
-    setRenewedToken,
-  ] = useState<UserPersonalAccessToken | null>(null)
+    rotatedToken,
+    setRotatedToken,
+  ] = useState<SdkModels.PersonalAccessToken | null>(null)
 
   const useFormMethods = useForm<TokenFormProps>({
     mode: 'onChange',
@@ -49,44 +47,40 @@ function RenewTokenForm() {
 
   const {
     data: token,
-    renew,
+    rotate,
     isMutating: submitting,
-  } = useUserTokens<UserPersonalAccessToken>({
-    tokenId: tokenId,
-  })
+  } = useUserToken(personalAccessTokenId)
 
   const onSubmit = (token: TokenFormProps) => {
-    const tokenRenew = {
-      tokenId: tokenId,
-      expiresIn: token.expiration?.value,
+    const tokenRotate = {
+      tokenId: personalAccessTokenId,
+      expiresAt: token.expiration?.value,
     }
 
-    const onSuccess: Parameters<typeof renew>[1] = (
-      response: ApiResponse<UserPersonalAccessToken>
-    ) => {
+    const onSuccess: Parameters<typeof rotate>[1] = (response) => {
       triggerNotification({
         resourceType: 'personal-access-token',
-        operation: 'renew',
+        operation: 'rotate',
       })
 
-      setRenewedToken(response.data)
+      setRotatedToken(response.data)
     }
 
-    const onError: Parameters<typeof renew>[2] = (err) => {
+    const onError: Parameters<typeof rotate>[2] = (err) => {
       setFormError(err)
     }
 
-    renew(tokenRenew, onSuccess, onError)
+    rotate(tokenRotate, onSuccess, onError)
   }
 
   const navigateToTokens = () => {
-    navigate('/profile/tokens')
+    navigate('/profile/personal-access-tokens')
   }
 
   const steppers: StepperDataProps<TokenFormProps>[] = [
     {
       label: 'Token',
-      component: <FormStep name={token.name} />,
+      component: <FormStep name={token?.name as string} />,
       validateFields: [
         'expiration',
       ],
@@ -95,7 +89,7 @@ function RenewTokenForm() {
 
   return (
     <Container noTopMargin>
-      {renewedToken ? (
+      {rotatedToken ? (
         <>
           <Text title="Personal Access Token" />
 
@@ -105,22 +99,22 @@ function RenewTokenForm() {
           />
           <StyledPre>
             <p>
-              <strong>Name:</strong> {renewedToken.name}
+              <strong>Name:</strong> {rotatedToken.name}
             </p>
             <p>
-              <strong>Status:</strong> <Status status={renewedToken.status} />
+              <strong>Status:</strong> <Status status={rotatedToken.status} />
             </p>
             <p>
               <strong>Expires At:</strong>{' '}
-              {formatDateTime(renewedToken.expires_at)}
+              {formatDateTime(rotatedToken.expires_at)}
             </p>
             <p>
               <strong>Updated At:</strong>{' '}
-              {formatDateTime(renewedToken.updated_at)}
+              {formatDateTime(rotatedToken.updated_at)}
             </p>
             <p>
               <strong>Created At:</strong>{' '}
-              {formatDateTime(renewedToken.created_at)}
+              {formatDateTime(rotatedToken.created_at)}
             </p>
           </StyledPre>
 
@@ -130,7 +124,7 @@ function RenewTokenForm() {
           />
           <CopyToClipboard id="token">
             <StyledPre>
-              <code>{renewedToken?.token}</code>
+              <code>{rotatedToken?.token}</code>
             </StyledPre>
           </CopyToClipboard>
 
@@ -164,5 +158,5 @@ function RenewTokenForm() {
   )
 }
 
-export { RenewTokenForm as Renew }
+export { RotateTokenForm as Rotate }
 export type { TokenFormProps }

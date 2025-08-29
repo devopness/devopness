@@ -90,6 +90,7 @@ interface BreadcrumbGenerateProps {
   userUrls: ReturnType<typeof useUserUrls>['data']
   project: SdkModels.Project | undefined
   projectToken: SdkModels.ApiToken | undefined
+  userToken: SdkModels.PersonalAccessToken | undefined
   projectId: string
   projectName: string
   isEnvironmentArchived: boolean

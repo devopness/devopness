@@ -38,8 +38,8 @@ function RotateTokenForm() {
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
   const [
-    renewedToken,
-    setRenewedToken,
+    rotateToken,
+    setRotateToken,
   ] = useState<SdkModels.ApiTokenRotateResponse | null>(null)
 
   const useFormMethods = useForm<TokenFormProps>({
@@ -54,23 +54,23 @@ function RotateTokenForm() {
   } = useProjectAPIToken(int(projectId), tokenId)
 
   const onSubmit = (formToken: TokenFormProps) => {
-    const renewData = {
+    const rotateData = {
       expiresAt: formToken.expiration?.value,
     }
 
     const onSuccess: Parameters<typeof rotate>[1] = (response) => {
       triggerNotification({
         resourceType: 'api-token',
-        operation: 'renew',
+        operation: 'rotate',
       })
-      setRenewedToken(response.data)
+      setRotateToken(response.data)
     }
 
     const onError: Parameters<typeof rotate>[2] = (err) => {
       setFormError(err)
     }
 
-    rotate(renewData, onSuccess, onError)
+    rotate(rotateData, onSuccess, onError)
   }
 
   const navigateToTokens = () => {
@@ -100,7 +100,7 @@ function RotateTokenForm() {
 
   return (
     <Container noTopMargin>
-      {renewedToken ? (
+      {rotateToken ? (
         <>
           <Text title="API Token" />
 
@@ -110,22 +110,22 @@ function RotateTokenForm() {
           />
           <StyledPre>
             <p>
-              <strong>Name:</strong> {renewedToken.name}
+              <strong>Name:</strong> {rotateToken.name}
             </p>
             <p>
-              <strong>Status:</strong> <Status status={renewedToken.status} />
+              <strong>Status:</strong> <Status status={rotateToken.status} />
             </p>
             <p>
               <strong>Expires At:</strong>{' '}
-              {formatDateTime(renewedToken.expires_at)}
+              {formatDateTime(rotateToken.expires_at)}
             </p>
             <p>
               <strong>Updated At:</strong>{' '}
-              {formatDateTime(renewedToken.updated_at)}
+              {formatDateTime(rotateToken.updated_at)}
             </p>
             <p>
               <strong>Created At:</strong>{' '}
-              {formatDateTime(renewedToken.created_at)}
+              {formatDateTime(rotateToken.created_at)}
             </p>
           </StyledPre>
 
@@ -135,7 +135,7 @@ function RotateTokenForm() {
           />
           <CopyToClipboard id="token">
             <StyledPre>
-              <code>{renewedToken?.token}</code>
+              <code>{rotateToken?.token}</code>
             </StyledPre>
           </CopyToClipboard>
 

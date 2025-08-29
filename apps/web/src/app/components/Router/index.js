@@ -264,6 +264,46 @@ function Router() {
               }
             />
 
+            <RouteWrapper
+              path="personal-access-tokens"
+              Component={ProfileTokens.Summary}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+
+            <RouteWrapper
+              path="personal-access-tokens/add"
+              Component={ProfileTokens.New}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+
+            <RouteWrapper
+              path="personal-access-tokens/:personalAccessTokenId"
+              Component={ProfileTokens.Details}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+
+            <RouteWrapper
+              path="personal-access-tokens/:personalAccessTokenId/revoke"
+              Component={ProfileTokens.Revoke}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+
             {paths.profile.resources.summary.map((path) => (
               <RouteWrapper
                 key={path}

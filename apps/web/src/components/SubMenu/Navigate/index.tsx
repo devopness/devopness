@@ -27,7 +27,7 @@ interface NavigateOptionProps {
 
 interface NavigateProps {
   /**
-   * Boolean indicates that it is the last navigation
+   * Boolean indicates that it is the last navigation.
    */
   isLastNavigate: boolean
   /**
@@ -105,6 +105,19 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
           anchorType="content"
           anchorOrigin={ANCHOR_ORIGIN}
           options={mappedOptions}
+          popoverProps={{
+            slotProps: {
+              paper: {
+                style: {
+                  marginTop: '10px',
+                  backgroundColor: '#FFF',
+                  minWidth: '200px',
+                  borderRadius: '8px',
+                  boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+                },
+              },
+            },
+          }}
           onToggle={(popupState: PopupStateProps) =>
             setDropdownIcon(popupState.isOpen ? 'arrowUp' : 'arrowDown')
           }

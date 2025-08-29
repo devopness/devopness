@@ -1,113 +1,148 @@
-import type { Column } from 'react-table'
+import { useMemo } from 'react'
 
-import { Button } from '@devopness/ui-react'
+import { SdkModels } from '@devopness/sdk-js'
+import { Button, getColor } from '@devopness/ui-react'
 import { navigate } from '@reach/router'
 
-import { Status } from '../styled'
+import { EmptyTokenState } from '../EmptyTokenState'
+import { Status } from '../TokenStatus'
 import LoadStarship from 'src/components/LoadStarship'
-import Table from 'src/components/Table'
-import type { UserPersonalAccessToken } from 'src/services/hooks/user/userTokens'
-import {
-  useUserTokens,
-  UsersPersonalAccessTokenStatus,
-} from 'src/services/hooks/user/userTokens'
+import NavigationLink from 'src/components/NavigationLink'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
+import usePagination from 'src/hooks/usePagination'
+import { useUserTokens } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-type UserTokenRow = Pick<
-  UserPersonalAccessToken,
-  | 'id'
-  | 'name'
-  | 'status'
-  | 'last_used_at'
-  | 'expires_at'
-  | 'revoked_at'
-  | 'updated_at'
-  | 'created_at'
-> & {
-  revoke?: () => void
-  renew?: () => void
-}
+type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
 function Summary() {
-  const { data: tokens, isLoading } = useUserTokens<UserPersonalAccessToken[]>({
-    shouldFetch: true,
+  const { pagination, currentPage, setPageCount } = usePagination({
+    ignoreUrlParams: true,
   })
 
-  if (isLoading) return <LoadStarship />
+  const resourceType = getResourceTypePluralFromUrl(location.pathname)
 
-  const tokensColumns: Column<UserTokenRow>[] = [
-    {
-      accessor: 'name',
-      Header: 'Name',
+  const {
+    data: tokens,
+    isLoading,
+    pageCount,
+  } = useUserTokens({
+    page: currentPage,
+    options: {
+      onSuccess: ({ pageCount }) => {
+        setPageCount(pageCount)
+      },
     },
-    {
-      accessor: 'status',
-      Header: 'Status',
-      Cell: ({ row }) => <Status status={row.original.status} />,
-    },
-    {
-      accessor: 'last_used_at',
-      Header: 'Last usage',
-      Cell: ({ row }) => formatDateTime(row.original.last_used_at),
-    },
-    {
-      accessor: 'expires_at',
-      Header: 'Expiration',
-      Cell: ({ row }) =>
-        (row.original.status === UsersPersonalAccessTokenStatus.ACTIVE ||
-          row.original.status === UsersPersonalAccessTokenStatus.EXPIRED) &&
-        row.original.expires_at
-          ? formatDateTime(row.original.expires_at)
-          : '-',
-    },
-    {
-      accessor: 'revoked_at',
-      Header: 'Revoked at',
-      Cell: ({ row }) =>
-        row.original.status === UsersPersonalAccessTokenStatus.REVOKED
-          ? formatDateTime(row.original.revoked_at)
-          : '-',
-    },
-    {
-      accessor: 'updated_at',
-      Header: 'Updated at',
-      Cell: ({ row }) => formatDateTime(row.original.updated_at),
-    },
-    {
-      accessor: 'created_at',
-      Header: 'Created at',
-      Cell: ({ row }) => formatDateTime(row.original.created_at),
-    },
-    {
-      accessor: 'renew',
-      Header: 'Renew',
-      Cell: ({ row }) => (
-        <Button
-          typeSize="medium"
-          onClick={() => navigate(`/profile/tokens/${row.original.id}/renew`)}
-        >
-          Renew
-        </Button>
-      ),
-    },
-    {
-      accessor: 'revoke',
-      Header: 'Revoke',
-      Cell: ({ row }) => (
-        <Button
-          typeSize="medium"
-          onClick={() => navigate(`/profile/tokens/${row.original.id}/revoke`)}
-        >
-          Revoke
-        </Button>
-      ),
-    },
-  ]
+  })
+
+  const preFormattedTokens = useMemo(
+    () =>
+      (tokens || []).map((token) => {
+        const formattedExpiresAt =
+          (token.status === SdkModels.ApiTokenStatus.Active ||
+            token.status === SdkModels.ApiTokenStatus.Expired) &&
+          token.expires_at
+            ? formatDateTime(token.expires_at)
+            : '-'
+
+        const formattedName = (
+          <NavigationLink to={`/profile/personal-access-tokens/${token.id}`}>
+            {token.name}
+          </NavigationLink>
+        )
+
+        return {
+          ...token,
+          name: formattedName,
+          status: <Status status={token.status} />,
+          expires_at: formattedExpiresAt,
+          revoked_at: token.revoked_at ? formatDateTime(token.revoked_at) : '-',
+          last_used_at: token.last_used_at
+            ? formatDateTime(token.last_used_at)
+            : '-',
+          created_at: formatDateTime(token.created_at),
+          revoke: (
+            <Button
+              typeSize="medium"
+              backgroundColor={getColor('red.500')}
+              borderColor={getColor('red.500')}
+              disabled={
+                token.status === SdkModels.ApiTokenStatus.Revoked ||
+                token.status === SdkModels.ApiTokenStatus.Expired
+              }
+              onClick={() =>
+                navigate(`/profile/personal-access-tokens/${token.id}/revoke`)
+              }
+            >
+              Revoke
+            </Button>
+          ),
+        }
+      }),
+    [
+      tokens,
+    ]
+  )
+
+  const tokensSchema: TableSchemaColumn[] = useMemo(
+    () => [
+      {
+        name: 'name',
+        header: 'Name',
+      },
+      {
+        name: 'status',
+        header: 'Status',
+      },
+      {
+        name: 'expires_at',
+        header: 'Expiration',
+      },
+      {
+        name: 'revoked_at',
+        header: 'Revoked at',
+      },
+      {
+        name: 'last_used_at',
+        header: 'Last usage',
+      },
+      {
+        name: 'created_at',
+        header: 'Created at',
+      },
+      {
+        name: 'revoke',
+        header: 'Revoke',
+      },
+    ],
+    []
+  )
+
+  if (isLoading) {
+    return <LoadStarship />
+  }
+
+  if (!tokens.length) {
+    return (
+      <EmptyTokenState
+        url="/profile/personal-access-tokens/add"
+        resourceType={resourceType as ResourceTypePlural}
+      />
+    )
+  }
 
   return (
-    <Table
-      data={tokens}
-      columns={tokensColumns}
+    <ResourceSummaryTable
+      data={preFormattedTokens}
+      isLoading={isLoading}
+      pageCount={pageCount}
+      pagination={pagination}
+      schema={tokensSchema}
+      navigateCallback={() => {}}
+      resourceTypeHumanReadable="token"
     />
   )
 }

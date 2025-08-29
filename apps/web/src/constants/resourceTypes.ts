@@ -209,7 +209,7 @@ const resourceTypeToColor = {
   step: 'purple.275',
   child: 'purple.275',
   'api-token': 'red.600',
-  'personal-access-token': 'red.600',
+  'personal-access-token': 'amber.500',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 const resourceTypeToBackgroundColor = {
@@ -244,7 +244,7 @@ const resourceTypeToBackgroundColor = {
   step: 'white',
   child: 'white',
   'api-token': 'red.50',
-  'personal-access-token': 'red.50',
+  'personal-access-token': 'amber.50',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 /**

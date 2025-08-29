@@ -10,17 +10,18 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { FormStep } from 'src/pages/Profile/Tokens/Revoke/FormStep'
-import type { UserPersonalAccessToken } from 'src/services/hooks/user'
-import { useUserTokens } from 'src/services/hooks/user'
+import { useUserToken } from 'src/services/hooks/user'
 
 interface TokenFormProps {
   name: string
 }
 
-type RenewTokenFormParams = Pick<RouteParams, 'tokenId'>
+type RevokeTokenFormParams = Pick<RouteParams, 'personalAccessTokenId'>
 
 function RevokeTokenForm() {
-  const { tokenId } = useParams<RenewTokenFormParams>() as { tokenId: string }
+  const { personalAccessTokenId } = useParams<RevokeTokenFormParams>() as {
+    personalAccessTokenId: string
+  }
 
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
@@ -39,12 +40,10 @@ function RevokeTokenForm() {
     data: token,
     revoke,
     isMutating: submitting,
-  } = useUserTokens<UserPersonalAccessToken>({
-    tokenId: tokenId,
-  })
+  } = useUserToken(personalAccessTokenId)
 
   const onSubmit = () => {
-    const onSuccess: Parameters<typeof revoke>[1] = () => {
+    const onSuccess: Parameters<typeof revoke>[0] = () => {
       triggerNotification({
         resourceType: 'personal-access-token',
         operation: 'revoke',
@@ -53,21 +52,21 @@ function RevokeTokenForm() {
       navigateToTokens()
     }
 
-    const onError: Parameters<typeof revoke>[2] = (err) => {
+    const onError: Parameters<typeof revoke>[1] = (err) => {
       setFormError(err)
     }
 
-    revoke(tokenId, onSuccess, onError)
+    revoke(onSuccess, onError)
   }
 
   const navigateToTokens = () => {
-    navigate('/profile/tokens')
+    navigate('/profile/personal-access-tokens')
   }
 
   const steppers: StepperDataProps<TokenFormProps>[] = [
     {
       label: 'Token',
-      component: <FormStep name={token.name} />,
+      component: <FormStep name={token?.name as string} />,
       validateFields: [
         'name',
       ],

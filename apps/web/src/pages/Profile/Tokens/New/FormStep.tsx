@@ -6,14 +6,17 @@ import { TokenHeader } from './TokenHeader'
 import { Input } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
 import {
-  UserPersonalAccessTokenAllowedExpiration,
-  USER_PERSONAL_ACCESS_TOKEN_RECOMMENDED_EXPIRATION,
-} from 'src/services/hooks/user'
+  formatAPITokenExpirationLabel,
+  getAPITokenExpirationDate,
+  ApiTokenExpirationInterval,
+} from 'src/utils/timeFormatters'
 
 type FormValues = {
   name: string
-  expiration: UserPersonalAccessTokenAllowedExpiration
+  expiration: string
 }
+
+const DEFAULT_EXPIRATION_VALUE = ApiTokenExpirationInterval.DAYS_IN_MONTH
 
 function FormStep() {
   const { register, errors, control } = useFormContext<FormValues>()
@@ -23,27 +26,29 @@ function FormStep() {
    */
   let recommendedExpiration: object = {}
 
-  const allowedExpirations = Object.values(
-    UserPersonalAccessTokenAllowedExpiration
-  ).map((expiration) => {
-    const option = {
-      value: expiration,
-      label: expiration,
-    }
+  const allowedExpirations = Object.values(ApiTokenExpirationInterval)
+    .filter(
+      (value): value is ApiTokenExpirationInterval => typeof value === 'number'
+    )
+    .map((expiration) => {
+      const option = {
+        value: getAPITokenExpirationDate(expiration),
+        label: formatAPITokenExpirationLabel(expiration),
+      }
 
-    if (expiration === USER_PERSONAL_ACCESS_TOKEN_RECOMMENDED_EXPIRATION) {
-      recommendedExpiration = option
-    }
+      if (expiration === DEFAULT_EXPIRATION_VALUE) {
+        recommendedExpiration = option
+      }
 
-    return option
-  })
+      return option
+    })
 
   return (
     <>
       <TokenHeader />
       <Label
         value="Name"
-        helpValue={`What's this token for?`}
+        helpValue={`A unique name for this token`}
       />
       <Input
         key="token_name"
@@ -68,7 +73,7 @@ function FormStep() {
         }}
         defaultValue={recommendedExpiration}
         render={({ ref, ...fieldWithoutRef }) => (
-          <Select<UserPersonalAccessTokenAllowedExpiration>
+          <Select
             key="token_expiration"
             options={allowedExpirations}
             error={errors?.expiration}

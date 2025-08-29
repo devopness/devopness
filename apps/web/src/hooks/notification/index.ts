@@ -37,7 +37,7 @@ const OPERATIONS_WITH_PAST_TENSE =
 type Operation =
   | (typeof OPERATIONS_WITH_PAST_TENSE)[number]
   | 'deploy'
-  | 'renew'
+  | 'rotate'
   | 'revoke'
 
 type OperationToPastTense<TOperation extends Operation> =
