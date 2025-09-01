@@ -50,6 +50,7 @@ const SUPPORTED_OPERATIONS = [
   'edit',
   'add',
   'remove',
+  'revoke',
   'archive',
   'unarchive',
   'link',
@@ -76,6 +77,7 @@ type MODEL_OPERATIONS = (typeof SUPPORTED_OPERATIONS)[number]
 const OPERATIONS_ON_EXISTING_INSTANCE = [
   'edit',
   'remove',
+  'revoke',
   'archive',
   'unarchive',
   'connect',
@@ -201,7 +203,24 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
     model = lastSegment
   }
 
-  if (MODELS_TO_INCLUDE_PARENT_MODEL.includes(model as MODEL_TYPES))
+  // Added explicit handling for "personal-access-tokens" and "api-tokens" routes
+  // to ensure correct mapping to their respective documentation paths.
+  // This change guarantees that links for these resources point to their
+  // intended sections in the docs, maintaining consistency and avoiding broken
+  // or ambiguous paths for these token-related pages.
+  let helpLinkPath = model
+  let helpLinkModel = model
+
+  if (model === 'personal-access-tokens') {
+    helpLinkPath = path.join('api-tokens', 'personal-access-tokens')
+  }
+
+  if (model === 'api-tokens') {
+    helpLinkPath = path.join('api-tokens', 'project-api-tokens')
+    helpLinkModel = 'project-api-tokens'
+  }
+
+  if (MODELS_TO_INCLUDE_PARENT_MODEL.includes(model as MODEL_TYPES)) {
     return path.join(
       parentModel ?? '',
       model,
@@ -210,11 +229,12 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
         operation,
       })
     )
+  }
 
   return path.join(
-    model,
+    helpLinkPath,
     formatDocFilename({
-      model: model,
+      model: helpLinkModel,
       operation,
     })
   )

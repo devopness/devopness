@@ -183,8 +183,40 @@ const routeVariations = [
     expectedUrl: `${DOCS_HOMEPAGE}/users/subscriptions/remove-subscription`,
   },
   {
+    route: '/profile/personal-access-tokens',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/personal-access-tokens/list-personal-access-tokens`,
+  },
+  {
+    route: '/profile/personal-access-tokens/add',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/personal-access-tokens/add-personal-access-token`,
+  },
+  {
+    route: '/profile/personal-access-tokens/123',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/personal-access-tokens/view-personal-access-token`,
+  },
+  {
+    route: '/profile/personal-access-tokens/123/revoke',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/personal-access-tokens/revoke-personal-access-token`,
+  },
+  {
     route: '/projects/123/environments/123/servers/123/connect',
     expectedUrl: `${DOCS_HOMEPAGE}/servers/connect-server`,
+  },
+  {
+    route: '/projects/123/api-tokens',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/project-api-tokens/list-project-api-tokens`,
+  },
+  {
+    route: '/projects/123/api-tokens/add',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/project-api-tokens/add-project-api-token`,
+  },
+  {
+    route: '/projects/123/api-tokens/123',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/project-api-tokens/view-project-api-token`,
+  },
+  {
+    route: '/projects/123/api-tokens/123/revoke',
+    expectedUrl: `${DOCS_HOMEPAGE}/api-tokens/project-api-tokens/revoke-project-api-token`,
   },
 ]
 
