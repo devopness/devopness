@@ -71,7 +71,7 @@
     "react-product-fruits": "^2.2.61",
     "react-select": "^5.10.2",
     "react-table": "^7.8.0",
-    "serve": "^14.2.4",
+    "serve": "^14.2.5",
     "styled-components": "^5.3.11",
     "swr": "^1.3.0",
     "zod": "^4.1.5"
