@@ -131,7 +131,7 @@ function Summary() {
       },
       {
         name: 'revoke',
-        header: 'Revoke',
+        header: '',
       },
     ],
     []

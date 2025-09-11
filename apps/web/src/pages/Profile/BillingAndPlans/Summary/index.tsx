@@ -249,6 +249,7 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
         },
         {
           name: 'actions',
+          header: '',
         },
       ]}
       navigateCallback={() => {}}
