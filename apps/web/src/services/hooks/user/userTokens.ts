@@ -15,9 +15,11 @@ interface UseUserTokensProps {
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >
+  shouldFetch?: boolean
 }
 
 export const useUserTokens = ({
+  shouldFetch = true,
   page,
   perPage,
   options = {},
@@ -26,7 +28,7 @@ export const useUserTokens = ({
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(true, [
+    handleFetchSWR(shouldFetch, [
       page,
       perPage,
       `profile/tokens?page=${page}&perPage=${perPage}`,

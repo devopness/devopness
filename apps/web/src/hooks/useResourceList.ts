@@ -261,6 +261,7 @@ const useResourceList = ({
     options: options as Parameters<typeof useProjectAPITokens>[0]['options'],
   })
   const personalApiTokensHook = useUserTokens({
+    shouldFetch: !!checkResource(resourceType, 'personal-access-tokens', true),
     page: currentPage,
     perPage: perPage,
     options: options as Parameters<typeof useUserTokens>[0]['options'],
