@@ -1,7 +1,7 @@
 import { SignIn as ClerkSignIn } from '@clerk/clerk-react'
+import { Cover } from '@devopness/ui-react'
 
 import { Main, CoverBlock, FormBlock, FormContent } from './styled'
-import Cover from 'src/components/Cover'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getCookie } from 'src/helpers/cookie'
 

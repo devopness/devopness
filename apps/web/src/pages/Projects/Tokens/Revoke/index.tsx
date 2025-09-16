@@ -2,12 +2,11 @@ import { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { getColor } from '@devopness/ui-react'
+import { getColor, LoadStarship } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
 
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import LoadStarship from 'src/components/LoadStarship'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { FormStep } from 'src/pages/Projects/Tokens/Revoke/FormStep'

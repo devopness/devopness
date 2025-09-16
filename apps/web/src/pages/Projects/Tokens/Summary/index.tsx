@@ -1,12 +1,11 @@
 import { useMemo } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor } from '@devopness/ui-react'
+import { Button, getColor, LoadStarship } from '@devopness/ui-react'
 import { navigate, useParams } from '@reach/router'
 
 import { EmptyTokenState } from '../EmptyTokenState'
 import { Status } from '../TokenStatus'
-import LoadStarship from 'src/components/LoadStarship'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'

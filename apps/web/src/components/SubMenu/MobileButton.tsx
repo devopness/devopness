@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { FlexContainer } from '@devopness/ui-react'
+import { AccordionExpand, FlexContainer } from '@devopness/ui-react'
 
 import { GenericSubmenuButton, SubMenuIndividualButton, ThreeDots } from '.'
 import type {
@@ -11,8 +11,8 @@ import type {
   SubmenuButtonsProps,
   SubMenuProps,
 } from '.'
-import AccordionExpand from '../MaterialUI/Accordion'
 import PopoverPopupState from '../MaterialUI/PopoverPopupState'
+import NavigationLink from '../NavigationLink'
 import {
   ButtonsWrapperMobile,
   PopoverContainerMobile,
@@ -77,7 +77,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
             <AccordionExpand
               key="actions_accordion"
               label="Actions"
-              disabled={isDefined(actions.actions.errors)}
+              isDisabled={isDefined(actions.actions.errors)}
               tooltip={actions.actions.errors?.message}
               items={[
                 ...(actions.actions.operations ?? []).map(
@@ -92,6 +92,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
                   url: navigateUrl('actions'),
                 },
               ]}
+              navigationComponent={NavigationLink}
             />
           )
         }
@@ -154,9 +155,10 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
           <AccordionExpand
             key="settings_accordion"
             label="Settings"
-            disabled={isDefined(crud.settings.errors)}
+            isDisabled={isDefined(crud.settings.errors)}
             tooltip={crud.settings.errors?.message}
             items={items}
+            navigationComponent={NavigationLink}
           />
         )
       }
