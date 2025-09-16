@@ -1,7 +1,8 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import FlexContainer from 'src/components/Container/Flex'
+import { FlexContainer } from '@devopness/ui-react'
+
 import { Paragraph } from 'src/components/FormCheckbox/style'
 import { Text, Label, Input } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'

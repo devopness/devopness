@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 
+import { FlexContainer } from '@devopness/ui-react'
 import { Divider } from '@material-ui/core'
 
 import { ActionButtons, CrudButtons, SubMenuButtons } from '.'
@@ -7,7 +8,6 @@ import type { SubmenuButtonsProps, SubMenuProps } from '.'
 import { ButtonsWrapperDesktop, HelpButtonWrapper } from './styled'
 // eslint-disable-next-line no-restricted-imports
 import { ButtonType } from 'src/components/Button'
-import FlexContainer from 'src/components/Container/Flex'
 // eslint-disable-next-line no-restricted-imports
 import Tooltip from 'src/components/Tooltip'
 import { IconLoader } from 'src/helpers/iconLoader'

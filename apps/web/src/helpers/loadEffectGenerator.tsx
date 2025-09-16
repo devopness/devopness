@@ -1,6 +1,7 @@
 import React from 'react'
 
-import CardLoading from 'src/components/Card/Loading'
+import { CardLoading } from '@devopness/ui-react'
+
 import {
   StyledCardListContainer,
   StyledGrid,

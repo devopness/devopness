@@ -2,10 +2,9 @@ import { useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { Alert, Label, Button } from '@devopness/ui-react'
+import { Alert, Label, Button, CopyToClipboard } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
 
-import CopyToClipboard from 'src/components/CopyToClipboard'
 import { Text, Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'

@@ -1,6 +1,7 @@
 import { forwardRef } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
+import { FlexContainer } from '@devopness/ui-react'
 
 import { GenericSubmenuButton, SubMenuIndividualButton, ThreeDots } from '.'
 import type {
@@ -18,7 +19,6 @@ import {
   HelpButtonWrapper,
 } from './styled'
 import { ButtonType } from 'src/components/Button'
-import FlexContainer from 'src/components/Container/Flex'
 import Tooltip from 'src/components/Tooltip'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'

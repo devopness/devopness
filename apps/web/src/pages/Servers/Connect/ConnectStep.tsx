@@ -1,9 +1,8 @@
 import React from 'react'
 
-import { Alert, Label } from '@devopness/ui-react'
+import { Alert, Label, CopyToClipboard } from '@devopness/ui-react'
 
 import { StyledPre } from './styled'
-import CopyToClipboard from 'src/components/CopyToClipboard'
 import { Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useServer from 'src/services/hooks/server'

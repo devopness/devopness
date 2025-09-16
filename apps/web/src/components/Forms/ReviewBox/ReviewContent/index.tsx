@@ -1,12 +1,13 @@
 import React from 'react'
 
+import { FlexContainer } from '@devopness/ui-react'
+
 import {
   ContentIcon,
   DetailContentInformation,
   DetailContentValue,
   PrefixWrapper,
 } from './styled'
-import FlexContainer from 'src/components/Container/Flex'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'

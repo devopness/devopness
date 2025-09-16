@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { CopyToClipboard } from '@devopness/ui-react'
 import uniqueId from 'lodash/uniqueId'
 
 import {
@@ -11,7 +12,6 @@ import {
   Label,
   Text,
 } from './styled'
-import CopyToClipboard from 'src/components/CopyToClipboard'
 import NavigationLink from 'src/components/NavigationLink'
 import { ToggleContent } from 'src/components/ToggleContent'
 import Tooltip from 'src/components/Tooltip'

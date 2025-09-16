@@ -1,13 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import type { Column } from 'react-table'
 
-import { Button, Tooltip } from '@devopness/ui-react'
+import { Button, Tooltip, CopyToClipboard } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
 import styled from 'styled-components'
 
 import TableWrapper from 'src/common/TableWrapper'
-import CopyToClipboard from 'src/components/CopyToClipboard'
 import NavigationLink from 'src/components/NavigationLink'
 import type { MovingDataParams } from 'src/components/Table/TableRowDragDrop'
 import TableRowDragDrop from 'src/components/Table/TableRowDragDrop'

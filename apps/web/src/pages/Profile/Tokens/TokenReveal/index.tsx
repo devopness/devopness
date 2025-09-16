@@ -1,8 +1,7 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { Button, Alert, Label } from '@devopness/ui-react'
+import { Button, Alert, Label, CopyToClipboard } from '@devopness/ui-react'
 
 import { StyledPre } from './styled'
-import CopyToClipboard from 'src/components/CopyToClipboard'
 import { Text } from 'src/components/Forms'
 
 interface TokenRevealProps {
