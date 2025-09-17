@@ -39,7 +39,7 @@
   "dependencies": {
     "@clerk/clerk-react": "^5.47.0",
     "@devopness/sdk-js": "^2.164.9",
-    "@devopness/ui-react": "^2.173.0",
+    "@devopness/ui-react": "^2.174.0",
     "@material-ui/core": "^4.12.4",
     "@melloware/react-logviewer": "~6.3.4",
     "@mui/icons-material": "^7.3.2",
