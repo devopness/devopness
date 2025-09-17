@@ -1,6 +1,5 @@
-import type { PaginationProps } from '@devopness/ui-react'
+import type { PaginationProps, EmptyDataProps } from '@devopness/ui-react'
 
-import type { EmptyDataProps } from 'src/components/EmptyData'
 import type { CellProps } from 'src/components/Table/Loading'
 
 interface TableWrapperProps {

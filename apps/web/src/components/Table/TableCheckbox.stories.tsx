@@ -5,10 +5,8 @@
 
 import React from 'react'
 
+import { CheckBox } from '@devopness/ui-react'
 import PropTypes from 'prop-types'
-
-import MaterialCheckbox from '../MaterialCheckbox/index'
-import { Grid } from '../MaterialCheckbox/styled'
 
 interface TableComponentRowDataProps {
   id: string
@@ -49,13 +47,20 @@ export function HeadCheckbox({
   }
 
   return (
-    <Grid header>
-      <MaterialCheckbox
-        stroke={stroke}
+    <div
+      style={{
+        height: '10px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+      }}
+    >
+      <CheckBox
+        isStroke={stroke}
         onClick={() => headCheckboxHandler(data.rows)}
         isChecked={headCheckboxSelected(data.rows)}
       />
-    </Grid>
+    </div>
   )
 }
 
@@ -85,12 +90,19 @@ export function RowCheckbox({
   }
 
   return (
-    <Grid>
-      <MaterialCheckbox
+    <div
+      style={{
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+      }}
+    >
+      <CheckBox
         onClick={() => rowCheckboxHandler(data.row.id)}
         isChecked={rowCheckboxSelected(data.row.id)}
       />
-    </Grid>
+    </div>
   )
 }
 

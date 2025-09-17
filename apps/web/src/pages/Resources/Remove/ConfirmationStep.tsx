@@ -1,12 +1,11 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { FlexContainer } from '@devopness/ui-react'
+import { FlexContainer, CheckBox } from '@devopness/ui-react'
 
 import { Paragraph } from 'src/components/FormCheckbox/style'
 import { Text, Label, Input } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
-import MaterialCheckbox from 'src/components/MaterialCheckbox'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { ResourceLinksTable } from 'src/pages/Resources/Summary/linksTable'
@@ -98,13 +97,13 @@ function ConfirmationStep({
                   required: true,
                 }}
                 render={({ ref, ...field }) => (
-                  <MaterialCheckbox
+                  <CheckBox
                     {...field}
-                    innerRef={ref}
+                    ref={ref}
                     checked={field.value}
                     onChange={(e) => field.onChange(e.target.checked)}
-                    error={errors[confirmCheckboxInputKey]}
-                    controlled={false}
+                    hasError={errors[confirmCheckboxInputKey]}
+                    isControlled={false}
                   />
                 )}
               />

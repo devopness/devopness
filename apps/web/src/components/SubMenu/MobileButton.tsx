@@ -1,7 +1,11 @@
 import { forwardRef } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { AccordionExpand, FlexContainer } from '@devopness/ui-react'
+import {
+  AccordionExpand,
+  FlexContainer,
+  PopoverPopupState,
+} from '@devopness/ui-react'
 
 import { GenericSubmenuButton, SubMenuIndividualButton, ThreeDots } from '.'
 import type {
@@ -11,7 +15,6 @@ import type {
   SubmenuButtonsProps,
   SubMenuProps,
 } from '.'
-import PopoverPopupState from '../MaterialUI/PopoverPopupState'
 import NavigationLink from '../NavigationLink'
 import {
   ButtonsWrapperMobile,

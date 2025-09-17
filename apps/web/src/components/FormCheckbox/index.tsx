@@ -5,7 +5,8 @@ import React, {
   useState,
 } from 'react'
 
-import MaterialCheckbox from '../MaterialCheckbox'
+import { CheckBox } from '@devopness/ui-react'
+
 import { FormCheckboxContainer, Paragraph, ErrorMsg } from './style'
 import NavigationLink from 'src/components/NavigationLink'
 
@@ -41,12 +42,12 @@ export const FormCheckbox = forwardRef(
     return (
       <FormCheckboxContainer>
         <div>
-          <MaterialCheckbox
+          <CheckBox
             onClick={() => {
               setCheckboxState(!checkboxState)
             }}
             isChecked={checkboxState}
-            error={handleCheckboxError}
+            hasError={handleCheckboxError}
             size="medium"
             data-testid="formcheckbox-checkbox"
           />
