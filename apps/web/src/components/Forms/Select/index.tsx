@@ -8,6 +8,8 @@ import type {
 } from 'react-select'
 import { createFilter } from 'react-select'
 
+import { ErrorMessage } from '@devopness/ui-react'
+
 import {
   Option,
   SingleValue,
@@ -17,7 +19,6 @@ import {
   Placeholder,
 } from './CustomComponents'
 import { ReactSelect, Container, ReactCreatableSelect } from './styled'
-import { ErrorMessageComponent } from 'src/components/ErrorMessage'
 import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
@@ -34,7 +35,7 @@ type SelectComponentProps<TOption> = Omit<
   SelectProps<OptionProps<TOption>, boolean, GroupBase<OptionProps<TOption>>>,
   'noOptionsMessage'
 > &
-  Pick<Parameters<typeof ErrorMessageComponent>[0], 'error'> & {
+  Pick<Parameters<typeof ErrorMessage>[0], 'error'> & {
     inputref?: React.RefObject<HTMLSelectElement>
     options: OptionProps<TOption>[]
     publicStyle?: {
@@ -210,7 +211,7 @@ function Select<TOption extends unknown>({
         }
         {...(restProps as any)}
       />
-      {Boolean(error) && <ErrorMessageComponent error={error} />}
+      {Boolean(error) && <ErrorMessage error={error} />}
     </Container>
   )
 }

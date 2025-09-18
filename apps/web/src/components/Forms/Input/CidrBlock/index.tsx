@@ -8,7 +8,8 @@ import { stringifyIp } from 'ip-bigint'
 
 import { Label } from '../../'
 import { Container, InputText } from '../styled'
-import ErrorMessageComponent from 'src/components/ErrorMessage'
+
+import { ErrorMessage } from '@devopness/ui-react'
 
 import type { InputProps } from '..'
 
@@ -86,7 +87,7 @@ function CidrBlock({
         hasError={hasError}
         {...props}
       />
-      {hasError && <ErrorMessageComponent error={error} />}
+      {hasError && <ErrorMessage error={error} />}
     </Container>
   )
 }

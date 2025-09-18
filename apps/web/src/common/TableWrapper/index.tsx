@@ -1,14 +1,13 @@
 import type { PropsWithChildren } from 'react'
 import React, { memo } from 'react'
 
-import { EmptyData } from '@devopness/ui-react'
+import { EmptyData, Pagination } from '@devopness/ui-react'
 
 import { TableGridWithPagination } from './styled'
 import type {
   TableGridWithPaginationProps,
   TableWrapperProps,
 } from './TableWrapper.types'
-import Pagination from 'src/components/Pagination'
 import LoadingTable from 'src/components/Table/Loading'
 import useDebounce from 'src/hooks/useDebounce'
 

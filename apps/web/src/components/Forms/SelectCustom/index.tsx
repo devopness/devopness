@@ -7,6 +7,8 @@ import type {
 } from 'react-select'
 import { createFilter } from 'react-select'
 
+import { ErrorMessage } from '@devopness/ui-react'
+
 import {
   Option,
   SingleValue,
@@ -16,7 +18,6 @@ import {
   Placeholder,
 } from './CustomComponents'
 import { Container, ReactSelect } from './styled'
-import { ErrorMessageComponent } from 'src/components/ErrorMessage'
 import { isDefined } from 'src/utils/type-guards'
 
 interface OptionProps {
@@ -29,7 +30,7 @@ interface OptionProps {
 
 interface SelectProps
   extends NamedProps<OptionProps>,
-    Pick<Parameters<typeof ErrorMessageComponent>[0], 'error'> {
+    Pick<Parameters<typeof ErrorMessage>[0], 'error'> {
   name: string
   isLoading?: boolean
   className?: string
@@ -194,7 +195,7 @@ function SelectCustom({
         placeholder={placeholder ?? 'Select...'}
       />
 
-      {Boolean(error) && <ErrorMessageComponent error={error} />}
+      {Boolean(error) && <ErrorMessage error={error} />}
     </Container>
   )
 }

@@ -1,9 +1,8 @@
 import React from 'react'
 
-import { RingLoader } from '@devopness/ui-react'
+import { RingLoader, ErrorMessage } from '@devopness/ui-react'
 
 import { StyledLabel } from './styled'
-import ErrorMessageComponent from 'src/components/ErrorMessage'
 import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont } from 'src/helpers/theme'
@@ -102,9 +101,7 @@ type RadioInputProps = Unwrap<
           >
       >[]
       isLoading?: boolean
-      error?: React.ComponentPropsWithoutRef<
-        typeof ErrorMessageComponent
-      >['error']
+      error?: React.ComponentPropsWithoutRef<typeof ErrorMessage>['error']
     }
 >
 
@@ -168,7 +165,7 @@ function RadioInput({
             fontFamily: getFont('roboto'),
           }}
         >
-          <ErrorMessageComponent error={error} />
+          <ErrorMessage error={error} />
         </div>
       )}
     </>

@@ -3,12 +3,12 @@ import type { NestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import type { Cell, Column } from 'react-table'
 
+import { ErrorMessage } from '@devopness/ui-react'
 import type { useStaticPermissions } from '@hooks/static'
 import { isEmpty } from 'lodash'
 
 import { StyledWrapper } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
-import ErrorMessageComponent from 'src/components/ErrorMessage'
 import type { OptionProps } from 'src/components/Forms'
 import { Select, Text } from 'src/components/Forms'
 import Table from 'src/components/Table'
@@ -191,7 +191,7 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
         />
       </TableWrapper>
       {formState.errors.permissions && (
-        <ErrorMessageComponent error={formState.errors.permissions} />
+        <ErrorMessage error={formState.errors.permissions} />
       )}
     </StyledWrapper>
   )

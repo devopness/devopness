@@ -15,7 +15,9 @@ import {
   SubModuleText,
 } from './styled'
 import NavigationLink from 'src/components/NavigationLink'
-import ArrowHead from 'src/components/Shared/Arrow/Head'
+
+import { ArrowHead } from '@devopness/ui-react'
+
 import Tooltip from 'src/components/Tooltip'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'

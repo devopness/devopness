@@ -2,9 +2,8 @@ import type { TextareaHTMLAttributes } from 'react'
 import React from 'react'
 
 import type { LabelProps } from '@devopness/ui-react'
-import { Label } from '@devopness/ui-react'
+import { Label, ErrorMessage } from '@devopness/ui-react'
 
-import ErrorMessageComponent from '../../ErrorMessage'
 import { Container, StyledTextarea } from './styled'
 
 export interface TextAreaProps
@@ -34,7 +33,7 @@ function TextArea(props: TextAreaProps): JSX.Element {
         ref={props.inputref}
         {...props}
       />
-      {Boolean(props.error) && <ErrorMessageComponent error={props.error} />}
+      {Boolean(props.error) && <ErrorMessage error={props.error} />}
     </Container>
   )
 }

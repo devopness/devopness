@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { Dropdown } from '@devopness/ui-react'
+import { Dropdown, ArrowHead } from '@devopness/ui-react'
 import type { Variants } from 'framer-motion'
 import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
@@ -18,7 +18,6 @@ import {
   ContentIconArrow,
   Wrapper,
 } from './styled'
-import ArrowHead from 'src/components/Shared/Arrow/Head'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
