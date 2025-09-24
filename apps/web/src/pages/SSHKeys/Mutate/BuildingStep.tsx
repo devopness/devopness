@@ -1,15 +1,11 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
+import { Label } from '@devopness/ui-react'
+
 import { Img } from './styled'
 import connectStepImage from 'src/assets/images/ssh-key_devopness_connect.png'
-import {
-  Input,
-  Text,
-  Label,
-  TextArea,
-  Illustration,
-} from 'src/components/Forms'
+import { Input, Text, TextArea, Illustration } from 'src/components/Forms'
 import type useSshKey from 'src/services/hooks/sshKey'
 import { isDefined } from 'src/utils/type-guards'
 

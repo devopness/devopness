@@ -2,12 +2,12 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import type { SubmitHandler } from 'react-hook-form'
 
+import { Button } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
 import path from 'path'
 
 import { ButtonsGrid } from './styled'
-import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
@@ -188,14 +188,14 @@ function ArchiveForm() {
               onClick={() =>
                 navigate(location.state?.previous_pathname ?? '..')
               }
-              buttonType={ButtonType.OutlinedSecondary}
+              buttonType="outlinedSecondary"
             >
               Cancel
             </Button>
             <Button
               key="submit"
               type="submit"
-              buttonType={ButtonType.OutlinedSecondary}
+              buttonType="outlinedSecondary"
               color="#FFFFFF"
               backgroundColor="#FF6666"
               borderColor="#FFFFFF"

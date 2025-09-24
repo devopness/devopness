@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useForm, Controller, FormProvider } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Alert } from '@devopness/ui-react'
+import { Alert, Label } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
-import { Text, Label, Container, Button } from 'src/components/Forms'
+import { Text, Container, Button } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'

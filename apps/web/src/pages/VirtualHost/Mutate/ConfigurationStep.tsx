@@ -3,9 +3,9 @@ import { Controller, useFormContext } from 'react-hook-form'
 import type { UnpackNestedValue, NestedValue } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Button } from '@devopness/ui-react'
 
 import { RootDirectoryPrefix } from './styled'
-import Button, { ButtonType } from 'src/components/Button'
 import { Input, Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
@@ -213,7 +213,7 @@ function ConfigurationStep({
               borderColor: getColor('slate.300'),
               backgroundColor: getColor('gray.200'),
             }}
-            buttonType={ButtonType.OutlinedAuxiliary}
+            buttonType="outlinedAuxiliary"
             onClick={() => {
               setIsApplicationEditReadOnly((enabled) => !enabled)
               setShowApplicationEditWarningMessage((enabled) => !enabled)

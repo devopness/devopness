@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, memo } from 'react'
 
-import Tooltip from '../../components/Tooltip'
+import { Tooltip } from '@devopness/ui-react'
+
 import { Container } from './styled'
 import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 

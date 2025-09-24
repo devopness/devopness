@@ -2,11 +2,11 @@ import React from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 
+import { Button } from '@devopness/ui-react'
 import type { NavigateFn } from '@reach/router'
 import path from 'path'
 
 import { ButtonsGrid } from './styled'
-import Button, { ButtonType } from 'src/components/Button'
 import { Text, Container, Loading } from 'src/components/Forms'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
@@ -81,14 +81,14 @@ function UnarchiveForm({ navigate }: UnarchiveFormProps) {
               onClick={() =>
                 navigate(location.state?.previous_pathname ?? '..')
               }
-              buttonType={ButtonType.OutlinedSecondary}
+              buttonType="outlinedSecondary"
             >
               Cancel
             </Button>
             <Button
               key="submit"
               type="submit"
-              buttonType={ButtonType.OutlinedSecondary}
+              buttonType="outlinedSecondary"
               color="#FFFFFF"
               backgroundColor="#FF6666"
               borderColor="#FFFFFF"

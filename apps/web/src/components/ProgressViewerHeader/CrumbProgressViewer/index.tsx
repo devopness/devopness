@@ -16,9 +16,8 @@ import {
 } from './styled'
 import NavigationLink from 'src/components/NavigationLink'
 
-import { ArrowHead } from '@devopness/ui-react'
+import { ArrowHead, Tooltip } from '@devopness/ui-react'
 
-import Tooltip from 'src/components/Tooltip'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'

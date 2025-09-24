@@ -8,17 +8,16 @@ import React, {
 import type { Row, Column, RowOriginalProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { Tooltip, Button } from '@devopness/ui-react'
 
 import ProgressViewerDrawer from './ProgressViewerDrawer'
 import { FlexContainer, DrawerContainer } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
 import NavigationLink from 'src/components/NavigationLink'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import TimerCounter from 'src/components/TimerCounter'
-import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import {
@@ -547,7 +546,7 @@ function ProgressViewerTable({
                 typeSize="medium"
                 icon={data.row.isExpanded ? 'arrowUp' : 'arrowDown'}
                 revertOrientation
-                buttonType={ButtonType.OutlinedAuxiliary}
+                buttonType="outlinedAuxiliary"
                 onClick={() => {
                   data.row.toggleRowExpanded()
                 }}

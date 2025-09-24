@@ -1,6 +1,7 @@
 import React from 'react'
 
-import Button from 'src/components/Button'
+import { Button } from '@devopness/ui-react'
+
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'

@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react'
 import type { Column } from 'react-table'
 
+import { Tooltip, Button } from '@devopness/ui-react'
+
 import { StyledTooltipTextWrapper } from './styled'
 import type {
   ResourceSummaryTableProps,
@@ -8,13 +10,11 @@ import type {
   TableData,
 } from './types'
 import TableWrapper from 'src/common/TableWrapper'
-import Button, { ButtonType } from 'src/components/Button'
 import NavigationLink from 'src/components/NavigationLink'
 import { ActionButtons } from 'src/components/SubMenu'
 import Table from 'src/components/Table'
 import type LoadingTable from 'src/components/Table/Loading'
 import { RowVariation } from 'src/components/Table/Loading'
-import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -200,7 +200,7 @@ function ResourceSummaryTable({
               <Button
                 type="button"
                 typeSize="medium"
-                buttonType={ButtonType.OutlinedSecondary}
+                buttonType="outlinedSecondary"
                 onClick={() => {
                   navigateCallback('invitations', row.original)
                 }}
@@ -227,7 +227,7 @@ function ResourceSummaryTable({
                 noPadding
                 typeSize="medium"
                 icon="delete"
-                buttonType={ButtonType.Borderless}
+                buttonType="borderless"
                 color={getColor('red.500')}
                 onClick={() => navigateCallback('reject', row.original)}
                 iconSize={ACTION_ICON_SIZE}
@@ -243,7 +243,7 @@ function ResourceSummaryTable({
               >
                 <Button
                   type="button"
-                  buttonType={ButtonType.OutlinedSecondary}
+                  buttonType="outlinedSecondary"
                   color={getColor('purple.800')}
                   iconSize={ACTION_ICON_SIZE}
                   typeSize="medium"
@@ -291,7 +291,7 @@ function ResourceSummaryTable({
                   noPadding
                   typeSize="medium"
                   icon="delete"
-                  buttonType={ButtonType.Borderless}
+                  buttonType="borderless"
                   color={getColor('red.500')}
                   onClick={() => navigateCallback('remove', row.original)}
                   iconSize={ACTION_ICON_SIZE}
@@ -314,7 +314,7 @@ function ResourceSummaryTable({
                   noPadding
                   typeSize="medium"
                   icon="unlink"
-                  buttonType={ButtonType.Borderless}
+                  buttonType="borderless"
                   color={getColor('red.500')}
                   onClick={() => navigateCallback('unlink', row.original)}
                   iconSize={ACTION_ICON_SIZE}

@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react'
 
+import { Tooltip } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import Status from 'src/components/Status'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeToColor,

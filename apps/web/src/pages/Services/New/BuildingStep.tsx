@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { LoadStarship } from '@devopness/ui-react'
+import { LoadStarship, Label } from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
 
-import { Label, Select, Text } from 'src/components/Forms'
+import { Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 

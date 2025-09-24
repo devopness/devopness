@@ -2,10 +2,12 @@ import React, { useEffect } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { Label } from '@devopness/ui-react'
+
 import { addSubnetImage } from '.'
 import { Img } from './styled'
 import type { OptionProps } from 'src/components/Forms'
-import { Select, Text, Label, Illustration } from 'src/components/Forms'
+import { Select, Text, Illustration } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'

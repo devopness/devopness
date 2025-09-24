@@ -1,11 +1,11 @@
 import React from 'react'
 
+import { Button } from '@devopness/ui-react'
 import type { ComponentStory } from '@storybook/react'
 import type { OptionsObject } from 'notistack'
 import { SnackbarProvider, useSnackbar } from 'notistack'
 
 import { IconContainer } from './styled'
-import Button from 'src/components/Button'
 import iconLoader from 'src/helpers/iconLoader'
 
 function ToastButton(props: {

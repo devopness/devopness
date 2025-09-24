@@ -8,7 +8,8 @@ import type {
 } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Alert } from '@devopness/ui-react'
+import { Alert, Button } from '@devopness/ui-react'
+import type { ButtonProps } from '@devopness/ui-react'
 import Step from '@material-ui/core/Step'
 import Typography from '@material-ui/core/Typography'
 import clsx from 'clsx'
@@ -26,8 +27,6 @@ import {
   useStylesStep,
   WrapperButton,
 } from './styled'
-import type { ButtonProps } from 'src/components/Button'
-import Button from 'src/components/Button'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import useFormError from 'src/hooks/useFormError'

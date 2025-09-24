@@ -1,11 +1,11 @@
 import React from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Tooltip } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
 
 import NavigationLink from 'src/components/NavigationLink'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import Tooltip from 'src/components/Tooltip'
 import { DetailsContent } from 'src/components/ViewDetails'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import type {

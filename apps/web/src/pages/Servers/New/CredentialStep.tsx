@@ -3,6 +3,7 @@ import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { Label } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useParams } from '@reach/router'
 
@@ -10,7 +11,7 @@ import type { ProvisionSettingsStepFormData } from './Forms/ProviderProvisionSet
 import { Img } from './styled'
 import addServerImage from 'src/assets/images/add-server-image.png'
 import type { OptionProps } from 'src/components/Forms'
-import { Text, Label, Select, Illustration } from 'src/components/Forms'
+import { Text, Select, Illustration } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import {
   resourceTypeHumanReadable as label,

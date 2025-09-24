@@ -3,11 +3,12 @@ import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { Label } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import type { EditServerParams } from '.'
 import type { OptionProps } from 'src/components/Forms'
-import { Input, Label, Select, Text } from 'src/components/Forms'
+import { Input, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'

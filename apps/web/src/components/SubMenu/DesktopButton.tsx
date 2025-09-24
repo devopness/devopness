@@ -1,15 +1,11 @@
 import { forwardRef } from 'react'
 
-import { FlexContainer } from '@devopness/ui-react'
+import { FlexContainer, Tooltip } from '@devopness/ui-react'
 import { Divider } from '@material-ui/core'
 
 import { ActionButtons, CrudButtons, SubMenuButtons } from '.'
 import type { SubmenuButtonsProps, SubMenuProps } from '.'
 import { ButtonsWrapperDesktop, HelpButtonWrapper } from './styled'
-// eslint-disable-next-line no-restricted-imports
-import { ButtonType } from 'src/components/Button'
-// eslint-disable-next-line no-restricted-imports
-import Tooltip from 'src/components/Tooltip'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
@@ -71,7 +67,7 @@ export const DesktopButtons = forwardRef<HTMLDivElement, ButtonDesktopProps>(
               size={28}
               color={getColor('purple.800')}
               onClick={handleClick}
-              buttonType={ButtonType.Borderless}
+              buttonType="borderless"
             />
           </Tooltip>
         </FlexContainer>

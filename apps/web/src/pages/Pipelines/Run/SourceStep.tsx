@@ -3,6 +3,7 @@ import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Label } from '@devopness/ui-react'
 import branchStepImage from 'assets/images/deploy_application.png'
 
 import { Img } from './styled'
@@ -11,7 +12,6 @@ import type { OptionProps } from 'src/components/Forms'
 import {
   Input,
   Illustration,
-  Label,
   Select,
   SelectCustom,
   Text,

@@ -6,9 +6,9 @@ import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import type { SubmitHandler } from 'react-hook-form'
 
+import { Button } from '@devopness/ui-react'
 import type { Meta, Story } from '@storybook/react'
 
-import Button from '../Button'
 import { Radio } from './index'
 
 export default {

@@ -1,8 +1,8 @@
 import React, { Fragment, memo } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Tooltip } from '@devopness/ui-react'
 
-import Tooltip from '../../components/Tooltip'
 import type { IconType } from '../../helpers/iconLoader'
 import iconLoader from '../../helpers/iconLoader'
 import { getColor } from '../../helpers/theme'

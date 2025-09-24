@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 
-import Button, { ButtonType } from 'src/components/Button'
+import { Button } from '@devopness/ui-react'
+
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'
@@ -76,7 +77,7 @@ function ToggleContentButton({
     <Button
       type="button"
       typeSize="auto"
-      buttonType={ButtonType.Borderless}
+      buttonType="borderless"
       noPadding
       {...props}
       icon={buttonIcon}

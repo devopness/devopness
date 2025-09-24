@@ -2,7 +2,6 @@ import React from 'react'
 
 import type { PopoverProps as MaterialPopoverProps } from '@material-ui/core'
 
-import { ButtonType } from '../Button'
 import { Container, Footer, Header, Title } from './styled'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { IconLoader } from 'src/helpers/iconLoader'
@@ -37,7 +36,7 @@ function Popover({
       >
         {title ? <Title data-testid="popover-title">{title}</Title> : <></>}
         <IconLoader
-          buttonType={ButtonType.Borderless}
+          buttonType="borderless"
           accessorName="close"
           size={14}
           onClick={() => props.onClose && props.onClose({}, 'backdropClick')}

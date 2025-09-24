@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import Button, { ButtonType } from 'src/components/Button'
+import { Button } from '@devopness/ui-react'
+
 import { Text, Label, Input, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
@@ -197,7 +198,7 @@ function WorkingDirectoryStep({
               borderColor: getColor('slate.300'),
               backgroundColor: getColor('gray.200'),
             }}
-            buttonType={ButtonType.OutlinedAuxiliary}
+            buttonType="outlinedAuxiliary"
             onClick={() => {
               setIsApplicationEditReadOnly((enabled) => !enabled)
               setShowApplicationEditWarningMessage((enabled) => !enabled)

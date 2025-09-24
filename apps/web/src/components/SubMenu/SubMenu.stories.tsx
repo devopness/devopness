@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
 import SubMenu, { SubMenuButtonType } from './'
-import { ButtonType } from 'src/components/Button'
 
 const Default: StoryObj<Parameters<typeof SubMenu>[0]> = {}
 
@@ -17,7 +16,7 @@ export default {
         typeAction: SubMenuButtonType.NavigationLink,
         label: 'SSL Certificates',
         icon: 'lock',
-        buttonType: ButtonType.OutlinedAuxiliary,
+        buttonType: 'outlinedAuxiliary',
         disabled: false,
       },
     ],

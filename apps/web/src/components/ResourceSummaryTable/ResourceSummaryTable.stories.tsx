@@ -1,12 +1,12 @@
 import React from 'react'
 
+import { Tooltip } from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { ResourceSummaryTable } from './'
 import NavigationLink from 'src/components/NavigationLink'
 import { SourceAndHash } from 'src/components/SourceAndHash'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import Tooltip from 'src/components/Tooltip'
 import iconLoader from 'src/helpers/iconLoader'
 import { formatDateTime } from 'src/utils/timeFormatters'
 

@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { CopyToClipboard } from '@devopness/ui-react'
+import { CopyToClipboard, Tooltip } from '@devopness/ui-react'
 import uniqueId from 'lodash/uniqueId'
 
 import {
@@ -14,7 +14,6 @@ import {
 } from './styled'
 import NavigationLink from 'src/components/NavigationLink'
 import { ToggleContent } from 'src/components/ToggleContent'
-import Tooltip from 'src/components/Tooltip'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { IconType as Icon } from 'src/helpers/iconLoader'

@@ -5,11 +5,9 @@ import isCidr from 'is-cidr'
 import { contains, parse } from 'cidr-tools'
 // @ts-ignore - This package is not typed
 import { stringifyIp } from 'ip-bigint'
+import { Label, ErrorMessage } from '@devopness/ui-react'
 
-import { Label } from '../../'
 import { Container, InputText } from '../styled'
-
-import { ErrorMessage } from '@devopness/ui-react'
 
 import type { InputProps } from '..'
 

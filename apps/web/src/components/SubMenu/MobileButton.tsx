@@ -5,6 +5,7 @@ import {
   AccordionExpand,
   FlexContainer,
   PopoverPopupState,
+  Tooltip,
 } from '@devopness/ui-react'
 
 import { GenericSubmenuButton, SubMenuIndividualButton, ThreeDots } from '.'
@@ -21,8 +22,6 @@ import {
   PopoverContainerMobile,
   HelpButtonWrapper,
 } from './styled'
-import { ButtonType } from 'src/components/Button'
-import Tooltip from 'src/components/Tooltip'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
@@ -59,7 +58,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
             label="Deploy"
             url={navigateUrl('deploy')}
             {...actions.deploy}
-            buttonType={ButtonType.Primary}
+            buttonType="Default"
           />
         )
       }
@@ -72,7 +71,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
               label="Actions"
               url={navigateUrl('actions')}
               {...actions.actions}
-              buttonType={ButtonType.OutlinedSecondary}
+              buttonType="Default"
             />
           )
         } else {
@@ -108,7 +107,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
             label={`Add ${actions.add.resourceTypeHumanReadable}`}
             url={navigateUrl('add')}
             {...actions.add}
-            buttonType={ButtonType.Primary}
+            buttonType="Default"
           />
         )
       }
@@ -175,7 +174,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
             {...crud.edit}
             noPadding
             icon="edit"
-            buttonType={ButtonType.Borderless}
+            buttonType="borderless"
             color={getColor('blue.800')}
             iconSize={18}
             style={{
@@ -194,7 +193,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
             {...crud.remove}
             noPadding
             icon="delete"
-            buttonType={ButtonType.Borderless}
+            buttonType="borderless"
             color={getColor('red.500')}
             iconSize={18}
             style={{
@@ -213,7 +212,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
             {...crud.revoke}
             noPadding
             icon="delete"
-            buttonType={ButtonType.Borderless}
+            buttonType="borderless"
             color={getColor('red.500')}
             iconSize={18}
             style={{
@@ -250,7 +249,7 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
                       size={18}
                       color={getColor('purple.800')}
                       onClick={handleClick}
-                      buttonType={ButtonType.Borderless}
+                      buttonType="borderless"
                     />
                   </Tooltip>
                   <span

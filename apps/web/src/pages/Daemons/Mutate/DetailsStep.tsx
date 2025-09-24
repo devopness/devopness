@@ -1,8 +1,10 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { Label } from '@devopness/ui-react'
+
 import { Row, RowItem } from './styled'
-import { Text, Label, Input, Select } from 'src/components/Forms'
+import { Text, Input, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'

@@ -1,11 +1,11 @@
 import React, { useMemo, useState, useEffect } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext, useWatch } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 
+import { Button } from '@devopness/ui-react'
 import { Redirect } from '@reach/router'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
-import Button, { ButtonType } from 'src/components/Button'
 import type { OptionProps } from 'src/components/Forms'
 import { Text, Input, Label, Select, Loading } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
@@ -352,7 +352,7 @@ function RepositoryStep({
               borderColor: getColor('slate.300'),
               backgroundColor: getColor('gray.200'),
             }}
-            buttonType={ButtonType.OutlinedAuxiliary}
+            buttonType="outlinedAuxiliary"
             onClick={() => {
               setIsSourceProviderFieldReadOnly(false)
               setShowSourceProviderEditWarningMessage(true)
@@ -423,7 +423,7 @@ function RepositoryStep({
               borderColor: getColor('slate.300'),
               backgroundColor: getColor('gray.200'),
             }}
-            buttonType={ButtonType.OutlinedAuxiliary}
+            buttonType="outlinedAuxiliary"
             onClick={() => {
               setIsSourceProviderFieldReadOnly(false)
               setShowSourceProviderEditWarningMessage(true)
@@ -527,7 +527,7 @@ function RepositoryStep({
               borderColor: getColor('slate.300'),
               backgroundColor: getColor('gray.200'),
             }}
-            buttonType={ButtonType.OutlinedAuxiliary}
+            buttonType="outlinedAuxiliary"
             onClick={() => {
               setIsSourceProviderFieldReadOnly(false)
               setShowSourceProviderEditWarningMessage(true)

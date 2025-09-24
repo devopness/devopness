@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { Label } from '@devopness/ui-react'
+
 import { addSubnetImage } from '.'
 import { Img } from './styled'
 import type { OptionProps } from 'src/components/Forms'
-import { Select, Label, Text, Illustration } from 'src/components/Forms'
+import { Select, Text, Illustration } from 'src/components/Forms'
 
 type RegionStepProps = {
   inputs: {

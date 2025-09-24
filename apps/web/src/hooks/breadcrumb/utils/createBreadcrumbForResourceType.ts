@@ -1,4 +1,3 @@
-import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
@@ -217,7 +216,7 @@ function createBreadcrumbForResourceType(
               ? [
                   {
                     label: 'deployments',
-                    buttonType: ButtonType.OutlinedSecondary,
+                    buttonType: 'outlinedSecondary',
                     typeAction: SubMenuButtonType.NavigationLink,
                     url: joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
@@ -367,7 +366,7 @@ function createBreadcrumbForResourceType(
                     label: 'target actions',
                     borderColor: getColor('purple.800'),
                     color: getColor('purple.800'),
-                    buttonType: ButtonType.OutlinedAuxiliary,
+                    buttonType: 'outlinedAuxiliary',
                     typeAction: SubMenuButtonType.NavigationLink,
                     url: joinPaths([
                       location.pathname as '/projects/:id/environments/:id/:resourceType/:id/actions',

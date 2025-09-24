@@ -1,10 +1,7 @@
 import React from 'react'
 
-import { iconLoader } from '@devopness/ui-react'
-import type { Icon } from '@devopness/ui-react'
-
-import Button from 'src/components/Button'
-import type { ButtonType } from 'src/components/Button'
+import { iconLoader, Button } from '@devopness/ui-react'
+import type { Icon, ButtonProps } from '@devopness/ui-react'
 
 type IconLoaderProps = {
   id?: string
@@ -16,7 +13,7 @@ type IconLoaderProps = {
   text?: string
   children?: React.ReactNode
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
-  buttonType?: ButtonType
+  buttonType?: ButtonProps['buttonType']
 }
 
 function IconLoader({

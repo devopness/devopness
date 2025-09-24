@@ -2,16 +2,11 @@ import React, { useMemo } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { Label } from '@devopness/ui-react'
 import { useStaticEnvironment } from '@hooks/static'
 
 import { Img } from './styled'
-import {
-  Text,
-  Illustration,
-  Label,
-  Input,
-  TextArea,
-} from 'src/components/Forms'
+import { Text, Illustration, Input, TextArea } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'

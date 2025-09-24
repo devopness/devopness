@@ -1,6 +1,7 @@
 import React from 'react'
 
-import Button, { ButtonType } from 'src/components/Button'
+import { Button } from '@devopness/ui-react'
+
 import NavigationLink from 'src/components/NavigationLink'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
@@ -33,7 +34,7 @@ function AddResourceButton(props: {
         noMargin
         noPadding
         typeSize="medium"
-        buttonType={ButtonType.Borderless}
+        buttonType="borderless"
         color={getColor('purple.800')}
         style={{
           alignItems: 'start',

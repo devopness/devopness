@@ -2,10 +2,11 @@ import React, { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { Label } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import type { ProvisionSettingsStepFormData } from './ProviderProvisionSettingsForm'
-import { Input, Label, Text } from 'src/components/Forms'
+import { Input, Text } from 'src/components/Forms'
 import type { RouteParams } from 'src/constants/routes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { StepDetails } from 'src/pages/Servers/New'

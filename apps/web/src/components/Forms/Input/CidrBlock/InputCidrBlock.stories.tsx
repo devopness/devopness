@@ -3,10 +3,11 @@ import React from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import type { LabelProps } from '@devopness/ui-react'
+import { Label } from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { InputCidrBlock } from '.'
-import { Container, Label } from 'src/components/Forms'
+import { Container } from 'src/components/Forms'
 
 function FormWrapper({ children }: { children: React.ReactNode }) {
   const methods = useForm({

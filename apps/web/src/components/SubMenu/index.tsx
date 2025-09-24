@@ -1,7 +1,7 @@
 import React, { Fragment, useMemo } from 'react'
 
-import type { DropdownOption } from '@devopness/ui-react'
-import { Dropdown, Link } from '@devopness/ui-react'
+import type { DropdownOption, ButtonProps } from '@devopness/ui-react'
+import { Dropdown, Link, Tooltip, Button } from '@devopness/ui-react'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { navigate, useNavigate } from '@reach/router'
 import { types } from 'util'
@@ -17,12 +17,9 @@ import {
   ContainerIcon,
   DropdownSubmenuActions,
 } from './styled'
-import type { ButtonProps } from 'src/components/Button'
-import Button, { ButtonType } from 'src/components/Button'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Popover } from 'src/components/Popover'
-import Tooltip from 'src/components/Tooltip'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { getColor } from 'src/helpers/theme'
@@ -336,7 +333,7 @@ function ActionButtons({
         label="deploy"
         url={navigateUrl('deploy')}
         {...navigateButtons.deploy}
-        buttonType={ButtonType.Primary}
+        buttonType="Default"
       />
       <GenericSubmenuButton
         label="actions"
@@ -346,7 +343,7 @@ function ActionButtons({
           !!navigateButtons.actions?.enable &&
           !isDefined(navigateButtons.actions?.operations)
         }
-        buttonType={ButtonType.OutlinedSecondary}
+        buttonType="outlinedSecondary"
       />
       {isDefined(navigateButtons.actions) &&
         navigateButtons.actions.enable &&
@@ -371,7 +368,7 @@ function ActionButtons({
               }}
               buttonProps={{
                 revertOrientation: true,
-                buttonType: ButtonType.OutlinedSecondary,
+                buttonType: 'outlinedSecondary',
                 disabled:
                   isDefined(navigateButtons.actions.errors) ||
                   Object.keys(navigateButtons.actions).length === 0,
@@ -410,7 +407,7 @@ function ActionButtons({
         label={`add ${resourceTypeHumanReadable ?? ''}`}
         url={navigateUrl('add')}
         {...addProps}
-        buttonType={ButtonType.Primary}
+        buttonType="Default"
       />
     </div>
   )
@@ -452,7 +449,7 @@ function CrudButtons({
             buttonProps={{
               revertOrientation: true,
               noPadding: true,
-              buttonType: ButtonType.Borderless,
+              buttonType: 'borderless',
               icon: 'config',
               color: getColor('blue.800'),
               disabled:
@@ -510,7 +507,7 @@ function CrudButtons({
         noPadding
         icon="edit"
         iconColor={getColor('blue.800')}
-        buttonType={ButtonType.Borderless}
+        buttonType="borderless"
         color={getColor('blue.800')}
         iconSize={SUBMENU_ICON_SIZE}
       />
@@ -520,7 +517,7 @@ function CrudButtons({
         {...navigateButtons.remove}
         noPadding
         icon="delete"
-        buttonType={ButtonType.Borderless}
+        buttonType="borderless"
         color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
       />
@@ -530,7 +527,7 @@ function CrudButtons({
         {...navigateButtons.revoke}
         noPadding
         icon="delete"
-        buttonType={ButtonType.Borderless}
+        buttonType="borderless"
         color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
       />

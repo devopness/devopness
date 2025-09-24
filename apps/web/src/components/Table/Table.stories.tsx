@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import type { Column, RowOriginalProps } from 'react-table'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Tooltip, Button } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react'
 import styled from 'styled-components'
 
@@ -10,10 +11,8 @@ import Table from './'
 import CellWrapper from './CellWrapper'
 import LoadingTable, { RowVariation } from './Loading'
 import { HeadCheckbox, RowCheckbox } from './TableCheckbox.stories'
-import Button, { ButtonType } from 'src/components/Button'
 import Container from 'src/components/Forms/Container'
 import Status from 'src/components/Status'
-import Tooltip from 'src/components/Tooltip'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type { IconType } from 'src/helpers/iconLoader'
@@ -542,7 +541,7 @@ const columnsWithSteps: Column<WithStepsTableData>[] = [
             type="button"
             typeSize="medium"
             icon={rowIsExpandedIcon}
-            buttonType={ButtonType.OutlinedAuxiliary}
+            buttonType="outlinedAuxiliary"
             onClick={() => data.row.toggleRowExpanded()}
             revertOrientation
           >

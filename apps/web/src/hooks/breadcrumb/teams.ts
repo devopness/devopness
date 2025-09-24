@@ -1,6 +1,5 @@
 import type { BreadcrumbGenerator } from '.'
 import { navigateTo } from '.'
-import { ButtonType } from 'src/components/Button'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import {
   resourceTypePluralToHumanReadablePlural,
@@ -116,7 +115,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             color: getColor('purple.800'),
             label: TeamBreadcrumbLabels.Invitations.toLowerCase(),
-            buttonType: ButtonType.OutlinedAuxiliary,
+            buttonType: 'outlinedAuxiliary',
             typeAction: SubMenuButtonType.NavigationLink,
             borderColor: getColor('purple.800'),
             url: joinPaths([
@@ -127,7 +126,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             color: getColor('white'),
             label: TeamBreadcrumbLabels.Members,
-            buttonType: ButtonType.OutlinedAuxiliary,
+            buttonType: 'outlinedAuxiliary',
             typeAction: SubMenuButtonType.NavigationLink,
             backgroundColor: getColor('purple.800'),
             borderColor: getColor('purple.800'),
@@ -205,7 +204,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             color: getColor('white'),
             label: TeamBreadcrumbLabels.InviteMember,
-            buttonType: ButtonType.OutlinedAuxiliary,
+            buttonType: 'outlinedAuxiliary',
             typeAction: SubMenuButtonType.NavigationLink,
             backgroundColor: getColor('purple.800'),
             borderColor: getColor('purple.800'),
@@ -606,7 +605,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             color: getColor('white'),
             label: TeamBreadcrumbLabels.InviteMember,
-            buttonType: ButtonType.OutlinedAuxiliary,
+            buttonType: 'outlinedAuxiliary',
             typeAction: SubMenuButtonType.NavigationLink,
             backgroundColor: getColor('purple.800'),
             borderColor: getColor('purple.800'),
