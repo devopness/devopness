@@ -102,7 +102,7 @@
     "@types/storybook__react": "^5.2.1",
     "@types/styled-components": "^5.1.9",
     "@typescript-eslint/eslint-plugin": "^8.44.0",
-    "@typescript-eslint/parser": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.1",
     "buffer": "^6.0.3",
     "eslint": "^9.35.0",
     "eslint-config-airbnb": "^19.0.4",
