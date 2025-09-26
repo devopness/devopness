@@ -2,9 +2,10 @@ import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Input } from '@devopness/ui-react'
 
 import type { OptionProps } from 'src/components/Forms'
-import { Input, Label, Select, Text, TextArea } from 'src/components/Forms'
+import { Label, Select, Text, TextArea } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useVariable } from 'src/services/hooks/variables'
 import { isDefined } from 'src/utils/type-guards'
@@ -75,7 +76,7 @@ function DetailsStep({
         key="key"
         name="key"
         error={formState.errors?.key}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={variable?.key}

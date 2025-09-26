@@ -1,9 +1,9 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 
-import { Input, Text, TextArea } from 'src/components/Forms'
+import { Text, TextArea } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useRole from 'src/services/hooks/role'
 
@@ -35,7 +35,7 @@ function DetailsStep({ role }: DetailsStepProps) {
         key="name"
         name="name"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={role?.name}

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { Alert } from '@devopness/ui-react'
+import { Alert, Input } from '@devopness/ui-react'
 
 import ProjectHeader from '../New/ProjectHeader'
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
-import { Label, Input, Container, Button } from 'src/components/Forms'
+import { Label, Container, Button } from 'src/components/Forms'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -102,7 +102,7 @@ function EditProjects({ projectId }: EditProjectsProps) {
           disabled={isUpdating || isValidating}
           error={formState.errors?.name}
           defaultValue={project?.name}
-          inputref={register({
+          ref={register({
             required: true,
           })}
         />

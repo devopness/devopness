@@ -2,9 +2,9 @@ import React, { useMemo, useState } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Button } from '@devopness/ui-react'
+import { Button, Input } from '@devopness/ui-react'
 
-import { Text, Label, Input, Select } from 'src/components/Forms'
+import { Text, Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from 'src/components/NavigationLink'
@@ -264,7 +264,7 @@ function WorkingDirectoryStep({
             name="working_directory"
             placeholder={isDefined(application) ? 'app' : '/app'}
             error={formState.errors?.working_directory}
-            inputref={register({
+            ref={register({
               required: !isDefined(application),
             })}
             defaultValue={daemon?.working_directory ?? ''}

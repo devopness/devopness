@@ -2,11 +2,11 @@ import React, { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import type { ProvisionSettingsStepFormData } from './ProviderProvisionSettingsForm'
-import { Input, Text } from 'src/components/Forms'
+import { Text } from 'src/components/Forms'
 import type { RouteParams } from 'src/constants/routes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { StepDetails } from 'src/pages/Servers/New'
@@ -72,7 +72,7 @@ function SelfHostedForm() {
         type="text"
         name="ip_address"
         error={formState.errors?.ip_address}
-        inputref={register({
+        ref={register({
           required: true,
         })}
       />
@@ -89,7 +89,7 @@ function SelfHostedForm() {
         name="ssh_port"
         defaultValue={DEFAULT_SSH_PORT}
         error={formState.errors?.ssh_port}
-        inputref={register({
+        ref={register({
           required: true,
         })}
       />

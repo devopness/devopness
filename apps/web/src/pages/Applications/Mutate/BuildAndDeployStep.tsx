@@ -3,10 +3,11 @@ import type { NestedValue } from 'react-hook-form'
 import { useFormContext, Controller } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Input } from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
 
 import type { StackStepFormData } from './StackStep'
-import { Input, Text, Label } from 'src/components/Forms'
+import { Text, Label } from 'src/components/Forms'
 import { Autocomplete } from 'src/components/Forms/Input/Autocomplete'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import type { OptionProps } from 'src/components/Forms/Select'
@@ -262,7 +263,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         name="root_directory"
         error={formState.errors?.root_directory}
         defaultValue={application?.root_directory}
-        inputref={register({
+        ref={register({
           required: false,
         })}
       />

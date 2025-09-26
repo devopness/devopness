@@ -2,9 +2,10 @@ import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { NestedValue } from 'react-hook-form'
 
+import { Input } from '@devopness/ui-react'
 import type { useStaticResource } from '@hooks/static'
 
-import { Text, Input, Select, Label } from 'src/components/Forms'
+import { Text, Select, Label } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -101,7 +102,7 @@ function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
             : 'www.my-awesome-application.com'
         }
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={virtualHost?.name}

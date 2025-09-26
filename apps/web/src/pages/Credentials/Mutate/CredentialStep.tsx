@@ -3,10 +3,11 @@ import type { UseFormMethods } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Input } from '@devopness/ui-react'
 import path from 'path'
 
 import type { ProviderStepFormData } from './ProviderStep'
-import { Text, Input } from 'src/components/Forms'
+import { Text } from 'src/components/Forms'
 import DynamicField from 'src/components/Forms/DynamicField'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from 'src/components/NavigationLink'
@@ -244,7 +245,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
               sensitive={sensitive}
               form={genericFormMethods}
               error={genericFormMethods.errors[name]}
-              label={{
+              labelProps={{
                 value: name_human_readable,
               }}
               placeholder={placeholder}
@@ -260,14 +261,14 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
         - For existing credentials (editing mode), keeps the original name
       */}
       <Input
-        label={{
+        labelProps={{
           value: 'Name',
           helpValue: 'A name to easily identify your credential',
         }}
         key={defaultCredentialName}
         name="name"
         type="text"
-        inputref={formMethods.register({
+        ref={formMethods.register({
           required: true,
         })}
         error={formMethods.errors?.name}

@@ -1,10 +1,10 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { FlexContainer, CheckBox } from '@devopness/ui-react'
+import { FlexContainer, CheckBox, Input } from '@devopness/ui-react'
 
 import { Paragraph } from 'src/components/FormCheckbox/style'
-import { Text, Label, Input } from 'src/components/Forms'
+import { Text, Label } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -80,7 +80,7 @@ function ConfirmationStep({
           <Input
             name={resourceNameInputKey}
             type="text"
-            inputref={register({
+            ref={register({
               required: true,
               validate: (value) =>
                 value === resource.name || resourceNameErrorMsg,

@@ -3,11 +3,11 @@ import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
+import { Input } from '@devopness/ui-react'
 import { useStaticNetworkRules } from '@hooks/static'
 
 import type { OptionProps } from 'src/components/Forms'
 import { Select, Text, Label } from 'src/components/Forms'
-import Input from 'src/components/Forms/Input'
 import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -127,7 +127,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
         key="name"
         name="name"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         placeholder={textDefinitions.name.placeholder}
@@ -194,7 +194,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             key="cidr_block"
             name="cidr_block"
             placeholder="10.108.0.0/20"
-            inputref={register({
+            ref={register({
               required: true,
             })}
             minCidrSuffix={0}
@@ -217,7 +217,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             defaultValue={
               networkRule?.port ?? protocol?.value.defaults.port ?? undefined
             }
-            inputref={register({
+            ref={register({
               required: true,
             })}
           />

@@ -39,7 +39,7 @@ Default.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: {
+  labelProps: {
     value: 'Default',
   },
   validation: {
@@ -54,7 +54,7 @@ TextInput.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: {
+  labelProps: {
     value: 'Text Input',
   },
   validation: {
@@ -69,7 +69,7 @@ NumberInput.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: {
+  labelProps: {
     value: 'Number Input',
   },
   validation: {
@@ -84,7 +84,7 @@ TextArea.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: {
+  labelProps: {
     value: 'TextArea field',
   },
   validation: {
@@ -99,7 +99,7 @@ Boolean.args = {
   defaultValue: null,
   form: {} as UseFormMethods,
   name: 'Story',
-  label: {
+  labelProps: {
     value: 'Boolean field',
   },
   validation: {

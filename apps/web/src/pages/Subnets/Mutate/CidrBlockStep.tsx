@@ -1,9 +1,11 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
+import { Input } from '@devopness/ui-react'
+
 import { addSubnetImage } from '.'
 import { Img } from './styled'
-import { Text, Label, Illustration, Input } from 'src/components/Forms'
+import { Text, Label, Illustration } from 'src/components/Forms'
 import { textDefinitions } from 'src/utils/text-definitions'
 
 type CidrBlockStepFormData = {
@@ -34,7 +36,7 @@ function CidrBlockStep() {
         name="cidr_block"
         placeholder={textDefinitions.cidrBlockPlaceholder}
         error={formState.errors?.cidr_block}
-        inputref={register({
+        ref={register({
           required: false,
         })}
       />

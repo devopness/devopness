@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { Alert, Label } from '@devopness/ui-react'
+import { Alert, Label, Input } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
-import { Text, Input, Container, Button } from 'src/components/Forms'
+import { Text, Container, Button } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
@@ -142,7 +142,7 @@ function EditTeam() {
             type="text"
             name="name"
             error={formState.errors?.name}
-            inputref={register({
+            ref={register({
               required: true,
             })}
           />

@@ -1,9 +1,8 @@
 import { useFormContext } from 'react-hook-form'
 
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 
 import { TokenHeader } from './TokenHeader'
-import { Input } from 'src/components/Forms'
 
 type FormValues = {
   name: string
@@ -28,7 +27,7 @@ function FormStep({ name }: FormValues) {
         name="name"
         type="text"
         error={errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
           validate: (value) => {
             if (value !== name) {

@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo } from 'react'
 
-import { Button, Alert } from '@devopness/ui-react'
+import { Button, Alert, Input } from '@devopness/ui-react'
 import type { RouteComponentProps } from '@reach/router'
 import path from 'path'
 
 import { FieldWrapper, Italic, MultipleFieldWrapper } from './styled'
-import { Text, Container, Input } from 'src/components/Forms'
+import { Text, Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -99,7 +99,7 @@ function SubscriptionDetails({
         }
       />
       <Input
-        label={{
+        labelProps={{
           value: 'Your plan name',
         }}
         value={subscription?.plan_name}
@@ -112,7 +112,7 @@ function SubscriptionDetails({
       <MultipleFieldWrapper>
         <FieldWrapper size={48}>
           <Input
-            label={{
+            labelProps={{
               value: 'Plan credit limit',
             }}
             value={subscriptionLimit}
@@ -125,7 +125,7 @@ function SubscriptionDetails({
         </FieldWrapper>
         <FieldWrapper size={48}>
           <Input
-            label={{
+            labelProps={{
               value: 'Your remaining credits',
             }}
             value={creditsRemaining}
@@ -156,7 +156,7 @@ function SubscriptionDetails({
         </FieldWrapper>
       </MultipleFieldWrapper>
       <Input
-        label={{
+        labelProps={{
           value: 'Expiration date',
           helpValue:
             'The date when your subscription cycle ends and your credits will be renewed according to your active subscription plan limits.',

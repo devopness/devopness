@@ -1,12 +1,12 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 
 import { addSubnetImage } from '.'
 import { Img } from './styled'
 import type { OptionProps } from 'src/components/Forms'
-import { Input, Text, Illustration, Select } from 'src/components/Forms'
+import { Text, Illustration, Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { textDefinitions } from 'src/utils/text-definitions'
 
@@ -38,7 +38,7 @@ function DetailsStep({ typeOptions }: DetailsStepProps) {
         name="name"
         placeholder="My subnet"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
       />

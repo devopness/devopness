@@ -2,10 +2,11 @@ import React from 'react'
 import type { Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
+import { Input } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 
 import type { OptionProps } from 'src/components/Forms'
-import { Label, Input, Text, Select } from 'src/components/Forms'
+import { Label, Text, Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import type { usePipeline } from 'src/services/hooks/pipeline'
@@ -122,7 +123,7 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
         type="text"
         name="name"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={pipeline?.name}
@@ -145,7 +146,7 @@ function DetailsStep({ pipeline, isEditRoute }: DetailsStepProps) {
         placeholder="0 (Unlimited), 1 (an action at a time) ... "
         error={formState.errors?.max_parallel_actions}
         defaultValue={pipeline?.max_parallel_actions}
-        inputref={register({
+        ref={register({
           validate: validateMaxParallelActions,
         })}
       />

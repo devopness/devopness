@@ -2,15 +2,11 @@ import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Input } from '@devopness/ui-react'
 
 import { addNetworkImage } from '.'
 import { Img } from './styled'
-import {
-  Input as InputRoot,
-  Text,
-  Label,
-  Illustration,
-} from 'src/components/Forms'
+import { Text, Label, Illustration } from 'src/components/Forms'
 import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { useNetwork } from 'src/services/hooks/network/network'
@@ -47,13 +43,13 @@ function DetailsStep({ inputSettings, network }: DetailsStepProps) {
         value={textDefinitions.input.name.label}
         helpValue={textDefinitions.editableName('network')}
       />
-      <InputRoot
+      <Input
         type="text"
         key="name"
         name="name"
         placeholder="my-network"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={network?.name}

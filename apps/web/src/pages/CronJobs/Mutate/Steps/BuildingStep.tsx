@@ -2,9 +2,9 @@ import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { Alert } from '@devopness/ui-react'
+import { Alert, Input } from '@devopness/ui-react'
 
-import { Input, Text, Label } from 'src/components/Forms'
+import { Text, Label } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import { textDefinitions } from 'src/utils/text-definitions'
@@ -62,7 +62,7 @@ function BuildingStep({
         name="name"
         placeholder="My cron job"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
       />
@@ -77,7 +77,7 @@ function BuildingStep({
         name="command"
         placeholder='echo "Painless DevOps to everyone!"'
         error={formState.errors?.command}
-        inputref={register({
+        ref={register({
           required: true,
         })}
       />

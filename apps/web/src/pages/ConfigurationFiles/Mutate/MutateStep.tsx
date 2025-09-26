@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { Text, TextArea, Label, Input } from 'src/components/Forms'
+import { Input } from '@devopness/ui-react'
+
+import { Text, TextArea, Label } from 'src/components/Forms'
 import {
   ToggleContentButton,
   WarningShowHiddenContent,
@@ -65,7 +67,7 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         name="key"
         placeholder="name.file"
         error={formState.errors?.key}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={file?.key}

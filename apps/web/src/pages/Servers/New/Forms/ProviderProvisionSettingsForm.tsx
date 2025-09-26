@@ -4,10 +4,11 @@ import { Controller, useFormContext } from 'react-hook-form'
 import type { MultiValue } from 'react-select'
 
 import type { SdkModels } from '@devopness/sdk-js'
+import { Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import { FieldWrapper, MultipleFieldWrapper } from '../styled'
-import { Input, Label, Select, Text } from 'src/components/Forms'
+import { Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
 import SelectCustom from 'src/components/Forms/SelectCustom'
@@ -435,7 +436,7 @@ function ProviderProvisionSettingsForm() {
         // added to the payload when a form is submitted.
         readOnly={!showDiskSizeInput || !minStorageSize}
         error={errors?.storage_size}
-        inputref={register({
+        ref={register({
           required: true,
           min: {
             value: minStorageSize,

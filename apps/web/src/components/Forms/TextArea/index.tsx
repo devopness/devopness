@@ -20,13 +20,13 @@ export interface TextAreaProps
   noResize?: boolean
   variant?: string
   ref?: any
-  label?: LabelProps
+  labelProps?: LabelProps
 }
 
 function TextArea(props: TextAreaProps): JSX.Element {
   return (
     <Container className={props.className}>
-      {!!props.label && <Label {...props.label} />}
+      {!!props.labelProps && <Label {...props.labelProps} />}
       <StyledTextarea
         type="text"
         hasError={Boolean(props.error)}

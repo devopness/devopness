@@ -1,9 +1,8 @@
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 
 import { TokenHeader } from './TokenHeader'
-import { Input } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
 import {
   formatAPITokenExpirationLabel,
@@ -56,7 +55,7 @@ function FormStep() {
         type="text"
         placeholder="My token"
         error={errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
       />

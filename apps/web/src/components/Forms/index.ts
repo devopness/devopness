@@ -3,7 +3,6 @@ import { Label } from '@devopness/ui-react'
 
 import Container from './Container'
 import Illustration from './Illustration'
-import Input from './Input'
 import Loading from './Loading'
 import type { OptionProps } from './Select'
 import Select from './Select'
@@ -14,7 +13,6 @@ import TextArea from './TextArea'
 
 export {
   Container,
-  Input,
   Select,
   Steppers,
   FormActionButton as Button,

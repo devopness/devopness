@@ -1,12 +1,11 @@
 import { useMemo } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import type { NewProjectAPITokenPageParams } from '.'
 import { TokenHeader } from './TokenHeader'
-import { Input } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
 import { useRoles } from 'src/services/hooks/roles'
 import int from 'src/utils/int'
@@ -87,7 +86,7 @@ function FormStep() {
         type="text"
         placeholder="Project X Token"
         error={errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
       />

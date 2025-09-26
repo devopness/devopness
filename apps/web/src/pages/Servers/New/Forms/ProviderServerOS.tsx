@@ -3,12 +3,12 @@ import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { getColor, getFont, getOpacity } from '@devopness/ui-react'
+import { getColor, getFont, getOpacity, Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 import type { OptionProps } from 'src/components/Forms'
-import { Input, Label, Select, Text } from 'src/components/Forms'
+import { Label, Select, Text } from 'src/components/Forms'
 import { DetailsContent } from 'src/components/ViewDetails'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
@@ -177,7 +177,7 @@ function ProviderServerOS() {
         type="text"
         name="name"
         error={formState.errors?.name ?? formState.errors?.hostname}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={defaultServerName}

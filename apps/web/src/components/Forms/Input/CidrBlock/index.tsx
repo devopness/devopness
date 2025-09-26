@@ -1,15 +1,14 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import isCidr from 'is-cidr'
+import { ErrorMessage, Label } from '@devopness/ui-react'
+import type { InputProps } from '@devopness/ui-react'
 import { contains, parse } from 'cidr-tools'
 // @ts-ignore - This package is not typed
 import { stringifyIp } from 'ip-bigint'
-import { Label, ErrorMessage } from '@devopness/ui-react'
+import isCidr from 'is-cidr'
 
 import { Container, InputText } from '../styled'
-
-import type { InputProps } from '..'
 
 type CidrBlockProps = InputProps & {
   parentNetwork?: string
@@ -38,7 +37,7 @@ function CidrBlock({
 
   return (
     <Container>
-      {props.label && <Label {...props.label} />}
+      {props.labelProps && <Label {...props.labelProps} />}
       <InputText
         data-testid={CIDR_BLOCK_TEST_ID}
         className="translate"

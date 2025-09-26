@@ -3,12 +3,12 @@ import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
 import type { EditServerParams } from '.'
 import type { OptionProps } from 'src/components/Forms'
-import { Input, Select, Text } from 'src/components/Forms'
+import { Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -227,7 +227,7 @@ function EditStep({ server }: EditStepProps) {
         name="hostname"
         type="text"
         error={errors?.hostname}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={server?.hostname}
@@ -242,7 +242,7 @@ function EditStep({ server }: EditStepProps) {
         name="ip_address"
         type="text"
         error={errors?.ip_address}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={server?.ip_address}
@@ -261,7 +261,7 @@ function EditStep({ server }: EditStepProps) {
         type="number"
         removeArrows
         error={errors?.ssh_port}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         readOnly={
@@ -291,7 +291,7 @@ function EditStep({ server }: EditStepProps) {
         }
         placeholder="0 (Unlimited), 1 (an action at a time) ... "
         error={errors?.max_parallel_actions}
-        inputref={register({
+        ref={register({
           validate: validateMaxParallelActions,
         })}
       />

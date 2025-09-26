@@ -3,10 +3,10 @@ import { Controller, useFormContext } from 'react-hook-form'
 import type { UnpackNestedValue, NestedValue } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { Button } from '@devopness/ui-react'
+import { Button, Input } from '@devopness/ui-react'
 
 import { RootDirectoryPrefix } from './styled'
-import { Input, Label, Select, Text } from 'src/components/Forms'
+import { Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from 'src/components/NavigationLink'
@@ -276,7 +276,7 @@ function ConfigurationStep({
               name="root_directory"
               placeholder="public"
               error={formState.errors?.root_directory}
-              inputref={register()}
+              ref={register()}
               disabled={!isDefined(formValues.application)}
               defaultValue={virtualHost?.root_directory ?? undefined}
             />
@@ -300,7 +300,7 @@ function ConfigurationStep({
           name="application_listen_address"
           placeholder="http://localhost:3000"
           error={formState.errors?.application_listen_address}
-          inputref={register()}
+          ref={register()}
           defaultValue={virtualHost?.application_listen_address ?? undefined}
         />
       </ConditionalComponent>

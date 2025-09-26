@@ -120,7 +120,7 @@ describe('DynamicField', () => {
         validation={{
           ...validation,
         }}
-        label={{
+        labelProps={{
           value: 'testing',
         }}
       />,

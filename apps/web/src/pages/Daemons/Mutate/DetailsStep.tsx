@@ -1,10 +1,10 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 
 import { Row, RowItem } from './styled'
-import { Text, Input, Select } from 'src/components/Forms'
+import { Text, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'
@@ -63,7 +63,7 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
         name="name"
         placeholder="Name your daemon"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={daemon?.name}
@@ -79,7 +79,7 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
         name="command"
         placeholder="php artisan horizon"
         error={formState.errors?.command}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={daemon?.command}
@@ -130,7 +130,7 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
             max={MAX_PROCESS_COUNT}
             defaultValue={daemon?.process_count ?? MIN_PROCESS_COUNT}
             error={formState.errors?.process_count}
-            inputref={register({
+            ref={register({
               max: {
                 value: MAX_PROCESS_COUNT,
                 message: `The maximum process number is ${MAX_PROCESS_COUNT}`,

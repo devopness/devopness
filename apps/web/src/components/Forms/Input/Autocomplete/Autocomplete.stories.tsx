@@ -11,7 +11,7 @@ type Story = StoryObj<ComponentPropsWithoutRef<typeof Autocomplete>>
 const Default: Story = {
   args: {
     inputProps: {
-      label: {
+      labelProps: {
         value: 'Source Provider',
       },
     },

@@ -1,11 +1,11 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 
 import { Img } from './styled'
 import connectStepImage from 'src/assets/images/ssh-key_devopness_connect.png'
-import { Input, Text, TextArea, Illustration } from 'src/components/Forms'
+import { Text, TextArea, Illustration } from 'src/components/Forms'
 import type useSshKey from 'src/services/hooks/sshKey'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -48,7 +48,7 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
         name="name"
         placeholder="MacBook"
         error={errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={sshKey?.name}
@@ -90,7 +90,7 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
         placeholder="devopness"
         value="devopness"
         error={errors?.to_os_user}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         readOnly

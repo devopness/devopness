@@ -1,7 +1,9 @@
 import React from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { Label, Text, Input, TextArea } from 'src/components/Forms'
+import { Input } from '@devopness/ui-react'
+
+import { Label, Text, TextArea } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 
@@ -40,7 +42,7 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
         name="name"
         placeholder={`${label.step} name`}
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         defaultValue={pipelineStep?.name ?? undefined}

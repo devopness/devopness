@@ -2,13 +2,13 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import type { SubmitHandler } from 'react-hook-form'
 
-import { Button } from '@devopness/ui-react'
+import { Button, Input } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
 import path from 'path'
 
 import { ButtonsGrid } from './styled'
-import { Text, Container, Loading, Label, Input } from 'src/components/Forms'
+import { Text, Container, Loading, Label } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,
@@ -177,7 +177,7 @@ function ArchiveForm() {
             name="environmentName"
             type="text"
             error={errors?.environmentName}
-            inputref={register({
+            ref={register({
               required: true,
             })}
           />

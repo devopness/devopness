@@ -3,8 +3,10 @@ import React from 'react'
 import type { UseFormMethods } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 
+import { Input } from '@devopness/ui-react'
+
 import TextArea from '../TextArea'
-import { Input, Select } from 'src/components/Forms'
+import { Select } from 'src/components/Forms'
 
 export interface LabelProps {
   value: string
@@ -19,7 +21,7 @@ interface MapFieldProps {
   name: string
   sensitive?: boolean
   placeholder?: string
-  label?: {
+  labelProps?: {
     value: string
     help?: boolean
     helpValue?: string
@@ -47,7 +49,7 @@ export interface DynamicFieldProps {
   error?: {
     message: string
   } | null
-  label?: LabelProps
+  labelProps?: LabelProps
 }
 
 const MapField = ({ type, ...props }: MapFieldProps) =>
@@ -94,10 +96,10 @@ export function DynamicField({
   validation: { min, max, type, required },
   form,
   error,
-  label,
+  labelProps,
   placeholder,
 }: DynamicFieldProps) {
-  const validationMessage = `The ${label?.value} value must be between ${min} and ${max}`
+  const validationMessage = `The ${labelProps?.value} value must be between ${min} and ${max}`
   const validation = {
     number: {
       required,
@@ -145,7 +147,7 @@ export function DynamicField({
       defaultValue={defaultValue ?? ''}
       render={({ ref, ...props }) => (
         <MapField
-          label={label}
+          labelProps={labelProps}
           type={type}
           inputref={ref}
           error={error}

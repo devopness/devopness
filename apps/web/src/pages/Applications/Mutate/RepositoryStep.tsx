@@ -2,12 +2,12 @@ import React, { useMemo, useState, useEffect } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { Button } from '@devopness/ui-react'
+import { Button, Input } from '@devopness/ui-react'
 import { Redirect } from '@reach/router'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
 import type { OptionProps } from 'src/components/Forms'
-import { Text, Input, Label, Select, Loading } from 'src/components/Forms'
+import { Text, Label, Select, Loading } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -553,7 +553,7 @@ function RepositoryStep({
         name="name"
         placeholder="my-awesome-application"
         error={formState.errors?.name}
-        inputref={register({
+        ref={register({
           required: true,
         })}
         readOnly={isDefined(application)}

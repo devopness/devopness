@@ -3,19 +3,13 @@ import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
 import type { SdkModels } from '@devopness/sdk-js'
-import { Label } from '@devopness/ui-react'
+import { Label, Input } from '@devopness/ui-react'
 import branchStepImage from 'assets/images/deploy_application.png'
 
 import { Img } from './styled'
 import { formatPipelineToFormOption } from './utils'
 import type { OptionProps } from 'src/components/Forms'
-import {
-  Input,
-  Illustration,
-  Select,
-  SelectCustom,
-  Text,
-} from 'src/components/Forms'
+import { Illustration, Select, SelectCustom, Text } from 'src/components/Forms'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import type { Icon } from 'src/helpers/iconLoader'
@@ -289,7 +283,7 @@ function SourceStep({
                       name === 'commit' ? (
                         <Input
                           type="text"
-                          inputref={ref}
+                          ref={ref}
                           error={formState.errors.source_ref}
                           {...controllerProps}
                           value={controllerProps.value ?? ''}
