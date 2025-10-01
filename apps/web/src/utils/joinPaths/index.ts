@@ -17,6 +17,7 @@ type ValidPathSegment =
   | (typeof SUPPORTED_OPERATIONS)[number]
   | 'profile'
   | 'billing'
+  | 'plans'
   | 'tokens'
   | 'team-invitations'
   | 'api-tokens'

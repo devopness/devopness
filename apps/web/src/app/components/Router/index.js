@@ -60,6 +60,7 @@ import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
 import { setCookie, getCookie } from 'src/helpers/cookie'
 import { get } from 'lodash'
+import { BillingPlans } from 'src/pages/Profile/BillingAndPlans/Plans'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -257,6 +258,16 @@ function Router() {
             <RouteWrapper
               path="billing"
               Component={BillingAndPlans.Summary}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+
+            <RouteWrapper
+              path="billing/plans"
+              Component={BillingPlans.Summary}
               fallback={
                 <Container>
                   <LoadingForm />

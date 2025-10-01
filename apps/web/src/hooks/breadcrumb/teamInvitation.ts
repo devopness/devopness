@@ -17,9 +17,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.teams,
-            icon: {
+            badge: {
+              icon: true,
               name: resourceTypeToIcon.team,
-              bgColor: getColor(resourceTypeToColor.team),
+              backgroundColor: getColor(resourceTypeToColor.team),
             },
             onClick: () => {},
             list: [],

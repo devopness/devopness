@@ -2,27 +2,24 @@ import styled, { css } from 'styled-components'
 
 import { getColor, getFont } from 'src/helpers/theme'
 
-const pseudoBorderStyled = (hoverColor?: string) => {
-  const pseudoBorder = css`
-    content: '';
-    position: absolute;
-    top: -1px;
-    visibility: visible;
-    height: 100%;
-    width: 25px;
-    background-color: ${hoverColor};
-    border-top: 1px solid ${getColor('slate.300')};
-    border-bottom: 1px solid ${getColor('slate.300')};
-  `
-  return pseudoBorder
-}
+const pseudoBorderStyled = (hoverColor?: string) => css`
+  content: '';
+  position: absolute;
+  top: -1px;
+  visibility: visible;
+  height: 100%;
+  width: 25px;
+  background-color: ${hoverColor};
+  border-top: 1px solid ${getColor('slate.300')};
+  border-bottom: 1px solid ${getColor('slate.300')};
+`
 
 interface TableWrapperProps {
   smallContainer?: boolean
   padding?: string
 }
 
-export interface BaseTableProps {
+interface BaseTableProps {
   smallContainer?: boolean
   disabledTable?: boolean
   thMaxWidth?: string
@@ -41,13 +38,17 @@ interface TableTrProps {
   alignEndLastColumn?: boolean
 }
 
-export const TableWrapper = styled.div<TableWrapperProps>`
+const TableWrapper = styled.div<TableWrapperProps>`
   background-color: white;
   padding-top: 42px;
   padding-left: 32px;
   padding-right: 8px;
-  padding-bottom: ${(props) => !props.smallContainer && '42px'};
+  padding-bottom: ${(props) => (!props.smallContainer ? '42px' : '0')};
   padding: ${(props) => props.padding};
+
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 
   @media (max-width: 640px) {
     padding-left: 8px;
@@ -55,30 +56,21 @@ export const TableWrapper = styled.div<TableWrapperProps>`
   }
 `
 
-export const ScrollContainer = styled.div`
-  @media (max-width: 640px) {
-    width: 100vw;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-`
-
-export const BaseTable = styled.table<BaseTableProps>`
+const BaseTable = styled.table<BaseTableProps>`
   position: relative;
-  width: 97%;
+  width: 100%;
+  min-width: 600px;
   border-spacing: 0;
   font-size: 13px;
   font-family: ${getFont('roboto')};
   color: ${getColor('blue.950')};
+  table-layout: auto;
 
   thead {
     pointer-events: ${(props) => (props.disabledTable ? 'none' : 'all')};
-    &:after {
-      position: absolute;
+
+    tr {
       border-bottom: 1px solid ${getColor('slate.300')};
-      left: -3.7%;
-      width: 107.4%;
-      content: '';
     }
   }
 
@@ -94,6 +86,10 @@ export const BaseTable = styled.table<BaseTableProps>`
     font-weight: 500 !important;
     position: relative;
 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
     &:first-child {
       padding-left: 0;
     }
@@ -101,27 +97,29 @@ export const BaseTable = styled.table<BaseTableProps>`
     ${(props) =>
       props.alignEndLastColumn &&
       `&:last-child {
-      padding-right: 0;
-      display: flex;
-      justify-content: end;
-    }`}
+        padding-right: 0;
+        display: flex;
+        justify-content: end;
+      }`}
   }
 `
 
-export const TableTr = styled.tr<TableTrProps>`
-  opacity: ${(props) => props.disabledRow && 0.3};
-  pointer-events: ${(props) => props.disabledRow && 'none'};
+const TableTr = styled.tr<TableTrProps>`
+  opacity: ${(props) => (props.disabledRow ? 0.3 : 1)};
+  pointer-events: ${(props) => (props.disabledRow ? 'none' : 'auto')};
 
   td {
     padding: 0 15px;
     height: 42px;
     border-bottom: 1px solid ${getColor('slate.300')};
-    max-width: ${function (props) {
-      return (
-        props.tdMaxWidth ||
-        `${props.numberOfColumns ? 100 / props.numberOfColumns : 100}vmax`
-      )
-    }};
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    max-width: ${(props) =>
+      props.tdMaxWidth ||
+      `${props.numberOfColumns ? 100 / props.numberOfColumns : 100}vmax`};
 
     @media (max-width: 768px) {
       max-width: none;
@@ -162,21 +160,15 @@ export const TableTr = styled.tr<TableTrProps>`
 
   .normal-td {
     position: relative;
-    background-color: ${function (props) {
-      return (
-        props.fixedLineEnabled &&
-        (props.lineBackgroundColor || props.hoverColor)
-      )
-    }};
+    background-color: ${(props) =>
+      props.fixedLineEnabled &&
+      (props.lineBackgroundColor || props.hoverColor)};
 
     &:last-child {
       &:before {
-        ${function ({ fixedLineEnabled, lineBackgroundColor, hoverColor }) {
-          return (
-            fixedLineEnabled &&
-            pseudoBorderStyled(lineBackgroundColor || hoverColor)
-          )
-        }};
+        ${(props) =>
+          props.fixedLineEnabled &&
+          pseudoBorderStyled(props.lineBackgroundColor || props.hoverColor)};
         right: -26px;
         border-radius: 0 25px 25px 0;
         border-right: 1px solid ${getColor('slate.300')};
@@ -186,19 +178,16 @@ export const TableTr = styled.tr<TableTrProps>`
     ${(props) =>
       props.alignEndLastColumn &&
       `&:last-child .cell-wrapper {
-      justify-content: flex-end;
-    }`}
+        justify-content: flex-end;
+      }`}
   }
 
   .normal-td:first-child,
   &.indented td:nth-child(2) {
     &:before {
-      ${function ({ fixedLineEnabled, lineBackgroundColor, hoverColor }) {
-        return (
-          fixedLineEnabled &&
-          pseudoBorderStyled(lineBackgroundColor || hoverColor)
-        )
-      }};
+      ${(props) =>
+        props.fixedLineEnabled &&
+        pseudoBorderStyled(props.lineBackgroundColor || props.hoverColor)};
       left: -26px;
       border-radius: 25px 0 0 25px;
       border-left: 1px solid ${getColor('slate.300')};
@@ -211,18 +200,16 @@ export const TableTr = styled.tr<TableTrProps>`
 
     &:first-child:last-child {
       &:before {
-        ${function ({ lineHoverColor, hoverColor }) {
-          return pseudoBorderStyled(lineHoverColor || hoverColor)
-        }};
+        ${(props) =>
+          pseudoBorderStyled(props.lineHoverColor || props.hoverColor)};
         left: -26px;
         border-radius: 25px 0 0 25px;
         border-left: 1px solid ${getColor('slate.300')};
       }
 
       &:after {
-        ${function ({ lineHoverColor, hoverColor }) {
-          return pseudoBorderStyled(lineHoverColor || hoverColor)
-        }};
+        ${(props) =>
+          pseudoBorderStyled(props.lineHoverColor || props.hoverColor)};
         right: -26px;
         border-radius: 0 25px 25px 0;
         border-right: 1px solid ${getColor('slate.300')};
@@ -232,9 +219,8 @@ export const TableTr = styled.tr<TableTrProps>`
 
     &:last-child:not(:first-child) {
       &:before {
-        ${function ({ lineHoverColor, hoverColor }) {
-          return pseudoBorderStyled(lineHoverColor || hoverColor)
-        }};
+        ${(props) =>
+          pseudoBorderStyled(props.lineHoverColor || props.hoverColor)};
         right: -26px;
         border-radius: 0 25px 25px 0;
         border-right: 1px solid ${getColor('slate.300')};
@@ -245,9 +231,8 @@ export const TableTr = styled.tr<TableTrProps>`
   &:hover .normal-td:first-child:not(:last-child),
   &.indented:hover td:nth-child(2) {
     &:before {
-      ${function ({ lineHoverColor, hoverColor }) {
-        return pseudoBorderStyled(lineHoverColor || hoverColor)
-      }};
+      ${(props) =>
+        pseudoBorderStyled(props.lineHoverColor || props.hoverColor)};
       left: -26px;
       border-radius: 25px 0 0 25px;
       border-left: 1px solid ${getColor('slate.300')};
@@ -260,19 +245,19 @@ export const TableTr = styled.tr<TableTrProps>`
   }
 `
 
-export const TableIndentation = styled.td`
+const TableIndentation = styled.td`
   width: 15px;
   padding: 0px;
   border-bottom: none !important;
 `
 
-export const ButtonWrapper = styled.div`
+const ButtonWrapper = styled.div`
   display: flex;
   justify-content: flex-end;
   width: 100%;
 `
 
-export const TableCellWrapper = styled.div<{
+const TableCellWrapper = styled.div<{
   alignColumn?: 'left' | 'center' | 'right'
 }>`
   display: flex;
@@ -281,7 +266,7 @@ export const TableCellWrapper = styled.div<{
   overflow: hidden;
 `
 
-export const TableCellValue = styled.div<{
+const TableCellValue = styled.div<{
   overflowVisible?: boolean
   width?: string
 }>`
@@ -289,6 +274,20 @@ export const TableCellValue = styled.div<{
   width: ${(props) => props.width};
   text-overflow: ellipsis;
   white-space: nowrap;
-  ${(props) => props.overflowVisible && `overflow: visible;`}
-  overflow: hidden;
+
+  ${(props) =>
+    props.overflowVisible ? `overflow: visible;` : `overflow: hidden;`}
 `
+
+export {
+  TableWrapper,
+  BaseTable,
+  TableTr,
+  TableIndentation,
+  ButtonWrapper,
+  TableCellWrapper,
+  TableCellValue,
+  pseudoBorderStyled,
+}
+
+export type { TableWrapperProps, BaseTableProps, TableTrProps }

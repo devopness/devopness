@@ -369,11 +369,16 @@ function useBreadcrumb() {
     ),
     breadcrumbFetchOptions
   )
+  // Polling (refreshInterval) is enabled for useUserUrls to ensure the customer portal URL is kept up-to-date,
+  // especially after a subscription or billing plan change. The backend may take a few seconds to generate or update
+  // the portal link, so polling helps guarantee the UI receives the latest URL without the user having to refresh the page.
   const { data: userUrls } = useUserUrls({
     shouldFetch: USER_URLS_PATHS.map((expected) =>
       comparePaths(expected, location.pathname)
     ).some(Boolean),
-    options: breadcrumbFetchOptions,
+    options: {
+      refreshInterval: 5000,
+    },
   })
   const { data: isProjectOwner } = useIsProjectOwner()
   const { profile } = useProfile({

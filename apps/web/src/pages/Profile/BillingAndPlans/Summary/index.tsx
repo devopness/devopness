@@ -2,10 +2,9 @@ import React, { useEffect, useMemo } from 'react'
 
 import { Button, Alert, Input } from '@devopness/ui-react'
 import type { RouteComponentProps } from '@reach/router'
-import path from 'path'
 
-import { FieldWrapper, Italic, MultipleFieldWrapper } from './styled'
-import { Text, Container } from 'src/components/Forms'
+import { FieldWrapper, Italic, MultipleFieldWrapper, Container } from './styled'
+import { Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -57,12 +56,6 @@ function SubscriptionDetails({
 
   const hasCreditsRemaining = creditsRemaining !== 0
 
-  const siteBaseUrl = new URL(process.env.DEVOPNESS_URL_SITE)
-  const pricingPageHref = new URL(
-    path.join(siteBaseUrl.pathname, 'pricing'),
-    siteBaseUrl.origin
-  ).href
-
   return (
     <form>
       {showError && (
@@ -80,23 +73,7 @@ function SubscriptionDetails({
       )}
       <Text
         title="Subscription Activity"
-        subTitle={
-          <>
-            Review your current subscription plan and credit usage. Explore plan
-            options on our{' '}
-            <NavigationLink
-              isExternalUrl
-              to={pricingPageHref}
-              style={{
-                display: 'inline',
-                marginRight: 0,
-              }}
-            >
-              pricing page
-            </NavigationLink>
-            .
-          </>
-        }
+        subTitle={<>Review your current subscription plan and credit usage.</>}
       />
       <Input
         labelProps={{
@@ -236,6 +213,10 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
   return (
     <ResourceSummaryTable
       data={tableData}
+      tableProps={{
+        headerMaxWidth: '100px',
+        cellMaxWidth: '100px',
+      }}
       schema={[
         {
           name: 'project',
@@ -262,8 +243,13 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
 
 function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
   const urlSearchParams = new URLSearchParams(location.search)
+  // Polling with refreshInterval in useUserBilling keeps billing data up-to-date after subscription changes.
+  // This is important because backend updates may take a few seconds to reflect, so polling ensures the UI
+  // shows the latest subscription info without the user having to refresh the page.
   const { data: userBilling, isLoading: isLoadingSubscription } =
-    useUserBilling()
+    useUserBilling({
+      refreshInterval: 5000,
+    })
   const { notifySuccess } = useNotifications()
   const failedOperation = !!props.location?.state?.failed_operation
 
@@ -283,7 +269,7 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
   }
 
   return (
-    <Container noTopMargin>
+    <Container>
       <SubscriptionDetails
         subscription={userBilling?.active_subscription}
         showError={failedOperation}

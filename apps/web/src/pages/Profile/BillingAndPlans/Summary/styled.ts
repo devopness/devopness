@@ -1,4 +1,3 @@
-import { getColor } from '@devopness/ui-react'
 import styled from 'styled-components'
 
 interface FieldWrapperProps {
@@ -18,4 +17,13 @@ const FieldWrapper = styled.div<FieldWrapperProps>`
   width: ${({ size }) => `${size}%`};
 `
 
-export { MultipleFieldWrapper, Italic, FieldWrapper }
+const Container = styled.div`
+  width: 90%;
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    width: 60%;
+  }
+`
+
+export { MultipleFieldWrapper, Italic, FieldWrapper, Container }

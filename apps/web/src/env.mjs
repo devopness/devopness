@@ -13,6 +13,11 @@ const envVariables = z.object({
   PRODUCT_FRUITS_WORKSPACE_ID: z.string().optional(),
   PRODUCT_FRUITS_CHECKLIST_ID: z.string().optional(),
   CLERK_PUBLISHABLE_KEY: z.string(),
+  PADDLE_CLIENT_SIDE_TOKEN: z.string(),
+  PADDLE_ENVIRONMENT: z.enum([
+    'sandbox',
+    'production',
+  ]),
 })
 
 const shouldSkipValidation =

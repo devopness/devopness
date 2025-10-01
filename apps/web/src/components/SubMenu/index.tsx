@@ -59,7 +59,10 @@ type SubMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
   hideDropdownIcon?: boolean
   tooltip?: { value: string }
   url?: string
-} & Pick<React.ComponentPropsWithoutRef<typeof NavigationLink>, 'isExternalUrl'>
+} & Pick<
+    React.ComponentPropsWithoutRef<typeof NavigationLink>,
+    'isExternalUrl' | 'target'
+  >
 
 type SubmenuButtonError = {
   message: string
@@ -212,6 +215,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
       notAppear,
       hideDropdownIcon,
       isExternalUrl,
+      target = '_self',
       ...restProps
     } = props
     const tooltipValue = restProps?.tooltip?.value ?? restProps?.title
@@ -277,7 +281,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                     hideUnderline
                     isExternalUrl={isExternalUrl}
                     hideExternalUrlIcon
-                    target="_self"
+                    target={target}
                     hideUnderlineOnHover
                   >
                     {children}

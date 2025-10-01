@@ -4,7 +4,6 @@ import type {
   TableInstance,
   TableOptions,
   Cell,
-  TableRowProps,
   HeaderGroup,
   Row,
 } from 'react-table'
@@ -18,7 +17,6 @@ import {
   TableIndentation,
   TableCellWrapper,
   TableCellValue,
-  ScrollContainer,
 } from './styled'
 
 type TableProps<T extends object = {}> = TableOptions<T> &
@@ -76,133 +74,131 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
       padding={props.padding}
       smallContainer
     >
-      <ScrollContainer>
-        <BaseTable
-          smallContainer={props.smallContainer}
-          disabledTable={props?.disabledTable}
-          thMaxWidth={props?.headerMaxWidth}
-          headerColor={props?.headerColor}
-          alignEndLastColumn={props?.alignEndLastColumn ?? true}
-          {...tableInstance.getTableProps()}
-        >
-          <thead>
-            {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => {
-              const { key: headerGroupKey, ...restOfHeaderGroupProps } =
-                headerGroup.getHeaderGroupProps()
-              return (
-                <tr
-                  key={headerGroupKey}
-                  {...restOfHeaderGroupProps}
-                >
-                  {headerGroup.headers.map((header: HeaderGroup<T>, i) => {
-                    const headerProps = header.getHeaderProps()
-                    const { key: headerKey, ...restOfHeaderProps } = headerProps
+      <BaseTable
+        smallContainer={props.smallContainer}
+        disabledTable={props?.disabledTable}
+        thMaxWidth={props?.headerMaxWidth}
+        headerColor={props?.headerColor}
+        alignEndLastColumn={props?.alignEndLastColumn ?? true}
+        {...tableInstance.getTableProps()}
+      >
+        <thead>
+          {tableInstance.headerGroups.map((headerGroup: HeaderGroup<T>) => {
+            const { key: headerGroupKey, ...restOfHeaderGroupProps } =
+              headerGroup.getHeaderGroupProps()
+            return (
+              <tr
+                key={headerGroupKey}
+                {...restOfHeaderGroupProps}
+              >
+                {headerGroup.headers.map((header: HeaderGroup<T>, i) => {
+                  const headerProps = header.getHeaderProps()
+                  const { key: headerKey, ...restOfHeaderProps } = headerProps
 
+                  return (
+                    <th
+                      key={headerKey}
+                      className="translate"
+                      {...restOfHeaderProps}
+                      {...(isIndented && i === 0
+                        ? {
+                            colSpan: 2,
+                          }
+                        : {})}
+                    >
+                      <TableCellWrapper alignColumn={header.alignColumn}>
+                        {header.render('Header')}
+                      </TableCellWrapper>
+                    </th>
+                  )
+                })}
+              </tr>
+            )
+          })}
+        </thead>
+
+        <tbody {...tableInstance.getTableBodyProps()}>
+          {tableInstance.rows.map((row: Row<T>) => {
+            tableInstance.prepareRow(row)
+            const { key, ...restOfRowProps } = row.getRowProps()
+
+            const isIndentedSubrow =
+              isIndented &&
+              row.original.rowType?.toLocaleLowerCase() === 'subrow'
+
+            return (
+              <Fragment key={key}>
+                <TableTr
+                  lineBackgroundColor={
+                    row.original?.fixedLine?.lineBackgroundColor
+                  }
+                  lineHoverColor={row.original?.fixedLine?.lineHoverColor}
+                  hoverColor={props.hoverColor}
+                  numberOfColumns={tableInstance.visibleColumns.length}
+                  fixedLineEnabled={row.original?.fixedLine?.activated}
+                  tdMaxWidth={props?.cellMaxWidth}
+                  disabledRow={row.original?.disabled || props.disabledTable}
+                  className={isIndentedSubrow ? 'indented' : ''}
+                  alignEndLastColumn={props?.alignEndLastColumn ?? true}
+                  {...restOfRowProps}
+                >
+                  {isIndentedSubrow ? <TableIndentation /> : null}
+
+                  {row.cells.map((cell: Cell<T, any>, i) => {
+                    const { key: cellKey, ...restOfCellProps } =
+                      cell.getCellProps()
                     return (
-                      <th
-                        key={headerKey}
-                        className="translate"
-                        {...restOfHeaderProps}
-                        {...(isIndented && i === 0
+                      <td
+                        key={cellKey}
+                        className="translate normal-td"
+                        {...restOfCellProps}
+                        {...(isIndented &&
+                        row.original.rowType === 'row' &&
+                        i === 0
                           ? {
                               colSpan: 2,
                             }
                           : {})}
                       >
-                        <TableCellWrapper alignColumn={header.alignColumn}>
-                          {header.render('Header')}
+                        <TableCellWrapper
+                          alignColumn={cell.column.alignColumn}
+                          className="cell-wrapper"
+                        >
+                          <TableCellValue
+                            overflowVisible={props.cellOverflowVisible}
+                            width={props.cellWidth}
+                          >
+                            {cell.render('Cell')}
+                          </TableCellValue>
                         </TableCellWrapper>
-                      </th>
+                      </td>
                     )
                   })}
-                </tr>
-              )
-            })}
-          </thead>
+                </TableTr>
 
-          <tbody {...tableInstance.getTableBodyProps()}>
-            {tableInstance.rows.map((row: Row<T>) => {
-              tableInstance.prepareRow(row)
-              const { key, ...restOfRowProps } = row.getRowProps()
+                {row.subRows?.length === 0 &&
+                  row.isExpanded &&
+                  props.customSubRowInjection && (
+                    <TableTr
+                      key={`expanded-tr-${row.index}`}
+                      className="expanded-tr"
+                    >
+                      {isIndented ? <TableIndentation /> : null}
 
-              const isIndentedSubrow =
-                isIndented &&
-                row.original.rowType?.toLocaleLowerCase() === 'subrow'
-
-              return (
-                <Fragment key={key}>
-                  <TableTr
-                    lineBackgroundColor={
-                      row.original?.fixedLine?.lineBackgroundColor
-                    }
-                    lineHoverColor={row.original?.fixedLine?.lineHoverColor}
-                    hoverColor={props.hoverColor}
-                    numberOfColumns={tableInstance.visibleColumns.length}
-                    fixedLineEnabled={row.original?.fixedLine?.activated}
-                    tdMaxWidth={props?.cellMaxWidth}
-                    disabledRow={row.original?.disabled || props.disabledTable}
-                    className={isIndentedSubrow ? 'indented' : ''}
-                    alignEndLastColumn={props?.alignEndLastColumn ?? true}
-                    {...restOfRowProps}
-                  >
-                    {isIndentedSubrow ? <TableIndentation /> : null}
-
-                    {row.cells.map((cell: Cell<T, any>, i) => {
-                      const { key: cellKey, ...restOfCellProps } =
-                        cell.getCellProps()
-                      return (
-                        <td
-                          key={cellKey}
-                          className="translate normal-td"
-                          {...restOfCellProps}
-                          {...(isIndented &&
-                          row.original.rowType === 'row' &&
-                          i === 0
-                            ? {
-                                colSpan: 2,
-                              }
-                            : {})}
-                        >
-                          <TableCellWrapper
-                            alignColumn={cell.column.alignColumn}
-                            className="cell-wrapper"
-                          >
-                            <TableCellValue
-                              overflowVisible={props.cellOverflowVisible}
-                              width={props.cellWidth}
-                            >
-                              {cell.render('Cell')}
-                            </TableCellValue>
-                          </TableCellWrapper>
-                        </td>
-                      )
-                    })}
-                  </TableTr>
-
-                  {row.subRows?.length === 0 &&
-                    row.isExpanded &&
-                    props.customSubRowInjection && (
-                      <TableTr
-                        key={`expanded-tr-${row.index}`}
-                        className="expanded-tr"
+                      <td
+                        key={`expanded-td-${row.index}`}
+                        colSpan={tableInstance.visibleColumns.length}
+                        className="expanded-td"
                       >
-                        {isIndented ? <TableIndentation /> : null}
-
-                        <td
-                          key={`expanded-td-${row.index}`}
-                          colSpan={tableInstance.visibleColumns.length}
-                          className="expanded-td"
-                        >
-                          {props.customSubRowInjection(row)}
-                        </td>
-                      </TableTr>
-                    )}
-                </Fragment>
-              )
-            })}
-          </tbody>
-        </BaseTable>
-      </ScrollContainer>
+                        {props.customSubRowInjection(row)}
+                      </td>
+                    </TableTr>
+                  )}
+              </Fragment>
+            )
+          })}
+        </tbody>
+      </BaseTable>
     </TableWrapper>
   )
 }
