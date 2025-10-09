@@ -13,3 +13,4 @@ export * as serviceOptionsStaticHandlers from './static/service-options/handlers
 export * as resourceTypesOptionsStaticHandlers from './static/resource-types/handlers'
 export * as teamMembersHandlers from './teams/members/handlers'
 export * as pipelineHandlers from './pipelines/handlers'
+export * as subnetHandlers from './subnets/handlers'

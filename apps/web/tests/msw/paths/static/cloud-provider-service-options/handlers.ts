@@ -1,5 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 import path from 'path'
 
 import {
@@ -10,36 +10,43 @@ import {
 import { BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS } from './utils'
 import { BASE_URL } from 'src/services/devopness/api'
 
-export const getCloudProviderServiceOptionsStatic = rest.get(
+export const getCloudProviderServiceOptionsStatic = http.get(
   path.join(BASE_URL, BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS),
-  (req, res, ctx) => {
-    switch (req.params.cloudProviderServiceCode) {
+  ({ params }) => {
+    switch (params.cloudProviderServiceCode) {
       case SdkModels.CloudProviderServiceCode.AwsEc2:
-        return res(
-          ctx.status(200),
-          ctx.json(cloudProviderServiceOptionsAWSResponseMock)
-        )
+        return HttpResponse.json(cloudProviderServiceOptionsAWSResponseMock, {
+          status: 200,
+        })
 
       case SdkModels.CloudProviderServiceCode.GcpGce:
-        return res(
-          ctx.status(200),
-          ctx.json(cloudProviderServiceCodeGCPResponseMock)
-        )
+        return HttpResponse.json(cloudProviderServiceCodeGCPResponseMock, {
+          status: 200,
+        })
 
       case SdkModels.CloudProviderServiceCode.DigitaloceanDroplet:
-        return res(
-          ctx.status(200),
-          ctx.json(cloudProviderServiceCodeDigitalOceanResponseMock)
+        return HttpResponse.json(
+          cloudProviderServiceCodeDigitalOceanResponseMock,
+          {
+            status: 200,
+          }
         )
 
       case SdkModels.CloudProviderServiceCode.SelfHostedCustom:
-        return res(
-          ctx.status(200),
-          ctx.json(cloudProviderServiceCodeDigitalOceanResponseMock)
+        return HttpResponse.json(
+          cloudProviderServiceCodeDigitalOceanResponseMock,
+          {
+            status: 200,
+          }
         )
 
       default:
-        return res(ctx.status(404), ctx.json({}))
+        return HttpResponse.json(
+          {},
+          {
+            status: 404,
+          }
+        )
     }
   }
 )

@@ -1,4 +1,4 @@
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 
 import {
   serverResponseMock,
@@ -8,33 +8,48 @@ import {
   serverResponseSelfHostedMock,
 } from './responseMocks'
 
-const getEnvironmentById = rest.get(
+const getEnvironmentById = http.get(
   `${process.env.DEVOPNESS_URL_API}/servers/:serverId`,
-  (req, res, ctx) => {
-    switch (req.params.serverId) {
+  ({ params }) => {
+    switch (params.serverId) {
       case '1':
-        return res(ctx.status(200), ctx.json(serverResponseMock))
+        return HttpResponse.json(serverResponseMock, {
+          status: 200,
+        })
 
       case '2':
-        return res(ctx.status(200), ctx.json(serverResponseAWSMock))
+        return HttpResponse.json(serverResponseAWSMock, {
+          status: 200,
+        })
 
       case '3':
-        return res(ctx.status(200), ctx.json(serverResponseSelfHostedMock))
+        return HttpResponse.json(serverResponseSelfHostedMock, {
+          status: 200,
+        })
 
       case '4':
-        return res(ctx.status(200), ctx.json(serverResponseGcpMock))
+        return HttpResponse.json(serverResponseGcpMock, {
+          status: 200,
+        })
 
       case '5':
-        return res(ctx.status(200), ctx.json(serverResponseDigitaloceanMock))
+        return HttpResponse.json(serverResponseDigitaloceanMock, {
+          status: 200,
+        })
 
       default:
-        return res(ctx.status(404), ctx.json({}))
+        return HttpResponse.json(
+          {},
+          {
+            status: 404,
+          }
+        )
     }
   }
 )
-const deleteServerById = rest.delete(
+const deleteServerById = http.delete(
   `${process.env.DEVOPNESS_URL_API}/servers/:serverId`,
-  (req, res, ctx) => {
+  ({ params }) => {
     if (
       [
         1,
@@ -42,11 +57,21 @@ const deleteServerById = rest.delete(
         3,
         4,
         5,
-      ].some((id) => id === Number(req.params.serverId))
+      ].some((id) => id === Number(params.serverId))
     )
-      return res(ctx.status(204), ctx.set('X-Devopness-Action-Id', '1'))
+      return HttpResponse.json(null, {
+        status: 204,
+        headers: {
+          'X-Devopness-Action-Id': '1',
+        },
+      })
 
-    return res(ctx.status(404), ctx.json({}))
+    return HttpResponse.json(
+      {},
+      {
+        status: 404,
+      }
+    )
   }
 )
 

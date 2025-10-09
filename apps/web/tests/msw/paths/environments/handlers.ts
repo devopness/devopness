@@ -1,25 +1,34 @@
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 
 import { environmentResponseMock } from './responseMocks'
 
-export const getEnvironmentById = rest.get(
+export const getEnvironmentById = http.get(
   `${process.env.DEVOPNESS_URL_API}/environments/:environmentId`,
-  (req, res, ctx) => {
-    switch (req.params.environmentId) {
+  ({ params }) => {
+    switch (params.environmentId) {
       case '1':
-        return res(ctx.status(200), ctx.json(environmentResponseMock))
+        return HttpResponse.json(environmentResponseMock, {
+          status: 200,
+        })
 
       case '2':
-        return res(
-          ctx.status(200),
-          ctx.json({
+        return HttpResponse.json(
+          {
             ...environmentResponseMock,
             current_user_permissions: [],
-          })
+          },
+          {
+            status: 200,
+          }
         )
 
       default:
-        return res(ctx.status(404), ctx.json({}))
+        return HttpResponse.json(
+          {},
+          {
+            status: 404,
+          }
+        )
     }
   }
 )

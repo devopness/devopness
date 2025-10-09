@@ -1,4 +1,4 @@
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 import path from 'path'
 
 import { teamMemberResponseMock } from './responseMock'
@@ -12,20 +12,27 @@ const getTeamMemberByIdEndpoint = path.join(
   BASE_ENDPOINT_GET_TEAM_MEMBER,
   ':userId'
 )
-export const getTeamMemberById = rest.get(
+export const getTeamMemberById = http.get(
   getTeamMemberByIdEndpoint,
-  (req, res, ctx) => {
-    switch (req.params.userId) {
+  ({ params }) => {
+    switch (params.userId) {
       case '1':
-        return res(
-          ctx.status(200),
-          ctx.json({
+        return HttpResponse.json(
+          {
             ...teamMemberResponseMock,
-          })
+          },
+          {
+            status: 200,
+          }
         )
 
       default:
-        return res(ctx.status(404), ctx.json({}))
+        return HttpResponse.json(
+          {},
+          {
+            status: 404,
+          }
+        )
     }
   }
 )

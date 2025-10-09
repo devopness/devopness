@@ -1,17 +1,24 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 
 import { childLinkedResourceMock } from './responseMocks'
 
-export const getChildResourceLinkByResourceType = rest.get(
+export const getChildResourceLinkByResourceType = http.get(
   `${process.env.DEVOPNESS_URL_API}/resource-links/:resourceType/:resourceId/child`,
-  (req, res, ctx) => {
-    switch (req.params.resourceType) {
+  ({ params }) => {
+    switch (params.resourceType) {
       case SdkModels.ResourceType.Server:
-        return res(ctx.status(200), ctx.json(childLinkedResourceMock))
+        return HttpResponse.json(childLinkedResourceMock, {
+          status: 200,
+        })
 
       default:
-        return res(ctx.status(404), ctx.json({}))
+        return HttpResponse.json(
+          {},
+          {
+            status: 404,
+          }
+        )
     }
   }
 )

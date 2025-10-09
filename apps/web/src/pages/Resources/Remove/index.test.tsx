@@ -1,12 +1,8 @@
 import React from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { rest } from 'msw'
-import {
-  renderWithRouter,
-  waitFor,
-  mockHistory,
-} from 'tests-utils/custom-render'
+import { http, HttpResponse } from 'msw'
+import { renderWithRouter, waitFor } from 'tests-utils/custom-render'
 import {
   serverResponseAWSMock,
   serverResponseDigitaloceanMock,
@@ -380,14 +376,16 @@ describe.skip('<Forms.Remove />', () => {
             } = await renderInStep2(keepDisk)
 
             server.resetHandlers(
-              rest.delete(
+              http.delete(
                 `${process.env.DEVOPNESS_URL_API}/servers/:serverId`,
-                (_, res, ctx) =>
-                  res(
-                    ctx.status(500),
-                    ctx.json({
+                () =>
+                  HttpResponse.json(
+                    {
                       message: 'Internal Server Error',
-                    })
+                    },
+                    {
+                      status: 500,
+                    }
                   )
               )
             )

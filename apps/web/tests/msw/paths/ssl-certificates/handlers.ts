@@ -1,21 +1,28 @@
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 
 import { sslCertificateResponseMock } from './responseMocks'
 
-export const getSslCertificateById = rest.get(
+export const getSslCertificateById = http.get(
   `${process.env.DEVOPNESS_URL_API}/ssl-certificates/:sslCertificateId`,
-  (req, res, ctx) => {
-    switch (req.params.sslCertificateId) {
+  ({ params }) => {
+    switch (params.sslCertificateId) {
       case '1':
-        return res(
-          ctx.status(200),
-          ctx.json({
+        return HttpResponse.json(
+          {
             ...sslCertificateResponseMock,
-          })
+          },
+          {
+            status: 200,
+          }
         )
 
       default:
-        return res(ctx.status(404), ctx.json({}))
+        return HttpResponse.json(
+          {},
+          {
+            status: 404,
+          }
+        )
     }
   }
 )

@@ -1,7 +1,7 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { faker } from '@faker-js/faker'
 import { renderHook } from '@testing-library/react-hooks'
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 import path from 'path'
 import {
   cloudProviderServiceOptionsAWSResponseMock,
@@ -15,6 +15,9 @@ import { useStaticCloudProviderServices } from '.'
 import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticCloudProvidersServices', () => {
+  afterEach(() => {
+    server.resetHandlers()
+  })
   // TODO: create a type that get dynamically the type of the response mocks without the need to declare it manually
   type Data =
     | typeof cloudProviderServiceOptionsAWSResponseMock
@@ -68,14 +71,16 @@ describe('useStaticCloudProvidersServices', () => {
       it.skip('should return regionAsFormOptions correctly', async () => {})
 
       it('should return error correctly', async () => {
-        server.resetHandlers(
-          rest.get(
+        server.use(
+          http.get(
             path.join(
               BASE_URL,
               BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS
             ),
-            (_, res, ctx) =>
-              res(ctx.status(500), ctx.text('Internal Server Error'))
+            () =>
+              new HttpResponse('Internal Server Error', {
+                status: 500,
+              })
           )
         )
 

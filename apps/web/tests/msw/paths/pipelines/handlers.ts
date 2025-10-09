@@ -1,4 +1,4 @@
-import { rest } from 'msw'
+import { http, HttpResponse } from 'msw'
 import path from 'path'
 
 import { pipelineResponseMock } from './responseMocks'
@@ -10,18 +10,25 @@ const getPipelineByIdEndpoint = path.join(
   BASE_ENDPOINT_GET_PIPELINE,
   ':pipelineId'
 )
-const getPipelineById = rest.get(getPipelineByIdEndpoint, (req, res, ctx) => {
-  switch (req.params.pipelineId) {
+const getPipelineById = http.get(getPipelineByIdEndpoint, ({ params }) => {
+  switch (params.pipelineId) {
     case '1':
-      return res(
-        ctx.status(200),
-        ctx.json({
+      return HttpResponse.json(
+        {
           ...pipelineResponseMock,
-        })
+        },
+        {
+          status: 200,
+        }
       )
 
     default:
-      return res(ctx.status(404), ctx.json({}))
+      return HttpResponse.json(
+        {},
+        {
+          status: 404,
+        }
+      )
   }
 })
 
