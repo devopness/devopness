@@ -321,10 +321,16 @@ const RESOURCE_SCHEMAS = {
   ],
   invitations: [
     {
+      name: 'type',
+    },
+    {
       name: 'email',
     },
     {
       name: 'created_at',
+    },
+    {
+      name: 'expires_at',
     },
     {
       name: 'team_invitation_status',
@@ -340,6 +346,9 @@ const RESOURCE_SCHEMAS = {
     },
     {
       name: 'created_at',
+    },
+    {
+      name: 'expires_at',
     },
     {
       name: 'team_invitation_status',

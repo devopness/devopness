@@ -119,7 +119,20 @@ function RemoveResource() {
   const isDeleteOperation =
     removeOperationSettings?.operation_human_readable === 'Delete'
 
-  const resourceName = getResourceName(resource?.data)
+  let resourceName = getResourceName(resource?.data)
+
+  // If the resource is an invitation and its type is "public", override the resource name to "Public".
+  // This is necessary because email invitations use the email to validate removal, but for public invitations
+  // the email field is null — so we rely on the `type` field instead.
+  if (
+    resourceTypePlural === 'invitations' &&
+    resource?.data &&
+    'type' in resource.data &&
+    resource.data.type === 'public'
+  ) {
+    resourceName = 'Public'
+  }
+
   const RESOURCES_WITHOUT_SUMMARY_PAGE: Array<typeof resourceTypePlural> = [
     'pipelines',
     'steps',

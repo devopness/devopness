@@ -1,10 +1,10 @@
 import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { FlexContainer, CheckBox, Input } from '@devopness/ui-react'
+import { FlexContainer, CheckBox, Input, Label } from '@devopness/ui-react'
 
 import { Paragraph } from 'src/components/FormCheckbox/style'
-import { Text, Label } from 'src/components/Forms'
+import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -20,7 +20,7 @@ type ConfirmationStepProps = {
   cspName: string
   resource: {
     id: number | undefined
-    name: string | undefined
+    name: string | undefined | null
     type: UseResourceLinksByLinkTypeDataProps['resourceType']
     humanReadableType: string
     baseUrl: string

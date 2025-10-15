@@ -22,6 +22,7 @@ import { paths } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
+import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
@@ -243,6 +244,21 @@ function Router() {
             <RouteWrapper
               path="authorize"
               Component={OAuth.Authorize}
+              fallback={
+                <Container>
+                  <LoadingForm />
+                </Container>
+              }
+            />
+          </PrivateRouteWrapper>
+
+          <PrivateRouteWrapper
+            as={PublicWrapper}
+            path="teams-invitations"
+          >
+            <RouteWrapper
+              path=":invitationId/accept"
+              Component={PublicInvitation.Accept}
               fallback={
                 <Container>
                   <LoadingForm />

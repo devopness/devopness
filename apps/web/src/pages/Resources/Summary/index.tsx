@@ -457,7 +457,7 @@ function ResourcesSummary() {
       last_action_status: ResourceLastActionStatus(fields),
       active: ResourceStatus(fields),
       ssl_certificate: ResourceSslCertificate(fields),
-      email: 'user' in fields ? fields.user?.email : undefined,
+      email: 'email' in fields ? fields.email : undefined,
       // TODO: enable this after pipeline support is added
       // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
       team_invitation_status: ResourceTeamInvitationStatus(fields),
@@ -471,6 +471,8 @@ function ResourcesSummary() {
       virtual_hosts: ResourceVirtualHosts(fields),
       created_at: formatDateTime(fields.created_at),
       updated_at: formatDateTime(fields.updated_at),
+      expires_at:
+        'expires_at' in fields ? formatDateTime(fields.expires_at) : undefined,
     }
   })
 

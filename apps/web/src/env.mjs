@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 const envVariables = z.object({
   DEVOPNESS_URL_API: z.string().url(),
+  DEVOPNESS_URL_WEB_APP: z.string().url(),
   DEVOPNESS_URL_SITE: z.string().url(),
   DEVOPNESS_URL_DOCS: z.string().url(),
   DEVOPNESS_URL_PRICING: z.string().url(),

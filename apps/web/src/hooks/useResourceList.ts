@@ -24,7 +24,7 @@ import { useSslCertificates } from 'src/services/hooks/sslCertificates'
 import { useSubnets } from 'src/services/hooks/subnets'
 import {
   useTeams,
-  useTeamInvitations,
+  useCustomTeamInvitation,
   useTeamMembers,
   useTeamMemberships,
 } from 'src/services/hooks/teams'
@@ -163,11 +163,14 @@ const useResourceList = ({
     perPage: perPage,
     options: options as Parameters<typeof useTeams>[0]['options'],
   })
-  const teamInvitationsHook = useTeamInvitations({
+  const teamInvitationsHook = useCustomTeamInvitation({
     teamId: checkResource(resourceType, 'invitations', teamId),
     page: currentPage,
     perPage: perPage,
-    options: options as Parameters<typeof useTeamInvitations>[0]['options'],
+    includePublicInvitation: true,
+    options: options as Parameters<
+      typeof useCustomTeamInvitation
+    >[0]['options'],
   })
   const teamMembersHook = useTeamMembers({
     teamId: checkResource(resourceType, 'members', teamId),

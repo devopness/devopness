@@ -487,7 +487,7 @@ const resourceDataToDetails = {
     if ('type' in data) {
       return {
         label: 'type',
-        value: data.type,
+        value: capitalize(data.type),
       }
     }
     return {
@@ -543,6 +543,7 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
+
   cidr_block: (data) => {
     if ('cidr_block' in data) {
       return {

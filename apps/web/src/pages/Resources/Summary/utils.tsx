@@ -132,7 +132,7 @@ function ResourceName({
   tooltip,
 }: {
   resourceType: ResourceTypePlural | DevopnessResourceTypePlural
-  name: string | undefined
+  name: string | undefined | null
   detailsPageUrl: string | undefined
   hideDefaultResourceIcon?: boolean
   tooltip?: string

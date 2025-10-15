@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 
-import { useTeamInvitations } from './teamInvitationList'
+import { useCustomTeamInvitation } from './customTeamInvitation'
 import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
@@ -10,18 +10,19 @@ import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 type UseTeamInvitationProps = {
   /** The unique UUID of the given invitation */
   teamInvitationId: string | undefined
-} & Pick<Parameters<typeof useTeamInvitations>[0], 'teamId' | 'options'>
+} & Pick<Parameters<typeof useCustomTeamInvitation>[0], 'teamId' | 'options'>
 
 function useTeamInvitation({
   teamInvitationId,
   ...props
 }: UseTeamInvitationProps) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const { data, error, isValidating, isError, isLoading } = useTeamInvitations({
-    ...props,
-    page: 1,
-    perPage: MAX_RESOURCES_PER_PAGE,
-  })
+  const { data, error, isValidating, isError, isLoading } =
+    useCustomTeamInvitation({
+      ...props,
+      page: 1,
+      perPage: MAX_RESOURCES_PER_PAGE,
+    })
 
   const teamInvitation = useMemo(
     () => data.find(({ id }) => id === teamInvitationId),

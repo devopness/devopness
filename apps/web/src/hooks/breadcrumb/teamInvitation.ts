@@ -35,4 +35,31 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       },
     }),
   },
+  {
+    regex: '/teams-invitations/[0-9a-fA-F-]+/accept[/]?$',
+    generate: ({ staticData: data }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: [
+          ...data.sharedBreadcrumbs,
+          {
+            label: 'Invitation',
+            badge: {
+              icon: true,
+              name: resourceTypeToIcon.team,
+              backgroundColor: getColor(resourceTypeToColor.team),
+            },
+            onClick: () => {},
+            list: [],
+          },
+        ],
+        subcrumbs: [
+          {
+            label: 'Accept',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
 ]

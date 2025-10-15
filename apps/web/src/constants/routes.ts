@@ -40,6 +40,7 @@ type Params =
   | 'teamMemberId'
   | 'tokenId'
   | 'personalAccessTokenId'
+  | 'invitationId'
   | 'variableId'
 
 type RouteParams = {
