@@ -173,7 +173,7 @@ const ClerkOverrides = createGlobalStyle`
   }
 
   /* === Show/Hide Password Button (e.g., eyeIcon) === */
-  // Makes the password toggle button match design system and removes background
+  //  Makes the password toggle button match design system and removes background
   .formFieldInputShowPasswordButton {
     color: ${getColor('slate.600')};
     background: transparent;
