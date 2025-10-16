@@ -9,7 +9,7 @@ import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
-import { useCustomTeamInvitation } from 'src/services/hooks/teams'
+import { useTeam } from 'src/services/hooks/team'
 type AcceptInviteFormData = {}
 
 type AcceptTokenParams = Pick<RouteParams, 'invitationId'>
@@ -41,12 +41,10 @@ function Accept() {
     setError,
   ] = useState('')
 
-  const { accept, isSendingInvitation } = useCustomTeamInvitation({
-    teamId: undefined,
-  })
+  const { acceptInvitation, isSendingInvitation } = useTeam()
 
   const onSubmit = () => {
-    const onSuccess: Parameters<typeof accept>[2] = () => {
+    const onSuccess: Parameters<typeof acceptInvitation>[2] = () => {
       triggerNotification({
         resourceType: 'invitation',
         operation: 'accept',
@@ -55,11 +53,11 @@ function Accept() {
       navigate('/projects')
     }
 
-    const onError: Parameters<typeof accept>[3] = (err) => {
+    const onError: Parameters<typeof acceptInvitation>[3] = (err) => {
       setError(err.message)
     }
 
-    accept(invitationId, token as string, onSuccess, onError)
+    acceptInvitation(invitationId, token as string, onSuccess, onError)
   }
 
   const steppers: StepperDataProps<AcceptInviteFormData>[] = [

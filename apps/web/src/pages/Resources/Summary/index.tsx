@@ -9,6 +9,7 @@ import {
   EnvironmentTypeHumanReadable,
   getResourceId,
   getResourceProjectId,
+  getResourceEmailOrInvitationLink,
   getResourceTeam,
   ResourceCidrBlock,
   ResourceCommand,
@@ -457,7 +458,10 @@ function ResourcesSummary() {
       last_action_status: ResourceLastActionStatus(fields),
       active: ResourceStatus(fields),
       ssl_certificate: ResourceSslCertificate(fields),
-      email: 'email' in fields ? fields.email : undefined,
+      email: getResourceEmailOrInvitationLink(
+        fields,
+        process.env.DEVOPNESS_URL_WEB_APP
+      ),
       // TODO: enable this after pipeline support is added
       // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
       team_invitation_status: ResourceTeamInvitationStatus(fields),

@@ -839,6 +839,8 @@ const resourceDataToDetails = {
       return {
         label: 'email',
         value: data.email,
+        copyToClipboard: true,
+        disableTextWrap: true,
       }
     }
     return {

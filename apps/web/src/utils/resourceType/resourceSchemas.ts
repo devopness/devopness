@@ -325,6 +325,7 @@ const RESOURCE_SCHEMAS = {
     },
     {
       name: 'email',
+      header: 'target',
     },
     {
       name: 'created_at',

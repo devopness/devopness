@@ -138,6 +138,24 @@ const useTeam = (
     )
   }
 
+  const acceptInvitation = async (
+    invitationId: string,
+    token: string,
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.teamInvitations.acceptTeamInvitation>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.teamInvitations.acceptTeamInvitation(invitationId, token),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     data: data?.data,
     pageCount: data?.pageCount ?? 0,
@@ -153,6 +171,7 @@ const useTeam = (
     isSubmitting: isMutating,
     create,
     invitation,
+    acceptInvitation,
     mutate,
     update,
     unlinkTeam,

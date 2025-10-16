@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm, Controller, FormProvider } from 'react-hook-form'
 
+import { SdkModels } from '@devopness/sdk-js'
 import { Alert, Label, Input } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 
-import { PublicInviteReveal } from '../PublicInvitation/PublicInviteReveal'
 import { GridButtons, CancelButton, ConfirmButton } from './styled'
 import { Text, Container, Button, Select } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
@@ -15,8 +15,7 @@ import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
-import { useCustomTeamInvitation } from 'src/services/hooks/teams'
-import type { InvitationCreatePayload } from 'src/services/hooks/teams/customTeamInvitation'
+import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 
 type NewMemberPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
@@ -30,9 +29,9 @@ type PublicInviteProps = {
 
 function NewMember() {
   const { teamId, projectId } = useParams<NewMemberPageParams>()
-  const methods = useForm<InvitationCreatePayload>({
+  const methods = useForm<SdkModels.InvitationTeamCreate>({
     defaultValues: {
-      type: 'email',
+      type: SdkModels.TeamInvitationType.Private,
       email: '',
     },
   })
@@ -41,18 +40,12 @@ function NewMember() {
 
   const { notifySuccess } = useNotifications()
   const navigate = useNavigate()
-  const { invitation, isSendingInvitation, mutate } = useCustomTeamInvitation({
-    teamId: Number(teamId),
-  })
+  const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
 
   const [
     formError,
     setFormError,
   ] = useState<string | null>(null)
-  const [
-    publicInvite,
-    setPublicInvite,
-  ] = useState<PublicInviteProps | null>(null)
 
   const invitationType = watch('type')
 
@@ -63,7 +56,7 @@ function NewMember() {
     },
     {
       label: 'Restricted - Only the invited user can join this project',
-      value: 'email',
+      value: 'private',
     },
   ]
 
@@ -92,7 +85,7 @@ function NewMember() {
 
   const backToInvitationsList = () => navigate(`../invitations`)
 
-  const submitForm: SubmitHandler<InvitationCreatePayload> = async (
+  const submitForm: SubmitHandler<SdkModels.InvitationTeamCreate> = async (
     newInvitation
   ) => {
     await invitation(
@@ -100,12 +93,11 @@ function NewMember() {
       newInvitation,
       ({ data }) => {
         if (newInvitation.type === 'public') {
-          setPublicInvite({
-            token: data.token,
-            team: data.team?.name,
-            project: project?.name,
-            id: data.id,
-          })
+          notifySuccess(
+            'Public invite created — copy the link from the invitations list.'
+          )
+          mutate()
+          backToInvitationsList()
           return
         }
 
@@ -136,17 +128,6 @@ function NewMember() {
           setFormError(String(error))
         }
       }
-    )
-  }
-
-  if (publicInvite) {
-    return (
-      <Container>
-        <PublicInviteReveal
-          invite={publicInvite}
-          onFinish={backToInvitationsList}
-        />
-      </Container>
     )
   }
 
@@ -205,7 +186,7 @@ function NewMember() {
               }}
             />
 
-            {invitationType === 'email' && (
+            {invitationType === 'private' && (
               <>
                 <Label value="Email" />
                 <Input
@@ -214,7 +195,7 @@ function NewMember() {
                   placeholder={'example@mail.com'}
                   error={formState.errors?.email}
                   ref={register({
-                    required: invitationType === 'email',
+                    required: invitationType === 'private',
                   })}
                 />
               </>
