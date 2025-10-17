@@ -841,6 +841,7 @@ const resourceDataToDetails = {
         value: data.email,
         copyToClipboard: true,
         disableTextWrap: true,
+        hidden: true,
       }
     }
     return {
