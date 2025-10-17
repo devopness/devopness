@@ -55,6 +55,25 @@ function CredentialStep() {
 
   const credentialProvider = watch('credential_provider')
 
+  // Clear the error on credential field if the current selected provider is SelfHosted,
+  // because self-hosted provider does not require a credential to create a new server
+  useEffect(() => {
+    if (
+      credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
+    ) {
+      setValue('credential_id', null)
+      clearErrors('credential_id')
+    } else if (formState.errors?.credential_id) {
+      trigger('credential_id')
+    }
+  }, [
+    credentialProvider?.value,
+    clearErrors,
+    setValue,
+    trigger,
+    formState.errors.credential_id,
+  ])
+
   const { data: credential } = useCredential(credentialId, {
     onSuccess: ({ data: credential }) => {
       setValue('credential_provider', {
