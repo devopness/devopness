@@ -324,7 +324,7 @@ const RESOURCE_SCHEMAS = {
       name: 'type',
     },
     {
-      name: 'email',
+      name: 'team_invitation_target',
       header: 'target',
     },
     {

@@ -9,7 +9,6 @@ import {
   EnvironmentTypeHumanReadable,
   getResourceId,
   getResourceProjectId,
-  getResourceEmailOrInvitationLink,
   getResourceTeam,
   ResourceCidrBlock,
   ResourceCommand,
@@ -31,6 +30,7 @@ import {
   ResourceStack,
   ResourceStatus,
   ResourceTeamInvitationStatus,
+  ResourceTeamInvitationTarget,
   ResourceVirtualHosts,
 } from './utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -458,12 +458,10 @@ function ResourcesSummary() {
       last_action_status: ResourceLastActionStatus(fields),
       active: ResourceStatus(fields),
       ssl_certificate: ResourceSslCertificate(fields),
-      email: getResourceEmailOrInvitationLink(
-        fields,
-        process.env.DEVOPNESS_URL_WEB_APP
-      ),
+      email: 'email' in fields ? fields.email : undefined,
       // TODO: enable this after pipeline support is added
       // operation_type: 'operation_human_readable' in fields ? fields.operation_human_readable : undefined,
+      team_invitation_target: ResourceTeamInvitationTarget(fields),
       team_invitation_status: ResourceTeamInvitationStatus(fields),
       type: EnvironmentTypeHumanReadable(fields),
       created_by_user: ResourceCreatedByUser(fields),

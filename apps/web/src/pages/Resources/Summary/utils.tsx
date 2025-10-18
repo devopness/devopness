@@ -87,52 +87,8 @@ function getResourceTeam(resource: UseResourceListData[number]) {
   return undefined
 }
 
-/**
- * Returns either the email or the invitation link for a given resource.
- * For public team invitations, the link is constructed using the token, project, and team.
- *
- * @param resource - The resource object containing email or invitation data.
- * @param webAppBaseUrl - Optional base URL of the web app. Defaults to `process.env.DEVOPNESS_URL_WEB_APP`.
- * @returns The email or the invitation link, or undefined if it cannot be generated.
- */
-function getResourceEmailOrInvitationLink(
-  resource: UseResourceListData[number],
-  webAppBaseUrl?: string
-) {
-  if ('email' in resource && isDefined(resource.email)) {
-    return resource.email
-  }
-
-  if (
-    'type' in resource &&
-    resource.type === SdkModels.TeamInvitationType.Public
-  ) {
-    resource = resource as SdkModels.InvitationRelation
-
-    if (!isDefined(resource.id) || !isDefined(resource.token)) {
-      return undefined
-    }
-
-    const baseUrl = webAppBaseUrl ?? process.env.DEVOPNESS_URL_WEB_APP
-    if (!isDefined(baseUrl)) return undefined
-
-    const inviteUrl = new URL(
-      `/teams-invitations/${resource.id}/accept`,
-      baseUrl
-    )
-    inviteUrl.search = new URLSearchParams({
-      token: resource.token,
-      team: resource.team?.name ?? '',
-      project: resource.project?.name ?? '',
-    }).toString()
-
-    return resourceSummaryToDetails('email', {
-      email: inviteUrl.toString(),
-    } as any)
-  }
-
-  return undefined
-}
+const ResourceTeamInvitationTarget = (resource: UseResourceListData[number]) =>
+  resourceSummaryToDetails('team_invitation_target', resource as any)
 
 const ResourceCidrBlock = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('cidr_block', resource as any)
@@ -342,7 +298,6 @@ export {
   getResourceProjectId,
   getResourceTeam,
   ResourceCidrBlock,
-  getResourceEmailOrInvitationLink,
   ResourceCommand,
   ResourceCreatedByUser,
   ResourceCredential,
@@ -363,6 +318,7 @@ export {
   ResourceStatus,
   ResourceSubnetZone,
   ResourceTeamInvitationStatus,
+  ResourceTeamInvitationTarget,
   ResourceValue,
   ResourceVirtualHosts,
 }
