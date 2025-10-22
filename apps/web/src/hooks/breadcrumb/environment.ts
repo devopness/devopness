@@ -1,6 +1,5 @@
 import { navigateTo } from './'
 import type { BreadcrumbGenerator } from './'
-import { SubMenuButtonType } from 'src/components/SubMenu'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToColor,
@@ -159,7 +158,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
-            label: label.environment + ' resources',
+            label: '',
             list: [],
           },
         ],
@@ -172,16 +171,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           edit: true,
           remove: false,
         },
-        submenuButtons: [
-          {
-            label: label.teamMemberships.toLowerCase(),
-            typeAction: SubMenuButtonType.NavigationLink,
-            url: joinPaths([
-              location.pathname as '/projects/:projectId/environments/:environmentId',
-              'team-memberships',
-            ]),
-          },
-        ],
       },
     }),
   },
@@ -321,17 +310,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships[/]?$',
+    regex: '/projects/[0-9]+/environments/[0-9]+/teams/link[/]?$',
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: label.teamMemberships,
-            icon: {
+            label: label.teams,
+            badge: {
+              icon: true,
               name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+              backgroundColor: getColor(resourceTypeToColor['team']),
             },
             onClick: () => {},
             list: [],
@@ -339,46 +329,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         subcrumbs: [
           {
-            label: 'All ' + label.teamMemberships,
-            list: [],
-          },
-        ],
-        submenu: {
-          add: true,
-        },
-      },
-    }),
-  },
-  {
-    regex: '/projects/[0-9]+/environments/[0-9]+/team-memberships/add[/]?$',
-    generate: ({ staticData: data }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: label.teamMemberships,
-            icon: {
-              name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
-            },
-            onClick: () => {},
-            list: [],
-          },
-        ],
-        subcrumbs: [
-          {
-            label: 'All ' + label.teamMemberships,
+            label: 'All ' + label.teams,
             list: [],
             link: {
               url: joinPaths([
-                location.pathname as '/projects/:projectId/environments/:environmentId/team-memberships/add',
-                '../',
+                location.pathname as '/projects/:projectId/environments/:environmentId/teams/link',
+                '../../',
+                '#teams',
               ]),
             },
           },
           {
-            label: 'Add',
+            label: 'Link',
             list: [],
           },
         ],
@@ -386,18 +348,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex:
-      '/projects/[0-9]+/environments/[0-9]+/team-memberships/[0-9]+/remove[/]?$',
+    regex: '/projects/[0-9]+/environments/[0-9]+/teams/[0-9]+/unlink[/]?$',
     generate: ({ staticData: data, resourceName }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            label: label.teamMemberships,
-            icon: {
+            label: label.teams,
+            badge: {
+              icon: true,
               name: resourceTypeToIcon['team'],
-              bgColor: getColor(resourceTypeToColor['team']),
+              backgroundColor: getColor(resourceTypeToColor['team']),
             },
             onClick: () => {},
             list: [],
@@ -409,22 +371,23 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: data.isProjectOwner
               ? [
                   {
-                    label: 'All ' + label.teamMemberships,
+                    label: 'All ' + label.teams,
                     onClick: navigateTo(
                       joinPaths([
-                        location.pathname as '/projects/:projectId/environments/:environmentId/team-memberships/:teamMembership/remove',
-                        '../../',
+                        location.pathname as '/projects/:projectId/environments/:environmentId/teams/:teamId/unlink',
+                        '../../../',
+                        '#teams',
                       ])
                     ),
                     activeColor: getColor('purple.400'),
                   },
                   {
-                    label: 'Add ' + label.teamMembership,
+                    label: 'Link ' + label.team,
                     onClick: navigateTo(
                       joinPaths([
-                        location.pathname as '/projects/:projectId/environments/:environmentId/team-memberships/:teamMembership/remove',
+                        location.pathname as '/projects/:projectId/environments/:environmentId/teams/:teamId/unlink',
                         '../../',
-                        'add',
+                        'link',
                       ])
                     ),
                     activeColor: getColor('purple.400'),
@@ -433,13 +396,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               : [],
             link: {
               url: joinPaths([
-                location.pathname as '/projects/:projectId/environments/:environmentId/team-memberships/:teamMembership/remove',
-                '../',
+                location.pathname as '/projects/:projectId/environments/:environmentId/teams/:teamId/unlink',
+                '../../../',
+                '#teams',
               ]),
             },
           },
           {
-            label: 'Remove',
+            label: 'Unlink',
             list: [],
           },
         ],

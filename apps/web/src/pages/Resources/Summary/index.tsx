@@ -425,7 +425,12 @@ function ResourcesSummary() {
                   url={joinPaths([
                     location.pathname as '/',
                     String(getResourceId(fields)) as ':resourceId',
-                    resource_type_plural as ':resourceTypePlural',
+                    // Added this condition because the old "team-memberships" page was replaced.
+                    // In the environment summary, teams links should now point to the new "#teams" tab
+                    // in environments instead of the removed route.
+                    resource_type_plural === 'team-memberships'
+                      ? '#teams'
+                      : (resource_type_plural as ':resourceTypePlural'),
                   ])}
                   value={summary.count}
                 />
@@ -561,12 +566,6 @@ function ResourcesSummary() {
             resourceOperations.length > 0 ? resourceOperations : undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           reject: resourceType === 'user-team-invitations' ? true : undefined,
-          remove: [
-            'team-memberships',
-            'invitations',
-          ].includes(resourceType)
-            ? true
-            : undefined,
           invitations: resourceType === 'teams' ? true : undefined,
           members: resourceType === 'teams' ? true : undefined,
         }}

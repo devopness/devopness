@@ -73,7 +73,7 @@ function NewTeamMembership() {
   useFormError(error, setError, fieldList)
 
   const backToMembershipList = (): void => {
-    navigate('../')
+    navigate('.././#teams')
   }
 
   const onSubmit = (data: FormData): void => {
@@ -85,8 +85,8 @@ function NewTeamMembership() {
       },
       () => {
         triggerNotification({
-          resourceType: 'team-membership',
-          operation: 'add',
+          resourceType: 'team',
+          operation: 'link',
         })
         backToMembershipList()
       },
@@ -149,7 +149,7 @@ function NewTeamMembership() {
       <Container>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Text
-            title="Add a team and manage its role in the environment"
+            title="Link a team and manage its role in the environment"
             subTitle={
               'Make sure your project has teams added, invited team members and roles configured to link to the environment you want.'
             }

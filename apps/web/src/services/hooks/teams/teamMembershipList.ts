@@ -18,7 +18,7 @@ const fetcher = (environmentId: number, page?: number, perPage?: number) =>
 
 type UseTeamMembershipsProps = {
   environmentId?: number
-  page?: number
+  page?: number | null
   perPage?: number
   options?: SWRConfiguration<
     Awaited<ReturnType<typeof fetcher>>,

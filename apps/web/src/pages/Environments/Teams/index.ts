@@ -1,5 +1,7 @@
 import { lazy } from 'react'
 
+import { UnlinkTeamMembership as Unlink } from './Unlink'
+
 const New = lazy(() =>
   import('./New').then((module) => ({
     default: module.NewTeamMembership,
@@ -8,4 +10,5 @@ const New = lazy(() =>
 
 export default {
   New,
+  Unlink,
 }

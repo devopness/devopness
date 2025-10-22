@@ -1,7 +1,9 @@
 import React, { useMemo, useRef } from 'react'
 
+import { Tabs } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
+import { TeamMembershipsSummary } from '../Teams/Summary'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -16,9 +18,11 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import type { CardListProps } from 'src/pages/Projects/Dashboard/CardList'
 import { CardContent, CardList } from 'src/pages/Projects/Dashboard/CardList'
+import { TabTableWrapper } from 'src/pages/Resources/Details/styled'
 import { useEnvironment } from 'src/services/hooks/environments'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { isDefined } from 'src/utils/type-guards'
 
 type EnvironmentModulesParams = Pick<RouteParams, 'projectId' | 'environmentId'>
 
@@ -129,12 +133,47 @@ function EnvironmentModulesPage() {
     ]
   )
 
+  const tabsData = [
+    {
+      tabId: 'resources',
+      label: 'Environment Resources',
+      component: (
+        <TabTableWrapper>
+          <CardList
+            data={environmentModules}
+            isLoading={isLoading}
+            isError={isError}
+            loadingCardsCount={11}
+          />
+        </TabTableWrapper>
+      ),
+    },
+    {
+      tabId: 'teams',
+      label: 'Teams',
+      component: (
+        <TabTableWrapper>
+          <TeamMembershipsSummary />
+        </TabTableWrapper>
+      ),
+    },
+  ]
+
+  const tabAnchor = location.hash.slice(1)
+  const tabAnchorIndex = Math.max(
+    tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
+    0
+  )
+
   return (
-    <CardList
-      data={environmentModules}
-      isLoading={isLoading}
-      isError={isError}
-      loadingCardsCount={11}
+    <Tabs
+      data={tabsData}
+      currentTabIndex={tabAnchorIndex}
+      onTabClick={({ index }) => {
+        const tabData = tabsData.at(index)
+        if (!isDefined(tabData)) return
+        location.hash = `#${tabData.tabId}`
+      }}
     />
   )
 }

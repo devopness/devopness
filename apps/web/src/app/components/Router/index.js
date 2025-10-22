@@ -662,8 +662,12 @@ function Router() {
                       Component: Networks.Edit,
                     },
                     {
-                      path: 'team-memberships/add',
+                      path: 'teams/link',
                       Component: EnvironmentTeams.New,
+                    },
+                    {
+                      path: 'teams/:teamId/unlink',
+                      Component: EnvironmentTeams.Unlink,
                     },
                     { path: 'network-rules/add', Component: NetworkRules.New },
                     {
