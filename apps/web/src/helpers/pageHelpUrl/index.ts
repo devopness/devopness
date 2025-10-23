@@ -38,7 +38,6 @@ const MODEL_TO_FIXED_ROUTE_MAPPER = {
 const MODELS_TO_INCLUDE_PARENT_MODEL: readonly MODEL_TYPES[] = [
   'steps',
   'members',
-  'credentials',
   'subscriptions',
   'invitations',
 ] as const

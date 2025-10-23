@@ -143,24 +143,24 @@ const routeVariations = [
     expectedUrl: `${DOCS_HOMEPAGE}/users/teams/invitations/list-invitations`,
   },
   {
-    route: '/profile/credentials',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/list-credentials`,
+    route: '/projects/2/environments/2/credentials',
+    expectedUrl: `${DOCS_HOMEPAGE}/credentials/list-credentials`,
   },
   {
-    route: '/profile/credentials/add',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/add-credential`,
+    route: '/projects/2/environments/2/credentials/add',
+    expectedUrl: `${DOCS_HOMEPAGE}/credentials/add-credential`,
   },
   {
-    route: '/profile/credentials/123',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/view-credential`,
+    route: '/projects/2/environments/2/credentials/123',
+    expectedUrl: `${DOCS_HOMEPAGE}/credentials/view-credential`,
   },
   {
-    route: '/profile/credentials/123/edit',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/edit-credential`,
+    route: '/projects/2/environments/2/credentials/123/edit',
+    expectedUrl: `${DOCS_HOMEPAGE}/credentials/edit-credential`,
   },
   {
-    route: '/profile/credentials/123/remove',
-    expectedUrl: `${DOCS_HOMEPAGE}/users/credentials/remove-credential`,
+    route: '/projects/2/environments/2/credentials/123/remove',
+    expectedUrl: `${DOCS_HOMEPAGE}/credentials/remove-credential`,
   },
   {
     route: '/profile/subscriptions',
