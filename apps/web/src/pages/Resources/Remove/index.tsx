@@ -138,6 +138,7 @@ function RemoveResource() {
     'steps',
     'variables',
     'files',
+    'invitations',
   ]
 
   const onSubmit = () => {
@@ -201,7 +202,7 @@ function RemoveResource() {
     navigate(
       joinPaths([
         currentPath,
-        resourceTypePlural === 'invitations' ? '../../' : '../',
+        resourceTypePlural === 'invitations' ? '../../../#invitations' : '../',
       ])
     )
   }, [

@@ -1,6 +1,8 @@
 import type React from 'react'
 import type { Column } from 'react-table'
 
+import type { Icon, ButtonProps } from '@devopness/ui-react'
+
 import type { ResourceSummaryTable } from '.'
 import type TableWrapper from 'src/common/TableWrapper'
 import type { ActionButtons } from 'src/components/SubMenu'
@@ -18,6 +20,25 @@ type TableData = {
 }
 
 type TableColumns = Column<TableData>[]
+
+type CustomAction = Omit<ButtonProps, 'children' | 'onClick'> & {
+  /** Button text */
+  label: string
+  /** Icon name from @devopness/ui-react (optional) */
+  icon?: Icon
+  /** Whether this action should appear in the table header */
+  inHeader?: boolean
+  /** Whether this action should appear in the table cells */
+  inCell?: boolean
+  /** Optional tooltip */
+  tooltip?: string
+  /** Disable button condition */
+  disabled?: boolean
+  /** Custom color */
+  color?: string
+  /** Callback key to identify which action was clicked */
+  name: string
+}
 
 type ResourceSummaryTableProps = {
   data: TableData[]
@@ -80,14 +101,18 @@ type ResourceSummaryTableProps = {
      * show/hide members button (boolean: show enabled/disabled, undefined: hide)
      */
     members?: boolean
+    /** Custom buttons for header or row cells */
+    customActions?: CustomAction[]
   }
   /** Whether to show loading table skeleton */
   isLoading: boolean
   /** Navigation handler for action buttons */
   navigateCallback: (
-    action: keyof NonNullable<
-      NonNullable<ResourceSummaryTableProps['actions']>
-    >,
+    action:
+      | keyof NonNullable<NonNullable<ResourceSummaryTableProps['actions']>>
+      | NonNullable<
+          NonNullable<ResourceSummaryTableProps['actions']>['customActions']
+        >[number]['name'],
     rowData: TableData
   ) => void
   navigateUrl?: (

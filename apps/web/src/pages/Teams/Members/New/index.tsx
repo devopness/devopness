@@ -83,7 +83,7 @@ function NewMember() {
     projectId,
   ])
 
-  const backToInvitationsList = () => navigate(`../invitations`)
+  const backToInvitationsList = () => navigate(`../#invitations`)
 
   const submitForm: SubmitHandler<SdkModels.InvitationTeamCreate> = async (
     newInvitation

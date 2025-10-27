@@ -62,6 +62,7 @@ import useGlobalConfig from 'src/services/useGlobalConfiguration'
 import { setCookie, getCookie } from 'src/helpers/cookie'
 import { get } from 'lodash'
 import { BillingPlans } from 'src/pages/Profile/BillingAndPlans/Plans'
+import { TeamEnvironments } from 'src/pages/Teams/Environments'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -497,7 +498,19 @@ function Router() {
 
                 <RouteWrapper
                   path="/"
-                  Component={Resources.Details}
+                  Component={Teams.Details}
+                  fallback={<ViewDetailsLoading />}
+                />
+
+                <RouteWrapper
+                  path="/environments/link"
+                  Component={TeamEnvironments.Link}
+                  fallback={<ViewDetailsLoading />}
+                />
+
+                <RouteWrapper
+                  path="/environments/:environmentId/unlink"
+                  Component={TeamEnvironments.Unlink}
                   fallback={<ViewDetailsLoading />}
                 />
 

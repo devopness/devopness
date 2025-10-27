@@ -367,18 +367,6 @@ function ResourcesSummary() {
         String(rowData.id) as ':resourceId',
         'remove',
       ]),
-      invitations: joinPaths([
-        projectDetailsPath,
-        'teams',
-        String(rowData.id) as ':teamId',
-        'invitations',
-      ]),
-      members: joinPaths([
-        projectDetailsPath,
-        'teams',
-        String(rowData.id) as ':teamId',
-        'members',
-      ]),
     } as const satisfies {
       [key in typeof action]?: string
     }
@@ -566,8 +554,12 @@ function ResourcesSummary() {
             resourceOperations.length > 0 ? resourceOperations : undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           reject: resourceType === 'user-team-invitations' ? true : undefined,
-          invitations: resourceType === 'teams' ? true : undefined,
-          members: resourceType === 'teams' ? true : undefined,
+          remove: [
+            'team-memberships',
+            'invitations',
+          ].includes(resourceType)
+            ? true
+            : undefined,
         }}
       />
     </>

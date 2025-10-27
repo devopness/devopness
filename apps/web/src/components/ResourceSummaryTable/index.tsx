@@ -109,7 +109,9 @@ function ResourceSummaryTable({
       })),
       {
         accessor: 'actions',
-        Header: isDefined(actions?.link ?? actions?.add)
+        Header: isDefined(
+          actions?.link ?? actions?.add ?? actions?.customActions
+        )
           ? () => (
               <>
                 <ConditionalComponent condition={isDefined(actions?.link)}>
@@ -138,11 +140,63 @@ function ResourceSummaryTable({
                     add {resourceTypeHumanReadable}
                   </Button>
                 </ConditionalComponent>
+
+                {/* Custom header actions */}
+                {actions?.customActions
+                  ?.filter((a) => a.inHeader)
+                  .map((customAction) => (
+                    <Tooltip
+                      key={customAction.name}
+                      title={customAction.tooltip ?? ''}
+                      disableHoverListener={!customAction.tooltip}
+                    >
+                      <Button
+                        {...customAction}
+                        onClick={() =>
+                          navigateCallback(customAction.name as any, {
+                            id: undefined,
+                          })
+                        }
+                        disabled={customAction.disabled}
+                        icon={customAction.icon}
+                        buttonType={customAction.buttonType ?? 'Default'}
+                        color={customAction.color ?? getColor('white')}
+                      >
+                        {customAction.label}
+                      </Button>
+                    </Tooltip>
+                  ))}
               </>
             )
           : '',
         Cell: ({ row }: any) => (
           <ActionsContainer key={row.id}>
+            {/* Custom cell actions */}
+            {actions?.customActions
+              ?.filter((a) => a.inCell)
+              .map((customAction) => (
+                <Tooltip
+                  key={customAction.name}
+                  title={customAction.tooltip ?? ''}
+                  disableHoverListener={!customAction.tooltip}
+                >
+                  <Button
+                    {...customAction}
+                    onClick={() =>
+                      navigateCallback(customAction.name as any, {
+                        id: undefined,
+                      })
+                    }
+                    disabled={customAction.disabled}
+                    icon={customAction.icon}
+                    buttonType={customAction.buttonType ?? 'Default'}
+                    color={customAction.color ?? getColor('white')}
+                  >
+                    {customAction.label}
+                  </Button>
+                </Tooltip>
+              ))}
+
             <ConditionalComponent
               condition={
                 isDefined(actions?.actions) && actions.actions.length === 1
