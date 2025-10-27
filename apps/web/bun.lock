@@ -51,7 +51,7 @@
         "@storybook/addon-actions": "^9.0.8",
         "@storybook/addon-controls": "7.6.20",
         "@storybook/addon-docs": "^6.5.13",
-        "@storybook/addon-links": "^9.1.13",
+        "@storybook/addon-links": "^9.1.15",
         "@storybook/addon-notes": "^5.3.21",
         "@storybook/addons": "^6.5.13",
         "@storybook/react": "^6.5.13",
@@ -976,7 +976,7 @@
 
     "@storybook/addon-docs": ["@storybook/addon-docs@6.5.16", "", { "dependencies": { "@babel/plugin-transform-react-jsx": "^7.12.12", "@babel/preset-env": "^7.12.11", "@jest/transform": "^26.6.2", "@mdx-js/react": "^1.6.22", "@storybook/addons": "6.5.16", "@storybook/api": "6.5.16", "@storybook/components": "6.5.16", "@storybook/core-common": "6.5.16", "@storybook/core-events": "6.5.16", "@storybook/csf": "0.0.2--canary.4566f4d.1", "@storybook/docs-tools": "6.5.16", "@storybook/mdx1-csf": "^0.0.1", "@storybook/node-logger": "6.5.16", "@storybook/postinstall": "6.5.16", "@storybook/preview-web": "6.5.16", "@storybook/source-loader": "6.5.16", "@storybook/store": "6.5.16", "@storybook/theming": "6.5.16", "babel-loader": "^8.0.0", "core-js": "^3.8.2", "fast-deep-equal": "^3.1.3", "global": "^4.4.0", "lodash": "^4.17.21", "regenerator-runtime": "^0.13.7", "remark-external-links": "^8.0.0", "remark-slug": "^6.0.0", "ts-dedent": "^2.0.0", "util-deprecate": "^1.0.2" }, "peerDependencies": { "@storybook/mdx2-csf": "^0.0.3", "react": "^16.8.0 || ^17.0.0 || ^18.0.0", "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0" }, "optionalPeers": ["@storybook/mdx2-csf", "react", "react-dom"] }, "sha512-QM9WDZG9P02UvbzLu947a8ZngOrQeAKAT8jCibQFM/+RJ39xBlfm8rm+cQy3dm94wgtjmVkA3mKGOV/yrrsddg=="],
 
-    "@storybook/addon-links": ["@storybook/addon-links@9.1.13", "", { "dependencies": { "@storybook/global": "^5.0.0" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta", "storybook": "^9.1.13" }, "optionalPeers": ["react"] }, "sha512-wx33RA5PPRSepVAjR0hMFp2IXoPgjwNAHIP92aoi2QQFS3+NHlf1I4vXEPpHU6lc0WBwM43qvLSI0qTAyZd8Nw=="],
+    "@storybook/addon-links": ["@storybook/addon-links@9.1.15", "", { "dependencies": { "@storybook/global": "^5.0.0" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta", "storybook": "^9.1.15" }, "optionalPeers": ["react"] }, "sha512-pPrE2rbLzZewsvEN5pbJ4xfc05RADP7MMkaqySNWwcNQwLx0GLvk3ZL+bA/wG73aaPH+w3Gc7gy2En8q5m+DBQ=="],
 
     "@storybook/addon-notes": ["@storybook/addon-notes@5.3.21", "", { "dependencies": { "@storybook/addons": "5.3.21", "@storybook/api": "5.3.21", "@storybook/client-logger": "5.3.21", "@storybook/components": "5.3.21", "@storybook/core-events": "5.3.21", "@storybook/router": "5.3.21", "@storybook/theming": "5.3.21", "core-js": "^3.0.1", "global": "^4.3.2", "markdown-to-jsx": "^6.10.3", "memoizerific": "^1.11.3", "prop-types": "^15.7.2", "util-deprecate": "^1.0.2" }, "peerDependencies": { "react": "*" } }, "sha512-lPqIm8LDOqHpfoLeBNCObNfoI2ZMDuBILJAgfCYMy0D+uJbxUi2oAVayxNAZJNuCooMLcb90gc3kMoSVbmW8Sw=="],
 
