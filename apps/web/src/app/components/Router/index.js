@@ -255,7 +255,7 @@ function Router() {
 
           <PrivateRouteWrapper
             as={PublicWrapper}
-            path="teams-invitations"
+            path="team-invitations"
           >
             <RouteWrapper
               path=":invitationId/accept"

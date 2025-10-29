@@ -324,10 +324,6 @@ const RESOURCE_SCHEMAS = {
       name: 'type',
     },
     {
-      name: 'team_invitation_target',
-      header: 'target',
-    },
-    {
       name: 'created_at',
     },
     {

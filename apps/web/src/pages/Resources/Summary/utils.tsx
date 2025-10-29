@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import { Tooltip } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
 
@@ -86,9 +86,6 @@ function getResourceTeam(resource: UseResourceListData[number]) {
   if ('name' in resource) return resource.name
   return undefined
 }
-
-const ResourceTeamInvitationTarget = (resource: UseResourceListData[number]) =>
-  resourceSummaryToDetails('team_invitation_target', resource as any)
 
 const ResourceCidrBlock = (resource: UseResourceListData[number]) =>
   resourceSummaryToDetails('cidr_block', resource as any)
@@ -318,7 +315,6 @@ export {
   ResourceStatus,
   ResourceSubnetZone,
   ResourceTeamInvitationStatus,
-  ResourceTeamInvitationTarget,
   ResourceValue,
   ResourceVirtualHosts,
 }

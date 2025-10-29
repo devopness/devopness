@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { SdkModels } from '@devopness/sdk-js'
+import type { SdkModels } from '@devopness/sdk-js'
 import type { Icon } from '@devopness/ui-react'
 import { getColor } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
@@ -505,49 +505,6 @@ const resourceDataToDetails = {
       return {
         ...defaultFieldSettings,
         value: data.provider_type_human_readable,
-      }
-    }
-
-    return defaultFieldSettings
-  },
-  team_invitation_target: (data) => {
-    const defaultFieldSettings = {
-      label: 'target',
-      value: undefined,
-      copyToClipboard: true,
-      disableTextWrap: true,
-    }
-
-    const invitation = data as SdkModels.InvitationRelation
-
-    if (!isDefined(invitation.type ?? undefined)) return defaultFieldSettings
-
-    if (invitation.type == SdkModels.TeamInvitationType.Private) {
-      return {
-        ...defaultFieldSettings,
-        value: invitation.email,
-      }
-    }
-
-    if (invitation.type == SdkModels.TeamInvitationType.Public) {
-      const baseUrl = process.env.DEVOPNESS_URL_WEB_APP as string
-
-      const inviteUrl = new URL(
-        `/teams-invitations/${invitation.id}/accept`,
-        baseUrl
-      )
-
-      inviteUrl.search = new URLSearchParams({
-        token: invitation.token as string,
-        team: invitation.team?.name ?? '',
-        project: invitation.project?.name ?? '',
-      }).toString()
-
-      return {
-        ...defaultFieldSettings,
-        value: 'Link to Invitation',
-        url: inviteUrl.toString(),
-        isResourceUrl: false,
       }
     }
 

@@ -52,23 +52,10 @@ function getInvitationTargetFieldSettings(
   }
 
   if (invitation.type === SdkModels.TeamInvitationType.Public) {
-    const baseUrl = process.env.DEVOPNESS_URL_WEB_APP as string
-
-    const inviteUrl = new URL(
-      `/teams-invitations/${invitation.id}/accept`,
-      baseUrl
-    )
-
-    inviteUrl.search = new URLSearchParams({
-      token: invitation.token as string,
-      team: invitation.team?.name ?? '',
-      project: invitation.project?.name ?? '',
-    }).toString()
-
     return {
       ...defaultFieldSettings,
       value: 'Link to Invitation',
-      url: inviteUrl.toString(),
+      url: invitation.public_accept_url ?? undefined,
       isResourceUrl: false,
     }
   }
