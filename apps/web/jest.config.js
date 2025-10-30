@@ -40,7 +40,7 @@ module.exports = {
    * On TypeScript 5.6.3, ts-jest fails to transform modules, and causes errors
    */
   transformIgnorePatterns: [
-    '<rootDir>/node_modules/(?!(cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|react-dnd|dnd-core|@react-dnd|react-dnd-html5-backend|@faker-js/faker|msw|until-async))',
+    '<rootDir>/node_modules/(?!(.bun|cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|react-dnd|dnd-core|@react-dnd|react-dnd-html5-backend|@faker-js/faker|msw|until-async))',
   ],
   coverageDirectory: 'coverage',
 
