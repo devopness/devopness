@@ -40,7 +40,7 @@
         "react-draggable": "^4.5.0",
         "react-error-boundary": "^6.0.0",
         "react-hook-form": "^6.15.4",
-        "react-product-fruits": "^2.2.61",
+        "react-product-fruits": "^2.2.62",
         "react-select": "^5.10.2",
         "react-table": "^7.8.0",
         "serve": "^14.2.5",
@@ -3159,7 +3159,7 @@
 
     "react-popper-tooltip": ["react-popper-tooltip@2.11.1", "", { "dependencies": { "@babel/runtime": "^7.9.2", "react-popper": "^1.3.7" }, "peerDependencies": { "react": "^16.6.0", "react-dom": "^16.6.0" } }, "sha512-04A2f24GhyyMicKvg/koIOQ5BzlrRbKiAgP6L+Pdj1MVX3yJ1NeZ8+EidndQsbejFT55oW1b++wg2Z8KlAyhfQ=="],
 
-    "react-product-fruits": ["react-product-fruits@2.2.61", "", { "dependencies": { "product-fruits": "^1.0.25" }, "peerDependencies": { "react": ">= 17.0.0" } }, "sha512-zqmrtgwI6TLIR1g6pk9SzAutoKgC/7L1Y0ffsleymcAjSUxhHAla5A0bS2vMLq+WkgYKKH7Dl+Z9VxUywLEdeg=="],
+    "react-product-fruits": ["react-product-fruits@2.2.62", "", { "dependencies": { "product-fruits": "^1.0.25" }, "peerDependencies": { "react": ">= 17.0.0" } }, "sha512-jpIbVEbe+JpgxZ8vDRwC4ggjb9OIWKHB+pt3eX+oa1jiLkxdKzQKdmHcECaqF9XZtIxX3t+bzGDvvnaw3l7tYQ=="],
 
     "react-refresh": ["react-refresh@0.11.0", "", {}, "sha512-F27qZr8uUqwhWZboondsPx8tnC3Ct3SxZA3V5WyEvujRyyNv0VYPhoBg1gZ8/MV5tubQp76Trw8lTv9hzRBa+A=="],
 
