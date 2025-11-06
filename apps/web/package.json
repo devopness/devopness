@@ -60,7 +60,7 @@
     "moment": "^2.29.4",
     "normalize.css": "^8.0.1",
     "notistack": "^3.0.2",
-    "parcel": "2.16.0",
+    "parcel": "2.16.1",
     "prop-types": "^15.8.1",
     "query-string": "^9.3.1",
     "react": "~18.3.1",
@@ -83,7 +83,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.1.0",
-    "@parcel/config-default": "^2.16.0",
+    "@parcel/config-default": "^2.16.1",
     "@parcel/optimizer-svgo": "^2.16.1",
     "@parcel/resolver-glob": "^2.16.0",
     "@parcel/transformer-raw": "^2.16.0",
