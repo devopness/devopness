@@ -84,7 +84,7 @@
   "devDependencies": {
     "@faker-js/faker": "^10.1.0",
     "@parcel/config-default": "^2.16.0",
-    "@parcel/optimizer-svgo": "^2.16.0",
+    "@parcel/optimizer-svgo": "^2.16.1",
     "@parcel/resolver-glob": "^2.16.0",
     "@parcel/transformer-raw": "^2.16.0",
     "@storybook/addon-actions": "^9.0.8",
