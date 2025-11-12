@@ -2,7 +2,7 @@ import { getColor } from '@devopness/ui-react'
 import { createGlobalStyle } from 'styled-components'
 
 const ClerkOverrides = createGlobalStyle`
-  /* === Form Container (card) === */
+  /* === Form Container (card) ===  */
   // Overrides Clerk card background to match our design system
   .card, .cardBox {
     background-color: ${getColor('white')};
