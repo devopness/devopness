@@ -157,6 +157,11 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
               typeof window !== 'undefined' ? document.body : null
             }
             menuPosition="fixed"
+            styles={{
+              menuPortal: (base) => ({
+                ...base,
+              }),
+            }}
           />
         ),
       },
@@ -187,7 +192,7 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
           alignEndLastColumn={false}
           cellOverflowVisible
           cellWidth="100%"
-          cellMaxWidth="25rem"
+          cellMaxWidth="none"
         />
       </TableWrapper>
       {formState.errors.permissions && (
