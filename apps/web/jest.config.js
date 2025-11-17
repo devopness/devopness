@@ -1,5 +1,9 @@
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 module.exports = {
+  setupFiles: [
+    '<rootDir>/jest.polyfills.js',
+  ],
+
   setupFilesAfterEnv: [
     '<rootDir>/tests/setupTests.ts',
   ],

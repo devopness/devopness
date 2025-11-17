@@ -216,7 +216,7 @@ function useBreadcrumbCore({
     resourceTypePlural,
     project,
     environment,
-    ownerName: profile?.name,
+    ownerName: profile?.url_slug,
     isProjectOwner:
       [
         'user-team-invitations',

@@ -23,6 +23,9 @@ import { Popover } from 'src/components/Popover'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { getColor } from 'src/helpers/theme'
+import type { ValidPathSegment } from 'src/utils/joinPaths'
+import { joinPaths } from 'src/utils/joinPaths'
+import { removeOwnerSlugFromPath } from 'src/utils/removeOwnerSlugFromPath'
 import { isDefined } from 'src/utils/type-guards'
 
 const SUBMENU_ICON_SIZE = 18
@@ -325,6 +328,8 @@ function ActionButtons({
   ActionButtonsProps & { styles?: React.CSSProperties }) {
   const { resourceTypeHumanReadable, ...addProps } = navigateButtons.add ?? {}
 
+  const normalizedPath = removeOwnerSlugFromPath(location.pathname)
+
   return (
     <div
       style={{
@@ -409,7 +414,22 @@ function ActionButtons({
         )}
       <GenericSubmenuButton
         label={`add ${resourceTypeHumanReadable ?? ''}`}
-        url={navigateUrl('add')}
+        /**
+         * Fixes navigation from the slugged project summary route (`/@ownerSlug/projects`).
+         *
+         * When accessing the summary under a slugged path, internal navigation links
+         * (e.g., to `/projects/add` or `/projects/:projectId`)
+         * were incorrectly preserving the slug prefix, resulting in invalid routes
+         * like `/@ownerSlug/projects/add`, which don’t have a matching route.
+         *
+         * This adjustment ensures that navigation from the slugged summary route
+         * always redirects to the correct base path under `/projects`, which is
+         * where the project details and nested routes are defined.
+         */
+        url={joinPaths([
+          normalizedPath as ValidPathSegment,
+          'add',
+        ])}
         {...addProps}
         buttonType="Default"
       />

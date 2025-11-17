@@ -63,6 +63,7 @@ import { setCookie, getCookie } from 'src/helpers/cookie'
 import { get } from 'lodash'
 import { BillingPlans } from 'src/pages/Profile/BillingAndPlans/Plans'
 import { TeamEnvironments } from 'src/pages/Teams/Environments'
+import { useUser } from 'src/services/hooks/user/user'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -126,7 +127,7 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
      * page and after login, is redirected back to the desired private route. This specific
      * case is not handled here, but handled by `ClerkSignIn` >  `fallback` URL
      */
-    const redirectTo = '/'
+    const redirectTo = `/projects`
 
     return (
       <Redirect
@@ -172,7 +173,6 @@ function RouteWrapper({ Component, fallback, ...props }) {
 function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
   const { isLogged, isLoaded } = useAuth()
-
   const currentPath = location.pathname + location.search
 
   /**
@@ -181,14 +181,16 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
    *
    * Reason:
    * Currently the web app usually redirects user from the last visited
-   * route to `/projects` and only after that the user is logged out.
+   * route to `@{url_slug}/projects` and only after that the user is logged out.
    *
    * To prevent replace the `redirect_path` cookie that keeps the
    * path of the actual last page visited by users before log out, we
    * ignore the default route here.
    */
   const isDefaultRoute =
-    currentPath === '/projects' || currentPath === '/projects/'
+    currentPath === '/projects' ||
+    currentPath === '/projects/' ||
+    /^\/@[^/]+\/projects\/?$/.test(currentPath)
 
   /**
    * Prevents sensitive data (e.g. session token in `__clerk_handshake`)
@@ -354,6 +356,33 @@ function Router() {
                 }
               />
             </PrivateRouteWrapper>
+          </PrivateRouteWrapper>
+
+          {/**
+           * This Resource Summary route is defined with an absolute path (`/projects`)
+           * instead of a dynamic segment (e.g. `:resourceType`) to prevent conflicts
+           * between the two sets of project routes, those that include an owner slug
+           * (`/@ownerSlug/projects`) and those that don’t (`/projects`).
+           *
+           * Using a generic parameter caused the router to incorrectly match routes
+           * like `/profile` or match only one of the routes, resulting in rendering conflicts.
+           * By explicitly defining `resourceType="projects"`, we ensure the correct
+           * component is rendered in both slugged and non-slugged routes.
+           */}
+          <PrivateRouteWrapper
+            as={PublicWrapper}
+            path="projects"
+          >
+            <RouteWrapper
+              Component={(props) => (
+                <Resources.Summary
+                  {...props}
+                  resourceType="projects"
+                />
+              )}
+              fallback={<ViewDetailsLoading />}
+              path="/"
+            />
           </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
@@ -682,7 +711,10 @@ function Router() {
                       path: 'teams/:teamId/unlink',
                       Component: EnvironmentTeams.Unlink,
                     },
-                    { path: 'network-rules/add', Component: NetworkRules.New },
+                    {
+                      path: 'network-rules/add',
+                      Component: NetworkRules.New,
+                    },
                     {
                       path: 'network-rules/:networkRuleId/edit',
                       Component: NetworkRules.Edit,
@@ -692,9 +724,15 @@ function Router() {
                       path: 'servers/:serverId/connect',
                       Component: Servers.Connect,
                     },
-                    { path: 'servers/:serverId/edit', Component: Servers.Edit },
+                    {
+                      path: 'servers/:serverId/edit',
+                      Component: Servers.Edit,
+                    },
                     { path: 'daemons/add', Component: Daemons.New },
-                    { path: 'daemons/:daemonId/edit', Component: Daemons.Edit },
+                    {
+                      path: 'daemons/:daemonId/edit',
+                      Component: Daemons.Edit,
+                    },
                     { path: 'ssh-keys/add', Component: SSHKeys.New },
                     {
                       path: 'ssh-keys/:sshKeyId/edit',
@@ -855,15 +893,36 @@ function Router() {
             </>
           </PrivateRouteWrapper>
 
+          {/**
+           * This Resource Summary route is defined with an absolute path (`/projects`)
+           * instead of a dynamic segment (e.g. `:resourceType`) to prevent conflicts
+           * between the two sets of project routes, those that include an owner slug
+           * (`/@ownerSlug/projects`) and those that don’t (`/projects`).
+           *
+           * Using a generic parameter caused the router to incorrectly match routes
+           * like `/profile` or match only one of the routes, resulting in rendering conflicts.
+           * By explicitly defining `resourceType="projects"`, we ensure the correct
+           * component is rendered in both slugged and non-slugged routes.
+           */}
           <PrivateRouteWrapper
             as={PublicWrapper}
-            path=":resourceType"
+            path=":ownerSlug"
           >
-            <RouteWrapper
-              Component={Resources.Summary}
-              fallback={<ViewDetailsLoading />}
-              path="/"
-            />
+            <PrivateRouteWrapper
+              as={PublicWrapper}
+              path="/projects"
+            >
+              <RouteWrapper
+                Component={(props) => (
+                  <Resources.Summary
+                    {...props}
+                    resourceType="projects"
+                  />
+                )}
+                fallback={<ViewDetailsLoading />}
+                path="/"
+              />
+            </PrivateRouteWrapper>
           </PrivateRouteWrapper>
 
           <Redirect

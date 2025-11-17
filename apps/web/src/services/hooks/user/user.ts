@@ -3,12 +3,16 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async () => devopnessApi.users.getUserMe()
 
-export const useUser = (options: SWRConfiguration = {}) => {
+export const useUser = (
+  options: SWRConfiguration = {},
+  shouldFetch: boolean = true
+) => {
   const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.User>>(
-    `users/current`,
+    handleFetchSWR(shouldFetch, 'users/current'),
     fetcher,
     options
   )

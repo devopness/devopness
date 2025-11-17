@@ -152,6 +152,15 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
 
   if (currentPathSegments.length === 0) return DOCS_DEFAULT_PATH
 
+  // Ignore slug segment (e.g., /@my-slug)
+  // The slug must be ignored because in routes like /@slug/projects,
+  // it was mistakenly treated as the resourceTypePlural, generating
+  // documentation links that did not correspond to the actual resource
+  // (e.g., ${DOCS_URL}/@johnDoe/list-@johnDoe).
+  if (currentPathSegments[0]?.startsWith('@')) {
+    currentPathSegments.shift()
+  }
+
   const lastSegment = currentPathSegments.pop()
 
   if (!isDefined(lastSegment)) return DOCS_DEFAULT_PATH

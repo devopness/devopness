@@ -59,6 +59,7 @@ type UseResourceListProps = {
   options?: SWRConfiguration<ResourceHook>
   /** Control if the resource list should show archived or active resources, by default shows active resources */
   isArchived?: boolean
+  ownerSlug?: string
 } & {
   [param in Extract<
     Params,
@@ -86,6 +87,7 @@ const useResourceList = ({
   perPage,
   options,
   isArchived,
+  ownerSlug,
 }: UseResourceListProps) => {
   const currentPage = page ?? undefined
   const checkResource = <Success extends any>(
@@ -95,7 +97,8 @@ const useResourceList = ({
   ) => (resourceName === expectedResource ? successReturn : undefined)
 
   const projectsHook = useProjects({
-    shouldFetch: !!checkResource(resourceType, 'projects', true),
+    ownerSlug,
+    shouldFetch: checkResource(resourceType, 'projects', true),
     page: currentPage,
     perPage: perPage,
     options: options as NonNullable<

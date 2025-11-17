@@ -952,6 +952,8 @@ const resourceDataToDetails = {
       return {
         ...defaultFieldSettings,
         value: data.created_by_user?.name,
+        isResourceUrl: true,
+        url: `/@${data.created_by_user?.url_slug}/projects`,
       }
     }
 

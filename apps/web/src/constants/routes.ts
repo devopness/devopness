@@ -42,6 +42,7 @@ type Params =
   | 'personalAccessTokenId'
   | 'invitationId'
   | 'variableId'
+  | 'ownerSlug'
 
 type RouteParams = {
   [param in Params]?: string

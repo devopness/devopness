@@ -82,6 +82,14 @@ function getResourceTypePluralFromUrl(pageUrl: string = location.pathname) {
 
   if (currentPathSegments.length === 0) return undefined
 
+  // Ignore slug segment (e.g., /@my-slug)
+  // The slug must be ignored because in routes like /@slug/projects,
+  // it was mistakenly treated as the resourceTypePlural, breaking permission
+  // checks (e.g., for showing the “Add Project” button) that rely on the correct resource type.
+  if (currentPathSegments[0]?.startsWith('@')) {
+    currentPathSegments.shift()
+  }
+
   let lastSegment = currentPathSegments.pop()
 
   if (!isDefined(lastSegment)) {

@@ -53,9 +53,11 @@ import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
+import { useUser } from 'src/services/hooks/user/user'
 import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { removeOwnerSlugFromPath } from 'src/utils/removeOwnerSlugFromPath'
 import { getResourceName } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { Redirect } from 'src/utils/router-redirect'
@@ -67,7 +69,12 @@ const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
 type ResourcesSummaryPageParams = Pick<
   RouteParams,
-  'projectId' | 'environmentId' | 'resourceType' | 'teamId' | 'networkId'
+  | 'projectId'
+  | 'environmentId'
+  | 'resourceType'
+  | 'teamId'
+  | 'networkId'
+  | 'ownerSlug'
 >
 
 const USER_EXCLUSIVE_RESOURCES = [
@@ -88,7 +95,21 @@ const TEAMS_SUBRESOURCES = [
   'members',
 ]
 
-function ResourcesSummary() {
+// Added an optional `resourceType` prop to pass the value directly to ResourcesSummary.
+// This allows the project summary route to use an absolute path instead of the generic
+// `:resourceType` param, which was causing routing conflicts in the Router.
+// For example, `/profile` was being incorrectly matched by the generic `:resourceType` route,
+// preventing the correct page from rendering.
+type ResourcesSummaryProps = {
+  /**
+   * Used to override the resource type from the URL param
+   */
+  resourceType?: string
+}
+
+function ResourcesSummary({
+  resourceType: resourceTypeProp,
+}: ResourcesSummaryProps) {
   const { navigate } = useLocation()
   const {
     resourceType: resourceTypeParam,
@@ -96,7 +117,12 @@ function ResourcesSummary() {
     environmentId,
     teamId,
     networkId,
+    ownerSlug,
   } = useParams<ResourcesSummaryPageParams>()
+  const { user } = useUser()
+
+  const effectiveResourceType = resourceTypeProp ?? resourceTypeParam
+
   const isArchivedEnvironmentsRoute = location.pathname.includes(
     '/environments/archived'
   )
@@ -107,16 +133,19 @@ function ResourcesSummary() {
     ? 'user-team-invitations'
     : isArchivedEnvironmentsRoute
       ? 'environments'
-      : resourceTypeParam
+      : effectiveResourceType
+
   const isTeamSubresource =
     isDefined(resourceType) && TEAMS_SUBRESOURCES.includes(resourceType)
 
   const { pagination, currentPage, setPageCount } = usePagination()
+
   const resources = useResourceList({
     projectId: int(projectId),
     environmentId: int(environmentId),
     teamId: int(teamId),
     networkId: int(networkId),
+    ownerSlug: ownerSlug?.replace(/^@/, '') ?? '',
     resourceType: resourceType ?? '',
     page: currentPage,
     options: {
@@ -341,6 +370,7 @@ function ResourcesSummary() {
       'projects',
       String(projectId) as ':projectId',
     ])
+
     const resourceSummaryPath = isTeamSubresource
       ? joinPaths([
           projectDetailsPath,
@@ -381,6 +411,20 @@ function ResourcesSummary() {
     })
   }
 
+  /**
+   * Fixes navigation from the slugged project summary route (`/@ownerSlug/projects`).
+   *
+   * When accessing the summary under a slugged path, internal navigation links
+   * (e.g., to `/projects/:projectId` or `/projects/:projectId/environments`)
+   * were incorrectly preserving the slug prefix, resulting in invalid routes
+   * like `/@ownerSlug/projects/:projectId`, which don’t have a matching route.
+   *
+   * This adjustment ensures that navigation from the slugged summary route
+   * always redirects to the correct base path under `/projects`, which is
+   * where the project details and nested routes are defined.
+   */
+  const normalizedPath = removeOwnerSlugFromPath(location.pathname)
+
   const tableData = data.map((fields) => {
     const detailsPageUrl = isArchivedEnvironmentsRoute
       ? joinPaths([
@@ -391,7 +435,7 @@ function ResourcesSummary() {
           String(getResourceId(fields)) as ':resourceId',
         ])
       : joinPaths([
-          location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
+          normalizedPath as `/projects/:projectId/environments/:environmentId/:resourceType`,
           String(getResourceId(fields)) as ':resourceId',
         ])
 
@@ -410,7 +454,7 @@ function ResourcesSummary() {
                 <DetailsContent
                   isResourceUrl
                   url={joinPaths([
-                    location.pathname as '/',
+                    normalizedPath as '/',
                     String(getResourceId(fields)) as ':resourceId',
                     // Added this condition because the old "team-memberships" page was replaced.
                     // In the environment summary, teams links should now point to the new "#teams" tab
@@ -468,6 +512,21 @@ function ResourcesSummary() {
         'expires_at' in fields ? formatDateTime(fields.expires_at) : undefined,
     }
   })
+  // This check prevents unauthorized access when navigating via slugged routes.
+  // If the projects request has finished loading (`!isLoading`), the table
+  // contains no data (`tableData.length === 0`), the URL contains an owner slug,
+  // and that slug does NOT match the currently logged-in user (`ownerSlug !== user?.url_slug`),
+  // it means the user is trying to access another user's projects.
+  //
+  // In this case, we render the `NotFound` banner instead of showing an empty list.
+  if (
+    !isLoading &&
+    tableData.length === 0 &&
+    ownerSlug &&
+    ownerSlug !== `@${user?.url_slug}`
+  ) {
+    return <NotFound />
+  }
 
   if (
     !isLoading &&
@@ -501,13 +560,13 @@ function ResourcesSummary() {
           url: joinPaths(
             isTeamSubresource
               ? [
-                  location.pathname as `/projects/:projectId/teams/:teamId/:resourceType`,
+                  normalizedPath as `/projects/:projectId/teams/:teamId/:resourceType`,
                   '../',
                   'invitations',
                   'add',
                 ]
               : [
-                  location.pathname as `/`,
+                  normalizedPath as `/`,
                   'add',
                 ]
           ),

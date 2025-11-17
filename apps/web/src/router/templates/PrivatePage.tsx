@@ -40,6 +40,7 @@ import {
   getResourceTypePluralFromUrl,
 } from 'src/helpers/resourceType'
 import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
+import { useIsInvalidProjectSlug } from 'src/hooks/useIsInvalidProjectSlug'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -55,10 +56,14 @@ function checkPermission({
   operation,
   isProjectOwner,
   isUserAllowedTo,
+  isInvalidProjectSlug,
 }: {
   resourceTypePlural: ReturnType<typeof getResourceTypePluralFromUrl>
   operation: Extract<Operation, 'create' | 'update' | 'delete'>
   isProjectOwner: NonNullable<ReturnType<typeof useIsProjectOwner>['data']>
+  isInvalidProjectSlug: NonNullable<
+    ReturnType<typeof useIsInvalidProjectSlug>['data']
+  >
   isUserAllowedTo: ReturnType<typeof useUserPermissions>['isUserAllowedTo']
 }) {
   if (!isDefined(resourceTypePlural)) return undefined
@@ -86,8 +91,13 @@ function checkPermission({
     ).includes(resourceTypePlural)
   ) {
     if (isProjectOwner) return undefined
-    // All users can create projects
-    if (resourceTypePlural === 'projects' && operation === 'create')
+
+    // All users can create projects except if the owner slug is invalid
+    if (
+      resourceTypePlural === 'projects' &&
+      operation === 'create' &&
+      !isInvalidProjectSlug
+    )
       return undefined
 
     // All users can manage tokens
@@ -128,6 +138,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
   const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
   const { data: isProjectOwner } = useIsProjectOwner()
+  const { data: isInvalidProjectSlug } = useIsInvalidProjectSlug()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
   const { isUserAllowedTo } = useUserPermissions({
     shouldFetch: isDefined(params?.environmentId),
@@ -264,6 +275,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
               operation: 'create',
               isUserAllowedTo,
               isProjectOwner,
+              isInvalidProjectSlug,
             }),
           }}
           settings={
@@ -296,6 +308,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     operation: 'update',
                     isUserAllowedTo,
                     isProjectOwner,
+                    isInvalidProjectSlug,
                   }),
           }}
           remove={{
@@ -310,6 +323,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     operation: 'delete',
                     isProjectOwner,
                     isUserAllowedTo,
+                    isInvalidProjectSlug,
                   }),
           }}
           revoke={{
@@ -324,6 +338,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
                     operation: 'delete',
                     isProjectOwner,
                     isUserAllowedTo,
+                    isInvalidProjectSlug,
                   }),
           }}
           navigateUrl={(action) => {

@@ -65,7 +65,7 @@ function ProjectForm() {
       step_name: 'Add Project',
     })
 
-    navigate('../')
+    navigate('./')
   }
 
   const navigateToTheProject = (projectId: number) => {

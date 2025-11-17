@@ -5,11 +5,12 @@ import useSWR from 'swr'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
-const fetcher = (page: number, perPage?: number) =>
-  devopnessApi.projects.listProjects(page, perPage)
+const fetcher = (ownerSlug?: string, page?: number, perPage?: number) =>
+  devopnessApi.projects.listProjects(page, perPage, ownerSlug)
 
 type UseProjectsProps = {
   shouldFetch?: boolean
+  ownerSlug?: string
   page?: number
   perPage?: number
   options?: SWRConfiguration<
@@ -19,15 +20,23 @@ type UseProjectsProps = {
 }
 
 function useProjects(props?: UseProjectsProps) {
-  const { shouldFetch = true, page, perPage, options = {} } = props ?? {}
+  let {
+    shouldFetch = false,
+    ownerSlug,
+    page,
+    perPage,
+    options = {},
+  } = props ?? {}
+
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
     handleFetchSWR(shouldFetch, [
+      ownerSlug,
       page,
       perPage,
-      `/projects?page=${page}&perPage=${perPage}`,
+      `/projects?owner=${ownerSlug}&page=${page}&perPage=${perPage}`,
     ]),
     fetcher,
     options

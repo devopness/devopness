@@ -152,6 +152,7 @@ interface GetProfileBreadcrumbProps {
   project: SdkModels.ProjectRelation | undefined
   isProjectOwner: boolean
   ownerName?: string
+  ownerSlug?: string
 }
 
 interface GetProfileBreadcrumbParamsOptions {
@@ -164,6 +165,7 @@ interface GetProfileBreadcrumbParamsOptions {
 const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
   ownerName,
   isProjectOwner,
+  ownerSlug,
   ...props
 }): BreadCrumbOption => {
   const label =
@@ -178,7 +180,7 @@ const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
       color: isProjectOwner ? getColor('white') : getColor('slate.600'),
     },
     label,
-    onClick: navigateTo('/projects'),
+    onClick: navigateTo(`/@${ownerSlug}/projects`),
     list: [],
   }
 }
@@ -453,8 +455,9 @@ function getStaticData({
 }: BreadcrumbStaticDataProps) {
   const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypePlural)
   const profileBreadcrumb = getProfileBreadcrumb({
-    ownerName: project?.created_by_user?.name ?? ownerName,
+    ownerName: project?.created_by_user.name ?? ownerName,
     isProjectOwner,
+    ownerSlug: project?.created_by_user.url_slug ?? ownerName,
   })
   const navigateBasePath = getBaseNavigationPath(resourceTypePlural)({
     project,

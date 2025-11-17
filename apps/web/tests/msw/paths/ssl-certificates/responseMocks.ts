@@ -28,5 +28,6 @@ export const sslCertificateResponseMock: SslCertificateResponseMock = {
     id: 1,
     name: 'John Doe',
     email: 'johndoe@email.com',
+    url_slug: 'john-doe',
   },
 }
