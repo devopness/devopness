@@ -179,7 +179,7 @@ class Analytics {
     id,
     name,
     email,
-  }: Pick<SdkModels.User, 'id' | 'name' | 'email'>) {
+  }: Pick<SdkModels.UserMe, 'id' | 'name' | 'email'>) {
     segmentAnalytics.identify(id.toString(), {
       name,
       email,

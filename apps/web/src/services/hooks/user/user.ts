@@ -11,7 +11,7 @@ export const useUser = (
   options: SWRConfiguration = {},
   shouldFetch: boolean = true
 ) => {
-  const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.User>>(
+  const { data, error, isValidating } = useSWR<ApiResponse<SdkModels.UserMe>>(
     handleFetchSWR(shouldFetch, 'users/current'),
     fetcher,
     options

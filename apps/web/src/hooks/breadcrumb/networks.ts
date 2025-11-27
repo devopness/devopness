@@ -1690,7 +1690,7 @@ function getNetworkIdFromParams({
 
 export const useNetworkBreadcrumb = (
   { projectId, ...urlParams }: Params,
-  profile: SdkModels.User | undefined,
+  profile: SdkModels.UserMe | undefined,
   location: HistoryLocationProps
 ) => {
   const environmentId = urlParams.environmentId || urlParams.collectionId

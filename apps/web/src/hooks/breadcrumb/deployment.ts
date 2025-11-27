@@ -22,7 +22,7 @@ import int from 'src/utils/int'
 const getDeploymentBreadcrumb = (
   project: SdkModels.Project,
   environment: SdkModels.Environment | undefined,
-  profile: SdkModels.User | undefined,
+  profile: SdkModels.UserMe | undefined,
   application?: SdkModels.Application
 ) => {
   const isProjectOwner = project?.created_by_user?.id === profile?.id
