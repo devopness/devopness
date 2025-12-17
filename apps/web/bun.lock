@@ -12,7 +12,7 @@
         "@melloware/react-logviewer": "~6.3.4",
         "@mui/icons-material": "^7.3.6",
         "@mui/material": "^7.3.6",
-        "@paddle/paddle-js": "^1.5.1",
+        "@paddle/paddle-js": "^1.6.1",
         "@reach/router": "^1.3.3",
         "@segment/analytics-next": "^1.81.1",
         "animate.css": "^4.1.1",
@@ -710,7 +710,7 @@
 
     "@open-draft/until": ["@open-draft/until@2.1.0", "", {}, "sha512-U69T3ItWHvLwGg5eJ0n3I62nWuE6ilHlmz7zM0npLBRvPRd7e6NYmg54vvRtP5mZG7kZqZCFVdsTWo7BPtBujg=="],
 
-    "@paddle/paddle-js": ["@paddle/paddle-js@1.5.1", "", {}, "sha512-n5btAxhRt3ws0/7g8tlz5yH1kYbN3DRp4pKQD5F2hueovmn6rasxrlJJgd33+dI9amA2w2OjkV+mxuori4eEJA=="],
+    "@paddle/paddle-js": ["@paddle/paddle-js@1.6.1", "", {}, "sha512-Yh6i99Wz22EcJ0KyZfTxzzDHduet3fpKmqEKSmZlHxlgIXDyBjkzdGNWw3/yR7Esdvr6HuLu3WfDTod5lC0alw=="],
 
     "@parcel/bundler-default": ["@parcel/bundler-default@2.16.3", "", { "dependencies": { "@parcel/diagnostic": "2.16.3", "@parcel/graph": "3.6.3", "@parcel/plugin": "2.16.3", "@parcel/rust": "2.16.3", "@parcel/utils": "2.16.3", "nullthrows": "^1.1.1" } }, "sha512-zCW2KzMfcEXqpVSU+MbLFMV3mHIzm/7UK1kT8mceuj4UwUScw7Lmjmulc2Ev4hcnwnaAFyaVkyFE5JXA4GKsLQ=="],
 
