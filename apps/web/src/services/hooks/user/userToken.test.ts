@@ -127,8 +127,7 @@ describe('useUserToken', () => {
     })
 
     await act(() =>
-      result.current.create(payload, callbackSuccess, callbackError)
-    )
+      result.current.create(payload, callbackSuccess, callbackError))
 
     expect(
       devopnessApiMock.apiTokens.addUserPersonalAccessToken
@@ -165,8 +164,7 @@ describe('useUserToken', () => {
     })
 
     await act(() =>
-      result.current.rotate(payload, callbackSuccess, callbackError)
-    )
+      result.current.rotate(payload, callbackSuccess, callbackError))
 
     expect(
       devopnessApiMock.apiTokens.rotateUserPersonalAccessToken

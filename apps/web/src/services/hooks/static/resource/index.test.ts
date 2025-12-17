@@ -25,8 +25,7 @@ describe('useStaticResource', () => {
     'should return the correct hook when resourceType is "$resourceType"',
     async ({ expected, resourceType }) => {
       const { result, waitForNextUpdate } = renderHook(() =>
-        useStaticResource(resourceType)
-      )
+        useStaticResource(resourceType))
 
       await waitForNextUpdate()
 

@@ -50,23 +50,23 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
   ] = useState<'arrowDown' | 'arrowUp'>('arrowDown')
   const hasOptions = navigateOption.list.length > 0
 
-  const mappedOptions: LocalDropdownOption[] = navigateOption.list.map(
-    (option) => {
-      const mappedOption: LocalDropdownOption = {
-        label: option.label,
-        onClick: option.onClick,
-        tooltip: option.tooltip as string,
-        color: option.color,
-        url: option.url,
-        linkProps: {
-          hideExternalUrlIcon: true,
-        },
-        brokenSequence: option.brokenSequence,
-      }
-
-      return mappedOption
+  const mappedOptions: LocalDropdownOption[] = navigateOption.list.map((
+    option
+  ) => {
+    const mappedOption: LocalDropdownOption = {
+      label: option.label,
+      onClick: option.onClick,
+      tooltip: option.tooltip as string,
+      color: option.color,
+      url: option.url,
+      linkProps: {
+        hideExternalUrlIcon: true,
+      },
+      brokenSequence: option.brokenSequence,
     }
-  )
+
+    return mappedOption
+  })
 
   return (
     <NavigateContent

@@ -97,16 +97,18 @@ describe('useNetworkRule', () => {
     devopnessApiMock.networkRules.deleteNetworkRule = mockDeleteNetworkRule
 
     // Mock apiMutate to actually execute the API call and callbacks
-    const mockApiMutate = jest
-      .fn()
-      .mockImplementation(async (apiCall, onSuccess, onError) => {
-        try {
-          const result = await apiCall()
-          onSuccess?.(result)
-        } catch (error) {
-          onError?.(error)
-        }
-      })
+    const mockApiMutate = jest.fn().mockImplementation(async (
+      apiCall,
+      onSuccess,
+      onError
+    ) => {
+      try {
+        const result = await apiCall()
+        onSuccess?.(result)
+      } catch (error) {
+        onError?.(error)
+      }
+    })
 
     useHandleApiMutateMock.mockReturnValue({
       apiMutate: mockApiMutate,
@@ -155,16 +157,18 @@ describe('useNetworkRule', () => {
     devopnessApiMock.networkRules.deleteNetworkRule = mockDeleteNetworkRule
 
     // Mock apiMutate to actually execute the API call and callbacks
-    const mockApiMutate = jest
-      .fn()
-      .mockImplementation(async (apiCall, onSuccess, onError) => {
-        try {
-          const result = await apiCall()
-          onSuccess?.(result)
-        } catch (error) {
-          onError?.(error)
-        }
-      })
+    const mockApiMutate = jest.fn().mockImplementation(async (
+      apiCall,
+      onSuccess,
+      onError
+    ) => {
+      try {
+        const result = await apiCall()
+        onSuccess?.(result)
+      } catch (error) {
+        onError?.(error)
+      }
+    })
 
     useHandleApiMutateMock.mockReturnValue({
       apiMutate: mockApiMutate,

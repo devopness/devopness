@@ -18,8 +18,7 @@ import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const MODULE_ICONS = resourceTypePluralOptions
   .map((resourceTypePlural) =>
-    formatResourceTypePluralToSingular(resourceTypePlural)
-  )
+    formatResourceTypePluralToSingular(resourceTypePlural))
   .reduce<Record<ResourceType, ProgressViewerHeaderData['moduleIcon']>>(
     (schema, resourceType) => ({
       ...schema,

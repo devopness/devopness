@@ -202,15 +202,15 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         control={control}
         render={({ onChange }) => (
           <RadioInput
-            data={(applicationFrameworkOption ?? frameworksOptions).map(
-              (framework) => ({
-                ...framework,
-                defaultChecked:
-                  (isDefined(application) &&
-                    application.framework === framework.value) ||
-                  currentValues.framework?.value === framework.value,
-              })
-            )}
+            data={(applicationFrameworkOption ?? frameworksOptions).map((
+              framework
+            ) => ({
+              ...framework,
+              defaultChecked:
+                (isDefined(application) &&
+                  application.framework === framework.value) ||
+                currentValues.framework?.value === framework.value,
+            }))}
             name="framework"
             error={formState.errors?.framework}
             inputProps={{

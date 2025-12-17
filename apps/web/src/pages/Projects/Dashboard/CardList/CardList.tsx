@@ -77,30 +77,28 @@ function CardList({
   return (
     <StyledCardListContainer>
       <StyledGrid>
-        {data.map(
-          ({
-            backgroundColor: backgroundColorName,
-            color: colorName,
-            indicator,
-            label,
-            ...props
-          }) => (
-            <Card
-              avatarProps={{
-                backgroundColor: colorName,
-              }}
-              headerProps={{
-                backgroundColor: backgroundColorName,
-                borderBottomColor: colorName,
-              }}
-              id={`module_card_${label}`}
-              indicator={indicatorElement ?? indicator}
-              key={label}
-              title={label}
-              {...props}
-            />
-          )
-        )}
+        {data.map(({
+          backgroundColor: backgroundColorName,
+          color: colorName,
+          indicator,
+          label,
+          ...props
+        }) => (
+          <Card
+            avatarProps={{
+              backgroundColor: colorName,
+            }}
+            headerProps={{
+              backgroundColor: backgroundColorName,
+              borderBottomColor: colorName,
+            }}
+            id={`module_card_${label}`}
+            indicator={indicatorElement ?? indicator}
+            key={label}
+            title={label}
+            {...props}
+          />
+        ))}
       </StyledGrid>
     </StyledCardListContainer>
   )

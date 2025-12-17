@@ -217,27 +217,28 @@ function CrumbProgressViewer({
                   enableOnlyWithEllipsisPoints
                 >
                   <SubModuleTextContainer>
-                    {moduleSubDescription?.map(
-                      (subModuleDescription, index) => {
-                        if (subModuleDescription.link)
-                          return (
-                            <NavigationLink
-                              key={index}
-                              target="_blank"
-                              fontSize="14px"
-                              isExternalUrl
-                              to={subModuleDescription.link}
-                            >
-                              {subModuleDescription.content}
-                            </NavigationLink>
-                          )
+                    {moduleSubDescription?.map((
+                      subModuleDescription,
+                      index
+                    ) => {
+                      if (subModuleDescription.link)
                         return (
-                          <SubModuleText key={index}>
+                          <NavigationLink
+                            key={index}
+                            target="_blank"
+                            fontSize="14px"
+                            isExternalUrl
+                            to={subModuleDescription.link}
+                          >
                             {subModuleDescription.content}
-                          </SubModuleText>
+                          </NavigationLink>
                         )
-                      }
-                    )}
+                      return (
+                        <SubModuleText key={index}>
+                          {subModuleDescription.content}
+                        </SubModuleText>
+                      )
+                    })}
                   </SubModuleTextContainer>
                 </Tooltip>
               </ConditionalComponent>

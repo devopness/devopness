@@ -74,8 +74,7 @@ function TargetStep({
         defaultTargets?.some(
           ({ resource_id }) =>
             value !== ADD_NEW_TARGET.value && value.id === resource_id
-        )
-      ),
+        )),
     [
       defaultTargets,
       targets,

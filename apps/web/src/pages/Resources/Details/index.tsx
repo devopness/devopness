@@ -359,17 +359,18 @@ function LinkedResourceTable({
     },
     ...(tableData
       .at(0)
-      ?.linked_resource_data.summary_fields?.map(
-        ({ field_name, field_name_human_readable }) =>
-          isObjectKeyValidator(FIELD_NAME_MAPPER)(field_name)
-            ? FIELD_NAME_MAPPER[field_name]
-            : [
-                {
-                  name: field_name,
-                  header: field_name_human_readable,
-                },
-              ]
-      )
+      ?.linked_resource_data.summary_fields?.map(({
+        field_name,
+        field_name_human_readable,
+      }) =>
+        isObjectKeyValidator(FIELD_NAME_MAPPER)(field_name)
+          ? FIELD_NAME_MAPPER[field_name]
+          : [
+              {
+                name: field_name,
+                header: field_name_human_readable,
+              },
+            ])
       .reduce(
         (mappedColumns, column) => [
           ...mappedColumns,
@@ -594,34 +595,30 @@ function ResourceDetails() {
             linkType: 'child',
           }))
         )
-        .map(
-          ({
-            linkType,
-            resource_type,
-            resource_type_human_readable,
-            resource_type_human_readable_plural,
-            can_be_linked,
-          }) => ({
-            linkType: linkType as React.ComponentPropsWithoutRef<
-              typeof LinkedResourceTable
-            >['linkType'],
-            resourceTypeCanBeLinked: can_be_linked,
-            resourceType: resource_type as ResourceType,
-            resourceTypeHumanReadablePlural:
-              resource_type_human_readable_plural ??
-              `${resource_type_human_readable}s`,
-          })
-        )
-        .sort(
-          (
-            { resourceTypeHumanReadablePlural: left },
-            { resourceTypeHumanReadablePlural: right }
-          ) => {
-            if (left < right) return -1
-            if (left > right) return 1
-            return 0
-          }
-        ) ?? [],
+        .map(({
+          linkType,
+          resource_type,
+          resource_type_human_readable,
+          resource_type_human_readable_plural,
+          can_be_linked,
+        }) => ({
+          linkType: linkType as React.ComponentPropsWithoutRef<
+            typeof LinkedResourceTable
+          >['linkType'],
+          resourceTypeCanBeLinked: can_be_linked,
+          resourceType: resource_type as ResourceType,
+          resourceTypeHumanReadablePlural:
+            resource_type_human_readable_plural ??
+            `${resource_type_human_readable}s`,
+        }))
+        .sort((
+          { resourceTypeHumanReadablePlural: left },
+          { resourceTypeHumanReadablePlural: right }
+        ) => {
+          if (left < right) return -1
+          if (left > right) return 1
+          return 0
+        }) ?? [],
     [
       staticResourceData,
     ]
@@ -713,8 +710,7 @@ function ResourceDetails() {
                     .map((fieldName) =>
                       isDefined(resourceData)
                         ? resourceDataToDetails[fieldName](resourceData)
-                        : undefined
-                    )
+                        : undefined)
                     .filter(isDefined)
                 : [],
             },
@@ -726,29 +722,26 @@ function ResourceDetails() {
                       .map((fieldName) =>
                         isDefined(resourceData)
                           ? resourceDataToDetails[fieldName](resourceData)
-                          : undefined
-                      )
+                          : undefined)
                       .filter(isDefined)
                   : [],
             },
             ...(isDefined(resourceData) &&
             'permissions' in resourceData &&
             isDefined(permissions)
-              ? permissions.map(
-                  ({
-                    permissions,
-                    human_readable: label,
-                    resource_type: permissionResourceType,
-                  }) => ({
-                    label,
-                    items: permissions.map((permission) => ({
-                      label: permission.human_readable,
-                      value: resourceData.permissions.includes(
-                        `${permissionResourceType}:${permission.name}`
-                      ),
-                    })),
-                  })
-                )
+              ? permissions.map(({
+                  permissions,
+                  human_readable: label,
+                  resource_type: permissionResourceType,
+                }) => ({
+                  label,
+                  items: permissions.map((permission) => ({
+                    label: permission.human_readable,
+                    value: resourceData.permissions.includes(
+                      `${permissionResourceType}:${permission.name}`
+                    ),
+                  })),
+                }))
               : []),
             {
               label: undefined,
@@ -761,8 +754,7 @@ function ResourceDetails() {
                 .map((fieldName) =>
                   isDefined(fieldName) && isDefined(resourceData)
                     ? resourceDataToDetails[fieldName](resourceData)
-                    : undefined
-                )
+                    : undefined)
                 .filter(isDefined),
             },
           ].filter(({ items }) => items.length > 0)}
@@ -789,38 +781,36 @@ function ResourceDetails() {
     ...(isResourceTypePlural(resourceTypePlural) &&
     !resourceTypePluralWithLinkedResourcesHidden.includes(resourceTypePlural)
       ? resourcesCanBeLinkedTo
-          .map(
-            ({
-              linkType,
-              resourceType: childResourceType,
-              resourceTypeHumanReadablePlural,
-              resourceTypeCanBeLinked,
-            }) => ({
-              tabId: `${childResourceType}s` as const,
-              label: resourceTypeHumanReadablePlural,
-              component: (
-                <TabTableWrapper>
-                  <LinkedResourceTable
-                    linkType={linkType}
-                    parentResourceType={resourceTypePlural}
-                    parentResourceId={resourceId}
-                    resourceType={childResourceType}
-                    showManageButton={
-                      !!resourceTypeCanBeLinked ||
-                      /**
-                       * This is a temporary fix, subnets will be moved to a first level environment resource type
-                       *
-                       * After that change, remove this hotfix
-                       */
-                      (resourceTypePlural === 'networks' &&
-                        childResourceType === 'subnet')
-                    }
-                    supportedOperations={resourceSupportedOperations}
-                  />
-                </TabTableWrapper>
-              ),
-            })
-          )
+          .map(({
+            linkType,
+            resourceType: childResourceType,
+            resourceTypeHumanReadablePlural,
+            resourceTypeCanBeLinked,
+          }) => ({
+            tabId: `${childResourceType}s` as const,
+            label: resourceTypeHumanReadablePlural,
+            component: (
+              <TabTableWrapper>
+                <LinkedResourceTable
+                  linkType={linkType}
+                  parentResourceType={resourceTypePlural}
+                  parentResourceId={resourceId}
+                  resourceType={childResourceType}
+                  showManageButton={
+                    !!resourceTypeCanBeLinked ||
+                    /**
+                     * This is a temporary fix, subnets will be moved to a first level environment resource type
+                     *
+                     * After that change, remove this hotfix
+                     */
+                    (resourceTypePlural === 'networks' &&
+                      childResourceType === 'subnet')
+                  }
+                  supportedOperations={resourceSupportedOperations}
+                />
+              </TabTableWrapper>
+            ),
+          }))
           .toSorted(
             ({ tabId: left }, { tabId: right }) =>
               environmentResourceTypePluralOptions.indexOf(left) -

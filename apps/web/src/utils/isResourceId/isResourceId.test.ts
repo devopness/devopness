@@ -43,12 +43,11 @@ describe('isResourceId', () => {
     },
   ]
 
-  it.each(validIds)(
-    'should return true for valid $description: "$value"',
-    ({ value }) => {
-      expect(isResourceId(value)).toBe(true)
-    }
-  )
+  it.each(validIds)('should return true for valid $description: "$value"', ({
+    value,
+  }) => {
+    expect(isResourceId(value)).toBe(true)
+  })
 
   it.each(invalidIds)(
     'should return false for invalid $description: "$value"',

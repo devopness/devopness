@@ -53,8 +53,7 @@ describe('useStaticCloudProvidersServices', () => {
           useStaticCloudProviderServices(
             cloudProviderServiceCode,
             someKeyToForceReFetch
-          )
-        )
+          ))
 
         expect(result.current.data?.data).toBeUndefined()
         expect(result.current.isLoading).toBeTruthy()
@@ -90,8 +89,7 @@ describe('useStaticCloudProvidersServices', () => {
           useStaticCloudProviderServices(
             cloudProviderServiceCode,
             someKeyToForceReFetch
-          )
-        )
+          ))
 
         expect(result.current.data).toBeUndefined()
         expect(result.current.isLoading).toBeTruthy()
@@ -107,8 +105,7 @@ describe('useStaticCloudProvidersServices', () => {
       it('should not fetch data if "cloudProviderServiceCode" is not provided', async () => {
         const someKeyToForceReFetch = faker.word.words()
         const { result } = renderHook(() =>
-          useStaticCloudProviderServices(undefined, someKeyToForceReFetch)
-        )
+          useStaticCloudProviderServices(undefined, someKeyToForceReFetch))
 
         expect(result.current.data).toBeUndefined()
         expect(result.current.isLoading).toBeFalsy()

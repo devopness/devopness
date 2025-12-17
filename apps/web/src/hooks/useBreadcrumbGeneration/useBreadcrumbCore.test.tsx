@@ -48,8 +48,7 @@ describe('useBreadcrumbCore', () => {
           navigate: jest.fn(),
           supportedOperations: [],
           windowInstance: mockWindowInstance,
-        })
-      )
+        }))
 
       expect(current.isLoading).toEqual(false)
       expect(current.data?.meta.subcrumbs.at(0)?.label).toEqual(subcrumbLabel)

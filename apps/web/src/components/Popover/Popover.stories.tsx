@@ -34,8 +34,10 @@ function Default(args: any) {
     setAnchorEl,
   ] = React.useState<HTMLButtonElement | null>(null)
 
-  const handleClick =
-    (newAnchorOrigin: PopoverOrigin, newTransformOrigin: PopoverOrigin) =>
+  const handleClick = (
+      newAnchorOrigin: PopoverOrigin,
+      newTransformOrigin: PopoverOrigin
+    ) =>
     (event: React.MouseEvent<HTMLButtonElement>) => {
       setAnchorEl(event.currentTarget)
       setAnchorOrigin({

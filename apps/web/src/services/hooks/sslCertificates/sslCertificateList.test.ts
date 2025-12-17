@@ -33,8 +33,7 @@ describe('useSslCertificates', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('example.com')
@@ -51,8 +50,7 @@ describe('useSslCertificates', () => {
     const { result } = renderHook(() =>
       useSslCertificates({
         environmentId: undefined,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()
@@ -73,8 +71,7 @@ describe('useSslCertificates', () => {
     const { result } = renderHook(() =>
       useSslCertificates({
         environmentId: 1,
-      })
-    )
+      }))
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()

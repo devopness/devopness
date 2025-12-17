@@ -29,7 +29,8 @@ interface OptionProps {
 }
 
 interface SelectProps
-  extends NamedProps<OptionProps>,
+  extends
+    NamedProps<OptionProps>,
     Pick<Parameters<typeof ErrorMessage>[0], 'error'> {
   name: string
   isLoading?: boolean

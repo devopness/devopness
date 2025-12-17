@@ -31,8 +31,7 @@ describe('useProjects', () => {
       useProjects({
         page: 1,
         perPage: 10,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test Project')
@@ -48,8 +47,7 @@ describe('useProjects', () => {
     const { result } = renderHook(() =>
       useProjects({
         shouldFetch: false,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()

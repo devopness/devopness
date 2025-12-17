@@ -13,20 +13,20 @@ import { useStaticResourceType } from '.'
 import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticResourceType', () => {
-  const resourceTypeTestVariations = resourceTypesOptions.map(
-    (resourceType, index) => ({
-      resourceType,
-      expectedData: resourceTypesOptionsStaticMock[index],
-    })
-  )
+  const resourceTypeTestVariations = resourceTypesOptions.map((
+    resourceType,
+    index
+  ) => ({
+    resourceType,
+    expectedData: resourceTypesOptionsStaticMock[index],
+  }))
   describe.each(resourceTypeTestVariations)(
     'when "resourceType" is "$resourceType"',
     ({ expectedData, resourceType }) => {
       it('should return data correctly', async () => {
         const someKeyToForceReFetch = faker.word.words()
         const { result, waitForNextUpdate } = renderHook(() =>
-          useStaticResourceType(resourceType, true, someKeyToForceReFetch)
-        )
+          useStaticResourceType(resourceType, true, someKeyToForceReFetch))
 
         expect(result.current.data).toBeUndefined()
         expect(result.current.isLoading).toBeTruthy()
@@ -61,8 +61,7 @@ describe('useStaticResourceType', () => {
         const someKeyToForceReFetch = faker.word.words()
 
         const { result, waitForNextUpdate } = renderHook(() =>
-          useStaticResourceType('applications', true, someKeyToForceReFetch)
-        )
+          useStaticResourceType('applications', true, someKeyToForceReFetch))
 
         expect(result.current.data).toBeUndefined()
         expect(result.current.isLoading).toBeTruthy()
@@ -78,8 +77,7 @@ describe('useStaticResourceType', () => {
       it('should not fetch data when "fetch" is false', async () => {
         const someKeyToForceReFetch = faker.word.words()
         const { result } = renderHook(() =>
-          useStaticResourceType('applications', false, someKeyToForceReFetch)
-        )
+          useStaticResourceType('applications', false, someKeyToForceReFetch))
 
         expect(result.current.data).toBeUndefined()
         expect(result.current.isLoading).toBeFalsy()

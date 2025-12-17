@@ -12,8 +12,7 @@ describe('useUserEnvironment', () => {
     }
 
     const { result, waitForNextUpdate } = renderHook(() =>
-      useUserEnvironments(requestParams)
-    )
+      useUserEnvironments(requestParams))
 
     expect(result.current.isLoading).toBe(true)
     expect(result.current.isValidating).toBe(true)
@@ -36,8 +35,7 @@ describe('useUserEnvironment', () => {
     }
 
     const { result, waitForNextUpdate } = renderHook(() =>
-      useUserEnvironments(requestParams)
-    )
+      useUserEnvironments(requestParams))
 
     expect(result.current.isLoading).toBe(true)
     expect(result.current.isValidating).toBe(true)

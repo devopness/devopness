@@ -70,8 +70,7 @@ function TableRowDragDrop<T extends object = {}>({
       toIndex: hoverIndex,
     }))
     setSortedData((sortedData) =>
-      moveArrayItem<T>(sortedData, dragIndex, hoverIndex)
-    )
+      moveArrayItem<T>(sortedData, dragIndex, hoverIndex))
   }
   return (
     <DndProvider backend={HTML5Backend}>

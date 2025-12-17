@@ -51,8 +51,7 @@ describe('useVariables', () => {
         resourceId: 1,
         page: 1,
         perPage: 10,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].key).toBe('TEST_VAR')
@@ -65,16 +64,18 @@ describe('useVariables', () => {
     })
     devopnessApiMock.variables.addVariable = mockAddVariable
 
-    const mockApiMutate = jest
-      .fn()
-      .mockImplementation(async (apiCall, onSuccess, onError) => {
-        try {
-          const result = await apiCall()
-          onSuccess?.(result)
-        } catch (error) {
-          onError?.(error)
-        }
-      })
+    const mockApiMutate = jest.fn().mockImplementation(async (
+      apiCall,
+      onSuccess,
+      onError
+    ) => {
+      try {
+        const result = await apiCall()
+        onSuccess?.(result)
+      } catch (error) {
+        onError?.(error)
+      }
+    })
     useHandleApiMutateMock.mockReturnValue({
       apiMutate: mockApiMutate,
       isMutating: false,
@@ -90,8 +91,7 @@ describe('useVariables', () => {
       useVariables({
         resourceType: 'applications',
         resourceId: 1,
-      })
-    )
+      }))
 
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
@@ -128,8 +128,7 @@ describe('useVariables', () => {
       useVariables({
         resourceType: undefined,
         resourceId: undefined,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()

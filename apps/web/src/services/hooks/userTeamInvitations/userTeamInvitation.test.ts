@@ -48,16 +48,18 @@ describe('useTeamInvitation', () => {
         mockAcceptTeamInvitation
 
       // Mock apiMutate to execute the API call and callbacks
-      const mockApiMutate = jest
-        .fn()
-        .mockImplementation(async (apiCall, onSuccess, onError) => {
-          try {
-            const result = await apiCall()
-            onSuccess?.(result)
-          } catch (error) {
-            onError?.(error)
-          }
-        })
+      const mockApiMutate = jest.fn().mockImplementation(async (
+        apiCall,
+        onSuccess,
+        onError
+      ) => {
+        try {
+          const result = await apiCall()
+          onSuccess?.(result)
+        } catch (error) {
+          onError?.(error)
+        }
+      })
 
       useHandleApiMutateMock.mockReturnValue({
         apiMutate: mockApiMutate,
@@ -93,16 +95,18 @@ describe('useTeamInvitation', () => {
         mockAcceptTeamInvitation
 
       // Mock apiMutate to execute the API call and callbacks
-      const mockApiMutate = jest
-        .fn()
-        .mockImplementation(async (apiCall, onSuccess, onError) => {
-          try {
-            const result = await apiCall()
-            onSuccess?.(result)
-          } catch (error) {
-            onError?.(error)
-          }
-        })
+      const mockApiMutate = jest.fn().mockImplementation(async (
+        apiCall,
+        onSuccess,
+        onError
+      ) => {
+        try {
+          const result = await apiCall()
+          onSuccess?.(result)
+        } catch (error) {
+          onError?.(error)
+        }
+      })
 
       useHandleApiMutateMock.mockReturnValue({
         apiMutate: mockApiMutate,
@@ -145,16 +149,18 @@ describe('useTeamInvitation', () => {
         mockRejectTeamInvitation
 
       // Mock apiMutate to execute the API call and callbacks
-      const mockApiMutate = jest
-        .fn()
-        .mockImplementation(async (apiCall, onSuccess, onError) => {
-          try {
-            const result = await apiCall()
-            onSuccess?.(result)
-          } catch (error) {
-            onError?.(error)
-          }
-        })
+      const mockApiMutate = jest.fn().mockImplementation(async (
+        apiCall,
+        onSuccess,
+        onError
+      ) => {
+        try {
+          const result = await apiCall()
+          onSuccess?.(result)
+        } catch (error) {
+          onError?.(error)
+        }
+      })
 
       useHandleApiMutateMock.mockReturnValue({
         apiMutate: mockApiMutate,
@@ -190,16 +196,18 @@ describe('useTeamInvitation', () => {
         mockRejectTeamInvitation
 
       // Mock apiMutate to execute the API call and callbacks
-      const mockApiMutate = jest
-        .fn()
-        .mockImplementation(async (apiCall, onSuccess, onError) => {
-          try {
-            const result = await apiCall()
-            onSuccess?.(result)
-          } catch (error) {
-            onError?.(error)
-          }
-        })
+      const mockApiMutate = jest.fn().mockImplementation(async (
+        apiCall,
+        onSuccess,
+        onError
+      ) => {
+        try {
+          const result = await apiCall()
+          onSuccess?.(result)
+        } catch (error) {
+          onError?.(error)
+        }
+      })
 
       useHandleApiMutateMock.mockReturnValue({
         apiMutate: mockApiMutate,

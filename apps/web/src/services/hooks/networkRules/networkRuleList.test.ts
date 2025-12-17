@@ -34,8 +34,7 @@ describe('useNetworkRules', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test Rule')
@@ -57,8 +56,7 @@ describe('useNetworkRules', () => {
     const { result } = renderHook(() =>
       useNetworkRules({
         environmentId: 1,
-      })
-    )
+      }))
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -68,8 +66,7 @@ describe('useNetworkRules', () => {
     const { result } = renderHook(() =>
       useNetworkRules({
         environmentId: undefined,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeFalsy()

@@ -99,8 +99,8 @@
         "jest-fixed-jsdom": "^0.0.11",
         "msw": "^2.12.4",
         "path-browserify": "^1.0.0",
-        "prettier": "^3.6.2",
-        "prettier-plugin-multiline-arrays": "^4.0.5",
+        "prettier": "^3.7.4",
+        "prettier-plugin-multiline-arrays": "^4.1.1",
         "process": "^0.11.10",
         "querystring-es3": "^0.2.1",
         "svgo": "^4.0.0",
@@ -3036,9 +3036,9 @@
 
     "prelude-ls": ["prelude-ls@1.2.1", "", {}, "sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g=="],
 
-    "prettier": ["prettier@3.6.2", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-I7AIg5boAr5R0FFtJ6rCfD+LFsWHp81dolrFD8S79U9tb8Az2nGrJncnMSnys+bpQJfRUzqs9hnA81OAA3hCuQ=="],
+    "prettier": ["prettier@3.7.4", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-v6UNi1+3hSlVvv8fSaoUbggEM5VErKmmpGA7Pl3HF8V6uKY7rvClBOJlH6yNwQtfTueNkGVpOv/mtWL9L4bgRA=="],
 
-    "prettier-plugin-multiline-arrays": ["prettier-plugin-multiline-arrays@4.0.5", "", { "dependencies": { "@augment-vir/common": "^31.54.1", "proxy-vir": "^2.0.1" }, "peerDependencies": { "prettier": ">=3.0.0 <3.7.0" } }, "sha512-P6S+yUWrGv7LHIL3p+sQVdeNdP2nTocyVTe0ta9UwmJGHTbDpQas8rAayxjIN61ujxPXydW6ObHPmSyv98gMdQ=="],
+    "prettier-plugin-multiline-arrays": ["prettier-plugin-multiline-arrays@4.1.1", "", { "dependencies": { "@augment-vir/common": "^31.54.3", "proxy-vir": "^2.0.1" }, "peerDependencies": { "prettier": ">=3.0.0 <4.0.0" } }, "sha512-fISpetMzBxTcrImHt9hBFbG12EapoLDiQIe2jaPdQQCAyEYvgbfixdYeisE/bxYQvNZA4N0dtDoOQ5zkp9hJCA=="],
 
     "pretty-error": ["pretty-error@2.1.2", "", { "dependencies": { "lodash": "^4.17.20", "renderkid": "^2.0.4" } }, "sha512-EY5oDzmsX5wvuynAByrmY0P0hcp+QpnAKbJng2A2MPjVKXCxrDSUkzghVJ4ZGPIv+JC4gX8fPUWscC0RtjsWGw=="],
 

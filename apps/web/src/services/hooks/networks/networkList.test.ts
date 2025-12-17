@@ -36,8 +36,7 @@ describe('useNetworks', () => {
         includeDefaultNetwork: true,
         providerName: 'aws',
         regionName: 'us-east-1',
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test Network')
@@ -57,8 +56,7 @@ describe('useNetworks', () => {
         environmentId: 1,
         providerName: 'aws',
         fetchMode: 'provider',
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.isError).toBeFalsy()
@@ -80,8 +78,7 @@ describe('useNetworks', () => {
     const { result } = renderHook(() =>
       useNetworks({
         environmentId: 1,
-      })
-    )
+      }))
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -91,8 +88,7 @@ describe('useNetworks', () => {
     const { result } = renderHook(() =>
       useNetworks({
         environmentId: undefined,
-      })
-    )
+      }))
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeFalsy()

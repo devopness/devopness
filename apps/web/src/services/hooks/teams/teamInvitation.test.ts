@@ -40,8 +40,7 @@ describe('useTeamInvitation', () => {
       useTeamInvitation({
         teamId: 1,
         teamInvitationId: 'ec1005d1-5101-4246-81d5-9f381f7fd33a',
-      })
-    )
+      }))
 
     expect(result.current.data).toBe(mockData.data[0])
     expect(result.current.isError).toBeFalsy()
@@ -65,8 +64,7 @@ describe('useTeamInvitation', () => {
       useTeamInvitation({
         teamId: 1,
         teamInvitationId: 'ec1005d1-5101-4246-81d5-9f381f7fd33a',
-      })
-    )
+      }))
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -85,8 +83,7 @@ describe('useTeamInvitation', () => {
       useTeamInvitation({
         teamId: 1,
         teamInvitationId: 'ec1005d1-5101-4246-81d5-9f381f7fd33a',
-      })
-    )
+      }))
 
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.data).toBeUndefined()

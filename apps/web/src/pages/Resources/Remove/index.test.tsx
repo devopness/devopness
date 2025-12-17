@@ -312,33 +312,32 @@ describe.skip('<Forms.Remove />', () => {
             keepDisk: false,
           },
         ]
-        it.each(deleteServerVariations)(
-          '$description',
-          async ({ keepDisk }) => {
-            const { getByLabelText, getByTestId, getByRole, history, user } =
-              await renderInStep2(keepDisk)
+        it.each(deleteServerVariations)('$description', async ({
+          keepDisk,
+        }) => {
+          const { getByLabelText, getByTestId, getByRole, history, user } =
+            await renderInStep2(keepDisk)
 
-            await user.type(
-              getByTestId(resourceNameInputKey),
-              serverResponseMock.name
-            )
-            await user.click(getByRole('checkbox'))
-            await user.click(
-              getByLabelText('Delete Server', {
-                selector: 'button',
-              })
-            )
+          await user.type(
+            getByTestId(resourceNameInputKey),
+            serverResponseMock.name
+          )
+          await user.click(getByRole('checkbox'))
+          await user.click(
+            getByLabelText('Delete Server', {
+              selector: 'button',
+            })
+          )
 
-            expect(requestSpy).toHaveBeenCalledWith(
-              expect.objectContaining({
-                method: 'DELETE',
-                url: new URL(baseUrl + !keepDisk),
-              })
-            )
-            // When delete server and has success should be redirect to Action Viewera
-            expect(history.location.pathname).toBe('/actions/1')
-          }
-        )
+          expect(requestSpy).toHaveBeenCalledWith(
+            expect.objectContaining({
+              method: 'DELETE',
+              url: new URL(baseUrl + !keepDisk),
+            })
+          )
+          // When delete server and has success should be redirect to Action Viewera
+          expect(history.location.pathname).toBe('/actions/1')
+        })
 
         it.each(deleteServerVariations)(
           '$description (using Enter key to submit form)',

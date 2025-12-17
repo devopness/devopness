@@ -45,12 +45,10 @@ function comparePaths<const ExpectedPath extends string>(
   const validationPerPathSegment = zip(
     expectedPathSegments,
     targetPathSegments
-  ).map(
-    ([
-      expected,
-      segment,
-    ]) => validatePathSegment(expected, segment ?? '')
-  )
+  ).map(([
+    expected,
+    segment,
+  ]) => validatePathSegment(expected, segment ?? ''))
 
   return validationPerPathSegment.every(Boolean)
 }

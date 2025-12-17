@@ -6,8 +6,7 @@ import { Label, ErrorMessage } from '@devopness/ui-react'
 
 import { Container, StyledTextarea } from './styled'
 
-export interface TextAreaProps
-  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   id?: string
   type?: string
   name?: string

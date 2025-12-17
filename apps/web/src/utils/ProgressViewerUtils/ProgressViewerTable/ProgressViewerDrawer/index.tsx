@@ -36,8 +36,7 @@ type ListCardsProps = {
 
 const moduleColorsAndIcons = resourceTypePluralOptions
   .map((resourceTypePlural) =>
-    formatResourceTypePluralToSingular(resourceTypePlural)
-  )
+    formatResourceTypePluralToSingular(resourceTypePlural))
   .map((resourceType) => ({
     resourceType: resourceType,
     icon: resourceTypeToIcon[resourceType],
@@ -114,53 +113,51 @@ const mountListRelatedActions = (
   relatedActions: SdkModels.Action['children'],
   typeOfRelatedActions: 'parent' | 'children'
 ): RelatedActionsProps[] => {
-  const listRelatedActions = relatedActions.map(
-    ({
-      id,
-      type_human_readable,
-      resource_name,
-      resource_type,
-      resource_type_human_readable,
-      status,
-    }) => {
-      const resourceModule = findModuleColorsAndIcons(resource_type)
-      const isParent = typeOfRelatedActions === 'parent'
-      const statusColor = getStatusColor(status)
+  const listRelatedActions = relatedActions.map(({
+    id,
+    type_human_readable,
+    resource_name,
+    resource_type,
+    resource_type_human_readable,
+    status,
+  }) => {
+    const resourceModule = findModuleColorsAndIcons(resource_type)
+    const isParent = typeOfRelatedActions === 'parent'
+    const statusColor = getStatusColor(status)
 
-      const icon = resourceModule?.icon
-      const avatarWrapperBackgroundColor = resourceModule?.color
-      const title = resource_name || type_human_readable
-      const subtitle = `${resource_type_human_readable}: ${type_human_readable}`
-      const actionButtonTooltip = isParent
-        ? 'The current action was triggered by this action'
-        : 'This action was triggered by the current action'
-      const indicator = getIndicatorIcon(status)
+    const icon = resourceModule?.icon
+    const avatarWrapperBackgroundColor = resourceModule?.color
+    const title = resource_name || type_human_readable
+    const subtitle = `${resource_type_human_readable}: ${type_human_readable}`
+    const actionButtonTooltip = isParent
+      ? 'The current action was triggered by this action'
+      : 'This action was triggered by the current action'
+    const indicator = getIndicatorIcon(status)
 
-      return {
-        id: String(id),
-        icon: {
-          name: icon,
-          size: 23,
-        },
-        avatarProps: {
-          backgroundColor: avatarWrapperBackgroundColor ?? 'transparent',
-        },
-        headerProps: statusColor,
-        title,
-        subtitle,
-        footer: [
-          {
-            icon: {
-              name: typeOfRelatedActions,
-              size: 20,
-            },
-            tooltip: actionButtonTooltip,
+    return {
+      id: String(id),
+      icon: {
+        name: icon,
+        size: 23,
+      },
+      avatarProps: {
+        backgroundColor: avatarWrapperBackgroundColor ?? 'transparent',
+      },
+      headerProps: statusColor,
+      title,
+      subtitle,
+      footer: [
+        {
+          icon: {
+            name: typeOfRelatedActions,
+            size: 20,
           },
-        ],
-        indicator,
-      } satisfies RelatedActionsProps
-    }
-  )
+          tooltip: actionButtonTooltip,
+        },
+      ],
+      indicator,
+    } satisfies RelatedActionsProps
+  })
 
   return listRelatedActions
 }

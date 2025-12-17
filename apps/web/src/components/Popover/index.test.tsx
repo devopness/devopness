@@ -49,30 +49,29 @@ describe('Link', () => {
     {
       isOpen: false,
     },
-  ])(
-    'render correctly without props.children when isOpen = $isOpen',
-    ({ isOpen }) => {
-      render(
-        <Popover
-          open={isOpen}
-          anchorReference="anchorPosition"
-          anchorPosition={{
-            top: 200,
-            left: 400,
-          }}
-          title={MockPopover.title}
-        />
-      )
+  ])('render correctly without props.children when isOpen = $isOpen', ({
+    isOpen,
+  }) => {
+    render(
+      <Popover
+        open={isOpen}
+        anchorReference="anchorPosition"
+        anchorPosition={{
+          top: 200,
+          left: 400,
+        }}
+        title={MockPopover.title}
+      />
+    )
 
-      const expectedText = screen.queryByText('Mock Popover')
+    const expectedText = screen.queryByText('Mock Popover')
 
-      if (isOpen) {
-        expect(expectedText).toBeInTheDocument()
-      } else {
-        expect(expectedText).toBeNull()
-      }
+    if (isOpen) {
+      expect(expectedText).toBeInTheDocument()
+    } else {
+      expect(expectedText).toBeNull()
     }
-  )
+  })
 
   it('render the correct styling', () => {
     const { getByTestId } = render(

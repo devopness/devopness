@@ -27,8 +27,7 @@ describe('Daemon', () => {
     const { result: daemonList } = renderHook(() =>
       useDaemons({
         environmentId: 1,
-      })
-    )
+      }))
 
     expect(daemonList.current.error).toBeUndefined()
     expect(daemonList.current.isError).toBeFalsy()
@@ -52,8 +51,7 @@ describe('Daemon', () => {
     const { result: daemonList } = renderHook(() =>
       useDaemons({
         environmentId: 1,
-      })
-    )
+      }))
 
     expect(daemonList.current.error?.message).toBe('Internal server error')
     expect(daemonList.current.error?.status).toBe(500)
@@ -73,8 +71,7 @@ describe('Daemon', () => {
     const { result: daemonList } = renderHook(() =>
       useDaemons({
         environmentId: 1,
-      })
-    )
+      }))
 
     expect(daemonList.current.error).toBeUndefined()
     expect(daemonList.current.isError).toBeFalsy()

@@ -14,8 +14,7 @@ describe('useStaticCronJobs', () => {
   it('should return data correctly', async () => {
     const someKeyToForceReFetch = faker.word.words()
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticCronJobs(true, someKeyToForceReFetch)
-    )
+      useStaticCronJobs(true, someKeyToForceReFetch))
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeTruthy()
@@ -41,8 +40,7 @@ describe('useStaticCronJobs', () => {
     const someKeyToForceReFetch = faker.word.words()
 
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticCronJobs(true, someKeyToForceReFetch)
-    )
+      useStaticCronJobs(true, someKeyToForceReFetch))
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeTruthy()
@@ -58,8 +56,7 @@ describe('useStaticCronJobs', () => {
   it('should not fetch data if shouldFetch is false', async () => {
     const someKeyToForceReFetch = faker.word.words()
     const { result } = renderHook(() =>
-      useStaticCronJobs(false, someKeyToForceReFetch)
-    )
+      useStaticCronJobs(false, someKeyToForceReFetch))
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeFalsy()

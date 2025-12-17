@@ -190,8 +190,7 @@ const STATIC_URL_TO_RESOURCE_TYPE = {
 
 function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
   const fixedPath = Object.keys(STATIC_URL_TO_RESOURCE_TYPE).find((paths) =>
-    comparePaths(paths, pageUrl)
-  )
+    comparePaths(paths, pageUrl))
 
   if (
     isDefined(fixedPath) &&
