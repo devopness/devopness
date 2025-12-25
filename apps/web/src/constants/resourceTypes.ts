@@ -275,7 +275,8 @@ const resourceTypePluralOptions = [
   'credential',
 ]
   .map((resourceType) =>
-    resourceType !== 'deployment' ? `${resourceType}s` : undefined)
+    resourceType !== 'deployment' ? `${resourceType}s` : undefined
+  )
   .filter(isDefined) as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
 const resourceTypePluralToSettingsList = {

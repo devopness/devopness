@@ -33,7 +33,8 @@ describe('useSshKeys', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test SSH Key')
@@ -49,7 +50,8 @@ describe('useSshKeys', () => {
     const { result } = renderHook(() =>
       useSshKeys({
         environmentId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()
@@ -70,7 +72,8 @@ describe('useSshKeys', () => {
     const { result } = renderHook(() =>
       useSshKeys({
         environmentId: 1,
-      }))
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()

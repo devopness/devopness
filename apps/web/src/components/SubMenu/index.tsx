@@ -387,19 +387,17 @@ function ActionButtons({
               }}
               options={
                 [
-                  ...navigateButtons.actions.operations.map(({
-                    name,
-                    label,
-                    ...operation
-                  }) => ({
-                    url: navigateUrl(name),
-                    label: label,
-                    linkProps: {
-                      hideExternalUrlIcon: true,
-                      target: '_self' as const,
-                    },
-                    ...operation,
-                  })),
+                  ...navigateButtons.actions.operations.map(
+                    ({ name, label, ...operation }) => ({
+                      url: navigateUrl(name),
+                      label: label,
+                      linkProps: {
+                        hideExternalUrlIcon: true,
+                        target: '_self' as const,
+                      },
+                      ...operation,
+                    })
+                  ),
                   {
                     label: 'View previous actions',
                     brokenSequence: true,
@@ -726,16 +724,15 @@ function SubMenu({
     return (
       <NavigateWrapper>
         {navigateCrumbs &&
-          navigateCrumbs.map((
-            navigateOption: NavigateOptionProps,
-            index: number
-          ) => (
-            <Navigate
-              key={navigateOption.label}
-              isLastNavigate={index + 1 === navigateCrumbs.length}
-              navigateOption={navigateOption}
-            />
-          ))}
+          navigateCrumbs.map(
+            (navigateOption: NavigateOptionProps, index: number) => (
+              <Navigate
+                key={navigateOption.label}
+                isLastNavigate={index + 1 === navigateCrumbs.length}
+                navigateOption={navigateOption}
+              />
+            )
+          )}
       </NavigateWrapper>
     )
   }

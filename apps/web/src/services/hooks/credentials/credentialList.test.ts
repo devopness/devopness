@@ -35,7 +35,8 @@ describe('useCredentials', () => {
         perPage: 50,
         provider: 'aws',
         type: 'cloud_provider',
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].id).toBe(1)
@@ -55,7 +56,8 @@ describe('useCredentials', () => {
     const { result } = renderHook(() =>
       useCredentials({
         environmentId: 1,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.isError).toBeFalsy()
@@ -77,7 +79,8 @@ describe('useCredentials', () => {
     const { result } = renderHook(() =>
       useCredentials({
         environmentId: 1,
-      }))
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -88,7 +91,8 @@ describe('useCredentials', () => {
     const { result } = renderHook(() =>
       useCredentials({
         environmentId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeFalsy()

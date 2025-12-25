@@ -352,7 +352,8 @@ function RunPipeline() {
   const canHaveTargetServers =
     isDefined(resourceTypeStatic) &&
     resourceTypeStatic.can_be_child_of.some(({ resource_type }) =>
-      ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type))
+      ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type)
+    )
   const shouldShowTargetsStep = canHaveTargetServers
   const { data: servers, isLoading: isLoadingServers } = useServers({
     environmentId: shouldShowTargetsStep ? int(environmentId) : undefined,
@@ -368,7 +369,8 @@ function RunPipeline() {
   const defaultTargets = useMemo(
     () =>
       resourceLinks?.filter(({ resource_type }) =>
-        ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type)),
+        ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type)
+      ),
     [
       resourceLinks,
     ]

@@ -37,7 +37,8 @@ describe('useTeamInvitations', () => {
         teamId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].email).toBe('test@example.com')
@@ -55,7 +56,8 @@ describe('useTeamInvitations', () => {
     const { result } = renderHook(() =>
       useTeamInvitations({
         teamId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()
@@ -76,7 +78,8 @@ describe('useTeamInvitations', () => {
     const { result } = renderHook(() =>
       useTeamInvitations({
         teamId: 1,
-      }))
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()

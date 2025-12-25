@@ -238,7 +238,8 @@ function StepForm<T extends FieldValues>({
     const { validateFields }: StepperDataProps<T> = currentStepData
 
     const stepFields: any[] = validateFields.filter((fieldName) =>
-      fieldList.includes(fieldName))
+      fieldList.includes(fieldName)
+    )
 
     return stepFields
   }
@@ -247,7 +248,8 @@ function StepForm<T extends FieldValues>({
     const listKeysError = Object.keys(useFormMethods.formState.errors)
 
     const verifyStepFieldsError = listKeysError.filter((fieldName) =>
-      stepFields.includes(fieldName))
+      stepFields.includes(fieldName)
+    )
 
     return verifyStepFieldsError
   }
@@ -388,15 +390,17 @@ function StepForm<T extends FieldValues>({
                 key,
               ]) => !fieldList.includes(key)
             )
-            .map(([
-              key,
-              errors,
-            ]) => (
-              <>
-                {key}: {errors.join(', ')}
-                <br />
-              </>
-            ))
+            .map(
+              ([
+                key,
+                errors,
+              ]) => (
+                <>
+                  {key}: {errors.join(', ')}
+                  <br />
+                </>
+              )
+            )
         : undefined
       if (trackEvents) {
         Analytics.trackActionEvent('Form Error', {
@@ -440,7 +444,8 @@ function StepForm<T extends FieldValues>({
            */
           const ELEMENT_NOT_FOUND = -1
           const index = steppersData.findIndex((step) =>
-            step.validateFields.includes(parsedName))
+            step.validateFields.includes(parsedName)
+          )
           if (index > ELEMENT_NOT_FOUND) {
             setStepCurrent(index)
           }

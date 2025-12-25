@@ -36,7 +36,8 @@ describe('useLog', () => {
     })
 
     const { result } = renderHook(() =>
-      useLog(mockActionId, mockTargetId, mockActionStepOrder))
+      useLog(mockActionId, mockTargetId, mockActionStepOrder)
+    )
 
     expect(result.current.data).toEqual(mockLogData.data)
     expect(result.current.isLoading).toBeFalsy()
@@ -52,7 +53,8 @@ describe('useLog', () => {
     })
 
     const { result } = renderHook(() =>
-      useLog(mockActionId, mockTargetId, mockActionStepOrder))
+      useLog(mockActionId, mockTargetId, mockActionStepOrder)
+    )
 
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.data).toBeUndefined()
@@ -73,7 +75,8 @@ describe('useLog', () => {
     })
 
     const { result } = renderHook(() =>
-      useLog(mockActionId, mockTargetId, mockActionStepOrder))
+      useLog(mockActionId, mockTargetId, mockActionStepOrder)
+    )
 
     expect(result.current.isError).toBeTruthy()
     expect(result.current.error).toBe(mockError)
@@ -92,7 +95,8 @@ describe('useLog', () => {
     })
 
     const { result } = renderHook(() =>
-      useLog(undefined, mockTargetId, mockActionStepOrder))
+      useLog(undefined, mockTargetId, mockActionStepOrder)
+    )
 
     expect(useSWRMock).toHaveBeenCalledWith(
       null,

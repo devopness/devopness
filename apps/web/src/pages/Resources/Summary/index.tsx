@@ -181,13 +181,12 @@ function ResourcesSummary({
         operation === 'deploy'
     ) ?? []
 
-  const resourceOperations = supportedOperations.map(({
-    operation,
-    operation_human_readable: label,
-  }) => ({
-    label,
-    name: operation?.replaceAll('_', '-') ?? '',
-  }))
+  const resourceOperations = supportedOperations.map(
+    ({ operation, operation_human_readable: label }) => ({
+      label,
+      name: operation?.replaceAll('_', '-') ?? '',
+    })
+  )
 
   const handleAcceptInvitation = (invitationId: string, projectId: string) => {
     if (isMutatingTeamInvitation) return
@@ -292,18 +291,17 @@ function ResourcesSummary({
 
     if (hasSummaryData && shouldIncludeSummaryColumns) {
       const additionalSummaryColumns =
-        firstResource.resource_summary?.map(({
-          resource_type_plural,
-          resource_type_human_readable_plural,
-        }) => ({
-          alignColumn: 'right' as const,
-          name: resource_type_plural,
-          header: resource_type_human_readable_plural,
-          tooltip: `
+        firstResource.resource_summary?.map(
+          ({ resource_type_plural, resource_type_human_readable_plural }) => ({
+            alignColumn: 'right' as const,
+            name: resource_type_plural,
+            header: resource_type_human_readable_plural,
+            tooltip: `
               Number of ${resource_type_human_readable_plural}.
               Click to view all ${resource_type_human_readable_plural}.
             `,
-        })) ?? []
+          })
+        ) ?? []
 
       return [
         ...RESOURCE_SCHEMAS[resourceType],

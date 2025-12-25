@@ -13,7 +13,8 @@ describe('useStaticNetworkRules', () => {
   it('should return data correctly', async () => {
     const someKeyToForceReFetch = faker.word.words()
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticNetworkRules(true, someKeyToForceReFetch))
+      useStaticNetworkRules(true, someKeyToForceReFetch)
+    )
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeTruthy()
@@ -39,7 +40,8 @@ describe('useStaticNetworkRules', () => {
     const someKeyToForceReFetch = faker.word.words()
 
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticNetworkRules(true, someKeyToForceReFetch))
+      useStaticNetworkRules(true, someKeyToForceReFetch)
+    )
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeTruthy()

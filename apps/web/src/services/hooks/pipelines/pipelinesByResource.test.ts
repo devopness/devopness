@@ -46,7 +46,8 @@ describe('usePipelinesByResource', () => {
       usePipelinesByResource({
         resourceType: 'environments',
         resourceId: 1,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test Pipeline')
@@ -64,7 +65,8 @@ describe('usePipelinesByResource', () => {
       usePipelinesByResource({
         resourceType: 'environments',
         resourceId: 1,
-      }))
+      })
+    )
 
     await result.current.addPipelineAction(
       {
@@ -89,7 +91,8 @@ describe('usePipelinesByResource', () => {
       usePipelinesByResource({
         resourceType: undefined,
         resourceId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()

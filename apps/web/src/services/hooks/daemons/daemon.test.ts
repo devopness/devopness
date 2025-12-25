@@ -132,7 +132,8 @@ describe('Daemon', () => {
         },
         callbackSuccess,
         callbackError
-      ))
+      )
+    )
 
     expect(devopnessApiMock.daemons.addEnvironmentDaemon).toHaveBeenCalledTimes(
       1
@@ -185,7 +186,8 @@ describe('Daemon', () => {
         },
         callbackSuccess,
         callbackError
-      ))
+      )
+    )
 
     expect(devopnessApiMock.daemons.addEnvironmentDaemon).toHaveBeenCalledTimes(
       1
@@ -238,7 +240,8 @@ describe('Daemon', () => {
         },
         callbackSuccess,
         callbackError
-      ))
+      )
+    )
 
     expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledTimes(1)
     expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledWith(1, {
@@ -288,7 +291,8 @@ describe('Daemon', () => {
         },
         callbackSuccess,
         callbackError
-      ))
+      )
+    )
 
     expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledTimes(1)
     expect(devopnessApiMock.daemons.updateDaemon).toHaveBeenCalledWith(1, {

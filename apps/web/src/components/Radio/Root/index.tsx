@@ -45,7 +45,8 @@ function Root({
             {React.Children.map(children, (child) =>
               React.cloneElement(child as React.ReactElement, {
                 error,
-              }))}
+              })
+            )}
           </Group>
         )}
       />

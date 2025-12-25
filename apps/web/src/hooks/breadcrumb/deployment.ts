@@ -133,7 +133,8 @@ export const useDeploymentBreadcrumb = ({
       )
 
       const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex))
+        location.pathname.match(regex)
+      )
       if (currentOptions) {
         setBreadcrumb({
           ...currentOptions,

@@ -39,7 +39,8 @@ describe('useActions', () => {
     const { result } = renderHook(() =>
       useActions({
         fetch: true,
-      }))
+      })
+    )
 
     expect(result.current.data).toEqual(mockActionData.data)
     expect(result.current.data).toHaveLength(2)
@@ -58,7 +59,8 @@ describe('useActions', () => {
     const { result } = renderHook(() =>
       useActions({
         fetch: true,
-      }))
+      })
+    )
 
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.data).toBeUndefined()
@@ -81,7 +83,8 @@ describe('useActions', () => {
     const { result } = renderHook(() =>
       useActions({
         fetch: true,
-      }))
+      })
+    )
 
     expect(result.current.isError).toBeTruthy()
     expect(result.current.error).toBe(mockError)
@@ -102,7 +105,8 @@ describe('useActions', () => {
     const { result } = renderHook(() =>
       useActions({
         fetch: false,
-      }))
+      })
+    )
 
     expect(useSWRMock).toHaveBeenCalledWith(
       null,

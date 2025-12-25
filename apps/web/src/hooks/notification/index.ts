@@ -146,8 +146,10 @@ const useNotifications = () => {
     errorList.map((values) =>
       Object.values(values)
         .flatMap((errorMessages) =>
-          isArray(errorMessages) ? errorMessages : [])
-        .map(notifyWarning))
+          isArray(errorMessages) ? errorMessages : []
+        )
+        .map(notifyWarning)
+    )
   }
 
   const notifyError403 = ({ message }: any) =>

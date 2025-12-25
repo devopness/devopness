@@ -16,7 +16,8 @@ describe('useStaticPermissions', () => {
     const { result, waitForNextUpdate } = renderHook(() =>
       useStaticPermissions({
         cacheKey: someKeyToForceReFetch,
-      }))
+      })
+    )
 
     expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeTruthy()
@@ -44,7 +45,8 @@ describe('useStaticPermissions', () => {
     const { result, waitForNextUpdate } = renderHook(() =>
       useStaticPermissions({
         cacheKey: someKeyToForceReFetch,
-      }))
+      })
+    )
 
     expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeTruthy()
@@ -63,7 +65,8 @@ describe('useStaticPermissions', () => {
       useStaticPermissions({
         shouldFetch: false,
         cacheKey: someKeyToForceReFetch,
-      }))
+      })
+    )
 
     expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeFalsy()

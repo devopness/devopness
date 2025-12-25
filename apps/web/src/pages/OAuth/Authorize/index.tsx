@@ -96,10 +96,12 @@ function Authorize() {
       }
 
       const url = new URL(DEVOPNESS_URL_API_OAUTH_AUTHORIZE)
-      Object.entries(params).forEach(([
-        key,
-        value,
-      ]) => url.searchParams.append(key, value))
+      Object.entries(params).forEach(
+        ([
+          key,
+          value,
+        ]) => url.searchParams.append(key, value)
+      )
 
       // TODO: refactor to invoke this endpoint using Devopness SDK-JS,
       // once the API expose this endpoints in the OpenAPI spec

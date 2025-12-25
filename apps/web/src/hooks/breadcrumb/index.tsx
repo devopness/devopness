@@ -136,10 +136,8 @@ const breadcrumbFetchOptions = {
   revalidateOnFocus: false,
 } as const
 
-const navigateTo = <T extends {} = {}>(
-    to: string,
-    options?: NavigateOptions<T>
-  ) =>
+const navigateTo =
+  <T extends {} = {}>(to: string, options?: NavigateOptions<T>) =>
   () => {
     navigate(to, {
       ...options,

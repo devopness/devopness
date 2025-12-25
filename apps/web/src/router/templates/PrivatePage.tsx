@@ -254,13 +254,12 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
             enable: isDefined(submenuButtons.actions),
             operations:
               isDefined(resourceId) && supportedOperations.length > 0
-                ? supportedOperations.map(({
-                    operation,
-                    operation_human_readable: label,
-                  }) => ({
-                    label,
-                    name: operation?.replaceAll('_', '-') ?? '',
-                  }))
+                ? supportedOperations.map(
+                    ({ operation, operation_human_readable: label }) => ({
+                      label,
+                      name: operation?.replaceAll('_', '-') ?? '',
+                    })
+                  )
                 : undefined,
             errors:
               submenuButtons.actions === false

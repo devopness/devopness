@@ -32,7 +32,8 @@ describe('useApplications', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].id).toBe(1)
@@ -59,7 +60,8 @@ describe('useApplications', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -79,7 +81,8 @@ describe('useApplications', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.data).toHaveLength(0)
@@ -89,7 +92,8 @@ describe('useApplications', () => {
     const { result } = renderHook(() =>
       useApplications({
         environmentId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()

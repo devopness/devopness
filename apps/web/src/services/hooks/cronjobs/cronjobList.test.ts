@@ -33,7 +33,8 @@ describe('useCronJobs', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test Cron Job')
@@ -58,7 +59,8 @@ describe('useCronJobs', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBeTruthy()
@@ -78,7 +80,8 @@ describe('useCronJobs', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.data).toHaveLength(0)
@@ -88,7 +91,8 @@ describe('useCronJobs', () => {
     const { result } = renderHook(() =>
       useCronJobs({
         environmentId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()

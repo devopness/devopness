@@ -144,13 +144,12 @@ function ProviderServerOS() {
             render={({ ref, ...controllerProps }) => (
               <Select
                 inputref={ref}
-                options={supportedOsVersions.map(({
-                  os_version_code,
-                  name,
-                }) => ({
-                  label: name,
-                  value: os_version_code,
-                }))}
+                options={supportedOsVersions.map(
+                  ({ os_version_code, name }) => ({
+                    label: name,
+                    value: os_version_code,
+                  })
+                )}
                 error={formState.errors?.os_version_code}
                 {...controllerProps}
               />

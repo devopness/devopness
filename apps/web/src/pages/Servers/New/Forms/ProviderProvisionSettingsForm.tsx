@@ -85,12 +85,12 @@ function ProviderProvisionSettingsForm() {
    * By performing this check, we ensure consistent
    * logic across the codebase and avoid duplicated or hardcoded validations.
    */
-  const showDiskSizeInput = credentialCloudService?.resource_types?.some((
-    resourceType
-  ) =>
-    resourceType.input_settings.some(
-      (setting) => setting.name === 'storage_size'
-    ))
+  const showDiskSizeInput = credentialCloudService?.resource_types?.some(
+    (resourceType) =>
+      resourceType.input_settings.some(
+        (setting) => setting.name === 'storage_size'
+      )
+  )
 
   /**
    * Determines whether the "network" resource type for the current cloud service
@@ -160,42 +160,44 @@ function ProviderProvisionSettingsForm() {
 
   const instanceOptions = useMemo(
     () =>
-      instances?.map(({
-        architecture,
-        family,
-        memory,
-        name,
-        price_currency,
-        price_hourly,
-        price_monthly,
-        vcpus,
-      }) => {
-        const memoryInGB = convertMegabytesToGB(memory)
+      instances?.map(
+        ({
+          architecture,
+          family,
+          memory,
+          name,
+          price_currency,
+          price_hourly,
+          price_monthly,
+          vcpus,
+        }) => {
+          const memoryInGB = convertMegabytesToGB(memory)
 
-        const formattedOption = {
-          label: `${name} (${family})`,
-          iconNameLabel: 'server',
-          labelDescription: `${vcpus} vCPUs (${architecture}), ${memoryInGB} GB Memory`,
-          iconNameLabelDescription: 'storage',
-          value: name,
-        } as const satisfies OptionPropsSelectCustom
+          const formattedOption = {
+            label: `${name} (${family})`,
+            iconNameLabel: 'server',
+            labelDescription: `${vcpus} vCPUs (${architecture}), ${memoryInGB} GB Memory`,
+            iconNameLabelDescription: 'storage',
+            value: name,
+          } as const satisfies OptionPropsSelectCustom
 
-        const priceHourlyFormatted =
-          price_hourly > 0 ? `${price_currency} ${price_hourly}/hour` : ''
+          const priceHourlyFormatted =
+            price_hourly > 0 ? `${price_currency} ${price_hourly}/hour` : ''
 
-        const priceFormatted =
-          priceHourlyFormatted && price_monthly > 0
-            ? `${priceHourlyFormatted} (~${price_monthly}/month)`
-            : priceHourlyFormatted
+          const priceFormatted =
+            priceHourlyFormatted && price_monthly > 0
+              ? `${priceHourlyFormatted} (~${price_monthly}/month)`
+              : priceHourlyFormatted
 
-        if (!priceFormatted) {
-          return formattedOption
+          if (!priceFormatted) {
+            return formattedOption
+          }
+          return {
+            ...formattedOption,
+            labelDescription: `${formattedOption.labelDescription}, ${priceFormatted}`,
+          } as const satisfies OptionPropsSelectCustom
         }
-        return {
-          ...formattedOption,
-          labelDescription: `${formattedOption.labelDescription}, ${priceFormatted}`,
-        } as const satisfies OptionPropsSelectCustom
-      }) ?? [],
+      ) ?? [],
     [
       instances,
     ]

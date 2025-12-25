@@ -1441,12 +1441,14 @@ export const useServersBreadcrumb = (
 
   useEffect(() => {
     const isCurrentRoute = ROUTES.some((route) =>
-      location.pathname.match(route))
+      location.pathname.match(route)
+    )
     if (!isCurrentRoute) return
 
     const routeOptions = getServersBreadcrumb()
     const currentOptions = routeOptions.find(({ regex }) =>
-      location.pathname.match(regex))
+      location.pathname.match(regex)
+    )
     if (!currentOptions) return
 
     const genericData = getStaticData({

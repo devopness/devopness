@@ -46,7 +46,8 @@ describe('useServerCommands', () => {
       const { result } = renderHook(() =>
         useServerCommands({
           serverId: 1,
-        }))
+        })
+      )
 
       expect(result.current.error).toBeUndefined()
       expect(result.current.isError).toBeFalsy()
@@ -59,7 +60,8 @@ describe('useServerCommands', () => {
       renderHook(() =>
         useServerCommands({
           serverId,
-        }))
+        })
+      )
 
       // Verify that the fetcher function is called with the correct serverId
       const fetcherFn = useSWRMock.mock.calls[0][1]
@@ -95,7 +97,8 @@ describe('useServerCommands', () => {
       const { result } = renderHook(() =>
         useServerCommands({
           serverId: 1,
-        }))
+        })
+      )
 
       expect(result.current.isError).toBeTruthy()
       expect(result.current.isLoading).toBeFalsy()
@@ -110,7 +113,8 @@ describe('useServerCommands', () => {
       renderHook(() =>
         useServerCommands({
           serverId,
-        }))
+        })
+      )
 
       // Verify that the fetcher function handles the error
       const fetcherFn = useSWRMock.mock.calls[0][1]
@@ -133,7 +137,8 @@ describe('useServerCommands', () => {
       const { result } = renderHook(() =>
         useServerCommands({
           serverId: 1,
-        }))
+        })
+      )
 
       expect(result.current.error).toBeUndefined()
       expect(result.current.isError).toBeFalsy()
@@ -157,7 +162,8 @@ describe('useServerCommands', () => {
       const { result } = renderHook(() =>
         useServerCommands({
           serverId: undefined,
-        }))
+        })
+      )
 
       expect(result.current.error).toBeUndefined()
       expect(result.current.isError).toBeFalsy()
@@ -176,7 +182,8 @@ describe('useServerCommands', () => {
         useServerCommands({
           serverId: 1,
           options: customOptions,
-        }))
+        })
+      )
 
       expect(useSWRMock).toHaveBeenCalledWith(
         expect.anything(),

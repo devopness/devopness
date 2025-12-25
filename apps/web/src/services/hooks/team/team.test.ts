@@ -176,7 +176,8 @@ describe('Team', () => {
         },
         callbackSuccess,
         callbackError
-      ))
+      )
+    )
 
     expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledTimes(1)
     expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledWith(1, {
@@ -223,7 +224,8 @@ describe('Team', () => {
         },
         callbackSuccess,
         callbackError
-      ))
+      )
+    )
 
     expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledTimes(1)
     expect(devopnessApiMock.teams.updateTeam).toHaveBeenCalledWith(1, {

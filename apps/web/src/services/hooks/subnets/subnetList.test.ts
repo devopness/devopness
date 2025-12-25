@@ -50,7 +50,8 @@ describe('useSubnets', () => {
         networkId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe('Test Subnet')
@@ -75,7 +76,8 @@ describe('useSubnets', () => {
     const { result } = renderHook(() =>
       useSubnets({
         networkId: 1,
-      }))
+      })
+    )
 
     await result.current.add(1, {
       name: 'New Subnet',
@@ -105,7 +107,8 @@ describe('useSubnets', () => {
     const { result } = renderHook(() =>
       useSubnets({
         networkId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()

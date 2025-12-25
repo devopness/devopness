@@ -67,17 +67,17 @@ const unhappyPathVariations = [
 ]
 
 describe('getOwnerRepoFromUrl', () => {
-  it.each(unhappyPathVariations)('Should throw if url is "$url"', ({
-    url,
-    expectedException,
-  }) => {
-    expect(() => getOwnerRepoFromUrl(url)).toThrow(expectedException)
-  })
+  it.each(unhappyPathVariations)(
+    'Should throw if url is "$url"',
+    ({ url, expectedException }) => {
+      expect(() => getOwnerRepoFromUrl(url)).toThrow(expectedException)
+    }
+  )
 
-  it.each(happyPathVariations)('Should return owner/repo if url is "$url"', ({
-    url,
-    expectedResult,
-  }) => {
-    expect(getOwnerRepoFromUrl(url)).toEqual(expectedResult)
-  })
+  it.each(happyPathVariations)(
+    'Should return owner/repo if url is "$url"',
+    ({ url, expectedResult }) => {
+      expect(getOwnerRepoFromUrl(url)).toEqual(expectedResult)
+    }
+  )
 })

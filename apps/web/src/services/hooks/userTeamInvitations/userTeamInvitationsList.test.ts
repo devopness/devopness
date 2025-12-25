@@ -36,7 +36,8 @@ describe('useUserTeamInvitations', () => {
       useUserTeamInvitations({
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].team).toBe('Test Team')
@@ -52,7 +53,8 @@ describe('useUserTeamInvitations', () => {
     const { result } = renderHook(() =>
       useUserTeamInvitations({
         shouldFetch: false,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBeTruthy()

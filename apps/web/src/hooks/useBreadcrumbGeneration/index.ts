@@ -154,7 +154,8 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   apiTokensBreadcrumbs,
   environmentResourceTypePluralOptions
     .map((resourceTypePlural) =>
-      createBreadcrumbForResourceType(resourceTypePlural))
+      createBreadcrumbForResourceType(resourceTypePlural)
+    )
     .reduce(
       (resourceTypeBreadcrumbs, breadcrumb) =>
         resourceTypeBreadcrumbs.concat(breadcrumb),
@@ -235,7 +236,8 @@ function useBreadcrumbCore({
       : 'Resource'
 
   const currentBreadcrumb = BREADCRUMBS.find(({ regex: route }) =>
-    windowInstance.location.pathname.match(route))
+    windowInstance.location.pathname.match(route)
+  )
   /**
    * Converts the last segment of the URL path into a human-readable operation name.
    *
@@ -372,7 +374,8 @@ function useBreadcrumb() {
   // the portal link, so polling helps guarantee the UI receives the latest URL without the user having to refresh the page.
   const { data: userUrls } = useUserUrls({
     shouldFetch: USER_URLS_PATHS.map((expected) =>
-      comparePaths(expected, location.pathname)).some(Boolean),
+      comparePaths(expected, location.pathname)
+    ).some(Boolean),
     options: {
       refreshInterval: 5000,
     },

@@ -232,13 +232,13 @@ describe('Page Title Helper', () => {
     expect(title).toEqual(`${DOCS_HOMEPAGE}/${SEARCH_PARAMS}`)
   })
 
-  it.each(routeVariations)('Should return default url if route is $route', ({
-    route,
-    expectedUrl,
-  }) => {
-    const title = buildHelpLinkFromUrl(route)
-    expect(title).toEqual(`${expectedUrl}/${SEARCH_PARAMS}`)
-  })
+  it.each(routeVariations)(
+    'Should return default url if route is $route',
+    ({ route, expectedUrl }) => {
+      const title = buildHelpLinkFromUrl(route)
+      expect(title).toEqual(`${expectedUrl}/${SEARCH_PARAMS}`)
+    }
+  )
 
   it.each(routeVariations)(
     'Should return default url if route is $route with trailing slash',

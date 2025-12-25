@@ -44,7 +44,8 @@ describe('useTeamEnvironmentMembership', () => {
         teamId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].environment?.name).toBe('Test Environment')
@@ -64,7 +65,8 @@ describe('useTeamEnvironmentMembership', () => {
     const { result } = renderHook(() =>
       useTeamEnvironmentMembership({
         teamId: 1,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBe(true)
@@ -87,7 +89,8 @@ describe('useTeamEnvironmentMembership', () => {
     const { result } = renderHook(() =>
       useTeamEnvironmentMembership({
         teamId: 1,
-      }))
+      })
+    )
 
     expect(result.current.error).toBe(mockError)
     expect(result.current.isError).toBe(true)
@@ -105,7 +108,8 @@ describe('useTeamEnvironmentMembership', () => {
     const { result } = renderHook(() =>
       useTeamEnvironmentMembership({
         teamId: undefined,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(0)
     expect(result.current.isLoading).toBe(true)
@@ -124,7 +128,8 @@ describe('useTeamEnvironmentMembership', () => {
     const { result } = renderHook(() =>
       useTeamEnvironmentMembership({
         teamId: 1,
-      }))
+      })
+    )
 
     expect(result.current.mutate).toBe(mockMutate)
   })

@@ -14,7 +14,8 @@ describe('useStaticServer', () => {
   it('should return data correctly', async () => {
     const someKeyToForceReFetch = faker.word.words()
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticServer(true, someKeyToForceReFetch))
+      useStaticServer(true, someKeyToForceReFetch)
+    )
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeTruthy()
@@ -42,7 +43,8 @@ describe('useStaticServer', () => {
     const someKeyToForceReFetch = faker.word.words()
 
     const { result, waitForNextUpdate } = renderHook(() =>
-      useStaticServer(true, someKeyToForceReFetch))
+      useStaticServer(true, someKeyToForceReFetch)
+    )
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeTruthy()
@@ -58,7 +60,8 @@ describe('useStaticServer', () => {
   it('should not fetch data if shouldFetch is false', async () => {
     const someKeyToForceReFetch = faker.word.words()
     const { result } = renderHook(() =>
-      useStaticServer(false, someKeyToForceReFetch))
+      useStaticServer(false, someKeyToForceReFetch)
+    )
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeFalsy()

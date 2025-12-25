@@ -30,12 +30,12 @@ function BuildingStep({
   const { data: staticCronJobOptions } = useStaticCronJobs()
 
   const frequencyOptions =
-    staticCronJobOptions?.frequencies.map((
-      frequency: SdkModels.StaticCronJobFrequency
-    ) => ({
-      label: frequency.human_readable,
-      value: frequency.value,
-    })) ?? []
+    staticCronJobOptions?.frequencies.map(
+      (frequency: SdkModels.StaticCronJobFrequency) => ({
+        label: frequency.human_readable,
+        value: frequency.value,
+      })
+    ) ?? []
 
   return (
     <>

@@ -47,7 +47,8 @@ describe('useServers', () => {
         environmentId: 1,
         page: 1,
         perPage: 10,
-      }))
+      })
+    )
 
     expect(result.current.data).toHaveLength(1)
     expect(result.current.data[0].name).toBe(serverResponseMock.name)
@@ -57,7 +58,8 @@ describe('useServers', () => {
     const { result } = renderHook(() =>
       useServers({
         environmentId: 1,
-      }))
+      })
+    )
 
     await result.current.add(
       {
@@ -76,7 +78,8 @@ describe('useServers', () => {
     const { result } = renderHook(() =>
       useServers({
         environmentId: undefined,
-      }))
+      })
+    )
 
     await result.current.add(
       {

@@ -98,21 +98,23 @@ const useFormError = (
   useEffect(() => {
     if (!isDefined(resourceError?.errors)) return
 
-    Object.entries(resourceError.errors).forEach(([
-      name,
-      message,
-    ]) => {
-      const splitedName = name.split('.')
+    Object.entries(resourceError.errors).forEach(
+      ([
+        name,
+        message,
+      ]) => {
+        const splitedName = name.split('.')
 
-      const parsedName = splitedName[splitedName.length - 1]
+        const parsedName = splitedName[splitedName.length - 1]
 
-      if (validateFields.includes(parsedName)) {
-        setError(parsedName, {
-          type: 'api',
-          message: message[0],
-        })
+        if (validateFields.includes(parsedName)) {
+          setError(parsedName, {
+            type: 'api',
+            message: message[0],
+          })
+        }
       }
-    })
+    )
   }, [
     resourceError,
   ])

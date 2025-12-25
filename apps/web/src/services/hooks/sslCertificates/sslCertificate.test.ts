@@ -171,7 +171,8 @@ describe('Team member', () => {
         },
         callbackSuccess,
         callbackError
-      ))
+      )
+    )
     expect(
       devopnessApiMock.sslCertificates.deleteSslCertificate
     ).toHaveBeenCalledTimes(1)

@@ -122,25 +122,21 @@ function DocLink({
 }
 
 function CredentialStep({ credential, settings }: CredentialStepProps) {
-  const normalizedSettings = settings.map(({
-    name,
-    validation,
-    default_value,
-    name_human_readable,
-    sensitive,
-  }) => ({
-    name,
-    sensitive,
-    defaultValue: default_value,
-    name_human_readable,
-    placeholder: PLACEHOLDERS_BY_FIELD_NAME[name],
-    validation: {
-      ...validation,
-      type: isDefined(validation.type)
-        ? FieldType[validation.type as keyof typeof FieldType]
-        : FieldType.text,
-    },
-  }))
+  const normalizedSettings = settings.map(
+    ({ name, validation, default_value, name_human_readable, sensitive }) => ({
+      name,
+      sensitive,
+      defaultValue: default_value,
+      name_human_readable,
+      placeholder: PLACEHOLDERS_BY_FIELD_NAME[name],
+      validation: {
+        ...validation,
+        type: isDefined(validation.type)
+          ? FieldType[validation.type as keyof typeof FieldType]
+          : FieldType.text,
+      },
+    })
+  )
   const formMethods = useFormContext<
     ProviderStepFormData & CredentialStepFormData
   >()
@@ -227,33 +223,35 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       <ConditionalComponent
         condition={!isDefined(credential) || showSettingsEditWarningMessage}
       >
-        {normalizedSettings?.map(({
-          name,
-          placeholder,
-          defaultValue,
-          validation,
-          name_human_readable,
-          sensitive,
-        }) => (
-          <DynamicField
-            defaultValue={defaultValue}
-            validation={{
-              ...validation,
-              required: !!validation.required,
-              min: validation.min ?? Number.MIN_VALUE,
-              max: validation.max ?? Number.MAX_VALUE,
-            }}
-            key={name}
-            name={name}
-            sensitive={sensitive}
-            form={genericFormMethods}
-            error={genericFormMethods.errors[name]}
-            labelProps={{
-              value: name_human_readable,
-            }}
-            placeholder={placeholder}
-          />
-        ))}
+        {normalizedSettings?.map(
+          ({
+            name,
+            placeholder,
+            defaultValue,
+            validation,
+            name_human_readable,
+            sensitive,
+          }) => (
+            <DynamicField
+              defaultValue={defaultValue}
+              validation={{
+                ...validation,
+                required: !!validation.required,
+                min: validation.min ?? Number.MIN_VALUE,
+                max: validation.max ?? Number.MAX_VALUE,
+              }}
+              key={name}
+              name={name}
+              sensitive={sensitive}
+              form={genericFormMethods}
+              error={genericFormMethods.errors[name]}
+              labelProps={{
+                value: name_human_readable,
+              }}
+              placeholder={placeholder}
+            />
+          )
+        )}
       </ConditionalComponent>
 
       {/*

@@ -96,6 +96,7 @@ describe('drag and drop table', () => {
     const headersContent = mockedTableColumns.map(({ Header }) => Header)
 
     headersContent.map((cellText) =>
-      expect(within(tableHeader).getByText(cellText as string)))
+      expect(within(tableHeader).getByText(cellText as string))
+    )
   })
 })

@@ -137,7 +137,8 @@ describe('useProjectAPIToken', () => {
     })
 
     await act(() =>
-      result.current.create(payload, callbackSuccess, callbackError))
+      result.current.create(payload, callbackSuccess, callbackError)
+    )
 
     expect(devopnessApiMock.apiTokens.addProjectApiToken).toHaveBeenCalledTimes(
       1
@@ -179,7 +180,8 @@ describe('useProjectAPIToken', () => {
     )
 
     await act(() =>
-      result.current.rotate(payload, callbackSuccess, callbackError))
+      result.current.rotate(payload, callbackSuccess, callbackError)
+    )
 
     expect(
       devopnessApiMock.apiTokens.rotateProjectApiToken

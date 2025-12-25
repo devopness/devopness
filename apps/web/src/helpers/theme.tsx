@@ -15,7 +15,8 @@ const backgroundColors = [
   '#fd6ef3',
 ]
 
-const getPropsColor = (defaultColor: Color = 'purple.800') =>
+const getPropsColor =
+  (defaultColor: Color = 'purple.800') =>
   ({ color = defaultColor }: { color?: Color }) =>
     getColor(color)
 
@@ -24,7 +25,8 @@ const getMiniCardBackground = (index: number) =>
     ? backgroundColors[index]
     : backgroundColors[(index + 1) % backgroundColors.length]
 
-const getPropsBackground = (defaultColor: Color = 'indigo.10') =>
+const getPropsBackground =
+  (defaultColor: Color = 'indigo.10') =>
   ({ background = defaultColor }: { background?: Color }) =>
     getColor(background)
 

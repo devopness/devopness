@@ -46,7 +46,8 @@ function useSubnets({
     subnet: SdkModels.SubnetNetworkCreate
   ) => {
     apiMutate(() =>
-      devopnessApi.networks.subnets.addNetworkSubnet(networkId, subnet))
+      devopnessApi.networks.subnets.addNetworkSubnet(networkId, subnet)
+    )
   }
 
   return {
