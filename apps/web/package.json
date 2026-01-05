@@ -82,7 +82,7 @@
     "zod": "^4.3.4"
   },
   "devDependencies": {
-    "@faker-js/faker": "^10.1.0",
+    "@faker-js/faker": "^10.2.0",
     "@parcel/config-default": "^2.16.3",
     "@parcel/optimizer-svgo": "^2.16.3",
     "@parcel/resolver-glob": "^2.16.3",
