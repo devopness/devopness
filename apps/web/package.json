@@ -71,7 +71,7 @@
     "react-dnd-html5-backend": "16.0.1",
     "react-dom": "~18.3.1",
     "react-draggable": "^4.5.0",
-    "react-error-boundary": "^6.0.2",
+    "react-error-boundary": "^6.0.3",
     "react-hook-form": "^6.15.4",
     "react-product-fruits": "^2.2.62",
     "react-select": "^5.10.2",
