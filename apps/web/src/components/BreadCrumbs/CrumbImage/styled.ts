@@ -1,8 +1,8 @@
 import styled, { keyframes } from 'styled-components'
 
-import { ImageThemes } from '.'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
+import { ImageThemes } from '.'
 
 const logoDevopness = getImageAssetURLFor('logo_devopness_symbol.png')
 const logoDevopnessComplete = getImageAssetURLFor('logo_devopness_complete.png')
@@ -22,7 +22,8 @@ interface StyledProps {
 
 interface ContentImageProps {
   theme: ImageThemes
-  animationHideAndResizeImage: boolean
+  // transient prop to avoid forwarding to DOM
+  $animationHideAndResizeImage: boolean
 }
 
 const themes: Record<string, ThemeProps> = {
@@ -197,7 +198,7 @@ export const ContentImage = styled.div<ContentImageProps>`
   background-repeat: no-repeat;
   background-size: contain;
   animation: ${(props) =>
-    handleAnimations(props.theme, props.animationHideAndResizeImage)};
+    handleAnimations(props.theme, props.$animationHideAndResizeImage)};
   animation-duration: 0.3s;
   animation-timing-function: linear;
   animation-fill-mode: forwards;

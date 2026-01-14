@@ -10,6 +10,7 @@ WORKDIR /app
 COPY . .
 
 RUN bun install
+RUN npx patch-package
 RUN bun run build
 
 FROM nginx:1.25-alpine

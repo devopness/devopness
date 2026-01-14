@@ -1,13 +1,11 @@
-import React from 'react'
-
 import path from 'path'
-
-import { Img, ButtonGroup } from './styled'
 import EMPTY_SERVER_IMAGE from 'src/assets/images/empty-server-image.png'
-import { Container, Illustration, Text, Button } from 'src/components/Forms'
+import { Button, Container, Illustration, Text } from 'src/components/Forms'
 import { Analytics } from 'src/helpers/Analytics'
 import { navigateTo } from 'src/hooks/breadcrumb'
 import useLocation from 'src/hooks/useLocation'
+import { ButtonGroup, Img } from './styled'
+
 interface NoActiveServersProps {
   showServerList?: boolean
 }

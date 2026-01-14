@@ -4,7 +4,7 @@ import { getColor } from 'src/helpers/theme'
 
 interface OptionProps {
   optionSelected?: boolean
-  isCreateLink?: boolean
+  $isCreateLink?: boolean
 }
 
 const ellipsisStyle = css`
@@ -47,8 +47,8 @@ export const OptionWrapper = styled.div<OptionProps>`
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  ${({ isCreateLink }) =>
-    isCreateLink &&
+  ${({ $isCreateLink }) =>
+    $isCreateLink &&
     css`
       justify-content: center;
       border-top: 1px solid ${getColor('slate.300')};

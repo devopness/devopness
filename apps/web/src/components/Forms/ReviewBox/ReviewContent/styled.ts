@@ -1,13 +1,13 @@
 import styled, { css } from 'styled-components'
 
 interface DetailContentValueProps {
-  fontWeightBold?: boolean
+  $fontWeightBold?: boolean
 }
 
 interface DetailContentInformationProps {
-  noIcon?: boolean
-  isIconAfterLabel?: boolean
-  backgroundColor?: string
+  $noIcon?: boolean
+  $isIconAfterLabel?: boolean
+  $backgroundColor?: string
 }
 
 const gridInformation = css`
@@ -19,17 +19,19 @@ const gridInformation = css`
 `
 
 interface StyledProps {
-  backgroundColor?: string
+  $backgroundColor?: string
   color?: string
 }
 export const DetailContentInformation = styled.article<DetailContentInformationProps>`
   ${gridInformation}
-  ${({ noIcon, isIconAfterLabel }) => css`
-    grid-template-columns: ${noIcon || isIconAfterLabel ? 'auto' : '20px auto'};
-    padding-left: ${noIcon || isIconAfterLabel ? '10px' : '5px'};
+  ${({ $noIcon, $isIconAfterLabel }) => css`
+    grid-template-columns: ${$noIcon || $isIconAfterLabel
+      ? 'auto'
+      : '20px auto'};
+    padding-left: ${$noIcon || $isIconAfterLabel ? '10px' : '5px'};
   `}
   background-color: ${(props) =>
-    props?.backgroundColor && props.backgroundColor};
+    props?.$backgroundColor && props.$backgroundColor};
 `
 
 export const DetailContentValue = styled.span<DetailContentValueProps>`
@@ -37,8 +39,8 @@ export const DetailContentValue = styled.span<DetailContentValueProps>`
   font-family: Roboto;
   font-size: 13px;
   line-height: 18px;
-  ${({ fontWeightBold }) => css`
-    font-weight: ${fontWeightBold ? 'bold' : 'normal'};
+  ${({ $fontWeightBold }) => css`
+    font-weight: ${$fontWeightBold ? 'bold' : 'normal'};
   `}
   word-break: normal;
 `
@@ -60,6 +62,6 @@ export const ContentIcon = styled.div<StyledProps>`
   justify-content: center;
   align-items: center;
   background-color: ${(props) =>
-    props?.backgroundColor && props.backgroundColor};
+    props?.$backgroundColor && props.$backgroundColor};
   color: white;
 `

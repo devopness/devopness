@@ -1,20 +1,20 @@
 import { SdkModels } from '@devopness/sdk-js'
 import styled, { css } from 'styled-components'
 
-import { getBorderColor } from './CrumbProgressViewer/styled'
 import { getColor } from 'src/helpers/theme'
+import { getBorderColor } from './CrumbProgressViewer/styled'
 
 interface StatusProps {
-  status: SdkModels.ActionStatus
+  $status: SdkModels.ActionStatus
 }
 
 interface TopicProps {
-  justifySelf: 'left' | 'center' | 'right'
-  isDisabled: boolean
+  $justifySelf: 'left' | 'center' | 'right'
+  $isDisabled: boolean
 }
 
 interface StatusInformationProps {
-  isDisabled: boolean
+  $isDisabled: boolean
 }
 
 const getCellColor = (status: SdkModels.ActionStatus) => {
@@ -54,10 +54,10 @@ export const FirstLine = styled.div<StatusProps>`
   display: flex;
   justify-content: flex-start;
   min-height: 63px;
-  border-bottom-color: ${(props) => getBorderColor(props.status)};
+  border-bottom-color: ${(props) => getBorderColor(props.$status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;
-  background-color: ${(props) => getCellColor(props.status)};
+  background-color: ${(props) => getCellColor(props.$status)};
   transition: all ease 0.4s;
   font-family: 'Roboto', sans-serif;
 `
@@ -69,8 +69,8 @@ export const SecondLine = styled.div<StatusProps>`
   color: ${getColor('blue.800')};
   font-size: 13px;
   padding: 0 30px;
-  background-color: ${(props) => getCellColor(props.status)};
-  border-bottom-color: ${(props) => getBorderColor(props.status)};
+  background-color: ${(props) => getCellColor(props.$status)};
+  border-bottom-color: ${(props) => getBorderColor(props.$status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;
   transition: all ease 0.4s;
@@ -86,16 +86,16 @@ export const ThirdLine = styled.div<StatusProps>`
   color: ${getColor('blue.800')};
   font-size: 13px;
   padding: 0 30px;
-  background-color: ${(props) => getCellColor(props.status)};
-  border-bottom-color: ${(props) => getBorderColor(props.status)};
+  background-color: ${(props) => getCellColor(props.$status)};
+  border-bottom-color: ${(props) => getBorderColor(props.$status)};
   border-bottom-style: solid;
   border-bottom-width: 1px;
   transition: all ease 0.4s;
 `
 
 export const TopicContent = styled.div<TopicProps>`
-  opacity: ${(props) => (props.isDisabled ? 0.6 : 1)};
-  justify-self: ${(props) => props.justifySelf};
+  opacity: ${(props) => (props.$isDisabled ? 0.6 : 1)};
+  justify-self: ${(props) => props.$justifySelf};
   max-width: 95%;
   ${ellipsisStyle};
 `
@@ -129,5 +129,5 @@ export const RoundIconWrapper = styled.div`
 export const Status = styled.span<StatusInformationProps>`
   display: flex;
   align-items: center;
-  opacity: ${(props) => (props.isDisabled ? 0.6 : 1)};
+  opacity: ${(props) => (props.$isDisabled ? 0.6 : 1)};
 `

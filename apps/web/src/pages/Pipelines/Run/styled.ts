@@ -1,6 +1,5 @@
-import styled, { css } from 'styled-components'
-
 import { getColor } from 'src/helpers/theme'
+import styled, { css } from 'styled-components'
 
 interface StyledProps {
   backgroundColor?: string
@@ -70,8 +69,8 @@ const Img = styled.img`
 export {
   BranchInformation,
   BranchInformationAlert,
-  CommitedAtDescription,
   CommitDescription,
+  CommitedAtDescription,
   ContentIcon,
   ContentValue,
   Img,

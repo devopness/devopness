@@ -1,13 +1,11 @@
-import React from 'react'
-
 import { Skeleton } from '@devopness/ui-react'
 
 import {
-  TableWrapper,
   BaseTable,
-  TableTr,
   ButtonWrapper,
   LoadingWrapper,
+  TableTr,
+  TableWrapper,
 } from './styled'
 
 export enum RowVariation {
@@ -98,7 +96,7 @@ function Loading({ cells, lines = 5, smallContainer }: LoadingProps) {
 
   return (
     <TableWrapper>
-      <BaseTable smallContainer={Boolean(smallContainer)}>
+      <BaseTable $smallContainer={Boolean(smallContainer)}>
         <thead>
           <tr>
             {cells?.map((header, index: number) => (
@@ -106,7 +104,7 @@ function Loading({ cells, lines = 5, smallContainer }: LoadingProps) {
                 key={index}
                 className="translate"
               >
-                <LoadingWrapper alignEnd={Boolean(header.alignEnd)}>
+                <LoadingWrapper $alignEnd={Boolean(header.alignEnd)}>
                   {!header.headerVariation && header.name}
                   {header.headerVariation &&
                     LOADING_EFFECTS[header.headerVariation]}
@@ -120,11 +118,11 @@ function Loading({ cells, lines = 5, smallContainer }: LoadingProps) {
           {linesList.map((_, rowIndex) => (
             <TableTr
               key={`row-${rowIndex}`}
-              numberOfColumns={cells?.length}
+              $numberOfColumns={cells?.length}
             >
               {cells?.map((header, columnIndex) => (
                 <td key={`col-${columnIndex}`}>
-                  <LoadingWrapper alignEnd={Boolean(header.alignEnd)}>
+                  <LoadingWrapper $alignEnd={Boolean(header.alignEnd)}>
                     {LOADING_EFFECTS[header.rowVariation]}
                   </LoadingWrapper>
                 </td>

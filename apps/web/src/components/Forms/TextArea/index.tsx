@@ -1,9 +1,7 @@
+import type { LabelProps } from '@devopness/ui-react'
+import { ErrorMessage, Label } from '@devopness/ui-react'
 import type { TextareaHTMLAttributes } from 'react'
 import React from 'react'
-
-import type { LabelProps } from '@devopness/ui-react'
-import { Label, ErrorMessage } from '@devopness/ui-react'
-
 import { Container, StyledTextarea } from './styled'
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -13,7 +11,7 @@ export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   readOnly?: boolean
   disabled?: boolean
   className?: string
-  inputref?: React.RefObject<HTMLInputElement> | any
+  inputref?: React.Ref<HTMLTextAreaElement> | any
   error?: Record<string, any> | any
   placeholder?: string
   noResize?: boolean
@@ -23,16 +21,27 @@ export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 function TextArea(props: TextAreaProps): JSX.Element {
+  const {
+    className,
+    labelProps,
+    inputref,
+    error,
+    noResize,
+    ref: passedRef,
+    ...rest
+  } = props as any
+
   return (
-    <Container className={props.className}>
-      {!!props.labelProps && <Label {...props.labelProps} />}
+    <Container className={className}>
+      {!!labelProps && <Label {...labelProps} />}
       <StyledTextarea
         type="text"
-        hasError={Boolean(props.error)}
-        ref={props.inputref}
-        {...props}
+        $hasError={Boolean(error)}
+        $noResize={noResize}
+        ref={inputref ?? passedRef}
+        {...rest}
       />
-      {Boolean(props.error) && <ErrorMessage error={props.error} />}
+      {Boolean(error) && <ErrorMessage error={error} />}
     </Container>
   )
 }

@@ -1,19 +1,17 @@
-import React, { useMemo } from 'react'
-import type { NestedValue } from 'react-hook-form'
-import { useFormContext, Controller } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input } from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
-
-import type { StackStepFormData } from './StackStep'
-import { Text, Label } from 'src/components/Forms'
+import React, { useEffect, useMemo } from 'react'
+import type { NestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
+import { Label, Text } from 'src/components/Forms'
 import { Autocomplete } from 'src/components/Forms/Input/Autocomplete'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import type { OptionProps } from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
+import type { StackStepFormData } from './StackStep'
 
 type BuildAndDeployFormData = {
   build_command?: string
@@ -141,43 +139,56 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
     frameworksOptions,
   ])
 
-  // Auto select the first framework option if no framework is selected
-  if (!isDefined(currentValues.framework) && frameworksOptions.length > 0) {
-    setValue('framework', frameworksOptions.at(0))
-  }
+  useEffect(() => {
+    // Auto select the first framework option if no framework is selected
+    if (!isDefined(currentValues.framework) && frameworksOptions.length > 0) {
+      setValue('framework', frameworksOptions.at(0))
+    }
 
-  // Auto select the application framework option if it exists
-  if (
-    isDefined(applicationFrameworkOption) &&
-    currentValues.framework?.value !== applicationFrameworkOption.at(0)?.value
-  ) {
-    setValue('framework', applicationFrameworkOption[0])
-  }
+    // Auto select the application framework option if it exists
+    if (
+      isDefined(applicationFrameworkOption) &&
+      currentValues.framework?.value !== applicationFrameworkOption.at(0)?.value
+    ) {
+      setValue('framework', applicationFrameworkOption[0])
+    }
 
-  // Auto set the framework default values for the root directory and commands
-  if (
-    currentValues.root_directory?.length === 0 &&
-    isDefined(frameworkDefaults?.root_directory)
-  ) {
-    setValue('root_directory', frameworkDefaults.root_directory)
-  }
+    // Auto set the framework default values for the root directory and commands
+    if (
+      currentValues.root_directory?.length === 0 &&
+      isDefined(frameworkDefaults?.root_directory)
+    ) {
+      setValue('root_directory', frameworkDefaults.root_directory)
+    }
 
-  if (
-    currentValues.build_command?.length === 0 &&
-    isDefined(frameworkDefaults?.commands?.build?.at(0))
-  ) {
-    setValue('build_command', frameworkDefaults.commands.build.at(0))
-  }
+    if (
+      currentValues.build_command?.length === 0 &&
+      isDefined(frameworkDefaults?.commands?.build?.at(0))
+    ) {
+      setValue('build_command', frameworkDefaults.commands.build.at(0))
+    }
 
-  if (
-    currentValues.install_dependencies_command?.length === 0 &&
-    isDefined(frameworkDefaults?.commands?.dependencies?.at(0))
-  ) {
-    setValue(
-      'install_dependencies_command',
-      frameworkDefaults.commands.dependencies.at(0)
-    )
-  }
+    if (
+      currentValues.install_dependencies_command?.length === 0 &&
+      isDefined(frameworkDefaults?.commands?.dependencies?.at(0))
+    ) {
+      setValue(
+        'install_dependencies_command',
+        frameworkDefaults.commands.dependencies.at(0)
+      )
+    }
+
+    return () => {}
+  }, [
+    currentValues.framework,
+    currentValues.root_directory,
+    currentValues.build_command,
+    currentValues.install_dependencies_command,
+    frameworksOptions,
+    applicationFrameworkOption,
+    frameworkDefaults,
+    setValue,
+  ])
 
   return (
     <>
@@ -307,5 +318,5 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
   )
 }
 
-export type { BuildAndDeployFormData }
 export { BuildAndDeployStep }
+export type { BuildAndDeployFormData }

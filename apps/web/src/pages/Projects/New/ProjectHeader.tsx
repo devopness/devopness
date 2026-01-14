@@ -1,8 +1,6 @@
-import React from 'react'
-
-import { Img } from './styled'
-import { Text, Illustration } from 'src/components/Forms'
+import { Illustration, Text } from '@components/Forms'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { Img } from './styled'
 
 const projectImage = getImageAssetURLFor('add-project-image.png')
 

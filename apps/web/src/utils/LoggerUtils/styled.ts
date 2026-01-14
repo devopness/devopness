@@ -1,9 +1,9 @@
 import styled from 'styled-components'
 
-import { getFont, getColor } from '../../helpers/theme'
+import { getColor, getFont } from '../../helpers/theme'
 
 interface ContainerLazyLogProps {
-  heightSearchbar: number
+  $heightSearchbar: number
 }
 
 export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
@@ -42,7 +42,7 @@ export const ContainerLazyLog = styled.div<ContainerLazyLogProps>`
     position: relative;
 
     box-sizing: border-box;
-    height: ${(props) => props.heightSearchbar}px;
+    height: ${(props) => props.$heightSearchbar}px;
     width: relative;
     background-color: ${getColor('blue.800')};
     border-bottom: none;

@@ -1,12 +1,10 @@
-import { useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
-
+import { Container, Steppers, Text } from '@components/Forms'
+import type { StepperDataProps } from '@components/Forms/Steppers'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { Alert, Label, Button, CopyToClipboard } from '@devopness/ui-react'
+import { Alert, Button, CopyToClipboard, Label } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
-
-import { Text, Container, Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import { useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { FormStep } from 'src/pages/Profile/Tokens/Rotate/FormStep'

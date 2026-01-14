@@ -1,26 +1,24 @@
-import { useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
-
+import { Container, Steppers, Text } from '@components/Forms'
+import type { StepperDataProps } from '@components/Forms/Steppers'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import {
   Alert,
-  Label,
   Button,
-  LoadStarship,
   CopyToClipboard,
+  Label,
+  LoadStarship,
 } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
-
-import { Text, Container, Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import { useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { FormStep } from 'src/pages/Projects/Tokens/Rotate/FormStep'
-import { StyledPre } from 'src/pages/Projects/Tokens/Rotate/styled'
 import { Status } from 'src/pages/Projects/Tokens/TokenStatus'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import { StyledPre } from './styled'
 
 interface TokenFormProps {
   expiration: object & { value: string; label: string }

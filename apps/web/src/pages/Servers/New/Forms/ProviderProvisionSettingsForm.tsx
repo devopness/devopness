@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { MultiValue } from 'react-select'
@@ -7,9 +7,8 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
-import { FieldWrapper, MultipleFieldWrapper } from '../styled'
-import { Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
+import { Label, Select, Text } from 'src/components/Forms'
 import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
 import SelectCustom from 'src/components/Forms/SelectCustom'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -26,6 +25,7 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 
 type ProvisionSettingsStepFormData = {
   region: NestedValue<OptionProps<string>>
@@ -131,16 +131,6 @@ function ProviderProvisionSettingsForm() {
       label: name,
     })) ?? []
 
-  if (
-    isDefined(credentialCloudService) &&
-    credentialCloudService?.code !== cloudService?.value
-  ) {
-    setValue('cloud_service', {
-      label: credentialCloudService.name,
-      value: credentialCloudService.code,
-    })
-  }
-
   const subnetOptionsAsFormOptions = subnetsData.map((subnet) => ({
     value: {
       ...subnet,
@@ -219,6 +209,23 @@ function ProviderProvisionSettingsForm() {
     register('cloud_service')
   }, [
     register,
+  ])
+
+  useEffect(() => {
+    if (
+      isDefined(credentialCloudService) &&
+      credentialCloudService?.code !== cloudService?.value
+    ) {
+      setValue('cloud_service', {
+        label: credentialCloudService.name,
+        value: credentialCloudService.code,
+      })
+    }
+
+    return () => {}
+  }, [
+    credentialCloudService,
+    cloudService?.value,
   ])
 
   if (network?.value === 'add-network') {
@@ -448,5 +455,5 @@ function ProviderProvisionSettingsForm() {
   )
 }
 
-export type { ProvisionSettingsStepFormData }
 export { ProviderProvisionSettingsForm }
+export type { ProvisionSettingsStepFormData }

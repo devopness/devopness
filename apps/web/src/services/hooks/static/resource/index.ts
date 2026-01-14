@@ -1,7 +1,7 @@
 import {
   useStaticApplications,
-  useStaticServices,
   useStaticServer,
+  useStaticServices,
   useStaticVirtualHost,
 } from '@hooks/static'
 

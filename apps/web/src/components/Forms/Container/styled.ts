@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 interface Props {
-  noTopMargin?: boolean
+  $noTopMargin?: boolean
   styles?: {
     bgWrapperContent?: string
     height?: string
@@ -15,7 +15,7 @@ export const ContainerStyled = styled.div<Props>`
   grid-column-gap: 30px;
   grid-row-gap: 30px;
 
-  margin-top: ${(props) => (props?.noTopMargin ? '0px' : '42px')};
+  margin-top: ${(props) => (props?.$noTopMargin ? '0px' : '42px')};
   padding-left: 30px;
   padding-right: 30px;
 

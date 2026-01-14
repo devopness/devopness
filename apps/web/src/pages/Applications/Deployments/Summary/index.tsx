@@ -1,8 +1,8 @@
-import React, { Fragment, useMemo, useState } from 'react'
-import type { Column, CellProps } from 'react-table'
+import { Fragment, useMemo, useState } from 'react'
+import type { CellProps, Column } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { Tooltip, Button } from '@devopness/ui-react'
+import { Button, Tooltip } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 

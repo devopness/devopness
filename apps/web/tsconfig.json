@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDirs": [
       "src",
-      "tests"
+      "tests",
     ],
     "outDir": "./dist",
     "target": "esnext",
@@ -24,11 +24,21 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "baseUrl": ".",
+    "incremental": true,
     "paths": {
+      "@components/*": [
+        "src/components/*"
+      ],
+      "src/*": [
+        "src/*"
+      ],
       "app": [
         "src/app/*"
       ],
       "assets": [
+        "src/assets/*"
+      ],
+      "@assets/*": [
         "src/assets/*"
       ],
       "tests-utils/custom-render": [
@@ -43,11 +53,25 @@
       "@hooks/static": [
         "src/services/hooks/static/index.ts"
       ]
-    }
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "noEmit": true
   },
   "include": [
     "src/**/*",
-    "tests/**/*"
+    "tests/**/*",
+    "./dist/types/**/*.ts",
+    "./next-env.d.ts",
+    "dist/types/**/*.ts",
+    "dist/dev/types/**/*.ts",
+    "build/types/**/*.ts",
+    "build/dev/types/**/*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

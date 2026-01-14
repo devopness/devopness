@@ -1,12 +1,9 @@
-import React from 'react'
-
-import { Alert, Label, CopyToClipboard } from '@devopness/ui-react'
-
-import { StyledPre } from './styled'
+import { Alert, CopyToClipboard, Label } from '@devopness/ui-react'
 import { Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useServer from 'src/services/hooks/server'
 import type { useServerCommands } from 'src/services/hooks/server'
+import { StyledPre } from './styled'
 
 interface ConnectionStepProps {
   connectCommand:

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 
 import { Alert } from '@devopness/ui-react'
 import { useNavigate } from '@reach/router'
@@ -23,8 +23,8 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
-import { isValidResourceId, isObjectKeyValidator } from 'src/utils/type-guards'
 import type { CamelCase } from 'src/utils/type-guards'
+import { isObjectKeyValidator, isValidResourceId } from 'src/utils/type-guards'
 
 type VariablesSummaryTableProps = Pick<
   RouteParams,

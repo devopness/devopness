@@ -1,14 +1,11 @@
-import React from 'react'
+import { Input, Label } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-
-import { Label, Input } from '@devopness/ui-react'
-
-import { Row, RowItem } from './styled'
-import { Text, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
+import { Select, Text } from 'src/components/Forms'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'
 import { isDefined } from 'src/utils/type-guards'
+import { Row, RowItem } from './styled'
 
 type DetailsStepFormData = {
   name: string
@@ -144,5 +141,5 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
   )
 }
 
-export type { DetailsStepFormData }
 export { DetailsStep }
+export type { DetailsStepFormData }

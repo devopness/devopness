@@ -1,10 +1,9 @@
 import type { BillingProduct } from '@hooks/static'
 import { useBillingPlans } from '@hooks/static'
-
+import { useUserUrls } from 'src/services/hooks/user/userUrls'
 import { BannerActivePlan } from '../BannerActivePlan'
 import { PlansCards } from '../PlansCards'
 import { PageContainer } from './styled'
-import { useUserUrls } from 'src/services/hooks/user/userUrls'
 
 type BillingProductWithFeatures = BillingProduct & {
   features: string[]

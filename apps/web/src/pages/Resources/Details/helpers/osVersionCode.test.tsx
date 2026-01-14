@@ -4,8 +4,8 @@ import {
   serverResponseMock,
 } from 'tests-utils/msw/servers/responseMocks'
 
-import { OS_SUPPORT_CYCLE_ICONS, resourceDataToDetails } from '.'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import { OS_SUPPORT_CYCLE_ICONS, resourceDataToDetails } from '.'
 
 /**
  * Tests for OS Support Cycle functionality

@@ -14,7 +14,7 @@ export interface ContainerProps {
 function Container(props: ContainerProps) {
   return (
     <React.Fragment>
-      <ContainerStyled noTopMargin={props?.noTopMargin}>
+      <ContainerStyled $noTopMargin={props?.noTopMargin}>
         <WrapperContent styles={props?.styles}>{props.children}</WrapperContent>
       </ContainerStyled>
     </React.Fragment>

@@ -1,10 +1,10 @@
-import React, { memo } from 'react'
+import { memo } from 'react'
 
 import { ArrowHead } from '@devopness/ui-react'
 
-import { TooltipMuiV4 } from '../Tooltip/styled'
-import { Container, NodeContent, ContentImage } from './styled'
+import { Tooltip } from '@devopness/ui-react'
 import { getColor } from 'src/helpers/theme'
+import { Container, ContentImage, NodeContent } from './styled'
 
 export enum ImageThemes {
   Purple = 'purple',
@@ -33,7 +33,7 @@ function CrumbImage({
   animationHideAndResizeImage = false,
 }: CrumbImageProps) {
   return animationHideAndResizeImage ? (
-    <TooltipMuiV4
+    <Tooltip
       title="All projects"
       placement="bottom-end"
     >
@@ -48,7 +48,7 @@ function CrumbImage({
         >
           <ContentImage
             theme={theme}
-            animationHideAndResizeImage={animationHideAndResizeImage}
+            $animationHideAndResizeImage={animationHideAndResizeImage}
           />
         </NodeContent>
 
@@ -57,7 +57,7 @@ function CrumbImage({
           stroke={getColor('slate.300')}
         />
       </Container>
-    </TooltipMuiV4>
+    </Tooltip>
   ) : (
     <Container
       id="container-crumb"
@@ -70,7 +70,7 @@ function CrumbImage({
       >
         <ContentImage
           theme={theme}
-          animationHideAndResizeImage={animationHideAndResizeImage}
+          $animationHideAndResizeImage={animationHideAndResizeImage}
         />
       </NodeContent>
 

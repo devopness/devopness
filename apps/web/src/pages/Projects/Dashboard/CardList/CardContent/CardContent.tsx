@@ -1,14 +1,6 @@
-import React, { useRef } from 'react'
-
-import { Alert, Button, getColor, Tooltip, Skeleton } from '@devopness/ui-react'
+import { Alert, Button, getColor, Skeleton, Tooltip } from '@devopness/ui-react'
 import { camelCase } from 'lodash'
-
-import {
-  StyledAddResourceContainer,
-  StyledDivider,
-  StyledResourceList,
-  StyledResourceName,
-} from './CardContent.styled'
+import { Fragment, useRef } from 'react'
 import NavigationLink from 'src/components/NavigationLink'
 import type {
   DevopnessResourceTypePlural,
@@ -25,6 +17,12 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { CamelCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+import {
+  StyledAddResourceContainer,
+  StyledDivider,
+  StyledResourceList,
+  StyledResourceName,
+} from './CardContent.styled'
 
 /**
  * The default number of resources to display in the card content
@@ -162,16 +160,15 @@ function CardContent({
   return (
     <StyledResourceList>
       {allResources.map((resource, index) => (
-        <>
+        <Fragment key={resource?.id ?? `$resource_item_${index}`}>
           <ResourceItem
-            key={resource?.id ?? index}
             resource={resource}
             basePath={basePath}
             isLoading={isLoading}
             maxLength={maxLength}
           />
           {index < maxLength - 1 && <StyledDivider />}
-        </>
+        </Fragment>
       ))}
     </StyledResourceList>
   )
@@ -291,7 +288,7 @@ function ResourceItem({
     return (
       <StyledResourceName
         data-testid={`resource-item-${resource?.id}-skeleton`}
-        disableHover
+        $disableHover
       >
         <Skeleton
           widthPercent={90}
@@ -303,7 +300,7 @@ function ResourceItem({
   }
 
   if (!resource) {
-    return <StyledResourceName disableHover />
+    return <StyledResourceName $disableHover />
   }
 
   return (
@@ -332,5 +329,5 @@ function ResourceItem({
   )
 }
 
-export type { CardContentProps }
 export { CardContent }
+export type { CardContentProps }

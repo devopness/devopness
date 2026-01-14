@@ -1,16 +1,14 @@
-import React from 'react'
-
 import { FlexContainer } from '@devopness/ui-react'
 
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import type { Icon } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
 import {
   ContentIcon,
   DetailContentInformation,
   DetailContentValue,
   PrefixWrapper,
 } from './styled'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import type { Icon } from 'src/helpers/iconLoader'
-import iconLoader from 'src/helpers/iconLoader'
 
 interface ReviewContentProps {
   content: string | JSX.Element
@@ -46,12 +44,12 @@ function ReviewContentComponent({
 
   return (
     <DetailContentInformation
-      backgroundColor={backgroundColor}
-      noIcon={!icon}
-      isIconAfterLabel={isIconAfterLabel}
+      $backgroundColor={backgroundColor}
+      $noIcon={!icon}
+      $isIconAfterLabel={isIconAfterLabel}
     >
       {!isIconAfterLabel && icon && (
-        <ContentIcon backgroundColor={iconBackgroundColor}>
+        <ContentIcon $backgroundColor={iconBackgroundColor}>
           {iconLoader(icon as Icon, iconSize, iconColor)}
         </ContentIcon>
       )}
@@ -59,16 +57,16 @@ function ReviewContentComponent({
         gap="5px"
         align="center"
       >
-        <DetailContentValue fontWeightBold={fontWeightBold}>
+        <DetailContentValue $fontWeightBold={fontWeightBold}>
           <ConditionalComponent condition={Boolean(prefix)}>
             <PrefixWrapper showMarginRight={!noPrefixMargin}>
-              <DetailContentValue fontWeightBold>{prefix}</DetailContentValue>
+              <DetailContentValue $fontWeightBold>{prefix}</DetailContentValue>
             </PrefixWrapper>
           </ConditionalComponent>
           {labelContent}
         </DetailContentValue>
         {isIconAfterLabel && icon && (
-          <ContentIcon backgroundColor={iconBackgroundColor}>
+          <ContentIcon $backgroundColor={iconBackgroundColor}>
             {iconLoader(icon as Icon, iconSize, iconColor)}
           </ContentIcon>
         )}

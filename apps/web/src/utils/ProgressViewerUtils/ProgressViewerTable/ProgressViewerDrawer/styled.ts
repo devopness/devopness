@@ -1,13 +1,13 @@
 import styled from 'styled-components'
 
-import type { DrawerContainerProps } from './'
 import { getFont } from 'src/helpers/theme'
+import type { DrawerContainerProps } from './'
 
-export const DrawerContainer = styled.aside<
-  Pick<DrawerContainerProps, 'active'>
->`
-  width: ${({ active }) => (active ? 320 : 0)}px;
-  display: ${({ active }) => !active && 'none'};
+export const DrawerContainer = styled.aside<{
+  $active: DrawerContainerProps['active']
+}>`
+  width: ${({ $active }) => ($active ? 320 : 0)}px;
+  display: ${({ $active }) => !$active && 'none'};
   min-height: calc(100vh - 254px);
   border-left: 1px solid #e3e8f9;
   transition: 0.5s all;

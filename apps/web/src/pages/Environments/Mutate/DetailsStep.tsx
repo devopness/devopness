@@ -1,18 +1,16 @@
-import React, { useMemo } from 'react'
+import { Input, Label } from '@devopness/ui-react'
+import { useStaticEnvironment } from '@hooks/static'
+import { useMemo } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-
-import { Label, Input } from '@devopness/ui-react'
-import { useStaticEnvironment } from '@hooks/static'
-
-import { Img } from './styled'
-import { Text, Illustration, TextArea } from 'src/components/Forms'
+import { Illustration, Text, TextArea } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useEnvironment from 'src/services/hooks/environment'
 import { isDefined } from 'src/utils/type-guards'
+import { Img } from './styled'
 
 const environmentImage = getImageAssetURLFor('add-environment-image.png')
 
@@ -124,5 +122,5 @@ function DetailsStep({ environment }: DetailsStepProps) {
   )
 }
 
-export type { DetailsStepFormData }
 export { DetailsStep }
+export type { DetailsStepFormData }

@@ -1,17 +1,14 @@
-import React from 'react'
-import { useFormContext } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input } from '@devopness/ui-react'
-
-import { addNetworkImage } from '.'
-import { Img } from './styled'
-import { Text, Label, Illustration } from 'src/components/Forms'
+import { useFormContext } from 'react-hook-form'
+import { Illustration, Label, Text } from 'src/components/Forms'
 import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { useNetwork } from 'src/services/hooks/network/network'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { isDefined } from 'src/utils/type-guards'
+import { addNetworkImage } from '.'
+import { Img } from './styled'
 
 type DetailsStepFormData = {
   name: string
@@ -80,5 +77,5 @@ function DetailsStep({ inputSettings, network }: DetailsStepProps) {
   )
 }
 
-export type { DetailsStepFormData }
 export { DetailsStep }
+export type { DetailsStepFormData }

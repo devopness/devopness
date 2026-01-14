@@ -1,3 +1,4 @@
-export type { CardListProps } from './CardList'
+export { CardContent } from './CardContent'
+export type { CardContentProps } from './CardContent'
 export { CardList } from './CardList'
-export * from './CardContent'
+export type { CardListProps } from './CardList'

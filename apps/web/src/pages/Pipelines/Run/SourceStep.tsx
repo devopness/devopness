@@ -1,16 +1,12 @@
+import type { OptionProps } from '@components/Forms'
+import { Illustration, Select, SelectCustom, Text } from '@components/Forms'
+import type { SdkModels } from '@devopness/sdk-js'
+import { Input, Label } from '@devopness/ui-react'
 import React, { useMemo } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-
-import type { SdkModels } from '@devopness/sdk-js'
-import { Label, Input } from '@devopness/ui-react'
-import branchStepImage from 'assets/images/deploy_application.png'
-
-import { Img } from './styled'
-import { formatPipelineToFormOption } from './utils'
-import type { OptionProps } from 'src/components/Forms'
-import { Illustration, Select, SelectCustom, Text } from 'src/components/Forms'
 import { EMPTY_CONTENT } from 'src/constants/content'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -18,6 +14,10 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+import { Img } from './styled'
+import { formatPipelineToFormOption } from './utils'
+
+const branchStepImage = getImageAssetURLFor('deploy_application.png')
 
 type SourceStepFormData = {
   pipeline?: NestedValue<
@@ -206,7 +206,11 @@ function SourceStep({
     <>
       <Text title={`${formTitlePrefix}: Select Source`} />
       <Illustration>
-        <Img src={branchStepImage} />
+        <Img
+          src={branchStepImage}
+          alt="Branch Step"
+          loading="eager"
+        />
       </Illustration>
       <Label value="Pipeline" />
       <Controller
@@ -333,5 +337,5 @@ function SourceStep({
   )
 }
 
-export type { SourceStepFormData }
 export { handleFormatBranchSelectData, SourceStep }
+export type { SourceStepFormData }

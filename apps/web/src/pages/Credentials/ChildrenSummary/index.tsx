@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceType } from 'src/constants/resourceTypes'

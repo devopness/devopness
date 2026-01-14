@@ -1,9 +1,8 @@
-import React, { useMemo, useRef } from 'react'
+import { useMemo, useRef } from 'react'
 
 import { Tabs } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
-import { TeamMembershipsSummary } from '../Teams/Summary'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -23,6 +22,7 @@ import { useEnvironment } from 'src/services/hooks/environments'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+import { TeamMembershipsSummary } from '../Teams/Summary'
 
 type EnvironmentModulesParams = Pick<RouteParams, 'projectId' | 'environmentId'>
 

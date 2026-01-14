@@ -1,21 +1,12 @@
-import React, { useState, useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
 import { useParams } from '@reach/router'
 
-import type { CredentialStepFormData } from './CredentialStep'
-import { CredentialStep } from './CredentialStep'
-import type { ProvisionSettingsStepFormData } from './Forms/ProviderProvisionSettingsForm'
-import type { ServerOsStepFormData } from './Forms/ProviderServerOS'
-import type { SelfHostedStepFormData } from './Forms/SelfHostedForm'
-import { selfHostedStepDetails } from './Forms/SelfHostedForm'
-import ReviewStep from './ReviewStep'
-import { ServerOsStep } from './ServerOsStep'
-import { ProviderSettingsOrSelfHostedConnectStep } from './SettingsOrConnectStep'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -27,7 +18,16 @@ import { DEFAULT_SERVER_MAX_PARALLEL_ACTIONS } from 'src/pages/Servers/Edit/Edit
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined, isValidAction as isValidId } from 'src/utils/type-guards'
+import { isValidAction as isValidId } from 'src/utils/type-guards'
+import type { CredentialStepFormData } from './CredentialStep'
+import { CredentialStep } from './CredentialStep'
+import type { ProvisionSettingsStepFormData } from './Forms/ProviderProvisionSettingsForm'
+import type { ServerOsStepFormData } from './Forms/ProviderServerOS'
+import type { SelfHostedStepFormData } from './Forms/SelfHostedForm'
+import { selfHostedStepDetails } from './Forms/SelfHostedForm'
+import ReviewStep from './ReviewStep'
+import { ServerOsStep } from './ServerOsStep'
+import { ProviderSettingsOrSelfHostedConnectStep } from './SettingsOrConnectStep'
 
 type StepDetails = Omit<StepperDataProps<any>, 'component' | 'validateFields'> &
   Partial<Pick<StepperDataProps<any>, 'validateFields'>>
@@ -236,5 +236,5 @@ function AddServer() {
   )
 }
 
-export type { StepDetails, FormData }
 export { AddServer }
+export type { FormData, StepDetails }

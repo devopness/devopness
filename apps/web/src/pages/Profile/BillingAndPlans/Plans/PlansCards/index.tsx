@@ -1,37 +1,35 @@
-import React, { useState, useEffect } from 'react'
-
 import { getColor } from '@devopness/ui-react'
-import type { Paddle, Environments } from '@paddle/paddle-js'
+import type { Environments, Paddle } from '@paddle/paddle-js'
 import { initializePaddle } from '@paddle/paddle-js'
 import { navigate } from '@reach/router'
-
+import React, { useEffect, useState } from 'react'
+import { useUser } from 'src/services/hooks/user/user'
 import type { BillingProductWithFeatures } from '../Summary'
 import {
-  CardsGrid,
   CardContainer,
-  RecommendedBadge,
-  HeaderBlock,
-  Title,
-  Description,
-  Spacer,
-  PriceAndDropdownBlock,
-  PriceRow,
-  PriceInline,
-  Price,
-  Dollar,
+  CardsGrid,
+  CtaWrapper,
   Cycle,
+  Description,
+  Dollar,
   DropdownArea,
   DropdownWrapper,
-  Select,
-  ReadOnlyValue,
-  SelectArrow,
-  CtaWrapper,
-  FeaturesContainer,
-  FeatureList,
   FeatureItem,
+  FeatureList,
+  FeaturesContainer,
+  HeaderBlock,
+  Price,
+  PriceAndDropdownBlock,
+  PriceInline,
+  PriceRow,
+  ReadOnlyValue,
+  RecommendedBadge,
+  Select,
+  SelectArrow,
+  Spacer,
   StyledButton,
+  Title,
 } from './styled'
-import { useUser } from 'src/services/hooks/user/user'
 
 /**
  * Extracts the billing unit (e.g., "month", "year") from a billing period string

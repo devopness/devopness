@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { http, HttpResponse } from 'msw'
 import { renderWithRouter, waitFor } from 'tests-utils/custom-render'
@@ -9,16 +7,16 @@ import {
   serverResponseGcpMock,
 } from 'tests-utils/msw/servers/responseMocks'
 import {
-  cloudProviderServiceOptionsAWSResponseMock,
   cloudProviderServiceCodeDigitalOceanResponseMock,
   cloudProviderServiceCodeGCPResponseMock,
+  cloudProviderServiceOptionsAWSResponseMock,
 } from 'tests-utils/msw/static/cloud-provider-service-options/responseMock'
 import server from 'tests-utils/server'
 
+import { requestSpy } from 'src/../tests/setupTests'
 import type { RemoveFormParams } from '.'
 import { RemoveResource as RemoveForm } from '.'
 import { resourceNameErrorMsg, resourceNameInputKey } from './ConfirmationStep'
-import { requestSpy } from 'src/../tests/setupTests'
 
 // This test is deactivated because is a flaky test, sometimes the test fails with timeout error
 // references that should help to fix this test:

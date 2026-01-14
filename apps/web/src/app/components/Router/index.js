@@ -1,28 +1,28 @@
-import React, { Suspense, useEffect, useRef } from 'react'
+import { Suspense, useEffect } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 
 import {
   Router as ReachRouter,
   Redirect,
-  useLocation,
-  useParams,
+  useParams
 } from '@reach/router'
 import PropTypes from 'prop-types'
-import { SWRConfig } from 'swr'
 import { useAuth } from 'src/services/clerk/auth'
+import { SWRConfig } from 'swr'
 
+import { LoadStarship } from '@devopness/ui-react'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'
-import { LoadStarship } from '@devopness/ui-react'
 import LoadingTable from 'src/components/Table/Loading'
 import { ViewDetailsLoading } from 'src/components/ViewDetails/Loading'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import { paths } from 'src/constants/routes'
+import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
+import { setCookie } from 'src/helpers/cookie'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
-import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import Applications from 'src/pages/Applications'
@@ -32,8 +32,6 @@ import Credentials from 'src/pages/Credentials'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
 import Environments from 'src/pages/Environments'
-import { ProjectTokens } from 'src/pages/Projects/Tokens'
-import { ProfileTokens } from 'src/pages/Profile/Tokens'
 import EnvironmentTeams from 'src/pages/Environments/Teams'
 import NetworkRules from 'src/pages/NetworkRules'
 import { Networks } from 'src/pages/Networks'
@@ -41,8 +39,11 @@ import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import BillingAndPlans from 'src/pages/Profile/BillingAndPlans'
+import { BillingPlans } from 'src/pages/Profile/BillingAndPlans/Plans'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
+import { ProfileTokens } from 'src/pages/Profile/Tokens'
 import Projects from 'src/pages/Projects'
+import { ProjectTokens } from 'src/pages/Projects/Tokens'
 import Resources from 'src/pages/Resources'
 import Roles from 'src/pages/Roles'
 import Servers from 'src/pages/Servers'
@@ -51,19 +52,15 @@ import SSHKeys from 'src/pages/SSHKeys'
 import SslCertificates from 'src/pages/SslCertificates'
 import { Subnet } from 'src/pages/Subnets'
 import Teams from 'src/pages/Teams'
+import { TeamEnvironments } from 'src/pages/Teams/Environments'
+import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Variables from 'src/pages/Variables'
 import VirtualHost from 'src/pages/VirtualHost'
-import { useRoutes } from 'src/context/routes.context'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
-import { setCookie, getCookie } from 'src/helpers/cookie'
-import { get } from 'lodash'
-import { BillingPlans } from 'src/pages/Profile/BillingAndPlans/Plans'
-import { TeamEnvironments } from 'src/pages/Teams/Environments'
-import { useUser } from 'src/services/hooks/user/user'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -158,9 +155,12 @@ function RouteWrapper({ Component, fallback, ...props }) {
   // It was supposed to use the useParams hook, but it returns null
   // on PrivatePage component, it's recommended to migrate to
   // react router v6
-  if (JSON.stringify(paramsContext) !== JSON.stringify(params)) {
-    setPath(params)
-  }
+  // Defer updating the context until after render to avoid setState during render
+  useEffect(() => {
+    if (JSON.stringify(paramsContext) !== JSON.stringify(params)) {
+      setPath(params)
+    }
+  }, [paramsContext, params, setPath])
 
   const fallbackComponent = fallback || <LoadStarship />
   return (

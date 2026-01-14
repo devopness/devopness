@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Column } from 'react-table'
 
-import { Button, Tooltip, CopyToClipboard } from '@devopness/ui-react'
+import { Button, CopyToClipboard, Tooltip } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
 import styled from 'styled-components'

@@ -1,9 +1,7 @@
-import React from 'react'
-
 import { LazyLog } from '@melloware/react-logviewer'
 
-import { ContainerLazyLog } from './styled'
 import { isDefined } from 'src/utils/type-guards'
+import { ContainerLazyLog } from './styled'
 
 const LOADING_MESSAGE = 'Loading...'
 const EMPTY_LOG_MESSAGE = `Devopness could not find log entries for this action.
@@ -45,7 +43,7 @@ function LoggerUtils({ text }: LoggerUtilsProps) {
   const containerHeight = getContainerHeight(visibleLineCount)
 
   return (
-    <ContainerLazyLog heightSearchbar={DEFAULT_SEARCHBAR_HEIGHT}>
+    <ContainerLazyLog $heightSearchbar={DEFAULT_SEARCHBAR_HEIGHT}>
       <LazyLog
         overscanRowCount={logLineCount}
         height={containerHeight}

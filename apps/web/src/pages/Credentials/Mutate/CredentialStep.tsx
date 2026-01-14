@@ -1,12 +1,9 @@
-import React, { useMemo, useState } from 'react'
-import type { UseFormMethods } from 'react-hook-form'
-import { useFormContext } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input } from '@devopness/ui-react'
 import path from 'path'
-
-import type { ProviderStepFormData } from './ProviderStep'
+import { useMemo, useState } from 'react'
+import type { UseFormMethods } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import DynamicField from 'src/components/Forms/DynamicField'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
@@ -18,6 +15,7 @@ import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useCredential } from 'src/services/hooks/credentials'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import type { ProviderStepFormData } from './ProviderStep'
 
 interface CredentialStepProps {
   credential: ReturnType<typeof useCredential>['data']
@@ -62,7 +60,7 @@ function DocLink({
   // TODO: refactor links to use 'buildHelpLinkFromUrl', task: https://devopness.atlassian.net/browse/DVN-13585
   const baseCloudProviderURI = new URL(
     path.join('/', 'docs', 'credentials'),
-    process.env.DEVOPNESS_URL_SITE
+    process.env.NEXT_PUBLIC_DEVOPNESS_URL_SITE
   )
 
   const cloudProviderLinks = {
@@ -278,5 +276,5 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
   )
 }
 
-export type { CredentialStepFormData }
 export { CredentialStep }
+export type { CredentialStepFormData }

@@ -4,22 +4,22 @@ import { SdkModels } from '@devopness/sdk-js'
 import type { CardProps } from '@devopness/ui-react'
 import { Card, IconComponent as Icon } from '@devopness/ui-react'
 
-import {
-  DrawerContainer,
-  DrawerHeader,
-  DrawerBody,
-  DrawerTitle,
-} from './styled'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
-  resourceTypePluralOptions,
   formatResourceTypePluralToSingular,
+  resourceTypePluralOptions,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
+import {
+  DrawerBody,
+  DrawerContainer,
+  DrawerHeader,
+  DrawerTitle,
+} from './styled'
 
 type DrawerContainerProps = {
   active: boolean
@@ -218,7 +218,7 @@ function ProgressViewerDrawer({ active, actionData }: DrawerContainerProps) {
   ]
 
   return (
-    <DrawerContainer active={active}>
+    <DrawerContainer $active={active}>
       <DrawerHeader>
         <DrawerTitle>related actions</DrawerTitle>
       </DrawerHeader>
@@ -230,4 +230,4 @@ function ProgressViewerDrawer({ active, actionData }: DrawerContainerProps) {
 }
 
 export default ProgressViewerDrawer
-export type { RelatedActionsProps, DrawerContainerProps, ListCardsProps }
+export type { DrawerContainerProps, ListCardsProps, RelatedActionsProps }

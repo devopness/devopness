@@ -1,17 +1,9 @@
-import React, {
-  Fragment,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react'
-import type { Row, Column, RowOriginalProps } from 'react-table'
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
+import type { Column, Row, RowOriginalProps } from 'react-table'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { Tooltip, Button } from '@devopness/ui-react'
+import { Button, Tooltip } from '@devopness/ui-react'
 
-import ProgressViewerDrawer from './ProgressViewerDrawer'
-import { FlexContainer, DrawerContainer } from './styled'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import Status from 'src/components/Status'
@@ -36,6 +28,8 @@ import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
 import { shouldExpandLogsByDefault } from 'src/utils/shouldExpandActionLogsByDefault'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import ProgressViewerDrawer from './ProgressViewerDrawer'
+import { DrawerContainer, FlexContainer } from './styled'
 
 const EMPTY_ACTIONS = getImageAssetURLFor('services_module.svg')
 const DEFAULT_TARGET_ICON: Icon = 'server'
@@ -654,7 +648,7 @@ function ProgressViewerTable({
 
   return (
     <FlexContainer>
-      <DrawerContainer active={hasRelatedActions}>
+      <DrawerContainer $active={hasRelatedActions}>
         <TableWrapper
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}

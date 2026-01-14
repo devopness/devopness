@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 
 interface CellIconProps {
-  iconBackgroundColor?: string
+  $iconBackgroundColor?: string
 }
 
 export const TableCellWrapper = styled.div`
@@ -23,6 +23,6 @@ export const TableCellIcon = styled.div<CellIconProps>`
   min-height: 20px;
   border-radius: 5px;
   color: white;
-  background-color: ${(props) => props.iconBackgroundColor};
+  background-color: ${(props) => props.$iconBackgroundColor};
   margin-right: 10px;
 `

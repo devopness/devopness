@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 
@@ -6,7 +6,6 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { getColor, getFont, getOpacity, Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
-import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Select, Text } from 'src/components/Forms'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -20,6 +19,7 @@ import useProject from 'src/services/hooks/project'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { textDefinitions } from 'src/utils/text-definitions'
+import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 
 import type { FormData } from '..'
 
@@ -77,7 +77,7 @@ function ProviderServerOS() {
     setValue,
   ])
 
-  if (
+  /* if (
     isDefined(credentialCloudService) &&
     credentialCloudService?.code !== cloudService?.value
   ) {
@@ -85,7 +85,7 @@ function ProviderServerOS() {
       label: credentialCloudService.name,
       value: credentialCloudService.code,
     })
-  }
+  } */
 
   const defaultServerName =
     isDefined(project) && isDefined(environment)
@@ -96,6 +96,23 @@ function ProviderServerOS() {
     register('cloud_service')
   }, [
     register,
+  ])
+
+  useEffect(() => {
+    if (
+      isDefined(credentialCloudService) &&
+      credentialCloudService?.code !== cloudService?.value
+    ) {
+      setValue('cloud_service', {
+        label: credentialCloudService.name,
+        value: credentialCloudService.code,
+      })
+    }
+
+    return () => {}
+  }, [
+    credentialCloudService,
+    cloudService?.value,
   ])
 
   return (

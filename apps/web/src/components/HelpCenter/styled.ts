@@ -25,16 +25,18 @@ export const ChecklistLaunch = styled.div`
   }
 `
 
+// TODO: Temporary interpolation to fix styled-components types issue with getPropsColor
 export const Text = styled.p`
-  color: ${getPropsColor('white')};
+  color: ${(props: any) => getPropsColor('white')(props)};
   font-family: ${getFont('roboto')};
   font-size: 1.2rem;
   margin: 0px 20px;
 
   & path {
-    stroke: ${getPropsColor('white')} !important;
+    stroke: ${(props: any) => getPropsColor('white')(props)} !important;
   }
 `
+
 export const Hidden = styled.div`
   display: none;
 `

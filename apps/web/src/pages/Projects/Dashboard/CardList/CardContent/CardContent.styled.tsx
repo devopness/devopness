@@ -14,7 +14,8 @@ const StyledDivider = styled.div`
 `
 
 const StyledResourceName = styled.span<{
-  disableHover?: boolean
+  // transient prop to avoid forwarding to DOM
+  $disableHover?: boolean
 }>`
   display: block;
   font-size: 0.813rem;
@@ -33,8 +34,8 @@ const StyledResourceName = styled.span<{
   white-space: nowrap;
 
   &:hover {
-    background-color: ${({ disableHover }) =>
-      disableHover ? 'transparent' : getColor('indigo.10')};
+    background-color: ${({ $disableHover }) =>
+      $disableHover ? 'transparent' : getColor('indigo.10')};
   }
 `
 

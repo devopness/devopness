@@ -3,29 +3,30 @@ import styled, { css } from 'styled-components'
 import { getColor, getFont } from '../../../helpers/theme'
 
 interface StyledProps {
-  zIndex: number
-  last?: boolean
+  // transient prop to avoid forwarding to DOM
+  $zIndex?: number
+  $last?: boolean
 }
 
 interface NodeContentProps {
-  zIndex: number
+  $zIndex?: number
   order: number
 }
 
 interface ContentIconArrowProps {
-  zIndex: number
+  $zIndex?: number
 }
 
 interface ContentBadgeProps {
-  badgeBgColor?: string
-  badgeColor?: string
+  $badgeBgColor?: string
+  $badgeColor?: string
 }
 
 export const Container = styled.div<StyledProps>`
   display: flex;
   height: 100%;
   box-sizing: border-box;
-  z-index: ${(props) => props.zIndex};
+  z-index: ${(props) => props.$zIndex};
   position: relative;
   cursor: pointer;
   margin-left: -32px;
@@ -71,25 +72,25 @@ export const NodeContent = styled.div<NodeContentProps>`
   grid-column-gap: 10px;
   align-items: center;
   height: 63px;
-  z-index: ${(props) => props.zIndex + 5};
+  z-index: ${(props) => (props.$zIndex || 0) + 5};
   padding: 0 30px 0 15px;
 `
 
 export const ContentBadge = styled.span<ContentBadgeProps>`
-  ${({ badgeBgColor, badgeColor }) => css`
+  ${({ $badgeBgColor, $badgeColor }) => css`
     grid-area: badge;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 24px;
     height: 24px;
-    background-color: ${badgeBgColor};
+    background-color: ${$badgeBgColor};
     border-radius: 5px;
     text-transform: uppercase;
     font-family: ${getFont('roboto')};
     font-weight: bold;
     font-size: 14px;
-    color: ${badgeColor || getColor('blue.800')};
+    color: ${$badgeColor || getColor('blue.800')};
     margin-left: 10px;
 
     > svg {
@@ -111,7 +112,7 @@ export const Text = styled.span`
 
 export const ContentIconArrow = styled.span<ContentIconArrowProps>`
   grid-area: iconArrow;
-  z-index: ${(props) => props.zIndex + 2};
+  z-index: ${(props) => (props.$zIndex || 0) + 2};
 
   span {
     display: flex;

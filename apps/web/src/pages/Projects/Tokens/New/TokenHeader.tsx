@@ -1,7 +1,7 @@
-import { Img } from './styled'
-import { Text, Illustration } from 'src/components/Forms'
-import NavigationLink from 'src/components/NavigationLink'
+import { Illustration, Text } from '@components/Forms'
+import NavigationLink from '@components/NavigationLink'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { Img } from './styled'
 
 const tokenImage = getImageAssetURLFor('add-project-image.png')
 

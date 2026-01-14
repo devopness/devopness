@@ -1,23 +1,12 @@
-import React from 'react'
-import type { UnpackNestedValue } from 'react-hook-form'
-
+import { Text } from '@components/Forms'
+import ReviewBoxComponent from '@components/Forms/ReviewBox'
+import ReviewContentComponent from '@components/Forms/ReviewBox/ReviewContent'
+import NavigationLink from '@components/NavigationLink'
+import Table from '@components/Table'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert } from '@devopness/ui-react'
-
-import type { RunPipelineFormData } from '.'
-import {
-  BranchInformationAlert,
-  CommitDescription,
-  CommitedAtDescription,
-  ContentIcon,
-} from './styled'
-import { getOperationSubtitle, getOperationWarning } from './utils'
+import type { UnpackNestedValue } from 'react-hook-form'
 import TableWrapper from 'src/common/TableWrapper'
-import { Text } from 'src/components/Forms'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
-import NavigationLink from 'src/components/NavigationLink'
-import Table from 'src/components/Table'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -29,6 +18,14 @@ import {
 import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
+import type { RunPipelineFormData } from '.'
+import {
+  BranchInformationAlert,
+  CommitDescription,
+  CommitedAtDescription,
+  ContentIcon,
+} from './styled'
+import { getOperationSubtitle, getOperationWarning } from './utils'
 
 type RunStepProps = {
   environmentUrl: '/projects/:projectId/environments/:environmentId'

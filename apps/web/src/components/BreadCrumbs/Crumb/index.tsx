@@ -1,25 +1,25 @@
-import React, { memo, useCallback, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { Dropdown, ArrowHead } from '@devopness/ui-react'
+import { ArrowHead, Dropdown } from '@devopness/ui-react'
 import type { Variants } from 'framer-motion'
-import { motion, AnimatePresence, useIsPresent } from 'framer-motion'
+import { AnimatePresence, motion, useIsPresent } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
 import type { RenderedCrumbProps } from '..'
 
-import { TooltipMuiV4 } from '../Tooltip/styled'
-import {
-  Container,
-  NodeContent,
-  NodeContentContainer,
-  ContentBadge,
-  Text,
-  ContentIconArrow,
-  Wrapper,
-} from './styled'
+import { Tooltip } from '@devopness/ui-react'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
+import {
+  Container,
+  ContentBadge,
+  ContentIconArrow,
+  NodeContent,
+  NodeContentContainer,
+  Text,
+  Wrapper,
+} from './styled'
 
 interface CrumbProps {
   /**
@@ -54,7 +54,14 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
   }
 
   const handleGetPopupState = (popupState: PopupStateProps) => {
-    setIsOpenedDropdown(popupState.isOpen)
+    // Defer updating local state to avoid calling setState while a child
+    // component is rendering (some dropdown implementations call onToggle
+    // synchronously during render). Deferring to the next tick prevents
+    // the "Cannot update a component while rendering a different component"
+    // React error.
+    setTimeout(() => {
+      setIsOpenedDropdown(popupState.isOpen)
+    }, 0)
   }
 
   const handleCrumbClicked = useCallback((crumbClicked: DropdownOption) => {
@@ -62,9 +69,22 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
   }, [])
 
   useEffect(() => {
-    setCrumb(crumbValue)
+    // Only update local state when the incoming crumbValue actually differs
+    // from the current `crumb` to avoid triggering unnecessary renders
+    // and potential infinite update loops when browser navigation occurs.
+    const isPathLabelDifferent =
+      !crumb ||
+      crumb.label !== crumbValue.label ||
+      // compare value if present on the option
+      // DropdownOption has unknown structure for value
+      (crumb as any).value !== (crumbValue as any).value
+
+    if (isPathLabelDifferent) setCrumb(crumbValue)
+
+    return () => {}
   }, [
     crumbValue,
+    crumb,
   ])
 
   const containerAnimationVariants: Variants = {
@@ -167,8 +187,8 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
 
   return (
     <Container
-      last={totalCrumbs === index + 1 && isPresent}
-      zIndex={crumbValue.zIndex}
+      $last={totalCrumbs === index + 1 && isPresent}
+      $zIndex={crumbValue.zIndex}
       id="container-crumb"
       className="container-crumb"
       as={motion.article}
@@ -179,7 +199,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
     >
       <Wrapper>
         <NodeContentContainer>
-          <TooltipMuiV4
+          <Tooltip
             title={getTooltipTitle && getTooltipTitle(crumb?.label || '')}
           >
             <NodeContent
@@ -187,7 +207,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
               className="node-content"
               order={index}
               key={index + (crumb?.label || '')}
-              zIndex={totalCrumbs - index}
+              $zIndex={totalCrumbs - index}
               onClick={handleClick}
             >
               <AnimatePresence>
@@ -204,10 +224,10 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
                     <ContentBadge
                       id="content-badge"
                       className="content-badge"
-                      badgeBgColor={
+                      $badgeBgColor={
                         crumb.badge.backgroundColor ?? 'transparent'
                       }
-                      badgeColor={crumb.badge.color ?? 'inherit'}
+                      $badgeColor={crumb.badge.color ?? 'inherit'}
                     >
                       {crumb?.label?.[0] ?? null}
                     </ContentBadge>
@@ -217,7 +237,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
                     <ContentBadge
                       id="content-icon"
                       className="content-icon"
-                      badgeBgColor={
+                      $badgeBgColor={
                         crumb.badge.backgroundColor ?? 'transparent'
                       }
                     >
@@ -247,12 +267,12 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
                 </motion.div>
               </AnimatePresence>
             </NodeContent>
-          </TooltipMuiV4>
+          </Tooltip>
           {crumbValue.list?.length > 0 && (
             <ContentIconArrow
               id="content-icon-arrow"
               className="content-icon-arrow"
-              zIndex={totalCrumbs - index}
+              $zIndex={totalCrumbs - index}
             >
               <Dropdown
                 id="default-dropdown"

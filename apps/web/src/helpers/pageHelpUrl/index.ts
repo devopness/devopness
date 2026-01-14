@@ -134,7 +134,7 @@ function formatDocFilename({
 }
 
 function buildHelpLinkFromUrl(pageUrl: string = location.pathname) {
-  const docsUrl = new URL(process.env.DEVOPNESS_URL_DOCS)
+  const docsUrl = new URL(process.env.NEXT_PUBLIC_DEVOPNESS_URL_DOCS)
   const postUrl = new URL(
     path.join(docsUrl.pathname, buildHelpPathname(pageUrl)),
     docsUrl.origin
@@ -248,11 +248,11 @@ function buildHelpPathname(pageUrl: string = location.pathname) {
   )
 }
 
-export type { MODEL_OPERATIONS }
 export {
+  buildHelpLinkFromUrl,
+  CHILD_MODELS,
+  OPERATIONS_ON_EXISTING_INSTANCE,
   PUBLIC_ROUTES,
   SUPPORTED_OPERATIONS,
-  OPERATIONS_ON_EXISTING_INSTANCE,
-  CHILD_MODELS,
-  buildHelpLinkFromUrl,
 }
+export type { MODEL_OPERATIONS }

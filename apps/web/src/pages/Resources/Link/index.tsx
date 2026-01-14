@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 
@@ -6,17 +6,15 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 
-import { LinkStep } from './LinkStep'
-import type { LinkStepFormData } from './LinkStep'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
-  formatResourceTypePluralToSingular,
   formatResourceTypePluralToHumanReadable,
-  resourceTypeToIcon,
-  resourceTypePluralToHumanReadablePlural,
+  formatResourceTypePluralToSingular,
   MAX_RESOURCES_PER_PAGE,
+  resourceTypePluralToHumanReadablePlural,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -35,6 +33,8 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import type { LinkStepFormData } from './LinkStep'
+import { LinkStep } from './LinkStep'
 
 type LinkResourcePageParams = Pick<
   RouteParams,

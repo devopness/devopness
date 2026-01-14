@@ -1,6 +1,5 @@
 import styled from 'styled-components'
-
-import type { DrawerContainerProps } from './ProgressViewerDrawer'
+import { DrawerContainerProps } from './ProgressViewerDrawer'
 
 interface IconContentProps {
   icon?: string
@@ -34,9 +33,10 @@ export const FlexContainer = styled.div`
   }
 `
 
-export const DrawerContainer = styled.main<
-  Pick<DrawerContainerProps, 'active'>
->`
+export const DrawerContainer = styled.main<{
+  $active?: DrawerContainerProps['active']
+}>`
   width: 100%;
   box-sizing: border-box;
+  cursor: ${({ $active }) => ($active ? 'auto' : 'not-allowed')};
 `

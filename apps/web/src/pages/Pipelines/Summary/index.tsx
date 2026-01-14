@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { useNavigate } from '@reach/router'
 import { camelCase } from 'lodash'
 

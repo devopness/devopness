@@ -1,13 +1,10 @@
-import React from 'react'
+import { Input, Label } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-
-import { Label, Input } from '@devopness/ui-react'
-
-import { Img } from './styled'
-import connectStepImage from 'src/assets/images/ssh-key_devopness_connect.png'
-import { Text, TextArea, Illustration } from 'src/components/Forms'
+import { Illustration, Text, TextArea } from 'src/components/Forms'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useSshKey from 'src/services/hooks/sshKey'
 import { isDefined } from 'src/utils/type-guards'
+import { Img } from './styled'
 
 type BuildingStepFormData = {
   name: string
@@ -18,6 +15,8 @@ type BuildingStepFormData = {
 type BuildingStepProps = {
   sshKey: ReturnType<typeof useSshKey>['data']
 }
+
+const connectStepImage = getImageAssetURLFor('ssh-key_devopness_connect.png')
 
 function BuildingStep({ sshKey }: BuildingStepProps) {
   const { register, errors } = useFormContext<BuildingStepFormData>()
@@ -99,5 +98,5 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
   )
 }
 
-export type { BuildingStepFormData }
 export { BuildingStep }
+export type { BuildingStepFormData }

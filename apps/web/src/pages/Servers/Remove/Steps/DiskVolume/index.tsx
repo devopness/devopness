@@ -1,12 +1,11 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-
-import { CSPStrong, Container } from './style'
 import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { Radio } from 'src/components/Radio'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
+import { CSPStrong, Container } from './style'
 
 type DiskVolumesStepProps = {
   cspName: string

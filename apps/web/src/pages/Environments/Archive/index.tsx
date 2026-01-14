@@ -1,14 +1,13 @@
-import React, { useMemo } from 'react'
-import { useForm } from 'react-hook-form'
+import { useMemo } from 'react'
 import type { SubmitHandler } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 
 import { Button, Input } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
 import path from 'path'
 
-import { ButtonsGrid } from './styled'
-import { Text, Container, Loading, Label } from 'src/components/Forms'
+import { Container, Label, Loading, Text } from 'src/components/Forms'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,
@@ -30,6 +29,7 @@ import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+import { ButtonsGrid } from './styled'
 
 type ArchiveFormFields = {
   environmentName: string

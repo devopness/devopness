@@ -1,6 +1,6 @@
-import { Img } from './styled'
-import { Text, Illustration } from 'src/components/Forms'
+import { Illustration, Text } from '@components/Forms'
 import { getImageAssetURLFor } from 'src/helpers/assets'
+import { Img } from 'src/pages/Profile/Tokens/Rotate/styled'
 
 const tokenImage = getImageAssetURLFor('add-project-image.png')
 

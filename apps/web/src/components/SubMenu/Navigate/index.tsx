@@ -1,20 +1,20 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 
-import {
-  Tooltip,
-  Dropdown,
-  IconComponent as Icon,
-  getColor,
-} from '@devopness/ui-react'
 import type {
   DropdownOption as LocalDropdownOption,
   DropdownOption as UIDropdownOption,
 } from '@devopness/ui-react'
+import {
+  Dropdown,
+  IconComponent as Icon,
+  Tooltip,
+  getColor,
+} from '@devopness/ui-react'
 import type { PopoverOrigin } from '@material-ui/core'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 
-import { NavigateContent, NavigateText, NavigateIcon } from './styled'
 import NavigationLink from 'src/components/NavigationLink'
+import { NavigateContent, NavigateIcon, NavigateText } from './styled'
 
 interface NavigateOptionProps {
   label: string
@@ -70,8 +70,8 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
 
   return (
     <NavigateContent
-      breakNavigate={!isLastNavigate}
-      cursorPointer={!!navigateOption.onClick}
+      $breakNavigate={!isLastNavigate}
+      $cursorPointer={!!navigateOption.onClick}
     >
       {navigateOption?.link ? (
         <NavigationLink
@@ -91,7 +91,7 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
         >
           <NavigateText
             selected={!isLastNavigate}
-            last={isLastNavigate}
+            $last={isLastNavigate}
             onClick={() => navigateOption.onClick?.()}
           >
             {navigateOption.label}

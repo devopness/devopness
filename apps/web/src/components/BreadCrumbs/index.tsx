@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'
 import type { Variants } from 'framer-motion'
@@ -7,7 +7,7 @@ import { AnimatePresence } from 'framer-motion'
 import Crumb from './Crumb'
 import type { ImageThemes } from './CrumbImage'
 import CrumbImage from './CrumbImage'
-import { Container, Crumbs, Border, LoadingLine, Background } from './styled'
+import { Background, Border, Container, Crumbs, LoadingLine } from './styled'
 
 interface BreadCrumbOption extends DropdownOption {
   /**
@@ -184,7 +184,7 @@ export function BreadCrumbs({
         <Crumbs
           id="container-breadcrumb"
           className="container-breadcrumb"
-          backgroundColor={backgroundColor}
+          $backgroundColor={backgroundColor}
         >
           <CrumbImage
             key="crumbDefault"

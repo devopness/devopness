@@ -2,9 +2,9 @@ import React from 'react'
 
 import type { PopoverProps as MaterialPopoverProps } from '@material-ui/core'
 
-import { Container, Footer, Header, Title } from './styled'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { IconLoader } from 'src/helpers/iconLoader'
+import { Container, Footer, Header, Title } from './styled'
 
 type PopoverProps = {
   title?: string
@@ -32,7 +32,7 @@ function Popover({
     >
       <Header
         data-testid="popover-header"
-        justifyContent={title ? 'space-between' : 'end'}
+        $justifyContent={title ? 'space-between' : 'end'}
       >
         {title ? <Title data-testid="popover-title">{title}</Title> : <></>}
         <IconLoader
@@ -46,7 +46,7 @@ function Popover({
       <ConditionalComponent condition={Boolean(footer)}>
         <Footer
           id="popover"
-          justifyContent="space-between"
+          $justifyContent="space-between"
         >
           {footer}
         </Footer>

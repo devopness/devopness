@@ -1,5 +1,5 @@
 const ASSETS_BASE_URL =
-  process.env.DEVOPNESS_URL_ASSETS || 'https://assets.devopness.com'
+  process.env.NEXT_PUBLIC_DEVOPNESS_URL_ASSETS || 'https://assets.devopness.com'
 
 /**
  * Get URL for the given asset on Devopness' CDN.

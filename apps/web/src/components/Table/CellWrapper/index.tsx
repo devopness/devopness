@@ -1,12 +1,10 @@
+import { Tooltip } from '@devopness/ui-react'
 import type { PropsWithChildren } from 'react'
 import React, { memo } from 'react'
-
-import { Tooltip } from '@devopness/ui-react'
-
-import { TableCellWrapper, TableCellIcon, TableCellValue } from './styled'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { isDefined } from 'src/utils/type-guards'
+import { TableCellIcon, TableCellValue, TableCellWrapper } from './styled'
 
 interface CellWrapperProps {
   icon?: IconType | Exclude<React.ReactNode, string>
@@ -29,7 +27,7 @@ function CellWrapper({
   return (
     <TableCellWrapper>
       {children ? (
-        <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
+        <TableCellIcon $iconBackgroundColor={iconBackgroundColor}>
           {children}
         </TableCellIcon>
       ) : (
@@ -41,7 +39,7 @@ function CellWrapper({
             disableTouchListener={!isDefined(iconTooltip)}
             disableHoverListener={!isDefined(iconTooltip)}
           >
-            <TableCellIcon iconBackgroundColor={iconBackgroundColor}>
+            <TableCellIcon $iconBackgroundColor={iconBackgroundColor}>
               {typeof icon === 'string'
                 ? iconLoader(icon as IconType, iconSize || 12, iconColor)
                 : icon}

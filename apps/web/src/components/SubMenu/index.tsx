@@ -1,25 +1,14 @@
 import React, { Fragment, useMemo } from 'react'
 
-import type { DropdownOption, ButtonProps } from '@devopness/ui-react'
-import { Dropdown, Link, Tooltip, Button } from '@devopness/ui-react'
+import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
+import { Button, Dropdown, Link, Tooltip } from '@devopness/ui-react'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { navigate, useNavigate } from '@reach/router'
 import { types } from 'util'
 
-import { DesktopButtons } from './DesktopButton'
-import { MobileButton } from './MobileButton'
-import type { NavigateOptionProps } from './Navigate'
-import Navigate from './Navigate'
-import {
-  Container,
-  NavigateWrapper,
-  WrapperDiv,
-  ContainerIcon,
-  DropdownSubmenuActions,
-} from './styled'
+import { Popover } from '@devopness/ui-react'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
-import { Popover } from 'src/components/Popover'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { getColor } from 'src/helpers/theme'
@@ -27,6 +16,17 @@ import type { ValidPathSegment } from 'src/utils/joinPaths'
 import { joinPaths } from 'src/utils/joinPaths'
 import { removeOwnerSlugFromPath } from 'src/utils/removeOwnerSlugFromPath'
 import { isDefined } from 'src/utils/type-guards'
+import { DesktopButtons } from './DesktopButton'
+import { MobileButton } from './MobileButton'
+import type { NavigateOptionProps } from './Navigate'
+import Navigate from './Navigate'
+import {
+  Container,
+  ContainerIcon,
+  DropdownSubmenuActions,
+  NavigateWrapper,
+  WrapperDiv,
+} from './styled'
 
 const SUBMENU_ICON_SIZE = 18
 
@@ -231,7 +231,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
         return (
           <WrapperDiv
             cursor={restProps.disabled ? 'not-allowed' : 'auto'}
-            padding="0 0 0 15px"
+            $padding="0 0 0 15px"
           >
             <Dropdown
               tooltip={tooltipValue}
@@ -270,7 +270,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
           >
             <WrapperDiv
               cursor={restProps.disabled ? 'not-allowed' : 'auto'}
-              padding={tooltipValue ? 'auto' : '0 0 0 15px'}
+              $padding={tooltipValue ? 'auto' : '0 0 0 15px'}
             >
               <ConditionalWrapper
                 condition={!restProps.disabled}
@@ -804,19 +804,19 @@ function SubMenu({
 export default SubMenu
 
 export type {
-  SubMenuButtonProps,
-  SubMenuProps,
-  SubmenuButtonsProps,
-  CrudButtonsProps,
   ActionButtonsProps,
+  CrudButtonsProps,
+  SubMenuButtonProps,
+  SubmenuButtonsProps,
+  SubMenuProps,
 }
 
 export {
-  SubMenuButtonType,
   ActionButtons,
-  SubMenuButtons,
   CrudButtons,
   GenericSubmenuButton,
-  ThreeDots,
+  SubMenuButtons,
+  SubMenuButtonType,
   SubMenuIndividualButton,
+  ThreeDots,
 }

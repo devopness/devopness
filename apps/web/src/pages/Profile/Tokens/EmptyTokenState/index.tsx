@@ -1,8 +1,8 @@
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
+  formatResourceTypePluralToSingular,
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToIcon,
-  formatResourceTypePluralToSingular,
 } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
 import {

@@ -1,18 +1,12 @@
-import React, { useEffect, useMemo } from 'react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { Label } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useParams } from '@reach/router'
-
-import type { MutateNetworkParams } from '.'
-import { addNetworkImage } from '.'
-import type { RegionStepFormData } from './RegionStep'
-import { Img } from './styled'
+import React, { useEffect, useMemo } from 'react'
+import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Select, Text, Illustration } from 'src/components/Forms'
+import { Illustration, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -23,7 +17,12 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+import type { MutateNetworkParams } from '.'
+import { addNetworkImage } from '.'
+import type { RegionStepFormData } from './RegionStep'
+import { Img } from './styled'
 
+// TODO: Validate that this constant is not duplicated after reaching this page migration
 const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
   resourceType: 'credential',
 })
@@ -228,5 +227,5 @@ function CredentialStep({ network }: CredentialStepProps) {
   )
 }
 
-export type { CredentialStepFormData }
 export { CredentialStep }
+export type { CredentialStepFormData }

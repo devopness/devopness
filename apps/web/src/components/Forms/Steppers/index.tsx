@@ -382,7 +382,7 @@ function StepForm<T extends FieldValues>({
   }
 
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
-    if (errors.message) {
+    if (errors?.message) {
       const nonFormFieldErrorsMessage = isDefined(errors.errors)
         ? Object.entries(errors.errors)
             .filter(
@@ -433,7 +433,7 @@ function StepForm<T extends FieldValues>({
   const handleRedirectToStepWithError = (
     error: SdkExceptions.ErrorResponseData
   ) => {
-    if (error.errors) {
+    if (error?.errors) {
       for (const key in error.errors) {
         const splittedName = key.split('.')
         const parsedName = splittedName[splittedName.length - 1] as FieldName<T>

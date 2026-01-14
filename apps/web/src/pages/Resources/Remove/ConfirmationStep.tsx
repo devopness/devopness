@@ -1,7 +1,6 @@
-import React from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { FlexContainer, CheckBox, Input, Label } from '@devopness/ui-react'
+import { CheckBox, FlexContainer, Input, Label } from '@devopness/ui-react'
 
 import { Paragraph } from 'src/components/FormCheckbox/style'
 import { Text } from 'src/components/Forms'
@@ -122,7 +121,7 @@ function ConfirmationStep({
 
 export {
   ConfirmationStep,
+  confirmCheckboxInputKey,
   resourceNameErrorMsg,
   resourceNameInputKey,
-  confirmCheckboxInputKey,
 }

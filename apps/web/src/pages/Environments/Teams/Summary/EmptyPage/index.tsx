@@ -1,8 +1,8 @@
 import type { DevopnessResourceTypePlural } from 'src/constants/resourceTypes'
 import {
+  formatResourceTypePluralToSingular,
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToIcon,
-  formatResourceTypePluralToSingular,
 } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
 import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'

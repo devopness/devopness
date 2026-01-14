@@ -4,11 +4,11 @@ import styled, { css } from 'styled-components'
 import { getColor } from 'src/helpers/theme'
 
 interface CrumbProps {
-  maxWidth?: string
-  status: SdkModels.ActionStatus
-  focusInCrumb?: boolean
-  showModuleSubDescription?: boolean
-  typeWrapperIcon: 'wrapperRoundIcon' | 'wrapperSquareIcon'
+  $maxWidth?: string
+  $status: SdkModels.ActionStatus
+  $focusInCrumb?: boolean
+  $showModuleSubDescription?: boolean
+  $typeWrapperIcon: 'wrapperRoundIcon' | 'wrapperSquareIcon'
 }
 
 interface IconProps {
@@ -87,13 +87,13 @@ export const Crumb = styled.span<CrumbProps>`
   display: grid;
   ${gridTemplateWithOneColumn}
   grid-column-gap: ${(props) =>
-    props.typeWrapperIcon === 'wrapperRoundIcon' ? 10 : 15}px;
+    props.$typeWrapperIcon === 'wrapperRoundIcon' ? 10 : 15}px;
   align-items: center;
   min-height: 32px;
-  max-width: ${(props) => (props?.maxWidth ? `${props?.maxWidth}` : '38%')};
+  max-width: ${(props) => (props?.$maxWidth ? `${props?.$maxWidth}` : '38%')};
   width: 100%;
   background-color: ${(props) =>
-    props?.focusInCrumb && getStatusTabColor(props.status)};
+    props?.$focusInCrumb && getStatusTabColor(props.$status)};
   font-size: 14px;
   color: ${getColor('blue.800')};
   padding: 16px 30px 16px 30px;

@@ -1,10 +1,8 @@
-import React from 'react'
+import type { OptionProps } from '@components/Forms'
+import { Illustration, Label, Select, Text } from '@components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
-
 import { addNetworkImage } from '.'
 import { Img } from './styled'
-import type { OptionProps } from 'src/components/Forms'
-import { Select, Label, Text, Illustration } from 'src/components/Forms'
 
 type RegionStepFormData = {
   region: OptionProps<string>
@@ -62,5 +60,5 @@ function RegionStep({ inputs }: RegionStepProps) {
   )
 }
 
-export type { RegionStepFormData }
 export { RegionStep }
+export type { RegionStepFormData }

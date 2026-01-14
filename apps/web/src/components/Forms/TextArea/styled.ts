@@ -1,12 +1,12 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
 import expandArea from '../../../assets/images/expand_area.svg'
 import { removeBlueMark } from '../../../helpers/styles'
 import { getColor, getFont } from '../../../helpers/theme'
 
 interface PropsStyled {
-  hasError?: boolean
-  noResize?: boolean
+  $hasError?: boolean
+  $noResize?: boolean
   disabled?: boolean
 }
 
@@ -27,28 +27,28 @@ export const StyledTextarea = styled.textarea<PropsStyled>`
   font-size: 13px;
   padding: 12px 15px;
   background: ${(props: PropsStyled) =>
-    getColor(props?.hasError ? 'red.150' : 'indigo.100')};
+    getColor(props?.$hasError ? 'red.150' : 'indigo.100')};
   border: 1px solid
     ${(props: PropsStyled) =>
-      getColor(props?.hasError ? 'red.500' : 'slate.300')};
+      getColor(props?.$hasError ? 'red.500' : 'slate.300')};
   border-radius: 10px;
   box-sizing: border-box;
   overflow-y: auto;
   opacity: ${(props) => (props.readOnly ? '0.5' : '1')};
   color: ${getColor('blue.950')};
-  resize: ${(props: PropsStyled) => (props?.noResize ? 'none' : 'vertical')};
+  resize: ${(props: PropsStyled) => (props?.$noResize ? 'none' : 'vertical')};
 
   &:hover,
   &:focus {
     border-color: ${(props) =>
-      props?.hasError ? getColor('red.500') : getColor('purple.800')};
+      props?.$hasError ? getColor('red.500') : getColor('purple.800')};
     ${(props) => props.readOnly && `border: 1px solid ${getColor('slate.300')}`}
   }
 
   &::placeholder {
     font-family: ${getFont('roboto')};
     color: ${(props) =>
-      props?.hasError ? getColor('gray.615') : getColor('slate.400')};
+      props?.$hasError ? getColor('gray.615') : getColor('slate.400')};
     height: 13px;
     font-size: 13px;
     font-size: 13px;

@@ -1,8 +1,8 @@
 import { SignUp as ClerkSignUp } from '@clerk/clerk-react'
 import { Cover } from '@devopness/ui-react'
 
-import { Main, CoverBlock, FormBlock, FormContent } from './styled'
 import { getAssetURLFor } from 'src/helpers/assets'
+import { CoverBlock, FormBlock, FormContent, Main } from './styled'
 
 const GIF_SIGN_UP = getAssetURLFor('images/signup_devopness_original-min.gif')
 

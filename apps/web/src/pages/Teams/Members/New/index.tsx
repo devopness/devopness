@@ -1,14 +1,11 @@
-import { useState, useEffect } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, Controller, FormProvider } from 'react-hook-form'
-
 import { SdkModels } from '@devopness/sdk-js'
-import { Alert, Label, Input } from '@devopness/ui-react'
+import { Alert, Input, Label } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
-
-import { GridButtons, CancelButton, ConfirmButton } from './styled'
-import { Text, Container, Button, Select } from 'src/components/Forms'
+import { useEffect, useState } from 'react'
+import type { SubmitHandler } from 'react-hook-form'
+import { Controller, FormProvider, useForm } from 'react-hook-form'
+import { Button, Container, Select, Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
@@ -17,6 +14,7 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
+import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
 type NewMemberPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
 

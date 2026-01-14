@@ -3,7 +3,6 @@ import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
 import { navigate, useParams } from '@reach/router'
 
-import { EmptyTeamMembersPage } from '../../Members/EmptyPage'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -11,6 +10,7 @@ import type { RouteParams } from 'src/constants/routes'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMembers } from 'src/services/hooks/teams'
 import int from 'src/utils/int'
+import { EmptyTeamMembersPage } from '../EmptyPage'
 
 type MembersSummaryPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
 

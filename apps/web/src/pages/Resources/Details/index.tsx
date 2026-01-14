@@ -1,32 +1,24 @@
-import React, { useEffect, useMemo } from 'react'
-
+import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
+import { ViewDetails } from '@components/ViewDetails'
+import Loading from '@components/ViewDetails/Loading'
 import { Tabs } from '@devopness/ui-react'
-import { useStaticResourceType, useStaticPermissions } from '@hooks/static'
+import { useStaticPermissions, useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 import { camelCase } from 'lodash'
 import path from 'path'
-
-import {
-  resourceDataToDetails,
-  applicationDeploymentSection as deploymentSection,
-  detailsSection,
-} from './helpers'
-import { TabTableWrapper } from './styled'
-import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import React, { useEffect, useMemo } from 'react'
 import type {
   ResourceType,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
+  environmentResourceTypePluralOptions,
   formatResourceTypePluralToHumanReadable,
   resourceTypeHumanReadable as label,
   resourceTypePluralToHumanReadablePlural,
   resourceTypePluralToSettingsList,
-  resourceTypeToIcon,
   resourceTypePluralWithLinkedResourcesHidden,
-  environmentResourceTypePluralOptions,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -50,20 +42,20 @@ import {
 import {
   ResourceCidrBlock,
   ResourceCommand,
+  ResourceCredential,
   ResourceCurrentVersion,
   ResourceDirection,
   ResourceFrequency,
   ResourceIpAddress,
   ResourceName,
+  ResourceNetworkRegion,
   ResourceProtocol,
   ResourceProvider,
-  ResourceServerRegion,
-  ResourceNetworkRegion,
-  ResourceSubnetZone,
   ResourceRepository,
+  ResourceServerRegion,
   ResourceStack,
   ResourceStatus,
-  ResourceCredential,
+  ResourceSubnetZone,
 } from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
@@ -75,10 +67,15 @@ import {
   RESOURCE_FIELDS,
   RESOURCE_SCHEMAS,
 } from 'src/utils/resourceType/resourceSchemas'
-import { Redirect } from 'src/utils/router-redirect'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import type { CamelCase } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+import {
+  applicationDeploymentSection as deploymentSection,
+  detailsSection,
+  resourceDataToDetails,
+} from './helpers'
+import { TabTableWrapper } from './styled'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 

@@ -1,10 +1,10 @@
 import styled, { css } from 'styled-components'
 
-import { getFont, getColor } from 'src/helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 
 interface ContentBadgeProps {
-  badgeBgColor?: string
-  badgeColor?: string
+  $badgeBgColor?: string
+  $badgeColor?: string
 }
 
 export const Container = styled.div`
@@ -35,20 +35,20 @@ export const HeaderTitle = styled.h2`
 `
 
 export const ContentBadge = styled.span<ContentBadgeProps>`
-  ${({ badgeBgColor, badgeColor }) => css`
+  ${({ $badgeBgColor, $badgeColor }) => css`
     grid-area: badge;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 24px;
     height: 24px;
-    background-color: ${badgeBgColor};
+    background-color: ${$badgeBgColor};
     border-radius: 5px;
     text-transform: uppercase;
     font-family: ${getFont('roboto')};
     font-weight: bold;
     font-size: 14px;
-    color: ${badgeColor || getColor('blue.800')};
+    color: ${$badgeColor || getColor('blue.800')};
     margin-left: 10px;
 
     > svg {

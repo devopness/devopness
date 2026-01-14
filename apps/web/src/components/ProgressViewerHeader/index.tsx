@@ -1,4 +1,4 @@
-import React, { Fragment, memo } from 'react'
+import { Fragment, memo } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 import { Tooltip } from '@devopness/ui-react'
@@ -9,13 +9,13 @@ import { getColor } from '../../helpers/theme'
 import CrumbLoading from './CrumbLoading'
 import CrumbProgressViewer from './CrumbProgressViewer'
 import {
-  GridWrapper,
   FirstLine,
-  SecondLine,
-  ThirdLine,
+  GridWrapper,
   RoundIconWrapper,
-  StatusInformation,
+  SecondLine,
   Status,
+  StatusInformation,
+  ThirdLine,
   TopicContent,
 } from './styled'
 
@@ -148,7 +148,7 @@ function ProgressViewerHeader({
   return (
     <GridWrapper>
       <FirstLine
-        status={status}
+        $status={status}
         data-testid="progress-viewer-header"
       >
         <CrumbProgressViewer
@@ -206,11 +206,11 @@ function ProgressViewerHeader({
         </CrumbProgressViewer>
       </FirstLine>
 
-      <SecondLine status={status}>
+      <SecondLine $status={status}>
         <TopicContent
           key="statusReason"
-          justifySelf="left"
-          isDisabled={!statusReasonHumanReadable}
+          $justifySelf="left"
+          $isDisabled={!statusReasonHumanReadable}
         >
           {isLoading ? (
             <CrumbLoading widthLoadingBar={240} />
@@ -220,11 +220,11 @@ function ProgressViewerHeader({
         </TopicContent>
       </SecondLine>
 
-      <ThirdLine status={status}>
+      <ThirdLine $status={status}>
         <TopicContent
           key="startedAt"
-          justifySelf="left"
-          isDisabled={!(startedAt?.length > 0)}
+          $justifySelf="left"
+          $isDisabled={!(startedAt?.length > 0)}
         >
           {isLoading ? (
             <CrumbLoading widthLoadingBar={240} />
@@ -239,8 +239,8 @@ function ProgressViewerHeader({
         </TopicContent>
         <TopicContent
           key="triggeredBy"
-          justifySelf="center"
-          isDisabled={!(triggeredBy?.length > 0)}
+          $justifySelf="center"
+          $isDisabled={!(triggeredBy?.length > 0)}
         >
           {isLoading ? (
             <CrumbLoading widthLoadingBar={240} />
@@ -260,7 +260,7 @@ function ProgressViewerHeader({
             <Fragment>
               <Status
                 key="success"
-                isDisabled={successCounter === 0}
+                $isDisabled={successCounter === 0}
               >
                 <RoundIconWrapper>
                   {iconLoader(
@@ -275,7 +275,7 @@ function ProgressViewerHeader({
               </Status>
               <Status
                 key="failed"
-                isDisabled={failedCounter === 0}
+                $isDisabled={failedCounter === 0}
               >
                 <RoundIconWrapper>
                   {iconLoader(
@@ -297,4 +297,4 @@ function ProgressViewerHeader({
 }
 
 export default memo(ProgressViewerHeader)
-export type { ProgressViewerHeaderData, ModuleSubDescription }
+export type { ModuleSubDescription, ProgressViewerHeaderData }

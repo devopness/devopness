@@ -1,27 +1,21 @@
 import type { ReactElement } from 'react'
-import React, {
-  Fragment,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { DndProvider, useDrag, useDrop } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
 import type {
-  TableOptions,
   Cell,
-  TableRowProps,
-  Row,
   ColumnInstance,
+  Row,
+  TableOptions,
+  TableRowProps,
 } from 'react-table'
 import { useTable } from 'react-table'
 
-import { TableWrapper, BaseTable, TableTr } from './styled'
 import iconLoader from 'src/helpers/iconLoader'
 import { moveArrayItem } from 'src/helpers/moveArrayItem'
 import { getColor } from 'src/helpers/theme'
 import int from 'src/utils/int'
+import { BaseTable, TableTr, TableWrapper } from './styled'
 export interface MovingDataParams {
   fromIndex: number
   toIndex: number
@@ -75,7 +69,7 @@ function TableRowDragDrop<T extends object = {}>({
   }
   return (
     <DndProvider backend={HTML5Backend}>
-      <TableWrapper smallContainer>
+      <TableWrapper $smallContainer={true}>
         <BaseTable {...getTableProps()}>
           <thead>
             {headerGroups.map((headerGroup) => (
@@ -221,11 +215,11 @@ function TableRow<T extends {}>({
         style={{
           opacity,
         }}
-        lineBackgroundColor={row.original?.fixedLine?.lineBackgroundColor}
-        lineHoverColor={row.original?.fixedLine?.lineHoverColor}
-        fixedLineEnabled={row.original?.fixedLine?.activated}
-        disabledRow={row.original?.disabled || false}
-        numberOfColumns={visibleColumns.length}
+        $lineBackgroundColor={row.original?.fixedLine?.lineBackgroundColor}
+        $lineHoverColor={row.original?.fixedLine?.lineHoverColor}
+        $fixedLineEnabled={row.original?.fixedLine?.activated}
+        $disabledRow={row.original?.disabled || false}
+        $numberOfColumns={visibleColumns.length}
         {...rowProps}
       >
         <td

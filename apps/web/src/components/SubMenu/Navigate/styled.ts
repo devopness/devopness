@@ -2,8 +2,9 @@ import { getColor, getFont } from '@devopness/ui-react'
 import styled, { css } from 'styled-components'
 
 interface NavigateContentStyledProps {
-  breakNavigate: boolean
-  cursorPointer?: boolean
+  // transient prop to avoid forwarding to DOM
+  $breakNavigate?: boolean
+  $cursorPointer?: boolean
 }
 
 const breakNavigate = css`
@@ -22,10 +23,10 @@ export const NavigateContent = styled.div<NavigateContentStyledProps>`
   align-items: center;
   gap: 5px;
   margin-right: 10px;
-  cursor: ${({ cursorPointer }) => (cursorPointer ? 'pointer' : 'default')};
+  cursor: ${({ $cursorPointer }) => ($cursorPointer ? 'pointer' : 'default')};
 
   ${(props) => {
-    if (props?.breakNavigate) {
+    if (props?.$breakNavigate) {
       return breakNavigate
     }
   }}
@@ -41,13 +42,14 @@ export const NavigateContent = styled.div<NavigateContentStyledProps>`
 
 interface NavigateTextProps {
   selected: boolean
-  last: boolean
+  // transient prop to avoid forwarding to DOM
+  $last?: boolean
 }
 
 export const NavigateText = styled.span<NavigateTextProps>`
   grid-area: text;
   font-size: 14px;
-  font-weight: ${(props) => (props.last ? 500 : 'normal')};
+  font-weight: ${(props) => (props.$last ? 500 : 'normal')};
   font-family: ${getFont('roboto')};
   color: ${(props) =>
     props.selected ? getColor('gray.615') : getColor('blue.800')};

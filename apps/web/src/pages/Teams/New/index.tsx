@@ -1,12 +1,9 @@
-import React, { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
-import { Alert, Label, Input } from '@devopness/ui-react'
+import { Alert, Input, Label } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 import queryString from 'query-string'
-
-import { CancelButton, ConfirmButton, GridButtons } from './styled'
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { Button, Container, Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { RouteParams } from 'src/constants/routes'
@@ -18,6 +15,7 @@ import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
 type NewTeamPageParams = Pick<RouteParams, 'projectId'>
 

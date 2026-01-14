@@ -3,17 +3,17 @@ import styled from 'styled-components'
 import { getColor, getFont } from 'src/helpers/theme'
 
 interface TableWrapperProps {
-  smallContainer?: boolean
+  $smallContainer?: boolean
 }
 
 interface BaseTableProps {
   empty?: boolean
-  smallContainer?: boolean
+  $smallContainer?: boolean
   disabledTable?: boolean
 }
 
 interface LoadingWrapperProps {
-  alignEnd?: boolean
+  $alignEnd?: boolean
 }
 
 export const TableWrapper = styled.div<TableWrapperProps>`
@@ -22,7 +22,7 @@ export const TableWrapper = styled.div<TableWrapperProps>`
   flex-wrap: wrap;
   background-color: white;
   padding-top: 42px;
-  padding-bottom: ${(props) => !props.smallContainer && '42px'};
+  padding-bottom: ${(props) => !props.$smallContainer && '42px'};
 `
 
 export const BaseTable = styled.table<BaseTableProps>`
@@ -45,8 +45,8 @@ export const BaseTable = styled.table<BaseTableProps>`
 
   th {
     opacity: 0.3;
-    padding: ${(props) => (props.smallContainer ? '0px 15px' : '10px 15px')};
-    height: ${(props) => (props.smallContainer ? '42px' : 'auto')};
+    padding: ${(props) => (props.$smallContainer ? '0px 15px' : '10px 15px')};
+    height: ${(props) => (props.$smallContainer ? '42px' : 'auto')};
     text-align: left;
     text-transform: uppercase;
     font-weight: normal;
@@ -68,8 +68,8 @@ export const TableTr = styled.tr<any>`
     padding: 0 15px;
     height: 42px;
     border-bottom: 1px solid ${getColor('slate.300')};
-    max-width: ${({ numberOfColumns }) =>
-      numberOfColumns ? 100 / numberOfColumns : 100}vmax;
+    max-width: ${({ $numberOfColumns }) =>
+      $numberOfColumns ? 100 / $numberOfColumns : 100}vmax;
 
     &:first-child {
       padding-left: 0;
@@ -96,7 +96,7 @@ export const ButtonWrapper = styled.div`
 
 export const LoadingWrapper = styled.div<LoadingWrapperProps>`
   display: flex;
-  justify-content: ${(props) => props.alignEnd && 'flex-end'};
+  justify-content: ${(props) => props.$alignEnd && 'flex-end'};
   align-items: center;
   gap: 10px;
 `

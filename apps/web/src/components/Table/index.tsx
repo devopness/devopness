@@ -1,26 +1,25 @@
 import type { ReactElement } from 'react'
 import React, { Fragment, useEffect, useRef, useState } from 'react'
 import type {
-  TableInstance,
-  TableOptions,
   Cell,
   HeaderGroup,
   Row,
+  TableInstance,
+  TableOptions,
 } from 'react-table'
-import { useTable, useExpanded } from 'react-table'
-
+import { useExpanded, useTable } from 'react-table'
 import type { BaseTableProps } from './styled'
 import {
-  TableWrapper,
   BaseTable,
-  TableTr,
-  TableIndentation,
-  TableCellWrapper,
   TableCellValue,
+  TableCellWrapper,
+  TableIndentation,
+  TableTr,
+  TableWrapper,
 } from './styled'
 
 type TableProps<T extends object = {}> = TableOptions<T> &
-  Pick<BaseTableProps, 'headerColor' | 'alignEndLastColumn'>
+  Pick<BaseTableProps, 'headerColor' | '$alignEndLastColumn'>
 function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
   const [
     dataTable,
@@ -71,15 +70,15 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
 
   return (
     <TableWrapper
-      padding={props.padding}
-      smallContainer
+      $padding={props.padding}
+      $smallContainer={props.smallContainer}
     >
       <BaseTable
-        smallContainer={props.smallContainer}
+        $smallContainer={props.smallContainer}
         disabledTable={props?.disabledTable}
         thMaxWidth={props?.headerMaxWidth}
         headerColor={props?.headerColor}
-        alignEndLastColumn={props?.alignEndLastColumn ?? true}
+        $alignEndLastColumn={props?.alignEndLastColumn ?? true}
         {...tableInstance.getTableProps()}
       >
         <thead>
@@ -106,7 +105,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                           }
                         : {})}
                     >
-                      <TableCellWrapper alignColumn={header.alignColumn}>
+                      <TableCellWrapper $alignColumn={header.alignColumn}>
                         {header.render('Header')}
                       </TableCellWrapper>
                     </th>
@@ -129,17 +128,17 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
             return (
               <Fragment key={key}>
                 <TableTr
-                  lineBackgroundColor={
+                  $lineBackgroundColor={
                     row.original?.fixedLine?.lineBackgroundColor
                   }
-                  lineHoverColor={row.original?.fixedLine?.lineHoverColor}
-                  hoverColor={props.hoverColor}
-                  numberOfColumns={tableInstance.visibleColumns.length}
-                  fixedLineEnabled={row.original?.fixedLine?.activated}
+                  $lineHoverColor={row.original?.fixedLine?.lineHoverColor}
+                  $hoverColor={props.hoverColor}
+                  $alignEndLastColumn={props?.alignEndLastColumn ?? true}
+                  $numberOfColumns={tableInstance.visibleColumns.length}
+                  $fixedLineEnabled={row.original?.fixedLine?.activated}
                   tdMaxWidth={props?.cellMaxWidth}
-                  disabledRow={row.original?.disabled || props.disabledTable}
+                  $disabledRow={row.original?.disabled || props.disabledTable}
                   className={isIndentedSubrow ? 'indented' : ''}
-                  alignEndLastColumn={props?.alignEndLastColumn ?? true}
                   {...restOfRowProps}
                 >
                   {isIndentedSubrow ? <TableIndentation /> : null}
@@ -161,7 +160,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                           : {})}
                       >
                         <TableCellWrapper
-                          alignColumn={cell.column.alignColumn}
+                          $alignColumn={cell.column.alignColumn}
                           className="cell-wrapper"
                         >
                           <TableCellValue

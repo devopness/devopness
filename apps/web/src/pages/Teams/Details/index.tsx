@@ -2,9 +2,6 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
 
-import { EnvironmentsSummary } from '../Environments/Summary'
-import { InvitationsSummary } from '../Invitations/Summary'
-import { MembersSummary } from '../Members/Summary'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
@@ -13,6 +10,9 @@ import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
+import { EnvironmentsSummary } from '../Environments/Summary'
+import { InvitationsSummary } from '../Invitations/Summary'
+import { MembersSummary } from '../Members/Summary'
 
 type TeamDetailsParams = {
   teamId: string

@@ -1,18 +1,16 @@
-import React, { useEffect, useMemo } from 'react'
-import type { NestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { useStaticApplications } from '@hooks/static'
-
-import type { BuildAndDeployFormData } from './BuildAndDeployStep'
-import { Text, Label } from 'src/components/Forms'
+import { useEffect, useMemo } from 'react'
+import type { NestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
+import { Label, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
+import type { BuildAndDeployFormData } from './BuildAndDeployStep'
 
 type StackStepFormData = {
   engine_version: NestedValue<OptionProps<string>>
@@ -135,13 +133,23 @@ function StackStep({ application }: StackStepPageProps) {
     setValue,
   ])
 
-  if (
-    programmingLanguageSelected &&
-    engineVersionSelected === null &&
-    engineVersionOptions.length > 0
-  ) {
-    setValue('engine_version', engineVersionOptions.at(0))
-  }
+  // Move imperative default selection into effect to avoid setState during render
+  useEffect(() => {
+    if (
+      programmingLanguageSelected &&
+      engineVersionSelected === null &&
+      engineVersionOptions.length > 0
+    ) {
+      setValue('engine_version', engineVersionOptions.at(0))
+    }
+
+    return () => {}
+  }, [
+    programmingLanguageSelected,
+    engineVersionSelected,
+    engineVersionOptions,
+    setValue,
+  ])
 
   return (
     <>
@@ -250,5 +258,5 @@ function StackStep({ application }: StackStepPageProps) {
   )
 }
 
-export type { StackStepFormData }
 export { StackStep }
+export type { StackStepFormData }

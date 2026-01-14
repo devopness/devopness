@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { CardLoading } from '@devopness/ui-react'
 
 import {

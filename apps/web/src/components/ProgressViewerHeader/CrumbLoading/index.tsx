@@ -1,6 +1,6 @@
-import React, { Fragment, memo } from 'react'
+import { Fragment, memo } from 'react'
 
-import { LoadingRoundIcon, LoadingSquareIcon, LoadingBar } from './styled'
+import { LoadingBar, LoadingRoundIcon, LoadingSquareIcon } from './styled'
 
 interface CrumbLoadingProps {
   /**
@@ -23,7 +23,7 @@ function CrumbLoading({ widthLoadingBar, typeWrapperIcon }: CrumbLoadingProps) {
           <LoadingSquareIcon />
         )
       ) : null}
-      <LoadingBar widthLoadingBar={widthLoadingBar} />
+      <LoadingBar $widthLoadingBar={widthLoadingBar} />
     </Fragment>
   )
 }

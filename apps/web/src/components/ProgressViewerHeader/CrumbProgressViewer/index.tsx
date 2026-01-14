@@ -1,20 +1,20 @@
-import React, { Fragment, memo } from 'react'
+import { Fragment, memo } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 
+import NavigationLink from 'src/components/NavigationLink'
 import {
   Crumb,
+  getBorderColor,
+  getIconColor,
+  getStatusTabColor,
+  ModuleText,
+  SubModuleText,
+  SubModuleTextContainer,
   TextContent,
   WrapperRoundIcon,
   WrapperSquareIcon,
-  ModuleText,
-  SubModuleTextContainer,
-  getStatusTabColor,
-  getBorderColor,
-  getIconColor,
-  SubModuleText,
 } from './styled'
-import NavigationLink from 'src/components/NavigationLink'
 
 import { ArrowHead, Tooltip } from '@devopness/ui-react'
 
@@ -173,11 +173,11 @@ function CrumbProgressViewer({
   return (
     <Fragment>
       <Crumb
-        maxWidth={maxWidth}
-        typeWrapperIcon={typeWrapperIcon}
-        status={status}
-        focusInCrumb={focusInCrumb}
-        showModuleSubDescription={showModuleSubDescription}
+        $maxWidth={maxWidth}
+        $typeWrapperIcon={typeWrapperIcon}
+        $status={status}
+        $focusInCrumb={focusInCrumb}
+        $showModuleSubDescription={showModuleSubDescription}
         data-testid="crumb-progress-viewer"
       >
         <ConditionalComponent condition={loading}>

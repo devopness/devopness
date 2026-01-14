@@ -1,15 +1,13 @@
-import React, { memo } from 'react'
+import type { Icon } from '@devopness/ui-react'
+import { iconLoader } from '@devopness/ui-react'
+import { memo } from 'react'
 import type {
-  OptionProps as OptionReactSelectProps,
   GroupBase,
+  OptionProps as OptionReactSelectProps,
 } from 'react-select'
 import { components } from 'react-select'
-
-import { iconLoader } from '@devopness/ui-react'
-import type { Icon } from '@devopness/ui-react'
-
 import type { OptionProps } from '../index'
-import { OptionWrapper, OptionLabel } from './styled'
+import { OptionLabel, OptionWrapper } from './styled'
 
 interface OptionConfigurationProps {
   iconName?: Icon | Omit<string, Icon>
@@ -49,7 +47,7 @@ function Option({
       {...args}
       data={data}
     >
-      <OptionWrapper isCreateLink={data.isCreateLink}>
+      <OptionWrapper $isCreateLink={data.isCreateLink}>
         <OptionBody optionConfiguration={optionConfiguration} />
       </OptionWrapper>
     </components.Option>
