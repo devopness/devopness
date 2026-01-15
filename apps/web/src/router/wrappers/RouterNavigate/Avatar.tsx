@@ -89,39 +89,39 @@ function Avatar() {
     user?.username ? user.username[0].toUpperCase() : ''
 
   return (
-    <ContentAvatar id="avatar">
-      <Dropdown
-        id="breadcrumb-dropdown"
-        popoverProps={{
-          slotProps: {
-            paper: {
-              style: {
-                marginTop: '10px',
-                backgroundColor: '#FFF',
-                minWidth: '200px',
-                borderRadius: '8px',
-                boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
-              },
+    <Dropdown
+      id="breadcrumb-dropdown"
+      popoverProps={{
+        slotProps: {
+          paper: {
+            style: {
+              marginTop: '10px',
+              backgroundColor: '#FFF',
+              minWidth: '200px',
+              borderRadius: '8px',
+              boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
             },
           },
-        }}
-        options={options}
-        anchorType="content"
-        content={
-          <Tooltip title={user?.emailAddresses[0].emailAddress}>
+        },
+      }}
+      options={options}
+      anchorType="content"
+      content={
+        <Tooltip title={user?.emailAddresses[0].emailAddress}>
+          <ContentAvatar id="avatar">
             <InitialLetter>{getProfileNameInitials()}</InitialLetter>
-          </Tooltip>
-        }
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right',
-        }}
-      />
-    </ContentAvatar>
+          </ContentAvatar>
+        </Tooltip>
+      }
+      transformOrigin={{
+        vertical: 'top',
+        horizontal: 'right',
+      }}
+      anchorOrigin={{
+        vertical: 'bottom',
+        horizontal: 'right',
+      }}
+    />
   )
 }
 
