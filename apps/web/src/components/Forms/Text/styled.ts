@@ -22,7 +22,9 @@ export const Title = styled.h1`
 `
 type ParagraphProps = {
   color?: string
+  children: React.ReactNode
 }
+
 export const Paragraph = styled.p<ParagraphProps>`
   width: 100%;
   color: ${({ color }) => color || getColor('gray.800')};

@@ -60,8 +60,8 @@ describe('CardContent', () => {
   it('renders resource list correctly', () => {
     render(<CardContent {...defaultProps} />)
 
-    expect(screen.getByText('Resource 1')).toBeInTheDocument()
-    expect(screen.getByText('Resource 2')).toBeInTheDocument()
+    expect(screen.getByLabelText('Resource 1')).toBeInTheDocument()
+    expect(screen.getByLabelText('Resource 2')).toBeInTheDocument()
   })
 
   it('shows loading state', () => {

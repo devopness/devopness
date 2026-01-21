@@ -1,24 +1,25 @@
+'use client'
+
 import React, { memo, useCallback, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 import type {
-  Props as NamedProps,
   GroupBase,
+  Props as NamedProps,
   SelectComponentsConfig,
 } from 'react-select'
 import { createFilter } from 'react-select'
 
 import { ErrorMessage } from '@devopness/ui-react'
-
+import { isDefined } from 'src/utils/type-guards'
 import {
-  Option,
-  SingleValue,
   DropdownIndicator,
   LoadingMessage,
   NoOptionsMessage,
+  Option,
   Placeholder,
+  SingleValue,
 } from './CustomComponents'
 import { Container, ReactSelect } from './styled'
-import { isDefined } from 'src/utils/type-guards'
 
 interface OptionProps {
   label: string

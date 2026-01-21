@@ -1,9 +1,8 @@
-import React from 'react'
+'use client'
 
-import { Loader } from '@devopness/ui-react'
-
-import { Wrapper, BoxLoader } from './styled'
+import Loader from 'src/app/_components/Loader'
 import { getColor } from 'src/helpers/theme'
+import { BoxLoader, Wrapper } from './styled'
 
 export default () => (
   <Wrapper>

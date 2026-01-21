@@ -1,14 +1,9 @@
-import React, { useMemo } from 'react'
+'use client'
+
+import { useMemo } from 'react'
 import type { Column } from 'react-table'
-
-import { Tooltip, Button } from '@devopness/ui-react'
-
-import { StyledTooltipTextWrapper } from './styled'
-import type {
-  ResourceSummaryTableProps,
-  TableColumns,
-  TableData,
-} from './types'
+import Button from 'src/app/_components/Button'
+import Tooltip from 'src/app/_components/Tooltip'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import { ActionButtons } from 'src/components/SubMenu'
@@ -22,6 +17,12 @@ import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import { getTextContent } from 'src/utils/getTextContent'
 import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
+import { StyledTooltipTextWrapper } from './styled'
+import type {
+  ResourceSummaryTableProps,
+  TableColumns,
+  TableData,
+} from './types'
 
 const ACTION_ICON_SIZE = 18
 

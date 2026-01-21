@@ -1,3 +1,5 @@
+'use client'
+
 import type { Icon } from '@devopness/ui-react'
 import { iconLoader } from '@devopness/ui-react'
 import { memo } from 'react'

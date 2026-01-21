@@ -1,13 +1,13 @@
+'use client'
+
 import React from 'react'
-
-import { Skeleton } from '@devopness/ui-react'
-
+import Skeleton from 'src/app/_components/Skeleton'
 import {
   Container,
-  WrapperTitle,
-  WrapperParagraph,
   Line,
   WrapperButton,
+  WrapperParagraph,
+  WrapperTitle,
 } from './styled'
 
 interface LoadingProps {

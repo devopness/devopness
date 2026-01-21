@@ -1,10 +1,14 @@
-import { Text } from '@components/Forms'
-import LoadingForm from '@components/Forms/Loading'
-import NavigationLink from '@components/NavigationLink'
+'use client'
+
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
-import { Alert, Button, Input } from '@devopness/ui-react'
 import type { RouteComponentProps } from '@reach/router'
 import { useEffect, useMemo } from 'react'
+import Alert from 'src/app/_components/Alert'
+import Button from 'src/app/_components/Button'
+import { LoadingForm } from 'src/app/_components/Forms'
+import Input from 'src/app/_components/Input'
+import NavigationLink from 'src/app/_components/NavigationLink'
+import Text from 'src/app/_components/Text'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import type { HistoryLocationProps } from 'src/hooks/useLocation'
@@ -192,6 +196,8 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
             }}
             hideUnderline
             hideUnderlineOnHover
+            hideExternalUrlIcon
+            target="_self"
           >
             <Button
               type="button"

@@ -1,16 +1,26 @@
-import React, { memo } from 'react'
+'use client'
 
-import { Dropdown, Tooltip } from '@devopness/ui-react'
 import type { DropdownOption } from '@devopness/ui-react'
-
-import { ContentAvatar, InitialLetter } from './styled'
+import { Dropdown, Tooltip } from '@devopness/ui-react'
+import { useRouter } from 'next/navigation'
+import { memo } from 'react'
 import useLocation from 'src/hooks/useLocation'
 import { useAuth } from 'src/services/clerk/auth'
+import { ContentAvatar, InitialLetter } from './styled'
 
-function Avatar() {
+function handleDynamicNavigator(usingNextJS?: boolean) {
+  if (!usingNextJS) {
+    return useLocation().navigate
+  }
+
+  return useRouter().push
+}
+
+function Avatar({ usingNextJS }: { usingNextJS?: boolean }) {
   const { user, logout } = useAuth()
 
-  const { navigate } = useLocation()
+  const navigate = handleDynamicNavigator(usingNextJS)
+  const routerNavigation = handleDynamicNavigator(true)
 
   const options: DropdownOption[] = [
     {
@@ -34,7 +44,7 @@ function Avatar() {
         color: 'black',
       },
       label: 'Billing & Plans',
-      onClick: () => navigate('/profile/billing'),
+      onClick: () => routerNavigation('/profile/billing'),
       url: '/profile/billing',
       linkProps: {
         hideExternalUrlIcon: true,

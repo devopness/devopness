@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 
 import type { DropdownOption } from '@devopness/ui-react'

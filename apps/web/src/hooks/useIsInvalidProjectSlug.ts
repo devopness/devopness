@@ -1,3 +1,5 @@
+'use client'
+
 import { useRoutes } from 'src/context/routes.context'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import { useProjects } from 'src/services/hooks/projects'

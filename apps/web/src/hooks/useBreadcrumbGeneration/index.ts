@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
+'use client'
 
 import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import { useNavigate } from '@reach/router'
 import startCase from 'lodash/startCase'
-
+import { useParams, useRouter } from 'next/navigation'
+import { useMemo } from 'react'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -13,8 +14,8 @@ import {
   environmentResourceTypePluralOptions,
   resourceTypeHumanReadable as label,
 } from 'src/constants/resourceTypes'
-import { paths } from 'src/constants/routes'
 import type { RouteParams as Params } from 'src/constants/routes'
+import { paths } from 'src/constants/routes'
 import { useRoutes } from 'src/context/routes.context'
 import { comparePaths } from 'src/helpers/comparePaths'
 import {
@@ -24,11 +25,11 @@ import {
 import type { BreadcrumbGenerator } from 'src/hooks/breadcrumb'
 import {
   breadcrumbFetchOptions,
-  getPipelineIdFromParams,
-  getVariableIdFromParams,
-  getStaticData,
   getEnvironmentIdFromParams,
+  getPipelineIdFromParams,
   getPipelineStepIdFromParams,
+  getStaticData,
+  getVariableIdFromParams,
 } from 'src/hooks/breadcrumb'
 import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
 import { breadcrumb as apiTokensBreadcrumbs } from 'src/hooks/breadcrumb/apiTokens'
@@ -45,8 +46,8 @@ import { breadcrumb as teamBreadcrumbs } from 'src/hooks/breadcrumb/teams'
 import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import useLocation from 'src/hooks/useLocation'
-import { useResource } from 'src/hooks/useResource'
 import type { UseResourceData } from 'src/hooks/useResource'
+import { useResource } from 'src/hooks/useResource'
 import { useEnvironment } from 'src/services/hooks/environment'
 import usePipeline from 'src/services/hooks/pipeline'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
@@ -468,4 +469,231 @@ function useBreadcrumb() {
   return result
 }
 
-export { useBreadcrumbCore, useBreadcrumb }
+// TODO: Remove all the legacy code above related to the old breadcrumb system once the migration is complete.
+// New hook for NextJS App Router
+const useAppRouterBreadcrumbGeneration = () => {
+  const params = useParams()
+  const { location } = useLocation()
+  const { profile } = useProfile({
+    revalidateOnFocus: false,
+  })
+
+  const filterParams = (
+    params: Params | null,
+    expectedResources: {
+      collection?: Extract<
+        DevopnessResourceTypePlural,
+        'teams' | 'roles' | 'environments'
+      >
+      resourceTypes?: Array<
+        | ResourceTypePlural
+        | Extract<
+            DevopnessResourceTypePlural,
+            'pipelines' | 'variables' | 'files' | 'members'
+          >
+      >
+      subResourceType?: string
+    }
+  ): Params => {
+    if (
+      isDefined(params?.collection) &&
+      params.collection !== expectedResources?.collection
+    ) {
+      return {
+        ...params,
+        collectionId: undefined,
+        resourceId: undefined,
+        subResourceId: undefined,
+      }
+    }
+
+    if (
+      isDefined(params?.resourceType) &&
+      !expectedResources?.resourceTypes?.includes(
+        params.resourceType as (typeof expectedResources.resourceTypes)[number]
+      )
+    ) {
+      return {
+        ...params,
+        resourceId: undefined,
+        subResourceId: undefined,
+      }
+    }
+
+    if (
+      params?.subResourceType !== expectedResources?.subResourceType &&
+      params?.subResourceType
+    ) {
+      return {
+        ...params,
+        subResourceId: undefined,
+      }
+    }
+
+    return params || {}
+  }
+
+  let subResourceType: string | undefined = undefined
+
+  if (typeof params?.resourceType === 'string') {
+    subResourceType = params.resourceType
+  }
+
+  useActionBreadcrumb(params || {})
+  useDeploymentBreadcrumb(params || {})
+  useSubnetBreadcrumb(
+    filterParams(params, {
+      collection: 'environments',
+      resourceTypes: [
+        'networks',
+        'pipelines',
+        'subnets',
+      ],
+      subResourceType: subResourceType,
+    }),
+    profile,
+    location
+  )
+
+  return null
+}
+
+function getRouteStringParameter(
+  name: string,
+  parameters: Record<string, string | string[] | undefined> | null = null
+): string | undefined {
+  let result = undefined
+
+  if (parameters && typeof parameters[name] === 'string') {
+    result = parameters[name]
+  }
+
+  return result
+}
+
+function useAppRouterBreadcrumb() {
+  /** call old hook while transitioning to the new pattern
+   * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
+   */
+  useAppRouterBreadcrumbGeneration()
+
+  const navigate = useRouter().push as NavigateFn
+  const params = useParams()
+  const projectId = int(getRouteStringParameter('projectId', params))
+  const tokenId = getRouteStringParameter('tokenId', params)
+  const personalAccessTokenId = getRouteStringParameter(
+    'personalAccessTokenId',
+    params
+  )
+
+  const { data: project } = useProject(projectId, breadcrumbFetchOptions)
+  const { data: projectToken } = useProjectAPIToken(projectId, tokenId)
+  const { data: userToken } = useUserToken(personalAccessTokenId)
+  const { data: environment } = useEnvironment(
+    int(
+      getEnvironmentIdFromParams({
+        params,
+      })
+    ),
+    breadcrumbFetchOptions
+  )
+  // Polling (refreshInterval) is enabled for useUserUrls to ensure the customer portal URL is kept up-to-date,
+  // especially after a subscription or billing plan change. The backend may take a few seconds to generate or update
+  // the portal link, so polling helps guarantee the UI receives the latest URL without the user having to refresh the page.
+  const { data: userUrls } = useUserUrls({
+    shouldFetch: USER_URLS_PATHS.map((expected) =>
+      comparePaths(expected, location.pathname)
+    ).some(Boolean),
+    options: {
+      refreshInterval: 5000,
+    },
+  })
+  const { data: isProjectOwner } = useIsProjectOwner()
+  const { profile } = useProfile({
+    revalidateOnFocus: false,
+  })
+  const { data: pipeline } = usePipeline(
+    int(
+      getPipelineIdFromParams({
+        params,
+      })
+    ),
+    breadcrumbFetchOptions
+  )
+  const { data: pipelineStep } = usePipelineStep({
+    pipelineId: int(
+      getPipelineIdFromParams({
+        params,
+      })
+    ),
+    stepId: int(
+      getPipelineStepIdFromParams({
+        params,
+      })
+    ),
+    options: breadcrumbFetchOptions,
+  })
+  const { data: variable } = useVariable({
+    variableId: int(
+      getVariableIdFromParams({
+        params,
+      })
+    ),
+    options: breadcrumbFetchOptions,
+  })
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+  const resourceTypePluralFromUrl =
+    isDefined(resourceTypePlural) &&
+    isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypePlural)
+      ? SUBRESOURCE_MAPPER[resourceTypePlural]
+      : resourceTypePlural
+  const resourceIdFromUrl = getResourceIdFromUrl(
+    resourceTypePluralFromUrl,
+    location.pathname
+  )
+  const resources = useResource({
+    resourceTypePlural: resourceTypePluralFromUrl,
+    resourceId: int(resourceIdFromUrl),
+  })
+  const resource = isObjectKeyValidator(resources)(resourceTypePluralFromUrl)
+    ? resources[resourceTypePluralFromUrl].data
+    : undefined
+
+  const { data: staticResourceTypeData } = useStaticResourceType(
+    resourceTypePluralFromUrl
+  )
+  const { data: teamMember } = useTeamMember(
+    int(getRouteStringParameter('teamId', params)),
+    int(getRouteStringParameter('teamMemberId', params)),
+    breadcrumbFetchOptions
+  )
+
+  /**
+   * List with all supported resource type operations
+   */
+  const supportedOperations = (staticResourceTypeData?.supported_operations
+    .map(({ operation }) => operation)
+    .filter(isDefined) ?? []) as UseBreadcrumbCoreProps['supportedOperations']
+
+  const result = useBreadcrumbCore({
+    params,
+    project,
+    environment,
+    profile,
+    variable,
+    member: teamMember,
+    resource,
+    pipeline,
+    pipelineStep,
+    projectToken,
+    userToken,
+    userUrls,
+    isProjectOwner,
+    navigate,
+    supportedOperations,
+    windowInstance: window,
+  })
+  return result
+}
+
+export { useAppRouterBreadcrumb, useBreadcrumb, useBreadcrumbCore }

@@ -1,5 +1,7 @@
+'use client'
+
 import type { Color } from '@devopness/ui-react'
-import { getFont, getColor } from '@devopness/ui-react'
+import { getColor, getFont } from '@devopness/ui-react'
 
 const backgroundColors = [
   '#b388ff',
@@ -34,8 +36,8 @@ export type { Color }
 
 export {
   getColor,
-  getPropsColor,
+  getFont,
   getMiniCardBackground,
   getPropsBackground,
-  getFont,
+  getPropsColor,
 }

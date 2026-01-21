@@ -1,8 +1,10 @@
-import type { BreadcrumbGenerator } from '.'
+'use client'
+
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+import type { BreadcrumbGenerator } from '.'
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
@@ -33,7 +35,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'manage your plan',
             buttonType: 'Default',
-            typeAction: SubMenuButtonType.NavigationLink,
+            typeAction: SubMenuButtonType.AppRouterLink,
             url: isDefined(userUrls?.billing_management_url)
               ? userUrls?.billing_management_url
               : joinPaths([

@@ -1,7 +1,9 @@
-import React from 'react'
+'use client'
 
-import { iconLoader, Button } from '@devopness/ui-react'
-import type { Icon, ButtonProps } from '@devopness/ui-react'
+import type { ButtonProps, Icon } from '@devopness/ui-react'
+import { iconLoader } from '@devopness/ui-react'
+import React from 'react'
+import Button from 'src/app/_components/Button'
 
 type IconLoaderProps = {
   id?: string
@@ -44,9 +46,9 @@ function IconLoader({
 }
 
 export default iconLoader
+export { IconLoader }
 export type {
+  Icon,
   /** @deprecated use Icon instead */
   Icon as IconType,
-  Icon,
 }
-export { IconLoader }

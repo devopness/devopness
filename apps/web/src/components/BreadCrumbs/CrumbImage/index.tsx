@@ -1,8 +1,8 @@
+'use client'
+
 import { memo } from 'react'
-
-import { ArrowHead } from '@devopness/ui-react'
-
-import { Tooltip } from '@devopness/ui-react'
+import ArrowHead from 'src/app/_components/ArrowHead'
+import Tooltip from 'src/app/_components/Tooltip'
 import { getColor } from 'src/helpers/theme'
 import { Container, ContentImage, NodeContent } from './styled'
 

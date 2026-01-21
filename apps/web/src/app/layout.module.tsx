@@ -1,5 +1,8 @@
 import 'normalize.css'
+import { ContextProviders } from 'src/context'
+import { UiReactUtilitiesProvider } from 'src/context/uiReactUtilities.context'
 import StyledComponentsRegistry from 'src/library/styledComponentsRegistry'
+import AuthProvider from 'src/providers/auth.provider'
 
 export default function RootLayout({
   children,
@@ -54,7 +57,13 @@ export default function RootLayout({
           <p>Your need JavaScript to see this app</p>
         </noscript>
 
-        <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+        <StyledComponentsRegistry>
+          <UiReactUtilitiesProvider>
+            <AuthProvider>
+              <ContextProviders>{children}</ContextProviders>
+            </AuthProvider>
+          </UiReactUtilitiesProvider>
+        </StyledComponentsRegistry>
       </body>
     </html>
   )

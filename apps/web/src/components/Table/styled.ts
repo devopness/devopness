@@ -1,3 +1,5 @@
+'use client'
+
 import { getColor, getFont } from 'src/helpers/theme'
 import styled, { css } from 'styled-components'
 
@@ -20,9 +22,9 @@ interface TableWrapperProps {
 
 interface BaseTableProps {
   $smallContainer?: boolean
-  disabledTable?: boolean
-  thMaxWidth?: string
-  headerColor?: string
+  $disabledTable?: boolean
+  $thMaxWidth?: string
+  $headerColor?: string
   $alignEndLastColumn?: boolean
 }
 
@@ -32,7 +34,7 @@ interface TableTrProps {
   $hoverColor?: string
   $numberOfColumns?: number
   $fixedLineEnabled?: boolean
-  tdMaxWidth?: string
+  $tdMaxWidth?: string
   $disabledRow?: boolean
   $alignEndLastColumn?: boolean
 }
@@ -66,7 +68,7 @@ const BaseTable = styled.table<BaseTableProps>`
   table-layout: auto;
 
   thead {
-    pointer-events: ${(props) => (props.disabledTable ? 'none' : 'all')};
+    pointer-events: ${(props) => (props.$disabledTable ? 'none' : 'all')};
 
     tr {
       border-bottom: 1px solid ${getColor('slate.300')};
@@ -76,8 +78,8 @@ const BaseTable = styled.table<BaseTableProps>`
   th {
     padding: ${(props) => (props.$smallContainer ? '0px 15px' : '10px 15px')};
     height: ${(props) => (props.$smallContainer ? '42px' : 'auto')};
-    max-width: ${(props) => props.thMaxWidth || 'none'};
-    color: ${(props) => props.headerColor || getColor('blue.950')};
+    max-width: ${(props) => props.$thMaxWidth || 'none'};
+    color: ${(props) => props.$headerColor || getColor('blue.950')};
 
     text-align: left;
     text-transform: uppercase;
@@ -119,7 +121,7 @@ const TableTr = styled.tr<TableTrProps>`
     white-space: nowrap;
 
     max-width: ${(props) =>
-      props.tdMaxWidth ||
+      props.$tdMaxWidth ||
       `${props.$numberOfColumns ? 100 / props.$numberOfColumns : 100}vmax`};
 
     @media (max-width: 768px) {

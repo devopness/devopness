@@ -1,11 +1,17 @@
-import { getColor } from '@devopness/ui-react'
+'use client'
+
+import type { getColor } from '@devopness/ui-react'
 import { createGlobalStyle } from 'styled-components'
 
-const ClerkOverrides = createGlobalStyle`
+interface ClerkOverrideProps {
+  $getColor: typeof getColor
+}
+
+const ClerkOverrides = createGlobalStyle<ClerkOverrideProps>`
   /* === Form Container (card) ===  */
   // Overrides Clerk card background to match our design system
   .card, .cardBox {
-    background-color: ${getColor('white')};
+    background-color: ${({ $getColor }) => $getColor('white')};
     box-shadow: none;
   }
 
@@ -18,18 +24,18 @@ const ClerkOverrides = createGlobalStyle`
   /* === Checkbox === */
   // Applies custom styling to checkbox of Terms of Service and Privacy Policy to match our design system
   .cl-formFieldCheckboxLabel a {
-    color: ${getColor('purple.800')};
+    color: ${({ $getColor }) => $getColor('purple.800')};
   }
 
   .cl-formFieldCheckboxLabel a:hover {
-    color: ${getColor('black')};
+    color: ${({ $getColor }) => $getColor('black')};
   }
 
   /* === Footer === */
   // Makes the footer background match the rest of the form
 
   .footer {
-    background: ${getColor('white')};
+    background: ${({ $getColor }) => $getColor('white')};
     padding-top: 0;
   }
 
@@ -47,35 +53,35 @@ const ClerkOverrides = createGlobalStyle`
     font-size: 13px;
     border-radius: 30px;
     padding: 12px 15px;
-    border: 1px solid ${getColor('slate.300')} !important;
-    background: ${getColor('gray.200')};
-    color: ${getColor('blue.950')};
+    border: 1px solid ${({ $getColor }) => $getColor('slate.300')} !important;
+    background: ${({ $getColor }) => $getColor('gray.200')};
+    color: ${({ $getColor }) => $getColor('blue.950')};
     box-shadow: none !important;
   }
 
   // Input focus state uses our primary purple and disables default outline and box-shadow
   .formFieldInput:focus {
-    border-color: ${getColor('purple.800')} !important;
+    border-color: ${({ $getColor }) => $getColor('purple.800')} !important;
     box-shadow: none !important;
     outline: none !important;
   }
 
   // Hover state also reflects our primary purple color
   .formFieldInput:hover {
-    border-color: ${getColor('purple.800')} !important;
+    border-color: ${({ $getColor }) => $getColor('purple.800')} !important;
   }
 
   // Change input placeholder default style to match our design system
   .formFieldInput::placeholder {
-    color: ${getColor('slate.400')};
+    color: ${({ $getColor }) => $getColor('slate.400')};
     font-style: normal;
   }
 
   // Error input styles with custom red background and border as used in our design system
   .formFieldInputError {
-    border-color: ${getColor('red.500')};
-    background: ${getColor('red.150')};
-    color: ${getColor('red.500')};
+    border-color: ${({ $getColor }) => $getColor('red.500')};
+    background: ${({ $getColor }) => $getColor('red.150')};
+    color: ${({ $getColor }) => $getColor('red.500')};
   }
 
   /* === Labels (e.g. Email address, Password) === */
@@ -84,7 +90,7 @@ const ClerkOverrides = createGlobalStyle`
     font-size: 13px;
     font-weight: 500;
     margin-bottom: 6px;
-    color: ${getColor('black')};
+    color: ${({ $getColor }) => $getColor('black')};
   }
 
   /* === Primary Buttons (e.g. Continue) === */
@@ -93,8 +99,8 @@ const ClerkOverrides = createGlobalStyle`
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: ${getColor('purple.800')};
-    color: ${getColor('white')};
+    background-color: ${({ $getColor }) => $getColor('purple.800')};
+    color: ${({ $getColor }) => $getColor('white')};
     font-size: 13px;
     text-transform: uppercase;
     border: none;
@@ -107,7 +113,7 @@ const ClerkOverrides = createGlobalStyle`
 
   // Hover state lightens the buttons color slightly to match our design system
   .formButtonPrimary:hover, .alternativeMethodsBlockButton:nth-child(1):hover {
-    background-color: color-mix(in srgb, ${getColor('purple.800')}, ${getColor('white')} 15%);
+    background-color: color-mix(in srgb, ${({ $getColor }) => $getColor('purple.800')}, ${({ $getColor }) => $getColor('white')} 15%);
     filter: none;
   }
 
@@ -134,40 +140,40 @@ const ClerkOverrides = createGlobalStyle`
   /* === Navigation Links (e.g., Sign in / Sign up) === */
   // Styles footer navigation links to match our design system
   .footerPagesLink {
-    color: ${getColor('purple.800')};
+    color: ${({ $getColor }) => $getColor('purple.800')};
     text-decoration: underline;
     font-weight: 500;
   }
 
   .footerPagesLink:hover {
-    color: ${getColor('black')};
+    color: ${({ $getColor }) => $getColor('black')};
   }
 
   // Styles actions inside form fields (e.g., "Sign up")
   .formFieldAction {
-    color: ${getColor('purple.800')};
+    color: ${({ $getColor }) => $getColor('purple.800')};
     text-decoration: underline;
     font-weight: 500;
   }
 
   .formFieldAction:hover {
-    color: ${getColor('black')};
+    color: ${({ $getColor }) => $getColor('black')};
   }
 
   /* === Back Links (e.g., Back) === */
   // Styles back links to match our design system
   .cl-signIn-alternativeMethods .cl-backRow p.cl-backLink {
-    color: ${getColor('purple.800')};
+    color: ${({ $getColor }) => $getColor('purple.800')};
     text-decoration: underline;
     font-weight: 500;
   }
 
   .cl-signIn-alternativeMethods p.cl-backLink:hover {
-    color: ${getColor('black')};
+    color: ${({ $getColor }) => $getColor('black')};
   }
 
   .cl-signIn-forgotPasswordMethods .cl-backRow p.cl-backLink {
-    color: ${getColor('purple.800')};
+    color: ${({ $getColor }) => $getColor('purple.800')};
     text-decoration: underline;
     font-weight: 500;
   }
@@ -175,7 +181,7 @@ const ClerkOverrides = createGlobalStyle`
   /* === Show/Hide Password Button (e.g., eyeIcon) === */
   //  Makes the password toggle button match design system and removes background
   .formFieldInputShowPasswordButton {
-    color: ${getColor('slate.600')};
+    color: ${({ $getColor }) => $getColor('slate.600')};
     background: transparent;
   }
 

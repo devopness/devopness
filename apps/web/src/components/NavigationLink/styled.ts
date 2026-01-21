@@ -1,3 +1,5 @@
+'use client'
+
 import { getColor, getFont } from '@devopness/ui-react'
 import { Link } from '@reach/router'
 import styled from 'styled-components'

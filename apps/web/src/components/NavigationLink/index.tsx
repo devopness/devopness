@@ -1,8 +1,7 @@
-import React from 'react'
+'use client'
 
-import { Link as DevopnessLink } from '@devopness/ui-react'
 import type { LinkProps as DevopnessLinkProps } from '@devopness/ui-react'
-
+import { Link as DevopnessLink } from '@devopness/ui-react'
 import { ReachRouterLink } from './styled'
 
 /**

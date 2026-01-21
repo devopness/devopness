@@ -1,6 +1,8 @@
+'use client'
+
 import { SdkModels } from '@devopness/sdk-js'
 import type { DropdownOption } from '@devopness/ui-react'
-import type { NavigateOptions, NavigateFn } from '@reach/router'
+import type { NavigateFn, NavigateOptions } from '@reach/router'
 import { navigate } from '@reach/router'
 import path from 'path'
 
@@ -17,8 +19,8 @@ import type {
 } from 'src/constants/resourceTypes'
 import {
   environmentResourceTypePluralOptions,
-  resourceTypePluralToHumanReadablePlural,
   formatResourceTypePluralToSingular,
+  resourceTypePluralToHumanReadablePlural,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -630,20 +632,20 @@ function getResourceIdFromParams(
   return undefined
 }
 
-export type { BreadcrumbGenerator, Route, BreadcrumbsStyleType }
+export type { BreadcrumbGenerator, BreadcrumbsStyleType, Route }
 
 export {
   breadcrumbFetchOptions,
-  navigateTo,
-  getProfileBreadcrumb,
   getCrumbConfigurationOption,
-  navigationModuleOptions,
-  getStaticData,
   getEnvironmentIdFromParams,
+  getLinkedResourceLabel,
   getPipelineIdFromParams,
   getPipelineStepIdFromParams,
-  getVariableIdFromParams,
-  getResourceTypeToBeLinked,
-  getLinkedResourceLabel,
+  getProfileBreadcrumb,
   getResourceIdFromParams,
+  getResourceTypeToBeLinked,
+  getStaticData,
+  getVariableIdFromParams,
+  navigateTo,
+  navigationModuleOptions,
 }

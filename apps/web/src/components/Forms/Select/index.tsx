@@ -1,27 +1,27 @@
+'use client'
+
+import { ErrorMessage } from '@devopness/ui-react'
 import React, { useCallback, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 import type {
-  Props as SelectProps,
   GroupBase,
   SelectComponentsConfig,
+  Props as SelectProps,
   StylesConfig,
 } from 'react-select'
 import { createFilter } from 'react-select'
-
-import { ErrorMessage } from '@devopness/ui-react'
-
-import {
-  Option,
-  SingleValue,
-  DropdownIndicator,
-  LoadingMessage,
-  NoOptionsMessage,
-  Placeholder,
-} from './CustomComponents'
-import { ReactSelect, Container, ReactCreatableSelect } from './styled'
 import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
+import {
+  DropdownIndicator,
+  LoadingMessage,
+  NoOptionsMessage,
+  Option,
+  Placeholder,
+  SingleValue,
+} from './CustomComponents'
+import { Container, ReactCreatableSelect, ReactSelect } from './styled'
 
 type OptionProps<T = unknown> = {
   icon?: Icon | Omit<string, Icon>

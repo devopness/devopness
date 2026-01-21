@@ -1,9 +1,11 @@
+'use client'
+
 import React, {
   createContext,
-  useContext,
-  useState,
-  useMemo,
   useCallback,
+  useContext,
+  useMemo,
+  useState,
 } from 'react'
 
 import type { Route } from 'src/hooks/breadcrumb'

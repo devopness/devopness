@@ -1,3 +1,5 @@
+'use client'
+
 import React, { Fragment, useMemo } from 'react'
 
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
@@ -7,6 +9,8 @@ import { navigate, useNavigate } from '@reach/router'
 import { types } from 'util'
 
 import { Popover } from '@devopness/ui-react'
+import { useRouter } from 'next/router'
+import DevopnessLink from 'src/app/_components/NavigationLink'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
@@ -31,6 +35,7 @@ import {
 const SUBMENU_ICON_SIZE = 18
 
 enum SubMenuButtonType {
+  AppRouterLink = 'appRouterLink',
   NavigationLink = 'link',
   Dialog = 'dialog',
   Dropdown = 'dropdown',
@@ -136,6 +141,10 @@ type SubMenuProps = {
    */
   helpLink: string
   helpCenter?: HelpCenter
+  /**
+   * Extended compatibility with Next.js App Router
+   */
+  usingNextJS?: boolean
 } & SubmenuButtonsProps
 
 function GenericSubmenuButton({
@@ -227,6 +236,57 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
     }
 
     switch (typeAction) {
+      case 'appRouterLink':
+        return (
+          <ConditionalWrapper
+            condition={!!tooltipValue}
+            wrapper={(children) => (
+              <Tooltip
+                title={tooltipValue!}
+                style={{
+                  marginLeft: '15px',
+                }}
+              >
+                {children}
+              </Tooltip>
+            )}
+          >
+            <WrapperDiv
+              cursor={restProps.disabled ? 'not-allowed' : 'auto'}
+              $padding={tooltipValue ? 'auto' : '0 0 0 15px'}
+            >
+              <ConditionalWrapper
+                condition={!restProps.disabled}
+                wrapper={(children) => (
+                  <DevopnessLink
+                    to={redirectUrl}
+                    style={{
+                      display: 'block',
+                      marginRight: 'auto',
+                    }}
+                    hideUnderline
+                    target={target}
+                    hideExternalUrlIcon
+                    hideUnderlineOnHover
+                  >
+                    {children}
+                  </DevopnessLink>
+                )}
+              >
+                <Button
+                  id={`button_submenu_${index}`}
+                  key={`button_submenu_${index}`}
+                  noMargin
+                  typeSize="medium"
+                  noPointerEvents={!!tooltipValue}
+                  {...restProps}
+                >
+                  {label}
+                </Button>
+              </ConditionalWrapper>
+            </WrapperDiv>
+          </ConditionalWrapper>
+        )
       case 'dropdown':
         return (
           <WrapperDiv
@@ -683,11 +743,28 @@ function ThreeDots() {
   )
 }
 
+function handleDynamicNavigate(usingNextJS?: boolean) {
+  if (!usingNextJS) {
+    const navigateHandler = useNavigate()
+
+    return navigateHandler
+  }
+
+  const navigateHandler = () => {
+    const router = useRouter()
+
+    return router.push
+  }
+
+  return navigateHandler
+}
+
 function SubMenu({
   navigateCrumbs,
   navigateButtons: deprecatedNavigateButtons,
   helpCenter,
   helpLink,
+  usingNextJS,
   ...buttonGroupsProps
 }: SubMenuProps) {
   const [
@@ -695,7 +772,7 @@ function SubMenu({
     setAnchorEl,
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
-  const navigate = useNavigate()
+  const navigate = handleDynamicNavigate(usingNextJS)
   const helpLinkWithoutQueryParams = helpLink.split('?')[0]
 
   const handleClick = () => {

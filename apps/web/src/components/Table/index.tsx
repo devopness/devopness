@@ -1,3 +1,5 @@
+'use client'
+
 import type { ReactElement } from 'react'
 import React, { Fragment, useEffect, useRef, useState } from 'react'
 import type {
@@ -19,7 +21,7 @@ import {
 } from './styled'
 
 type TableProps<T extends object = {}> = TableOptions<T> &
-  Pick<BaseTableProps, 'headerColor' | '$alignEndLastColumn'>
+  Pick<BaseTableProps, '$headerColor' | '$alignEndLastColumn'>
 function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
   const [
     dataTable,
@@ -75,9 +77,9 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
     >
       <BaseTable
         $smallContainer={props.smallContainer}
-        disabledTable={props?.disabledTable}
-        thMaxWidth={props?.headerMaxWidth}
-        headerColor={props?.headerColor}
+        $disabledTable={props?.disabledTable}
+        $thMaxWidth={props?.headerMaxWidth}
+        $headerColor={props?.headerColor}
         $alignEndLastColumn={props?.alignEndLastColumn ?? true}
         {...tableInstance.getTableProps()}
       >
@@ -136,7 +138,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
                   $alignEndLastColumn={props?.alignEndLastColumn ?? true}
                   $numberOfColumns={tableInstance.visibleColumns.length}
                   $fixedLineEnabled={row.original?.fixedLine?.activated}
-                  tdMaxWidth={props?.cellMaxWidth}
+                  $tdMaxWidth={props?.cellMaxWidth}
                   $disabledRow={row.original?.disabled || props.disabledTable}
                   className={isIndentedSubrow ? 'indented' : ''}
                   {...restOfRowProps}
