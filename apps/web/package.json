@@ -142,7 +142,7 @@
     "svgo": "^4.0.0",
     "ts-jest": "^29.4.6",
     "typescript": "~5.9.2",
-    "typescript-eslint": "^8.53.0",
+    "typescript-eslint": "^8.53.1",
     "url": "^0.11.4",
     "util": "^0.12.5"
   },
