@@ -1,7 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 
-import type { BreadcrumbGenerator } from '.'
-import { navigateTo } from '.'
+import { SubMenuButtonType } from 'src/components/SubMenu'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToColor,
@@ -9,6 +8,8 @@ import {
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
+import type { BreadcrumbGenerator } from '.'
+import { navigateTo } from '.'
 
 const icon = {
   name: resourceTypeToIcon['api-token'],
@@ -267,9 +268,16 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenu: {
-          add: true,
-        },
+        submenuButtons: [
+          {
+            label: 'add personal access token',
+            buttonType: 'Default',
+            typeAction: SubMenuButtonType.AppRouterLink,
+            url: '/profile/personal-access-tokens/add',
+            isExternalUrl: false,
+            target: '_self',
+          },
+        ],
       },
     }),
   },
@@ -287,17 +295,15 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: navigateTo(
-              joinPaths([
-                location.pathname as '/profile/personal-access-tokens/add',
-                '../',
-              ])
-            ),
+            onClick: () => {},
             list: [],
+            usingNextJS: true,
+            navigationPath: '/profile/personal-access-tokens',
           },
         ],
         subcrumbs: [
           {
+            usingNextJS: true,
             label: `All ${label.personalAccessTokens}`,
             list: [],
             link: {
@@ -323,18 +329,15 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
+            usingNextJS: true,
             label: label.personalAccessTokens,
+            navigationPath: '/profile/personal-access-tokens',
             badge: {
               icon: true,
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: navigateTo(
-              joinPaths([
-                location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId',
-                '../',
-              ])
-            ),
+            onClick: () => {},
             list: [],
           },
         ],
@@ -343,13 +346,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: userToken?.name ?? tokenName,
             list: [
               {
+                usingNextJS: true,
                 label: `All ${label.personalAccessTokens}`,
-                onClick: navigateTo(
-                  joinPaths([
-                    location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId',
-                    '../',
-                  ])
-                ),
+                url: '/profile/personal-access-tokens',
+                onClick: () => {},
               },
               {
                 label: `Add ${label.personalAccessToken}`,

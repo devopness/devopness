@@ -1,16 +1,15 @@
-import { memo, useCallback, useEffect, useState } from 'react'
+'use client'
 
 import type { DropdownOption } from '@devopness/ui-react'
-import { ArrowHead, Dropdown } from '@devopness/ui-react'
+import { ArrowHead, Dropdown, Tooltip } from '@devopness/ui-react'
 import type { Variants } from 'framer-motion'
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
-
-import type { RenderedCrumbProps } from '..'
-
-import { Tooltip } from '@devopness/ui-react'
+import { useRouter } from 'next/navigation'
+import { memo, useCallback, useEffect, useState } from 'react'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
+import type { RenderedCrumbProps } from '..'
 import {
   Container,
   ContentBadge,
@@ -48,8 +47,14 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
     setIsOpenedDropdown,
   ] = useState<boolean>(false)
   const isPresent = useIsPresent()
+  const routerNavigation = useRouter().push
 
   const handleClick = () => {
+    if (!!crumbValue?.usingNextJS && !!crumbValue?.navigationPath) {
+      routerNavigation(crumbValue.navigationPath)
+      return
+    }
+
     crumbValue.onClick()
   }
 

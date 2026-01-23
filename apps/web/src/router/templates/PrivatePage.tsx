@@ -228,7 +228,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           }}
         />
         <AvatarContainer>
-          <Avatar />
+          <Avatar usingLegacyWebapp />
         </AvatarContainer>
         <Header
           currentCrumb={
@@ -239,6 +239,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           colorTheme={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
         />
         <Submenu
+          usingLegacyWebapp
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
           navigateButtons={currentBreadcrumb.meta.submenuButtons}
           deploy={{

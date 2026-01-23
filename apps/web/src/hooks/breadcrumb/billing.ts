@@ -60,8 +60,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...staticData.sharedBreadcrumbs,
           {
             label: 'Billing',
-            onClick: () => navigate(staticData.navigateBasePath),
+            onClick: () => {},
             list: [],
+            usingNextJS: true,
+            navigationPath: staticData.navigateBasePath,
             badge: {
               icon: true,
               name: 'group',

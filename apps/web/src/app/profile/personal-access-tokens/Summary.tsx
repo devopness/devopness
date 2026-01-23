@@ -1,28 +1,29 @@
-import { useMemo } from 'react'
+'use client'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor, LoadStarship } from '@devopness/ui-react'
-import { navigate } from '@reach/router'
-
-import { EmptyTokenState } from '../EmptyTokenState'
-import { Status } from '../TokenStatus'
-import NavigationLink from 'src/components/NavigationLink'
+import { useRouter } from 'next/navigation'
+import { useMemo } from 'react'
+import NavigationLink from 'src/app/_components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import usePagination from 'src/hooks/usePagination'
+import { EmptyTokenState } from 'src/pages/Profile/Tokens/EmptyTokenState'
+import { Status } from 'src/pages/Profile/Tokens/TokenStatus'
 import { useUserTokens } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
-function Summary() {
+function PersonalAccessTokensSummary() {
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
 
   const resourceType = getResourceTypePluralFromUrl(location.pathname)
+  const navigate = useRouter().push
 
   const {
     data: tokens,
@@ -48,7 +49,11 @@ function Summary() {
             : '-'
 
         const formattedName = (
-          <NavigationLink to={`/profile/personal-access-tokens/${token.id}`}>
+          <NavigationLink
+            to={`/profile/personal-access-tokens/${token.id}`}
+            target="_self"
+            hideExternalUrlIcon
+          >
             {token.name}
           </NavigationLink>
         )
@@ -146,4 +151,4 @@ function Summary() {
   )
 }
 
-export { Summary }
+export { PersonalAccessTokensSummary }

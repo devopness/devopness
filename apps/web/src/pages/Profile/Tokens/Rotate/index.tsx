@@ -2,7 +2,8 @@ import { Container, Steppers, Text } from '@components/Forms'
 import type { StepperDataProps } from '@components/Forms/Steppers'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { Alert, Button, CopyToClipboard, Label } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@reach/router'
+import { useParams } from '@reach/router'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import type { RouteParams } from 'src/constants/routes'
@@ -24,7 +25,7 @@ function RotateTokenForm() {
     personalAccessTokenId: string
   }
 
-  const navigate = useNavigate()
+  const routerNavigation = useRouter().push
   const { triggerNotification } = useNotifications()
 
   const [
@@ -71,7 +72,7 @@ function RotateTokenForm() {
   }
 
   const navigateToTokens = () => {
-    navigate('/profile/personal-access-tokens')
+    routerNavigation('/profile/personal-access-tokens')
   }
 
   const steppers: StepperDataProps<TokenFormProps>[] = [

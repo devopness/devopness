@@ -1,16 +1,16 @@
 import { useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useNavigate } from '@reach/router'
 
-import { TokenReveal } from '../TokenReveal'
-import { FormStep } from './FormStep'
+import { useRouter } from 'next/navigation'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useUserToken } from 'src/services/hooks/user'
+import { TokenReveal } from '../TokenReveal'
+import { FormStep } from './FormStep'
 
 interface NewTokenFormProps {
   name: string
@@ -18,7 +18,7 @@ interface NewTokenFormProps {
 }
 
 function NewTokenForm() {
-  const navigate = useNavigate()
+  const routerNavigation = useRouter().push
   const { triggerNotification } = useNotifications()
 
   const [
@@ -61,7 +61,7 @@ function NewTokenForm() {
   }
 
   const navigateToTokens = () => {
-    navigate('/profile/personal-access-tokens')
+    routerNavigation('/profile/personal-access-tokens')
   }
 
   const steppers: StepperDataProps<NewTokenFormProps>[] = [

@@ -8,19 +8,19 @@ import useLocation from 'src/hooks/useLocation'
 import { useAuth } from 'src/services/clerk/auth'
 import { ContentAvatar, InitialLetter } from './styled'
 
-function handleDynamicNavigator(usingNextJS?: boolean) {
-  if (!usingNextJS) {
+function handleDynamicNavigator(usingLegacyWebapp: boolean) {
+  if (usingLegacyWebapp) {
     return useLocation().navigate
   }
 
   return useRouter().push
 }
 
-function Avatar({ usingNextJS }: { usingNextJS?: boolean }) {
+function Avatar({ usingLegacyWebapp }: { usingLegacyWebapp: boolean }) {
   const { user, logout } = useAuth()
 
-  const navigate = handleDynamicNavigator(usingNextJS)
-  const routerNavigation = handleDynamicNavigator(true)
+  const navigate = handleDynamicNavigator(usingLegacyWebapp)
+  const routerNavigation = handleDynamicNavigator(false)
 
   const options: DropdownOption[] = [
     {
@@ -58,7 +58,7 @@ function Avatar({ usingNextJS }: { usingNextJS?: boolean }) {
         color: 'black',
       },
       label: 'Personal Access Tokens',
-      onClick: () => navigate('/profile/personal-access-tokens'),
+      onClick: () => routerNavigation('/profile/personal-access-tokens'),
       url: '/profile/personal-access-tokens',
       linkProps: {
         hideExternalUrlIcon: true,

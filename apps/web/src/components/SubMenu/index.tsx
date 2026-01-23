@@ -144,7 +144,7 @@ type SubMenuProps = {
   /**
    * Extended compatibility with Next.js App Router
    */
-  usingNextJS?: boolean
+  usingLegacyWebapp: boolean
 } & SubmenuButtonsProps
 
 function GenericSubmenuButton({
@@ -743,8 +743,8 @@ function ThreeDots() {
   )
 }
 
-function handleDynamicNavigate(usingNextJS?: boolean) {
-  if (!usingNextJS) {
+function handleDynamicNavigate(usingLegacyWebapp: boolean) {
+  if (usingLegacyWebapp) {
     const navigateHandler = useNavigate()
 
     return navigateHandler
@@ -764,7 +764,7 @@ function SubMenu({
   navigateButtons: deprecatedNavigateButtons,
   helpCenter,
   helpLink,
-  usingNextJS,
+  usingLegacyWebapp,
   ...buttonGroupsProps
 }: SubMenuProps) {
   const [
@@ -772,7 +772,7 @@ function SubMenu({
     setAnchorEl,
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
-  const navigate = handleDynamicNavigate(usingNextJS)
+  const navigate = handleDynamicNavigate(usingLegacyWebapp)
   const helpLinkWithoutQueryParams = helpLink.split('?')[0]
 
   const handleClick = () => {

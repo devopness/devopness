@@ -3,8 +3,9 @@ import { FormProvider, useForm } from 'react-hook-form'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { getColor } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@reach/router'
+import { useParams } from '@reach/router'
 
+import { useRouter } from 'next/navigation'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
@@ -23,8 +24,8 @@ function RevokeTokenForm() {
     personalAccessTokenId: string
   }
 
-  const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
+  const routerNavigation = useRouter().push
 
   const [
     formError,
@@ -60,7 +61,7 @@ function RevokeTokenForm() {
   }
 
   const navigateToTokens = () => {
-    navigate('/profile/personal-access-tokens')
+    routerNavigation('/profile/personal-access-tokens')
   }
 
   const steppers: StepperDataProps<TokenFormProps>[] = [

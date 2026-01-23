@@ -230,7 +230,7 @@ export default function PrivatePageLayout({
           }}
         />
         <AvatarContainer>
-          <Avatar usingNextJS />
+          <Avatar usingLegacyWebapp={false} />
         </AvatarContainer>
         <Header
           currentCrumb={
@@ -241,7 +241,7 @@ export default function PrivatePageLayout({
           colorTheme={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
         />
         <Submenu
-          usingNextJS
+          usingLegacyWebapp={false}
           navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
           navigateButtons={currentBreadcrumb.meta.submenuButtons}
           deploy={{
