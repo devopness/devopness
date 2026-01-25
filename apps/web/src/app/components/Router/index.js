@@ -38,7 +38,6 @@ import { Networks } from 'src/pages/Networks'
 import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
-import { BillingPlans } from 'src/pages/Profile/BillingAndPlans/Plans'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import { ProfileTokens } from 'src/pages/Profile/Tokens'
 import Projects from 'src/pages/Projects'
@@ -273,16 +272,6 @@ function Router() {
             as={PublicWrapper}
             path="profile"
           >
-            <RouteWrapper
-              path="billing/plans"
-              Component={BillingPlans.Summary}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-
             <RouteWrapper
               path="personal-access-tokens/add"
               Component={ProfileTokens.New}

@@ -22,14 +22,14 @@ const CardsGrid = styled.div`
   }
 `
 
-const CardContainer = styled.div<{ isRecommended?: boolean }>`
+const CardContainer = styled.div<{ $isRecommended?: boolean }>`
   position: relative;
   display: flex;
   flex-direction: column;
   border-radius: 12px;
   border: 1px solid
     ${(props) =>
-      props.isRecommended ? getColor('purple.800') : getColor('gray.300')};
+      props.$isRecommended ? getColor('purple.800') : getColor('gray.300')};
   background: ${getColor('white')};
   padding: 32px 20px 24px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -37,7 +37,8 @@ const CardContainer = styled.div<{ isRecommended?: boolean }>`
   font-family: ${getFont('roboto')};
 
   ${(props) =>
-    props.isRecommended && `box-shadow: 0 0 0 2px ${getColor('purple.800')}33;`}
+    props.$isRecommended &&
+    `box-shadow: 0 0 0 2px ${getColor('purple.800')}33;`}
 `
 
 const RecommendedBadge = styled.div`
@@ -210,14 +211,14 @@ const FeatureItem = styled.li`
   }
 `
 
-const StyledButton = styled(Button)<{ isRecommended?: boolean }>`
+const StyledButton = styled(Button)<{ $isRecommended?: boolean }>`
   width: 100%;
   padding-top: 1.25rem !important;
   padding-bottom: 1.25rem !important;
   transition: all 200ms;
   text-transform: none;
   color: ${(props) =>
-    props.isRecommended ? getColor('white') : getColor('blue.950')};
+    props.$isRecommended ? getColor('white') : getColor('blue.950')};
   margin: 0 auto !important;
 
   span {
@@ -226,32 +227,32 @@ const StyledButton = styled(Button)<{ isRecommended?: boolean }>`
     font-weight: 400;
     text-transform: none;
     color: ${(props) =>
-      props.isRecommended ? getColor('white') : getColor('blue.950')};
+      props.$isRecommended ? getColor('white') : getColor('blue.950')};
   }
 `
 
 export {
-  CardsGrid,
   CardContainer,
-  RecommendedBadge,
-  HeaderBlock,
-  Title,
-  Description,
-  Spacer,
-  PriceAndDropdownBlock,
-  PriceRow,
-  PriceInline,
-  Price,
-  Dollar,
+  CardsGrid,
+  CtaWrapper,
   Cycle,
+  Description,
+  Dollar,
   DropdownArea,
   DropdownWrapper,
-  Select,
-  ReadOnlyValue,
-  SelectArrow,
-  CtaWrapper,
-  FeaturesContainer,
-  FeatureList,
   FeatureItem,
+  FeatureList,
+  FeaturesContainer,
+  HeaderBlock,
+  Price,
+  PriceAndDropdownBlock,
+  PriceInline,
+  PriceRow,
+  ReadOnlyValue,
+  RecommendedBadge,
+  Select,
+  SelectArrow,
+  Spacer,
   StyledButton,
+  Title,
 }

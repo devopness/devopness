@@ -4,7 +4,7 @@ import { initializePaddle } from '@paddle/paddle-js'
 import { navigate } from '@reach/router'
 import React, { useEffect, useState } from 'react'
 import { useUser } from 'src/services/hooks/user/user'
-import type { BillingProductWithFeatures } from '../Summary'
+import type { BillingProductWithFeatures } from '../BillingPlansSummary'
 import {
   CardContainer,
   CardsGrid,
@@ -139,8 +139,8 @@ function Card({
 
   useEffect(() => {
     initializePaddle({
-      environment: process.env.PADDLE_ENVIRONMENT as Environments,
-      token: process.env.PADDLE_CLIENT_SIDE_TOKEN,
+      environment: process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT as Environments,
+      token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_SIDE_TOKEN,
       checkout: {
         settings: {
           allowLogout: false,
@@ -184,7 +184,7 @@ function Card({
   }
 
   return (
-    <CardContainer isRecommended={isRecommended}>
+    <CardContainer $isRecommended={isRecommended}>
       {isRecommended && <RecommendedBadge>Most Popular</RecommendedBadge>}
 
       <HeaderBlock>
@@ -216,7 +216,7 @@ function Card({
             isRecommended ? getColor('purple.800') : getColor('white')
           }
           borderColor={getColor('purple.800')}
-          isRecommended={isRecommended}
+          $isRecommended={isRecommended}
           onClick={handleCheckout}
         >
           <span>Choose Plan</span>

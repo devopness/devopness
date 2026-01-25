@@ -1,5 +1,6 @@
 'use client'
 
+import NextLink from 'next/link'
 import React, { Fragment, useMemo } from 'react'
 
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
@@ -10,7 +11,6 @@ import { types } from 'util'
 
 import { Popover } from '@devopness/ui-react'
 import { useRouter } from 'next/router'
-import DevopnessLink from 'src/app/_components/NavigationLink'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
@@ -258,19 +258,17 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
               <ConditionalWrapper
                 condition={!restProps.disabled}
                 wrapper={(children) => (
-                  <DevopnessLink
-                    to={redirectUrl}
+                  <NextLink
+                    href={redirectUrl as string}
                     style={{
                       display: 'block',
                       marginRight: 'auto',
+                      textDecoration: 'none',
                     }}
-                    hideUnderline
                     target={target}
-                    hideExternalUrlIcon
-                    hideUnderlineOnHover
                   >
                     {children}
-                  </DevopnessLink>
+                  </NextLink>
                 )}
               >
                 <Button
