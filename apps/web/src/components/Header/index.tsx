@@ -55,7 +55,7 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
           {label}
         </HeaderTitle>
       </ContainerTitle>
-      <Avatar usingLegacyWebapp />
+      <Avatar />
     </Container>
   )
 }

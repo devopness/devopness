@@ -1,14 +1,11 @@
 'use client'
 
+import { useStaticResourceType } from '@hooks/static'
+import { useParams, useRouter } from 'next/navigation'
+import path from 'path'
 import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
-
-import { useStaticResourceType } from '@hooks/static'
-import path from 'path'
-import { mutate } from 'swr'
-
-import { useParams, useRouter } from 'next/navigation'
 import Button from 'src/app/_components/Button'
 import LoadStarship from 'src/app/_components/LoadStarship'
 import BreadCrumbs from 'src/components/BreadCrumbs'
@@ -50,6 +47,7 @@ import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+import { mutate } from 'swr'
 
 interface PrivatePageProps {}
 
@@ -203,6 +201,10 @@ export default function PrivatePageLayout({
       .props?.location?.pathname
     Analytics.trackPageView(page)
 
+    return () => {}
+  }, [])
+
+  useEffect(() => {
     if (!user && !isValidating) {
       // If user data isn't available on the first try and no request is currently happening,
       // we ask SWR to re-fetch the data by passing the 'users/current' key.
@@ -210,7 +212,12 @@ export default function PrivatePageLayout({
       // tells SWR to try again to get the current user info.
       mutate('users/current')
     }
-  }, [])
+
+    return () => {}
+  }, [
+    user,
+    isValidating,
+  ])
 
   return (
     <GridPrivatePages>
@@ -230,7 +237,7 @@ export default function PrivatePageLayout({
           }}
         />
         <AvatarContainer>
-          <Avatar usingLegacyWebapp={false} />
+          <Avatar />
         </AvatarContainer>
         <Header
           currentCrumb={

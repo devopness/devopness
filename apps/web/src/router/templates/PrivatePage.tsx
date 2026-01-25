@@ -1,27 +1,10 @@
-import type { PropsWithChildren } from 'react'
-import React, { Suspense, useEffect } from 'react'
-import { ErrorBoundary } from 'react-error-boundary'
-
-import { LoadStarship, Button } from '@devopness/ui-react'
+import { Button, LoadStarship } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@reach/router'
 import path from 'path'
-import { mutate } from 'swr'
-
-import Header from '../../components/Header'
-import Avatar from '../wrappers/RouterNavigate/Avatar'
-import { BannerErrorBoundary } from './BannerErrorBoundary'
-import { BannerNotFound } from './BannerNotFound'
-import { BannerServerError } from './BannerServerError'
-import { BannerUpgradePlan } from './BannerUpgradePlan'
-import {
-  GridPrivatePages,
-  Nav,
-  PageContainer,
-  Footer,
-  Img,
-  AvatarContainer,
-} from './styled'
+import type { PropsWithChildren } from 'react'
+import { Suspense, useEffect } from 'react'
+import { ErrorBoundary } from 'react-error-boundary'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import { useHelpCenter } from 'src/components/HelpCenter'
@@ -48,6 +31,21 @@ import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+import { mutate } from 'swr'
+import Header from '../../components/Header'
+import Avatar from '../wrappers/RouterNavigate/Avatar'
+import { BannerErrorBoundary } from './BannerErrorBoundary'
+import { BannerNotFound } from './BannerNotFound'
+import { BannerServerError } from './BannerServerError'
+import { BannerUpgradePlan } from './BannerUpgradePlan'
+import {
+  AvatarContainer,
+  Footer,
+  GridPrivatePages,
+  Img,
+  Nav,
+  PageContainer,
+} from './styled'
 
 interface PrivatePageProps {}
 
@@ -228,7 +226,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           }}
         />
         <AvatarContainer>
-          <Avatar usingLegacyWebapp />
+          <Avatar />
         </AvatarContainer>
         <Header
           currentCrumb={

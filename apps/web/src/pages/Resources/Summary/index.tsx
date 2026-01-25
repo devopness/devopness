@@ -1,9 +1,42 @@
-import React, { useState, useMemo, useCallback } from 'react'
+'use client'
 
 import { Alert } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
-
+import { usePathname, useRouter } from 'next/navigation'
+import React, { useCallback, useMemo, useState } from 'react'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
+import { DetailsContent } from 'src/components/ViewDetails'
+import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
+import {
+  formatResourceTypePluralToHumanReadable,
+  formatResourceTypePluralToSingular,
+  resourceTypeHumanReadable as label,
+  resourceTypePluralToHumanReadablePlural,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
+import { getImageAssetURLFor } from 'src/helpers/assets'
+import { formatTextToSingular } from 'src/helpers/format'
+import { useNotifications } from 'src/hooks/notification'
+import { parseApiError } from 'src/hooks/useFormError'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
+import useLocation from 'src/hooks/useLocation'
+import usePagination from 'src/hooks/usePagination'
+import { useResourceList } from 'src/hooks/useResourceList'
+import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
+import { useUser } from 'src/services/hooks/user/user'
+import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations'
+import int from 'src/utils/int'
+import { joinPaths } from 'src/utils/joinPaths'
+import { removeOwnerSlugFromPath } from 'src/utils/removeOwnerSlugFromPath'
+import { getResourceName } from 'src/utils/resourceType'
+import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
+import { Redirect } from 'src/utils/router-redirect'
+import { textDefinitions } from 'src/utils/text-definitions'
+import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 import { EmptyPage, resourceTypePluralToDescription } from './emptyPage'
 import {
   EnvironmentTypeHumanReadable,
@@ -32,38 +65,6 @@ import {
   ResourceTeamInvitationStatus,
   ResourceVirtualHosts,
 } from './utils'
-import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
-import { DetailsContent } from 'src/components/ViewDetails'
-import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
-import {
-  resourceTypePluralToHumanReadablePlural,
-  formatResourceTypePluralToSingular,
-  formatResourceTypePluralToHumanReadable,
-  resourceTypeToIcon,
-  resourceTypeHumanReadable as label,
-} from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
-import { getImageAssetURLFor } from 'src/helpers/assets'
-import { formatTextToSingular } from 'src/helpers/format'
-import { useNotifications } from 'src/hooks/notification'
-import { parseApiError } from 'src/hooks/useFormError'
-import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
-import useLocation from 'src/hooks/useLocation'
-import usePagination from 'src/hooks/usePagination'
-import { useResourceList } from 'src/hooks/useResourceList'
-import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import { useUser } from 'src/services/hooks/user/user'
-import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations'
-import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
-import { removeOwnerSlugFromPath } from 'src/utils/removeOwnerSlugFromPath'
-import { getResourceName } from 'src/utils/resourceType'
-import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
-import { Redirect } from 'src/utils/router-redirect'
-import { textDefinitions } from 'src/utils/text-definitions'
-import { formatDateTime } from 'src/utils/timeFormatters'
-import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
@@ -107,10 +108,49 @@ type ResourcesSummaryProps = {
   resourceType?: string
 }
 
+/*
+ * Handles resource type extraction for legacy routes using Reach Router and
+ * new Next.js App Router.
+ * This function checks if the current route is a profile team invitations route
+ * and extracts the resource type accordingly.
+ */
+function handleLegacyResourceType(resourceType?: string) {
+  const currentPathname = usePathname()
+  const isProfileRoute = !!currentPathname?.startsWith('/profile')
+  const isProfileTeamInvitationsRoute =
+    isProfileRoute && resourceType === 'user-team-invitations'
+
+  if (!isProfileTeamInvitationsRoute) {
+    const legacyParameters = useParams<ResourcesSummaryPageParams>()
+
+    return legacyParameters
+  }
+
+  return { resourceType }
+}
+
+/*
+ * Handles navigation for legacy routes using Reach Router and new Next.js
+ * App Router using useRouter from 'next/navigation'.
+ * This function checks if the legacy route is being used and returns the
+ * appropriate navigation function.
+ */
+function handleLegacyRouteNavigation(usingLegacyRoute = true) {
+  if (!usingLegacyRoute) {
+    const { navigate } = useLocation()
+
+    return navigate
+  }
+
+  const appRouterNavigation = useRouter().push
+
+  return appRouterNavigation
+}
+
 function ResourcesSummary({
   resourceType: resourceTypeProp,
 }: ResourcesSummaryProps) {
-  const { navigate } = useLocation()
+  const navigate = handleLegacyRouteNavigation()
   const {
     resourceType: resourceTypeParam,
     projectId,
@@ -118,7 +158,7 @@ function ResourcesSummary({
     teamId,
     networkId,
     ownerSlug,
-  } = useParams<ResourcesSummaryPageParams>()
+  } = handleLegacyResourceType(resourceTypeProp)
   const { user } = useUser()
 
   const effectiveResourceType = resourceTypeProp ?? resourceTypeParam

@@ -313,14 +313,6 @@ function Router() {
               }
             />
 
-            {paths.profile.resources.summary.map((path) => (
-              <RouteWrapper
-                key={path}
-                path={path}
-                Component={Resources.Summary}
-                fallback={<ViewDetailsLoading />}
-              />
-            ))}
             <PrivateRouteWrapper
               as={PublicWrapper}
               path="source-providers"

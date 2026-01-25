@@ -4,23 +4,13 @@ import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
 import { useRouter } from 'next/navigation'
 import { memo } from 'react'
-import useLocation from 'src/hooks/useLocation'
 import { useAuth } from 'src/services/clerk/auth'
 import { ContentAvatar, InitialLetter } from './styled'
 
-function handleDynamicNavigator(usingLegacyWebapp: boolean) {
-  if (usingLegacyWebapp) {
-    return useLocation().navigate
-  }
-
-  return useRouter().push
-}
-
-function Avatar({ usingLegacyWebapp }: { usingLegacyWebapp: boolean }) {
+function Avatar() {
   const { user, logout } = useAuth()
 
-  const navigate = handleDynamicNavigator(usingLegacyWebapp)
-  const routerNavigation = handleDynamicNavigator(false)
+  const routerNavigation = useRouter().push
 
   const options: DropdownOption[] = [
     {
@@ -30,7 +20,7 @@ function Avatar({ usingLegacyWebapp }: { usingLegacyWebapp: boolean }) {
         color: 'black',
       },
       label: 'Teams Invitations',
-      onClick: () => navigate('/profile/teams/invitations'),
+      onClick: () => routerNavigation('/profile/teams/invitations'),
       url: '/profile/teams/invitations',
       linkProps: {
         hideExternalUrlIcon: true,
