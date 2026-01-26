@@ -22,7 +22,7 @@
         "dotenv-cli": "^11.0.0",
         "framer-motion": "^12.29.0",
         "ip-bigint": "^8.2.2",
-        "is-cidr": "^6.0.0",
+        "is-cidr": "^6.0.2",
         "lodash": "^4.17.23",
         "material-ui-popup-state": "^5.3.6",
         "moment": "^2.29.4",
@@ -2450,7 +2450,7 @@
 
     "is-ci": ["is-ci@2.0.0", "", { "dependencies": { "ci-info": "^2.0.0" }, "bin": { "is-ci": "bin.js" } }, "sha512-YfJT7rkpQB0updsdHLGWrvhBJfcfzNNawYDNIyQXJz0IViGf75O8EBPKSdvw2rF+LGCsX4FZ8tcr3b19LcZq4w=="],
 
-    "is-cidr": ["is-cidr@6.0.1", "", { "dependencies": { "cidr-regex": "5.0.1" } }, "sha512-JIJlvXodfsoWFAvvjB7Elqu8qQcys2SZjkIJCLdk4XherUqZ6+zH7WIpXkp4B3ZxMH0Fz7zIsZwyvs6JfM0csw=="],
+    "is-cidr": ["is-cidr@6.0.2", "", { "dependencies": { "cidr-regex": "^5.0.1" } }, "sha512-a4SY0KixgRXn67zSCooPNO4YRHZd1z6BIxrEBQUVNPteeajzrJLhZKnn81GVQO51uiCljTtGY+J3o6O3/DZpzg=="],
 
     "is-core-module": ["is-core-module@2.16.1", "", { "dependencies": { "hasown": "^2.0.2" } }, "sha512-UfoeMA6fIJ8wTYFEUjelnaGI67v6+N7qXJEvQuIGa99l4xsCruSYOVSQ0uPANn4dAzm8lkYPaKLrrijLq7x23w=="],
 
