@@ -26,6 +26,7 @@
     "fix:prettier": "prettier --write",
     "format:eslint": "bun run fix:eslint src/**/*.ts src/**/*.tsx 'src/**/*.ts' 'src/**/*.tsx'",
     "format:prettier": "bun run fix:prettier src/**/*.ts src/**/*.tsx 'src/**/*.ts' 'src/**/*.tsx'",
+    "inspect:mcp": "npx -y @modelcontextprotocol/inspector",
     "reset:next": "rm -rf ./build .next",
     "serve": "serve -s ./public -l 9000",
     "start:parcel": "bun run check:env && parcel src/assets/index.html -p 9000 --dist-dir public --log-level verbose --open",

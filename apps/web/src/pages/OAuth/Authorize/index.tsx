@@ -1,17 +1,17 @@
-import { useState, useEffect, useMemo } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
+'use client'
 
 import { useLocation } from '@reach/router'
-
-import { RedirectStep } from './RedirectStep'
+import { useEffect, useMemo, useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { BannerErrorBoundary as NotFound } from 'src/router/templates/BannerErrorBoundary'
 import { useAuth } from 'src/services/clerk/auth'
+import { RedirectStep } from './RedirectStep'
 
 type OauthAuthorizeFormData = {}
 
-const DEVOPNESS_URL_API = process.env.DEVOPNESS_URL_API
+const DEVOPNESS_URL_API = process.env.NEXT_PUBLIC_DEVOPNESS_URL_API
 const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize`
 
 function Authorize() {
@@ -90,7 +90,15 @@ function Authorize() {
 
     try {
       setIsLoading(true)
-      if (!token) {
+      let currentToken: string | null = token
+
+      // In case the token is not yet set in the devopnessApi service,
+      // try to get it the auth source again
+      if (!currentToken) {
+        currentToken = await useAuth().getToken()
+      }
+
+      if (!currentToken) {
         setError(true)
         return
       }
@@ -110,7 +118,7 @@ function Authorize() {
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${currentToken}`,
         },
       })
 
