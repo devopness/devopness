@@ -62,7 +62,7 @@ function Avatar() {
         color: 'black',
       },
       label: 'Join our Discord',
-      url: process.env.DEVOPNESS_URL_COMMUNITY_DISCORD,
+      url: process.env.NEXT_PUBLIC_DEVOPNESS_URL_COMMUNITY_DISCORD,
       linkProps: {
         color: 'black',
         style: {

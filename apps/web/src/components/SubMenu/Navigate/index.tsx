@@ -9,12 +9,13 @@ import {
   IconComponent as Icon,
   Tooltip,
   getColor,
+  getFont,
 } from '@devopness/ui-react'
 import type { PopoverOrigin } from '@material-ui/core'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
+import NextLink from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import DevopnessLink from 'src/app/_components/NavigationLink'
 import NavigationLink from 'src/components/NavigationLink'
 import { NavigateContent, NavigateIcon, NavigateText } from './styled'
 
@@ -84,19 +85,16 @@ function LegacyCompatibleLink({
   }
 
   return (
-    <DevopnessLink
-      to={navigateOption.link.url}
-      target="_self"
-      hideExternalUrlIcon
-      hideUnderline
-      hideUnderlineOnHover
+    <NextLink
+      href={navigateOption.link.url}
       style={{
         fontSize: '14px',
         color: getColor('blue.950'),
+        fontFamily: getFont('roboto'),
       }}
     >
       {navigateOption.label}
-    </DevopnessLink>
+    </NextLink>
   )
 }
 

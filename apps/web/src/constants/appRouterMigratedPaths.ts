@@ -12,6 +12,7 @@ const migratedPaths = [
   '/profile/billing/',
   '/profile/billing/plans/',
   '/profile/personal-access-tokens/',
+  '/profile/personal-access-tokens/add',
   '/profile/teams/invitations/',
 ]
 

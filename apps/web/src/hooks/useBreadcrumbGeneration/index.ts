@@ -4,7 +4,7 @@ import { useStaticResourceType } from '@hooks/static'
 import type { NavigateFn } from '@reach/router'
 import { useNavigate } from '@reach/router'
 import startCase from 'lodash/startCase'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useMemo } from 'react'
 import type {
   DevopnessResourceTypePlural,
@@ -183,6 +183,7 @@ type UseBreadcrumbCoreProps = {
   isProjectOwner: boolean
   navigate: NavigateFn
   windowInstance: Window
+  pathname?: string
 }
 
 /**
@@ -208,10 +209,10 @@ function useBreadcrumbCore({
   // which cannot be mocked in recent versions of jsdom (see: https://github.com/jsdom/jsdom/issues/3492).
   // This adjustment was necessary to ensure the hook could be reliably tested without environment hacks.
   windowInstance,
+  pathname,
 }: UseBreadcrumbCoreProps) {
-  const resourceTypePlural = getResourceTypePluralFromUrl(
-    windowInstance.location.pathname
-  )
+  const currentPathname = pathname ?? windowInstance.location.pathname
+  const resourceTypePlural = getResourceTypePluralFromUrl(currentPathname)
 
   const staticData = getStaticData({
     resourceTypePlural,
@@ -223,6 +224,7 @@ function useBreadcrumbCore({
         'user-team-invitations',
         'billings',
       ].includes(resourceTypePlural!) || isProjectOwner,
+    pathname: currentPathname,
   })
 
   const resourceTypeFromUrlMapped =
@@ -237,7 +239,7 @@ function useBreadcrumbCore({
       : 'Resource'
 
   const currentBreadcrumb = BREADCRUMBS.find(({ regex: route }) =>
-    windowInstance.location.pathname.match(route)
+    currentPathname.match(route)
   )
   /**
    * Converts the last segment of the URL path into a human-readable operation name.
@@ -258,11 +260,8 @@ function useBreadcrumbCore({
    * 7. ?? 'Operation' - Falls back to "Operation" if the path is empty/undefined
    */
   const resourceOperationFromUrl = startCase(
-    windowInstance.location.pathname
-      .split('/')
-      .filter(Boolean)
-      .at(-1)
-      ?.replaceAll('-', ' ') ?? 'Operation'
+    currentPathname.split('/').filter(Boolean).at(-1)?.replaceAll('-', ' ') ??
+      'Operation'
   )
   const resourceOperation =
     pipeline?.operation_human_readable ?? resourceOperationFromUrl
@@ -477,6 +476,7 @@ const useAppRouterBreadcrumbGeneration = () => {
   const { profile } = useProfile({
     revalidateOnFocus: false,
   })
+  const pathname = usePathname()
 
   const filterParams = (
     params: Params | null,
@@ -539,8 +539,11 @@ const useAppRouterBreadcrumbGeneration = () => {
     subResourceType = params.resourceType
   }
 
-  useActionBreadcrumb(params || {})
-  useDeploymentBreadcrumb(params || {})
+  useActionBreadcrumb({ ...(params || {}), pathname: pathname ?? undefined })
+  useDeploymentBreadcrumb({
+    ...(params || {}),
+    pathname: pathname ?? undefined,
+  })
   useSubnetBreadcrumb(
     filterParams(params, {
       collection: 'environments',
@@ -552,7 +555,10 @@ const useAppRouterBreadcrumbGeneration = () => {
       subResourceType: subResourceType,
     }),
     profile,
-    location
+    {
+      ...location,
+      pathname: pathname ?? location.pathname,
+    }
   )
 
   return null
@@ -586,6 +592,8 @@ function useAppRouterBreadcrumb() {
     params
   )
 
+  const pathname = usePathname()
+
   const { data: project } = useProject(projectId, breadcrumbFetchOptions)
   const { data: projectToken } = useProjectAPIToken(projectId, tokenId)
   const { data: userToken } = useUserToken(personalAccessTokenId)
@@ -602,7 +610,7 @@ function useAppRouterBreadcrumb() {
   // the portal link, so polling helps guarantee the UI receives the latest URL without the user having to refresh the page.
   const { data: userUrls } = useUserUrls({
     shouldFetch: USER_URLS_PATHS.map((expected) =>
-      comparePaths(expected, location.pathname)
+      comparePaths(expected, pathname ?? location.pathname)
     ).some(Boolean),
     options: {
       refreshInterval: 5000,
@@ -641,7 +649,9 @@ function useAppRouterBreadcrumb() {
     ),
     options: breadcrumbFetchOptions,
   })
-  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+  const resourceTypePlural = getResourceTypePluralFromUrl(
+    pathname ?? location.pathname
+  )
   const resourceTypePluralFromUrl =
     isDefined(resourceTypePlural) &&
     isObjectKeyValidator(SUBRESOURCE_MAPPER)(resourceTypePlural)
@@ -649,7 +659,7 @@ function useAppRouterBreadcrumb() {
       : resourceTypePlural
   const resourceIdFromUrl = getResourceIdFromUrl(
     resourceTypePluralFromUrl,
-    location.pathname
+    pathname ?? location.pathname
   )
   const resources = useResource({
     resourceTypePlural: resourceTypePluralFromUrl,
@@ -692,6 +702,7 @@ function useAppRouterBreadcrumb() {
     navigate,
     supportedOperations,
     windowInstance: window,
+    pathname: pathname ?? undefined,
   })
   return result
 }

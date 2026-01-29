@@ -2,13 +2,6 @@ import { useEffect } from 'react'
 
 import type { SdkModels } from '@devopness/sdk-js'
 
-import {
-  breadcrumbFetchOptions,
-  getProfileBreadcrumb,
-  navigateTo,
-  getCrumbConfigurationOption,
-  navigationModuleOptions,
-} from './'
 import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { useBreadcrumb } from 'src/context/breadcrumb.context'
@@ -18,6 +11,13 @@ import useEnvironment from 'src/services/hooks/environment'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+import {
+  breadcrumbFetchOptions,
+  getCrumbConfigurationOption,
+  getProfileBreadcrumb,
+  navigateTo,
+  navigationModuleOptions,
+} from './'
 
 const getDeploymentBreadcrumb = (
   project: SdkModels.Project,
@@ -112,7 +112,8 @@ export const useDeploymentBreadcrumb = ({
   applicationId,
   environmentId,
   projectId,
-}: Params) => {
+  pathname,
+}: Params & { pathname?: string }) => {
   const { profile } = useProfile(breadcrumbFetchOptions)
   const { data: application } = useApplication(int(applicationId))
   const { data: environment } = useEnvironment(
@@ -132,13 +133,15 @@ export const useDeploymentBreadcrumb = ({
         application
       )
 
+      const currentPathname = pathname ?? location.pathname
+
       const currentOptions = routeOptions.find(({ regex }) =>
-        location.pathname.match(regex)
+        currentPathname.match(regex)
       )
       if (currentOptions) {
         setBreadcrumb({
           ...currentOptions,
-          path: location.pathname,
+          path: currentPathname,
         })
       }
     }
@@ -148,7 +151,7 @@ export const useDeploymentBreadcrumb = ({
     profile,
     environment,
     application,
-    location.pathname,
+    pathname,
   ])
   return null
 }

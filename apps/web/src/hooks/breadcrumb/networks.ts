@@ -1756,7 +1756,7 @@ export const useNetworkBreadcrumb = (
      * 7. ?? 'Operation' - Falls back to "Operation" if the path is empty/undefined
      */
     const resourceOperationFromUrl = startCase(
-      window.location.pathname
+      location.pathname
         .split('/')
         .filter(Boolean)
         .at(-1)

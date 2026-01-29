@@ -114,7 +114,9 @@ type ResourcesSummaryProps = {
  * This function checks if the current route is a profile team invitations route
  * and extracts the resource type accordingly.
  */
-function handleLegacyResourceType(resourceType?: string) {
+function handleLegacyResourceType(
+  resourceType?: string
+): Partial<ResourcesSummaryPageParams> {
   const currentPathname = usePathname()
   const isProfileRoute = !!currentPathname?.startsWith('/profile')
   const isProfileTeamInvitationsRoute =
@@ -122,6 +124,21 @@ function handleLegacyResourceType(resourceType?: string) {
 
   if (!isProfileTeamInvitationsRoute) {
     const legacyParameters = useParams<ResourcesSummaryPageParams>()
+
+    // Fallback: Extract ownerSlug from pathname if useParams fails (e.g. due to wrapper issues)
+    const ownerSlugMatch = currentPathname?.match(/^\/(@[^\/]+)/)
+    if (ownerSlugMatch && ownerSlugMatch[1]) {
+      return {
+        ...legacyParameters,
+        ownerSlug: ownerSlugMatch[1],
+      }
+    }
+
+    // Ensure ownerSlug is removed if not present in the URL (fix for stale params on /projects)
+    if (legacyParameters.ownerSlug) {
+      const { ownerSlug, ...rest } = legacyParameters
+      return rest
+    }
 
     return legacyParameters
   }
@@ -499,9 +516,9 @@ function ResourcesSummary({
                     // Added this condition because the old "team-memberships" page was replaced.
                     // In the environment summary, teams links should now point to the new "#teams" tab
                     // in environments instead of the removed route.
-                    resource_type_plural === 'team-memberships'
+                    (resource_type_plural === 'team-memberships'
                       ? '#teams'
-                      : (resource_type_plural as ':resourceTypePlural'),
+                      : (resource_type_plural as ':resourceTypePlural')) as any,
                   ])}
                   value={summary.count}
                 />

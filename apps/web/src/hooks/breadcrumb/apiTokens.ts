@@ -68,7 +68,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
             onClick: navigateTo(
               joinPaths([
-                location.pathname as '/projects/:projectId/api-tokens/add',
+                (data.pathname ??
+                  location.pathname) as '/projects/:projectId/api-tokens/add',
                 '../',
               ])
             ),
@@ -81,7 +82,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
             link: {
               url: joinPaths([
-                location.pathname as '/projects/:projectId/api-tokens/add',
+                (data.pathname ??
+                  location.pathname) as '/projects/:projectId/api-tokens/add',
                 '../',
               ]),
             },
@@ -114,7 +116,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
             onClick: navigateTo(
               joinPaths([
-                location.pathname as '/projects/:projectId/api-tokens/:tokenId',
+                (data.pathname ??
+                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
                 '../',
               ])
             ),
@@ -129,7 +132,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 label: `All ${label.apiTokens}`,
                 onClick: navigateTo(
                   joinPaths([
-                    location.pathname as '/projects/:projectId/api-tokens/:tokenId',
+                    (data.pathname ??
+                      location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
                     '../',
                   ])
                 ),
@@ -138,7 +142,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 label: `Add ${label.apiToken}`,
                 onClick: navigateTo(
                   joinPaths([
-                    location.pathname as '/projects/:projectId/api-tokens/:tokenId',
+                    (data.pathname ??
+                      location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
                     '../',
                     'add',
                   ])
@@ -173,7 +178,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
             onClick: navigateTo(
               joinPaths([
-                location.pathname as '/projects/:projectId/api-tokens/:tokenId/rotate',
+                (data.pathname ??
+                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId/rotate',
                 '../..',
               ])
             ),
@@ -186,7 +192,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
             onClick: navigateTo(
               joinPaths([
-                location.pathname as '/projects/:projectId/api-tokens/:tokenId/rotate',
+                (data.pathname ??
+                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId/rotate',
                 '../',
               ])
             ),
@@ -215,7 +222,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
             onClick: navigateTo(
               joinPaths([
-                location.pathname as '/projects/:projectId/api-tokens/:tokenId/revoke',
+                (data.pathname ??
+                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId/revoke',
                 '../..',
               ])
             ),
@@ -228,7 +236,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
             link: {
               url: joinPaths([
-                location.pathname as '/projects/:projectId/api-tokens/:tokenId/revoke',
+                (data.pathname ??
+                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId/revoke',
                 '../..',
               ]),
             },
@@ -307,10 +316,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: `All ${label.personalAccessTokens}`,
             list: [],
             link: {
-              url: joinPaths([
-                location.pathname as '/profile/personal-access-tokens/add',
-                '../',
-              ]),
+              url: '/profile/personal-access-tokens',
             },
           },
           {
@@ -352,14 +358,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 onClick: () => {},
               },
               {
+                usingNextJS: true,
                 label: `Add ${label.personalAccessToken}`,
-                onClick: navigateTo(
-                  joinPaths([
-                    location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId',
-                    '../',
-                    'add',
-                  ])
-                ),
+                url: '/profile/personal-access-tokens/add',
+                onClick: () => {},
               },
             ],
           },
@@ -383,29 +385,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.personalAccessTokens,
+            usingNextJS: true,
+            navigationPath: '/profile/personal-access-tokens',
             badge: {
               icon: true,
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: navigateTo(
-              joinPaths([
-                location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId/revoke',
-                '../..',
-              ])
-            ),
+            onClick: () => {},
             list: [],
           },
         ],
         subcrumbs: [
           {
+            usingNextJS: true,
             label: `All ${label.personalAccessTokens}`,
             list: [],
             link: {
-              url: joinPaths([
-                location.pathname as '/profile/personal-access-tokens/:personalAccessTokenId/revoke',
-                '../..',
-              ]),
+              url: '/profile/personal-access-tokens',
             },
           },
           {

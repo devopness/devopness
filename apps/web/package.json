@@ -30,7 +30,7 @@
     "reset:next": "rm -rf ./build .next",
     "serve": "serve -s ./public -l 9000",
     "start:parcel": "bun run check:env && parcel src/assets/index.html -p 9000 --dist-dir public --log-level verbose --open",
-    "start": "bunx serve@latest ./build",
+    "start": "bunx serve@latest -s ./build",
     "start:local": "bun run reset:next && bun run build && bun run start -l 9000",
     "storybook": "start-storybook -p 6006 -c .storybook",
     "storybook-static-build": "NODE_ENV=production build-storybook -c .storybook -o ./storybook-static",

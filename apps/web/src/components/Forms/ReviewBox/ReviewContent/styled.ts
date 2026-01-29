@@ -46,9 +46,10 @@ export const DetailContentValue = styled.span<DetailContentValueProps>`
 `
 
 export const PrefixWrapper = styled.span<{
-  showMarginRight?: boolean
+  $showMarginRight?: boolean
 }>`
-  margin-right: ${({ showMarginRight }) => (showMarginRight ? '5px' : 'auto')};
+  margin-right: ${({ $showMarginRight }) =>
+    $showMarginRight ? '5px' : 'auto'};
 `
 
 export const ContentIcon = styled.div<StyledProps>`

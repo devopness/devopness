@@ -273,16 +273,6 @@ function Router() {
             path="profile"
           >
             <RouteWrapper
-              path="personal-access-tokens/add"
-              Component={ProfileTokens.New}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-
-            <RouteWrapper
               path="personal-access-tokens/:personalAccessTokenId"
               Component={ProfileTokens.Details}
               fallback={

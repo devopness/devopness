@@ -2,14 +2,6 @@ import { useEffect } from 'react'
 
 import { SdkModels } from '@devopness/sdk-js'
 
-import type { Route } from './'
-import {
-  breadcrumbFetchOptions,
-  getProfileBreadcrumb,
-  navigateTo,
-  getCrumbConfigurationOption,
-  navigationModuleOptions,
-} from './'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { useBreadcrumb } from 'src/context/breadcrumb.context'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -18,8 +10,16 @@ import { useAction } from 'src/services/hooks/action'
 import useProfile from 'src/services/hooks/profile'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import { isDefined } from 'src/utils/type-guards'
+import type { Route } from './'
+import {
+  breadcrumbFetchOptions,
+  getCrumbConfigurationOption,
+  getProfileBreadcrumb,
+  navigateTo,
+  navigationModuleOptions,
+} from './'
 
 const handleGetActionLabel = (action: SdkModels.Action | undefined) => {
   const actionResource = action?.resource
@@ -187,7 +187,10 @@ const getActionBreadcrumb = (
   } as const satisfies Route
 }
 
-const useActionBreadcrumb = ({ actionId }: Params) => {
+const useActionBreadcrumb = ({
+  actionId,
+  pathname,
+}: Params & { pathname?: string }) => {
   const { profile } = useProfile(breadcrumbFetchOptions)
   const { openedAction: action } = useAction(
     int(actionId),
@@ -195,7 +198,6 @@ const useActionBreadcrumb = ({ actionId }: Params) => {
   )
   const { setBreadcrumb } = useBreadcrumb()
   const previousActionStatus = usePrevious(action?.status)
-
   const isVirtualHostDeploy =
     isDefined(action) &&
     action.resource.type === 'virtual-host' &&
@@ -224,25 +226,26 @@ const useActionBreadcrumb = ({ actionId }: Params) => {
   ) {
     window.location.assign(`http://${action.resource.data.name}`)
   }
-
   useEffect(() => {
     const actionBreadcrumb = getActionBreadcrumb(action, profile?.id)
+    const currentPathname = pathname ?? location.pathname
 
     if (
       !isDefined(actionBreadcrumb?.regex) ||
-      !location.pathname.match(actionBreadcrumb.regex)
+      !currentPathname.match(actionBreadcrumb.regex)
     )
       return
 
     setBreadcrumb({
       ...actionBreadcrumb,
-      path: location.pathname,
+      path: currentPathname,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     action,
     actionId,
     profile?.id,
+    pathname,
   ])
 
   return null

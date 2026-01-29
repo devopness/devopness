@@ -3,7 +3,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 import type { DropdownOption } from '@devopness/ui-react'
 import type { NavigateFn, NavigateOptions } from '@reach/router'
-import { navigate } from '@reach/router'
 import path from 'path'
 
 import type {
@@ -132,6 +131,7 @@ interface BreadcrumbStaticDataProps {
   environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
   ownerName?: string
+  pathname?: string
 }
 
 const breadcrumbFetchOptions = {
@@ -142,13 +142,21 @@ const breadcrumbFetchOptions = {
 const navigateTo =
   <T extends {} = {}>(to: string, options?: NavigateOptions<T>) =>
   () => {
-    navigate(to, {
-      ...options,
-      state: {
+    if (options?.state || options?.replace) {
+      const newState = {
         ...options?.state,
         previous_pathname: location.pathname,
-      },
-    })
+      }
+
+      if (options.replace) {
+        window.history.replaceState(newState, '', to)
+      } else {
+        window.history.pushState(newState, '', to)
+      }
+      window.location.reload()
+    } else {
+      window.location.assign(to)
+    }
   }
 
 interface GetProfileBreadcrumbProps {
@@ -313,7 +321,8 @@ const getCrumbConfigurationOption = (
 
 const navigationModuleOptions = (
   projectId: string,
-  environmentId: string
+  environmentId: string,
+  pathname: string = window.location.pathname
 ): DropdownOption[] => {
   const getDropdownModuleOption = (resourceTypePlural: ResourceTypePlural) => {
     const { label, badge } = getCrumbConfigurationOption(resourceTypePlural)
@@ -343,7 +352,7 @@ const navigationModuleOptions = (
         onClick: navigateTo(
           path.join(navigateBasePathEnvironment, resourceTypePlural)
         ),
-        isActive: window.location.pathname.includes(resourceTypePlural),
+        isActive: pathname.includes(resourceTypePlural),
         activeBackgroundColor: 'indigo.50',
       }) satisfies DropdownOption
   )
@@ -473,6 +482,7 @@ function getStaticData({
   environment,
   isProjectOwner,
   ownerName,
+  pathname,
 }: BreadcrumbStaticDataProps) {
   const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypePlural)
   const profileBreadcrumb = getProfileBreadcrumb({
@@ -483,6 +493,12 @@ function getStaticData({
   const navigateBasePath = getBaseNavigationPath(resourceTypePlural)({
     project,
   })
+  // @ts-ignore
+  const moduleOptions = navigationModuleOptions(
+    project?.id ? String(project.id) : '',
+    environment?.id ? String(environment.id) : '',
+    pathname
+  )
   const sharedBreadcrumbs = [
     profileBreadcrumb,
     ...getSharedBreadcrumbs({
@@ -500,6 +516,7 @@ function getStaticData({
     profileBreadcrumb,
     /** profile and environment breadcrumbs */
     sharedBreadcrumbs,
+    pathname,
   }
 }
 

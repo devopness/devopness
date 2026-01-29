@@ -59,7 +59,7 @@ function ReviewContentComponent({
       >
         <DetailContentValue $fontWeightBold={fontWeightBold}>
           <ConditionalComponent condition={Boolean(prefix)}>
-            <PrefixWrapper showMarginRight={!noPrefixMargin}>
+            <PrefixWrapper $showMarginRight={!noPrefixMargin}>
               <DetailContentValue $fontWeightBold>{prefix}</DetailContentValue>
             </PrefixWrapper>
           </ConditionalComponent>
