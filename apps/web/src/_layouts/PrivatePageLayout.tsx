@@ -232,8 +232,17 @@ export default function PrivatePageLayout({
             currentBreadcrumb.meta.breadcrumbs.length > 1
           }
           theme={ImageThemes.Purple}
+          /*
+           * Temporary fix until all this route is migrated to Next.js App Router
+           * TODO: update this to use Next.js 'useRouter' imported from 'next/navigation'
+           * when migration is complete.
+           * Implementation exemple:
+           *   const router = useRouter()
+           *   replace "location.assign('/projects/')" with "router.push('/projects/')"
+           */
           imageOnClick={() => {
-            router.push('/projects/')
+            // router.push('/projects/')
+            location.assign('/projects/')
           }}
         />
         <AvatarContainer>
@@ -375,7 +384,7 @@ export default function PrivatePageLayout({
           }}
           helpLink={buildHelpLinkFromUrl()}
           helpCenter={{
-            footer: process.env.PRODUCT_FRUITS_WORKSPACE_ID ? (
+            footer: process.env.NEXT_PUBLIC_PRODUCT_FRUITS_WORKSPACE_ID ? (
               <>
                 <Button
                   backgroundColor="#121126"

@@ -297,7 +297,7 @@ describe.skip('<Forms.Remove />', () => {
           expect(button).toBeDisabled()
         })
 
-        const baseUrl = `${process.env.DEVOPNESS_URL_API}/servers/${serverResponseMock.id}?destroy_server_disks=`
+        const baseUrl = `${process.env.NEXT_PUBLIC_DEVOPNESS_URL_API}/servers/${serverResponseMock.id}?destroy_server_disks=`
         const deleteServerVariations = [
           {
             description:
@@ -375,7 +375,7 @@ describe.skip('<Forms.Remove />', () => {
 
             server.resetHandlers(
               http.delete(
-                `${process.env.DEVOPNESS_URL_API}/servers/:serverId`,
+                `${process.env.NEXT_PUBLIC_DEVOPNESS_URL_API}/servers/:serverId`,
                 () =>
                   HttpResponse.json(
                     {

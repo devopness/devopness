@@ -364,7 +364,7 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           }}
           helpLink={buildHelpLinkFromUrl()}
           helpCenter={{
-            footer: process.env.PRODUCT_FRUITS_WORKSPACE_ID ? (
+            footer: process.env.NEXT_PUBLIC_PRODUCT_FRUITS_WORKSPACE_ID ? (
               <>
                 <Button
                   backgroundColor="#121126"

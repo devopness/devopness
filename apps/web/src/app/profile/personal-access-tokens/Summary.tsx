@@ -2,7 +2,6 @@
 
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor, LoadStarship } from '@devopness/ui-react'
-import { useRouter } from 'next/navigation'
 import { useMemo } from 'react'
 import NavigationLink from 'src/app/_components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -23,7 +22,14 @@ function PersonalAccessTokensSummary() {
   })
 
   const resourceType = getResourceTypePluralFromUrl(location.pathname)
-  const navigate = useRouter().push
+  // Navigation function to redirect from App Router to Reach Router pages.
+  // This is a temporary solution until all pages are migrated to App Router
+  // and after migration we can use Next.js useRouter().push from 'next/navigation'
+  // for navigation.
+  const navigate = (url: string) => {
+    // const navigate = useRouter().push
+    window.location.assign(url)
+  }
 
   const {
     data: tokens,

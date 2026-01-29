@@ -186,7 +186,7 @@ function Default(args: any) {
 }
 
 Default.args = {
-  link: process.env.DEVOPNESS_URL_SITE,
+  link: process.env.NEXT_PUBLIC_DEVOPNESS_URL_SITE,
   title: 'Help Documentation',
 }
 

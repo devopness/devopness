@@ -23,7 +23,7 @@ function BannerErrorTechnicalDetails({
     <span>
       If the problem persists, please{' '}
       <Link
-        to={process.env.DEVOPNESS_URL_COMMUNITY_SUPPORT}
+        to={process.env.NEXT_PUBLIC_DEVOPNESS_URL_COMMUNITY_SUPPORT}
         style={{
           fontSize: '1.25rem',
           lineHeight: '1.75rem',

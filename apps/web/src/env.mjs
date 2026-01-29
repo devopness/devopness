@@ -43,9 +43,9 @@ const envVariables = z.object({
 })
 
 const shouldSkipValidation =
-  !!process.env.SKIP_ENV_VALIDATION &&
-  process.env.SKIP_ENV_VALIDATION !== 'false' &&
-  process.env.SKIP_ENV_VALIDATION !== '0'
+  !!process.env.NEXT_PUBLIC_SKIP_ENV_VALIDATION &&
+  process.env.NEXT_PUBLIC_SKIP_ENV_VALIDATION !== 'false' &&
+  process.env.NEXT_PUBLIC_SKIP_ENV_VALIDATION !== '0'
 
 if (!shouldSkipValidation) {
   const parsed = envVariables.safeParse(process.env)
