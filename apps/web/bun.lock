@@ -21,7 +21,7 @@
         "clsx": "^2.1.1",
         "dotenv-cli": "^11.0.0",
         "framer-motion": "^12.29.2",
-        "ip-bigint": "^8.2.2",
+        "ip-bigint": "^8.2.3",
         "is-cidr": "^6.0.2",
         "lodash": "^4.17.23",
         "material-ui-popup-state": "^5.3.6",
@@ -2416,7 +2416,7 @@
 
     "ip": ["ip@2.0.1", "", {}, "sha512-lJUL9imLTNi1ZfXT+DU6rBBdbiKGBuay9B6xGSPVjUeQwaH1RIGqef8RZkUtHioLmSNpPR5M4HVKJGm1j8FWVQ=="],
 
-    "ip-bigint": ["ip-bigint@8.2.2", "", {}, "sha512-wPoOpHigOtoY29UCFA0L82cJVFcT7M+TsrgipUVpFw7HV9LpLEuNXCymt3623jzHPlIZzFaCyaVf9VACssFYew=="],
+    "ip-bigint": ["ip-bigint@8.2.3", "", {}, "sha512-/+cJJZHXY1ajGe0ALRADOt0wLNbEy9zRXDs72HJmCZfLB34gUYeeaWkBm1lM8B/q6SDtWOLJ7FDUEV5hRblUXw=="],
 
     "ip-regex": ["ip-regex@5.0.0", "", {}, "sha512-fOCG6lhoKKakwv+C6KdsOnGvgXnmgfmp0myi3bcNwj3qfwPAxRKWEuFhvEFF7ceYIz6+1jRZ+yguLFAmUNPEfw=="],
 
