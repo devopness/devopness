@@ -6,7 +6,7 @@
       "name": "devopness-web",
       "dependencies": {
         "@clerk/clerk-react": "^5.60.0",
-        "@devopness/sdk-js": "^3.1.7",
+        "@devopness/sdk-js": "^3.1.8",
         "@devopness/ui-react": "^2.184.4",
         "@material-ui/core": "^4.12.4",
         "@melloware/react-logviewer": "~6.3.5",
@@ -418,7 +418,7 @@
 
     "@date-vir/duration": ["@date-vir/duration@8.1.0", "", { "dependencies": { "@types/luxon": "^3.7.1", "luxon": "^3.7.2", "type-fest": "^5.3.1" } }, "sha512-PwvII5Lo3dzZKpTIYHvPnrKQg6UlOY6V/z/ahPiSGt1HeAMlC96PPfuPZ9ZmzcrKQuAZgO9NzX67sXWRI3T62Q=="],
 
-    "@devopness/sdk-js": ["@devopness/sdk-js@3.1.7", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.13.2", "parse-link-header": "^2.0.0" } }, "sha512-adxxBYpMXr85uz6wLCXUlw6sL55yF8Wr7VITHnGlVeiioNYNDv3qUNnG3lPWbTNDpw4BsDXFlG9aPxDbtye5Hg=="],
+    "@devopness/sdk-js": ["@devopness/sdk-js@3.1.8", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.13.4", "parse-link-header": "^2.0.0" } }, "sha512-IYFHdvZP7iy1deaTALjnMa8eTNWgq0ZiH02+qHu0s4Ueqadokh52UCzc/TdKy0Fd2+GqU9QYV1Zk68vZ5CTAIQ=="],
 
     "@devopness/ui-react": ["@devopness/ui-react@2.184.4", "", { "dependencies": { "@mui/material": "^6.5.0", "@mui/styled-engine-sc": "^6.4.9", "ldrs": "^1.1.9", "lodash": "^4.17.21", "material-ui-popup-state": "^5.3.6", "path-browserify": "^1.0.1", "react-icons": "^5.5.0", "react-select": "^5.10.2", "react-spinners": "^0.17.0", "styled-components": "^6.1.19" }, "peerDependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" } }, "sha512-StdooEKaPWypWMXB+cAP7sKwqnCyKe0dcb+WKojJQC8uFAVAk71/8DRUkP5bxCQ2ksd1Hodqdku4ai367Ua3HA=="],
 
@@ -1552,7 +1552,7 @@
 
     "axe-core": ["axe-core@4.11.0", "", {}, "sha512-ilYanEU8vxxBexpJd8cWM4ElSQq4QctCLKih0TSfjIfCQTeyH/6zVrmIJfLPrKTKJRbiG+cfnZbQIjAlJmF1jQ=="],
 
-    "axios": ["axios@1.13.2", "", { "dependencies": { "follow-redirects": "^1.15.6", "form-data": "^4.0.4", "proxy-from-env": "^1.1.0" } }, "sha512-VPk9ebNqPcy5lRGuSlKx752IlDatOjT9paPlm8A7yOuW2Fbvp4X3JznJtT4f0GzGLLiWE9W8onz51SqLYwzGaA=="],
+    "axios": ["axios@1.13.4", "", { "dependencies": { "follow-redirects": "^1.15.6", "form-data": "^4.0.4", "proxy-from-env": "^1.1.0" } }, "sha512-1wVkUaAO6WyaYtCkcYCOx12ZgpGf9Zif+qXa4n+oYzK558YryKqiL6UWwd5DqiH3VRW0GYhTZQ/vlgJrCoNQlg=="],
 
     "axobject-query": ["axobject-query@4.1.0", "", {}, "sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ=="],
 
