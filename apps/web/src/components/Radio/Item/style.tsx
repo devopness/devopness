@@ -1,7 +1,5 @@
-import React from 'react'
-
-import type { FormControlLabelProps } from '@material-ui/core'
-import { FormControlLabel } from '@material-ui/core'
+import type { FormControlLabelProps } from '@mui/material/FormControlLabel'
+import FormControlLabel from '@mui/material/FormControlLabel'
 import { styled } from '@mui/material/styles'
 
 import { getColor } from 'src/helpers/theme'
@@ -42,7 +40,8 @@ type RadioItemProps = {
 const RadioItem = styled((props: RadioItemProps) => (
   <FormControlLabel {...props} />
 ))`
-  & .MuiButtonBase-root {
+  & .MuiButtonBase-root,
+  & .MuiRadio-root {
     color: ${(props) => handleDisabledErrorColorUnselected(props)};
   }
 
@@ -58,7 +57,8 @@ const RadioItem = styled((props: RadioItemProps) => (
     margin-left: 6px;
   }
 
-  & .Mui-checked {
+  & .MuiRadio-root.Mui-checked,
+  & .Mui-checked .MuiSvgIcon-root {
     color: ${(props) => handleDisabledErrorColorSelected(props)};
   }
 
@@ -66,7 +66,8 @@ const RadioItem = styled((props: RadioItemProps) => (
     opacity: 0.7;
   }
 
-  & .MuiIconButton-colorSecondary:hover {
+  & .MuiIconButton-root:hover,
+  & .MuiRadio-root:hover {
     background-color: ${(props) =>
       props.error ? getColor('red.100') : getColor('purple.100')};
   }

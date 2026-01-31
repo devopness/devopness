@@ -1,4 +1,4 @@
-import { ClientOnly } from './client'
+import ClientOnly from './client'
 
 export function generateStaticParams() {
   // Ensure that the catch-all route includes the root path

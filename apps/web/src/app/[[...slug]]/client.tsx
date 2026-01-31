@@ -10,6 +10,6 @@ const App = dynamic(
   { ssr: false }
 )
 
-export function ClientOnly() {
+export default function ClientOnly() {
   return <App />
 }

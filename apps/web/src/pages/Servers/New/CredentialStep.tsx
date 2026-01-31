@@ -8,12 +8,12 @@ import { useParams } from '@reach/router'
 import React, { useEffect, useMemo } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import addServerImage from 'src/assets/images/add-server-image.png'
 import {
   resourceTypeHumanReadable as label,
   SELF_HOSTED_SERVER_ICON_COLOR,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -24,6 +24,8 @@ import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 import type { ProvisionSettingsStepFormData } from './Forms/ProviderProvisionSettingsForm'
 import { Img } from './styled'
+
+const addServerImage = getImageAssetURLFor('add-server-image.png')
 
 type CredentialStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>

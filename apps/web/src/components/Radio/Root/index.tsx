@@ -1,11 +1,11 @@
 import React from 'react'
 import { Controller } from 'react-hook-form'
 
-import { FormControl } from '@material-ui/core'
+import FormControl from '@mui/material/FormControl'
 
-import { Group, Label } from './style'
 import { Paragraph } from 'src/components/FormCheckbox/style'
 import { getColor } from 'src/helpers/theme'
+import { Group, Label } from './style'
 
 type ControllerProps = Parameters<typeof Controller>[0]
 type GroupProps = React.ComponentProps<typeof Group>
@@ -37,9 +37,12 @@ function Root({
         rules={rules}
         control={control}
         name={name}
-        render={(field) => (
+        render={({ ref, ...controllerProps }) => (
           <Group
-            {...field}
+            {...controllerProps}
+            // RadioGroup calls onChange with (event, value), map to React Hook Form's onChange
+            onChange={(_event, value) => controllerProps.onChange(value)}
+            value={controllerProps.value}
             direction={direction}
           >
             {React.Children.map(children, (child) =>
@@ -52,7 +55,7 @@ function Root({
       />
       <Paragraph
         color={getColor('red.500')}
-        textAlign="end"
+        $textAlign="end"
       >
         {error}
       </Paragraph>

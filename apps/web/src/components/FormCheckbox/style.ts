@@ -17,7 +17,7 @@ export const FormCheckboxContainer = styled.div`
 `
 type ParagraphProps = {
   color?: string
-  textAlign?: CSSProperties['textAlign']
+  $textAlign?: CSSProperties['textAlign']
 }
 export const Paragraph = styled.div<ParagraphProps>`
   font-family: ${getFont('roboto')};
@@ -27,7 +27,7 @@ export const Paragraph = styled.div<ParagraphProps>`
 
   color: ${(props) => props.color || getColor('blue.950')};
 
-  text-align: ${(props) => props.textAlign || 'left'};
+  text-align: ${(props) => props.$textAlign || 'left'};
 
   & a {
     margin: 0px 5px;

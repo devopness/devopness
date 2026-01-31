@@ -270,7 +270,7 @@ const TableCellWrapper = styled.div<{
 `
 
 const TableCellValue = styled.div<{
-  overflowVisible?: boolean
+  $overflowVisible?: boolean
   width?: string
 }>`
   user-select: all;
@@ -279,7 +279,7 @@ const TableCellValue = styled.div<{
   white-space: nowrap;
 
   ${(props) =>
-    props.overflowVisible ? `overflow: visible;` : `overflow: hidden;`}
+    props.$overflowVisible ? `overflow: visible;` : `overflow: hidden;`}
 `
 
 export {

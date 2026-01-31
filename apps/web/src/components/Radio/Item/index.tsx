@@ -1,7 +1,5 @@
-import React from 'react'
-
-import type { FormControlLabelProps } from '@material-ui/core'
-import { Radio } from '@material-ui/core'
+import type { FormControlLabelProps } from '@mui/material/FormControlLabel'
+import Radio from '@mui/material/Radio'
 
 import { RadioItem } from './style'
 
