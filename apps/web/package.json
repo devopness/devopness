@@ -67,7 +67,7 @@
     "next": "^16.1.6",
     "normalize.css": "^8.0.1",
     "notistack": "^3.0.2",
-    "parcel": "2.16.3",
+    "parcel": "2.16.4",
     "prop-types": "^15.8.1",
     "query-string": "^9.3.1",
     "react": "~18.3.1",
