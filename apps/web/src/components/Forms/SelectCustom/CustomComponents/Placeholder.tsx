@@ -1,5 +1,5 @@
 import React from 'react'
-import type { PlaceholderProps, GroupBase } from 'react-select'
+import type { GroupBase, PlaceholderProps } from 'react-select'
 import { components } from 'react-select'
 
 import type { OptionProps } from '../index'

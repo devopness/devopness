@@ -1,5 +1,4 @@
 import { SdkModels } from '@devopness/sdk-js'
-
 import { isActionStatusFinished } from 'src/utils/isActionStatusFinished'
 
 interface ShouldExpandLogsProps {

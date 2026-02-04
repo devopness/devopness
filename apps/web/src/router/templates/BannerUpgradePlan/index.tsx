@@ -1,7 +1,5 @@
 import React, { useState } from 'react'
-
-import { Button, getColor, getFont, Alert } from '@devopness/ui-react'
-
+import { Alert, Button, getColor, getFont } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { joinPaths } from 'src/utils/joinPaths'

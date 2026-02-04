@@ -1,12 +1,11 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { isEmpty } from 'lodash'
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 const fetcher = (resourceId: number) =>
   devopnessApi.credentials.getCredential(resourceId)

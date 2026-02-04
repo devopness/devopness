@@ -1,12 +1,9 @@
 import React, { useEffect, useMemo } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
+import { Input, Label } from '@devopness/ui-react'
+import { useParams } from '@reach/router'
 import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-
-import { SdkModels } from '@devopness/sdk-js'
-import { Label, Input } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
-
-import type { EditServerParams } from '.'
 import type { OptionProps } from 'src/components/Forms'
 import { Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
@@ -19,6 +16,8 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { EditServerParams } from '.'
 
 const MIN_PARALLEL_ACTIONS = 0
 const MAX_PARALLEL_ACTIONS = 65535

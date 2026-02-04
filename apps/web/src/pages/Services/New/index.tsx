@@ -1,12 +1,9 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-
-import BuildingStep from './BuildingStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -19,6 +16,8 @@ import { useService } from 'src/services/hooks/service'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import BuildingStep from './BuildingStep'
 
 interface FormData {
   type: OptionProps<SdkModels.ServiceType>

@@ -1,5 +1,4 @@
 import React from 'react'
-
 import type { Meta, Story } from '@storybook/react'
 import styled from 'styled-components'
 
@@ -7,6 +6,7 @@ import type { IllustrationProps } from '.'
 import Illustration from '.'
 import { getImageAssetURLFor } from '../../../helpers/assets'
 import Container from '../Container'
+
 const imageOptions = {
   LOGO_PNG: getImageAssetURLFor('logo.png'),
   REPO_CONNECT_PNG: getImageAssetURLFor('repo-connect.png'),

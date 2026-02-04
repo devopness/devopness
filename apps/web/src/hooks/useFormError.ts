@@ -1,7 +1,5 @@
 import { useEffect } from 'react'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
-
 import { isDefined } from 'src/utils/type-guards'
 
 type ErrorOption = {

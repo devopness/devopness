@@ -1,6 +1,6 @@
+import { Fragment, useRef } from 'react'
 import { Alert, Button, getColor, Skeleton, Tooltip } from '@devopness/ui-react'
 import { camelCase } from 'lodash'
-import { Fragment, useRef } from 'react'
 import NavigationLink from 'src/components/NavigationLink'
 import type {
   DevopnessResourceTypePlural,
@@ -17,6 +17,7 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { CamelCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+
 import {
   StyledAddResourceContainer,
   StyledDivider,

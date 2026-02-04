@@ -1,7 +1,7 @@
-import type { SdkModels } from '@devopness/sdk-js'
-import { Input } from '@devopness/ui-react'
 import path from 'path'
 import { useMemo, useState } from 'react'
+import type { SdkModels } from '@devopness/sdk-js'
+import { Input } from '@devopness/ui-react'
 import type { UseFormMethods } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
@@ -15,6 +15,7 @@ import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useCredential } from 'src/services/hooks/credentials'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+
 import type { ProviderStepFormData } from './ProviderStep'
 
 interface CredentialStepProps {

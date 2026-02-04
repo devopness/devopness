@@ -1,7 +1,6 @@
 import { Popover } from '@material-ui/core'
-import styled from 'styled-components'
-
 import { getColor, getFont } from 'src/helpers/theme'
+import styled from 'styled-components'
 
 const Container = styled(Popover)`
   & .MuiPopover-paper {

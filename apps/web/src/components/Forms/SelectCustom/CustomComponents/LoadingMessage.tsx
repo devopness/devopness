@@ -2,6 +2,7 @@
 
 import Loader from 'src/app/_components/Loader'
 import { getColor } from 'src/helpers/theme'
+
 import { BoxLoader, Wrapper } from './styled'
 
 export default () => (

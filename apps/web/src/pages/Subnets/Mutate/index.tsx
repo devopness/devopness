@@ -1,18 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-
-import type { CidrBlockStepFormData } from './CidrBlockStep'
-import { CidrBlockStep } from './CidrBlockStep'
-import type { CredentialStepFormData } from './CredentialStep'
-import { CredentialStep } from './CredentialStep'
-import { DetailsStep } from './DetailsStep'
-import { RegionStep } from './RegionStep'
-import { ReviewStep } from './ReviewStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -33,6 +24,14 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { Unwrap } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { CidrBlockStepFormData } from './CidrBlockStep'
+import { CidrBlockStep } from './CidrBlockStep'
+import type { CredentialStepFormData } from './CredentialStep'
+import { CredentialStep } from './CredentialStep'
+import { DetailsStep } from './DetailsStep'
+import { RegionStep } from './RegionStep'
+import { ReviewStep } from './ReviewStep'
 
 const addSubnetImage = getImageAssetURLFor('add-network-image.svg')
 const typeOptions: OptionProps[] = [
@@ -303,7 +302,6 @@ function MutateSubnet() {
       label: credential?.name,
       value: credential?.id,
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     credential,
   ])
@@ -313,7 +311,6 @@ function MutateSubnet() {
       'type',
       typeOptions.find(({ value }) => value === 'public')
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -321,14 +318,12 @@ function MutateSubnet() {
       'region',
       regionAsFormOptions.find(({ value }) => value === networkRegion)
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     subnetResourceType?.scope,
   ])
 
   useEffect(() => {
     useFormMethods.setValue('zone', defaultZone)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     defaultZone?.value,
   ])

@@ -1,6 +1,7 @@
+import { joinPaths } from 'src/utils/joinPaths'
+
 import type { BreadcrumbGenerator } from './'
 import { navigateTo } from './'
-import { joinPaths } from 'src/utils/joinPaths'
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {

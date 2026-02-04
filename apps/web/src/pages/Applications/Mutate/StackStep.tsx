@@ -1,6 +1,6 @@
+import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { useStaticApplications } from '@hooks/static'
-import { useEffect, useMemo } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Label, Text } from 'src/components/Forms'
@@ -10,6 +10,7 @@ import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
+
 import type { BuildAndDeployFormData } from './BuildAndDeployStep'
 
 type StackStepFormData = {

@@ -1,14 +1,12 @@
 import React, { useMemo } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
-
 import type { ProgressViewerHeaderData } from 'src/components/ProgressViewerHeader'
 import ProgressViewerHeaderComponent from 'src/components/ProgressViewerHeader'
 import {
-  resourceTypeToIcon,
-  resourceTypeToColor,
-  resourceTypePluralOptions,
   formatResourceTypePluralToSingular,
+  resourceTypePluralOptions,
+  resourceTypeToColor,
+  resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
@@ -71,7 +69,7 @@ function ProgressViewerHeader({
       isLoading,
       data: openedAction?.action_data,
     }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
     [
       openedAction,
     ]

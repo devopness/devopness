@@ -1,12 +1,9 @@
+import path from 'path'
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import type { NavigateFn } from '@reach/router'
-import path from 'path'
-
-import { BuildingStep } from './Steps/BuildingStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -16,6 +13,8 @@ import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import { BuildingStep } from './Steps/BuildingStep'
 
 interface SelectOption {
   label: string

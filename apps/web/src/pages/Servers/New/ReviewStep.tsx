@@ -1,8 +1,5 @@
 import React, { useMemo } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
-
-import type { FormData } from '.'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
@@ -19,6 +16,8 @@ import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
+
+import type { FormData } from '.'
 
 function ReviewStep() {
   const { data: environment } = useEnvironment(

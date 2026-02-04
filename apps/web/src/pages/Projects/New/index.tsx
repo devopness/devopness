@@ -1,17 +1,16 @@
+import path from 'path'
 import React, { useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@reach/router'
-import path from 'path'
-
-import FormStep from './FormStep'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import useProject from 'src/services/hooks/project'
+
+import FormStep from './FormStep'
 
 interface ProjectFormProps {
   name: string

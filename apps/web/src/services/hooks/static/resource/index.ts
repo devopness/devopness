@@ -4,7 +4,6 @@ import {
   useStaticServices,
   useStaticVirtualHost,
 } from '@hooks/static'
-
 import type { ResourceType } from 'src/constants/resourceTypes'
 import type { ResourceTypesVariableSupport } from 'src/pages/Variables/utils'
 

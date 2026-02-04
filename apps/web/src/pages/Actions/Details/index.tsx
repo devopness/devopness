@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-
 import { DEVOPNESS_API_RESPONSES } from 'src/constants/responses'
 import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'

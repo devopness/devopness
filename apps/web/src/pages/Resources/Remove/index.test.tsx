@@ -1,5 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { http, HttpResponse } from 'msw'
+import { requestSpy } from 'src/../tests/setupTests'
 import { renderWithRouter, waitFor } from 'tests-utils/custom-render'
 import {
   serverResponseAWSMock,
@@ -13,7 +14,6 @@ import {
 } from 'tests-utils/msw/static/cloud-provider-service-options/responseMock'
 import server from 'tests-utils/server'
 
-import { requestSpy } from 'src/../tests/setupTests'
 import type { RemoveFormParams } from '.'
 import { RemoveResource as RemoveForm } from '.'
 import { resourceNameErrorMsg, resourceNameInputKey } from './ConfirmationStep'

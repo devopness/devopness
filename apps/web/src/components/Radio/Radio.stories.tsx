@@ -1,13 +1,8 @@
-/* eslint-disable react/function-component-definition */
-/* eslint-disable import/exports-last */
-
-/* eslint-disable import/no-default-export */
 import React, { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
-import type { SubmitHandler } from 'react-hook-form'
-
 import { Button } from '@devopness/ui-react'
 import type { Meta, Story } from '@storybook/react'
+import { useForm } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
 
 import { Radio } from './index'
 
@@ -85,7 +80,6 @@ const Template: Story = ({
     } else {
       formMethods.clearErrors('radio')
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     error,
   ])

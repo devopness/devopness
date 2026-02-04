@@ -1,19 +1,15 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
-
-import { UnlinkStep } from './UnlinkStep'
-import type { UnlinkStepFormData } from './UnlinkStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
-  resourceTypePluralOptions,
   formatResourceTypePluralToSingular,
+  resourceTypePluralOptions,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -28,6 +24,9 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+
+import { UnlinkStep } from './UnlinkStep'
+import type { UnlinkStepFormData } from './UnlinkStep'
 
 type UnlinkResourcePageProps = Pick<
   RouteParams,

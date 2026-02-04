@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 
 function FilesSummaryTable(

@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-
-import { isDefined } from './type-guards'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
+
+import { isDefined } from './type-guards'
 
 type RedirectProps = {
   to: string
@@ -47,7 +47,6 @@ function Redirect({ alert, to, replace, state }: RedirectProps) {
 
       notificationsByType[alert.type](alert.message)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return null

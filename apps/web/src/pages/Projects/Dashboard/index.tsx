@@ -1,7 +1,5 @@
 import { useMemo } from 'react'
-
 import { useParams } from '@reach/router'
-
 import type {
   ResourceType,
   ResourceTypePlural,

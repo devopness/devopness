@@ -1,10 +1,9 @@
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import devopnessApi from 'src/services/devopness/api'
 import { fetcher as fetchRepository } from 'src/services/hooks/repository'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 const fetcher = async (applicationId: number, _key: string) => {
   const {

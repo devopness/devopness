@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 type Response<T> = [T, Dispatch<SetStateAction<T>>]
 

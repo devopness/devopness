@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import pick from 'lodash/pick'
+
 export const REQUIRED = 'Field is required!'
 export const EMAIL = 'Field must be a valid email!'
 export const PASSWORD = 'Password should have at least 6 characters!'

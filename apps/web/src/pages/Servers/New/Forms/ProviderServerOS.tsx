@@ -1,11 +1,9 @@
 import { useEffect } from 'react'
-import type { NestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { getColor, getFont, getOpacity, Input } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
-
+import type { NestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Select, Text } from 'src/components/Forms'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -19,11 +17,10 @@ import useProject from 'src/services/hooks/project'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { textDefinitions } from 'src/utils/text-definitions'
-import { FieldWrapper, MultipleFieldWrapper } from '../styled'
+import { isDefined } from 'src/utils/type-guards'
 
 import type { FormData } from '..'
-
-import { isDefined } from 'src/utils/type-guards'
+import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 
 type ServerOsStepFormData = {
   server_os: NestedValue<OptionProps<string>>

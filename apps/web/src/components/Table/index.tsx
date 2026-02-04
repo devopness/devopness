@@ -10,6 +10,7 @@ import type {
   TableOptions,
 } from 'react-table'
 import { useExpanded, useTable } from 'react-table'
+
 import type { BaseTableProps } from './styled'
 import {
   BaseTable,

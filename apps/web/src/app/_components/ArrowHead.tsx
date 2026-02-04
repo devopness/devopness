@@ -4,7 +4,9 @@ import dynamic from 'next/dynamic'
 
 const ArrowHead = dynamic(
   () => import('@devopness/ui-react').then((mod) => mod.ArrowHead),
-  { ssr: false }
+  {
+    ssr: false,
+  }
 )
 
 export default ArrowHead

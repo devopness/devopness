@@ -7,7 +7,6 @@ import React, {
   useMemo,
   useState,
 } from 'react'
-
 import type { RouteParams } from 'src/constants/routes'
 
 interface InitialStateRoutes {

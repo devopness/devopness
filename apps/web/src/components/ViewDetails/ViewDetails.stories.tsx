@@ -1,5 +1,4 @@
 import type React from 'react'
-
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { ViewDetails } from './'
@@ -8,7 +7,6 @@ const Default: StoryObj<React.ComponentPropsWithoutRef<typeof ViewDetails>> = {}
 
 export { Default }
 
-// eslint-disable-next-line import/no-default-export
 export default {
   title: 'Resource/Details',
   component: ViewDetails,

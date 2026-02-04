@@ -1,18 +1,17 @@
 import React from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import { faker } from '@faker-js/faker'
 import { parse } from 'cidr-tools'
 // @ts-ignore - This package is not typed
 import { stringifyIp } from 'ip-bigint'
+import { FormProvider, useForm } from 'react-hook-form'
 import { render, screen } from 'tests-utils/custom-render'
 
 import {
-  CIDR_BLOCK_TEST_ID,
-  InputCidrBlock,
   buildCidrIncorrectRangeMsg,
   buildCidrSuffixInvalidMsg,
+  CIDR_BLOCK_TEST_ID,
   incorrectCidrFormatMsg,
+  InputCidrBlock,
 } from '.'
 
 const ERROR_MESSAGE_TEST_ID = 'error-message'

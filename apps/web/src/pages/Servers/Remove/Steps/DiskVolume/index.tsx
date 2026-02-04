@@ -5,7 +5,8 @@ import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent
 import { Radio } from 'src/components/Radio'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
-import { CSPStrong, Container } from './style'
+
+import { Container, CSPStrong } from './style'
 
 type DiskVolumesStepProps = {
   cspName: string
@@ -22,7 +23,6 @@ function DiskVolumesStep({
     if (!canKeepPersistentDisks) {
       setValue('deletePersistentDisks', 'yes')
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     canKeepPersistentDisks,
   ])

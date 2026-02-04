@@ -1,10 +1,10 @@
 'use client'
 
-import { useStaticResourceType } from '@hooks/static'
-import { useParams, useRouter } from 'next/navigation'
 import path from 'path'
 import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
+import { useParams, useRouter } from 'next/navigation'
+import { useStaticResourceType } from '@hooks/static'
 import { ErrorBoundary } from 'react-error-boundary'
 import Button from 'src/app/_components/Button'
 import LoadStarship from 'src/app/_components/LoadStarship'

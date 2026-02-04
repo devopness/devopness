@@ -7,7 +7,9 @@ import dynamic from 'next/dynamic'
 // and avoids the need to enumerate static params at build time.
 const App = dynamic(
   () => import('../../index').then((component) => component.App),
-  { ssr: false }
+  {
+    ssr: false,
+  }
 )
 
 export default function ClientOnly() {

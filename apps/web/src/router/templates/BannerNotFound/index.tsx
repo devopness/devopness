@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react'
-
 import { getColor, getFont } from '@devopness/ui-react'
 import { globalHistory } from '@reach/router'
-
 import { useEventListener } from 'src/hooks/useEventListener'
 import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTechnicalDetails'
 

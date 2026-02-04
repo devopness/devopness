@@ -1,14 +1,14 @@
 import React, { memo } from 'react'
 import type {
-  OptionProps as OptionReactSelectProps,
   GroupBase,
+  OptionProps as OptionReactSelectProps,
 } from 'react-select'
 import { components } from 'react-select'
-
-import type { OptionProps } from '../index'
-import { OptionValue, FirstOption, SecondOption } from './styled'
 import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
+
+import type { OptionProps } from '../index'
+import { FirstOption, OptionValue, SecondOption } from './styled'
 
 export interface OptionConfigurationProps extends Omit<OptionProps, 'value'> {
   hideFirstIcon?: boolean

@@ -1,10 +1,10 @@
-import type { SdkExceptions, ApiResponse } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
+import devopnessApi from 'src/services/devopness/api'
+import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
-import devopnessApi from 'src/services/devopness/api'
-import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = async (sslCertificateId: number) =>
   devopnessApi.sslCertificates.getSslCertificate(sslCertificateId)

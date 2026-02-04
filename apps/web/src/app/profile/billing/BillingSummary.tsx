@@ -1,8 +1,8 @@
 'use client'
 
+import { useEffect, useMemo } from 'react'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
 import type { RouteComponentProps } from '@reach/router'
-import { useEffect, useMemo } from 'react'
 import Alert from 'src/app/_components/Alert'
 import Button from 'src/app/_components/Button'
 import { LoadingForm } from 'src/app/_components/Forms'
@@ -18,6 +18,7 @@ import { useUserEnvironments } from 'src/services/hooks/user/userEnvironments'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
+
 import { Container, FieldWrapper, Italic, MultipleFieldWrapper } from './styled'
 
 interface CloudProviderOptions {
@@ -261,7 +262,6 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
     if (urlSearchParams.get('subscription_action') === 'confirm') {
       notifySuccess('Congratulations! Your subscription plan is now active.')
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   if (isLoadingSubscription) {

@@ -1,3 +1,5 @@
+import path from 'path'
+import React, { useEffect, useMemo } from 'react'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
 import { ViewDetails } from '@components/ViewDetails'
 import Loading from '@components/ViewDetails/Loading'
@@ -5,8 +7,6 @@ import { Tabs } from '@devopness/ui-react'
 import { useStaticPermissions, useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 import { camelCase } from 'lodash'
-import path from 'path'
-import React, { useEffect, useMemo } from 'react'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -70,6 +70,7 @@ import {
 import { formatDateTime } from 'src/utils/timeFormatters'
 import type { CamelCase } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+
 import {
   applicationDeploymentSection as deploymentSection,
   detailsSection,

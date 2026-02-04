@@ -1,11 +1,11 @@
 import { getColor } from '@devopness/ui-react'
-
-import type { BreadcrumbGenerator } from '.'
 import {
   resourceTypePluralToHumanReadablePlural as label,
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
+
+import type { BreadcrumbGenerator } from '.'
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {

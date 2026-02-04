@@ -1,11 +1,7 @@
 import React, { useState } from 'react'
+import type { SdkExceptions } from '@devopness/sdk-js'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-
-import type { SdkExceptions } from '@devopness/sdk-js'
-
-import type { DetailsStepFormData } from './DetailsStep'
-import { DetailsStep } from './DetailsStep'
 import { Container, Steppers } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -22,6 +18,9 @@ import usePipeline from 'src/services/hooks/pipeline'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { DetailsStepFormData } from './DetailsStep'
+import { DetailsStep } from './DetailsStep'
 
 type MutatePipelineFormData = DetailsStepFormData
 

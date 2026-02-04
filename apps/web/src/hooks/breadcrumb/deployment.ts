@@ -1,7 +1,5 @@
 import { useEffect } from 'react'
-
 import type { SdkModels } from '@devopness/sdk-js'
-
 import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { useBreadcrumb } from 'src/context/breadcrumb.context'
@@ -11,6 +9,7 @@ import useEnvironment from 'src/services/hooks/environment'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
+
 import {
   breadcrumbFetchOptions,
   getCrumbConfigurationOption,
@@ -145,7 +144,6 @@ export const useDeploymentBreadcrumb = ({
         })
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     project,
     profile,

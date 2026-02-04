@@ -1,6 +1,5 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { camelCase } from 'lodash'
-
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { resourceTypePluralOptions } from 'src/constants/resourceTypes'
 import type { Operation } from 'src/hooks/useUserPermissions'
@@ -157,7 +156,7 @@ function useResourceActions<
       () =>
         (
           resourceOperations[resourceOperation] as (
-            id: Number,
+            id: number,
             params: { environment_id: number } & Pick<
               Parameters<
                 typeof devopnessApi.pipelines.actions.addPipelineAction

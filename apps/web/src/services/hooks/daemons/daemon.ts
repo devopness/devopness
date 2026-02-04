@@ -1,10 +1,10 @@
-import type { ApiResponse, SdkModels, SdkExceptions } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import devopnessApi from 'src/services/devopness/api'
+import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
-import devopnessApi from 'src/services/devopness/api'
-import { isDefined } from 'src/utils/type-guards'
 
 const fetcher = (daemonId: number) => devopnessApi.daemons.getDaemon(daemonId)
 

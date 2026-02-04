@@ -1,13 +1,10 @@
-import React, { useMemo, useState, useEffect } from 'react'
-import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
-
+import React, { useEffect, useMemo, useState } from 'react'
 import { Button, Input } from '@devopness/ui-react'
 import { Redirect } from '@reach/router'
-
-import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
+import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Text, Label, Select, Loading } from 'src/components/Forms'
+import { Label, Loading, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -25,6 +22,8 @@ import { useStaticCredential } from 'src/services/hooks/static/credentials'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
 
 type RepositoryStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>

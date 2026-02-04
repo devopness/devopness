@@ -1,7 +1,7 @@
 import { Button } from '@devopness/ui-react'
-
 import iconLoader from 'src/helpers/iconLoader'
 import useLocation from 'src/hooks/useLocation'
+
 import Avatar from '../../router/wrappers/RouterNavigate/Avatar'
 import type { BreadCrumbOption } from '../BreadCrumbs'
 import { Container, ContainerTitle, ContentBadge, HeaderTitle } from './styled'

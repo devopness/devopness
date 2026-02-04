@@ -1,8 +1,8 @@
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import devopnessApi from '../../../devopness/api'
-import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async () => devopnessApi.static.getStaticServiceOptions()
 

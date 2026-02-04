@@ -1,12 +1,8 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate, useParams } from '@reach/router'
-
-import type { DetailsStepFormData } from './DetailsStep'
-import { DetailsStep } from './DetailsStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -18,6 +14,9 @@ import { useNetworkRule } from 'src/services/hooks/networkRule'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { DetailsStepFormData } from './DetailsStep'
+import { DetailsStep } from './DetailsStep'
 
 type FormData = DetailsStepFormData
 

@@ -1,6 +1,6 @@
+import { useMemo, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Button, Input } from '@devopness/ui-react'
-import { useMemo, useState } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -20,6 +20,7 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+
 import { RootDirectoryPrefix } from './styled'
 
 type ConfigurationStepFormData = {

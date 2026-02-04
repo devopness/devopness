@@ -1,5 +1,4 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
-
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,

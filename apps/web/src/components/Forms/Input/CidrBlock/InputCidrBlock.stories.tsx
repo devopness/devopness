@@ -1,13 +1,12 @@
 import type { ComponentPropsWithoutRef } from 'react'
 import React from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import type { LabelProps } from '@devopness/ui-react'
 import { Label } from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react'
+import { FormProvider, useForm } from 'react-hook-form'
+import { Container } from 'src/components/Forms'
 
 import { InputCidrBlock } from '.'
-import { Container } from 'src/components/Forms'
 
 function FormWrapper({ children }: { children: React.ReactNode }) {
   const methods = useForm({
@@ -20,7 +19,7 @@ function FormWrapper({ children }: { children: React.ReactNode }) {
 const Default: StoryObj<ComponentPropsWithoutRef<typeof InputCidrBlock>> = {}
 
 export { Default }
-// eslint-disable-next-line import/no-default-export
+
 export default {
   title: 'Form/Input/CidrBlock',
   component: InputCidrBlock,

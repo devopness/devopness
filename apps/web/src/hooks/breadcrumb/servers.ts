@@ -1,21 +1,7 @@
+import path from 'path'
 import { useEffect } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
-import path from 'path'
-
-import type { HistoryLocationProps } from '../useLocation'
-import {
-  breadcrumbFetchOptions,
-  getProfileBreadcrumb,
-  navigateTo,
-  getCrumbConfigurationOption,
-  navigationModuleOptions,
-  getLinkedResourceLabel,
-  getResourceTypeToBeLinked,
-  getPipelineIdFromParams,
-  getVariableIdFromParams,
-} from './'
 import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { RouteParams as Params } from 'src/constants/routes'
@@ -29,6 +15,19 @@ import useServer from 'src/services/hooks/server'
 import { useVariable } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+
+import type { HistoryLocationProps } from '../useLocation'
+import {
+  breadcrumbFetchOptions,
+  getCrumbConfigurationOption,
+  getLinkedResourceLabel,
+  getPipelineIdFromParams,
+  getProfileBreadcrumb,
+  getResourceTypeToBeLinked,
+  getVariableIdFromParams,
+  navigateTo,
+  navigationModuleOptions,
+} from './'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/servers[/]?$',
@@ -1473,7 +1472,6 @@ export const useServersBreadcrumb = (
       }),
       path: location.pathname,
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     location.pathname,
     project,

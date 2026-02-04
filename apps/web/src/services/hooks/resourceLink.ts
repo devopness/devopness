@@ -1,9 +1,9 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
-
-import { useHandleApiMutate } from './handleApiMutate'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { isDefined } from 'src/utils/type-guards'
+
+import { useHandleApiMutate } from './handleApiMutate'
 
 interface LinkBetweenResourcesDataProps {
   childId?: number

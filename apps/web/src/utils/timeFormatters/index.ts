@@ -1,5 +1,4 @@
 import moment from 'moment'
-
 import { EMPTY_CONTENT } from 'src/constants/content'
 
 interface FormatTimeOptionsProps {

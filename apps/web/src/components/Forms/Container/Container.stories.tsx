@@ -1,11 +1,10 @@
 import React from 'react'
-
 import type { Story } from '@storybook/react'
+import { getColor } from 'src/helpers/theme'
+import type { Color } from 'src/helpers/theme'
 
 import type { ContainerProps } from '.'
 import Container from '.'
-import { getColor } from 'src/helpers/theme'
-import type { Color } from 'src/helpers/theme'
 
 export default {
   title: 'Form/Container',

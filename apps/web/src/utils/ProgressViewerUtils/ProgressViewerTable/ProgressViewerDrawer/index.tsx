@@ -1,9 +1,7 @@
 import React from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import type { CardProps } from '@devopness/ui-react'
 import { Card, IconComponent as Icon } from '@devopness/ui-react'
-
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
   formatResourceTypePluralToSingular,
@@ -14,6 +12,7 @@ import {
 } from 'src/constants/resourceTypes'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
+
 import {
   DrawerBody,
   DrawerContainer,

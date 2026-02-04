@@ -1,11 +1,10 @@
 import React from 'react'
-
 import type { ComponentMeta, ComponentStory } from '@storybook/react'
+import { getColor } from 'src/helpers/theme'
 
 import ReviewBoxComponent from '.'
 import Container from '../Container'
 import ReviewContentComponent from './ReviewContent'
-import { getColor } from 'src/helpers/theme'
 
 export default {
   title: 'Form/ReviewContent',

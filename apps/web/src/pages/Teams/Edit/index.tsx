@@ -1,7 +1,7 @@
-import { Alert, Input, Label } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@reach/router'
 import path from 'path'
 import { useEffect, useState } from 'react'
+import { Alert, Input, Label } from '@devopness/ui-react'
+import { useNavigate, useParams } from '@reach/router'
 import { useForm } from 'react-hook-form'
 import { Button, Container, Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
@@ -13,6 +13,7 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
+
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
 interface FormData {

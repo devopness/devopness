@@ -1,4 +1,3 @@
-
 // The fileTransformer is responsible for handling files that Jest cannot, such as images, replacing the imported value with the filename.
 
 const path = require('path')

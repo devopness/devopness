@@ -17,7 +17,9 @@ const networkRuleOptionsStaticMock: SdkModels.NetworkRuleOptions = {
     return {
       value: protocol,
       human_readable: capitalize(protocol),
-      defaults: { port: availablePorts },
+      defaults: {
+        port: availablePorts,
+      },
     }
   }),
   directions: [

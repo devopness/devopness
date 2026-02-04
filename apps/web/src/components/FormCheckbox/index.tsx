@@ -4,11 +4,10 @@ import React, {
   useMemo,
   useState,
 } from 'react'
-
 import { CheckBox } from '@devopness/ui-react'
-
-import { FormCheckboxContainer, Paragraph, ErrorMsg } from './style'
 import NavigationLink from 'src/components/NavigationLink'
+
+import { ErrorMsg, FormCheckboxContainer, Paragraph } from './style'
 
 export type ContentProps = {
   text: string

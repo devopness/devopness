@@ -1,12 +1,12 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
-import { useVariables } from './variableList'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
+
+import { useVariables } from './variableList'
 
 const fetcher = (_key: string, variableId: number) =>
   devopnessApi.variables.getVariable(variableId)

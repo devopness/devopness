@@ -1,10 +1,8 @@
 import { useState } from 'react'
-
-import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
+import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
-
-import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = async (teamId: number, teamMemberId: number) =>
   devopnessApi.teams.members.getTeamMember(teamId, teamMemberId)

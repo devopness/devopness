@@ -1,7 +1,7 @@
 'use client'
 
-import { ClerkProvider } from '@clerk/clerk-react'
 import { Fragment, Suspense } from 'react'
+import { ClerkProvider } from '@clerk/clerk-react'
 import LoadStarship from 'src/app/_components/LoadStarship'
 import { useUiReactUtilities } from 'src/context/uiReactUtilities.context'
 import { ClerkAuthHandler } from 'src/services/clerk/auth'

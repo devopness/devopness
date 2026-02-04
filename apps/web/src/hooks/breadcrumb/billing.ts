@@ -4,6 +4,7 @@ import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
 import type { BreadcrumbGenerator } from '.'
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [

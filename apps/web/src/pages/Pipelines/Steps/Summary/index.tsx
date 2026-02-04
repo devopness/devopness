@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { Column } from 'react-table'
-
 import { Button, CopyToClipboard, Tooltip } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
-import styled from 'styled-components'
-
+import type { Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import type { MovingDataParams } from 'src/components/Table/TableRowDragDrop'
@@ -27,6 +24,7 @@ import { int } from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import styled from 'styled-components'
 
 const ACTION_ICON_SIZE = 18
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
@@ -287,7 +285,6 @@ function PipelineSteps() {
           },
         }))
       )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     pipeline?.steps,
   ])

@@ -1,7 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
-import styled, { css } from 'styled-components'
-
 import { getColor } from 'src/helpers/theme'
+import styled, { css } from 'styled-components'
 
 interface CrumbProps {
   $maxWidth?: string

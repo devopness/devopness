@@ -1,7 +1,7 @@
 import React from 'react'
+import { DetailsContent } from 'src/components/ViewDetails'
 
 import { getTextContent } from '.'
-import { DetailsContent } from 'src/components/ViewDetails'
 
 describe('getTextContent', () => {
   // Test handling of falsy values

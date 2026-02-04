@@ -1,8 +1,7 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
+import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
-
-import devopnessApi from 'src/services/devopness/api'
 
 const fetcher = (
   environmentId: number,

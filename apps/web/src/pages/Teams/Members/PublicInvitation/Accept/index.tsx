@@ -1,15 +1,15 @@
-import { useState, useMemo } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
-
+import { useMemo, useState } from 'react'
 import { Alert } from '@devopness/ui-react'
-import { useLocation, navigate, useParams } from '@reach/router'
-
-import { RedirectStep } from './RedirectStep'
+import { navigate, useLocation, useParams } from '@reach/router'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
+
+import { RedirectStep } from './RedirectStep'
+
 type AcceptInviteFormData = {}
 
 type AcceptTokenParams = Pick<RouteParams, 'invitationId'>

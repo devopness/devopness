@@ -1,10 +1,8 @@
 import Select from 'react-select'
 import CreatableSelect from 'react-select/creatable'
-
-import styled from 'styled-components'
-
 import { removeBlueMark } from 'src/helpers/styles'
 import { getColor, getFont } from 'src/helpers/theme'
+import styled from 'styled-components'
 
 interface PropsStyled {
   isDisabled?: boolean

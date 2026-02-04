@@ -1,5 +1,3 @@
-import { navigateTo } from './'
-import type { BreadcrumbGenerator } from './'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToColor,
@@ -7,6 +5,9 @@ import {
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
+
+import { navigateTo } from './'
+import type { BreadcrumbGenerator } from './'
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {

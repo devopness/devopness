@@ -1,7 +1,6 @@
 'use client'
 
 import type { LabelProps, OptionProps } from '@devopness/ui-react'
-
 import Container from 'src/app/_components/Container'
 import Illustration from 'src/app/_components/Illustration'
 import Label from 'src/app/_components/Label'

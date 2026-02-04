@@ -1,11 +1,7 @@
 import { useMemo } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor, LoadStarship } from '@devopness/ui-react'
 import { navigate, useParams } from '@reach/router'
-
-import { EmptyTokenState } from '../EmptyTokenState'
-import { Status } from '../TokenStatus'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -16,6 +12,9 @@ import usePagination from 'src/hooks/usePagination'
 import { useProjectAPITokens } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
+
+import { EmptyTokenState } from '../EmptyTokenState'
+import { Status } from '../TokenStatus'
 
 type DashboardProjectAPITokenPageParams = Pick<RouteParams, 'projectId'>
 

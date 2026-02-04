@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { getColor, IconComponent as Icon } from '@devopness/ui-react'
 import styled from 'styled-components'
 

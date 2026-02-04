@@ -1,9 +1,7 @@
 import type { CSSProperties } from 'react'
-
 import FormLabel from '@mui/material/FormLabel'
 import RadioGroup from '@mui/material/RadioGroup'
 import { styled } from '@mui/material/styles'
-
 import { getColor } from 'src/helpers/theme'
 
 const Label = styled(FormLabel)`

@@ -1,13 +1,10 @@
-/* eslint-disable import/no-default-export */
 import React, { useEffect } from 'react'
-
 import type { PopoverOrigin } from '@material-ui/core'
 import { Box, Button, Grid } from '@material-ui/core'
 import type { Meta } from '@storybook/react'
 
 import { Popover } from '.'
 
-// eslint-disable-next-line import/exports-last
 export default {
   title: 'Popover',
   component: Popover,

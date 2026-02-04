@@ -1,18 +1,18 @@
+import path from 'path'
 import { SdkModels } from '@devopness/sdk-js'
 import { faker } from '@faker-js/faker'
 import { renderHook } from '@testing-library/react-hooks'
 import { http, HttpResponse } from 'msw'
-import path from 'path'
+import { BASE_URL } from 'src/services/devopness/api'
 import {
-  cloudProviderServiceOptionsAWSResponseMock,
   cloudProviderServiceCodeDigitalOceanResponseMock,
   cloudProviderServiceCodeGCPResponseMock,
+  cloudProviderServiceOptionsAWSResponseMock,
 } from 'tests-utils/msw/static/cloud-provider-service-options/responseMock'
 import { BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS } from 'tests-utils/msw/static/cloud-provider-service-options/utils'
 import server from 'tests-utils/server'
 
 import { useStaticCloudProviderServices } from '.'
-import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticCloudProvidersServices', () => {
   afterEach(() => {

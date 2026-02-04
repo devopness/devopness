@@ -1,6 +1,5 @@
 import { useNavigate } from '@reach/router'
 import { camelCase } from 'lodash'
-
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,

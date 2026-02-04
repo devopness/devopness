@@ -1,6 +1,6 @@
+import { useMemo } from 'react'
 import { Input, Label } from '@devopness/ui-react'
 import { useStaticEnvironment } from '@hooks/static'
-import { useMemo } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Illustration, Text, TextArea } from 'src/components/Forms'
@@ -10,6 +10,7 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useEnvironment from 'src/services/hooks/environment'
 import { isDefined } from 'src/utils/type-guards'
+
 import { Img } from './styled'
 
 const environmentImage = getImageAssetURLFor('add-environment-image.png')

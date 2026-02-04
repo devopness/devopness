@@ -1,12 +1,12 @@
 import '@testing-library/jest-dom'
 
 import { act, renderHook } from '@testing-library/react-hooks'
+import devopnessApi from 'src/services/devopness/api'
 import type { SWRHook } from 'swr'
 import useSWR from 'swr'
 import { ContextProvidersWrapper } from 'tests-utils/custom-render'
 
 import { useSslCertificate } from './sslCertificate'
-import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('src/services/devopness/api')
 jest.mock('swr')

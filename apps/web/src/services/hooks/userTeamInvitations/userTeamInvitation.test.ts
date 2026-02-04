@@ -1,11 +1,11 @@
 import '@testing-library/jest-dom'
-import { act } from 'react-dom/test-utils'
 
 import { renderHook } from '@testing-library/react-hooks'
-
-import { useTeamInvitation } from './userTeamInvitation'
+import { act } from 'react-dom/test-utils'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+
+import { useTeamInvitation } from './userTeamInvitation'
 
 // Mock dependencies
 jest.mock('src/services/devopness/api')

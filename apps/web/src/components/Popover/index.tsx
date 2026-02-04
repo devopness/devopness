@@ -1,9 +1,8 @@
 import React from 'react'
-
 import type { PopoverProps as MaterialPopoverProps } from '@material-ui/core'
-
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { IconLoader } from 'src/helpers/iconLoader'
+
 import { Container, Footer, Header, Title } from './styled'
 
 type PopoverProps = {

@@ -1,7 +1,7 @@
 import React from 'react'
 import type {
-  OptionProps as OptionReactSelectProps,
   GroupBase,
+  OptionProps as OptionReactSelectProps,
 } from 'react-select'
 
 import type { OptionProps } from '../index'

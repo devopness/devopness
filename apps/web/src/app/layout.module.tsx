@@ -1,4 +1,5 @@
 import 'normalize.css'
+
 import { ContextProviders } from 'src/context'
 import { UiReactUtilitiesProvider } from 'src/context/uiReactUtilities.context'
 import StyledComponentsRegistry from 'src/library/styledComponentsRegistry'

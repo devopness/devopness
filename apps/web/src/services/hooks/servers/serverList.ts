@@ -1,11 +1,10 @@
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 const fetcher = (environmentId: number, page?: number, perPage?: number) =>
   devopnessApi.servers.listEnvironmentServers(environmentId, page, perPage)

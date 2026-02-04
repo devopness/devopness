@@ -2,6 +2,7 @@
 
 import type { LinkProps as DevopnessLinkProps } from '@devopness/ui-react'
 import { Link as DevopnessLink } from '@devopness/ui-react'
+
 import { ReachRouterLink } from './styled'
 
 /**
@@ -46,6 +47,18 @@ export default function NavigationLink({
   isExternalUrl = false,
   ...props
 }: LinkProps) {
+  // Convert children to a renderable type, excluding bigint
+  const getChildren = () => {
+    if (props.children !== undefined && props.children !== null) {
+      return typeof props.children === 'bigint'
+        ? String(props.children)
+        : props.children
+    }
+    return props.to ? String(props.to) : ''
+  }
+
+  const children = getChildren()
+
   return isExternalUrl ? (
     <DevopnessLink
       {...DEFAULT_PROPS}
@@ -58,7 +71,7 @@ export default function NavigationLink({
       }}
       hideExternalUrlIcon={props.hideExternalUrlIcon ?? !isExternalUrl}
     >
-      {props.children ?? props.to}
+      {children as any}
     </DevopnessLink>
   ) : (
     <ReachRouterLink
@@ -72,7 +85,7 @@ export default function NavigationLink({
         fontWeight: props.style?.fontWeight,
       }}
     >
-      {props.children ?? props.to}
+      {children as any}
     </ReachRouterLink>
   )
 }

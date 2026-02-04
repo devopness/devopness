@@ -1,14 +1,14 @@
+import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook } from '@testing-library/react-hooks'
 import { http, HttpResponse } from 'msw'
-import path from 'path'
+import { BASE_URL } from 'src/services/devopness/api'
 import { permissionsStaticMock } from 'tests-utils/msw/static/permissions/responseMock'
 import { BASE_ENDPOINT_GET_PERMISSIONS } from 'tests-utils/msw/static/permissions/utils'
 import server from 'tests-utils/server'
 import { requestSpy } from 'tests/setupTests'
 
 import { useStaticPermissions } from '.'
-import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticPermissions', () => {
   it('should return data correctly', async () => {

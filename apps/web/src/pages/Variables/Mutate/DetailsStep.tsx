@@ -1,9 +1,7 @@
 import React from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input } from '@devopness/ui-react'
-
+import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Select, Text, TextArea } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'

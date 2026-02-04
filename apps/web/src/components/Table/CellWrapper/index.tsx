@@ -1,9 +1,10 @@
-import { Tooltip } from '@devopness/ui-react'
 import type { PropsWithChildren } from 'react'
 import React, { memo } from 'react'
+import { Tooltip } from '@devopness/ui-react'
 import type { IconType } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
 import { isDefined } from 'src/utils/type-guards'
+
 import { TableCellIcon, TableCellValue, TableCellWrapper } from './styled'
 
 interface CellWrapperProps {

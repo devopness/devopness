@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom'
+
 import type { ReactNode } from 'react'
 import React from 'react'
+import { render, screen } from '@testing-library/react'
 import type { UseFormMethods } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-
-import { render, screen } from '@testing-library/react'
 
 import type { FieldTypes } from '.'
 import DynamicField from '.'

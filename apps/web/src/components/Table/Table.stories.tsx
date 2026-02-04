@@ -1,16 +1,9 @@
 import type { ReactElement } from 'react'
 import React, { useState } from 'react'
-import type { Column, RowOriginalProps } from 'react-table'
-
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tooltip, Button } from '@devopness/ui-react'
+import { Button, Tooltip } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react'
-import styled from 'styled-components'
-
-import Table from './'
-import CellWrapper from './CellWrapper'
-import LoadingTable, { RowVariation } from './Loading'
-import { HeadCheckbox, RowCheckbox } from './TableCheckbox.stories'
+import type { Column, RowOriginalProps } from 'react-table'
 import Container from 'src/components/Forms/Container'
 import Status from 'src/components/Status'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
@@ -18,6 +11,12 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import LoggerUtils from 'src/utils/LoggerUtils'
+import styled from 'styled-components'
+
+import Table from './'
+import CellWrapper from './CellWrapper'
+import LoadingTable, { RowVariation } from './Loading'
+import { HeadCheckbox, RowCheckbox } from './TableCheckbox.stories'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')
@@ -731,7 +730,7 @@ const columnsWithActionStates: Column<WithActionStatesData>[] = [
   {
     accessor: 'status',
     Header: 'Status',
-    Cell: ({ row }) => STATUS_CONTENTS[row.original.status],
+    Cell: ({ row }) => <>{STATUS_CONTENTS[row.original.status]}</>,
   },
   {
     accessor: 'language',
@@ -928,7 +927,6 @@ export {
   MediumSizeTableEmpty,
 }
 
-// eslint-disable-next-line import/no-default-export
 export default {
   title: 'Table',
   component: LoadingTable,

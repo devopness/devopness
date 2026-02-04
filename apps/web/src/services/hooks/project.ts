@@ -1,10 +1,10 @@
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import devopnessApi from 'src/services/devopness/api'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
-import devopnessApi from 'src/services/devopness/api'
-import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 const fetcher = async (projectId: number) =>
   devopnessApi.projects.getProject(projectId)

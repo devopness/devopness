@@ -1,9 +1,8 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 const fetcher = () => devopnessApi.static.getStaticEnvironmentOptions()
 

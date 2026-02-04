@@ -1,7 +1,5 @@
 import { useEffect } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
-
 import type { RouteParams as Params } from 'src/constants/routes'
 import { useBreadcrumb } from 'src/context/breadcrumb.context'
 import { getColor, getMiniCardBackground } from 'src/helpers/theme'
@@ -12,6 +10,7 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+
 import type { Route } from './'
 import {
   breadcrumbFetchOptions,
@@ -240,7 +239,6 @@ const useActionBreadcrumb = ({
       ...actionBreadcrumb,
       path: currentPathname,
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     action,
     actionId,

@@ -1,18 +1,11 @@
 import React, { useState } from 'react'
-import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticPermissions } from '@hooks/static'
 import { Redirect, useParams } from '@reach/router'
 import { isEmpty } from 'lodash'
 import queryString from 'query-string'
-
-import type { DetailsStepFormData } from './DetailsStep'
-import { DetailsStep } from './DetailsStep'
-import type { PermissionsStepFormData } from './PermissionsStep'
-import { PermissionsStep } from './PermissionsStep'
-import { ReviewStep } from './ReviewStep'
+import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -28,6 +21,12 @@ import useRole from 'src/services/hooks/role'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { DetailsStepFormData } from './DetailsStep'
+import { DetailsStep } from './DetailsStep'
+import type { PermissionsStepFormData } from './PermissionsStep'
+import { PermissionsStep } from './PermissionsStep'
+import { ReviewStep } from './ReviewStep'
 
 type FormData = DetailsStepFormData & PermissionsStepFormData
 

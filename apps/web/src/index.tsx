@@ -2,13 +2,14 @@
 
 // Patch: ensure ReactDOM.findDOMNode exists in Turbopack/Next compiled builds
 import './shims/react-dom-finddom'
-
 import 'babel-polyfill'
+
 import { SnackbarProvider } from 'notistack'
 import { ErrorBoundary } from 'react-error-boundary'
 import iconLoader from 'src/helpers/iconLoader'
 import { IconContainer } from 'src/hooks/notification/styled'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
+
 import Router from './app/components/Router'
 
 export function App() {

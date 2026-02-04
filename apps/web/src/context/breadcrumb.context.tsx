@@ -7,7 +7,6 @@ import React, {
   useMemo,
   useState,
 } from 'react'
-
 import type { Route } from 'src/hooks/breadcrumb'
 
 type BreadcrumbDataType = Omit<Route['meta'], 'placeholder'>

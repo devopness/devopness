@@ -1,7 +1,5 @@
 // This file is inspired in https://github.com/adobe/react-spectrum/blob/main/packages/dev/storybook-builder-parcel/index.js
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable prefer-arrow/prefer-arrow-functions */
-/* eslint-disable import/group-exports */
+
 const { Parcel } = require('@parcel/core')
 const {
   normalizeStories,

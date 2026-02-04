@@ -1,8 +1,7 @@
 import React from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import { Label } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react'
+import { FormProvider, useForm } from 'react-hook-form'
 
 import Select from '.'
 import Container from '../Container'
@@ -110,7 +109,7 @@ export {
   SelectHelp,
   SelectCreateLink,
 }
-// eslint-disable-next-line import/no-default-export
+
 export default {
   title: 'Form/Selects',
   component: Select,

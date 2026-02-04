@@ -1,6 +1,5 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { AnalyticsBrowser } from '@segment/analytics-next'
-
 import type {
   DevopnessResourceType,
   ResourceType,

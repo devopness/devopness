@@ -1,8 +1,8 @@
 import { renderHook } from '@testing-library/react-hooks'
+import devopnessApi from 'src/services/devopness/api'
 import useSWR from 'swr'
 
 import { useServerCommands } from './serverCommands'
-import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('swr')
 jest.mock('src/services/devopness/api')

@@ -1,9 +1,8 @@
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 const fetcher = (serverId: number) =>
   devopnessApi.servers.getServerCommands(serverId)

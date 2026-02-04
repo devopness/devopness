@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Wrapper, Line, Title, Paragraph } from './styled'
+import { Line, Paragraph, Title, Wrapper } from './styled'
 
 interface TextProps {
   title: string

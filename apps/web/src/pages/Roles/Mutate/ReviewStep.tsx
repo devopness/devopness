@@ -1,7 +1,5 @@
 import React from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
-
-import type { FormData } from '.'
 import TableWrapper from 'src/common/TableWrapper'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
@@ -14,6 +12,8 @@ import {
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
+
+import type { FormData } from '.'
 
 function ReviewStep() {
   const formValues = useFormValues<FormData>()

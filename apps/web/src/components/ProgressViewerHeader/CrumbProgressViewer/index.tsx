@@ -1,8 +1,12 @@
 import { Fragment, memo } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
-
+import { ArrowHead, Tooltip } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
+import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import type { IconType } from 'src/helpers/iconLoader'
+import iconLoader from 'src/helpers/iconLoader'
+
+import type { ModuleSubDescription } from '..'
 import {
   Crumb,
   getBorderColor,
@@ -15,14 +19,6 @@ import {
   WrapperRoundIcon,
   WrapperSquareIcon,
 } from './styled'
-
-import { ArrowHead, Tooltip } from '@devopness/ui-react'
-
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import type { IconType } from 'src/helpers/iconLoader'
-import iconLoader from 'src/helpers/iconLoader'
-
-import type { ModuleSubDescription } from '..'
 
 interface IconData {
   iconName: IconType

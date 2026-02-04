@@ -1,14 +1,13 @@
+import { Input, Label } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-
-import { Label, Input } from '@devopness/ui-react'
-
-import { TokenHeader } from './TokenHeader'
 import Select from 'src/components/Forms/Select'
 import {
+  ApiTokenExpirationInterval,
   formatAPITokenExpirationLabel,
   getAPITokenExpirationDate,
-  ApiTokenExpirationInterval,
 } from 'src/utils/timeFormatters'
+
+import { TokenHeader } from './TokenHeader'
 
 type FormValues = {
   name: string

@@ -1,6 +1,6 @@
+import path from 'path'
 import { Button } from '@devopness/ui-react'
 import type { NavigateFn } from '@reach/router'
-import path from 'path'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 import { Container, Loading, Text } from 'src/components/Forms'
@@ -11,6 +11,7 @@ import useLocation from 'src/hooks/useLocation'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { useEnvironment } from 'src/services/hooks/environment'
 import int from 'src/utils/int'
+
 import { ButtonsGrid } from './styled'
 
 type UnarchiveFormProps = {

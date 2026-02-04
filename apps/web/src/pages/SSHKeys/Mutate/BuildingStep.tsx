@@ -4,6 +4,7 @@ import { Illustration, Text, TextArea } from 'src/components/Forms'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useSshKey from 'src/services/hooks/sshKey'
 import { isDefined } from 'src/utils/type-guards'
+
 import { Img } from './styled'
 
 type BuildingStepFormData = {

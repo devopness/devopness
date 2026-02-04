@@ -1,10 +1,8 @@
 import React from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
-
 import { Label } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
-
-import { Text, Select } from 'src/components/Forms'
+import { Controller, useFormContext } from 'react-hook-form'
+import { Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'

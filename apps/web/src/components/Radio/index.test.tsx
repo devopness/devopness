@@ -1,6 +1,5 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
-
 import { fireEvent, render } from 'tests-utils/custom-render'
 
 import { Radio } from '.'

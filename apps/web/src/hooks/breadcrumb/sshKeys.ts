@@ -1,21 +1,6 @@
-import { useEffect } from 'react'
-
-import type { SdkModels } from '@devopness/sdk-js'
 import path from 'path'
-
-import type { HistoryLocationProps } from '../useLocation'
-import type { Route } from './'
-import {
-  breadcrumbFetchOptions,
-  getProfileBreadcrumb,
-  navigateTo,
-  getCrumbConfigurationOption,
-  getPipelineIdFromParams,
-  navigationModuleOptions,
-  getLinkedResourceLabel,
-  getResourceTypeToBeLinked,
-  getResourceIdFromParams,
-} from './'
+import { useEffect } from 'react'
+import type { SdkModels } from '@devopness/sdk-js'
 import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import type { RouteParams as Params } from 'src/constants/routes'
 import { useBreadcrumb } from 'src/context/breadcrumb.context'
@@ -26,6 +11,20 @@ import useProject from 'src/services/hooks/project'
 import useSshkey from 'src/services/hooks/sshKey'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route } from './'
+import {
+  breadcrumbFetchOptions,
+  getCrumbConfigurationOption,
+  getLinkedResourceLabel,
+  getPipelineIdFromParams,
+  getProfileBreadcrumb,
+  getResourceIdFromParams,
+  getResourceTypeToBeLinked,
+  navigateTo,
+  navigationModuleOptions,
+} from './'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/ssh-keys[/]?$',
@@ -1098,7 +1097,6 @@ export const useSshKeysBreadcrumb = (
       }),
       path: location.pathname,
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     location.pathname,
     project,

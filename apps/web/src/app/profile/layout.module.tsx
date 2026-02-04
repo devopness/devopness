@@ -3,6 +3,7 @@
 import PrivatePageLayout from 'src/_layouts/PrivatePageLayout'
 import SWRConfigProvider from 'src/providers/swrConfig.provider'
 import { useUser } from 'src/services/hooks/user/user'
+
 import LoadStarship from '../_components/LoadStarship'
 
 function ProfileLayout({ children }: { children: React.ReactNode }) {

@@ -1,11 +1,8 @@
 import { useMemo } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { getColor, LoadStarship } from '@devopness/ui-react'
 import { navigate, useParams } from '@reach/router'
 import { capitalize } from 'lodash'
-
-import { EmptyTeamMembersPage } from '../../Members/EmptyPage'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -19,6 +16,8 @@ import { useTeamInvitations } from 'src/services/hooks/teams'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
+
+import { EmptyTeamMembersPage } from '../../Members/EmptyPage'
 
 type InvitationsSummaryPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
 

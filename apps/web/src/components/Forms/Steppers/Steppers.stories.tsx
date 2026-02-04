@@ -1,11 +1,10 @@
 import React, { Fragment, useState } from 'react'
-import { useForm } from 'react-hook-form'
-
 import type { ComponentMeta, ComponentStory } from '@storybook/react'
+import { useForm } from 'react-hook-form'
+import { getColor } from 'src/helpers/theme'
 
 import Steppers from '.'
 import Container from '../Container'
-import { getColor } from 'src/helpers/theme'
 
 export default {
   title: 'Form/Stepper',

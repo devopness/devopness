@@ -1,10 +1,9 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { ApiResponse } from '@devopness/sdk-js'
 import { ApiBaseService } from '@devopness/sdk-js/dist/services'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
-
-import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 
 interface BillingPlan {
   id: number

@@ -1,9 +1,8 @@
 import type { ApiResponse, SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 const fetcher = async (serverId: number) =>
   devopnessApi.servers.getServer(serverId)

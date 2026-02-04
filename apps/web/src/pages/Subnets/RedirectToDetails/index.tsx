@@ -1,7 +1,5 @@
 import React from 'react'
-
 import { Redirect, useParams } from '@reach/router'
-
 import Loading from 'src/components/ViewDetails/Loading'
 import type { RouteParams } from 'src/constants/routes'
 import { useSubnet } from 'src/services/hooks/subnet'

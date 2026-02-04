@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from 'react'
 import type { OptionProps } from '@components/Forms'
 import { Select, Text } from '@components/Forms'
 import Table from '@components/Table'
@@ -5,7 +6,6 @@ import { RowVariation } from '@components/Table/Loading'
 import { ErrorMessage } from '@devopness/ui-react'
 import type { useStaticPermissions } from '@hooks/static'
 import { isEmpty } from 'lodash'
-import { useEffect, useMemo } from 'react'
 import type { NestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import type { Cell, Column } from 'react-table'
@@ -14,6 +14,7 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
+
 import { StyledWrapper } from './styled'
 
 const LOADING_TABLE_SCHEMA = [

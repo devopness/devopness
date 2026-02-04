@@ -1,14 +1,14 @@
+import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook } from '@testing-library/react-hooks'
 import { http, HttpResponse } from 'msw'
-import path from 'path'
+import { BASE_URL } from 'src/services/devopness/api'
 import { serviceOptionsStaticMock } from 'tests-utils/msw/static/service-options/responseMock'
 import { BASE_ENDPOINT_GET_SERVICE_OPTIONS } from 'tests-utils/msw/static/service-options/utils'
 import server from 'tests-utils/server'
 import { requestSpy } from 'tests/setupTests'
 
 import { useStaticServices } from '.'
-import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticServices', () => {
   it('should return data correctly', async () => {

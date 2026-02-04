@@ -3,6 +3,7 @@
 import { Suspense } from 'react'
 import LoadStarship from 'src/app/_components/LoadStarship'
 import { useUiReactUtilities } from 'src/context/uiReactUtilities.context'
+
 import { Line, Paragraph, Title, Wrapper } from './styled'
 
 interface TextProps {

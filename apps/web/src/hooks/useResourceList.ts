@@ -1,5 +1,3 @@
-import type { SWRConfiguration } from 'swr'
-
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -23,15 +21,16 @@ import { useSshKeys } from 'src/services/hooks/sshKeys'
 import { useSslCertificates } from 'src/services/hooks/sslCertificates'
 import { useSubnets } from 'src/services/hooks/subnets'
 import {
-  useTeams,
+  useTeamInvitations,
   useTeamMembers,
   useTeamMemberships,
-  useTeamInvitations,
+  useTeams,
 } from 'src/services/hooks/teams'
 import { useUserTokens } from 'src/services/hooks/user'
 import { useUserTeamInvitations } from 'src/services/hooks/userTeamInvitations'
 import { useVariables } from 'src/services/hooks/variables'
 import { useVirtualHosts } from 'src/services/hooks/virtualHosts'
+import type { SWRConfiguration } from 'swr'
 
 type UseResourceListResourceType =
   | ResourceTypePlural

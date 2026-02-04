@@ -1,6 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { camelCase } from 'lodash'
-
 import { formatTextToSingular } from 'src/helpers/format'
 import type { Icon } from 'src/helpers/iconLoader'
 import type { Color } from 'src/helpers/theme'

@@ -1,6 +1,5 @@
-import styled from 'styled-components'
-
 import { getFont, getPropsColor } from 'src/helpers/theme'
+import styled from 'styled-components'
 
 export const ChecklistContainer = styled.div`
   position: fixed;

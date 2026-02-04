@@ -1,5 +1,4 @@
 import { camelCase } from 'lodash'
-
 import type { OptionProps } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type {

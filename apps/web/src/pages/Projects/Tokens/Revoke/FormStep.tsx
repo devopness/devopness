@@ -1,6 +1,5 @@
+import { Input, Label } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-
-import { Label, Input } from '@devopness/ui-react'
 
 import { TokenHeader } from './TokenHeader'
 

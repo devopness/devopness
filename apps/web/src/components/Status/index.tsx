@@ -1,7 +1,5 @@
 import React from 'react'
-
 import type { SdkModels } from '@devopness/sdk-js'
-
 import { DetailsContent } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import { getColor } from 'src/helpers/theme'

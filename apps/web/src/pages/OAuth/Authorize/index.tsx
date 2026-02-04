@@ -1,12 +1,13 @@
 'use client'
 
-import { useLocation } from '@reach/router'
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from '@reach/router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { BannerErrorBoundary as NotFound } from 'src/router/templates/BannerErrorBoundary'
 import { useAuth } from 'src/services/clerk/auth'
+
 import { RedirectStep } from './RedirectStep'
 
 type OauthAuthorizeFormData = {}

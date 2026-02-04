@@ -1,14 +1,14 @@
+import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook } from '@testing-library/react-hooks'
 import { http, HttpResponse } from 'msw'
-import path from 'path'
+import { BASE_URL } from 'src/services/devopness/api'
 import { cronJobOptionsStaticMock } from 'tests-utils/msw/static/cronjob-options/responseMock'
 import { BASE_ENDPOINT_GET_CRONJOB_OPTIONS } from 'tests-utils/msw/static/cronjob-options/utils'
 import server from 'tests-utils/server'
 import { requestSpy } from 'tests/setupTests'
 
 import { useStaticCronJobs } from '.'
-import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticCronJobs', () => {
   it('should return data correctly', async () => {

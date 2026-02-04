@@ -1,5 +1,4 @@
 import { forwardRef } from 'react'
-
 import type { DropdownOption } from '@devopness/ui-react'
 import {
   AccordionExpand,
@@ -7,6 +6,9 @@ import {
   PopoverPopupState,
   Tooltip,
 } from '@devopness/ui-react'
+import { IconLoader } from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
+import { isDefined } from 'src/utils/type-guards'
 
 import { GenericSubmenuButton, SubMenuIndividualButton, ThreeDots } from '.'
 import type {
@@ -19,12 +21,9 @@ import type {
 import NavigationLink from '../NavigationLink'
 import {
   ButtonsWrapperMobile,
-  PopoverContainerMobile,
   HelpButtonWrapper,
+  PopoverContainerMobile,
 } from './styled'
-import { IconLoader } from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
-import { isDefined } from 'src/utils/type-guards'
 
 type ButtonMobileProps = {
   navigateButtons: SubMenuProps['navigateButtons']

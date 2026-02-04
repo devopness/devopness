@@ -1,11 +1,7 @@
 import { useState } from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useParams, useNavigate } from '@reach/router'
-
-import { TokenReveal } from '../TokenReveal'
-import { FormStep } from './FormStep'
+import { useNavigate, useParams } from '@reach/router'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -13,6 +9,9 @@ import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
+
+import { TokenReveal } from '../TokenReveal'
+import { FormStep } from './FormStep'
 
 interface NewTokenFormProps {
   name: string

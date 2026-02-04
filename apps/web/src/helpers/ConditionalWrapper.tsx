@@ -1,5 +1,4 @@
 import type React from 'react'
-
 import { typedMemo } from 'src/utils/type-guards'
 
 interface ConditionalWrapperProps {

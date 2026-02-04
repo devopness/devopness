@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-
 import { useBreadcrumb } from 'src/context/breadcrumb.context'
 
 type BreadcrumbStateProps = {

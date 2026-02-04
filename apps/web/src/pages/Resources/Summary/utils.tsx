@@ -1,7 +1,6 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { Tooltip } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
-
 import NavigationLink from 'src/components/NavigationLink'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { DetailsContent } from 'src/components/ViewDetails'

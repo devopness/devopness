@@ -1,8 +1,8 @@
 import React from 'react'
-
 import { fireEvent, render, waitFor } from 'tests-utils/custom-render'
 
 import '@testing-library/jest-dom'
+
 import type { FormCheckboxProps } from '.'
 import { FormCheckbox } from '.'
 

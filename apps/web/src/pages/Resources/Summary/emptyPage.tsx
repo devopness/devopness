@@ -1,8 +1,8 @@
 'use client'
 
-import { Button } from '@devopness/ui-react'
-import NextLink from 'next/link'
 import React from 'react'
+import NextLink from 'next/link'
+import { Button } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
@@ -273,7 +273,9 @@ function EmptyPage({ buttonProps, usingNextJS, ...props }: EmptyTabProps) {
             return (
               <NextLink
                 href={buttonProps.url}
-                style={{ textDecoration: 'none' }}
+                style={{
+                  textDecoration: 'none',
+                }}
               >
                 {children}
               </NextLink>

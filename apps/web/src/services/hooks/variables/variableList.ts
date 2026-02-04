@@ -1,14 +1,14 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
-import { useHandleApiMutate } from '../handleApiMutate'
 import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isResourceTypePlural } from 'src/utils/resourceType'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
+
+import { useHandleApiMutate } from '../handleApiMutate'
 
 const fetcher = (
   resourceType: string,

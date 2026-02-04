@@ -1,7 +1,7 @@
 'use client'
 
-import type { getColor, getFont, iconLoader } from '@devopness/ui-react'
 import { createContext, useContext, useEffect, useState } from 'react'
+import type { getColor, getFont, iconLoader } from '@devopness/ui-react'
 
 interface UiReactUtilitiesFunctions {
   isLoadingUtilities: boolean

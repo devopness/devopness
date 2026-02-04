@@ -1,9 +1,9 @@
-import { http, HttpResponse } from 'msw'
 import path from 'path'
+import { http, HttpResponse } from 'msw'
+import { BASE_URL } from 'src/services/devopness/api'
 
 import { pipelineResponseMock } from './responseMocks'
 import { BASE_ENDPOINT_GET_PIPELINE } from './utils'
-import { BASE_URL } from 'src/services/devopness/api'
 
 const getPipelineByIdEndpoint = path.join(
   BASE_URL,

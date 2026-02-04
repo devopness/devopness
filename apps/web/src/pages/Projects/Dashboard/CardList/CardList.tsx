@@ -1,11 +1,10 @@
 import React from 'react'
-
 import type { CardProps } from '@devopness/ui-react'
 import { Card, IconComponent as Icon } from '@devopness/ui-react'
-
-import { StyledCardListContainer, StyledGrid } from './CardList.styled'
 import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import type { Color } from 'src/helpers/theme'
+
+import { StyledCardListContainer, StyledGrid } from './CardList.styled'
 
 /**
  * The size of the indicator icon

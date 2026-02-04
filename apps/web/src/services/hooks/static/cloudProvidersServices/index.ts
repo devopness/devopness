@@ -1,9 +1,9 @@
 import type { SdkModels } from '@devopness/sdk-js'
+import type { OptionProps } from 'src/components/Forms'
+import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-import type { OptionProps } from 'src/components/Forms'
-import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import devopnessApi from '../../../devopness/api'
 
 const fetcher = async (

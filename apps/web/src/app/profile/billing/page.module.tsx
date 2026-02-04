@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+
 import { BillingAndPlansSummary } from './BillingSummary'
 
 export const metadata: Metadata = {

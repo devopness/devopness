@@ -10,12 +10,13 @@ import type {
   TableRowProps,
 } from 'react-table'
 import { useTable } from 'react-table'
-
 import iconLoader from 'src/helpers/iconLoader'
 import { moveArrayItem } from 'src/helpers/moveArrayItem'
 import { getColor } from 'src/helpers/theme'
 import int from 'src/utils/int'
+
 import { BaseTable, TableTr, TableWrapper } from './styled'
+
 export interface MovingDataParams {
   fromIndex: number
   toIndex: number

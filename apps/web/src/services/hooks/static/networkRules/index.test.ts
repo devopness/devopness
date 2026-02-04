@@ -1,13 +1,13 @@
+import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook } from '@testing-library/react-hooks'
 import { http, HttpResponse } from 'msw'
-import path from 'path'
+import { BASE_URL } from 'src/services/devopness/api'
 import { networkRuleOptionsStaticMock } from 'tests-utils/msw/static/network-rule-options/responseMock'
 import { BASE_ENDPOINT_GET_NETWORK_RULE_STATIC_OPTIONS } from 'tests-utils/msw/static/network-rule-options/utils'
 import server from 'tests-utils/server'
 
 import { useStaticNetworkRules } from '.'
-import { BASE_URL } from 'src/services/devopness/api'
 
 describe('useStaticNetworkRules', () => {
   it('should return data correctly', async () => {

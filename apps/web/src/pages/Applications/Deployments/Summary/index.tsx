@@ -1,11 +1,9 @@
+import path from 'path'
 import { Fragment, useMemo, useState } from 'react'
-import type { CellProps, Column } from 'react-table'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, Tooltip } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@reach/router'
-import path from 'path'
-
+import type { CellProps, Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'

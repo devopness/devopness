@@ -1,7 +1,6 @@
 import type { FormControlLabelProps } from '@mui/material/FormControlLabel'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import { styled } from '@mui/material/styles'
-
 import { getColor } from 'src/helpers/theme'
 
 const handleDisabledErrorColorSelected = (props: RadioItemProps) => {

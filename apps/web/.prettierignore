@@ -2,6 +2,15 @@ package-lock.json
 yarn.lock
 node_modules
 *.yml
+*.yaml
 .eslintignore
 .prettierignore
 .gitignore
+
+# Temporary ignoring files not directly related to web app. TO DO: Apply linter to markdown files after
+# remove all Parcel related files and `packages` folder.
+docs/
+assets/
+*.md
+.github/
+*.js

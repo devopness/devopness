@@ -1,5 +1,4 @@
 import type { SdkModels } from '@devopness/sdk-js'
-
 import { DetailsContent } from 'src/components/ViewDetails'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'

@@ -1,183 +1,149 @@
-import typescript from '@typescript-eslint/eslint-plugin'
-import typescriptParser from '@typescript-eslint/parser'
-import react from 'eslint-plugin-react'
-import reactHooks from 'eslint-plugin-react-hooks'
-import preferArrow from 'eslint-plugin-prefer-arrow'
-import importPlugin from 'eslint-plugin-import'
-import importHelpers from 'eslint-plugin-import-helpers'
-import storybook from 'eslint-plugin-storybook'
-import prettier from 'eslint-config-prettier'
-import globals from 'globals'
-import tseslint from 'typescript-eslint'
+import pluginNext from '@next/eslint-plugin-next'
+import eslintTypescript from '@typescript-eslint/eslint-plugin'
+import tsParser from '@typescript-eslint/parser'
+import eslintConfigPrettier from 'eslint-config-prettier'
+import eslintImport from 'eslint-plugin-import'
+import prettier from 'eslint-plugin-prettier'
+import prettierConfig from 'eslint-plugin-prettier/recommended' // Import Prettier config
 
-export default tseslint.config(
+import reactHooks from 'eslint-plugin-react-hooks'
+import storybook from 'eslint-plugin-storybook'
+import { defineConfig, globalIgnores } from 'eslint/config'
+import globals from 'globals'
+
+const eslintConfig = defineConfig([
+  prettierConfig, // Add Prettier config to the extends array
+
+  // Global ignores
+  globalIgnores([
+    'node_modules/**',
+    '.github/**',
+
+    // Next.js folders:
+    '.next/**',
+    'build/**',
+    'out/**',
+    'public/**',
+    'next-env.d.ts',
+  ]),
+
+  // Global linter settings
   {
-    ignores: [
-      'node_modules/',
-      'public/',
-      'coverage/',
-      '*.styled.ts',
-      'package.json',
-      'yarn.lock',
-      'config/',
-    ],
+    linterOptions: {
+      reportUnusedDisableDirectives: true,
+    },
+    plugins: {
+      '@next/next': pluginNext,
+    },
   },
 
-  prettier,
-
+  // Base JS/TS config
   {
     files: [
-      '**/*.{ts,tsx}',
+      '**/*.{js,jsx,mjs,ts,tsx}',
     ],
     languageOptions: {
+      parser: tsParser,
       ecmaVersion: 2020,
       sourceType: 'module',
-      parser: typescriptParser,
-      globals: globals.browser,
       parserOptions: {
-        project: [
-          './tsconfig.json',
-        ],
-        tsconfigRootDir: import.meta.dirname,
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+        es6: true,
       },
     },
     plugins: {
-      '@typescript-eslint': typescript,
-      react: react,
+      '@next/next': pluginNext,
       'react-hooks': reactHooks,
-      'prefer-arrow': preferArrow,
-      import: importPlugin,
-      'import-helpers': importHelpers,
+      import: eslintImport,
+      prettier,
+      '@typescript-eslint': eslintTypescript,
     },
     rules: {
-      'object-curly-newline': [
-        'warn',
-        {
-          ObjectExpression: { multiline: true, minProperties: 1 },
-        },
-      ],
-      'no-restricted-imports': [
-        'warn',
-        {
-          paths: [
-            {
-              name: 'src/components/Forms',
-              importNames: [
-                'Label',
-              ],
-              message: 'Please use @devopness/ui-react instead.',
-            },
-          ],
-          patterns: [
-            {
-              group: [
-                'src/components/Button',
-                'src/components/Tooltip',
-                'src/components/Pagination',
-                'src/components/ErrorMessage',
-                'src/components/Dropdown',
-                'src/components/Skeleton',
-              ],
-              message: 'Please use @devopness/ui-react instead.',
-            },
-          ],
-        },
-      ],
-      '@typescript-eslint/consistent-type-imports': 'warn',
-      'arrow-spacing': 'warn',
-      'arrow-body-style': 'warn',
-      'prefer-arrow-callback': [
-        'warn',
-        {
-          allowNamedFunctions: true,
-        },
-      ],
-      'prefer-arrow/prefer-arrow-functions': [
-        'warn',
-        {
-          disallowPrototype: true,
-          singleReturnOnly: false,
-          classPropertiesAllowed: false,
-          allowStandaloneDeclarations: true,
-        },
-      ],
-      'array-element-newline': 'error',
-      'react/function-component-definition': [
-        'warn',
-        {
-          namedComponents: 'function-declaration',
-          unnamedComponents: 'arrow-function',
-        },
-      ],
-      'import/exports-last': 'warn',
-      'import/group-exports': 'warn',
-      'import/no-default-export': 'warn',
-      'import/named': 'warn',
-      'import/no-duplicates': 'warn',
-      'import/consistent-type-specifier-style': [
-        'warn',
-        'prefer-top-level',
-      ],
-      'react/prop-types': 'off',
-      'space-before-function-paren': 'off',
-      'no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-vars': [
-        'warn',
-        {
-          args: 'after-used',
-          ignoreRestSiblings: true,
-          argsIgnorePattern: '^_',
-          varsIgnorePattern: '^_',
-        },
-      ],
-      'ts-styled-plugin': 'off',
-      'jsx-quotes': 'off',
-      'comma-dangle': 'off',
-      '@typescript-eslint/comma-dangle': 'off',
+      'prettier/prettier': 'error', // Prettier errors show up in ESLint output
       camelcase: 'off',
-      'no-use-before-define': 'off',
-      '@typescript-eslint/no-use-before-define': 'off',
-      'react/react-in-jsx-scope': 'off',
-      'no-console': [
-        'warn',
-        {
-          allow: [
-            'warn',
-            'error',
-          ],
-        },
+      ...pluginNext.configs.recommended.rules,
+      ...pluginNext.configs['core-web-vitals'].rules,
+      ...prettier.configs.recommended.rules,
+      ...eslintTypescript.configs.recommended.rules,
+
+      // TO DO: remove those rules, one at a time, and fix warnings and errors in all files.
+      // Goal is to just use prettier/eslint defaults and reduce the amount of rules we need to maintain.
+      'no-console': 'warn', // Warning for console.log
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-expressions': 'off',
+      'no-use-before-define': [
+        0,
       ],
-      'react-hooks/rules-of-hooks': 'warn',
-      'react-hooks/exhaustive-deps': 'warn',
-      'import/first': 'warn',
-      'import-helpers/order-imports': [
-        'warn',
-        {
-          newlinesBetween: 'always',
-          groups: [
-            '/^react/',
-            'module',
-            [
-              '/^src/',
-              'parent',
-              'sibling',
-              'index',
-            ],
-          ],
-          alphabetize: {
-            order: 'asc',
-            ignoreCase: true,
-          },
-        },
-      ],
+      'react/jsx-filename-extension': 'off',
+      'react/jsx-props-no-spreading': 'off',
+      'react/no-unused-prop-types': 'off',
+      'react/require-default-props': 'off',
+      'react/no-unescaped-entities': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/ban-ts-comment': 'off',
+      '@typescript-eslint/no-unnecessary-type-constraint': 'off',
+      '@typescript-eslint/no-require-imports': 'off',
+      '@typescript-eslint/no-empty-object-type': 'off',
+      '@typescript-eslint/no-unsafe-function-type': 'off',
+      '@next/next/no-img-element': 'off',
+      '@next/next/no-page-custom-font': 'off',
+      'import/no-default-export': 'off',
+      'import/exports-last': 'off',
+      'import/group-exports': 'off',
+      'import/named': 'off',
+      'import/no-duplicates': 'off',
+      'no-restricted-imports': 'off',
+      'react-hooks/exhaustive-deps': 'off',
+      'react-hooks/rules-of-hooks': 'off',
+
+      // Prettier conflict resolution - must come LAST to override conflicting rules
+      ...eslintConfigPrettier.rules,
     },
-    settings: {
-      react: {
-        version: 'detect',
+  },
+
+  // TypeScript-specific overrides
+  {
+    files: [
+      '**/*.+(ts|tsx)',
+    ],
+    plugins: {
+      '@typescript-eslint': eslintTypescript,
+    },
+    languageOptions: {
+      parser: tsParser,
+    },
+    rules: {
+      // TO DO: remove those rules, one at a time, and fix warnings and errors in all files.
+      // Goal is to just use prettier/eslint defaults and reduce the amount of rules we need to maintain.
+      '@typescript-eslint/explicit-function-return-type': 'off',
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
+      '@typescript-eslint/no-use-before-define': 'off',
+      '@typescript-eslint/no-var-requires': 'off',
+      '@typescript-eslint/no-namespace': 'off',
+    },
+  },
+
+  // Jest test files: enable Jest globals (describe, it, beforeEach, etc.)
+  {
+    files: [
+      '**/*.test.{js,jsx,ts,tsx}',
+      '**/__tests__/**/*.{js,jsx,ts,tsx}',
+    ],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
       },
     },
   },
 
+  // Storybook files
   {
     files: [
       '**/*.stories.@(ts|tsx|js|jsx|mjs|cjs)',
@@ -191,5 +157,7 @@ export default tseslint.config(
       'storybook/csf-component': 'error',
       'storybook/default-exports': 'off',
     },
-  }
-)
+  },
+])
+
+export default eslintConfig

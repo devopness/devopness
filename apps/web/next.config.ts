@@ -1,7 +1,7 @@
-import type { NextConfig } from 'next';
+import type { NextConfig } from 'next'
 
 // Determine if we are running on a development server so we can adjust the output setting accordingly
-const isRunningOnDevServer = process.env.NODE_ENV === 'development';
+const isRunningOnDevServer = process.env.NODE_ENV === 'development'
 
 const nextConfig: NextConfig = {
   output: isRunningOnDevServer ? undefined : 'export', // Static export for non-local development environments
@@ -17,7 +17,10 @@ const nextConfig: NextConfig = {
   compiler: {
     styledComponents: true, // Enable styled-components SWC transform
   },
-  pageExtensions: ['module.tsx', 'module.jsx'], // Only recognize these file extensions as pages
-};
+  pageExtensions: [
+    'module.tsx',
+    'module.jsx',
+  ], // Only recognize these file extensions as pages
+}
 
 export default nextConfig

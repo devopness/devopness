@@ -1,8 +1,7 @@
 import React from 'react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react'
 import type { UseFormMethods } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-
-import type { ComponentMeta, ComponentStory } from '@storybook/react'
 
 import DynamicField from '.'
 import Container from '../Container'

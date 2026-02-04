@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
-
-import { useTeamInvitations } from './teamInvitationList'
 import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
+
+import { useTeamInvitations } from './teamInvitationList'
 
 type UseTeamInvitationProps = {
   /** The unique UUID of the given invitation */

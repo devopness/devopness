@@ -1,10 +1,10 @@
 import { SdkModels } from '@devopness/sdk-js'
+import { formatDateTime } from 'src/utils/timeFormatters'
 import {
   getOsInfo,
   serverResponseMock,
 } from 'tests-utils/msw/servers/responseMocks'
 
-import { formatDateTime } from 'src/utils/timeFormatters'
 import { OS_SUPPORT_CYCLE_ICONS, resourceDataToDetails } from '.'
 
 /**

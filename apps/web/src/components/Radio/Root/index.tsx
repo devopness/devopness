@@ -1,10 +1,9 @@
 import React from 'react'
-import { Controller } from 'react-hook-form'
-
 import FormControl from '@mui/material/FormControl'
-
+import { Controller } from 'react-hook-form'
 import { Paragraph } from 'src/components/FormCheckbox/style'
 import { getColor } from 'src/helpers/theme'
+
 import { Group, Label } from './style'
 
 type ControllerProps = Parameters<typeof Controller>[0]

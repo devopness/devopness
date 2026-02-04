@@ -1,19 +1,18 @@
 import { useMemo } from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
-
-import { Label, Input } from '@devopness/ui-react'
+import { Input, Label } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
-
-import type { NewProjectAPITokenPageParams } from '.'
-import { TokenHeader } from './TokenHeader'
+import { Controller, useFormContext } from 'react-hook-form'
 import Select from 'src/components/Forms/Select'
 import { useRoles } from 'src/services/hooks/roles'
 import int from 'src/utils/int'
 import {
+  ApiTokenExpirationInterval,
   formatAPITokenExpirationLabel,
   getAPITokenExpirationDate,
-  ApiTokenExpirationInterval,
 } from 'src/utils/timeFormatters'
+
+import type { NewProjectAPITokenPageParams } from '.'
+import { TokenHeader } from './TokenHeader'
 
 type FormValues = {
   name: string

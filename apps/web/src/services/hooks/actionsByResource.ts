@@ -1,6 +1,3 @@
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -11,6 +8,8 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isResourceTypePlural } from 'src/utils/resourceType'
 import type { Singularize, TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 type ActionResourceTypePlural =
   | ResourceTypePlural

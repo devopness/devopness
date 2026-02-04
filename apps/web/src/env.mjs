@@ -27,7 +27,10 @@ const envVariables = z.object({
   NEXT_PUBLIC_DEVOPNESS_URL_SITE: z.string().url(),
   NEXT_PUBLIC_DEVOPNESS_URL_DOCS: z.string().url(),
   NEXT_PUBLIC_DEVOPNESS_URL_PRICING: z.string().url(),
-  NEXT_PUBLIC_DEVOPNESS_URL_COMMUNITY_SUPPORT: z.string().url().includes('github'),
+  NEXT_PUBLIC_DEVOPNESS_URL_COMMUNITY_SUPPORT: z
+    .string()
+    .url()
+    .includes('github'),
   NEXT_PUBLIC_DEVOPNESS_URL_PRIVACY_POLICY: z.string().url(),
   NEXT_PUBLIC_DEVOPNESS_URL_TERMS_OF_SERVICE: z.string().url(),
   NEXT_PUBLIC_DEVOPNESS_URL_ASSETS: z.string().url().optional(),
@@ -39,7 +42,7 @@ const envVariables = z.object({
   NEXT_PUBLIC_PADDLE_ENVIRONMENT: z.enum([
     'sandbox',
     'production',
-  ])
+  ]),
 })
 
 const shouldSkipValidation =
@@ -50,11 +53,9 @@ const shouldSkipValidation =
 if (!shouldSkipValidation) {
   const parsed = envVariables.safeParse(process.env)
   if (parsed.success === false) {
-    console.error(
-      '❌ Invalid environment variables:',
-      parsed.error.flatten().fieldErrors
+    throw new Error(
+      `Invalid environment variables: ${JSON.stringify(parsed.error.flatten().fieldErrors)}`
     )
-    throw new Error('Invalid environment variables')
   }
 }
 

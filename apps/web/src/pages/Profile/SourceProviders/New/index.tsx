@@ -1,7 +1,5 @@
 import React, { useEffect, useMemo } from 'react'
-
 import { PageLoader } from '@devopness/ui-react'
-
 import { getAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
@@ -98,7 +96,6 @@ function NewSourceProvider() {
         navigate(pathToSourceProviders)
       }
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return <PageLoader imageSrc={GIF_SPACESHIP} />

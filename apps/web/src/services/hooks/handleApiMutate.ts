@@ -1,7 +1,5 @@
 import { useState } from 'react'
-
-import type { SdkExceptions, ApiResponse } from '@devopness/sdk-js'
-
+import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
 import { useNotifications } from 'src/hooks/notification'
 import { useEventListener } from 'src/hooks/useEventListener'
 import useLocation from 'src/hooks/useLocation'

@@ -1,8 +1,8 @@
 import { FlexContainer } from '@devopness/ui-react'
-
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { Icon } from 'src/helpers/iconLoader'
 import iconLoader from 'src/helpers/iconLoader'
+
 import {
   ContentIcon,
   DetailContentInformation,

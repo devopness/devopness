@@ -1,9 +1,6 @@
 import React from 'react'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import { useParams } from '@reach/router'
-
-import { ConnectStep } from './ConnectStep'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -15,6 +12,8 @@ import { int } from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+
+import { ConnectStep } from './ConnectStep'
 
 type ConnectServerParams = Pick<
   RouteParams,

@@ -1,13 +1,12 @@
 import type React from 'react'
+import type { ButtonProps, Icon } from '@devopness/ui-react'
 import type { Column } from 'react-table'
-
-import type { Icon, ButtonProps } from '@devopness/ui-react'
-
-import type { ResourceSummaryTable } from '.'
 import type TableWrapper from 'src/common/TableWrapper'
 import type { ActionButtons } from 'src/components/SubMenu'
 import type Table from 'src/components/Table'
 import type usePagination from 'src/hooks/usePagination'
+
+import type { ResourceSummaryTable } from '.'
 
 type NavigateCallbackProps = Parameters<
   typeof ResourceSummaryTable

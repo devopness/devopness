@@ -10,7 +10,10 @@ const pipelineResponseMock: SdkModels.Pipeline = {
   id: 1,
   name: faker.string.alpha(),
   environment_id: 1,
-  max_parallel_actions: faker.number.int({ min: 0, max: 10 }),
+  max_parallel_actions: faker.number.int({
+    min: 0,
+    max: 10,
+  }),
   // TODO: change to get from enum, array, etc.
   // e.g: faker.helpers.enumValue(SdkModels.PipelineTriggerWhen) this is just a code example, feel free to choose the best way to do it
   trigger_when: null,

@@ -1,9 +1,6 @@
 import { useMemo } from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-
-import { Status } from '../TokenStatus'
 import NavigationLink from 'src/components/NavigationLink'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
@@ -11,6 +8,8 @@ import type { RouteParams } from 'src/constants/routes'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
+
+import { Status } from '../TokenStatus'
 
 type DashboardProjectAPITokenPageParams = Pick<
   RouteParams,

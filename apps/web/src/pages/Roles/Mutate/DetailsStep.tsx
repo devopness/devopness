@@ -1,8 +1,6 @@
 import React from 'react'
+import { Input, Label } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-
-import { Label, Input } from '@devopness/ui-react'
-
 import { Text, TextArea } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useRole from 'src/services/hooks/role'

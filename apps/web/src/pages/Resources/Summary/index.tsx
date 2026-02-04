@@ -1,10 +1,10 @@
 'use client'
 
+import React, { useCallback, useMemo, useState } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import { Alert } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
-import { usePathname, useRouter } from 'next/navigation'
-import React, { useCallback, useMemo, useState } from 'react'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -37,6 +37,7 @@ import { Redirect } from 'src/utils/router-redirect'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+
 import { EmptyPage, resourceTypePluralToDescription } from './emptyPage'
 import {
   EnvironmentTypeHumanReadable,
@@ -143,7 +144,9 @@ function handleLegacyResourceType(
     return legacyParameters
   }
 
-  return { resourceType }
+  return {
+    resourceType,
+  }
 }
 
 /*

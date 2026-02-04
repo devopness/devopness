@@ -1,10 +1,10 @@
 import { http, HttpResponse } from 'msw'
 
 import {
-  serverResponseMock,
   serverResponseAWSMock,
   serverResponseDigitaloceanMock,
   serverResponseGcpMock,
+  serverResponseMock,
   serverResponseSelfHostedMock,
 } from './responseMocks'
 

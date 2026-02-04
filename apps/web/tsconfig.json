@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDirs": [
       "src",
-      "tests",
+      "tests"
     ],
     "outDir": "./dist",
     "target": "esnext",
@@ -61,6 +61,13 @@
     ],
     "noEmit": true
   },
+  "exclude": [
+    "node_modules",
+    ".next/",
+    "build/",
+    "out/",
+    "public/"
+  ],
   "include": [
     "src/**/*",
     "tests/**/*",
@@ -72,8 +79,5 @@
     "build/dev/types/**/*.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules"
   ]
 }

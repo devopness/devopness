@@ -1,6 +1,7 @@
 'use client'
 
 import React, { memo, useCallback, useEffect } from 'react'
+import { ErrorMessage } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import type {
   GroupBase,
@@ -8,9 +9,8 @@ import type {
   SelectComponentsConfig,
 } from 'react-select'
 import { createFilter } from 'react-select'
-
-import { ErrorMessage } from '@devopness/ui-react'
 import { isDefined } from 'src/utils/type-guards'
+
 import {
   DropdownIndicator,
   LoadingMessage,
@@ -169,7 +169,6 @@ function SelectCustom({
 
     clearErrors(restProps.name)
     setValue(restProps.name, option)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     restProps.name,
     shouldGetFirstOption,

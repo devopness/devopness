@@ -1,12 +1,8 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-
-import type { DetailsStepFormData as FormData } from './DetailsStep'
-import { DetailsStep } from './DetailsStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
@@ -18,6 +14,9 @@ import { useEnvironment } from 'src/services/hooks/environment'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { DetailsStepFormData as FormData } from './DetailsStep'
+import { DetailsStep } from './DetailsStep'
 
 type MutateEnvironmentParams = Pick<RouteParams, 'projectId' | 'environmentId'>
 

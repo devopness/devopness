@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react'
 import React from 'react'
 
 interface ConditionProps {
-  condition: Boolean
+  condition: boolean
   component: any
 }
 

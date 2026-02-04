@@ -1,7 +1,5 @@
 import React from 'react'
-
 import { Button } from '@devopness/ui-react'
-
 import NavigationLink from 'src/components/NavigationLink'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'

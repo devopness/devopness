@@ -1,13 +1,14 @@
 'use client'
 
-import type { Icon } from '@devopness/ui-react'
-import { iconLoader } from '@devopness/ui-react'
 import { memo } from 'react'
+import { iconLoader } from '@devopness/ui-react'
+import type { Icon } from '@devopness/ui-react'
 import type {
   GroupBase,
   OptionProps as OptionReactSelectProps,
 } from 'react-select'
 import { components } from 'react-select'
+
 import type { OptionProps } from '../index'
 import { OptionLabel, OptionWrapper } from './styled'
 

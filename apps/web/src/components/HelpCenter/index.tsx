@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react'
 import Draggable from 'react-draggable'
 import { ProductFruits } from 'react-product-fruits'
-
-import { ChecklistContainer, ChecklistLaunch, Hidden, Text } from './styled'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
 import { useUser } from 'src/services/hooks/user/user'
+
+import { ChecklistContainer, ChecklistLaunch, Hidden, Text } from './styled'
 
 const checklistContainerId = 'checklist-container'
 const hiddenContainerId = 'hidden-container'

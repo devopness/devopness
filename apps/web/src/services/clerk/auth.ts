@@ -1,8 +1,5 @@
 import { useEffect } from 'react'
-
 import { useAuth as useClerkAuth, useUser } from '@clerk/clerk-react'
-
-import { setCookie } from 'src/helpers/cookie'
 import devopnessApi from 'src/services/devopness/api'
 
 export function ClerkAuthHandler() {

@@ -1,10 +1,11 @@
 'use client'
 
+import { memo } from 'react'
+import { useRouter } from 'next/navigation'
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
-import { useRouter } from 'next/navigation'
-import { memo } from 'react'
 import { useAuth } from 'src/services/clerk/auth'
+
 import { ContentAvatar, InitialLetter } from './styled'
 
 function Avatar() {

@@ -1,12 +1,11 @@
-import { useState, useEffect } from 'react'
-
+import path from 'path'
+import { useEffect, useState } from 'react'
 import type {
   HistoryListenerParameter,
   HistoryLocation,
   NavigateOptions,
 } from '@reach/router'
 import { globalHistory, navigate } from '@reach/router'
-import path from 'path'
 
 export type HistoryLocationProps<T extends {} = {}> = Omit<
   HistoryLocation,

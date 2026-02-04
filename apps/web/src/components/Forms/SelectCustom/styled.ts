@@ -1,9 +1,7 @@
 import Select from 'react-select'
-
-import styled, { css } from 'styled-components'
-
 import { removeBlueMark } from 'src/helpers/styles'
 import { getColor, getFont } from 'src/helpers/theme'
+import styled, { css } from 'styled-components'
 
 interface PropsStyled {
   optionSelected?: boolean

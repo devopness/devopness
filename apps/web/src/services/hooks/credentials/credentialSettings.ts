@@ -1,13 +1,11 @@
 import { useMemo } from 'react'
-
 import type { SdkModels } from '@devopness/sdk-js'
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import type { ResourceType } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 const fetcher = (environmentId: number, providerCode: string) =>
   devopnessApi.credentials.getEnvironmentCredentialSettings(

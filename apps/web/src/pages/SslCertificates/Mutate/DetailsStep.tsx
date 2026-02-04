@@ -1,9 +1,7 @@
 import React, { useMemo, useState } from 'react'
+import { SdkModels } from '@devopness/sdk-js'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-
-import { SdkModels } from '@devopness/sdk-js'
-
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Select, Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'

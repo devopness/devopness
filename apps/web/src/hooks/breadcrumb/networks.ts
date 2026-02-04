@@ -1,22 +1,7 @@
+import path from 'path'
 import { useEffect } from 'react'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import startCase from 'lodash/startCase'
-import path from 'path'
-
-import type { HistoryLocationProps } from '../useLocation'
-import type { Route } from './'
-import {
-  getPipelineIdFromParams,
-  breadcrumbFetchOptions,
-  getProfileBreadcrumb,
-  navigateTo,
-  getCrumbConfigurationOption,
-  navigationModuleOptions,
-  getLinkedResourceLabel,
-  getResourceTypeToBeLinked,
-  getPipelineStepIdFromParams,
-} from './'
 import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
@@ -32,6 +17,20 @@ import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { HistoryLocationProps } from '../useLocation'
+import type { Route } from './'
+import {
+  breadcrumbFetchOptions,
+  getCrumbConfigurationOption,
+  getLinkedResourceLabel,
+  getPipelineIdFromParams,
+  getPipelineStepIdFromParams,
+  getProfileBreadcrumb,
+  getResourceTypeToBeLinked,
+  navigateTo,
+  navigationModuleOptions,
+} from './'
 
 const ROUTES = [
   '/projects/[0-9]+/environments/[0-9]+/networks/[0-9]+/subnets[/]?$',
@@ -1788,7 +1787,6 @@ export const useNetworkBreadcrumb = (
       }),
       path: location.pathname,
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     location.pathname,
     project,

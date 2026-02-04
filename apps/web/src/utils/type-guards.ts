@@ -1,5 +1,4 @@
 import React from 'react'
-
 import type int from 'src/utils/int'
 
 type WithOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>

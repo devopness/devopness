@@ -17,6 +17,7 @@ import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import { getTextContent } from 'src/utils/getTextContent'
 import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
+
 import { StyledTooltipTextWrapper } from './styled'
 import type {
   ResourceSummaryTableProps,

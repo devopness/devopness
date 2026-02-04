@@ -1,20 +1,18 @@
-import React from 'react'
-
 import path from 'path'
-
-import type { MutateDaemonFormData as FormData } from '.'
+import React from 'react'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import {
-  resourceTypeToBackgroundColor,
+  resourceTypeHumanReadable as label,
   resourceTypeToColor,
   resourceTypeToIcon,
-  resourceTypeHumanReadable as label,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { MutateDaemonFormData as FormData } from '.'
 
 function ReviewStep() {
   const formValues = useFormValues<FormData>()

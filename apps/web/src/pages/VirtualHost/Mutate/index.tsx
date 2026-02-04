@@ -1,16 +1,9 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticResource } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
-
-import type { ConfigurationStepFormData } from './ConfigurationStep'
-import { ConfigurationStep } from './ConfigurationStep'
-import { DetailsStep } from './DetailsStep'
-import type { DetailsStepFormData } from './DetailsStep'
-import { ReviewStep } from './ReviewStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
@@ -22,6 +15,12 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { ConfigurationStepFormData } from './ConfigurationStep'
+import { ConfigurationStep } from './ConfigurationStep'
+import { DetailsStep } from './DetailsStep'
+import type { DetailsStepFormData } from './DetailsStep'
+import { ReviewStep } from './ReviewStep'
 
 type MutateVirtualHostParams = Pick<RouteParams, 'environmentId' | 'resourceId'>
 type MutateVirtualHostFormData = DetailsStepFormData & ConfigurationStepFormData

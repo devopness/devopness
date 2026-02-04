@@ -1,5 +1,4 @@
 import { CardLoading } from '@devopness/ui-react'
-
 import {
   StyledCardListContainer,
   StyledGrid,

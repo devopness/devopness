@@ -1,13 +1,12 @@
 import { forwardRef } from 'react'
-
 import { FlexContainer, Tooltip } from '@devopness/ui-react'
 import { Divider } from '@material-ui/core'
+import { IconLoader } from 'src/helpers/iconLoader'
+import { getColor } from 'src/helpers/theme'
 
 import { ActionButtons, CrudButtons, SubMenuButtons } from '.'
 import type { SubmenuButtonsProps, SubMenuProps } from '.'
 import { ButtonsWrapperDesktop, HelpButtonWrapper } from './styled'
-import { IconLoader } from 'src/helpers/iconLoader'
-import { getColor } from 'src/helpers/theme'
 
 type ButtonDesktopProps = {
   navigateButtons: SubMenuProps['navigateButtons']

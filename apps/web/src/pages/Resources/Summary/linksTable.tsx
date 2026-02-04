@@ -1,6 +1,4 @@
 import React from 'react'
-
-import { ResourceName } from './utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { resourceTypePluralOptions } from 'src/constants/resourceTypes'
@@ -11,6 +9,8 @@ import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkTy
 import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import { ResourceName } from './utils'
 
 type ResourceLinksTableProps = {
   linkType: 'child'

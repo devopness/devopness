@@ -1,10 +1,9 @@
-import type { SWRConfiguration } from 'swr'
-import useSWR from 'swr'
-
 import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { isResourceTypePlural } from 'src/utils/resourceType'
+import type { SWRConfiguration } from 'swr'
+import useSWR from 'swr'
 
 interface UseResourceLinksByLinkTypeDataProps {
   resourceType:

@@ -1,16 +1,8 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { Redirect, useNavigate, useParams } from '@reach/router'
-
-import type { BuildAndDeployFormData } from './BuildAndDeployStep'
-import { BuildAndDeployStep } from './BuildAndDeployStep'
-import type { RepositoryStepFormData } from './RepositoryStep'
-import { RepositoryStep } from './RepositoryStep'
-import type { StackStepFormData } from './StackStep'
-import { StackStep } from './StackStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -22,6 +14,13 @@ import useApplication from 'src/services/hooks/application'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { BuildAndDeployFormData } from './BuildAndDeployStep'
+import { BuildAndDeployStep } from './BuildAndDeployStep'
+import type { RepositoryStepFormData } from './RepositoryStep'
+import { RepositoryStep } from './RepositoryStep'
+import type { StackStepFormData } from './StackStep'
+import { StackStep } from './StackStep'
 
 type MutateApplicationFormData = RepositoryStepFormData &
   StackStepFormData &

@@ -1,13 +1,14 @@
 import React from 'react'
+
 import '@testing-library/jest-dom'
 
 import { SdkModels } from '@devopness/sdk-js'
 import { render } from '@testing-library/react'
 import moment from 'moment'
+import { buildModuleSubDescription } from 'src/utils/ProgressViewerUtils/ProgressViewerHeader'
 
 import type { ProgressViewerHeaderData } from '.'
 import ProgressViewerHeader from '.'
-import { buildModuleSubDescription } from 'src/utils/ProgressViewerUtils/ProgressViewerHeader'
 
 const actionTypeHumanReadable = 'Add'
 const moduleName = 'Server'

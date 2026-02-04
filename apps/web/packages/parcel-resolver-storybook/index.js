@@ -1,5 +1,4 @@
 // This file is inspired in https://github.com/adobe/react-spectrum/blob/main/packages/dev/parcel-resolver-storybook/StorybookResolver.js
-/* eslint-disable prefer-arrow/prefer-arrow-functions */
 const { Resolver } = require('@parcel/plugin')
 
 module.exports = new Resolver({

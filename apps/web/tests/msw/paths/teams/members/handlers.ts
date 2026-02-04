@@ -1,9 +1,9 @@
-import { http, HttpResponse } from 'msw'
 import path from 'path'
+import { http, HttpResponse } from 'msw'
+import { BASE_URL } from 'src/services/devopness/api'
 
 import { teamMemberResponseMock } from './responseMock'
 import { BASE_ENDPOINT_GET_TEAM, BASE_ENDPOINT_GET_TEAM_MEMBER } from './utils'
-import { BASE_URL } from 'src/services/devopness/api'
 
 const getTeamMemberByIdEndpoint = path.join(
   BASE_URL,

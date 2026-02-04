@@ -1,13 +1,9 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import { SdkModels } from '@devopness/sdk-js'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-
-import type { DetailsStepFormData } from './DetailsStep'
-import { DetailsStep } from './DetailsStep'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { RouteParams } from 'src/constants/routes'
@@ -20,6 +16,9 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { DetailsStepFormData } from './DetailsStep'
+import { DetailsStep } from './DetailsStep'
 
 type MutateSslCertificateFormData = DetailsStepFormData
 type MutateSslCertificatePageProps = Pick<RouteParams, 'environmentId'>

@@ -1,9 +1,8 @@
 import React from 'react'
-
 import { Link } from '@devopness/ui-react'
+import { formatTimestamp } from 'src/utils/timeFormatters'
 
 import { TruncatedLink } from './styled'
-import { formatTimestamp } from 'src/utils/timeFormatters'
 
 /**
  * Technical Details for Error Banners

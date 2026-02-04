@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-
 import type { HLocation } from '@reach/router'
-
 import useLocation from 'src/hooks/useLocation'
 
 type UrlParamProps = HLocation<{ search: string } | null | undefined>

@@ -5,6 +5,7 @@ import { Select, Text } from 'src/components/Forms'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'
 import { isDefined } from 'src/utils/type-guards'
+
 import { Row, RowItem } from './styled'
 
 type DetailsStepFormData = {

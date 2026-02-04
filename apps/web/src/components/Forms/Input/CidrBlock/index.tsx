@@ -1,12 +1,11 @@
 import React from 'react'
-import { useFormContext } from 'react-hook-form'
-
 import { ErrorMessage, Label } from '@devopness/ui-react'
 import type { InputProps } from '@devopness/ui-react'
 import { contains, parse } from 'cidr-tools'
 // @ts-ignore - This package is not typed
 import { stringifyIp } from 'ip-bigint'
 import isCidr from 'is-cidr'
+import { useFormContext } from 'react-hook-form'
 
 import { Container, InputText } from '../styled'
 

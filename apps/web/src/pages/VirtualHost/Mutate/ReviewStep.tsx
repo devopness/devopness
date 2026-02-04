@@ -1,14 +1,11 @@
 import React from 'react'
-
-import type { ConfigurationStepFormData } from './ConfigurationStep'
-import type { DetailsStepFormData } from './DetailsStep'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
-  formatResourceTypePluralToSingular,
   formatResourceTypePluralToHumanReadable,
+  formatResourceTypePluralToSingular,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -17,6 +14,9 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
+
+import type { ConfigurationStepFormData } from './ConfigurationStep'
+import type { DetailsStepFormData } from './DetailsStep'
 
 type FormData = DetailsStepFormData & ConfigurationStepFormData
 

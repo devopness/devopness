@@ -7,6 +7,7 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { useNetwork } from 'src/services/hooks/network/network'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { isDefined } from 'src/utils/type-guards'
+
 import { addNetworkImage } from '.'
 import { Img } from './styled'
 

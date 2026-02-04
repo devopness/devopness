@@ -1,9 +1,8 @@
-import type { UnpackNestedValue } from 'react-hook-form'
-
 import type { SdkModels } from '@devopness/sdk-js'
+import type { UnpackNestedValue } from 'react-hook-form'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 
 import type { SourceStepFormData } from './SourceStep'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 
 type PipelineOptionData = Pick<
   SdkModels.PipelineRelation,

@@ -1,5 +1,4 @@
 import React from 'react'
-
 import type { RenderResult } from '@testing-library/react'
 import { fireEvent, render, within } from '@testing-library/react'
 

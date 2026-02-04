@@ -1,12 +1,11 @@
 import '@testing-library/jest-dom'
 
 import { useState } from 'react'
-
+import devopnessApi from 'src/services/devopness/api'
 import type { SWRHook } from 'swr'
 import useSWR from 'swr'
 
 import { useTeamMember } from './teamMember'
-import devopnessApi from 'src/services/devopness/api'
 
 jest.mock('src/services/devopness/api')
 jest.mock('swr')

@@ -1,11 +1,12 @@
 import '@testing-library/jest-dom'
+
 import { SdkModels } from '@devopness/sdk-js'
 import { renderHook } from '@testing-library/react-hooks'
+import devopnessApi from 'src/services/devopness/api'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import useSWR from 'swr'
 
 import { useVariables } from './variableList'
-import devopnessApi from 'src/services/devopness/api'
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
 jest.mock('swr')
 jest.mock('src/services/hooks/handleApiMutate')

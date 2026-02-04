@@ -1,4 +1,3 @@
-/* eslint-disable import/group-exports */
 import type {
   UseColumnOrderInstanceProps,
   UseColumnOrderState,

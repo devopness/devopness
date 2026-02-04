@@ -1,14 +1,10 @@
 import React, { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import { SdkModels } from '@devopness/sdk-js'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useParams } from '@reach/router'
-
-import { MutateStep, WARNING_SHOW_FILE_CONTENT } from './MutateStep'
-import type { MutateStepFormData } from './MutateStep'
-import { Container, Steppers, Loading } from 'src/components/Forms'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
+import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
@@ -21,6 +17,9 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+
+import { MutateStep, WARNING_SHOW_FILE_CONTENT } from './MutateStep'
+import type { MutateStepFormData } from './MutateStep'
 
 type FormData = MutateStepFormData
 

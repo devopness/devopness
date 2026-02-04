@@ -1,10 +1,8 @@
 import React from 'react'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import type { Icon } from '@devopness/ui-react'
 import { getColor } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
-
 import type { IconProps, ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
@@ -24,6 +22,7 @@ import {
 import { formatDateTime } from 'src/utils/timeFormatters'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+
 import { AddResourceButton } from '../AddResourceButton'
 
 const SSL_CERTIFICATE_ICONS = {

@@ -1,6 +1,7 @@
-import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import LoadingForm from 'src/components/Forms/Loading'
+
 import { NewTokenForm } from './AddNewTokenForm'
 
 export const metadata: Metadata = {

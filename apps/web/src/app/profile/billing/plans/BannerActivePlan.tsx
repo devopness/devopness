@@ -1,4 +1,4 @@
-import { Link, getColor, getFont } from '@devopness/ui-react'
+import { getColor, getFont, Link } from '@devopness/ui-react'
 
 /**
  * Active Plan Banner Content

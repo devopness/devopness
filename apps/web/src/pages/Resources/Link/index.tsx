@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
-
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
@@ -33,6 +31,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
+
 import type { LinkStepFormData } from './LinkStep'
 import { LinkStep } from './LinkStep'
 

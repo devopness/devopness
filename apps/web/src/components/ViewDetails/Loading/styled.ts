@@ -1,6 +1,5 @@
-import styled from 'styled-components'
-
 import { getColor } from 'src/helpers/theme'
+import styled from 'styled-components'
 
 export const Container = styled.div`
   display: grid;

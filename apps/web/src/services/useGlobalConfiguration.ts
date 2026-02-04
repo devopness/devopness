@@ -1,11 +1,10 @@
-import { useEffect, useRef, useCallback } from 'react'
-
+import { useCallback, useEffect, useRef } from 'react'
+import { useEventListener } from 'src/hooks/useEventListener'
+import { useAuth } from 'src/services/clerk/auth'
 import type { SWRConfiguration } from 'swr'
 import { useSWRConfig } from 'swr'
 
 import devopnessApi from './devopness/api'
-import { useEventListener } from 'src/hooks/useEventListener'
-import { useAuth } from 'src/services/clerk/auth'
 
 type UseGlobalConfig = () => SWRConfiguration
 

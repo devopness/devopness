@@ -1,10 +1,7 @@
 import React from 'react'
-
 import { SdkModels } from '@devopness/sdk-js'
 import type { Meta, StoryObj } from '@storybook/react'
 import moment from 'moment'
-
-import ProgressViewerHeader from '.'
 import {
   formatResourceTypePluralToSingular,
   resourceTypePluralOptions,
@@ -12,6 +9,8 @@ import {
 } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { getModuleIcon } from 'src/utils/ProgressViewerUtils/ProgressViewerHeader'
+
+import ProgressViewerHeader from '.'
 
 type Story = StoryObj<
   React.ComponentPropsWithoutRef<typeof ProgressViewerHeader> & {
@@ -53,7 +52,6 @@ const Default: Story = {
 
 export { Default }
 
-// eslint-disable-next-line import/no-default-export
 export default {
   title: 'ProgressViewer',
   component: ProgressViewerHeader,

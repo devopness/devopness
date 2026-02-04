@@ -1,7 +1,7 @@
 import { SdkModels } from '@devopness/sdk-js'
+import { getColor } from 'src/helpers/theme'
 import styled, { css } from 'styled-components'
 
-import { getColor } from 'src/helpers/theme'
 import { getBorderColor } from './CrumbProgressViewer/styled'
 
 interface StatusProps {

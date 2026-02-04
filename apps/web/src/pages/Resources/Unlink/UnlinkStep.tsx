@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { Text } from 'src/components/Forms'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'

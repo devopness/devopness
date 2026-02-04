@@ -1,7 +1,5 @@
 import React, { useState } from 'react'
-
 import { Button } from '@devopness/ui-react'
-
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { IconType } from 'src/helpers/iconLoader'

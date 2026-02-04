@@ -1,5 +1,4 @@
 import { Fragment, memo } from 'react'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { Tooltip } from '@devopness/ui-react'
 

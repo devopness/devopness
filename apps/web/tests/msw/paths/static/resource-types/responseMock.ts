@@ -1,10 +1,10 @@
 import type { SdkModels } from '@devopness/sdk-js'
-
-import { resourceTypesOptions } from './utils'
 import {
   formatResourceTypePluralToHumanReadable,
   resourceTypePluralToHumanReadablePlural,
 } from 'src/constants/resourceTypes'
+
+import { resourceTypesOptions } from './utils'
 
 // TODO: populate this mock with data
 const resourceTypesOptionsStaticMock: SdkModels.ResourceTypeRelation[] =

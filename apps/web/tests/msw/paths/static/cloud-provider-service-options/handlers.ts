@@ -1,6 +1,7 @@
+import path from 'path'
 import { SdkModels } from '@devopness/sdk-js'
 import { http, HttpResponse } from 'msw'
-import path from 'path'
+import { BASE_URL } from 'src/services/devopness/api'
 
 import {
   cloudProviderServiceCodeDigitalOceanResponseMock,
@@ -8,7 +9,6 @@ import {
   cloudProviderServiceOptionsAWSResponseMock,
 } from './responseMock'
 import { BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS } from './utils'
-import { BASE_URL } from 'src/services/devopness/api'
 
 export const getCloudProviderServiceOptionsStatic = http.get(
   path.join(BASE_URL, BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS),

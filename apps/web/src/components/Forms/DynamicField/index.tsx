@@ -1,12 +1,11 @@
 import type { RefObject } from 'react'
 import React from 'react'
+import { Input } from '@devopness/ui-react'
 import type { UseFormMethods } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
-
-import { Input } from '@devopness/ui-react'
+import { Select } from 'src/components/Forms'
 
 import TextArea from '../TextArea'
-import { Select } from 'src/components/Forms'
 
 export interface LabelProps {
   value: string

@@ -1,8 +1,8 @@
 'use client'
 
+import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor, LoadStarship } from '@devopness/ui-react'
-import { useMemo } from 'react'
 import NavigationLink from 'src/app/_components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'

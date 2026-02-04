@@ -4,7 +4,9 @@ import dynamic from 'next/dynamic'
 
 const Pagination = dynamic(
   () => import('@devopness/ui-react').then((mod) => mod.Pagination),
-  { ssr: false }
+  {
+    ssr: false,
+  }
 )
 
 export default Pagination

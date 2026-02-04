@@ -1,6 +1,6 @@
 import { LazyLog } from '@melloware/react-logviewer'
-
 import { isDefined } from 'src/utils/type-guards'
+
 import { ContainerLazyLog } from './styled'
 
 const LOADING_MESSAGE = 'Loading...'

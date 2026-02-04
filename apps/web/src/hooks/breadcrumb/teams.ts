@@ -1,5 +1,3 @@
-import type { BreadcrumbGenerator } from '.'
-import { navigateTo } from '.'
 import {
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToColor,
@@ -7,6 +5,9 @@ import {
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
+
+import type { BreadcrumbGenerator } from '.'
+import { navigateTo } from '.'
 
 enum TeamBreadcrumbLabels {
   AllTeams = 'All teams',

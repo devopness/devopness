@@ -1,20 +1,11 @@
 import React, { useMemo, useState } from 'react'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm, FormProvider } from 'react-hook-form'
-
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@reach/router'
 import camelCase from 'lodash/camelCase'
 import startCase from 'lodash/startCase'
-
-import { RunStep } from './RunStep'
-import { SourceStep } from './SourceStep'
-import type { SourceStepFormData } from './SourceStep'
-import { TargetStep } from './TargetStep'
-import type { TargetStepFormData } from './TargetStep'
-import type { PipelineOptionData } from './utils'
-import { findLastDeployedRef, formatPipelineToFormOption } from './utils'
+import type { SubmitHandler } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -46,6 +37,14 @@ import {
   isObjectKeyValidator,
   isValidAction,
 } from 'src/utils/type-guards'
+
+import { RunStep } from './RunStep'
+import { SourceStep } from './SourceStep'
+import type { SourceStepFormData } from './SourceStep'
+import { TargetStep } from './TargetStep'
+import type { TargetStepFormData } from './TargetStep'
+import type { PipelineOptionData } from './utils'
+import { findLastDeployedRef, formatPipelineToFormOption } from './utils'
 
 type RunPipelinePageProps = Pick<
   RouteParams,

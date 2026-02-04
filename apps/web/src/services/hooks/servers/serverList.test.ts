@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom'
+
 import { renderHook } from '@testing-library/react-hooks'
+import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import useSWR from 'swr'
 import {
   provisionInputMock,
@@ -7,7 +9,6 @@ import {
 } from 'tests-utils/msw/servers/responseMocks'
 
 import { useServers } from './serverList'
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 
 jest.mock('swr')
 jest.mock('src/services/hooks/handleApiMutate')

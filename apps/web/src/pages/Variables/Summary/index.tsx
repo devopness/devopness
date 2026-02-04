@@ -1,16 +1,14 @@
 import { useMemo } from 'react'
-
 import { Alert } from '@devopness/ui-react'
 import { useNavigate } from '@reach/router'
 import { camelCase } from 'lodash'
-
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   formatResourceTypePluralToSingular,
   resourceTypeHumanReadable as label,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { RouteParams, paths } from 'src/constants/routes'
+import type { paths, RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'

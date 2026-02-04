@@ -1,9 +1,7 @@
 import React, { useState } from 'react'
-import { useFormContext } from 'react-hook-form'
-
 import { Input } from '@devopness/ui-react'
-
-import { Text, TextArea, Label } from 'src/components/Forms'
+import { useFormContext } from 'react-hook-form'
+import { Label, Text, TextArea } from 'src/components/Forms'
 import {
   ToggleContentButton,
   WarningShowHiddenContent,

@@ -1,6 +1,5 @@
-import styled from 'styled-components'
-
 import { getColor, getFont } from 'src/helpers/theme'
+import styled from 'styled-components'
 
 interface TableWrapperProps {
   $smallContainer?: boolean

@@ -1,5 +1,4 @@
 import { getColor } from '@devopness/ui-react'
-
 import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 

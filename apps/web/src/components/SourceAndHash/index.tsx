@@ -1,11 +1,10 @@
 import React from 'react'
-
 import type { SdkModels } from '@devopness/sdk-js'
 import { Tooltip } from '@devopness/ui-react'
-
-import { SourceAndHashSpan } from './styled'
 import NavigationLink from 'src/components/NavigationLink'
 import { isDefined } from 'src/utils/type-guards'
+
+import { SourceAndHashSpan } from './styled'
 
 type SourceAndHashProps = {
   commit: Pick<SdkModels.ActionDeploymentCommit, 'url' | 'message' | 'hash'>

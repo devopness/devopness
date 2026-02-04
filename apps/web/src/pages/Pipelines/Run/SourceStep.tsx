@@ -1,8 +1,8 @@
+import React, { useMemo } from 'react'
 import type { OptionProps } from '@components/Forms'
 import { Illustration, Select, SelectCustom, Text } from '@components/Forms'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input, Label } from '@devopness/ui-react'
-import React, { useMemo } from 'react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -14,6 +14,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+
 import { Img } from './styled'
 import { formatPipelineToFormOption } from './utils'
 

@@ -1,8 +1,8 @@
 'use client'
 
+import React from 'react'
 import type { ButtonProps, Icon } from '@devopness/ui-react'
 import { iconLoader } from '@devopness/ui-react'
-import React from 'react'
 import Button from 'src/app/_components/Button'
 
 type IconLoaderProps = {

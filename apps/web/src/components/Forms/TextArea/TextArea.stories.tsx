@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { Label } from '@devopness/ui-react'
 import type { Meta, Story } from '@storybook/react'
 

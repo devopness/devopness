@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import { useNavigate, useParams } from '@reach/router'
-
+import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers, Text } from 'src/components/Forms'
 import type { RouteParams } from 'src/constants/routes'
 import { getColor } from 'src/helpers/theme'

@@ -4,7 +4,9 @@ import dynamic from 'next/dynamic'
 
 const Illustration = dynamic(
   () => import('@devopness/ui-react').then((mod) => mod.Illustration),
-  { ssr: false }
+  {
+    ssr: false,
+  }
 )
 
 export default Illustration

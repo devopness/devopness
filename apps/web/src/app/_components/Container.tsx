@@ -4,7 +4,9 @@ import dynamic from 'next/dynamic'
 
 const Container = dynamic(
   () => import('@devopness/ui-react').then((mod) => mod.Container),
-  { ssr: false }
+  {
+    ssr: false,
+  }
 )
 
 export default Container

@@ -1,6 +1,7 @@
-import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import LoadStarship from 'src/app/_components/LoadStarship'
+
 import { PersonalAccessTokensSummary } from './Summary'
 
 export const metadata: Metadata = {

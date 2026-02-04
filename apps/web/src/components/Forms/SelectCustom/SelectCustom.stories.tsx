@@ -1,8 +1,7 @@
 import React from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
-
 import { Label } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react'
+import { FormProvider, useForm } from 'react-hook-form'
 
 import type { OptionProps } from '.'
 import SelectCustom from '.'
@@ -78,7 +77,7 @@ SelectHelp.args = {
 }
 
 export { Default, SelectError, SelectLoading, SelectHelp }
-// eslint-disable-next-line import/no-default-export
+
 export default {
   title: 'Form/Select-Custom',
   component: SelectCustom,

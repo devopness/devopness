@@ -1,12 +1,12 @@
 import React from 'react'
 import type {
-  Options,
-  OptionProps as OptionReactSelectProps,
   GroupBase,
+  OptionProps as OptionReactSelectProps,
+  Options,
 } from 'react-select'
 
 import type { OptionProps } from '../index'
-import { Wrapper, NoOption } from './styled'
+import { NoOption, Wrapper } from './styled'
 
 export default (
   args: OptionReactSelectProps<

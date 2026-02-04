@@ -1,9 +1,7 @@
 import type React from 'react'
 import { useEffect } from 'react'
-
-import { isArray, camelCase } from 'lodash'
+import { camelCase, isArray } from 'lodash'
 import { useSnackbar } from 'notistack'
-
 import type {
   DevopnessResourceType,
   ResourceType,

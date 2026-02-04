@@ -1,7 +1,7 @@
 'use client'
 
-import { ErrorMessage } from '@devopness/ui-react'
 import React, { useCallback, useEffect } from 'react'
+import { ErrorMessage } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import type {
   GroupBase,
@@ -13,6 +13,7 @@ import { createFilter } from 'react-select'
 import type { Icon } from 'src/helpers/iconLoader'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined, typedMemo } from 'src/utils/type-guards'
+
 import {
   DropdownIndicator,
   LoadingMessage,
@@ -166,7 +167,6 @@ function Select<TOption extends unknown>({
           ]
         : option
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     options,
     shouldGetFirstOption,

@@ -1,10 +1,10 @@
 import React from 'react'
-
-import type { ProviderStepFormData } from './ProviderStep'
 import { Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor, getFont } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
+
+import type { ProviderStepFormData } from './ProviderStep'
 
 function RedirectStep() {
   const { provider } = useFormValues<ProviderStepFormData>()

@@ -1,17 +1,6 @@
 import React from 'react'
-
 import { CopyToClipboard, Tooltip } from '@devopness/ui-react'
 import uniqueId from 'lodash/uniqueId'
-
-import {
-  Container,
-  DetailViewSection,
-  LineWrapper,
-  Title,
-  Paragraph,
-  Label,
-  Text,
-} from './styled'
 import NavigationLink from 'src/components/NavigationLink'
 import { ToggleContent } from 'src/components/ToggleContent'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -22,6 +11,16 @@ import { getColor } from 'src/helpers/theme'
 import { getTextContent } from 'src/utils/getTextContent'
 import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
+
+import {
+  Container,
+  DetailViewSection,
+  Label,
+  LineWrapper,
+  Paragraph,
+  Text,
+  Title,
+} from './styled'
 
 type IconProps =
   | (Icon | Omit<string, Icon>)

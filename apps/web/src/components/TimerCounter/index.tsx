@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useCallback, memo } from 'react'
-
+import React, { memo, useCallback, useEffect, useState } from 'react'
 import { Tooltip } from '@devopness/ui-react'
+import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 
 import { Container } from './styled'
-import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 
 interface CounterProps {
   timerStartDate?: string | null

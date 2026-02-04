@@ -6,7 +6,6 @@ const Default: StoryObj<Parameters<typeof SubMenu>[0]> = {}
 
 export { Default }
 
-// eslint-disable-next-line import/no-default-export
 export default {
   title: 'Submenu',
   component: SubMenu,

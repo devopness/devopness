@@ -1,6 +1,5 @@
-import styled, { css } from 'styled-components'
-
 import { getColor } from 'src/helpers/theme'
+import styled, { css } from 'styled-components'
 
 interface OptionProps {
   optionSelected?: boolean
