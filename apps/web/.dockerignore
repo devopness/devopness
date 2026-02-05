@@ -6,7 +6,6 @@ node_modules
 .github
 .gitignore
 
-.parcel-cache
 public
 docker*
 Docker*

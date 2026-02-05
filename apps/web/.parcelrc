@@ -1,9 +1,0 @@
-{
-  "extends": "@parcel/config-default",
-  "transformers": {
-    "*.{jpg,png,svg,gif,mp4}": [
-      "@parcel/transformer-raw"
-    ]
-  }
-}
-

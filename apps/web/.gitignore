@@ -72,12 +72,11 @@ web_modules/
 .env
 .env.test
 
-# parcel-bundler cache (https://parceljs.org/)
+# build caches
 .cache
-.parcel-cache
+.next
 
 # Next.js build output
-.next
 out
 next-env.d.ts
 .dist

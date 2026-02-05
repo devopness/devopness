@@ -6,16 +6,12 @@
   "private": true,
   "description": "Devopness - Painless essential DevOps to everyone",
   "homepage": "https://devopness.com",
-  "@parcel/resolver-default": {
-    "packageExports": true
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/devopness/devopness-web-app.git"
   },
   "scripts": {
     "analyzer": "bun run build && google-chrome-stable dist/report.html",
-    "build:parcel": "bun run check:env && rm -rf public && parcel build src/assets/index.html --no-scope-hoist --dist-dir public --no-source-maps && bun run ensure_bundled_file_within_limits",
     "build": "next build",
     "check:env": "dotenv -e .env -- node src/env.mjs",
     "dev": "next dev --port 9000 && bun run tan:watch-routes",
@@ -25,7 +21,6 @@
     "inspect:mcp": "npx -y @modelcontextprotocol/inspector",
     "reset:next": "rm -rf ./build .next && bun run tan:generate-routes",
     "serve": "serve -s ./public -l 9000",
-    "start:parcel": "bun run check:env && parcel src/assets/index.html -p 9000 --dist-dir public --log-level verbose --open",
     "start": "bunx serve@latest -s ./build",
     "start:local": "bun run reset:next && bun run build && bun run start -l 9000",
     "storybook": "storybook dev -p 6006",
@@ -63,7 +58,6 @@
     "next": "^16.1.6",
     "normalize.css": "^8.0.1",
     "notistack": "^3.0.2",
-    "parcel": "2.16.4",
     "prop-types": "^15.8.1",
     "query-string": "^9.3.1",
     "react": "~18.3.1",
@@ -89,10 +83,6 @@
     "@faker-js/faker": "^10.2.0",
     "@ianvs/prettier-plugin-sort-imports": "^4.4.0",
     "@next/eslint-plugin-next": "^16.1.6",
-    "@parcel/config-default": "^2.16.4",
-    "@parcel/optimizer-svgo": "^2.16.4",
-    "@parcel/resolver-glob": "^2.16.4",
-    "@parcel/transformer-raw": "^2.16.4",
     "@storybook/addon-docs": "10.2.6",
     "@storybook/addon-links": "10.2.6",
     "@storybook/react": "10.2.6",
@@ -161,8 +151,5 @@
     "app": "./src/app",
     "assets": "./src/assets",
     "src": "./src"
-  },
-  "workspaces": [
-    "packages/*"
-  ]
+  }
 }
