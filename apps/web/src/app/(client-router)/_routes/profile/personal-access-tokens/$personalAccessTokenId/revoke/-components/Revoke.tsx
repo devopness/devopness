@@ -7,8 +7,9 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
-import { FormStep } from 'src/pages/Profile/Tokens/Revoke/FormStep'
 import { useUserToken } from 'src/services/hooks/user'
+
+import { FormStep } from './FormStep'
 
 interface TokenFormProps {
   name: string
@@ -16,7 +17,7 @@ interface TokenFormProps {
 
 function RevokeTokenForm() {
   const { personalAccessTokenId } = useParams({
-    from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke',
+    from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/',
   })
 
   const { triggerNotification } = useNotifications()

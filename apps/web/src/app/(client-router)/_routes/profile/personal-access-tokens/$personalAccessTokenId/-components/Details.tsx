@@ -1,22 +1,16 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import type { RouteParams } from 'src/constants/routes'
+import { Status } from 'src/pages/Profile/Tokens/TokenStatus'
 import { useUserToken } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-import { Status } from '../TokenStatus'
-
-type DetailsPersonalAccessTokenParams = Pick<
-  RouteParams,
-  'personalAccessTokenId'
->
-
 function TokenDetails() {
-  const { personalAccessTokenId } =
-    useParams<DetailsPersonalAccessTokenParams>()
+  const { personalAccessTokenId } = useParams({
+    from: '/profile/personal-access-tokens/$personalAccessTokenId/',
+  })
 
   const { data: token, isLoading } = useUserToken(personalAccessTokenId)
 

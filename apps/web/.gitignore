@@ -124,3 +124,6 @@ node_modules
 
 # Misc
 .DS_Store
+
+# Tanstack Router
+.tanstack/*

@@ -3,6 +3,7 @@
 import { useMemo } from 'react'
 import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useStaticResourceType } from '@hooks/static'
+import { useParams as useTanstackRouterParams } from '@tanstack/react-router'
 import startCase from 'lodash/startCase'
 import type {
   DevopnessResourceTypePlural,
@@ -337,7 +338,7 @@ const SUBRESOURCE_MAPPER = {
   >]?: NonNullable<NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>>
 }
 
-function useBreadcrumb() {
+function useBreadcrumb(useLegacyNavigation: boolean) {
   /** call old hook while transitioning to the new pattern
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
    */
@@ -347,8 +348,12 @@ function useBreadcrumb() {
   // const navigate = useNavigate({ from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke' })
   const navigate = (url: string | URL) => window.location.assign(url)
   const {
-    routes: { params },
+    routes: { params: legacyParams },
   } = useRoutes()
+  const tanstackRouterParams = useTanstackRouterParams({
+    strict: false,
+  }) as Params
+  const params = useLegacyNavigation ? legacyParams : tanstackRouterParams
 
   const { data: project } = useProject(
     int(params?.projectId),

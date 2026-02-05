@@ -9,10 +9,11 @@ import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTa
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import usePagination from 'src/hooks/usePagination'
-import { EmptyTokenState } from 'src/pages/Profile/Tokens/EmptyTokenState'
 import { Status } from 'src/pages/Profile/Tokens/TokenStatus'
 import { useUserTokens } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
+
+import { EmptyTokenState } from './EmptyTokenState'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 

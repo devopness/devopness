@@ -22,7 +22,6 @@ try {
       return null
     }
   }
-} catch (error) {
+} catch (_) {
   // Ignore - if require fails in some environment just skip shim.
-  console.error('react-dom-findDOMNode shim failed:', error)
 }

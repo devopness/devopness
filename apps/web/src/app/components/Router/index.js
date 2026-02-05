@@ -39,7 +39,6 @@ import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
-import { ProfileTokens } from 'src/pages/Profile/Tokens'
 import Projects from 'src/pages/Projects'
 import { ProjectTokens } from 'src/pages/Projects/Tokens'
 import Resources from 'src/pages/Resources'
@@ -272,16 +271,6 @@ function Router() {
             as={PublicWrapper}
             path="profile"
           >
-            <RouteWrapper
-              path="personal-access-tokens/:personalAccessTokenId"
-              Component={ProfileTokens.Details}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-
             <PrivateRouteWrapper
               as={PublicWrapper}
               path="source-providers"

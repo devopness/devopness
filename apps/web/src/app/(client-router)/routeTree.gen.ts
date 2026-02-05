@@ -9,54 +9,81 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './_routes/__root'
-import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/revoke'
+import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/index'
+import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/revoke/index'
 
-const ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute =
-  ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRouteImport.update({
-    id: '/profile/personal-access-tokens/$personalAccessTokenId/revoke',
-    path: '/profile/personal-access-tokens/$personalAccessTokenId/revoke',
+const ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute =
+  ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport.update({
+    id: '/profile/personal-access-tokens/$personalAccessTokenId/',
+    path: '/profile/personal-access-tokens/$personalAccessTokenId/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute =
+  ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport.update(
+    {
+      id: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/',
+      path: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
-  '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
 export interface FileRoutesByTo {
-  '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
+  fullPaths:
+    | '/profile/personal-access-tokens/$personalAccessTokenId/'
+    | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
+  to:
+    | '/profile/personal-access-tokens/$personalAccessTokenId'
+    | '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
   id:
     | '__root__'
-    | '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
+    | '/profile/personal-access-tokens/$personalAccessTokenId/'
+    | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute
+  ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/profile/personal-access-tokens/$personalAccessTokenId/revoke': {
-      id: '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
+    '/profile/personal-access-tokens/$personalAccessTokenId/': {
+      id: '/profile/personal-access-tokens/$personalAccessTokenId/'
+      path: '/profile/personal-access-tokens/$personalAccessTokenId'
+      fullPath: '/profile/personal-access-tokens/$personalAccessTokenId/'
+      preLoaderRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': {
+      id: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
       path: '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
-      fullPath: '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
-      preLoaderRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRouteImport
+      fullPath: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
+      preLoaderRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute:
-    ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeRoute,
+  ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute:
+    ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute,
+  ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute:
+    ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

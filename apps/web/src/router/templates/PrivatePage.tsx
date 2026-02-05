@@ -165,7 +165,7 @@ function PrivatePage({
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
    */
   const { currentBreadcrumb: contextBreadcrumb } = useBreadcrumbFromContext()
-  const { data: hookBreadcrumb } = useBreadcrumb()
+  const { data: hookBreadcrumb } = useBreadcrumb(useLegacyNavigation)
   const currentBreadcrumb = hookBreadcrumb || contextBreadcrumb
   const {
     edit: enableEdit,
