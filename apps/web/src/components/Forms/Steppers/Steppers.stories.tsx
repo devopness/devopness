@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react'
-import type { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react-vite'
 import { useForm } from 'react-hook-form'
 import { getColor } from 'src/helpers/theme'
 

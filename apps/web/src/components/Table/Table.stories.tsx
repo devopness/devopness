@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import React, { useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Button, Tooltip } from '@devopness/ui-react'
-import type { Meta } from '@storybook/react'
+import type { Meta } from '@storybook/react-vite'
 import type { Column, RowOriginalProps } from 'react-table'
 import Container from 'src/components/Forms/Container'
 import Status from 'src/components/Status'
@@ -16,7 +16,7 @@ import styled from 'styled-components'
 import Table from './'
 import CellWrapper from './CellWrapper'
 import LoadingTable, { RowVariation } from './Loading'
-import { HeadCheckbox, RowCheckbox } from './TableCheckbox.stories'
+import { HeadCheckbox, RowCheckbox } from './TableCheckbox.helpers'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 const EMPTY_CRON_JOBS = getImageAssetURLFor('cron_jobs_module.svg')

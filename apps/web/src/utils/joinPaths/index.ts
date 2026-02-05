@@ -1,4 +1,3 @@
-import path from 'path'
 import type {
   DevopnessResourceTypePlural,
   ResourceType,
@@ -153,8 +152,9 @@ function joinPaths<
   Segment extends ValidPathSegment | `${string}/${string}`,
   const Paths extends Array<Segment>,
 >(paths: Paths): PrettifyPath<FullPath<Paths>> {
-  return path
-    .join(...(paths as string[]))
+  return (paths as string[])
+    .join('/')
+    .replace(/\/+/g, '/') // Replace multiple slashes with a single slash
     .replace('/#', '#')
     .replace('/?', '?') as PrettifyPath<FullPath<Paths>>
 }

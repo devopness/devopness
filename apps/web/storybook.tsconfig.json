@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": [
+        "src/components/*"
+      ],
+      "src/*": [
+        "src/*"
+      ],
+      "app": [
+        "src/app/*"
+      ],
+      "assets": [
+        "src/assets/*"
+      ],
+      "@assets/*": [
+        "src/assets/*"
+      ],
+      "tests-utils/custom-render": [
+        "tests/custom-render.tsx"
+      ],
+      "tests-utils/msw/*": [
+        "tests/msw/paths/*"
+      ],
+      "tests-utils/server": [
+        "tests/msw/server.ts"
+      ],
+      "@hooks/static": [
+        "src/services/hooks/static/index.ts"
+      ]
+    },
+    "target": "es2022",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "removeComments": false,
+    "skipLibCheck": true,
+    "strict": true
+  },
+  "exclude": [
+    "storybook-static",
+    "src/components/**/*.ts*"
+  ],
+  "extends": [
+    "./tsconfig.json"
+  ],
+  "include": [
+    "src/hooks/**/*.ts*",
+    "vite.config.ts",
+    "vitest.config.ts",
+    ".storybook/**/*.ts",
+    ".storybook/**/*.tsx"
+  ]
+}

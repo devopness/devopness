@@ -1,5 +1,5 @@
 import React from 'react'
-import type { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react-vite'
 import { getColor } from 'src/helpers/theme'
 
 import ReviewBoxComponent from '.'

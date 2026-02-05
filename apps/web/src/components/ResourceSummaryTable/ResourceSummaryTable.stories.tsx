@@ -1,6 +1,6 @@
 import React from 'react'
 import { Tooltip } from '@devopness/ui-react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import NavigationLink from 'src/components/NavigationLink'
 import { SourceAndHash } from 'src/components/SourceAndHash'
 import CellWrapper from 'src/components/Table/CellWrapper'

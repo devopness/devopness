@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Button } from '@devopness/ui-react'
-import type { Meta, Story } from '@storybook/react'
+import type { Meta, Story } from '@storybook/react-vite'
 import { useForm } from 'react-hook-form'
 import type { SubmitHandler } from 'react-hook-form'
 

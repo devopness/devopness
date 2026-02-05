@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Meta, Story } from '@storybook/react'
+import type { Meta, Story } from '@storybook/react-vite'
 
 import type { FormCheckboxProps } from '.'
 import { FormCheckbox } from '.'

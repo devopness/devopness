@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react'
 import React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import Container from 'src/components/Forms/Container'
 
 import { Autocomplete } from '.'

@@ -1,6 +1,10 @@
 import React from 'react'
 import { Button } from '@devopness/ui-react'
-import type { ComponentStory } from '@storybook/react'
+// TODO: refactor this file and notification hook/component
+// > all components and stories should be in the `components` folder, which
+// can load vite packages using storybook.tsconfig.json.
+// packages outside of the `components` folder are using `tsconfig.json` and cannot load vite packages.
+// import type { ComponentStory } from '@storybook/react-vite'
 import type { OptionsObject } from 'notistack'
 import { SnackbarProvider, useSnackbar } from 'notistack'
 import iconLoader from 'src/helpers/iconLoader'
@@ -44,7 +48,7 @@ const successIcon = <IconContainer>{iconLoader('success', 16)}</IconContainer>
 const warningIcon = <IconContainer>{iconLoader('warning', 16)}</IconContainer>
 const errorIcon = <IconContainer>{iconLoader('error', 16)}</IconContainer>
 
-const Template: ComponentStory<typeof ToastButton> = (args) => (
+const Template = (args: React.ComponentProps<typeof ToastButton>) => (
   <SnackbarProvider
     style={{
       fontFamily: 'Roboto',
@@ -63,8 +67,9 @@ const Template: ComponentStory<typeof ToastButton> = (args) => (
   </SnackbarProvider>
 )
 
-export const Default = Template.bind({})
-Default.args = {
-  variant: 'success',
-  message: 'it is a notification',
-}
+export const Default = () => (
+  <Template
+    variant="success"
+    message="it is a notification"
+  />
+)

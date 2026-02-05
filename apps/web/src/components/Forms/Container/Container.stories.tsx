@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Story } from '@storybook/react'
+import type { Story } from '@storybook/react-vite'
 import { getColor } from 'src/helpers/theme'
 import type { Color } from 'src/helpers/theme'
 

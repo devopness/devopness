@@ -26,6 +26,10 @@ const eslintConfig = defineConfig([
     'public/**',
     'next-env.d.ts',
 
+    // Storybook build output:
+    'storybook-static/**',
+    // Mocks are temporary files that should be removed in a near future, so no need to bother with them.
+    '.storybook/mocks/**',
     // Tanstack Router generated files
     '**/routeTree.gen.ts',
   ]),
@@ -146,11 +150,10 @@ const eslintConfig = defineConfig([
     },
   },
 
-  // Storybook files
+  // Storybook story files only (not config files)
   {
     files: [
       '**/*.stories.@(ts|tsx|js|jsx|mjs|cjs)',
-      '.storybook/*.{ts,tsx,js,jsx,mjs,cjs}',
     ],
     plugins: {
       storybook: storybook,
@@ -159,6 +162,17 @@ const eslintConfig = defineConfig([
       ...storybook.configs['flat/recommended'],
       'storybook/csf-component': 'error',
       'storybook/default-exports': 'off',
+    },
+  },
+
+  // Storybook config files (.storybook directory)
+  {
+    files: [
+      '.storybook/**/*.{ts,tsx,js,jsx,mjs,cjs}',
+    ],
+    rules: {
+      // Disable import restrictions for Storybook config
+      'import/no-default-export': 'off',
     },
   },
 ])

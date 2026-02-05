@@ -1,6 +1,6 @@
 import React from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
-import type { ComponentMeta, ComponentStory } from '@storybook/react'
+import type { ComponentMeta, ComponentStory } from '@storybook/react-vite'
 
 import type { BreadCrumbOption } from '.'
 import BreadCrumbs from '.'

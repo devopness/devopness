@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import type { PopoverOrigin } from '@material-ui/core'
 import { Box, Button, Grid } from '@material-ui/core'
-import type { Meta } from '@storybook/react'
+import type { Meta } from '@storybook/react-vite'
 
 import { Popover } from '.'
 
