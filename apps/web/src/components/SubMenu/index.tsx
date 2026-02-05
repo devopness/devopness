@@ -3,11 +3,11 @@
 import { types } from 'util'
 import React, { Fragment, useMemo } from 'react'
 import NextLink from 'next/link'
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import { Button, Dropdown, Link, Popover, Tooltip } from '@devopness/ui-react'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
-import { navigate, useNavigate } from '@reach/router'
+import { navigate } from '@reach/router'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
@@ -739,22 +739,6 @@ function ThreeDots() {
   )
 }
 
-function handleDynamicNavigate(usingLegacyWebapp: boolean) {
-  if (usingLegacyWebapp) {
-    const navigateHandler = useNavigate()
-
-    return navigateHandler
-  }
-
-  const navigateHandler = () => {
-    const router = useRouter()
-
-    return router.push
-  }
-
-  return navigateHandler
-}
-
 function SubMenu({
   navigateCrumbs,
   navigateButtons: deprecatedNavigateButtons,
@@ -768,7 +752,7 @@ function SubMenu({
     setAnchorEl,
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
-  const navigate = handleDynamicNavigate(usingLegacyWebapp)
+  const navigate = useRouter().push
   const helpLinkWithoutQueryParams = helpLink.split('?')[0]
 
   const handleClick = () => {

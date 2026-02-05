@@ -1,16 +1,19 @@
 'use client'
 
 // Patch: ensure ReactDOM.findDOMNode exists in Turbopack/Next compiled builds
-import './shims/react-dom-finddom'
 import 'babel-polyfill'
+import './shims/react-dom-finddom'
 
 import { SnackbarProvider } from 'notistack'
 import { ErrorBoundary } from 'react-error-boundary'
+
+import 'normalize.css'
+
+import { RouterProvider } from '@tanstack/react-router'
+import { router } from 'src/app/(client-router)/tanstack-router'
 import iconLoader from 'src/helpers/iconLoader'
 import { IconContainer } from 'src/hooks/notification/styled'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
-
-import Router from './app/components/Router'
 
 export function App() {
   return (
@@ -31,7 +34,7 @@ export function App() {
       }}
     >
       <ErrorBoundary fallback={<BannerErrorBoundary />}>
-        <Router />
+        <RouterProvider router={router} />
       </ErrorBoundary>
     </SnackbarProvider>
   )

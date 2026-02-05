@@ -3,8 +3,6 @@
 import { useMemo } from 'react'
 import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useStaticResourceType } from '@hooks/static'
-import type { NavigateFn } from '@reach/router'
-import { useNavigate } from '@reach/router'
 import startCase from 'lodash/startCase'
 import type {
   DevopnessResourceTypePlural,
@@ -181,7 +179,8 @@ type UseBreadcrumbCoreProps = {
   pipelineStep: ReturnType<typeof usePipelineStep>['data']
   resource: UseResourceData | undefined
   isProjectOwner: boolean
-  navigate: NavigateFn
+  // TODO: define a proper type for navigate after Tanstack Router migration is complete
+  navigate: (url: string | URL) => void
   windowInstance: Window
   pathname?: string
 }
@@ -344,7 +343,9 @@ function useBreadcrumb() {
    */
   useBreadcrumbGeneration()
 
-  const navigate = useNavigate()
+  // TODO: after all routes are migrated, replace window.location.assign with useNavigate from Tanstack Router
+  // const navigate = useNavigate({ from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke' })
+  const navigate = (url: string | URL) => window.location.assign(url)
   const {
     routes: { params },
   } = useRoutes()
@@ -586,7 +587,7 @@ function useAppRouterBreadcrumb() {
    */
   useAppRouterBreadcrumbGeneration()
 
-  const navigate = useRouter().push as NavigateFn
+  const navigate = useRouter().push as (url: string | URL) => void
   const params = useParams()
   const projectId = int(getRouteStringParameter('projectId', params))
   const tokenId = getRouteStringParameter('tokenId', params)

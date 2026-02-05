@@ -14,3 +14,6 @@ assets/
 *.md
 .github/
 *.js
+
+# Tanstack Router generated routes
+**/routeTree.gen.ts

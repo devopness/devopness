@@ -53,8 +53,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         }}
         publishableKey={PUBLISHABLE_KEY}
       >
-        <ClerkAuthHandler />
-        {children}
+        <ClerkAuthHandler>{children}</ClerkAuthHandler>
       </ClerkProvider>
     </Fragment>
   )

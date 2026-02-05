@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
     'module.tsx',
     'module.jsx',
   ], // Only recognize these file extensions as pages
+  rewrites: async () => [
+    {
+      source: '/:path*',
+      destination: '/',
+    },
+  ], // Rewrite all unmatched routes to the root to allow Tanstack Router to handle them
 }
 
 export default nextConfig

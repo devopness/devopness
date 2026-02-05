@@ -1,10 +1,9 @@
 'use client'
 
 import PrivatePageLayout from 'src/_layouts/PrivatePageLayout'
+import LoadStarship from 'src/app/_components/LoadStarship'
 import SWRConfigProvider from 'src/providers/swrConfig.provider'
 import { useUser } from 'src/services/hooks/user/user'
-
-import LoadStarship from '../_components/LoadStarship'
 
 function ProfileLayout({ children }: { children: React.ReactNode }) {
   // TODO: Check if need to validate the user data every single time that the user reloads the page?

@@ -2,11 +2,10 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { getColor } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { FormStep } from 'src/pages/Profile/Tokens/Revoke/FormStep'
 import { useUserToken } from 'src/services/hooks/user'
@@ -15,12 +14,10 @@ interface TokenFormProps {
   name: string
 }
 
-type RevokeTokenFormParams = Pick<RouteParams, 'personalAccessTokenId'>
-
 function RevokeTokenForm() {
-  const { personalAccessTokenId } = useParams<RevokeTokenFormParams>() as {
-    personalAccessTokenId: string
-  }
+  const { personalAccessTokenId } = useParams({
+    from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke',
+  })
 
   const { triggerNotification } = useNotifications()
   const routerNavigation = useRouter().push

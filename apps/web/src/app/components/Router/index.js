@@ -100,7 +100,7 @@ function App({ children, location }) {
   return (
     <SWRConfig value={values}>
       {isLogged && isPrivateRoute ? (
-        <PrivatePage>
+        <PrivatePage useLegacyNavigation={true}>
           <HelpCenter />
           {children}
         </PrivatePage>
@@ -275,16 +275,6 @@ function Router() {
             <RouteWrapper
               path="personal-access-tokens/:personalAccessTokenId"
               Component={ProfileTokens.Details}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-
-            <RouteWrapper
-              path="personal-access-tokens/:personalAccessTokenId/revoke"
-              Component={ProfileTokens.Revoke}
               fallback={
                 <Container>
                   <LoadingForm />

@@ -25,6 +25,9 @@ const eslintConfig = defineConfig([
     'out/**',
     'public/**',
     'next-env.d.ts',
+
+    // Tanstack Router generated files
+    '**/routeTree.gen.ts',
   ]),
 
   // Global linter settings

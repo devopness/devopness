@@ -13,6 +13,7 @@ const migratedPaths = [
   '/profile/billing/plans/',
   '/profile/personal-access-tokens/',
   '/profile/personal-access-tokens/add',
+  '/profile/personal-access-tokens/[0-9a-fA-F-]+/revoke[/]?$',
   '/profile/teams/invitations/',
 ]
 

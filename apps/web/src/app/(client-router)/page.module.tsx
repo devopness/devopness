@@ -12,6 +12,6 @@ const App = dynamic(
   }
 )
 
-export default function ClientOnly() {
+export default function ClientRouter() {
   return <App />
 }

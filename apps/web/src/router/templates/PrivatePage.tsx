@@ -48,7 +48,9 @@ import {
   PageContainer,
 } from './styled'
 
-interface PrivatePageProps {}
+interface PrivatePageProps {
+  useLegacyNavigation: boolean
+}
 
 function checkPermission({
   resourceTypePlural,
@@ -129,8 +131,15 @@ function checkPermission({
   return undefined
 }
 
-function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
-  const navigate = useNavigate()
+function PrivatePage({
+  children,
+  useLegacyNavigation,
+}: PropsWithChildren<PrivatePageProps>) {
+  // TODO: after all routes are migrated, replace window.location.assign with useNavigate from Tanstack Router
+  // const navigate = useNavigate({ from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke' })
+  const navigate = useLegacyNavigation
+    ? useNavigate()
+    : (url: string | URL) => window.location.assign(url)
   const {
     routes: { params },
   } = useRoutes()
@@ -223,6 +232,9 @@ function PrivatePage({ children }: PropsWithChildren<PrivatePageProps>) {
           }
           theme={ImageThemes.Purple}
           imageOnClick={() => {
+            // TODO: update this function call after migration is finished
+            // to use the correct navigate method
+            // navigate({ to: '/profile/personal-access-tokens' })
             navigate('/projects/')
           }}
         />
