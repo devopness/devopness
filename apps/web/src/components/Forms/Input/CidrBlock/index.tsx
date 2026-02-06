@@ -1,7 +1,7 @@
 import React from 'react'
 import { ErrorMessage, Label } from '@devopness/ui-react'
 import type { InputProps } from '@devopness/ui-react'
-import { contains, parse } from 'cidr-tools'
+import { containsCidr, parseCidr } from 'cidr-tools'
 // @ts-ignore - This package is not typed
 import { stringifyIp } from 'ip-bigint'
 import isCidr from 'is-cidr'
@@ -55,8 +55,8 @@ function CidrBlock({
             }
 
             try {
-              block = parse(value)
-              parentNetworkParsed = parse(parentNetwork || block.cidr)
+              block = parseCidr(value)
+              parentNetworkParsed = parseCidr(parentNetwork || block.cidr)
 
               // @ts-ignore - This package is not typed
               const maximum = stringifyIp({
@@ -69,7 +69,12 @@ function CidrBlock({
                 version: 4,
               })
 
-              if (!contains(parentNetworkParsed.cidr || block.cidr, block.cidr))
+              if (
+                !containsCidr(
+                  parentNetworkParsed.cidr || block.cidr,
+                  block.cidr
+                )
+              )
                 return buildCidrIncorrectRangeMsg(minimum, maximum)
             } catch (error) {
               if (!block) return incorrectCidrFormatMsg

@@ -1,6 +1,6 @@
 import React from 'react'
 import { faker } from '@faker-js/faker'
-import { parse } from 'cidr-tools'
+import { parseCidr } from 'cidr-tools'
 // @ts-ignore - This package is not typed
 import { stringifyIp } from 'ip-bigint'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -183,7 +183,7 @@ describe('<CidrBlock />', () => {
         maxRangeCidrSuffix,
         minRangeCidrSuffix,
       }) => {
-        const parsedParentNetwork = parse(parentNetwork)
+        const parsedParentNetwork = parseCidr(parentNetwork)
 
         const { userType } = sut({
           parentNetwork,
