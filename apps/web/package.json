@@ -49,7 +49,7 @@
     "cidr-tools": "^6.4.2",
     "clsx": "^2.1.1",
     "dotenv-cli": "^11.0.0",
-    "framer-motion": "^12.29.2",
+    "framer-motion": "^12.33.0",
     "ip-bigint": "^8.2.4",
     "is-cidr": "^6.0.2",
     "lodash": "^4.17.23",
