@@ -21,6 +21,7 @@ Using private components, the web app contributors have managed so far to keep u
 [`src/components`](.) includes components that will be migrated over to the open source repository.
 
 [^1]: https://devopness.atlassian.net/browse/DVN-16540
+
 [^2]: https://devopness.atlassian.net/browse/DVN-16538
 
 ### How to add new components to web app?
@@ -31,29 +32,28 @@ New contributions to Devopness Component library should be made to package [@dev
 
 1. Migrate the component to the open source repository, if not available there already
 1. In case of a low priority bug:
-    1. [Open a new issue/bug report](https://github.com/devopness/devopness/issues/new/choose) using the labels `good-first-issue`[^3] and `scope: ux/ui` on [devopness/devopness](https://github.com/devopness/devopness)
-    1. Involve the community in finding a solution 🧑‍💻 👥
+   1. [Open a new issue/bug report](https://github.com/devopness/devopness/issues/new/choose) using the labels `good-first-issue`[^3] and `scope: ux/ui` on [devopness/devopness](https://github.com/devopness/devopness)
+   1. Involve the community in finding a solution 🧑‍💻 👥
 1. In case of a high priority bug:
-    1. [Open a new Jira Issue](https://devopness.atlassian.net/secure/CreateIssue.jspa?pid=10004&issuetype=10025)
-    1. Open a Pull Request with the solution and tests
+   1. [Open a new Jira Issue](https://devopness.atlassian.net/secure/CreateIssue.jspa?pid=10004&issuetype=10025)
+   1. Open a Pull Request with the solution and tests
 
 [^3]: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/encouraging-helpful-contributions-to-your-project-with-labels
 
 ### How to migrate components from web app to [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react)?
 
 1. Add component to package [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react)
-    1. Follow contributting guidelines of [devopness/devopness](https://github.com/devopness/devopness)
+   1. Follow contributting guidelines of [devopness/devopness](https://github.com/devopness/devopness)
 1. Involve the community to review and approve your PR
-    1. After the PR is merged, a new version of [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react) will be published to npm registry
+   1. After the PR is merged, a new version of [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react) will be published to npm registry
 1. Post update in #announcement channel on Slack
-    1. Follow the template available at [[TEMPLATE] Changelog Announcement](https://devopness.slab.com/posts/template-changelog-announcement-nnekiy9b)
+   1. Follow the template available at [[TEMPLATE] Changelog Announcement](https://devopness.slab.com/posts/template-changelog-announcement-nnekiy9b)
 1. Update [Production Storybook instance](https://dogfood-app.devopness.com/projects/25/environments/78/applications/159) to the latest version
 1. Update web app dependency [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react) to the latest version
 1. Remove local component code and use the open source version, keeping imports to avoid breaking existing code
 1. Update ESLint rule [no-restricted-imports](https://eslint.org/docs/latest/rules/no-restricted-imports#group) group option to include path to recently migrated component, to deprecate import through `"src/components/<component_name>"`
 1. Replace imports from `"src/components"` to `"@devopness/ui-react"` in files using deprecated imports [4]
 1. After all imports are updated, remove `src/components/<component_name>/index.ts` file
-
 
 [4] You can use ESLint to check all files that use deprecated imports
 

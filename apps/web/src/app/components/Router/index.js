@@ -1,16 +1,8 @@
 import { Suspense, useEffect } from 'react'
-import { ErrorBoundary } from 'react-error-boundary'
-
-import {
-  Router as ReachRouter,
-  Redirect,
-  useParams
-} from '@reach/router'
-import PropTypes from 'prop-types'
-import { useAuth } from 'src/services/clerk/auth'
-import { SWRConfig } from 'swr'
-
 import { LoadStarship } from '@devopness/ui-react'
+import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
+import PropTypes from 'prop-types'
+import { ErrorBoundary } from 'react-error-boundary'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'
@@ -57,7 +49,9 @@ import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import PublicWrapper from 'src/router/wrappers/PublicWrapper'
+import { useAuth } from 'src/services/clerk/auth'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
+import { SWRConfig } from 'swr'
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -157,7 +151,11 @@ function RouteWrapper({ Component, fallback, ...props }) {
     if (JSON.stringify(paramsContext) !== JSON.stringify(params)) {
       setPath(params)
     }
-  }, [paramsContext, params, setPath])
+  }, [
+    paramsContext,
+    params,
+    setPath,
+  ])
 
   const fallbackComponent = fallback || <LoadStarship />
   return (

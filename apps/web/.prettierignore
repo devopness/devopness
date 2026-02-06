@@ -7,13 +7,5 @@ node_modules
 .prettierignore
 .gitignore
 
-# Temporary ignoring files not directly related to web app. TO DO: Apply linter to markdown files after
-# remove all Parcel related files and `packages` folder.
-docs/
-assets/
-*.md
-.github/
-*.js
-
-# Tanstack Router generated routes
+# Tanstack Router auto generated routes
 **/routeTree.gen.ts

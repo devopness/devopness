@@ -16,7 +16,7 @@
     "check:env": "dotenv -e .env -- node src/env.mjs",
     "dev": "next dev --port 9000 && bun run tan:watch-routes",
     "ensure_bundled_file_within_limits": "bash check-js-build-size.sh",
-    "lint": "prettier --version && eslint . && prettier --check . && tsc --noEmit -p tsconfig.json",
+    "lint": "echo '🔍Linting with:' && echo -n '  Prettier: ' && prettier -v && echo -n '  ESLint: ' && eslint -v && echo -n '  TypeScript: ' && tsc -v && echo '' && echo -n 'Running ESLint ...' && echo '' && eslint . && echo -n 'Running Prettier ...' && echo '' && prettier --check . && echo -n 'Running TypeScript ...' && echo '' && tsc --noEmit -p tsconfig.json",
     "lint:fix": "eslint --fix . && prettier --write . ",
     "inspect:mcp": "npx -y @modelcontextprotocol/inspector",
     "reset:next": "rm -rf ./build .next && bun run tan:generate-routes",

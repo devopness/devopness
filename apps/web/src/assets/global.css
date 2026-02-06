@@ -1,18 +1,15 @@
 *:focus {
   outline: none;
 }
-*::-webkit-scrollbar
-{
+*::-webkit-scrollbar {
   width: auto;
 }
-*::-webkit-scrollbar-track
-{
+*::-webkit-scrollbar-track {
   width: 10px;
 }
-*::-webkit-scrollbar-thumb
-{
+*::-webkit-scrollbar-thumb {
   border-radius: 20px;
-  background-color: #9198A5;
+  background-color: #9198a5;
   border: 3px solid transparent;
   background-clip: content-box;
 }

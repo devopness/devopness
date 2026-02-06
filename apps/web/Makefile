@@ -83,9 +83,7 @@ lint: ## Run linters
 	-it \
 	--name devopness_web_app_lint \
     $(IMAGE):$(TAG) \
-    bun run check:prettier src/**/\*.ts src/**/\*.tsx && \
-    bun run check:eslint src/**/\*.ts src/**/\*.tsx && \
-    bunx tsc --noEmit
+    bun run lint
 
 format: TAG=dev
 format: ## Run formatters
@@ -95,8 +93,7 @@ format: ## Run formatters
 	-it \
 	--name devopness_web_app_format \
     $(IMAGE):$(TAG) \
-    bun run check:prettier src/**/\*.ts src/**/\*.tsx --write && \
-    bun run check:eslint src/**/\*.ts src/**/\*.tsx --fix
+    bun run lint:fix
 
 help: ## Show this help.
 # `help' function obtained from GitHub gist: https://gist.github.com/prwhite/8168133?permalink_comment_id=4160123#gistcomment-4160123

@@ -24,6 +24,7 @@ Rather than wrap every story with router providers (which adds complexity and re
 Mocks the legacy `@reach/router` library used throughout the codebase during the migration from Reach Router to Next.js App Router.
 
 **Exports:**
+
 - `Link` - Renders as `<a>` with click prevention and console logging
 - `navigate()` - Logs navigation attempts to console
 - `useLocation()` - Returns static mock location
@@ -32,6 +33,7 @@ Mocks the legacy `@reach/router` library used throughout the codebase during the
 - `Router`, `Redirect`, `Match` - Minimal implementations
 
 **Components using this:**
+
 - `NavigationLink` (src/components/NavigationLink/styled.ts)
 - `SubMenu` (src/components/SubMenu/index.tsx)
 - Various legacy page components
@@ -41,6 +43,7 @@ Mocks the legacy `@reach/router` library used throughout the codebase during the
 Mocks Next.js App Router navigation hooks.
 
 **Exports:**
+
 - `useRouter()` - Returns mock router with push/replace/back/forward/refresh methods
 - `usePathname()` - Returns static path `/storybook-mock-path`
 - `useSearchParams()` - Returns empty URLSearchParams
@@ -48,6 +51,7 @@ Mocks Next.js App Router navigation hooks.
 - `redirect()`, `permanentRedirect()`, `notFound()` - Console-logging functions
 
 **Components using this:**
+
 - Components migrated to Next.js App Router
 - Profile pages (billing, tokens, team invitations)
 
@@ -56,10 +60,12 @@ Mocks Next.js App Router navigation hooks.
 Mocks Next.js `Link` component.
 
 **Exports:**
+
 - `Link` - Renders as `<a>` with click prevention and console logging
 - Supports all Next.js Link props (href, as, replace, scroll, prefetch, etc.)
 
 **Components using this:**
+
 - Components using Next.js Link for navigation
 
 ## How It Works
