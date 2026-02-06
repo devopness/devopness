@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { FlexContainer, Tooltip } from '@devopness/ui-react'
-import { Divider } from '@material-ui/core'
+import { Divider } from '@mui/material'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 

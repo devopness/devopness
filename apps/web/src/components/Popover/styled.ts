@@ -1,4 +1,4 @@
-import { Popover } from '@material-ui/core'
+import { Popover } from '@mui/material'
 import { getColor, getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
 

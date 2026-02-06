@@ -14,7 +14,7 @@ import {
   IconComponent as Icon,
   Tooltip,
 } from '@devopness/ui-react'
-import type { PopoverOrigin } from '@material-ui/core'
+import type { PopoverOrigin } from '@mui/material'
 import type { InjectedProps as PopupStateProps } from 'material-ui-popup-state'
 import NavigationLink from 'src/components/NavigationLink'
 

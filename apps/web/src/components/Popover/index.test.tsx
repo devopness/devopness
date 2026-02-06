@@ -2,7 +2,7 @@ import React from 'react'
 
 import '@testing-library/jest-dom'
 
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 
 import { Popover } from '.'
 
@@ -19,7 +19,7 @@ describe('Link', () => {
     {
       isOpen: false,
     },
-  ])('render correctly when isOpen = $isOpen', ({ isOpen }) => {
+  ])('render correctly when isOpen = $isOpen', async ({ isOpen }) => {
     render(
       <Popover
         open={isOpen}
@@ -33,6 +33,13 @@ describe('Link', () => {
         <iframe src={MockPopover.href} />
       </Popover>
     )
+
+    // Wait for the IconLoader button to load (it uses dynamic import)
+    if (isOpen) {
+      await waitFor(() => {
+        expect(screen.getByRole('button')).toBeInTheDocument()
+      })
+    }
 
     const expectedText = screen.queryByText('Mock Popover')
 
@@ -52,7 +59,7 @@ describe('Link', () => {
     },
   ])(
     'render correctly without props.children when isOpen = $isOpen',
-    ({ isOpen }) => {
+    async ({ isOpen }) => {
       render(
         <Popover
           open={isOpen}
@@ -65,6 +72,13 @@ describe('Link', () => {
         />
       )
 
+      // Wait for the IconLoader button to load (it uses dynamic import)
+      if (isOpen) {
+        await waitFor(() => {
+          expect(screen.getByRole('button')).toBeInTheDocument()
+        })
+      }
+
       const expectedText = screen.queryByText('Mock Popover')
 
       if (isOpen) {
@@ -75,7 +89,7 @@ describe('Link', () => {
     }
   )
 
-  it('render the correct styling', () => {
+  it('render the correct styling', async () => {
     const { getByTestId } = render(
       <Popover
         open={true}
@@ -89,6 +103,11 @@ describe('Link', () => {
         <iframe src={MockPopover.href} />
       </Popover>
     )
+
+    // Wait for the IconLoader button to load (it uses dynamic import)
+    await waitFor(() => {
+      expect(screen.getByRole('button')).toBeInTheDocument()
+    })
 
     const header = getByTestId('popover-header')
     expect(header).toHaveStyle('border-color: #f6f6f6')

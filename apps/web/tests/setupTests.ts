@@ -1,7 +1,14 @@
 import '@testing-library/jest-dom'
 
+import failOnConsole from 'jest-fail-on-console'
+
 import { mockHistory } from './custom-render'
 import server from './msw/server'
+
+// Fail tests on console.error (including React warnings like act() and findDOMNode)
+failOnConsole({
+  shouldFailOnWarn: true,
+})
 
 const requestSpy = jest.fn()
 
