@@ -27,21 +27,18 @@ afterEach(() => {
 // Clean up after the tests are finished.
 afterAll(() => server.close())
 
-// @ts-ignore - Ignored because if don't pass in the condition, it will return a function to do nothing
-global.describe.if = (condition: boolean) => (condition ? describe : () => {})
-// @ts-ignore - Ignored because if don't pass in the condition, it will return a function to do nothing
-global.it.if = (condition: boolean) => (condition ? it : () => {})
+// Conditional test helpers
+const describeIf = (condition: boolean) =>
+  condition ? describe : describe.skip
+const itIf = (condition: boolean) => (condition ? it : it.skip)
 
-// override jest types
-declare global {
-  namespace jest {
-    interface It {
-      if: (condition: boolean) => It
-    }
-    interface Describe {
-      if: (condition: boolean) => Describe
-    }
-  }
-}
+// Attach to global for backward compatibility
+// @ts-expect-error - Adding custom property to global describe/it
+global.describe.if = describeIf
+// @ts-expect-error - Adding custom property to global describe/it
+global.it.if = itIf
+
+// Export for direct usage (preferred over global)
+export { describeIf, itIf }
 
 export { server, requestSpy }

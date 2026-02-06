@@ -31,7 +31,7 @@ interface CustomNavigationOptionProps extends Omit<
 interface NavigateOptionProps {
   label: string
   list: CustomNavigationOptionProps[]
-  onClick?: Function
+  onClick?: () => void
   usingNextJS?: boolean
   link?: {
     url: string

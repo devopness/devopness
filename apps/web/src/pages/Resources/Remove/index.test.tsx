@@ -1,6 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { http, HttpResponse } from 'msw'
-import { requestSpy } from 'src/../tests/setupTests'
+import { describeIf, requestSpy } from 'src/../tests/setupTests'
 import { renderWithRouter, waitFor } from 'tests-utils/custom-render'
 import {
   serverResponseAWSMock,
@@ -119,7 +119,7 @@ describe.skip('<Forms.Remove />', () => {
         expect(getByTestId('step2').attributes).toHaveProperty('disabled')
       })
 
-      describe.if(
+      describeIf(
         Boolean(
           serverCloudProviderServicesStaticData?.can_keep_disk_after_delete_server
         )
@@ -174,7 +174,7 @@ describe.skip('<Forms.Remove />', () => {
         })
       })
 
-      describe.if(
+      describeIf(
         !Boolean(
           serverCloudProviderServicesStaticData?.can_keep_disk_after_delete_server
         )

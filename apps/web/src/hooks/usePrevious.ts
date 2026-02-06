@@ -4,7 +4,7 @@
  */
 import React from 'react'
 
-function usePrevious<T extends any>(value: T) {
+function usePrevious<T>(value: T) {
   const [
     current,
     setCurrent,

@@ -63,7 +63,7 @@ type ResourceHook<SdkModel = unknown> = {
   isLoading: boolean
   isSubmitting: boolean
   isValidating: boolean
-  remove: Function
+  remove: (...args: any[]) => void | Promise<void>
 }
 
 const useResource = ({

@@ -89,7 +89,7 @@ const useResourceList = ({
   ownerSlug,
 }: UseResourceListProps) => {
   const currentPage = page ?? undefined
-  const checkResource = <Success extends any>(
+  const checkResource = <Success>(
     resourceName: UseResourceListProps['resourceType'],
     expectedResource: UseResourceListResourceType,
     successReturn?: Success

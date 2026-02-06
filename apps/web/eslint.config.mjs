@@ -79,36 +79,16 @@ const eslintConfig = defineConfig([
       ...prettier.configs.recommended.rules,
       ...eslintTypescript.configs.recommended.rules,
 
-      // TO DO: remove those rules, one at a time, and fix warnings and errors in all files.
+      // TO DO: enable/remove the `off` rules, one at a time, and fix warnings and errors in all files.
       // Goal is to just use prettier/eslint defaults and reduce the amount of rules we need to maintain.
       'no-console': 'warn', // Warning for console.log
-      'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',
-      'no-use-before-define': [
-        0,
-      ],
-      'react/jsx-filename-extension': 'off',
-      'react/jsx-props-no-spreading': 'off',
-      'react/no-unused-prop-types': 'off',
-      'react/require-default-props': 'off',
-      'react/no-unescaped-entities': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
-      '@typescript-eslint/no-unnecessary-type-constraint': 'off',
       '@typescript-eslint/no-require-imports': 'off',
       '@typescript-eslint/no-empty-object-type': 'off',
-      '@typescript-eslint/no-unsafe-function-type': 'off',
       '@next/next/no-img-element': 'off',
-      '@next/next/no-page-custom-font': 'off',
-      'import/no-default-export': 'off',
-      'import/exports-last': 'off',
-      'import/group-exports': 'off',
-      'import/named': 'off',
-      'import/no-duplicates': 'off',
-      'no-restricted-imports': 'off',
-      'react-hooks/exhaustive-deps': 'off',
-      'react-hooks/rules-of-hooks': 'off',
 
       // Prettier conflict resolution - must come LAST to override conflicting rules
       ...eslintConfigPrettier.rules,
@@ -126,15 +106,7 @@ const eslintConfig = defineConfig([
     languageOptions: {
       parser: tsParser,
     },
-    rules: {
-      // TO DO: remove those rules, one at a time, and fix warnings and errors in all files.
-      // Goal is to just use prettier/eslint defaults and reduce the amount of rules we need to maintain.
-      '@typescript-eslint/explicit-function-return-type': 'off',
-      '@typescript-eslint/explicit-module-boundary-types': 'off',
-      '@typescript-eslint/no-use-before-define': 'off',
-      '@typescript-eslint/no-var-requires': 'off',
-      '@typescript-eslint/no-namespace': 'off',
-    },
+    rules: {},
   },
 
   // Jest test files: enable Jest globals (describe, it, beforeEach, etc.)
@@ -150,16 +122,15 @@ const eslintConfig = defineConfig([
     },
   },
 
-  // Storybook story files only (not config files)
+  // Storybook story files - default rules
+  ...storybook.configs['flat/recommended'],
+
+  // Storybook story files - custom rule overrides
   {
     files: [
       '**/*.stories.@(ts|tsx|js|jsx|mjs|cjs)',
     ],
-    plugins: {
-      storybook: storybook,
-    },
     rules: {
-      ...storybook.configs['flat/recommended'],
       'storybook/csf-component': 'error',
       'storybook/default-exports': 'off',
     },

@@ -79,7 +79,7 @@ function useUserPermissions(
     callbackSucess,
   }: {
     permission: Permission | Omit<string, Permission>
-    callbackSucess: Function
+    callbackSucess: () => void
   }) => {
     const permissionHumanReadable =
       formatPermissionToHumanReadable(permission) ?? permission

@@ -1,3 +1,4 @@
+import type React from 'react'
 import StepLabelCore from '@material-ui/core/StepLabel'
 import StepperCore from '@material-ui/core/Stepper'
 import { makeStyles, withStyles } from '@material-ui/core/styles'
@@ -19,7 +20,7 @@ interface PropsStyled {
   icon?: any
   alternativeLabel?: boolean
   children?: JSX.Element
-  StepIconComponent?: Function
+  StepIconComponent?: React.ComponentType<any>
 }
 
 interface ButtonContentProps {

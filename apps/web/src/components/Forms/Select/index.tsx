@@ -72,7 +72,7 @@ const reactSelectCustomComponents = {
   LoadingIndicator: () => null,
 }
 
-function Select<TOption extends unknown>({
+function Select<TOption>({
   inputref,
   className,
   readOnly,

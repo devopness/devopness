@@ -263,7 +263,7 @@ function StepForm<T extends FieldValues>({
     setStepWithError(stepFieldsError.length > 0)
   }
 
-  const validateFormBeforeExecuteAction = async (action: Function) => {
+  const validateFormBeforeExecuteAction = async (action: () => void) => {
     const stepFields = getStepFields()
     let isValid = await useFormMethods.trigger(stepFields)
 

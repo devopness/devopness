@@ -91,7 +91,7 @@ const useFormError = (
    *
    * @deprecated this hook should not clear errors
    */
-  cleanResourceError?: Function
+  cleanResourceError?: () => void
 ) => {
   useEffect(() => {
     if (!isDefined(resourceError?.errors)) return

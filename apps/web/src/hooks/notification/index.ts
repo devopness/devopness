@@ -87,7 +87,7 @@ const useNotifications = () => {
   } as const satisfies {
     [key in NonNullable<
       NonNullable<Parameters<typeof enqueueSnackbar>[1]>['variant']
-    >]?: Function
+    >]?: (message: string) => void
   }
 
   const triggerNotificationToast = (props: {

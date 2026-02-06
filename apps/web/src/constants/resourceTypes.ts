@@ -372,7 +372,7 @@ type SingularizeOnlyString<S extends string | number | symbol> =
 /**
  * Apply CamelCase<S> for all object keys
  */
-type CamelCasedKeys<O extends any> = {
+type CamelCasedKeys<O> = {
   [Key in keyof O as CamelCaseOnlyString<Key>]: O[Key]
 }
 
