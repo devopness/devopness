@@ -1,6 +1,6 @@
 import path from 'path'
 import { faker } from '@faker-js/faker'
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { BASE_URL } from 'src/services/devopness/api'
 import { applicationOptionsStaticMock } from 'tests-utils/msw/static/application-options/responseMock'
@@ -13,7 +13,7 @@ import { useStaticApplications } from '.'
 describe('useStaticApplications', () => {
   it('should return data correctly', async () => {
     const someKeyToForceReFetch = faker.word.words()
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useStaticApplications(true, someKeyToForceReFetch)
     )
 
@@ -21,7 +21,9 @@ describe('useStaticApplications', () => {
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.data).toStrictEqual(applicationOptionsStaticMock)
     expect(result.current.isLoading).toBeFalsy()
@@ -40,7 +42,7 @@ describe('useStaticApplications', () => {
     )
     const someKeyToForceReFetch = faker.word.words()
 
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useStaticApplications(true, someKeyToForceReFetch)
     )
 
@@ -48,7 +50,9 @@ describe('useStaticApplications', () => {
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeFalsy()

@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook, waitFor } from '@testing-library/react'
 import { userEnvironmentMock } from 'tests-utils/msw/users/environments/responseMocks'
 
 import { useUserEnvironments } from './userEnvironments'
@@ -11,16 +11,16 @@ describe('useUserEnvironment', () => {
       perPage: 10,
     }
 
-    const { result, waitForNextUpdate } = renderHook(() =>
-      useUserEnvironments(requestParams)
-    )
+    const { result } = renderHook(() => useUserEnvironments(requestParams))
 
     expect(result.current.isLoading).toBe(true)
     expect(result.current.isValidating).toBe(true)
     expect(result.current.isError).toBe(false)
     expect(result.current.data.length).toBe(0)
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isValidating).toBe(false)
@@ -35,16 +35,16 @@ describe('useUserEnvironment', () => {
       perPage: 10,
     }
 
-    const { result, waitForNextUpdate } = renderHook(() =>
-      useUserEnvironments(requestParams)
-    )
+    const { result } = renderHook(() => useUserEnvironments(requestParams))
 
     expect(result.current.isLoading).toBe(true)
     expect(result.current.isValidating).toBe(true)
     expect(result.current.isError).toBe(false)
     expect(result.current.data.length).toBe(0)
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isValidating).toBe(false)

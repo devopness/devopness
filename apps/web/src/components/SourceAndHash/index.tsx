@@ -43,7 +43,7 @@ function SourceAndHash({
         isExternalUrl
         to={commit.url}
       >
-        <SourceAndHashSpan withEllipsis>{hash}</SourceAndHashSpan>
+        <SourceAndHashSpan $withEllipsis>{hash}</SourceAndHashSpan>
         {isDefined(source_ref) && deployment.source_type !== 'commit' && (
           <SourceAndHashSpan>({source_ref})</SourceAndHashSpan>
         )}

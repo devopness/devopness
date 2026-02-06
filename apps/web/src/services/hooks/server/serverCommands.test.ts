@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook } from '@testing-library/react'
 import devopnessApi from 'src/services/devopness/api'
 import useSWR from 'swr'
 

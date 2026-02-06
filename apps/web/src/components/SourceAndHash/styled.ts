@@ -1,18 +1,18 @@
 import styled, { css } from 'styled-components'
 
 interface StyledProps {
-  withEllipsis?: boolean
+  $withEllipsis?: boolean
 }
 
-const withEllipsis = css`
+const withEllipsisCss = css`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `
 
 export const SourceAndHashSpan = styled.span<StyledProps>`
-  ${(props) => props?.withEllipsis && withEllipsis}
-  margin-right: ${(props) => (props?.withEllipsis ? 5 : 0)}px;
+  ${(props) => props?.$withEllipsis && withEllipsisCss}
+  margin-right: ${(props) => (props?.$withEllipsis ? 5 : 0)}px;
   user-select: none;
 `
 

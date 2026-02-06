@@ -36,7 +36,7 @@ const handleDisabledErrorColorUnselected = (props: RadioItemProps) => {
 type RadioItemProps = {
   error: boolean
 } & FormControlLabelProps
-const RadioItem = styled((props: RadioItemProps) => (
+const RadioItem = styled(({ error, ...props }: RadioItemProps) => (
   <FormControlLabel {...props} />
 ))`
   & .MuiButtonBase-root,

@@ -195,7 +195,7 @@ function Select<TOption extends unknown>({
           customStyles as StylesConfig<unknown, boolean, GroupBase<unknown>>
         }
         readOnly={readOnly}
-        hasError={Boolean(error)}
+        $hasError={Boolean(error)}
         filterOption={customFilter as any}
         blurInputOnSelect
         defaultValue={shouldGetFirstOption ? options.at(0) : defaultValue}

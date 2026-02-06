@@ -1,6 +1,6 @@
 import path from 'path'
 import { faker } from '@faker-js/faker'
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { BASE_URL } from 'src/services/devopness/api'
 import { networkRuleOptionsStaticMock } from 'tests-utils/msw/static/network-rule-options/responseMock'
@@ -12,7 +12,7 @@ import { useStaticNetworkRules } from '.'
 describe('useStaticNetworkRules', () => {
   it('should return data correctly', async () => {
     const someKeyToForceReFetch = faker.word.words()
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useStaticNetworkRules(true, someKeyToForceReFetch)
     )
 
@@ -20,7 +20,9 @@ describe('useStaticNetworkRules', () => {
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.data).toStrictEqual(networkRuleOptionsStaticMock)
     expect(result.current.isLoading).toBeFalsy()
@@ -39,7 +41,7 @@ describe('useStaticNetworkRules', () => {
     )
     const someKeyToForceReFetch = faker.word.words()
 
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useStaticNetworkRules(true, someKeyToForceReFetch)
     )
 
@@ -47,7 +49,9 @@ describe('useStaticNetworkRules', () => {
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeFalsy()

@@ -185,7 +185,7 @@ function SelectCustom({
         theme={customTheme}
         components={reactSelectCustomComponents as any}
         filterOption={customFilter as any}
-        hasError={Boolean(error)}
+        $hasError={Boolean(error)}
         blurInputOnSelect
         isSearchable={!readOnly}
         menuIsOpen={readOnly ? false : openMenu}

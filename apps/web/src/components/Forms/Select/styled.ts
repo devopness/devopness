@@ -6,7 +6,7 @@ import styled from 'styled-components'
 
 interface PropsStyled {
   isDisabled?: boolean
-  hasError?: boolean
+  $hasError?: boolean
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string
@@ -17,26 +17,26 @@ interface PropsStyled {
 const handleReactSelectBorderColorWithEvent = ({
   readOnly,
   isDisabled,
-  hasError,
+  $hasError,
 }: PropsStyled) => {
   if (readOnly || isDisabled) {
     return `border: 1px solid ${getColor('slate.300')}`
   }
-  const colorName = hasError ? 'red.500' : 'purple.800'
+  const colorName = $hasError ? 'red.500' : 'purple.800'
   return `border: 1px solid ${getColor(colorName)}`
 }
 
 const handleReactSelectOpacity = ({ isDisabled, readOnly }: PropsStyled) =>
   isDisabled || readOnly ? '0.5' : '1'
 
-const handleReactSelectBackground = ({ hasError }: PropsStyled) =>
-  getColor(hasError ? 'red.150' : 'indigo.100')
+const handleReactSelectBackground = ({ $hasError }: PropsStyled) =>
+  getColor($hasError ? 'red.150' : 'indigo.100')
 
 const handleReactSelectFontStyle = ({ publicStyle }: PropsStyled) =>
   publicStyle?.fontStyleValue || 'normal'
 
-const handleReactSelectBorderColorDefault = ({ hasError }: PropsStyled) =>
-  `1px solid ${getColor(hasError ? 'red.500' : 'slate.300')}`
+const handleReactSelectBorderColorDefault = ({ $hasError }: PropsStyled) =>
+  `1px solid ${getColor($hasError ? 'red.500' : 'slate.300')}`
 
 const handleReactSelectCursor = ({ isDisabled, readOnly }: PropsStyled) =>
   isDisabled || readOnly ? 'normal' : 'pointer'
@@ -150,7 +150,7 @@ export const ReactSelect = styled(Select)`
     margin: 0;
     margin-top: -2px;
     border-color: ${(props: PropsStyled) =>
-      getColor(props.hasError ? 'red.500' : 'purple.800')};
+      getColor(props.$hasError ? 'red.500' : 'purple.800')};
     border-top: none;
     box-shadow: none;
   }
@@ -225,7 +225,7 @@ export const ReactCreatableSelect = styled(CreatableSelect)`
     margin: 0;
     margin-top: -2px;
     border-color: ${(props: PropsStyled) =>
-      getColor(props.hasError ? 'red.500' : 'purple.800')};
+      getColor(props.$hasError ? 'red.500' : 'purple.800')};
     border-top: none;
     box-shadow: none;
   }

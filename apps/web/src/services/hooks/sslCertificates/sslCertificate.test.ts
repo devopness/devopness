@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom'
 
-import { act, renderHook } from '@testing-library/react-hooks'
+import { act, renderHook } from '@testing-library/react'
 import devopnessApi from 'src/services/devopness/api'
 import type { SWRHook } from 'swr'
 import useSWR from 'swr'
@@ -113,12 +113,14 @@ describe('Team member', () => {
       wrapper: ContextProvidersWrapper,
     })
 
-    await sslCertificate.current.remove(
-      {
-        resourceId: 1,
-      },
-      callbackSuccess,
-      callbackError
+    await act(() =>
+      sslCertificate.current.remove(
+        {
+          resourceId: 1,
+        },
+        callbackSuccess,
+        callbackError
+      )
     )
 
     expect(

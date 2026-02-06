@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom'
 
-import { act, renderHook } from '@testing-library/react-hooks'
+import { act, renderHook } from '@testing-library/react'
 import devopnessApi from 'src/services/devopness/api'
 import type { SWRHook } from 'swr'
 import useSWR from 'swr'

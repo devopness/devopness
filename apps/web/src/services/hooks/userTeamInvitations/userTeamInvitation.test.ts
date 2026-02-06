@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom'
 
-import { renderHook } from '@testing-library/react-hooks'
-import { act } from 'react-dom/test-utils'
+import { act } from 'react'
+import { renderHook } from '@testing-library/react'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 

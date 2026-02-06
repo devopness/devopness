@@ -1,6 +1,6 @@
 import path from 'path'
 import { faker } from '@faker-js/faker'
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { BASE_URL } from 'src/services/devopness/api'
 import { serverOptionsStaticMock } from 'tests-utils/msw/static/server-options/responseMock'
@@ -13,7 +13,7 @@ import { useStaticServer } from '.'
 describe('useStaticServer', () => {
   it('should return data correctly', async () => {
     const someKeyToForceReFetch = faker.word.words()
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useStaticServer(true, someKeyToForceReFetch)
     )
 
@@ -21,7 +21,9 @@ describe('useStaticServer', () => {
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.data).toStrictEqual(serverOptionsStaticMock)
     expect(result.current.isLoading).toBeFalsy()
@@ -42,7 +44,7 @@ describe('useStaticServer', () => {
     )
     const someKeyToForceReFetch = faker.word.words()
 
-    const { result, waitForNextUpdate } = renderHook(() =>
+    const { result } = renderHook(() =>
       useStaticServer(true, someKeyToForceReFetch)
     )
 
@@ -50,7 +52,9 @@ describe('useStaticServer', () => {
     expect(result.current.isLoading).toBeTruthy()
     expect(result.current.isError).toBeFalsy()
 
-    await waitForNextUpdate()
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy()
+    })
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeFalsy()

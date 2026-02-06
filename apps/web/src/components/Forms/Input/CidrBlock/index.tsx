@@ -28,6 +28,7 @@ const CIDR_BLOCK_TEST_ID = 'cidr-block'
 function CidrBlock({
   minCidrSuffix = 8,
   maxCidrSuffix = 29,
+  parentNetwork,
   ...props
 }: CidrBlockProps) {
   const { register, formState } = useFormContext()
@@ -44,7 +45,7 @@ function CidrBlock({
           required: props.required,
           validate: (value) => {
             let block = null
-            let parentNetwork = null
+            let parentNetworkParsed = null
 
             if (!isCidr.v4(value)) return incorrectCidrFormatMsg
 
@@ -55,32 +56,30 @@ function CidrBlock({
 
             try {
               block = parse(value)
-              parentNetwork = parse(props?.parentNetwork || block.cidr)
+              parentNetworkParsed = parse(parentNetwork || block.cidr)
 
               // @ts-ignore - This package is not typed
               const maximum = stringifyIp({
-                number: parentNetwork.end,
+                number: parentNetworkParsed.end,
                 version: 4,
               })
               // @ts-ignore - This package is not typed
               const minimum = stringifyIp({
-                number: parentNetwork.start,
+                number: parentNetworkParsed.start,
                 version: 4,
               })
 
-              if (!contains(parentNetwork.cidr || block.cidr, block.cidr))
+              if (!contains(parentNetworkParsed.cidr || block.cidr, block.cidr))
                 return buildCidrIncorrectRangeMsg(minimum, maximum)
             } catch (error) {
               if (!block) return incorrectCidrFormatMsg
 
-              if (!parentNetwork)
-                return buildParentNetworkInvalidMsg(
-                  props.parentNetwork || block.cidr
-                )
+              if (!parentNetworkParsed)
+                return buildParentNetworkInvalidMsg(parentNetwork || block.cidr)
             }
           },
         })}
-        hasError={hasError}
+        $hasError={hasError}
         {...props}
       />
       {hasError && <ErrorMessage error={error} />}

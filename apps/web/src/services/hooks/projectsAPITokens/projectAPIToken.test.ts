@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom'
 
-import { act, renderHook } from '@testing-library/react-hooks'
+import { act, renderHook } from '@testing-library/react'
 import useSWR from 'swr'
 import { ContextProvidersWrapper } from 'tests-utils/custom-render'
 

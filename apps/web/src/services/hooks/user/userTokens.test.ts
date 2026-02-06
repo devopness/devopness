@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom'
 
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook } from '@testing-library/react'
 import useSWR from 'swr'
 import { ContextProvidersWrapper } from 'tests-utils/custom-render'
 

@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom'
 
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook } from '@testing-library/react'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import useSWR from 'swr'
 import {

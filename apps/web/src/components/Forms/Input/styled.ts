@@ -4,7 +4,7 @@ import styled, { css } from 'styled-components'
 
 interface PropsStyled {
   disabled?: boolean
-  hasError?: boolean
+  $hasError?: boolean
   type: string
   removeArrows?: boolean
   publicStyle?: {
@@ -17,10 +17,10 @@ interface PropsStyled {
 const handleInputTextBorderColor = (
   readOnly?: boolean,
   disabled?: boolean,
-  hasError?: boolean
+  $hasError?: boolean
 ) => {
   if (!(readOnly || disabled)) {
-    return `border: 1px solid ${getColor(hasError ? 'red.500' : 'purple.800')}`
+    return `border: 1px solid ${getColor($hasError ? 'red.500' : 'purple.800')}`
   }
   return `border: 1px solid ${getColor('slate.300')}`
 }
@@ -62,8 +62,9 @@ export const InputText = styled.input<PropsStyled>`
   padding: 12px 15px;
   box-sizing: border-box;
   border: 1px solid
-    ${({ hasError }) => getColor(hasError ? 'red.500' : 'slate.300')};
-  background: ${({ hasError }) => getColor(hasError ? 'red.150' : 'gray.200')};
+    ${({ $hasError }) => getColor($hasError ? 'red.500' : 'slate.300')};
+  background: ${({ $hasError }) =>
+    getColor($hasError ? 'red.150' : 'gray.200')};
   color: ${getColor('blue.950')};
   font-style: ${(props) => props.publicStyle?.fontStyleValue || 'normal'};
   opacity: ${(props) => (props.disabled || props.readOnly ? '0.5' : '1')};
@@ -74,13 +75,13 @@ export const InputText = styled.input<PropsStyled>`
       handleInputTextBorderColor(
         props.readOnly,
         props.disabled,
-        props.hasError
+        props.$hasError
       )};
   }
 
   &::placeholder {
     font-size: 13px;
-    color: ${({ hasError }) => getColor(hasError ? 'gray.615' : 'slate.400')};
+    color: ${({ $hasError }) => getColor($hasError ? 'gray.615' : 'slate.400')};
     font-style: ${(props) =>
       props.publicStyle?.fontStylePlaceholder || 'normal'};
   }

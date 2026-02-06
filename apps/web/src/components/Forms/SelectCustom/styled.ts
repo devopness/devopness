@@ -5,7 +5,7 @@ import styled, { css } from 'styled-components'
 
 interface PropsStyled {
   optionSelected?: boolean
-  hasError?: boolean
+  $hasError?: boolean
   publicStyle?: {
     fontStyleValue?: string
     fontStylePlaceholder?: string
@@ -15,7 +15,7 @@ interface PropsStyled {
 }
 
 export const ReactSelect = styled(Select)`
-  ${({ isDisabled, readOnly, hasError, publicStyle }: PropsStyled) => css`
+  ${({ isDisabled, readOnly, $hasError, publicStyle }: PropsStyled) => css`
     font-family: ${getFont('roboto')};
     opacity: ${isDisabled || readOnly ? '0.5' : '1'};
 
@@ -28,15 +28,15 @@ export const ReactSelect = styled(Select)`
       padding: 0 9px;
       font-size: 13px;
       color: ${getColor('purple.800')};
-      background: ${getColor(hasError ? 'red.150' : 'indigo.100')};
+      background: ${getColor($hasError ? 'red.150' : 'indigo.100')};
       font-style: ${publicStyle?.fontStyleValue || 'normal'};
       border: 1px solid;
-      border-color: ${getColor(hasError ? 'red.500' : 'slate.300')};
+      border-color: ${getColor($hasError ? 'red.500' : 'slate.300')};
       cursor: ${isDisabled || readOnly ? 'normal' : 'pointer'};
 
       &--is-focused,
       &:hover {
-        border-color: ${getColor(hasError ? 'red.500' : 'purple.800')};
+        border-color: ${getColor($hasError ? 'red.500' : 'purple.800')};
       }
     }
 
@@ -75,7 +75,7 @@ export const ReactSelect = styled(Select)`
       margin: 0;
       margin-top: -2px;
       border: 1px solid;
-      border-color: ${getColor(hasError ? 'red.500' : 'purple.800')};
+      border-color: ${getColor($hasError ? 'red.500' : 'purple.800')};
       border-top: 0px;
       box-shadow: none;
       box-sizing: border-box;

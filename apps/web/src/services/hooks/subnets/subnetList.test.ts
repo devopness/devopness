@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { renderHook } from '@testing-library/react-hooks'
+import { renderHook } from '@testing-library/react'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import useSWR from 'swr'
