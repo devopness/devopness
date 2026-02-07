@@ -145,19 +145,28 @@ function RadioInput({
           ...style,
         }}
       >
-        {data.map(({ defaultChecked, checked, disabled, ...props }, index) => (
-          <CardRadioInput
-            key={`data_item_${index}`}
-            name={name}
-            inputProps={{
-              ...sharedProps,
-              defaultChecked: sharedProps?.defaultChecked ?? defaultChecked,
-              checked: sharedProps?.checked ?? checked,
-              disabled: sharedProps?.disabled ?? disabled,
-            }}
-            {...props}
-          />
-        ))}
+        {data.map(({ defaultChecked, checked, disabled, ...props }, index) => {
+          const isControlled =
+            sharedProps?.checked !== undefined || checked !== undefined
+          const resolvedChecked = sharedProps?.checked ?? checked
+          return (
+            <CardRadioInput
+              key={`data_item_${index}`}
+              name={name}
+              inputProps={{
+                ...sharedProps,
+                ...(isControlled
+                  ? { checked: Boolean(resolvedChecked) }
+                  : {
+                      defaultChecked:
+                        sharedProps?.defaultChecked ?? defaultChecked,
+                    }),
+                disabled: sharedProps?.disabled ?? disabled,
+              }}
+              {...props}
+            />
+          )
+        })}
       </div>
       {Boolean(error) && (
         <div

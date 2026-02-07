@@ -1,7 +1,7 @@
-import type React from 'react'
-import StepLabelCore from '@material-ui/core/StepLabel'
-import StepperCore from '@material-ui/core/Stepper'
-import { makeStyles, withStyles } from '@material-ui/core/styles'
+import Step from '@mui/material/Step'
+import StepLabelCore from '@mui/material/StepLabel'
+import StepperCore from '@mui/material/Stepper'
+import Typography from '@mui/material/Typography'
 import type { Color } from 'src/helpers/theme'
 import { getColor } from 'src/helpers/theme'
 import styled from 'styled-components'
@@ -69,20 +69,21 @@ export const NextAndConfirmButton = styled.div`
   grid-row: 1 / 2;
 `
 
-export const Stepper = withStyles({
-  root: {
-    border: 0,
-    borderBottom: `1px solid ${getColor('slate.300')}`,
-    color: '#FFF',
-    backgroundColor: '#FFF',
-    minHeight: 0,
-    padding: 0,
-    margin: 0,
-  },
-  horizontal: {
-    alignItems: 'flex-start',
-  },
-})(StepperCore)
+export const Stepper = styled(StepperCore)`
+  &.MuiStepper-root {
+    border: 0;
+    border-bottom: 1px solid ${getColor('slate.300')};
+    color: #fff;
+    background-color: #fff;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  &.MuiStepper-horizontal {
+    align-items: flex-start;
+  }
+`
 
 export const StepLabel = styled(StepLabelCore)<PropsStyled>`
   .MuiStepLabel-label.MuiStepLabel-alternativeLabel {
@@ -96,67 +97,64 @@ export const DisplayStep = styled.div<PropsStyled>`
   padding: 0;
 `
 
-export const useStylesMain = makeStyles(() => ({
-  root: {
-    width: '100%',
-  },
-  labelContainer: {
-    lineHeight: 1,
-    letterSpacing: 0,
-    fontWeight: 'normal',
-    fontSize: '11px',
-    color: getColor('slate.400'),
-  },
-  active: {
-    color: getColor('purple.800'),
-  },
-}))
+// Converted from makeStyles to styled-components
+export const StepperContainer = styled.div`
+  width: 100%;
+`
 
-export const useStyleStepIconStyles = makeStyles({
-  root: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+interface StepLabelTypographyProps {
+  $active?: boolean
+}
 
-    fontFamily: 'Roboto',
-    fontSize: 11,
-    lineHeight: 1,
-    width: 12,
-    height: 12,
-    margin: 0,
-    padding: 0,
-    color: `${getColor('slate.400')}`,
-    backgroundColor: getColor('indigo.100'),
-    border: `1px solid ${getColor('slate.300')}`,
-    borderRadius: '50%',
-    zIndex: 1,
-  },
-  active: {
-    color: '#FFF',
-    backgroundColor: getColor('purple.800'),
-    border: `1px solid ${getColor('purple.800')}`,
-    fontWeight: 'normal',
-  },
-})
+export const StepLabelTypography = styled(Typography)<StepLabelTypographyProps>`
+  &.MuiTypography-root {
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: normal;
+    font-size: 11px;
+    color: ${({ $active }) =>
+      $active ? getColor('purple.800') : getColor('slate.400')};
+  }
+`
 
-export const useStylesStep = makeStyles(() => ({
-  root: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+interface StepIconProps {
+  $active?: boolean
+}
 
-    border: 0,
-    width: '100%',
-    height: '100%',
-    fontSize: 11,
-    margin: 0,
-    padding: 0,
-    paddingTop: 6,
-    paddingBottom: 8,
-    paddingLeft: 15,
-    paddingRight: 15,
-  },
-  active: {
-    borderTop: `1px solid ${getColor('purple.800')}`,
-  },
-}))
+export const StepIconRoot = styled.div<StepIconProps>`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: Roboto;
+  font-size: 11px;
+  line-height: 1;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  color: ${({ $active }) => ($active ? '#fff' : getColor('slate.400'))};
+  background-color: ${({ $active }) =>
+    $active ? getColor('purple.800') : getColor('indigo.100')};
+  border: 1px solid
+    ${({ $active }) =>
+      $active ? getColor('purple.800') : getColor('slate.300')};
+  border-radius: 50%;
+  z-index: 1;
+  font-weight: normal;
+`
+
+interface StepProps {
+  $active?: boolean
+}
+
+export const StepContainer = styled(Step)<StepProps>`
+  &.MuiStep-root {
+    border: 0;
+    border-top: ${({ $active }) =>
+      $active ? `1px solid ${getColor('purple.800')}` : '0'};
+    font-size: 11px;
+    margin: 0;
+    padding: 6px 15px 8px 15px;
+  }
+`

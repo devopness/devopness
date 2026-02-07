@@ -1,8 +1,6 @@
 'use client'
 
-// Patch: ensure ReactDOM.findDOMNode exists in Turbopack/Next compiled builds
 import 'babel-polyfill'
-import './shims/react-dom-finddom'
 
 import { SnackbarProvider } from 'notistack'
 import { ErrorBoundary } from 'react-error-boundary'

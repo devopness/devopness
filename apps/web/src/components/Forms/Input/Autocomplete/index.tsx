@@ -24,8 +24,14 @@ function Autocomplete({ inputProps, autocompleteProps }: AutocompleteProps) {
       {...autocompleteProps}
       freeSolo
       PopperComponent={AutocompletePopper}
-      renderInput={({ size: _, ...params }) => (
-        <div ref={params.InputProps.ref}>
+      renderInput={({
+        size: _size,
+        fullWidth: _fullWidth,
+        InputLabelProps: _InputLabelProps,
+        InputProps: muiInputProps,
+        ...params
+      }) => (
+        <div ref={muiInputProps.ref}>
           <Input
             {...params}
             {...inputProps}

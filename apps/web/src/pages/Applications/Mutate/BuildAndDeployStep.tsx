@@ -141,9 +141,9 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
   ])
 
   useEffect(() => {
-    // Auto select the first framework option if no framework is selected
-    if (!isDefined(currentValues.framework) && frameworksOptions.length > 0) {
-      setValue('framework', frameworksOptions.at(0))
+    // Pre-select the framework when only one option is available
+    if (!isDefined(currentValues.framework) && frameworksOptions.length === 1) {
+      setValue('framework', frameworksOptions[0], { shouldValidate: true })
     }
 
     // Auto select the application framework option if it exists
@@ -212,11 +212,12 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       />
       <Controller
         control={control}
-        render={({ onChange }) => (
+        render={({ onChange, value }) => (
           <RadioInput
             data={(applicationFrameworkOption ?? frameworksOptions).map(
               (framework) => ({
                 ...framework,
+                checked: value?.value === framework.value,
                 defaultChecked:
                   (isDefined(application) &&
                     application.framework === framework.value) ||
@@ -227,13 +228,15 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
             error={formState.errors?.framework}
             inputProps={{
               onChange: ({ target }) => {
-                const selectedFramework = frameworksOptions.find(
-                  (framework) => framework.value === target.value
-                )
+                const selectedFramework = (
+                  applicationFrameworkOption ?? frameworksOptions
+                ).find((framework) => framework.value === target.value)
 
                 if (!selectedFramework) return
 
-                setValue('framework', selectedFramework)
+                setValue('framework', selectedFramework, {
+                  shouldValidate: true,
+                })
                 clearErrors('framework')
 
                 setValue('root_directory', '')
@@ -254,7 +257,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         key="framework"
         name="framework"
         rules={{
-          required: true,
+          required: 'Please select a framework',
         }}
       />
 

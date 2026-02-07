@@ -3,9 +3,6 @@
 import { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import type { ButtonProps } from '@devopness/ui-react'
-import Step from '@material-ui/core/Step'
-import Typography from '@material-ui/core/Typography'
-import clsx from 'clsx'
 import type {
   FieldName,
   FieldValues,
@@ -26,11 +23,12 @@ import {
   GridButtons,
   NextAndConfirmButton,
   PreviousButtons,
+  StepContainer,
+  StepIconRoot,
   StepLabel,
+  StepLabelTypography,
   Stepper,
-  useStylesMain,
-  useStylesStep,
-  useStyleStepIconStyles,
+  StepperContainer,
   WrapperButton,
 } from './styled'
 
@@ -139,17 +137,7 @@ interface StepFormProps<T extends FieldValues> {
 }
 
 function StyleStepIcon({ active, icon }: StyleStepIconProps): JSX.Element {
-  const classes = useStyleStepIconStyles()
-
-  return (
-    <div
-      className={clsx(classes.root, {
-        [classes.active]: active,
-      })}
-    >
-      {icon}
-    </div>
-  )
+  return <StepIconRoot $active={active}>{icon}</StepIconRoot>
 }
 
 /**
@@ -191,8 +179,6 @@ function StepForm<T extends FieldValues>({
   trackEvents,
 }: StepFormProps<T>): JSX.Element {
   const isSingleStep = steppersData.length === 1
-  const classesMain = useStylesMain()
-  const classesStep = useStylesStep()
   /** Step controls */
   const [
     stepCurrent,
@@ -491,32 +477,32 @@ function StepForm<T extends FieldValues>({
   ])
 
   return (
-    <div className={classesMain.root}>
+    <StepperContainer>
       <form onSubmit={useFormMethods.handleSubmit(onSubmitValidate)}>
         {
           <ConditionalComponent condition={!isSingleStep}>
-            <Stepper activeStep={stepCurrent}>
+            <Stepper
+              activeStep={stepCurrent}
+              alternativeLabel
+              connector={null}
+            >
               {steppersData.map((item, index) => (
-                <Step
+                <StepContainer
                   key={`step${index}`}
-                  className={clsx(classesStep.root, {
-                    [classesStep.active]: index === stepCurrent,
-                  })}
+                  $active={index === stepCurrent}
                 >
                   <StepLabel
                     className="translate"
-                    alternativeLabel
                     StepIconComponent={StyleStepIcon}
                   >
-                    <Typography
-                      className={clsx(classesMain.labelContainer, {
-                        [classesMain.active]: index === stepCurrent,
-                      })}
+                    <StepLabelTypography
+                      $active={index === stepCurrent}
+                      variant="body1"
                     >
                       {item.label}
-                    </Typography>
+                    </StepLabelTypography>
                   </StepLabel>
-                </Step>
+                </StepContainer>
               ))}
             </Stepper>
           </ConditionalComponent>
@@ -560,7 +546,7 @@ function StepForm<T extends FieldValues>({
           </PreviousButtons>
         </GridButtons>
       </form>
-    </div>
+    </StepperContainer>
   )
 }
 
