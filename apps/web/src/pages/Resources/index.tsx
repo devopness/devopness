@@ -16,7 +16,7 @@ const Unlink = lazy(() =>
   }))
 )
 const Summary = lazy(() =>
-  import('./Summary').then((module) => ({
+  import('src/components/ResourcesSummary').then((module) => ({
     default: module.ResourcesSummary,
   }))
 )

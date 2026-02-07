@@ -1,5 +1,7 @@
 import { useMemo } from 'react'
-import { useParams } from '@reach/router'
+import { useLocation, useParams } from '@tanstack/react-router'
+import type { CardListProps } from 'src/components/CardList'
+import { CardContent, CardList } from 'src/components/CardList'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -9,19 +11,15 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
-import type { CardListProps } from 'src/pages/Projects/Dashboard/CardList'
-import { CardContent, CardList } from 'src/pages/Projects/Dashboard/CardList'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 
-type ProjectDashboardParams = Pick<RouteParams, 'projectId'>
-
 function ProjectDashboard() {
-  const { projectId } = useParams<ProjectDashboardParams>()
+  const { projectId } = useParams({ from: '/projects/$projectId/' })
+  const { pathname } = useLocation()
   const {
     data: project,
     isLoading: isLoadingProject,
@@ -31,8 +29,8 @@ function ProjectDashboard() {
     data: isProjectOwner,
     isLoading: isLoadingIsProjectOwner,
     isError: isErrorIsProjectOwner,
-  } = useIsProjectOwner()
-  const basePath = location.pathname as '/projects/:projectId'
+  } = useIsProjectOwner(int(projectId))
+  const basePath = pathname as '/projects/:projectId'
 
   const modulesData = useMemo(
     () =>
@@ -93,6 +91,7 @@ function ProjectDashboard() {
     ]
   )
 
+  // TODO: Update this to use Tanstack Router after migrating the environments route
   if (!isLoadingIsProjectOwner && !isErrorIsProjectOwner && !isProjectOwner) {
     return (
       <Redirect

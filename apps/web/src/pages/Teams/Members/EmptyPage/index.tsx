@@ -1,13 +1,13 @@
 import {
+  EmptyPage,
+  resourceTypePluralToDescription,
+} from 'src/components/ResourcesSummary/emptyPage'
+import {
   formatResourceTypePluralToSingular,
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
-import {
-  EmptyPage,
-  resourceTypePluralToDescription,
-} from 'src/pages/Resources/Summary/emptyPage'
 
 type EmptyTeamMembersPageProps = {
   url: string

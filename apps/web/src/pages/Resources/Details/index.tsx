@@ -7,6 +7,28 @@ import { Tabs } from '@devopness/ui-react'
 import { useStaticPermissions, useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@reach/router'
 import { camelCase } from 'lodash'
+import {
+  EmptyPage,
+  resourceTypePluralToDescription,
+} from 'src/components/ResourcesSummary/emptyPage'
+import {
+  ResourceCidrBlock,
+  ResourceCommand,
+  ResourceCredential,
+  ResourceCurrentVersion,
+  ResourceDirection,
+  ResourceFrequency,
+  ResourceIpAddress,
+  ResourceName,
+  ResourceNetworkRegion,
+  ResourceProtocol,
+  ResourceProvider,
+  ResourceRepository,
+  ResourceServerRegion,
+  ResourceStack,
+  ResourceStatus,
+  ResourceSubnetZone,
+} from 'src/components/ResourcesSummary/utils'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -35,28 +57,6 @@ import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
 import { ChildrenSummaryTable } from 'src/pages/Credentials/ChildrenSummary'
 import { PipelineSteps } from 'src/pages/Pipelines/Steps/Summary'
 import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
-import {
-  EmptyPage,
-  resourceTypePluralToDescription,
-} from 'src/pages/Resources/Summary/emptyPage'
-import {
-  ResourceCidrBlock,
-  ResourceCommand,
-  ResourceCredential,
-  ResourceCurrentVersion,
-  ResourceDirection,
-  ResourceFrequency,
-  ResourceIpAddress,
-  ResourceName,
-  ResourceNetworkRegion,
-  ResourceProtocol,
-  ResourceProvider,
-  ResourceRepository,
-  ResourceServerRegion,
-  ResourceStack,
-  ResourceStatus,
-  ResourceSubnetZone,
-} from 'src/pages/Resources/Summary/utils'
 import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'

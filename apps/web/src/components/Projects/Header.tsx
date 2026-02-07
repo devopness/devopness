@@ -1,7 +1,7 @@
 import { Illustration, Text } from '@components/Forms'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 
-import { Img } from './styled'
+import { Img } from './ImageStyled'
 
 const projectImage = getImageAssetURLFor('add-project-image.png')
 

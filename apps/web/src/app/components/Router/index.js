@@ -31,7 +31,6 @@ import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
-import Projects from 'src/pages/Projects'
 import { ProjectTokens } from 'src/pages/Projects/Tokens'
 import Resources from 'src/pages/Resources'
 import Roles from 'src/pages/Roles'
@@ -65,7 +64,6 @@ const RouteWrapperProps = {
 }
 
 const PUBLIC_ROUTES = [
-  { component: Account.Login, path: 'signin' },
   { component: Account.SignUp, path: 'signup' },
 ]
 
@@ -285,33 +283,6 @@ function Router() {
             </PrivateRouteWrapper>
           </PrivateRouteWrapper>
 
-          {/**
-           * This Resource Summary route is defined with an absolute path (`/projects`)
-           * instead of a dynamic segment (e.g. `:resourceType`) to prevent conflicts
-           * between the two sets of project routes, those that include an owner slug
-           * (`/@ownerSlug/projects`) and those that don’t (`/projects`).
-           *
-           * Using a generic parameter caused the router to incorrectly match routes
-           * like `/profile` or match only one of the routes, resulting in rendering conflicts.
-           * By explicitly defining `resourceType="projects"`, we ensure the correct
-           * component is rendered in both slugged and non-slugged routes.
-           */}
-          <PrivateRouteWrapper
-            as={PublicWrapper}
-            path="projects"
-          >
-            <RouteWrapper
-              Component={(props) => (
-                <Resources.Summary
-                  {...props}
-                  resourceType="projects"
-                />
-              )}
-              fallback={<ViewDetailsLoading />}
-              path="/"
-            />
-          </PrivateRouteWrapper>
-
           <PrivateRouteWrapper
             as={PublicWrapper}
             path="/actions"
@@ -329,45 +300,12 @@ function Router() {
             />
           </PrivateRouteWrapper>
 
-          {/* [!] The projects/add is outside the /projects route wrapper because
-          ReachRouter can't distinguish '/add' from '/:projectId' then we end up at the edit route and
-        being redirected back to /projects */}
-          <PrivateRouteWrapper
-            as={PublicWrapper}
-            path="/projects/add"
-          >
-            <NotFound default />
-            <RouteWrapper
-              path="/"
-              Component={Projects.New}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-          </PrivateRouteWrapper>
-
           <PrivateRouteWrapper
             as={PublicWrapper}
             path="/projects/:projectId"
           >
             <>
               <NotFound default />
-              <RouteWrapper
-                path="/"
-                Component={Projects.Dashboard}
-                fallback={<CardLoadEffectGenerator numberOfCards={3} />}
-              />
-              <RouteWrapper
-                path="edit"
-                Component={Projects.Edit}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
 
               <RouteWrapper
                 path="api-tokens"

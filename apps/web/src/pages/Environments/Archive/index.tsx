@@ -6,6 +6,7 @@ import { useParams } from '@reach/router'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 import { Container, Label, Loading, Text } from 'src/components/Forms'
+import { ResourceName } from 'src/components/ResourcesSummary/utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,
@@ -17,7 +18,6 @@ import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
-import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import {
   useEnvironment,

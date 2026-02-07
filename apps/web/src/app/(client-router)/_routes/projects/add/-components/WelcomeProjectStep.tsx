@@ -1,7 +1,6 @@
 import { Illustration, Text } from '@components/Forms'
 import welcomeImage from 'src/assets/images/create_projectstep1.png'
-
-import { Img } from './styled'
+import { Img } from 'src/components/Projects/ImageStyled'
 
 function WelcomeProjectStep() {
   return (

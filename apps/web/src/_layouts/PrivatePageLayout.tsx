@@ -3,7 +3,7 @@
 import path from 'path'
 import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { useStaticResourceType } from '@hooks/static'
 import { ErrorBoundary } from 'react-error-boundary'
 import Button from 'src/app/_components/Button'
@@ -133,7 +133,6 @@ function checkPermission({
 export default function PrivatePageLayout({
   children,
 }: PropsWithChildren<PrivatePageProps>) {
-  const router = useRouter()
   const params = useParams()
   const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)

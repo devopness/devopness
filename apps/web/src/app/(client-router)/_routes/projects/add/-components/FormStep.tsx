@@ -1,9 +1,7 @@
-import React from 'react'
 import { Input } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import { Label } from 'src/components/Forms'
-
-import ProjectHeader from './ProjectHeader'
+import ProjectHeader from 'src/components/Projects/Header'
 
 function FormStep() {
   const { register, errors } = useFormContext()

@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Button, Container, Label } from '@components/Forms'
 import { Alert, Input } from '@devopness/ui-react'
+import { useNavigate } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
+import ProjectHeader from 'src/components/Projects/Header'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 
-import ProjectHeader from '../New/ProjectHeader'
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
 interface EditProjectsProps {
@@ -17,7 +16,7 @@ interface EditProjectsProps {
 }
 
 function EditProjects({ projectId }: EditProjectsProps) {
-  const { navigate } = useLocation()
+  const navigate = useNavigate()
   const [
     formError,
     setFormError,
@@ -39,12 +38,7 @@ function EditProjects({ projectId }: EditProjectsProps) {
 
   const { register, handleSubmit, formState, setValue, setError } = useForm()
   const backToProjects = (): void => {
-    navigate(
-      joinPaths([
-        location.pathname as '/projects/:id/edit',
-        '../',
-      ])
-    )
+    navigate({ to: '..' })
   }
 
   interface onSubmitProps {

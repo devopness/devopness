@@ -1,6 +1,8 @@
 import { useMemo, useRef } from 'react'
 import { Tabs } from '@devopness/ui-react'
 import { useParams } from '@reach/router'
+import type { CardListProps } from 'src/components/CardList'
+import { CardContent, CardList } from 'src/components/CardList'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -13,8 +15,6 @@ import {
 import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
-import type { CardListProps } from 'src/pages/Projects/Dashboard/CardList'
-import { CardContent, CardList } from 'src/pages/Projects/Dashboard/CardList'
 import { TabTableWrapper } from 'src/pages/Resources/Details/styled'
 import { useEnvironment } from 'src/services/hooks/environments'
 import int from 'src/utils/int'

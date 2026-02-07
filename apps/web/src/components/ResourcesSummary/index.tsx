@@ -4,7 +4,7 @@ import React, { useCallback, useMemo, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { Alert } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import { useParams } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -107,6 +107,11 @@ type ResourcesSummaryProps = {
    * Used to override the resource type from the URL param
    */
   resourceType?: string
+  projectId?: number | string
+  environmentId?: number | string
+  teamId?: number | string
+  networkId?: number | string
+  ownerSlug?: string
 }
 
 /*
@@ -116,32 +121,57 @@ type ResourcesSummaryProps = {
  * and extracts the resource type accordingly.
  */
 function handleLegacyResourceType(
-  resourceType?: string
+  props: ResourcesSummaryProps
 ): Partial<ResourcesSummaryPageParams> {
+  const { resourceType } = props
   const currentPathname = usePathname()
   const isProfileRoute = !!currentPathname?.startsWith('/profile')
   const isProfileTeamInvitationsRoute =
     isProfileRoute && resourceType === 'user-team-invitations'
 
   if (!isProfileTeamInvitationsRoute) {
-    const legacyParameters = useParams<ResourcesSummaryPageParams>()
+    const legacyParameters = useParams({
+      strict: false,
+    }) as ResourcesSummaryPageParams
+
+    // Use props if available, otherwise fall back to legacy params
+    const projectId = props.projectId
+      ? String(props.projectId)
+      : legacyParameters.projectId
+    const environmentId = props.environmentId
+      ? String(props.environmentId)
+      : legacyParameters.environmentId
+    const teamId = props.teamId ? String(props.teamId) : legacyParameters.teamId
+    const networkId = props.networkId
+      ? String(props.networkId)
+      : legacyParameters.networkId
+    const ownerSlugParam = props.ownerSlug
+      ? String(props.ownerSlug)
+      : legacyParameters.ownerSlug
 
     // Fallback: Extract ownerSlug from pathname if useParams fails (e.g. due to wrapper issues)
     const ownerSlugMatch = currentPathname?.match(/^\/(@[^\/]+)/)
-    if (ownerSlugMatch && ownerSlugMatch[1]) {
-      return {
-        ...legacyParameters,
-        ownerSlug: ownerSlugMatch[1],
-      }
+    let ownerSlug = ownerSlugParam
+    if (!ownerSlug && ownerSlugMatch && ownerSlugMatch[1]) {
+      ownerSlug = ownerSlugMatch[1]
+    }
+
+    const params = {
+      ...legacyParameters,
+      projectId,
+      environmentId,
+      teamId,
+      networkId,
+      ownerSlug,
     }
 
     // Ensure ownerSlug is removed if not present in the URL (fix for stale params on /projects)
-    if (legacyParameters.ownerSlug) {
-      const { ownerSlug, ...rest } = legacyParameters
+    if (params.ownerSlug && !ownerSlug) {
+      const { ownerSlug: _, ...rest } = params
       return rest
     }
 
-    return legacyParameters
+    return params
   }
 
   return {
@@ -167,9 +197,8 @@ function handleLegacyRouteNavigation(usingLegacyRoute = true) {
   return appRouterNavigation
 }
 
-function ResourcesSummary({
-  resourceType: resourceTypeProp,
-}: ResourcesSummaryProps) {
+function ResourcesSummary(props: ResourcesSummaryProps) {
+  const { resourceType: resourceTypeProp } = props
   const navigate = handleLegacyRouteNavigation()
   const {
     resourceType: resourceTypeParam,
@@ -178,7 +207,7 @@ function ResourcesSummary({
     teamId,
     networkId,
     ownerSlug,
-  } = handleLegacyResourceType(resourceTypeProp)
+  } = handleLegacyResourceType(props)
   const { user } = useUser()
 
   const effectiveResourceType = resourceTypeProp ?? resourceTypeParam

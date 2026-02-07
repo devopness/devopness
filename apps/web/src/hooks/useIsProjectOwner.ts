@@ -5,7 +5,7 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
-export function useIsProjectOwner() {
+export function useIsProjectOwner(projectId?: number) {
   const {
     profile,
     isLoading: isProfileLoading,
@@ -13,13 +13,16 @@ export function useIsProjectOwner() {
   } = useProfile({
     revalidateOnFocus: true,
   })
-  const { routes } = useRoutes()
+
+  // TODO: Get projectId from Tanstack Router params or legacy context during migration phase
+  const legacyProjectId = int(useRoutes().routes.params?.projectId)
+  const dynamicProjectId = projectId ?? legacyProjectId
 
   const {
     data: project,
     isLoading: isProjectLoading,
     isError: isProjectError,
-  } = useProject(int(routes.params?.projectId), {
+  } = useProject(dynamicProjectId, {
     revalidateOnFocus: true,
   })
 

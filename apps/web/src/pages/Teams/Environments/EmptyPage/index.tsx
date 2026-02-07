@@ -1,10 +1,10 @@
+import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import {
   formatResourceTypePluralToSingular,
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
-import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
 
 type EmptyEnvironmentsPageProps = {
   url: string

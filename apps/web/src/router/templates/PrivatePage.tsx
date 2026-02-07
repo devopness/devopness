@@ -4,6 +4,7 @@ import { Suspense, useEffect } from 'react'
 import { Button, LoadStarship } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import { ErrorBoundary } from 'react-error-boundary'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
@@ -29,6 +30,7 @@ import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
+import int from 'src/utils/int'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 import { mutate } from 'swr'
@@ -145,7 +147,8 @@ function PrivatePage({
   } = useRoutes()
   const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
-  const { data: isProjectOwner } = useIsProjectOwner()
+  const projectId = int(useParams({ strict: false }).projectId)
+  const { data: isProjectOwner } = useIsProjectOwner(projectId)
   const { data: isInvalidProjectSlug } = useIsInvalidProjectSlug()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
   const { isUserAllowedTo } = useUserPermissions({

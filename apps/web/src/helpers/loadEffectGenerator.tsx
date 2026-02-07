@@ -2,7 +2,7 @@ import { CardLoading } from '@devopness/ui-react'
 import {
   StyledCardListContainer,
   StyledGrid,
-} from 'src/pages/Projects/Dashboard/styled'
+} from 'src/components/Dashboard/styled'
 
 interface CardLoadProps {
   numberOfCards: number

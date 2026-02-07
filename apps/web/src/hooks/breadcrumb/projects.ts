@@ -73,22 +73,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: 'All projects',
-                onClick: navigateTo(
-                  joinPaths([
-                    location.pathname as '/projects/:projectId/edit',
-                    '../',
-                  ])
-                ),
+                onClick: navigateTo('/projects'),
               },
               {
                 label: 'Add project',
-                onClick: navigateTo(
-                  joinPaths([
-                    location.pathname as '/projects/:projectId/edit',
-                    '../',
-                    'add',
-                  ])
-                ),
+                onClick: navigateTo('/projects/add'),
               },
             ],
             link: {

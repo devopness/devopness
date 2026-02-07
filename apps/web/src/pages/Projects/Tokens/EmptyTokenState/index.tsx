@@ -1,3 +1,7 @@
+import {
+  EmptyPage,
+  resourceTypePluralToDescription,
+} from 'src/components/ResourcesSummary/emptyPage'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToSingular,
@@ -5,10 +9,6 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
-import {
-  EmptyPage,
-  resourceTypePluralToDescription,
-} from 'src/pages/Resources/Summary/emptyPage'
 
 type EmptyTokenStateProps = {
   url: string

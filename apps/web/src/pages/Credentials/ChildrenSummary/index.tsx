@@ -1,4 +1,12 @@
 import { useMemo } from 'react'
+import {
+  EmptyPage,
+  resourceTypePluralToDescription,
+} from 'src/components/ResourcesSummary/emptyPage'
+import {
+  getResourceId,
+  ResourceName,
+} from 'src/components/ResourcesSummary/utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
@@ -10,11 +18,6 @@ import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
-import {
-  EmptyPage,
-  resourceTypePluralToDescription,
-} from 'src/pages/Resources/Summary/emptyPage'
-import { getResourceId, ResourceName } from 'src/pages/Resources/Summary/utils'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'

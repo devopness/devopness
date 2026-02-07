@@ -1,7 +1,6 @@
-import path from 'path'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useNavigate } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -64,11 +63,14 @@ function ProjectForm() {
       step_name: 'Add Project',
     })
 
-    navigate('./')
+    navigate({ to: '/projects' })
   }
 
   const navigateToTheProject = (projectId: number) => {
-    navigate(path.join('/projects', projectId.toString()))
+    navigate({
+      to: '/projects/$projectId',
+      params: { projectId: projectId.toString() },
+    })
   }
 
   const steppers: StepperDataProps<ProjectFormProps>[] = [

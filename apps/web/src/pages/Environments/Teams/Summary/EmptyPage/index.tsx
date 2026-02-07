@@ -1,3 +1,4 @@
+import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import type { DevopnessResourceTypePlural } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToSingular,
@@ -5,7 +6,6 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
-import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
 
 type EmptyTeamMembershipsPageProps = {
   url: string

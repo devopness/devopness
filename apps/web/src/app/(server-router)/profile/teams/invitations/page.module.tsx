@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ResourcesSummary } from 'src/pages/Resources/Summary'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 
 export const metadata: Metadata = {
   title: 'Teams Invitations - Devopness',

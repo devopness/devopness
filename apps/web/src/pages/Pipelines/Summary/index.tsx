@@ -1,5 +1,7 @@
 import { useNavigate } from '@reach/router'
 import { camelCase } from 'lodash'
+import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
+import { ResourceName } from 'src/components/ResourcesSummary/utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,
@@ -8,8 +10,6 @@ import {
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import usePagination from 'src/hooks/usePagination'
-import { EmptyPage } from 'src/pages/Resources/Summary/emptyPage'
-import { ResourceName } from 'src/pages/Resources/Summary/utils'
 import { usePipelinesByResource } from 'src/services/hooks/pipelinesByResource'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
