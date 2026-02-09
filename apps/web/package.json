@@ -88,7 +88,7 @@
     "@storybook/react-vite": "10.2.7",
     "@tanstack/react-router-devtools": "^1.158.0",
     "@tanstack/router-cli": "^1.158.0",
-    "@tanstack/router-plugin": "^1.157.18",
+    "@tanstack/router-plugin": "^1.159.5",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "16.3.2",
     "@testing-library/user-event": "^14.6.1",
