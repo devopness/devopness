@@ -281,7 +281,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'add personal access token',
             buttonType: 'Default',
-            typeAction: SubMenuButtonType.AppRouterLink,
+            typeAction: SubMenuButtonType.NavigationLink,
             url: '/profile/personal-access-tokens/add',
             isExternalUrl: false,
             target: '_self',
@@ -304,15 +304,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: () => {},
+            onClick: navigateTo('/profile/personal-access-tokens'),
             list: [],
-            usingNextJS: true,
             navigationPath: '/profile/personal-access-tokens',
           },
         ],
         subcrumbs: [
           {
-            usingNextJS: true,
             label: `All ${label.personalAccessTokens}`,
             list: [],
             link: {
@@ -335,7 +333,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: [
           ...data.sharedBreadcrumbs,
           {
-            usingNextJS: true,
             label: label.personalAccessTokens,
             navigationPath: '/profile/personal-access-tokens',
             badge: {
@@ -343,7 +340,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: () => {},
+            onClick: navigateTo('/profile/personal-access-tokens'),
             list: [],
           },
         ],
@@ -352,16 +349,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: userToken?.name ?? tokenName,
             list: [
               {
-                usingNextJS: true,
                 label: `All ${label.personalAccessTokens}`,
                 url: '/profile/personal-access-tokens',
-                onClick: () => {},
+                onClick: navigateTo('/profile/personal-access-tokens'),
               },
               {
-                usingNextJS: true,
                 label: `Add ${label.personalAccessToken}`,
                 url: '/profile/personal-access-tokens/add',
-                onClick: () => {},
+                onClick: navigateTo('/profile/personal-access-tokens/add'),
               },
             ],
           },
@@ -385,20 +380,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...data.sharedBreadcrumbs,
           {
             label: label.personalAccessTokens,
-            usingNextJS: true,
             navigationPath: '/profile/personal-access-tokens',
             badge: {
               icon: true,
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: () => {},
+            onClick: navigateTo('/profile/personal-access-tokens'),
             list: [],
           },
         ],
         subcrumbs: [
           {
-            usingNextJS: true,
             label: `All ${label.personalAccessTokens}`,
             list: [],
             link: {

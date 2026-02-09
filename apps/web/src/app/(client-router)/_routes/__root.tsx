@@ -10,6 +10,7 @@ import {
 } from '@tanstack/react-router'
 import ReachRouter from 'src/app/components/Router'
 import { ContextProviders } from 'src/context'
+import SWRConfigProvider from 'src/providers/swrConfig.provider'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import { useAuth } from 'src/services/clerk/auth'
 
@@ -61,11 +62,13 @@ function RootComponent() {
         {isPublicPath ? (
           <Outlet />
         ) : (
-          <AuthGuard>
-            <PrivatePage useLegacyNavigation={false}>
-              <Outlet />
-            </PrivatePage>
-          </AuthGuard>
+          <SWRConfigProvider>
+            <AuthGuard>
+              <PrivatePage useLegacyNavigation={false}>
+                <Outlet />
+              </PrivatePage>
+            </AuthGuard>
+          </SWRConfigProvider>
         )}
       </ContextProviders>
     )

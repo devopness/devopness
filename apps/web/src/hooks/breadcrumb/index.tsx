@@ -10,7 +10,6 @@ import type {
 } from 'src/components/BreadCrumbs'
 import type { SubMenuButtonProps, SubMenuProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
-import { migratedPaths } from 'src/constants/appRouterMigratedPaths'
 import type {
   DevopnessResourceType,
   ResourceType,
@@ -180,18 +179,6 @@ const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
   ...props
 }): BreadCrumbOption => {
   const handleDynamicProfileOptions = () => {
-    const isMigratedPath = migratedPaths.some(
-      (path) => location.pathname === path
-    )
-
-    if (isMigratedPath) {
-      return {
-        usingNextJS: true,
-        navigationPath: `/@${ownerSlug}/projects`,
-        onClick: () => {},
-      }
-    }
-
     return {
       onClick: navigateTo(`/@${ownerSlug}/projects`),
     }

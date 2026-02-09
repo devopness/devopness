@@ -13,8 +13,13 @@ import { Route as SigninIndexRouteImport } from './_routes/signin/index'
 import { Route as ProjectsIndexRouteImport } from './_routes/projects/index'
 import { Route as ProjectsAddIndexRouteImport } from './_routes/projects/add/index'
 import { Route as ProjectsProjectIdIndexRouteImport } from './_routes/projects/$projectId/index'
+import { Route as ProfilePersonalAccessTokensIndexRouteImport } from './_routes/profile/personal-access-tokens/index'
+import { Route as ProfileBillingIndexRouteImport } from './_routes/profile/billing/index'
 import { Route as ProjectsProjectIdEditIndexRouteImport } from './_routes/projects/$projectId/edit/index'
+import { Route as ProfileTeamsInvitationsIndexRouteImport } from './_routes/profile/teams/invitations/index'
+import { Route as ProfilePersonalAccessTokensAddIndexRouteImport } from './_routes/profile/personal-access-tokens/add/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/index'
+import { Route as ProfileBillingPlansIndexRouteImport } from './_routes/profile/billing/plans/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/revoke/index'
 
 const SigninIndexRoute = SigninIndexRouteImport.update({
@@ -37,16 +42,45 @@ const ProjectsProjectIdIndexRoute = ProjectsProjectIdIndexRouteImport.update({
   path: '/projects/$projectId/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfilePersonalAccessTokensIndexRoute =
+  ProfilePersonalAccessTokensIndexRouteImport.update({
+    id: '/profile/personal-access-tokens/',
+    path: '/profile/personal-access-tokens/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfileBillingIndexRoute = ProfileBillingIndexRouteImport.update({
+  id: '/profile/billing/',
+  path: '/profile/billing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsProjectIdEditIndexRoute =
   ProjectsProjectIdEditIndexRouteImport.update({
     id: '/projects/$projectId/edit/',
     path: '/projects/$projectId/edit/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProfileTeamsInvitationsIndexRoute =
+  ProfileTeamsInvitationsIndexRouteImport.update({
+    id: '/profile/teams/invitations/',
+    path: '/profile/teams/invitations/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfilePersonalAccessTokensAddIndexRoute =
+  ProfilePersonalAccessTokensAddIndexRouteImport.update({
+    id: '/profile/personal-access-tokens/add/',
+    path: '/profile/personal-access-tokens/add/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute =
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport.update({
     id: '/profile/personal-access-tokens/$personalAccessTokenId/',
     path: '/profile/personal-access-tokens/$personalAccessTokenId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfileBillingPlansIndexRoute =
+  ProfileBillingPlansIndexRouteImport.update({
+    id: '/profile/billing/plans/',
+    path: '/profile/billing/plans/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute =
@@ -61,18 +95,28 @@ const ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute =
 export interface FileRoutesByFullPath {
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/profile/billing/': typeof ProfileBillingIndexRoute
+  '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
   '/projects/add/': typeof ProjectsAddIndexRoute
+  '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
+  '/profile/teams/invitations/': typeof ProfileTeamsInvitationsIndexRoute
   '/projects/$projectId/edit/': typeof ProjectsProjectIdEditIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
 export interface FileRoutesByTo {
   '/projects': typeof ProjectsIndexRoute
   '/signin': typeof SigninIndexRoute
+  '/profile/billing': typeof ProfileBillingIndexRoute
+  '/profile/personal-access-tokens': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId': typeof ProjectsProjectIdIndexRoute
   '/projects/add': typeof ProjectsAddIndexRoute
+  '/profile/billing/plans': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  '/profile/personal-access-tokens/add': typeof ProfilePersonalAccessTokensAddIndexRoute
+  '/profile/teams/invitations': typeof ProfileTeamsInvitationsIndexRoute
   '/projects/$projectId/edit': typeof ProjectsProjectIdEditIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
@@ -80,9 +124,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/profile/billing/': typeof ProfileBillingIndexRoute
+  '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
   '/projects/add/': typeof ProjectsAddIndexRoute
+  '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
+  '/profile/teams/invitations/': typeof ProfileTeamsInvitationsIndexRoute
   '/projects/$projectId/edit/': typeof ProjectsProjectIdEditIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
@@ -91,27 +140,42 @@ export interface FileRouteTypes {
   fullPaths:
     | '/projects/'
     | '/signin/'
+    | '/profile/billing/'
+    | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
     | '/projects/add/'
+    | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
+    | '/profile/personal-access-tokens/add/'
+    | '/profile/teams/invitations/'
     | '/projects/$projectId/edit/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/projects'
     | '/signin'
+    | '/profile/billing'
+    | '/profile/personal-access-tokens'
     | '/projects/$projectId'
     | '/projects/add'
+    | '/profile/billing/plans'
     | '/profile/personal-access-tokens/$personalAccessTokenId'
+    | '/profile/personal-access-tokens/add'
+    | '/profile/teams/invitations'
     | '/projects/$projectId/edit'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
   id:
     | '__root__'
     | '/projects/'
     | '/signin/'
+    | '/profile/billing/'
+    | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
     | '/projects/add/'
+    | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
+    | '/profile/personal-access-tokens/add/'
+    | '/profile/teams/invitations/'
     | '/projects/$projectId/edit/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
   fileRoutesById: FileRoutesById
@@ -119,9 +183,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   SigninIndexRoute: typeof SigninIndexRoute
+  ProfileBillingIndexRoute: typeof ProfileBillingIndexRoute
+  ProfilePersonalAccessTokensIndexRoute: typeof ProfilePersonalAccessTokensIndexRoute
   ProjectsProjectIdIndexRoute: typeof ProjectsProjectIdIndexRoute
   ProjectsAddIndexRoute: typeof ProjectsAddIndexRoute
+  ProfileBillingPlansIndexRoute: typeof ProfileBillingPlansIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
+  ProfilePersonalAccessTokensAddIndexRoute: typeof ProfilePersonalAccessTokensAddIndexRoute
+  ProfileTeamsInvitationsIndexRoute: typeof ProfileTeamsInvitationsIndexRoute
   ProjectsProjectIdEditIndexRoute: typeof ProjectsProjectIdEditIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
 }
@@ -156,6 +225,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile/personal-access-tokens/': {
+      id: '/profile/personal-access-tokens/'
+      path: '/profile/personal-access-tokens'
+      fullPath: '/profile/personal-access-tokens/'
+      preLoaderRoute: typeof ProfilePersonalAccessTokensIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/billing/': {
+      id: '/profile/billing/'
+      path: '/profile/billing'
+      fullPath: '/profile/billing/'
+      preLoaderRoute: typeof ProfileBillingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/edit/': {
       id: '/projects/$projectId/edit/'
       path: '/projects/$projectId/edit'
@@ -163,11 +246,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile/teams/invitations/': {
+      id: '/profile/teams/invitations/'
+      path: '/profile/teams/invitations'
+      fullPath: '/profile/teams/invitations/'
+      preLoaderRoute: typeof ProfileTeamsInvitationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/personal-access-tokens/add/': {
+      id: '/profile/personal-access-tokens/add/'
+      path: '/profile/personal-access-tokens/add'
+      fullPath: '/profile/personal-access-tokens/add/'
+      preLoaderRoute: typeof ProfilePersonalAccessTokensAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile/personal-access-tokens/$personalAccessTokenId/': {
       id: '/profile/personal-access-tokens/$personalAccessTokenId/'
       path: '/profile/personal-access-tokens/$personalAccessTokenId'
       fullPath: '/profile/personal-access-tokens/$personalAccessTokenId/'
       preLoaderRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/billing/plans/': {
+      id: '/profile/billing/plans/'
+      path: '/profile/billing/plans'
+      fullPath: '/profile/billing/plans/'
+      preLoaderRoute: typeof ProfileBillingPlansIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': {
@@ -183,10 +287,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   ProjectsIndexRoute: ProjectsIndexRoute,
   SigninIndexRoute: SigninIndexRoute,
+  ProfileBillingIndexRoute: ProfileBillingIndexRoute,
+  ProfilePersonalAccessTokensIndexRoute: ProfilePersonalAccessTokensIndexRoute,
   ProjectsProjectIdIndexRoute: ProjectsProjectIdIndexRoute,
   ProjectsAddIndexRoute: ProjectsAddIndexRoute,
+  ProfileBillingPlansIndexRoute: ProfileBillingPlansIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute,
+  ProfilePersonalAccessTokensAddIndexRoute:
+    ProfilePersonalAccessTokensAddIndexRoute,
+  ProfileTeamsInvitationsIndexRoute: ProfileTeamsInvitationsIndexRoute,
   ProjectsProjectIdEditIndexRoute: ProjectsProjectIdEditIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute,

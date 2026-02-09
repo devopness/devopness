@@ -36,7 +36,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'manage your plan',
             buttonType: 'Default',
-            typeAction: SubMenuButtonType.AppRouterLink,
+            typeAction: SubMenuButtonType.NavigationLink,
             url: isDefined(userUrls?.billing_management_url)
               ? userUrls?.billing_management_url
               : joinPaths([
@@ -61,9 +61,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...staticData.sharedBreadcrumbs,
           {
             label: 'Billing',
-            onClick: () => {},
+            onClick: () => navigate(staticData.navigateBasePath),
             list: [],
-            usingNextJS: true,
             navigationPath: staticData.navigateBasePath,
             badge: {
               icon: true,
