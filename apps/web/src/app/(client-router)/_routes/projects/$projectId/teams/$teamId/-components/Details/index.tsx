@@ -1,6 +1,6 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
@@ -10,16 +10,12 @@ import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
-import { EnvironmentsSummary } from '../Environments/Summary'
-import { InvitationsSummary } from '../Invitations/Summary'
-import { MembersSummary } from '../Members/Summary'
-
-type TeamDetailsParams = {
-  teamId: string
-}
+import { EnvironmentsSummary } from '../../-components/EnvironmentsSummary'
+import { InvitationsSummary } from '../../-components/InvitationsSummary'
+import { MembersSummary } from '../../-components/MembersSummary'
 
 function TeamDetails() {
-  const { teamId } = useParams<TeamDetailsParams>()
+  const { teamId } = useParams({ from: '/projects/$projectId/teams/$teamId/' })
   const { data: team, isLoading } = useTeam(int(teamId))
 
   const formatDetailsToComponent = (team: SdkModels.Team | undefined) => {

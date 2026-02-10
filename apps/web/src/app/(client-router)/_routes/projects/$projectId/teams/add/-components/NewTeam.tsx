@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert, Input, Label } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import queryString from 'query-string'
 import { useForm } from 'react-hook-form'
 import { Button, Container, Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useLocation from 'src/hooks/useLocation'
@@ -18,10 +17,8 @@ import { joinPaths } from 'src/utils/joinPaths'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
-type NewTeamPageParams = Pick<RouteParams, 'projectId'>
-
 function NewTeamForm() {
-  const { projectId } = useParams<NewTeamPageParams>()
+  const { projectId } = useParams({ from: '/projects/$projectId/teams/add/' })
   const { register, formState, handleSubmit, setError } = useForm()
   const { triggerNotification } = useNotifications()
   const { navigate, location } = useLocation()

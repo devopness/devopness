@@ -1,11 +1,10 @@
 import path from 'path'
 import { useEffect, useState } from 'react'
 import { Alert, Input, Label } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { Button, Container, Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
@@ -24,10 +23,10 @@ interface FormData {
   name: string
 }
 
-type EditTeamPageParams = Pick<RouteParams, 'projectId' | 'teamId'>
-
 function EditTeam() {
-  const { teamId, projectId } = useParams<EditTeamPageParams>()
+  const { teamId, projectId } = useParams({
+    from: '/projects/$projectId/teams/$teamId/edit/',
+  })
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
   const [
@@ -50,7 +49,9 @@ function EditTeam() {
   useEffect(() => {
     if (profile && project) {
       if (profile.id !== project.created_by_user?.id) {
-        navigate(path.join('/projects', String(projectId), '/environments'))
+        navigate({
+          to: path.join('/projects', String(projectId), '/environments'),
+        })
       }
     }
   }, [
@@ -78,9 +79,9 @@ function EditTeam() {
 
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
   const backToTeamsList = (): void => {
-    navigate(
-      path.join('/projects', String(projectId), '/teams', String(teamId))
-    )
+    navigate({
+      to: path.join('/projects', String(projectId), '/teams', String(teamId)),
+    })
   }
 
   interface onSubmitProps {

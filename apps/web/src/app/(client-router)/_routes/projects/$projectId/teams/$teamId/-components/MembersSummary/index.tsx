@@ -1,22 +1,22 @@
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
-import type { RouteParams } from 'src/constants/routes'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMembers } from 'src/services/hooks/teams'
 import int from 'src/utils/int'
 
-import { EmptyTeamMembersPage } from '../EmptyPage'
-
-type MembersSummaryPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
+import { EmptyTeamMembersPage } from '../EmptyTeamMembersPage'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
 function MembersSummary() {
-  const { teamId, projectId } = useParams<MembersSummaryPageParams>()
+  const { teamId, projectId } = useParams({
+    from: '/projects/$projectId/teams/$teamId/',
+  })
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,

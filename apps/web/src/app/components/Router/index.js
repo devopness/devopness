@@ -39,7 +39,6 @@ import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
 import SslCertificates from 'src/pages/SslCertificates'
 import { Subnet } from 'src/pages/Subnets'
-import Teams from 'src/pages/Teams'
 import { TeamEnvironments } from 'src/pages/Teams/Environments'
 import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Variables from 'src/pages/Variables'
@@ -374,27 +373,11 @@ function Router() {
                 }
               />
 
-              <RouteWrapper
-                path="teams/add"
-                Component={Teams.New}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-
               <PrivateRouteWrapper
                 as={PublicWrapper}
                 path="teams/:teamId"
               >
                 <NotFound default />
-
-                <RouteWrapper
-                  path="/"
-                  Component={Teams.Details}
-                  fallback={<ViewDetailsLoading />}
-                />
 
                 <RouteWrapper
                   path="/environments/link"
@@ -408,26 +391,11 @@ function Router() {
                   fallback={<ViewDetailsLoading />}
                 />
 
-                <RouteWrapper
-                  path="edit"
-                  Component={Teams.Edit}
-                  fallback={<ViewDetailsLoading />}
-                />
-
+                {/* THIS RENDERS MANY KIND OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
                 <RouteWrapper
                   path=":resourceType"
                   Component={Resources.Summary}
                   fallback={<ViewDetailsLoading />}
-                />
-
-                <RouteWrapper
-                  path="invitations/add"
-                  Component={Teams.MembersNew}
-                  fallback={
-                    <Container>
-                      <LoadingForm />
-                    </Container>
-                  }
                 />
 
                 <RouteWrapper
@@ -451,11 +419,13 @@ function Router() {
                 Component={Roles.Edit}
               />
 
+              {/* THIS RENDERS MANY KIND OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
               <RouteWrapper
                 path=":resourceType"
                 Component={Resources.Summary}
                 fallback={<ViewDetailsLoading />}
               />
+
               <RouteWrapper
                 path={paths.environments.summary.archived}
                 Component={Resources.Summary}

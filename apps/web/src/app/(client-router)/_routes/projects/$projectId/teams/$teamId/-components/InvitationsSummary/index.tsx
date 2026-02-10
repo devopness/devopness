@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { getColor, LoadStarship } from '@devopness/ui-react'
-import { navigate, useParams } from '@reach/router'
+import { navigate } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import { capitalize } from 'lodash'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -10,16 +11,13 @@ import {
   invitationStatusToColor,
   invitationStatusToIcon,
 } from 'src/constants/invitation'
-import type { RouteParams } from 'src/constants/routes'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamInvitations } from 'src/services/hooks/teams'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
-import { EmptyTeamMembersPage } from '../../Members/EmptyPage'
-
-type InvitationsSummaryPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
+import { EmptyTeamMembersPage } from '../EmptyTeamMembersPage'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
@@ -63,7 +61,9 @@ function getInvitationTargetFieldSettings(
 }
 
 function InvitationsSummary() {
-  const { teamId, projectId } = useParams<InvitationsSummaryPageParams>()
+  const { teamId, projectId } = useParams({
+    from: '/projects/$projectId/teams/$teamId/',
+  })
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,

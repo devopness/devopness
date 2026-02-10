@@ -245,7 +245,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     isArchived: isArchivedEnvironmentsRoute,
   })
   const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
-    useIsProjectOwner()
+    useIsProjectOwner(int(projectId))
   const { triggerNotification } = useNotifications()
   const {
     isMutating: isMutatingTeamInvitation,

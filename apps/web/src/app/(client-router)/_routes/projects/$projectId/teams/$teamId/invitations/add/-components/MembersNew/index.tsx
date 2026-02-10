@@ -2,12 +2,11 @@ import path from 'path'
 import { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Alert, Input, Label } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { Button, Container, Select, Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useProfile from 'src/services/hooks/profile'
@@ -17,8 +16,6 @@ import int from 'src/utils/int'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
-type NewMemberPageParams = Pick<RouteParams, 'teamId' | 'projectId'>
-
 type PublicInviteProps = {
   token: string | null
   id: string
@@ -27,7 +24,9 @@ type PublicInviteProps = {
 }
 
 function NewMember() {
-  const { teamId, projectId } = useParams<NewMemberPageParams>()
+  const { teamId, projectId } = useParams({
+    from: '/projects/$projectId/teams/$teamId/invitations/add/',
+  })
   const methods = useForm<SdkModels.InvitationTeamCreate>({
     defaultValues: {
       type: SdkModels.TeamInvitationType.Private,
@@ -72,7 +71,9 @@ function NewMember() {
   useEffect(() => {
     if (profile && project) {
       if (profile.id !== project.created_by_user?.id) {
-        navigate(path.join('/projects', String(projectId), '/environments'))
+        navigate({
+          to: path.join('/projects', String(projectId), '/environments'),
+        })
       }
     }
   }, [
@@ -82,7 +83,11 @@ function NewMember() {
     projectId,
   ])
 
-  const backToInvitationsList = () => navigate(`../#invitations`)
+  const backToInvitationsList = () =>
+    navigate({
+      to: path.join('/projects', String(projectId), '/teams', String(teamId)),
+      hash: 'invitations',
+    })
 
   const submitForm: SubmitHandler<SdkModels.InvitationTeamCreate> = async (
     newInvitation
