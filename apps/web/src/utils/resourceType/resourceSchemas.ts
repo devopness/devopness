@@ -18,6 +18,11 @@ type SchemaSupportedResourceTypes =
  * To render a nem column to a resource type, it's necessary to add a new entry in this object
  */
 const RESOURCE_SCHEMAS = {
+  organizations: [
+    {
+      name: 'name',
+    },
+  ],
   projects: [
     {
       name: 'name',

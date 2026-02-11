@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './_routes/__root'
 import { Route as SigninIndexRouteImport } from './_routes/signin/index'
 import { Route as ProjectsIndexRouteImport } from './_routes/projects/index'
+import { Route as OrganizationsIndexRouteImport } from './_routes/organizations/index'
 import { Route as ProjectsAddIndexRouteImport } from './_routes/projects/add/index'
 import { Route as ProjectsProjectIdIndexRouteImport } from './_routes/projects/$projectId/index'
 import { Route as ProfilePersonalAccessTokensIndexRouteImport } from './_routes/profile/personal-access-tokens/index'
 import { Route as ProfileBillingIndexRouteImport } from './_routes/profile/billing/index'
+import { Route as OrganizationsAddIndexRouteImport } from './_routes/organizations/add/index'
 import { Route as ProjectsProjectIdTeamsIndexRouteImport } from './_routes/projects/$projectId/teams/index'
 import { Route as ProjectsProjectIdEditIndexRouteImport } from './_routes/projects/$projectId/edit/index'
 import { Route as ProfileTeamsInvitationsIndexRouteImport } from './_routes/profile/teams/invitations/index'
@@ -37,6 +39,11 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrganizationsIndexRoute = OrganizationsIndexRouteImport.update({
+  id: '/organizations/',
+  path: '/organizations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsAddIndexRoute = ProjectsAddIndexRouteImport.update({
   id: '/projects/add/',
   path: '/projects/add/',
@@ -56,6 +63,11 @@ const ProfilePersonalAccessTokensIndexRoute =
 const ProfileBillingIndexRoute = ProfileBillingIndexRouteImport.update({
   id: '/profile/billing/',
   path: '/profile/billing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganizationsAddIndexRoute = OrganizationsAddIndexRouteImport.update({
+  id: '/organizations/add/',
+  path: '/organizations/add/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsProjectIdTeamsIndexRoute =
@@ -128,8 +140,10 @@ const ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
+  '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/organizations/add/': typeof OrganizationsAddIndexRoute
   '/profile/billing/': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
@@ -147,8 +161,10 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
 }
 export interface FileRoutesByTo {
+  '/organizations': typeof OrganizationsIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/signin': typeof SigninIndexRoute
+  '/organizations/add': typeof OrganizationsAddIndexRoute
   '/profile/billing': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId': typeof ProjectsProjectIdIndexRoute
@@ -167,8 +183,10 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/organizations/add/': typeof OrganizationsAddIndexRoute
   '/profile/billing/': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
@@ -188,8 +206,10 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/organizations/'
     | '/projects/'
     | '/signin/'
+    | '/organizations/add/'
     | '/profile/billing/'
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
@@ -207,8 +227,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/teams/$teamId/invitations/add/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/organizations'
     | '/projects'
     | '/signin'
+    | '/organizations/add'
     | '/profile/billing'
     | '/profile/personal-access-tokens'
     | '/projects/$projectId'
@@ -226,8 +248,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/teams/$teamId/invitations/add'
   id:
     | '__root__'
+    | '/organizations/'
     | '/projects/'
     | '/signin/'
+    | '/organizations/add/'
     | '/profile/billing/'
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
@@ -246,8 +270,10 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  OrganizationsIndexRoute: typeof OrganizationsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   SigninIndexRoute: typeof SigninIndexRoute
+  OrganizationsAddIndexRoute: typeof OrganizationsAddIndexRoute
   ProfileBillingIndexRoute: typeof ProfileBillingIndexRoute
   ProfilePersonalAccessTokensIndexRoute: typeof ProfilePersonalAccessTokensIndexRoute
   ProjectsProjectIdIndexRoute: typeof ProjectsProjectIdIndexRoute
@@ -281,6 +307,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/organizations/': {
+      id: '/organizations/'
+      path: '/organizations'
+      fullPath: '/organizations/'
+      preLoaderRoute: typeof OrganizationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/add/': {
       id: '/projects/add/'
       path: '/projects/add'
@@ -307,6 +340,13 @@ declare module '@tanstack/react-router' {
       path: '/profile/billing'
       fullPath: '/profile/billing/'
       preLoaderRoute: typeof ProfileBillingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organizations/add/': {
+      id: '/organizations/add/'
+      path: '/organizations/add'
+      fullPath: '/organizations/add/'
+      preLoaderRoute: typeof OrganizationsAddIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/teams/': {
@@ -390,8 +430,10 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  OrganizationsIndexRoute: OrganizationsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   SigninIndexRoute: SigninIndexRoute,
+  OrganizationsAddIndexRoute: OrganizationsAddIndexRoute,
   ProfileBillingIndexRoute: ProfileBillingIndexRoute,
   ProfilePersonalAccessTokensIndexRoute: ProfilePersonalAccessTokensIndexRoute,
   ProjectsProjectIdIndexRoute: ProjectsProjectIdIndexRoute,

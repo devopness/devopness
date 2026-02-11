@@ -37,6 +37,7 @@ import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
 import { useNetworkBreadcrumb as useSubnetBreadcrumb } from 'src/hooks/breadcrumb/networks'
 import { breadcrumb as oauthAuthorizeBreadcrumbs } from 'src/hooks/breadcrumb/oauthAuthorize'
+import { breadcrumb as organizationsBreadcrumbs } from 'src/hooks/breadcrumb/organizations'
 import { breadcrumb as projectBreadcrumbs } from 'src/hooks/breadcrumb/projects'
 import { breadcrumb as roleBreadcrumbs } from 'src/hooks/breadcrumb/roles'
 import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/sourceProvider'
@@ -151,6 +152,7 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   roleBreadcrumbs,
   teamBreadcrumbs,
   oauthAuthorizeBreadcrumbs,
+  organizationsBreadcrumbs,
   apiTokensBreadcrumbs,
   environmentResourceTypePluralOptions
     .map((resourceTypePlural) =>
@@ -290,7 +292,7 @@ function useBreadcrumbCore({
         isEnvironmentArchived:
           isDefined(resource) &&
           'is_archived' in resource &&
-          resource.is_archived,
+          !!resource.is_archived,
         environmentId: params?.environmentId ?? '',
         environmentName: environment?.name ?? 'Environment',
         isRolePredefined:

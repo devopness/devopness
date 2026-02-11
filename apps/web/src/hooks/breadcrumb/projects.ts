@@ -1,7 +1,17 @@
+import {
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
+import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 
 import type { BreadcrumbGenerator } from './'
 import { navigateTo } from './'
+
+const icon = {
+  name: resourceTypeToIcon['project'],
+  bgColor: getColor(resourceTypeToColor['project']),
+}
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
@@ -14,6 +24,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'Projects',
             list: [],
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
             onClick: () => {},
           },
         ],
@@ -23,9 +38,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
-        submenu: {
-          add: true,
-        },
+        submenu: {},
       },
     }),
   },
@@ -39,6 +52,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'Projects',
             list: [],
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
             onClick: () => {},
           },
         ],

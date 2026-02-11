@@ -11,6 +11,7 @@ import { useDaemons } from 'src/services/hooks/daemons'
 import { useEnvironments } from 'src/services/hooks/environments'
 import { useNetworkRules } from 'src/services/hooks/networkRules'
 import { useNetworks } from 'src/services/hooks/networks'
+import { useOrganizations } from 'src/services/hooks/organizations'
 import { usePipelinesByResource as usePipelines } from 'src/services/hooks/pipelines'
 import { useProjects } from 'src/services/hooks/projects'
 import { useProjectAPITokens } from 'src/services/hooks/projectsAPITokens'
@@ -95,6 +96,11 @@ const useResourceList = ({
     successReturn?: Success
   ) => (resourceName === expectedResource ? successReturn : undefined)
 
+  const organizationsHook = useOrganizations({
+    page: currentPage,
+    perPage: perPage,
+    options: options as Parameters<typeof useOrganizations>[0]['options'],
+  })
   const projectsHook = useProjects({
     ownerSlug,
     shouldFetch: checkResource(resourceType, 'projects', true),
@@ -270,6 +276,7 @@ const useResourceList = ({
   })
 
   return {
+    organizations: organizationsHook,
     projects: projectsHook,
     'user-team-invitations': userTeamInvitationsHook,
     invitations: teamInvitationsHook,

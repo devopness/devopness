@@ -14,7 +14,7 @@
     "analyzer": "bun run build && google-chrome-stable dist/report.html",
     "build": "next build",
     "check:env": "dotenv -e .env -- node src/env.mjs",
-    "dev": "next dev --port 9000 && bun run tan:watch-routes",
+    "dev": "bun run tan:watch-routes & bun run next dev --port 9000",
     "ensure_bundled_file_within_limits": "bash check-js-build-size.sh",
     "lint": "echo '🔍Linting with:' && echo -n '  Prettier: ' && prettier -v && echo -n '  ESLint: ' && eslint -v && echo -n '  TypeScript: ' && tsc -v && echo '' && echo -n 'Running ESLint ...' && echo '' && eslint . && echo -n 'Running Prettier ...' && echo '' && prettier --check . && echo -n 'Running TypeScript ...' && echo '' && tsc --noEmit -p tsconfig.json",
     "lint:fix": "eslint --fix . && prettier --write . && bun run lint",

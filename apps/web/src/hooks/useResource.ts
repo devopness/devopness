@@ -12,6 +12,7 @@ import useDaemon from 'src/services/hooks/daemon'
 import useEnvironment from 'src/services/hooks/environment'
 import { useNetwork } from 'src/services/hooks/network/network'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
+import { useOrganization } from 'src/services/hooks/organizations/organization'
 import usePipeline from 'src/services/hooks/pipeline'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import useProject from 'src/services/hooks/project'
@@ -83,6 +84,13 @@ const useResource = ({
     return undefined
   }
 
+  const organizationsHook = useOrganization({
+    organizationId: checkResourceId(
+      resourceTypePlural,
+      'organizations',
+      resourceId
+    ),
+  })
   const applicationHook = useApplication(
     checkResourceId(resourceTypePlural, 'applications', resourceId)
   )
@@ -167,6 +175,15 @@ const useResource = ({
   )
 
   return {
+    organizations: {
+      ...organizationsHook,
+      /**
+       * Organizations are not removable
+       *
+       * Added here for type consistency
+       */
+      remove: () => {},
+    },
     applications: applicationHook,
     cronjobs: cronjobHook,
     daemons: daemonsHook,

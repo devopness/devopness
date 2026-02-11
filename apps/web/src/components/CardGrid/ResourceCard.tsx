@@ -1,0 +1,65 @@
+import React from 'react'
+import moment from 'moment'
+import { getMiniCardBackground } from 'src/helpers/theme'
+
+import {
+  Avatar,
+  CardContainer,
+  CardInner,
+  Header,
+  Meta,
+  MetaGroup,
+  Name,
+} from './ResourceCard.style'
+
+export interface ResourceCardProps {
+  name: string
+  owner?: string
+  /** Raw date (ISO string or Date); displayed as relative time (e.g. "5 minutes ago") */
+  createdAt?: string
+  onClick?: () => void
+  /** Enable dynamic background colors based on name hash (used for projects/organizations without specific icons) */
+  useDynamicColor?: boolean
+}
+
+const ResourceCard: React.FC<ResourceCardProps> = ({
+  name,
+  owner,
+  createdAt,
+  onClick,
+  useDynamicColor = false,
+}) => {
+  const createdLabel = createdAt ? moment(createdAt).fromNow() : undefined
+
+  // Calculate color hash from name if dynamic colors enabled (same as table view)
+  const backgroundColor = useDynamicColor
+    ? getMiniCardBackground(
+        name.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0)
+      )
+    : undefined
+
+  return (
+    <CardContainer
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+    >
+      <CardInner>
+        <Header>
+          <Avatar $backgroundColor={backgroundColor}>
+            {name.charAt(0).toUpperCase()}
+          </Avatar>
+          <Name>{name}</Name>
+        </Header>
+        {(owner || createdLabel) && (
+          <MetaGroup>
+            {owner && <Meta>Owner: {owner}</Meta>}
+            {createdLabel && <Meta>Created: {createdLabel}</Meta>}
+          </MetaGroup>
+        )}
+      </CardInner>
+    </CardContainer>
+  )
+}
+
+export default ResourceCard

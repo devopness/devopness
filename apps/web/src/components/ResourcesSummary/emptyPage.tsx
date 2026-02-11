@@ -140,6 +140,10 @@ const resourceTypePluralToDescription = {
   to all your ${label.projects.toLowerCase()} and any shared ${label.projects.toLowerCase()}
   where you are a team member.
 `,
+  organizations: `
+  group your ${label.projects} and teams in a logical and organized way,
+  and manage your organization's members and permissions.
+`,
 } as const
 
 type EmptyTabProps = {

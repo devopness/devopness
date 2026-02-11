@@ -80,15 +80,15 @@ type ResourceDataToViewDetails = (
 ) => ViewDetailsProps['data'][number]['items'][number] | undefined
 
 const resourceDataToDetails = {
-  target_human_readable: (data) => {
+  target_human_readable: (data: NonNullable<UseResourceData>) => {
     // TODO: update this condition when variables and files are separate data strutctures
     if (
       'target_human_readable' in data &&
-      data.target !== 'resource-config-file'
+      (data as any).target !== 'resource-config-file'
     ) {
       return {
         label: 'target',
-        value: data.target_human_readable,
+        value: (data as any).target_human_readable,
       }
     }
     return {
@@ -96,18 +96,18 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  name: (data) => ({
+  name: (data: NonNullable<UseResourceData>) => ({
     label: 'name',
     value: getResourceName(data),
     url: getResourceNameUrl(data),
   }),
-  value: (data) => {
+  value: (data: NonNullable<UseResourceData>) => {
     if ('value' in data) {
       return {
         label: 'value',
-        value: data.value,
-        copyToClipboard: data.target !== 'resource-config-file',
-        hidden: data.target === 'resource-config-file',
+        value: (data as any).value,
+        copyToClipboard: (data as any).target !== 'resource-config-file',
+        hidden: (data as any).target === 'resource-config-file',
       }
     }
     return {
@@ -115,7 +115,7 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  variable_hidden: (data) => {
+  variable_hidden: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'visibility',
       value: undefined,
@@ -124,18 +124,19 @@ const resourceDataToDetails = {
     if ('hidden' in data) {
       return {
         ...defaultFieldSettings,
-        value: VISIBILITY_OPTIONS.find(({ value }) => data.hidden === value)
-          ?.label,
+        value: VISIBILITY_OPTIONS.find(
+          ({ value }) => (data as any).hidden === value
+        )?.label,
       }
     }
 
     return defaultFieldSettings
   },
-  issuer_human_readable: (data) => {
+  issuer_human_readable: (data: NonNullable<UseResourceData>) => {
     if ('issuer_human_readable' in data) {
       return {
         label: 'issuer',
-        value: data.issuer_human_readable,
+        value: (data as any).issuer_human_readable,
       }
     }
     return {
@@ -143,11 +144,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  validation_level: (data) => {
+  validation_level: (data: NonNullable<UseResourceData>) => {
     if ('validation_level' in data) {
       return {
         label: 'validation level',
-        value: data.validation_level,
+        value: (data as any).validation_level,
       }
     }
     return {
@@ -155,19 +156,21 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  active: (data) => {
+  active: (data: NonNullable<UseResourceData>) => {
     if ('active' in data && !('hostname' in data)) {
       return {
         label: 'status',
-        value: isDefined(data.active)
-          ? data.active
+        value: isDefined((data as any).active)
+          ? (data as any).active
             ? 'Active'
             : 'Inactive'
           : undefined,
-        icon: isDefined(data.active)
+        icon: isDefined((data as any).active)
           ? {
-              ...SSL_CERTIFICATE_ICONS[data.active ? 'active' : 'inactive'],
-              tooltip: data.active
+              ...SSL_CERTIFICATE_ICONS[
+                (data as any).active ? 'active' : 'inactive'
+              ],
+              tooltip: (data as any).active
                 ? `This ${labels.sslCertificate} is active. All communication using this certificate is encrypted using HTTPS/TLS.`
                 : `This ${labels.sslCertificate} is not active. Communication is not encrypted using HTTPS/TLS.`,
             }
@@ -179,11 +182,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  expires_at: (data) => {
+  expires_at: (data: NonNullable<UseResourceData>) => {
     if ('expires_at' in data) {
       return {
         label: 'expires at',
-        value: formatDateTime(data.expires_at),
+        value: formatDateTime((data as any).expires_at),
       }
     }
     return {
@@ -191,11 +194,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  last_renewed_at: (data) => {
+  last_renewed_at: (data: NonNullable<UseResourceData>) => {
     if ('last_renewed_at' in data) {
       return {
         label: 'last renewed at',
-        value: formatDateTime(data.last_renewed_at),
+        value: formatDateTime((data as any).last_renewed_at),
       }
     }
     return {
@@ -203,26 +206,27 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  provider_name_human_readable: (data) => {
+  provider_name_human_readable: (data: NonNullable<UseResourceData>) => {
     const label = 'cloud provider'
 
     if (
       'provider_name_human_readable' in data &&
-      isDefined(data.provider_name_human_readable)
+      isDefined((data as any).provider_name_human_readable)
     ) {
       return {
         label,
         icon:
-          'provider_name' in data && isDefined(data.provider_name)
-            ? data.provider_name
+          'provider_name' in data && isDefined((data as any).provider_name)
+            ? (data as any).provider_name
             : undefined,
-        value: data.provider_name_human_readable,
+        value: (data as any).provider_name_human_readable,
       }
     }
 
-    if ('provider' in data && typeof data.provider === 'object') {
-      const { code_human_readable: providerName, code: iconName } =
-        data.provider
+    if ('provider' in data && typeof (data as any).provider === 'object') {
+      const { code_human_readable: providerName, code: iconName } = (
+        data as any
+      ).provider
 
       return {
         label: 'provider',
@@ -232,7 +236,7 @@ const resourceDataToDetails = {
     }
 
     if ('credential' in data) {
-      const provider = data.credential?.provider
+      const provider = (data as any).credential?.provider
 
       return {
         label,
@@ -246,7 +250,7 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  server_region: (data) => {
+  server_region: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'region',
       value: undefined,
@@ -255,12 +259,12 @@ const resourceDataToDetails = {
     // Server Details page
     if (
       'provision_input' in data &&
-      isDefined(data.provision_input.settings) &&
-      'region_human_readable' in data.provision_input.settings
+      isDefined((data as any).provision_input.settings) &&
+      'region_human_readable' in (data as any).provision_input.settings
     ) {
       return {
         ...defaultFieldSettings,
-        value: data.provision_input.settings.region_human_readable,
+        value: (data as any).provision_input.settings.region_human_readable,
       }
     }
 
@@ -268,13 +272,13 @@ const resourceDataToDetails = {
     if ('region_human_readable' in data) {
       return {
         ...defaultFieldSettings,
-        value: data.region_human_readable as string,
+        value: (data as any).region_human_readable as string,
       }
     }
 
     return defaultFieldSettings
   },
-  server_instance_type: (data) => {
+  server_instance_type: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'instance type',
       value: undefined,
@@ -282,18 +286,18 @@ const resourceDataToDetails = {
 
     if (
       'provision_input' in data &&
-      isDefined(data.provision_input.settings) &&
-      'instance_type' in data.provision_input.settings
+      isDefined((data as any).provision_input.settings) &&
+      'instance_type' in (data as any).provision_input.settings
     ) {
       return {
         ...defaultFieldSettings,
-        value: data.provision_input.settings.instance_type,
+        value: (data as any).provision_input.settings.instance_type,
       }
     }
 
     return defaultFieldSettings
   },
-  server_storage_size: (data) => {
+  server_storage_size: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'disk size',
       value: undefined,
@@ -301,18 +305,18 @@ const resourceDataToDetails = {
 
     if (
       'provision_input' in data &&
-      isDefined(data.provision_input.settings) &&
-      'storage_size' in data.provision_input.settings
+      isDefined((data as any).provision_input.settings) &&
+      'storage_size' in (data as any).provision_input.settings
     ) {
       return {
         ...defaultFieldSettings,
-        value: `${data.provision_input.settings.storage_size} GB`,
+        value: `${(data as any).provision_input.settings.storage_size} GB`,
       }
     }
 
     return defaultFieldSettings
   },
-  network_region: (data) => {
+  network_region: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'region',
       value: undefined,
@@ -320,12 +324,12 @@ const resourceDataToDetails = {
 
     if (
       !('provision_input' in data) ||
-      !isDefined(data.provision_input.settings)
+      !isDefined((data as any).provision_input.settings)
     ) {
       return defaultFieldSettings
     }
 
-    const provisionInputSettings = data.provision_input.settings
+    const provisionInputSettings = (data as any).provision_input.settings
 
     if ('region_human_readable' in provisionInputSettings) {
       return {
@@ -336,7 +340,7 @@ const resourceDataToDetails = {
 
     return defaultFieldSettings
   },
-  subnet_zone: (data) => {
+  subnet_zone: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'zone',
       value: undefined,
@@ -344,12 +348,12 @@ const resourceDataToDetails = {
 
     if (
       !('provision_input' in data) ||
-      !isDefined(data.provision_input.settings)
+      !isDefined((data as any).provision_input.settings)
     ) {
       return defaultFieldSettings
     }
 
-    const provisionInputSettings = data.provision_input.settings
+    const provisionInputSettings = (data as any).provision_input.settings
 
     if ('zone' in provisionInputSettings) {
       return {
@@ -360,8 +364,8 @@ const resourceDataToDetails = {
 
     return defaultFieldSettings
   },
-  os_version_code: (data) => {
-    if ('os_version_code' in data && isDefined(data.os_version_code)) {
+  os_version_code: (data: NonNullable<UseResourceData>) => {
+    if ('os_version_code' in data && isDefined((data as any).os_version_code)) {
       const OS_WITHOUT_MINOR = [
         'centos_7',
       ] satisfies Array<`${SdkModels.CloudOsVersionCode}`>
@@ -371,30 +375,30 @@ const resourceDataToDetails = {
           OS_WITHOUT_MINOR as unknown as TypeGuardReadonlyArray<
             (typeof OS_WITHOUT_MINOR)[number]
           >
-        ).includes(data.os_version_code)
-          ? `${data.os_version_code}_noMinor`
-          : data.os_version_code
+        ).includes((data as any).os_version_code)
+          ? `${(data as any).os_version_code}_noMinor`
+          : (data as any).os_version_code
       )
 
-      const status = getSupportStatus(data.os)
+      const status = getSupportStatus((data as any).os)
       const statusConfig = OS_SUPPORT_CYCLE_ICONS[status]
       const statusDate =
         status === 'supported'
-          ? data.os.end_standard_support_at
-          : data.os.end_of_life_at
+          ? (data as any).os.end_standard_support_at
+          : (data as any).os.end_of_life_at
 
       return {
         label: 'operating system',
         icon: name,
-        value: data.os.os_version_code_human_readable,
+        value: (data as any).os.os_version_code_human_readable,
         statusIcon: statusConfig,
         tooltip: {
           value:
             status === 'supported'
-              ? `This version is supported until ${formatDateTime(data.os.end_standard_support_at)}`
+              ? `This version is supported until ${formatDateTime((data as any).os.end_standard_support_at)}`
               : status === 'unsupported'
-                ? `This version is not currently supported and it will reach end of life in ${formatDateTime(data.os.end_of_life_at)}`
-                : `This version has reached end of life in ${formatDateTime(data.os.end_of_life_at)}`,
+                ? `This version is not currently supported and it will reach end of life in ${formatDateTime((data as any).os.end_of_life_at)}`
+                : `This version has reached end of life in ${formatDateTime((data as any).os.end_of_life_at)}`,
         },
       }
     }
@@ -403,11 +407,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  ip_address: (data) => {
+  ip_address: (data: NonNullable<UseResourceData>) => {
     if ('ip_address' in data) {
       return {
         label: 'IP',
-        value: data.ip_address,
+        value: (data as any).ip_address,
         copyToClipboard: true,
       }
     }
@@ -416,7 +420,7 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  ssh_port: (data) => {
+  ssh_port: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'SSH port',
       value: undefined,
@@ -425,13 +429,13 @@ const resourceDataToDetails = {
     if ('ssh_port' in data) {
       return {
         ...defaultFieldSettings,
-        value: data.ssh_port,
+        value: (data as any).ssh_port,
       }
     }
 
     return defaultFieldSettings
   },
-  network_rule_port: (data) => {
+  network_rule_port: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'port',
       value: undefined,
@@ -440,17 +444,17 @@ const resourceDataToDetails = {
     if ('port' in data) {
       return {
         ...defaultFieldSettings,
-        value: data.port,
+        value: (data as any).port,
       }
     }
 
     return defaultFieldSettings
   },
-  operation_human_readable: (data) => {
+  operation_human_readable: (data: NonNullable<UseResourceData>) => {
     if ('operation_human_readable' in data) {
       return {
         label: 'operation',
-        value: data.operation_human_readable,
+        value: (data as any).operation_human_readable,
       }
     }
     return {
@@ -458,11 +462,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  max_parallel_actions: (data) => {
+  max_parallel_actions: (data: NonNullable<UseResourceData>) => {
     if ('max_parallel_actions' in data) {
       return {
         label: 'max parallel actions',
-        value: data.max_parallel_actions || 'Unlimited',
+        value: (data as any).max_parallel_actions || 'Unlimited',
       }
     }
     return {
@@ -470,11 +474,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  status: (data) => {
+  status: (data: NonNullable<UseResourceData>) => {
     if ('status' in data) {
       return {
         label: 'status',
-        value: data.status,
+        value: (data as any).status,
       }
     }
     return {
@@ -482,11 +486,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  type: (data) => {
+  type: (data: NonNullable<UseResourceData>) => {
     if ('type' in data) {
       return {
         label: 'type',
-        value: capitalize(data.type),
+        value: capitalize((data as any).type),
       }
     }
     return {
@@ -494,7 +498,7 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  provider_type_human_readable: (data) => {
+  provider_type_human_readable: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'provider type',
       value: undefined,
@@ -503,13 +507,13 @@ const resourceDataToDetails = {
     if ('provider_type_human_readable' in data) {
       return {
         ...defaultFieldSettings,
-        value: data.provider_type_human_readable,
+        value: (data as any).provider_type_human_readable,
       }
     }
 
     return defaultFieldSettings
   },
-  team_invitation_status: (data) => {
+  team_invitation_status: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'status',
       value: undefined,
@@ -518,11 +522,17 @@ const resourceDataToDetails = {
     if ('team' in data) {
       return {
         ...defaultFieldSettings,
-        value: data.status_human_readable,
-        icon: data.status
+        value: (data as any).status_human_readable,
+        icon: (data as any).status
           ? {
-              name: invitationStatusToIcon[data.status],
-              color: getColor(invitationStatusToColor[data.status]),
+              name: invitationStatusToIcon[
+                (data as any).status as keyof typeof invitationStatusToIcon
+              ],
+              color: getColor(
+                invitationStatusToColor[
+                  (data as any).status as keyof typeof invitationStatusToColor
+                ]
+              ),
             }
           : undefined,
       }
@@ -530,11 +540,11 @@ const resourceDataToDetails = {
 
     return defaultFieldSettings
   },
-  type_human_readable: (data) => {
+  type_human_readable: (data: NonNullable<UseResourceData>) => {
     if ('type_human_readable' in data) {
       return {
         label: 'type',
-        value: data.type_human_readable,
+        value: (data as any).type_human_readable,
       }
     }
     return {
@@ -543,17 +553,20 @@ const resourceDataToDetails = {
     }
   },
 
-  cidr_block: (data) => {
+  cidr_block: (data: NonNullable<UseResourceData>) => {
     if ('cidr_block' in data) {
       return {
         copyToClipboard: true,
         label: 'CIDR block',
-        value: data.cidr_block,
+        value: (data as any).cidr_block,
       }
     }
 
-    if ('provision_input' in data && isDefined(data.provision_input.settings)) {
-      const provisionInputSettings = data.provision_input.settings
+    if (
+      'provision_input' in data &&
+      isDefined((data as any).provision_input.settings)
+    ) {
+      const provisionInputSettings = (data as any).provision_input.settings
       return {
         copyToClipboard: true,
         label: 'CIDR block',
@@ -569,18 +582,18 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  protocol: (data) => {
+  protocol: (data: NonNullable<UseResourceData>) => {
     if ('protocol' in data) {
       // This validation is because the API returns 'any' and 'any' should be transformed to 'Any', meanwhile 'tcp' and 'udp' should be transformed to 'TCP' and 'UDP'
       // TODO: Once API implement human_readable_protocol, this validation should be removed
-      if (data.protocol === 'any')
+      if ((data as any).protocol === 'any')
         return {
           label: 'protocol',
-          value: capitalize(data.protocol),
+          value: capitalize((data as any).protocol),
         }
       return {
         label: 'protocol',
-        value: data.protocol.toLocaleUpperCase(),
+        value: (data as any).protocol.toLocaleUpperCase(),
       }
     }
     return {
@@ -588,11 +601,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  version: (data) => {
+  version: (data: NonNullable<UseResourceData>) => {
     if ('version' in data) {
       return {
         label: 'version',
-        value: data.version ?? undefined,
+        value: (data as any).version ?? undefined,
       }
     }
     return {
@@ -600,11 +613,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  description: (data) => {
+  description: (data: NonNullable<UseResourceData>) => {
     if ('description' in data) {
       return {
         label: 'description',
-        value: data.description ?? undefined,
+        value: (data as any).description ?? undefined,
       }
     }
     return {
@@ -612,7 +625,7 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  command: (data) => {
+  command: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'command',
       /**
@@ -634,14 +647,14 @@ const resourceDataToDetails = {
     return {
       ...defaultFieldSettings,
       copyToClipboard: true,
-      value: data.command,
+      value: (data as any).command,
     }
   },
-  run_as_user: (data) => {
+  run_as_user: (data: NonNullable<UseResourceData>) => {
     if ('run_as_user' in data) {
       return {
         label: 'run as user',
-        value: data.run_as_user,
+        value: (data as any).run_as_user,
       }
     }
     return {
@@ -649,11 +662,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  working_directory: (data) => {
+  working_directory: (data: NonNullable<UseResourceData>) => {
     if ('working_directory' in data) {
       return {
         label: 'working directory',
-        value: data.working_directory,
+        value: (data as any).working_directory,
       }
     }
     return {
@@ -661,11 +674,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  process_count: (data) => {
+  process_count: (data: NonNullable<UseResourceData>) => {
     if ('process_count' in data) {
       return {
         label: 'processes to keep',
-        value: data.process_count,
+        value: (data as any).process_count,
       }
     }
     return {
@@ -673,11 +686,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  direction: (data) => {
+  direction: (data: NonNullable<UseResourceData>) => {
     if ('direction' in data) {
       return {
         label: 'direction',
-        value: data.direction,
+        value: (data as any).direction,
       }
     }
     return {
@@ -685,11 +698,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  pattern: (data) => {
+  pattern: (data: NonNullable<UseResourceData>) => {
     if ('pattern' in data) {
       return {
         label: 'frequency',
-        value: `${data.pattern_human_readable} (${data.pattern})`,
+        value: `${(data as any).pattern_human_readable} (${(data as any).pattern})`,
       }
     }
     return {
@@ -697,11 +710,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  is_auto_generated: (data) => {
+  is_auto_generated: (data: NonNullable<UseResourceData>) => {
     if ('is_auto_generated' in data) {
       return {
         label: 'auto generated',
-        value: data.is_auto_generated,
+        value: (data as any).is_auto_generated,
       }
     }
     return {
@@ -709,10 +722,10 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  credential: (data) => {
+  credential: (data: NonNullable<UseResourceData>) => {
     const label = labels.credential
 
-    if (!('credential' in data) || !isDefined(data.credential)) {
+    if (!('credential' in data) || !isDefined((data as any).credential)) {
       return {
         label,
         value: undefined,
@@ -733,8 +746,8 @@ const resourceDataToDetails = {
 
     return {
       label,
-      value: data.credential?.name,
-      icon: data.credential?.provider.code,
+      value: (data as any).credential?.name,
+      icon: (data as any).credential?.provider.code,
       isResourceUrl: true,
       url: joinPaths(
         isResourceDetailsPage
@@ -743,19 +756,19 @@ const resourceDataToDetails = {
                 `${string}/:resourceId`>,
               '../../',
               'credentials',
-              String(data.credential?.id) as ':credentialId',
+              String((data as any).credential?.id) as ':credentialId',
             ]
           : [
               currentPathname as Extract<typeof currentPathname,
                 `${string}/:resourceType`>,
               '../',
               'credentials',
-              String(data.credential?.id) as ':credentialId',
+              String((data as any).credential?.id) as ':credentialId',
             ]
       ),
     }
   },
-  repository: (data) => {
+  repository: (data: NonNullable<UseResourceData>) => {
     const label = 'repository'
 
     if (!('repository' in data)) {
@@ -767,16 +780,16 @@ const resourceDataToDetails = {
 
     return {
       label,
-      icon: data.credential?.provider.code,
-      value: isDefined(data.credential)
-        ? `${data.credential.provider.code_human_readable}: ${data.repository}`
-        : data.repository,
-      url: isDefined(data.credential)
-        ? `https://${data.credential.provider.code}.com/${data.repository}`
+      icon: (data as any).credential?.provider.code,
+      value: isDefined((data as any).credential)
+        ? `${(data as any).credential.provider.code_human_readable}: ${(data as any).repository}`
+        : (data as any).repository,
+      url: isDefined((data as any).credential)
+        ? `https://${(data as any).credential.provider.code}.com/${(data as any).repository}`
         : undefined,
     }
   },
-  stack: (data) => {
+  stack: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'stack',
       /**
@@ -795,37 +808,37 @@ const resourceDataToDetails = {
       return defaultFieldSettings
     }
 
-    if (data.framework === 'none') {
-      if (data.engine_version === 'none') {
+    if ((data as any).framework === 'none') {
+      if ((data as any).engine_version === 'none') {
         return {
           ...defaultFieldSettings,
-          icon: data.programming_language as Icon,
-          value: data.programming_language_human_readable,
+          icon: (data as any).programming_language as Icon,
+          value: (data as any).programming_language_human_readable,
         }
       }
 
       return {
         ...defaultFieldSettings,
-        icon: data.programming_language as Icon,
-        value: `${data.programming_language_human_readable} ${data.engine_version}`,
+        icon: (data as any).programming_language as Icon,
+        value: `${(data as any).programming_language_human_readable} ${(data as any).engine_version}`,
       }
     }
 
-    const frameworkHumanReadable = data.framework_human_readable
-    const programmingLanguageHumanReadable =
-      data.programming_language_human_readable
+    const frameworkHumanReadable = (data as any).framework_human_readable
+    const programmingLanguageHumanReadable = (data as any)
+      .programming_language_human_readable
 
     return {
       ...defaultFieldSettings,
-      icon: `${data.programming_language}-${data.framework}` as Icon,
-      value: `${frameworkHumanReadable} (${programmingLanguageHumanReadable} ${data.engine_version})`,
+      icon: `${(data as any).programming_language}-${(data as any).framework}` as Icon,
+      value: `${frameworkHumanReadable} (${programmingLanguageHumanReadable} ${(data as any).engine_version})`,
     }
   },
-  fingerprint: (data) => {
+  fingerprint: (data: NonNullable<UseResourceData>) => {
     if ('fingerprint' in data) {
       return {
         label: 'fingerprint',
-        value: data.fingerprint,
+        value: (data as any).fingerprint,
       }
     }
     return {
@@ -833,11 +846,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  email: (data) => {
+  email: (data: NonNullable<UseResourceData>) => {
     if ('email' in data) {
       return {
         label: 'email',
-        value: data.email,
+        value: (data as any).email,
         copyToClipboard: true,
         disableTextWrap: true,
       }
@@ -848,11 +861,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  install_dependencies_command: (data) => {
+  install_dependencies_command: (data: NonNullable<UseResourceData>) => {
     if ('install_dependencies_command' in data) {
       return {
         label: 'install dependencies command',
-        value: data.install_dependencies_command,
+        value: (data as any).install_dependencies_command,
       }
     }
     return {
@@ -860,11 +873,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  build_command: (data) => {
+  build_command: (data: NonNullable<UseResourceData>) => {
     if ('build_command' in data) {
       return {
         label: 'build command',
-        value: data.build_command,
+        value: (data as any).build_command,
       }
     }
     return {
@@ -872,11 +885,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  root_directory: (data) => {
+  root_directory: (data: NonNullable<UseResourceData>) => {
     if ('root_directory' in data) {
       return {
         label: 'root directory',
-        value: data.root_directory,
+        value: (data as any).root_directory,
       }
     }
     return {
@@ -884,11 +897,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  default_branch: (data) => {
+  default_branch: (data: NonNullable<UseResourceData>) => {
     if ('default_branch' in data) {
       return {
         label: 'default branch',
-        value: data.default_branch,
+        value: (data as any).default_branch,
       }
     }
     return {
@@ -896,11 +909,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  deployments_keep: (data) => {
+  deployments_keep: (data: NonNullable<UseResourceData>) => {
     if ('deployments_keep' in data) {
       return {
         label: 'deployments to keep',
-        value: data.deployments_keep,
+        value: (data as any).deployments_keep,
       }
     }
     return {
@@ -908,11 +921,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  created_at: (data) => {
+  created_at: (data: NonNullable<UseResourceData>) => {
     if ('created_at' in data) {
       return {
         label: 'created at',
-        value: formatDateTime(data.created_at),
+        value: formatDateTime((data as any).created_at),
       }
     }
     return {
@@ -920,11 +933,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  updated_at: (data) => {
+  updated_at: (data: NonNullable<UseResourceData>) => {
     if ('updated_at' in data) {
       return {
         label: 'updated at',
-        value: formatDateTime(data.updated_at),
+        value: formatDateTime((data as any).updated_at),
       }
     }
     return {
@@ -932,7 +945,7 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  created_by_user: (data) => {
+  created_by_user: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'created by',
       /**
@@ -950,15 +963,15 @@ const resourceDataToDetails = {
     if ('created_by_user' in data) {
       return {
         ...defaultFieldSettings,
-        value: data.created_by_user?.name,
+        value: (data as any).created_by_user?.name,
         isResourceUrl: true,
-        url: `/@${data.created_by_user?.url_slug}/projects`,
+        url: `/@${(data as any).created_by_user?.url_slug}/projects`,
       }
     }
 
     return defaultFieldSettings
   },
-  current_version: (data) => {
+  current_version: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {
       label: 'current version',
       value: undefined,
@@ -968,7 +981,7 @@ const resourceDataToDetails = {
       return defaultFieldSettings
     }
 
-    const lastLiveDeployment = data.last_deployments?.live
+    const lastLiveDeployment = (data as any).last_deployments?.live
 
     if (!isDefined(lastLiveDeployment?.action_data)) {
       return defaultFieldSettings
@@ -1004,11 +1017,11 @@ const resourceDataToDetails = {
       },
     }
   },
-  operation_type: (data) => {
+  operation_type: (data: NonNullable<UseResourceData>) => {
     if ('operation_human_readable' in data) {
       return {
         label: 'operation type',
-        value: data.operation_human_readable,
+        value: (data as any).operation_human_readable,
       }
     }
     return {
@@ -1016,11 +1029,11 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  application_listen_address: (data) => {
+  application_listen_address: (data: NonNullable<UseResourceData>) => {
     if ('application_listen_address' in data) {
       return {
         label: 'application listen address',
-        value: data.application_listen_address as string,
+        value: (data as any).application_listen_address as string,
       }
     }
     return {
@@ -1028,30 +1041,38 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  last_action_status: (data) => {
+  last_action_status: (data: NonNullable<UseResourceData>) => {
     const label = 'last action status'
 
     if ('last_action' in data) {
       return {
         label,
-        value: data.last_action
-          ? `${data.last_action.status_human_readable} (${data.last_action.type_human_readable})`
+        value: (data as any).last_action
+          ? `${(data as any).last_action.status_human_readable} (${(data as any).last_action.type_human_readable})`
           : undefined,
-        icon: data.last_action
+        icon: (data as any).last_action
           ? {
-              name: actionStatusToIcon[data.last_action.status],
-              color: getColor(actionStatusToColor[data.last_action.status]),
+              name: actionStatusToIcon[
+                (data as any).last_action
+                  .status as keyof typeof actionStatusToIcon
+              ],
+              color: getColor(
+                actionStatusToColor[
+                  (data as any).last_action
+                    .status as keyof typeof actionStatusToColor
+                ]
+              ),
             }
           : undefined,
-        tooltip: isDefined(data.last_action?.completed_at)
-          ? `Deployed at: ${formatDateTime(data.last_action.completed_at)}`
+        tooltip: isDefined((data as any).last_action?.completed_at)
+          ? `Deployed at: ${formatDateTime((data as any).last_action.completed_at)}`
           : undefined,
-        url: isDefined(data.last_action)
+        url: isDefined((data as any).last_action)
           ? {
               to: joinPaths([
                 '/',
                 'actions',
-                String(data.last_action.id) as ':actionId',
+                String((data as any).last_action.id) as ':actionId',
               ]),
               hideUnderline: true,
             }
@@ -1060,7 +1081,7 @@ const resourceDataToDetails = {
     }
 
     if ('last_deployments' in data) {
-      const latestDeployment = data.last_deployments.latest
+      const latestDeployment = (data as any).last_deployments.latest
 
       return {
         label,
@@ -1072,8 +1093,14 @@ const resourceDataToDetails = {
           : undefined,
         icon: latestDeployment
           ? {
-              name: actionStatusToIcon[latestDeployment.status],
-              color: getColor(actionStatusToColor[latestDeployment.status]),
+              name: actionStatusToIcon[
+                latestDeployment.status as keyof typeof actionStatusToIcon
+              ],
+              color: getColor(
+                actionStatusToColor[
+                  latestDeployment.status as keyof typeof actionStatusToColor
+                ]
+              ),
             }
           : undefined,
         url: isDefined(latestDeployment)
@@ -1094,17 +1121,17 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  role: (_) => undefined,
-  project_name: (_) => undefined,
-  team_name: (_) => undefined,
-  virtual_hosts: (data) => {
+  role: (_: NonNullable<UseResourceData>) => undefined,
+  project_name: (_: NonNullable<UseResourceData>) => undefined,
+  team_name: (_: NonNullable<UseResourceData>) => undefined,
+  virtual_hosts: (data: NonNullable<UseResourceData>) => {
     if (!('virtual_hosts' in data))
       return {
         label: 'Virtual Hosts',
         value: undefined,
       }
 
-    if (data.virtual_hosts.length === 0) {
+    if ((data as any).virtual_hosts.length === 0) {
       return {
         label: 'Virtual Hosts',
         value: (
@@ -1116,7 +1143,7 @@ const resourceDataToDetails = {
                 '../../',
                 'virtual-hosts',
                 'add',
-                `?application-id=${data.id}`,
+                `?application-id=${(data as any).id}`,
               ])}
             />
           </>
@@ -1130,8 +1157,8 @@ const resourceDataToDetails = {
       }
     }
 
-    if (data.virtual_hosts.length === 1) {
-      const virtualHost = data.virtual_hosts[0]
+    if ((data as any).virtual_hosts.length === 1) {
+      const virtualHost = (data as any).virtual_hosts[0]
 
       return {
         label: 'Virtual Hosts',
@@ -1157,7 +1184,7 @@ const resourceDataToDetails = {
           Click to view the ${labels.virtualHosts} list.
         `,
       },
-      value: data.virtual_hosts.length,
+      value: (data as any).virtual_hosts.length,
       isResourceUrl: true,
       url: joinPaths([
         location.pathname as '/projects/:projectId/environments/:environmentId/virtual-hosts/:virtualHostId',
@@ -1165,7 +1192,7 @@ const resourceDataToDetails = {
       ]),
     }
   },
-  daemons: (data) => {
+  daemons: (data: NonNullable<UseResourceData>) => {
     const label = 'Daemons'
 
     if (!('daemons' in data))
@@ -1174,7 +1201,7 @@ const resourceDataToDetails = {
         value: undefined,
       }
 
-    if (data.daemons.length === 0) {
+    if ((data as any).daemons.length === 0) {
       return {
         label,
         value: (
@@ -1185,7 +1212,7 @@ const resourceDataToDetails = {
               '../../',
               'daemons',
               'add',
-              `?application-id=${data.id}`,
+              `?application-id=${(data as any).id}`,
             ])}
           />
         ),
@@ -1198,8 +1225,8 @@ const resourceDataToDetails = {
       }
     }
 
-    if (data.daemons.length === 1) {
-      const daemon = data.daemons[0]
+    if ((data as any).daemons.length === 1) {
+      const daemon = (data as any).daemons[0]
 
       return {
         label,
@@ -1222,7 +1249,7 @@ const resourceDataToDetails = {
           Click to view the ${labels.daemons} list.
         `,
       },
-      value: data.daemons.length,
+      value: (data as any).daemons.length,
       isResourceUrl: true,
       url: joinPaths([
         location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
@@ -1230,21 +1257,21 @@ const resourceDataToDetails = {
       ]),
     }
   },
-  ssl_certificate: (data) => {
+  ssl_certificate: (data: NonNullable<UseResourceData>) => {
     if ('ssl_certificate' in data) {
-      if (isDefined(data.ssl_certificate)) {
+      if (isDefined((data as any).ssl_certificate)) {
         return {
           label: 'SSL Certificate',
-          value: data.ssl_certificate.name,
+          value: (data as any).ssl_certificate.name,
           url: joinPaths([
             location.pathname as '/projects/:projectId/environments/:environmentId/virtual-hosts/:virtualHostId',
             '../../',
             'ssl-certificates',
-            String(data.ssl_certificate.id) as ':resourceId',
+            String((data as any).ssl_certificate.id) as ':resourceId',
           ]),
           isResourceUrl: true,
           icon: SSL_CERTIFICATE_ICONS[
-            data.ssl_certificate?.active ? 'active' : 'inactive'
+            (data as any).ssl_certificate?.active ? 'active' : 'inactive'
           ],
         }
       }
@@ -1258,14 +1285,14 @@ const resourceDataToDetails = {
               '../../',
               'ssl-certificates',
               'add',
-              `?virtual-host-id=${data.id}`,
+              `?virtual-host-id=${(data as any).id}`,
             ])}
-            disabled={data.type === 'ip-based'}
+            disabled={(data as any).type === 'ip-based'}
           />
         ),
         tooltip: {
           value:
-            data.type === 'ip-based'
+            (data as any).type === 'ip-based'
               ? `Cannot issue an ${labels.sslCertificate} for this ${labels.virtualHost}.
                  Only name-based ${labels.virtualHosts} are supported, as Let's Encrypt
                  does not issue ${labels.sslCertificates} for IP addresses.`
@@ -1279,10 +1306,10 @@ const resourceDataToDetails = {
       value: undefined,
     }
   },
-  application: (data) => {
+  application: (data: NonNullable<UseResourceData>) => {
     const label = 'Application'
 
-    if (!('application' in data) || !isDefined(data.application))
+    if (!('application' in data) || !isDefined((data as any).application))
       return {
         label,
         value: undefined,
@@ -1290,17 +1317,17 @@ const resourceDataToDetails = {
 
     return {
       label,
-      value: data.application.name,
+      value: (data as any).application.name,
       url: joinPaths([
         location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId`,
         '../../',
         'applications',
-        String(data.application.id) as ':resourceId',
+        String((data as any).application.id) as ':resourceId',
       ]),
       isResourceUrl: true,
     }
   },
-  'team-memberships': (_) => undefined,
+  'team-memberships': (_: NonNullable<UseResourceData>) => undefined,
 } as const satisfies Record<string, ResourceDataToViewDetails>
 
 const applicationDeploymentSection = [

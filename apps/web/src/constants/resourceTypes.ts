@@ -43,6 +43,7 @@ type DevopnessResourceType =
   | 'child' // @see {@link https://api-docs.devopness.com/#tag/Resource-Links/operation/listResourceLinksByResourceTypeAndLinkType}
   | 'api-token'
   | 'personal-access-token'
+  | 'organization'
 
 /**
  * Type of an Devopness resource, different from an infrastructure resource, in plural form
@@ -133,6 +134,7 @@ const resourceTypePluralToHumanReadablePlural = {
   children: 'Children',
   'api-tokens': 'API Tokens',
   'personal-access-tokens': 'Personal Access Tokens',
+  organizations: 'Organizations',
 } as const satisfies Record<
   ResourceTypePlural | DevopnessResourceTypePlural,
   string
@@ -157,7 +159,7 @@ const resourceTypeToIcon = {
   file: undefined,
   member: 'group',
   pipeline: undefined,
-  project: undefined,
+  project: 'folder',
   role: 'shield',
   step: undefined,
   team: 'group',
@@ -171,6 +173,7 @@ const resourceTypeToIcon = {
   child: undefined,
   'api-token': 'key',
   'personal-access-token': 'key',
+  organization: 'group',
 } as const satisfies Record<
   ResourceType | DevopnessResourceType,
   Icon | undefined
@@ -209,6 +212,7 @@ const resourceTypeToColor = {
   child: 'purple.275',
   'api-token': 'red.600',
   'personal-access-token': 'amber.500',
+  organization: 'fuchsia.600',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 const resourceTypeToBackgroundColor = {
@@ -244,6 +248,7 @@ const resourceTypeToBackgroundColor = {
   child: 'white',
   'api-token': 'red.50',
   'personal-access-token': 'amber.50',
+  organization: 'fuchsia.10',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 /**
