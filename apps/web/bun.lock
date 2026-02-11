@@ -17,7 +17,7 @@
         "@tanstack/react-router": "^1.159.5",
         "animate.css": "^4.1.1",
         "babel-polyfill": "^6.26.0",
-        "cidr-tools": "^11.0.6",
+        "cidr-tools": "^11.0.8",
         "clsx": "^2.1.1",
         "dotenv-cli": "^11.0.0",
         "framer-motion": "^12.33.0",
@@ -993,7 +993,7 @@
 
     "cidr-regex": ["cidr-regex@5.0.1", "", { "dependencies": { "ip-regex": "5.0.0" } }, "sha512-2Apfc6qH9uwF3QHmlYBA8ExB9VHq+1/Doj9sEMY55TVBcpQ3y/+gmMpcNIBBtfb5k54Vphmta+1IxjMqPlWWAA=="],
 
-    "cidr-tools": ["cidr-tools@11.0.6", "", { "dependencies": { "ip-bigint": "^8.2.4" } }, "sha512-RV6FaTXxvf3fzS7xkQ2sJXTwM/Q0YWA97+aUOKZ3RcB4jbV34ThcVo+mnMfBnkLbGOVl0sSt/Z9MJDYm8a3bwA=="],
+    "cidr-tools": ["cidr-tools@11.0.8", "", { "dependencies": { "ip-bigint": "^8.2.4" } }, "sha512-z8TVpm6JAemTAuYsza3GL4KJH5VxSFwWge6YhA+9tFYoUICx8fraMdd6bCBb6Y/15o94POW32XghQt9LH4CHXQ=="],
 
     "cjs-module-lexer": ["cjs-module-lexer@2.2.0", "", {}, "sha512-4bHTS2YuzUvtoLjdy+98ykbNB5jS0+07EvFNXerqZQJ89F7DI6ET7OQo/HJuW6K0aVsKA9hj9/RVb2kQVOrPDQ=="],
 
