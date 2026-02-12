@@ -22,6 +22,7 @@ import {
   Placeholder,
   SingleValue,
 } from './CustomComponents'
+import { getSelectStylesForMenuRenderedOutside } from './selectStylesForMenuRenderedOutside'
 import { Container, ReactCreatableSelect, ReactSelect } from './styled'
 
 type OptionProps<T = unknown> = {
@@ -175,6 +176,23 @@ function Select<TOption>({
   const SelectComponent =
     isCreatable && !readOnly ? ReactCreatableSelect : ReactSelect
 
+  const { styles: stylesOverride, ...selectRestProps } =
+    restProps as typeof restProps & {
+      styles?: StylesConfig<unknown, boolean, GroupBase<unknown>>
+    }
+
+  const resolvedStyles: StylesConfig<
+    unknown,
+    boolean,
+    GroupBase<unknown>
+  > = restProps.menuPortalTarget
+    ? {
+        ...customStyles,
+        ...getSelectStylesForMenuRenderedOutside(),
+        ...stylesOverride,
+      }
+    : (stylesOverride ?? customStyles)
+
   return (
     <Container>
       <SelectComponent
@@ -191,9 +209,7 @@ function Select<TOption>({
         }
         isSearchable={!readOnly}
         menuIsOpen={readOnly ? false : menuIsOpen}
-        styles={
-          customStyles as StylesConfig<unknown, boolean, GroupBase<unknown>>
-        }
+        styles={resolvedStyles}
         readOnly={readOnly}
         $hasError={Boolean(error)}
         filterOption={customFilter as any}
@@ -209,7 +225,7 @@ function Select<TOption>({
                   : noOptionsMessage
             : noOptionsMessage
         }
-        {...(restProps as any)}
+        {...(selectRestProps as any)}
       />
       {Boolean(error) && <ErrorMessage error={error} />}
     </Container>

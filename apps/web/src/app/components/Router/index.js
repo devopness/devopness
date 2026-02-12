@@ -33,7 +33,6 @@ import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import { ProjectTokens } from 'src/pages/Projects/Tokens'
 import Resources from 'src/pages/Resources'
-import Roles from 'src/pages/Roles'
 import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
@@ -404,20 +403,6 @@ function Router() {
                   fallback={<ViewDetailsLoading />}
                 />
               </PrivateRouteWrapper>
-
-              <RouteWrapper
-                path="roles/:roleId"
-                Component={Resources.Details}
-                fallback={<ViewDetailsLoading />}
-              />
-              <RouteWrapper
-                path="roles/add"
-                Component={Roles.New}
-              />
-              <RouteWrapper
-                path="roles/:roleId/edit"
-                Component={Roles.Edit}
-              />
 
               {/* THIS RENDERS MANY KIND OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
               <RouteWrapper

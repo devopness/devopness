@@ -13,7 +13,7 @@ import {
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 
-import type { FormData } from '.'
+import type { FormData } from './index'
 
 function ReviewStep() {
   const formValues = useFormValues<FormData>()

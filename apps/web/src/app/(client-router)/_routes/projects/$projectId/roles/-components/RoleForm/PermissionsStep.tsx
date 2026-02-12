@@ -128,6 +128,7 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
           <Select
             isMulti
             key={row.original.resource_type}
+            error={undefined}
             options={options}
             onChange={(selectedOptions) => {
               clearErrors('permissions')
@@ -156,11 +157,6 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
               typeof window !== 'undefined' ? document.body : null
             }
             menuPosition="fixed"
-            styles={{
-              menuPortal: (base) => ({
-                ...base,
-              }),
-            }}
           />
         ),
       },

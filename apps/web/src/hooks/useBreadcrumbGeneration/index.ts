@@ -388,7 +388,7 @@ function useBreadcrumb(useLegacyNavigation: boolean) {
       refreshInterval: 5000,
     },
   })
-  const { data: isProjectOwner } = useIsProjectOwner()
+  const { data: isProjectOwner } = useIsProjectOwner(int(params?.projectId))
   const { profile } = useProfile({
     revalidateOnFocus: false,
   })

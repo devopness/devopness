@@ -1,10 +1,9 @@
 'use client'
 
 import React, { useCallback, useMemo, useState } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
 import { Alert } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import { useParams } from '@tanstack/react-router'
+import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -22,7 +21,6 @@ import { formatTextToSingular } from 'src/helpers/format'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
@@ -124,7 +122,7 @@ function handleLegacyResourceType(
   props: ResourcesSummaryProps
 ): Partial<ResourcesSummaryPageParams> {
   const { resourceType } = props
-  const currentPathname = usePathname()
+  const currentPathname = useLocation().pathname
   const isProfileRoute = !!currentPathname?.startsWith('/profile')
   const isProfileTeamInvitationsRoute =
     isProfileRoute && resourceType === 'user-team-invitations'
@@ -179,27 +177,9 @@ function handleLegacyResourceType(
   }
 }
 
-/*
- * Handles navigation for legacy routes using Reach Router and new Next.js
- * App Router using useRouter from 'next/navigation'.
- * This function checks if the legacy route is being used and returns the
- * appropriate navigation function.
- */
-function handleLegacyRouteNavigation(usingLegacyRoute = true) {
-  if (!usingLegacyRoute) {
-    const { navigate } = useLocation()
-
-    return navigate
-  }
-
-  const appRouterNavigation = useRouter().push
-
-  return appRouterNavigation
-}
-
 function ResourcesSummary(props: ResourcesSummaryProps) {
   const { resourceType: resourceTypeProp } = props
-  const navigate = handleLegacyRouteNavigation()
+  const navigate = useNavigate()
   const {
     resourceType: resourceTypeParam,
     projectId,
@@ -287,14 +267,16 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
           resourceType: 'user-team-invitation',
           operation: 'accept',
         })
-        navigate(
-          joinPaths([
+        navigate({
+          // TODO: Uses 'href' instead of 'to', because the route '/environments'
+          // is not migrated to Tanstack Router. After migration, update to 'to' parameter.
+          href: joinPaths([
             '/',
             'projects',
             projectId as ':projectId',
             'environments',
-          ])
-        )
+          ]),
+        })
       },
       (error) => {
         if (error.errors) {
@@ -491,7 +473,10 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
 
-    navigate(actionPathMapper[action], {
+    navigate({
+      // TODO: Uses 'href' instead of 'to', because the route '/environments'
+      // is not migrated to Tanstack Router. After migration, update to 'to' parameter.
+      href: actionPathMapper[action],
       state: {
         [formatResourceTypePluralToSingular(resourceType)]: JSON.stringify(
           tableData.find(({ id }) => rowData.id === id)

@@ -1,7 +1,7 @@
-import React, { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticPermissions } from '@hooks/static'
-import { Redirect, useParams } from '@reach/router'
+import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { isEmpty } from 'lodash'
 import queryString from 'query-string'
 import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
@@ -11,15 +11,14 @@ import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
-import useLocation from 'src/hooks/useLocation'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import useRole from 'src/services/hooks/role'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
+import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { DetailsStepFormData } from './DetailsStep'
@@ -30,16 +29,23 @@ import { ReviewStep } from './ReviewStep'
 
 type FormData = DetailsStepFormData & PermissionsStepFormData
 
-type MutateRoleRouteParams = Pick<RouteParams, 'projectId' | 'roleId'>
+function RoleForm() {
+  const location = useLocation()
+  const navigate = useNavigate()
 
-function MutateRole() {
-  const params = useParams<MutateRoleRouteParams>()
-  const { projectId, roleId } = {
-    projectId: int(params.projectId),
-    roleId: int(params.roleId),
-  }
-  const isEditRoute = isDefined(params.roleId)
-  const { navigate } = useLocation()
+  // Detect if this is an edit route based on the URL path
+  const isEditRoute = location.pathname.includes('/edit')
+
+  // Get parameters - use appropriate route definition based on context
+  const params = useParams({
+    from: isEditRoute
+      ? '/projects/$projectId/roles/$roleId/edit/'
+      : '/projects/$projectId/roles/add/',
+  })
+
+  const projectId = int(params.projectId)
+  const roleId = 'roleId' in params ? int(params.roleId) : undefined
+
   const { triggerNotification } = useNotifications()
   const useFormMethods = useForm<FormData>({
     defaultValues: {
@@ -56,74 +62,81 @@ function MutateRole() {
     data: role,
     isLoading: isLoadingRole,
     isMutating,
-  } = useRole(!isLoadingPermissions ? int(roleId) : undefined)
-
-  if (isDefined(role) && isEmpty(useFormMethods.getValues().permissions)) {
-    const permissions = role.permissions.reduce(
-      (permissionsPerResourceType, permission) => {
-        const [
-          resourceType,
-          operation,
-        ] = permission.split(':')
-
-        return {
-          ...permissionsPerResourceType,
-          [resourceType]: [
-            ...new Set([
-              ...(permissionsPerResourceType[resourceType] ?? []),
-              operation,
-            ]),
-          ],
-        }
-      },
-      {} as Record<string, string[]>
-    )
-
-    const staticOperationMapper = staticPermissions.reduce(
-      (operationMapper, { resource_type, human_readable, permissions }) => ({
-        ...operationMapper,
-        [resource_type]: {
-          human_readable,
-          permissions,
-        },
-      }),
-      {} as Record<
-        ResourceType,
-        {
-          human_readable: string
-          permissions: { human_readable: string; name: string }[]
-        }
-      >
-    )
-
-    const permissionsAsFormValue = (
-      Object.keys(permissions) as ResourceType[]
-    ).reduce(
-      (permissionsObject, resource_type) => ({
-        ...permissionsObject,
-        [resource_type]: {
-          human_readable: staticOperationMapper[resource_type].human_readable,
-          operations: permissions[resource_type].map((operation) => ({
-            name: operation,
-            human_readable:
-              staticOperationMapper[resource_type].permissions.find(
-                ({ name }) => name === operation
-              )?.human_readable ?? operation,
-          })),
-        },
-      }),
-      {} as UnpackNestedValue<FormData['permissions']>[number]
-    )
-
-    useFormMethods.setValue('permissions', permissionsAsFormValue)
-  }
+  } = useRole(!isLoadingPermissions ? roleId : undefined)
 
   const [
     formError,
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+
+  // Populate form with role permissions data when editing
+  useEffect(() => {
+    if (isDefined(role) && isEmpty(useFormMethods.getValues().permissions)) {
+      const permissions = role.permissions.reduce(
+        (permissionsPerResourceType, permission) => {
+          const [
+            resourceType,
+            operation,
+          ] = permission.split(':')
+
+          return {
+            ...permissionsPerResourceType,
+            [resourceType]: [
+              ...new Set([
+                ...(permissionsPerResourceType[resourceType] ?? []),
+                operation,
+              ]),
+            ],
+          }
+        },
+        {} as Record<string, string[]>
+      )
+
+      const staticOperationMapper = staticPermissions.reduce(
+        (operationMapper, { resource_type, human_readable, permissions }) => ({
+          ...operationMapper,
+          [resource_type]: {
+            human_readable,
+            permissions,
+          },
+        }),
+        {} as Record<
+          ResourceType,
+          {
+            human_readable: string
+            permissions: { human_readable: string; name: string }[]
+          }
+        >
+      )
+
+      const permissionsAsFormValue = (
+        Object.keys(permissions) as ResourceType[]
+      ).reduce(
+        (permissionsObject, resource_type) => ({
+          ...permissionsObject,
+          [resource_type]: {
+            human_readable: staticOperationMapper[resource_type].human_readable,
+            operations: permissions[resource_type].map((operation) => ({
+              name: operation,
+              human_readable:
+                staticOperationMapper[resource_type].permissions.find(
+                  ({ name }) => name === operation
+                )?.human_readable ?? operation,
+            })),
+          },
+        }),
+        {} as UnpackNestedValue<FormData['permissions']>[number]
+      )
+
+      useFormMethods.setValue('permissions', permissionsAsFormValue)
+    }
+  }, [
+    role,
+    staticPermissions,
+    useFormMethods,
+  ])
   const { data: isProjectOwner, isLoading: isLoadingProjectOwner } =
-    useIsProjectOwner()
+    useIsProjectOwner(projectId)
   const isLoading =
     isLoadingPermissions ||
     isLoadingProjectOwner ||
@@ -131,10 +144,10 @@ function MutateRole() {
   const isRolePredefined = isDefined(role) && role.is_predefined
   const shouldRedirectUser = !isLoading && (isRolePredefined || !isProjectOwner)
 
-  const searchParams = queryString.parse(location.search)
+  const searchParams = queryString.parse(window.location.search)
 
   const pathToRedirect = joinPaths([
-    location.pathname as `/projects/:projectId/roles/${'add' | ':roleId/edit'}`,
+    location.pathname as `${string}/${string}`,
     '../',
   ])
 
@@ -159,8 +172,8 @@ function MutateRole() {
 
     mutateHandler(
       {
-        id: int(roleId),
-        projectId: int(projectId),
+        id: roleId,
+        projectId: projectId,
         name,
         permissions,
         description: description?.length ? description : undefined,
@@ -177,17 +190,13 @@ function MutateRole() {
         }
 
         if (isDefined(data?.id)) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:projectId/roles/add',
-              '../',
-              String(data.id) as ':roleId',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/roles/${data.id}`,
+          })
           return
         }
 
-        navigate(pathToRedirect)
+        navigate({ to: pathToRedirect })
       },
       (error) => {
         if (error?.errors) {
@@ -206,25 +215,13 @@ function MutateRole() {
   }
 
   if (shouldRedirectUser) {
+    const redirectPath = isProjectOwner
+      ? `/projects/${projectId}/roles/${roleId}`
+      : `/projects/${projectId}/environments`
+
     return (
       <Redirect
-        noThrow
-        to={
-          isProjectOwner
-            ? joinPaths([
-                '/',
-                'projects',
-                String(projectId) as ':projectId',
-                'roles',
-                String(roleId) as ':roleId',
-              ])
-            : joinPaths([
-                '/',
-                'projects',
-                String(projectId) as ':projectId',
-                'environments',
-              ])
-        }
+        to={redirectPath}
         replace
       />
     )
@@ -267,7 +264,9 @@ function MutateRole() {
   ]
 
   const onCancel = () =>
-    searchParams.returnPage ? window.history.back() : navigate(pathToRedirect)
+    searchParams.returnPage
+      ? window.history.back()
+      : navigate({ to: pathToRedirect })
 
   return (
     <>
@@ -288,4 +287,4 @@ function MutateRole() {
 }
 
 export type { FormData }
-export { MutateRole }
+export { RoleForm }
