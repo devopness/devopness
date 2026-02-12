@@ -5,7 +5,7 @@ import { ViewDetails } from '@components/ViewDetails'
 import Loading from '@components/ViewDetails/Loading'
 import { Tabs } from '@devopness/ui-react'
 import { useStaticPermissions, useStaticResourceType } from '@hooks/static'
-import { useNavigate, useParams } from '@reach/router'
+import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
 import {
   EmptyPage,
@@ -338,7 +338,8 @@ function LinkedResourceTable({
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
 
-    navigate(actionPathMapper[action], {
+    navigate({
+      to: actionPathMapper[action],
       state: {
         [resourceType ?? 'resource']: JSON.stringify(
           tableData.find(({ id }) => rowData.id === id)
@@ -561,7 +562,7 @@ function LinkedResourceTable({
 }
 
 function ResourceDetails() {
-  const params = useParams<ResourceDetailsProps>()
+  const params = useParams({ strict: false }) as ResourceDetailsProps
   const navigate = useNavigate()
   const { projectId, environmentId, teamId } = params
   const resourceTypePlural = getLastResourceTypeFromUrl(location.pathname)
@@ -672,8 +673,9 @@ function ResourceDetails() {
       ].includes(resourceData.status)
       if (serverFinishedProcess) return
 
-      const pathToServerConnect = path.join(location.pathname, 'connect')
-      navigate(pathToServerConnect)
+      const pathname = useLocation().pathname
+      const pathToServerConnect = path.join(pathname, 'connect')
+      navigate({ to: pathToServerConnect })
     }
   }, [
     resourceTypePlural,

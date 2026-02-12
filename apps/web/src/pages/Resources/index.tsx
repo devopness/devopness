@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 
 const Details = lazy(() =>
-  import('./Details').then((module) => ({
+  import('src/components/Resources/Details').then((module) => ({
     default: module.ResourceDetails,
   }))
 )

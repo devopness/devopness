@@ -31,6 +31,7 @@ import { Route as ProjectsProjectIdRolesRoleIdIndexRouteImport } from './_routes
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/revoke/index'
 import { Route as ProjectsProjectIdTeamsTeamIdEditIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/edit/index'
 import { Route as ProjectsProjectIdRolesRoleIdEditIndexRouteImport } from './_routes/projects/$projectId/roles/$roleId/edit/index'
+import { Route as ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/members/$teamMemberId/index'
 import { Route as ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/invitations/add/index'
 
 const SigninIndexRoute = SigninIndexRouteImport.update({
@@ -160,6 +161,12 @@ const ProjectsProjectIdRolesRoleIdEditIndexRoute =
     path: '/projects/$projectId/roles/$roleId/edit/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute =
+  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport.update({
+    id: '/projects/$projectId/teams/$teamId/members/$teamMemberId/',
+    path: '/projects/$projectId/teams/$teamId/members/$teamMemberId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute =
   ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport.update({
     id: '/projects/$projectId/teams/$teamId/invitations/add/',
@@ -191,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
+  '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/organizations': typeof OrganizationsIndexRoute
@@ -216,6 +224,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/roles/$roleId/edit': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
+  '/projects/$projectId/teams/$teamId/members/$teamMemberId': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -242,6 +251,7 @@ export interface FileRoutesById {
   '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
+  '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -269,6 +279,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/roles/$roleId/edit/'
     | '/projects/$projectId/teams/$teamId/edit/'
     | '/projects/$projectId/teams/$teamId/invitations/add/'
+    | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/organizations'
@@ -294,6 +305,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/roles/$roleId/edit'
     | '/projects/$projectId/teams/$teamId/edit'
     | '/projects/$projectId/teams/$teamId/invitations/add'
+    | '/projects/$projectId/teams/$teamId/members/$teamMemberId'
   id:
     | '__root__'
     | '/organizations/'
@@ -319,6 +331,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/roles/$roleId/edit/'
     | '/projects/$projectId/teams/$teamId/edit/'
     | '/projects/$projectId/teams/$teamId/invitations/add/'
+    | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -345,6 +358,7 @@ export interface RootRouteChildren {
   ProjectsProjectIdRolesRoleIdEditIndexRoute: typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   ProjectsProjectIdTeamsTeamIdEditIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
+  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -503,6 +517,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdRolesRoleIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/teams/$teamId/members/$teamMemberId/': {
+      id: '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
+      path: '/projects/$projectId/teams/$teamId/members/$teamMemberId'
+      fullPath: '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
+      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/teams/$teamId/invitations/add/': {
       id: '/projects/$projectId/teams/$teamId/invitations/add/'
       path: '/projects/$projectId/teams/$teamId/invitations/add'
@@ -545,6 +566,8 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdTeamsTeamIdEditIndexRoute,
   ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute:
     ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute,
+  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute:
+    ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,10 +1,10 @@
+import type { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import type { resourceDataToDetails } from 'src/pages/Resources/Details/helpers'
 import { isObjectKeyValidator } from 'src/utils/type-guards'
 
 type SchemaSupportedResourceTypes =

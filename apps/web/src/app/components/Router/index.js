@@ -390,21 +390,15 @@ function Router() {
                   fallback={<ViewDetailsLoading />}
                 />
 
-                {/* THIS RENDERS MANY KIND OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
+                {/* THIS RENDERS MANY TYPES OF RESOURCES, INCLUDIND THE project/:id/teams/:id/members */}
                 <RouteWrapper
                   path=":resourceType"
                   Component={Resources.Summary}
                   fallback={<ViewDetailsLoading />}
                 />
-
-                <RouteWrapper
-                  path="members/:teamMemberId"
-                  Component={Resources.Details}
-                  fallback={<ViewDetailsLoading />}
-                />
               </PrivateRouteWrapper>
 
-              {/* THIS RENDERS MANY KIND OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
+              {/* THIS RENDERS MANY TYPES OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
               <RouteWrapper
                 path=":resourceType"
                 Component={Resources.Summary}
