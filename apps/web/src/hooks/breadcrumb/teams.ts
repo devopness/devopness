@@ -562,7 +562,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/teams/:teamId/remove',
-                        '../',
+                        '../../',
                       ])
                     ),
                     activeColor: getColor('purple.400'),
@@ -627,7 +627,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId',
-                        '../..',
+                        '../../../',
                       ])
                     ),
                     activeColor: getColor('purple.400'),
@@ -637,7 +637,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId',
-                        '../..',
+                        '../../../',
                         'add',
                       ])
                     ),
@@ -660,7 +660,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId',
-                        '../',
+                        '../../',
+                        '#members',
                       ])
                     ),
                     activeColor: getColor('purple.400'),
@@ -720,7 +721,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId/remove',
-                        '../../..',
+                        '../../../../',
                       ])
                     ),
                     activeColor: getColor('purple.400'),
@@ -730,7 +731,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId/remove',
-                        '../../..',
+                        '../../../../',
                         'add',
                       ])
                     ),
@@ -753,7 +754,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     onClick: navigateTo(
                       joinPaths([
                         location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId/remove',
-                        '../..',
+                        '../../..',
+                        '#members',
                       ])
                     ),
                     activeColor: getColor('purple.400'),

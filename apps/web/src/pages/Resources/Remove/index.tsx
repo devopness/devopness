@@ -138,6 +138,7 @@ function RemoveResource() {
     'variables',
     'files',
     'invitations',
+    'members',
   ]
 
   const onSubmit = () => {

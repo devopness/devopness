@@ -1,5 +1,6 @@
 import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
+import { BannerNotFoundContent } from 'src/router/templates/BannerNotFound'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { TeamDetails } from './-components/Details'
@@ -25,4 +26,7 @@ export const Route = createFileRoute('/projects/$projectId/teams/$teamId/')({
     return <TeamDetails />
   },
   head: () => headMetadata,
+  notFoundComponent: () => {
+    return <BannerNotFoundContent />
+  },
 })

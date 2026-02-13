@@ -371,20 +371,6 @@ function Router() {
                 }
               />
 
-              <PrivateRouteWrapper
-                as={PublicWrapper}
-                path="teams/:teamId"
-              >
-                <NotFound default />
-
-                {/* THIS RENDERS MANY TYPES OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
-                <RouteWrapper
-                  path=":resourceType"
-                  Component={Resources.Summary}
-                  fallback={<ViewDetailsLoading />}
-                />
-              </PrivateRouteWrapper>
-
               {/* THIS RENDERS MANY TYPES OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
               <RouteWrapper
                 path=":resourceType"
