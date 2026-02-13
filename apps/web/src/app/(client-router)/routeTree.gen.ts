@@ -33,6 +33,8 @@ import { Route as ProjectsProjectIdTeamsTeamIdEditIndexRouteImport } from './_ro
 import { Route as ProjectsProjectIdRolesRoleIdEditIndexRouteImport } from './_routes/projects/$projectId/roles/$roleId/edit/index'
 import { Route as ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/members/$teamMemberId/index'
 import { Route as ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/invitations/add/index'
+import { Route as ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/environments/link/index'
+import { Route as ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/index'
 
 const SigninIndexRoute = SigninIndexRouteImport.update({
   id: '/signin/',
@@ -173,6 +175,20 @@ const ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute =
     path: '/projects/$projectId/teams/$teamId/invitations/add/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute =
+  ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport.update({
+    id: '/projects/$projectId/teams/$teamId/environments/link/',
+    path: '/projects/$projectId/teams/$teamId/environments/link/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute =
+  ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/',
+      path: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/organizations/': typeof OrganizationsIndexRoute
@@ -197,8 +213,10 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/teams/add/': typeof ProjectsProjectIdTeamsAddIndexRoute
   '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
+  '/projects/$projectId/teams/$teamId/environments/link/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
+  '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 export interface FileRoutesByTo {
   '/organizations': typeof OrganizationsIndexRoute
@@ -223,8 +241,10 @@ export interface FileRoutesByTo {
   '/projects/$projectId/teams/add': typeof ProjectsProjectIdTeamsAddIndexRoute
   '/projects/$projectId/roles/$roleId/edit': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
+  '/projects/$projectId/teams/$teamId/environments/link': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   '/projects/$projectId/teams/$teamId/members/$teamMemberId': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
+  '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -250,8 +270,10 @@ export interface FileRoutesById {
   '/projects/$projectId/teams/add/': typeof ProjectsProjectIdTeamsAddIndexRoute
   '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
+  '/projects/$projectId/teams/$teamId/environments/link/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
+  '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -278,8 +300,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/teams/add/'
     | '/projects/$projectId/roles/$roleId/edit/'
     | '/projects/$projectId/teams/$teamId/edit/'
+    | '/projects/$projectId/teams/$teamId/environments/link/'
     | '/projects/$projectId/teams/$teamId/invitations/add/'
     | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
+    | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/organizations'
@@ -304,8 +328,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/teams/add'
     | '/projects/$projectId/roles/$roleId/edit'
     | '/projects/$projectId/teams/$teamId/edit'
+    | '/projects/$projectId/teams/$teamId/environments/link'
     | '/projects/$projectId/teams/$teamId/invitations/add'
     | '/projects/$projectId/teams/$teamId/members/$teamMemberId'
+    | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink'
   id:
     | '__root__'
     | '/organizations/'
@@ -330,8 +356,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/teams/add/'
     | '/projects/$projectId/roles/$roleId/edit/'
     | '/projects/$projectId/teams/$teamId/edit/'
+    | '/projects/$projectId/teams/$teamId/environments/link/'
     | '/projects/$projectId/teams/$teamId/invitations/add/'
     | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
+    | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -357,8 +385,10 @@ export interface RootRouteChildren {
   ProjectsProjectIdTeamsAddIndexRoute: typeof ProjectsProjectIdTeamsAddIndexRoute
   ProjectsProjectIdRolesRoleIdEditIndexRoute: typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   ProjectsProjectIdTeamsTeamIdEditIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
+  ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
+  ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -531,6 +561,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/teams/$teamId/environments/link/': {
+      id: '/projects/$projectId/teams/$teamId/environments/link/'
+      path: '/projects/$projectId/teams/$teamId/environments/link'
+      fullPath: '/projects/$projectId/teams/$teamId/environments/link/'
+      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': {
+      id: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
+      path: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink'
+      fullPath: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
+      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -564,10 +608,14 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdRolesRoleIdEditIndexRoute,
   ProjectsProjectIdTeamsTeamIdEditIndexRoute:
     ProjectsProjectIdTeamsTeamIdEditIndexRoute,
+  ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute:
+    ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute,
   ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute:
     ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute,
   ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute:
     ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute,
+  ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute:
+    ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

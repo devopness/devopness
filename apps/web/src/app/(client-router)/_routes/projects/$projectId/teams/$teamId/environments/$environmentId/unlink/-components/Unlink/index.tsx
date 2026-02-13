@@ -1,28 +1,25 @@
-import React, { useState } from 'react'
-import { useNavigate, useParams } from '@reach/router'
+import { useState } from 'react'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers, Text } from 'src/components/Forms'
-import type { RouteParams } from 'src/constants/routes'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 
-type UnlinkTeamFromEnvironmentPageParams = Pick<
-  RouteParams,
-  'environmentId' | 'teamId'
->
-
 type UnlinkTeamFromEnvironmentFormData = Record<string, never>
 
 function UnlinkTeamFromEnvironment() {
+  const environmentUnlinkPath =
+    '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
   const navigate = useNavigate()
-  const { environmentId, teamId } =
-    useParams<UnlinkTeamFromEnvironmentPageParams>()
+  const { projectId, environmentId, teamId } = useParams({
+    from: environmentUnlinkPath,
+  })
   const { triggerNotification } = useNotifications()
   const { data: environment } = useEnvironment(int(environmentId))
-  const { unlinkTeam, isUnlinking } = useTeam()
+  const { unlinkTeam, isUnlinking } = useTeam(int(teamId))
   const useFormMethods = useForm<UnlinkTeamFromEnvironmentFormData>({
     mode: 'onBlur',
   })
@@ -43,7 +40,10 @@ function UnlinkTeamFromEnvironment() {
         operation: 'unlink',
         resourceType: 'environment',
       })
-      navigate(`../../#environments`)
+      navigate({
+        to: `/projects/${projectId}/teams/${teamId}/`,
+        hash: 'environments',
+      })
     }
 
     const onError: Parameters<typeof unlinkTeam>[2] = (err) => {
@@ -53,7 +53,11 @@ function UnlinkTeamFromEnvironment() {
     unlinkTeam(unlinkTeamData, onSuccess, onError)
   }
 
-  const onCancel = () => navigate(`../../#environments`)
+  const onCancel = () =>
+    navigate({
+      to: `/projects/${projectId}/teams/${teamId}/`,
+      hash: 'environments',
+    })
 
   return (
     <Container noTopMargin>

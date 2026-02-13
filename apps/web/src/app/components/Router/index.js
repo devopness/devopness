@@ -38,7 +38,6 @@ import Services from 'src/pages/Services'
 import SSHKeys from 'src/pages/SSHKeys'
 import SslCertificates from 'src/pages/SslCertificates'
 import { Subnet } from 'src/pages/Subnets'
-import { TeamEnvironments } from 'src/pages/Teams/Environments'
 import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Variables from 'src/pages/Variables'
 import VirtualHost from 'src/pages/VirtualHost'
@@ -378,19 +377,7 @@ function Router() {
               >
                 <NotFound default />
 
-                <RouteWrapper
-                  path="/environments/link"
-                  Component={TeamEnvironments.Link}
-                  fallback={<ViewDetailsLoading />}
-                />
-
-                <RouteWrapper
-                  path="/environments/:environmentId/unlink"
-                  Component={TeamEnvironments.Unlink}
-                  fallback={<ViewDetailsLoading />}
-                />
-
-                {/* THIS RENDERS MANY TYPES OF RESOURCES, INCLUDIND THE project/:id/teams/:id/members */}
+                {/* THIS RENDERS MANY TYPES OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
                 <RouteWrapper
                   path=":resourceType"
                   Component={Resources.Summary}
