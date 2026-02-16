@@ -1,7 +1,7 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Input, Label } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
-import { Controller, useFormContext } from 'react-hook-form'
+import { useNavigate, useParams } from '@tanstack/react-router'
+import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import Select from 'src/components/Forms/Select'
 import { useRoles } from 'src/services/hooks/roles'
 import int from 'src/utils/int'
@@ -11,13 +11,12 @@ import {
   getAPITokenExpirationDate,
 } from 'src/utils/timeFormatters'
 
-import type { NewProjectAPITokenPageParams } from '.'
 import { TokenHeader } from './TokenHeader'
 
 type FormValues = {
   name: string
   expiration: string
-  role: object & { value: number; label: string }
+  role: object & { value: number | string; label: string }
 }
 const ADD_NEW_ID = 'ADD_NEW'
 const getAddNewOption = (label: string) => ({
@@ -30,12 +29,40 @@ const getAddNewOption = (label: string) => ({
 const DEFAULT_EXPIRATION_VALUE = ApiTokenExpirationInterval.DAYS_IN_MONTH
 
 function FormStep() {
-  const { projectId } = useParams<NewProjectAPITokenPageParams>()
+  const { projectId } = useParams({
+    from: '/projects/$projectId/api-tokens/add/',
+  })
+  const navigate = useNavigate()
   const { register, errors, control } = useFormContext<FormValues>()
 
   const { data: roles } = useRoles({
     projectId: int(projectId),
   })
+
+  // Watch the role field for changes
+  const selectedRole = useWatch({
+    control,
+    name: 'role',
+  }) as FormValues['role'] | undefined
+
+  // Redirect to role add page when "Create a new role" is selected
+  useEffect(() => {
+    if (
+      selectedRole &&
+      'value' in selectedRole &&
+      selectedRole.value === ADD_NEW_ID
+    ) {
+      navigate({
+        to: '/projects/$projectId/roles/add',
+        params: { projectId },
+        search: { returnPage: true },
+      })
+    }
+  }, [
+    selectedRole,
+    navigate,
+    projectId,
+  ])
 
   const roleOptions = useMemo(
     () => [
@@ -43,7 +70,7 @@ function FormStep() {
         label,
         value: String(id),
       })),
-      getAddNewOption('Add role'),
+      getAddNewOption('Create a new role'),
     ],
     [
       roles,

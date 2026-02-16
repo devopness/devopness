@@ -1,27 +1,24 @@
 import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { getColor, LoadStarship } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
-import { FormStep } from 'src/pages/Projects/Tokens/Revoke/FormStep'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
+
+import { FormStep } from './FormStep'
 
 interface TokenFormProps {
   name: string
 }
 
-type RevokeTokenFormParams = Pick<RouteParams, 'projectId' | 'tokenId'>
-
-function RevokeTokenForm() {
-  const { projectId, tokenId } = useParams<RevokeTokenFormParams>() as {
-    projectId: string
-    tokenId: string
-  }
+function ApiTokenRevokeForm() {
+  const { projectId, tokenId } = useParams({
+    from: '/projects/$projectId/api-tokens/$tokenId/revoke/',
+  })
 
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
@@ -64,7 +61,7 @@ function RevokeTokenForm() {
   }
 
   const navigateToTokens = () => {
-    navigate(`/projects/${projectId}/api-tokens`)
+    navigate({ to: `/projects/${projectId}/api-tokens` })
   }
 
   const steppers: StepperDataProps<TokenFormProps>[] = [
@@ -98,5 +95,4 @@ function RevokeTokenForm() {
   )
 }
 
-export { RevokeTokenForm as Revoke }
-export type { TokenFormProps }
+export { ApiTokenRevokeForm }

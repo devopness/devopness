@@ -9,29 +9,25 @@ import {
   Label,
   LoadStarship,
 } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
-import { FormStep } from 'src/pages/Projects/Tokens/Rotate/FormStep'
-import { Status } from 'src/pages/Projects/Tokens/TokenStatus'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
+import { TokenStatus } from '../../../../-components/TokenStatus'
+import { FormStep } from './FormStep'
 import { StyledPre } from './styled'
 
 interface TokenFormProps {
   expiration: object & { value: string; label: string }
 }
 
-type RenewTokenFormParams = Pick<RouteParams, 'projectId' | 'tokenId'>
-
-function RotateTokenForm() {
-  const { projectId, tokenId } = useParams<RenewTokenFormParams>() as {
-    projectId: string
-    tokenId: string
-  }
+function ApiTokenRotateForm() {
+  const { projectId, tokenId } = useParams({
+    from: '/projects/$projectId/api-tokens/$tokenId/rotate/',
+  })
 
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
@@ -77,7 +73,7 @@ function RotateTokenForm() {
   }
 
   const navigateToTokens = () => {
-    navigate(`/projects/${projectId}/api-tokens`)
+    navigate({ to: `/projects/${projectId}/api-tokens` })
   }
 
   const steppers: StepperDataProps<TokenFormProps>[] = [
@@ -116,7 +112,8 @@ function RotateTokenForm() {
               <strong>Name:</strong> {rotateToken.name}
             </p>
             <p>
-              <strong>Status:</strong> <Status status={rotateToken.status} />
+              <strong>Status:</strong>{' '}
+              <TokenStatus status={rotateToken.status} />
             </p>
             <p>
               <strong>Expires At:</strong>{' '}
@@ -172,5 +169,4 @@ function RotateTokenForm() {
   )
 }
 
-export { RotateTokenForm as Rotate }
-export type { TokenFormProps }
+export { ApiTokenRotateForm }

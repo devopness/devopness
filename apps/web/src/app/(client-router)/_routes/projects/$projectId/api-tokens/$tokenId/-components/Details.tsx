@@ -1,23 +1,19 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import type { RouteParams } from 'src/constants/routes'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-import { Status } from '../TokenStatus'
+import { TokenStatus } from '../../-components/TokenStatus'
 
-type DashboardProjectAPITokenPageParams = Pick<
-  RouteParams,
-  'projectId' | 'tokenId'
->
-
-function TokenDetails() {
-  const { projectId, tokenId } = useParams<DashboardProjectAPITokenPageParams>()
+function ApiTokenDetails() {
+  const { projectId, tokenId } = useParams({
+    from: '/projects/$projectId/api-tokens/$tokenId/',
+  })
 
   const { data: token, isLoading } = useProjectAPIToken(int(projectId), tokenId)
 
@@ -36,7 +32,7 @@ function TokenDetails() {
           },
           {
             label: 'Status',
-            value: <Status status={token.status} />,
+            value: <TokenStatus status={token.status} />,
           },
           {
             label: 'Role',
@@ -107,4 +103,4 @@ function TokenDetails() {
   return <ViewDetails data={tokenDetails} />
 }
 
-export { TokenDetails as Details }
+export { ApiTokenDetails }

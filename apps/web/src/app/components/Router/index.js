@@ -31,7 +31,6 @@ import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
-import { ProjectTokens } from 'src/pages/Projects/Tokens'
 import Resources from 'src/pages/Resources'
 import Servers from 'src/pages/Servers'
 import Services from 'src/pages/Services'
@@ -303,42 +302,6 @@ function Router() {
           >
             <>
               <NotFound default />
-
-              <RouteWrapper
-                path="api-tokens"
-                Component={ProjectTokens.Summary}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-
-              <RouteWrapper
-                path="api-tokens/add"
-                Component={ProjectTokens.New}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-
-              <RouteWrapper
-                path="api-tokens/:tokenId"
-                Component={ProjectTokens.Details}
-                fallback={<ViewDetailsLoading />}
-              />
-
-              <RouteWrapper
-                path="api-tokens/:tokenId/revoke"
-                Component={ProjectTokens.Revoke}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
 
               <RouteWrapper
                 path="/:collection/:collectionId/remove"

@@ -1,27 +1,28 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor, LoadStarship } from '@devopness/ui-react'
-import { navigate, useParams } from '@reach/router'
+import { Button, getColor } from '@devopness/ui-react'
+import { useNavigate, useParams } from '@tanstack/react-router'
+import LoadStarship from 'src/app/_components/LoadStarship'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import usePagination from 'src/hooks/usePagination'
+import { useAuth } from 'src/services/clerk/auth'
 import { useProjectAPITokens } from 'src/services/hooks/projectsAPITokens'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-import { EmptyTokenState } from '../EmptyTokenState'
-import { Status } from '../TokenStatus'
-
-type DashboardProjectAPITokenPageParams = Pick<RouteParams, 'projectId'>
+import { EmptyTokenState } from './EmptyTokenState'
+import { TokenStatus } from './TokenStatus'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
-function Summary() {
-  const { projectId } = useParams<DashboardProjectAPITokenPageParams>()
+function ApiTokensSummary() {
+  const { isLoaded: isAuthInitialized } = useAuth()
+  const { projectId } = useParams({ from: '/projects/$projectId/api-tokens/' })
+  const navigate = useNavigate()
 
   const resourceType = getResourceTypePluralFromUrl(location.pathname)
 
@@ -69,7 +70,7 @@ function Summary() {
           ...token,
           name: formattedName,
           role: formattedRole,
-          status: <Status status={token.status} />,
+          status: <TokenStatus status={token.status} />,
           expires_at: formattedExpiresAt,
           revoked_at: token.revoked_at ? formatDateTime(token.revoked_at) : '-',
           last_used_at: token.last_used_at
@@ -83,7 +84,9 @@ function Summary() {
               borderColor={getColor('red.500')}
               disabled={token.status === 'revoked'}
               onClick={() =>
-                navigate(`/projects/${projectId}/api-tokens/${token.id}/revoke`)
+                navigate({
+                  to: `/projects/${projectId}/api-tokens/${token.id}/revoke`,
+                })
               }
             >
               Revoke
@@ -94,6 +97,7 @@ function Summary() {
     [
       tokens,
       projectId,
+      navigate,
     ]
   )
 
@@ -135,7 +139,7 @@ function Summary() {
     []
   )
 
-  if (isLoading) {
+  if (!isAuthInitialized || isLoading) {
     return <LoadStarship />
   }
 
@@ -161,4 +165,4 @@ function Summary() {
   )
 }
 
-export { Summary }
+export { ApiTokensSummary }

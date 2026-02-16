@@ -16,7 +16,7 @@ const statusToColor = {
   revoked: 'red.400',
 } as const satisfies Record<SdkModels.ApiTokenStatus, Color>
 
-function Status({ status }: { status: SdkModels.ApiTokenStatus }) {
+function TokenStatus({ status }: { status: SdkModels.ApiTokenStatus }) {
   const icon = {
     name: statusToIcon[status],
     color: getColor(statusToColor[status]),
@@ -35,4 +35,4 @@ function Status({ status }: { status: SdkModels.ApiTokenStatus }) {
   )
 }
 
-export { Status }
+export { TokenStatus }

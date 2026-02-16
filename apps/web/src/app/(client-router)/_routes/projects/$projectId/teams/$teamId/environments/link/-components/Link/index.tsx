@@ -145,7 +145,7 @@ function LinkTeamToEnvironment() {
         labelDescription,
         value: String(id),
       })),
-      getAddNewOption('Add role'),
+      getAddNewOption('Create a new role'),
     ],
     [
       roles,

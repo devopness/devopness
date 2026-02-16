@@ -8,22 +8,6 @@ const Img = styled.img`
   max-height: 100%;
 `
 
-const GridButtons = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr auto auto;
-  grid-column-gap: 30px;
-`
-
-const CancelButton = styled.div`
-  grid-column: 5 / 6;
-  grid-row: 1 / 2;
-`
-
-const ConfirmButton = styled.div`
-  grid-column: 6 / 7;
-  grid-row: 1 / 2;
-`
-
 const StyledPre = styled.pre`
   display: block;
   background-color: ${getColor('gray.200')};
@@ -36,4 +20,4 @@ const StyledPre = styled.pre`
   overflow-wrap: break-word;
 `
 
-export { Img, GridButtons, CancelButton, ConfirmButton, StyledPre }
+export { Img, StyledPre }
