@@ -24,6 +24,14 @@ jest.mock('src/hooks/useResourceList', () => ({
   }),
 }))
 
+// Mock NavigationLink to avoid `useRouter` error when rendering without a `RouterProvider`
+jest.mock('src/components/NavigationLink', () => ({
+  __esModule: true,
+  default: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+}))
+
 const mockUserPermissions = {
   isLoading: false,
   isUserAllowedTo: () => true,

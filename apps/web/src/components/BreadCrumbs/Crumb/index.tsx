@@ -1,7 +1,6 @@
 'use client'
 
 import { memo, useCallback, useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import type { DropdownOption } from '@devopness/ui-react'
 import { ArrowHead, Dropdown, Tooltip } from '@devopness/ui-react'
 import type { Variants } from 'framer-motion'
@@ -48,16 +47,6 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
     setIsOpenedDropdown,
   ] = useState<boolean>(false)
   const isPresent = useIsPresent()
-  const routerNavigation = useRouter().push
-
-  const handleClick = () => {
-    if (!!crumbValue?.usingNextJS && !!crumbValue?.navigationPath) {
-      routerNavigation(crumbValue.navigationPath)
-      return
-    }
-
-    crumbValue.onClick()
-  }
 
   const handleGetPopupState = (popupState: PopupStateProps) => {
     // Defer updating local state to avoid calling setState while a child
@@ -214,7 +203,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
               order={index}
               key={index + (crumb?.label || '')}
               $zIndex={totalCrumbs - index}
-              onClick={handleClick}
+              onClick={crumbValue.onClick}
             >
               <AnimatePresence>
                 <motion.div
@@ -320,7 +309,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
           }}
         >
           <ArrowHead
-            onClick={handleClick}
+            onClick={crumbValue.onClick}
             fill="white"
             stroke={getColor('slate.300')}
           />

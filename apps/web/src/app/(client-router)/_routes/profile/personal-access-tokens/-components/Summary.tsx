@@ -139,7 +139,6 @@ function PersonalAccessTokensSummary() {
   if (!tokens.length) {
     return (
       <EmptyTokenState
-        usingNextJS={true}
         url="/profile/personal-access-tokens/add"
         resourceType={resourceType as ResourceTypePlural}
       />

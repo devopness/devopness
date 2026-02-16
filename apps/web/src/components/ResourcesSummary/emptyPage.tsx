@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import NextLink from 'next/link'
 import { Button } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -151,7 +150,6 @@ type EmptyTabProps = {
   title: string
   subtitle?: string
   description?: string
-  usingNextJS?: boolean
   buttonProps: Omit<
     React.ComponentPropsWithoutRef<typeof Button>,
     'children'
@@ -161,7 +159,7 @@ type EmptyTabProps = {
   }
 }
 
-function EmptyPage({ buttonProps, usingNextJS, ...props }: EmptyTabProps) {
+function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
   return (
     <div
       style={{
@@ -262,27 +260,14 @@ function EmptyPage({ buttonProps, usingNextJS, ...props }: EmptyTabProps) {
         <ConditionalWrapper
           condition={!buttonProps.disabled}
           wrapper={(children) => {
-            if (!usingNextJS) {
-              return (
-                <NavigationLink
-                  to={buttonProps.url}
-                  hideUnderline
-                  hideUnderlineOnHover
-                >
-                  {children}
-                </NavigationLink>
-              )
-            }
-
             return (
-              <NextLink
-                href={buttonProps.url}
-                style={{
-                  textDecoration: 'none',
-                }}
+              <NavigationLink
+                to={buttonProps.url}
+                hideUnderline
+                hideUnderlineOnHover
               >
                 {children}
-              </NextLink>
+              </NavigationLink>
             )
           }}
         >

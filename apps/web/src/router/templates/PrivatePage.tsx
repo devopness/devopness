@@ -3,8 +3,7 @@ import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
 import { Button, LoadStarship } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import { useNavigate } from '@reach/router'
-import { useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { ErrorBoundary } from 'react-error-boundary'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
@@ -137,11 +136,7 @@ function PrivatePage({
   children,
   useLegacyNavigation,
 }: PropsWithChildren<PrivatePageProps>) {
-  // TODO: after all routes are migrated, replace window.location.assign with useNavigate from Tanstack Router
-  // const navigate = useNavigate({ from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke' })
-  const navigate = useLegacyNavigation
-    ? useNavigate()
-    : (url: string | URL) => window.location.assign(url)
+  const navigate = useNavigate()
   const {
     routes: { params },
   } = useRoutes()
@@ -238,7 +233,7 @@ function PrivatePage({
             // TODO: update this function call after migration is finished
             // to use the correct navigate method
             // navigate({ to: '/profile/personal-access-tokens' })
-            navigate('/projects/')
+            navigate({ to: '/projects' })
           }}
         />
         <AvatarContainer>

@@ -17,7 +17,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...staticData.sharedBreadcrumbs,
           {
             label: 'Billing',
-            onClick: () => navigate(staticData.navigateBasePath),
+            onClick: () => navigate({ to: staticData.navigateBasePath }),
             list: [],
             badge: {
               icon: true,
@@ -61,7 +61,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           ...staticData.sharedBreadcrumbs,
           {
             label: 'Billing',
-            onClick: () => navigate(staticData.navigateBasePath),
+            onClick: () => navigate({ to: staticData.navigateBasePath }),
             list: [],
             navigationPath: staticData.navigateBasePath,
             badge: {

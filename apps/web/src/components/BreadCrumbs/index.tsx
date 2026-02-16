@@ -19,7 +19,6 @@ interface BreadCrumbOption extends DropdownOption {
    * Click handler for breadcrumb item
    */
   onClick: () => void | Promise<void>
-  usingNextJS?: boolean
   navigationPath?: string
 }
 

@@ -1,17 +1,16 @@
 'use client'
 
 import { memo } from 'react'
-import { useRouter } from 'next/navigation'
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
+import { useNavigate } from '@tanstack/react-router'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { ContentAvatar, InitialLetter } from './styled'
 
 function Avatar() {
   const { user, logout } = useAuth()
-
-  const routerNavigation = useRouter().push
+  const navigate = useNavigate()
 
   const options: DropdownOption[] = [
     {
@@ -21,7 +20,7 @@ function Avatar() {
         color: 'black',
       },
       label: 'Teams Invitations',
-      onClick: () => routerNavigation('/profile/teams/invitations'),
+      onClick: () => navigate({ to: '/profile/teams/invitations' }),
       url: '/profile/teams/invitations',
       linkProps: {
         hideExternalUrlIcon: true,
@@ -35,7 +34,7 @@ function Avatar() {
         color: 'black',
       },
       label: 'Billing & Plans',
-      onClick: () => routerNavigation('/profile/billing'),
+      onClick: () => navigate({ to: '/profile/billing' }),
       url: '/profile/billing',
       linkProps: {
         hideExternalUrlIcon: true,
@@ -49,7 +48,7 @@ function Avatar() {
         color: 'black',
       },
       label: 'Personal Access Tokens',
-      onClick: () => routerNavigation('/profile/personal-access-tokens'),
+      onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
       url: '/profile/personal-access-tokens',
       linkProps: {
         hideExternalUrlIcon: true,

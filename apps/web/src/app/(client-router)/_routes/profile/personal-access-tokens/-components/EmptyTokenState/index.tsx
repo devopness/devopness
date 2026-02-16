@@ -12,15 +12,10 @@ import { formatTextToSingular } from 'src/helpers/format'
 
 type EmptyTokenStateProps = {
   url: string
-  usingNextJS?: boolean
   resourceType: ResourceTypePlural
 }
 
-function EmptyTokenState({
-  url,
-  usingNextJS,
-  resourceType,
-}: EmptyTokenStateProps) {
+function EmptyTokenState({ url, resourceType }: EmptyTokenStateProps) {
   const singularResourceType = formatResourceTypePluralToSingular(resourceType)
   const plural = resourceTypePluralToHumanReadablePlural[resourceType]
 
@@ -30,7 +25,6 @@ function EmptyTokenState({
       title={`Create your first Project ${formatTextToSingular(plural)} on Devopness`}
       subtitle={`Add ${plural} to ${resourceTypePluralToDescription[resourceType]}`}
       description={`To create your first ${formatTextToSingular(plural).toLocaleLowerCase()}, click \`ADD ${formatTextToSingular(plural).toUpperCase()}\`.`}
-      usingNextJS={usingNextJS}
       buttonProps={{
         label: `add ${formatTextToSingular(plural)}`,
         url,

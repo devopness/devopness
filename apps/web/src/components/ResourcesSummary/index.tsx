@@ -118,20 +118,20 @@ type ResourcesSummaryProps = {
  * This function checks if the current route is a profile team invitations route
  * and extracts the resource type accordingly.
  */
-function handleLegacyResourceType(
+function useLegacyResourceType(
   props: ResourcesSummaryProps
 ): Partial<ResourcesSummaryPageParams> {
   const { resourceType } = props
   const currentPathname = useLocation().pathname
+  const legacyParameters = useParams({
+    strict: false,
+  }) as ResourcesSummaryPageParams
+
   const isProfileRoute = !!currentPathname?.startsWith('/profile')
   const isProfileTeamInvitationsRoute =
     isProfileRoute && resourceType === 'user-team-invitations'
 
   if (!isProfileTeamInvitationsRoute) {
-    const legacyParameters = useParams({
-      strict: false,
-    }) as ResourcesSummaryPageParams
-
     // Use props if available, otherwise fall back to legacy params
     const projectId = props.projectId
       ? String(props.projectId)
@@ -150,6 +150,7 @@ function handleLegacyResourceType(
     // Fallback: Extract ownerSlug from pathname if useParams fails (e.g. due to wrapper issues)
     const ownerSlugMatch = currentPathname?.match(/^\/(@[^\/]+)/)
     let ownerSlug = ownerSlugParam
+
     if (!ownerSlug && ownerSlugMatch && ownerSlugMatch[1]) {
       ownerSlug = ownerSlugMatch[1]
     }
@@ -187,7 +188,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     teamId,
     networkId,
     ownerSlug,
-  } = handleLegacyResourceType(props)
+  } = useLegacyResourceType(props)
   const { user } = useUser()
 
   const effectiveResourceType = resourceTypeProp ?? resourceTypeParam

@@ -3,7 +3,7 @@
 import type { LinkProps as DevopnessLinkProps } from '@devopness/ui-react'
 import { Link as DevopnessLink } from '@devopness/ui-react'
 
-import { ReachRouterLink } from './styled'
+import { CustomDevopnessLink } from './styled'
 
 /**
  * Default props for the Link component
@@ -74,10 +74,11 @@ export default function NavigationLink({
       {children as any}
     </DevopnessLink>
   ) : (
-    <ReachRouterLink
+    <CustomDevopnessLink
       to={props.to ?? DEFAULT_PROPS.to}
       $showUnderline={!props.hideUnderline}
       $showUnderlineOnHover={!props.hideUnderlineOnHover}
+      target="_self"
       style={{
         ...DEFAULT_PROPS.style,
         ...props.style,
@@ -86,6 +87,6 @@ export default function NavigationLink({
       }}
     >
       {children as any}
-    </ReachRouterLink>
+    </CustomDevopnessLink>
   )
 }

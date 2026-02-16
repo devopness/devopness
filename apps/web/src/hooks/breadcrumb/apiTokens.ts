@@ -9,7 +9,6 @@ import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 
 import type { BreadcrumbGenerator } from '.'
-import { navigateTo } from '.'
 
 const icon = {
   name: resourceTypeToIcon['api-token'],
@@ -54,7 +53,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/api-tokens/add[/]?$',
-    generate: ({ staticData: data }) => ({
+    generate: ({ staticData: data, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -66,13 +65,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: navigateTo(
-              joinPaths([
-                (data.pathname ??
-                  location.pathname) as '/projects/:projectId/api-tokens/add',
-                '../',
-              ])
-            ),
+            onClick: () =>
+              navigate({
+                href: joinPaths([
+                  (data.pathname ??
+                    location.pathname) as '/projects/:projectId/api-tokens/add',
+                  '../',
+                ]),
+              }),
             list: [],
           },
         ],
@@ -102,6 +102,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       staticData: data,
       resourceName: tokenName,
       projectToken,
+      navigate,
     }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
@@ -114,13 +115,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: navigateTo(
-              joinPaths([
-                (data.pathname ??
-                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
-                '../',
-              ])
-            ),
+            onClick: () =>
+              navigate({
+                href: joinPaths([
+                  (data.pathname ??
+                    location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
+                  '../',
+                ]),
+              }),
             list: [],
           },
         ],
@@ -130,24 +132,26 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: `All ${label.apiTokens}`,
-                onClick: navigateTo(
-                  joinPaths([
-                    (data.pathname ??
-                      location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
-                    '../',
-                  ])
-                ),
+                onClick: () =>
+                  navigate({
+                    href: joinPaths([
+                      (data.pathname ??
+                        location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
+                      '../',
+                    ]),
+                  }),
               },
               {
                 label: `Add ${label.apiToken}`,
-                onClick: navigateTo(
-                  joinPaths([
-                    (data.pathname ??
-                      location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
-                    '../',
-                    'add',
-                  ])
-                ),
+                onClick: () =>
+                  navigate({
+                    href: joinPaths([
+                      (data.pathname ??
+                        location.pathname) as '/projects/:projectId/api-tokens/:tokenId',
+                      '../',
+                      'add',
+                    ]),
+                  }),
               },
             ],
           },
@@ -164,7 +168,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/api-tokens/[0-9a-fA-F-]+/rotate[/]?$',
-    generate: ({ staticData: data, resourceName: tokenName }) => ({
+    generate: ({ staticData: data, resourceName: tokenName, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -176,13 +180,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: navigateTo(
-              joinPaths([
-                (data.pathname ??
-                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId/rotate',
-                '../..',
-              ])
-            ),
+            onClick: () =>
+              navigate({
+                href: joinPaths([
+                  (data.pathname ??
+                    location.pathname) as '/projects/:projectId/api-tokens/:tokenId/rotate',
+                  '../..',
+                ]),
+              }),
             list: [],
           },
         ],
@@ -190,13 +195,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: tokenName,
             list: [],
-            onClick: navigateTo(
-              joinPaths([
-                (data.pathname ??
-                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId/rotate',
-                '../',
-              ])
-            ),
+            onClick: () =>
+              navigate({
+                href: joinPaths([
+                  (data.pathname ??
+                    location.pathname) as '/projects/:projectId/api-tokens/:tokenId/rotate',
+                  '../',
+                ]),
+              }),
           },
           {
             label: 'Rotate',
@@ -208,7 +214,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/api-tokens/[0-9a-fA-F-]+/revoke[/]?$',
-    generate: ({ staticData: data }) => ({
+    generate: ({ staticData: data, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -220,13 +226,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: navigateTo(
-              joinPaths([
-                (data.pathname ??
-                  location.pathname) as '/projects/:projectId/api-tokens/:tokenId/revoke',
-                '../..',
-              ])
-            ),
+            onClick: () =>
+              navigate({
+                href: joinPaths([
+                  (data.pathname ??
+                    location.pathname) as '/projects/:projectId/api-tokens/:tokenId/revoke',
+                  '../..',
+                ]),
+              }),
             list: [],
           },
         ],
@@ -292,7 +299,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/profile/personal-access-tokens/add[/]?$',
-    generate: ({ staticData: data }) => ({
+    generate: ({ staticData: data, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -304,7 +311,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: navigateTo('/profile/personal-access-tokens'),
+            onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
             list: [],
             navigationPath: '/profile/personal-access-tokens',
           },
@@ -327,7 +334,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/profile/personal-access-tokens/[0-9a-fA-F-]+[/]?$',
-    generate: ({ staticData: data, resourceName: tokenName, userToken }) => ({
+    generate: ({
+      staticData: data,
+      resourceName: tokenName,
+      userToken,
+      navigate,
+    }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -340,7 +352,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: navigateTo('/profile/personal-access-tokens'),
+            onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
             list: [],
           },
         ],
@@ -351,12 +363,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               {
                 label: `All ${label.personalAccessTokens}`,
                 url: '/profile/personal-access-tokens',
-                onClick: navigateTo('/profile/personal-access-tokens'),
+                onClick: () =>
+                  navigate({ to: '/profile/personal-access-tokens' }),
               },
               {
                 label: `Add ${label.personalAccessToken}`,
                 url: '/profile/personal-access-tokens/add',
-                onClick: navigateTo('/profile/personal-access-tokens/add'),
+                onClick: () =>
+                  navigate({ to: '/profile/personal-access-tokens/add' }),
               },
             ],
           },
@@ -373,7 +387,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/profile/personal-access-tokens/[0-9a-fA-F-]+/revoke[/]?$',
-    generate: ({ staticData: data }) => ({
+    generate: ({ staticData: data, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -386,7 +400,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: personalAccessTokenIcon.name,
               backgroundColor: personalAccessTokenIcon.bgColor,
             },
-            onClick: navigateTo('/profile/personal-access-tokens'),
+            onClick: () => navigate({ to: '/profile/personal-access-tokens' }),
             list: [],
           },
         ],

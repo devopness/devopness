@@ -8,12 +8,18 @@ import styled from 'styled-components'
 //   A: Styled Component v5.1 Transient prop format
 //      Read more @ https://styled-components.com/docs/api#transient-props
 
-type ReachRouterLinkProps = {
+type DevopnessLinkProps = {
   $showUnderline: boolean
   $showUnderlineOnHover: boolean
 }
 
-const ReachRouterLink = styled(Link)<ReachRouterLinkProps>`
+// TODO: Replace this Link component with the one from @tanstack/react-router
+// after the migration to @tanstack/react-router is completed
+// We need to use the Link component from @tanstack/react-router to
+// take advantage of the new features and improvements and for now, navigation
+// to not migrated paths is not working as expected when we use Tanstack's Link
+// component.
+const CustomDevopnessLink = styled(Link)<DevopnessLinkProps>`
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -30,4 +36,4 @@ const ReachRouterLink = styled(Link)<ReachRouterLinkProps>`
   }
 `
 
-export { ReachRouterLink }
+export { CustomDevopnessLink }

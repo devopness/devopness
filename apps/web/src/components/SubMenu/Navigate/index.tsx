@@ -1,8 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import NextLink from 'next/link'
-import { useRouter } from 'next/navigation'
 import type {
   DropdownOption as LocalDropdownOption,
   DropdownOption as UIDropdownOption,
@@ -25,14 +23,12 @@ interface CustomNavigationOptionProps extends Omit<
   'onClick'
 > {
   onClick?: () => void
-  usingNextJS?: boolean
 }
 
 interface NavigateOptionProps {
   label: string
   list: CustomNavigationOptionProps[]
   onClick?: () => void
-  usingNextJS?: boolean
   link?: {
     url: string
   }
@@ -56,73 +52,18 @@ const ANCHOR_ORIGIN: PopoverOrigin = {
 const DROPDOWN_ICON_SIZE = 15
 const DROPDOWN_ICON_COLOR = 'blue.950'
 
-/* This component handles both legacy webapp navigation (reach/router) and Next.js App Router (useRouter.push)
-navigation by checking the `usingNextJS` prop in the `navigateOption` object.
-This is necessary to maintain compatibility across different parts of the application that use different and
-incompatible routing mechanisms.
-
-TODO: This component may be removed once the entire application has been migrated to Next.js App Router.
-*/
-function LegacyCompatibleLink({
-  navigateOption,
-}: {
-  navigateOption: NavigateOptionProps
-}) {
-  if (!navigateOption.link) return
-
-  if (!navigateOption?.usingNextJS) {
-    return (
-      <NavigationLink
-        to={navigateOption?.link.url}
-        isExternalUrl={false}
-        style={{
-          fontSize: '14px',
-          color: getColor('blue.950'),
-        }}
-      >
-        {navigateOption.label}
-      </NavigationLink>
-    )
-  }
-
-  return (
-    <NextLink
-      href={navigateOption.link.url}
-      style={{
-        fontSize: '14px',
-        color: getColor('blue.950'),
-        fontFamily: getFont('roboto'),
-      }}
-    >
-      {navigateOption.label}
-    </NextLink>
-  )
-}
-
 function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
   const [
     dropdownIcon,
     setDropdownIcon,
   ] = useState<'arrowDown' | 'arrowUp'>('arrowDown')
   const hasOptions = navigateOption.list.length > 0
-  const routerNavigation = useRouter()
-
-  const handleOptionClick = (option: CustomNavigationOptionProps) => {
-    if (option.usingNextJS && !!option?.url) {
-      routerNavigation.push(option.url)
-      return
-    }
-
-    if (option?.onClick) {
-      option.onClick()
-    }
-  }
 
   const mappedOptions: LocalDropdownOption[] = navigateOption.list.map(
     (option) => {
       const mappedOption: LocalDropdownOption = {
         label: option.label,
-        onClick: () => handleOptionClick(option),
+        onClick: option.onClick,
         tooltip: option.tooltip as string,
         color: option.color,
         url: option.url,
@@ -142,7 +83,16 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
       $cursorPointer={!!navigateOption.onClick}
     >
       {navigateOption?.link ? (
-        <LegacyCompatibleLink navigateOption={navigateOption} />
+        <NavigationLink
+          to={navigateOption.link.url}
+          style={{
+            fontSize: '14px',
+            color: getColor('blue.950'),
+            fontFamily: getFont('roboto'),
+          }}
+        >
+          {navigateOption.label}
+        </NavigationLink>
       ) : (
         <Tooltip
           title={navigateOption.label}
