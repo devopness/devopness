@@ -45,7 +45,7 @@
     "@tanstack/react-router": "^1.160.2",
     "animate.css": "^4.1.1",
     "babel-polyfill": "^6.26.0",
-    "cidr-tools": "^11.0.8",
+    "cidr-tools": "^11.0.10",
     "clsx": "^2.1.1",
     "dotenv-cli": "^11.0.0",
     "framer-motion": "^12.34.0",
