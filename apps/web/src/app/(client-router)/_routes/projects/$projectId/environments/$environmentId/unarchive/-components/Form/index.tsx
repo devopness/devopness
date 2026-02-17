@@ -1,31 +1,26 @@
-import path from 'path'
 import { Button } from '@devopness/ui-react'
-import type { NavigateFn } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 import { Container, Loading, Text } from 'src/components/Forms'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import { useEnvironment } from 'src/services/hooks/environment'
+import { useEnvironment } from 'src/services/hooks/environments'
 import int from 'src/utils/int'
 
-import { ButtonsGrid } from './styled'
+import { ButtonsGrid } from './index.styled'
 
-type UnarchiveFormProps = {
-  navigate: NavigateFn
-}
+type UnarchiveFormFields = Record<string, never>
 
-type UnarchiveFormFields = {}
-
-function UnarchiveForm({ navigate }: UnarchiveFormProps) {
+function EnvironmentUnarchiveForm() {
+  const navigate = useNavigate()
+  const { projectId, environmentId } = useParams({
+    from: '/projects/$projectId/environments/$environmentId/unarchive/',
+  })
   const { triggerNotification, notifyError } = useNotifications()
   const { handleSubmit } = useForm<UnarchiveFormFields>()
-  const environmentId = int(
-    new URL(window.location.href).pathname.match(/environments\/(\d+)/)?.[1]
-  )
   const {
     data: environment,
     isLoading,
@@ -33,8 +28,7 @@ function UnarchiveForm({ navigate }: UnarchiveFormProps) {
     unarchive,
     isUnarchiving,
     mutate,
-  } = useEnvironment(environmentId)
-  const { location } = useLocation()
+  } = useEnvironment(int(environmentId))
   const environmentName = environment?.name ?? 'Environment'
 
   const onSubmit: SubmitHandler<UnarchiveFormFields> = async () => {
@@ -46,7 +40,10 @@ function UnarchiveForm({ navigate }: UnarchiveFormProps) {
           operation: 'unarchive',
         })
         mutate()
-        navigate(path.join('..', '..'))
+        navigate({
+          to: '/projects/$projectId/environments',
+          params: { projectId },
+        })
       },
       (error) => {
         const parsedError = parseApiError(error as Error)
@@ -77,7 +74,10 @@ function UnarchiveForm({ navigate }: UnarchiveFormProps) {
               key="cancel"
               type="button"
               onClick={() =>
-                navigate(location.state?.previous_pathname ?? '..')
+                navigate({
+                  to: '/projects/$projectId/environments/$environmentId',
+                  params: { projectId, environmentId },
+                })
               }
               buttonType="outlinedSecondary"
             >
@@ -101,4 +101,4 @@ function UnarchiveForm({ navigate }: UnarchiveFormProps) {
   )
 }
 
-export default UnarchiveForm
+export { EnvironmentUnarchiveForm }

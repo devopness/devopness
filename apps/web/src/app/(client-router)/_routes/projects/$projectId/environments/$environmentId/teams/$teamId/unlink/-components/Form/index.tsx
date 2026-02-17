@@ -1,23 +1,19 @@
-import React, { useState } from 'react'
-import { useNavigate, useParams } from '@reach/router'
+import { useState } from 'react'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers, Text } from 'src/components/Forms'
-import type { RouteParams } from 'src/constants/routes'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
 
-type UnlinkTeamMembershipPageParams = Pick<
-  RouteParams,
-  'environmentId' | 'teamId'
->
-
 type UnlinkTeamMembershipFormData = Record<string, never>
 
-function UnlinkTeamMembership() {
+function EnvironmentTeamUnlinkForm() {
   const navigate = useNavigate()
-  const { environmentId, teamId } = useParams<UnlinkTeamMembershipPageParams>()
+  const { environmentId, teamId, projectId } = useParams({
+    from: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/',
+  })
   const { triggerNotification } = useNotifications()
   const { data: team, unlinkTeam, isUnlinking } = useTeam(int(teamId))
   const useFormMethods = useForm<UnlinkTeamMembershipFormData>({
@@ -40,7 +36,11 @@ function UnlinkTeamMembership() {
         operation: 'unlink',
         resourceType: 'team',
       })
-      navigate(`../../#teams`)
+      navigate({
+        to: '/projects/$projectId/environments/$environmentId',
+        params: { projectId, environmentId },
+        hash: 'teams',
+      })
     }
 
     const onError: Parameters<typeof unlinkTeam>[2] = (err) => {
@@ -50,7 +50,12 @@ function UnlinkTeamMembership() {
     unlinkTeam(unlinkTeamData, onSuccess, onError)
   }
 
-  const onCancel = () => navigate(`../../#teams`)
+  const onCancel = () =>
+    navigate({
+      to: '/projects/$projectId/environments/$environmentId',
+      params: { projectId, environmentId },
+      hash: 'teams',
+    })
 
   return (
     <Container noTopMargin>
@@ -84,4 +89,4 @@ function UnlinkTeamMembership() {
   )
 }
 
-export { UnlinkTeamMembership }
+export { EnvironmentTeamUnlinkForm }

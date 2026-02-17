@@ -1,0 +1,30 @@
+import { createFileRoute } from '@tanstack/react-router'
+import LoadingForm from 'src/components/Forms/Loading'
+import { useAuth } from 'src/services/clerk/auth'
+
+import { EnvironmentForm } from '../../-components/EnvironmentForm'
+
+const headMetadata = {
+  meta: [
+    {
+      title: 'Project Environment Edit - Devopness',
+      name: 'description',
+      content: 'Edit your project environment.',
+    },
+  ],
+}
+
+export const Route = createFileRoute(
+  '/projects/$projectId/environments/$environmentId/edit/'
+)({
+  component: () => {
+    const { isLoaded } = useAuth()
+
+    if (!isLoaded) {
+      return <LoadingForm />
+    }
+
+    return <EnvironmentForm />
+  },
+  head: () => headMetadata,
+})

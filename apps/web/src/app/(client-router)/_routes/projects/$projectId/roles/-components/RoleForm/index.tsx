@@ -184,8 +184,8 @@ function RoleForm() {
           operation: isEditRoute ? 'edit' : 'add',
         })
 
-        if (searchParams.returnPage) {
-          window.history.back()
+        if (searchParams.returnTo) {
+          navigate({ to: searchParams.returnTo as string })
           return
         }
 
@@ -264,8 +264,8 @@ function RoleForm() {
   ]
 
   const onCancel = () =>
-    searchParams.returnPage
-      ? window.history.back()
+    searchParams.returnTo
+      ? navigate({ to: searchParams.returnTo as string })
       : navigate({ to: pathToRedirect })
 
   return (

@@ -1,25 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { Alert, Label } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { Button, Container, Text } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError, { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import { useRoles } from 'src/services/hooks/roles'
 import { useTeams } from 'src/services/hooks/teamList'
 import useTeamMemberships from 'src/services/hooks/teamMembershipList'
 import int from 'src/utils/int'
 
-import { CancelButton, ConfirmButton, GridButtons } from './styled'
-
-type NewTeamMembershipPageParams = Pick<
-  RouteParams,
-  'projectId' | 'environmentId'
->
+import { CancelButton, ConfirmButton, GridButtons } from './index.styled'
 
 interface FormData {
   team_id: { value: number | string; label: string }
@@ -45,9 +38,11 @@ const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
   }
 }
 
-function NewTeamMembership() {
-  const { navigate } = useLocation()
-  const { projectId, environmentId } = useParams<NewTeamMembershipPageParams>()
+function EnvironmentTeamLinkForm() {
+  const navigate = useNavigate()
+  const { projectId, environmentId } = useParams({
+    from: '/projects/$projectId/environments/$environmentId/teams/link/',
+  })
   const { triggerNotification, notifyError } = useNotifications()
   const {
     data: teams,
@@ -72,7 +67,11 @@ function NewTeamMembership() {
   useFormError(error, setError, fieldList)
 
   const backToMembershipList = (): void => {
-    navigate('.././#teams')
+    navigate({
+      to: '/projects/$projectId/environments/$environmentId',
+      params: { projectId, environmentId },
+      hash: 'teams',
+    })
   }
 
   const onSubmit = (data: FormData): void => {
@@ -106,10 +105,22 @@ function NewTeamMembership() {
   ])
   useEffect(() => {
     if (formValues.team_id?.value === ADD_NEW_ID) {
-      navigate(`/projects/${projectId}/teams/add/?returnPage=true`)
+      navigate({
+        to: '/projects/$projectId/teams/add',
+        params: { projectId },
+        search: {
+          returnTo: `/projects/${projectId}/environments/${environmentId}/teams/link`,
+        },
+      })
     }
     if (formValues.role_id?.value === ADD_NEW_ID) {
-      navigate(`/projects/${projectId}/roles/add/?returnPage=true`)
+      navigate({
+        to: '/projects/$projectId/roles/add',
+        params: { projectId },
+        search: {
+          returnTo: `/projects/${projectId}/environments/${environmentId}/teams/link`,
+        },
+      })
     }
   }, [
     formValues,
@@ -136,7 +147,7 @@ function NewTeamMembership() {
         labelDescription,
         value: String(id),
       })),
-      getAddNewOption('Add role'),
+      getAddNewOption('Create a new role'),
     ],
     [
       roles,
@@ -219,4 +230,4 @@ function NewTeamMembership() {
   )
 }
 
-export { NewTeamMembership }
+export { EnvironmentTeamLinkForm }

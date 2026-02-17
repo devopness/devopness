@@ -55,7 +55,9 @@ function FormStep() {
       navigate({
         to: '/projects/$projectId/roles/add',
         params: { projectId },
-        search: { returnPage: true },
+        search: {
+          returnTo: `/projects/${projectId}/api-tokens/add`,
+        },
       })
     }
   }, [

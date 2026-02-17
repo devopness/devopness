@@ -23,8 +23,6 @@ import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import Credentials from 'src/pages/Credentials'
 import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
-import Environments from 'src/pages/Environments'
-import EnvironmentTeams from 'src/pages/Environments/Teams'
 import NetworkRules from 'src/pages/NetworkRules'
 import { Networks } from 'src/pages/Networks'
 import OAuth from 'src/pages/OAuth'
@@ -352,46 +350,15 @@ function Router() {
                 path="environments"
               >
                 <NotFound default />
-                <RouteWrapper
-                  path="add"
-                  Component={Environments.New}
-                  fallback={
-                    <Container>
-                      <LoadingForm />
-                    </Container>
-                  }
-                />
+                {/*
+                  - TO DO: migrate all `environments/*` routes to TanStack Router
+                */}
 
                 <PrivateRouteWrapper
                   as={PublicWrapper}
                   path=":environmentId"
                 >
                   <NotFound default />
-                  <RouteWrapper
-                    path="/"
-                    Component={Environments.Modules}
-                    fallback={<CardLoadEffectGenerator numberOfCards={11} />}
-                  />
-
-                  <RouteWrapper
-                    path="edit"
-                    Component={Environments.Edit}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path="unarchive"
-                    Component={Environments.Unarchive}
-                    fallback={<ViewDetailsLoading />}
-                  />
-                  <RouteWrapper
-                    path="archive"
-                    Component={Environments.Archive}
-                    fallback={<ViewDetailsLoading />}
-                  />
 
                   {/* Resource - Variables */}
                   <RouteWrapper
@@ -452,14 +419,6 @@ function Router() {
                     {
                       path: paths.environments.networks.edit,
                       Component: Networks.Edit,
-                    },
-                    {
-                      path: 'teams/link',
-                      Component: EnvironmentTeams.New,
-                    },
-                    {
-                      path: 'teams/:teamId/unlink',
-                      Component: EnvironmentTeams.Unlink,
                     },
                     {
                       path: 'network-rules/add',

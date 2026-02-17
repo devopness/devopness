@@ -104,8 +104,7 @@ function CardContent({
       'api-tokens',
     ] as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
   ).includes(resourceTypePlural)
-  const isLoading =
-    isLoadingResources || (!isProjectResourceType && isLoadingUserPermissions)
+  const isLoading = isLoadingResources
 
   if (isError) {
     return (

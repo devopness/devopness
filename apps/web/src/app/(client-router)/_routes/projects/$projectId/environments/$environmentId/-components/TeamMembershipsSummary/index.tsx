@@ -1,26 +1,22 @@
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { navigate, useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
-import type { RouteParams } from 'src/constants/routes'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMemberships } from 'src/services/hooks/teams'
 import int from 'src/utils/int'
 
 import { EmptyTeamMembershipsPage } from './EmptyPage'
 
-type EnvironmentTeamMembershipsPageParams = Pick<
-  RouteParams,
-  'environmentId' | 'projectId'
->
-
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
 function TeamMembershipsSummary() {
-  const { environmentId, projectId } =
-    useParams<EnvironmentTeamMembershipsPageParams>()
+  const navigate = useNavigate()
+  const { environmentId, projectId } = useParams({
+    from: '/projects/$projectId/environments/$environmentId/',
+  })
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
@@ -102,14 +98,16 @@ function TeamMembershipsSummary() {
       schema={membershipsSchema}
       navigateCallback={(action, row) => {
         if (action === 'unlink') {
-          navigate(
-            `/projects/${projectId}/environments/${environmentId}/teams/${row.id}/unlink`
-          )
+          navigate({
+            to: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink',
+            params: { projectId, environmentId, teamId: String(row.id) },
+          })
         }
         if (action === 'link') {
-          navigate(
-            `/projects/${projectId}/environments/${environmentId}/teams/link`
-          )
+          navigate({
+            to: '/projects/$projectId/environments/$environmentId/teams/link',
+            params: { projectId, environmentId },
+          })
         }
       }}
       actions={{

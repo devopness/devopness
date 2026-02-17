@@ -42,7 +42,7 @@ const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
 function LinkTeamToEnvironment() {
   const environmentLinkPath =
     '/projects/$projectId/teams/$teamId/environments/link/'
-  const tanstackNvigate = useNavigate({ from: environmentLinkPath })
+  const tanstackNavigate = useNavigate({ from: environmentLinkPath })
   // TODO: keep this navigate function to handle paths that are not migrated
   const { navigate } = useLocation()
   const { projectId, teamId } = useParams({ from: environmentLinkPath })
@@ -76,7 +76,7 @@ function LinkTeamToEnvironment() {
   useFormError(error, setError, fieldList)
 
   const backToTeamEnvironmentsList = (): void => {
-    tanstackNvigate({
+    tanstackNavigate({
       to: `/projects/${projectId}/teams/${teamId}/`,
       hash: 'environments',
     })
@@ -114,15 +114,28 @@ function LinkTeamToEnvironment() {
 
   useEffect(() => {
     if (formValues.environment_id?.value === ADD_NEW_ID) {
-      navigate(`/projects/${projectId}/environments/add/?returnPage=true`)
+      tanstackNavigate({
+        to: '/projects/$projectId/environments/add',
+        params: { projectId },
+        search: {
+          returnTo: `/projects/${projectId}/teams/${teamId}/environments/link`,
+        },
+      })
     }
     if (formValues.role_id?.value === ADD_NEW_ID) {
-      navigate(`/projects/${projectId}/roles/add/?returnPage=true`)
+      tanstackNavigate({
+        to: '/projects/$projectId/roles/add',
+        params: { projectId },
+        search: {
+          returnTo: `/projects/${projectId}/teams/${teamId}/environments/link`,
+        },
+      })
     }
   }, [
     formValues,
     projectId,
-    navigate,
+    teamId,
+    tanstackNavigate,
   ])
 
   const environmentOptions = useMemo(

@@ -1,28 +1,38 @@
 import React, { useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import { useEnvironment } from 'src/services/hooks/environment'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { DetailsStepFormData as FormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
 
-type MutateEnvironmentParams = Pick<RouteParams, 'projectId' | 'environmentId'>
+function EnvironmentForm() {
+  const location = useLocation()
+  const navigate = useNavigate()
 
-function MutateEnvironment() {
-  const { projectId, environmentId } = useParams<MutateEnvironmentParams>()
-  const { navigate } = useLocation()
+  // Detect if this is an edit route based on the URL path
+  const isEditRoute = location.pathname.includes('/edit')
+
+  // Get parameters - use appropriate route definition based on context
+  const params = useParams({
+    from: isEditRoute
+      ? '/projects/$projectId/environments/$environmentId/edit/'
+      : '/projects/$projectId/environments/add/',
+  })
+
+  const projectId = int(params.projectId)
+  const environmentId =
+    'environmentId' in params ? int(params.environmentId) : undefined
+
   const [
     formError,
     setFormError,
@@ -34,7 +44,7 @@ function MutateEnvironment() {
     update,
     isLoading: isLoadingEnvironment,
     isMutating,
-  } = useEnvironment(int(environmentId))
+  } = useEnvironment(environmentId)
   const useFormMethods = useForm<FormData>()
   const [
     persistedProjectOnboarding,
@@ -42,12 +52,7 @@ function MutateEnvironment() {
   ] = usePersistedLocalStorage('@project_on_boarding', 'false')
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
-  const isEditRoute = isDefined(environmentId)
   const isLoading = isEditRoute && isLoadingEnvironment
-  const pathToRedirect = joinPaths([
-    location.pathname as `/projects/:id/environments/${'add' | ':id/edit'}`,
-    '../',
-  ])
 
   const onSubmit: SubmitHandler<FormData> = (data) => {
     const submitHandler = isEditRoute ? update : create
@@ -55,8 +60,8 @@ function MutateEnvironment() {
     submitHandler(
       {
         ...data,
-        projectId: int(projectId),
-        id: int(environmentId),
+        projectId,
+        id: environmentId,
         type: data.type.value as SdkModels.EnvironmentType,
       },
       ({ data }) => {
@@ -75,15 +80,25 @@ function MutateEnvironment() {
           setPersistedProjectOnboarding('false')
         }
 
-        navigate(
-          isDefined(data?.id)
-            ? joinPaths([
-                location.pathname as '/projects/:id/environments/add',
-                '../',
-                String(data.id) as ':environmentId',
-              ])
-            : pathToRedirect
-        )
+        if (isEditRoute) {
+          navigate({
+            to: '/projects/$projectId/environments',
+            params: { projectId: params.projectId },
+          })
+        } else if (isDefined(data?.id)) {
+          navigate({
+            to: '/projects/$projectId/environments/$environmentId',
+            params: {
+              projectId: params.projectId,
+              environmentId: String(data.id),
+            },
+          })
+        } else {
+          navigate({
+            to: '/projects/$projectId/environments',
+            params: { projectId: params.projectId },
+          })
+        }
       },
       (error) => {
         setFormError(error)
@@ -91,7 +106,11 @@ function MutateEnvironment() {
     )
   }
 
-  const onCancel = () => navigate(pathToRedirect)
+  const onCancel = () =>
+    navigate({
+      to: '/projects/$projectId/environments',
+      params: { projectId: params.projectId },
+    })
 
   const steppers: StepperDataProps<FormData>[] = [
     {
@@ -128,4 +147,4 @@ function MutateEnvironment() {
   )
 }
 
-export { MutateEnvironment }
+export { EnvironmentForm }

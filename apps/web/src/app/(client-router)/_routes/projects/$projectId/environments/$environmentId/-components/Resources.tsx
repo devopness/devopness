@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import { Tabs } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
+import { useParams } from '@tanstack/react-router'
 import type { CardListProps } from 'src/components/CardList'
 import { CardContent, CardList } from 'src/components/CardList'
 import type {
@@ -13,7 +13,6 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import { useEnvironment } from 'src/services/hooks/environments'
@@ -21,12 +20,12 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
-import { TeamMembershipsSummary } from '../Teams/Summary'
+import { TeamMembershipsSummary } from './TeamMembershipsSummary'
 
-type EnvironmentModulesParams = Pick<RouteParams, 'projectId' | 'environmentId'>
-
-function EnvironmentModulesPage() {
-  const params = useParams<EnvironmentModulesParams>()
+function EnvironmentResources() {
+  const { projectId, environmentId } = useParams({
+    from: '/projects/$projectId/environments/$environmentId/',
+  })
   const { notifyWarning } = useNotifications()
   const shouldNotify = useRef(true)
   const {
@@ -34,7 +33,7 @@ function EnvironmentModulesPage() {
     isLoading,
     isError,
   } = useBreadcrumbState(
-    useEnvironment(int(params.environmentId), {
+    useEnvironment(int(environmentId), {
       revalidateOnFocus: true,
       revalidateIfStale: true,
     })
@@ -52,24 +51,24 @@ function EnvironmentModulesPage() {
       joinPaths([
         '/',
         'projects',
-        params.projectId as ':projectId',
+        projectId as ':projectId',
         'environments',
-        params.environmentId as ':environmentId',
+        environmentId as ':environmentId',
       ]),
     [
-      params.projectId,
-      params.environmentId,
+      projectId,
+      environmentId,
     ]
   )
 
-  const environmentModules = useMemo(
+  const environmentResources = useMemo(
     () =>
       environment?.resource_summary
         ?.filter(
           /**
            * Disable team-membership module on environment details view
            *
-           * Otherwise, it would be included as a environment module card
+           * Otherwise, it would be included as an environment resource card
            */
           ({ resource_type }) => resource_type !== 'team-membership'
         )
@@ -89,7 +88,7 @@ function EnvironmentModulesPage() {
                     pathToProjectEnvironment,
                     resource_type_plural as ResourceTypePlural,
                   ])}
-                  parentResourceId={params.environmentId}
+                  parentResourceId={environmentId}
                   resourceTypePlural={
                     resource_type_plural as ResourceTypePlural
                   }
@@ -127,7 +126,7 @@ function EnvironmentModulesPage() {
         ) ?? [],
     [
       environment,
-      params.environmentId,
+      environmentId,
       pathToProjectEnvironment,
     ]
   )
@@ -139,7 +138,7 @@ function EnvironmentModulesPage() {
       component: (
         <TabTableWrapper>
           <CardList
-            data={environmentModules}
+            data={environmentResources}
             isLoading={isLoading}
             isError={isError}
             loadingCardsCount={11}
@@ -177,4 +176,4 @@ function EnvironmentModulesPage() {
   )
 }
 
-export { EnvironmentModulesPage }
+export { EnvironmentResources }

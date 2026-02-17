@@ -1,8 +1,7 @@
-import path from 'path'
 import { useMemo } from 'react'
 import { Button, Input } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import { useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { useForm } from 'react-hook-form'
 import { Container, Label, Loading, Text } from 'src/components/Forms'
@@ -12,33 +11,28 @@ import {
   resourceTypeHumanReadable as label,
   MAX_RESOURCES_PER_PAGE,
 } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import {
-  useEnvironment,
-  useEnvironments,
-} from 'src/services/hooks/environments'
+import { useEnvironment } from 'src/services/hooks/environments'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
-import { ButtonsGrid } from './styled'
+import { ButtonsGrid } from './index.styled'
 
 type ArchiveFormFields = {
   environmentName: string
 }
 
-type ArchiveFormParams = Pick<RouteParams, 'projectId' | 'environmentId'>
-
-function ArchiveForm() {
-  const { navigate } = useLocation()
-  const params = useParams<ArchiveFormParams>()
+function EnvironmentArchiveForm() {
+  const navigate = useNavigate()
+  const { projectId, environmentId } = useParams({
+    from: '/projects/$projectId/environments/$environmentId/archive/',
+  })
   const { pagination } = usePagination({
     ignoreUrlParams: true,
   })
@@ -46,43 +40,40 @@ function ArchiveForm() {
   const serverTypeHumanReadable =
     staticServerResourceType?.resource_type_human_readable ?? label.server
   const { triggerNotification, notifyError } = useNotifications()
-  const { handleSubmit, register, errors, setError } =
-    useForm<ArchiveFormFields>()
   const {
-    data: environmentList,
-    isError,
-    isLoading,
-  } = useEnvironments({
-    projectId: int(params.projectId),
-  })
+    handleSubmit,
+    register,
+    formState: { errors },
+    setError,
+  } = useForm<ArchiveFormFields>()
   const {
     data: environment,
     archive,
     isArchiving,
     mutate,
-  } = useEnvironment(int(params.environmentId))
+    isError,
+    isLoading,
+  } = useEnvironment(int(environmentId))
   const { data: servers, isLoading: isLoadingServers } = useServers({
-    environmentId: int(params.environmentId),
+    environmentId: int(environmentId),
     perPage: MAX_RESOURCES_PER_PAGE,
   })
-  const { location } = useLocation()
-  const environmentPathname = joinPaths([
-    location.pathname as '/projects/:projectId/environments/:environmentId/archive',
-    '../',
-  ])
   const environmentName = environment?.name ?? label.environment
   const shouldShowEnvironmentServersTable =
     !isLoadingServers && servers.length > 0
+  const environmentPathname =
+    `/projects/${projectId}/environments/${environmentId}` as const
+
   const tableData = useMemo(
     () =>
       servers.map((server) => ({
         id: server.id,
         name: ResourceName({
           name: server.name,
-          resourceType: `servers`,
+          resourceType: 'servers',
           detailsPageUrl: joinPaths([
             environmentPathname,
-            `servers` as const,
+            'servers' as const,
             String(server.id) as ':resourceId',
           ]),
         }),
@@ -114,7 +105,10 @@ function ArchiveForm() {
           operation: 'archive',
         })
         mutate()
-        navigate(path.join('..', '..'))
+        navigate({
+          to: '/projects/$projectId/environments',
+          params: { projectId },
+        })
       },
       (error) => {
         const parsedError = parseApiError(error as Error)
@@ -185,7 +179,10 @@ function ArchiveForm() {
               key="cancel"
               type="button"
               onClick={() =>
-                navigate(location.state?.previous_pathname ?? '..')
+                navigate({
+                  to: '/projects/$projectId/environments/$environmentId',
+                  params: { projectId, environmentId },
+                })
               }
               buttonType="outlinedSecondary"
             >
@@ -209,4 +206,4 @@ function ArchiveForm() {
   )
 }
 
-export default ArchiveForm
+export { EnvironmentArchiveForm }

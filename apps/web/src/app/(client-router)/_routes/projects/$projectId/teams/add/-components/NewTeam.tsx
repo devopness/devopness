@@ -69,8 +69,8 @@ function NewTeamForm() {
           operation: 'add',
         })
 
-        if (searchParams.returnPage) {
-          window.history.back()
+        if (searchParams.returnTo) {
+          navigate(searchParams.returnTo as string)
           return
         }
 
