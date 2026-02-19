@@ -125,5 +125,10 @@ node_modules
 # Misc
 .DS_Store
 
+# AI settings
+# Claude Code - personal settings only
+.claude/settings.local.json
+.claude/*.local.json
+
 # Tanstack Router
 .tanstack/*
