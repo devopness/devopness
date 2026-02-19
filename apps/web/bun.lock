@@ -21,7 +21,7 @@
         "clsx": "^2.1.1",
         "dotenv-cli": "^11.0.0",
         "framer-motion": "^12.34.1",
-        "ip-bigint": "^8.2.5",
+        "ip-bigint": "^8.2.6",
         "is-cidr": "^6.0.3",
         "lodash": "^4.17.23",
         "material-ui-popup-state": "^5.3.6",
@@ -1403,7 +1403,7 @@
 
     "invariant": ["invariant@2.2.4", "", { "dependencies": { "loose-envify": "^1.0.0" } }, "sha512-phJfQVBuaJM5raOpJjSfkiD6BpbCE4Ns//LaXl6wGYtUBY83nWS6Rf9tXm2e8VaK60JEjYldbPif/A2B1C2gNA=="],
 
-    "ip-bigint": ["ip-bigint@8.2.5", "", {}, "sha512-7ZdXa4YL9AlyOjx/sWgPPELD0y3FutFa+mupxNYp9ACs/N4xxD1QJpTuFjOMY5feb0NlTWKljyK6Cao796G5TQ=="],
+    "ip-bigint": ["ip-bigint@8.2.6", "", {}, "sha512-H1K1ZhBuvr8YfxW+5Y4Fo6oaJg6WoEApG2phRQu3zIWLurCvznm2LL/yLSc6SNtT4CfaOT2gRklMDmWaPlkEzQ=="],
 
     "ip-regex": ["ip-regex@5.0.0", "", {}, "sha512-fOCG6lhoKKakwv+C6KdsOnGvgXnmgfmp0myi3bcNwj3qfwPAxRKWEuFhvEFF7ceYIz6+1jRZ+yguLFAmUNPEfw=="],
 
@@ -2352,8 +2352,6 @@
     "chalk-template/chalk": ["chalk@4.1.2", "", { "dependencies": { "ansi-styles": "^4.1.0", "supports-color": "^7.1.0" } }, "sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA=="],
 
     "chokidar/glob-parent": ["glob-parent@5.1.2", "", { "dependencies": { "is-glob": "^4.0.1" } }, "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow=="],
-
-    "cidr-tools/ip-bigint": ["ip-bigint@8.2.6", "", {}, "sha512-H1K1ZhBuvr8YfxW+5Y4Fo6oaJg6WoEApG2phRQu3zIWLurCvznm2LL/yLSc6SNtT4CfaOT2gRklMDmWaPlkEzQ=="],
 
     "cliui/wrap-ansi": ["wrap-ansi@7.0.0", "", { "dependencies": { "ansi-styles": "^4.0.0", "string-width": "^4.1.0", "strip-ansi": "^6.0.0" } }, "sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q=="],
 
