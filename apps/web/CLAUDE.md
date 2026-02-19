@@ -65,7 +65,7 @@ bun run storybook-static-serve     # Serve built Storybook at http://localhost:4
 
 **Storybook Facts:**
 
-- Version: 10.2.6 with React Vite framework
+- Version: 10 with React Vite framework
 - Stories location: `src/**/*.stories.{js,jsx,ts,tsx}`
 - Configuration: `.storybook/` (TypeScript ESM modules)
 - 28 component stories available
@@ -87,11 +87,12 @@ bun run storybook-static-serve     # Serve built Storybook at http://localhost:4
 **Technology decisions (DO NOT deviate):**
 
 - **Next.js 16** (App Router) - Migration from legacy `@reach/router` in progress
-- **React 18.3.1** - Client components only (no server components yet)
-- **TypeScript 5.9** - Strict mode enabled, type inference preferred
+- **React 18** - Client components only (no server components yet)
+- **TypeScript 5** - Strict mode enabled, type inference preferred
 - **Bun** - Package manager and test runner (NEVER use npm/yarn/pnpm)
-- **Storybook 10.2.6** - Component development with React Vite framework
-- **SWR 1.3.0** - Server state management (NO Redux/Zustand allowed)
+- **TanStack Router 1** - File-based routing with type safety (NEW - migration in progress)
+- **Storybook 10** - Component development with React Vite framework
+- **SWR 1** - Server state management (NO Redux/Zustand allowed)
 - **Clerk** - Authentication with automatic token refresh
 - **Material-UI 7** + `@devopness/ui-react` - UI components library
 - **Styled Components 6** - CSS-in-JS styling (SWC transform enabled)
@@ -229,33 +230,206 @@ Location: `providers/swrConfig.provider.tsx` + `services/useGlobalConfiguration.
 
 **What you need to do:** Use Clerk hooks (`useAuth`, `useUser`) when needed. Token refresh is automatic.
 
-### Routing - HYBRID SYSTEM
+### Routing - HYBRID SYSTEM (MIGRATION IN PROGRESS)
 
 **CRITICAL: Understand which router to use for which paths.**
 
 #### Current State
 
-This codebase uses TWO routing systems simultaneously:
+This codebase uses THREE routing systems simultaneously:
 
-1. **Legacy:** `@reach/router` for `/pages` directory
-2. **New:** Next.js App Router for `/src/app` directory
+1. **TanStack Router (NEW - preferred)** - File-based routing at `src/app/(client-router)/_routes/`
+2. **Legacy Reach Router** - Client routing for unmigrated pages in `src/pages/`
+3. **Next.js App Router** - Limited use for specific profile routes only
 
-#### Already Migrated Routes (use Next.js Router)
+**Migration Priority:** TanStack Router is the target for all resource CRUD routes. Use this for all new routes.
 
-```typescript
-import { useRouter } from 'next/navigation'
+---
 
-const router = useRouter()
-router.push('/profile/billing')
+#### TanStack Router (PREFERRED - Use for All New Routes)
+
+**Location:** `src/app/(client-router)/_routes/`
+
+**Benefits:**
+
+- Type-safe parameter access and navigation
+- File-based routing with automatic route generation
+- Better developer experience and maintainability
+- Consistent patterns across all resource routes
+
+**File-Based Routing Convention:**
+
+```
+src/app/(client-router)/_routes/projects/$projectId/
+├── roles/                          # Resource folder
+│   ├── index.tsx                   # List route: /projects/:projectId/roles
+│   ├── add/
+│   │   ├── index.tsx              # Add route entry point
+│   │   └── -components/Form/       # Form components (exports RoleForm)
+│   │       ├── index.tsx
+│   │       ├── DetailsStep.tsx     # Multi-step form steps
+│   │       └── PermissionsStep.tsx
+│   └── $roleId/
+│       ├── index.tsx              # Details route: /projects/:projectId/roles/:roleId
+│       ├── -components/
+│       │   └── Details.tsx        # Details component (exports RoleDetails)
+│       └── edit/
+│           ├── index.tsx          # Edit route entry point
+│           └── -components/
+│               └── Form.tsx       # Re-exports RoleForm from add route
 ```
 
-**Migrated paths:**
+**Naming Conventions (MANDATORY):**
 
-- `/profile/billing`
-- `/profile/personal-access-tokens`
-- `/profile/teams/invitations`
+| Route Type  | Component Name           | File Location                           | Export                                 |
+| ----------- | ------------------------ | --------------------------------------- | -------------------------------------- |
+| **Add**     | `{Resource}Form`         | `add/-components/Form/index.tsx`        | Named: `export { RoleForm }`           |
+| **Edit**    | Reuse `{Resource}Form`   | `edit/-components/Form.tsx` (re-export) | Named: `export { RoleForm }`           |
+| **Details** | `{Resource}Details`      | `-components/Details.tsx`               | Named: `export { RoleDetails }`        |
+| **Actions** | `{Resource}{Action}Form` | `{action}/-components/Form/index.tsx`   | Named: `export { ApiTokenRotateForm }` |
 
-#### Legacy Routes (use Reach Router)
+**Route Entry Point Pattern:**
+
+```typescript
+import { createFileRoute } from '@tanstack/react-router'
+import { useAuth } from 'src/services/clerk/auth'
+import LoadingForm from 'src/components/Forms/Loading'
+import { RoleForm } from './-components/Form'
+
+export const Route = createFileRoute('/projects/$projectId/roles/add/')({
+  component: () => {
+    const { isLoaded } = useAuth()
+    if (!isLoaded) return <LoadingForm />
+    return <RoleForm />
+  },
+  head: () => ({
+    meta: [{ title: 'Add Role - Devopness' }],
+  }),
+})
+```
+
+**Component Pattern (Shared Form for Add + Edit):**
+
+```typescript
+import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
+import useRole from 'src/services/hooks/roles/role'
+import int from 'src/utils/int'
+
+function RoleForm() {
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  // Detect if this is an edit route based on URL path
+  const isEditRoute = location.pathname.includes('/edit')
+
+  // Get parameters with appropriate route definition
+  const params = useParams({
+    from: isEditRoute
+      ? '/projects/$projectId/roles/$roleId/edit/'
+      : '/projects/$projectId/roles/add/',
+  })
+
+  const projectId = int(params.projectId)
+  const roleId = 'roleId' in params ? int(params.roleId) : undefined
+
+  // CRITICAL: Always pass projectId to useIsProjectOwner to prevent infinite loading
+  const { data: isProjectOwner, isLoading: isLoadingProjectOwner } =
+    useIsProjectOwner(projectId)
+
+  const {
+    create,
+    update,
+    data: role,
+    isLoading,
+  } = useRole(isEditRoute ? roleId : undefined)
+
+  const mutateHandler = isEditRoute ? update : create
+
+  // ... form logic
+}
+
+export { RoleForm }
+```
+
+**Parameter Access (Type-Safe):**
+
+```typescript
+// ✅ CORRECT - always use 'from' parameter:
+const params = useParams({
+  from: '/projects/$projectId/roles/$roleId/',
+})
+const projectId = int(params.projectId)
+const roleId = int(params.roleId)
+
+// ❌ WRONG - no type safety:
+const params = useParams()
+```
+
+**Navigation Pattern:**
+
+```typescript
+const navigate = useNavigate()
+
+// Simple navigation with string interpolation:
+navigate({ to: `/projects/${projectId}/roles/${roleId}` })
+
+// Navigation from variable path:
+navigate({ to: pathToRedirect })
+
+// ❌ WRONG - don't use typed route syntax with params:
+navigate({
+  to: '/projects/$projectId/roles/$roleId',
+  params: { projectId, roleId }, // TypeScript errors
+})
+```
+
+**Redirect Pattern:**
+
+```typescript
+import { Redirect } from 'src/utils/router-redirect'  // NOT from @tanstack/react-router
+
+if (shouldRedirect) {
+  return (
+    <Redirect
+      to={`/projects/${projectId}/roles`}
+      replace
+    />
+  )
+}
+```
+
+**Query String Parsing:**
+
+```typescript
+import queryString from 'query-string'
+
+// ✅ CORRECT - use window.location.search:
+const searchParams = queryString.parse(window.location.search)
+
+// ❌ WRONG - TanStack Router's location.search has different type:
+const searchParams = queryString.parse(location.search)
+```
+
+**Route Generation Command:**
+
+```bash
+bun run tan:generate-routes
+```
+
+**When to run:**
+
+- After creating new route files
+- After deleting route files
+- Generates `src/app/(client-router)/routeTree.gen.ts` (DO NOT edit manually)
+
+**Reference Implementation:**
+
+- Roles routes (follows all conventions): `src/app/(client-router)/_routes/projects/$projectId/roles/`
+
+---
+
+#### Legacy Reach Router (Being Migrated)
 
 ```typescript
 import { useNavigate } from '@reach/router'
@@ -264,38 +438,87 @@ const navigate = useNavigate()
 navigate('/projects/123/environments/456')
 ```
 
-**Legacy paths:**
+**Legacy paths (NOT YET MIGRATED):**
 
-- ALL resource CRUD pages: `/projects`, `/environments`, `/applications`, `/servers`, etc.
+- Most resource CRUD pages: `/applications`, `/servers`, `/credentials`, etc.
 
-#### Route Constants
+---
+
+#### Next.js App Router (Limited Use)
+
+```typescript
+import { useRouter } from 'next/navigation'
+
+const router = useRouter()
+router.push('/profile/billing')
+```
+
+**Only for these specific paths:**
+
+- `/profile/billing`
+- `/profile/personal-access-tokens`
+- `/profile/teams/invitations`
+
+---
+
+#### Route Constants (Legacy Pattern)
 
 **Location:** `constants/routes.ts`
 
-**ALWAYS use route constants instead of hardcoding paths:**
+**Use when working with legacy Reach Router:**
 
 ```typescript
 import { ROUTES } from 'src/constants/routes'
 
-// CORRECT:
 navigate(ROUTES.projects.view(projectId))
-
-// WRONG:
-navigate(`/projects/${projectId}`)
 ```
 
-**Features:**
+**For TanStack Router:** Use string interpolation instead of route constants.
 
-- Centralized route definitions
-- Type-safe parameters
-- Nested resource paths (parent > resource > sub-resource)
-- CRUD operation paths (add, edit, delete, link, unlink)
+---
 
-#### Catch-All Route
+#### Common TanStack Router Gotchas
 
-**Location:** `app/[[...slug]]/page.tsx`
+**Gotcha 1: Infinite Loading on Forms**
 
-This route delegates unmigrated paths to the legacy Reach Router system. DO NOT modify this unless explicitly migrating routes.
+**Problem:** Form shows loading skeleton forever.
+
+**Cause:** `useIsProjectOwner()` called without projectId parameter.
+
+```typescript
+// ❌ WRONG - causes infinite loading:
+const { data: isProjectOwner } = useIsProjectOwner()
+
+// ✅ CORRECT:
+const { data: isProjectOwner } = useIsProjectOwner(projectId)
+```
+
+**Gotcha 2: Redirect Import Error**
+
+**Problem:** "Redirect is not exported from @tanstack/react-router"
+
+```typescript
+// ❌ WRONG:
+import { Redirect } from '@tanstack/react-router'
+// ✅ CORRECT:
+import { Redirect } from 'src/utils/router-redirect'
+```
+
+**Gotcha 3: joinPaths Type Error**
+
+```typescript
+// ❌ WRONG:
+const path = joinPaths([
+  location.pathname,
+  '../',
+])
+
+// ✅ CORRECT - type cast required:
+const path = joinPaths([
+  location.pathname as `${string}/${string}`,
+  '../',
+])
+```
 
 ### Component Patterns - MANDATORY CONVENTIONS
 
@@ -588,6 +811,8 @@ gh pr create --title "Fix login bug" --body "..."
 
 ### PR Description Template - FOLLOW EXACTLY
 
+**IMPORTANT: Keep PR descriptions concise. Only include More Info section for complex changes.**
+
 ```markdown
 # PR Title
 ```
@@ -600,44 +825,51 @@ type(scope): imperative description
 
 - [x] Brief description of each meaningful change
 - [x] Include context about WHY this change was needed
-- [x] List all significant modifications
+- [x] Keep list focused on significant modifications only
 
-## Linear issues resolved by this PR
+## Issues resolved by this PR
 
 - [x] [DVN-0000]
 
-_Note: If no issue provided, use "[x] [DVN-0000]" to satisfy CI checks_
+_Note: If no Linear issue provided, use "[DVN-0000]" as placeholder_
 
 ## Quality Assurance
 
-- Once the changes in this PR are merged and deployed, success criteria is: <one line description of how to verify the fix works>
+- Once this change is deployed, success criteria is: <one line description of how to verify the fix works>
+- Is this change tested in a remote non-production environment?
+  - [ ] YES, I have tested this change in a remote non-production environment
+    - URL of web app instance used for testing this change: <URL>
+  - [ ] NO, it's not possible to test this change in a remote instance
+    - Reason this PR cannot be tested remotely: <brief reason>
 
 ## More info
 
+_Only include this section for complex changes. For simple changes (config, docs, small fixes), omit entirely._
+
 ### Problem
 
-<Detailed description of the problem being solved>
-
-### Root Cause
-
-<For bug fixes: explain why the bug occurred>
+<Concise description of the problem being solved>
 
 ### Solution
 
-<Explain the approach taken and why it works>
+<Brief explanation of the approach taken>
 
 ### Testing
 
-<Commands run, test results, manual testing steps>
-
-### Files Changed
-
-<List of modified files with brief description of changes>
+_Optional: Include only if testing was complex or requires special documentation_
 
 ### Screenshots
 
-<For UI changes: BEFORE and AFTER screenshots>
+_Only for UI changes: Include BEFORE and AFTER screenshots_
 ```
+
+**CI Validation Requirements:**
+
+The PR description MUST include:
+
+1. **Quality Assurance section** with checklist structure shown above (CI validates this format)
+2. **Issues resolved by this PR** with at least one issue in checkbox format (CI requires minimum one item)
+3. Check either YES or NO for remote testing (mark with `[x]` and provide URL or reason)
 
 ### PR Title Guidelines - CONVENTIONAL COMMITS
 
@@ -672,7 +904,7 @@ _Note: If no issue provided, use "[x] [DVN-0000]" to satisfy CI checks_
 
 ✅ **CORRECT:**
 
-- `fix(ui-react): resolve Label test failure with jsdom 28.1.0`
+- `fix(ui-react): resolve Label test failure with jsdom 28`
 - `docs: update CLAUDE.md with accurate build process`
 - `feat(sdk-js): add retry logic for failed API requests`
 - `refactor(auth): extract token refresh logic to hook`
@@ -777,22 +1009,46 @@ _Note: If no issue provided, use "[x] [DVN-0000]" to satisfy CI checks_
 
 ## Migration Notes - ACTIVE MIGRATIONS
 
-### Next.js App Router Migration (In Progress)
+### TanStack Router Migration (In Progress)
 
 **Current status:**
 
-- Legacy pages in `/pages` being gradually migrated to `/src/app`
-- Use Next.js router (`useRouter` from `next/navigation`) for NEW pages
-- Update `migratedPaths.ts` when migrating routes
-- Catch-all route (`app/[[...slug]]`) handles legacy routing delegation
+- Migrating resource CRUD routes from Reach Router (`src/pages/`) to TanStack Router (`src/app/(client-router)/_routes/`)
+- Completed migrations: Roles, Teams (partial), Projects, Personal Access Tokens
+- File-based routing with automatic route generation
+- Type-safe parameters and navigation
 
-**When migrating a route:**
+**When migrating a resource route:**
 
-1. Create new page in `/src/app/[route]/page.tsx`
-2. Move component logic from `/pages` to new location
-3. Update imports to use Next.js router
-4. Add path to `migratedPaths.ts`
-5. Test thoroughly (both new route and legacy fallback)
+1. **Follow standardized naming conventions** (see Routing section above)
+2. **Create route files** in `src/app/(client-router)/_routes/projects/$projectId/{resource}/`
+   - List route: `index.tsx`
+   - Add route: `add/index.tsx` + `add/-components/Form/index.tsx` (exports `{Resource}Form`)
+   - Details route: `$resourceId/index.tsx` + `$resourceId/-components/Details.tsx`
+   - Edit route: `$resourceId/edit/index.tsx` + re-export Form from add route
+3. **Generate route tree:** `bun run tan:generate-routes`
+4. **Update imports:**
+   - Replace `@reach/router` with `@tanstack/react-router`
+   - Use `Redirect` from `src/utils/router-redirect` (NOT from TanStack Router)
+   - Use `window.location.search` for query string parsing
+5. **Key patterns to follow:**
+   - Always pass `projectId` to `useIsProjectOwner(projectId)`
+   - Use `useParams({ from: '/exact/route/path/' })` for type safety
+   - Detect add vs edit mode with `location.pathname.includes('/edit')`
+   - Share Form component between add and edit routes
+6. **Test thoroughly:**
+   - List, add, details, edit routes all work
+   - Navigation flows (buttons, breadcrumbs, back/forward)
+   - Permission guards and redirects
+   - Form submission and error handling
+7. **Clean up:**
+   - Remove routes from legacy router config (`src/app/components/Router/index.js`)
+   - Delete old page components from `src/pages/{Resource}/`
+
+**Reference implementations:**
+
+- **Roles routes** (follows all standards): `src/app/(client-router)/_routes/projects/$projectId/roles/`
+- **Migration plan**: Full step-by-step guide in `/__obsidian-vaults/Devopness/product/agents plans/Plan web app TanStack migration.md`
 
 ### UI Component Migration (In Progress)
 
