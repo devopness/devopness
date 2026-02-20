@@ -69,7 +69,7 @@ function ProjectForm() {
   const navigateToTheProject = (projectId: number) => {
     navigate({
       to: '/projects/$projectId',
-      params: { projectId: projectId.toString() },
+      params: { projectId },
     })
   }
 

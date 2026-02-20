@@ -7,7 +7,6 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
-import int from 'src/utils/int'
 
 import { FormStep } from './FormStep'
 import { TokenReveal } from './TokenReveal'
@@ -39,7 +38,7 @@ function ApiTokenForm() {
     reValidateMode: 'onChange',
   })
 
-  const { create, isMutating: submitting } = useProjectAPIToken(int(projectId))
+  const { create, isMutating: submitting } = useProjectAPIToken(projectId)
 
   const onSubmit = (token: ApiTokenFormProps) => {
     const tokenCreate = {

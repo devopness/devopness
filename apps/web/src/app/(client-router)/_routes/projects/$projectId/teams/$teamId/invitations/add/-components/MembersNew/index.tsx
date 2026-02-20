@@ -12,7 +12,6 @@ import { parseApiError } from 'src/hooks/useFormError'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
-import int from 'src/utils/int'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
@@ -38,7 +37,7 @@ function NewMember() {
 
   const { notifySuccess } = useNotifications()
   const navigate = useNavigate()
-  const { invitation, isSendingInvitation, mutate } = useTeam(Number(teamId))
+  const { invitation, isSendingInvitation, mutate } = useTeam(teamId)
 
   const [
     formError,
@@ -58,12 +57,9 @@ function NewMember() {
     },
   ]
 
-  const { data: project, isLoading: isLoadingProject } = useProject(
-    int(projectId),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { data: project, isLoading: isLoadingProject } = useProject(projectId, {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })
@@ -93,7 +89,7 @@ function NewMember() {
     newInvitation
   ) => {
     await invitation(
-      Number(teamId),
+      teamId,
       newInvitation,
       ({ data }) => {
         if (newInvitation.type === 'public') {

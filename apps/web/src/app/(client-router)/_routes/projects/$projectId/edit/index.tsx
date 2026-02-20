@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import int from 'src/utils/int'
+import { parseParams } from 'src/constants/params'
 
 import ProjectEdit from './-components/ProjectEdit'
 
@@ -16,10 +16,13 @@ const headMetadata = {
 export const Route = createFileRoute('/projects/$projectId/edit/')({
   component: RouteComponent,
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })
 
 function RouteComponent() {
   const { projectId } = Route.useParams()
 
-  return <ProjectEdit projectId={int(projectId) as number} />
+  return <ProjectEdit projectId={projectId} />
 }

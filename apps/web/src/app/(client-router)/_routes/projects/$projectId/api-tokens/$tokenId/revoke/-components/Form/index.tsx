@@ -7,7 +7,6 @@ import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
-import int from 'src/utils/int'
 
 import { FormStep } from './FormStep'
 
@@ -37,7 +36,7 @@ function ApiTokenRevokeForm() {
     data: token,
     revoke,
     isMutating: submitting,
-  } = useProjectAPIToken(int(projectId), tokenId)
+  } = useProjectAPIToken(projectId, tokenId)
 
   if (!token && !projectId) {
     return <LoadStarship />

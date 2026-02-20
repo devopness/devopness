@@ -11,7 +11,6 @@ import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
-import int from 'src/utils/int'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
@@ -36,12 +35,9 @@ function EditTeam() {
     field: string
     apiMessage: string
   }>(null)
-  const { data: project, isLoading: isLoadingProject } = useProject(
-    int(projectId),
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { data: project, isLoading: isLoadingProject } = useProject(projectId, {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })
@@ -68,7 +64,7 @@ function EditTeam() {
     isUpdating,
     isValidating,
     mutate,
-  } = useTeam(int(teamId), {
+  } = useTeam(teamId, {
     revalidateOnFocus: false,
   })
   const [
@@ -90,7 +86,7 @@ function EditTeam() {
   const onSubmit = async ({ name }: onSubmitProps) => {
     await update(
       {
-        teamId: int(teamId) as number,
+        teamId: teamId,
         name,
       },
       () => {

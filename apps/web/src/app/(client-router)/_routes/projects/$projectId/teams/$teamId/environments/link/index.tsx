@@ -1,5 +1,6 @@
 import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { LinkTeamToEnvironment } from './-components/Link'
@@ -27,4 +28,7 @@ export const Route = createFileRoute(
     return <LinkTeamToEnvironment />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

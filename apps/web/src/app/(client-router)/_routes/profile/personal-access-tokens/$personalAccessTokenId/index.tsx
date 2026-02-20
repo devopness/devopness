@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 
 import { Details } from './-components/Details'
 
@@ -19,4 +20,7 @@ export const Route = createFileRoute(
     return <Details />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

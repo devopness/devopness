@@ -9,15 +9,14 @@ import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
 import { useEnvironment } from 'src/services/hooks/environment'
-import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { DetailsStepFormData as FormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
 
 interface EnvironmentFormProps {
-  projectId: string
-  environmentId?: string
+  projectId: number
+  environmentId?: number
   mode: 'add' | 'edit'
 }
 
@@ -27,9 +26,6 @@ function EnvironmentForm({
   mode,
 }: EnvironmentFormProps) {
   const navigate = useNavigate()
-
-  const projectIdInt = int(projectId)
-  const environmentIdInt = environmentId ? int(environmentId) : undefined
 
   const isEditRoute = mode === 'edit'
 
@@ -44,7 +40,7 @@ function EnvironmentForm({
     update,
     isLoading: isLoadingEnvironment,
     isMutating,
-  } = useEnvironment(environmentIdInt)
+  } = useEnvironment(environmentId)
   const useFormMethods = useForm<FormData>()
   const [
     persistedProjectOnboarding,
@@ -60,8 +56,8 @@ function EnvironmentForm({
     submitHandler(
       {
         ...data,
-        projectId: projectIdInt,
-        id: environmentIdInt,
+        projectId: projectId,
+        id: environmentId,
         type: data.type.value as SdkModels.EnvironmentType,
       },
       ({ data }) => {
@@ -69,7 +65,7 @@ function EnvironmentForm({
           operation: isEditRoute ? 'update' : 'create',
           name: 'environment',
           provider_name: 'Devopness',
-          id: environmentIdInt,
+          id: environmentId,
         })
         triggerNotification({
           resourceType: 'environment',
@@ -88,7 +84,7 @@ function EnvironmentForm({
         } else if (isDefined(data?.id)) {
           navigate({
             to: '/projects/$projectId/environments/$environmentId',
-            params: { projectId, environmentId: String(data.id) },
+            params: { projectId, environmentId: data.id },
           })
         } else {
           navigate({

@@ -11,12 +11,11 @@ import { parseApiError } from 'src/hooks/useFormError'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
-import int from 'src/utils/int'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
 interface NewTeamFormProps {
-  projectId: string
+  projectId: number
 }
 
 function NewTeamForm({ projectId }: NewTeamFormProps) {
@@ -30,14 +29,9 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
     setFormError,
   ] = useState<string | null>(null)
 
-  const projectIdInt = int(projectId)
-
-  const { data: project, isLoading: isLoadingProject } = useProject(
-    projectIdInt,
-    {
-      revalidateOnFocus: true,
-    }
-  )
+  const { data: project, isLoading: isLoadingProject } = useProject(projectId, {
+    revalidateOnFocus: true,
+  })
   const { profile, isLoading: isLoadingProfile } = useProfile({
     revalidateOnFocus: true,
   })
@@ -71,7 +65,7 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
 
     await create(
       {
-        projectId: int(projectId) as number,
+        projectId: projectId,
         team: newTeam,
       },
       ({ data }) => {
@@ -87,7 +81,7 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
 
         navigate({
           to: '/projects/$projectId/teams/$teamId',
-          params: { projectId, teamId: String(data.id) },
+          params: { projectId, teamId: data.id },
         })
       },
       (error: any) => {

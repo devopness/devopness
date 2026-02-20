@@ -1,5 +1,6 @@
 import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { ApiTokenDetails } from './-components/Details'
@@ -27,4 +28,7 @@ export const Route = createFileRoute(
     return <ApiTokenDetails />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 
 import { ApiTokensSummary } from './-components/ApiTokensSummary'
 
@@ -15,4 +16,7 @@ const headMetadata = {
 export const Route = createFileRoute('/projects/$projectId/api-tokens/')({
   component: () => <ApiTokensSummary />,
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

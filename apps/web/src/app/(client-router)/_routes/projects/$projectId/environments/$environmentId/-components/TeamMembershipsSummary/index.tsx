@@ -6,7 +6,6 @@ import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMemberships } from 'src/services/hooks/teams'
-import int from 'src/utils/int'
 
 import { EmptyTeamMembershipsPage } from './EmptyPage'
 
@@ -27,7 +26,7 @@ function TeamMembershipsSummary() {
     isLoading,
     pageCount,
   } = useTeamMemberships({
-    environmentId: int(environmentId),
+    environmentId: environmentId,
     page: currentPage,
     options: {
       onSuccess: ({ pageCount }) => setPageCount(pageCount),
@@ -100,7 +99,7 @@ function TeamMembershipsSummary() {
         if (action === 'unlink') {
           navigate({
             to: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink',
-            params: { projectId, environmentId, teamId: String(row.id) },
+            params: { projectId, environmentId, teamId: Number(row.id) },
           })
         }
         if (action === 'link') {

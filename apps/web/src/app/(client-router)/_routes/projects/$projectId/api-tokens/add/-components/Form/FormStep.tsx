@@ -4,7 +4,6 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import Select from 'src/components/Forms/Select'
 import { useRoles } from 'src/services/hooks/roles'
-import int from 'src/utils/int'
 import {
   ApiTokenExpirationInterval,
   formatAPITokenExpirationLabel,
@@ -36,7 +35,7 @@ function FormStep() {
   const { register, errors, control } = useFormContext<FormValues>()
 
   const { data: roles } = useRoles({
-    projectId: int(projectId),
+    projectId: projectId,
   })
 
   // Watch the role field for changes

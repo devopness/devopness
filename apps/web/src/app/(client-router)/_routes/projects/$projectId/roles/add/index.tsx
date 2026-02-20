@@ -1,5 +1,6 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
 import LoadingForm from 'src/components/Forms/Loading'
+import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { RoleForm } from '../-components/RoleForm'
@@ -33,4 +34,7 @@ export const Route = createFileRoute('/projects/$projectId/roles/add/')({
     )
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

@@ -8,7 +8,6 @@ import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { useEnvironment } from 'src/services/hooks/environments'
-import int from 'src/utils/int'
 
 import { ButtonsGrid } from './index.styled'
 
@@ -28,12 +27,12 @@ function EnvironmentUnarchiveForm() {
     unarchive,
     isUnarchiving,
     mutate,
-  } = useEnvironment(int(environmentId))
+  } = useEnvironment(environmentId)
   const environmentName = environment?.name ?? 'Environment'
 
   const onSubmit: SubmitHandler<UnarchiveFormFields> = async () => {
     await unarchive(
-      int(environment?.id),
+      environment?.id,
       () => {
         triggerNotification({
           resourceType: 'environment',

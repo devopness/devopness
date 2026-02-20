@@ -7,13 +7,11 @@ import type {
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { formatTextToSingular } from 'src/helpers/format'
 import { useIsOverflowing } from 'src/hooks/useIsOverflowing'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { CamelCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
@@ -47,7 +45,7 @@ type CardContentProps = {
   /**
    * The ID of the parent resource (project, environment, etc.)
    */
-  parentResourceId: RouteParams['projectId'] | RouteParams['environmentId']
+  parentResourceId: number | string
   /**
    * The Card content resource type plural
    */
@@ -68,6 +66,11 @@ function CardContent({
   parentResourceId,
   resourceTypePlural,
 }: CardContentProps) {
+  const parentResourceIdNumber =
+    typeof parentResourceId === 'string'
+      ? Number(parentResourceId)
+      : parentResourceId
+
   const {
     data,
     isLoading: isLoadingResources,
@@ -75,8 +78,8 @@ function CardContent({
   } = useResourceList({
     resourceType: resourceTypePlural,
     page: 1,
-    projectId: int(parentResourceId),
-    environmentId: int(parentResourceId),
+    projectId: parentResourceIdNumber,
+    environmentId: parentResourceIdNumber,
   })[resourceTypePlural]
 
   const resourceTypePluralHumanReadable = camelCase(

@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import LoadingForm from 'src/components/Forms/Loading'
+import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { ApiTokenForm } from './-components/Form'
@@ -25,4 +26,7 @@ export const Route = createFileRoute('/projects/$projectId/api-tokens/add/')({
     return <ApiTokenForm />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

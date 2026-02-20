@@ -6,7 +6,6 @@ import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useTeam } from 'src/services/hooks/team'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -16,7 +15,7 @@ import { MembersSummary } from '../../-components/MembersSummary'
 
 function TeamDetails() {
   const { teamId } = useParams({ from: '/projects/$projectId/teams/$teamId/' })
-  const { data: team, isLoading } = useTeam(int(teamId))
+  const { data: team, isLoading } = useTeam(teamId)
 
   const formatDetailsToComponent = (team: SdkModels.Team | undefined) => {
     const detailsToComponent: Details[] = [

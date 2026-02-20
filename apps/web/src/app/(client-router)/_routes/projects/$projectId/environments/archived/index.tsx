@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
+import { parseParams } from 'src/constants/params'
 
 const headMetadata = {
   meta: [
@@ -18,4 +19,7 @@ export const Route = createFileRoute(
     return <ResourcesSummary resourceType="environments" />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

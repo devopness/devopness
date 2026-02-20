@@ -5,7 +5,6 @@ import { Container, Steppers, Text } from 'src/components/Forms'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
-import int from 'src/utils/int'
 
 type UnlinkTeamMembershipFormData = Record<string, never>
 
@@ -15,7 +14,7 @@ function EnvironmentTeamUnlinkForm() {
     from: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/',
   })
   const { triggerNotification } = useNotifications()
-  const { data: team, unlinkTeam, isUnlinking } = useTeam(int(teamId))
+  const { data: team, unlinkTeam, isUnlinking } = useTeam(teamId)
   const useFormMethods = useForm<UnlinkTeamMembershipFormData>({
     mode: 'onBlur',
   })
@@ -27,8 +26,8 @@ function EnvironmentTeamUnlinkForm() {
 
   const onSubmit = () => {
     const unlinkTeamData = {
-      environmentId: int(environmentId) as number,
-      resourceId: int(teamId) as number,
+      environmentId: environmentId,
+      resourceId: teamId,
     }
 
     const onSuccess: Parameters<typeof unlinkTeam>[1] = () => {

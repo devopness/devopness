@@ -61,7 +61,7 @@ function RouteComponent() {
     onClick: () =>
       navigate({
         to: '/projects/$projectId',
-        params: { projectId: String(project.id) },
+        params: { projectId: project.id },
       }),
     useDynamicColor: true,
   }))

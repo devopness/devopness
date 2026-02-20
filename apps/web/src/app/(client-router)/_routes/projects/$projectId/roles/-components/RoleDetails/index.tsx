@@ -5,12 +5,11 @@ import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import useRole from 'src/services/hooks/role'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 function RoleDetails() {
   const { roleId } = useParams({ from: '/projects/$projectId/roles/$roleId/' })
-  const { data: role, isLoading: isLoadingRole } = useRole(int(roleId))
+  const { data: role, isLoading: isLoadingRole } = useRole(roleId)
   const { data: staticPermissions, isLoading: isLoadingPermissions } =
     useStaticPermissions()
 

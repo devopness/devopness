@@ -16,7 +16,6 @@ import {
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import { useEnvironment } from 'src/services/hooks/environments'
-import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -33,7 +32,7 @@ function EnvironmentResources() {
     isLoading,
     isError,
   } = useBreadcrumbState(
-    useEnvironment(int(environmentId), {
+    useEnvironment(environmentId, {
       revalidateOnFocus: true,
       revalidateIfStale: true,
     })
@@ -47,14 +46,7 @@ function EnvironmentResources() {
   }
 
   const pathToProjectEnvironment = useMemo(
-    () =>
-      joinPaths([
-        '/',
-        'projects',
-        projectId as ':projectId',
-        'environments',
-        environmentId as ':environmentId',
-      ]),
+    () => `/projects/${projectId}/environments/${environmentId}` as '/',
     [
       projectId,
       environmentId,

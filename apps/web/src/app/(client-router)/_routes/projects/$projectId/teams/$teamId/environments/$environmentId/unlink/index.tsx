@@ -1,6 +1,7 @@
 import { useAuth } from '@clerk/clerk-react'
 import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 
 import { UnlinkTeamFromEnvironment } from './-components/Unlink'
 
@@ -27,4 +28,7 @@ export const Route = createFileRoute(
     return <UnlinkTeamFromEnvironment />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

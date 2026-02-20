@@ -1,5 +1,6 @@
 import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { EnvironmentResources } from './-components/Resources'
@@ -19,6 +20,9 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })
 
 function RouteComponent() {

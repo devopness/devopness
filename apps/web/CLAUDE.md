@@ -290,8 +290,11 @@ src/app/(client-router)/_routes/projects/$projectId/
 
 **Route Entry Point Pattern:**
 
+**CRITICAL: ALL routes with parameters MUST use `parseParams` for validation.**
+
 ```typescript
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 import LoadingForm from 'src/components/Forms/Loading'
 import { RoleForm } from './-components/Form'
@@ -305,8 +308,29 @@ export const Route = createFileRoute('/projects/$projectId/roles/add/')({
   head: () => ({
     meta: [{ title: 'Add Role - Devopness' }],
   }),
+  params: {
+    parse: parseParams, // ✅ MANDATORY: Always include this for routes with params
+  },
 })
 ```
+
+**Why `parseParams` is required:**
+
+- ✅ Runtime validation of all route parameters (projectId, roleId, tokenId, etc.)
+- ✅ Automatic type coercion (string "123" → number 123)
+- ✅ Consistent 404 error handling for invalid params
+- ✅ Type-safe parameter access in components
+- ✅ Single source of truth for validation rules
+
+**Supported parameter types:**
+
+| Parameter Type  | Example Params                                     | Validation                         |
+| --------------- | -------------------------------------------------- | ---------------------------------- |
+| **Numeric IDs** | `projectId`, `environmentId`, `roleId`, `teamId`   | Positive integers only             |
+| **UUIDs**       | `tokenId`, `personalAccessTokenId`, `invitationId` | Valid UUID v4 format               |
+| **URL Slugs**   | `urlSlug`                                          | Alphanumeric + hyphens, min 1 char |
+
+See `src/constants/params.ts` for all supported parameters and their validators.
 
 **Component Pattern (Shared Form for Add + Edit):**
 
@@ -316,12 +340,18 @@ export const Route = createFileRoute('/projects/$projectId/roles/add/')({
 // Route entry points extract params and pass as props:
 
 // add/index.tsx
+import { parseParams } from 'src/constants/params'
+
 export const Route = createFileRoute('/projects/$projectId/environments/add/')({
   component: () => {
     const { projectId } = useParams({
       from: '/projects/$projectId/environments/add/',
     })
+    // projectId is already a number (validated by parseParams)
     return <EnvironmentForm projectId={projectId} mode="add" />
+  },
+  params: {
+    parse: parseParams, // ✅ MANDATORY
   },
 })
 
@@ -331,6 +361,7 @@ export const Route = createFileRoute('/projects/$projectId/environments/$environ
     const { projectId, environmentId } = useParams({
       from: '/projects/$projectId/environments/$environmentId/edit/',
     })
+    // Both params are already numbers (validated by parseParams)
     return (
       <EnvironmentForm
         projectId={projectId}
@@ -339,20 +370,22 @@ export const Route = createFileRoute('/projects/$projectId/environments/$environ
       />
     )
   },
+  params: {
+    parse: parseParams, // ✅ MANDATORY
+  },
 })
 
 // Shared form component receives props:
 interface EnvironmentFormProps {
-  projectId: string
-  environmentId?: string
+  projectId: number  // ✅ Number type (no longer string)
+  environmentId?: number  // ✅ Number type (no longer string)
   mode: 'add' | 'edit'
 }
 
 function EnvironmentForm({ projectId, environmentId, mode }: EnvironmentFormProps) {
   const navigate = useNavigate()
 
-  const projectIdInt = int(projectId)
-  const environmentIdInt = environmentId ? int(environmentId) : undefined
+  // ✅ No int() conversions needed - params are already numbers!
   const isEditRoute = mode === 'edit'
 
   // Use typed navigation with params from props
@@ -377,17 +410,27 @@ export { EnvironmentForm }
 
 **Parameter Access (Type-Safe):**
 
+**CRITICAL: Parameters are automatically validated and typed when using `parseParams`.**
+
 ```typescript
-// ✅ CORRECT - always use 'from' parameter:
-const params = useParams({
+// ✅ CORRECT - params are already typed correctly:
+const { projectId, roleId } = useParams({
   from: '/projects/$projectId/roles/$roleId/',
 })
-const projectId = int(params.projectId)
-const roleId = int(params.roleId)
+// projectId and roleId are numbers (validated by parseParams)
+// No int() conversion needed!
 
-// ❌ WRONG - no type safety:
+// ❌ WRONG - no type safety, no validation:
 const params = useParams()
+const projectId = int(params.projectId) // Don't do this anymore
 ```
+
+**Benefits of parseParams:**
+
+- Parameters are automatically coerced to correct types (string "123" → number 123)
+- Invalid params trigger 404 (no crashes)
+- No manual `int()` conversions needed
+- Type-safe navigation
 
 **Navigation Pattern:**
 
@@ -767,6 +810,50 @@ const path = joinPaths([
   '../',
 ])
 ```
+
+**Gotcha 4: Missing parseParams in Route Definition**
+
+**Problem:** Parameters are strings instead of numbers, manual `int()` conversions needed, or invalid params don't trigger 404.
+
+**Cause:** Forgot to add `params: { parse: parseParams }` to route definition.
+
+```typescript
+// ✅ CORRECT - with validation:
+import { parseParams } from 'src/constants/params'
+
+// ❌ WRONG - no validation:
+export const Route = createFileRoute('/projects/$projectId/roles/$roleId/')({
+  component: () => {
+    const { projectId, roleId } = useParams({
+      from: '/projects/$projectId/roles/$roleId/',
+    })
+    // projectId and roleId are strings, need int() conversion
+    const projectIdInt = int(projectId) // ❌ Manual conversion needed
+    const roleIdInt = int(roleId) // ❌ Manual conversion needed
+    // ...
+  },
+})
+
+export const Route = createFileRoute('/projects/$projectId/roles/$roleId/')({
+  component: () => {
+    const { projectId, roleId } = useParams({
+      from: '/projects/$projectId/roles/$roleId/',
+    })
+    // projectId and roleId are numbers (validated and coerced)
+    // No int() conversion needed! ✅
+  },
+  params: {
+    parse: parseParams, // ✅ MANDATORY for routes with params
+  },
+})
+```
+
+**Benefits of using parseParams:**
+
+- ✅ Automatic type coercion (string "123" → number 123)
+- ✅ Runtime validation (invalid params → 404)
+- ✅ Type safety (params are correctly typed)
+- ✅ No manual conversions needed
 
 ### Component Patterns - MANDATORY CONVENTIONS
 

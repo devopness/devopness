@@ -13,7 +13,6 @@ import {
 } from 'src/constants/invitation'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamInvitations } from 'src/services/hooks/teams'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -74,7 +73,7 @@ function InvitationsSummary() {
     isLoading,
     pageCount,
   } = useTeamInvitations({
-    teamId: int(teamId),
+    teamId: teamId,
     page: currentPage ?? undefined,
     options: {
       onSuccess: ({ pageCount }) => {

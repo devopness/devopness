@@ -53,12 +53,12 @@ function LinkTeamToEnvironment() {
     isLoading,
     error,
   } = useEnvironments({
-    projectId: int(projectId),
+    projectId: projectId,
   })
 
   const { linkTeam } = useTeamMemberships()
   const { data: roles } = useRoles({
-    projectId: int(projectId),
+    projectId: projectId,
   })
 
   const [
@@ -85,7 +85,7 @@ function LinkTeamToEnvironment() {
   const onSubmit = (data: FormData): void => {
     linkTeam(
       {
-        teamId: int(teamId) as number,
+        teamId: teamId,
         environmentId: int(data.environment_id.value) as number,
         roleId: int(data.role_id.value) as number,
       },

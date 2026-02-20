@@ -10,7 +10,6 @@ import useFormError, { parseApiError } from 'src/hooks/useFormError'
 import { useRoles } from 'src/services/hooks/roles'
 import { useTeams } from 'src/services/hooks/teamList'
 import useTeamMemberships from 'src/services/hooks/teamMembershipList'
-import int from 'src/utils/int'
 
 import { CancelButton, ConfirmButton, GridButtons } from './index.styled'
 
@@ -49,11 +48,11 @@ function EnvironmentTeamLinkForm() {
     isLoading,
     error,
   } = useTeams({
-    projectId: int(projectId),
+    projectId: projectId,
   })
   const { linkTeam } = useTeamMemberships()
   const { data: roles } = useRoles({
-    projectId: int(projectId),
+    projectId: projectId,
   })
   const [
     formErrors,
@@ -77,7 +76,7 @@ function EnvironmentTeamLinkForm() {
   const onSubmit = (data: FormData): void => {
     linkTeam(
       {
-        environmentId: int(environmentId) as number,
+        environmentId: environmentId,
         teamId: data.team_id.value as number,
         roleId: data.role_id.value as number,
       },

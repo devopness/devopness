@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
+import { parseParams } from 'src/constants/params'
 
 const headMetadata = {
   meta: [
@@ -16,4 +17,7 @@ export const Route = createFileRoute('/projects/$projectId/teams/')({
     return <ResourcesSummary resourceType="teams" />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

@@ -18,7 +18,6 @@ import usePagination from 'src/hooks/usePagination'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { useEnvironment } from 'src/services/hooks/environments'
 import { useServers } from 'src/services/hooks/servers'
-import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -53,9 +52,9 @@ function EnvironmentArchiveForm() {
     mutate,
     isError,
     isLoading,
-  } = useEnvironment(int(environmentId))
+  } = useEnvironment(environmentId)
   const { data: servers, isLoading: isLoadingServers } = useServers({
-    environmentId: int(environmentId),
+    environmentId: environmentId,
     perPage: MAX_RESOURCES_PER_PAGE,
   })
   const environmentName = environment?.name ?? label.environment
@@ -98,7 +97,7 @@ function EnvironmentArchiveForm() {
     }
 
     await archive(
-      int(environment?.id),
+      environment?.id,
       () => {
         triggerNotification({
           resourceType: 'environment',

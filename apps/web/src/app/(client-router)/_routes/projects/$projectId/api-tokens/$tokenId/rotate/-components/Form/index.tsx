@@ -13,7 +13,6 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 import { TokenStatus } from '../../../../-components/TokenStatus'
@@ -50,7 +49,7 @@ function ApiTokenRotateForm() {
     data: token,
     rotate,
     isMutating: submitting,
-  } = useProjectAPIToken(int(projectId), tokenId)
+  } = useProjectAPIToken(projectId, tokenId)
 
   const onSubmit = (formToken: TokenFormProps) => {
     const rotateData = {

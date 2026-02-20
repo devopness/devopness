@@ -11,7 +11,6 @@ import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import usePagination from 'src/hooks/usePagination'
 import { useAuth } from 'src/services/clerk/auth'
 import { useProjectAPITokens } from 'src/services/hooks/projectsAPITokens'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 import { EmptyTokenState } from './EmptyTokenState'
@@ -35,7 +34,7 @@ function ApiTokensSummary() {
     isLoading,
     pageCount,
   } = useProjectAPITokens({
-    projectId: int(projectId),
+    projectId: projectId,
     page: currentPage,
     options: {
       onSuccess: ({ pageCount }) => {

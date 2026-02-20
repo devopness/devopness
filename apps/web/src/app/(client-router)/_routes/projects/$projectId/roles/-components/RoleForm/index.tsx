@@ -16,7 +16,6 @@ import { parseApiError } from 'src/hooks/useFormError'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import useRole from 'src/services/hooks/role'
-import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -29,16 +28,13 @@ import { ReviewStep } from './ReviewStep'
 type FormData = DetailsStepFormData & PermissionsStepFormData
 
 interface RoleFormProps {
-  projectId: string
-  roleId?: string
+  projectId: number
+  roleId?: number
   mode: 'add' | 'edit'
 }
 
 function RoleForm({ projectId, roleId, mode }: RoleFormProps) {
   const navigate = useNavigate()
-
-  const projectIdInt = int(projectId)
-  const roleIdInt = roleId ? int(roleId) : undefined
 
   const isEditRoute = mode === 'edit'
 
@@ -58,7 +54,7 @@ function RoleForm({ projectId, roleId, mode }: RoleFormProps) {
     data: role,
     isLoading: isLoadingRole,
     isMutating,
-  } = useRole(!isLoadingPermissions ? roleIdInt : undefined)
+  } = useRole(!isLoadingPermissions ? roleId : undefined)
 
   const [
     formError,
@@ -132,7 +128,7 @@ function RoleForm({ projectId, roleId, mode }: RoleFormProps) {
     useFormMethods,
   ])
   const { data: isProjectOwner, isLoading: isLoadingProjectOwner } =
-    useIsProjectOwner(projectIdInt)
+    useIsProjectOwner(projectId)
   const isLoading =
     isLoadingPermissions ||
     isLoadingProjectOwner ||
@@ -163,8 +159,8 @@ function RoleForm({ projectId, roleId, mode }: RoleFormProps) {
 
     mutateHandler(
       {
-        id: roleIdInt,
-        projectId: projectIdInt,
+        id: roleId,
+        projectId: projectId,
         name,
         permissions,
         description: description?.length ? description : undefined,
@@ -183,7 +179,7 @@ function RoleForm({ projectId, roleId, mode }: RoleFormProps) {
         if (isDefined(data?.id)) {
           navigate({
             to: '/projects/$projectId/roles/$roleId',
-            params: { projectId, roleId: String(data.id) },
+            params: { projectId, roleId: data.id },
           })
           return
         }

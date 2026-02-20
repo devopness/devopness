@@ -7,7 +7,6 @@ import ProjectHeader from 'src/components/Projects/Header'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useProject from 'src/services/hooks/project'
-import int from 'src/utils/int'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
@@ -31,7 +30,7 @@ function EditProjects({ projectId }: EditProjectsProps) {
     modify,
     isUpdating,
     isValidating,
-  } = useProject(int(projectId), {
+  } = useProject(projectId, {
     revalidateOnFocus: false,
   })
   const { triggerNotification } = useNotifications()

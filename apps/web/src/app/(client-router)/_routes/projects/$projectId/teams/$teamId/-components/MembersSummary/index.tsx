@@ -7,7 +7,6 @@ import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMembers } from 'src/services/hooks/teams'
-import int from 'src/utils/int'
 
 import { EmptyTeamMembersPage } from '../EmptyTeamMembersPage'
 
@@ -27,7 +26,7 @@ function MembersSummary() {
     isLoading,
     pageCount,
   } = useTeamMembers({
-    teamId: int(teamId),
+    teamId: teamId,
     page: currentPage ?? undefined,
     options: {
       onSuccess: ({ pageCount }) => {

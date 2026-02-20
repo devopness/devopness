@@ -5,7 +5,6 @@ import NavigationLink from 'src/components/NavigationLink'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 import { TokenStatus } from '../../-components/TokenStatus'
@@ -15,7 +14,7 @@ function ApiTokenDetails() {
     from: '/projects/$projectId/api-tokens/$tokenId/',
   })
 
-  const { data: token, isLoading } = useProjectAPIToken(int(projectId), tokenId)
+  const { data: token, isLoading } = useProjectAPIToken(projectId, tokenId)
 
   const tokenDetails = useMemo(() => {
     if (!token) {

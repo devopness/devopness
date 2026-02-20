@@ -1,6 +1,7 @@
 import { ResourcesSummary } from '@components/ResourcesSummary'
 import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
+import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
 const headMetadata = {
@@ -24,4 +25,7 @@ export const Route = createFileRoute('/projects/$projectId/roles/')({
     return <ResourcesSummary resourceType="roles" />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

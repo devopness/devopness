@@ -13,7 +13,6 @@ import {
 } from 'src/constants/resourceTypes'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useProject from 'src/services/hooks/project'
-import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 
@@ -24,12 +23,12 @@ function ProjectDashboard() {
     data: project,
     isLoading: isLoadingProject,
     isError: isErrorProject,
-  } = useProject(int(projectId))
+  } = useProject(projectId)
   const {
     data: isProjectOwner,
     isLoading: isLoadingIsProjectOwner,
     isError: isErrorIsProjectOwner,
-  } = useIsProjectOwner(int(projectId))
+  } = useIsProjectOwner(projectId)
   const basePath = pathname as '/projects/:projectId'
 
   const modulesData = useMemo(
