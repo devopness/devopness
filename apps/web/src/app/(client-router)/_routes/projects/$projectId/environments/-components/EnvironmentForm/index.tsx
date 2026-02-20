@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
@@ -15,23 +15,23 @@ import { isDefined } from 'src/utils/type-guards'
 import type { DetailsStepFormData as FormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
 
-function EnvironmentForm() {
-  const location = useLocation()
+interface EnvironmentFormProps {
+  projectId: string
+  environmentId?: string
+  mode: 'add' | 'edit'
+}
+
+function EnvironmentForm({
+  projectId,
+  environmentId,
+  mode,
+}: EnvironmentFormProps) {
   const navigate = useNavigate()
 
-  // Detect if this is an edit route based on the URL path
-  const isEditRoute = location.pathname.includes('/edit')
+  const projectIdInt = int(projectId)
+  const environmentIdInt = environmentId ? int(environmentId) : undefined
 
-  // Get parameters - use appropriate route definition based on context
-  const params = useParams({
-    from: isEditRoute
-      ? '/projects/$projectId/environments/$environmentId/edit/'
-      : '/projects/$projectId/environments/add/',
-  })
-
-  const projectId = int(params.projectId)
-  const environmentId =
-    'environmentId' in params ? int(params.environmentId) : undefined
+  const isEditRoute = mode === 'edit'
 
   const [
     formError,
@@ -44,7 +44,7 @@ function EnvironmentForm() {
     update,
     isLoading: isLoadingEnvironment,
     isMutating,
-  } = useEnvironment(environmentId)
+  } = useEnvironment(environmentIdInt)
   const useFormMethods = useForm<FormData>()
   const [
     persistedProjectOnboarding,
@@ -60,8 +60,8 @@ function EnvironmentForm() {
     submitHandler(
       {
         ...data,
-        projectId,
-        id: environmentId,
+        projectId: projectIdInt,
+        id: environmentIdInt,
         type: data.type.value as SdkModels.EnvironmentType,
       },
       ({ data }) => {
@@ -69,7 +69,7 @@ function EnvironmentForm() {
           operation: isEditRoute ? 'update' : 'create',
           name: 'environment',
           provider_name: 'Devopness',
-          id: environmentId,
+          id: environmentIdInt,
         })
         triggerNotification({
           resourceType: 'environment',
@@ -83,20 +83,17 @@ function EnvironmentForm() {
         if (isEditRoute) {
           navigate({
             to: '/projects/$projectId/environments',
-            params: { projectId: params.projectId },
+            params: { projectId },
           })
         } else if (isDefined(data?.id)) {
           navigate({
             to: '/projects/$projectId/environments/$environmentId',
-            params: {
-              projectId: params.projectId,
-              environmentId: String(data.id),
-            },
+            params: { projectId, environmentId: String(data.id) },
           })
         } else {
           navigate({
             to: '/projects/$projectId/environments',
-            params: { projectId: params.projectId },
+            params: { projectId },
           })
         }
       },
@@ -109,7 +106,7 @@ function EnvironmentForm() {
   const onCancel = () =>
     navigate({
       to: '/projects/$projectId/environments',
-      params: { projectId: params.projectId },
+      params: { projectId },
     })
 
   const steppers: StepperDataProps<FormData>[] = [

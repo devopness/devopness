@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useParams } from '@tanstack/react-router'
 import LoadingForm from 'src/components/Forms/Loading'
 import { useAuth } from 'src/services/clerk/auth'
 
@@ -17,12 +17,15 @@ const headMetadata = {
 export const Route = createFileRoute('/projects/$projectId/teams/add/')({
   component: () => {
     const { isLoaded } = useAuth()
+    const { projectId } = useParams({
+      from: '/projects/$projectId/teams/add/',
+    })
 
     if (!isLoaded) {
       return <LoadingForm />
     }
 
-    return <NewTeamForm />
+    return <NewTeamForm projectId={projectId} />
   },
   head: () => headMetadata,
 })

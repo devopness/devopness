@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import { Button, Dropdown, Link, Popover, Tooltip } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import { navigate } from '@reach/router'
+import type { NavigateFn } from '@tanstack/react-router'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
@@ -143,6 +143,10 @@ type SubMenuProps = {
    * Extended compatibility with Next.js App Router
    */
   usingLegacyWebapp: boolean
+  /**
+   * TanStack Router navigate function
+   */
+  navigate: NavigateFn
 } & SubmenuButtonsProps
 
 function GenericSubmenuButton({
@@ -379,9 +383,13 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 function ActionButtons({
   navigateUrl,
   styles,
+  navigate,
   ...navigateButtons
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> &
-  ActionButtonsProps & { styles?: React.CSSProperties }) {
+  ActionButtonsProps & {
+    styles?: React.CSSProperties
+    navigate?: NavigateFn
+  }) {
   const { resourceTypeHumanReadable, ...addProps } = navigateButtons.add ?? {}
 
   const normalizedPath = removeOwnerSlugFromPath(location.pathname)
@@ -457,11 +465,11 @@ function ActionButtons({
                   {
                     label: 'View previous actions',
                     brokenSequence: true,
+                    url: navigateUrl('actions'),
                     linkProps: {
                       hideExternalUrlIcon: true,
                       target: '_self' as const,
                     },
-                    onClick: () => navigate(navigateUrl('actions')),
                   },
                 ] satisfies DropdownOption[]
               }
@@ -496,9 +504,10 @@ function ActionButtons({
 function CrudButtons({
   navigateUrl,
   styles,
+  navigate,
   ...navigateButtons
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> &
-  CrudButtonsProps & { styles?: React.CSSProperties }) {
+  CrudButtonsProps & { styles?: React.CSSProperties; navigate: NavigateFn }) {
   return (
     <div
       style={{
@@ -548,7 +557,8 @@ function CrudButtons({
                     hideExternalUrlIcon: true,
                     target: '_self' as const,
                   },
-                  onClick: () => navigate(navigateUrl('archive')),
+                  onClick: () =>
+                    navigate({ to: navigateUrl('archive') as any }),
                 },
                 {
                   key: 'unarchive',
@@ -559,7 +569,8 @@ function CrudButtons({
                     hideExternalUrlIcon: true,
                     target: '_self' as const,
                   },
-                  onClick: () => navigate(navigateUrl('unarchive')),
+                  onClick: () =>
+                    navigate({ to: navigateUrl('unarchive') as any }),
                 },
               ] satisfies Array<
                 DropdownOption & {
@@ -601,16 +612,29 @@ function CrudButtons({
         color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
       />
-      <GenericSubmenuButton
-        label="revoke"
-        url={navigateUrl('revoke')}
-        {...navigateButtons.revoke}
-        noPadding
-        icon="delete"
-        buttonType="borderless"
-        color={getColor('red.500')}
-        iconSize={SUBMENU_ICON_SIZE}
-      />
+      {navigateButtons.revoke?.enable && (
+        <Tooltip title={navigateButtons.revoke?.errors?.message ?? ''}>
+          <WrapperDiv
+            cursor={
+              isDefined(navigateButtons.revoke?.errors) ? 'not-allowed' : 'auto'
+            }
+          >
+            <Button
+              noPadding
+              icon="delete"
+              buttonType="borderless"
+              color={getColor('red.500')}
+              iconSize={SUBMENU_ICON_SIZE}
+              onClick={() => navigate({ to: navigateUrl('revoke') as any })}
+              disabled={isDefined(navigateButtons.revoke?.errors)}
+              noPointerEvents={isDefined(navigateButtons.revoke?.errors)}
+              typeSize="medium"
+            >
+              revoke
+            </Button>
+          </WrapperDiv>
+        </Tooltip>
+      )}
     </div>
   )
 }
@@ -745,6 +769,7 @@ function SubMenu({
   helpCenter,
   helpLink,
   usingLegacyWebapp,
+  navigate,
   ...buttonGroupsProps
 }: SubMenuProps) {
   const [
@@ -752,7 +777,6 @@ function SubMenu({
     setAnchorEl,
   ] = React.useState<HTMLDivElement | null>(null)
   const anchorRef = React.useRef<HTMLDivElement>(null)
-  const navigate = useRouter().push
   const helpLinkWithoutQueryParams = helpLink.split('?')[0]
 
   const handleClick = () => {
@@ -835,7 +859,7 @@ function SubMenu({
           noMargin
           noIconMargin
           noPadding
-          onClick={() => navigate('/projects')}
+          onClick={() => navigate({ to: '/projects' })}
           color={getColor('purple.800')}
         />
       </ContainerIcon>
@@ -846,12 +870,14 @@ function SubMenu({
         handleClick={handleClick}
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
+        navigate={navigate}
         ref={anchorRef}
       />
       <MobileButton
         handleClick={handleClick}
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
+        navigate={navigate}
         ref={anchorRef}
       />
     </Container>

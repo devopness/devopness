@@ -2,7 +2,6 @@
 
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { BreadcrumbGenerator } from '.'
@@ -39,10 +38,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             typeAction: SubMenuButtonType.NavigationLink,
             url: isDefined(userUrls?.billing_management_url)
               ? userUrls?.billing_management_url
-              : joinPaths([
-                  location.pathname as '/profile/billing',
-                  'plans',
-                ]),
+              : '/profile/billing/plans',
             isExternalUrl: isDefined(userUrls?.billing_management_url)
               ? true
               : false,

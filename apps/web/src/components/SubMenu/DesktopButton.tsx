@@ -1,6 +1,7 @@
 import { forwardRef } from 'react'
 import { FlexContainer, Tooltip } from '@devopness/ui-react'
 import { Divider } from '@mui/material'
+import type { NavigateFn } from '@tanstack/react-router'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
@@ -13,6 +14,7 @@ type ButtonDesktopProps = {
   isShowActionsDivider: boolean
   isShowCrudDivider?: boolean
   handleClick: () => void
+  navigate: NavigateFn
 } & SubmenuButtonsProps
 
 export const DesktopButtons = forwardRef<HTMLDivElement, ButtonDesktopProps>(
@@ -22,6 +24,7 @@ export const DesktopButtons = forwardRef<HTMLDivElement, ButtonDesktopProps>(
       isShowActionsDivider,
       handleClick,
       isShowCrudDivider,
+      navigate,
       ...buttonGroupProps
     },
     ref
@@ -39,7 +42,10 @@ export const DesktopButtons = forwardRef<HTMLDivElement, ButtonDesktopProps>(
           }}
         />
       )}
-      <ActionButtons {...buttonGroupProps} />
+      <ActionButtons
+        {...buttonGroupProps}
+        navigate={navigate}
+      />
       {isShowCrudDivider && (
         <Divider
           orientation="vertical"
@@ -51,7 +57,10 @@ export const DesktopButtons = forwardRef<HTMLDivElement, ButtonDesktopProps>(
           }}
         />
       )}
-      <CrudButtons {...buttonGroupProps} />
+      <CrudButtons
+        {...buttonGroupProps}
+        navigate={navigate}
+      />
       <HelpButtonWrapper
         id="simple-popover"
         ref={ref}

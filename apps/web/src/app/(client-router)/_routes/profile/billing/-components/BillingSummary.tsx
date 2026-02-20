@@ -88,6 +88,7 @@ function SubscriptionDetails({
         key="plan_name"
         type="text"
         readOnly
+        onChange={() => {}}
       />
       <MultipleFieldWrapper>
         <FieldWrapper size={48}>
@@ -101,6 +102,7 @@ function SubscriptionDetails({
             key="subscription_plan"
             type="text"
             readOnly
+            onChange={() => {}}
           />
         </FieldWrapper>
         <FieldWrapper size={48}>
@@ -114,6 +116,7 @@ function SubscriptionDetails({
             key="subscription_plan"
             type="text"
             readOnly
+            onChange={() => {}}
             inputProps={{
               style: {
                 borderColor: getColor(
@@ -149,6 +152,7 @@ function SubscriptionDetails({
         key="subscription_plan"
         type="text"
         readOnly
+        onChange={() => {}}
       />
     </form>
   )

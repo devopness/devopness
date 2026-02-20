@@ -61,7 +61,10 @@ function ApiTokenRevokeForm() {
   }
 
   const navigateToTokens = () => {
-    navigate({ to: `/projects/${projectId}/api-tokens` })
+    navigate({
+      to: '/projects/$projectId/api-tokens',
+      params: { projectId },
+    })
   }
 
   const steppers: StepperDataProps<TokenFormProps>[] = [

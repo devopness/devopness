@@ -2,10 +2,12 @@ import { forwardRef } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
 import {
   AccordionExpand,
+  Button,
   FlexContainer,
   PopoverPopupState,
   Tooltip,
 } from '@devopness/ui-react'
+import type { NavigateFn } from '@tanstack/react-router'
 import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
@@ -23,15 +25,17 @@ import {
   ButtonsWrapperMobile,
   HelpButtonWrapper,
   PopoverContainerMobile,
+  WrapperDiv,
 } from './styled'
 
 type ButtonMobileProps = {
   navigateButtons: SubMenuProps['navigateButtons']
   handleClick: () => void
+  navigate: NavigateFn
 } & SubmenuButtonsProps
 
 export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
-  ({ navigateButtons, handleClick, ...buttonGroupProps }, ref) => {
+  ({ navigateButtons, handleClick, navigate, ...buttonGroupProps }, ref) => {
     const { navigateUrl } = buttonGroupProps
     const getIndividualNavigateButtons = (data?: SubMenuButtonProps[]) => {
       if (!data || !Array.isArray(data)) return []
@@ -204,20 +208,40 @@ export const MobileButton = forwardRef<HTMLDivElement, ButtonMobileProps>(
 
       if (crud.revoke?.enable) {
         buttons.push(
-          <GenericSubmenuButton
+          <Tooltip
             key="revoke"
-            label="Revoke"
-            url={navigateUrl('revoke')}
-            {...crud.revoke}
-            noPadding
-            icon="delete"
-            buttonType="borderless"
-            color={getColor('red.500')}
-            iconSize={18}
+            title={crud.revoke?.errors?.message ?? ''}
             style={{
-              justifyContent: 'start',
+              width: '100%',
+              display: 'flex',
             }}
-          />
+          >
+            <WrapperDiv
+              cursor={isDefined(crud.revoke?.errors) ? 'not-allowed' : 'auto'}
+              style={{
+                width: '100%',
+              }}
+            >
+              <Button
+                noPadding
+                icon="delete"
+                buttonType="borderless"
+                color={getColor('red.500')}
+                iconSize={18}
+                style={{
+                  justifyContent: 'start',
+                  width: '100%',
+                  display: 'flex',
+                }}
+                onClick={() => navigate({ to: navigateUrl('revoke') as any })}
+                disabled={isDefined(crud.revoke?.errors)}
+                noPointerEvents={isDefined(crud.revoke?.errors)}
+                typeSize="medium"
+              >
+                Revoke
+              </Button>
+            </WrapperDiv>
+          </Tooltip>
         )
       }
 

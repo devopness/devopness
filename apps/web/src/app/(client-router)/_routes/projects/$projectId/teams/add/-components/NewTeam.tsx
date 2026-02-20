@@ -1,35 +1,39 @@
 import { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert, Input, Label } from '@devopness/ui-react'
-import { useParams } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import { useForm } from 'react-hook-form'
 import { Button, Container, Text } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 
 import { CancelButton, ConfirmButton, GridButtons } from './styled'
 
-function NewTeamForm() {
-  const { projectId } = useParams({ from: '/projects/$projectId/teams/add/' })
+interface NewTeamFormProps {
+  projectId: string
+}
+
+function NewTeamForm({ projectId }: NewTeamFormProps) {
+  const navigate = useNavigate()
   const { register, formState, handleSubmit, setError } = useForm()
   const { triggerNotification } = useNotifications()
-  const { navigate, location } = useLocation()
-  const searchParams = queryString.parse(location.search)
+  const searchParams = queryString.parse(window.location.search)
   const { create, isCreating } = useTeam()
   const [
     formError,
     setFormError,
   ] = useState<string | null>(null)
+
+  const projectIdInt = int(projectId)
+
   const { data: project, isLoading: isLoadingProject } = useProject(
-    int(projectId),
+    projectIdInt,
     {
       revalidateOnFocus: true,
     }
@@ -41,7 +45,10 @@ function NewTeamForm() {
   useEffect(() => {
     if (profile && project) {
       if (profile.id !== project.created_by_user?.id) {
-        navigate(`/projects/${projectId}/environments/`)
+        navigate({
+          to: '/projects/$projectId/environments',
+          params: { projectId },
+        })
       }
     }
   }, [
@@ -51,7 +58,11 @@ function NewTeamForm() {
     projectId,
   ])
 
-  const backToTeamsList = () => navigate(`../`)
+  const backToTeamsList = () =>
+    navigate({
+      to: '/projects/$projectId/teams',
+      params: { projectId },
+    })
 
   const onSubmit = async ({ name }: Record<string, any>) => {
     const newTeam: SdkModels.TeamProjectCreate = {
@@ -70,17 +81,14 @@ function NewTeamForm() {
         })
 
         if (searchParams.returnTo) {
-          navigate(searchParams.returnTo as string)
+          navigate({ to: searchParams.returnTo as string })
           return
         }
 
-        navigate(
-          joinPaths([
-            location.pathname as '/projects/:id/teams/add',
-            '../',
-            String(data.id) as ':resourceId',
-          ])
-        )
+        navigate({
+          to: '/projects/$projectId/teams/$teamId',
+          params: { projectId, teamId: String(data.id) },
+        })
       },
       (error: any) => {
         if (error?.errors) {

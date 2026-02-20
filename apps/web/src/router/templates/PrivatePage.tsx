@@ -373,6 +373,7 @@ function PrivatePage({
               action as string
             )
           }}
+          navigate={navigate}
           helpLink={buildHelpLinkFromUrl()}
           helpCenter={{
             footer: process.env.NEXT_PUBLIC_PRODUCT_FRUITS_WORKSPACE_ID ? (

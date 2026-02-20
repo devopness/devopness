@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticPermissions } from '@hooks/static'
-import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { isEmpty } from 'lodash'
 import queryString from 'query-string'
 import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
@@ -17,7 +17,6 @@ import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import useRole from 'src/services/hooks/role'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -29,22 +28,19 @@ import { ReviewStep } from './ReviewStep'
 
 type FormData = DetailsStepFormData & PermissionsStepFormData
 
-function RoleForm() {
-  const location = useLocation()
+interface RoleFormProps {
+  projectId: string
+  roleId?: string
+  mode: 'add' | 'edit'
+}
+
+function RoleForm({ projectId, roleId, mode }: RoleFormProps) {
   const navigate = useNavigate()
 
-  // Detect if this is an edit route based on the URL path
-  const isEditRoute = location.pathname.includes('/edit')
+  const projectIdInt = int(projectId)
+  const roleIdInt = roleId ? int(roleId) : undefined
 
-  // Get parameters - use appropriate route definition based on context
-  const params = useParams({
-    from: isEditRoute
-      ? '/projects/$projectId/roles/$roleId/edit/'
-      : '/projects/$projectId/roles/add/',
-  })
-
-  const projectId = int(params.projectId)
-  const roleId = 'roleId' in params ? int(params.roleId) : undefined
+  const isEditRoute = mode === 'edit'
 
   const { triggerNotification } = useNotifications()
   const useFormMethods = useForm<FormData>({
@@ -62,7 +58,7 @@ function RoleForm() {
     data: role,
     isLoading: isLoadingRole,
     isMutating,
-  } = useRole(!isLoadingPermissions ? roleId : undefined)
+  } = useRole(!isLoadingPermissions ? roleIdInt : undefined)
 
   const [
     formError,
@@ -136,7 +132,7 @@ function RoleForm() {
     useFormMethods,
   ])
   const { data: isProjectOwner, isLoading: isLoadingProjectOwner } =
-    useIsProjectOwner(projectId)
+    useIsProjectOwner(projectIdInt)
   const isLoading =
     isLoadingPermissions ||
     isLoadingProjectOwner ||
@@ -145,11 +141,6 @@ function RoleForm() {
   const shouldRedirectUser = !isLoading && (isRolePredefined || !isProjectOwner)
 
   const searchParams = queryString.parse(window.location.search)
-
-  const pathToRedirect = joinPaths([
-    location.pathname as `${string}/${string}`,
-    '../',
-  ])
 
   const submitForm: SubmitHandler<FormData> = ({
     name,
@@ -172,8 +163,8 @@ function RoleForm() {
 
     mutateHandler(
       {
-        id: roleId,
-        projectId: projectId,
+        id: roleIdInt,
+        projectId: projectIdInt,
         name,
         permissions,
         description: description?.length ? description : undefined,
@@ -191,12 +182,16 @@ function RoleForm() {
 
         if (isDefined(data?.id)) {
           navigate({
-            to: `/projects/${projectId}/roles/${data.id}`,
+            to: '/projects/$projectId/roles/$roleId',
+            params: { projectId, roleId: String(data.id) },
           })
           return
         }
 
-        navigate({ to: pathToRedirect })
+        navigate({
+          to: '/projects/$projectId/roles',
+          params: { projectId },
+        })
       },
       (error) => {
         if (error?.errors) {
@@ -266,7 +261,10 @@ function RoleForm() {
   const onCancel = () =>
     searchParams.returnTo
       ? navigate({ to: searchParams.returnTo as string })
-      : navigate({ to: pathToRedirect })
+      : navigate({
+          to: '/projects/$projectId/roles',
+          params: { projectId },
+        })
 
   return (
     <>

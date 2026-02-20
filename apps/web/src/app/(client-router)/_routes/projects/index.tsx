@@ -58,7 +58,11 @@ function RouteComponent() {
     name: project.name,
     owner: project.created_by_user?.name ?? project.owner?.name,
     createdAt: project.created_at,
-    onClick: () => navigate({ to: `/projects/${project.id}` }),
+    onClick: () =>
+      navigate({
+        to: '/projects/$projectId',
+        params: { projectId: String(project.id) },
+      }),
     useDynamicColor: true,
   }))
 

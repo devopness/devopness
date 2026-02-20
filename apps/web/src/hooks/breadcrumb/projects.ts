@@ -3,10 +3,8 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { joinPaths } from 'src/utils/joinPaths'
 
 import type { BreadcrumbGenerator } from './'
-import { navigateTo } from './'
 
 const icon = {
   name: resourceTypeToIcon['project'],
@@ -44,7 +42,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/add[/]?$',
-    generate: ({ staticData: data }) => ({
+    generate: ({ staticData: data, navigate }) => ({
       regex: '/projects/add[/]?$',
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
@@ -64,12 +62,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'All projects',
             list: [],
-            link: {
-              url: joinPaths([
-                location.pathname as '/projects/:projectId/add',
-                '../',
-              ]),
-            },
+            onClick: () => navigate({ to: '/projects' }),
           },
           {
             label: 'Add',
@@ -81,7 +74,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/edit[/]?$',
-    generate: ({ staticData: data, resourceName }) => ({
+    generate: ({ staticData: data, resourceName, navigate, projectId }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
@@ -91,19 +84,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: 'All projects',
-                onClick: navigateTo('/projects'),
+                onClick: () => navigate({ to: '/projects' }),
               },
               {
                 label: 'Add project',
-                onClick: navigateTo('/projects/add'),
+                onClick: () => navigate({ to: '/projects/add' }),
               },
             ],
-            link: {
-              url: joinPaths([
-                location.pathname as '/projects/:projectId/edit',
-                '../',
-              ]),
-            },
+            onClick: () => navigate({ to: `/projects/${projectId}` }),
           },
           {
             label: 'Edit',

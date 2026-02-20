@@ -98,6 +98,7 @@ interface BreadcrumbGenerateProps {
   isEnvironmentArchived: boolean
   environmentId: string
   environmentName: string
+  resourceId: string
   resourceName: string
   resourceOperation: string
   settingNames: {

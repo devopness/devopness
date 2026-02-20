@@ -101,6 +101,7 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
           <NavigateText
             selected={!isLastNavigate}
             $last={isLastNavigate}
+            $clickable={!!navigateOption.onClick}
             onClick={() => navigateOption.onClick?.()}
           >
             {navigateOption.label}
@@ -127,9 +128,12 @@ function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
               },
             },
           }}
-          onToggle={(popupState: PopupStateProps) =>
-            setDropdownIcon(popupState.isOpen ? 'arrowUp' : 'arrowDown')
-          }
+          onToggle={(popupState: PopupStateProps) => {
+            // Defer state update to avoid updating during render
+            setTimeout(() => {
+              setDropdownIcon(popupState.isOpen ? 'arrowUp' : 'arrowDown')
+            }, 0)
+          }}
           content={
             <Tooltip
               title="Resource options"

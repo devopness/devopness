@@ -44,6 +44,7 @@ interface NavigateTextProps {
   selected: boolean
   // transient prop to avoid forwarding to DOM
   $last?: boolean
+  $clickable?: boolean
 }
 
 export const NavigateText = styled.span<NavigateTextProps>`
@@ -51,15 +52,25 @@ export const NavigateText = styled.span<NavigateTextProps>`
   font-size: 14px;
   font-weight: ${(props) => (props.$last ? 500 : 'normal')};
   font-family: ${getFont('roboto')};
-  color: ${(props) =>
-    props.selected ? getColor('gray.615') : getColor('blue.800')};
+  color: ${(props) => {
+    if (props.$clickable) {
+      // Clickable links use blue.950 to match NavigationLink inline style
+      // (see Navigate/index.tsx line 90)
+      return getColor('blue.950')
+    }
+    // Non-clickable text uses existing colors
+    return props.selected ? getColor('gray.615') : getColor('blue.800')
+  }};
 
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 
+  /* Show underline for clickable text to match NavigationLink appearance */
+  text-decoration: ${(props) => (props.$clickable ? 'underline' : 'none')};
+
   &:hover {
-    color: ${getColor('blue.800')};
+    color: ${getColor('blue.950')};
   }
 `
 

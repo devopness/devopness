@@ -297,6 +297,8 @@ function useBreadcrumbCore({
           !!resource.is_archived,
         environmentId: params?.environmentId ?? '',
         environmentName: environment?.name ?? 'Environment',
+        resourceId:
+          isDefined(resource) && 'id' in resource ? String(resource.id) : '',
         isRolePredefined:
           isDefined(resource) &&
           'is_predefined' in resource &&

@@ -310,47 +310,70 @@ export const Route = createFileRoute('/projects/$projectId/roles/add/')({
 
 **Component Pattern (Shared Form for Add + Edit):**
 
-```typescript
-import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
-import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
-import useRole from 'src/services/hooks/roles/role'
-import int from 'src/utils/int'
+**CRITICAL: Shared forms should receive params as props from route entry points, NOT use useParams.**
 
-function RoleForm() {
-  const location = useLocation()
+```typescript
+// Route entry points extract params and pass as props:
+
+// add/index.tsx
+export const Route = createFileRoute('/projects/$projectId/environments/add/')({
+  component: () => {
+    const { projectId } = useParams({
+      from: '/projects/$projectId/environments/add/',
+    })
+    return <EnvironmentForm projectId={projectId} mode="add" />
+  },
+})
+
+// $environmentId/edit/index.tsx
+export const Route = createFileRoute('/projects/$projectId/environments/$environmentId/edit/')({
+  component: () => {
+    const { projectId, environmentId } = useParams({
+      from: '/projects/$projectId/environments/$environmentId/edit/',
+    })
+    return (
+      <EnvironmentForm
+        projectId={projectId}
+        environmentId={environmentId}
+        mode="edit"
+      />
+    )
+  },
+})
+
+// Shared form component receives props:
+interface EnvironmentFormProps {
+  projectId: string
+  environmentId?: string
+  mode: 'add' | 'edit'
+}
+
+function EnvironmentForm({ projectId, environmentId, mode }: EnvironmentFormProps) {
   const navigate = useNavigate()
 
-  // Detect if this is an edit route based on URL path
-  const isEditRoute = location.pathname.includes('/edit')
+  const projectIdInt = int(projectId)
+  const environmentIdInt = environmentId ? int(environmentId) : undefined
+  const isEditRoute = mode === 'edit'
 
-  // Get parameters with appropriate route definition
-  const params = useParams({
-    from: isEditRoute
-      ? '/projects/$projectId/roles/$roleId/edit/'
-      : '/projects/$projectId/roles/add/',
+  // Use typed navigation with params from props
+  navigate({
+    to: '/projects/$projectId/environments',
+    params: { projectId }, // ✅ Type-safe
   })
-
-  const projectId = int(params.projectId)
-  const roleId = 'roleId' in params ? int(params.roleId) : undefined
-
-  // CRITICAL: Always pass projectId to useIsProjectOwner to prevent infinite loading
-  const { data: isProjectOwner, isLoading: isLoadingProjectOwner } =
-    useIsProjectOwner(projectId)
-
-  const {
-    create,
-    update,
-    data: role,
-    isLoading,
-  } = useRole(isEditRoute ? roleId : undefined)
-
-  const mutateHandler = isEditRoute ? update : create
 
   // ... form logic
 }
 
-export { RoleForm }
+export { EnvironmentForm }
 ```
+
+**Why this pattern:**
+
+- ✅ Route entry points have full route context with `useParams({ from: '...' })`
+- ✅ Form receives typed props instead of optional params
+- ✅ Enables type-safe navigation with `params` object
+- ✅ Explicit props improve testability
+- ✅ No need for `useParams({ strict: false })` workaround
 
 **Parameter Access (Type-Safe):**
 
@@ -368,20 +391,95 @@ const params = useParams()
 
 **Navigation Pattern:**
 
+**CRITICAL: In route components, ALWAYS use typed routes with params. Only use string interpolation in exceptional cases.**
+
+**Pattern 1: Typed Routes with params (REQUIRED in Route Components)**
+
+Use in route components where you have `useParams({ from: '...' })`:
+
 ```typescript
-const navigate = useNavigate()
-
-// Simple navigation with string interpolation:
-navigate({ to: `/projects/${projectId}/roles/${roleId}` })
-
-// Navigation from variable path:
-navigate({ to: pathToRedirect })
-
-// ❌ WRONG - don't use typed route syntax with params:
-navigate({
-  to: '/projects/$projectId/roles/$roleId',
-  params: { projectId, roleId }, // TypeScript errors
+// ✅ CORRECT - in route components:
+const { projectId, environmentId } = useParams({
+  from: '/projects/$projectId/environments/$environmentId/archive/',
 })
+
+navigate({
+  to: '/projects/$projectId/environments',
+  params: { projectId }, // ✅ Type-safe
+})
+
+navigate({
+  to: '/projects/$projectId/environments/$environmentId',
+  params: { projectId, environmentId }, // ✅ Type-safe
+})
+```
+
+**When to use (ALWAYS in these cases):**
+
+- ✅ Route components with `useParams({ from: '...' })`
+- ✅ Form components called from routes (ApiTokenForm, RoleForm, etc.)
+- ✅ Any component where params are guaranteed to exist
+- ✅ Static routes: `navigate({ to: '/projects/add' })`
+
+**Pattern 2: String Interpolation (ONLY for Exceptional Cases)**
+
+Use ONLY when typed params are not available:
+
+```typescript
+// ✅ CORRECT - shared add/edit forms with strict: false:
+const params = useParams({ strict: false })
+const projectId = int(params.projectId) // Could be undefined
+const roleId = int(params.roleId) // Could be undefined
+
+navigate({ to: `/projects/${projectId}/roles/${roleId}` })
+navigate({ to: `/projects/${projectId}/roles` })
+
+// ✅ CORRECT - breadcrumbs (no route context):
+generate: ({ projectId, resourceId, navigate }) => ({
+  onClick: () => navigate({ to: `/projects/${projectId}/roles/${resourceId}` }),
+})
+
+// ✅ CORRECT - dynamic paths from variables:
+navigate({ to: pathToRedirect })
+```
+
+**When to use (ONLY these exceptional cases):**
+
+- ⚠️ Shared add/edit form components using `useParams({ strict: false })`
+- ⚠️ Breadcrumb generators (no route context available)
+- ⚠️ Computed/derived values (like `int(params.id)`)
+- ⚠️ Dynamic paths from variables
+
+**Why this distinction matters:**
+
+```typescript
+// ❌ WRONG - using string interpolation in route component:
+function ApiTokenForm() {
+  const { projectId } = useParams({
+    from: '/projects/$projectId/api-tokens/add/',
+  })
+
+  // ❌ DON'T DO THIS:
+  navigate({ to: `/projects/${projectId}/api-tokens` })
+
+  // ✅ DO THIS INSTEAD:
+  navigate({
+    to: '/projects/$projectId/api-tokens',
+    params: { projectId },
+  })
+}
+
+// ❌ WRONG - using typed params with optional values:
+const params = useParams({ strict: false })
+navigate({
+  to: '/projects/$projectId/roles',
+  params: { projectId: params.projectId }, // Type error: string | undefined
+})
+
+// ✅ CORRECT - use string interpolation with optional params:
+const params = useParams({ strict: false })
+const projectId = int(params.projectId)
+navigate({ to: `/projects/${projectId}/roles` })
 ```
 
 **Redirect Pattern:**
@@ -426,6 +524,156 @@ bun run tan:generate-routes
 **Reference Implementation:**
 
 - Roles routes (follows all conventions): `src/app/(client-router)/_routes/projects/$projectId/roles/`
+
+---
+
+#### Breadcrumb Navigation Patterns (MANDATORY)
+
+**CRITICAL: ALWAYS use absolute paths in breadcrumb navigation. NEVER use relative paths with joinPaths.**
+
+**Why absolute paths?**
+
+1. **Clarity**: Explicit destination paths are easier to understand and maintain
+2. **Type Safety**: No complex relative path calculations that could break
+3. **Debugging**: Clear intent when reading breadcrumb configuration
+4. **Consistency**: Matches the navigation pattern used in route components
+
+**Pattern: Use props from BreadcrumbGenerateProps**
+
+The breadcrumb generator receives route parameters as props (defined in `BreadcrumbGenerateProps` in `src/hooks/breadcrumb/index.tsx`):
+
+- `projectId: string` - Project ID from route
+- `environmentId: string` - Environment ID from route
+- `resourceId: string` - Generic resource ID (role ID, token ID, etc.)
+- `resourceName: string` - Resource name (role name, token name, etc.)
+- `projectToken?: SdkModels.ApiToken` - Full project token object (when available)
+- `navigate: NavigateFn` - TanStack Router navigate function
+- And other props as needed
+
+**Always destructure these props - NEVER extract from pathname:**
+
+```typescript
+// ✅ CORRECT - use props directly:
+generate: ({ staticData: data, navigate, projectId, resourceId }) => ({
+  meta: {
+    breadcrumbs: [
+      ...data.sharedBreadcrumbs,
+      {
+        onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+      },
+    ],
+    subcrumbs: [
+      {
+        onClick: () =>
+          navigate({ to: `/projects/${projectId}/roles/${resourceId}` }),
+      },
+    ],
+  },
+})
+
+// ❌ WRONG - don't extract from pathname:
+generate: ({ staticData: data, navigate }) => ({
+  meta: {
+    breadcrumbs: [
+      ...data.sharedBreadcrumbs,
+      {
+        onClick: () => {
+          const projectId = extractProjectId(data.pathname ?? location.pathname)
+          navigate({ to: `/projects/${projectId}/roles` })
+        },
+      },
+    ],
+  },
+})
+```
+
+**Complete Example (from roles.ts):**
+
+```typescript
+{
+  regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
+  generate: ({
+    staticData: data,
+    resourceName: roleName,
+    navigate,
+    projectId,       // ✅ Use projectId prop
+    resourceId: roleId  // ✅ Use resourceId prop, renamed to roleId for clarity
+  }) => ({
+    meta: {
+      breadcrumbsStyle: data.breadcrumbsStyle,
+      breadcrumbs: [
+        ...data.sharedBreadcrumbs,
+        {
+          label: label.roles,
+          badge: { icon: true, name: icon.name, backgroundColor: icon.bgColor },
+          // ✅ Use projectId prop:
+          onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+          list: [],
+        },
+      ],
+      subcrumbs: [
+        {
+          label: roleName,
+          list: data.isProjectOwner ? [
+            {
+              label: `All ${label.roles}`,
+              onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+            },
+            {
+              label: `Add ${label.role}`,
+              onClick: () => navigate({ to: `/projects/${projectId}/roles/add` }),
+            },
+          ] : [],
+          // ✅ Use both projectId and roleId props:
+          onClick: () => navigate({ to: `/projects/${projectId}/roles/${roleId}` }),
+        },
+        { label: 'Edit', list: [] },
+      ],
+    },
+  }),
+}
+```
+
+**Alternative: Use resource objects when available**
+
+For some resources, the full object is available as a prop (e.g., `projectToken`):
+
+```typescript
+generate: ({ projectId, projectToken, navigate }) => ({
+  // ✅ Use projectToken.id instead of resourceId:
+  onClick: () => {
+    if (!projectToken?.id) return
+    navigate({ to: `/projects/${projectId}/api-tokens/${projectToken.id}` })
+  },
+})
+```
+
+**❌ WRONG - Relative paths with joinPaths (OLD PATTERN):**
+
+```typescript
+// DON'T DO THIS:
+onClick: () =>
+  navigate({
+    to: joinPaths([
+      (data.pathname ?? location.pathname) as '/projects/:projectId/roles/add',
+      '../',
+    ]) as any,
+  })
+```
+
+**Decision Rule:**
+
+- **Breadcrumb navigation**: ALWAYS use absolute paths with ID extraction
+- **Route component navigation**: Use Pattern 1 or Pattern 2 from above based on context
+- **Never use**: `joinPaths` with relative paths (`'../'`, `'../../'`) in breadcrumbs
+
+**Files Following This Pattern:**
+
+- `src/hooks/breadcrumb/roles.ts` ✅
+- `src/hooks/breadcrumb/apiTokens.ts` ✅
+- `src/hooks/breadcrumb/projects.ts` ✅
+- `src/hooks/breadcrumb/environment.ts` ✅
+- `src/hooks/breadcrumb/billing.ts` ✅
 
 ---
 
