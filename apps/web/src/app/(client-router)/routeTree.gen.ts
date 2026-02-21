@@ -38,10 +38,13 @@ import { Route as ProjectsProjectIdApiTokensTokenIdIndexRouteImport } from './_r
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/revoke/index'
 import { Route as ProjectsProjectIdTeamsTeamIdEditIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/edit/index'
 import { Route as ProjectsProjectIdRolesRoleIdEditIndexRouteImport } from './_routes/projects/$projectId/roles/$roleId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/unarchive/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssl-certificates/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/archive/index'
 import { Route as ProjectsProjectIdApiTokensTokenIdRotateIndexRouteImport } from './_routes/projects/$projectId/api-tokens/$tokenId/rotate/index'
@@ -49,21 +52,35 @@ import { Route as ProjectsProjectIdApiTokensTokenIdRevokeIndexRouteImport } from
 import { Route as ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/members/$teamMemberId/index'
 import { Route as ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/invitations/add/index'
 import { Route as ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/environments/link/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/add/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/teams/link/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssl-certificates/add/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssl-certificates/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/add/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/$daemonId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/index'
 import { Route as ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/index'
 
@@ -236,12 +253,28 @@ const ProjectsProjectIdRolesRoleIdEditIndexRoute =
     path: '/projects/$projectId/roles/$roleId/edit/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/',
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRouteImport.update({
     id: '/projects/$projectId/environments/$environmentId/unarchive/',
     path: '/projects/$projectId/environments/$environmentId/unarchive/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/',
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRouteImport.update({
     id: '/projects/$projectId/environments/$environmentId/ssh-keys/',
@@ -258,6 +291,12 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRouteImport.update({
     id: '/projects/$projectId/environments/$environmentId/edit/',
     path: '/projects/$projectId/environments/$environmentId/edit/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRouteImport.update({
+    id: '/projects/$projectId/environments/$environmentId/daemons/',
+    path: '/projects/$projectId/environments/$environmentId/daemons/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute =
@@ -302,12 +341,60 @@ const ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute =
     path: '/projects/$projectId/teams/$teamId/environments/link/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/add/',
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/add/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/',
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/',
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRouteImport.update({
     id: '/projects/$projectId/environments/$environmentId/teams/link/',
     path: '/projects/$projectId/environments/$environmentId/teams/link/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/add/',
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/add/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/',
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/',
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRouteImport.update({
     id: '/projects/$projectId/environments/$environmentId/ssh-keys/add/',
@@ -352,6 +439,28 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRouteImport.update({
+    id: '/projects/$projectId/environments/$environmentId/daemons/add/',
+    path: '/projects/$projectId/environments/$environmentId/daemons/add/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/daemons/actions/',
+      path: '/projects/$projectId/environments/$environmentId/daemons/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/',
+      path: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRouteImport.update({
     id: '/projects/$projectId/environments/$environmentId/cronjobs/add/',
@@ -382,11 +491,35 @@ const ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/',
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/',
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRouteImport.update(
     {
       id: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/',
       path: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/',
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
@@ -411,6 +544,22 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRou
     {
       id: '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/',
       path: '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/',
+      path: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/',
+      path: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
@@ -463,31 +612,48 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/api-tokens/$tokenId/rotate/': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/archive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
   '/projects/$projectId/environments/$environmentId/unarchive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
   '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/services/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/teams/link/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
   '/projects/$projectId/teams/$teamId/environments/link/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 export interface FileRoutesByTo {
@@ -522,31 +688,48 @@ export interface FileRoutesByTo {
   '/projects/$projectId/api-tokens/$tokenId/rotate': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/archive': typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
   '/projects/$projectId/environments/$environmentId/unarchive': typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
   '/projects/$projectId/roles/$roleId/edit': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/services/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/teams/link': typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
   '/projects/$projectId/teams/$teamId/environments/link': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   '/projects/$projectId/teams/$teamId/members/$teamMemberId': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink': typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 export interface FileRoutesById {
@@ -582,31 +765,48 @@ export interface FileRoutesById {
   '/projects/$projectId/api-tokens/$tokenId/rotate/': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/archive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
   '/projects/$projectId/environments/$environmentId/unarchive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
   '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/services/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/teams/link/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
   '/projects/$projectId/teams/$teamId/environments/link/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 export interface FileRouteTypes {
@@ -643,31 +843,48 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/$tokenId/rotate/'
     | '/projects/$projectId/environments/$environmentId/archive/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/'
+    | '/projects/$projectId/environments/$environmentId/daemons/'
     | '/projects/$projectId/environments/$environmentId/edit/'
     | '/projects/$projectId/environments/$environmentId/services/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/'
     | '/projects/$projectId/environments/$environmentId/unarchive/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/'
     | '/projects/$projectId/roles/$roleId/edit/'
     | '/projects/$projectId/teams/$teamId/edit/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/add/'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/'
+    | '/projects/$projectId/environments/$environmentId/daemons/actions/'
+    | '/projects/$projectId/environments/$environmentId/daemons/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/'
     | '/projects/$projectId/environments/$environmentId/services/actions/'
     | '/projects/$projectId/environments/$environmentId/services/add/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/add/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/add/'
     | '/projects/$projectId/environments/$environmentId/teams/link/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/add/'
     | '/projects/$projectId/teams/$teamId/environments/link/'
     | '/projects/$projectId/teams/$teamId/invitations/add/'
     | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/'
     | '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/'
     | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -702,31 +919,48 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/$tokenId/rotate'
     | '/projects/$projectId/environments/$environmentId/archive'
     | '/projects/$projectId/environments/$environmentId/cronjobs'
+    | '/projects/$projectId/environments/$environmentId/daemons'
     | '/projects/$projectId/environments/$environmentId/edit'
     | '/projects/$projectId/environments/$environmentId/services'
     | '/projects/$projectId/environments/$environmentId/ssh-keys'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates'
     | '/projects/$projectId/environments/$environmentId/unarchive'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts'
     | '/projects/$projectId/roles/$roleId/edit'
     | '/projects/$projectId/teams/$teamId/edit'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId'
     | '/projects/$projectId/environments/$environmentId/cronjobs/actions'
     | '/projects/$projectId/environments/$environmentId/cronjobs/add'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId'
+    | '/projects/$projectId/environments/$environmentId/daemons/actions'
+    | '/projects/$projectId/environments/$environmentId/daemons/add'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId'
     | '/projects/$projectId/environments/$environmentId/services/actions'
     | '/projects/$projectId/environments/$environmentId/services/add'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/actions'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/add'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/actions'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/add'
     | '/projects/$projectId/environments/$environmentId/teams/link'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/actions'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/add'
     | '/projects/$projectId/teams/$teamId/environments/link'
     | '/projects/$projectId/teams/$teamId/invitations/add'
     | '/projects/$projectId/teams/$teamId/members/$teamMemberId'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/actions'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions'
     | '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit'
     | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink'
   id:
     | '__root__'
@@ -761,31 +995,48 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/$tokenId/rotate/'
     | '/projects/$projectId/environments/$environmentId/archive/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/'
+    | '/projects/$projectId/environments/$environmentId/daemons/'
     | '/projects/$projectId/environments/$environmentId/edit/'
     | '/projects/$projectId/environments/$environmentId/services/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/'
     | '/projects/$projectId/environments/$environmentId/unarchive/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/'
     | '/projects/$projectId/roles/$roleId/edit/'
     | '/projects/$projectId/teams/$teamId/edit/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/add/'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/'
+    | '/projects/$projectId/environments/$environmentId/daemons/actions/'
+    | '/projects/$projectId/environments/$environmentId/daemons/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/'
     | '/projects/$projectId/environments/$environmentId/services/actions/'
     | '/projects/$projectId/environments/$environmentId/services/add/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/add/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/add/'
     | '/projects/$projectId/environments/$environmentId/teams/link/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/add/'
     | '/projects/$projectId/teams/$teamId/environments/link/'
     | '/projects/$projectId/teams/$teamId/invitations/add/'
     | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/'
+    | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/'
+    | '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/'
     | '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/'
     | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
   fileRoutesById: FileRoutesById
 }
@@ -821,31 +1072,48 @@ export interface RootRouteChildren {
   ProjectsProjectIdApiTokensTokenIdRotateIndexRoute: typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
   ProjectsProjectIdRolesRoleIdEditIndexRoute: typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
   ProjectsProjectIdTeamsTeamIdEditIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
   ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
   ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
   ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
 }
 
@@ -1054,11 +1322,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdRolesRoleIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/virtual-hosts/': {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/'
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts'
+      fullPath: '/projects/$projectId/environments/$environmentId/virtual-hosts/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/unarchive/': {
       id: '/projects/$projectId/environments/$environmentId/unarchive/'
       path: '/projects/$projectId/environments/$environmentId/unarchive'
       fullPath: '/projects/$projectId/environments/$environmentId/unarchive/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/ssl-certificates/': {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/'
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates'
+      fullPath: '/projects/$projectId/environments/$environmentId/ssl-certificates/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/ssh-keys/': {
@@ -1080,6 +1362,13 @@ declare module '@tanstack/react-router' {
       path: '/projects/$projectId/environments/$environmentId/edit'
       fullPath: '/projects/$projectId/environments/$environmentId/edit/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/daemons/': {
+      id: '/projects/$projectId/environments/$environmentId/daemons/'
+      path: '/projects/$projectId/environments/$environmentId/daemons'
+      fullPath: '/projects/$projectId/environments/$environmentId/daemons/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/cronjobs/': {
@@ -1131,11 +1420,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/virtual-hosts/add/': {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/add/'
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/add'
+      fullPath: '/projects/$projectId/environments/$environmentId/virtual-hosts/add/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/'
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/': {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/'
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId'
+      fullPath: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/teams/link/': {
       id: '/projects/$projectId/environments/$environmentId/teams/link/'
       path: '/projects/$projectId/environments/$environmentId/teams/link'
       fullPath: '/projects/$projectId/environments/$environmentId/teams/link/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/ssl-certificates/add/': {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/add/'
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/add'
+      fullPath: '/projects/$projectId/environments/$environmentId/ssl-certificates/add/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/'
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/ssl-certificates/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/': {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/'
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId'
+      fullPath: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/ssh-keys/add/': {
@@ -1180,6 +1511,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/daemons/add/': {
+      id: '/projects/$projectId/environments/$environmentId/daemons/add/'
+      path: '/projects/$projectId/environments/$environmentId/daemons/add'
+      fullPath: '/projects/$projectId/environments/$environmentId/daemons/add/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/daemons/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/daemons/actions/'
+      path: '/projects/$projectId/environments/$environmentId/daemons/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/daemons/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/daemons/$daemonId/': {
+      id: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/'
+      path: '/projects/$projectId/environments/$environmentId/daemons/$daemonId'
+      fullPath: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/cronjobs/add/': {
       id: '/projects/$projectId/environments/$environmentId/cronjobs/add/'
       path: '/projects/$projectId/environments/$environmentId/cronjobs/add'
@@ -1208,11 +1560,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/': {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/'
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit'
+      fullPath: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/'
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/': {
       id: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/'
       path: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink'
       fullPath: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/'
+      path: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/': {
@@ -1234,6 +1607,20 @@ declare module '@tanstack/react-router' {
       path: '/projects/$projectId/environments/$environmentId/services/$serviceId/actions'
       fullPath: '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/': {
+      id: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/'
+      path: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit'
+      fullPath: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/'
+      path: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/': {
@@ -1300,14 +1687,20 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute,
   ProjectsProjectIdRolesRoleIdEditIndexRoute:
     ProjectsProjectIdRolesRoleIdEditIndexRoute,
   ProjectsProjectIdTeamsTeamIdEditIndexRoute:
@@ -1318,6 +1711,12 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsAddIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute:
@@ -1330,8 +1729,20 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysAddIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesAddIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdTeamsLinkIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute,
   ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute:
     ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute,
   ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute:
@@ -1342,14 +1753,24 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCertificateIdActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdTeamsTeamIdUnlinkIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute,
   ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute:
     ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute,
 }

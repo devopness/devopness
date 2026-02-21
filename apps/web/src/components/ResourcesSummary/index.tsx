@@ -274,7 +274,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
           href: joinPaths([
             '/',
             'projects',
-            projectId as ':projectId',
+            String(projectId) as ':projectId',
             'environments',
           ]),
         })

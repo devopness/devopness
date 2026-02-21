@@ -65,8 +65,11 @@ function useUserPermissions(
 
   const environmentId = environmentIdProp ?? environmentIdFromContext
 
+  // shouldFetch defaults to true when undefined
+  const shouldFetchResolved = shouldFetch !== false
+
   const { data: environment, isLoading } = useEnvironment(
-    shouldFetch ? int(environmentId) : undefined,
+    shouldFetchResolved ? int(environmentId) : undefined,
     {
       revalidateOnFocus: true,
     }

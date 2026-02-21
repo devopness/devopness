@@ -30,7 +30,8 @@
     "test:staged": "dotenv -e .env -- jest --findRelatedTests --passWithNoTests --testTimeout=10000",
     "test:watch": "bun run test --watch",
     "tan:generate-routes": "tsr generate",
-    "tan:watch-routes": "tsr watch"
+    "tan:watch-routes": "tsr watch",
+    "validate:routes": "bun scripts/validate-route-structure.ts"
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.61.0",

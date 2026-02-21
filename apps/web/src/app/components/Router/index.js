@@ -21,7 +21,6 @@ import Applications from 'src/pages/Applications'
 import Deployments from 'src/pages/Applications/Deployments'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import Credentials from 'src/pages/Credentials'
-import Daemons from 'src/pages/Daemons'
 import NetworkRules from 'src/pages/NetworkRules'
 import { Networks } from 'src/pages/Networks'
 import OAuth from 'src/pages/OAuth'
@@ -30,11 +29,9 @@ import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Resources from 'src/pages/Resources'
 import Servers from 'src/pages/Servers'
-import SslCertificates from 'src/pages/SslCertificates'
 import { Subnet } from 'src/pages/Subnets'
 import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Variables from 'src/pages/Variables'
-import VirtualHost from 'src/pages/VirtualHost'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
@@ -434,27 +431,10 @@ function Router() {
                       path: 'servers/:serverId/edit',
                       Component: Servers.Edit,
                     },
-                    { path: 'daemons/add', Component: Daemons.New },
-                    {
-                      path: 'daemons/:daemonId/edit',
-                      Component: Daemons.Edit,
-                    },
                     { path: 'applications/add', Component: Applications.New },
                     {
                       path: 'applications/:applicationId/edit',
                       Component: Applications.Edit,
-                    },
-                    {
-                      path: paths.environments.virtual_hosts.add,
-                      Component: VirtualHost.New,
-                    },
-                    {
-                      path: paths.environments.virtual_hosts.edit,
-                      Component: VirtualHost.Edit,
-                    },
-                    {
-                      path: 'ssl-certificates/add',
-                      Component: SslCertificates.New,
                     },
                     {
                       path: paths.environments.credentials.add,

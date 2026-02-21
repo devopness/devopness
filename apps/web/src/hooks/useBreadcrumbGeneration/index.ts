@@ -280,7 +280,7 @@ function useBreadcrumbCore({
         project,
         navigate,
         userUrls,
-        projectId: params?.projectId ?? '',
+        projectId: params?.projectId ? String(params.projectId) : '',
         projectName: project?.name ?? label.project,
         resourceName: getResourceName(resource) ?? fallbackResourceName,
         resourceOperation,
@@ -295,7 +295,9 @@ function useBreadcrumbCore({
           isDefined(resource) &&
           'is_archived' in resource &&
           !!resource.is_archived,
-        environmentId: params?.environmentId ?? '',
+        environmentId: params?.environmentId
+          ? String(params.environmentId)
+          : '',
         environmentName: environment?.name ?? 'Environment',
         resourceId:
           isDefined(resource) && 'id' in resource ? String(resource.id) : '',

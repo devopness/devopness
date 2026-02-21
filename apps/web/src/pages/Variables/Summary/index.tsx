@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Alert } from '@devopness/ui-react'
-import { useNavigate } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import {
@@ -113,12 +113,13 @@ function VariablesSummaryTable({
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
 
-    navigate(actionPathMapper[action], {
+    navigate({
+      to: actionPathMapper[action] as any,
       state: {
         [formatResourceTypePluralToSingular(type)]: JSON.stringify(
           tableData.find(({ id }) => rowData.id === id)
         ),
-      },
+      } as any,
     })
   }
 

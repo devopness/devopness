@@ -98,15 +98,16 @@ function SshKeyForm({
           return
         }
 
-        // After create, navigate to details page
-        if (!isEditRoute && isDefined(responseData?.id)) {
+        // After create or edit, navigate to details page
+        const resourceId = responseData?.id ?? sshKeyId
+        if (isDefined(resourceId)) {
           navigate({
-            to: `/projects/${projectId}/environments/${environmentId}/ssh-keys/${responseData.id}`,
+            to: `/projects/${projectId}/environments/${environmentId}/ssh-keys/${resourceId}`,
           })
           return
         }
 
-        // After edit or fallback, navigate to list
+        // Fallback: navigate to list (only if no resource ID available)
         navigate({
           to: `/projects/${projectId}/environments/${environmentId}/ssh-keys`,
         })
@@ -116,9 +117,15 @@ function SshKeyForm({
   }
 
   const onCancel = () => {
-    navigate({
-      to: `/projects/${projectId}/environments/${environmentId}/ssh-keys`,
-    })
+    if (isEditRoute && isDefined(sshKeyId)) {
+      navigate({
+        to: `/projects/${projectId}/environments/${environmentId}/ssh-keys/${sshKeyId}`,
+      })
+    } else {
+      navigate({
+        to: `/projects/${projectId}/environments/${environmentId}/ssh-keys`,
+      })
+    }
   }
 
   const steppers: StepperDataProps<SshKeyFormData>[] = [

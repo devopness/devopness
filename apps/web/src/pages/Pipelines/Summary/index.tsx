@@ -1,4 +1,4 @@
-import { useNavigate } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import { ResourceName } from 'src/components/ResourcesSummary/utils'
@@ -81,10 +81,11 @@ function PipelinesSummaryTable({
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
 
-    navigate(actionPathMapper[action], {
+    navigate({
+      to: actionPathMapper[action] as any,
       state: {
         pipeline: JSON.stringify(tableData.find(({ id }) => rowData.id === id)),
-      },
+      } as any,
     })
   }
 

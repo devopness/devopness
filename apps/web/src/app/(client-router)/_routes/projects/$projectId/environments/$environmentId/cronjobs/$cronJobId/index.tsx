@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
-import { CronJobDetails } from './-components/CronJobDetails'
+import { CronJobDetails } from '../-components/CronJobDetails'
 
 const headMetadata = {
   meta: [

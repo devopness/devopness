@@ -338,8 +338,17 @@ function LinkedResourceTable({
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
 
+    const targetPath = actionPathMapper[action]
+
+    // For legacy routes (unlink, link, add), use window navigation
+    // to avoid TanStack Router trying to match these paths
+    if (action === 'unlink' || action === 'link' || action === 'add') {
+      window.location.href = targetPath
+      return
+    }
+
     navigate({
-      to: actionPathMapper[action],
+      to: targetPath,
       state: {
         [resourceType ?? 'resource']: JSON.stringify(
           tableData.find(({ id }) => rowData.id === id)
@@ -560,6 +569,8 @@ function LinkedResourceTable({
     />
   )
 }
+
+export { LinkedResourceTable }
 
 function ResourceDetails() {
   const params = useParams({ strict: false }) as ResourceDetailsProps

@@ -16,6 +16,7 @@ import { z } from 'zod'
  */
 const paramsValidators = {
   cronJobId: z.coerce.number().int().positive(),
+  daemonId: z.coerce.number().int().positive(),
   environmentId: z.coerce.number().int().positive(),
   invitationId: z.uuid(),
   memberId: z.coerce.number().int().positive(),
@@ -24,6 +25,7 @@ const paramsValidators = {
   roleId: z.coerce.number().int().positive(),
   serviceId: z.coerce.number().int().positive(),
   sshKeyId: z.coerce.number().int().positive(),
+  sslCertificateId: z.coerce.number().int().positive(),
   teamId: z.coerce.number().int().positive(),
   teamMemberId: z.coerce.number().int().positive(),
   tokenId: z.uuid(),
@@ -31,6 +33,7 @@ const paramsValidators = {
     .string()
     .min(1)
     .regex(/^[a-zA-Z0-9-]+$/),
+  virtualHostId: z.coerce.number().int().positive(),
 } as const
 
 /**
