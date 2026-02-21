@@ -35,7 +35,9 @@ function BuildingStep() {
     : []
 
   const handleSupportedVersions = (service: ServiceType): void => {
+    // Clear version and old versions list immediately to prevent showing stale data
     setValue('version', null)
+    setSupportedVersions([])
 
     const supportedVersions: SelectOption[] = service.supported_versions.map(
       (
@@ -60,13 +62,21 @@ function BuildingStep() {
     watchFieldType,
   ])
 
-  if (
-    watchFieldType &&
-    watchFieldVersion === null &&
-    supportedVersions.length > 0
-  ) {
-    setValue('version', supportedVersions.at(0))
-  }
+  // Auto-select first version when versions list loads
+  useEffect(() => {
+    if (
+      watchFieldType &&
+      watchFieldVersion === null &&
+      supportedVersions.length > 0
+    ) {
+      setValue('version', supportedVersions.at(0))
+    }
+  }, [
+    supportedVersions,
+    watchFieldType,
+    watchFieldVersion,
+    setValue,
+  ])
 
   if (isLoading) {
     return <LoadStarship isFullContainer />
@@ -103,8 +113,10 @@ function BuildingStep() {
                 const selectedType = typeOptions.find(
                   (type) => type.value === target.value
                 )
-                onChange(selectedType)
-                setValue('version', null)
+                if (selectedType) {
+                  onChange(selectedType)
+                  handleSupportedVersions(selectedType)
+                }
               },
               ref,
             }}

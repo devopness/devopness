@@ -811,6 +811,444 @@ const path = joinPaths([
 ])
 ```
 
+---
+
+## TanStack Router Migration - Step-by-Step Checklist
+
+### CRITICAL: Migration Checklist (Prevents Common Mistakes)
+
+Follow this checklist for EVERY resource migration to avoid mistakes. This checklist is based on lessons learned from completed migrations.
+
+#### Phase 1: Pre-Migration Analysis (5-10 minutes)
+
+- [ ] **Identify ALL routes for the resource**
+  - List route (e.g., `/ssh-keys`)
+  - Details route (e.g., `/ssh-keys/:id`)
+  - Add route (e.g., `/ssh-keys/add`)
+  - Edit route (e.g., `/ssh-keys/:id/edit`)
+  - Special action routes (e.g., `/ssh-keys/:id/remove`, `/ssh-keys/:id/rotate`)
+
+- [ ] **Identify the resource scope**
+  - Project-level? → `/projects/$projectId/{resource}/`
+  - Environment-level? → `/projects/$projectId/environments/$environmentId/{resource}/`
+  - Profile-level? → `/profile/{resource}/`
+
+- [ ] **Check for existing page components**
+
+  ```bash
+  ls src/pages/{ResourceName}/
+  # Note all files: Mutate/, index.ts, Details/, etc.
+  ```
+
+- [ ] **Reference a similar migrated resource**
+  - Simple CRUD? → Look at roles
+  - Environment-scoped? → Look at ssh-keys (completed)
+  - Has actions? → Look at api-tokens
+
+#### Phase 2: Directory Structure Setup (5 minutes)
+
+- [ ] **Create target directory structure**
+  ```bash
+  # Example for environment-scoped resource
+  mkdir -p "src/app/(client-router)/_routes/projects/\$projectId/environments/\$environmentId/{resource}/-components/{Resource}Form"
+  mkdir -p "src/app/(client-router)/_routes/projects/\$projectId/environments/\$environmentId/{resource}/-components/{Resource}Details"
+  mkdir -p "src/app/(client-router)/_routes/projects/\$projectId/environments/\$environmentId/{resource}/add"
+  mkdir -p "src/app/(client-router)/_routes/projects/\$projectId/environments/\$environmentId/{resource}/\${resourceId}/edit"
+  ```
+
+**Correct structure pattern:**
+
+```
+{resource}/
+├── -components/                # ✅ Shared components at resource level
+│   ├── {Resource}Form/         # Shared form (used by add AND edit)
+│   │   ├── index.tsx
+│   │   ├── Step1.tsx
+│   │   └── styled.ts
+│   └── {Resource}Details/      # Details component
+│       └── index.tsx
+├── index.tsx                   # List route
+├── add/
+│   └── index.tsx               # Add route entry point
+└── ${resourceId}/
+    ├── index.tsx               # Details route
+    └── edit/
+        └── index.tsx           # Edit route entry point
+```
+
+**❌ WRONG - Don't nest under add:**
+
+```
+{resource}/
+├── add/
+│   └── -components/Form/       # ❌ WRONG - Don't nest here
+```
+
+#### Phase 3: Move Files with Git (CRITICAL - 10-15 minutes)
+
+**⚠️ MUST use `git mv` to preserve history!**
+
+- [ ] **Move form components** (if they exist)
+
+  ```bash
+  # Example: Move Mutate component to shared Form location
+  git mv src/pages/{Resource}/Mutate/index.tsx \
+    "src/app/(client-router)/_routes/.../{ resource}/-components/{Resource}Form/index.tsx"
+
+  git mv src/pages/{Resource}/Mutate/Step1.tsx \
+    "src/app/(client-router)/_routes/.../{resource}/-components/{Resource}Form/Step1.tsx"
+
+  git mv src/pages/{Resource}/Mutate/styled.ts \
+    "src/app/(client-router)/_routes/.../{resource}/-components/{Resource}Form/styled.ts"
+  ```
+
+- [ ] **Move details component** (if separate file exists)
+
+  ```bash
+  git mv src/pages/{Resource}/Details/index.tsx \
+    "src/app/(client-router)/_routes/.../{resource}/-components/{Resource}Details/index.tsx"
+  ```
+
+- [ ] **Verify git recognizes renames**
+  ```bash
+  git status --short
+  # Should see: R src/pages/... -> src/app/...
+  # NOT: D src/pages/... and A src/app/...
+  ```
+
+**❌ Common Mistake:** Creating new files instead of moving! This loses git history.
+
+#### Phase 4: Update Moved Components (15-30 minutes)
+
+- [ ] **Update Form component imports**
+  - Change `@reach/router` → `@tanstack/react-router`
+  - Change `useLocation()` → `useNavigate()`
+  - Remove `useParams()` from form body
+  - Add props interface:
+    ```typescript
+    interface {Resource}FormProps {
+      projectId: string
+      environmentId?: string
+      {resource}Id?: string
+      mode: 'add' | 'edit'
+    }
+    ```
+
+- [ ] **Update Form component navigation**
+  - Replace `joinPaths([location.pathname, '../'])` with explicit paths
+  - Use simple string paths: `navigate({ to: '/projects/${projectId}/{resources}' })`
+  - Update all navigation calls
+
+- [ ] **Rename component exports**
+  - Change `MutateXxx` → `{Resource}Form`
+  - Add named export: `export { {Resource}Form }`
+
+- [ ] **Update Details component** (if exists)
+  - Extract `{resource}Id` from `useParams({ from: '...' })`
+  - Update any navigation
+  - Add named export: `export { {Resource}Details }`
+
+#### Phase 5: Create Route Entry Points (10-15 minutes)
+
+- [ ] **Create list route** (`index.tsx`)
+
+  ```typescript
+  import { ResourcesSummary } from '@components/ResourcesSummary'
+  import ViewDetailsLoading from '@components/ViewDetails/Loading'
+  import { createFileRoute } from '@tanstack/react-router'
+  import { useAuth } from 'src/services/clerk/auth'
+
+  export const Route = createFileRoute('/projects/$projectId/{resources}/')({
+    component: () => {
+      const { isLoaded } = useAuth()
+      if (!isLoaded) return <ViewDetailsLoading />
+      return <ResourcesSummary resourceType="{resources}" />
+    },
+    head: () => ({
+      meta: [{ title: '{Resources} List - Devopness' }],
+    }),
+  })
+  ```
+
+  **Note:** No need to pass `projectId`/`environmentId` props - `PrivatePage` handles param extraction for both TanStack Router and legacy routes.
+
+- [ ] **Create details route** (`$resourceId/index.tsx`)
+
+  ```typescript
+  import ViewDetailsLoading from '@components/ViewDetails/Loading'
+  import { createFileRoute } from '@tanstack/react-router'
+  import { useAuth } from 'src/services/clerk/auth'
+  import { {Resource}Details } from '../-components/{Resource}Details'
+
+  export const Route = createFileRoute('/projects/$projectId/{resources}/${resourceId}/')({
+    component: () => {
+      const { isLoaded } = useAuth()
+      if (!isLoaded) return <ViewDetailsLoading />
+      return <{Resource}Details />
+    },
+    head: () => ({
+      meta: [{ title: '{Resource} Details - Devopness' }],
+    }),
+  })
+  ```
+
+- [ ] **Create add route** (`add/index.tsx`)
+
+  ```typescript
+  import { createFileRoute, useParams } from '@tanstack/react-router'
+  import LoadingForm from 'src/components/Forms/Loading'
+  import { useAuth } from 'src/services/clerk/auth'
+  import { {Resource}Form } from '../-components/{Resource}Form'
+
+  export const Route = createFileRoute('/projects/$projectId/{resources}/add/')({
+    component: () => {
+      const { isLoaded } = useAuth()
+      const { projectId, environmentId } = useParams({
+        from: '/projects/$projectId/{resources}/add/',
+      })
+      if (!isLoaded) return <LoadingForm />
+      return <{Resource}Form projectId={projectId} environmentId={environmentId} mode="add" />
+    },
+    head: () => ({
+      meta: [{ title: 'Add {Resource} - Devopness' }],
+    }),
+  })
+  ```
+
+- [ ] **Create edit route** (`$resourceId/edit/index.tsx`)
+
+  ```typescript
+  import { createFileRoute, useParams } from '@tanstack/react-router'
+  import LoadingForm from 'src/components/Forms/Loading'
+  import { useAuth } from 'src/services/clerk/auth'
+  import { {Resource}Form } from '../../-components/{Resource}Form'
+
+  export const Route = createFileRoute('/projects/$projectId/{resources}/${resourceId}/edit/')({
+    component: () => {
+      const { isLoaded } = useAuth()
+      const { projectId, environmentId, {resource}Id } = useParams({
+        from: '/projects/$projectId/{resources}/${resourceId}/edit/',
+      })
+      if (!isLoaded) return <LoadingForm />
+      return (
+        <{Resource}Form
+          projectId={projectId}
+          environmentId={environmentId}
+          {resource}Id={{resource}Id}
+          mode="edit"
+        />
+      )
+    },
+    head: () => ({
+      meta: [{ title: 'Edit {Resource} - Devopness' }],
+    }),
+  })
+  ```
+
+**✅ Key Pattern:**
+
+- Route entry points extract params with `useParams({ from: '/exact/route/' })`
+- Route entry points pass params as props to shared components
+- Use relative imports: `'../components/Form'` or `'../../-components/Form'`
+
+**❌ DON'T:**
+
+- Use absolute paths like `'src/app/(client-router)/_routes/...'`
+- Call `useParams()` inside form components
+
+#### Phase 6: Generate Routes & Test Compilation (5 minutes)
+
+- [ ] **Generate route tree**
+
+  ```bash
+  bun run tan:generate-routes
+  # Should complete without errors
+  ```
+
+- [ ] **Run TypeScript check**
+
+  ```bash
+  bun x tsc --noEmit -p tsconfig.json
+  # Should pass without errors
+  ```
+
+- [ ] **Run linter**
+
+  ```bash
+  bun run lint:fix
+  # Auto-fix formatting issues
+  ```
+
+- [ ] **Build project**
+  ```bash
+  bun run build
+  # Should succeed
+  ```
+
+#### Phase 7: Update Legacy Router (5 minutes)
+
+- [ ] **Remove route imports**
+
+  ```typescript
+  // In src/app/components/Router/index.js
+  // Remove: import {Resources} from 'src/pages/{Resources}'
+  ```
+
+- [ ] **Remove route definitions**
+
+  ```typescript
+  // Remove all route entries like:
+  // { path: '{resources}/add', Component: {Resources}.New }
+  // { path: '{resources}/:id/edit', Component: {Resources}.Edit }
+  ```
+
+- [ ] **Delete old pages directory**
+  ```bash
+  rm -rf src/pages/{Resources}/
+  ```
+
+#### Phase 8: Testing (15-30 minutes)
+
+**Manual Testing Checklist:**
+
+- [ ] **List Route** (`/projects/123/{resources}`)
+  - Page loads without errors
+  - Shows list of resources
+  - Add button works
+  - Resource cards link to details
+
+- [ ] **Details Route** (`/projects/123/{resources}/456`)
+  - Page loads without errors
+  - Shows resource details
+  - Edit button works
+  - Remove button works (if exists)
+  - Breadcrumbs correct
+
+- [ ] **Add Route** (`/projects/123/{resources}/add`)
+  - Form loads without errors
+  - Can fill out form
+  - Submit creates resource
+  - Redirects to details after create
+  - Cancel button returns to list
+  - Validation works
+
+- [ ] **Edit Route** (`/projects/123/{resources}/456/edit`)
+  - Form loads with existing data
+  - Can modify fields
+  - Submit updates resource
+  - Redirects to details after update
+  - Cancel button returns to details
+  - Validation works
+
+**Browser Testing:**
+
+- [ ] Back button works correctly
+- [ ] Forward button works correctly
+- [ ] Direct URL navigation works
+- [ ] No console errors
+- [ ] Breadcrumbs update correctly
+
+#### Phase 9: Git Commit (5 minutes)
+
+- [ ] **Review changes**
+
+  ```bash
+  git status
+  git diff src/app/components/Router/index.js
+  ```
+
+- [ ] **Commit with descriptive message**
+
+  ```bash
+  git add -A
+  git commit -m "feat: migrate {resource} routes to TanStack Router
+
+  - Moved form components with git mv (preserves history)
+  - Created list, details, add, edit routes
+  - Updated navigation to use TanStack Router
+  - Removed routes from legacy router
+  - All tests passing
+
+  Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+  ```
+
+### Common Mistakes to Avoid (Lessons Learned)
+
+**❌ Mistake 1:** Creating new files instead of using `git mv`
+
+- **Result:** Loses git history, harder to track changes
+- **Fix:** Always use `git mv` for existing files
+
+**❌ Mistake 2:** Nesting components under `add/-components/Form/`
+
+- **Result:** Edit route can't easily access shared form
+- **Fix:** Put shared components at resource level: `{resource}/-components/{Resource}Form/`
+
+**❌ Mistake 3:** Using absolute paths for imports
+
+- **Result:** Unnecessarily long import paths
+- **Fix:** Use relative imports: `'../-components/Form'`
+
+**❌ Mistake 4:** Forgetting to migrate all routes
+
+- **Result:** Incomplete migration, users hit 404s
+- **Fix:** Always migrate: list, details, add, edit, and any special actions
+
+**❌ Mistake 5:** Not testing before moving to next resource
+
+- **Result:** Compound bugs harder to debug
+- **Fix:** Test thoroughly after each resource
+
+**❌ Mistake 6:** Calling `useParams()` inside shared form components
+
+- **Result:** Optional params, type errors, complex logic
+- **Fix:** Extract params in route entry points, pass as props
+
+**❌ Mistake 7:** Not running `bun run tan:generate-routes`
+
+- **Result:** Routes don't work, TypeScript errors
+- **Fix:** Always run after creating/deleting route files
+
+**❌ Mistake 8:** Submenu "ADD" button disabled for TanStack Router routes
+
+- **Result:** Submenu "ADD" button disabled with "Only users with required permissions can manage"
+- **Root Cause:** `useUserPermissions` hook gets `environmentId` from `useRoutes()` context, which is not populated for TanStack Router routes. Without `environmentId`, it can't fetch permissions, so `isUserAllowedTo()` returns `false`.
+- **Real Fix:**
+  1. Modified `useUserPermissions.ts` to accept optional `environmentId` parameter that overrides context
+  2. Modified `PrivatePage.tsx` to extract params from TanStack Router when `useLegacyNavigation={false}` and pass `environmentId` to `useUserPermissions()`
+- **Files changed:**
+  - `src/hooks/useUserPermissions.ts` - Added `environmentId` prop
+  - `src/router/templates/PrivatePage.tsx` - Extract params from TanStack Router and pass to `useUserPermissions`
+
+### Migration Progress Tracking
+
+**Completed:** 10 resources
+
+- ✅ Roles (project-level)
+- ✅ API Tokens (project-level)
+- ✅ Personal Access Tokens (profile-level)
+- ✅ Environments (project-level)
+- ✅ Teams (project-level)
+- ✅ Projects (top-level)
+- ✅ Organizations (partial)
+- ✅ Profile routes
+- ✅ Auth (signin)
+- ✅ SSH Keys (environment-level) - **Latest**
+
+**Remaining:** 19 resources
+
+- Phase 1A: Services, CronJobs
+- Phase 1B: Variables, ConfigurationFiles, NetworkRules
+- Phase 1C: SslCertificates
+- Phase 2A: Networks, Subnets
+- Phase 2B: Credentials, Daemons, VirtualHost
+- Phase 3A: Servers
+- Phase 3B: Applications
+- Phase 4: Pipelines
+- Phase 5: Generic Resources, special auth flows
+
+---
+
 **Gotcha 4: Missing parseParams in Route Definition**
 
 **Problem:** Parameters are strings instead of numbers, manual `int()` conversions needed, or invalid params don't trigger 404.

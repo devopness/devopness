@@ -89,6 +89,7 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
         key="to_os_user"
         placeholder="devopness"
         value="devopness"
+        onChange={() => {}} // Suppress React warning - field is controlled but read-only
         error={errors?.to_os_user}
         ref={register({
           required: true,

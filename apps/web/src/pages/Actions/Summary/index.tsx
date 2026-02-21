@@ -34,6 +34,31 @@ type ActionSummaryParams = Pick<
   | 'projectId'
 >
 
+/**
+ * Optional props for ActionsSummary to support TanStack Router migration.
+ * When provided, these props override useParams from @reach/router.
+ *
+ * TanStack Router passes numeric IDs (via parseParams), while legacy Reach Router passes strings.
+ * We accept both to support gradual migration.
+ *
+ * TODO - Actions Migration:
+ * Once all routes are migrated to TanStack Router:
+ * 1. Make these props REQUIRED (remove the ? optional markers)
+ * 2. Remove useParams from @reach/router dependency
+ * 3. Remove the fallback to useParams in the component
+ * 4. Update all callers to pass props explicitly
+ * 5. Change number | string to just number
+ */
+interface ActionsSummaryProps {
+  projectId?: number | string
+  environmentId?: number | string
+  resourceId?: number | string
+  resourceType?: string
+  subResourceId?: number | string
+  subResourceType?: string
+  pipelineId?: number | string
+}
+
 const COLUMNS_BY_RESOURCE_ID = [
   {
     name: 'action_id',
@@ -98,16 +123,21 @@ const formatStartDate = ({
   )
 }
 
-function ActionsSummary() {
-  const {
-    pipelineId,
-    subResourceType,
-    subResourceId,
-    resourceType,
-    resourceId,
-    environmentId,
-    projectId,
-  } = useParams<ActionSummaryParams>()
+function ActionsSummary(props?: ActionsSummaryProps) {
+  // TODO - Actions Migration:
+  // Once all routes migrated, remove useParams and use only props
+  // Only call useParams when props not provided (legacy Reach Router routes)
+  const paramsFromRouter = props ? {} : useParams<ActionSummaryParams>()
+
+  // Use props if provided (TanStack Router), otherwise fall back to useParams (legacy Reach Router)
+  const pipelineId = props?.pipelineId ?? paramsFromRouter.pipelineId
+  const subResourceType =
+    props?.subResourceType ?? paramsFromRouter.subResourceType
+  const subResourceId = props?.subResourceId ?? paramsFromRouter.subResourceId
+  const resourceType = props?.resourceType ?? paramsFromRouter.resourceType
+  const resourceId = props?.resourceId ?? paramsFromRouter.resourceId
+  const environmentId = props?.environmentId ?? paramsFromRouter.environmentId
+  const projectId = props?.projectId ?? paramsFromRouter.projectId
   const isTargetActionsRoute = location.pathname?.includes('targets') ?? false
 
   const currentResourceType = pipelineId

@@ -1,7 +1,7 @@
-import path from 'path'
 import React, { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import type { NavigateFn } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
+import queryString from 'query-string'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
@@ -11,7 +11,6 @@ import { useNotifications } from 'src/hooks/notification'
 import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import { BuildingStep } from './Steps/BuildingStep'
@@ -28,25 +27,27 @@ interface CronJobsFormProps {
   run_as_user: SelectOption
 }
 
-interface MutateCronJobPageProps {
-  projectId: string
-  environmentId: string
-  cronJobId?: string
-  navigate: NavigateFn
+interface CronJobFormProps {
+  projectId: number
+  environmentId: number
+  cronJobId?: number
+  mode: 'add' | 'edit'
 }
 
-function MutateCronJob({
-  navigate,
+function CronJobForm({
   projectId,
   environmentId,
   cronJobId,
-}: MutateCronJobPageProps) {
-  const urlSearchParams = new URL(location.href).searchParams
-  const linkedResourceType = urlSearchParams.get('linked-resource-type')
-  const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
+  mode,
+}: CronJobFormProps) {
+  const navigate = useNavigate()
+  const searchParams = queryString.parse(window.location.search)
+  const linkedResourceType = searchParams['linked-resource-type'] as
+    | string
+    | undefined
+  const linkedResourceId = int(searchParams['linked-resource-id'] as string)
 
-  const id = int(cronJobId)
-  const isEditing = !!id
+  const isEditing = mode === 'edit'
 
   const { triggerNotification } = useNotifications()
   const [
@@ -58,31 +59,14 @@ function MutateCronJob({
     setLoadPageError,
   ] = useState<string | undefined>(undefined)
 
-  const { data: openedProject } = useProject(int(projectId))
+  const { data: openedProject } = useProject(projectId)
   const {
     create: createCronJob,
     update: updateCronJob,
     isCreating,
     data: cronJob,
     mutate,
-  } = useCronJob(id)
-  const cronJobsSummaryPath = path.join(
-    '/',
-    'projects',
-    projectId,
-    'environments',
-    environmentId,
-    'cronjobs'
-  )
-  const cronJobDetailsPath = path.join(
-    '/',
-    'projects',
-    projectId,
-    'environments',
-    environmentId,
-    'cronjobs',
-    String(cronJobId)
-  )
+  } = useCronJob(cronJobId)
 
   const userOptions =
     openedProject?.os_users.map((projectUser: Record<string, any>) => ({
@@ -131,7 +115,7 @@ function MutateCronJob({
       updateCronJob(
         {
           ...cronJobCreateData,
-          id,
+          id: cronJobId!,
         },
         () => {
           triggerNotification({
@@ -139,7 +123,9 @@ function MutateCronJob({
             operation: 'edit',
           })
           mutate()
-          navigate(cronJobDetailsPath)
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/cronjobs/${cronJobId}`,
+          })
         },
         (error) => {
           setErrorData(error)
@@ -147,7 +133,7 @@ function MutateCronJob({
       )
     else
       createCronJob(
-        int(environmentId),
+        environmentId!,
         cronJobCreateData,
         ({ data: cronJob }) => {
           triggerNotification({
@@ -157,25 +143,15 @@ function MutateCronJob({
           mutate()
 
           if (isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
-            navigate(
-              joinPaths([
-                location.pathname as '/projects/:id/environments/:id/cronjobs/add',
-                '../..',
-                `${linkedResourceType}s` as ':resourceType',
-                String(linkedResourceId) as ':resourceId',
-                '#cronjobs',
-              ])
-            )
+            navigate({
+              to: `/projects/${projectId}/environments/${environmentId}/${linkedResourceType}s/${linkedResourceId}#cronjobs`,
+            })
             return
           }
 
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/cronjobs/add',
-              '../',
-              String(cronJob.id) as ':resourceId',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/cronjobs/${cronJob.id}`,
+          })
         },
         (error) => {
           setErrorData(error)
@@ -184,8 +160,15 @@ function MutateCronJob({
   }
 
   const onCancel = () => {
-    if (isEditing) navigate(cronJobDetailsPath)
-    else navigate(cronJobsSummaryPath)
+    if (isEditing) {
+      navigate({
+        to: `/projects/${projectId}/environments/${environmentId}/cronjobs/${cronJobId}`,
+      })
+    } else {
+      navigate({
+        to: `/projects/${projectId}/environments/${environmentId}/cronjobs`,
+      })
+    }
   }
 
   const steppers: StepperDataProps<CronJobsFormProps>[] = [
@@ -225,4 +208,4 @@ function MutateCronJob({
 }
 
 export type { SelectOption, CronJobsFormProps }
-export { MutateCronJob }
+export { CronJobForm }

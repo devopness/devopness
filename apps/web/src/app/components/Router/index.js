@@ -21,7 +21,6 @@ import Applications from 'src/pages/Applications'
 import Deployments from 'src/pages/Applications/Deployments'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import Credentials from 'src/pages/Credentials'
-import CronJobs from 'src/pages/CronJobs'
 import Daemons from 'src/pages/Daemons'
 import NetworkRules from 'src/pages/NetworkRules'
 import { Networks } from 'src/pages/Networks'
@@ -31,8 +30,6 @@ import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Resources from 'src/pages/Resources'
 import Servers from 'src/pages/Servers'
-import Services from 'src/pages/Services'
-import SSHKeys from 'src/pages/SSHKeys'
 import SslCertificates from 'src/pages/SslCertificates'
 import { Subnet } from 'src/pages/Subnets'
 import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
@@ -441,17 +438,6 @@ function Router() {
                     {
                       path: 'daemons/:daemonId/edit',
                       Component: Daemons.Edit,
-                    },
-                    { path: 'ssh-keys/add', Component: SSHKeys.New },
-                    {
-                      path: 'ssh-keys/:sshKeyId/edit',
-                      Component: SSHKeys.Edit,
-                    },
-                    { path: 'services/add', Component: Services.New },
-                    { path: 'cronjobs/add', Component: CronJobs.New },
-                    {
-                      path: 'cronjobs/:cronJobId/edit',
-                      Component: CronJobs.Edit,
                     },
                     { path: 'applications/add', Component: Applications.New },
                     {

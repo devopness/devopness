@@ -32,19 +32,38 @@ type Permission = `${ResourceType}:${Operation}`
 
 type UseUserPermissionsProps = {
   shouldFetch?: boolean
+  environmentId?: string | number
 }
 function useUserPermissions(
-  { shouldFetch }: UseUserPermissionsProps = {
+  { shouldFetch, environmentId: environmentIdProp }: UseUserPermissionsProps = {
     shouldFetch: true,
   }
 ) {
   const { routes } = useRoutes()
 
-  const environmentId =
+  /**
+   * Environment ID resolution strategy:
+   *
+   * 1. TanStack Router routes: Pass environmentId as a prop (required)
+   *    - TanStack Router routes don't populate the useRoutes() context
+   *    - PrivatePage extracts params from TanStack Router and passes them here
+   *
+   * 2. Legacy Reach Router routes: Use context (fallback)
+   *    - Reach Router routes populate the useRoutes() context via setPath()
+   *    - This fallback maintains backward compatibility
+   *
+   * TODO: After all routes are migrated to TanStack Router:
+   *    - Remove the context fallback (environmentIdFromContext)
+   *    - Make environmentId a required parameter
+   *    - Update all callers to pass environmentId explicitly
+   */
+  const environmentIdFromContext =
     routes.params?.environmentId ??
     (routes.params?.collection === 'environments'
       ? routes.params?.collectionId
       : undefined)
+
+  const environmentId = environmentIdProp ?? environmentIdFromContext
 
   const { data: environment, isLoading } = useEnvironment(
     shouldFetch ? int(environmentId) : undefined,

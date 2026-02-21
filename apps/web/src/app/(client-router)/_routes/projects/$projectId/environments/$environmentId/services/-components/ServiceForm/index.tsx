@@ -1,20 +1,17 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import { useService } from 'src/services/hooks/service'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import BuildingStep from './BuildingStep'
@@ -24,15 +21,17 @@ interface FormData {
   version: OptionProps<string>
 }
 
-type ServiceParams = Pick<RouteParams, 'environmentId'>
+interface ServiceFormProps {
+  projectId: number
+  environmentId: number
+}
 
-function ServiceForm() {
+function ServiceForm({ projectId, environmentId }: ServiceFormProps) {
+  const navigate = useNavigate()
   const urlSearchParams = new URL(location.href).searchParams
   const linkedResourceType = urlSearchParams.get('linked-resource-type')
   const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
 
-  const { environmentId } = useParams<ServiceParams>()
-  const { navigate } = useLocation()
   const { triggerNotification } = useNotifications()
   const { create, isMutating: isCreating } = useService()
   const [
@@ -47,7 +46,7 @@ function ServiceForm() {
   const onSubmit: SubmitHandler<FormData> = (formData) => {
     create(
       {
-        environmentId: int(environmentId),
+        environmentId,
         type: formData.type.value,
         initial_state: SdkModels.ServiceInitialState.Started,
         version: formData.version.value,
@@ -68,26 +67,18 @@ function ServiceForm() {
           operation: 'add',
         })
 
+        // If created with linked resource, navigate back to that resource
         if (isDefined(linkedResourceType) && isDefined(linkedResourceId)) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/services/add',
-              '../..',
-              `${linkedResourceType}s` as ':resourceType',
-              String(linkedResourceId) as ':resourceId',
-              '#services',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/${linkedResourceType}s/${linkedResourceId}#services`,
+          })
           return
         }
 
-        navigate(
-          joinPaths([
-            location.pathname as '/projects/:id/environments/:id/services/add',
-            '../',
-            String(data.id) as ':resourceId',
-          ])
-        )
+        // After create, navigate to service details
+        navigate({
+          to: `/projects/${projectId}/environments/${environmentId}/services/${data.id}`,
+        })
       },
       (error) => {
         const parsedError = parseApiError(error)
@@ -101,12 +92,9 @@ function ServiceForm() {
   }
 
   const onCancel = (): void => {
-    navigate(
-      joinPaths([
-        location.pathname as '/projects/:id/environments/:id/services/add',
-        '../',
-      ])
-    )
+    navigate({
+      to: `/projects/${projectId}/environments/${environmentId}/services`,
+    })
   }
 
   const steppers: StepperDataProps<FormData>[] = [
@@ -136,4 +124,5 @@ function ServiceForm() {
   )
 }
 
-export default ServiceForm
+export { ServiceForm }
+export type { FormData as ServiceFormData }

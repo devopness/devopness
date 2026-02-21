@@ -11,6 +11,7 @@ import { useHelpCenter } from 'src/components/HelpCenter'
 import Submenu from 'src/components/SubMenu'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import type { RouteParams } from 'src/constants/routes'
 import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
 import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
@@ -138,16 +139,37 @@ function PrivatePage({
 }: PropsWithChildren<PrivatePageProps>) {
   const navigate = useNavigate()
   const {
-    routes: { params },
+    routes: { params: legacyParams },
   } = useRoutes()
+
+  // For TanStack Router, extract params directly
+  const tanstackParams = useParams({ strict: false })
+
+  // Use TanStack params when not using legacy navigation, otherwise fall back to legacy params
+  const params = useLegacyNavigation
+    ? legacyParams
+    : ({
+        projectId: tanstackParams.projectId,
+        environmentId: tanstackParams.environmentId,
+        teamId: tanstackParams.teamId,
+        // TanStack routes don't have these params for now.
+        // Until these resource routes are migrated to TanStack Router, fall back to undefined
+        // TODO: update/remove this when each of these resource types are migrated to TanStack Router
+        networkId: undefined,
+        serverId: undefined,
+        serviceId: tanstackParams.serviceId,
+        resourceId: undefined,
+      } as RouteParams)
+
   const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
-  const projectId = int(useParams({ strict: false }).projectId)
+  const projectId = int(params?.projectId)
   const { data: isProjectOwner } = useIsProjectOwner(projectId)
   const { data: isInvalidProjectSlug } = useIsInvalidProjectSlug()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
   const { isUserAllowedTo } = useUserPermissions({
     shouldFetch: isDefined(params?.environmentId),
+    environmentId: params?.environmentId,
   })
 
   // SWR's built-in polling mechanism is enabled here to refresh data

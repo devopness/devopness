@@ -1,45 +1,48 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import useSshKey from 'src/services/hooks/sshKey'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { BuildingStepFormData } from './BuildingStep'
 import { BuildingStep } from './BuildingStep'
 
-type MutateSshKeyFormData = BuildingStepFormData
+type SshKeyFormData = BuildingStepFormData
 
-type MutateSshKeyParams = Pick<
-  RouteParams,
-  'projectId' | 'environmentId' | 'sshKeyId'
->
+interface SshKeyFormProps {
+  projectId: number
+  environmentId: number
+  sshKeyId?: number
+  mode: 'add' | 'edit'
+}
 
-function MutateSshKey() {
+function SshKeyForm({
+  projectId,
+  environmentId,
+  sshKeyId,
+  mode,
+}: SshKeyFormProps) {
+  const navigate = useNavigate()
+
   const urlSearchParams = new URL(location.href).searchParams
   const linkedResourceType = urlSearchParams.get('linked-resource-type')
   const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
 
-  const params = useParams<MutateSshKeyParams>()
-  const isEditRoute = isDefined(params.sshKeyId)
-  const sshKeyId = int(params.sshKeyId)
-  const { navigate } = useLocation()
+  const isEditRoute = mode === 'edit'
 
   const [
     errors,
     setErrors,
   ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
   const { triggerNotification } = useNotifications()
-  const useFormMethods = useForm<MutateSshKeyFormData>({
+  const useFormMethods = useForm<SshKeyFormData>({
     mode: 'onBlur',
   })
 
@@ -49,31 +52,23 @@ function MutateSshKey() {
     update,
     isMutating,
     isLoading: isLoadingSshKey,
-  } = useSshKey(sshKeyId, {
+  } = useSshKey(isEditRoute ? sshKeyId : undefined, {
     onSuccess: ({ data }) => {
       // Keep user input, instead of
-      // overriding with daemon data
+      // overriding with ssh key data
       if (useFormMethods.formState.isDirty) return
 
       useFormMethods.reset(data)
     },
   })
 
-  const returnToSshKey = () =>
-    navigate(
-      joinPaths([
-        location.pathname as `/projects/:projectId/environments/:environmentId/ssh-keys/${'add' | ':sshKeyId/edit'}`,
-        '../',
-      ])
-    )
-
-  const onSubmit: SubmitHandler<MutateSshKeyFormData> = (data) => {
+  const onSubmit: SubmitHandler<SshKeyFormData> = (data) => {
     const mutate = isEditRoute ? update : create
 
     mutate(
       {
         id: sshKeyId,
-        environmentId: int(params.environmentId),
+        environmentId,
         ...data,
         linked_resources:
           isDefined(linkedResourceType) && isDefined(linkedResourceId)
@@ -85,54 +80,48 @@ function MutateSshKey() {
               ]
             : undefined,
       },
-      ({ data }) => {
+      ({ data: responseData }) => {
         triggerNotification({
           resourceType: 'ssh-key',
           operation: isEditRoute ? 'edit' : 'add',
         })
 
+        // If created with linked resource, navigate back to that resource
         if (
           !isEditRoute &&
           isDefined(linkedResourceType) &&
           isDefined(linkedResourceId)
         ) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/ssh-keys/add',
-              '../..',
-              `${linkedResourceType}s` as ':resourceType',
-              String(linkedResourceId) as ':resourceId',
-              '#ssh-keys',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/${linkedResourceType}s/${linkedResourceId}#ssh-keys`,
+          })
           return
         }
 
-        if (isDefined(data?.id)) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/ssh-keys/add',
-              '../',
-              String(data.id) as ':resourceId',
-            ])
-          )
+        // After create, navigate to details page
+        if (!isEditRoute && isDefined(responseData?.id)) {
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/ssh-keys/${responseData.id}`,
+          })
           return
         }
 
-        navigate(
-          joinPaths([
-            location.pathname as `/projects/:id/environments/:id/ssh-keys/${':id/edit' | 'add'}`,
-            '../',
-          ])
-        )
+        // After edit or fallback, navigate to list
+        navigate({
+          to: `/projects/${projectId}/environments/${environmentId}/ssh-keys`,
+        })
       },
       (err) => setErrors(err)
     )
   }
 
-  const onCancel = () => returnToSshKey()
+  const onCancel = () => {
+    navigate({
+      to: `/projects/${projectId}/environments/${environmentId}/ssh-keys`,
+    })
+  }
 
-  const steppers: StepperDataProps<MutateSshKeyFormData>[] = [
+  const steppers: StepperDataProps<SshKeyFormData>[] = [
     {
       label: 'Building',
       component: <BuildingStep sshKey={sshKey} />,
@@ -155,7 +144,7 @@ function MutateSshKey() {
   return (
     <Container noTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<MutateSshKeyFormData>
+        <Steppers<SshKeyFormData>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
@@ -168,4 +157,5 @@ function MutateSshKey() {
   )
 }
 
-export { MutateSshKey }
+export { SshKeyForm }
+export type { SshKeyFormData }
