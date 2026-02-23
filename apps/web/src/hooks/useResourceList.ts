@@ -97,6 +97,7 @@ const useResourceList = ({
   ) => (resourceName === expectedResource ? successReturn : undefined)
 
   const organizationsHook = useOrganizations({
+    shouldFetch: checkResource(resourceType, 'organizations', true) ?? false,
     page: currentPage,
     perPage: perPage,
     options: options as Parameters<typeof useOrganizations>[0]['options'],

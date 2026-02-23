@@ -15,6 +15,7 @@ import { z } from 'zod'
  * If you need a new route param, define it here first.
  */
 const paramsValidators = {
+  applicationId: z.coerce.number().int().positive(),
   cronJobId: z.coerce.number().int().positive(),
   daemonId: z.coerce.number().int().positive(),
   environmentId: z.coerce.number().int().positive(),

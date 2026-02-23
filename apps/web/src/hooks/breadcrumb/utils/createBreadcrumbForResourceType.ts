@@ -1,3 +1,4 @@
+import { navigate as reachNavigate } from '@reach/router'
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
@@ -16,10 +17,60 @@ import type { BreadcrumbGenerator } from 'src/hooks/breadcrumb'
 import {
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
-  navigateTo,
   navigationModuleOptions,
 } from 'src/hooks/breadcrumb'
 import { joinPaths } from 'src/utils/joinPaths'
+
+/**
+ * TEMPORARY: Hybrid navigate function that works with both Reach Router and TanStack Router.
+ *
+ * During the migration, breadcrumbs need to work for both routing systems:
+ * - Reach Router routes (still being migrated): /servers, /credentials, etc.
+ * - TanStack Router routes (migrated): /projects/.../roles, /environments, etc.
+ *
+ * This wrapper uses Reach Router's navigate with string paths, which works because:
+ * 1. For Reach Router routes: navigate goes directly to the Reach Router route
+ * 2. For TanStack Router routes: Reach Router's catch-all delegates to TanStack Router
+ *
+ * TODO (Post-Migration Cleanup):
+ * Once all routes are migrated to TanStack Router and Reach Router is removed:
+ * 1. Remove this wrapper function
+ * 2. Use TanStack Router's navigate directly from the prop
+ * 3. Remove the Reach Router import
+ *
+ * @param path - Absolute path to navigate to
+ */
+const navigateTo = (path: string) => () => {
+  reachNavigate(path)
+}
+
+/**
+ * TEMPORARY WORKAROUND: Extract numeric IDs from pathname for deeply nested routes.
+ *
+ * Used when breadcrumb system doesn't provide all necessary IDs as props.
+ * Specifically for pipeline steps and other 3+ level nested resources.
+ *
+ * TODO (Post-Migration Cleanup):
+ * Once all routes are migrated to TanStack Router and breadcrumb system is refactored:
+ * 1. Enhance BreadcrumbGenerateProps to include all necessary IDs as typed props:
+ *    - Add pipelineId, stepId, linkedResourceId, etc. to the interface
+ * 2. Pass these IDs explicitly from the breadcrumb generation logic
+ * 3. Remove this helper function entirely
+ * 4. Update all usages to use typed props instead of pathname parsing
+ *
+ * Benefits of removal:
+ * - Type safety: IDs would be typed string parameters
+ * - Clarity: Explicit props instead of array index magic
+ * - Reliability: No dependency on URL structure
+ *
+ * @example
+ * extractIdsFromPathname('/projects/123/environments/456/applications/789/pipelines/101/steps/234')
+ * // Returns ['123', '456', '789', '101', '234']
+ */
+function extractIdsFromPathname(pathname: string): string[] {
+  const matches = pathname.match(/\/([0-9]+)/g)
+  return matches ? matches.map((match) => match.slice(1)) : []
+}
 
 function createBreadcrumbForResourceType(
   RESOURCE_TYPE_PLURAL: ResourceTypePlural
@@ -35,14 +86,17 @@ function createBreadcrumbForResourceType(
   return [
     {
       regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}[/]?$`,
-      generate: ({ staticData: data, projectId, environmentId }) => ({
+      generate: ({ staticData: data, projectId, environmentId, navigate }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
             ...data.sharedBreadcrumbs,
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-              onClick: () => {},
+              // Navigate to list page without query params (resets to page 1)
+              onClick: navigateTo(
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
+              ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
                 icon: true,
@@ -66,7 +120,7 @@ function createBreadcrumbForResourceType(
     },
     {
       regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/add[/]?$`,
-      generate: ({ staticData: data, projectId, environmentId }) => ({
+      generate: ({ staticData: data, projectId, environmentId, navigate }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -74,11 +128,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/add',
-                  '../',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -93,11 +143,7 @@ function createBreadcrumbForResourceType(
               label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               list: [],
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/add',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
               },
             },
             {
@@ -110,7 +156,7 @@ function createBreadcrumbForResourceType(
     },
     {
       regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/actions[/]?$`,
-      generate: ({ staticData: data, projectId, environmentId }) => ({
+      generate: ({ staticData: data, projectId, environmentId, navigate }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
           breadcrumbs: [
@@ -118,11 +164,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/actions',
-                  '../',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -137,11 +179,7 @@ function createBreadcrumbForResourceType(
               label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               list: [],
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/actions',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
               },
             },
             {
@@ -158,8 +196,10 @@ function createBreadcrumbForResourceType(
         staticData: data,
         projectId,
         environmentId,
+        resourceId,
         resourceName,
         supportedOperations,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -168,11 +208,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id',
-                  '../',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -189,22 +225,13 @@ function createBreadcrumbForResourceType(
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id',
-                      '../',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                   ),
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id',
-                      '../',
-                      'add',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                   ),
                 },
               ],
@@ -225,11 +252,7 @@ function createBreadcrumbForResourceType(
                     label: 'deployments',
                     buttonType: 'outlinedSecondary',
                     typeAction: SubMenuButtonType.NavigationLink,
-                    url: joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id',
-                      'deployments',
-                    ]),
+                    url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/deployments`,
                   },
                 ]
               : undefined,
@@ -243,6 +266,8 @@ function createBreadcrumbForResourceType(
         resourceName,
         projectId,
         environmentId,
+        resourceId,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -251,11 +276,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/edit',
-                  '../..',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -269,32 +290,19 @@ function createBreadcrumbForResourceType(
             {
               label: resourceName,
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/edit',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
               },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/edit',
-                      '../..',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                   ),
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/edit',
-                      '../..',
-                      'add',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                   ),
                 },
               ],
@@ -313,7 +321,9 @@ function createBreadcrumbForResourceType(
         staticData: data,
         projectId,
         environmentId,
+        resourceId,
         resourceName,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -322,11 +332,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions',
-                  '../..',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -340,32 +346,19 @@ function createBreadcrumbForResourceType(
             {
               label: resourceName,
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
               },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions',
-                      '../..',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                   ),
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions',
-                      '../..',
-                      'add',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                   ),
                 },
               ],
@@ -384,11 +377,7 @@ function createBreadcrumbForResourceType(
                     color: getColor('purple.800'),
                     buttonType: 'outlinedAuxiliary',
                     typeAction: SubMenuButtonType.NavigationLink,
-                    url: joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions',
-                      'targets',
-                    ]),
+                    url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/actions/targets`,
                   },
                 ]
               : undefined,
@@ -401,7 +390,9 @@ function createBreadcrumbForResourceType(
         staticData: data,
         projectId,
         environmentId,
+        resourceId,
         resourceName,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -410,11 +401,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
-                  '../../..',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -428,32 +415,19 @@ function createBreadcrumbForResourceType(
             {
               label: resourceName,
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
-                  '../..',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
               },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
-                      '../../..',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                   ),
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
-                      '../../..',
-                      'add',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                   ),
                 },
               ],
@@ -462,11 +436,7 @@ function createBreadcrumbForResourceType(
               label: 'Actions',
               list: [],
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/actions/targets',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/actions`,
               },
             },
             {
@@ -484,6 +454,8 @@ function createBreadcrumbForResourceType(
         resourceName,
         projectId,
         environmentId,
+        resourceId,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -492,11 +464,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/deployments',
-                  '../..',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -510,32 +478,19 @@ function createBreadcrumbForResourceType(
             {
               label: resourceName,
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/deployments',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
               },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/deployments',
-                      '../..',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                   ),
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/deployments',
-                      '../..',
-                      'add',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                   ),
                 },
               ],
@@ -554,7 +509,9 @@ function createBreadcrumbForResourceType(
         staticData: data,
         projectId,
         environmentId,
+        resourceId,
         resourceName,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -563,11 +520,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/remove',
-                  '../..',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -581,32 +534,19 @@ function createBreadcrumbForResourceType(
             {
               label: resourceName,
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/remove',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
               },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/remove',
-                      '../..',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                   ),
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/remove',
-                      '../..',
-                      'add',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                   ),
                 },
               ],
@@ -625,8 +565,10 @@ function createBreadcrumbForResourceType(
         staticData: data,
         projectId,
         environmentId,
+        resourceId,
         resourceName,
         resourceOperation,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -635,11 +577,7 @@ function createBreadcrumbForResourceType(
             {
               label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
               onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
-                  '../..',
-                ])
+                `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
               ),
               list: navigationModuleOptions(projectId, environmentId),
               badge: {
@@ -653,32 +591,19 @@ function createBreadcrumbForResourceType(
             {
               label: resourceName,
               link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
-                  '../',
-                ]),
+                url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
               },
               list: [
                 {
                   label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
-                      '../..',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                   ),
                 },
                 {
                   label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                   onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/[a-z-]+',
-                      '../..',
-                      'add',
-                    ])
+                    `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                   ),
                 },
               ],
@@ -700,7 +625,9 @@ function createBreadcrumbForResourceType(
               staticData: data,
               projectId,
               environmentId,
+              resourceId,
               resourceName,
+              navigate,
             }) => ({
               meta: {
                 breadcrumbsStyle: data.breadcrumbsStyle,
@@ -709,11 +636,7 @@ function createBreadcrumbForResourceType(
                   {
                     label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                     onClick: navigateTo(
-                      joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
-                        '../../..',
-                      ])
+                      `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                     ),
                     list: navigationModuleOptions(projectId, environmentId),
                     badge: {
@@ -729,32 +652,19 @@ function createBreadcrumbForResourceType(
                   {
                     label: resourceName,
                     link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
-                        '../..',
-                      ]),
+                      url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
                     },
                     list: [
                       {
                         label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                         onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
-                            '../../..',
-                          ])
+                          `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                         ),
                       },
                       {
                         label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
                         onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
-                            '../../..',
-                            'add',
-                          ])
+                          `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
                         ),
                       },
                     ],
@@ -765,12 +675,7 @@ function createBreadcrumbForResourceType(
                         settingNamePlural
                       ],
                     link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/add',
-                        '../..',
-                        `#${settingNamePlural}`,
-                      ]),
+                      url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
                     },
                     list: [],
                   },
@@ -788,119 +693,102 @@ function createBreadcrumbForResourceType(
               staticData: data,
               projectId,
               environmentId,
+              resourceId,
               resourceName,
               settingNames,
               isPipelineAutoGenerated,
-            }) => ({
-              meta: {
-                breadcrumbsStyle: data.breadcrumbsStyle,
-                breadcrumbs: [
-                  ...data.sharedBreadcrumbs,
-                  {
-                    label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                    onClick: navigateTo(
-                      joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
-                        '../../..',
-                      ])
-                    ),
-                    list: navigationModuleOptions(projectId, environmentId),
-                    badge: {
-                      icon: true,
-                      name: resourceTypeToIcon[RESOURCE_TYPE],
-                      backgroundColor: getColor(
-                        resourceTypeToColor[RESOURCE_TYPE]
+              navigate,
+            }) => {
+              // Extract parent resource ID from pathname
+              // Example: /applications/789/pipelines/101 → parentResourceId = 789
+              const ids = extractIdsFromPathname(
+                data.pathname ?? location.pathname
+              )
+              const parentResourceId = ids[2] // [0]=projectId, [1]=envId, [2]=parentResourceId, [3]=settingId
+
+              return {
+                meta: {
+                  breadcrumbsStyle: data.breadcrumbsStyle,
+                  breadcrumbs: [
+                    ...data.sharedBreadcrumbs,
+                    {
+                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                      onClick: navigateTo(
+                        `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                       ),
+                      list: navigationModuleOptions(projectId, environmentId),
+                      badge: {
+                        icon: true,
+                        name: resourceTypeToIcon[RESOURCE_TYPE],
+                        backgroundColor: getColor(
+                          resourceTypeToColor[RESOURCE_TYPE]
+                        ),
+                      },
                     },
-                  },
-                ],
-                subcrumbs: [
-                  {
-                    label: resourceName,
-                    link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
-                        '../..',
-                      ]),
+                  ],
+                  subcrumbs: [
+                    {
+                      label: resourceName,
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}`,
+                      },
+                      list: [
+                        {
+                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
+                          ),
+                        },
+                        {
+                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
+                          ),
+                        },
+                      ],
                     },
-                    list: [
-                      {
-                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
-                            '../../..',
-                          ])
-                        ),
-                      },
-                      {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
-                            '../../..',
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
+                    {
+                      label:
+                        settingNames[formatTextToSingular(settingNamePlural)],
+                      list: [
+                        {
+                          label:
+                            'All ' +
+                            resourceTypePluralToHumanReadablePlural[
+                              settingNamePlural
+                            ].toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}#${settingNamePlural}`
+                          ),
+                        },
+                        {
+                          label:
+                            'Add ' +
+                            formatResourceTypePluralToHumanReadable(
+                              settingNamePlural
+                            ).toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/${settingNamePlural}/add`
+                          ),
+                        },
+                      ],
+                    },
+                  ],
+                  submenu: {
+                    deploy: true,
+                    actions: true,
+                    edit:
+                      settingNamePlural === 'pipelines'
+                        ? !isPipelineAutoGenerated
+                        : true,
+                    remove:
+                      settingNamePlural === 'pipelines'
+                        ? !isPipelineAutoGenerated
+                        : true,
                   },
-                  {
-                    label:
-                      settingNames[formatTextToSingular(settingNamePlural)],
-                    list: [
-                      {
-                        label:
-                          'All ' +
-                          resourceTypePluralToHumanReadablePlural[
-                            settingNamePlural
-                          ].toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
-                            '../..',
-                            `#${settingNamePlural}`,
-                          ])
-                        ),
-                      },
-                      {
-                        label:
-                          'Add ' +
-                          formatResourceTypePluralToHumanReadable(
-                            settingNamePlural
-                          ).toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id',
-                            '../..',
-                            settingNamePlural,
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
-                  },
-                ],
-                submenu: {
-                  deploy: true,
-                  actions: true,
-                  edit:
-                    settingNamePlural === 'pipelines'
-                      ? !isPipelineAutoGenerated
-                      : true,
-                  remove:
-                    settingNamePlural === 'pipelines'
-                      ? !isPipelineAutoGenerated
-                      : true,
                 },
-              },
-            }),
+              }
+            },
           },
           {
             regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/actions[/]?$`,
@@ -908,117 +796,96 @@ function createBreadcrumbForResourceType(
               staticData: data,
               projectId,
               environmentId,
+              resourceId,
               resourceName,
               settingNames,
-            }) => ({
-              meta: {
-                breadcrumbsStyle: data.breadcrumbsStyle,
-                breadcrumbs: [
-                  ...data.sharedBreadcrumbs,
-                  {
-                    label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                    onClick: navigateTo(
-                      joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
-                        '../../../..',
-                      ])
-                    ),
-                    list: navigationModuleOptions(projectId, environmentId),
-                    badge: {
-                      icon: true,
-                      name: resourceTypeToIcon[RESOURCE_TYPE],
-                      backgroundColor: getColor(
-                        resourceTypeToColor[RESOURCE_TYPE]
+              navigate,
+            }) => {
+              // Extract parent resource ID and setting ID from pathname
+              const ids = extractIdsFromPathname(
+                data.pathname ?? location.pathname
+              )
+              const parentResourceId = ids[2]
+              const settingId = ids[3]
+
+              return {
+                meta: {
+                  breadcrumbsStyle: data.breadcrumbsStyle,
+                  breadcrumbs: [
+                    ...data.sharedBreadcrumbs,
+                    {
+                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                      onClick: navigateTo(
+                        `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                       ),
+                      list: navigationModuleOptions(projectId, environmentId),
+                      badge: {
+                        icon: true,
+                        name: resourceTypeToIcon[RESOURCE_TYPE],
+                        backgroundColor: getColor(
+                          resourceTypeToColor[RESOURCE_TYPE]
+                        ),
+                      },
                     },
-                  },
-                ],
-                subcrumbs: [
-                  {
-                    label: resourceName,
-                    link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
-                        '../../..',
-                      ]),
+                  ],
+                  subcrumbs: [
+                    {
+                      label: resourceName,
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}`,
+                      },
+                      list: [
+                        {
+                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
+                          ),
+                        },
+                        {
+                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
+                          ),
+                        },
+                      ],
                     },
-                    list: [
-                      {
-                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
-                            '../../../..',
-                          ])
-                        ),
+                    {
+                      label:
+                        settingNames[formatTextToSingular(settingNamePlural)],
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/${settingNamePlural}/${settingId}`,
                       },
-                      {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
-                            '../../../..',
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
-                  },
-                  {
-                    label:
-                      settingNames[formatTextToSingular(settingNamePlural)],
-                    link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
-                        '../',
-                      ]),
+                      list: [
+                        {
+                          label:
+                            'All ' +
+                            resourceTypePluralToHumanReadablePlural[
+                              settingNamePlural
+                            ].toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}#${settingNamePlural}`
+                          ),
+                        },
+                        {
+                          label:
+                            'Add ' +
+                            formatResourceTypePluralToHumanReadable(
+                              settingNamePlural
+                            ).toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/${settingNamePlural}/add`
+                          ),
+                        },
+                      ],
                     },
-                    list: [
-                      {
-                        label:
-                          'All ' +
-                          resourceTypePluralToHumanReadablePlural[
-                            settingNamePlural
-                          ].toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
-                            '../../..',
-                            `#${settingNamePlural}`,
-                          ])
-                        ),
-                      },
-                      {
-                        label:
-                          'Add ' +
-                          formatResourceTypePluralToHumanReadable(
-                            settingNamePlural
-                          ).toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/actions',
-                            '../../..',
-                            settingNamePlural,
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
-                  },
-                  {
-                    label: 'Actions',
-                    list: [],
-                  },
-                ],
-              },
-            }),
+                    {
+                      label: 'Actions',
+                      list: [],
+                    },
+                  ],
+                },
+              }
+            },
           },
           {
             regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/edit[/]?$`,
@@ -1026,117 +893,96 @@ function createBreadcrumbForResourceType(
               staticData: data,
               projectId,
               environmentId,
+              resourceId,
               resourceName,
               settingNames,
-            }) => ({
-              meta: {
-                breadcrumbsStyle: data.breadcrumbsStyle,
-                breadcrumbs: [
-                  ...data.sharedBreadcrumbs,
-                  {
-                    label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                    onClick: navigateTo(
-                      joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
-                        '../../../..',
-                      ])
-                    ),
-                    list: navigationModuleOptions(projectId, environmentId),
-                    badge: {
-                      icon: true,
-                      name: resourceTypeToIcon[RESOURCE_TYPE],
-                      backgroundColor: getColor(
-                        resourceTypeToColor[RESOURCE_TYPE]
+              navigate,
+            }) => {
+              // Extract parent resource ID and setting ID from pathname
+              const ids = extractIdsFromPathname(
+                data.pathname ?? location.pathname
+              )
+              const parentResourceId = ids[2]
+              const settingId = ids[3]
+
+              return {
+                meta: {
+                  breadcrumbsStyle: data.breadcrumbsStyle,
+                  breadcrumbs: [
+                    ...data.sharedBreadcrumbs,
+                    {
+                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                      onClick: navigateTo(
+                        `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                       ),
+                      list: navigationModuleOptions(projectId, environmentId),
+                      badge: {
+                        icon: true,
+                        name: resourceTypeToIcon[RESOURCE_TYPE],
+                        backgroundColor: getColor(
+                          resourceTypeToColor[RESOURCE_TYPE]
+                        ),
+                      },
                     },
-                  },
-                ],
-                subcrumbs: [
-                  {
-                    label: resourceName,
-                    link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
-                        '../../..',
-                      ]),
+                  ],
+                  subcrumbs: [
+                    {
+                      label: resourceName,
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}`,
+                      },
+                      list: [
+                        {
+                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
+                          ),
+                        },
+                        {
+                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
+                          ),
+                        },
+                      ],
                     },
-                    list: [
-                      {
-                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
-                            '../../../..',
-                          ])
-                        ),
+                    {
+                      label:
+                        settingNames[formatTextToSingular(settingNamePlural)],
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/${settingNamePlural}/${settingId}`,
                       },
-                      {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
-                            '../../../..',
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
-                  },
-                  {
-                    label:
-                      settingNames[formatTextToSingular(settingNamePlural)],
-                    link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
-                        '../',
-                      ]),
+                      list: [
+                        {
+                          label:
+                            'All ' +
+                            resourceTypePluralToHumanReadablePlural[
+                              settingNamePlural
+                            ].toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}#${settingNamePlural}`
+                          ),
+                        },
+                        {
+                          label:
+                            'Add ' +
+                            formatResourceTypePluralToHumanReadable(
+                              settingNamePlural
+                            ).toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/${settingNamePlural}/add`
+                          ),
+                        },
+                      ],
                     },
-                    list: [
-                      {
-                        label:
-                          'All ' +
-                          resourceTypePluralToHumanReadablePlural[
-                            settingNamePlural
-                          ].toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
-                            '../../..',
-                            `#${settingNamePlural}`,
-                          ])
-                        ),
-                      },
-                      {
-                        label:
-                          'Add ' +
-                          formatResourceTypePluralToHumanReadable(
-                            settingNamePlural
-                          ).toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/edit',
-                            '../../..',
-                            settingNamePlural,
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
-                  },
-                  {
-                    label: 'Edit',
-                    list: [],
-                  },
-                ],
-              },
-            }),
+                    {
+                      label: 'Edit',
+                      list: [],
+                    },
+                  ],
+                },
+              }
+            },
           },
           {
             regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/remove[/]?$`,
@@ -1144,117 +990,96 @@ function createBreadcrumbForResourceType(
               staticData: data,
               projectId,
               environmentId,
+              resourceId,
               resourceName,
               settingNames,
-            }) => ({
-              meta: {
-                breadcrumbsStyle: data.breadcrumbsStyle,
-                breadcrumbs: [
-                  ...data.sharedBreadcrumbs,
-                  {
-                    label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                    onClick: navigateTo(
-                      joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
-                        '../../../..',
-                      ])
-                    ),
-                    list: navigationModuleOptions(projectId, environmentId),
-                    badge: {
-                      icon: true,
-                      name: resourceTypeToIcon[RESOURCE_TYPE],
-                      backgroundColor: getColor(
-                        resourceTypeToColor[RESOURCE_TYPE]
+              navigate,
+            }) => {
+              // Extract parent resource ID and setting ID from pathname
+              const ids = extractIdsFromPathname(
+                data.pathname ?? location.pathname
+              )
+              const parentResourceId = ids[2]
+              const settingId = ids[3]
+
+              return {
+                meta: {
+                  breadcrumbsStyle: data.breadcrumbsStyle,
+                  breadcrumbs: [
+                    ...data.sharedBreadcrumbs,
+                    {
+                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                      onClick: navigateTo(
+                        `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                       ),
+                      list: navigationModuleOptions(projectId, environmentId),
+                      badge: {
+                        icon: true,
+                        name: resourceTypeToIcon[RESOURCE_TYPE],
+                        backgroundColor: getColor(
+                          resourceTypeToColor[RESOURCE_TYPE]
+                        ),
+                      },
                     },
-                  },
-                ],
-                subcrumbs: [
-                  {
-                    label: resourceName,
-                    link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
-                        '../../..',
-                      ]),
+                  ],
+                  subcrumbs: [
+                    {
+                      label: resourceName,
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}`,
+                      },
+                      list: [
+                        {
+                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
+                          ),
+                        },
+                        {
+                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
+                          ),
+                        },
+                      ],
                     },
-                    list: [
-                      {
-                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
-                            '../../../..',
-                          ])
-                        ),
+                    {
+                      label:
+                        settingNames[formatTextToSingular(settingNamePlural)],
+                      link: {
+                        url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/${settingNamePlural}/${settingId}`,
                       },
-                      {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
-                            '../../..',
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
-                  },
-                  {
-                    label:
-                      settingNames[formatTextToSingular(settingNamePlural)],
-                    link: {
-                      url: joinPaths([
-                        (data.pathname ??
-                          location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
-                        '../',
-                      ]),
+                      list: [
+                        {
+                          label:
+                            'All ' +
+                            resourceTypePluralToHumanReadablePlural[
+                              settingNamePlural
+                            ].toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}#${settingNamePlural}`
+                          ),
+                        },
+                        {
+                          label:
+                            'Add ' +
+                            formatResourceTypePluralToHumanReadable(
+                              settingNamePlural
+                            ).toLowerCase(),
+                          onClick: navigateTo(
+                            `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/${settingNamePlural}/add`
+                          ),
+                        },
+                      ],
                     },
-                    list: [
-                      {
-                        label:
-                          'All ' +
-                          resourceTypePluralToHumanReadablePlural[
-                            settingNamePlural
-                          ].toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
-                            '../../..',
-                            `#${settingNamePlural}`,
-                          ])
-                        ),
-                      },
-                      {
-                        label:
-                          'Add ' +
-                          formatResourceTypePluralToHumanReadable(
-                            settingNamePlural
-                          ).toLowerCase(),
-                        onClick: navigateTo(
-                          joinPaths([
-                            (data.pathname ??
-                              location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/:settingType/:id/remove',
-                            '../../..',
-                            settingNamePlural,
-                            'add',
-                          ])
-                        ),
-                      },
-                    ],
-                  },
-                  {
-                    label: 'Remove',
-                    list: [],
-                  },
-                ],
-              },
-            }),
+                    {
+                      label: 'Remove',
+                      list: [],
+                    },
+                  ],
+                },
+              }
+            },
           },
         ] satisfies BreadcrumbGenerator[]
     ).reduce(
@@ -1270,123 +1095,97 @@ function createBreadcrumbForResourceType(
         staticData: data,
         projectId,
         environmentId,
+        resourceId,
         resourceName,
         settingNames,
-      }) => ({
-        meta: {
-          breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.sharedBreadcrumbs,
-            {
-              label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-              onClick: navigateTo(
-                joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                  '../../../../..',
-                ])
-              ),
-              list: navigationModuleOptions(projectId, environmentId),
-              badge: {
-                icon: true,
-                name: resourceTypeToIcon[RESOURCE_TYPE],
-                backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
-              },
-            },
-          ],
-          subcrumbs: [
-            {
-              label: resourceName,
-              link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                  '../../../..',
-                ]),
-              },
-              list: [
-                {
-                  label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                  onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                      '../../../../..',
-                    ])
-                  ),
+        navigate,
+      }) => {
+        // Extract parent resource ID and pipeline ID from pathname
+        // Example: /applications/789/pipelines/101/steps/add
+        const ids = extractIdsFromPathname(data.pathname ?? location.pathname)
+        const parentResourceId = ids[2] // Application/Server/etc ID
+        const pipelineId = ids[3]
+
+        return {
+          meta: {
+            breadcrumbsStyle: data.breadcrumbsStyle,
+            breadcrumbs: [
+              ...data.sharedBreadcrumbs,
+              {
+                label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                onClick: navigateTo(
+                  `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
+                ),
+                list: navigationModuleOptions(projectId, environmentId),
+                badge: {
+                  icon: true,
+                  name: resourceTypeToIcon[RESOURCE_TYPE],
+                  backgroundColor: getColor(resourceTypeToColor[RESOURCE_TYPE]),
                 },
-                {
-                  label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                  onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                      '../../../../..',
-                      'add',
-                    ])
-                  ),
-                },
-              ],
-            },
-            {
-              label: settingNames['pipeline'],
-              link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                  '../..',
-                ]),
               },
-              list: [
-                {
-                  label:
-                    'All ' +
-                    resourceTypePluralToHumanReadablePlural['pipelines'],
-                  onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                      '../../../..',
-                      `#pipelines`,
-                    ])
-                  ),
+            ],
+            subcrumbs: [
+              {
+                label: resourceName,
+                link: {
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}`,
                 },
-                {
-                  label:
-                    'Add ' +
-                    formatTextToSingular(
-                      resourceTypePluralToHumanReadablePlural['pipelines']
+                list: [
+                  {
+                    label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                    onClick: navigateTo(
+                      `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`
                     ),
-                  onClick: navigateTo(
-                    joinPaths([
-                      (data.pathname ??
-                        location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                      '../../..',
-                      'add',
-                    ])
-                  ),
-                },
-              ],
-            },
-            {
-              label: 'Steps',
-              link: {
-                url: joinPaths([
-                  (data.pathname ??
-                    location.pathname) as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id/steps/add',
-                  '../..',
-                  '#steps',
-                ]),
+                  },
+                  {
+                    label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                    onClick: navigateTo(
+                      `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`
+                    ),
+                  },
+                ],
               },
-              list: [],
-            },
-            {
-              label: 'Add',
-              list: [],
-            },
-          ],
-        },
-      }),
+              {
+                label: settingNames['pipeline'],
+                link: {
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}`,
+                },
+                list: [
+                  {
+                    label:
+                      'All ' +
+                      resourceTypePluralToHumanReadablePlural['pipelines'],
+                    onClick: navigateTo(
+                      `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}#pipelines`
+                    ),
+                  },
+                  {
+                    label:
+                      'Add ' +
+                      formatTextToSingular(
+                        resourceTypePluralToHumanReadablePlural['pipelines']
+                      ),
+                    onClick: navigateTo(
+                      `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/add`
+                    ),
+                  },
+                ],
+              },
+              {
+                label: 'Steps',
+                link: {
+                  url: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${parentResourceId}/pipelines/${pipelineId}#steps`,
+                },
+                list: [],
+              },
+              {
+                label: 'Add',
+                list: [],
+              },
+            ],
+          },
+        }
+      },
     },
     {
       regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/pipelines/[0-9]+/steps/[0-9]+[/]?$`,
@@ -1397,6 +1196,7 @@ function createBreadcrumbForResourceType(
         resourceName,
         settingNames,
         isPipelineStepAutoGenerated,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -1537,6 +1337,7 @@ function createBreadcrumbForResourceType(
         environmentId,
         resourceName,
         settingNames,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -1683,6 +1484,7 @@ function createBreadcrumbForResourceType(
         environmentId,
         resourceName,
         settingNames,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -1828,6 +1630,7 @@ function createBreadcrumbForResourceType(
         projectId,
         environmentId,
         resourceName,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
@@ -1911,6 +1714,7 @@ function createBreadcrumbForResourceType(
         projectId,
         environmentId,
         resourceName,
+        navigate,
       }) => ({
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,

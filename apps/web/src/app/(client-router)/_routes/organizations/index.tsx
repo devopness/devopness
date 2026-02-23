@@ -33,7 +33,10 @@ function RouteComponent() {
     from: '/organizations/',
   })
 
-  const { pagination, currentPage, setPageCount } = usePagination()
+  const { pagination, currentPage, setPageCount } = usePagination({
+    useTanStackRouter: true,
+    tanStackNavigate: navigate as any,
+  })
 
   const {
     data: organizations,

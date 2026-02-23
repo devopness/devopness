@@ -17,8 +17,6 @@ import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
-import Applications from 'src/pages/Applications'
-import Deployments from 'src/pages/Applications/Deployments'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import Credentials from 'src/pages/Credentials'
 import { Networks } from 'src/pages/Networks'
@@ -422,11 +420,6 @@ function Router() {
                       path: 'servers/:serverId/edit',
                       Component: Servers.Edit,
                     },
-                    { path: 'applications/add', Component: Applications.New },
-                    {
-                      path: 'applications/:applicationId/edit',
-                      Component: Applications.Edit,
-                    },
                     {
                       path: paths.environments.credentials.add,
                       Component: Credentials.New,
@@ -446,16 +439,6 @@ function Router() {
                       }
                     />
                   ))}
-                  {/** Application Deployments */}
-                  <RouteWrapper
-                    path={paths.environments.applications.deployments}
-                    Component={Deployments.Summary}
-                    fallback={
-                      <LoadingTable
-                        cells={loadingTableCells.application_deployments}
-                      />
-                    }
-                  />
                   {/** Actions */}
                   {paths.environments.actions.summary.map((path) => (
                     <RouteWrapper

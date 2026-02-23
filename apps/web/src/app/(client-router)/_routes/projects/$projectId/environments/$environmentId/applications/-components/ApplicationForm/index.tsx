@@ -1,18 +1,17 @@
 import React, { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Redirect, useNavigate, useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import useApplication from 'src/services/hooks/application'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
+import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { BuildAndDeployFormData } from './BuildAndDeployStep'
@@ -26,25 +25,26 @@ type MutateApplicationFormData = RepositoryStepFormData &
   StackStepFormData &
   BuildAndDeployFormData
 
-type MutateApplicationPageProps = Pick<
-  RouteParams,
-  'environmentId' | 'applicationId'
->
+interface ApplicationFormProps {
+  projectId: number
+  environmentId: number
+  applicationId?: number
+  mode: 'add' | 'edit'
+}
 
-function MutateApplication() {
-  const urlSearchParams = new URL(location.href).searchParams
+function ApplicationForm({
+  projectId,
+  environmentId,
+  applicationId,
+  mode,
+}: ApplicationFormProps) {
+  const urlSearchParams = new URLSearchParams(window.location.search)
   const linkedResourceType = urlSearchParams.get('linked-resource-type')
   const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
 
-  const { environmentId, applicationId } =
-    useParams<MutateApplicationPageProps>()
-
-  const isEditRoute = isDefined(applicationId)
+  const isEditRoute = mode === 'edit'
   const navigate = useNavigate()
-  const pathToRedirect = joinPaths([
-    location.pathname as `/projects/:id/environments/:id/applications/${':id/edit' | 'add'}`,
-    '../',
-  ])
+  const pathToRedirect = `/projects/${projectId}/environments/${environmentId}/applications`
 
   const [
     formError,
@@ -58,38 +58,40 @@ function MutateApplication() {
     update,
     isLoading: isLoadingApplication,
     isSubmitting,
-  } = useApplication(int(applicationId))
+  } = useApplication(applicationId)
 
   const submitForm: SubmitHandler<MutateApplicationFormData> = (formData) => {
     if (typeof formData?.credential_id?.value !== 'number') return
 
     const mutate = isEditRoute ? update : create
 
+    const payload = {
+      environmentId,
+      ...(isEditRoute && applicationId ? { id: applicationId } : {}),
+      name: formData.name,
+      credential_id: formData.credential_id.value,
+      repository: formData.repository.value,
+      programming_language: formData.programming_language.value.name,
+      framework: formData.framework.value,
+      engine_version: formData.engine_version.value,
+      install_dependencies_command: formData.install_dependencies_command,
+      build_command: formData.build_command,
+      default_branch: application?.default_branch ?? 'main',
+      deployments_keep: application?.deployments_keep ?? 1,
+      root_directory: formData.root_directory ?? application?.root_directory,
+      linked_resources:
+        isDefined(linkedResourceType) && isDefined(linkedResourceId)
+          ? [
+              {
+                resource_type: linkedResourceType,
+                resource_id: linkedResourceId,
+              },
+            ]
+          : undefined,
+    }
+
     mutate(
-      {
-        environmentId: int(environmentId),
-        id: Number(applicationId),
-        name: formData.name,
-        credential_id: formData.credential_id.value,
-        repository: formData.repository.value,
-        programming_language: formData.programming_language.value.name,
-        framework: formData.framework.value,
-        engine_version: formData.engine_version.value,
-        install_dependencies_command: formData.install_dependencies_command,
-        build_command: formData.build_command,
-        default_branch: application?.default_branch ?? 'main',
-        deployments_keep: application?.deployments_keep ?? 1,
-        root_directory: formData.root_directory ?? application?.root_directory,
-        linked_resources:
-          isDefined(linkedResourceType) && isDefined(linkedResourceId)
-            ? [
-                {
-                  resource_type: linkedResourceType,
-                  resource_id: linkedResourceId,
-                },
-              ]
-            : undefined,
-      },
+      payload as any,
       ({ data }) => {
         triggerNotification({
           resourceType: 'application',
@@ -101,30 +103,20 @@ function MutateApplication() {
           isDefined(linkedResourceType) &&
           isDefined(linkedResourceId)
         ) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/applications/add',
-              '../..',
-              `${linkedResourceType}s` as ':resourceType',
-              String(linkedResourceId) as ':resourceId',
-              '#applications',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/${linkedResourceType}s/${linkedResourceId}#applications`,
+          } as any)
           return
         }
 
         if (isDefined(data?.id)) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/applications/add',
-              '../',
-              String(data.id) as ':applicationId',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/applications/${data.id}`,
+          } as any)
           return
         }
 
-        navigate(pathToRedirect)
+        navigate({ to: pathToRedirect } as any)
       },
       (error) => {
         setFormError(error)
@@ -133,7 +125,7 @@ function MutateApplication() {
   }
 
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
-    useUserPermissions()
+    useUserPermissions({ environmentId })
 
   const useFormMethods = useForm<MutateApplicationFormData>({
     mode: 'onBlur',
@@ -192,14 +184,13 @@ function MutateApplication() {
   if (!isUserAllowedTo(mutatePermission)) {
     return (
       <Redirect
-        noThrow
-        replace
         to={pathToRedirect}
+        replace
       />
     )
   }
 
-  const onCancel = () => navigate(pathToRedirect)
+  const onCancel = () => navigate({ to: pathToRedirect } as any)
 
   return (
     <Container noTopMargin>
@@ -217,4 +208,4 @@ function MutateApplication() {
   )
 }
 
-export { MutateApplication }
+export { ApplicationForm }

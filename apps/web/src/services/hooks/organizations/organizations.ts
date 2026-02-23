@@ -10,6 +10,7 @@ const fetcher = (page?: number, perPage?: number) =>
 type UseOrganizationsProps = {
   page?: number | null
   perPage?: number
+  shouldFetch?: boolean
   options?: SWRConfiguration<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
@@ -17,13 +18,13 @@ type UseOrganizationsProps = {
 }
 
 function useOrganizations(props: UseOrganizationsProps) {
-  let { page, perPage, options = {} } = props ?? {}
+  let { page, perPage, shouldFetch = true, options = {} } = props ?? {}
 
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(true, [
+    handleFetchSWR(shouldFetch, [
       page,
       perPage,
       `/organizations?page=${page}&perPage=${perPage}`,

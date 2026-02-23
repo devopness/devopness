@@ -39,7 +39,8 @@ type RepositoryStepFormData = {
 
 type RepositoryStepPageProps = {
   application: ReturnType<typeof useApplication>['data']
-} & Pick<RouteParams, 'environmentId'>
+  environmentId: number | string
+}
 
 function validateRepositoryFormat(field: { label: string }) {
   return (

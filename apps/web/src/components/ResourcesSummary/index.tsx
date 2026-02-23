@@ -208,7 +208,10 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
   const isTeamSubresource =
     isDefined(resourceType) && TEAMS_SUBRESOURCES.includes(resourceType)
 
-  const { pagination, currentPage, setPageCount } = usePagination()
+  const { pagination, currentPage, setPageCount } = usePagination({
+    useTanStackRouter: true,
+    tanStackNavigate: navigate as any,
+  })
 
   const resources = useResourceList({
     projectId: int(projectId),
