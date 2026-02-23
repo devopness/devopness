@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 
-const Edit = lazy(() => import('./Mutate'))
-const New = lazy(() => import('./Mutate'))
+const Edit = lazy(() => import('src/components/Forms/ConfigurationFiles'))
+const New = lazy(() => import('src/components/Forms/ConfigurationFiles'))
 
 export default {
   New,

@@ -1,61 +1,52 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
+import { getSuccessMessage } from 'src/components/Forms/ConfigurationFiles'
+import {
+  MutateStep,
+  WARNING_SHOW_FILE_CONTENT,
+} from 'src/components/Forms/ConfigurationFiles/MutateStep'
+import type { MutateStepFormData } from 'src/components/Forms/ConfigurationFiles/MutateStep'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
+import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
-import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
-import { isResourceTypePlural } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-import { MutateStep, WARNING_SHOW_FILE_CONTENT } from './MutateStep'
-import type { MutateStepFormData } from './MutateStep'
-
 type FormData = MutateStepFormData
 
-type ConfigurationFileMutatePageParams = Pick<
-  RouteParams,
-  'resourceType' | 'resourceId' | 'configFileId'
->
+interface FileFormProps {
+  mode: 'add' | 'edit'
+  fileId?: number
+  resourceId: number
+  resourceType: ResourceTypePlural
+  projectId: number
+  environmentId: number
+}
 
-function ConfigurationFileMutateForm() {
-  const {
-    resourceType: resourceTypePlural,
-    resourceId,
-    configFileId,
-  } = useParams<ConfigurationFileMutatePageParams>()
-  const { navigate } = useLocation()
+function FileForm({
+  mode,
+  fileId,
+  resourceId,
+  resourceType: resourceTypePlural,
+  projectId,
+  environmentId,
+}: FileFormProps) {
+  const navigate = useNavigate()
+
   const { notifySuccess } = useNotifications()
+
   const [
     formError,
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-
-  const resourceType =
-    isDefined(resourceTypePlural) && isResourceTypePlural(resourceTypePlural)
-      ? formatResourceTypePluralToSingular(resourceTypePlural)
-      : undefined
-  const basePath =
-    location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType/:resourceId/files/${':configFileId/edit' | 'add'}`
-  const pathToRedirect = joinPaths([
-    basePath,
-    isDefined(configFileId) ? '../' : '../../#files',
-  ])
-  const mutateSuccessMessage = isDefined(configFileId) ? 'updated' : 'added'
-  const successMessage = {
-    application: `Configuration file ${mutateSuccessMessage}. A new deployment is required for your changes to take effect.`,
-    service: `Configuration file ${mutateSuccessMessage}. You need to restart or reload the service for your changes to take effect.`,
-  } as const
 
   const {
     data: file,
@@ -65,8 +56,8 @@ function ConfigurationFileMutateForm() {
     isLoading: isLoadingConfigFile,
   } = useConfigFile({
     resourceType: resourceTypePlural,
-    resourceId: int(resourceId),
-    variableId: int(configFileId),
+    resourceId: resourceId,
+    variableId: fileId,
   })
 
   const useFormMethods = useForm<FormData>({
@@ -74,20 +65,7 @@ function ConfigurationFileMutateForm() {
   })
 
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
-    useUserPermissions()
-
-  if (!isDefined(resourceType)) {
-    return (
-      <Redirect
-        alert={{
-          type: 'error',
-          message: `Unsupported resourceType "${resourceType}"`,
-        }}
-        replace
-        to={pathToRedirect}
-      />
-    )
-  }
+    useUserPermissions({ environmentId })
 
   const isLoading = isLoadingConfigFile || isLoadingUserPermissions
 
@@ -99,6 +77,9 @@ function ConfigurationFileMutateForm() {
     )
   }
 
+  const resourceType = formatResourceTypePluralToSingular(resourceTypePlural)
+  const resourceDetails = `/projects/${projectId}/environments/${environmentId}/${resourceTypePlural}/${resourceId}`
+
   const mutatePermission = `${resourceType}:update` as const
 
   if (!isUserAllowedTo(mutatePermission)) {
@@ -109,17 +90,17 @@ function ConfigurationFileMutateForm() {
           type: 'error',
         }}
         replace
-        to={pathToRedirect}
+        to={resourceDetails as any}
       />
     )
   }
 
   const onSubmit: SubmitHandler<MutateStepFormData> = (newData) => {
-    const handleMutate = isDefined(configFileId) ? update : add
+    const handleMutate = mode === 'add' ? add : update
 
     handleMutate(
       {
-        id: Number(configFileId),
+        id: fileId,
         target: SdkModels.VariableTarget.ResourceConfigFile,
         type: SdkModels.VariableType.File,
         key: newData.key,
@@ -131,12 +112,21 @@ function ConfigurationFileMutateForm() {
         hidden: false,
         description: newData.description,
       },
-      () => {
-        const message = isObjectKeyValidator(successMessage)(resourceType)
-          ? successMessage[resourceType]
-          : `Configuration file ${mutateSuccessMessage}`
+      (response) => {
+        const successMessages = getSuccessMessage(fileId)
+
+        const message = isObjectKeyValidator(successMessages)(resourceType)
+          ? successMessages[resourceType]
+          : successMessages._fallback
+
         notifySuccess(message)
-        navigate(pathToRedirect)
+
+        const fileIdToNavigate =
+          mode === 'add' ? (response.data?.id as number) : fileId
+
+        navigate({
+          to: `${resourceDetails}/files/${fileIdToNavigate}`,
+        })
       },
       (error) => {
         setFormError(error)
@@ -144,7 +134,19 @@ function ConfigurationFileMutateForm() {
     )
   }
 
-  const onCancel = () => navigate(pathToRedirect)
+  const onCancel = () => {
+    const navigateProps: Parameters<typeof navigate>[0] =
+      mode === 'add'
+        ? {
+            to: `${resourceDetails}`,
+            hash: 'files',
+          }
+        : {
+            to: `${resourceDetails}/files/${fileId}`,
+          }
+
+    navigate(navigateProps)
+  }
 
   const steppers: StepperDataProps<FormData>[] = [
     {
@@ -178,4 +180,4 @@ function ConfigurationFileMutateForm() {
   )
 }
 
-export default ConfigurationFileMutateForm
+export { FileForm }

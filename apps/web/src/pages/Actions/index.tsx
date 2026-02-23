@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 
 const Summary = lazy(() =>
-  import('./Summary').then((module) => ({
+  import('src/components/ResourceSummary/Actions').then((module) => ({
     default: module.ActionsSummary,
   }))
 )

@@ -1,5 +1,5 @@
 import React from 'react'
-import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
+import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 
 function FilesSummaryTable(
   props: Omit<

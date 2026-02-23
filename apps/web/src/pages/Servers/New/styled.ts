@@ -17,9 +17,6 @@ interface ContentDetailProps {
 interface GridProps {
   header?: boolean
 }
-interface FieldWrapperProps {
-  size: number
-}
 
 export const Img = styled.img`
   margin: 0;
@@ -114,12 +111,4 @@ export const Grid = styled.div<GridProps>`
   justify-content: flex-end;
   align-items: center;
   height: ${(props) => (props.header ? '10px' : '100%')};
-`
-
-export const MultipleFieldWrapper = styled.div`
-  display: flex;
-  justify-content: space-between;
-`
-export const FieldWrapper = styled.div<FieldWrapperProps>`
-  width: ${({ size }) => `${size}%`};
 `

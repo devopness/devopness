@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Alert } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
+import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/components/Forms/Variables/utils'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import {
   ResourceName,
@@ -17,7 +18,6 @@ import type { paths, RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
-import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/pages/Variables/utils'
 import { useVariables } from 'src/services/hooks/variables'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -89,7 +89,7 @@ function VariablesSummaryTable({
   const navigateCallback: Parameters<
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
-    const actionPathMapper = {
+    const actionPathMapper: Record<string, any> = {
       deploy: joinPaths([
         currentPathname,
         'deploy',
@@ -97,9 +97,7 @@ function VariablesSummaryTable({
       remove: joinPaths([
         currentPathname,
         type,
-        String(rowData.id) as
-          | ':variableId'
-          | ':configFileId',
+        String(rowData.id) as any,
         'remove',
       ]),
       add: joinPaths([
@@ -107,8 +105,6 @@ function VariablesSummaryTable({
         type,
         'add',
       ]),
-    } as const satisfies {
-      [key in typeof action]?: string
     }
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
@@ -168,13 +164,11 @@ function VariablesSummaryTable({
           name: getResourceName(data),
           resourceType: 'variables',
           detailsPageUrl: isValidResourceId(data.id)
-            ? joinPaths([
+            ? (joinPaths([
                 currentPathname,
                 type,
-                String(data.id) as
-                  | ':variableId'
-                  | ':configFileId',
-              ])
+                String(data.id) as any,
+              ]) as any)
             : undefined,
           hideDefaultResourceIcon: true,
           tooltip: data.description ?? undefined,

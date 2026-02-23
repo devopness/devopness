@@ -883,7 +883,9 @@ const path = joinPaths([
 ])
 ```
 
-**Gotcha 4: useUserPermissions Infinite Loading**
+**Gotcha 4: useUserPermissions Infinite Loading (CRITICAL)**
+
+**⚠️ MANDATORY RULE:** In ALL TanStack Router form components, you MUST pass `{ environmentId }` to `useUserPermissions()`. This is NOT optional.
 
 **Problem:** Form shows loading skeleton forever on TanStack Router routes.
 

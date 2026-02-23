@@ -7,17 +7,15 @@ import { Input } from '@devopness/ui-react'
 import { useStaticNetworkRules } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
+import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { textDefinitions } from 'src/pages/NetworkRules/text-definitions'
-import {
-  FieldWrapper,
-  MultipleFieldWrapper,
-} from 'src/pages/Servers/New/styled'
 import type { useNetworkRule } from 'src/services/hooks/networkRule'
 import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/text-definitions'
 import type { Unwrap } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
+
+import { textDefinitions } from './text-definitions'
 
 type StaticNetworkRuleOptions = NonNullable<
   ReturnType<typeof useStaticNetworkRules>['data']

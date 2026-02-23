@@ -1,7 +1,7 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
+import { ActionsSummary } from 'src/components/ResourceSummary/Actions'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
 import { parseParams } from 'src/constants/params'
-import { ActionsSummary } from 'src/pages/Actions/Summary'
 import { useAuth } from 'src/services/clerk/auth'
 
 const headMetadata = {

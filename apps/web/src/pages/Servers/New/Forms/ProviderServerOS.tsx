@@ -5,7 +5,13 @@ import { useParams } from '@reach/router'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Label, Select, Text } from 'src/components/Forms'
+import {
+  FieldWrapper,
+  Label,
+  MultipleFieldWrapper,
+  Select,
+  Text,
+} from 'src/components/Forms'
 import { DetailsContent } from 'src/components/ViewDetails'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
@@ -20,7 +26,6 @@ import { textDefinitions } from 'src/utils/text-definitions'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { FormData } from '..'
-import { FieldWrapper, MultipleFieldWrapper } from '../styled'
 
 type ServerOsStepFormData = {
   server_os: NestedValue<OptionProps<string>>

@@ -21,7 +21,6 @@ import Applications from 'src/pages/Applications'
 import Deployments from 'src/pages/Applications/Deployments'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import Credentials from 'src/pages/Credentials'
-import NetworkRules from 'src/pages/NetworkRules'
 import { Networks } from 'src/pages/Networks'
 import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
@@ -413,14 +412,6 @@ function Router() {
                     {
                       path: paths.environments.networks.edit,
                       Component: Networks.Edit,
-                    },
-                    {
-                      path: 'network-rules/add',
-                      Component: NetworkRules.New,
-                    },
-                    {
-                      path: 'network-rules/:networkRuleId/edit',
-                      Component: NetworkRules.Edit,
                     },
                     { path: 'servers/add', Component: Servers.New },
                     {

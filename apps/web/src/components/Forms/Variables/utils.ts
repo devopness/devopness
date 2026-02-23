@@ -18,6 +18,15 @@ const SUPPORTED_RESOURCE_TYPES =
 type ResourceTypesVariableSupport =
   (typeof UNTYPED_SUPPORTED_RESOURCE_TYPES)[number]
 
+const SUCCESS_MESSAGE = {
+  'virtual-host':
+    'A new deployment is required for your changes to take effect.',
+  service:
+    'You need to restart or reload the service for your changes to take effect.',
+  server:
+    'You need to restart or reload the server for your changes to take effect.',
+} as const
+
 function getTargetOption({
   staticData,
   variableResourceType,
@@ -47,4 +56,4 @@ function getTargetOption({
 }
 
 export type { ResourceTypesVariableSupport }
-export { SUPPORTED_RESOURCE_TYPES, getTargetOption }
+export { getTargetOption, SUCCESS_MESSAGE, SUPPORTED_RESOURCE_TYPES }

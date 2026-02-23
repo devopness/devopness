@@ -9,6 +9,7 @@ import { LoadingForm } from 'src/app/_components/Forms'
 import Input from 'src/app/_components/Input'
 import NavigationLink from 'src/app/_components/NavigationLink'
 import Text from 'src/app/_components/Text'
+import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import type { HistoryLocationProps } from 'src/hooks/useLocation'
@@ -19,7 +20,7 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-import { Container, FieldWrapper, Italic, MultipleFieldWrapper } from './styled'
+import { Container, Italic } from './styled'
 
 interface CloudProviderOptions {
   label: string

@@ -6,12 +6,12 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
+import { FilesSummaryTable } from 'src/components/ResourceSummary/ConfigurationFiles'
+import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
+import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
-import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
-import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import { useService } from 'src/services/hooks/service'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -148,7 +148,7 @@ function ServiceDetails() {
       ),
     },
     {
-      tabId: 'configuration-files',
+      tabId: 'files',
       label: 'Configuration Files',
       component: (
         <TabTableWrapper>

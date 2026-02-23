@@ -1,37 +1,38 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { useNavigate, useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
-import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { DetailsStepFormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
 
-type FormData = DetailsStepFormData
+type NetworkRuleFormData = DetailsStepFormData
 
-type MutateNetworkRuleParams = Pick<
-  RouteParams,
-  'environmentId' | 'networkRuleId'
->
+interface NetworkRuleFormProps {
+  projectId: number
+  environmentId: number
+  networkRuleId?: number
+  mode: 'add' | 'edit'
+}
 
-function MutateNetworkRule() {
-  const { location } = useLocation()
+function NetworkRuleForm({
+  projectId,
+  environmentId,
+  networkRuleId,
+  mode,
+}: NetworkRuleFormProps) {
   const urlSearchParams = new URL(location.href).searchParams
   const linkedResourceType = urlSearchParams.get('linked-resource-type')
   const linkedResourceId = int(urlSearchParams.get('linked-resource-id'))
 
-  const { environmentId, networkRuleId } = useParams<MutateNetworkRuleParams>()
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
 
@@ -46,23 +47,23 @@ function MutateNetworkRule() {
     add,
     isMutating,
     isLoading: isLoadingNetworkRule,
-  } = useNetworkRule(int(networkRuleId))
+  } = useNetworkRule(networkRuleId)
 
-  const useFormMethods = useForm<FormData>({
+  const useFormMethods = useForm<NetworkRuleFormData>({
     mode: 'onBlur',
   })
 
-  const isEditRoute = isDefined(networkRuleId)
+  const isEditRoute = mode === 'edit'
   const isLoading = isEditRoute && isLoadingNetworkRule
 
-  const onSubmit: SubmitHandler<FormData> = (formData) => {
+  const onSubmit: SubmitHandler<NetworkRuleFormData> = (formData) => {
     const handleMutate = isEditRoute ? update : add
 
     handleMutate(
       {
         ...formData,
-        environmentId: int(environmentId),
-        id: int(networkRuleId),
+        environmentId,
+        id: networkRuleId,
         direction: formData?.direction?.value,
         protocol: formData.protocol.value.protocol,
         linked_resources:
@@ -76,75 +77,54 @@ function MutateNetworkRule() {
             : undefined,
       },
       ({ data: response }) => {
-        Analytics.trackActionEvent('Resource Operation', {
-          operation: isEditRoute ? 'update' : 'create',
-          name: 'network-rule',
-          provider_name: 'Devopness',
-          id: isDefined(response?.id)
-            ? response.id
-            : (networkRuleId ?? formData.name),
-        })
         triggerNotification({
           resourceType: 'network-rule',
           operation: isEditRoute ? 'edit' : 'add',
         })
 
+        // Navigate back to linked resource if created from there
         if (
           !isEditRoute &&
           isDefined(linkedResourceType) &&
           isDefined(linkedResourceId)
         ) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/network-rules/add',
-              '../..',
-              `${linkedResourceType}s` as ':resourceType',
-              String(linkedResourceId) as ':resourceId',
-              '#network-rules',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/${linkedResourceType}s/${linkedResourceId}#network-rules`,
+          })
           return
         }
 
-        if (isEditRoute) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/network-rules/:networkRuleId/edit',
-              '../',
-            ])
-          )
+        // Always redirect to details page after add/edit
+        const resourceId = response?.id ?? networkRuleId
+        if (isDefined(resourceId)) {
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/network-rules/${resourceId}`,
+          })
+          return
         }
 
-        navigate(
-          joinPaths(
-            isDefined(response?.id)
-              ? [
-                  location.pathname as '/projects/:id/environments/:id/network-rules/add',
-                  '../',
-                  String(response.id) as ':credentialId',
-                ]
-              : [
-                  location.pathname as '/projects/:id/environments/:id/network-rules/add',
-                  '../',
-                ]
-          )
-        )
+        // Fallback: navigate to list (only if no resource ID available)
+        navigate({
+          to: `/projects/${projectId}/environments/${environmentId}/network-rules`,
+        })
       },
       (error) => setFormError(error)
     )
   }
 
   const onCancel = () => {
-    const pathToRedirect =
-      location.state?.previous_pathname ??
-      joinPaths([
-        location.pathname as `/projects/:id/environments/:id/network-rules/${'add' | ':resourceId/edit'}`,
-        '../',
-      ])
-    navigate(pathToRedirect)
+    if (isEditRoute && isDefined(networkRuleId)) {
+      navigate({
+        to: `/projects/${projectId}/environments/${environmentId}/network-rules/${networkRuleId}`,
+      })
+    } else {
+      navigate({
+        to: `/projects/${projectId}/environments/${environmentId}/network-rules`,
+      })
+    }
   }
 
-  const steppers: StepperDataProps<FormData>[] = [
+  const steppers: StepperDataProps<NetworkRuleFormData>[] = [
     {
       label: 'Details',
       component: <DetailsStep networkRule={networkRule} />,
@@ -168,8 +148,8 @@ function MutateNetworkRule() {
 
   return (
     <Container noTopMargin>
-      <FormProvider<FormData> {...useFormMethods}>
-        <Steppers<FormData>
+      <FormProvider<NetworkRuleFormData> {...useFormMethods}>
+        <Steppers<NetworkRuleFormData>
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
@@ -182,5 +162,5 @@ function MutateNetworkRule() {
   )
 }
 
-export { MutateNetworkRule }
-export type { FormData }
+export { NetworkRuleForm }
+export type { NetworkRuleFormData }

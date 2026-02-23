@@ -1,12 +1,12 @@
 import { lazy } from 'react'
 
 const Edit = lazy(() =>
-  import('./Mutate').then((module) => ({
+  import('src/components/Forms/Variables').then((module) => ({
     default: module.MutateVariable,
   }))
 )
 const New = lazy(() =>
-  import('./Mutate').then((module) => ({
+  import('src/components/Forms/Variables').then((module) => ({
     default: module.MutateVariable,
   }))
 )

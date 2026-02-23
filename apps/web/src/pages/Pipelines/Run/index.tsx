@@ -304,13 +304,13 @@ function RunPipeline() {
         })
 
         if (isValidAction(actionId)) {
-          navigate(
-            joinPaths([
-              '/',
-              'actions',
-              String(actionId) as ':actionId',
-            ])
-          )
+          // Use window.location.href for legacy route navigation to ensure proper page transition
+          // TODO: After migrating actions routes to TanStack Router, use navigate() instead
+          window.location.href = joinPaths([
+            '/',
+            'actions',
+            String(actionId) as ':actionId',
+          ])
         }
       },
       (error) => {

@@ -29,6 +29,9 @@ import {
   ResourceStatus,
   ResourceSubnetZone,
 } from 'src/components/ResourcesSummary/utils'
+import { FilesSummaryTable } from 'src/components/ResourceSummary/ConfigurationFiles'
+import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
+import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -53,11 +56,8 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
-import { FilesSummaryTable } from 'src/pages/ConfigurationFiles/Summary'
 import { ChildrenSummaryTable } from 'src/pages/Credentials/ChildrenSummary'
 import { PipelineSteps } from 'src/pages/Pipelines/Steps/Summary'
-import { PipelinesSummaryTable } from 'src/pages/Pipelines/Summary'
-import { VariablesSummaryTable } from 'src/pages/Variables/Summary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
@@ -340,9 +340,15 @@ function LinkedResourceTable({
 
     const targetPath = actionPathMapper[action]
 
-    // For legacy routes (unlink, link, add), use window navigation
+    // For legacy routes (unlink, link, add, deploy), use window navigation
     // to avoid TanStack Router trying to match these paths
-    if (action === 'unlink' || action === 'link' || action === 'add') {
+    // TODO: Migrate these routes to TanStack Router and use navigate() instead
+    if (
+      action === 'unlink' ||
+      action === 'link' ||
+      action === 'add' ||
+      action === 'deploy'
+    ) {
       window.location.href = targetPath
       return
     }

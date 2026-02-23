@@ -3,6 +3,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import type { Icon } from '@devopness/ui-react'
 import { getColor } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
+import { VISIBILITY_OPTIONS } from 'src/components/Forms/Variables/DetailsStep'
 import type { IconProps, ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
 import {
@@ -12,7 +13,6 @@ import {
 import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
 import { comparePaths } from 'src/helpers/comparePaths'
 import type { UseResourceData } from 'src/hooks/useResource'
-import { VISIBILITY_OPTIONS } from 'src/pages/Variables/Mutate/DetailsStep'
 import { joinPaths } from 'src/utils/joinPaths'
 import {
   getOsInfoFromVersionCode,

@@ -20,6 +20,7 @@ const paramsValidators = {
   environmentId: z.coerce.number().int().positive(),
   invitationId: z.uuid(),
   memberId: z.coerce.number().int().positive(),
+  networkRuleId: z.coerce.number().int().positive(),
   personalAccessTokenId: z.uuid(),
   projectId: z.coerce.number().int().positive(),
   roleId: z.coerce.number().int().positive(),
@@ -33,6 +34,8 @@ const paramsValidators = {
     .string()
     .min(1)
     .regex(/^[a-zA-Z0-9-]+$/),
+  fileId: z.coerce.number().int().positive(),
+  variableId: z.coerce.number().int().positive(),
   virtualHostId: z.coerce.number().int().positive(),
 } as const
 

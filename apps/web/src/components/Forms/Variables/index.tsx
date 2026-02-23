@@ -1,3 +1,17 @@
+/**
+ * LEGACY Variables Form Component (Reach Router)
+ *
+ * TODO: Remove this file after migrating Servers and Applications to TanStack Router
+ *
+ * Current Usage:
+ * - ✅ Virtual-hosts variables: MIGRATED to TanStack Router (Phase 1B)
+ * - ✅ Services variables: MIGRATED to TanStack Router (Phase 1B)
+ * - ⏳ Servers variables: Still uses this legacy component (Phase 3A pending)
+ * - ⏳ Applications variables: Still uses this legacy component (Phase 3B pending)
+ *
+ * New TanStack Router location:
+ * - src/app/(client-router)/_routes/.../variables/-components/Form/index.tsx
+ */
 import React, { useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
@@ -21,9 +35,13 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-import { getTargetOption, SUPPORTED_RESOURCE_TYPES } from '../utils'
 import type { DetailsStepFormData as FormData } from './DetailsStep'
 import { DetailsStep } from './DetailsStep'
+import {
+  getTargetOption,
+  SUCCESS_MESSAGE,
+  SUPPORTED_RESOURCE_TYPES,
+} from './utils'
 
 type MutateVariableParams = Pick<
   RouteParams,
@@ -34,15 +52,6 @@ type MutateVariableParams = Pick<
     'virtual-hosts' | 'services' | 'servers'
   >
 }
-
-const SUCCESS_MESSAGE = {
-  'virtual-host':
-    'A new deployment is required for your changes to take effect.',
-  service:
-    'You need to restart or reload the service for your changes to take effect.',
-  server:
-    'You need to restart or reload the server for your changes to take effect.',
-} as const
 
 function MutateVariable() {
   const navigate = useNavigate()
@@ -148,24 +157,31 @@ function MutateVariable() {
         }
 
         if (isDefined(data?.id)) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/:resourceTypePlural/:resourceId/variables/add',
-              '../',
-              String(data.id) as ':variableId',
-            ])
-          )
+          // Use window.location.href for navigation to ensure compatibility with TanStack Router
+          // TODO: After migrating Variables to TanStack Router, use navigate() instead
+          const variableDetailsPath = joinPaths([
+            location.pathname as '/projects/:id/environments/:id/:resourceTypePlural/:resourceId/variables/add',
+            '../',
+            String(data.id) as ':variableId',
+          ])
+          window.location.href = variableDetailsPath
           return
         }
 
-        navigate(resourceDetailsPath)
+        // Use window.location.href for navigation to ensure compatibility with TanStack Router
+        // TODO: After migrating Variables to TanStack Router, use navigate() instead
+        window.location.href = resourceDetailsPath
       },
       (error) => {
         setFormError(error)
       }
     )
   }
-  const onCancel = () => navigate(resourceDetailsPath)
+  const onCancel = () => {
+    // Use window.location.href for navigation to ensure compatibility with TanStack Router
+    // TODO: After migrating Variables to TanStack Router, use navigate() instead
+    window.location.href = resourceDetailsPath
+  }
 
   const steppers: StepperDataProps<FormData>[] = [
     {
