@@ -130,5 +130,8 @@ node_modules
 .claude/settings.local.json
 .claude/*.local.json
 
+# Antigravity - personal settings only
+.agents/*
+
 # Tanstack Router
 .tanstack/*

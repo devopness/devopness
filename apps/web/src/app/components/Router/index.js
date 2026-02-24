@@ -12,9 +12,8 @@ import loadingTableCells from 'src/constants/loadingTableCells'
 import { paths } from 'src/constants/routes'
 import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
-import { setCookie } from 'src/helpers/cookie'
-import { CardLoadEffectGenerator } from 'src/helpers/loadEffectGenerator'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
+import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
@@ -152,32 +151,7 @@ function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
   const { isLogged, isLoaded } = useAuth()
   const currentPath = location.pathname + location.search
 
-  /**
-   * We only update currentPath if the route being visited is not the
-   * default landing page for logged in users.
-   *
-   * Reason:
-   * Currently the web app usually redirects user from the last visited
-   * route to `@{url_slug}/projects` and only after that the user is logged out.
-   *
-   * To prevent replace the `redirect_path` cookie that keeps the
-   * path of the actual last page visited by users before log out, we
-   * ignore the default route here.
-   */
-  const isDefaultRoute =
-    currentPath === '/projects' ||
-    currentPath === '/projects/' ||
-    /^\/@[^/]+\/projects\/?$/.test(currentPath)
-
-  /**
-   * Prevents sensitive data (e.g. session token in `__clerk_handshake`)
-   * from being exposed in the `redirect_path` cookie
-   */
-  const containsClerkHandshake = currentPath.includes('__clerk_handshake')
-
-  if (!isDefaultRoute && !containsClerkHandshake) {
-    setCookie('redirect_path', currentPath, 1)
-  }
+  setRedirectPathCookie(currentPath)
 
   if (!isLoaded) {
     return fallbackComponent

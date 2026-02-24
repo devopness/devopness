@@ -10,12 +10,16 @@ import {
 } from '@tanstack/react-router'
 import ReachRouter from 'src/app/components/Router'
 import { ContextProviders } from 'src/context'
+import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import SWRConfigProvider from 'src/providers/swrConfig.provider'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import { useAuth } from 'src/services/clerk/auth'
 
 function AuthGuard({ children }: { children: ReactNode }) {
   const { isLogged, isLoaded } = useAuth()
+  const location = useLocation()
+
+  setRedirectPathCookie(location.href)
 
   if (!isLoaded) {
     return <LoadStarship isFullContainer />
