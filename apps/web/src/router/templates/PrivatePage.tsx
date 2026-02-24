@@ -153,20 +153,35 @@ function PrivatePage({
         environmentId: tanstackParams.environmentId,
         teamId: tanstackParams.teamId,
         // Extract migrated resource IDs from TanStack params
-        serverId: tanstackParams.serverId,
-        serviceId: tanstackParams.serviceId,
+        applicationId: tanstackParams.applicationId,
+        cronJobId: tanstackParams.cronJobId,
         daemonId: tanstackParams.daemonId,
+        networkId: tanstackParams.networkId,
+        networkRuleId: tanstackParams.networkRuleId,
+        serverId: tanstackParams.serverId,
+        subnetId: tanstackParams.subnetId,
+        serviceId: tanstackParams.serviceId,
+        sshKeyId: tanstackParams.sshKeyId,
+        sslCertificateId: tanstackParams.sslCertificateId,
+        virtualHostId: tanstackParams.virtualHostId,
         // TanStack routes don't have these params for now.
         // Until these resource routes are migrated to TanStack Router, fall back to undefined
         // TODO: update/remove this when each of these resource types are migrated to TanStack Router
-        networkId: undefined,
         resourceId: undefined,
       } as RouteParams)
 
   const resourceId =
+    params?.applicationId ??
+    params?.cronJobId ??
+    params?.daemonId ??
+    params?.networkId ??
+    params?.networkRuleId ??
     params?.serverId ??
     params?.serviceId ??
-    params?.daemonId ??
+    params?.sshKeyId ??
+    params?.sslCertificateId ??
+    params?.subnetId ??
+    params?.virtualHostId ??
     params?.resourceId
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
   const projectId = int(params?.projectId)
@@ -290,15 +305,14 @@ function PrivatePage({
           }}
           actions={{
             enable: isDefined(submenuButtons.actions),
-            operations:
-              isDefined(resourceId) && supportedOperations.length > 0
-                ? supportedOperations.map(
-                    ({ operation, operation_human_readable: label }) => ({
-                      label,
-                      name: operation?.replaceAll('_', '-') ?? '',
-                    })
-                  )
-                : undefined,
+            operations: isDefined(resourceId)
+              ? supportedOperations.map(
+                  ({ operation, operation_human_readable: label }) => ({
+                    label,
+                    name: operation?.replaceAll('_', '-') ?? '',
+                  })
+                )
+              : undefined,
             errors:
               submenuButtons.actions === false
                 ? {

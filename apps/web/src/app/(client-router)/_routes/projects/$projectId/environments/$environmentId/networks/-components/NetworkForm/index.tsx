@@ -1,23 +1,20 @@
-import React, { useState } from 'react'
-import type { SdkExceptions } from '@devopness/sdk-js'
+import { useCallback, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import type { SdkExceptions } from '@devopness/sdk-js'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import { useCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetwork } from 'src/services/hooks/network'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
+import { isDefined, isValidAction } from 'src/utils/type-guards'
 
 import type { CredentialStepFormData } from './CredentialStep'
 import { CredentialStep } from './CredentialStep'
@@ -33,133 +30,155 @@ type FormData = CredentialStepFormData &
   RegionStepFormData &
   DetailsStepFormData
 
-type MutateNetworkParams = Pick<RouteParams, 'environmentId' | 'resourceId'>
+interface NetworkFormProps {
+  projectId: number
+  environmentId: number
+  networkId?: number
+  mode: 'add' | 'edit'
+}
 
-function MutateNetwork() {
+function NetworkForm({
+  projectId,
+  environmentId,
+  networkId,
+  mode,
+}: NetworkFormProps) {
+  const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
-  const { environmentId, resourceId: networkId } =
-    useParams<MutateNetworkParams>()
+
+  const environmentIdInt = int(environmentId)
+  const networkIdInt = networkId ? int(networkId) : undefined
+  const isEditRoute = mode === 'edit'
+
   const {
     data: network,
-    isLoading: isLoadingCredential,
+    isLoading: isLoadingNetwork,
     create,
     update,
     isMutating,
-  } = useNetwork(int(networkId))
-  const isEditRoute = isDefined(networkId)
-  const isLoading = isEditRoute && isLoadingCredential
+  } = useNetwork(networkIdInt)
+
+  const isLoading = isEditRoute && isLoadingNetwork
+
   const [
     formError,
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const { navigate } = useLocation()
-
   const useFormMethods = useForm<FormData>({
     mode: 'all',
   })
+
   const cloudProviderSelected = useFormMethods.watch('credential_provider') as
     | FormData['credential_provider']
     | undefined
 
   const { credentialCloudService } = useCredentialSettings({
-    environmentId: int(environmentId),
+    environmentId: environmentIdInt,
     provider: cloudProviderSelected?.value,
     resourceType: 'network',
   })
+
   const cloudServiceCode =
     credentialCloudService?.code as `${NonNullable<typeof credentialCloudService>['code']}`
+
   const regionAsFormOptions =
     credentialCloudService?.regions?.map(({ code, name }) => ({
       value: code,
       label: name,
     })) ?? []
+
   const filteredCloudProviderServiceByResourceType =
     credentialCloudService?.resource_types?.find(
       ({ devopness_resource_type }) => devopness_resource_type === 'network'
     )
 
-  const returnToNetworks = () => navigate('../')
+  const onSubmit: SubmitHandler<FormData> = useCallback(
+    ({ cidr_block, credential, credential_provider, name, region }) => {
+      const mutateHandler = isEditRoute ? update : create
 
-  const onSubmit: SubmitHandler<FormData> = ({
-    cidr_block,
-    credential,
-    credential_provider,
-    name,
-    region,
-  }) => {
-    const mutateHandler = isEditRoute ? update : create
-
-    mutateHandler(
-      {
-        id: int(networkId),
-        environmentId: int(environmentId),
-        name,
-        credential_id:
-          typeof credential?.value === 'number' ? credential.value : 0,
-        provision_input: {
-          cloud_service_code:
-            cloudServiceCode as SdkModels.ServerCloudServiceCode,
-          settings: {
-            cidr_block: cidr_block,
-            region: region?.value,
+      mutateHandler(
+        {
+          id: networkIdInt,
+          environmentId: environmentIdInt,
+          name,
+          credential_id:
+            typeof credential?.value === 'number' ? credential.value : 0,
+          provision_input: {
+            cloud_service_code:
+              cloudServiceCode as SdkModels.ServerCloudServiceCode,
+            settings: {
+              cidr_block: cidr_block,
+              region: region?.value,
+            },
           },
         },
-      },
-      ({ data: response, actionId }) => {
-        Analytics.trackActionEvent('Resource Operation', {
-          operation: isEditRoute ? 'update' : 'create',
-          name: 'network',
-          provider_name: credential_provider.value,
-          id: name,
-        })
+        ({ data: response, actionId }) => {
+          Analytics.trackActionEvent('Resource Operation', {
+            operation: isEditRoute ? 'update' : 'create',
+            name: 'network',
+            provider_name: credential_provider.value,
+            id: name,
+          })
 
-        triggerNotification({
-          resourceType: 'network',
-          operation: isEditRoute ? 'edit' : 'add',
-        })
+          triggerNotification({
+            resourceType: 'network',
+            operation: isEditRoute ? 'edit' : 'add',
+          })
 
-        if (isDefined(actionId)) {
-          navigate(
-            joinPaths([
-              '/',
-              'actions',
-              String(actionId) as ':actionId',
-            ])
-          )
-          return
+          if (isValidAction(actionId)) {
+            navigate({ to: `/actions/${String(actionId)}` as any })
+            return
+          }
+
+          if (isEditRoute) {
+            // ✅ Navigate to network details
+            navigate({
+              to: `/projects/${projectId}/environments/${environmentId}/networks/${networkId}`,
+            })
+            return
+          }
+
+          // ✅ Navigate to new network details or list
+          if (isDefined(response?.id)) {
+            navigate({
+              to: `/projects/${projectId}/environments/${environmentId}/networks/${response.id}`,
+            })
+          } else {
+            navigate({
+              to: `/projects/${projectId}/environments/${environmentId}/networks`,
+            })
+          }
+        },
+        (error) => {
+          setFormError(error)
         }
+      )
+    },
+    [
+      isEditRoute,
+      update,
+      create,
+      networkIdInt,
+      environmentIdInt,
+      cloudServiceCode,
+      triggerNotification,
+      navigate,
+      projectId,
+      environmentId,
+      networkId,
+    ]
+  )
 
-        if (isEditRoute) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/networks/:networkId/edit',
-              '../',
-            ])
-          )
-          return
-        }
-
-        navigate(
-          joinPaths(
-            isDefined(response?.id)
-              ? [
-                  location.pathname as '/projects/:id/environments/:id/networks/add',
-                  '../',
-                  String(response.id) as ':networkId',
-                ]
-              : [
-                  location.pathname as '/projects/:id/environments/:id/networks/add',
-                  '../',
-                ]
-          )
-        )
-      },
-      (error) => {
-        setFormError(error)
-      }
-    )
-  }
+  const onCancel = useCallback(() => {
+    navigate({
+      to: `/projects/${projectId}/environments/${environmentId}/networks`,
+    })
+  }, [
+    navigate,
+    projectId,
+    environmentId,
+  ])
 
   const getRegionStepInputs = (
     scope: SdkModels.CloudProviderServiceResourceTypeScope | undefined
@@ -219,12 +238,16 @@ function MutateNetwork() {
     }
   }
 
-  const onCancel = () => returnToNetworks()
-
   const steppers: StepperDataProps<FormData>[] = [
     {
       label: label.credential,
-      component: <CredentialStep network={network} />,
+      component: (
+        <CredentialStep
+          network={network}
+          projectId={projectId}
+          environmentId={environmentId}
+        />
+      ),
       validateFields: [
         'credential_provider',
         'credential',
@@ -261,7 +284,7 @@ function MutateNetwork() {
     },
     {
       label: 'Review',
-      component: <ReviewStep />,
+      component: <ReviewStep environmentId={environmentId} />,
       validateFields: [],
     },
   ]
@@ -290,5 +313,6 @@ function MutateNetwork() {
   )
 }
 
-export type { MutateNetworkParams, FormData }
-export { addNetworkImage, MutateNetwork }
+export { NetworkForm }
+export { addNetworkImage }
+export type { FormData, NetworkFormProps }

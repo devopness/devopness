@@ -879,7 +879,7 @@ function ResourceDetails() {
     Boolean as unknown as <T>(x: T | undefined | false) => x is T
   ) satisfies React.ComponentPropsWithoutRef<typeof Tabs>['data']
 
-  const tabAnchor = location.hash.slice(1)
+  const tabAnchor = window.location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -892,7 +892,7 @@ function ResourceDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        window.location.hash = `#${tabData.tabId}`
       }}
     />
   )

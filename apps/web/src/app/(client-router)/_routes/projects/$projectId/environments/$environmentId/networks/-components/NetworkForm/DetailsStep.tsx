@@ -8,7 +8,7 @@ import type { useNetwork } from 'src/services/hooks/network/network'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { isDefined } from 'src/utils/type-guards'
 
-import { addNetworkImage } from '.'
+import { addNetworkImage } from './index'
 import { Img } from './styled'
 
 type DetailsStepFormData = {

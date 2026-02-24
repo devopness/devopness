@@ -1,4 +1,3 @@
-import React from 'react'
 import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
@@ -7,16 +6,15 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useEnvironment } from 'src/services/hooks/environment'
-import int from 'src/utils/int'
 
-import type { FormData } from '.'
+import type { FormData } from './index'
 
-function ReviewStep() {
-  const { data: environment } = useEnvironment(
-    int(
-      new URL(window.location.href).pathname.match(/environments\/(\d+)/)?.[1]
-    )
-  )
+type ReviewStepProps = {
+  environmentId: number
+}
+
+function ReviewStep({ environmentId }: ReviewStepProps) {
+  const { data: environment } = useEnvironment(environmentId)
 
   const {
     credential_provider: credentialType,

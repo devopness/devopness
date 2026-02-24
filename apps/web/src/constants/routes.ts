@@ -42,6 +42,7 @@ type Params =
   | 'personalAccessTokenId'
   | 'invitationId'
   | 'variableId'
+  | 'virtualHostId'
   | 'ownerSlug'
 
 type RouteParams = {

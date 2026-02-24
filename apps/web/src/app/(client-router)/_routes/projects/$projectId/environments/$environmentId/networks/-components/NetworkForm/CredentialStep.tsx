@@ -1,8 +1,7 @@
-import React, { useEffect, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Label } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
-import { useParams } from '@reach/router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -13,20 +12,12 @@ import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourc
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useCredentials } from 'src/services/hooks/credentials'
 import type { useNetwork } from 'src/services/hooks/network/network'
-import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
-import type { MutateNetworkParams } from '.'
-import { addNetworkImage } from '.'
+import { addNetworkImage } from './index'
 import type { RegionStepFormData } from './RegionStep'
 import { Img } from './styled'
-
-// TODO: Validate that this constant is not duplicated after reaching this page migration
-const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
-  resourceType: 'credential',
-})
 
 type CredentialStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>
@@ -40,11 +31,15 @@ type CredentialStepFormData = {
 
 type CredentialStepProps = {
   network: ReturnType<typeof useNetwork>['data']
+  projectId: number
+  environmentId: number
 }
 
-function CredentialStep({ network }: CredentialStepProps) {
-  const { environmentId } =
-    useParams<Pick<MutateNetworkParams, 'environmentId'>>()
+function CredentialStep({
+  network,
+  projectId,
+  environmentId,
+}: CredentialStepProps) {
   const {
     register,
     control,
@@ -97,7 +92,7 @@ function CredentialStep({ network }: CredentialStepProps) {
   )
 
   const { data: credentials } = useCredentials({
-    environmentId: int(environmentId),
+    environmentId: environmentId,
     type: 'cloud_provider',
     provider: credentialProvider?.value,
   })
@@ -139,18 +134,8 @@ function CredentialStep({ network }: CredentialStepProps) {
       <Redirect
         to={
           isNetworkCredentialDefined
-            ? joinPaths([
-                location.pathname as '/projects/:id/environments/:id/networks/:id/edit',
-                '../../..',
-                'credentials',
-                'add',
-              ])
-            : joinPaths([
-                location.pathname as '/projects/:id/environments/:id/networks/add',
-                '../..',
-                'credentials',
-                'add',
-              ])
+            ? `/projects/${projectId}/environments/${environmentId}/credentials/add`
+            : `/projects/${projectId}/environments/${environmentId}/credentials/add`
         }
       />
     )

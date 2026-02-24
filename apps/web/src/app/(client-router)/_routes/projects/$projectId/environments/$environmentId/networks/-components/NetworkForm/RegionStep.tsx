@@ -1,8 +1,9 @@
+import React from 'react'
 import type { OptionProps } from '@components/Forms'
 import { Illustration, Label, Select, Text } from '@components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
 
-import { addNetworkImage } from '.'
+import { addNetworkImage } from './index'
 import { Img } from './styled'
 
 type RegionStepFormData = {
@@ -35,7 +36,7 @@ function RegionStep({ inputs }: RegionStepProps) {
       </Illustration>
 
       {inputs.map(({ id, label, options, key, initialValue }) => (
-        <>
+        <React.Fragment key={id}>
           <Label value={label} />
           <Controller
             control={control}
@@ -48,14 +49,13 @@ function RegionStep({ inputs }: RegionStepProps) {
                 {...controllerProps}
               />
             )}
-            key={id}
             name={key}
             rules={{
               required: true,
             }}
             defaultValue={initialValue || null}
           />
-        </>
+        </React.Fragment>
       ))}
     </>
   )

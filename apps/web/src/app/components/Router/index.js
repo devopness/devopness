@@ -18,13 +18,11 @@ import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
 import Credentials from 'src/pages/Credentials'
-import { Networks } from 'src/pages/Networks'
 import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Resources from 'src/pages/Resources'
-import { Subnet } from 'src/pages/Subnets'
 import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Variables from 'src/pages/Variables'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
@@ -364,26 +362,8 @@ function Router() {
                     }
                   />
 
-                  {/* RedirectToDetails routes */}
-                  <RouteWrapper
-                    path="subnets/:subnetId"
-                    Component={Subnet.RedirectToDetails}
-                    fallback={<ViewDetailsLoading />}
-                  />
                   {/* Environment Resource Add/Edit routes */}
                   {[
-                    {
-                      path: paths.environments.subnets.add,
-                      Component: Subnet.New,
-                    },
-                    {
-                      path: paths.environments.networks.add,
-                      Component: Networks.New,
-                    },
-                    {
-                      path: paths.environments.networks.edit,
-                      Component: Networks.Edit,
-                    },
                     {
                       path: paths.environments.credentials.add,
                       Component: Credentials.New,

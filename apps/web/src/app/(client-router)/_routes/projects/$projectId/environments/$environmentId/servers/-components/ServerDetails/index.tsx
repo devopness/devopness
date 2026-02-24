@@ -127,7 +127,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="parent"
+            linkType="child"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="subnet"
@@ -143,7 +143,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="application"
@@ -159,7 +159,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="virtual-host"
@@ -175,7 +175,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="ssl-certificate"
@@ -191,7 +191,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="daemon"
@@ -207,7 +207,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="service"
@@ -223,7 +223,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="cronjob"
@@ -239,7 +239,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="network-rule"
@@ -255,7 +255,7 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="servers"
             parentResourceId={String(serverId)}
             resourceType="ssh-key"
@@ -285,10 +285,21 @@ function ServerDetails() {
     return <Loading />
   }
 
+  const tabAnchor = location.hash.slice(1)
+  const tabAnchorIndex = Math.max(
+    tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
+    0
+  )
+
   return (
     <Tabs
       data={tabsData}
-      currentTabIndex={0}
+      currentTabIndex={tabAnchorIndex}
+      onTabClick={({ index }) => {
+        const tabData = tabsData.at(index)
+        if (!isDefined(tabData)) return
+        location.hash = `#${tabData.tabId}`
+      }}
     />
   )
 }

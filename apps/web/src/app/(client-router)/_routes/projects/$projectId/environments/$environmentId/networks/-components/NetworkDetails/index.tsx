@@ -1,0 +1,113 @@
+import { useMemo } from 'react'
+import { LinkedResourceTable } from '@components/Resources/Details'
+import { resourceDataToDetails } from '@components/Resources/Details/helpers'
+import { TabTableWrapper } from '@components/Resources/Details/styled'
+import type { SdkModels } from '@devopness/sdk-js'
+import { Tabs } from '@devopness/ui-react'
+import { useStaticResourceType } from '@hooks/static'
+import { useParams } from '@tanstack/react-router'
+import type { Details } from 'src/components/ViewDetails'
+import { ViewDetails } from 'src/components/ViewDetails'
+import Loading from 'src/components/ViewDetails/Loading'
+import { useNetwork } from 'src/services/hooks/network/network'
+import { isDefined } from 'src/utils/type-guards'
+
+function NetworkDetails() {
+  const { projectId, environmentId, networkId } = useParams({
+    from: '/projects/$projectId/environments/$environmentId/networks/$networkId/',
+  })
+  const { data: network, isLoading } = useNetwork(Number(networkId))
+  const { data: staticResourceData } = useStaticResourceType('networks')
+
+  const resourceSupportedOperations = useMemo(
+    () =>
+      staticResourceData?.supported_operations
+        .map(({ operation }) => operation)
+        .filter(isDefined) ?? [],
+    [
+      staticResourceData,
+    ]
+  )
+
+  const formatDetailsToComponent = (
+    network: SdkModels.Network | undefined
+  ): Details[] => {
+    if (!network) return []
+
+    const detailsToComponent: Details[] = [
+      {
+        label: 'Network',
+        items: [
+          resourceDataToDetails.name(network),
+          resourceDataToDetails.provider_name_human_readable(network),
+          resourceDataToDetails.network_region(network),
+          resourceDataToDetails.cidr_block(network),
+          resourceDataToDetails.credential(network),
+        ],
+      },
+      {
+        label: '',
+        items: [
+          resourceDataToDetails.last_action_status(network),
+          resourceDataToDetails.created_at(network),
+          resourceDataToDetails.updated_at(network),
+          resourceDataToDetails.created_by_user(network),
+        ],
+      },
+    ]
+
+    return detailsToComponent
+  }
+
+  const tabsData = [
+    {
+      tabId: 'details',
+      label: 'details',
+      component: (
+        <TabTableWrapper>
+          <ViewDetails data={formatDetailsToComponent(network)} />
+        </TabTableWrapper>
+      ),
+    },
+    {
+      tabId: 'subnets',
+      label: 'Subnets',
+      component: (
+        <TabTableWrapper>
+          <LinkedResourceTable
+            linkType="parent"
+            parentResourceType="networks"
+            parentResourceId={String(networkId)}
+            resourceType="subnet"
+            showManageButton={true}
+            supportedOperations={resourceSupportedOperations}
+          />
+        </TabTableWrapper>
+      ),
+    },
+  ]
+
+  if (isLoading) {
+    return <Loading />
+  }
+
+  const tabAnchor = location.hash.slice(1)
+  const tabAnchorIndex = Math.max(
+    tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
+    0
+  )
+
+  return (
+    <Tabs
+      data={tabsData}
+      currentTabIndex={tabAnchorIndex}
+      onTabClick={({ index }) => {
+        const tabData = tabsData.at(index)
+        if (!isDefined(tabData)) return
+        location.hash = `#${tabData.tabId}`
+      }}
+    />
+  )
+}
+
+export { NetworkDetails }

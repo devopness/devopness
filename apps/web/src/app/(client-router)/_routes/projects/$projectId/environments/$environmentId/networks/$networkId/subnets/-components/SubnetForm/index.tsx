@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
-import { useParams } from '@reach/router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -9,11 +9,9 @@ import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import {
   useCredential,
   useCredentialSettings,
@@ -55,16 +53,19 @@ type FormData = Unwrap<
     }
 >
 
-type MutateSubnetParams = Pick<RouteParams, 'environmentId' | 'networkId'>
+interface SubnetFormProps {
+  projectId: number
+  environmentId: number
+  networkId: number
+}
 
-function MutateSubnet() {
+function SubnetForm({ projectId, environmentId, networkId }: SubnetFormProps) {
   const { triggerNotification } = useNotifications()
-  const { environmentId, networkId } = useParams<MutateSubnetParams>()
+  const navigate = useNavigate()
   const [
     formError,
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const { navigate } = useLocation()
   const { data: network } = useNetwork(int(networkId))
   const { create: add, isMutating: isSubmitting } = useSubnet(undefined)
   const useFormMethods = useForm<FormData>({
@@ -106,14 +107,12 @@ function MutateSubnet() {
   )
 
   const networkRegion = network?.provision_input?.settings?.region
-  const returnToSubnets = () =>
-    navigate(
-      joinPaths([
-        location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId/subnets/add',
-        '../../',
-        '#subnets',
-      ])
-    )
+  const returnToSubnets = () => {
+    // Navigate to parent network details page with subnets tab
+    navigate({
+      to: `/projects/${projectId}/environments/${environmentId}/networks/${networkId}#subnets`,
+    })
+  }
 
   const onSubmit: SubmitHandler<FormData> = ({
     credential,
@@ -152,31 +151,20 @@ function MutateSubnet() {
         })
 
         if (isDefined(actionId)) {
-          navigate(
-            joinPaths([
-              '/',
-              'actions',
-              String(actionId) as ':actionId',
-            ])
-          )
+          navigate({ to: `/actions/${actionId}` })
           return
         }
 
-        navigate(
-          joinPaths(
-            isDefined(response?.id)
-              ? [
-                  location.pathname as '/projects/:id/environments/:id/networks/:id/subnets/add',
-                  '../',
-                  String(response.id) as ':subnetId',
-                ]
-              : [
-                  location.pathname as '/projects/:id/environments/:id/networks/:id/subnets/add',
-                  '../..',
-                  '#subnets',
-                ]
-          )
-        )
+        // Navigate to the created subnet or back to network subnets tab
+        if (isDefined(response?.id)) {
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/networks/${networkId}/subnets/${response.id}`,
+          })
+        } else {
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/networks/${networkId}#subnets`,
+          })
+        }
       },
       (error) => {
         setFormError(error)
@@ -344,4 +332,4 @@ function MutateSubnet() {
   )
 }
 
-export { addSubnetImage, MutateSubnet }
+export { addSubnetImage, SubnetForm }
