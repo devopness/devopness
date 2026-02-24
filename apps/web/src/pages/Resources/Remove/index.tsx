@@ -17,7 +17,6 @@ import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
-import { DiskVolumesStep } from 'src/pages/Servers/Remove/Steps/DiskVolume'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -246,20 +245,6 @@ function RemoveResource() {
       ],
     },
   ]
-
-  if (isDeleteOperation)
-    steppers.unshift({
-      label: 'Options',
-      component: (
-        <DiskVolumesStep
-          cspName={providerNameHumanReadable || ''}
-          canKeepPersistentDisks={Boolean(
-            resourceTypeData?.can_keep_disk_after_delete_server
-          )}
-        />
-      ),
-      validateFields: [],
-    })
 
   const isLoading = resource?.isLoading || isLoadingStatic
 

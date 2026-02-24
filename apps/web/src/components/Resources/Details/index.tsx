@@ -581,6 +581,7 @@ export { LinkedResourceTable }
 function ResourceDetails() {
   const params = useParams({ strict: false }) as ResourceDetailsProps
   const navigate = useNavigate()
+  const location = useLocation()
   const { projectId, environmentId, teamId } = params
   const resourceTypePlural = getLastResourceTypeFromUrl(location.pathname)
   const resourceId = getResourceIdFromUrl(resourceTypePlural)
@@ -669,36 +670,8 @@ function ResourceDetails() {
         }
   )
 
-  useEffect(() => {
-    // TODO: Refactor this useEffect to onSuccess callback
-    // when useResource hook supports passing other props
-    // to resources hooks
-    if (resourceTypePlural !== 'servers') return
-    if (!isDefined(resourceData)) return
-
-    if ('hostname' in resourceData) {
-      const isSelfHosted = resourceData.provider_name === 'self-hosted'
-      if (!isSelfHosted) return
-
-      const serverFinishedProcess = [
-        'running',
-        'stopped',
-        'restarting',
-        'deleted',
-        'completed',
-        'failed',
-      ].includes(resourceData.status)
-      if (serverFinishedProcess) return
-
-      const pathname = useLocation().pathname
-      const pathToServerConnect = path.join(pathname, 'connect')
-      navigate({ to: pathToServerConnect })
-    }
-  }, [
-    resourceTypePlural,
-    resourceData,
-    navigate,
-  ])
+  // Self-hosted server redirect logic moved to ServerDetails component
+  // (no longer needed in generic ResourceDetails)
 
   if (
     !isDefined(resourceTypePlural) ||

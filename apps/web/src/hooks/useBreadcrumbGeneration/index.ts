@@ -295,8 +295,8 @@ function useBreadcrumbCore({
           isDefined(resource) &&
           'is_archived' in resource &&
           !!resource.is_archived,
-        environmentId: params?.environmentId
-          ? String(params.environmentId)
+        environmentId: getEnvironmentIdFromParams({ params })
+          ? String(getEnvironmentIdFromParams({ params }))
           : '',
         environmentName: environment?.name ?? 'Environment',
         resourceId:

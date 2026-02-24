@@ -43,6 +43,7 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRouteI
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssl-certificates/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/network-rules/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/index'
@@ -67,6 +68,9 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdIndex
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/add/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/network-rules/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/network-rules/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/index'
@@ -87,6 +91,10 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesSslCe
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/remove/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/connect/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/index'
@@ -102,14 +110,21 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVar
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/files/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/index'
 
 const SigninIndexRoute = SigninIndexRouteImport.update({
@@ -315,6 +330,12 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute =
     path: '/projects/$projectId/environments/$environmentId/services/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRouteImport.update({
+    id: '/projects/$projectId/environments/$environmentId/servers/',
+    path: '/projects/$projectId/environments/$environmentId/servers/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRouteImport.update(
     {
@@ -483,6 +504,28 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRouteImport.update({
+    id: '/projects/$projectId/environments/$environmentId/servers/add/',
+    path: '/projects/$projectId/environments/$environmentId/servers/add/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/actions/',
+      path: '/projects/$projectId/environments/$environmentId/servers/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRouteImport.update(
     {
@@ -639,6 +682,38 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRou
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRouteImport.update(
     {
@@ -759,6 +834,22 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdInde
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRouteImport.update(
     {
@@ -791,6 +882,14 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFi
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/',
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRouteImport.update(
     {
@@ -815,11 +914,43 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEdit
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/',
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/',
+      path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRouteImport.update(
     {
       id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/',
       path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/',
+      path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
@@ -868,6 +999,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/daemons/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute
   '/projects/$projectId/environments/$environmentId/services/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
   '/projects/$projectId/environments/$environmentId/ssl-certificates/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
@@ -887,6 +1019,9 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/services/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
@@ -912,6 +1047,10 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
@@ -924,6 +1063,8 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdIndexRoute
@@ -931,10 +1072,15 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
 }
 export interface FileRoutesByTo {
   '/organizations': typeof OrganizationsIndexRoute
@@ -972,6 +1118,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/daemons': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute
   '/projects/$projectId/environments/$environmentId/services': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
   '/projects/$projectId/environments/$environmentId/ssl-certificates': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
@@ -991,6 +1138,9 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/services/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
@@ -1016,6 +1166,10 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/connect': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
@@ -1028,6 +1182,8 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdIndexRoute
@@ -1035,10 +1191,15 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1077,6 +1238,7 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/daemons/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute
   '/projects/$projectId/environments/$environmentId/services/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
   '/projects/$projectId/environments/$environmentId/ssl-certificates/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
@@ -1096,6 +1258,9 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/services/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
@@ -1121,6 +1286,10 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
@@ -1133,6 +1302,8 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdIndexRoute
@@ -1140,10 +1311,15 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1183,6 +1359,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/daemons/'
     | '/projects/$projectId/environments/$environmentId/edit/'
     | '/projects/$projectId/environments/$environmentId/network-rules/'
+    | '/projects/$projectId/environments/$environmentId/servers/'
     | '/projects/$projectId/environments/$environmentId/services/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/'
     | '/projects/$projectId/environments/$environmentId/ssl-certificates/'
@@ -1202,6 +1379,9 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/'
     | '/projects/$projectId/environments/$environmentId/network-rules/actions/'
     | '/projects/$projectId/environments/$environmentId/network-rules/add/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/'
+    | '/projects/$projectId/environments/$environmentId/servers/actions/'
+    | '/projects/$projectId/environments/$environmentId/servers/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/'
     | '/projects/$projectId/environments/$environmentId/services/actions/'
     | '/projects/$projectId/environments/$environmentId/services/add/'
@@ -1227,6 +1407,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/'
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/actions/'
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/'
@@ -1239,6 +1423,8 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/'
@@ -1246,10 +1432,15 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/'
+    | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/'
+    | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/edit/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/edit/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/organizations'
@@ -1287,6 +1478,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/daemons'
     | '/projects/$projectId/environments/$environmentId/edit'
     | '/projects/$projectId/environments/$environmentId/network-rules'
+    | '/projects/$projectId/environments/$environmentId/servers'
     | '/projects/$projectId/environments/$environmentId/services'
     | '/projects/$projectId/environments/$environmentId/ssh-keys'
     | '/projects/$projectId/environments/$environmentId/ssl-certificates'
@@ -1306,6 +1498,9 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId'
     | '/projects/$projectId/environments/$environmentId/network-rules/actions'
     | '/projects/$projectId/environments/$environmentId/network-rules/add'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId'
+    | '/projects/$projectId/environments/$environmentId/servers/actions'
+    | '/projects/$projectId/environments/$environmentId/servers/add'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId'
     | '/projects/$projectId/environments/$environmentId/services/actions'
     | '/projects/$projectId/environments/$environmentId/services/add'
@@ -1331,6 +1526,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit'
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/actions'
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/actions'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/connect'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/edit'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/remove'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/actions'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit'
@@ -1343,6 +1542,8 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/add'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId'
@@ -1350,10 +1551,15 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit'
+    | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit'
+    | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/edit'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/edit'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove'
   id:
     | '__root__'
     | '/organizations/'
@@ -1391,6 +1597,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/daemons/'
     | '/projects/$projectId/environments/$environmentId/edit/'
     | '/projects/$projectId/environments/$environmentId/network-rules/'
+    | '/projects/$projectId/environments/$environmentId/servers/'
     | '/projects/$projectId/environments/$environmentId/services/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/'
     | '/projects/$projectId/environments/$environmentId/ssl-certificates/'
@@ -1410,6 +1617,9 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/'
     | '/projects/$projectId/environments/$environmentId/network-rules/actions/'
     | '/projects/$projectId/environments/$environmentId/network-rules/add/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/'
+    | '/projects/$projectId/environments/$environmentId/servers/actions/'
+    | '/projects/$projectId/environments/$environmentId/servers/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/'
     | '/projects/$projectId/environments/$environmentId/services/actions/'
     | '/projects/$projectId/environments/$environmentId/services/add/'
@@ -1435,6 +1645,10 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/edit/'
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/actions/'
     | '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/actions/'
     | '/projects/$projectId/environments/$environmentId/ssh-keys/$sshKeyId/edit/'
@@ -1447,6 +1661,8 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/add/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/'
@@ -1454,10 +1670,15 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/'
+    | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/'
+    | '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/'
+    | '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/edit/'
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/edit/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/'
+    | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1496,6 +1717,7 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSslCertificatesIndexRoute
@@ -1515,6 +1737,9 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesAddIndexRoute
@@ -1540,6 +1765,10 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdEditIndexRoute
@@ -1552,6 +1781,8 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdIndexRoute
@@ -1559,10 +1790,15 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1805,6 +2041,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/servers/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/'
+      path: '/projects/$projectId/environments/$environmentId/servers'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/network-rules/': {
       id: '/projects/$projectId/environments/$environmentId/network-rules/'
       path: '/projects/$projectId/environments/$environmentId/network-rules'
@@ -1973,6 +2216,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/servers/add/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/add/'
+      path: '/projects/$projectId/environments/$environmentId/servers/add'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/add/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/servers/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/actions/'
+      path: '/projects/$projectId/environments/$environmentId/servers/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/network-rules/add/': {
       id: '/projects/$projectId/environments/$environmentId/network-rules/add/'
       path: '/projects/$projectId/environments/$environmentId/network-rules/add'
@@ -2113,6 +2377,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/remove'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/remove/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/edit'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/connect'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/connect/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit/': {
       id: '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit/'
       path: '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/edit'
@@ -2218,6 +2510,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/add/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add/': {
       id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add/'
       path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/add'
@@ -2246,6 +2552,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/': {
+      id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/'
+      path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove'
+      fullPath: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/': {
       id: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/'
       path: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit'
@@ -2267,11 +2580,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/remove/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/': {
+      id: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/'
+      path: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit'
+      fullPath: '/projects/$projectId/environments/$environmentId/servers/$serverId/variables/$variableId/edit/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/': {
+      id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/'
+      path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove'
+      fullPath: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/': {
       id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/'
       path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit'
       fullPath: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/edit/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/': {
+      id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/'
+      path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove'
+      fullPath: '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/': {
@@ -2339,6 +2680,8 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysIndexRoute:
@@ -2377,6 +2720,12 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesAddIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersAddIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesActionsIndexRoute:
@@ -2427,6 +2776,14 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesNetworkRuleIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdConnectIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdRemoveIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdSshKeysSshKeyIdActionsIndexRoute:
@@ -2451,6 +2808,10 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesAddIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesAddIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesAddIndexRoute:
@@ -2465,14 +2826,24 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdVariablesVariableIdRemoveIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdServersServerIdVariablesVariableIdRemoveIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdFilesFileIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

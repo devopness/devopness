@@ -19,12 +19,14 @@ const paramsValidators = {
   cronJobId: z.coerce.number().int().positive(),
   daemonId: z.coerce.number().int().positive(),
   environmentId: z.coerce.number().int().positive(),
+  fileId: z.coerce.number().int().positive(),
   invitationId: z.uuid(),
   memberId: z.coerce.number().int().positive(),
   networkRuleId: z.coerce.number().int().positive(),
   personalAccessTokenId: z.uuid(),
   projectId: z.coerce.number().int().positive(),
   roleId: z.coerce.number().int().positive(),
+  serverId: z.coerce.number().int().positive(),
   serviceId: z.coerce.number().int().positive(),
   sshKeyId: z.coerce.number().int().positive(),
   sslCertificateId: z.coerce.number().int().positive(),
@@ -35,7 +37,6 @@ const paramsValidators = {
     .string()
     .min(1)
     .regex(/^[a-zA-Z0-9-]+$/),
-  fileId: z.coerce.number().int().positive(),
   variableId: z.coerce.number().int().positive(),
   virtualHostId: z.coerce.number().int().positive(),
 } as const

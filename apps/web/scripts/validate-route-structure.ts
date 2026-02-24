@@ -48,6 +48,15 @@ const RESOURCES_WITHOUT_EDIT = [
 ]
 
 /**
+ * Resources with separate edit forms (not reusing the add form)
+ * These resources have significantly different workflows for add vs edit
+ * and use a dedicated EditXxxForm component instead of shared XxxForm
+ */
+const RESOURCES_WITH_SEPARATE_EDIT_FORM = [
+  'servers', // Has complex multi-step provisioning for add, simpler settings for edit
+]
+
+/**
  * Special cases for compound words that need non-standard capitalization
  */
 const COMPOUND_WORD_OVERRIDES: Record<string, string> = {
@@ -283,6 +292,31 @@ function validateResourceRoute(
     },
   ]
 
+  // Add checks for resources with separate edit forms
+  if (RESOURCES_WITH_SEPARATE_EDIT_FORM.includes(resourceType)) {
+    checks.push(
+      {
+        path: join(
+          resourceTypePath,
+          '-components',
+          `Edit${config.resourceTypePascalSingular}Form`
+        ),
+        description: `Edit form component directory (-components/Edit${config.resourceTypePascalSingular}Form/)`,
+        required: true,
+      },
+      {
+        path: join(
+          resourceTypePath,
+          '-components',
+          `Edit${config.resourceTypePascalSingular}Form`,
+          'index.tsx'
+        ),
+        description: `Edit form component file (-components/Edit${config.resourceTypePascalSingular}Form/index.tsx)`,
+        required: true,
+      }
+    )
+  }
+
   // Run structure checks
   for (const check of checks) {
     if (!existsSync(check.path)) {
@@ -351,12 +385,23 @@ function validateResourceRoute(
   }
 
   if (existsSync(editRoutePath)) {
-    const expectedImport = `../../-components/${config.resourceTypePascalSingular}Form`
-    if (!fileContainsImport(editRoutePath, expectedImport)) {
-      result.valid = false
-      result.errors.push(
-        `Edit route (${config.resourceIdParam}/edit/index.tsx) must import from '${expectedImport}'`
-      )
+    // Skip import validation for resources with separate edit forms
+    if (!RESOURCES_WITH_SEPARATE_EDIT_FORM.includes(resourceType)) {
+      const expectedImport = `../../-components/${config.resourceTypePascalSingular}Form`
+      if (!fileContainsImport(editRoutePath, expectedImport)) {
+        result.valid = false
+        result.errors.push(
+          `Edit route (${config.resourceIdParam}/edit/index.tsx) must import from '${expectedImport}'`
+        )
+      }
+    } else {
+      // For resources with separate edit forms, check for EditXxxForm
+      const expectedImport = `../../-components/Edit${config.resourceTypePascalSingular}Form`
+      if (!fileContainsImport(editRoutePath, expectedImport)) {
+        result.warnings.push(
+          `Edit route uses separate edit form. Expected import: '${expectedImport}'`
+        )
+      }
     }
   }
 

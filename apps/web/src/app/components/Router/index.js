@@ -25,7 +25,6 @@ import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Resources from 'src/pages/Resources'
-import Servers from 'src/pages/Servers'
 import { Subnet } from 'src/pages/Subnets'
 import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import Variables from 'src/pages/Variables'
@@ -410,15 +409,6 @@ function Router() {
                     {
                       path: paths.environments.networks.edit,
                       Component: Networks.Edit,
-                    },
-                    { path: 'servers/add', Component: Servers.New },
-                    {
-                      path: 'servers/:serverId/connect',
-                      Component: Servers.Connect,
-                    },
-                    {
-                      path: 'servers/:serverId/edit',
-                      Component: Servers.Edit,
                     },
                     {
                       path: paths.environments.credentials.add,

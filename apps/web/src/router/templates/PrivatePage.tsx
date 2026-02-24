@@ -152,16 +152,22 @@ function PrivatePage({
         projectId: tanstackParams.projectId,
         environmentId: tanstackParams.environmentId,
         teamId: tanstackParams.teamId,
+        // Extract migrated resource IDs from TanStack params
+        serverId: tanstackParams.serverId,
+        serviceId: tanstackParams.serviceId,
+        daemonId: tanstackParams.daemonId,
         // TanStack routes don't have these params for now.
         // Until these resource routes are migrated to TanStack Router, fall back to undefined
         // TODO: update/remove this when each of these resource types are migrated to TanStack Router
         networkId: undefined,
-        serverId: undefined,
-        serviceId: tanstackParams.serviceId,
         resourceId: undefined,
       } as RouteParams)
 
-  const resourceId = params?.serverId ?? params?.serviceId ?? params?.resourceId
+  const resourceId =
+    params?.serverId ??
+    params?.serviceId ??
+    params?.daemonId ??
+    params?.resourceId
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
   const projectId = int(params?.projectId)
   const { data: isProjectOwner } = useIsProjectOwner(projectId)
