@@ -104,7 +104,7 @@
     "@types/react-select": "^5.0.1",
     "@types/react-table": "^7.7.20",
     "@types/styled-components": "^5.1.9",
-    "@typescript-eslint/eslint-plugin": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^8.56.1",
     "@typescript-eslint/parser": "^8.56.0",
     "@vitejs/plugin-react": "^5.1.4",
     "babel-plugin-styled-components": "^2.1.4",
