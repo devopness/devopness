@@ -1,9 +1,8 @@
+import { FileDetails } from '@components/Files/Details'
 import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
-
-import { FileDetails } from '../../../../-components/FileDetails'
 
 const headMetadata = {
   meta: [

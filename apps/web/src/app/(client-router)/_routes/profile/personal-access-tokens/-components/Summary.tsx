@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
+import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor, LoadStarship } from '@devopness/ui-react'
 import NavigationLink from 'src/app/_components/NavigationLink'
@@ -9,7 +10,6 @@ import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTa
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import usePagination from 'src/hooks/usePagination'
-import { Status } from 'src/pages/Profile/Tokens/TokenStatus'
 import { useUserTokens } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -68,7 +68,7 @@ function PersonalAccessTokensSummary() {
         return {
           ...token,
           name: formattedName,
-          status: <Status status={token.status} />,
+          status: <TokenStatus status={token.status} />,
           expires_at: formattedExpiresAt,
           revoked_at: token.revoked_at ? formatDateTime(token.revoked_at) : '-',
           last_used_at: token.last_used_at

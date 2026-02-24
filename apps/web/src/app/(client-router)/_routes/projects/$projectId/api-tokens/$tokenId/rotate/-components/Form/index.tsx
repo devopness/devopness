@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Container, Steppers, Text } from '@components/Forms'
 import type { StepperDataProps } from '@components/Forms/Steppers'
+import { TokenStatus } from '@components/TokenStatus'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import {
   Alert,
@@ -15,7 +16,6 @@ import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-import { TokenStatus } from '../../../../-components/TokenStatus'
 import { FormStep } from './FormStep'
 import { StyledPre } from './styled'
 

@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
@@ -6,8 +7,6 @@ import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'
-
-import { TokenStatus } from '../../-components/TokenStatus'
 
 function ApiTokenDetails() {
   const { projectId, tokenId } = useParams({

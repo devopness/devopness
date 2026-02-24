@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
@@ -14,7 +15,6 @@ import { useProjectAPITokens } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 import { EmptyTokenState } from './EmptyTokenState'
-import { TokenStatus } from './TokenStatus'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 

@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
+import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@tanstack/react-router'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
-import { Status } from 'src/pages/Profile/Tokens/TokenStatus'
 import { useUserToken } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -29,7 +29,7 @@ function TokenDetails() {
           },
           {
             label: 'Status',
-            value: <Status status={token.status} />,
+            value: <TokenStatus status={token.status} />,
           },
         ],
       },
