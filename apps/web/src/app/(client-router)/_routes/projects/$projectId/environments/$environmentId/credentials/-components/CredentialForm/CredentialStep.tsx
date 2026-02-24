@@ -267,6 +267,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
         key={defaultCredentialName}
         name="name"
         type="text"
+        autoComplete="off"
         ref={formMethods.register({
           required: true,
         })}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import type { ButtonProps } from '@devopness/ui-react'
 import type {
@@ -383,10 +383,10 @@ function StepForm<T extends FieldValues>({
                 key,
                 errors,
               ]) => (
-                <>
+                <Fragment key={key}>
                   {key}: {errors.join(', ')}
                   <br />
-                </>
+                </Fragment>
               )
             )
         : undefined

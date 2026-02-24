@@ -51,24 +51,27 @@ export interface DynamicFieldProps {
   labelProps?: LabelProps
 }
 
-const MapField = ({ type, ...props }: MapFieldProps) =>
+const MapField = ({ type, sensitive, ...props }: MapFieldProps) =>
   ({
     string: (
       <Input
         {...props}
-        type={props.sensitive ? 'password' : 'text'}
+        type={sensitive ? 'password' : 'text'}
+        autoComplete={sensitive ? 'new-password' : 'off'}
       />
     ),
     text: (
       <TextArea
         {...props}
         type={type}
+        autoComplete="off"
       />
     ),
     number: (
       <Input
         {...props}
         type={type}
+        autoComplete="off"
       />
     ),
     boolean: (
