@@ -17,7 +17,6 @@ import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
-import Credentials from 'src/pages/Credentials'
 import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
@@ -362,27 +361,6 @@ function Router() {
                     }
                   />
 
-                  {/* Environment Resource Add/Edit routes */}
-                  {[
-                    {
-                      path: paths.environments.credentials.add,
-                      Component: Credentials.New,
-                    },
-                    {
-                      path: paths.environments.credentials.edit,
-                      Component: Credentials.Edit,
-                    },
-                  ].map((props) => (
-                    <RouteWrapper
-                      key={props.path}
-                      {...props}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                  ))}
                   {/** Actions */}
                   {paths.environments.actions.summary.map((path) => (
                     <RouteWrapper

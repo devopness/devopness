@@ -49,6 +49,7 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdNetworkRulesIndexRou
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/credentials/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/archive/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/index'
 import { Route as ProjectsProjectIdApiTokensTokenIdRotateIndexRouteImport } from './_routes/projects/$projectId/api-tokens/$tokenId/rotate/index'
@@ -85,6 +86,9 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdIndex
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/credentials/add/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/credentials/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/credentials/$credentialId/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/index'
@@ -108,6 +112,8 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdEditI
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/index'
@@ -376,6 +382,12 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute =
     path: '/projects/$projectId/environments/$environmentId/cronjobs/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRouteImport.update({
+    id: '/projects/$projectId/environments/$environmentId/credentials/',
+    path: '/projects/$projectId/environments/$environmentId/credentials/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRouteImport.update({
     id: '/projects/$projectId/environments/$environmentId/archive/',
@@ -638,6 +650,30 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/credentials/add/',
+      path: '/projects/$projectId/environments/$environmentId/credentials/add/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/credentials/actions/',
+      path: '/projects/$projectId/environments/$environmentId/credentials/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/',
+      path: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRouteImport.update(
     {
@@ -819,6 +855,22 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRou
     {
       id: '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/',
       path: '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/',
+      path: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/',
+      path: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
@@ -1063,6 +1115,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/api-tokens/$tokenId/rotate/': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRoute
   '/projects/$projectId/environments/$environmentId/archive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
   '/projects/$projectId/environments/$environmentId/daemons/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
@@ -1079,6 +1132,9 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
@@ -1114,6 +1170,8 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
@@ -1190,6 +1248,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/api-tokens/$tokenId/rotate': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/applications': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRoute
   '/projects/$projectId/environments/$environmentId/archive': typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
   '/projects/$projectId/environments/$environmentId/daemons': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
@@ -1206,6 +1265,9 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
@@ -1241,6 +1303,8 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
@@ -1318,6 +1382,7 @@ export interface FileRoutesById {
   '/projects/$projectId/api-tokens/$tokenId/rotate/': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRoute
   '/projects/$projectId/environments/$environmentId/archive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
   '/projects/$projectId/environments/$environmentId/daemons/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   '/projects/$projectId/environments/$environmentId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
@@ -1334,6 +1399,9 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
@@ -1369,6 +1437,8 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute
+  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
@@ -1447,6 +1517,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/$tokenId/rotate/'
     | '/projects/$projectId/environments/$environmentId/applications/'
     | '/projects/$projectId/environments/$environmentId/archive/'
+    | '/projects/$projectId/environments/$environmentId/credentials/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/'
     | '/projects/$projectId/environments/$environmentId/daemons/'
     | '/projects/$projectId/environments/$environmentId/edit/'
@@ -1463,6 +1534,9 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/'
     | '/projects/$projectId/environments/$environmentId/applications/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/add/'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/'
+    | '/projects/$projectId/environments/$environmentId/credentials/actions/'
+    | '/projects/$projectId/environments/$environmentId/credentials/add/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/add/'
@@ -1498,6 +1572,8 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/edit/'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/'
     | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/'
@@ -1574,6 +1650,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/$tokenId/rotate'
     | '/projects/$projectId/environments/$environmentId/applications'
     | '/projects/$projectId/environments/$environmentId/archive'
+    | '/projects/$projectId/environments/$environmentId/credentials'
     | '/projects/$projectId/environments/$environmentId/cronjobs'
     | '/projects/$projectId/environments/$environmentId/daemons'
     | '/projects/$projectId/environments/$environmentId/edit'
@@ -1590,6 +1667,9 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId'
     | '/projects/$projectId/environments/$environmentId/applications/actions'
     | '/projects/$projectId/environments/$environmentId/applications/add'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId'
+    | '/projects/$projectId/environments/$environmentId/credentials/actions'
+    | '/projects/$projectId/environments/$environmentId/credentials/add'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId'
     | '/projects/$projectId/environments/$environmentId/cronjobs/actions'
     | '/projects/$projectId/environments/$environmentId/cronjobs/add'
@@ -1625,6 +1705,8 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/edit'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit'
     | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions'
@@ -1701,6 +1783,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/$tokenId/rotate/'
     | '/projects/$projectId/environments/$environmentId/applications/'
     | '/projects/$projectId/environments/$environmentId/archive/'
+    | '/projects/$projectId/environments/$environmentId/credentials/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/'
     | '/projects/$projectId/environments/$environmentId/daemons/'
     | '/projects/$projectId/environments/$environmentId/edit/'
@@ -1717,6 +1800,9 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/'
     | '/projects/$projectId/environments/$environmentId/applications/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/add/'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/'
+    | '/projects/$projectId/environments/$environmentId/credentials/actions/'
+    | '/projects/$projectId/environments/$environmentId/credentials/add/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/add/'
@@ -1752,6 +1838,8 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/edit/'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/'
+    | '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/'
     | '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/edit/'
     | '/projects/$projectId/environments/$environmentId/daemons/$daemonId/actions/'
@@ -1829,6 +1917,7 @@ export interface RootRouteChildren {
   ProjectsProjectIdApiTokensTokenIdRotateIndexRoute: typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdEditIndexRoute
@@ -1845,6 +1934,9 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsAddIndexRoute
@@ -1880,6 +1972,8 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsDaemonIdActionsIndexRoute
@@ -2207,6 +2301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/credentials/': {
+      id: '/projects/$projectId/environments/$environmentId/credentials/'
+      path: '/projects/$projectId/environments/$environmentId/credentials'
+      fullPath: '/projects/$projectId/environments/$environmentId/credentials/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/archive/': {
       id: '/projects/$projectId/environments/$environmentId/archive/'
       path: '/projects/$projectId/environments/$environmentId/archive'
@@ -2459,6 +2560,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/credentials/add/': {
+      id: '/projects/$projectId/environments/$environmentId/credentials/add/'
+      path: '/projects/$projectId/environments/$environmentId/credentials/add'
+      fullPath: '/projects/$projectId/environments/$environmentId/credentials/add/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/credentials/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/credentials/actions/'
+      path: '/projects/$projectId/environments/$environmentId/credentials/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/credentials/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/credentials/$credentialId/': {
+      id: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/'
+      path: '/projects/$projectId/environments/$environmentId/credentials/$credentialId'
+      fullPath: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/applications/add/': {
       id: '/projects/$projectId/environments/$environmentId/applications/add/'
       path: '/projects/$projectId/environments/$environmentId/applications/add'
@@ -2618,6 +2740,20 @@ declare module '@tanstack/react-router' {
       path: '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions'
       fullPath: '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/actions/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/': {
+      id: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/'
+      path: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit'
+      fullPath: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/': {
+      id: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/'
+      path: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions'
+      fullPath: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/applications/$applicationId/edit/': {
@@ -2852,6 +2988,8 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdArchiveIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdDaemonsIndexRoute:
@@ -2884,6 +3022,12 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsAddIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsActionsIndexRoute:
@@ -2954,6 +3098,10 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdEditIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdActionsIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentialIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdCronjobsCronJobIdEditIndexRoute:

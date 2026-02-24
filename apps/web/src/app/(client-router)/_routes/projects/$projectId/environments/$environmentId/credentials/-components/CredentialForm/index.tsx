@@ -2,22 +2,19 @@ import React, { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
-import { useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import { useCredential } from 'src/services/hooks/credentials'
 import {
   fetcher as fetchCredentialSettings,
   useCredentialSettings,
 } from 'src/services/hooks/credentials/credentialSettings'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { CredentialStepFormData } from './CredentialStep'
@@ -27,26 +24,35 @@ import ProviderStep from './ProviderStep'
 import { RedirectStep } from './RedirectStep'
 
 type MutateCredentialFormData = ProviderStepFormData & CredentialStepFormData
-type Params = Pick<RouteParams, 'projectId' | 'environmentId' | 'credentialId'>
 
-function MutateCredential() {
+interface CredentialFormProps {
+  projectId: number
+  environmentId: number
+  credentialId?: number
+  mode: 'add' | 'edit'
+}
+
+function CredentialForm({
+  projectId,
+  environmentId,
+  credentialId,
+  mode,
+}: CredentialFormProps) {
+  const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
-  const { location, navigate } = useLocation()
   const useFormMethods = useForm<MutateCredentialFormData>({
     mode: 'onBlur',
   })
   const credentialType = useFormMethods.watch('provider_type')
   const isSourceCredential = credentialType === 'source_provider'
-  const params = useParams<Params>()
-  const credentialId = int(params.credentialId)
-  const isEditRoute = isDefined(params.credentialId)
+  const isEditRoute = mode === 'edit'
   const {
     data: credential,
     create,
     update,
     isMutating,
     isLoading: isLoadingCredential,
-  } = useCredential(credentialId, {
+  } = useCredential(isEditRoute ? credentialId : undefined, {
     onSuccess: ({ data }) => {
       if (!isDefined(data) || useFormMethods.formState.isDirty) return
 
@@ -84,7 +90,7 @@ function MutateCredential() {
 
   const providerCode = useFormMethods.watch('provider')?.value
   const { data: credentialSettings } = useCredentialSettings({
-    environmentId: int(params.environmentId),
+    environmentId,
     provider: providerCode,
   })
   const credentialFields =
@@ -153,17 +159,12 @@ function MutateCredential() {
   ]
 
   const onCancel = () => {
-    const pathToRedirect =
-      location.state?.previous_pathname ??
-      joinPaths([
-        location.pathname as `/projects/:id/environments/:id/credentials/${'add' | ':resourceId/edit'}`,
-        '../',
-      ])
-    navigate(pathToRedirect)
+    navigate({
+      to: `/projects/${projectId}/environments/${environmentId}/credentials`,
+    })
   }
 
   const onSubmit: SubmitHandler<MutateCredentialFormData> = async (data) => {
-    const environmentId = int(params.environmentId)
     if (!isDefined(environmentId)) return
 
     if (data.provider_type === 'source_provider') {
@@ -174,11 +175,11 @@ function MutateCredential() {
       const { connect_url } = credentialSettings.data.settings
       if (!isDefined(connect_url)) return
 
-      navigate(connect_url)
+      window.location.href = connect_url
       return
     }
 
-    const { provider_type, provider, name, ...credential } =
+    const { provider_type, provider, name, ...credentialData } =
       data as typeof data & SdkModels.CredentialInputSettings['credential']
 
     const mutate = isEditRoute ? update : create
@@ -193,7 +194,7 @@ function MutateCredential() {
         provider_type,
         provider_code: provider.value,
         settings: {
-          credential,
+          credential: credentialData,
         },
       },
       ({ data: response }) => {
@@ -209,28 +210,21 @@ function MutateCredential() {
         })
 
         if (isEditRoute) {
-          navigate(
-            joinPaths([
-              location.pathname as '/projects/:id/environments/:id/credentials/:credentialId/edit',
-              '../',
-            ])
-          )
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/credentials/${credentialId}`,
+          })
+          return
         }
 
-        navigate(
-          joinPaths(
-            isDefined(response?.id)
-              ? [
-                  location.pathname as '/projects/:id/environments/:id/credentials/add',
-                  '../',
-                  String(response.id) as ':credentialId',
-                ]
-              : [
-                  location.pathname as '/projects/:id/environments/:id/credentials/add',
-                  '../',
-                ]
-          )
-        )
+        if (isDefined(response?.id)) {
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/credentials/${response.id}`,
+          })
+        } else {
+          navigate({
+            to: `/projects/${projectId}/environments/${environmentId}/credentials`,
+          })
+        }
       },
       (error) => {
         setFormError(error)
@@ -254,4 +248,4 @@ function MutateCredential() {
   )
 }
 
-export { MutateCredential }
+export { CredentialForm }

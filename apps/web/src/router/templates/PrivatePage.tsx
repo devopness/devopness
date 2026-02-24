@@ -154,6 +154,7 @@ function PrivatePage({
         teamId: tanstackParams.teamId,
         // Extract migrated resource IDs from TanStack params
         applicationId: tanstackParams.applicationId,
+        credentialId: tanstackParams.credentialId,
         cronJobId: tanstackParams.cronJobId,
         daemonId: tanstackParams.daemonId,
         networkId: tanstackParams.networkId,
@@ -172,6 +173,7 @@ function PrivatePage({
 
   const resourceId =
     params?.applicationId ??
+    params?.credentialId ??
     params?.cronJobId ??
     params?.daemonId ??
     params?.networkId ??
