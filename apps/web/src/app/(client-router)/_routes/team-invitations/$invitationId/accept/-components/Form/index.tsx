@@ -6,6 +6,7 @@ import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
+import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations/userTeamInvitation'
 
 import { RedirectStep } from './RedirectStep'
 
@@ -26,6 +27,8 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
   const projectName = searchParams.get('project')
   const teamName = searchParams.get('team')
 
+  const isPublicAccept = !!token
+
   const useFormMethods = useForm<AcceptInviteFormData>({
     mode: 'onBlur',
   })
@@ -38,22 +41,28 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
   ] = useState('')
 
   const { acceptInvitation, isSendingInvitation } = useTeam()
+  const { accept: acceptAuthenticated, isMutating: isAcceptingAuthenticated } =
+    useTeamInvitation()
 
   const onSubmit = () => {
-    const onSuccess: Parameters<typeof acceptInvitation>[2] = () => {
+    const onSuccess = () => {
       triggerNotification({
-        resourceType: 'invitation',
+        resourceType: isPublicAccept ? 'invitation' : 'user-team-invitation',
         operation: 'accept',
       })
 
       navigate({ to: '/projects' })
     }
 
-    const onError: Parameters<typeof acceptInvitation>[3] = (err) => {
-      setError(err.message)
+    if (isPublicAccept) {
+      acceptInvitation(invitationId, token, onSuccess, (err) => {
+        setError(err.message)
+      })
+    } else {
+      acceptAuthenticated(invitationId, onSuccess, (err) => {
+        setError(err.message)
+      })
     }
-
-    acceptInvitation(invitationId, token as string, onSuccess, onError)
   }
 
   const steppers: StepperDataProps<AcceptInviteFormData>[] = [
@@ -82,8 +91,12 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => navigate({ to: '/projects' })}
-          submitting={isSendingInvitation}
+          onCancel={() =>
+            navigate({
+              to: isPublicAccept ? '/projects' : '/profile/teams/invitations',
+            })
+          }
+          submitting={isSendingInvitation || isAcceptingAuthenticated}
           error={null}
         />
       </FormProvider>

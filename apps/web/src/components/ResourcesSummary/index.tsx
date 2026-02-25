@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useCallback, useMemo, useState } from 'react'
-import { Alert } from '@devopness/ui-react'
+import React, { useMemo } from 'react'
 import { useStaticResourceType } from '@hooks/static'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -19,13 +18,11 @@ import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
 import { useNotifications } from 'src/hooks/notification'
-import { parseApiError } from 'src/hooks/useFormError'
 import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { useUser } from 'src/services/hooks/user/user'
-import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { removeOwnerSlugFromPath } from 'src/utils/removeOwnerSlugFromPath'
@@ -231,15 +228,6 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
   const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
     useIsProjectOwner(int(projectId))
   const { triggerNotification } = useNotifications()
-  const {
-    isMutating: isMutatingTeamInvitation,
-    accept,
-    reject,
-  } = useTeamInvitation()
-  const [
-    formError,
-    setFormError,
-  ] = useState<string | null>(null)
   const { data: staticResourceTypeData } = useStaticResourceType(resourceType)
 
   /**
@@ -261,80 +249,50 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     })
   )
 
-  const handleAcceptInvitation = (invitationId: string, projectId: string) => {
-    if (isMutatingTeamInvitation) return
+  const handleAcceptInvitation = (
+    invitationId: string,
+    rowData: Record<string, unknown>
+  ) => {
+    const projectName =
+      rowData.project && typeof rowData.project === 'object'
+        ? (rowData.project as { name?: string }).name
+        : undefined
+    const teamName =
+      rowData.team && typeof rowData.team === 'object'
+        ? (rowData.team as { name?: string }).name
+        : undefined
 
-    accept(
-      invitationId,
-      () => {
-        triggerNotification({
-          resourceType: 'user-team-invitation',
-          operation: 'accept',
-        })
-        navigate({
-          // TODO: Uses 'href' instead of 'to', because the route '/environments'
-          // is not migrated to Tanstack Router. After migration, update to 'to' parameter.
-          href: joinPaths([
-            '/',
-            'projects',
-            String(projectId) as ':projectId',
-            'environments',
-          ]),
-        })
-      },
-      (error) => {
-        if (error.errors) {
-          const parsedError = parseApiError(error)
-          setFormError(parsedError.formError.apiMessage)
-        } else {
-          setFormError(String(error))
-        }
-      }
-    )
+    const searchParams = new URLSearchParams()
+    if (projectName) searchParams.set('project', projectName)
+    if (teamName) searchParams.set('team', teamName)
+
+    navigate({
+      to: `/team-invitations/${invitationId}/accept`,
+      search: Object.fromEntries(searchParams),
+    })
   }
 
-  /**
-   * Invalidates the resource list cache, refetches the data and optimistically update the list
-   * after an invitation is rejected
-   *
-   * This way we can show the expected updated invitations list
-   * while waiting for the server updated response
-   */
-  const revalidateInvitationsList = useCallback(
-    (invitationId: string) =>
-      resources['user-team-invitations'].mutate({
-        data: resources['user-team-invitations'].data.filter(
-          ({ id }) => id !== invitationId
-        ),
-        pageCount: resources['user-team-invitations'].pageCount,
-        status: 200,
-      }),
-    [
-      resources,
-    ]
-  )
+  const handleRejectInvitation = (
+    invitationId: string,
+    rowData: Record<string, unknown>
+  ) => {
+    const teamName =
+      rowData.team && typeof rowData.team === 'object'
+        ? (rowData.team as { name?: string }).name
+        : undefined
+    const projectName =
+      rowData.project && typeof rowData.project === 'object'
+        ? (rowData.project as { name?: string }).name
+        : undefined
 
-  const handleRejectInvitation = (invitationId?: string) => {
-    if (isMutatingTeamInvitation) return
+    const searchParams = new URLSearchParams()
+    if (teamName) searchParams.set('team', teamName)
+    if (projectName) searchParams.set('project', projectName)
 
-    reject(
-      invitationId,
-      () => {
-        triggerNotification({
-          resourceType: 'user-team-invitation',
-          operation: 'reject',
-        })
-        revalidateInvitationsList(invitationId!)
-      },
-      (error) => {
-        if (error.errors) {
-          const parsedError = parseApiError(error)
-          setFormError(parsedError.formError.apiMessage)
-        } else {
-          setFormError(String(error))
-        }
-      }
-    )
+    navigate({
+      to: `/team-invitations/${invitationId}/reject`,
+      search: Object.fromEntries(searchParams),
+    })
   }
 
   /**
@@ -427,16 +385,16 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
 
   const navigateCallback: NavigateCallbackProps = (action, rowData) => {
     if (action === 'accept') {
-      if (!isDefined(rowData.id) && !isDefined(rowData.projectId)) return
+      if (!isDefined(rowData.id)) return
 
-      handleAcceptInvitation(String(rowData.id), String(rowData.projectId))
+      handleAcceptInvitation(String(rowData.id), rowData)
       return
     }
 
     if (action === 'reject') {
-      if (!isDefined(rowData.id) && !isDefined(rowData.projectId)) return
+      if (!isDefined(rowData.id)) return
 
-      handleRejectInvitation(String(rowData.id))
+      handleRejectInvitation(String(rowData.id), rowData)
       return
     }
 
@@ -655,12 +613,6 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
 
   return (
     <>
-      {formError && (
-        <Alert
-          type="error"
-          alertDescription={formError}
-        />
-      )}
       <ResourceSummaryTable
         data={tableData}
         isLoading={isLoading}
