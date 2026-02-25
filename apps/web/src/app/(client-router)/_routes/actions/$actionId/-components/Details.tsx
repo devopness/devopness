@@ -3,6 +3,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useParams } from '@tanstack/react-router'
 import { DEVOPNESS_API_RESPONSES } from 'src/constants/responses'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
+import { usePrevious } from 'src/hooks/usePrevious'
 import { BannerUpgradePlanContent as BannerUpgradePlan } from 'src/router/templates/BannerUpgradePlan'
 import { useAction } from 'src/services/hooks/action'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -68,6 +69,40 @@ const POLLING_INTERVAL_IN_MS = 10000
  */
 const DISABLE_POLLING = 0
 
+/**
+ * On virtual-host:deploy status change to 'completed'
+ * the user will be navigated to the virtual host domain
+ */
+function useRedirectToVirtualHostLandingPage(
+  action: ReturnType<typeof useAction>['data']
+) {
+  const previousActionStatus = usePrevious(action?.status)
+  const isVirtualHostDeploy =
+    isDefined(action) &&
+    action.resource.type === 'virtual-host' &&
+    action.type === 'deploy'
+
+  const hasStatusChangedToCompleted =
+    isDefined(action) &&
+    isDefined(previousActionStatus) &&
+    previousActionStatus !== 'completed' &&
+    action.status === 'completed'
+
+  const hasApplication =
+    isDefined(action?.resource.data) &&
+    'application' in action.resource.data &&
+    isDefined(action.resource.data.application)
+
+  if (
+    isVirtualHostDeploy &&
+    hasStatusChangedToCompleted &&
+    !hasApplication &&
+    isDefined(action.resource.data)
+  ) {
+    window.location.assign(`http://${action.resource.data.name}`)
+  }
+}
+
 function ActionDetails() {
   const { actionId } = useParams({
     from: '/actions/$actionId/',
@@ -114,6 +149,8 @@ function ActionDetails() {
   if (shouldPollData && (isActionFinished || isProjectLimitExceeded)) {
     setShouldPollData(false)
   }
+
+  useRedirectToVirtualHostLandingPage(action)
 
   return (
     <div

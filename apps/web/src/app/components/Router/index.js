@@ -214,58 +214,11 @@ function Router() {
             <>
               <NotFound default />
 
-              <RouteWrapper
-                path="/:collection/:collectionId/remove"
-                Component={Resources.Remove}
-              />
-              <RouteWrapper
-                path="/:collection/:collectionId/:resourceType/:resourceId/remove"
-                Component={Resources.Remove}
-              />
-              <RouteWrapper
-                path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/remove"
-                Component={Resources.Remove}
-              />
-              <RouteWrapper
-                path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/remove"
-                Component={Resources.Remove}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-              <RouteWrapper
-                path="/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/:subChildSubResourceType/:subChildSubResourceId/remove"
-                Component={Resources.Remove}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-
-              {/* THIS RENDERS MANY TYPES OF RESOURCES, INCLUDIND THE project/:id/teams/ */}
-              <RouteWrapper
-                path=":resourceType"
-                Component={Resources.Summary}
-                fallback={<ViewDetailsLoading />}
-              />
-
-              <RouteWrapper
-                path={paths.environments.summary.archived}
-                Component={Resources.Summary}
-                fallback={<ViewDetailsLoading />}
-              />
-
               <PrivateRouteWrapper
                 as={PublicWrapper}
                 path="environments"
               >
                 <NotFound default />
-                {/*
-                  - TO DO: migrate all `environments/*` routes to TanStack Router
-                */}
 
                 <PrivateRouteWrapper
                   as={PublicWrapper}
@@ -282,23 +235,6 @@ function Router() {
                       fallback={
                         <LoadingTable cells={loadingTableCells.actions} />
                       }
-                    />
-                  ))}
-                  {/** Resources */}
-                  {paths.environments.resources.details.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={Resources.Details}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
-                  {paths.environments.resources.summary.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={Resources.Summary}
-                      fallback={<ViewDetailsLoading />}
                     />
                   ))}
                   {paths.environments.resources.link.map((path) => (
@@ -320,38 +256,6 @@ function Router() {
                 </PrivateRouteWrapper>
               </PrivateRouteWrapper>
             </>
-          </PrivateRouteWrapper>
-
-          {/**
-           * This Resource Summary route is defined with an absolute path (`/projects`)
-           * instead of a dynamic segment (e.g. `:resourceType`) to prevent conflicts
-           * between the two sets of project routes, those that include an owner slug
-           * (`/@ownerSlug/projects`) and those that don’t (`/projects`).
-           *
-           * Using a generic parameter caused the router to incorrectly match routes
-           * like `/profile` or match only one of the routes, resulting in rendering conflicts.
-           * By explicitly defining `resourceType="projects"`, we ensure the correct
-           * component is rendered in both slugged and non-slugged routes.
-           */}
-          <PrivateRouteWrapper
-            as={PublicWrapper}
-            path=":ownerSlug"
-          >
-            <PrivateRouteWrapper
-              as={PublicWrapper}
-              path="/projects"
-            >
-              <RouteWrapper
-                Component={(props) => (
-                  <Resources.Summary
-                    {...props}
-                    resourceType="projects"
-                  />
-                )}
-                fallback={<ViewDetailsLoading />}
-                path="/"
-              />
-            </PrivateRouteWrapper>
           </PrivateRouteWrapper>
 
           <Redirect

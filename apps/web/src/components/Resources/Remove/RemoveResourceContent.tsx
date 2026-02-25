@@ -2,13 +2,11 @@ import { useCallback, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
-import { useParams } from '@reach/router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { ConfirmationStep } from 'src/components/Resources/Remove/ConfirmationStep'
 import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import {
   getLastResourceTypeFromUrl,
@@ -28,10 +26,11 @@ import {
   isValidAction,
 } from 'src/utils/type-guards'
 
-type RemoveFormParams = Pick<
-  RouteParams,
-  'projectId' | 'collection' | 'collectionId'
->
+interface RemoveResourceContentProps {
+  projectId: number | string | undefined
+  collection: string | undefined
+  collectionId: number | string | undefined
+}
 
 /**
  * Use this value as a fallback for ids
@@ -42,7 +41,17 @@ type RemoveFormParams = Pick<
  */
 const INVALID_ID = -1
 
-function RemoveResource() {
+/**
+ * Core remove resource logic.
+ *
+ * Accepts params as props — use this from TanStack Router routes
+ * where `@reach/router` context is not available.
+ */
+function RemoveResourceContent({
+  projectId,
+  collection,
+  collectionId,
+}: RemoveResourceContentProps) {
   const { navigate } = useLocation()
   const currentPath = location.pathname as
     | '/:collection/:collectionId/remove'
@@ -51,7 +60,11 @@ function RemoveResource() {
     | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/remove'
     | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/:childSubResourceType/:childSubResourceId/:subChildSubResourceType/:subChildSubResourceId/remove'
 
-  const params = useParams<RemoveFormParams>()
+  const params = {
+    projectId,
+    collection,
+    collectionId,
+  }
   const useFormMethods = useForm({
     defaultValues: {
       deletePersistentDisks: 'no',
@@ -279,5 +292,5 @@ function RemoveResource() {
   )
 }
 
-export { RemoveResource }
-export type { RemoveFormParams }
+export { RemoveResourceContent }
+export type { RemoveResourceContentProps }

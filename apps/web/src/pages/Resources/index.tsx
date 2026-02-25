@@ -20,16 +20,9 @@ const Summary = lazy(() =>
     default: module.ResourcesSummary,
   }))
 )
-const Remove = lazy(() =>
-  import('./Remove').then((module) => ({
-    default: module.RemoveResource,
-  }))
-)
-
 export default {
   Details,
   Summary,
   Link,
   Unlink,
-  Remove,
 }

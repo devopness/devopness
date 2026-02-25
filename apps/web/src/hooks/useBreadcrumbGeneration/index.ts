@@ -8,10 +8,6 @@ import {
   useParams as useTanstackRouterParams,
 } from '@tanstack/react-router'
 import startCase from 'lodash/startCase'
-import type {
-  DevopnessResourceTypePlural,
-  ResourceTypePlural,
-} from 'src/constants/resourceTypes'
 import {
   environmentResourceTypePluralOptions,
   resourceTypeHumanReadable as label,
@@ -33,12 +29,12 @@ import {
   getStaticData,
   getVariableIdFromParams,
 } from 'src/hooks/breadcrumb'
-import { useActionBreadcrumb } from 'src/hooks/breadcrumb/action'
+import { breadcrumb as actionBreadcrumbs } from 'src/hooks/breadcrumb/action'
 import { breadcrumb as apiTokensBreadcrumbs } from 'src/hooks/breadcrumb/apiTokens'
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
-import { useDeploymentBreadcrumb } from 'src/hooks/breadcrumb/deployment'
+import { breadcrumb as deploymentBreadcrumbs } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
-import { useNetworkBreadcrumb as useSubnetBreadcrumb } from 'src/hooks/breadcrumb/networks'
+import { breadcrumb as networksBreadcrumbs } from 'src/hooks/breadcrumb/networks'
 import { breadcrumb as oauthAuthorizeBreadcrumbs } from 'src/hooks/breadcrumb/oauthAuthorize'
 import { breadcrumb as organizationsBreadcrumbs } from 'src/hooks/breadcrumb/organizations'
 import { breadcrumb as projectBreadcrumbs } from 'src/hooks/breadcrumb/projects'
@@ -48,15 +44,17 @@ import { breadcrumb as teamInvitationsBreadcrumbs } from 'src/hooks/breadcrumb/t
 import { breadcrumb as teamBreadcrumbs } from 'src/hooks/breadcrumb/teams'
 import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
-import useLocation from 'src/hooks/useLocation'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { useResource } from 'src/hooks/useResource'
+import { useAction } from 'src/services/hooks/action'
 import { useEnvironment } from 'src/services/hooks/environment'
+import { useNetwork } from 'src/services/hooks/network/network'
 import usePipeline from 'src/services/hooks/pipeline'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import { useProfile } from 'src/services/hooks/profile'
 import { useProject } from 'src/services/hooks/project'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
+import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useUserToken } from 'src/services/hooks/user'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'
@@ -65,95 +63,6 @@ import int from 'src/utils/int'
 import { getResourceName } from 'src/utils/resourceType'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
-
-const useBreadcrumbGeneration = () => {
-  const {
-    routes: { params: legacyParams },
-  } = useRoutes()
-  const tanstackParams = useTanstackRouterParams({
-    strict: false,
-  }) as Params
-  // TODO: Remove this merge once useActionBreadcrumb, useDeploymentBreadcrumb,
-  // and useSubnetBreadcrumb are migrated to the BreadcrumbGenerator[] pattern.
-  // At that point the entire useBreadcrumbGeneration function can be deleted
-  // (see TODO in useBreadcrumb below) and legacyParams will no longer be needed.
-  const params = { ...tanstackParams, ...legacyParams }
-  const { location } = useLocation()
-  const { profile } = useProfile({
-    revalidateOnFocus: false,
-  })
-  const filterParams = (
-    params: Params | null,
-    expectedResources: {
-      collection?: Extract<
-        DevopnessResourceTypePlural,
-        'teams' | 'roles' | 'environments'
-      >
-      resourceTypes?: Array<
-        | ResourceTypePlural
-        | Extract<
-            DevopnessResourceTypePlural,
-            'pipelines' | 'variables' | 'files' | 'members'
-          >
-      >
-      subResourceType?: string
-    }
-  ): Params => {
-    if (
-      isDefined(params?.collection) &&
-      params.collection !== expectedResources?.collection
-    ) {
-      return {
-        ...params,
-        collectionId: undefined,
-        resourceId: undefined,
-        subResourceId: undefined,
-      }
-    }
-
-    if (
-      isDefined(params?.resourceType) &&
-      !expectedResources?.resourceTypes?.includes(
-        params.resourceType as (typeof expectedResources.resourceTypes)[number]
-      )
-    ) {
-      return {
-        ...params,
-        resourceId: undefined,
-        subResourceId: undefined,
-      }
-    }
-
-    if (
-      params?.subResourceType !== expectedResources?.subResourceType &&
-      params?.subResourceType
-    ) {
-      return {
-        ...params,
-        subResourceId: undefined,
-      }
-    }
-
-    return params || {}
-  }
-
-  useActionBreadcrumb(params || {})
-  useDeploymentBreadcrumb(params || {})
-  useSubnetBreadcrumb(
-    filterParams(params, {
-      collection: 'environments',
-      resourceTypes: [
-        'networks',
-        'pipelines',
-        'subnets',
-      ],
-      subResourceType: params?.subResourceType,
-    }),
-    profile,
-    location
-  )
-  return null
-}
 
 const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   teamInvitationsBreadcrumbs,
@@ -165,6 +74,9 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   oauthAuthorizeBreadcrumbs,
   organizationsBreadcrumbs,
   apiTokensBreadcrumbs,
+  actionBreadcrumbs,
+  deploymentBreadcrumbs,
+  networksBreadcrumbs,
   environmentResourceTypePluralOptions
     .map((resourceTypePlural) =>
       createBreadcrumbForResourceType(resourceTypePlural)
@@ -186,9 +98,12 @@ type UseBreadcrumbCoreProps = {
   userToken: ReturnType<typeof useUserToken>['data']
   environment: ReturnType<typeof useEnvironment>['data']
   profile: ReturnType<typeof useProfile>['data']
+  action: ReturnType<typeof useAction>['data']
   userUrls: ReturnType<typeof useUserUrls>['data']
   variable: ReturnType<typeof useVariable>['data']
   member: ReturnType<typeof useTeamMember>['data']
+  network: ReturnType<typeof useNetwork>['data']
+  subnet: ReturnType<typeof useSubnet>['data']
   pipeline: ReturnType<typeof usePipeline>['data'] | undefined
   pipelineStep: ReturnType<typeof usePipelineStep>['data']
   resource: UseResourceData | undefined
@@ -206,11 +121,14 @@ function useBreadcrumbCore({
   project,
   environment,
   profile,
+  action,
   pipeline,
   pipelineStep,
   resource,
   variable,
   member,
+  network,
+  subnet,
   isProjectOwner,
   navigate,
   userUrls,
@@ -282,6 +200,8 @@ function useBreadcrumbCore({
     () =>
       currentBreadcrumb?.generate({
         staticData,
+        action,
+        profileId: profile?.id,
         supportedOperations,
         projectToken,
         userToken,
@@ -298,6 +218,8 @@ function useBreadcrumbCore({
           file: variable?.key ?? label.file,
           variable: variable?.key ?? label.variable,
           member: member?.name ?? label.member,
+          network: network?.name ?? label.network,
+          subnet: subnet?.name ?? label.subnet,
         },
         isEnvironmentArchived:
           isDefined(resource) &&
@@ -323,12 +245,14 @@ function useBreadcrumbCore({
     [
       currentBreadcrumb,
       supportedOperations,
+      action,
       environment,
       pipeline?.name,
       resource,
       variable?.key,
       params,
       project,
+      profile?.id,
       userUrls,
       staticData,
     ]
@@ -348,18 +272,16 @@ const USER_URLS_PATHS = paths.profile['billing']
 const SUBRESOURCE_MAPPER = {
   invitations: 'teams',
   members: 'teams',
+  deployments: 'applications',
 } satisfies {
-  [key in NonNullable<
-    ReturnType<typeof getResourceTypePluralFromUrl>
-  >]?: NonNullable<NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>>
+  [key in
+    | NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>
+    | 'deployments']?: NonNullable<
+    NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>
+  >
 }
 
 function useBreadcrumb(useLegacyNavigation: boolean) {
-  /** call old hook while transitioning to the new pattern
-   * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
-   */
-  useBreadcrumbGeneration()
-
   const navigate = useNavigate()
   const {
     routes: { params: legacyParams },
@@ -380,6 +302,11 @@ function useBreadcrumb(useLegacyNavigation: boolean) {
   )
 
   const { data: userToken } = useUserToken(params?.personalAccessTokenId)
+
+  const { data: action } = useAction(
+    int(params?.actionId),
+    breadcrumbFetchOptions
+  )
 
   const { data: environment } = useEnvironment(
     int(
@@ -433,6 +360,20 @@ function useBreadcrumb(useLegacyNavigation: boolean) {
     ),
     options: breadcrumbFetchOptions,
   })
+
+  // Extract parent resource IDs from URL for breadcrumb name resolution
+  const networkIdFromUrl = location.pathname.match(/\/networks\/(\d+)/)?.[1]
+  const subnetIdFromUrl = location.pathname.match(/\/subnets\/(\d+)/)?.[1]
+
+  const { data: network } = useNetwork(
+    int(networkIdFromUrl),
+    breadcrumbFetchOptions
+  )
+  const { data: subnet } = useSubnet(
+    int(subnetIdFromUrl),
+    breadcrumbFetchOptions
+  )
+
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
   const resourceTypePluralFromUrl =
     isDefined(resourceTypePlural) &&
@@ -472,8 +413,11 @@ function useBreadcrumb(useLegacyNavigation: boolean) {
     project,
     environment,
     profile,
+    action,
     variable,
     member: teamMember,
+    network,
+    subnet,
     resource,
     pipeline,
     pipelineStep,

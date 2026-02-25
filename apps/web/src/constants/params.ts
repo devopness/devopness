@@ -30,6 +30,10 @@ const paramsValidators = {
     .string()
     .min(1)
     .regex(/^[a-z0-9-]+$/),
+  ownerSlug: z
+    .string()
+    .min(2)
+    .regex(/^@[a-zA-Z0-9-]+$/),
   personalAccessTokenId: z.uuid(),
   pipelineId: z.coerce.number().int().positive(),
   pipelineStepId: z.coerce.number().int().positive(),
