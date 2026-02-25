@@ -103,6 +103,8 @@ interface BreadcrumbGenerateProps {
   resourceId: string
   resourceName: string
   resourceOperation: string
+  pipelineId: string
+  pipelineStepId: string
   settingNames: {
     pipeline: string
     step: string

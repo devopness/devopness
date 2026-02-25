@@ -231,6 +231,12 @@ function useBreadcrumbCore({
         environmentName: environment?.name ?? 'Environment',
         resourceId:
           isDefined(resource) && 'id' in resource ? String(resource.id) : '',
+        pipelineId:
+          isDefined(pipeline) && 'id' in pipeline ? String(pipeline.id) : '',
+        pipelineStepId:
+          isDefined(pipelineStep) && 'id' in pipelineStep
+            ? String(pipelineStep.id)
+            : '',
         isRolePredefined:
           isDefined(resource) &&
           'is_predefined' in resource &&
