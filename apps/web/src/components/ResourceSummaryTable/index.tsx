@@ -146,28 +146,33 @@ function ResourceSummaryTable({
                 {/* Custom header actions */}
                 {actions?.customActions
                   ?.filter((a) => a.inHeader)
-                  .map((customAction) => (
-                    <Tooltip
-                      key={customAction.name}
-                      title={customAction.tooltip ?? ''}
-                      disableHoverListener={!customAction.tooltip}
-                    >
-                      <Button
-                        {...customAction}
-                        onClick={() =>
-                          navigateCallback(customAction.name as any, {
-                            id: undefined,
-                          })
-                        }
-                        disabled={customAction.disabled}
-                        icon={customAction.icon}
-                        buttonType={customAction.buttonType ?? 'Default'}
-                        color={customAction.color ?? getColor('white')}
+                  .map(
+                    ({
+                      inHeader: _inHeader,
+                      inCell: _inCell,
+                      tooltip,
+                      name,
+                      label,
+                      ...buttonProps
+                    }) => (
+                      <Tooltip
+                        key={name}
+                        title={tooltip ?? ''}
+                        disableHoverListener={!tooltip}
                       >
-                        {customAction.label}
-                      </Button>
-                    </Tooltip>
-                  ))}
+                        <Button
+                          {...buttonProps}
+                          onClick={() =>
+                            navigateCallback(name as any, {
+                              id: undefined,
+                            })
+                          }
+                        >
+                          {label}
+                        </Button>
+                      </Tooltip>
+                    )
+                  )}
               </>
             )
           : '',
@@ -176,28 +181,33 @@ function ResourceSummaryTable({
             {/* Custom cell actions */}
             {actions?.customActions
               ?.filter((a) => a.inCell)
-              .map((customAction) => (
-                <Tooltip
-                  key={customAction.name}
-                  title={customAction.tooltip ?? ''}
-                  disableHoverListener={!customAction.tooltip}
-                >
-                  <Button
-                    {...customAction}
-                    onClick={() =>
-                      navigateCallback(customAction.name as any, {
-                        id: undefined,
-                      })
-                    }
-                    disabled={customAction.disabled}
-                    icon={customAction.icon}
-                    buttonType={customAction.buttonType ?? 'Default'}
-                    color={customAction.color ?? getColor('white')}
+              .map(
+                ({
+                  inHeader: _inHeader,
+                  inCell: _inCell,
+                  tooltip,
+                  name,
+                  label,
+                  ...buttonProps
+                }) => (
+                  <Tooltip
+                    key={name}
+                    title={tooltip ?? ''}
+                    disableHoverListener={!tooltip}
                   >
-                    {customAction.label}
-                  </Button>
-                </Tooltip>
-              ))}
+                    <Button
+                      {...buttonProps}
+                      onClick={() =>
+                        navigateCallback(name as any, {
+                          id: undefined,
+                        })
+                      }
+                    >
+                      {label}
+                    </Button>
+                  </Tooltip>
+                )
+              )}
 
             <ConditionalComponent
               condition={

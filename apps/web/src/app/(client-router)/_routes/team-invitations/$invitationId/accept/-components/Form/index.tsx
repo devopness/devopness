@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Alert } from '@devopness/ui-react'
-import { navigate, useLocation, useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import type { RouteParams } from 'src/constants/routes'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
 
@@ -12,20 +11,17 @@ import { RedirectStep } from './RedirectStep'
 
 type AcceptInviteFormData = {}
 
-type AcceptTokenParams = Pick<RouteParams, 'invitationId'>
+interface InvitationAcceptFormProps {
+  invitationId: string
+}
 
-function Accept() {
-  const location = useLocation()
+function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
+  const navigate = useNavigate()
   const searchParams = useMemo(
-    () => new URLSearchParams(location.search),
-    [
-      location,
-    ]
+    () => new URLSearchParams(window.location.search),
+    []
   )
 
-  const { invitationId } = useParams<AcceptTokenParams>() as {
-    invitationId: string
-  }
   const token = searchParams.get('token')
   const projectName = searchParams.get('project')
   const teamName = searchParams.get('team')
@@ -50,7 +46,7 @@ function Accept() {
         operation: 'accept',
       })
 
-      navigate('/projects')
+      navigate({ to: '/projects' })
     }
 
     const onError: Parameters<typeof acceptInvitation>[3] = (err) => {
@@ -86,7 +82,7 @@ function Accept() {
           useFormMethods={useFormMethods}
           steppersData={steppers}
           onSubmit={onSubmit}
-          onCancel={() => navigate('/projects')}
+          onCancel={() => navigate({ to: '/projects' })}
           submitting={isSendingInvitation}
           error={null}
         />
@@ -95,4 +91,4 @@ function Accept() {
   )
 }
 
-export { Accept }
+export { InvitationAcceptForm }

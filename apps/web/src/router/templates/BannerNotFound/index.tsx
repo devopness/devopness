@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { getColor, getFont } from '@devopness/ui-react'
+// TODO: remove @reach/router import when migration to TanStack Router is complete
 import { globalHistory } from '@reach/router'
+import { useLocation } from '@tanstack/react-router'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTechnicalDetails'
 
@@ -83,7 +85,14 @@ function BannerNotFound({ children }: React.PropsWithChildren) {
     setErrorTimestamp(detail.timestamp)
   })
 
-  /** Disable Banner if user navigates to other pages, i.e using breadcrumbs */
+  const { pathname } = useLocation()
+
+  /**
+   * Disable Banner if user navigates to other pages, i.e using breadcrumbs.
+   *
+   * TODO: remove this useEffect when migration to TanStack Router is complete.
+   * The TanStack Router pathname watcher below will handle all navigations.
+   */
   useEffect(() => {
     const historyUnsubscribe = globalHistory.listen(() => {
       setErrorTimestamp(undefined)
@@ -93,6 +102,13 @@ function BannerNotFound({ children }: React.PropsWithChildren) {
       historyUnsubscribe()
     }
   }, [])
+
+  /** Disable Banner on TanStack Router navigations */
+  useEffect(() => {
+    setErrorTimestamp(undefined)
+  }, [
+    pathname,
+  ])
 
   if (!isBannerVisible) {
     return children

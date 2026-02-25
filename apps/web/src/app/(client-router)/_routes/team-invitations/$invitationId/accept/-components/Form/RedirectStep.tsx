@@ -11,7 +11,7 @@ function RedirectStep({ projectName, teamName }: RedirectStepProps) {
     <>
       <Text
         title={`Join the ${teamName} team`}
-        subTitle={`You’ve been invited to collaborate on the project ${projectName} as a member of the ${teamName} team.`}
+        subTitle={`You've been invited to collaborate on the project ${projectName} as a member of the ${teamName} team.`}
       />
       <div
         style={{

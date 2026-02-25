@@ -17,7 +17,6 @@ import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import Account from 'src/pages/Account'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Resources from 'src/pages/Resources'
-import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
@@ -187,21 +186,6 @@ function Router() {
               key={path}
             />
           ))}
-
-          <PrivateRouteWrapper
-            as={PublicWrapper}
-            path="team-invitations"
-          >
-            <RouteWrapper
-              path=":invitationId/accept"
-              Component={PublicInvitation.Accept}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-          </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
             as={PublicWrapper}

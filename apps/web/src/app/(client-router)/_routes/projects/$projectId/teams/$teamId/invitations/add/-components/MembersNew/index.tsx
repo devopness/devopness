@@ -32,8 +32,15 @@ function NewMember() {
       email: '',
     },
   })
-  const { register, handleSubmit, formState, setError, control, watch } =
-    methods
+  const {
+    register,
+    unregister,
+    handleSubmit,
+    formState,
+    setError,
+    control,
+    watch,
+  } = methods
 
   const { notifySuccess } = useNotifications()
   const navigate = useNavigate()
@@ -176,6 +183,8 @@ function NewMember() {
                         label: string
                       } | null
                       onChange(option?.value || '')
+                      unregister('email')
+                      setFormError(null)
                     }}
                     value={selectedOption}
                     error={formState.errors?.type}
