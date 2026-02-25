@@ -17,6 +17,8 @@ import { Route as ProjectsProjectIdIndexRouteImport } from './_routes/projects/$
 import { Route as ProfilePersonalAccessTokensIndexRouteImport } from './_routes/profile/personal-access-tokens/index'
 import { Route as ProfileBillingIndexRouteImport } from './_routes/profile/billing/index'
 import { Route as OrganizationsAddIndexRouteImport } from './_routes/organizations/add/index'
+import { Route as OauthAuthorizeIndexRouteImport } from './_routes/oauth/authorize/index'
+import { Route as OauthAuthorizeSplatRouteImport } from './_routes/oauth/authorize/$'
 import { Route as ProjectsProjectIdTeamsIndexRouteImport } from './_routes/projects/$projectId/teams/index'
 import { Route as ProjectsProjectIdRolesIndexRouteImport } from './_routes/projects/$projectId/roles/index'
 import { Route as ProjectsProjectIdEnvironmentsIndexRouteImport } from './_routes/projects/$projectId/environments/index'
@@ -180,6 +182,16 @@ const ProfileBillingIndexRoute = ProfileBillingIndexRouteImport.update({
 const OrganizationsAddIndexRoute = OrganizationsAddIndexRouteImport.update({
   id: '/organizations/add/',
   path: '/organizations/add/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthAuthorizeIndexRoute = OauthAuthorizeIndexRouteImport.update({
+  id: '/oauth/authorize/',
+  path: '/oauth/authorize/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthAuthorizeSplatRoute = OauthAuthorizeSplatRouteImport.update({
+  id: '/oauth/authorize/$',
+  path: '/oauth/authorize/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsProjectIdTeamsIndexRoute =
@@ -1087,6 +1099,8 @@ export interface FileRoutesByFullPath {
   '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/oauth/authorize/': typeof OauthAuthorizeIndexRoute
   '/organizations/add/': typeof OrganizationsAddIndexRoute
   '/profile/billing/': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
@@ -1220,6 +1234,8 @@ export interface FileRoutesByTo {
   '/organizations': typeof OrganizationsIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/signin': typeof SigninIndexRoute
+  '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/oauth/authorize': typeof OauthAuthorizeIndexRoute
   '/organizations/add': typeof OrganizationsAddIndexRoute
   '/profile/billing': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens': typeof ProfilePersonalAccessTokensIndexRoute
@@ -1354,6 +1370,8 @@ export interface FileRoutesById {
   '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/oauth/authorize/': typeof OauthAuthorizeIndexRoute
   '/organizations/add/': typeof OrganizationsAddIndexRoute
   '/profile/billing/': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
@@ -1489,6 +1507,8 @@ export interface FileRouteTypes {
     | '/organizations/'
     | '/projects/'
     | '/signin/'
+    | '/oauth/authorize/$'
+    | '/oauth/authorize/'
     | '/organizations/add/'
     | '/profile/billing/'
     | '/profile/personal-access-tokens/'
@@ -1622,6 +1642,8 @@ export interface FileRouteTypes {
     | '/organizations'
     | '/projects'
     | '/signin'
+    | '/oauth/authorize/$'
+    | '/oauth/authorize'
     | '/organizations/add'
     | '/profile/billing'
     | '/profile/personal-access-tokens'
@@ -1755,6 +1777,8 @@ export interface FileRouteTypes {
     | '/organizations/'
     | '/projects/'
     | '/signin/'
+    | '/oauth/authorize/$'
+    | '/oauth/authorize/'
     | '/organizations/add/'
     | '/profile/billing/'
     | '/profile/personal-access-tokens/'
@@ -1889,6 +1913,8 @@ export interface RootRouteChildren {
   OrganizationsIndexRoute: typeof OrganizationsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   SigninIndexRoute: typeof SigninIndexRoute
+  OauthAuthorizeSplatRoute: typeof OauthAuthorizeSplatRoute
+  OauthAuthorizeIndexRoute: typeof OauthAuthorizeIndexRoute
   OrganizationsAddIndexRoute: typeof OrganizationsAddIndexRoute
   ProfileBillingIndexRoute: typeof ProfileBillingIndexRoute
   ProfilePersonalAccessTokensIndexRoute: typeof ProfilePersonalAccessTokensIndexRoute
@@ -2075,6 +2101,20 @@ declare module '@tanstack/react-router' {
       path: '/organizations/add'
       fullPath: '/organizations/add/'
       preLoaderRoute: typeof OrganizationsAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/authorize/': {
+      id: '/oauth/authorize/'
+      path: '/oauth/authorize'
+      fullPath: '/oauth/authorize/'
+      preLoaderRoute: typeof OauthAuthorizeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/authorize/$': {
+      id: '/oauth/authorize/$'
+      path: '/oauth/authorize/$'
+      fullPath: '/oauth/authorize/$'
+      preLoaderRoute: typeof OauthAuthorizeSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/teams/': {
@@ -2945,6 +2985,8 @@ const rootRouteChildren: RootRouteChildren = {
   OrganizationsIndexRoute: OrganizationsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   SigninIndexRoute: SigninIndexRoute,
+  OauthAuthorizeSplatRoute: OauthAuthorizeSplatRoute,
+  OauthAuthorizeIndexRoute: OauthAuthorizeIndexRoute,
   OrganizationsAddIndexRoute: OrganizationsAddIndexRoute,
   ProfileBillingIndexRoute: ProfileBillingIndexRoute,
   ProfilePersonalAccessTokensIndexRoute: ProfilePersonalAccessTokensIndexRoute,

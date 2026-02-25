@@ -17,7 +17,6 @@ import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import Account from 'src/pages/Account'
 import Actions from 'src/pages/Actions'
 import ConfigurationFiles from 'src/pages/ConfigurationFiles'
-import OAuth from 'src/pages/OAuth'
 import Pipelines from 'src/pages/Pipelines'
 import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
@@ -187,21 +186,6 @@ function Router() {
               key={path}
             />
           ))}
-
-          <PrivateRouteWrapper
-            as={PublicWrapper}
-            path="oauth"
-          >
-            <RouteWrapper
-              path="authorize"
-              Component={OAuth.Authorize}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-          </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
             as={PublicWrapper}
