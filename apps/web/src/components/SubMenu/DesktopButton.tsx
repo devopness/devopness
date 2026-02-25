@@ -42,10 +42,7 @@ export const DesktopButtons = forwardRef<HTMLDivElement, ButtonDesktopProps>(
           }}
         />
       )}
-      <ActionButtons
-        {...buttonGroupProps}
-        navigate={navigate}
-      />
+      <ActionButtons {...buttonGroupProps} />
       {isShowCrudDivider && (
         <Divider
           orientation="vertical"

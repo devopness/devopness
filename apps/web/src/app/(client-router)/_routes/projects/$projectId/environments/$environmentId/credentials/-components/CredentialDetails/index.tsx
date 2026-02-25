@@ -55,22 +55,6 @@ function CredentialDetails() {
         </TabTableWrapper>
       ),
     },
-    // Pipelines were always visible in Credentials details page, but it seems never used, so we're
-    // intentionally removing it until we have a real use case for Pipelines of a Credential.
-    // {
-    //   tabId: 'pipelines',
-    //   label: 'Pipelines',
-    //   component: (
-    //     <TabTableWrapper>
-    //       <PipelinesSummaryTable
-    //         resourceType="credentials"
-    //         projectId={String(projectId)}
-    //         environmentId={String(environmentId)}
-    //         resourceId={String(credentialId)}
-    //       />
-    //     </TabTableWrapper>
-    //   ),
-    // },
     {
       tabId: 'used-by',
       label: 'Used by',

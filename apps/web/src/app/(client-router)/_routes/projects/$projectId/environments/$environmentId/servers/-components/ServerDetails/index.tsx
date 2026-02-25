@@ -7,7 +7,6 @@ import { Tabs } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { FilesSummaryTable } from 'src/components/ResourceSummary/ConfigurationFiles'
-import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
@@ -104,20 +103,6 @@ function ServerDetails() {
       component: (
         <TabTableWrapper>
           <ViewDetails data={formatDetailsToComponent(server)} />
-        </TabTableWrapper>
-      ),
-    },
-    {
-      tabId: 'pipelines',
-      label: 'pipelines',
-      component: (
-        <TabTableWrapper>
-          <PipelinesSummaryTable
-            resourceType="servers"
-            projectId={String(projectId)}
-            environmentId={String(environmentId)}
-            resourceId={String(serverId)}
-          />
         </TabTableWrapper>
       ),
     },

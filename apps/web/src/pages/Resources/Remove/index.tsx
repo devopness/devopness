@@ -6,6 +6,7 @@ import { useParams } from '@reach/router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import { ConfirmationStep } from 'src/components/Resources/Remove/ConfirmationStep'
 import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -26,8 +27,6 @@ import {
   isObjectKeyValidator,
   isValidAction,
 } from 'src/utils/type-guards'
-
-import { ConfirmationStep } from './ConfirmationStep'
 
 type RemoveFormParams = Pick<
   RouteParams,

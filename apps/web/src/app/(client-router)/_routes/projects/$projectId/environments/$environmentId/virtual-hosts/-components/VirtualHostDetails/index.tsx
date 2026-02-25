@@ -6,7 +6,6 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
-import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
@@ -69,20 +68,6 @@ function VirtualHostDetails() {
       component: (
         <TabTableWrapper>
           <ViewDetails data={formatDetailsToComponent(virtualHost)} />
-        </TabTableWrapper>
-      ),
-    },
-    {
-      tabId: 'pipelines',
-      label: 'Pipelines',
-      component: (
-        <TabTableWrapper>
-          <PipelinesSummaryTable
-            resourceType="virtual-hosts"
-            projectId={String(projectId)}
-            environmentId={String(environmentId)}
-            resourceId={String(virtualHostId)}
-          />
         </TabTableWrapper>
       ),
     },

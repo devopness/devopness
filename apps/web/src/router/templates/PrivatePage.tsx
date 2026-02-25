@@ -159,6 +159,8 @@ function PrivatePage({
         daemonId: tanstackParams.daemonId,
         networkId: tanstackParams.networkId,
         networkRuleId: tanstackParams.networkRuleId,
+        pipelineId: (tanstackParams as Record<string, string | undefined>)
+          .pipelineId,
         serverId: tanstackParams.serverId,
         subnetId: tanstackParams.subnetId,
         serviceId: tanstackParams.serviceId,
@@ -178,6 +180,7 @@ function PrivatePage({
     params?.daemonId ??
     params?.networkId ??
     params?.networkRuleId ??
+    params?.pipelineId ??
     params?.serverId ??
     params?.serviceId ??
     params?.sshKeyId ??

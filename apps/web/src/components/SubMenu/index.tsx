@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import { Button, Dropdown, Link, Popover, Tooltip } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import type { NavigateFn } from '@tanstack/react-router'
+import { useNavigate, type NavigateFn } from '@tanstack/react-router'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
@@ -383,13 +383,12 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
 function ActionButtons({
   navigateUrl,
   styles,
-  navigate,
   ...navigateButtons
 }: Pick<SubmenuButtonsProps, 'navigateUrl'> &
   ActionButtonsProps & {
     styles?: React.CSSProperties
-    navigate?: NavigateFn
   }) {
+  const navigate = useNavigate()
   const { resourceTypeHumanReadable, ...addProps } = navigateButtons.add ?? {}
 
   const normalizedPath = removeOwnerSlugFromPath(location.pathname)
@@ -453,23 +452,16 @@ function ActionButtons({
                 [
                   ...navigateButtons.actions.operations.map(
                     ({ name, label, ...operation }) => ({
-                      url: navigateUrl(name),
                       label: label,
-                      linkProps: {
-                        hideExternalUrlIcon: true,
-                        target: '_self' as const,
-                      },
+                      onClick: () => navigate({ to: navigateUrl(name) as any }),
                       ...operation,
                     })
                   ),
                   {
                     label: 'View previous actions',
                     brokenSequence: true,
-                    url: navigateUrl('actions'),
-                    linkProps: {
-                      hideExternalUrlIcon: true,
-                      target: '_self' as const,
-                    },
+                    onClick: () =>
+                      navigate({ to: navigateUrl('actions') as any }),
                   },
                 ] satisfies DropdownOption[]
               }

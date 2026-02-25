@@ -6,7 +6,6 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
-import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
@@ -66,20 +65,6 @@ function SslCertificateDetails() {
       component: (
         <TabTableWrapper>
           <ViewDetails data={formatDetailsToComponent(sslCertificate)} />
-        </TabTableWrapper>
-      ),
-    },
-    {
-      tabId: 'pipelines',
-      label: 'Pipelines',
-      component: (
-        <TabTableWrapper>
-          <PipelinesSummaryTable
-            resourceType="ssl-certificates"
-            projectId={String(projectId)}
-            environmentId={String(environmentId)}
-            resourceId={String(sslCertificateId)}
-          />
         </TabTableWrapper>
       ),
     },

@@ -68,8 +68,16 @@ import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 const useBreadcrumbGeneration = () => {
   const {
-    routes: { params },
+    routes: { params: legacyParams },
   } = useRoutes()
+  const tanstackParams = useTanstackRouterParams({
+    strict: false,
+  }) as Params
+  // TODO: Remove this merge once useActionBreadcrumb, useDeploymentBreadcrumb,
+  // and useSubnetBreadcrumb are migrated to the BreadcrumbGenerator[] pattern.
+  // At that point the entire useBreadcrumbGeneration function can be deleted
+  // (see TODO in useBreadcrumb below) and legacyParams will no longer be needed.
+  const params = { ...tanstackParams, ...legacyParams }
   const { location } = useLocation()
   const { profile } = useProfile({
     revalidateOnFocus: false,

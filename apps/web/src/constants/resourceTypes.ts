@@ -289,38 +289,24 @@ const resourceTypePluralToSettingsList = {
     'variables',
     'files',
   ],
-  'ssl-certificates': [
-    'pipelines',
-  ],
+  'ssl-certificates': [],
   servers: [
-    'pipelines',
     'variables',
   ],
-  'network-rules': [
-    'pipelines',
-  ],
-  cronjobs: [
-    'pipelines',
-  ],
-  'ssh-keys': [
-    'pipelines',
-  ],
-  daemons: [
-    'pipelines',
-  ],
+  'network-rules': [],
+  cronjobs: [],
+  'ssh-keys': [],
+  daemons: [],
   services: [
-    'pipelines',
     'variables',
     'files',
   ],
   networks: [],
   subnets: [],
   'virtual-hosts': [
-    'pipelines',
     'variables',
   ],
   credentials: [
-    'pipelines',
     'children',
   ],
 } as {

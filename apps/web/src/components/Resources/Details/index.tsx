@@ -32,6 +32,7 @@ import {
 import { FilesSummaryTable } from 'src/components/ResourceSummary/ConfigurationFiles'
 import { ChildrenSummaryTable } from 'src/components/ResourceSummary/Credentials/ChildrenSummaryTable'
 import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
+import { PipelineSteps } from 'src/components/ResourceSummary/Pipelines/StepsSummaryTable'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type {
   ResourceType,
@@ -57,7 +58,6 @@ import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
-import { PipelineSteps } from 'src/pages/Pipelines/Steps/Summary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'

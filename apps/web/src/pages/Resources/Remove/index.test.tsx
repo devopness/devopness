@@ -1,6 +1,10 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { http, HttpResponse } from 'msw'
 import { describeIf, requestSpy } from 'src/../tests/setupTests'
+import {
+  resourceNameErrorMsg,
+  resourceNameInputKey,
+} from 'src/components/Resources/Remove/ConfirmationStep'
 import { renderWithRouter, waitFor } from 'tests-utils/custom-render'
 import {
   serverResponseAWSMock,
@@ -16,7 +20,6 @@ import server from 'tests-utils/server'
 
 import type { RemoveFormParams } from '.'
 import { RemoveResource as RemoveForm } from '.'
-import { resourceNameErrorMsg, resourceNameInputKey } from './ConfirmationStep'
 
 // This test is deactivated because is a flaky test, sometimes the test fails with timeout error
 // references that should help to fix this test:

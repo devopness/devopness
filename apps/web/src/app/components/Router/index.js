@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
 import PropTypes from 'prop-types'
@@ -15,14 +15,9 @@ import { Analytics } from 'src/helpers/Analytics'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import Account from 'src/pages/Account'
-import Actions from 'src/pages/Actions'
-import ConfigurationFiles from 'src/pages/ConfigurationFiles'
-import Pipelines from 'src/pages/Pipelines'
-import PipelineSteps from 'src/pages/Pipelines/Steps'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import Resources from 'src/pages/Resources'
 import { PublicInvitation } from 'src/pages/Teams/Members/PublicInvitation'
-import Variables from 'src/pages/Variables'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
@@ -30,6 +25,12 @@ import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import { useAuth } from 'src/services/clerk/auth'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
 import { SWRConfig } from 'swr'
+
+const ActionsSummary = lazy(() =>
+  import('src/components/ResourceSummary/Actions').then((module) => ({
+    default: module.ActionsSummary,
+  }))
+)
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -224,23 +225,6 @@ function Router() {
 
           <PrivateRouteWrapper
             as={PublicWrapper}
-            path="/actions"
-          >
-            <NotFound default />
-
-            <RouteWrapper
-              path=":actionId"
-              Component={Actions.Details}
-              fallback={
-                <Container>
-                  <LoadingForm />
-                </Container>
-              }
-            />
-          </PrivateRouteWrapper>
-
-          <PrivateRouteWrapper
-            as={PublicWrapper}
             path="/projects/:projectId"
           >
             <>
@@ -305,52 +289,12 @@ function Router() {
                 >
                   <NotFound default />
 
-                  {/* Resource - Variables */}
-                  <RouteWrapper
-                    path={paths.environments.variables.add}
-                    Component={Variables.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path={paths.environments.variables.edit}
-                    Component={Variables.Edit}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-
-                  {/* Resource - Config Files */}
-                  <RouteWrapper
-                    path={paths.environments.files.add}
-                    Component={ConfigurationFiles.New}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-                  <RouteWrapper
-                    path={paths.environments.files.edit}
-                    Component={ConfigurationFiles.Edit}
-                    fallback={
-                      <Container>
-                        <LoadingForm />
-                      </Container>
-                    }
-                  />
-
                   {/** Actions */}
                   {paths.environments.actions.summary.map((path) => (
                     <RouteWrapper
                       key={path}
                       path={path}
-                      Component={Actions.Summary}
+                      Component={ActionsSummary}
                       fallback={
                         <LoadingTable cells={loadingTableCells.actions} />
                       }
@@ -387,60 +331,6 @@ function Router() {
                       path={path}
                       Component={Resources.Unlink}
                       fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
-                  {/* Pipelines */}
-                  {paths.environments.pipelines.run.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={Pipelines.Run}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                  ))}
-                  {paths.environments.pipelines.new.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={Pipelines.New}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
-                  {paths.environments.pipelines.edit.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={Pipelines.Edit}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
-                  {/* Pipeline Steps */}
-                  {paths.environments.pipelines.steps.new.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={PipelineSteps.New}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
-                    />
-                  ))}
-                  {paths.environments.pipelines.steps.edit.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={PipelineSteps.Edit}
-                      fallback={
-                        <Container>
-                          <LoadingForm />
-                        </Container>
-                      }
                     />
                   ))}
                 </PrivateRouteWrapper>
