@@ -12,6 +12,10 @@ import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTec
  * This component handles the Banner Content,
  * for event handling and focus logic see <BannerNotFound />
  *
+ * TODO: Refactor to compose `src/components/ErrorBanner` internally for the outer
+ * layout/styling, which is nearly identical. This would reduce duplication across
+ * BannerErrorBoundary, BannerNotFoundContent, and BannerServerErrorContent.
+ *
  * @see {<BannerNotFound /> @ src/router/templates/BannerNotFound/index.tsx}
  */
 function BannerNotFoundContent(

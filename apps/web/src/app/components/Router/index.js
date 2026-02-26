@@ -1,16 +1,12 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
+import { Router as ReachRouter, Redirect } from '@reach/router'
 import PropTypes from 'prop-types'
 import { ErrorBoundary } from 'react-error-boundary'
-import Container from 'src/components/Forms/Container'
-import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'
-import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
-import SourceProviders from 'src/pages/Profile/SourceProviders'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
@@ -99,35 +95,6 @@ function PublicRouteWrapper({ as: Component, fallback, ...props }) {
 
 PublicRouteWrapper.propTypes = RouteWrapperProps
 
-function RouteWrapper({ Component, fallback, ...props }) {
-  const params = useParams()
-  const {
-    routes: { params: paramsContext },
-    setPath,
-  } = useRoutes()
-  // TODO: this is a workaround for an issue with @reach-router
-  // It was supposed to use the useParams hook, but it returns null
-  // on PrivatePage component, it's recommended to migrate to
-  // react router v6
-  // Defer updating the context until after render to avoid setState during render
-  useEffect(() => {
-    if (JSON.stringify(paramsContext) !== JSON.stringify(params)) {
-      setPath(params)
-    }
-  }, [
-    paramsContext,
-    params,
-    setPath,
-  ])
-
-  const fallbackComponent = fallback || <LoadStarship />
-  return (
-    <Suspense fallback={fallbackComponent}>
-      <Component {...props} />
-    </Suspense>
-  )
-}
-
 function PrivateRouteWrapper({ as: Component, fallback, ...props }) {
   const fallbackComponent = fallback || <LoadStarship />
   const { isLogged, isLoaded } = useAuth()
@@ -172,26 +139,6 @@ function Router() {
               key={path}
             />
           ))}
-
-          <PrivateRouteWrapper
-            as={PublicWrapper}
-            path="profile"
-          >
-            <PrivateRouteWrapper
-              as={PublicWrapper}
-              path="source-providers"
-            >
-              <RouteWrapper
-                path="add"
-                Component={SourceProviders.New}
-                fallback={
-                  <Container>
-                    <LoadingForm />
-                  </Container>
-                }
-              />
-            </PrivateRouteWrapper>
-          </PrivateRouteWrapper>
 
           <PrivateRouteWrapper
             as={PublicWrapper}

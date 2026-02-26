@@ -30,6 +30,7 @@ import { Route as ProjectsProjectIdEnvironmentsIndexRouteImport } from './_route
 import { Route as ProjectsProjectIdEditIndexRouteImport } from './_routes/projects/$projectId/edit/index'
 import { Route as ProjectsProjectIdApiTokensIndexRouteImport } from './_routes/projects/$projectId/api-tokens/index'
 import { Route as ProfileTeamsInvitationsIndexRouteImport } from './_routes/profile/teams/invitations/index'
+import { Route as ProfileSourceProvidersAddIndexRouteImport } from './_routes/profile/source-providers/add/index'
 import { Route as ProfilePersonalAccessTokensAddIndexRouteImport } from './_routes/profile/personal-access-tokens/add/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/index'
 import { Route as ProfileBillingPlansIndexRouteImport } from './_routes/profile/billing/plans/index'
@@ -303,6 +304,12 @@ const ProfileTeamsInvitationsIndexRoute =
   ProfileTeamsInvitationsIndexRouteImport.update({
     id: '/profile/teams/invitations/',
     path: '/profile/teams/invitations/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProfileSourceProvidersAddIndexRoute =
+  ProfileSourceProvidersAddIndexRouteImport.update({
+    id: '/profile/source-providers/add/',
+    path: '/profile/source-providers/add/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProfilePersonalAccessTokensAddIndexRoute =
@@ -1523,6 +1530,7 @@ export interface FileRoutesByFullPath {
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
+  '/profile/source-providers/add/': typeof ProfileSourceProvidersAddIndexRoute
   '/profile/teams/invitations/': typeof ProfileTeamsInvitationsIndexRoute
   '/projects/$projectId/api-tokens/': typeof ProjectsProjectIdApiTokensIndexRoute
   '/projects/$projectId/edit/': typeof ProjectsProjectIdEditIndexRoute
@@ -1706,6 +1714,7 @@ export interface FileRoutesByTo {
   '/profile/billing/plans': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add': typeof ProfilePersonalAccessTokensAddIndexRoute
+  '/profile/source-providers/add': typeof ProfileSourceProvidersAddIndexRoute
   '/profile/teams/invitations': typeof ProfileTeamsInvitationsIndexRoute
   '/projects/$projectId/api-tokens': typeof ProjectsProjectIdApiTokensIndexRoute
   '/projects/$projectId/edit': typeof ProjectsProjectIdEditIndexRoute
@@ -1890,6 +1899,7 @@ export interface FileRoutesById {
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
+  '/profile/source-providers/add/': typeof ProfileSourceProvidersAddIndexRoute
   '/profile/teams/invitations/': typeof ProfileTeamsInvitationsIndexRoute
   '/projects/$projectId/api-tokens/': typeof ProjectsProjectIdApiTokensIndexRoute
   '/projects/$projectId/edit/': typeof ProjectsProjectIdEditIndexRoute
@@ -2075,6 +2085,7 @@ export interface FileRouteTypes {
     | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
+    | '/profile/source-providers/add/'
     | '/profile/teams/invitations/'
     | '/projects/$projectId/api-tokens/'
     | '/projects/$projectId/edit/'
@@ -2258,6 +2269,7 @@ export interface FileRouteTypes {
     | '/profile/billing/plans'
     | '/profile/personal-access-tokens/$personalAccessTokenId'
     | '/profile/personal-access-tokens/add'
+    | '/profile/source-providers/add'
     | '/profile/teams/invitations'
     | '/projects/$projectId/api-tokens'
     | '/projects/$projectId/edit'
@@ -2441,6 +2453,7 @@ export interface FileRouteTypes {
     | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
+    | '/profile/source-providers/add/'
     | '/profile/teams/invitations/'
     | '/projects/$projectId/api-tokens/'
     | '/projects/$projectId/edit/'
@@ -2625,6 +2638,7 @@ export interface RootRouteChildren {
   ProfileBillingPlansIndexRoute: typeof ProfileBillingPlansIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   ProfilePersonalAccessTokensAddIndexRoute: typeof ProfilePersonalAccessTokensAddIndexRoute
+  ProfileSourceProvidersAddIndexRoute: typeof ProfileSourceProvidersAddIndexRoute
   ProfileTeamsInvitationsIndexRoute: typeof ProfileTeamsInvitationsIndexRoute
   ProjectsProjectIdApiTokensIndexRoute: typeof ProjectsProjectIdApiTokensIndexRoute
   ProjectsProjectIdEditIndexRoute: typeof ProjectsProjectIdEditIndexRoute
@@ -2939,6 +2953,13 @@ declare module '@tanstack/react-router' {
       path: '/profile/teams/invitations'
       fullPath: '/profile/teams/invitations/'
       preLoaderRoute: typeof ProfileTeamsInvitationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/source-providers/add/': {
+      id: '/profile/source-providers/add/'
+      path: '/profile/source-providers/add'
+      fullPath: '/profile/source-providers/add/'
+      preLoaderRoute: typeof ProfileSourceProvidersAddIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile/personal-access-tokens/add/': {
@@ -4083,6 +4104,7 @@ const rootRouteChildren: RootRouteChildren = {
     ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute,
   ProfilePersonalAccessTokensAddIndexRoute:
     ProfilePersonalAccessTokensAddIndexRoute,
+  ProfileSourceProvidersAddIndexRoute: ProfileSourceProvidersAddIndexRoute,
   ProfileTeamsInvitationsIndexRoute: ProfileTeamsInvitationsIndexRoute,
   ProjectsProjectIdApiTokensIndexRoute: ProjectsProjectIdApiTokensIndexRoute,
   ProjectsProjectIdEditIndexRoute: ProjectsProjectIdEditIndexRoute,

@@ -38,8 +38,12 @@ const styles = {
 /**
  * Banner Error Boundary
  *
- * This component shows user tecnical details
- * about the page and how to contact support
+ * This component shows user technical details
+ * about the page and how to contact support.
+ *
+ * TODO: Refactor to compose `src/components/ErrorBanner` internally for the outer
+ * layout/styling, which is nearly identical. This would reduce duplication across
+ * BannerErrorBoundary, BannerNotFoundContent, and BannerServerErrorContent.
  */
 function BannerErrorBoundary() {
   const handleRetry = () => {

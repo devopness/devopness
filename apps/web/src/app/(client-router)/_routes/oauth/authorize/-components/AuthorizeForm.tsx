@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { getColor, getFont } from '@devopness/ui-react'
 import { FormProvider, useForm } from 'react-hook-form'
+import { ErrorBanner } from 'src/components/ErrorBanner'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useAuth } from 'src/services/clerk/auth'
@@ -53,65 +53,23 @@ const ERROR_MESSAGES: Record<
 const DEVOPNESS_URL_API = process.env.NEXT_PUBLIC_DEVOPNESS_URL_API
 const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize`
 
-function AuthorizeErrorBanner({
-  error,
-  errorDetail,
-}: {
-  error: NonNullable<AuthorizeError>
-  errorDetail?: string
-}) {
-  const { title, description } = ERROR_MESSAGES[error]
-
-  return (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        fontFamily: getFont('roboto'),
-        color: getColor('blue.800'),
-        fontSize: '1.25rem',
-        lineHeight: '1.75rem',
-        height: '100%',
-        flex: '1',
-        textAlign: 'center',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'start',
-          gap: '1.875rem',
-          maxWidth: '40rem',
-        }}
-      >
-        <h1
-          style={{
-            margin: '0',
-            fontSize: '1.875rem',
-            lineHeight: '2.25rem',
-            fontWeight: 500,
-          }}
-        >
-          {title}
-        </h1>
-        <span>{description}</span>
-        {errorDetail && (
-          <span
-            style={{
-              fontSize: '0.875rem',
-              color: getColor('blue.600'),
-            }}
-          >
-            Details: {errorDetail}
-          </span>
-        )}
-      </div>
-    </div>
-  )
-}
-
+/**
+ * Handles the outbound OAuth consent screen — a third-party client (e.g., Devopness MCP
+ * server in AI code editors) asks the user to grant access TO their Devopness account.
+ * Shows a consent form requiring explicit user confirmation, then redirects back to the
+ * client with an authorization code.
+ *
+ * NOTE: This route and `/profile/source-providers/add` both deal with OAuth flows but serve
+ * opposite directions and should NOT be merged:
+ *
+ * - THIS route (`/oauth/authorize`) is an **outbound OAuth consent screen** — a third-party
+ *   client asks the user to grant access TO their Devopness account. Shows a consent form
+ *   requiring explicit user confirmation.
+ *
+ * - `/profile/source-providers/add` is an **inbound OAuth callback** — Devopness receives
+ *   an authorization code FROM an external provider (GitHub, GitLab, etc.) to create a
+ *   source credential. No user interaction — auto-processes and redirects.
+ */
 function AuthorizeForm() {
   const { token } = useAuth()
   const useFormMethods = useForm<OauthAuthorizeFormData>({
@@ -257,9 +215,12 @@ function AuthorizeForm() {
   }
 
   if (error) {
+    const { title, description } = ERROR_MESSAGES[error]
+
     return (
-      <AuthorizeErrorBanner
-        error={error}
+      <ErrorBanner
+        title={title}
+        description={description}
         errorDetail={errorDetail}
       />
     )
