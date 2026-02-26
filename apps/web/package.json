@@ -109,7 +109,7 @@
     "@vitejs/plugin-react": "^5.1.4",
     "babel-plugin-styled-components": "^2.1.4",
     "buffer": "^6.0.3",
-    "eslint": "^10.0.0",
+    "eslint": "^10.0.2",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-next": "^16.1.6",
     "eslint-config-prettier": "^10.1.8",
