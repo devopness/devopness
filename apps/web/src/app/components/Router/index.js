@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
 import { Router as ReachRouter, Redirect, useParams } from '@reach/router'
 import PropTypes from 'prop-types'
@@ -6,9 +6,7 @@ import { ErrorBoundary } from 'react-error-boundary'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'
-import LoadingTable from 'src/components/Table/Loading'
 import { ViewDetailsLoading } from 'src/components/ViewDetails/Loading'
-import loadingTableCells from 'src/constants/loadingTableCells'
 import { paths } from 'src/constants/routes'
 import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
@@ -24,12 +22,6 @@ import PublicWrapper from 'src/router/wrappers/PublicWrapper'
 import { useAuth } from 'src/services/clerk/auth'
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
 import { SWRConfig } from 'swr'
-
-const ActionsSummary = lazy(() =>
-  import('src/components/ResourceSummary/Actions').then((module) => ({
-    default: module.ActionsSummary,
-  }))
-)
 
 const RouteWrapperProps = {
   as: PropTypes.oneOfType([
@@ -226,17 +218,6 @@ function Router() {
                 >
                   <NotFound default />
 
-                  {/** Actions */}
-                  {paths.environments.actions.summary.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={ActionsSummary}
-                      fallback={
-                        <LoadingTable cells={loadingTableCells.actions} />
-                      }
-                    />
-                  ))}
                   {paths.environments.resources.link.map((path) => (
                     <RouteWrapper
                       key={path}

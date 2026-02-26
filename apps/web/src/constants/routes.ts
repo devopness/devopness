@@ -1,3 +1,26 @@
+/**
+ * Legacy route constants for the Reach Router routing system.
+ *
+ * This file provides:
+ * - `Params`: Union type of all route parameter names, used by `joinPaths` and `useResourceList`
+ * - `RouteParams`: Object type mapping param names to optional strings, used by legacy components
+ *   (breadcrumbs, PrivatePage, routes context, resource detail/summary pages)
+ * - `paths`: Path pattern arrays consumed by the legacy Reach Router in `Router/index.js` and
+ *   by `useBreadcrumbGeneration` to register catch-all route patterns with parameterized segments
+ *   like `:resourceType/:resourceId`
+ *
+ * The `paths` object builds Reach Router path strings using `joinPaths` with colon-prefixed
+ * parameter placeholders (e.g., `:projectId`, `:resourceType`). These are iterated in
+ * `Router/index.js` to dynamically register `<RouteWrapper>` components for each pattern.
+ *
+ * TODO: Remove this file once all routes are migrated from Reach Router to TanStack Router.
+ * TanStack Router uses file-based routing with `$param` syntax and typed `parseParams`,
+ * so these path constants and param types become unnecessary. Consumers to migrate:
+ * - `Router/index.js` — stop using `paths` (remove legacy route registrations)
+ * - `useBreadcrumbGeneration` — stop using `paths` (breadcrumbs already have their own config)
+ * - Components using `RouteParams` — switch to TanStack `useParams({ from: '...' })` typed params
+ * - `joinPaths` utility — evaluate if still needed once Reach Router is fully removed
+ */
 import { joinPaths } from 'src/utils/joinPaths'
 
 type Params =
@@ -105,42 +128,6 @@ const paths = {
         ':resourceType',
         'archived',
       ]),
-    },
-    actions: {
-      summary: [
-        joinPaths([
-          'actions',
-        ]),
-        joinPaths([
-          ':resourceType',
-          'actions',
-        ]),
-        joinPaths([
-          baseResourceTypePath,
-          'actions',
-        ]),
-        joinPaths([
-          baseResourceTypePath,
-          'actions',
-          'targets',
-        ]),
-        joinPaths([
-          baseResourceTypePath,
-          'pipelines',
-          ':pipelineId',
-          'actions',
-        ]),
-        joinPaths([
-          baseResourceTypePath,
-          ':subResourceType',
-          'actions',
-        ]),
-        joinPaths([
-          baseResourceTypePath,
-          baseSubResourceTypePath,
-          'actions',
-        ]),
-      ],
     },
     resources: {
       details: [
