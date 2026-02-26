@@ -1,5 +1,3 @@
-'use client'
-
 import React, { useMemo } from 'react'
 import { useStaticResourceType } from '@hooks/static'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'

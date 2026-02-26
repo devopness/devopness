@@ -1,6 +1,6 @@
 import { DevopnessApiClient, SdkExceptions } from '@devopness/sdk-js'
 
-const BASE_URL = process.env.NEXT_PUBLIC_DEVOPNESS_URL_API
+const BASE_URL = import.meta.env.VITE_DEVOPNESS_URL_API
 
 const devopnessApi = new DevopnessApiClient({
   baseURL: BASE_URL,

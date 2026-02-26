@@ -16,8 +16,7 @@ IMPORTANT:
 In the future we might want to set up a separate writeKey for testing purposes
 */
 
-const segmentWriteKey =
-  process.env.NEXT_PUBLIC_ANALYTICS_SEGMENT_WRITE_KEY ?? ''
+const segmentWriteKey = import.meta.env.VITE_ANALYTICS_SEGMENT_WRITE_KEY ?? ''
 
 // Only initialize segmentAnalytics if the writeKey is defined, to prevent 404 and invalid writeKey errors
 // when initializing the web app in dev mode

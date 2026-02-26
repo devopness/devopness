@@ -18,7 +18,7 @@ function TokenHeader() {
             as a team member). Need a token with scope limited to just one
             project? Go to the project's settings and use the{' '}
             <NavigationLink
-              to={`${process.env.NEXT_PUBLIC_DEVOPNESS_URL_DOCS}/tokens/project-api-token`}
+              to={`${import.meta.env.VITE_DEVOPNESS_URL_DOCS}/tokens/project-api-token`}
               isExternalUrl
             >
               Project API Token

@@ -1,9 +1,6 @@
-'use client'
-
 import { useMemo } from 'react'
+import { Button, Tooltip } from '@devopness/ui-react'
 import type { Column } from 'react-table'
-import Button from 'src/app/_components/Button'
-import Tooltip from 'src/app/_components/Tooltip'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import { ActionButtons } from 'src/components/SubMenu'

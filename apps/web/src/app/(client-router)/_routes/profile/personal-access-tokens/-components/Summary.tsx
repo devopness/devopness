@@ -1,10 +1,8 @@
-'use client'
-
 import { useMemo } from 'react'
 import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor, LoadStarship } from '@devopness/ui-react'
-import NavigationLink from 'src/app/_components/NavigationLink'
+import { Button, getColor, Link, LoadStarship } from '@devopness/ui-react'
+import { useNavigate } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
@@ -21,16 +19,8 @@ function PersonalAccessTokensSummary() {
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
-
   const resourceType = getResourceTypePluralFromUrl(location.pathname)
-  // Navigation function to redirect from App Router to Reach Router pages.
-  // This is a temporary solution until all pages are migrated to App Router
-  // and after migration we can use Next.js useRouter().push from 'next/navigation'
-  // for navigation.
-  const navigate = (url: string) => {
-    // const navigate = useRouter().push
-    window.location.assign(url)
-  }
+  const navigate = useNavigate()
 
   const {
     data: tokens,
@@ -56,13 +46,13 @@ function PersonalAccessTokensSummary() {
             : '-'
 
         const formattedName = (
-          <NavigationLink
+          <Link
             to={`/profile/personal-access-tokens/${token.id}`}
             target="_self"
             hideExternalUrlIcon
           >
             {token.name}
-          </NavigationLink>
+          </Link>
         )
 
         return {
@@ -85,7 +75,9 @@ function PersonalAccessTokensSummary() {
                 token.status === SdkModels.ApiTokenStatus.Expired
               }
               onClick={() =>
-                navigate(`/profile/personal-access-tokens/${token.id}/revoke`)
+                navigate({
+                  to: `/profile/personal-access-tokens/${token.id}/revoke`,
+                })
               }
             >
               Revoke

@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useState } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
 import type { Variants } from 'framer-motion'

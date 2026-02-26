@@ -1,8 +1,5 @@
-'use client'
-
 import React from 'react'
-import { getColor, getFont } from '@devopness/ui-react'
-import Button from 'src/app/_components/Button'
+import { Button, getColor, getFont } from '@devopness/ui-react'
 import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTechnicalDetails'
 
 const styles = {

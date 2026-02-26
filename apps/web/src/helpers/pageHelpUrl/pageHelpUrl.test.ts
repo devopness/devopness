@@ -1,6 +1,6 @@
 import { buildHelpLinkFromUrl } from '.'
 
-const DOCS_HOMEPAGE = process.env.NEXT_PUBLIC_DEVOPNESS_URL_DOCS
+const DOCS_HOMEPAGE = import.meta.env.VITE_DEVOPNESS_URL_DOCS
 
 const routeVariations = [
   {

@@ -140,8 +140,8 @@ function Card({
 
   useEffect(() => {
     initializePaddle({
-      environment: process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT as Environments,
-      token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_SIDE_TOKEN,
+      environment: import.meta.env.VITE_PADDLE_ENVIRONMENT as Environments,
+      token: import.meta.env.VITE_PADDLE_CLIENT_SIDE_TOKEN,
       checkout: {
         settings: {
           allowLogout: false,

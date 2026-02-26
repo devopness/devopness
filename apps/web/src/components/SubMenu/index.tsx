@@ -1,13 +1,13 @@
-'use client'
-
 import { types } from 'util'
 import React, { Fragment, useMemo } from 'react'
-import NextLink from 'next/link'
-import { useRouter } from 'next/navigation'
 import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import { Button, Dropdown, Link, Popover, Tooltip } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import { useNavigate, type NavigateFn } from '@tanstack/react-router'
+import {
+  Link as TanstackLink,
+  useNavigate,
+  type NavigateFn,
+} from '@tanstack/react-router'
 import type { HelpCenter } from 'src/components/HelpCenter'
 import NavigationLink from 'src/components/NavigationLink'
 import { Analytics } from 'src/helpers/Analytics'
@@ -260,8 +260,8 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
               <ConditionalWrapper
                 condition={!restProps.disabled}
                 wrapper={(children) => (
-                  <NextLink
-                    href={redirectUrl as string}
+                  <TanstackLink
+                    to={redirectUrl as string}
                     style={{
                       display: 'block',
                       marginRight: 'auto',
@@ -270,7 +270,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                     target={target}
                   >
                     {children}
-                  </NextLink>
+                  </TanstackLink>
                 )}
               >
                 <Button

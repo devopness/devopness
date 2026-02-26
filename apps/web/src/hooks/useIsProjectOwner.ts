@@ -1,5 +1,3 @@
-'use client'
-
 import { useRoutes } from 'src/context/routes.context'
 import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'

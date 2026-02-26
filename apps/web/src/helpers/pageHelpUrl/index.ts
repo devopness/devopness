@@ -133,7 +133,7 @@ function formatDocFilename({
 }
 
 function buildHelpLinkFromUrl(pageUrl: string = location.pathname) {
-  const docsUrl = new URL(process.env.NEXT_PUBLIC_DEVOPNESS_URL_DOCS)
+  const docsUrl = new URL(import.meta.env.VITE_DEVOPNESS_URL_DOCS)
   const postUrl = new URL(
     path.join(docsUrl.pathname, buildHelpPathname(pageUrl)),
     docsUrl.origin

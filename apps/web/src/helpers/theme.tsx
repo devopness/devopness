@@ -1,5 +1,3 @@
-'use client'
-
 import type { Color } from '@devopness/ui-react'
 import { getColor, getFont } from '@devopness/ui-react'
 

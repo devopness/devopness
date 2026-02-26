@@ -1,5 +1,3 @@
-'use client'
-
 import type { BillingProduct } from '@hooks/static'
 import { useBillingPlans } from '@hooks/static'
 import { useUserUrls } from 'src/services/hooks/user/userUrls'

@@ -26,7 +26,7 @@ function HelpCenter() {
     if (isButtonTapped) handleToggleChecklist()
   }
 
-  if (!user || !process.env.NEXT_PUBLIC_PRODUCT_FRUITS_WORKSPACE_ID) return null
+  if (!user || !import.meta.env.VITE_PRODUCT_FRUITS_WORKSPACE_ID) return null
 
   return (
     <>
@@ -48,7 +48,7 @@ function HelpCenter() {
         </Draggable>
       </ConditionalComponent>
       <ProductFruits
-        workspaceCode={process.env.NEXT_PUBLIC_PRODUCT_FRUITS_WORKSPACE_ID}
+        workspaceCode={import.meta.env.VITE_PRODUCT_FRUITS_WORKSPACE_ID}
         language="en"
         user={{
           username: user.name,
@@ -89,8 +89,7 @@ const useChecklist = () => {
     window.productFruits?.api?.checklists?.getChecklists()
   const currentChecklist = checklists?.find(
     (checklist: ChecklistData) =>
-      String(checklist.id) ===
-      process.env.NEXT_PUBLIC_PRODUCT_FRUITS_CHECKLIST_ID
+      String(checklist.id) === import.meta.env.VITE_PRODUCT_FRUITS_CHECKLIST_ID
   )
   const checklistData = {
     currentItem: currentChecklist?.items.find((item) => item.state === 'open'),
@@ -98,14 +97,14 @@ const useChecklist = () => {
 
   const openChecklist = () => {
     window.productFruits?.api?.checklists.injectToElement(
-      process.env.NEXT_PUBLIC_PRODUCT_FRUITS_CHECKLIST_ID,
+      import.meta.env.VITE_PRODUCT_FRUITS_CHECKLIST_ID,
       document.body.querySelector(`#${checklistContainerId}`)
     )
     setChecklistOpened(true)
   }
   const closeChecklist = () => {
     window.productFruits?.api?.checklists.injectToElement(
-      process.env.NEXT_PUBLIC_PRODUCT_FRUITS_CHECKLIST_ID,
+      import.meta.env.VITE_PRODUCT_FRUITS_CHECKLIST_ID,
       document.body.querySelector(`#${hiddenContainerId}`)
     )
     setChecklistOpened(false)

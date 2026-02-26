@@ -1,5 +1,3 @@
-'use client'
-
 import { getColor, getFont } from 'src/helpers/theme'
 import styled, { css } from 'styled-components'
 

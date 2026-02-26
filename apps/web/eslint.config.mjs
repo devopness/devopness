@@ -1,4 +1,3 @@
-import pluginNext from '@next/eslint-plugin-next'
 import eslintTypescript from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
 import eslintConfigPrettier from 'eslint-config-prettier'
@@ -19,11 +18,14 @@ const eslintConfig = defineConfig([
     'node_modules/**',
     '.github/**',
 
-    // Next.js folders:
-    '.next/**',
+    // Build output:
+    'dist/**',
     'build/**',
     'out/**',
     'public/**',
+
+    // TODO: Next.js artifacts. Remove these lines once the legacy Next.js builder is fully dismantled and there are no remaining pages in the `src/pages` folder.
+    '.next/**',
     'next-env.d.ts',
 
     // Storybook build output:
@@ -38,9 +40,6 @@ const eslintConfig = defineConfig([
   {
     linterOptions: {
       reportUnusedDisableDirectives: true,
-    },
-    plugins: {
-      '@next/next': pluginNext,
     },
   },
 
@@ -65,7 +64,6 @@ const eslintConfig = defineConfig([
       },
     },
     plugins: {
-      '@next/next': pluginNext,
       'react-hooks': reactHooks,
       import: eslintImport,
       prettier,
@@ -74,8 +72,6 @@ const eslintConfig = defineConfig([
     rules: {
       'prettier/prettier': 'error', // Prettier errors show up in ESLint output
       camelcase: 'off',
-      ...pluginNext.configs.recommended.rules,
-      ...pluginNext.configs['core-web-vitals'].rules,
       ...prettier.configs.recommended.rules,
       ...eslintTypescript.configs.recommended.rules,
 
@@ -88,7 +84,6 @@ const eslintConfig = defineConfig([
       '@typescript-eslint/ban-ts-comment': 'off',
       '@typescript-eslint/no-require-imports': 'off',
       '@typescript-eslint/no-empty-object-type': 'off',
-      '@next/next/no-img-element': 'off',
 
       // Prettier conflict resolution - must come LAST to override conflicting rules
       ...eslintConfigPrettier.rules,

@@ -1,13 +1,13 @@
-'use client'
-
 import { useEffect, useMemo } from 'react'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
+import {
+  Alert,
+  Button,
+  Input,
+  Link,
+  FormLoading as LoadingForm,
+} from '@devopness/ui-react'
 import type { RouteComponentProps } from '@reach/router'
-import Alert from 'src/app/_components/Alert'
-import Button from 'src/app/_components/Button'
-import { LoadingForm } from 'src/app/_components/Forms'
-import Input from 'src/app/_components/Input'
-import NavigationLink from 'src/app/_components/NavigationLink'
 import Text from 'src/app/_components/Text'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { getColor } from 'src/helpers/theme'
@@ -187,7 +187,7 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
         used_credits,
         project: project?.name,
         actions: (
-          <NavigationLink
+          <Link
             to={joinPaths([
               '/',
               'projects',
@@ -212,7 +212,7 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
             >
               actions
             </Button>
-          </NavigationLink>
+          </Link>
         ),
       })) ?? [],
     [

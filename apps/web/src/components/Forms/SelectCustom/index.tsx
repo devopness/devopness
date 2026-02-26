@@ -1,5 +1,3 @@
-'use client'
-
 import React, { memo, useCallback, useEffect } from 'react'
 import { ErrorMessage } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'

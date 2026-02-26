@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useMemo, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { ErrorBanner } from 'src/components/ErrorBanner'
@@ -50,7 +48,7 @@ const ERROR_MESSAGES: Record<
   },
 }
 
-const DEVOPNESS_URL_API = process.env.NEXT_PUBLIC_DEVOPNESS_URL_API
+const DEVOPNESS_URL_API = import.meta.env.VITE_DEVOPNESS_URL_API
 const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize`
 
 /**

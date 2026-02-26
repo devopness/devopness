@@ -423,7 +423,7 @@ function PrivatePage({
           navigate={navigate}
           helpLink={buildHelpLinkFromUrl()}
           helpCenter={{
-            footer: process.env.NEXT_PUBLIC_PRODUCT_FRUITS_WORKSPACE_ID ? (
+            footer: import.meta.env.VITE_PRODUCT_FRUITS_WORKSPACE_ID ? (
               <>
                 <Button
                   backgroundColor="#121126"

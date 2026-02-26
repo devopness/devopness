@@ -1,5 +1,3 @@
-'use client'
-
 import { memo, useCallback, useEffect, useState } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
 import { ArrowHead, Dropdown, Tooltip } from '@devopness/ui-react'

@@ -9,7 +9,6 @@ import {
   useMatches,
 } from '@tanstack/react-router'
 import ReachRouter from 'src/app/components/Router'
-import { ContextProviders } from 'src/context'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import SWRConfigProvider from 'src/providers/swrConfig.provider'
 import PrivatePage from 'src/router/templates/PrivatePage'
@@ -62,7 +61,7 @@ function RootComponent() {
 
   if (hasMatchedChild) {
     return (
-      <ContextProviders>
+      <>
         <HeadContent />
         {isPublicPath ? (
           <Outlet />
@@ -75,7 +74,7 @@ function RootComponent() {
             </AuthGuard>
           </SWRConfigProvider>
         )}
-      </ContextProviders>
+      </>
     )
   }
 

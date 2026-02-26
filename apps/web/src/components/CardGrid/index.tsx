@@ -1,5 +1,5 @@
 import React from 'react'
-import Pagination from 'src/app/_components/Pagination'
+import { Pagination } from '@devopness/ui-react'
 import type usePagination from 'src/hooks/usePagination'
 
 import { GridContainer, GridWrapper } from './CardGrid.style'

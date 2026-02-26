@@ -1,5 +1,3 @@
-'use client'
-
 import { SubMenuButtonType } from 'src/components/SubMenu'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'

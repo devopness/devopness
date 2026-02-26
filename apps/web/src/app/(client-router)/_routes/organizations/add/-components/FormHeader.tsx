@@ -10,7 +10,7 @@ function FormHeader() {
           <>
             Organizations are groups of projects.{' '}
             <NavigationLink
-              to={`${process.env.NEXT_PUBLIC_DEVOPNESS_URL_DOCS}/organizations/`}
+              to={`${import.meta.env.VITE_DEVOPNESS_URL_DOCS}/organizations/`}
               isExternalUrl
             >
               Organizations

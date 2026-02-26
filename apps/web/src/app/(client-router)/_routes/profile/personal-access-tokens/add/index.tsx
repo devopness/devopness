@@ -1,5 +1,5 @@
+import { FormLoading } from '@devopness/ui-react'
 import { createFileRoute } from '@tanstack/react-router'
-import LoadingForm from 'src/app/_components/LoadingForm'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { NewTokenForm } from './-components/AddNewTokenForm'
@@ -19,7 +19,7 @@ export const Route = createFileRoute('/profile/personal-access-tokens/add/')({
     const { isLoaded } = useAuth()
 
     if (!isLoaded) {
-      return <LoadingForm />
+      return <FormLoading />
     }
 
     return <NewTokenForm />

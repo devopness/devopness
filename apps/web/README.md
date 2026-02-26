@@ -83,32 +83,35 @@ make dev
 **Example:**
 
 ```env
-DEVOPNESS_URL_API="https://staging-api.devopness.com"
+VITE_DEVOPNESS_URL_API="https://staging-api.devopness.com"
 ```
 
-> Note: The application needs to be rebuilt and restarted after `.env` changes.
+> Note: The Vite development server process needs to be restarted after `.env` file changes (Vite automatically caches and loads environment variables at startup).
 
 ---
 
 ## Useful commands
 
-### `bun run start`
+### `bun run dev`
 
-Start the project in development mode.
+Start the project in development mode with Hot Module Replacement (HMR) enabled.
+Open a browser at `http://localhost:9000`.
 
 ### `bun run build`
 
-Build production assets without starting the app.
+Build production assets for deployment. The output is generated in the `build/` directory.
 
 ### `bun run serve`
 
-Serve the pre-built assets locally as a static site.
+Serve the pre-built production assets locally. Useful for testing the production build before deployment.
 Open a browser at `http://localhost:9000`.
 
-> To change the default port (`9000`), edit the `start` script in `package.json` or run:
+> Note: You must run `bun run build` before running `bun run serve`.
+>
+> To change the default port for the dev server (`9000`), edit the `dev` script in `package.json` or run:
 >
 > ```bash
-> bun run start -- -p 9999
+> bun run dev -- --port 9999
 > ```
 
 ---
@@ -189,6 +192,8 @@ function Component() {
 ```
 
 ### Accessing route params
+
+Use the `useParams` hook from `@tanstack/react-router`. It provides full type safety based on your route definitions.
 
 ```tsx
 import { useParams } from '@tanstack/react-router'

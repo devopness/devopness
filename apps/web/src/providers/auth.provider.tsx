@@ -1,9 +1,6 @@
-'use client'
-
-import { Fragment, Suspense } from 'react'
+import { Fragment } from 'react'
 import { ClerkProvider } from '@clerk/clerk-react'
-import LoadStarship from 'src/app/_components/LoadStarship'
-import { useUiReactUtilities } from 'src/context/uiReactUtilities.context'
+import { getColor } from '@devopness/ui-react'
 import { ClerkAuthHandler } from 'src/services/clerk/auth'
 import { ClerkOverrides } from 'src/styles/clerkOverride'
 
@@ -12,16 +9,10 @@ interface AuthProviderProps {
 }
 
 export default function AuthProvider({ children }: AuthProviderProps) {
-  const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+  const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
   if (!PUBLISHABLE_KEY) {
     throw new Error('Missing Publishable Key')
-  }
-
-  const { isLoadingUtilities, getColor } = useUiReactUtilities()
-
-  if (!getColor || isLoadingUtilities) {
-    return <Suspense fallback={<LoadStarship />}></Suspense>
   }
 
   return (

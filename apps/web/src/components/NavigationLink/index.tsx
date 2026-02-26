@@ -1,5 +1,3 @@
-'use client'
-
 import type { LinkProps as DevopnessLinkProps } from '@devopness/ui-react'
 import { Link as DevopnessLink } from '@devopness/ui-react'
 

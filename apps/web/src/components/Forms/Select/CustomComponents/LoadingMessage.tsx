@@ -1,6 +1,4 @@
-'use client'
-
-import Loader from 'src/app/_components/Loader'
+import { Loader } from '@devopness/ui-react'
 import { getColor } from 'src/helpers/theme'
 
 import { BoxLoader, Wrapper } from './styled'

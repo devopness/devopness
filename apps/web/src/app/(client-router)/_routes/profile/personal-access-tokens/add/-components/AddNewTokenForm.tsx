@@ -1,8 +1,6 @@
-'use client'
-
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -19,7 +17,7 @@ interface NewTokenFormProps {
 }
 
 function NewTokenForm() {
-  const routerNavigation = useRouter().push
+  const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
 
   const [
@@ -62,7 +60,7 @@ function NewTokenForm() {
   }
 
   const navigateToTokens = () => {
-    routerNavigation('/profile/personal-access-tokens')
+    navigate({ to: '/profile/personal-access-tokens' })
   }
 
   const steppers: StepperDataProps<NewTokenFormProps>[] = [

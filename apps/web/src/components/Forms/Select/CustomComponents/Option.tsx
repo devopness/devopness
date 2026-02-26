@@ -1,8 +1,6 @@
-'use client'
-
 import { memo } from 'react'
-import { iconLoader } from '@devopness/ui-react'
 import type { Icon } from '@devopness/ui-react'
+import { iconLoader } from '@devopness/ui-react'
 import type {
   GroupBase,
   OptionProps as OptionReactSelectProps,

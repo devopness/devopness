@@ -1,5 +1,3 @@
-'use client'
-
 import path from 'path'
 import { SdkModels } from '@devopness/sdk-js'
 import type { DropdownOption } from '@devopness/ui-react'

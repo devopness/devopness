@@ -183,7 +183,7 @@ function Default(args: any) {
 }
 
 Default.args = {
-  link: process.env.NEXT_PUBLIC_DEVOPNESS_URL_SITE,
+  link: import.meta.env.VITE_DEVOPNESS_URL_SITE,
   title: 'Help Documentation',
 }
 

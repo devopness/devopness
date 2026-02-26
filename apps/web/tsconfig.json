@@ -54,10 +54,8 @@
         "src/services/hooks/static/index.ts"
       ]
     },
-    "plugins": [
-      {
-        "name": "next"
-      }
+    "types": [
+      "vite/client"
     ],
     "noEmit": true
   },

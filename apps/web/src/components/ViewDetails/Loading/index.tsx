@@ -1,5 +1,3 @@
-'use client'
-
 import { Skeleton } from '@devopness/ui-react'
 
 import { Container, Row, Section } from './styled'

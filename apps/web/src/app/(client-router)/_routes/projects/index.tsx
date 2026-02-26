@@ -1,5 +1,5 @@
+import { LoadStarship } from '@devopness/ui-react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import LoadStarship from 'src/app/_components/LoadStarship'
 import CardGrid from 'src/components/CardGrid'
 import usePagination from 'src/hooks/usePagination'
 import { useAuth } from 'src/services/clerk/auth'

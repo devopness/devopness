@@ -1,9 +1,18 @@
-import path from 'path'
+import path from 'node:path'
+import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { nodePolyfills } from 'vite-plugin-node-polyfills'
 
 export default defineConfig({
+  build: {
+    outDir: 'build',
+  },
   plugins: [
+    tanstackRouter({
+      target: 'react',
+      autoCodeSplitting: true,
+    }),
     react({
       // Enable styled-components support (matching Next.js config)
       babel: {
@@ -18,9 +27,31 @@ export default defineConfig({
         ],
       },
     }),
+    nodePolyfills({
+      // Polyfill Node.js built-ins to fix errors from packages like @devopness/sdk-js and path-browserify
+      // TODO: Review tree-shaking and remove these once @devopness/sdk-js completely drops Node.js
+      // built-in API dependencies (like 'querystring', 'path', etc) in favor of universal web browser APIs.
+      // See: https://github.com/devopness/devopness/issues/2721
+      include: [
+        'path',
+        'querystring',
+        'process',
+        'util',
+        'url',
+      ],
+      globals: {
+        process: true,
+      },
+    }),
   ],
   resolve: {
     alias: {
+      // Background: Vite ignores Node built-in like `querystring` and warns about externalization.
+      // We explicitly bypass Vite's built-in externalization warning by using an absolute path to the es3 browser polyfill
+      // because `@devopness/sdk-js` still requires it.
+      // TODO: Remove this once @devopness/sdk-js completely drops Node.js built-in API dependencies
+      // in favor of universal web browser APIs. See: https://github.com/devopness/devopness/issues/2721
+      querystring: path.resolve(__dirname, 'node_modules/querystring-es3'),
       // Match path aliases from tsconfig.json and webpack config
       '@components': path.resolve(__dirname, './src/components'),
       src: path.resolve(__dirname, './src'),

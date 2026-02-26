@@ -1,7 +1,5 @@
-'use client'
-
 import React from 'react'
-import Skeleton from 'src/app/_components/Skeleton'
+import { Skeleton } from '@devopness/ui-react'
 
 import {
   Container,

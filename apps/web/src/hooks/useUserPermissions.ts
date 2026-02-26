@@ -1,5 +1,3 @@
-'use client'
-
 import type { ResourceType } from 'src/constants/resourceTypes'
 import { useRoutes } from 'src/context/routes.context'
 import useEnvironment from 'src/services/hooks/environment'

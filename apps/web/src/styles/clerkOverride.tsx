@@ -1,5 +1,3 @@
-'use client'
-
 import type { getColor } from '@devopness/ui-react'
 import { createGlobalStyle } from 'styled-components'
 

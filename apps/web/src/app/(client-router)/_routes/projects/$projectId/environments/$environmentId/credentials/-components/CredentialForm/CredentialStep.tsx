@@ -61,7 +61,7 @@ function DocLink({
   // TODO: refactor links to use 'buildHelpLinkFromUrl', task: https://devopness.atlassian.net/browse/DVN-13585
   const baseCloudProviderURI = new URL(
     path.join('/', 'docs', 'credentials'),
-    process.env.NEXT_PUBLIC_DEVOPNESS_URL_SITE
+    import.meta.env.VITE_DEVOPNESS_URL_SITE
   )
 
   const cloudProviderLinks = {

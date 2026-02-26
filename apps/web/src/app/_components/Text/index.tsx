@@ -1,8 +1,4 @@
-'use client'
-
-import { Suspense } from 'react'
-import LoadStarship from 'src/app/_components/LoadStarship'
-import { useUiReactUtilities } from 'src/context/uiReactUtilities.context'
+import { getColor, getFont } from '@devopness/ui-react'
 
 import { Line, Paragraph, Title, Wrapper } from './styled'
 
@@ -12,12 +8,6 @@ interface TextProps {
 }
 
 function Text({ title = '', subTitle = '' }: TextProps) {
-  const { isLoadingUtilities, getColor, getFont } = useUiReactUtilities()
-
-  if (!getColor || !getFont || isLoadingUtilities) {
-    return <Suspense fallback={<LoadStarship />}></Suspense>
-  }
-
   return (
     <Wrapper>
       <Title

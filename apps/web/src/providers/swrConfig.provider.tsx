@@ -1,5 +1,3 @@
-'use client'
-
 import useGlobalConfig from 'src/services/useGlobalConfiguration'
 import { SWRConfig } from 'swr'
 

@@ -1,9 +1,7 @@
-'use client'
-
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
 import { useAuth as useClerkAuth, useUser } from '@clerk/clerk-react'
-import LoadStarship from 'src/app/_components/LoadStarship'
+import { LoadStarship } from '@devopness/ui-react'
 import devopnessApi from 'src/services/devopness/api'
 
 interface ClerkAuthHandlerProps {

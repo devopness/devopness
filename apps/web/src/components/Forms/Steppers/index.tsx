@@ -1,8 +1,7 @@
-'use client'
-
 import { Fragment, useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import type { ButtonProps } from '@devopness/ui-react'
+import { Alert, Button } from '@devopness/ui-react'
 import type {
   FieldName,
   FieldValues,
@@ -10,8 +9,6 @@ import type {
   UnpackNestedValue,
   UseFormMethods,
 } from 'react-hook-form'
-import Alert from 'src/app/_components/Alert'
-import Button from 'src/app/_components/Button'
 import { Analytics } from 'src/helpers/Analytics'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import useFormError from 'src/hooks/useFormError'

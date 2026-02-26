@@ -1,5 +1,3 @@
-'use client'
-
 import type { SdkModels } from '@devopness/sdk-js'
 
 export const COOKIE_KEY = 'access_token'

@@ -1,5 +1,3 @@
-'use client'
-
 import type { LabelProps } from '@devopness/ui-react'
 import { Label } from '@devopness/ui-react'
 

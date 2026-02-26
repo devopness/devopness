@@ -1,5 +1,3 @@
-'use client'
-
 import type { ReactElement } from 'react'
 import React, { Fragment, useEffect, useRef, useState } from 'react'
 import type {

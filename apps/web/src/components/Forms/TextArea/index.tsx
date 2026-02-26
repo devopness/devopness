@@ -1,10 +1,7 @@
-'use client'
-
 import type { TextareaHTMLAttributes } from 'react'
 import React from 'react'
 import type { LabelProps } from '@devopness/ui-react'
-import ErrorMessage from 'src/app/_components/ErrorMessage'
-import Label from 'src/app/_components/Label'
+import { ErrorMessage, Label } from '@devopness/ui-react'
 
 import { Container, StyledTextarea } from './styled'
 

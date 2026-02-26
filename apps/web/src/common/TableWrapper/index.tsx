@@ -1,9 +1,6 @@
-'use client'
-
 import type { PropsWithChildren } from 'react'
 import React, { memo } from 'react'
-import EmptyData from 'src/app/_components/EmptyData'
-import Pagination from 'src/app/_components/Pagination'
+import { EmptyData, Pagination } from '@devopness/ui-react'
 import LoadingTable from 'src/components/Table/Loading'
 import useDebounce from 'src/hooks/useDebounce'
 

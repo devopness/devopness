@@ -1,5 +1,5 @@
+import { LoadStarship } from '@devopness/ui-react'
 import { createFileRoute } from '@tanstack/react-router'
-import LoadStarship from 'src/app/_components/LoadStarship'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { PersonalAccessTokensSummary } from './-components/Summary'

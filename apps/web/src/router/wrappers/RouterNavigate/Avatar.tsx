@@ -1,5 +1,3 @@
-'use client'
-
 import { memo } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
@@ -62,7 +60,7 @@ function Avatar() {
         color: 'black',
       },
       label: 'Join our Discord',
-      url: process.env.NEXT_PUBLIC_DEVOPNESS_URL_COMMUNITY_DISCORD,
+      url: import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD,
       linkProps: {
         color: 'black',
         style: {
