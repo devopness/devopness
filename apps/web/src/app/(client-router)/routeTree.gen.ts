@@ -183,8 +183,10 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicat
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/index'
+import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit/index'
 
@@ -1449,6 +1451,14 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFi
       getParentRoute: () => rootRouteImport,
     } as any,
   )
+const ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/',
+      path: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRoute =
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRouteImport.update(
     {
@@ -1462,6 +1472,14 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelin
     {
       id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/',
       path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute =
+  ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRouteImport.update(
+    {
+      id: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/',
+      path: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
@@ -1641,6 +1659,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdActionsIndexRoute
@@ -1657,6 +1676,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
+  '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRoute
@@ -1821,6 +1841,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked': typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdActionsIndexRoute
@@ -1837,6 +1858,7 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
+  '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink': typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRoute
@@ -2002,6 +2024,7 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
+  '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdActionsIndexRoute
@@ -2018,6 +2041,7 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
+  '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRoute
@@ -2184,6 +2208,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/add/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/'
+    | '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/actions/'
@@ -2200,6 +2225,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/remove/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/'
+    | '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit/'
@@ -2364,6 +2390,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/add'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add'
+    | '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/actions'
@@ -2380,6 +2407,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/remove'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove'
+    | '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit'
@@ -2544,6 +2572,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/add/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/add/'
+    | '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/edit/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/remove/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/actions/'
@@ -2560,6 +2589,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/services/$serviceId/variables/$variableId/remove/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/edit/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/variables/$variableId/remove/'
+    | '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit/'
@@ -2725,6 +2755,7 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdActionsIndexRoute
@@ -2741,6 +2772,7 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdServicesServiceIdVariablesVariableIdRemoveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute
+  ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRoute
@@ -3967,6 +3999,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/': {
+      id: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/'
+      path: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked'
+      fullPath: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add/': {
       id: '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add/'
       path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/add'
@@ -3979,6 +4018,13 @@ declare module '@tanstack/react-router' {
       path: '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId'
       fullPath: '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/'
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/': {
+      id: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/'
+      path: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink'
+      fullPath: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/$parentResourceType/$parentResourceId/unlink/'
+      preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/': {
@@ -4295,6 +4341,8 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesAddIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesLinkResourceTypeToBeLinkedIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdRemoveIndexRoute:
@@ -4327,6 +4375,8 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdVariablesVariableIdRemoveIndexRoute,
+  ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute:
+    ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResourceIdLinkedResourcesParentResourceTypeParentResourceIdUnlinkIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsAddIndexRoute:

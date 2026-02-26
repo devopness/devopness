@@ -6,15 +6,12 @@ import { ErrorBoundary } from 'react-error-boundary'
 import Container from 'src/components/Forms/Container'
 import LoadingForm from 'src/components/Forms/Loading'
 import { HelpCenter } from 'src/components/HelpCenter'
-import { ViewDetailsLoading } from 'src/components/ViewDetails/Loading'
-import { paths } from 'src/constants/routes'
 import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import Account from 'src/pages/Account'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
-import Resources from 'src/pages/Resources'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
@@ -217,23 +214,6 @@ function Router() {
                   path=":environmentId"
                 >
                   <NotFound default />
-
-                  {paths.environments.resources.link.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={Resources.Link}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
-                  {paths.environments.resources.unlink.map((path) => (
-                    <RouteWrapper
-                      key={path}
-                      path={path}
-                      Component={Resources.Unlink}
-                      fallback={<ViewDetailsLoading />}
-                    />
-                  ))}
                 </PrivateRouteWrapper>
               </PrivateRouteWrapper>
             </>

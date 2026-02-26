@@ -163,38 +163,6 @@ const paths = {
           ':pipelineStepId',
         ]),
       ],
-      link: [
-        joinPaths([
-          baseResourceTypePath,
-          'linked-resources',
-          'link',
-          ':resourceTypeToBeLinked',
-        ]),
-        joinPaths([
-          'networks',
-          ':networkId',
-          baseSubResourceTypePath,
-          'linked-resources',
-          'link',
-          ':resourceTypeToBeLinked',
-        ]),
-      ],
-      unlink: [
-        joinPaths([
-          baseResourceTypePath,
-          'linked-resources',
-          baseParentResourceTypePath,
-          'unlink',
-        ]),
-        joinPaths([
-          'networks',
-          ':networkId',
-          baseResourceTypePath,
-          'linked-resources',
-          baseParentResourceTypePath,
-          'unlink',
-        ]),
-      ],
       summary: [
         joinPaths([
           ':resourceType',

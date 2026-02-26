@@ -34,10 +34,24 @@ const paramsValidators = {
     .string()
     .min(2)
     .regex(/^@[a-zA-Z0-9-]+$/),
+  parentResourceId: z.coerce.number().int().positive(),
+  parentResourceType: z
+    .string()
+    .min(1)
+    .regex(/^[a-z-]+$/),
   personalAccessTokenId: z.uuid(),
   pipelineId: z.coerce.number().int().positive(),
   pipelineStepId: z.coerce.number().int().positive(),
   projectId: z.coerce.number().int().positive(),
+  resourceId: z.coerce.number().int().positive(),
+  resourceType: z
+    .string()
+    .min(1)
+    .regex(/^[a-z-]+$/),
+  resourceTypeToBeLinked: z
+    .string()
+    .min(1)
+    .regex(/^[a-z-]+$/),
   roleId: z.coerce.number().int().positive(),
   serverId: z.coerce.number().int().positive(),
   serviceId: z.coerce.number().int().positive(),

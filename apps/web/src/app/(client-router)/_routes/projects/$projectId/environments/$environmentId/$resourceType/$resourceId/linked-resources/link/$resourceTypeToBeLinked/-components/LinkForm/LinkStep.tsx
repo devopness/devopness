@@ -1,16 +1,13 @@
 import React from 'react'
 import { Label } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Select, Text } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useResourceList } from 'src/hooks/useResourceList'
-import { joinPaths } from 'src/utils/joinPaths'
 import type { getResourceName } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 
@@ -26,6 +23,9 @@ type LinkStepProps = {
     ResourceTypePlural,
     'subnets'
   >]['data']
+  environmentBasePath: string
+  resourceType: string
+  resourceId: number
 }
 
 function LinkStep({
@@ -33,6 +33,9 @@ function LinkStep({
   resourceTypeToBeLinkedPlural,
   resourceName,
   resourceToBeLinkedList,
+  environmentBasePath,
+  resourceType,
+  resourceId,
 }: LinkStepProps) {
   const { control, formState } = useFormContext<LinkStepFormData>()
 
@@ -57,18 +60,11 @@ function LinkStep({
   ]
 
   const formValues = useFormValues<LinkStepFormData>()
-  const params = useParams<Pick<RouteParams, 'resourceType' | 'resourceId'>>()
 
   if (formValues.resource?.value === 'redirect') {
     return (
       <Redirect
-        to={joinPaths([
-          location.pathname as '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId/linked-resources/link/:resourceTypeToBeLinked',
-          '../../../../..',
-          resourceTypeToBeLinkedPlural,
-          'add',
-          `?linked-resource-type=${formatTextToSingular(params.resourceType ?? '')}&linked-resource-id=${params.resourceId}` as const,
-        ])}
+        to={`${environmentBasePath}/${resourceTypeToBeLinkedPlural}/add?linked-resource-type=${formatTextToSingular(resourceType)}&linked-resource-id=${resourceId}`}
       />
     )
   }

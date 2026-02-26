@@ -1,7 +1,7 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
-import { useNavigate, useParams } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
@@ -11,16 +11,12 @@ import {
   formatResourceTypePluralToSingular,
   resourceTypePluralOptions,
 } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { useResourceLink } from 'src/services/hooks/resourceLink'
-import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName } from 'src/utils/resourceType'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
@@ -28,41 +24,49 @@ import { isDefined } from 'src/utils/type-guards'
 import { UnlinkStep } from './UnlinkStep'
 import type { UnlinkStepFormData } from './UnlinkStep'
 
-type UnlinkResourcePageProps = Pick<
-  RouteParams,
-  'parentResourceType' | 'parentResourceId' | 'resourceType' | 'resourceId'
->
+type UnlinkFormProps = {
+  projectId: number
+  environmentId: number
+  resourceType: string
+  resourceId: number
+  parentResourceType: string
+  parentResourceId: number
+}
+
 type UnlinkResourceFormData = UnlinkStepFormData
 
-function UnlinkResource() {
+function UnlinkForm({
+  projectId,
+  environmentId,
+  resourceType: resourceTypeParam,
+  resourceId: resourceIdParam,
+  parentResourceType: parentResourceTypeParam,
+  parentResourceId: parentResourceIdParam,
+}: UnlinkFormProps) {
   const navigate = useNavigate()
-  const { location } = useLocation()
   const { triggerNotification } = useNotifications()
   const { remove: removeLinkBetweenResources, isRemoving: isSubmitting } =
     useResourceLink()
-  const params = useParams<UnlinkResourcePageProps>()
+
+  const environmentBasePath =
+    `/projects/${projectId}/environments/${environmentId}` as const
 
   const resourceTypePlural = resourceTypePluralOptions.includes(
-    params.parentResourceType
+    parentResourceTypeParam
   )
-    ? params.parentResourceType
+    ? parentResourceTypeParam
     : undefined
-  const resourceId = params.parentResourceId
+  const resourceId = parentResourceIdParam
   const childResourceTypePlural = resourceTypePluralOptions.includes(
-    params.resourceType
+    resourceTypeParam
   )
-    ? params.resourceType
+    ? resourceTypeParam
     : undefined
-  const childResourceId = params.resourceId
-  const basePath =
-    location.pathname as '/projects/:projectId/environments/:environmentId/:parentResourceType/:parentResourceId/linked-resources/:resourceType/:resourceId/unlink'
-  const pathToRedirect =
-    location.state?.previous_pathname ??
-    joinPaths([
-      basePath,
-      '../../../..',
-      `#${resourceTypePlural ?? 'details'}`,
-    ])
+  const childResourceId = resourceIdParam
+
+  const pathToRedirect = isDefined(childResourceTypePlural)
+    ? `${environmentBasePath}/${childResourceTypePlural}/${childResourceId}#${resourceTypePlural ?? 'details'}`
+    : environmentBasePath
 
   const [
     formError,
@@ -73,7 +77,7 @@ function UnlinkResource() {
   })
   const resources = useResource({
     resourceTypePlural: resourceTypePlural ?? '',
-    resourceId: int(resourceId),
+    resourceId,
   })
   const {
     data: staticResourceData,
@@ -86,13 +90,10 @@ function UnlinkResource() {
       <Redirect
         alert={{
           type: 'error',
-          message: `Unsupported resourceType "${params.parentResourceType}"`,
+          message: `Unsupported resourceType "${parentResourceTypeParam}"`,
         }}
         replace
-        to={joinPaths([
-          basePath,
-          '../../../../../..',
-        ])}
+        to={environmentBasePath}
       />
     )
   }
@@ -102,7 +103,7 @@ function UnlinkResource() {
       <Redirect
         alert={{
           type: 'error',
-          message: `Unsupported resourceType "${params.resourceType}"`,
+          message: `Unsupported resourceType "${resourceTypeParam}"`,
         }}
         replace
         to={pathToRedirect}
@@ -134,9 +135,9 @@ function UnlinkResource() {
   const submitForm: SubmitHandler<UnlinkResourceFormData> = () => {
     const unlinkChildArgs = {
       resourceType: formatResourceTypePluralToSingular(resourceTypePlural),
-      resourceId: int(resourceId),
+      resourceId,
       childType: formatResourceTypePluralToSingular(childResourceTypePlural),
-      childId: int(childResourceId),
+      childId: childResourceId,
     }
     const unlinkParentArgs = {
       resourceType: unlinkChildArgs.childType,
@@ -156,7 +157,7 @@ function UnlinkResource() {
           resourceType: formatTextToSingular(resourceTypePlural),
           operation: 'unlink',
         })
-        navigate(pathToRedirect)
+        navigate({ to: pathToRedirect })
       },
       (response) => {
         setFormError(response)
@@ -164,7 +165,7 @@ function UnlinkResource() {
     )
   }
 
-  const onCancel = () => navigate(pathToRedirect)
+  const onCancel = () => navigate({ to: pathToRedirect })
 
   const steppers: StepperDataProps<UnlinkResourceFormData>[] = [
     {
@@ -200,4 +201,4 @@ function UnlinkResource() {
   )
 }
 
-export { UnlinkResource }
+export { UnlinkForm }

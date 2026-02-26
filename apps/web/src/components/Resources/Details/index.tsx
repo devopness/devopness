@@ -279,6 +279,9 @@ function LinkedResourceTable({
     .split('/')
     .slice(0, 5)
     .join('/') as '/projects/:projectId/environments/:environmentId'
+  // TODO: Remove `CHILD_RESOURCE`, `navigationRoot`, and the subnet special case in `manageUrl`
+  // once subnets are promoted to a first-class environment resource type.
+  // See: https://github.com/devopness/devopness-web-app/pull/1792
   const CHILD_RESOURCE = [
     'subnet',
   ] as const satisfies ResourceType[]
@@ -288,11 +291,6 @@ function LinkedResourceTable({
     ? (location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId')
     : environmentBasePath
   const manageUrl =
-    /**
-     * This is a temporary fix, subnets will be moved to a first level environment resource type
-     *
-     * After that change, remove this hotfix
-     */
     resourceTypePlural !== 'subnets'
       ? path.join(
           location.pathname,
@@ -340,15 +338,11 @@ function LinkedResourceTable({
 
     const targetPath = actionPathMapper[action]
 
-    // For legacy routes (unlink, link, add, deploy), use window navigation
-    // to avoid TanStack Router trying to match these paths
-    // TODO: Migrate these routes to TanStack Router and use navigate() instead
-    if (
-      action === 'unlink' ||
-      action === 'link' ||
-      action === 'add' ||
-      action === 'deploy'
-    ) {
+    // Deploy routes are still on legacy Reach Router, use window navigation.
+    // The `action === 'add'` case is only used by subnets (on networks detail page)
+    // and should be removed once subnets are promoted to a first-class resource type.
+    // See: https://github.com/devopness/devopness-web-app/pull/1792
+    if (action === 'deploy' || action === 'add') {
       window.location.href = targetPath
       return
     }
@@ -568,6 +562,7 @@ function LinkedResourceTable({
       schema={tableSchema}
       actions={{
         link: resourceTypePlural !== 'subnets' ? showManageButton : undefined,
+        // `add` action is only used by subnets — remove once PR #1792 is merged
         add: resourceTypePlural === 'subnets' ? showManageButton : undefined,
         deploy: supportedOperations.includes('deploy'),
         unlink: canResourceTypeBeUnlinked,
