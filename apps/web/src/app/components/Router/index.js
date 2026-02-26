@@ -10,7 +10,6 @@ import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
 import { buildPageTitleFromUrl, setPageTitle } from 'src/helpers/pageTitle'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
-import Account from 'src/pages/Account'
 import SourceProviders from 'src/pages/Profile/SourceProviders'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
@@ -31,9 +30,7 @@ const RouteWrapperProps = {
   ]),
 }
 
-const PUBLIC_ROUTES = [
-  { component: Account.SignUp, path: 'signup' },
-]
+const PUBLIC_ROUTES = []
 
 const trackPageView = (pageName) => {
   const previousPageTitle = document.title

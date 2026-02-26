@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './_routes/__root'
+import { Route as SignupIndexRouteImport } from './_routes/signup/index'
 import { Route as SigninIndexRouteImport } from './_routes/signin/index'
 import { Route as ProjectsIndexRouteImport } from './_routes/projects/index'
 import { Route as OrganizationsIndexRouteImport } from './_routes/organizations/index'
@@ -190,6 +191,11 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdResourceTypeResource
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit/index'
 
+const SignupIndexRoute = SignupIndexRouteImport.update({
+  id: '/signup/',
+  path: '/signup/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SigninIndexRoute = SigninIndexRouteImport.update({
   id: '/signin/',
   path: '/signin/',
@@ -1504,6 +1510,7 @@ export interface FileRoutesByFullPath {
   '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
   '/$ownerSlug/projects/': typeof OwnerSlugProjectsIndexRoute
   '/actions/$actionId/': typeof ActionsActionIdIndexRoute
@@ -1686,6 +1693,7 @@ export interface FileRoutesByTo {
   '/organizations': typeof OrganizationsIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/signin': typeof SigninIndexRoute
+  '/signup': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
   '/$ownerSlug/projects': typeof OwnerSlugProjectsIndexRoute
   '/actions/$actionId': typeof ActionsActionIdIndexRoute
@@ -1869,6 +1877,7 @@ export interface FileRoutesById {
   '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
+  '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
   '/$ownerSlug/projects/': typeof OwnerSlugProjectsIndexRoute
   '/actions/$actionId/': typeof ActionsActionIdIndexRoute
@@ -2053,6 +2062,7 @@ export interface FileRouteTypes {
     | '/organizations/'
     | '/projects/'
     | '/signin/'
+    | '/signup/'
     | '/oauth/authorize/$'
     | '/$ownerSlug/projects/'
     | '/actions/$actionId/'
@@ -2235,6 +2245,7 @@ export interface FileRouteTypes {
     | '/organizations'
     | '/projects'
     | '/signin'
+    | '/signup'
     | '/oauth/authorize/$'
     | '/$ownerSlug/projects'
     | '/actions/$actionId'
@@ -2417,6 +2428,7 @@ export interface FileRouteTypes {
     | '/organizations/'
     | '/projects/'
     | '/signin/'
+    | '/signup/'
     | '/oauth/authorize/$'
     | '/$ownerSlug/projects/'
     | '/actions/$actionId/'
@@ -2600,6 +2612,7 @@ export interface RootRouteChildren {
   OrganizationsIndexRoute: typeof OrganizationsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   SigninIndexRoute: typeof SigninIndexRoute
+  SignupIndexRoute: typeof SignupIndexRoute
   OauthAuthorizeSplatRoute: typeof OauthAuthorizeSplatRoute
   OwnerSlugProjectsIndexRoute: typeof OwnerSlugProjectsIndexRoute
   ActionsActionIdIndexRoute: typeof ActionsActionIdIndexRoute
@@ -2781,6 +2794,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup/': {
+      id: '/signup/'
+      path: '/signup'
+      fullPath: '/signup/'
+      preLoaderRoute: typeof SignupIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signin/': {
       id: '/signin/'
       path: '/signin'
@@ -4048,6 +4068,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrganizationsIndexRoute: OrganizationsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   SigninIndexRoute: SigninIndexRoute,
+  SignupIndexRoute: SignupIndexRoute,
   OauthAuthorizeSplatRoute: OauthAuthorizeSplatRoute,
   OwnerSlugProjectsIndexRoute: OwnerSlugProjectsIndexRoute,
   ActionsActionIdIndexRoute: ActionsActionIdIndexRoute,

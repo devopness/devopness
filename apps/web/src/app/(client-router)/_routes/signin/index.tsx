@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import Login from './-components/Signin'
+import { Signin } from './-components/Signin'
 
 const headMetadata = {
   meta: [
@@ -14,7 +14,7 @@ const headMetadata = {
 
 export const Route = createFileRoute('/signin/')({
   component: () => {
-    return <Login />
+    return <Signin />
   },
   head: () => headMetadata,
 })

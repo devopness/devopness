@@ -7,7 +7,7 @@ import { CoverBlock, FormBlock, FormContent, Main } from './styled'
 
 const LOGIN_STARSHIP = getImageAssetURLFor('login_starship.gif')
 
-function Login() {
+function Signin() {
   return (
     <Main>
       <CoverBlock>
@@ -35,4 +35,4 @@ function Login() {
   )
 }
 
-export default Login
+export { Signin }

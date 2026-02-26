@@ -3,7 +3,7 @@ import LoadingForm from 'src/components/Forms/Loading'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
-import { ActionDetails } from './-components/Details'
+import { ActionDetails } from './-components/ActionDetails'
 
 const headMetadata = {
   meta: [

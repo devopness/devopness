@@ -3,7 +3,7 @@ import LoadingForm from 'src/components/Forms/Loading'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
-import { InvitationRejectForm } from './-components/Form'
+import { InvitationRejectForm } from './-components/InvitationRejectForm'
 
 export const Route = createFileRoute('/team-invitations/$invitationId/reject/')(
   {

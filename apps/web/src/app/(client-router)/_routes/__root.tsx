@@ -54,6 +54,7 @@ function RootComponent() {
   const isPublicPath = new RegExp(
     `^/(${[
       'signin',
+      'signup',
     ]
       .map((path) => path)
       .join('|')})/?$`

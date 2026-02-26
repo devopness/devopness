@@ -155,46 +155,48 @@ For detailed instructions on writing, running, and organizing tests, please refe
 
 ## How to use `navigation` on the Devopness Web App
 
-We use `@reach/router` for routing.
+We use [TanStack Router](https://tanstack.com/router) with file-based routing.
+
+Routes live in `src/app/(client-router)/_routes/` and are generated with:
+
+```bash
+bun run tan:generate-routes
+```
 
 ### Adding a new route
 
-In `src/app/components/Router/index.js`:
+Create a route file following the file-based convention:
 
-```jsx
-<RouteWrapper
-  path=<path-to-resource-type-summary>
-  Component={ResourceType.Summary}
-  fallback={
-    <Container>
-      <LoadingForm />
-    </Container>
-  }
-/>
+```
+src/app/(client-router)/_routes/projects/$projectId/{resource}/
+├── index.tsx           # List route
+├── add/index.tsx       # Add route
+├── -components/        # Shared components (form, details)
+└── $resourceId/
+    ├── index.tsx       # Details route
+    └── edit/index.tsx  # Edit route
 ```
 
-3. Start the project and test in the browser.
-
-### Redirecting with `navigate`
+### Navigating with `navigate`
 
 ```tsx
-import { useNavigate } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 
 function Component() {
   const navigate = useNavigate()
-  return <button onClick={() => navigate('/resources')}>Go</button>
+  return <button onClick={() => navigate({ to: '/resources' })}>Go</button>
 }
 ```
 
 ### Accessing route params
 
 ```tsx
-import { useParams } from '@reach/router'
-
-type ComponentParams = { resourceType: string }
+import { useParams } from '@tanstack/react-router'
 
 function Component() {
-  const { resourceType } = useParams<ComponentParams>()
+  const { resourceType } = useParams({
+    from: '/projects/$projectId/$resourceType/',
+  })
   return <p>{resourceType}</p>
 }
 ```
