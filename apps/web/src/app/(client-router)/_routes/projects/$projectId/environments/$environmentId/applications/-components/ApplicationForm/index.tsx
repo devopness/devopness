@@ -44,7 +44,9 @@ function ApplicationForm({
 
   const isEditRoute = mode === 'edit'
   const navigate = useNavigate()
-  const pathToRedirect = `/projects/${projectId}/environments/${environmentId}/applications`
+  const pathToRedirect = isEditRoute
+    ? `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}`
+    : `/projects/${projectId}/environments/${environmentId}/applications`
 
   const [
     formError,

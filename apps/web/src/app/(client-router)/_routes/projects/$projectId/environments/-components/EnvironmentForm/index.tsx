@@ -76,10 +76,10 @@ function EnvironmentForm({
           setPersistedProjectOnboarding('false')
         }
 
-        if (isEditRoute) {
+        if (isEditRoute && isDefined(environmentId)) {
           navigate({
-            to: '/projects/$projectId/environments',
-            params: { projectId },
+            to: '/projects/$projectId/environments/$environmentId',
+            params: { projectId, environmentId },
           })
         } else if (isDefined(data?.id)) {
           navigate({
@@ -100,10 +100,15 @@ function EnvironmentForm({
   }
 
   const onCancel = () =>
-    navigate({
-      to: '/projects/$projectId/environments',
-      params: { projectId },
-    })
+    isEditRoute && isDefined(environmentId)
+      ? navigate({
+          to: '/projects/$projectId/environments/$environmentId',
+          params: { projectId, environmentId },
+        })
+      : navigate({
+          to: '/projects/$projectId/environments',
+          params: { projectId },
+        })
 
   const steppers: StepperDataProps<FormData>[] = [
     {

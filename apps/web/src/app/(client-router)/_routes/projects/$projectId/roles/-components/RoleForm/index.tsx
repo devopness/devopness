@@ -257,10 +257,15 @@ function RoleForm({ projectId, roleId, mode }: RoleFormProps) {
   const onCancel = () =>
     searchParams.returnTo
       ? navigate({ to: searchParams.returnTo as string })
-      : navigate({
-          to: '/projects/$projectId/roles',
-          params: { projectId },
-        })
+      : isEditRoute && isDefined(roleId)
+        ? navigate({
+            to: '/projects/$projectId/roles/$roleId',
+            params: { projectId, roleId },
+          })
+        : navigate({
+            to: '/projects/$projectId/roles',
+            params: { projectId },
+          })
 
   return (
     <>

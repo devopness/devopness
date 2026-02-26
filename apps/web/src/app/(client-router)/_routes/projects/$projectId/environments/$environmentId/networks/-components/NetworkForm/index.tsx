@@ -172,12 +172,17 @@ function NetworkForm({
 
   const onCancel = useCallback(() => {
     navigate({
-      to: `/projects/${projectId}/environments/${environmentId}/networks`,
+      to:
+        isEditRoute && isDefined(networkId)
+          ? `/projects/${projectId}/environments/${environmentId}/networks/${networkId}`
+          : `/projects/${projectId}/environments/${environmentId}/networks`,
     })
   }, [
     navigate,
     projectId,
     environmentId,
+    networkId,
+    isEditRoute,
   ])
 
   const getRegionStepInputs = (

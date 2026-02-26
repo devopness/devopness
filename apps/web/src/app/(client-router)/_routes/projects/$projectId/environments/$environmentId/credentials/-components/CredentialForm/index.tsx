@@ -160,7 +160,10 @@ function CredentialForm({
 
   const onCancel = () => {
     navigate({
-      to: `/projects/${projectId}/environments/${environmentId}/credentials`,
+      to:
+        isEditRoute && isDefined(credentialId)
+          ? `/projects/${projectId}/environments/${environmentId}/credentials/${credentialId}`
+          : `/projects/${projectId}/environments/${environmentId}/credentials`,
     })
   }
 
