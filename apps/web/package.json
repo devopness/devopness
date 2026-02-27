@@ -83,7 +83,7 @@
     "@storybook/addon-docs": "10.2.7",
     "@storybook/addon-links": "10.2.7",
     "@storybook/react": "10.2.7",
-    "@storybook/react-vite": "10.2.10",
+    "@storybook/react-vite": "10.2.13",
     "@tanstack/react-router-devtools": "^1.162.9",
     "@tanstack/router-cli": "^1.160.1",
     "@tanstack/router-plugin": "^1.163.2",
