@@ -1,4 +1,5 @@
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useEffect } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
 import {
   createRootRoute,
@@ -7,6 +8,7 @@ import {
   Outlet,
   useLocation,
   useMatches,
+  useNavigate,
 } from '@tanstack/react-router'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import SWRConfigProvider from 'src/providers/swrConfig.provider'
@@ -16,21 +18,23 @@ import { useAuth } from 'src/services/clerk/auth'
 
 function AuthGuard({ children }: { children: ReactNode }) {
   const { isLogged, isLoaded } = useAuth()
+  const navigate = useNavigate()
   const location = useLocation()
 
   setRedirectPathCookie(location.href)
 
-  if (!isLoaded) {
-    return <LoadStarship isFullContainer />
-  }
+  useEffect(() => {
+    if (isLoaded && !isLogged) {
+      navigate({ to: '/signin' as any, replace: true })
+    }
+  }, [
+    isLoaded,
+    isLogged,
+    navigate,
+  ])
 
-  if (!isLogged) {
-    return (
-      <Navigate
-        to={'/signin' as any}
-        replace
-      />
-    )
+  if (!isLoaded || !isLogged) {
+    return <LoadStarship isFullContainer />
   }
 
   return <>{children}</>

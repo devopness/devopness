@@ -100,6 +100,11 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
   /**
    * Forces a full logout, clears the cache, and resets internal states.
+   *
+   * The `isCriticalLogoutDispatched` guard is NOT reset here — it stays `true`
+   * until the user logs back in (handled by the useEffect below). This prevents
+   * cascading 401 error handlers from re-triggering logout during the async
+   * transition, which would cause an infinite redirect loop.
    */
   const performLogout = useCallback(async () => {
     if (isCriticalLogoutDispatched.current) {
@@ -118,7 +123,6 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
     await logout()
     clearGlobalCache()
-    isCriticalLogoutDispatched.current = false // Reset after logout is complete
   }, [
     logout,
     clearGlobalCache,
@@ -173,11 +177,16 @@ export const useGlobalConfig: UseGlobalConfig = () => {
    * @param key The SWR key of the fetch that resulted in a 401 error.
    */
   const refreshTokenAndHandleLogout = async (key: string) => {
+    if (isCriticalLogoutDispatched.current) {
+      return
+    }
+
     authFailureCountByKey.current[key] =
       (authFailureCountByKey.current[key] || 0) + 1
 
     if (authFailureCountByKey.current[key] >= MAX_ATTEMPTS_REFRESH_TOKEN) {
       await performLogout()
+      return
     }
 
     if (!isRefreshingToken.current && isLogged) {
@@ -253,6 +262,11 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   useEffect(() => {
     if (isLoaded && !isLogged) {
       clearGlobalCache()
+    }
+
+    // Reset the logout guard when the user logs back in,
+    // so future 401 errors can trigger logout if needed
+    if (isLoaded && isLogged) {
       isCriticalLogoutDispatched.current = false
     }
   }, [
@@ -304,6 +318,8 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     ],
 
     onError: async (error, key) => {
+      if (isCriticalLogoutDispatched.current) return
+
       switch (error.status) {
         case 401:
           await refreshTokenAndHandleLogout(key)
