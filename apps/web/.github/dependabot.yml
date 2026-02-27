@@ -14,3 +14,35 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+          - "eslint-plugin-storybook"
+      tanstack:
+        patterns:
+          - "@tanstack/*"
+      typescript-eslint:
+        patterns:
+          - "typescript-eslint"
+          - "@typescript-eslint/*"
+      mui:
+        patterns:
+          - "@mui/*"
+      devopness:
+        patterns:
+          - "@devopness/*"
+      testing:
+        patterns:
+          - "@testing-library/*"
+          - "jest"
+          - "jest-*"
+          - "ts-jest"
+          - "@types/jest"
+          - "msw"
+      vite:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+          - "vite-plugin-*"
