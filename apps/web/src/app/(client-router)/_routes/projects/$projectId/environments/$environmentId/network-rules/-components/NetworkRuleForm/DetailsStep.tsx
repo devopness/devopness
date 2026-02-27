@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import type { OptionProps } from '@components/Forms'
 import { Label, Select, Text } from '@components/Forms'
 import { InputCidrBlock } from '@components/Forms/Input/CidrBlock'
@@ -74,9 +74,15 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
       networkRule,
     ]
   )
-  if (isDefined(protocolDefaultValue) && !isDefined(protocol)) {
-    setValue('protocol', protocolDefaultValue)
-  }
+  useEffect(() => {
+    if (isDefined(protocolDefaultValue) && !isDefined(protocol)) {
+      setValue('protocol', protocolDefaultValue)
+    }
+  }, [
+    protocolDefaultValue,
+    protocol,
+    setValue,
+  ])
 
   const directionOptions = useMemo(
     () =>
@@ -100,9 +106,15 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
     ]
   )
 
-  if (isDefined(directionDefaultValue) && !isDefined(direction)) {
-    setValue('direction', directionDefaultValue)
-  }
+  useEffect(() => {
+    if (isDefined(directionDefaultValue) && !isDefined(direction)) {
+      setValue('direction', directionDefaultValue)
+    }
+  }, [
+    directionDefaultValue,
+    direction,
+    setValue,
+  ])
 
   return (
     <>

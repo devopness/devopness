@@ -338,12 +338,11 @@ function LinkedResourceTable({
 
     const targetPath = actionPathMapper[action]
 
-    // Deploy routes are still on legacy Reach Router, use window navigation.
     // The `action === 'add'` case is only used by subnets (on networks detail page)
     // and should be removed once subnets are promoted to a first-class resource type.
     // See: https://github.com/devopness/devopness-web-app/pull/1792
     if (action === 'deploy' || action === 'add') {
-      window.location.href = targetPath
+      navigate({ to: targetPath })
       return
     }
 

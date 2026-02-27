@@ -13,7 +13,6 @@ import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
-import { useRoutes } from 'src/context/routes.context'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -49,10 +48,6 @@ import {
   Nav,
   PageContainer,
 } from './styled'
-
-interface PrivatePageProps {
-  useLegacyNavigation: boolean
-}
 
 function checkPermission({
   resourceTypePlural,
@@ -133,45 +128,29 @@ function checkPermission({
   return undefined
 }
 
-function PrivatePage({
-  children,
-  useLegacyNavigation,
-}: PropsWithChildren<PrivatePageProps>) {
+function PrivatePage({ children }: PropsWithChildren) {
   const navigate = useNavigate()
-  const {
-    routes: { params: legacyParams },
-  } = useRoutes()
-
-  // For TanStack Router, extract params directly
   const tanstackParams = useParams({ strict: false })
 
-  // Use TanStack params when not using legacy navigation, otherwise fall back to legacy params
-  const params = useLegacyNavigation
-    ? legacyParams
-    : ({
-        projectId: tanstackParams.projectId,
-        environmentId: tanstackParams.environmentId,
-        teamId: tanstackParams.teamId,
-        // Extract migrated resource IDs from TanStack params
-        applicationId: tanstackParams.applicationId,
-        credentialId: tanstackParams.credentialId,
-        cronJobId: tanstackParams.cronJobId,
-        daemonId: tanstackParams.daemonId,
-        networkId: tanstackParams.networkId,
-        networkRuleId: tanstackParams.networkRuleId,
-        pipelineId: (tanstackParams as Record<string, string | undefined>)
-          .pipelineId,
-        serverId: tanstackParams.serverId,
-        subnetId: tanstackParams.subnetId,
-        serviceId: tanstackParams.serviceId,
-        sshKeyId: tanstackParams.sshKeyId,
-        sslCertificateId: tanstackParams.sslCertificateId,
-        virtualHostId: tanstackParams.virtualHostId,
-        // TanStack routes don't have these params for now.
-        // Until these resource routes are migrated to TanStack Router, fall back to undefined
-        // TODO: update/remove this when each of these resource types are migrated to TanStack Router
-        resourceId: undefined,
-      } as RouteParams)
+  const params = {
+    projectId: tanstackParams.projectId,
+    environmentId: tanstackParams.environmentId,
+    teamId: tanstackParams.teamId,
+    applicationId: tanstackParams.applicationId,
+    credentialId: tanstackParams.credentialId,
+    cronJobId: tanstackParams.cronJobId,
+    daemonId: tanstackParams.daemonId,
+    networkId: tanstackParams.networkId,
+    networkRuleId: tanstackParams.networkRuleId,
+    pipelineId: (tanstackParams as Record<string, string | undefined>)
+      .pipelineId,
+    serverId: tanstackParams.serverId,
+    subnetId: tanstackParams.subnetId,
+    serviceId: tanstackParams.serviceId,
+    sshKeyId: tanstackParams.sshKeyId,
+    sslCertificateId: tanstackParams.sslCertificateId,
+    virtualHostId: tanstackParams.virtualHostId,
+  } as RouteParams
 
   const resourceId =
     params?.applicationId ??
@@ -211,7 +190,7 @@ function PrivatePage({
    * TODO: remove this call when all breadcrumbs hooks have been updated to the BreadcrumbGenerator[] pattern
    */
   const { currentBreadcrumb: contextBreadcrumb } = useBreadcrumbFromContext()
-  const { data: hookBreadcrumb } = useBreadcrumb(useLegacyNavigation)
+  const { data: hookBreadcrumb } = useBreadcrumb()
   const currentBreadcrumb = hookBreadcrumb || contextBreadcrumb
   const {
     edit: enableEdit,

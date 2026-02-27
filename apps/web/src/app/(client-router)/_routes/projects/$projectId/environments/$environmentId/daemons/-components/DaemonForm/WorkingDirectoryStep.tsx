@@ -16,7 +16,6 @@ import { useFormValues } from 'src/hooks/useFormValues'
 import { useApplications } from 'src/services/hooks/applications'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -27,6 +26,7 @@ type WorkingDirectoryStepFormData = {
 
 type WorkingDirectoryStepProps = {
   daemon: ReturnType<typeof useDaemon>['data']
+  projectId: number
   environmentId: number
 }
 
@@ -39,6 +39,7 @@ const ADD_NEW_APPLICATION = {
 
 function WorkingDirectoryStep({
   daemon,
+  projectId,
   environmentId,
 }: WorkingDirectoryStepProps) {
   const applicationId = int(
@@ -96,12 +97,7 @@ function WorkingDirectoryStep({
   if (formValues.application?.value === 'redirect') {
     return (
       <Redirect
-        to={joinPaths([
-          location.pathname as `/projects/:id/environments/:id/:resourceType/${'add' | ':id/edit'}`,
-          isDefined(daemon) ? '../../..' : '../..',
-          'applications',
-          'add',
-        ])}
+        to={`/projects/${projectId}/environments/${environmentId}/applications/add`}
       />
     )
   }
@@ -232,12 +228,7 @@ function WorkingDirectoryStep({
                   isExternalUrl
                   to={
                     isDefined(application) && application.value !== 'redirect'
-                      ? joinPaths([
-                          location.pathname as `/projects/:id/environments/:id/:resourceType/${'add' | ':id/edit'}`,
-                          isDefined(daemon) ? '../../..' : '../..',
-                          'applications',
-                          String(application.value) as ':applicationId',
-                        ])
+                      ? `/projects/${projectId}/environments/${environmentId}/applications/${application.value}`
                       : undefined
                   }
                 >

@@ -73,7 +73,7 @@ function RootComponent() {
         ) : (
           <SWRConfigProvider>
             <AuthGuard>
-              <PrivatePage useLegacyNavigation={false}>
+              <PrivatePage>
                 <Outlet />
               </PrivatePage>
             </AuthGuard>
@@ -97,7 +97,7 @@ function RootComponent() {
   return (
     <SWRConfigProvider>
       <AuthGuard>
-        <PrivatePage useLegacyNavigation={false}>
+        <PrivatePage>
           <BannerNotFoundContent />
         </PrivatePage>
       </AuthGuard>

@@ -32,8 +32,7 @@ export function App() {
     >
       <ErrorBoundary fallback={<BannerErrorBoundary />}>
         {/*
-          The `ContextProviders` component sets up custom contexts such as `RoutesProvider`
-          and `BreadcrumbProvider`.
+          The `ContextProviders` component sets up custom contexts such as `BreadcrumbProvider`.
           By wrapping `RouterProvider` here, we ensure all TanStack Router routes
           inherit these contexts seamlessly.
         */}

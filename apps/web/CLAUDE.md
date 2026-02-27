@@ -36,7 +36,7 @@ make build / make dev / make test / make lint / make format
 - **Next.js 16** (App Router) — build tool, static export
 - **React 18** — client components only
 - **TypeScript 5** — strict mode
-- **TanStack Router 1** — file-based routing (primary router)
+- **TanStack Router 1** — file-based routing
 - **SWR 1** — server state (NO Redux/Zustand)
 - **Clerk** — authentication (automatic token refresh)
 - **Material-UI 7** + `@devopness/ui-react` — UI components
@@ -48,8 +48,7 @@ make build / make dev / make test / make lint / make format
 
 ```
 src/
-├── app/(client-router)/_routes/  # TanStack Router routes (PRIMARY)
-├── app/components/Router/        # Legacy Reach Router (being removed)
+├── app/(client-router)/_routes/  # TanStack Router routes
 ├── components/                   # Shared UI components
 ├── services/hooks/               # SWR hooks by resource type (~77 files)
 ├── hooks/                        # Generic React hooks
@@ -189,12 +188,6 @@ generate: ({ navigate, projectId, resourceId }) => ({
 3. **useUserPermissions:** ALWAYS pass `{ environmentId }` in TanStack Router components
 4. **Missing parseParams:** Routes without `params: { parse: parseParams }` get string params instead of numbers
 5. **Hash-based tabs:** Use `window.location.hash`, NOT `location.hash` from `useLocation()` — TanStack Router silently swallows hash mutations
-
-### Legacy Reach Router (Being Removed)
-
-Only 1 route remains: `/profile/source-providers/add`. Uses `@reach/router` `useParams`/`useNavigate`. The `__root.tsx` falls back to the legacy Router when no TanStack route matches.
-
-**17 files still import `@reach/router`** — to be cleaned up in Phase 6 of migration. See migration plan at `/__obsidian-vaults/Devopness/product/agents plans/Plan web app TanStack migration.md`.
 
 **Reference implementation:** `src/app/(client-router)/_routes/projects/$projectId/roles/`
 

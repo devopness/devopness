@@ -185,6 +185,7 @@ function DaemonForm({
       component: (
         <WorkingDirectoryStep
           daemon={daemon}
+          projectId={projectId}
           environmentId={environmentId}
         />
       ),

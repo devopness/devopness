@@ -4,7 +4,6 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { joinPaths } from 'src/utils/joinPaths'
 
 import type { BreadcrumbGenerator } from '.'
 
@@ -27,6 +26,17 @@ enum TeamBreadcrumbLabels {
 const icon = {
   name: resourceTypeToIcon.team,
   bgColor: getColor(resourceTypeToColor.team),
+}
+
+/**
+ * Extracts the team ID from the current URL pathname.
+ *
+ * Used in nested team breadcrumb generators where `resourceId` from
+ * `BreadcrumbGenerateProps` refers to a child resource (member, invitation, etc.)
+ * rather than the team itself.
+ */
+function getTeamIdFromUrl(): string {
+  return location.pathname.match(/\/teams\/(\d+)/)?.[1] ?? ''
 }
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
@@ -62,7 +72,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/teams/[0-9]+[/]?$',
-    generate: ({ staticData: data, resourceName: teamName, navigate }) => ({
+    generate: ({
+      staticData: data,
+      resourceName: teamName,
+      resourceId: teamId,
+      projectId,
+      navigate,
+    }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -76,10 +92,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
             onClick: () =>
               navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId',
-                  '../',
-                ]) as any,
+                to: `/projects/${projectId}/teams`,
               }),
             list: [],
           },
@@ -92,21 +105,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 label: TeamBreadcrumbLabels.AllTeams,
                 onClick: () =>
                   navigate({
-                    to: joinPaths([
-                      location.pathname as '/projects/:projectId/teams/:teamId',
-                      '../',
-                    ]) as any,
+                    to: `/projects/${projectId}/teams`,
                   }),
               },
               {
                 label: TeamBreadcrumbLabels.AddTeam,
                 onClick: () =>
                   navigate({
-                    to: joinPaths([
-                      location.pathname as '/projects/:projectId/teams/:teamId',
-                      '../',
-                      'add',
-                    ]) as any,
+                    to: `/projects/${projectId}/teams/add`,
                   }),
               },
             ],
@@ -122,327 +128,295 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
 
   {
     regex: '/projects/[0-9]+/teams/[0-9]+/invitations/[0-9a-f-]+/remove[/]?$',
-    generate: ({ staticData: data, resourceName: teamName, navigate }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: resourceTypePluralToHumanReadablePlural['teams'],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
+    generate: ({
+      staticData: data,
+      resourceName: teamName,
+      projectId,
+      navigate,
+    }) => {
+      const teamId = getTeamIdFromUrl()
+
+      return {
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: resourceTypePluralToHumanReadablePlural['teams'],
+              badge: {
+                icon: true,
+                name: icon.name,
+                backgroundColor: icon.bgColor,
+              },
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams`,
+                }),
+              list: [],
             },
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
-                  '../../../../',
-                ]) as any,
-              }),
-            list: [],
-          },
-        ],
-        subcrumbs: [
-          {
-            label: teamName,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
-                          '../../../../',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.AddTeam,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
-                          '../../../../',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
-                  '../../../',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Invitations,
-            list: [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/invitations/:teamInvitationId/remove',
-                  '../../../',
-                  '#invitations',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Remove,
-            list: [],
-          },
-        ],
-      },
-    }),
+          ],
+          subcrumbs: [
+            {
+              label: teamName,
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllTeams,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.AddTeam,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/add`,
+                        }),
+                    },
+                  ]
+                : [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Invitations,
+              list: [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}#invitations`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Remove,
+              list: [],
+            },
+          ],
+        },
+      }
+    },
   },
   {
     regex: '/projects/[0-9]+/teams/[0-9]+/invitations/add[/]?$',
-    generate: ({ staticData: data, resourceName: teamName, navigate }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: resourceTypePluralToHumanReadablePlural['teams'],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
+    generate: ({
+      staticData: data,
+      resourceName: teamName,
+      projectId,
+      navigate,
+    }) => {
+      const teamId = getTeamIdFromUrl()
+
+      return {
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: resourceTypePluralToHumanReadablePlural['teams'],
+              badge: {
+                icon: true,
+                name: icon.name,
+                backgroundColor: icon.bgColor,
+              },
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams`,
+                }),
+              list: [],
             },
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/invitations/add',
-                  '../../..',
-                ]) as any,
-              }),
-            list: [],
-          },
-        ],
-        subcrumbs: [
-          {
-            label: teamName,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/invitations/add',
-                          '../../..',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.AddTeam,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/invitations/add',
-                          '../../..',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/invitations/add',
-                  '../..',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Invitations,
-            list: [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/invitations/add',
-                  '../../',
-                  '#invitations',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Add,
-            list: [],
-          },
-        ],
-      },
-    }),
+          ],
+          subcrumbs: [
+            {
+              label: teamName,
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllTeams,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.AddTeam,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/add`,
+                        }),
+                    },
+                  ]
+                : [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Invitations,
+              list: [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}#invitations`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Add,
+              list: [],
+            },
+          ],
+        },
+      }
+    },
   },
   {
     regex: '/projects/[0-9]+/teams/[0-9]+/environments/link[/]?$',
-    generate: ({ staticData: data, resourceName: teamName, navigate }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: resourceTypePluralToHumanReadablePlural['teams'],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
+    generate: ({
+      staticData: data,
+      resourceName: teamName,
+      projectId,
+      navigate,
+    }) => {
+      const teamId = getTeamIdFromUrl()
+
+      return {
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: resourceTypePluralToHumanReadablePlural['teams'],
+              badge: {
+                icon: true,
+                name: icon.name,
+                backgroundColor: icon.bgColor,
+              },
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams`,
+                }),
+              list: [],
             },
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/environments/link',
-                  '../../..',
-                ]) as any,
-              }),
-            list: [],
-          },
-        ],
-        subcrumbs: [
-          {
-            label: teamName,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/environments/link',
-                          '../../..',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.AddTeam,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/environments/link',
-                          '../../..',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/environments/link',
-                  '../..',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Environments,
-            list: [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/environments/link',
-                  '../../',
-                  '#environments',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Link,
-            list: [],
-          },
-        ],
-      },
-    }),
+          ],
+          subcrumbs: [
+            {
+              label: teamName,
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllTeams,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.AddTeam,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/add`,
+                        }),
+                    },
+                  ]
+                : [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Environments,
+              list: [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}#environments`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Link,
+              list: [],
+            },
+          ],
+        },
+      }
+    },
   },
   {
     regex: '/projects/[0-9]+/teams/[0-9]+/environments/[0-9]+/unlink[/]?$',
-    generate: ({ staticData: data, resourceName: teamName, navigate }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: resourceTypePluralToHumanReadablePlural['teams'],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
+    generate: ({
+      staticData: data,
+      resourceName: teamName,
+      projectId,
+      navigate,
+    }) => {
+      const teamId = getTeamIdFromUrl()
+
+      return {
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: resourceTypePluralToHumanReadablePlural['teams'],
+              badge: {
+                icon: true,
+                name: icon.name,
+                backgroundColor: icon.bgColor,
+              },
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams`,
+                }),
+              list: [],
             },
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/environments/:environmentId/unlink',
-                  '../../..',
-                ]) as any,
-              }),
-            list: [],
-          },
-        ],
-        subcrumbs: [
-          {
-            label: teamName,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/environments/:environmentId/unlink',
-                          '../../../../',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.AddTeam,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/environments/:environmentId/unlink',
-                          '../../../../',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/environments/:environmentId/unlink',
-                  '../..',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Environments,
-            list: [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/environments/:environmentId/unlink',
-                  '../../../',
-                  '#environments',
-                ]) as any,
-              }),
-          },
-          {
-            label: TeamBreadcrumbLabels.Unlink,
-            list: [],
-          },
-        ],
-      },
-    }),
+          ],
+          subcrumbs: [
+            {
+              label: teamName,
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllTeams,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.AddTeam,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/add`,
+                        }),
+                    },
+                  ]
+                : [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Environments,
+              list: [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}#environments`,
+                }),
+            },
+            {
+              label: TeamBreadcrumbLabels.Unlink,
+              list: [],
+            },
+          ],
+        },
+      }
+    },
   },
   {
     regex: '/projects/[0-9]+/teams/add[/]?$',
@@ -478,7 +452,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/teams/[0-9]+/edit[/]?$',
-    generate: ({ staticData: data, resourceName: teamName, navigate }) => ({
+    generate: ({
+      staticData: data,
+      resourceName: teamName,
+      resourceId: teamId,
+      projectId,
+      navigate,
+    }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -492,10 +472,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
             onClick: () =>
               navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/edit',
-                  '../..',
-                ]) as any,
+                to: `/projects/${projectId}/teams`,
               }),
             list: [],
           },
@@ -509,10 +486,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: () =>
                       navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/edit',
-                          '../..',
-                        ]) as any,
+                        to: `/projects/${projectId}/teams`,
                       }),
                     activeColor: getColor('purple.400'),
                   },
@@ -520,21 +494,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     label: TeamBreadcrumbLabels.AddTeam,
                     onClick: () =>
                       navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/edit',
-                          '../..',
-                          'add',
-                        ]) as any,
+                        to: `/projects/${projectId}/teams/add`,
                       }),
                   },
                 ]
               : [],
             onClick: () =>
               navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/edit',
-                  '../',
-                ]) as any,
+                to: `/projects/${projectId}/teams/${teamId}`,
               }),
           },
           {
@@ -547,7 +514,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/teams/[0-9]+/remove[/]?$',
-    generate: ({ staticData: data, resourceName: teamName, navigate }) => ({
+    generate: ({
+      staticData: data,
+      resourceName: teamName,
+      resourceId: teamId,
+      projectId,
+      navigate,
+    }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
@@ -561,10 +534,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             },
             onClick: () =>
               navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/remove',
-                  '../..',
-                ]) as any,
+                to: `/projects/${projectId}/teams`,
               }),
             list: [],
           },
@@ -578,10 +548,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     label: TeamBreadcrumbLabels.AllTeams,
                     onClick: () =>
                       navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/remove',
-                          '../../',
-                        ]) as any,
+                        to: `/projects/${projectId}/teams`,
                       }),
                     activeColor: getColor('purple.400'),
                   },
@@ -589,21 +556,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                     label: TeamBreadcrumbLabels.AddTeam,
                     onClick: () =>
                       navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/remove',
-                          '../',
-                          'add',
-                        ]) as any,
+                        to: `/projects/${projectId}/teams/add`,
                       }),
                   },
                 ]
               : [],
             onClick: () =>
               navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/remove',
-                  '../',
-                ]) as any,
+                to: `/projects/${projectId}/teams/${teamId}`,
               }),
           },
           {
@@ -620,215 +580,179 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       staticData: data,
       resourceName: teamName,
       settingNames,
+      projectId,
       navigate,
-    }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: resourceTypePluralToHumanReadablePlural['teams'],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
+    }) => {
+      const teamId = getTeamIdFromUrl()
+
+      return {
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: resourceTypePluralToHumanReadablePlural['teams'],
+              badge: {
+                icon: true,
+                name: icon.name,
+                backgroundColor: icon.bgColor,
+              },
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams`,
+                }),
+              list: [],
             },
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId',
-                  '../../..',
-                ]) as any,
-              }),
-            list: [],
+          ],
+          subcrumbs: [
+            {
+              label: teamName,
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllTeams,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.AddTeam,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/add`,
+                        }),
+                    },
+                  ]
+                : [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}`,
+                }),
+            },
+            {
+              label: settingNames['member'],
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllMembers,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/${teamId}#members`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.InviteMember,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/${teamId}/invitations/add`,
+                        }),
+                    },
+                  ]
+                : [],
+            },
+          ],
+          submenu: {
+            edit: false,
+            remove: true,
           },
-        ],
-        subcrumbs: [
-          {
-            label: teamName,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId',
-                          '../../../',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.AddTeam,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId',
-                          '../../../',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId',
-                  '../..',
-                ]) as any,
-              }),
-          },
-          {
-            label: settingNames['member'],
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllMembers,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId',
-                          '../../',
-                          '#members',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.InviteMember,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId',
-                          '../..',
-                          'invitations',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-          },
-        ],
-        submenu: {
-          edit: false,
-          remove: true,
         },
-      },
-    }),
+      }
+    },
   },
   {
     regex: '/projects/[0-9]+/teams/[0-9]+/members/[0-9]+/remove[/]?$',
     generate: ({
       staticData: data,
       resourceName: teamName,
+      resourceId: memberId,
       settingNames,
+      projectId,
       navigate,
-    }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          ...data.sharedBreadcrumbs,
-          {
-            label: resourceTypePluralToHumanReadablePlural['teams'],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
+    }) => {
+      const teamId = getTeamIdFromUrl()
+
+      return {
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: [
+            ...data.sharedBreadcrumbs,
+            {
+              label: resourceTypePluralToHumanReadablePlural['teams'],
+              badge: {
+                icon: true,
+                name: icon.name,
+                backgroundColor: icon.bgColor,
+              },
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams`,
+                }),
+              list: [],
             },
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId/remove',
-                  '../../../..',
-                ]) as any,
-              }),
-            list: [],
-          },
-        ],
-        subcrumbs: [
-          {
-            label: teamName,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllTeams,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId/remove',
-                          '../../../../',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.AddTeam,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:teamMemberId/remove',
-                          '../../../../',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId/remove',
-                  '../../..',
-                ]) as any,
-              }),
-          },
-          {
-            label: settingNames['member'],
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: TeamBreadcrumbLabels.AllMembers,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId/remove',
-                          '../../..',
-                          '#members',
-                        ]) as any,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: TeamBreadcrumbLabels.InviteMember,
-                    onClick: () =>
-                      navigate({
-                        to: joinPaths([
-                          location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId/remove',
-                          '../../..',
-                          'invitations',
-                          'add',
-                        ]) as any,
-                      }),
-                  },
-                ]
-              : [],
-            onClick: () =>
-              navigate({
-                to: joinPaths([
-                  location.pathname as '/projects/:projectId/teams/:teamId/members/:memberId/remove',
-                  '../',
-                ]) as any,
-              }),
-          },
-          {
-            label: 'Remove',
-            list: [],
-          },
-        ],
-      },
-    }),
+          ],
+          subcrumbs: [
+            {
+              label: teamName,
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllTeams,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.AddTeam,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/add`,
+                        }),
+                    },
+                  ]
+                : [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}`,
+                }),
+            },
+            {
+              label: settingNames['member'],
+              list: data.isProjectOwner
+                ? [
+                    {
+                      label: TeamBreadcrumbLabels.AllMembers,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/${teamId}#members`,
+                        }),
+                      activeColor: getColor('purple.400'),
+                    },
+                    {
+                      label: TeamBreadcrumbLabels.InviteMember,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/teams/${teamId}/invitations/add`,
+                        }),
+                    },
+                  ]
+                : [],
+              onClick: () =>
+                navigate({
+                  to: `/projects/${projectId}/teams/${teamId}/members/${memberId}`,
+                }),
+            },
+            {
+              label: 'Remove',
+              list: [],
+            },
+          ],
+        },
+      }
+    },
   },
 ] as const

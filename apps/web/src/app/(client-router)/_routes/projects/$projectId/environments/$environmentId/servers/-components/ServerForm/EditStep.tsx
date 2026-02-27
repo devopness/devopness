@@ -13,7 +13,6 @@ import { useFormValues } from 'src/hooks/useFormValues'
 import { useCredentials } from 'src/services/hooks/credentials'
 import type useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -84,7 +83,7 @@ type EditStepProps = {
 function EditStep({ server }: EditStepProps) {
   const { control, formState, register, errors, setValue } =
     useFormContext<EditStepFormData>()
-  const { environmentId } = useParams({ strict: false })
+  const { projectId, environmentId } = useParams({ strict: false })
   const { credential_id } = useFormValues<EditStepFormData>()
 
   const credentialProvider = isDefined(server)
@@ -139,12 +138,7 @@ function EditStep({ server }: EditStepProps) {
   if (credential_id?.value === 'add-credential') {
     return (
       <Redirect
-        to={joinPaths([
-          location.pathname as '/projects/:id/environments/:id/servers/:id/edit',
-          '../../..',
-          'credentials',
-          'add',
-        ])}
+        to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
       />
     )
   }

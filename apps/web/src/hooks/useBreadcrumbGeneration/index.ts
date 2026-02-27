@@ -11,8 +11,6 @@ import {
   resourceTypeHumanReadable as label,
 } from 'src/constants/resourceTypes'
 import type { RouteParams as Params } from 'src/constants/routes'
-import { paths } from 'src/constants/routes'
-import { useRoutes } from 'src/context/routes.context'
 import { comparePaths } from 'src/helpers/comparePaths'
 import {
   getResourceIdFromUrl,
@@ -269,10 +267,9 @@ function useBreadcrumbCore({
   }
 }
 
-const USER_URLS_PATHS = paths.profile['billing']
-  .summary as unknown as TypeGuardReadonlyArray<
-  (typeof paths.profile)['billing']['summary'][number]
->
+const USER_URLS_PATHS = [
+  '/profile/billing',
+] as unknown as TypeGuardReadonlyArray<'/profile/billing'>
 
 const SUBRESOURCE_MAPPER = {
   invitations: 'teams',
@@ -286,15 +283,11 @@ const SUBRESOURCE_MAPPER = {
   >
 }
 
-function useBreadcrumb(useLegacyNavigation: boolean) {
+function useBreadcrumb() {
   const navigate = useNavigate()
-  const {
-    routes: { params: legacyParams },
-  } = useRoutes()
-  const tanstackRouterParams = useTanstackRouterParams({
+  const params = useTanstackRouterParams({
     strict: false,
   }) as Params
-  const params = useLegacyNavigation ? legacyParams : tanstackRouterParams
 
   const { data: project } = useProject(
     int(params?.projectId),

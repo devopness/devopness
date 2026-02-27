@@ -3,7 +3,6 @@ import {
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
-import { joinPaths } from 'src/utils/joinPaths'
 
 import type { BreadcrumbGenerator } from '.'
 
@@ -59,10 +58,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             label: 'All organizations',
             list: [],
             link: {
-              url: joinPaths([
-                location.pathname as '^/organizations/',
-                '../',
-              ]),
+              url: '/organizations',
             },
           },
           {
@@ -75,7 +71,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '^/organizations/[0-9]+/edit[/]?$',
-    generate: ({ staticData: data, resourceName, navigate }) => ({
+    generate: ({ staticData: data, resourceName, resourceId, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
@@ -93,10 +89,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               },
             ],
             link: {
-              url: joinPaths([
-                location.pathname as '^/organizations/:projectId/edit',
-                '../',
-              ]),
+              url: `/organizations/${resourceId}`,
             },
           },
           {

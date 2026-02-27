@@ -1,4 +1,4 @@
-import { useRoutes } from 'src/context/routes.context'
+import { useParams } from '@tanstack/react-router'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import { useProjects } from 'src/services/hooks/projects'
 
@@ -25,9 +25,9 @@ function useIsInvalidProjectSlug() {
 
   const hasSlugPrefix = /^\/@[^/]+/.test(location.pathname)
 
-  const { routes } = useRoutes()
+  const params = useParams({ strict: false }) as { ownerSlug?: string }
 
-  const ownerSlug = routes.params?.ownerSlug?.replace(/^@/, '')
+  const ownerSlug = params.ownerSlug?.replace(/^@/, '')
 
   const {
     data: projects,

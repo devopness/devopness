@@ -14,7 +14,7 @@ import {
   resourceTypeHumanReadable as label,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { paths, RouteParams } from 'src/constants/routes'
+import type { RouteParams } from 'src/constants/routes'
 import { formatTextToSingular } from 'src/helpers/format'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
@@ -40,10 +40,7 @@ function VariablesSummaryTable({
   type = 'variables',
 }: VariablesSummaryTableProps) {
   const navigate = useNavigate()
-  const currentPathname = location.pathname as Exclude<
-    (typeof paths.environments.resources.details)[number],
-    `${string}/pipelines/${string}`
-  >
+  const currentPathname = location.pathname as `/${string}/${string}`
   const variableTypeHumanReadable = label[formatTextToSingular(type)]
 
   const { pagination, currentPage, setPageCount } = usePagination()

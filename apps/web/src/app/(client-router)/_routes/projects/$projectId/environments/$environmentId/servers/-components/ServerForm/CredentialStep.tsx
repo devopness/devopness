@@ -18,7 +18,6 @@ import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useCredential, useCredentials } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -40,7 +39,7 @@ type CredentialStepFormData = {
 function CredentialStep() {
   const urlSearchParams = new URL(location.href).searchParams
   const credentialId = int(urlSearchParams.get('credential-id'))
-  const { environmentId } = useParams({ strict: false })
+  const { projectId, environmentId } = useParams({ strict: false })
 
   const {
     formState,
@@ -176,12 +175,7 @@ function CredentialStep() {
   if (credential_id?.value === 'add-credential') {
     return (
       <Redirect
-        to={joinPaths([
-          location.pathname as '/projects/:id/environments/:id/applications/add',
-          '../..',
-          'credentials',
-          'add',
-        ])}
+        to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
       />
     )
   }

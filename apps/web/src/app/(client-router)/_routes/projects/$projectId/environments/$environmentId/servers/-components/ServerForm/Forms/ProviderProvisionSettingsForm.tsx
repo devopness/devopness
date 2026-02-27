@@ -24,7 +24,6 @@ import { useNetworks } from 'src/services/hooks/network/networkList'
 import { useStaticCloudProviderServiceInstances } from 'src/services/hooks/static/cloudProviderServicesInstances'
 import { useSubnets } from 'src/services/hooks/subnet/subnetList'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -73,7 +72,7 @@ function ProviderProvisionSettingsForm() {
     subnet,
   } = useFormValues<FormData>()
   const providerName = credentialProvider?.value
-  const { environmentId } = useParams({ strict: false })
+  const { projectId, environmentId } = useParams({ strict: false })
 
   const { credentialCloudService } = useCredentialSettings({
     environmentId: int(environmentId),
@@ -234,12 +233,7 @@ function ProviderProvisionSettingsForm() {
   if (network?.value === 'add-network') {
     return (
       <Redirect
-        to={joinPaths([
-          location.pathname as '/projects/:id/environments/:id/servers/add',
-          '../..',
-          'networks',
-          'add',
-        ])}
+        to={`/projects/${projectId}/environments/${environmentId}/networks/add`}
       />
     )
   }
@@ -247,14 +241,7 @@ function ProviderProvisionSettingsForm() {
   if (subnet?.value === 'add-subnet') {
     return (
       <Redirect
-        to={joinPaths([
-          location.pathname as '/projects/:id/environments/:id/servers/add',
-          '../..',
-          'networks',
-          String(network?.value.id) as ':networkId',
-          'subnets',
-          'add',
-        ])}
+        to={`/projects/${projectId}/environments/${environmentId}/networks/${network?.value.id}/subnets/add`}
       />
     )
   }

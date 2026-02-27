@@ -93,10 +93,9 @@ function ConfirmationStep({
                 rules={{
                   required: true,
                 }}
-                render={({ ref, ...field }) => (
+                render={({ ref: _ref, ...field }) => (
                   <CheckBox
                     {...field}
-                    ref={ref}
                     checked={field.value}
                     onChange={(e) => field.onChange(e.target.checked)}
                     hasError={errors[confirmCheckboxInputKey]}

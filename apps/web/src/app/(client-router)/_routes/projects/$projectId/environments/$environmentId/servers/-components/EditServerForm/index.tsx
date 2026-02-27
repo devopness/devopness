@@ -29,7 +29,6 @@ import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useCredentials } from 'src/services/hooks/credentials'
 import useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -95,10 +94,11 @@ interface EditStepFormData {
 
 type EditStepProps = {
   server: ReturnType<typeof useServer>['data']
+  projectId: string | number
   environmentId: string | number
 }
 
-function EditStep({ server, environmentId }: EditStepProps) {
+function EditStep({ server, projectId, environmentId }: EditStepProps) {
   const { control, formState, register, setValue } =
     useFormContext<EditStepFormData>()
   const { credential_id } = useFormValues<EditStepFormData>()
@@ -139,28 +139,29 @@ function EditStep({ server, environmentId }: EditStepProps) {
     credentialProvider,
   ].filter(isDefined)
 
-  if (
-    isDefined(credentialProvider) &&
-    formValues.credential_provider?.value !== credentialProvider.value
-  ) {
-    setValue('credential_provider', credentialProvider)
-  }
-
   useEffect(() => {
     register('credential_provider')
   }, [
     register,
   ])
 
+  useEffect(() => {
+    if (
+      isDefined(credentialProvider) &&
+      formValues.credential_provider?.value !== credentialProvider.value
+    ) {
+      setValue('credential_provider', credentialProvider)
+    }
+  }, [
+    credentialProvider,
+    formValues.credential_provider?.value,
+    setValue,
+  ])
+
   if (credential_id?.value === 'add-credential') {
     return (
       <Redirect
-        to={joinPaths([
-          location.pathname as '/projects/:id/environments/:id/servers/:id/edit',
-          '../../..',
-          'credentials',
-          'add',
-        ])}
+        to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
       />
     )
   }
@@ -407,6 +408,7 @@ function EditServerForm({
       component: (
         <EditStep
           server={serverData}
+          projectId={projectId}
           environmentId={environmentId}
         />
       ),

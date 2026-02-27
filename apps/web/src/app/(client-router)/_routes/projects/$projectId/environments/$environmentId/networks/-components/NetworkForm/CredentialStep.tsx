@@ -122,12 +122,18 @@ function CredentialStep({
     register,
   ])
 
-  if (
-    isDefined(networkProviderOptions.at(0)) &&
-    credentialProvider?.value !== networkProviderOptions.at(0)?.value
-  ) {
-    setValue('credential_provider', networkProviderOptions.at(0))
-  }
+  useEffect(() => {
+    if (
+      isDefined(networkProviderOptions.at(0)) &&
+      credentialProvider?.value !== networkProviderOptions.at(0)?.value
+    ) {
+      setValue('credential_provider', networkProviderOptions.at(0))
+    }
+  }, [
+    networkProviderOptions,
+    credentialProvider?.value,
+    setValue,
+  ])
 
   if (credential?.value === 'add-credential') {
     return (

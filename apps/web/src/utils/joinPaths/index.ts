@@ -152,11 +152,19 @@ function joinPaths<
   Segment extends ValidPathSegment | `${string}/${string}`,
   const Paths extends Array<Segment>,
 >(paths: Paths): PrettifyPath<FullPath<Paths>> {
-  return (paths as string[])
-    .join('/')
-    .replace(/\/+/g, '/') // Replace multiple slashes with a single slash
-    .replace('/#', '#')
-    .replace('/?', '?') as PrettifyPath<FullPath<Paths>>
+  let result = (paths as string[]).join('/').replace(/\/+/g, '/') // Replace multiple slashes with a single slash
+
+  // Resolve '../' segments at runtime to match the type-level ReducePath behavior
+  while (result.includes('/../')) {
+    result = result.replace(/\/[^/]+\/\.\.\//g, '/')
+  }
+
+  // Remove trailing '/.' left by '../' resolution
+  result = result.replace(/\/\.$/, '')
+
+  return result.replace('/#', '#').replace('/?', '?') as PrettifyPath<
+    FullPath<Paths>
+  >
 }
 
 export type { ValidPathSegment }
