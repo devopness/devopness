@@ -1,6 +1,6 @@
 import { Button } from '@devopness/ui-react'
+import { useNavigate } from '@tanstack/react-router'
 import iconLoader from 'src/helpers/iconLoader'
-import useLocation from 'src/hooks/useLocation'
 
 import Avatar from '../../router/wrappers/RouterNavigate/Avatar'
 import type { BreadCrumbOption } from '../BreadCrumbs'
@@ -12,7 +12,7 @@ type HeaderProps = {
 }
 
 export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
-  const { navigate } = useLocation()
+  const navigate = useNavigate()
   const validatedColor = colorTheme === '#dfe6ff' ? 'black' : colorTheme
 
   // Fallback values
@@ -34,7 +34,7 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
         noMargin
         noIconMargin
         noPadding
-        onClick={() => navigate('../')}
+        onClick={() => navigate({ to: '..' })}
         color={validatedColor}
       />
       <ContainerTitle>

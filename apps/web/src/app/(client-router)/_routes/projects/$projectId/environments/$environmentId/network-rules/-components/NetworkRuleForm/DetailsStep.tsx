@@ -149,6 +149,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             )}
             key="direction"
             name="direction"
+            defaultValue={null}
             rules={{
               required: true,
             }}
@@ -172,6 +173,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             )}
             key="protocol"
             name="protocol"
+            defaultValue={null}
             rules={{
               required: true,
             }}
@@ -190,9 +192,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             key="cidr_block"
             name="cidr_block"
             placeholder="10.108.0.0/20"
-            ref={register({
-              required: true,
-            })}
+            required
             minCidrSuffix={0}
             maxCidrSuffix={32}
             defaultValue={networkRule?.cidr_block}

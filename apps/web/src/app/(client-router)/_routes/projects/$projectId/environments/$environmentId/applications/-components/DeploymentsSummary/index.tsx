@@ -38,17 +38,8 @@ function DeploymentsSummary() {
     setTableData,
   ] = useState<DeploymentData[]>([])
   const navigate = useNavigate()
-  const tanStackNavigate = navigate
 
-  const { pagination, currentPage, setPageCount } = usePagination({
-    useTanStackRouter: true,
-    tanStackNavigate: (options) => {
-      tanStackNavigate({
-        to: options.to,
-        search: options.search,
-      })
-    },
-  })
+  const { pagination, currentPage, setPageCount } = usePagination()
 
   const {
     pageCount,

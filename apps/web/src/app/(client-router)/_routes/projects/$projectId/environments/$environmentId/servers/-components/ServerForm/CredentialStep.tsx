@@ -265,6 +265,7 @@ function CredentialStep() {
         key="credential_id"
         name="credential_id"
         placeholder="Select..."
+        defaultValue={null}
         rules={{
           required:
             credential_provider?.value !==

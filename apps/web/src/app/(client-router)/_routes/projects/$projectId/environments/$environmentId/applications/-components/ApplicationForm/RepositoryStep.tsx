@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Button, Input } from '@devopness/ui-react'
-import { Redirect } from '@reach/router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -8,7 +7,6 @@ import { Label, Loading, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
@@ -20,7 +18,7 @@ import { useRepositoriesByCredential } from 'src/services/hooks/repositoriesBySo
 import { useRepository } from 'src/services/hooks/repository'
 import { useStaticCredential } from 'src/services/hooks/static/credentials'
 import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
+import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
@@ -39,6 +37,7 @@ type RepositoryStepFormData = {
 
 type RepositoryStepPageProps = {
   application: ReturnType<typeof useApplication>['data']
+  projectId: number
   environmentId: number | string
 }
 
@@ -51,6 +50,7 @@ function validateRepositoryFormat(field: { label: string }) {
 
 function RepositoryStep({
   application,
+  projectId,
   environmentId,
 }: RepositoryStepPageProps) {
   const urlSearchParams = new URL(location.href).searchParams
@@ -154,15 +154,22 @@ function RepositoryStep({
       currentSourceProviderRepositories,
     ]
   )
-  const applicationProviderOptions = [
-    credential ?? application?.credential,
-  ]
-    .filter(isDefined)
-    .map(({ provider }) => ({
-      label: provider.code_human_readable,
-      value: provider.code,
-      icon: provider.code,
-    }))
+  const applicationProviderOptions = useMemo(
+    () =>
+      [
+        credential ?? application?.credential,
+      ]
+        .filter(isDefined)
+        .map(({ provider }) => ({
+          label: provider.code_human_readable,
+          value: provider.code,
+          icon: provider.code,
+        })),
+    [
+      credential,
+      application?.credential,
+    ]
+  )
 
   const sourceProviderOptions = useMemo(() => {
     const userSourceProviders = staticCredentials?.supported_providers.filter(
@@ -233,33 +240,25 @@ function RepositoryStep({
     register,
   ])
 
-  if (
-    isDefined(application) &&
-    !isDefined(formValues.credential_provider) &&
-    applicationProviderOptions.length === 1
-  ) {
-    setValue('credential_provider', applicationProviderOptions[0])
-  }
+  useEffect(() => {
+    if (
+      isDefined(application) &&
+      !isDefined(formValues.credential_provider) &&
+      applicationProviderOptions.length === 1
+    ) {
+      setValue('credential_provider', applicationProviderOptions[0])
+    }
+  }, [
+    application,
+    formValues.credential_provider,
+    applicationProviderOptions,
+    setValue,
+  ])
 
   if (formValues.credential_id?.value === 'add-credential') {
     return (
       <Redirect
-        noThrow
-        to={
-          isDefined(application)
-            ? joinPaths([
-                location.pathname as '/projects/:id/environments/:id/applications/:id/edit',
-                '../../..',
-                'credentials',
-                'add',
-              ])
-            : joinPaths([
-                location.pathname as '/projects/:id/environments/:id/applications/add',
-                '../..',
-                'credentials',
-                'add',
-              ])
-        }
+        to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
       />
     )
   }

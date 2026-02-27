@@ -2,8 +2,16 @@ import '@testing-library/jest-dom'
 
 import failOnConsole from 'jest-fail-on-console'
 
-import { mockHistory } from './custom-render'
 import server from './msw/server'
+
+// Mock TanStack Router's useNavigate to avoid "useRouter must be used inside
+// a <RouterProvider>" warning in hook tests that indirectly call useNavigate
+// (e.g. via useHandleApiMutate). No test files directly import from
+// @tanstack/react-router, so this is safe.
+jest.mock('@tanstack/react-router', () => ({
+  ...jest.requireActual('@tanstack/react-router'),
+  useNavigate: () => jest.fn(),
+}))
 
 // Fail tests on console.error (including React warnings like act() and findDOMNode)
 failOnConsole({
@@ -19,9 +27,6 @@ beforeAll(() => server.listen())
 // Reset any request handlers that we may add during the tests,
 // so they don't affect other tests.
 afterEach(() => {
-  // reset history
-  mockHistory.location.pathname = '/'
-
   server.resetHandlers()
 })
 // Clean up after the tests are finished.

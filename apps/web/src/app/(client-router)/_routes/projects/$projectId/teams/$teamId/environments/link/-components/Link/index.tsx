@@ -7,7 +7,6 @@ import { Button, Container, Text } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError, { parseApiError } from 'src/hooks/useFormError'
-import useLocation from 'src/hooks/useLocation'
 import { useEnvironments } from 'src/services/hooks/environments'
 import { useRoles } from 'src/services/hooks/roles'
 import { useTeamMemberships } from 'src/services/hooks/teams'
@@ -43,8 +42,6 @@ function LinkTeamToEnvironment() {
   const environmentLinkPath =
     '/projects/$projectId/teams/$teamId/environments/link/'
   const tanstackNavigate = useNavigate({ from: environmentLinkPath })
-  // TODO: keep this navigate function to handle paths that are not migrated
-  const { navigate } = useLocation()
   const { projectId, teamId } = useParams({ from: environmentLinkPath })
   const { triggerNotification, notifyError } = useNotifications()
 

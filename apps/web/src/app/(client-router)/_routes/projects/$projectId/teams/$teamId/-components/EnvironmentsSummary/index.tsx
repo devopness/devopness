@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { navigate } from '@reach/router'
-import { useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -13,6 +12,7 @@ import { EmptyEnvironmentsPage } from './EmptyPage'
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
 function EnvironmentsSummary() {
+  const navigate = useNavigate()
   const { teamId, projectId } = useParams({
     from: '/projects/$projectId/teams/$teamId/',
   })
@@ -99,12 +99,14 @@ function EnvironmentsSummary() {
       schema={environmentsSchema}
       navigateCallback={(action, row) => {
         if (action === 'unlink') {
-          navigate(
-            `/projects/${projectId}/teams/${teamId}/environments/${row.id}/unlink`
-          )
+          navigate({
+            to: `/projects/${projectId}/teams/${teamId}/environments/${row.id}/unlink`,
+          })
         }
         if (action === 'link') {
-          navigate(`/projects/${projectId}/teams/${teamId}/environments/link`)
+          navigate({
+            to: `/projects/${projectId}/teams/${teamId}/environments/link`,
+          })
         }
       }}
       actions={{

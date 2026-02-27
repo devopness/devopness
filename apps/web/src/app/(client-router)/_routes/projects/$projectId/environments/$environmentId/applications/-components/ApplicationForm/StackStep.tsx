@@ -221,6 +221,7 @@ function StackStep({ application }: StackStepPageProps) {
         )}
         key="programming_language"
         name="programming_language"
+        defaultValue={null}
         rules={{
           required: true,
         }}
@@ -253,7 +254,7 @@ function StackStep({ application }: StackStepPageProps) {
         rules={{
           required: true,
         }}
-        defaultValue={engineVersionOptions.at(0)}
+        defaultValue={engineVersionOptions.at(0) ?? null}
       />
     </>
   )

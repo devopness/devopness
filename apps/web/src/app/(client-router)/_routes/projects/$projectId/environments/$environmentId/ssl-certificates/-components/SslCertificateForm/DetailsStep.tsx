@@ -6,7 +6,6 @@ import type { OptionProps } from 'src/components/Forms'
 import { Label, Select, Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
-import useLocation from 'src/hooks/useLocation'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
@@ -38,10 +37,9 @@ type DetailsStepProps = {
 }
 
 function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
-  const { location } = useLocation()
   const { formState, control, setValue } = useFormContext<DetailsStepFormData>()
   const virtualHostId = int(
-    new URL(location.href).searchParams.get('virtual-host-id')
+    new URL(window.location.href).searchParams.get('virtual-host-id')
   )
   const [
     isVirtualHostReadOnly,

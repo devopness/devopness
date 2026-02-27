@@ -153,6 +153,7 @@ function useBreadcrumbCore({
         'billings',
       ].includes(resourceTypePlural!) || isProjectOwner,
     pathname: currentPathname,
+    navigate,
   })
 
   const resourceTypeFromUrlMapped =

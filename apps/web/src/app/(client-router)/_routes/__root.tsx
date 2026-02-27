@@ -8,9 +8,9 @@ import {
   useLocation,
   useMatches,
 } from '@tanstack/react-router'
-import ReachRouter from 'src/app/components/Router'
 import { setRedirectPathCookie } from 'src/helpers/redirectPath'
 import SWRConfigProvider from 'src/providers/swrConfig.provider'
+import { BannerNotFoundContent } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import { useAuth } from 'src/services/clerk/auth'
 
@@ -38,6 +38,7 @@ function AuthGuard({ children }: { children: ReactNode }) {
 
 export const Route = createRootRoute({
   component: RootComponent,
+  notFoundComponent: () => <BannerNotFoundContent />,
 })
 
 function RootComponent() {
@@ -78,7 +79,24 @@ function RootComponent() {
     )
   }
 
-  // If no child route is matched, fall back to the legacy router and render its content
-  // as a catch-all route.
-  return <ReachRouter />
+  // Redirect root path to projects
+  if (pathname === '/') {
+    return (
+      <Navigate
+        to={'/projects' as any}
+        replace
+      />
+    )
+  }
+
+  // No child route matched — show not-found within the private layout
+  return (
+    <SWRConfigProvider>
+      <AuthGuard>
+        <PrivatePage useLegacyNavigation={false}>
+          <BannerNotFoundContent />
+        </PrivatePage>
+      </AuthGuard>
+    </SWRConfigProvider>
+  )
 }

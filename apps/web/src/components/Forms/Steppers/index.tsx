@@ -62,15 +62,15 @@ interface StepFormProps<T extends FieldValues> {
   /**
    * This property is used to receive the list of steps in the form.
    */
-  steppersData: StepperDataProps<T>[]
+  steppersData?: StepperDataProps<T>[]
   /**
    * This method is used for the submission of the form.
    */
-  onSubmit: (formData: UnpackNestedValue<T>) => void
+  onSubmit?: (formData: UnpackNestedValue<T>) => void
   /**
    * This method is used to cancel the form.
    */
-  onCancel: () => void
+  onCancel?: () => void
   /**
    * This property is used to disable the `Next` button.
    */
@@ -91,11 +91,11 @@ interface StepFormProps<T extends FieldValues> {
    * This property informs the component that the form has been submitted,
    * and blocks the buttons to prevent any user action during the process.
    */
-  submitting: boolean
+  submitting?: boolean
   /**
    * This property receives the error object returned by the Devopness SDK.
    */
-  error: SdkExceptions.ErrorResponseData | null
+  error?: SdkExceptions.ErrorResponseData | null
   /**
    * This property receives the success object returned by the Devopness SDK.
    */
@@ -157,23 +157,23 @@ function FormActionButton(props: Omit<ButtonProps, 'noMargin'>) {
 }
 
 function StepForm<T extends FieldValues>({
-  steppersData,
+  steppersData = [],
   onSubmit,
-  onCancel,
-  disabledNext,
-  disabledConfirm,
-  disabledCancel,
+  onCancel = () => {},
+  disabledNext = false,
+  disabledConfirm = false,
+  disabledCancel = false,
   hiddenCancelButton,
-  submitting,
+  submitting = false,
   useFormMethods,
-  error,
-  success,
+  error = null,
+  success = null,
   externalStepValidation,
-  waitingMode,
+  waitingMode = false,
   forwardButton,
   confirmButton: confirmButtonParam,
   updateCurrentStep,
-  trackEvents,
+  trackEvents = true,
 }: StepFormProps<T>): JSX.Element {
   const isSingleStep = steppersData.length === 1
   /** Step controls */
@@ -281,7 +281,7 @@ function StepForm<T extends FieldValues>({
 
   const onSubmitValidate: SubmitHandler<T> = (data: UnpackNestedValue<T>) => {
     const submit = () => {
-      onSubmit(data)
+      onSubmit?.(data)
       if (trackEvents) {
         Analytics.trackActionEvent('Form Submitted', {
           page_title: document.title,
@@ -545,20 +545,6 @@ function StepForm<T extends FieldValues>({
       </form>
     </StepperContainer>
   )
-}
-
-StepForm.defaultProps = {
-  steppersData: [],
-  onSubmit: () => {},
-  onCancel: () => {},
-  disabledNext: false,
-  disabledConfirm: false,
-  disabledCancel: false,
-  submitting: false,
-  waitingMode: false,
-  error: null,
-  success: null,
-  trackEvents: true,
 }
 
 export { FormActionButton }

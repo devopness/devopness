@@ -1,4 +1,5 @@
 import path from 'path'
+import type { NavigateFn } from '@tanstack/react-router'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -8,7 +9,6 @@ import {
   getCrumbConfigurationOption,
   getLinkedResourceLabel,
   getResourceTypeToBeLinked,
-  navigateTo,
   navigationModuleOptions,
 } from '.'
 
@@ -20,7 +20,8 @@ const buildNetworksBreadcrumbs = (
   >,
   navigateBasePath: string,
   projectId: string,
-  environmentId: string
+  environmentId: string,
+  navigate: NavigateFn
 ) => [
   ...sharedBreadcrumbs,
   {
@@ -31,67 +32,76 @@ const buildNetworksBreadcrumbs = (
       backgroundColor: getColor('cyan.300'),
       size: 20,
     },
-    onClick: navigateTo(navigateBasePath),
-    list: navigationModuleOptions(projectId, environmentId),
+    onClick: () => navigate({ to: navigateBasePath }),
+    list: navigationModuleOptions(projectId, environmentId, navigate),
   },
 ]
 
-const getNetworkDropdownOptions = (navigateBasePath: string) => [
+const getNetworkDropdownOptions = (
+  navigateBasePath: string,
+  navigate: NavigateFn
+) => [
   {
     label: 'All networks',
-    onClick: navigateTo(navigateBasePath),
+    onClick: () => navigate({ to: navigateBasePath }),
   },
   {
     label: 'Add network',
-    onClick: navigateTo(path.join(navigateBasePath, 'add')),
+    onClick: () => navigate({ to: path.join(navigateBasePath, 'add') }),
   },
 ]
 
 const getSubnetDropdownOptions = (
   navigateBasePath: string,
-  networkId: string
+  networkId: string,
+  navigate: NavigateFn
 ) => [
   {
     label: 'All subnets',
-    onClick: navigateTo(path.join(navigateBasePath, networkId, '#subnets')),
+    onClick: () =>
+      navigate({ to: path.join(navigateBasePath, networkId, '#subnets') }),
   },
   {
     label: 'Add subnet',
-    onClick: navigateTo(
-      path.join(navigateBasePath, networkId, 'subnets', 'add')
-    ),
+    onClick: () =>
+      navigate({
+        to: path.join(navigateBasePath, networkId, 'subnets', 'add'),
+      }),
   },
 ]
 
 const getPipelineDropdownOptions = (
   navigateBasePath: string,
   networkId: string,
-  subnetId: string
+  subnetId: string,
+  navigate: NavigateFn
 ) => [
   {
     label: 'All Pipelines',
-    onClick: navigateTo(
-      joinPaths([
-        navigateBasePath as '/projects/:projectId/environments/:environmentId/networks',
-        networkId as ':networkId',
-        'subnets',
-        subnetId as ':subnetId',
-        '#pipelines',
-      ])
-    ),
+    onClick: () =>
+      navigate({
+        to: joinPaths([
+          navigateBasePath as '/projects/:projectId/environments/:environmentId/networks',
+          networkId as ':networkId',
+          'subnets',
+          subnetId as ':subnetId',
+          '#pipelines',
+        ]) as any,
+      }),
   },
   {
     label: 'Add Pipeline',
-    onClick: navigateTo(
-      path.join(
-        navigateBasePath,
-        networkId,
-        'subnets',
-        subnetId,
-        'pipelines',
-        'add'
-      )
-    ),
+    onClick: () =>
+      navigate({
+        to: path.join(
+          navigateBasePath,
+          networkId,
+          'subnets',
+          subnetId,
+          'pipelines',
+          'add'
+        ),
+      }),
   },
 ]
 
@@ -103,6 +113,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -115,12 +126,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
@@ -146,6 +158,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -158,12 +171,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
@@ -192,6 +206,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -205,19 +220,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -244,6 +264,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -256,12 +277,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
@@ -290,6 +312,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -303,19 +326,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -342,6 +370,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -355,19 +384,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -407,6 +441,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -421,19 +456,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -458,7 +498,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: getPipelineDropdownOptions(
                 navigateBasePath,
                 networkId,
-                subnetId
+                subnetId,
+                navigate
               ),
             },
             {
@@ -478,6 +519,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -492,19 +534,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -519,7 +566,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: getPipelineDropdownOptions(
                 navigateBasePath,
                 networkId,
-                subnetId
+                subnetId,
+                navigate
               ),
               link: {
                 url: path.join(
@@ -549,6 +597,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -564,19 +613,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -591,7 +645,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: getPipelineDropdownOptions(
                 navigateBasePath,
                 networkId,
-                subnetId
+                subnetId,
+                navigate
               ),
               link: {
                 url: path.join(
@@ -609,32 +664,34 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: [
                 {
                   label: 'All ' + label.steps,
-                  onClick: navigateTo(
-                    joinPaths([
-                      navigateBasePath as '/projects/:projectId/environments/:environmentId/networks',
-                      networkId as ':networkId',
-                      'subnets',
-                      subnetId as ':subnetId',
-                      'pipelines',
-                      pipelineId as ':pipelineId',
-                      '#steps',
-                    ])
-                  ),
+                  onClick: () =>
+                    navigate({
+                      to: joinPaths([
+                        navigateBasePath as '/projects/:projectId/environments/:environmentId/networks',
+                        networkId as ':networkId',
+                        'subnets',
+                        subnetId as ':subnetId',
+                        'pipelines',
+                        pipelineId as ':pipelineId',
+                        '#steps',
+                      ]) as any,
+                    }),
                 },
                 {
                   label: 'Add ' + label.step,
-                  onClick: navigateTo(
-                    path.join(
-                      navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines',
-                      pipelineId,
-                      'steps',
-                      'add'
-                    )
-                  ),
+                  onClick: () =>
+                    navigate({
+                      to: path.join(
+                        navigateBasePath,
+                        networkId,
+                        'subnets',
+                        subnetId,
+                        'pipelines',
+                        pipelineId,
+                        'steps',
+                        'add'
+                      ),
+                    }),
                 },
               ],
               link: {
@@ -667,6 +724,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -682,19 +740,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -709,7 +772,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: getPipelineDropdownOptions(
                 navigateBasePath,
                 networkId,
-                subnetId
+                subnetId,
+                navigate
               ),
               link: {
                 url: path.join(
@@ -727,32 +791,34 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: [
                 {
                   label: 'All ' + label.steps,
-                  onClick: navigateTo(
-                    joinPaths([
-                      navigateBasePath as '/projects/:projectId/environments/:environmentId/networks',
-                      networkId as ':networkId',
-                      'subnets',
-                      subnetId as ':subnetId',
-                      'pipelines',
-                      pipelineId as ':pipelineId',
-                      '#steps',
-                    ])
-                  ),
+                  onClick: () =>
+                    navigate({
+                      to: joinPaths([
+                        navigateBasePath as '/projects/:projectId/environments/:environmentId/networks',
+                        networkId as ':networkId',
+                        'subnets',
+                        subnetId as ':subnetId',
+                        'pipelines',
+                        pipelineId as ':pipelineId',
+                        '#steps',
+                      ]) as any,
+                    }),
                 },
                 {
                   label: 'Add ' + label.step,
-                  onClick: navigateTo(
-                    path.join(
-                      navigateBasePath,
-                      networkId,
-                      'subnets',
-                      subnetId,
-                      'pipelines',
-                      pipelineId,
-                      'steps',
-                      'add'
-                    )
-                  ),
+                  onClick: () =>
+                    navigate({
+                      to: path.join(
+                        navigateBasePath,
+                        networkId,
+                        'subnets',
+                        subnetId,
+                        'pipelines',
+                        pipelineId,
+                        'steps',
+                        'add'
+                      ),
+                    }),
                 },
               ],
               link: {
@@ -785,6 +851,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -799,19 +866,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -826,7 +898,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: getPipelineDropdownOptions(
                 navigateBasePath,
                 networkId,
-                subnetId
+                subnetId,
+                navigate
               ),
               link: {
                 url: path.join(
@@ -871,6 +944,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -885,19 +959,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -912,7 +991,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: getPipelineDropdownOptions(
                 navigateBasePath,
                 networkId,
-                subnetId
+                subnetId,
+                navigate
               ),
               link: {
                 url: path.join(
@@ -947,6 +1027,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -960,19 +1041,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -987,7 +1073,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: getPipelineDropdownOptions(
                 navigateBasePath,
                 networkId,
-                subnetId
+                subnetId,
+                navigate
               ),
             },
           ],
@@ -1009,6 +1096,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -1022,19 +1110,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -1072,6 +1165,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -1085,19 +1179,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,
@@ -1137,6 +1236,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       projectId,
       environmentId,
       settingNames,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -1149,19 +1249,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
             },
           ],
           submenu: {
@@ -1183,6 +1288,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       environmentId,
       settingNames,
       resourceOperation,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('networks')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/networks`
@@ -1196,19 +1302,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             data.sharedBreadcrumbs,
             navigateBasePath,
             projectId,
-            environmentId
+            environmentId,
+            navigate
           ),
           subcrumbs: [
             {
               label: settingNames.network,
-              list: getNetworkDropdownOptions(navigateBasePath),
+              list: getNetworkDropdownOptions(navigateBasePath, navigate),
               link: {
                 url: path.join(navigateBasePath, networkId),
               },
             },
             {
               label: settingNames.subnet,
-              list: getSubnetDropdownOptions(navigateBasePath, networkId),
+              list: getSubnetDropdownOptions(
+                navigateBasePath,
+                networkId,
+                navigate
+              ),
               link: {
                 url: path.join(
                   navigateBasePath,

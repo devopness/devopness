@@ -45,12 +45,18 @@ function CredentialStep({ provider, credentialOptions }: CredentialStep) {
     register,
   ])
 
-  if (
-    isDefined(provider) &&
-    formValues.credential_provider?.value !== provider.value
-  ) {
-    setValue('credential_provider', provider)
-  }
+  useEffect(() => {
+    if (
+      isDefined(provider) &&
+      formValues.credential_provider?.value !== provider.value
+    ) {
+      setValue('credential_provider', provider)
+    }
+  }, [
+    provider?.value,
+    formValues.credential_provider?.value,
+    setValue,
+  ])
 
   return (
     <>
@@ -79,12 +85,13 @@ function CredentialStep({ provider, credentialOptions }: CredentialStep) {
       <Label value={label.credential} />
       <Controller
         control={control}
-        render={({ ref, ...controllerProps }) => (
+        render={({ ref, value, ...controllerProps }) => (
           <Select
             inputref={ref}
             options={credentialOptions}
             error={formState.errors?.credential}
             readOnly
+            value={value ?? null}
             {...controllerProps}
           />
         )}

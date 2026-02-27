@@ -50,13 +50,12 @@ const config: StorybookConfig = {
             __dirname,
             '../src/services/hooks/static/index.ts'
           ),
-          // Mock Next.js and Reach Router for Storybook. See .storybook/mocks/README.md for more details.
+          // Mock Next.js for Storybook. See .storybook/mocks/README.md for more details.
           'next/navigation': path.resolve(
             __dirname,
             './mocks/next-navigation.ts'
           ),
           'next/link': path.resolve(__dirname, './mocks/next-link.tsx'),
-          '@reach/router': path.resolve(__dirname, './mocks/reach-router.tsx'),
         },
       },
       define: {

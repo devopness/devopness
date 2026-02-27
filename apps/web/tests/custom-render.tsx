@@ -1,9 +1,4 @@
 import React from 'react'
-import {
-  createHistory,
-  createMemorySource,
-  LocationProvider,
-} from '@reach/router'
 import type { RenderOptions } from '@testing-library/react'
 import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -15,7 +10,6 @@ import { IconContainer } from 'src/hooks/notification/styled'
 function AllTheProviders({ children }: { children: React.ReactNode }) {
   return (
     <ContextProviders>
-      {/* Provedor global que inclui todos os seus contextos */}
       <SnackbarProvider
         maxSnack={3}
         style={{
@@ -38,7 +32,6 @@ function AllTheProviders({ children }: { children: React.ReactNode }) {
   )
 }
 
-// A função foi renomeada e ajustada para usar o novo provedor
 function ContextProvidersWrapper({ children }: { children: React.ReactNode }) {
   return <ContextProviders>{children}</ContextProviders>
 }
@@ -58,27 +51,6 @@ const customRender = (
   }
 }
 
-const mockHistory = createHistory(createMemorySource('/'))
-const renderWithRouter = (ui: React.ReactElement) => {
-  const user = userEvent.setup()
-
-  const Wrapper = ({ children }: { children: React.ReactElement }) => (
-    <LocationProvider history={mockHistory}>
-      <AllTheProviders>{children}</AllTheProviders>
-    </LocationProvider>
-  )
-  return {
-    ...render(<Wrapper>{ui}</Wrapper>),
-    history: mockHistory,
-    user,
-  }
-}
-
 export * from '@testing-library/react'
 
-export {
-  ContextProvidersWrapper,
-  mockHistory,
-  customRender as render,
-  renderWithRouter,
-}
+export { ContextProvidersWrapper, customRender as render }

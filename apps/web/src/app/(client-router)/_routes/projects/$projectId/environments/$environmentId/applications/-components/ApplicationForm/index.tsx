@@ -139,6 +139,7 @@ function ApplicationForm({
       component: (
         <RepositoryStep
           application={application}
+          projectId={projectId}
           environmentId={environmentId}
         />
       ),

@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { HLocation } from '@reach/router'
-import useLocation from 'src/hooks/useLocation'
-
-type UrlParamProps = HLocation<{ search: string } | null | undefined>
+import { useNavigate } from '@tanstack/react-router'
 
 const getUrlParam = (param: string) => {
   // TEMPORARY WORKAROUND: Use window.location.search directly during migration.
@@ -31,25 +28,6 @@ const getPathNameWithoutTheLastSlash = (path: string) => path.replace(/\/$/, '')
 
 export interface UsePaginationProps {
   ignoreUrlParams?: boolean
-  /**
-   * Set to true if using TanStack Router's navigate function.
-   * This ensures proper URL updates with search params.
-   *
-   * TEMPORARY: During migration, TanStack Router routes should set this to true.
-   * TODO (Phase 5C): Remove this parameter once Reach Router is fully removed.
-   */
-  useTanStackRouter?: boolean
-  /**
-   * Optional TanStack Router navigate function.
-   * REQUIRED when useTanStackRouter is true.
-   *
-   * TEMPORARY: During migration, TanStack Router routes should pass their navigate function.
-   * TODO (Phase 5C): Remove this parameter once Reach Router is fully removed.
-   */
-  tanStackNavigate?: (options: {
-    to: string
-    search?: Record<string, number>
-  }) => void
 }
 
 /**
@@ -68,29 +46,20 @@ export const usePagination = (props?: UsePaginationProps) => {
     pageCount,
     setPageCount,
   ] = useState<number | null>(null)
-  const reachRouterLocation = useLocation()
-  const useTanStackRouter = props?.useTanStackRouter ?? false
-  const tanStackNavigate = props?.tanStackNavigate
+  const tanStackNavigate = useNavigate()
 
-  // Wrapper to handle both Reach Router (string) and TanStack Router (object) signatures
   const navigate = (path: string) => {
-    if (useTanStackRouter && tanStackNavigate) {
-      // TanStack Router: Split path and query string, convert page to number
-      const [
-        pathname,
-        search,
-      ] = path.split('?')
-      const searchParams = search ? new URLSearchParams(search) : undefined
-      const searchObject = searchParams
-        ? {
-            page: parseInt(searchParams.get('page') || '1', 10),
-          }
-        : undefined
-      tanStackNavigate({ to: pathname, search: searchObject })
-    } else {
-      // Reach Router: Use string path directly
-      reachRouterLocation.navigate(path)
-    }
+    const [
+      pathname,
+      search,
+    ] = path.split('?')
+    const searchParams = search ? new URLSearchParams(search) : undefined
+    const searchObject = searchParams
+      ? {
+          page: parseInt(searchParams.get('page') || '1', 10),
+        }
+      : undefined
+    tanStackNavigate({ to: pathname, search: searchObject })
   }
   const [
     currentPage,

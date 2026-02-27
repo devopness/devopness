@@ -1,8 +1,7 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { getColor, LoadStarship } from '@devopness/ui-react'
-import { navigate } from '@reach/router'
-import { useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import { capitalize } from 'lodash'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -60,6 +59,7 @@ function getInvitationTargetFieldSettings(
 }
 
 function InvitationsSummary() {
+  const navigate = useNavigate()
   const { teamId, projectId } = useParams({
     from: '/projects/$projectId/teams/$teamId/',
   })
@@ -163,13 +163,15 @@ function InvitationsSummary() {
       schema={invitationsSchema}
       navigateCallback={(action, row) => {
         if (action === 'remove') {
-          navigate(
-            `/projects/${projectId}/teams/${teamId}/invitations/${row.id}/remove`
-          )
+          navigate({
+            to: `/projects/${projectId}/teams/${teamId}/invitations/${row.id}/remove`,
+          })
         }
 
         if (action === 'invite') {
-          navigate(`/projects/${projectId}/teams/${teamId}/invitations/add`)
+          navigate({
+            to: `/projects/${projectId}/teams/${teamId}/invitations/add`,
+          })
         }
       }}
       actions={{

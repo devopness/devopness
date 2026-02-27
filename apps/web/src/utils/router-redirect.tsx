@@ -1,16 +1,17 @@
 import { useEffect } from 'react'
+import { useNavigate } from '@tanstack/react-router'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 
 import { isDefined } from './type-guards'
 
 type RedirectProps = {
   to: string
+  replace?: boolean
   alert?: {
     message: string
     type: 'success' | 'error'
   }
-} & Parameters<ReturnType<typeof useLocation>['navigate']>[1]
+}
 
 /**
  * JSX Component to navigate user, useful when validating permissions
@@ -21,12 +22,9 @@ type RedirectProps = {
  *
  * This component exists in Reach Router but it is not available in React Router v6
  * @see {@link https://reactrouter.com/en/main/upgrading/reach#what-about-clicking-links-that-arent-updated}
- *
- * TODO: update component to handle location arg
- * @see {src/app/components/Router/index.js:169:9}
  */
-function Redirect({ alert, to, replace, state }: RedirectProps) {
-  const { navigate } = useLocation()
+function Redirect({ alert, to, replace }: RedirectProps) {
+  const navigate = useNavigate()
   const { notifyError, notifySuccess } = useNotifications()
   const notificationsByType = {
     success: notifySuccess,
@@ -37,10 +35,7 @@ function Redirect({ alert, to, replace, state }: RedirectProps) {
   >
 
   useEffect(() => {
-    navigate(to, {
-      replace,
-      state,
-    })
+    navigate({ to, replace })
 
     return () => {
       if (!isDefined(alert)) return

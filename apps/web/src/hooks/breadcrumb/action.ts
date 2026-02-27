@@ -8,7 +8,6 @@ import type { BreadcrumbGenerator } from '.'
 import {
   getCrumbConfigurationOption,
   getProfileBreadcrumb,
-  navigateTo,
   navigationModuleOptions,
 } from '.'
 
@@ -25,10 +24,10 @@ const handleGetActionLabel = (action: SdkModels.Action | undefined) => {
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/actions/[0-9]+[/]?$',
-    generate: ({ action: openedAction, profileId }) => {
+    generate: ({ action: openedAction, profileId, navigate }) => {
       const navigateBasePathEnvironment =
         isDefined(openedAction?.project) && isDefined(openedAction.environment)
-          ? (`/projects/${openedAction.project.id}/environments/${openedAction.environment.id}` as '/projects/:projectId/environments/:environmentId')
+          ? (`/projects/${openedAction.project.id}/environments/${openedAction.environment.id}` as `/projects/${number}/environments/${number}`)
           : undefined
 
       const actionTypeRemove =
@@ -58,12 +57,13 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           onClick:
             isDefined(navigateBasePathEnvironment) &&
             isDefined(resourceTypePlural)
-              ? navigateTo(
-                  joinPaths([
-                    navigateBasePathEnvironment,
-                    resourceTypePlural,
-                  ])
-                )
+              ? () =>
+                  navigate({
+                    to: joinPaths([
+                      navigateBasePathEnvironment,
+                      resourceTypePlural,
+                    ]) as any,
+                  })
               : undefined,
         },
         {
@@ -71,13 +71,14 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           onClick:
             isDefined(navigateBasePathEnvironment) &&
             isDefined(resourceTypePlural)
-              ? navigateTo(
-                  joinPaths([
-                    navigateBasePathEnvironment,
-                    resourceTypePlural,
-                    'add',
-                  ])
-                )
+              ? () =>
+                  navigate({
+                    to: joinPaths([
+                      navigateBasePathEnvironment,
+                      resourceTypePlural,
+                      'add',
+                    ]) as any,
+                  })
               : undefined,
         },
       ]
@@ -89,10 +90,10 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         openedAction?.resource
       )
 
-      const handleBreadCrumbNavigateTo = () =>
-        navigateTo(
-          `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/`
-        )
+      const handleBreadCrumbNavigateTo = () => () =>
+        navigate({
+          to: `${navigateBasePathEnvironment}/${navigateCrumbSettings.navigationPath}/` as any,
+        })
 
       const isProjectOwner =
         openedAction?.project?.created_by_user.id === profileId
@@ -102,6 +103,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           openedAction?.project?.created_by_user.name ?? 'Project Owner',
         isProjectOwner,
         ownerSlug: openedAction?.project?.created_by_user.url_slug,
+        navigate,
       })
 
       return {
@@ -115,34 +117,40 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                   {
                     badge: {
                       backgroundColor: getMiniCardBackground(
-                        openedAction.project.id
+                        openedAction.project!.id
                       ),
                     },
-                    label: `${openedAction.project.name}`,
+                    label: `${openedAction.project!.name}`,
                     list: [],
                     onClick: isProjectOwner
-                      ? navigateTo(`/projects/${openedAction.project.id}/`)
-                      : navigateTo(
-                          `/projects/${openedAction.project.id}/environments/`
-                        ),
+                      ? () =>
+                          navigate({
+                            to: `/projects/${openedAction.project!.id}/` as any,
+                          })
+                      : () =>
+                          navigate({
+                            to: `/projects/${openedAction.project!.id}/environments/` as any,
+                          }),
                   },
                   {
-                    label: `${openedAction.environment.name}`,
+                    label: `${openedAction.environment!.name}`,
                     list: [],
                     badge: {
                       icon: true,
                       name: 'cubes',
                       backgroundColor: getColor('orange.600'),
                     },
-                    onClick: navigateTo(
-                      `/projects/${openedAction.project.id}/environments/${openedAction.environment.id}/`
-                    ),
+                    onClick: () =>
+                      navigate({
+                        to: `/projects/${openedAction.project!.id}/environments/${openedAction.environment!.id}/` as any,
+                      }),
                   },
                   {
                     label: navigateCrumbSettings.label,
                     list: navigationModuleOptions(
-                      String(openedAction.project.id),
-                      String(openedAction.environment.id)
+                      String(openedAction.project!.id),
+                      String(openedAction.environment!.id),
+                      navigate
                     ),
                     onClick: handleBreadCrumbNavigateTo(),
                     badge: navigateCrumbSettings.badge,

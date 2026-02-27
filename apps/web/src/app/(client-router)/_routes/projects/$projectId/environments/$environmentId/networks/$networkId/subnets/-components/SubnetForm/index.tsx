@@ -71,6 +71,7 @@ function SubnetForm({ projectId, environmentId, networkId }: SubnetFormProps) {
   const useFormMethods = useForm<FormData>({
     mode: 'all',
   })
+  const { setValue } = useFormMethods
   const { data: credential } = useCredential(network?.credential?.id)
   const { credentialCloudService } = useCredentialSettings({
     environmentId: int(environmentId),
@@ -286,34 +287,41 @@ function SubnetForm({ projectId, environmentId, networkId }: SubnetFormProps) {
   const steppers: StepperDataProps<FormData>[] = buildSteps()
 
   useEffect(() => {
-    useFormMethods.setValue('credential', {
-      label: credential?.name,
-      value: credential?.id,
+    if (!isDefined(credential)) return
+
+    setValue('credential', {
+      label: credential.name,
+      value: credential.id,
     })
   }, [
     credential,
+    setValue,
   ])
 
   useEffect(() => {
-    useFormMethods.setValue(
+    setValue(
       'type',
       typeOptions.find(({ value }) => value === 'public')
     )
-  }, [])
+  }, [
+    setValue,
+  ])
 
   useEffect(() => {
-    useFormMethods.setValue(
+    setValue(
       'region',
       regionAsFormOptions.find(({ value }) => value === networkRegion)
     )
   }, [
     subnetResourceType?.scope,
+    setValue,
   ])
 
   useEffect(() => {
-    useFormMethods.setValue('zone', defaultZone)
+    setValue('zone', defaultZone)
   }, [
     defaultZone?.value,
+    setValue,
   ])
 
   return (

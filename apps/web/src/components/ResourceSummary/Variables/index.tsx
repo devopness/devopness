@@ -46,10 +46,7 @@ function VariablesSummaryTable({
   >
   const variableTypeHumanReadable = label[formatTextToSingular(type)]
 
-  const { pagination, currentPage, setPageCount } = usePagination({
-    useTanStackRouter: true,
-    tanStackNavigate: navigate as any,
-  })
+  const { pagination, currentPage, setPageCount } = usePagination()
   const {
     data,
     pageCount,

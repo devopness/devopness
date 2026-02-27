@@ -7,7 +7,6 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useSslCertificate } from 'src/services/hooks/sslCertificate'
@@ -30,9 +29,8 @@ function SslCertificateForm({
   environmentId,
 }: SslCertificateFormProps) {
   const navigate = useNavigate()
-  const { location } = useLocation()
   const virtualHostId = int(
-    new URL(location.href).searchParams.get('virtual-host-id')
+    new URL(window.location.href).searchParams.get('virtual-host-id')
   )
   const pathToRedirect = isDefined(virtualHostId)
     ? `/projects/${projectId}/environments/${environmentId}/virtual-hosts/${virtualHostId}`

@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import type { ApiResponse, SdkExceptions } from '@devopness/sdk-js'
+import { useNavigate } from '@tanstack/react-router'
 import { useNotifications } from 'src/hooks/notification'
 import { useEventListener } from 'src/hooks/useEventListener'
-import useLocation from 'src/hooks/useLocation'
-import { joinPaths } from 'src/utils/joinPaths'
 import { isValidAction } from 'src/utils/type-guards'
 
 export const useHandleApiMutate = () => {
@@ -24,20 +23,14 @@ export const useHandleApiMutate = () => {
     setIsMutating,
   ] = useState(false)
   const { notifyError, notifySuccess } = useNotifications()
-  const { navigate } = useLocation()
+  const navigate = useNavigate()
 
   const callbackSuccessDefault = (response: ApiResponse<unknown>) => {
     if (isValidAction(response.actionId))
-      return navigate(
-        joinPaths([
-          '/',
-          'actions',
-          String(response.actionId) as ':actionId',
-        ])
-      )
+      return navigate({ to: `/actions/${response.actionId}` })
 
     notifySuccess('Operation completed successfully')
-    navigate('../')
+    navigate({ to: '..' })
   }
 
   const callbackErrorDefault = (response: SdkExceptions.ApiError<unknown>) => {

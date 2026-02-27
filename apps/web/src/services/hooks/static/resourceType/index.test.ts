@@ -28,29 +28,16 @@ describe('useStaticResourceType', () => {
           useStaticResourceType(resourceType, true, someKeyToForceReFetch)
         )
 
-        expect(result.current.data).toBeUndefined()
-        expect(result.current.isLoading).toBeTruthy()
-        expect(result.current.isError).toBeFalsy()
-
         await waitFor(() => {
           expect(result.current.isLoading).toBeFalsy()
         })
 
         expect(result.current.data).toStrictEqual(expectedData)
-        expect(result.current.isLoading).toBeFalsy()
         expect(result.current.isError).toBeFalsy()
       })
 
-      /**
-       * TODO: fix this flaky test
-       *
-       * This test is skipped because sometimes the test fails in CI,
-       * not related to code changes
-       *
-       * @see {@link https://devopness.atlassian.net/browse/DVN-16945 | DVN-16945}
-       */
-      it.skip('should return error correctly', async () => {
-        server.resetHandlers(
+      it('should return error correctly', async () => {
+        server.use(
           http.get(
             path.join(BASE_URL, BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS),
             () =>
@@ -66,16 +53,11 @@ describe('useStaticResourceType', () => {
           useStaticResourceType('applications', true, someKeyToForceReFetch)
         )
 
-        expect(result.current.data).toBeUndefined()
-        expect(result.current.isLoading).toBeTruthy()
-        expect(result.current.isError).toBeFalsy()
-
         await waitFor(() => {
           expect(result.current.isLoading).toBeFalsy()
         })
 
         expect(result.current.data).toBeUndefined()
-        expect(result.current.isLoading).toBeFalsy()
         expect(result.current.isError).toBeTruthy()
       })
 

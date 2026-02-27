@@ -41,10 +41,7 @@ function PipelinesSummaryTable({
     location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
 
   const navigate = useNavigate()
-  const { pagination, currentPage, setPageCount } = usePagination({
-    useTanStackRouter: true,
-    tanStackNavigate: navigate as any,
-  })
+  const { pagination, currentPage, setPageCount } = usePagination()
   const {
     pageCount,
     data: tableData,

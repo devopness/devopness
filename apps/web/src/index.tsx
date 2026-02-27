@@ -32,12 +32,10 @@ export function App() {
     >
       <ErrorBoundary fallback={<BannerErrorBoundary />}>
         {/*
-          The `ContextProviders` component sets up custom contexts such as `RoutesProvider` 
+          The `ContextProviders` component sets up custom contexts such as `RoutesProvider`
           and `BreadcrumbProvider`.
-          By wrapping `RouterProvider` here, we ensure both the new TanStack Router routes 
-          and the legacy `ReachRouter` fallback boundaries inherit these contexts seamlessly. 
-          This avoids having to define `ContextProviders` in multiple places inside `__root.tsx` 
-          during the router migration process.
+          By wrapping `RouterProvider` here, we ensure all TanStack Router routes
+          inherit these contexts seamlessly.
         */}
         <ContextProviders>
           <RouterProvider router={router} />

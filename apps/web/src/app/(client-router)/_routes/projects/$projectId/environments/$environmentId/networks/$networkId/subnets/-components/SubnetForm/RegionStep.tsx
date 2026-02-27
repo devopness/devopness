@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { Label } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -38,7 +38,7 @@ function RegionStep({ inputs }: RegionStepProps) {
       </Illustration>
 
       {inputs.map(({ id, label, options, key, initialValue }) => (
-        <>
+        <React.Fragment key={id}>
           <Label value={label} />
           <Controller
             control={control}
@@ -51,14 +51,13 @@ function RegionStep({ inputs }: RegionStepProps) {
                 {...controllerProps}
               />
             )}
-            key={id}
             name={key}
             rules={{
               required: options.length > 0,
             }}
             defaultValue={initialValue || null}
           />
-        </>
+        </React.Fragment>
       ))}
     </>
   )

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { getColor } from '@devopness/ui-react'
 import type { Environments, Paddle } from '@paddle/paddle-js'
 import { initializePaddle } from '@paddle/paddle-js'
-import { navigate } from '@reach/router'
+import { useNavigate } from '@tanstack/react-router'
 import { useUser } from 'src/services/hooks/user/user'
 
 import type { BillingProductWithFeatures } from '../BillingPlansSummary'
@@ -137,6 +137,7 @@ function Card({
     setPaddle,
   ] = useState<Paddle>()
   const { user } = useUser()
+  const navigate = useNavigate()
 
   useEffect(() => {
     initializePaddle({
@@ -156,7 +157,7 @@ function Card({
 
       eventCallback: (data) => {
         if (data.name === 'checkout.completed') {
-          navigate('/profile/billing')
+          navigate({ to: '/profile/billing' })
         }
       },
     }).then((instance) => setPaddle(instance))

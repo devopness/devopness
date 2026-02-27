@@ -6,7 +6,6 @@ import { getColor } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 
 import type { BreadcrumbGenerator } from '.'
-import { navigateTo } from '.'
 
 const icon = {
   name: resourceTypeToIcon['project'],
@@ -76,7 +75,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '^/organizations/[0-9]+/edit[/]?$',
-    generate: ({ staticData: data, resourceName }) => ({
+    generate: ({ staticData: data, resourceName, navigate }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: data.sharedBreadcrumbs,
@@ -86,11 +85,11 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [
               {
                 label: 'All organizations',
-                onClick: navigateTo('^/organizations'),
+                onClick: () => navigate({ to: '/organizations' }),
               },
               {
                 label: 'Add project',
-                onClick: navigateTo('^/organizations/add'),
+                onClick: () => navigate({ to: '/organizations/add' }),
               },
             ],
             link: {

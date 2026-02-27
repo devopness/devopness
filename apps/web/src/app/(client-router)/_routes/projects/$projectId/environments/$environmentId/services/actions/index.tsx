@@ -17,10 +17,7 @@ const headMetadata = {
 /**
  * TanStack Router wrapper for Services Actions.
  *
- * Passes params as props to ActionsSummary instead of relying on Reach Router context.
- *
- * TODO (Final cleanup): Remove the @reach/router useParams fallback inside
- * src/components/ResourceSummary/Actions once all callers pass props explicitly.
+ * Passes params as props to ActionsSummary.
  */
 function ServicesActionsWrapper() {
   const { isLoaded } = useAuth()

@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { navigate } from '@reach/router'
-import { useParams } from '@tanstack/react-router'
+import { useNavigate, useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -13,6 +12,7 @@ import { EmptyTeamMembersPage } from '../EmptyTeamMembersPage'
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
 function MembersSummary() {
+  const navigate = useNavigate()
   const { teamId, projectId } = useParams({
     from: '/projects/$projectId/teams/$teamId/',
   })
@@ -94,7 +94,9 @@ function MembersSummary() {
       schema={membersSchema}
       navigateCallback={(action) => {
         if (action === 'invite') {
-          navigate(`/projects/${projectId}/teams/${teamId}/invitations/add`)
+          navigate({
+            to: `/projects/${projectId}/teams/${teamId}/invitations/add`,
+          })
         }
       }}
       actions={{

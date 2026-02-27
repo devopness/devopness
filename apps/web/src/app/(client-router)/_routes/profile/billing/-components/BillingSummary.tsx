@@ -1,18 +1,15 @@
 import { useEffect, useMemo } from 'react'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
 import {
-  Alert,
   Button,
   Input,
   Link,
   FormLoading as LoadingForm,
 } from '@devopness/ui-react'
-import type { RouteComponentProps } from '@reach/router'
 import Text from 'src/app/_components/Text'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
-import type { HistoryLocationProps } from 'src/hooks/useLocation'
 import usePagination from 'src/hooks/usePagination'
 import { useUserBilling } from 'src/services/hooks/user/userBilling'
 import { useUserEnvironments } from 'src/services/hooks/user/userEnvironments'
@@ -20,19 +17,11 @@ import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
-import { Container, Italic } from './styled'
+import { Container } from './styled'
 
 interface CloudProviderOptions {
   label: string
   value: string
-}
-
-type BillingAndPlansEditProps = Omit<RouteComponentProps, 'location'> & {
-  location?: HistoryLocationProps & { state?: { failed_operation?: boolean } }
-}
-
-function parsePreviousTitle(title: string) {
-  return title.replaceAll('- Devopness', '').trim()
 }
 
 interface SubscriptionDetailsProps {
@@ -41,18 +30,12 @@ interface SubscriptionDetailsProps {
         ReturnType<typeof useUserBilling>['data']
       >['active_subscription']
     | undefined
-  showError: boolean
-  previousPageTitle: string
 }
 
 /** The percentage that defines "the user is low on credits" */
 const CREDITS_LOW_THRESHOLD_PERCENTAGE = 20
 
-function SubscriptionDetails({
-  showError,
-  previousPageTitle,
-  subscription,
-}: SubscriptionDetailsProps) {
+function SubscriptionDetails({ subscription }: SubscriptionDetailsProps) {
   const subscriptionLimit = subscription?.current_balance?.credits?.limit
   const creditsRemaining = subscription?.current_balance?.credits?.remaining
   const creditsRemainingPercentage =
@@ -62,19 +45,6 @@ function SubscriptionDetails({
 
   return (
     <form>
-      {showError && (
-        <Alert
-          type="error"
-          alertDescription={
-            <>
-              <Italic>{previousPageTitle}</Italic>
-              could not be completed. Insufficient credits or feature
-              unavailable in the current plan. Project owner can enable this
-              feature by upgrading the plan.
-            </>
-          }
-        />
-      )}
       <Text
         title="Subscription Activity"
         subTitle={<>Review your current subscription plan and credit usage.</>}
@@ -251,8 +221,11 @@ function CreditUsageTable({ userId, subscriptionId }: CreditUsageTableProps) {
   )
 }
 
-function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
-  const urlSearchParams = new URLSearchParams(location.search)
+function BillingAndPlansSummary() {
+  // Read search params once on mount — reactivity is not needed here because
+  // the subscription_action query param is set by the payment provider redirect
+  // and does not change while the component is mounted.
+  const urlSearchParams = new URLSearchParams(window.location.search)
   // Polling with refreshInterval in useUserBilling keeps billing data up-to-date after subscription changes.
   // This is important because backend updates may take a few seconds to reflect, so polling ensures the UI
   // shows the latest subscription info without the user having to refresh the page.
@@ -261,7 +234,6 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
       refreshInterval: 5000,
     })
   const { notifySuccess } = useNotifications()
-  const failedOperation = !!props.location?.state?.failed_operation
 
   useEffect(() => {
     if (urlSearchParams.get('subscription_action') === 'confirm') {
@@ -279,13 +251,7 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
 
   return (
     <Container>
-      <SubscriptionDetails
-        subscription={userBilling?.active_subscription}
-        showError={failedOperation}
-        previousPageTitle={parsePreviousTitle(
-          props.location?.state?.previous_title ?? 'Operation'
-        )}
-      />
+      <SubscriptionDetails subscription={userBilling?.active_subscription} />
       <CreditUsageTable
         userId={userBilling?.active_subscription?.user_id?.toString()}
         subscriptionId={int(userBilling?.active_subscription?.id)}
@@ -295,4 +261,4 @@ function BillingAndPlansSummary(props: BillingAndPlansEditProps) {
 }
 
 export { BillingAndPlansSummary }
-export type { BillingAndPlansEditProps, CloudProviderOptions }
+export type { CloudProviderOptions }

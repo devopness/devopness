@@ -128,7 +128,7 @@ function DetailsStep({
         rules={{
           required: true,
         }}
-        defaultValue={targetSelected}
+        defaultValue={targetSelected ?? null}
       />
 
       <Label

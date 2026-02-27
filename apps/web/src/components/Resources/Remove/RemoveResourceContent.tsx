@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
+import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -14,7 +15,6 @@ import {
 } from 'src/helpers/resourceType'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
-import useLocation from 'src/hooks/useLocation'
 import { useResource } from 'src/hooks/useResource'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import int from 'src/utils/int'
@@ -44,15 +44,14 @@ const INVALID_ID = -1
 /**
  * Core remove resource logic.
  *
- * Accepts params as props — use this from TanStack Router routes
- * where `@reach/router` context is not available.
+ * Accepts params as props from TanStack Router route entry points.
  */
 function RemoveResourceContent({
   projectId,
   collection,
   collectionId,
 }: RemoveResourceContentProps) {
-  const { navigate } = useLocation()
+  const navigate = useNavigate()
   const currentPath = location.pathname as
     | '/:collection/:collectionId/remove'
     | '/:collection/:collectionId/:resourceType/:resourceId/remove'
@@ -168,22 +167,16 @@ function RemoveResourceContent({
 
       const actionId = response?.actionId
       if (isValidAction(actionId)) {
-        navigate(
-          joinPaths([
-            '/',
-            'actions',
-            String(actionId) as ':actionId',
-          ])
-        )
+        navigate({ to: `/actions/${actionId}` })
       } else {
-        navigate(
-          joinPaths([
+        navigate({
+          to: joinPaths([
             currentPath,
             RESOURCES_WITHOUT_SUMMARY_PAGE.includes(resourceTypePlural)
               ? `../../../#${resourceTypePlural}`
               : '../../',
-          ])
-        )
+          ]) as any,
+        })
       }
     }
     const onError: NonNullable<
@@ -210,12 +203,12 @@ function RemoveResourceContent({
   }
 
   const onCancel = useCallback(() => {
-    navigate(
-      joinPaths([
+    navigate({
+      to: joinPaths([
         currentPath,
         resourceTypePlural === 'invitations' ? '../../../#invitations' : '../',
-      ])
-    )
+      ]) as any,
+    })
   }, [
     navigate,
     resourceTypePlural,

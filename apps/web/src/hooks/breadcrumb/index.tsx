@@ -1,8 +1,6 @@
 import path from 'path'
 import { SdkModels } from '@devopness/sdk-js'
 import type { DropdownOption } from '@devopness/ui-react'
-import type { NavigateOptions } from '@reach/router'
-import { navigate } from '@reach/router'
 import type { NavigateFn } from '@tanstack/react-router'
 import type {
   BreadCrumbOption,
@@ -144,23 +142,12 @@ const breadcrumbFetchOptions = {
   revalidateOnFocus: false,
 } as const
 
-const navigateTo =
-  <T extends {} = {}>(to: string, options?: NavigateOptions<T>) =>
-  () => {
-    navigate(to, {
-      ...options,
-      state: {
-        ...options?.state,
-        previous_pathname: location.pathname,
-      },
-    })
-  }
-
 interface GetProfileBreadcrumbProps {
   project: SdkModels.ProjectRelation | undefined
   isProjectOwner: boolean
   ownerName?: string
   ownerSlug?: string
+  navigate: NavigateFn
 }
 
 interface GetProfileBreadcrumbParamsOptions {
@@ -174,14 +161,9 @@ const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
   ownerName,
   isProjectOwner,
   ownerSlug,
+  navigate,
   ...props
 }): BreadCrumbOption => {
-  const handleDynamicProfileOptions = () => {
-    return {
-      onClick: navigateTo(`/@${ownerSlug}/projects`),
-    }
-  }
-
   const label =
     ('project' in props ? props.project?.created_by_user.name : ownerName) ??
     'Username'
@@ -195,7 +177,7 @@ const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
     },
     label,
     list: [],
-    ...handleDynamicProfileOptions(),
+    onClick: () => navigate({ to: `/@${ownerSlug}/projects` }),
   }
 }
 
@@ -307,6 +289,7 @@ const getCrumbConfigurationOption = (
 const navigationModuleOptions = (
   projectId: string,
   environmentId: string,
+  navigate: NavigateFn,
   pathname: string = window.location.pathname
 ): DropdownOption[] => {
   const getDropdownModuleOption = (resourceTypePlural: ResourceTypePlural) => {
@@ -334,9 +317,10 @@ const navigationModuleOptions = (
         linkProps: {
           hideExternalUrlIcon: true,
         },
-        onClick: navigateTo(
-          path.join(navigateBasePathEnvironment, resourceTypePlural)
-        ),
+        onClick: () =>
+          navigate({
+            to: path.join(navigateBasePathEnvironment, resourceTypePlural),
+          }),
         isActive: pathname.includes(resourceTypePlural),
         activeBackgroundColor: 'indigo.50',
       }) satisfies DropdownOption
@@ -392,10 +376,12 @@ function getSharedBreadcrumbs({
   project,
   environment,
   isProjectOwner,
+  navigate,
 }: {
   project: SdkModels.Project | undefined
   environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
+  navigate: NavigateFn
 }): RenderedCrumbProps[] {
   const projectBreadcrumb: RenderedCrumbProps | undefined =
     location.pathname.includes('projects') && project
@@ -406,21 +392,14 @@ function getSharedBreadcrumbs({
           label: project?.name ?? 'Project',
           onClick: isDefined(project)
             ? isProjectOwner
-              ? navigateTo(
-                  joinPaths([
-                    '/',
-                    'projects',
-                    String(project.id) as ':projectId',
-                  ])
-                )
-              : navigateTo(
-                  joinPaths([
-                    '/',
-                    'projects',
-                    String(project.id) as ':projectId',
-                    'environments',
-                  ])
-                )
+              ? () =>
+                  navigate({
+                    to: `/projects/${project.id}`,
+                  })
+              : () =>
+                  navigate({
+                    to: `/projects/${project.id}/environments`,
+                  })
             : () => {},
           list: [],
           queue: 0,
@@ -440,15 +419,10 @@ function getSharedBreadcrumbs({
           list: [],
           onClick:
             isDefined(project) && isDefined(environment)
-              ? navigateTo(
-                  joinPaths([
-                    '/',
-                    'projects',
-                    String(project.id) as ':projectId',
-                    'environments',
-                    String(environment.id) as ':environmentId',
-                  ])
-                )
+              ? () =>
+                  navigate({
+                    to: `/projects/${project.id}/environments/${environment.id}`,
+                  })
               : () => {},
           queue: 0,
           zIndex: 1,
@@ -468,20 +442,22 @@ function getStaticData({
   isProjectOwner,
   ownerName,
   pathname,
-}: BreadcrumbStaticDataProps) {
+  navigate,
+}: BreadcrumbStaticDataProps & { navigate: NavigateFn }) {
   const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypePlural)
   const profileBreadcrumb = getProfileBreadcrumb({
     ownerName: project?.created_by_user.name ?? ownerName,
     isProjectOwner,
     ownerSlug: project?.created_by_user.url_slug ?? ownerName,
+    navigate,
   })
   const navigateBasePath = getBaseNavigationPath(resourceTypePlural)({
     project,
   })
-  // @ts-ignore
   const moduleOptions = navigationModuleOptions(
     project?.id ? String(project.id) : '',
     environment?.id ? String(environment.id) : '',
+    navigate,
     pathname
   )
   const sharedBreadcrumbs = [
@@ -490,6 +466,7 @@ function getStaticData({
       project,
       environment,
       isProjectOwner,
+      navigate,
     }),
   ]
 
@@ -667,6 +644,5 @@ export {
   getResourceTypeToBeLinked,
   getStaticData,
   getVariableIdFromParams,
-  navigateTo,
   navigationModuleOptions,
 }

@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react'
 import { Tooltip } from '@devopness/ui-react'
-import { useParams } from '@reach/router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import Status from 'src/components/Status'
@@ -10,7 +9,6 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
@@ -23,35 +21,9 @@ import { formatDateTime } from 'src/utils/timeFormatters'
 
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
-type ActionSummaryParams = Pick<
-  RouteParams,
-  | 'environmentId'
-  | 'resourceType'
-  | 'resourceId'
-  | 'subResourceType'
-  | 'subResourceId'
-  | 'pipelineId'
-  | 'projectId'
->
-
-/**
- * Optional props for ActionsSummary to support TanStack Router migration.
- * When provided, these props override useParams from @reach/router.
- *
- * TanStack Router passes numeric IDs (via parseParams), while legacy Reach Router passes strings.
- * We accept both to support gradual migration.
- *
- * TODO - Actions Migration:
- * Once all routes are migrated to TanStack Router:
- * 1. Make these props REQUIRED (remove the ? optional markers)
- * 2. Remove useParams from @reach/router dependency
- * 3. Remove the fallback to useParams in the component
- * 4. Update all callers to pass props explicitly
- * 5. Change number | string to just number
- */
 interface ActionsSummaryProps {
-  projectId?: number | string
-  environmentId?: number | string
+  projectId: number | string
+  environmentId: number | string
   resourceId?: number | string
   resourceType?: string
   subResourceId?: number | string
@@ -123,21 +95,15 @@ const formatStartDate = ({
   )
 }
 
-function ActionsSummary(props?: ActionsSummaryProps) {
-  // TODO - Actions Migration:
-  // Once all routes migrated, remove useParams and use only props
-  // Only call useParams when props not provided (legacy Reach Router routes)
-  const paramsFromRouter = props ? {} : useParams<ActionSummaryParams>()
-
-  // Use props if provided (TanStack Router), otherwise fall back to useParams (legacy Reach Router)
-  const pipelineId = props?.pipelineId ?? paramsFromRouter.pipelineId
-  const subResourceType =
-    props?.subResourceType ?? paramsFromRouter.subResourceType
-  const subResourceId = props?.subResourceId ?? paramsFromRouter.subResourceId
-  const resourceType = props?.resourceType ?? paramsFromRouter.resourceType
-  const resourceId = props?.resourceId ?? paramsFromRouter.resourceId
-  const environmentId = props?.environmentId ?? paramsFromRouter.environmentId
-  const projectId = props?.projectId ?? paramsFromRouter.projectId
+function ActionsSummary({
+  projectId,
+  environmentId,
+  resourceId,
+  resourceType,
+  subResourceId,
+  subResourceType,
+  pipelineId,
+}: ActionsSummaryProps) {
   const isTargetActionsRoute = location.pathname?.includes('targets') ?? false
 
   const currentResourceType = pipelineId

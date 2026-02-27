@@ -35,6 +35,7 @@ type ControlledAutocompleteProps = Omit<
 
 function ControlledAutocomplete({
   options = [],
+  defaultValue,
   ...inputProps
 }: ControlledAutocompleteProps) {
   const { control } = useFormContext()
@@ -56,7 +57,7 @@ function ControlledAutocomplete({
           }}
         />
       )}
-      defaultValue={inputProps.defaultValue ?? ''}
+      defaultValue={defaultValue ?? ''}
       name={inputProps.name}
       control={control}
     />
@@ -256,6 +257,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         )}
         key="framework"
         name="framework"
+        defaultValue={null}
         rules={{
           required: 'Please select a framework',
         }}

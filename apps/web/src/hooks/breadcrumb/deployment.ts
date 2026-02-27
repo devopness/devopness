@@ -5,11 +5,7 @@ import {
 import { getColor } from 'src/helpers/theme'
 
 import type { BreadcrumbGenerator } from '.'
-import {
-  getCrumbConfigurationOption,
-  navigateTo,
-  navigationModuleOptions,
-} from '.'
+import { getCrumbConfigurationOption, navigationModuleOptions } from '.'
 
 const icon = {
   name: resourceTypeToIcon.application,
@@ -26,6 +22,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       environmentId,
       resourceId,
       resourceName,
+      navigate,
     }) => {
       const { breadcrumbsStyle } = getCrumbConfigurationOption('applications')
       const navigateBasePath = `/projects/${projectId}/environments/${environmentId}/applications`
@@ -42,8 +39,8 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 name: icon.name,
                 backgroundColor: icon.bgColor,
               },
-              onClick: navigateTo(`${navigateBasePath}/`),
-              list: navigationModuleOptions(projectId, environmentId),
+              onClick: () => navigate({ to: `${navigateBasePath}/` }),
+              list: navigationModuleOptions(projectId, environmentId, navigate),
             },
           ],
           subcrumbs: [
@@ -52,14 +49,15 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               list: [
                 {
                   label: 'All applications',
-                  onClick: navigateTo(`${navigateBasePath}/`),
+                  onClick: () => navigate({ to: `${navigateBasePath}/` }),
                 },
                 {
                   label: 'Add application',
-                  onClick: navigateTo(`${navigateBasePath}/add/`),
+                  onClick: () => navigate({ to: `${navigateBasePath}/add/` }),
                 },
               ],
-              onClick: navigateTo(`${navigateBasePath}/${resourceId}/`),
+              onClick: () =>
+                navigate({ to: `${navigateBasePath}/${resourceId}/` }),
             },
             {
               label: 'Deployments',
