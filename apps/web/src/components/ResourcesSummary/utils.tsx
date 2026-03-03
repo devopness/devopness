@@ -232,6 +232,26 @@ function ResourceProvider(resource: UseResourceListData[number]) {
     )
   }
 
+  // For resources that inherit provider from parent (e.g., subnets from network)
+  if ('network' in resource && isDefined((resource as any).network)) {
+    const network = (resource as any).network
+    if ('provider_name' in network) {
+      return (
+        <CellWrapper value={network.provider_name_human_readable}>
+          {network.provider_name === 'self-hosted'
+            ? iconLoader(
+                network.provider_name,
+                12,
+                getColor(SELF_HOSTED_SERVER_ICON_COLOR)
+              )
+            : iconLoader(
+                network.provider_name as `${SdkModels.CloudProviderCode}`
+              )}
+        </CellWrapper>
+      )
+    }
+  }
+
   return undefined
 }
 

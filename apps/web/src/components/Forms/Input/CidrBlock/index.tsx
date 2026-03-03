@@ -20,7 +20,7 @@ const incorrectCidrFormatMsg =
 const buildCidrSuffixInvalidMsg = (min: number, max: number) =>
   `CIDR suffix must be a value between /${min} and /${max}`
 const buildCidrIncorrectRangeMsg = (minimum: string, maximum: string) =>
-  `CIDR block must be a value between ${minimum} and ${maximum} for the chosen CSP`
+  `CIDR block must be a value between ${minimum} and ${maximum} for the chosen cloud provider and network`
 const buildParentNetworkInvalidMsg = (parentNetwork: string | null) =>
   `Parent network ${parentNetwork} is not valid`
 const CIDR_BLOCK_TEST_ID = 'cidr-block'

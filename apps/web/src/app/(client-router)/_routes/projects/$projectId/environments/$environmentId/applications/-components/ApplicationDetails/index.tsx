@@ -119,7 +119,7 @@ function ApplicationDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="applications"
             parentResourceId={String(applicationId)}
             resourceType="virtual-host"
@@ -135,7 +135,7 @@ function ApplicationDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="applications"
             parentResourceId={String(applicationId)}
             resourceType="daemon"
@@ -167,7 +167,7 @@ function ApplicationDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="applications"
             parentResourceId={String(applicationId)}
             resourceType="cronjob"

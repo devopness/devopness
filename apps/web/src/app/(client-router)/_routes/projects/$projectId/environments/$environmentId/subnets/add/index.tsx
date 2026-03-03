@@ -10,19 +10,19 @@ const headMetadata = {
     {
       title: 'Add Subnet - Devopness',
       name: 'description',
-      content: 'Add a new subnet to your network.',
+      content: 'Add a new subnet to your environment.',
     },
   ],
 }
 
 export const Route = createFileRoute(
-  '/projects/$projectId/environments/$environmentId/networks/$networkId/subnets/add/'
+  '/projects/$projectId/environments/$environmentId/subnets/add/'
 )({
   params: { parse: parseParams },
   component: () => {
     const { isLoaded } = useAuth()
-    const { projectId, environmentId, networkId } = useParams({
-      from: '/projects/$projectId/environments/$environmentId/networks/$networkId/subnets/add/',
+    const { projectId, environmentId } = useParams({
+      from: '/projects/$projectId/environments/$environmentId/subnets/add/',
     })
 
     if (!isLoaded) {
@@ -33,7 +33,6 @@ export const Route = createFileRoute(
       <SubnetForm
         projectId={projectId}
         environmentId={environmentId}
-        networkId={networkId}
       />
     )
   },

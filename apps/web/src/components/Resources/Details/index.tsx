@@ -195,6 +195,8 @@ function LinkedResourceTable({
   parentResourceType: parentResourceTypePlural,
   resourceType,
   showManageButton,
+  manageButtonUrl,
+  manageButtonText,
   supportedOperations,
 }: Pick<RouteParams, 'parentResourceType' | 'parentResourceId'> & {
   linkType: NonNullable<
@@ -202,6 +204,8 @@ function LinkedResourceTable({
   >
   resourceType: ResourceType
   showManageButton: boolean
+  manageButtonUrl?: string
+  manageButtonText?: string
   supportedOperations: NonNullable<
     NonNullable<
       ReturnType<typeof useStaticResourceType>['data']
@@ -279,45 +283,21 @@ function LinkedResourceTable({
     .split('/')
     .slice(0, 5)
     .join('/') as '/projects/:projectId/environments/:environmentId'
-  // TODO: Remove `CHILD_RESOURCE`, `navigationRoot`, and the subnet special case in `manageUrl`
-  // once subnets are promoted to a first-class environment resource type.
-  // See: https://github.com/devopness/devopness-web-app/pull/1792
-  const CHILD_RESOURCE = [
-    'subnet',
-  ] as const satisfies ResourceType[]
-  const navigationRoot = CHILD_RESOURCE.includes(
-    resourceType as (typeof CHILD_RESOURCE)[number]
+  const manageUrl = path.join(
+    location.pathname,
+    'linked-resources',
+    'link',
+    resourceTypePlural
   )
-    ? (location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId')
-    : environmentBasePath
-  const manageUrl =
-    resourceTypePlural !== 'subnets'
-      ? path.join(
-          location.pathname,
-          'linked-resources',
-          'link',
-          resourceTypePlural
-        )
-      : joinPaths([
-          location.pathname as '/projects/:projectId/environments/:environmentId/networks/:networkId',
-          'subnets',
-          'add',
-        ])
   const navigateCallback: Parameters<
     typeof ResourceSummaryTable
   >[0]['navigateCallback'] = (action, rowData) => {
-    const deployPath =
-      resourceTypePlural === 'servers' && parentResourceTypePlural !== 'subnets'
-        ? joinPaths([
-            location.pathname as '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId',
-            'deploy',
-          ])
-        : joinPaths([
-            environmentBasePath,
-            resourceTypePlural,
-            String(rowData.id) as ':resourceId',
-            'deploy',
-          ])
+    const deployPath = joinPaths([
+      environmentBasePath,
+      resourceTypePlural,
+      String(rowData.id) as ':resourceId',
+      'deploy',
+    ])
     const actionPathMapper = {
       accept: '#',
       deploy: deployPath,
@@ -329,7 +309,7 @@ function LinkedResourceTable({
         'unlink'
       ),
       link: manageUrl,
-      add: manageUrl,
+      add: manageButtonUrl || '',
     } as const satisfies {
       [action in typeof action]?: string
     }
@@ -338,9 +318,6 @@ function LinkedResourceTable({
 
     const targetPath = actionPathMapper[action]
 
-    // The `action === 'add'` case is only used by subnets (on networks detail page)
-    // and should be removed once subnets are promoted to a first-class resource type.
-    // See: https://github.com/devopness/devopness-web-app/pull/1792
     if (action === 'deploy' || action === 'add') {
       navigate({ to: targetPath })
       return
@@ -405,28 +382,6 @@ function LinkedResourceTable({
       title: `No ${resourceTypeHumanReadablePlural} linked to this ${parentTypeHumanReadable} yet`,
     }
 
-    if (parentResourceTypePlural === 'networks' && resourceType === 'subnet') {
-      return (
-        <EmptyPage
-          {...emptyPageProps}
-          subtitle={`Add a ${label.subnet} to this ${label.network} so you can ${resourceTypePluralToDescription[resourceTypePlural]}`}
-          description={`
-            To add a ${label.subnet} to a ${label.network}, click
-            \`ADD ${label.subnet.toUpperCase()}\`
-          `}
-          buttonProps={{
-            icon: 'plus',
-            label: `add ${label.subnet}`,
-            url: joinPaths([
-              location.pathname as '/projects/:id/environments/:id/:resourceType/:id',
-              'subnets',
-              'add',
-            ]),
-          }}
-        />
-      )
-    }
-
     if (
       parentResourceTypePlural === 'virtual-hosts' &&
       resourceType === 'application'
@@ -485,15 +440,20 @@ function LinkedResourceTable({
     }
 
     if (showManageButton) {
+      const buttonUrl = manageButtonUrl || manageUrl
+      const buttonLabel =
+        manageButtonText || `link ${resourceTypeHumanReadable}`
+      const buttonIcon = manageButtonUrl ? 'plus' : 'link'
+
       return (
         <EmptyPage
           {...emptyPageProps}
           subtitle={`Link ${resourceTypeHumanReadablePlural} to this ${parentTypeHumanReadable} so you can ${resourceTypePluralToDescription[resourceTypePlural]}`}
-          description={`To link ${resourceTypeHumanReadablePlural} to your ${parentTypeHumanReadable}, click \`LINK ${resourceTypeHumanReadable.toUpperCase()}\``}
+          description={`To link ${resourceTypeHumanReadablePlural} to your ${parentTypeHumanReadable}, click \`${buttonLabel.toUpperCase()}\``}
           buttonProps={{
-            icon: 'link',
-            label: `link ${resourceTypeHumanReadable}`,
-            url: manageUrl,
+            icon: buttonIcon,
+            label: buttonLabel,
+            url: buttonUrl,
           }}
         />
       )
@@ -526,7 +486,7 @@ function LinkedResourceTable({
           name: data.name,
           resourceType: resourceTypePlural,
           detailsPageUrl: joinPaths([
-            navigationRoot as '/projects/:projectId/environments/:environmentId',
+            environmentBasePath,
             resourceTypePlural,
             String(data.id) as ':resourceId',
           ]),
@@ -560,9 +520,8 @@ function LinkedResourceTable({
       }
       schema={tableSchema}
       actions={{
-        link: resourceTypePlural !== 'subnets' ? showManageButton : undefined,
-        // `add` action is only used by subnets — remove once PR #1792 is merged
-        add: resourceTypePlural === 'subnets' ? showManageButton : undefined,
+        link: (showManageButton && !manageButtonUrl) || undefined,
+        add: showManageButton && manageButtonUrl ? true : undefined,
         deploy: supportedOperations.includes('deploy'),
         unlink: canResourceTypeBeUnlinked,
       }}
@@ -676,10 +635,6 @@ function ResourceDetails() {
 
   if (isLoadingStaticData) return <Loading />
 
-  if (isError && isDefined(error)) {
-    console.error(parseApiError(error).formError.apiMessage)
-  }
-
   const tabsData = [
     {
       tabId: 'details',
@@ -789,16 +744,7 @@ function ResourceDetails() {
                     parentResourceType={resourceTypePlural}
                     parentResourceId={resourceId}
                     resourceType={childResourceType}
-                    showManageButton={
-                      !!resourceTypeCanBeLinked ||
-                      /**
-                       * This is a temporary fix, subnets will be moved to a first level environment resource type
-                       *
-                       * After that change, remove this hotfix
-                       */
-                      (resourceTypePlural === 'networks' &&
-                        childResourceType === 'subnet')
-                    }
+                    showManageButton={!!resourceTypeCanBeLinked}
                     supportedOperations={resourceSupportedOperations}
                   />
                 </TabTableWrapper>

@@ -205,28 +205,6 @@ const getCrumbConfigurationOption = (
 
   if (!isDefined(resourceTypePlural)) return crumbDefault
 
-  /**
-   * TODO: remove this block after subnet is updated to environment "first class" module
-   */
-  if (resourceTypePlural === 'subnets') {
-    const data = resourceData?.data as SdkModels.SubnetRelation
-    return {
-      label: 'Networks',
-      badge: {
-        icon: true,
-        name: 'network',
-        backgroundColor: getColor('cyan.300'),
-        size: 18,
-      },
-      resourceType: SdkModels.ResourceType.Subnet,
-      breadcrumbsStyle: {
-        borderColor: getColor('cyan.300'),
-        backgroundColor: getColor('cyan.50'),
-      },
-      navigationPath: `networks/${data?.network_id}/subnets`,
-    }
-  }
-
   if (
     isObjectKeyValidator(resourceTypePluralToHumanReadablePlural)(
       resourceTypePlural

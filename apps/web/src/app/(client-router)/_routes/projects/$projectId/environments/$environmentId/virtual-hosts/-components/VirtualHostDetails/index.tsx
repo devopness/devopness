@@ -93,7 +93,7 @@ function VirtualHostDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="virtual-hosts"
             parentResourceId={String(virtualHostId)}
             resourceType="ssl-certificate"

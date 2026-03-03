@@ -40,11 +40,12 @@ const ENVIRONMENT_ROUTES_PATH =
 
 /**
  * Resources that don't support edit operations
- * These are typically immutable resources (e.g., SSL certificates, services)
+ * These are typically immutable resources (e.g., SSL certificates, services, subnets)
  */
 const RESOURCES_WITHOUT_EDIT = [
   'ssl-certificates',
   'services',
+  'subnets',
 ]
 
 /**

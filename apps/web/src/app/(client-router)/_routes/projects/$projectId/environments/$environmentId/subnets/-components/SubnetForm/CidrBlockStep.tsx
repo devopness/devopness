@@ -1,0 +1,74 @@
+import { Input } from '@devopness/ui-react'
+import { useFormContext } from 'react-hook-form'
+import { Illustration, Label, Text } from 'src/components/Forms'
+import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { textDefinitions } from 'src/utils/text-definitions'
+import { isDefined } from 'src/utils/type-guards'
+
+import { addSubnetImage } from '.'
+import { Img } from './styled'
+
+type CidrBlockStepFormData = {
+  cidr_block: string
+}
+
+function CidrBlockStep() {
+  const { formState, watch } = useFormContext()
+  const selectedNetwork = watch('network')
+  const networkCidrBlock =
+    selectedNetwork?.value?.provision_input?.settings?.cidr_block
+
+  return (
+    <>
+      <Text
+        title="Define CIDR block"
+        subTitle={textDefinitions.cidrBlockDetails.subTitle}
+      />
+
+      <Illustration>
+        <Img src={addSubnetImage} />
+      </Illustration>
+
+      <Label value={label.network} />
+      <Input
+        type="text"
+        value={selectedNetwork?.label || ''}
+        onChange={() => {}} // Empty handler to avoid React warning
+        readOnly
+        disabled={!isDefined(selectedNetwork)}
+      />
+
+      <Label
+        value="Network CIDR block"
+        helpValue="The parent network's CIDR block. This subnet must be within this IP range"
+      />
+      <Input
+        type="text"
+        value={networkCidrBlock || ''}
+        onChange={() => {}} // Empty handler to avoid React warning
+        readOnly
+        disabled={!isDefined(networkCidrBlock)}
+      />
+
+      <Label
+        value="Subnet CIDR block"
+        helpValue={textDefinitions.cidrBlockTooltip}
+      />
+      <InputCidrBlock
+        type="text"
+        key="provision_input.settings.cidr_block"
+        name="cidr_block"
+        placeholder={textDefinitions.cidrBlockPlaceholder}
+        error={formState.errors?.cidr_block}
+        required={true}
+        parentNetwork={networkCidrBlock}
+        minCidrSuffix={16}
+        maxCidrSuffix={28}
+      />
+    </>
+  )
+}
+
+export { CidrBlockStep }
+export type { CidrBlockStepFormData }

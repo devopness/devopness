@@ -123,8 +123,7 @@ function ProviderProvisionSettingsForm() {
     cloudProviderServiceCode: cloudService?.value ?? '',
   })
   const { data: subnetsData, isLoading: isLoadingSubnet } = useSubnets({
-    networkId:
-      network?.value !== 'add-network' ? int(network?.value?.id) : undefined,
+    environmentId: int(environmentId),
   })
 
   const regionOptions =
@@ -241,7 +240,7 @@ function ProviderProvisionSettingsForm() {
   if (subnet?.value === 'add-subnet') {
     return (
       <Redirect
-        to={`/projects/${projectId}/environments/${environmentId}/networks/${network?.value.id}/subnets/add`}
+        to={`/projects/${projectId}/environments/${environmentId}/subnets/add?networkId=${network?.value.id}`}
       />
     )
   }

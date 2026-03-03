@@ -5,12 +5,12 @@ import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
 export const Route = createFileRoute(
-  '/projects/$projectId/environments/$environmentId/networks/$networkId/subnets/$subnetId/remove/'
+  '/projects/$projectId/environments/$environmentId/subnets/$subnetId/remove/'
 )({
   component: () => {
     const { isLoaded } = useAuth()
     const { projectId, environmentId } = useParams({
-      from: '/projects/$projectId/environments/$environmentId/networks/$networkId/subnets/$subnetId/remove/',
+      from: '/projects/$projectId/environments/$environmentId/subnets/$subnetId/remove/',
     })
 
     if (!isLoaded) return <LoadingForm />

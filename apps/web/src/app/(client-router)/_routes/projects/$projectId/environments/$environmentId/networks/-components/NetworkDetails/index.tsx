@@ -80,6 +80,8 @@ function NetworkDetails() {
             parentResourceId={String(networkId)}
             resourceType="subnet"
             showManageButton={true}
+            manageButtonUrl={`/projects/${projectId}/environments/${environmentId}/subnets/add`}
+            manageButtonText="add subnet"
             supportedOperations={resourceSupportedOperations}
           />
         </TabTableWrapper>

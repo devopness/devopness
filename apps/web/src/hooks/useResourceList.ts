@@ -211,7 +211,7 @@ const useResourceList = ({
     options: options as Parameters<typeof useNetworks>[0]['options'],
   })
   const subnetsHook = useSubnets({
-    networkId: checkResource(resourceType, 'subnets', networkId),
+    environmentId: checkResource(resourceType, 'subnets', environmentId),
     page: currentPage,
     perPage: perPage,
     options: options as Parameters<typeof useSubnets>[0]['options'],

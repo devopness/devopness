@@ -48,7 +48,7 @@ describe('useSubnets', () => {
 
     const { result } = renderHook(() =>
       useSubnets({
-        networkId: 1,
+        environmentId: 1,
         page: 1,
         perPage: 10,
       })
@@ -76,7 +76,7 @@ describe('useSubnets', () => {
 
     const { result } = renderHook(() =>
       useSubnets({
-        networkId: 1,
+        environmentId: 1,
       })
     )
 
@@ -107,7 +107,7 @@ describe('useSubnets', () => {
 
     const { result } = renderHook(() =>
       useSubnets({
-        networkId: undefined,
+        environmentId: undefined,
       })
     )
 

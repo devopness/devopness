@@ -11,6 +11,7 @@ import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import useServer from 'src/services/hooks/server/server'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -21,6 +22,36 @@ function ServerDetails() {
   })
   const { data: server, isLoading } = useServer(Number(serverId))
   const { data: staticResourceData } = useStaticResourceType('servers')
+
+  // Fetch parent subnet for this server
+  const { data: parentSubnets } = useResourceLinksByLinkType({
+    resourceType: 'servers',
+    resourceId: Number(serverId),
+    linkType: 'parent', // API 'parent' linkType gets parent resources
+    page: 1,
+  })
+
+  // Merge subnet data into server object
+  const serverWithSubnet = useMemo(() => {
+    if (!server) return undefined
+
+    // Find the subnet from parent links
+    const subnetLink = parentSubnets?.find(
+      (link) => link.resource_type === 'subnet'
+    )
+
+    if (subnetLink?.linked_resource_data) {
+      return {
+        ...server,
+        subnet: subnetLink.linked_resource_data,
+      }
+    }
+
+    return server
+  }, [
+    server,
+    parentSubnets,
+  ])
 
   const resourceSupportedOperations = useMemo(
     () =>
@@ -60,9 +91,7 @@ function ServerDetails() {
     navigate,
   ])
 
-  const formatDetailsToComponent = (
-    server: SdkModels.Server | undefined
-  ): Details[] => {
+  const formatDetailsToComponent = (server: any | undefined): Details[] => {
     if (!server) return []
 
     const detailsToComponent: Details[] = [
@@ -74,6 +103,7 @@ function ServerDetails() {
           resourceDataToDetails.server_region(server),
           resourceDataToDetails.ip_address(server),
           resourceDataToDetails.ssh_port(server),
+          resourceDataToDetails.subnet(server),
           resourceDataToDetails.credential(server),
           resourceDataToDetails.server_instance_type(server),
           resourceDataToDetails.server_storage_size(server),
@@ -102,23 +132,7 @@ function ServerDetails() {
       label: 'details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(server)} />
-        </TabTableWrapper>
-      ),
-    },
-    {
-      tabId: 'subnets',
-      label: 'Subnets',
-      component: (
-        <TabTableWrapper>
-          <LinkedResourceTable
-            linkType="child"
-            parentResourceType="servers"
-            parentResourceId={String(serverId)}
-            resourceType="subnet"
-            showManageButton={true}
-            supportedOperations={resourceSupportedOperations}
-          />
+          <ViewDetails data={formatDetailsToComponent(serverWithSubnet)} />
         </TabTableWrapper>
       ),
     },

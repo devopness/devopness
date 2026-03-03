@@ -92,7 +92,7 @@ function ServiceDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="services"
             parentResourceId={String(serviceId)}
             resourceType="application"
@@ -108,7 +108,7 @@ function ServiceDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="child"
+            linkType="parent"
             parentResourceType="services"
             parentResourceId={String(serviceId)}
             resourceType="daemon"

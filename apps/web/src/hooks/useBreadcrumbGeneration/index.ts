@@ -30,7 +30,6 @@ import { breadcrumb as apiTokensBreadcrumbs } from 'src/hooks/breadcrumb/apiToke
 import { breadcrumb as billingBreadcrumbs } from 'src/hooks/breadcrumb/billing'
 import { breadcrumb as deploymentBreadcrumbs } from 'src/hooks/breadcrumb/deployment'
 import { breadcrumb as environmentBreadcrumbs } from 'src/hooks/breadcrumb/environment'
-import { breadcrumb as networksBreadcrumbs } from 'src/hooks/breadcrumb/networks'
 import { breadcrumb as oauthAuthorizeBreadcrumbs } from 'src/hooks/breadcrumb/oauthAuthorize'
 import { breadcrumb as organizationsBreadcrumbs } from 'src/hooks/breadcrumb/organizations'
 import { breadcrumb as projectBreadcrumbs } from 'src/hooks/breadcrumb/projects'
@@ -72,7 +71,6 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   apiTokensBreadcrumbs,
   actionBreadcrumbs,
   deploymentBreadcrumbs,
-  networksBreadcrumbs,
   environmentResourceTypePluralOptions
     .map((resourceTypePlural) =>
       createBreadcrumbForResourceType(resourceTypePlural)

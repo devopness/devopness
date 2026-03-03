@@ -1,4 +1,4 @@
-import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { type SdkExceptions, type SdkModels } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
@@ -6,11 +6,11 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (networkId: number, page?: number, perPage?: number) =>
-  devopnessApi.networks.subnets.listNetworkSubnets(networkId, page, perPage)
+const fetcher = (environmentId: number, page?: number, perPage?: number) =>
+  devopnessApi.subnets.listEnvironmentSubnets(environmentId, page, perPage)
 
 type UseSubnetsProps = {
-  networkId: number | undefined
+  environmentId: number | undefined
   page?: number
   perPage?: number
   options?: SWRConfiguration<
@@ -20,7 +20,7 @@ type UseSubnetsProps = {
 }
 
 function useSubnets({
-  networkId,
+  environmentId,
   page,
   perPage,
   options = {},
@@ -30,11 +30,11 @@ function useSubnets({
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(networkId), [
-      networkId,
+    handleFetchSWR(isDefined(environmentId), [
+      environmentId,
       page,
       perPage,
-      `/networks/${networkId}/subnets?page=${page}&perPage=${perPage}`,
+      `/environments/${environmentId}/subnets?page=${page}&perPage=${perPage}`,
     ]),
     fetcher,
     options

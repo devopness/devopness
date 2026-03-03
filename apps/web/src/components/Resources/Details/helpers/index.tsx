@@ -768,6 +768,98 @@ const resourceDataToDetails = {
       ),
     }
   },
+  subnet: (data: NonNullable<UseResourceData>) => {
+    const label = labels.subnet
+
+    if (!('subnet' in data) || !isDefined((data as any).subnet)) {
+      return {
+        label,
+        value: undefined,
+      }
+    }
+
+    const resourceDetailsPathname =
+      '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId'
+
+    const currentPathname = location.pathname as
+      | `/projects/:projectId/environments/:environmentId/:resourceType`
+      | typeof resourceDetailsPathname
+
+    const isResourceDetailsPage = comparePaths(
+      resourceDetailsPathname,
+      currentPathname
+    )
+
+    return {
+      label,
+      value: (data as any).subnet?.name,
+      icon: 'treeView',
+      isResourceUrl: true,
+      url: joinPaths(
+        isResourceDetailsPage
+          ? [
+              currentPathname as Extract<typeof currentPathname,
+                `${string}/:resourceId`>,
+              '../../',
+              'subnets',
+              String((data as any).subnet?.id) as ':subnetId',
+            ]
+          : [
+              currentPathname as Extract<typeof currentPathname,
+                `${string}/:resourceType`>,
+              '../',
+              'subnets',
+              String((data as any).subnet?.id) as ':subnetId',
+            ]
+      ),
+    }
+  },
+  network: (data: NonNullable<UseResourceData>) => {
+    const label = labels.network
+
+    if (!('network' in data) || !isDefined((data as any).network)) {
+      return {
+        label,
+        value: undefined,
+      }
+    }
+
+    const resourceDetailsPathname =
+      '/projects/:projectId/environments/:environmentId/:resourceType/:resourceId'
+
+    const currentPathname = location.pathname as
+      | `/projects/:projectId/environments/:environmentId/:resourceType`
+      | typeof resourceDetailsPathname
+
+    const isResourceDetailsPage = comparePaths(
+      resourceDetailsPathname,
+      currentPathname
+    )
+
+    return {
+      label,
+      value: (data as any).network?.name,
+      icon: 'network',
+      isResourceUrl: true,
+      url: joinPaths(
+        isResourceDetailsPage
+          ? [
+              currentPathname as Extract<typeof currentPathname,
+                `${string}/:resourceId`>,
+              '../../',
+              'networks',
+              String((data as any).network?.id) as ':networkId',
+            ]
+          : [
+              currentPathname as Extract<typeof currentPathname,
+                `${string}/:resourceType`>,
+              '../',
+              'networks',
+              String((data as any).network?.id) as ':networkId',
+            ]
+      ),
+    }
+  },
   repository: (data: NonNullable<UseResourceData>) => {
     const label = 'repository'
 

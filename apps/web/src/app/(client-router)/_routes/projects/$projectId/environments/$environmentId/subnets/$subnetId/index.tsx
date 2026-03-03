@@ -1,7 +1,9 @@
-import { createFileRoute, useParams } from '@tanstack/react-router'
+import ViewDetailsLoading from '@components/ViewDetails/Loading'
+import { createFileRoute } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
+import { useAuth } from 'src/services/clerk/auth'
 
-import { SubnetRedirect } from '../-components/SubnetRedirect'
+import { SubnetDetails } from '../-components/SubnetDetails'
 
 const headMetadata = {
   meta: [
@@ -16,19 +18,17 @@ const headMetadata = {
 export const Route = createFileRoute(
   '/projects/$projectId/environments/$environmentId/subnets/$subnetId/'
 )({
-  params: { parse: parseParams },
   component: () => {
-    const { projectId, environmentId, subnetId } = useParams({
-      from: '/projects/$projectId/environments/$environmentId/subnets/$subnetId/',
-    })
+    const { isLoaded } = useAuth()
 
-    return (
-      <SubnetRedirect
-        projectId={projectId}
-        environmentId={environmentId}
-        subnetId={subnetId}
-      />
-    )
+    if (!isLoaded) {
+      return <ViewDetailsLoading />
+    }
+
+    return <SubnetDetails />
   },
   head: () => headMetadata,
+  params: {
+    parse: parseParams,
+  },
 })

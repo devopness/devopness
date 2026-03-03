@@ -107,7 +107,7 @@ function CronJobDetails() {
       component: (
         <TabTableWrapper>
           <LinkedResourceTable
-            linkType="parent"
+            linkType="child"
             parentResourceType="cronjobs"
             parentResourceId={String(cronJobId)}
             resourceType="ssl-certificate"
