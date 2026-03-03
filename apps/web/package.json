@@ -48,7 +48,7 @@
     "cidr-tools": "^11.0.10",
     "clsx": "^2.1.1",
     "dotenv-cli": "^11.0.0",
-    "framer-motion": "^12.34.3",
+    "framer-motion": "^12.34.4",
     "ip-bigint": "^8.2.6",
     "is-cidr": "^6.0.3",
     "lodash": "^4.17.23",
