@@ -133,9 +133,6 @@ function ActionDetails() {
       shouldRetryOnError: ({ status }) =>
         status !==
         DEVOPNESS_API_RESPONSES.ERROR_SUBSCRIPTION_PLAN_LIMIT_REACHED,
-
-      /** Override default onError handler */
-      onError: () => {},
     })
   )
 

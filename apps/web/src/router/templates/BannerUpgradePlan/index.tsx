@@ -1,5 +1,6 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Alert, Button, getColor, getFont } from '@devopness/ui-react'
+import { useLocation } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -133,10 +134,25 @@ function BannerUpgradePlan() {
     setErrorMessage,
   ] = useState<string | undefined>(undefined)
   const isBannerVisible = isDefined(errorMessage)
+  const { pathname } = useLocation()
 
   useEventListener('@devopness-402-API-Error', ({ detail }) => {
-    setErrorMessage(detail.message)
+    // Don't show banner on billing pages - user is already on the upgrade page
+    // Check the pathname using window.location.pathname for reliability
+    const currentPath = window.location.pathname
+    const isOnBillingPage = currentPath.startsWith('/profile/billing')
+
+    if (!isOnBillingPage) {
+      setErrorMessage(detail.message)
+    }
   })
+
+  /** Disable Banner on route navigations */
+  useEffect(() => {
+    setErrorMessage(undefined)
+  }, [
+    pathname,
+  ])
 
   if (!isBannerVisible) {
     return <></>
