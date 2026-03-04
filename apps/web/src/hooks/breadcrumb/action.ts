@@ -96,13 +96,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         })
 
       const isProjectOwner =
-        openedAction?.project?.created_by_user.id === profileId
+        openedAction?.project?.organization?.owner?.id === profileId
 
       const profileBreadcrumb = getProfileBreadcrumb({
-        ownerName:
-          openedAction?.project?.created_by_user.name ?? 'Project Owner',
         isProjectOwner,
-        ownerSlug: openedAction?.project?.created_by_user.url_slug,
+        ownerName: openedAction?.project?.organization?.name,
+        ownerSlug: openedAction?.project?.organization?.url_slug,
         navigate,
       })
 

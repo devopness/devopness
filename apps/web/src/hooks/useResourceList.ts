@@ -22,6 +22,7 @@ import { useSshKeys } from 'src/services/hooks/sshKeys'
 import { useSslCertificates } from 'src/services/hooks/sslCertificates'
 import { useSubnets } from 'src/services/hooks/subnets'
 import {
+  useEnvironmentTeamMemberships,
   useTeamInvitations,
   useTeamMembers,
   useTeamMemberships,
@@ -143,7 +144,7 @@ const useResourceList = ({
     options: options as Parameters<typeof useNetworkRules>[0]['options'],
   })
   const rolesHook = useRoles({
-    projectId: checkResource(resourceType, 'roles', projectId),
+    urlSlug: checkResource(resourceType, 'roles', ownerSlug),
     page: currentPage,
     perPage: perPage,
     options: options as Parameters<typeof useRoles>[0]['options'],
@@ -167,7 +168,7 @@ const useResourceList = ({
     options: options as Parameters<typeof useSshKeys>[0]['options'],
   })
   const teamsHook = useTeams({
-    projectId: checkResource(resourceType, 'teams', projectId),
+    urlSlug: checkResource(resourceType, 'teams', ownerSlug),
     page: currentPage,
     perPage: perPage,
     options: options as Parameters<typeof useTeams>[0]['options'],
@@ -184,7 +185,7 @@ const useResourceList = ({
     perPage: perPage,
     options: options as Parameters<typeof useTeamMembers>[0]['options'],
   })
-  const teamMembershipsHook = useTeamMemberships({
+  const environmentTeamMembershipsHook = useEnvironmentTeamMemberships({
     environmentId: checkResource(
       resourceType,
       'team-memberships',
@@ -292,7 +293,7 @@ const useResourceList = ({
     services: servicesHook,
     'ssh-keys': sshKeysHook,
     teams: teamsHook,
-    'team-memberships': teamMembershipsHook,
+    'team-memberships': environmentTeamMembershipsHook,
     networks: networksHook,
     subnets: subnetsHook,
     pipelines: pipelinesHook,

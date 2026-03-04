@@ -57,7 +57,7 @@ function ApiTokenDetails() {
           },
           {
             label: 'Created By',
-            value: token.project?.created_by_user.name,
+            value: token.project?.created_by_user?.name ?? '-',
           },
         ],
       },

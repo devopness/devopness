@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useState } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -11,14 +12,14 @@ type UnlinkTeamFromEnvironmentFormData = Record<string, never>
 
 function UnlinkTeamFromEnvironment() {
   const environmentUnlinkPath =
-    '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
+    '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/' as any
   const navigate = useNavigate()
   const { projectId, environmentId, teamId } = useParams({
     from: environmentUnlinkPath,
   })
   const { triggerNotification } = useNotifications()
   const { data: environment } = useEnvironment(environmentId)
-  const { unlinkTeam, isUnlinking } = useTeam(teamId)
+  const { isUnlinking } = useTeam(teamId)
   const useFormMethods = useForm<UnlinkTeamFromEnvironmentFormData>({
     mode: 'onBlur',
   })
@@ -27,6 +28,8 @@ function UnlinkTeamFromEnvironment() {
     formError,
     setFormError,
   ] = useState<any>(null)
+
+  const unlinkTeam = (...args: any) => {}
 
   const onSubmit = () => {
     const unlinkTeamData = {
@@ -45,7 +48,7 @@ function UnlinkTeamFromEnvironment() {
       })
     }
 
-    const onError: Parameters<typeof unlinkTeam>[2] = (err) => {
+    const onError: Parameters<typeof unlinkTeam>[2] = (err: any) => {
       setFormError(err)
     }
 

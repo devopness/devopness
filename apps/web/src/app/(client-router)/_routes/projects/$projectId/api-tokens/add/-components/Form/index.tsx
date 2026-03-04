@@ -17,10 +17,7 @@ interface ApiTokenFormProps {
   role: object & { value: number | string; label: string }
 }
 
-function ApiTokenForm() {
-  const { projectId } = useParams({
-    from: '/projects/$projectId/api-tokens/add/',
-  })
+function ApiTokenForm({ projectId }: { projectId: number }) {
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
 
@@ -72,7 +69,7 @@ function ApiTokenForm() {
   const steppers: StepperDataProps<ApiTokenFormProps>[] = [
     {
       label: 'Token',
-      component: <FormStep />,
+      component: <FormStep projectId={projectId} />,
       validateFields: [
         'name',
         'expiration',

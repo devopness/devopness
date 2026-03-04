@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert, Input, Label } from '@devopness/ui-react'
@@ -54,12 +55,11 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
 
   const backToTeamsList = () =>
     navigate({
-      to: '/projects/$projectId/teams',
-      params: { projectId },
+      to: '/projects/$projectId/teams' as any,
     })
 
   const onSubmit = async ({ name }: Record<string, any>) => {
-    const newTeam: SdkModels.TeamProjectCreate = {
+    const newTeam = {
       name,
     }
 
@@ -67,7 +67,7 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
       {
         projectId: projectId,
         team: newTeam,
-      },
+      } as any,
       ({ data }) => {
         triggerNotification({
           resourceType: 'team',
@@ -82,7 +82,7 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
         navigate({
           to: '/projects/$projectId/teams/$teamId',
           params: { projectId, teamId: data.id },
-        })
+        } as any)
       },
       (error: any) => {
         if (error?.errors) {

@@ -46,7 +46,7 @@ function TokenDetails() {
           },
           {
             label: 'Created By',
-            value: token.user.name,
+            value: token.user?.name ?? '-',
           },
         ],
       },

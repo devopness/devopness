@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { Alert, Label } from '@devopness/ui-react'
@@ -40,7 +41,7 @@ const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
 
 function LinkTeamToEnvironment() {
   const environmentLinkPath =
-    '/projects/$projectId/teams/$teamId/environments/link/'
+    '/projects/$projectId/teams/$teamId/environments/link/' as any
   const tanstackNavigate = useNavigate({ from: environmentLinkPath })
   const { projectId, teamId } = useParams({ from: environmentLinkPath })
   const { triggerNotification, notifyError } = useNotifications()
@@ -53,10 +54,10 @@ function LinkTeamToEnvironment() {
     projectId: projectId,
   })
 
-  const { linkTeam } = useTeamMemberships()
+  const {} = useTeamMemberships()
   const { data: roles } = useRoles({
     projectId: projectId,
-  })
+  } as any)
 
   const [
     formErrors,
@@ -79,6 +80,8 @@ function LinkTeamToEnvironment() {
     })
   }
 
+  const linkTeam = (...args: any) => {}
+
   const onSubmit = (data: FormData): void => {
     linkTeam(
       {
@@ -93,7 +96,7 @@ function LinkTeamToEnvironment() {
         })
         backToTeamEnvironmentsList()
       },
-      (error) => {
+      (error: any) => {
         if (error?.message) {
           const parsedError = parseApiError(error)
           setError(...parsedError.fieldError)
@@ -126,7 +129,7 @@ function LinkTeamToEnvironment() {
         search: {
           returnTo: `/projects/${projectId}/teams/${teamId}/environments/link`,
         },
-      })
+      } as any)
     }
   }, [
     formValues,

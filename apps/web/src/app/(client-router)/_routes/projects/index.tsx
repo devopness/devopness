@@ -29,9 +29,7 @@ export const Route = createFileRoute('/projects/')({
 function RouteComponent() {
   const { isLoaded: isAuthInitialized } = useAuth()
 
-  const navigate = useNavigate({
-    from: '/projects/',
-  })
+  const navigate = useNavigate()
 
   const { pagination, currentPage, setPageCount } = usePagination()
 
@@ -56,7 +54,7 @@ function RouteComponent() {
 
   const formattedProjects = projects.map((project) => ({
     name: project.name,
-    owner: project.created_by_user?.name ?? project.owner?.name,
+    owner: project.organization?.name,
     createdAt: project.created_at,
     onClick: () =>
       navigate({

@@ -54,14 +54,10 @@ function checkPermission({
   operation,
   isProjectOwner,
   isUserAllowedTo,
-  isInvalidProjectSlug,
 }: {
   resourceTypePlural: ReturnType<typeof getResourceTypePluralFromUrl>
   operation: Extract<Operation, 'create' | 'update' | 'delete'>
   isProjectOwner: NonNullable<ReturnType<typeof useIsProjectOwner>['data']>
-  isInvalidProjectSlug: NonNullable<
-    ReturnType<typeof useIsInvalidProjectSlug>['data']
-  >
   isUserAllowedTo: ReturnType<typeof useUserPermissions>['isUserAllowedTo']
 }) {
   if (!isDefined(resourceTypePlural)) return undefined
@@ -70,44 +66,19 @@ function checkPermission({
     ReturnType<typeof getResourceTypePluralFromUrl>
   >
 
-  const OWNER_EXCLUSIVE_RESOURCES = [
-    'projects',
-    'environments',
-    'team-memberships',
-    'roles',
-    'members',
-    'teams',
-    'api-tokens',
-    'personal-access-tokens',
-  ] as const satisfies Array<ResourceTypeFromUrl>
-
-  if (
-    (
-      OWNER_EXCLUSIVE_RESOURCES as unknown as TypeGuardReadonlyArray<
-        (typeof OWNER_EXCLUSIVE_RESOURCES)[number]
-      >
-    ).includes(resourceTypePlural)
-  ) {
-    if (isProjectOwner) return undefined
-
-    // All users can create projects except if the owner slug is invalid
-    if (
-      resourceTypePlural === 'projects' &&
-      operation === 'create' &&
-      !isInvalidProjectSlug
-    )
-      return undefined
-
-    // All users can manage tokens
-    if (
-      resourceTypePlural === 'api-tokens' ||
-      resourceTypePlural === 'personal-access-tokens'
-    )
-      return undefined
-
-    return {
-      message: 'Only the owner of the project can manage.',
+  // Special case: Project API tokens can only be managed by organization owner
+  if (resourceTypePlural === 'api-tokens') {
+    if (!isProjectOwner) {
+      return {
+        message: 'Only the organization owner can manage API tokens.',
+      }
     }
+    return undefined
+  }
+
+  // Special case: Personal access tokens are user-scoped, all users can manage their own
+  if (resourceTypePlural === 'personal-access-tokens') {
+    return undefined
   }
 
   const SUBRESOURCES = {
@@ -136,6 +107,7 @@ function PrivatePage({ children }: PropsWithChildren) {
     projectId: tanstackParams.projectId,
     environmentId: tanstackParams.environmentId,
     teamId: tanstackParams.teamId,
+    urlSlug: tanstackParams.urlSlug,
     applicationId: tanstackParams.applicationId,
     credentialId: tanstackParams.credentialId,
     cronJobId: tanstackParams.cronJobId,
@@ -169,13 +141,21 @@ function PrivatePage({ children }: PropsWithChildren) {
     params?.resourceId
   const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
   const projectId = int(params?.projectId)
-  const { data: isProjectOwner } = useIsProjectOwner(projectId)
-  const { data: isInvalidProjectSlug } = useIsInvalidProjectSlug()
   const { asyncClose, close, isOpened, open } = useHelpCenter()
+
+  const organizationId = params?.urlSlug
+  const hasEnvironmentId = isDefined(params?.environmentId)
+  const hasProjectId = isDefined(projectId)
+  const hasOrganizationId = isDefined(organizationId)
+
   const { isUserAllowedTo } = useUserPermissions({
-    shouldFetch: isDefined(params?.environmentId),
+    shouldFetch: hasEnvironmentId || hasProjectId || hasOrganizationId,
     environmentId: params?.environmentId,
+    projectId,
+    organizationId,
   })
+
+  const { data: isProjectOwner } = useIsProjectOwner(projectId)
 
   // SWR's built-in polling mechanism is enabled here to refresh data
   // every 10 seconds, ensuring the list of actions is always up-to-date.
@@ -260,7 +240,7 @@ function PrivatePage({ children }: PropsWithChildren) {
             // TODO: update this function call after migration is finished
             // to use the correct navigate method
             // navigate({ to: '/profile/personal-access-tokens' })
-            navigate({ to: '/projects' })
+            navigate({ to: '/organizations' })
           }}
         />
         <AvatarContainer>
@@ -310,9 +290,8 @@ function PrivatePage({ children }: PropsWithChildren) {
             errors: checkPermission({
               resourceTypePlural,
               operation: 'create',
+              isProjectOwner: isProjectOwner ?? false,
               isUserAllowedTo,
-              isProjectOwner,
-              isInvalidProjectSlug,
             }),
           }}
           settings={
@@ -324,12 +303,7 @@ function PrivatePage({ children }: PropsWithChildren) {
                       ? {
                           message: `This ${lastSegmentResourceTypeHumanReadable} has no settings`,
                         }
-                      : resourceTypePlural === 'environments' && !isProjectOwner
-                        ? {
-                            message:
-                              'Only the owner of the project can manage.',
-                          }
-                        : undefined,
+                      : undefined,
                 }
               : undefined
           }
@@ -343,9 +317,8 @@ function PrivatePage({ children }: PropsWithChildren) {
                 : checkPermission({
                     resourceTypePlural,
                     operation: 'update',
+                    isProjectOwner: isProjectOwner ?? false,
                     isUserAllowedTo,
-                    isProjectOwner,
-                    isInvalidProjectSlug,
                   }),
           }}
           remove={{
@@ -358,9 +331,8 @@ function PrivatePage({ children }: PropsWithChildren) {
                 : checkPermission({
                     resourceTypePlural,
                     operation: 'delete',
-                    isProjectOwner,
+                    isProjectOwner: isProjectOwner ?? false,
                     isUserAllowedTo,
-                    isInvalidProjectSlug,
                   }),
           }}
           revoke={{
@@ -373,9 +345,8 @@ function PrivatePage({ children }: PropsWithChildren) {
                 : checkPermission({
                     resourceTypePlural,
                     operation: 'delete',
-                    isProjectOwner,
+                    isProjectOwner: isProjectOwner ?? false,
                     isUserAllowedTo,
-                    isInvalidProjectSlug,
                   }),
           }}
           navigateUrl={(action) => {

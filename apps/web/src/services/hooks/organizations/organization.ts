@@ -55,7 +55,7 @@ export const useOrganization = (props?: UseOrganizationProps) => {
 
   return {
     create,
-    data: data?.data ?? {},
+    data: data?.data,
     error,
     isError: !!error,
     isLoading: !error && !data,

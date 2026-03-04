@@ -49,7 +49,7 @@ type Params =
   | 'invitationId'
   | 'variableId'
   | 'virtualHostId'
-  | 'ownerSlug'
+  | 'urlSlug'
 
 type RouteParams = {
   [param in Params]?: string

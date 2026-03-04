@@ -27,7 +27,7 @@ import {
 } from 'src/utils/type-guards'
 
 interface RemoveResourceContentProps {
-  projectId: number | string | undefined
+  projectId?: number | string | undefined
   collection: string | undefined
   collectionId: number | string | undefined
 }
@@ -42,6 +42,16 @@ interface RemoveResourceContentProps {
 const INVALID_ID = -1
 
 /**
+ * Extract organization URL slug from pathname
+ * @example /@acme/roles/123/remove → "acme"
+ * @example /projects/456/environments/789/remove → undefined
+ */
+const getUrlSlugFromUrl = (pathname: string): string | undefined => {
+  const match = pathname.match(/^\/@([^/]+)/)
+  return match?.[1]
+}
+
+/**
  * Core remove resource logic.
  *
  * Accepts params as props from TanStack Router route entry points.
@@ -53,6 +63,10 @@ function RemoveResourceContent({
 }: RemoveResourceContentProps) {
   const navigate = useNavigate()
   const currentPath = location.pathname as
+    | '/@{$urlSlug}/roles/:roleId/remove'
+    | '/@{$urlSlug}/teams/:teamId/remove'
+    | '/@{$urlSlug}/teams/:teamId/members/:memberId/remove'
+    | '/@{$urlSlug}/teams/:teamId/invitations/:invitationId/remove'
     | '/:collection/:collectionId/remove'
     | '/:collection/:collectionId/:resourceType/:resourceId/remove'
     | '/:collection/:collectionId/:resourceType/:resourceId/:subResourceType/:subResourceId/remove'
@@ -64,6 +78,7 @@ function RemoveResourceContent({
     collection,
     collectionId,
   }
+  const urlSlug = getUrlSlugFromUrl(location.pathname)
   const useFormMethods = useForm({
     defaultValues: {
       deletePersistentDisks: 'no',
@@ -194,7 +209,6 @@ function RemoveResourceContent({
         resourceId: Number(resourceIdFromUrl),
         teamInvitationId: resourceIdFromUrl ?? String(INVALID_ID),
         subResourceId: int(teamId) ?? INVALID_ID,
-        environmentId: int(environmentId) ?? INVALID_ID,
         destroyServerDisk: isToDestroyServerDisk,
       },
       onSuccess,
@@ -219,6 +233,29 @@ function RemoveResourceContent({
     resource?.data &&
     'provider_name_human_readable' in resource.data &&
     resource.data.provider_name_human_readable
+
+  // Construct baseUrl for breadcrumbs/navigation
+  // For org-level routes: /@{urlSlug}/roles or /@{urlSlug}/teams
+  // For project-level routes: /projects/:projectId/:collection/:collectionId
+  const baseUrl = urlSlug
+    ? joinPaths([
+        '/',
+        `@${urlSlug}` as ':urlSlug',
+        String(resourceTypePlural) as
+          | 'roles'
+          | 'teams',
+      ])
+    : joinPaths([
+        '/',
+        'projects',
+        String(params.projectId) as ':projectId',
+        String(params.collection) as
+          | 'teams'
+          | 'environments'
+          | 'roles',
+        String(params.collectionId) as ':resourceId',
+      ])
+
   const steppers: StepperDataProps<any>[] = [
     {
       label: 'Confirmation',
@@ -229,16 +266,7 @@ function RemoveResourceContent({
             id: int(resourceIdFromUrl),
             name: resourceName,
             type: resourceTypePlural,
-            baseUrl: joinPaths([
-              '/',
-              'projects',
-              String(params.projectId) as ':projectId',
-              String(params.collection) as
-                | 'teams'
-                | 'environments'
-                | 'roles',
-              String(params.collectionId) as ':resourceId',
-            ]),
+            baseUrl,
             humanReadableType: resourceHumanReadable,
           }}
           isDeleteOperation={isDeleteOperation}

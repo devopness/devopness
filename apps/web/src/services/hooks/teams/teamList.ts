@@ -5,11 +5,11 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (projectId: number, page?: number, perPage?: number) =>
-  devopnessApi.projects.teams.listProjectTeams(projectId, page, perPage)
+const fetcher = (urlSlug: string, page?: number, perPage?: number) =>
+  devopnessApi.teams.listOrganizationTeams(urlSlug, page, perPage)
 
 type UseTeamsProps = {
-  projectId: number | undefined
+  urlSlug: string | undefined
   page?: number
   perPage?: number
   options?: SWRConfiguration<
@@ -18,16 +18,16 @@ type UseTeamsProps = {
   >
 }
 
-function useTeams({ projectId, page, perPage, options = {} }: UseTeamsProps) {
+function useTeams({ urlSlug, page, perPage, options = {} }: UseTeamsProps) {
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(projectId), [
-      projectId,
+    handleFetchSWR(isDefined(urlSlug), [
+      urlSlug,
       page,
       perPage,
-      `/projects/${projectId}/teams?page=${page}&perPage=${perPage}`,
+      `/@${urlSlug}/teams?page=${page}&perPage=${perPage}`,
     ]),
     fetcher,
     options

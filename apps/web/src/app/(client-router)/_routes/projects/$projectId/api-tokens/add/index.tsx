@@ -18,12 +18,13 @@ const headMetadata = {
 export const Route = createFileRoute('/projects/$projectId/api-tokens/add/')({
   component: () => {
     const { isLoaded } = useAuth()
+    const { projectId } = Route.useParams()
 
     if (!isLoaded) {
       return <LoadingForm />
     }
 
-    return <ApiTokenForm />
+    return <ApiTokenForm projectId={projectId} />
   },
   head: () => headMetadata,
   params: {

@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useState } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -14,7 +15,7 @@ function EnvironmentTeamUnlinkForm() {
     from: '/projects/$projectId/environments/$environmentId/teams/$teamId/unlink/',
   })
   const { triggerNotification } = useNotifications()
-  const { data: team, unlinkTeam, isUnlinking } = useTeam(teamId)
+  const { data: team, isUnlinking } = useTeam(teamId)
   const useFormMethods = useForm<UnlinkTeamMembershipFormData>({
     mode: 'onBlur',
   })
@@ -23,6 +24,8 @@ function EnvironmentTeamUnlinkForm() {
     formError,
     setFormError,
   ] = useState<any>(null)
+
+  const unlinkTeam = (...args: any) => {}
 
   const onSubmit = () => {
     const unlinkTeamData = {
@@ -42,7 +45,7 @@ function EnvironmentTeamUnlinkForm() {
       })
     }
 
-    const onError: Parameters<typeof unlinkTeam>[2] = (err) => {
+    const onError: Parameters<typeof unlinkTeam>[2] = (err: any) => {
       setFormError(err)
     }
 

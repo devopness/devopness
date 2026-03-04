@@ -15,9 +15,9 @@ interface FormProps {
 }
 
 function Form({ userName }: { userName: string }) {
-  const navigate = useNavigate({
-    from: '/organizations/add/',
-  })
+  const navigate = useNavigate()
+  const urlSearchParams = new URL(location.href).searchParams
+  const returnTo = urlSearchParams.get('returnTo')
 
   const { triggerNotification } = useNotifications()
 
@@ -43,8 +43,17 @@ function Form({ userName }: { userName: string }) {
         operation: 'add',
       })
 
+      if (returnTo) {
+        navigate({
+          to: returnTo,
+          search: { 'organization-id': response.data.id },
+        })
+        return
+      }
+
       navigate({
-        to: `/organizations`,
+        to: `/@{$urlSlug}/projects`,
+        params: { urlSlug: response.data.url_slug },
       })
     }
 
@@ -56,6 +65,11 @@ function Form({ userName }: { userName: string }) {
   }
 
   const navigateToOrganizations = () => {
+    if (returnTo) {
+      navigate({ to: returnTo })
+      return
+    }
+
     navigate({
       to: `/organizations`,
     })

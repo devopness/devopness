@@ -6,7 +6,7 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 const fetcher = (teamId: number, page?: number, perPage?: number) =>
-  devopnessApi.teams.memberships.listTeamMemberships(teamId, page, perPage)
+  devopnessApi.teams.listTeamMemberships(teamId, page, perPage)
 
 type UseTeamEnvironmentMembershipProps = {
   teamId?: number

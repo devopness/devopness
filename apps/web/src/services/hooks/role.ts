@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { SdkExceptions } from '@devopness/sdk-js'
+import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
@@ -35,25 +35,16 @@ function useRole(
   )
 
   const create = async (
-    {
-      projectId,
-      ...roleProjectCreate
-    }: Parameters<typeof devopnessApi.projects.roles.addProjectRole>[1] & {
-      projectId?: number | undefined
-    },
+    data: SdkModels.RoleOrganizationCreate & { organizationId: string },
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<typeof devopnessApi.projects.roles.addProjectRole>
+        ReturnType<typeof devopnessApi.roles.addOrganizationRole>
       >
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
-      () =>
-        devopnessApi.projects.roles.addProjectRole(
-          projectId!,
-          roleProjectCreate
-        ),
+      () => devopnessApi.roles.addOrganizationRole(data.organizationId, data),
       callbackSuccess,
       callbackError
     )

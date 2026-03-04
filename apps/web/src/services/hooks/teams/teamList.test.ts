@@ -35,7 +35,7 @@ describe('useTeams', () => {
 
     const { result } = renderHook(() =>
       useTeams({
-        projectId: 1,
+        urlSlug: '1',
         page: 1,
         perPage: 10,
       })
@@ -46,7 +46,7 @@ describe('useTeams', () => {
     expect(result.current.pageCount).toBe(1)
   })
 
-  it('should not fetch when projectId is undefined', () => {
+  it('should not fetch when urlSlug is undefined', () => {
     useSWRMock.mockReturnValue({
       data: undefined,
       error: undefined,
@@ -56,7 +56,7 @@ describe('useTeams', () => {
 
     const { result } = renderHook(() =>
       useTeams({
-        projectId: undefined,
+        urlSlug: undefined,
       })
     )
 
@@ -78,7 +78,7 @@ describe('useTeams', () => {
 
     const { result } = renderHook(() =>
       useTeams({
-        projectId: 1,
+        urlSlug: '1',
       })
     )
 

@@ -3,6 +3,7 @@ import { Input, Label } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import Select from 'src/components/Forms/Select'
+import { useProject } from 'src/services/hooks/project'
 import { useRoles } from 'src/services/hooks/roles'
 import {
   ApiTokenExpirationInterval,
@@ -27,16 +28,19 @@ const getAddNewOption = (label: string) => ({
 
 const DEFAULT_EXPIRATION_VALUE = ApiTokenExpirationInterval.DAYS_IN_MONTH
 
-function FormStep() {
-  const { projectId } = useParams({
-    from: '/projects/$projectId/api-tokens/add/',
-  })
+interface FormStepProps {
+  projectId: number
+}
+
+function FormStep({ projectId }: FormStepProps) {
   const navigate = useNavigate()
   const { register, errors, control } = useFormContext<FormValues>()
 
-  const { data: roles } = useRoles({
-    projectId: projectId,
-  })
+  const { data: project } = useProject(projectId)
+
+  const urlSlug = project?.organization?.url_slug || ''
+
+  const { data: roles } = useRoles({ urlSlug })
 
   // Watch the role field for changes
   const selectedRole = useWatch({
@@ -52,8 +56,8 @@ function FormStep() {
       selectedRole.value === ADD_NEW_ID
     ) {
       navigate({
-        to: '/projects/$projectId/roles/add',
-        params: { projectId },
+        to: '/@{$urlSlug}/roles/add',
+        params: { urlSlug },
         search: {
           returnTo: `/projects/${projectId}/api-tokens/add`,
         },
@@ -63,6 +67,7 @@ function FormStep() {
     selectedRole,
     navigate,
     projectId,
+    urlSlug,
   ])
 
   const roleOptions = useMemo(

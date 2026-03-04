@@ -29,9 +29,7 @@ export const Route = createFileRoute('/organizations/')({
 function RouteComponent() {
   const { isLoaded: isAuthInitialized } = useAuth()
 
-  const navigate = useNavigate({
-    from: '/organizations/',
-  })
+  const navigate = useNavigate()
 
   const { pagination, currentPage, setPageCount } = usePagination()
 
@@ -57,7 +55,11 @@ function RouteComponent() {
     name: organization.name,
     owner: organization.owner?.name,
     createdAt: organization.created_at,
-    onClick: () => navigate({ to: `@${organization.url_slug}` }),
+    onClick: () =>
+      navigate({
+        to: '/@{$urlSlug}',
+        params: { urlSlug: organization.url_slug },
+      }),
     useDynamicColor: true,
   }))
 

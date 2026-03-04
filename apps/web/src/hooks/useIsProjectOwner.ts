@@ -21,7 +21,7 @@ export function useIsProjectOwner(projectId?: number) {
   const isError = isProfileError || isProjectError
   const isLoading = isProfileLoading || isProjectLoading
   const isProjectOwner =
-    !!project && !!profile && project.created_by_user?.id === profile.id
+    !!project && !!profile && project.organization?.owner?.id === profile.id
 
   return {
     data: isProjectOwner,

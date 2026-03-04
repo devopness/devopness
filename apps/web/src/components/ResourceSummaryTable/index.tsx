@@ -195,9 +195,7 @@ function ResourceSummaryTable({
                     <Button
                       {...buttonProps}
                       onClick={() =>
-                        navigateCallback(name as any, {
-                          id: undefined,
-                        })
+                        navigateCallback(name as any, row.original)
                       }
                     >
                       {label}

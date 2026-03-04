@@ -37,6 +37,7 @@ import { breadcrumb as roleBreadcrumbs } from 'src/hooks/breadcrumb/roles'
 import { breadcrumb as sourceProviderBreadcrumbs } from 'src/hooks/breadcrumb/sourceProvider'
 import { breadcrumb as teamInvitationsBreadcrumbs } from 'src/hooks/breadcrumb/teamInvitation'
 import { breadcrumb as teamBreadcrumbs } from 'src/hooks/breadcrumb/teams'
+import { breadcrumb as urlSlugBreadcrumbs } from 'src/hooks/breadcrumb/urlSlug'
 import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { UseResourceData } from 'src/hooks/useResource'
@@ -44,6 +45,7 @@ import { useResource } from 'src/hooks/useResource'
 import { useAction } from 'src/services/hooks/action'
 import { useEnvironment } from 'src/services/hooks/environment'
 import { useNetwork } from 'src/services/hooks/network/network'
+import { useOrganization } from 'src/services/hooks/organizations'
 import usePipeline from 'src/services/hooks/pipeline'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 import { useProfile } from 'src/services/hooks/profile'
@@ -68,6 +70,7 @@ const BREADCRUMBS = sourceProviderBreadcrumbs.concat(
   teamBreadcrumbs,
   oauthAuthorizeBreadcrumbs,
   organizationsBreadcrumbs,
+  urlSlugBreadcrumbs,
   apiTokensBreadcrumbs,
   actionBreadcrumbs,
   deploymentBreadcrumbs,
@@ -87,6 +90,7 @@ type UseBreadcrumbCoreProps = {
     BreadcrumbGenerator['generate']
   >[0]['supportedOperations']
   params: Params | null
+  organization: ReturnType<typeof useOrganization>['data']
   project: ReturnType<typeof useProject>['data']
   projectToken: ReturnType<typeof useProjectAPIToken>['data']
   userToken: ReturnType<typeof useUserToken>['data']
@@ -112,6 +116,7 @@ type UseBreadcrumbCoreProps = {
  */
 function useBreadcrumbCore({
   params,
+  organization,
   project,
   environment,
   profile,
@@ -140,6 +145,7 @@ function useBreadcrumbCore({
 
   const staticData = getStaticData({
     resourceTypePlural,
+    organization,
     project,
     environment,
     ownerName: profile?.url_slug,
@@ -203,6 +209,7 @@ function useBreadcrumbCore({
         project,
         navigate,
         userUrls,
+        urlSlug: params?.urlSlug ?? '',
         projectId: params?.projectId ? String(params.projectId) : '',
         projectName: project?.name ?? label.project,
         resourceName: getResourceName(resource) ?? fallbackResourceName,
@@ -291,6 +298,11 @@ function useBreadcrumb() {
     int(params?.projectId),
     breadcrumbFetchOptions
   )
+
+  const { data: organization } = useOrganization({
+    organizationId: params?.urlSlug ?? project?.organization?.url_slug,
+    options: breadcrumbFetchOptions,
+  })
 
   const { data: projectToken } = useProjectAPIToken(
     int(params?.projectId),
@@ -406,6 +418,7 @@ function useBreadcrumb() {
 
   const result = useBreadcrumbCore({
     params,
+    organization,
     project,
     environment,
     profile,

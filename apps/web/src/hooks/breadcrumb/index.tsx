@@ -31,6 +31,8 @@ import { isResourceType } from 'src/utils/resourceType'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
+import getIconBadge from './utils/getIconBadge'
+
 interface BreadcrumbsStyleType {
   borderColor: string
   backgroundColor: string
@@ -88,6 +90,7 @@ interface BreadcrumbGenerateProps {
   profileId?: number
   supportedOperations: Operation[]
   userUrls: ReturnType<typeof useUserUrls>['data']
+  urlSlug: string | undefined
   project: SdkModels.Project | undefined
   projectToken: SdkModels.ApiToken | undefined
   userToken: SdkModels.PersonalAccessToken | undefined
@@ -130,6 +133,7 @@ type BreadcrumbTypePlural = `${Exclude<BreadcrumbType, 'billing'>}s` | 'billing'
 
 interface BreadcrumbStaticDataProps {
   resourceTypePlural: BreadcrumbTypePlural | undefined
+  organization: SdkModels.Organization | undefined
   project: SdkModels.Project | undefined
   environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
@@ -165,19 +169,23 @@ const getProfileBreadcrumb: GetProfileBreadcrumbParamsOptions = ({
   ...props
 }): BreadCrumbOption => {
   const label =
-    ('project' in props ? props.project?.created_by_user.name : ownerName) ??
+    ('project' in props ? props.project?.organization?.name : ownerName) ??
     'Username'
 
   return {
-    badge: {
-      backgroundColor: isProjectOwner
-        ? getColor('slate.600')
-        : getColor('orange.400'),
-      color: isProjectOwner ? getColor('white') : getColor('slate.600'),
-    },
+    badge: isDefined(ownerSlug)
+      ? getIconBadge('organization')
+      : {
+          backgroundColor: isProjectOwner
+            ? getColor('slate.600')
+            : getColor('orange.400'),
+          color: isProjectOwner ? getColor('white') : getColor('slate.600'),
+        },
     label,
     list: [],
-    onClick: () => navigate({ to: `/@${ownerSlug}/projects` }),
+    onClick: isDefined(ownerSlug)
+      ? () => navigate({ to: `/@${ownerSlug}` })
+      : () => {},
   }
 }
 
@@ -265,8 +273,8 @@ const getCrumbConfigurationOption = (
 }
 
 const navigationModuleOptions = (
-  projectId: string,
-  environmentId: string,
+  projectId: string | number,
+  environmentId: string | number,
   navigate: NavigateFn,
   pathname: string = window.location.pathname
 ): DropdownOption[] => {
@@ -281,9 +289,9 @@ const navigationModuleOptions = (
   const navigateBasePathEnvironment = path.join(
     '/',
     'projects',
-    projectId,
+    String(projectId),
     'environments',
-    environmentId
+    String(environmentId)
   )
 
   const moduleOptions = environmentResourceTypePluralOptions.map(
@@ -415,6 +423,7 @@ function getSharedBreadcrumbs({
 
 function getStaticData({
   resourceTypePlural,
+  organization,
   project,
   environment,
   isProjectOwner,
@@ -424,9 +433,9 @@ function getStaticData({
 }: BreadcrumbStaticDataProps & { navigate: NavigateFn }) {
   const { breadcrumbsStyle } = getCrumbConfigurationOption(resourceTypePlural)
   const profileBreadcrumb = getProfileBreadcrumb({
-    ownerName: project?.created_by_user.name ?? ownerName,
+    ownerName: project?.organization?.name ?? ownerName,
+    ownerSlug: project?.organization?.url_slug,
     isProjectOwner,
-    ownerSlug: project?.created_by_user.url_slug ?? ownerName,
     navigate,
   })
   const navigateBasePath = getBaseNavigationPath(resourceTypePlural)({
@@ -448,6 +457,22 @@ function getStaticData({
     }),
   ]
 
+  const organizationBreadcrumb: BreadCrumbOption[] = [
+    {
+      label:
+        organization?.name || project?.organization?.name || 'Organization',
+      list: [],
+      badge: getIconBadge('organization'),
+      onClick: isDefined(organization)
+        ? () => {
+            navigate({
+              to: `/@${organization?.url_slug || project?.organization?.url_slug}`,
+            })
+          }
+        : () => {},
+    },
+  ]
+
   return {
     navigateBasePath,
     breadcrumbsStyle,
@@ -456,6 +481,8 @@ function getStaticData({
     profileBreadcrumb,
     /** profile and environment breadcrumbs */
     sharedBreadcrumbs,
+    /** organization breadcrumb */
+    organizationBreadcrumb,
     pathname,
   }
 }

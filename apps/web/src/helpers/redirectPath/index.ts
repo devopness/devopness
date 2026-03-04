@@ -4,13 +4,13 @@ export const isDefaultRedirectRoute = (currentPath: string) => {
   const defaultRoutes = [
     '/signin',
     '/signup',
-    '/projects',
-    '/projects/',
+    '/organizations',
+    '/organizations/',
   ]
 
   return (
     defaultRoutes.includes(currentPath) ||
-    /^\/@[^/]+\/projects\/?$/.test(currentPath)
+    /^\/@[^/]+\/organizations\/?$/.test(currentPath)
   )
 }
 
@@ -25,7 +25,7 @@ export const setRedirectPathCookie = (currentPath: string) => {
    *
    * Reason:
    * Currently the web app usually redirects user from the last visited
-   * route to `@{url_slug}/projects` and only after that the user is logged out.
+   * route to `@{url_slug}/organizations` and only after that the user is logged out.
    *
    * To prevent replace the `redirect_path` cookie that keeps the
    * path of the actual last page visited by users before log out, we

@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
@@ -29,13 +30,13 @@ function TeamMembershipsSummary() {
     environmentId: environmentId,
     page: currentPage,
     options: {
-      onSuccess: ({ pageCount }) => setPageCount(pageCount),
+      onSuccess: ({ pageCount }: any) => setPageCount(pageCount),
     },
-  })
+  } as any)
 
   const formattedMemberships = useMemo(
     () =>
-      memberships?.map((membership) => {
+      memberships?.map((membership: any) => {
         const teamName = membership.name
         const role = membership.role
 

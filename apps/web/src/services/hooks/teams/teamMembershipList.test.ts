@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom'
 
+import { SdkModels } from '@devopness/sdk-js'
 import { renderHook } from '@testing-library/react'
 import devopnessApi from 'src/services/devopness/api'
 import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
@@ -18,14 +19,109 @@ const devopnessApiMock = devopnessApi as jest.Mocked<typeof devopnessApi>
 
 describe('useTeamMemberships', () => {
   const mockApiMutate = jest.fn()
-  const mockData = {
+
+  const mockUser: SdkModels.UserRelation = {
+    id: 1,
+    name: 'Test User',
+    url_slug: 'test-user',
+    email: 'test@example.com',
+  }
+
+  const mockOrganization: SdkModels.OrganizationRelation = {
+    id: 1,
+    name: 'Test Organization',
+    url_slug: 'test-organization',
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  const mockTeam: SdkModels.TeamRelation = {
+    id: 2,
+    name: 'Test Team',
+    organization: mockOrganization,
+    photo_url: null,
+    created_by_user: mockUser,
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  const mockRole: SdkModels.RoleRelation = {
+    id: 3,
+    name: 'Test Role',
+    description: 'A test role',
+    permissions: [
+      'application:read',
+    ],
+    is_predefined: false,
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  const mockProject: SdkModels.ProjectRelation = {
+    id: 1,
+    name: 'Test Project',
+    logo_url: null,
+    organization: mockOrganization,
+    created_by_user: mockUser,
+    user_id: mockUser.id,
+    os_users: [],
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  const mockEnvironment: SdkModels.EnvironmentRelation = {
+    id: 1,
+    name: 'Test Environment',
+    type: SdkModels.EnvironmentType.Development,
+    type_human_readable: 'Development',
+    project: mockProject,
+    description: null,
+    archived_at: null,
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  // Organization-level membership
+  const mockOrganizationMembership: SdkModels.TeamMembershipRelation = {
+    team: mockTeam,
+    role: mockRole,
+    organization: mockOrganization,
+    project: null,
+    environment: null,
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  // Project-level membership
+  const mockProjectMembership: SdkModels.TeamMembershipRelation = {
+    team: mockTeam,
+    role: mockRole,
+    organization: mockOrganization,
+    project: mockProject,
+    environment: null,
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  // Environment-level membership
+  const mockEnvironmentMembership: SdkModels.TeamMembershipRelation = {
+    team: mockTeam,
+    role: mockRole,
+    organization: mockOrganization,
+    project: mockProject,
+    environment: mockEnvironment,
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  }
+
+  const mockData: {
+    data: SdkModels.TeamMembershipRelation[]
+    pageCount: number
+  } = {
     data: [
-      {
-        id: 1,
-        team_id: 1,
-        role_id: 2,
-        name: 'Test Team',
-      },
+      mockOrganizationMembership,
+      mockProjectMembership,
+      mockEnvironmentMembership,
     ],
     pageCount: 1,
   }
@@ -48,69 +144,106 @@ describe('useTeamMemberships', () => {
 
     const { result } = renderHook(() =>
       useTeamMemberships({
-        environmentId: 1,
+        teamId: 2,
         page: 1,
         perPage: 10,
       })
     )
 
-    expect(result.current.data).toHaveLength(1)
-    expect(result.current.data[0].name).toBe('Test Team')
+    expect(result.current.data).toHaveLength(3)
+    expect(result.current.data[0].team?.name).toBe(mockTeam.name)
+    expect(result.current.data[1].team?.name).toBe(mockTeam.name)
+    expect(result.current.data[2].team?.name).toBe(mockTeam.name)
     expect(result.current.pageCount).toBe(1)
   })
 
-  it('should handle linking a team', async () => {
-    const mockLinkTeam = jest.fn().mockResolvedValue({
-      status: 200,
-    })
-    devopnessApiMock.environments.teams.linkTeamToEnvironment = mockLinkTeam
-
-    const mockApiMutate = jest
-      .fn()
-      .mockImplementation(async (apiCall, onSuccess, onError) => {
-        try {
-          const result = await apiCall()
-          onSuccess?.(result)
-        } catch (error) {
-          onError?.(error)
-        }
-      })
-    useHandleApiMutateMock.mockReturnValue({
-      apiMutate: mockApiMutate,
-      isMutating: false,
-    })
+  it('should filter memberships by organization', () => {
     useSWRMock.mockReturnValue({
-      data: undefined,
+      data: {
+        data: [
+          mockOrganizationMembership,
+        ],
+        pageCount: 1,
+      },
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
     })
 
-    const callbackSuccess = jest.fn()
-    const callbackError = jest.fn()
-
     const { result } = renderHook(() =>
       useTeamMemberships({
-        environmentId: 1,
+        teamId: 2,
+        page: 1,
+        perPage: 10,
+        filterBy: 'organization',
       })
     )
 
-    await result.current.linkTeam(
-      {
-        environmentId: 1,
-        teamId: 2,
-        roleId: 3,
-      },
-      callbackSuccess,
-      callbackError
+    expect(result.current.data).toHaveLength(1)
+    expect(result.current.data[0].organization?.name).toBe(
+      mockOrganization.name
     )
-
-    expect(mockApiMutate).toHaveBeenCalledTimes(1)
-    expect(callbackSuccess).toHaveBeenCalledTimes(1)
-    expect(callbackError).not.toHaveBeenCalled()
+    expect(result.current.data[0].project).toBeNull()
+    expect(result.current.data[0].environment).toBeNull()
+    expect(result.current.pageCount).toBe(1)
   })
 
-  it('should not fetch when environmentId is undefined', () => {
+  it('should filter memberships by project', () => {
+    useSWRMock.mockReturnValue({
+      data: {
+        data: [
+          mockProjectMembership,
+        ],
+        pageCount: 1,
+      },
+      error: undefined,
+      isValidating: false,
+      mutate: jest.fn(),
+    })
+
+    const { result } = renderHook(() =>
+      useTeamMemberships({
+        teamId: 2,
+        page: 1,
+        perPage: 10,
+        filterBy: 'project',
+      })
+    )
+
+    expect(result.current.data).toHaveLength(1)
+    expect(result.current.data[0].project?.name).toBe(mockProject.name)
+    expect(result.current.data[0].environment).toBeNull()
+    expect(result.current.pageCount).toBe(1)
+  })
+
+  it('should filter memberships by environment', () => {
+    useSWRMock.mockReturnValue({
+      data: {
+        data: [
+          mockEnvironmentMembership,
+        ],
+        pageCount: 1,
+      },
+      error: undefined,
+      isValidating: false,
+      mutate: jest.fn(),
+    })
+
+    const { result } = renderHook(() =>
+      useTeamMemberships({
+        teamId: 2,
+        page: 1,
+        perPage: 10,
+        filterBy: 'environment',
+      })
+    )
+
+    expect(result.current.data).toHaveLength(1)
+    expect(result.current.data[0].environment?.name).toBe(mockEnvironment.name)
+    expect(result.current.pageCount).toBe(1)
+  })
+
+  it('should not fetch when teamId is undefined', () => {
     useSWRMock.mockReturnValue({
       data: undefined,
       error: undefined,
@@ -120,7 +253,7 @@ describe('useTeamMemberships', () => {
 
     const { result } = renderHook(() =>
       useTeamMemberships({
-        environmentId: undefined,
+        teamId: undefined,
       })
     )
 
@@ -142,7 +275,7 @@ describe('useTeamMemberships', () => {
 
     const { result } = renderHook(() =>
       useTeamMemberships({
-        environmentId: 1,
+        teamId: 1,
       })
     )
 

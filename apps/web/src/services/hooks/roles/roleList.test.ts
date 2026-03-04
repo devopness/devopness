@@ -34,7 +34,7 @@ describe('useRoles', () => {
 
     const { result } = renderHook(() =>
       useRoles({
-        projectId: 1,
+        urlSlug: '1',
         page: 1,
         perPage: 10,
       })
@@ -44,7 +44,7 @@ describe('useRoles', () => {
     expect(result.current.data[0].name).toBe('Admin')
   })
 
-  it('should not fetch when projectId is undefined', () => {
+  it('should not fetch when urlSlug is undefined', () => {
     useSWRMock.mockReturnValue({
       data: undefined,
       error: undefined,
@@ -53,7 +53,7 @@ describe('useRoles', () => {
     })
     const { result } = renderHook(() =>
       useRoles({
-        projectId: undefined,
+        urlSlug: undefined,
       })
     )
 
@@ -75,7 +75,7 @@ describe('useRoles', () => {
 
     const { result } = renderHook(() =>
       useRoles({
-        projectId: 1,
+        urlSlug: '1',
       })
     )
 

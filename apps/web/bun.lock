@@ -1,12 +1,11 @@
 {
   "lockfileVersion": 1,
-  "configVersion": 0,
   "workspaces": {
     "": {
       "name": "devopness-web",
       "dependencies": {
         "@clerk/clerk-react": "^5.61.3",
-        "@devopness/sdk-js": "^3.2.1",
+        "@devopness/sdk-js": "^3.3.0",
         "@devopness/ui-react": "^2.184.5",
         "@melloware/react-logviewer": "~6.3.5",
         "@mui/icons-material": "^7.3.8",
@@ -237,7 +236,7 @@
 
     "@date-vir/duration": ["@date-vir/duration@8.1.1", "", { "dependencies": { "@augment-vir/assert": "^31.59.3", "@types/luxon": "^3.7.1", "luxon": "^3.7.2", "type-fest": "^5.4.4" } }, "sha512-Yyy843MnUPsyGaDt07b4/Y8Sbh9Vcka1XwxVI5eWV7x8kigF+NtH5onsLlHELfF/rsjchVOnWRlBCkCpjltoJA=="],
 
-    "@devopness/sdk-js": ["@devopness/sdk-js@3.2.1", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.13.6", "parse-link-header": "^2.0.0" } }, "sha512-s2/2hcy5nU8IB23wFYq62dI1gjBSyz9G6ke7+UCYtoZKauaNQYg1s95Lr8kY3OjU27Mouv4L9Qb/4VKaVu+1HQ=="],
+    "@devopness/sdk-js": ["@devopness/sdk-js@3.3.0", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.13.6", "parse-link-header": "^2.0.0" } }, "sha512-H+Mqyj3wfbafe9lLYkQsEK+CZ01kQS7NjM7EzbgAfpBugv38mU54rZ4I9xTyMGFf0qFo6T1ZXI5y/Yx6ns3mqw=="],
 
     "@devopness/ui-react": ["@devopness/ui-react@2.184.5", "", { "dependencies": { "@mui/material": "^6.5.0", "@mui/styled-engine-sc": "^6.4.9", "@radix-ui/react-slot": "^1.2.4", "@radix-ui/themes": "^3.3.0", "classnames": "^2.5.1", "ldrs": "^1.1.9", "lodash": "^4.17.23", "material-ui-popup-state": "^5.3.6", "path-browserify": "^1.0.1", "react-icons": "^5.5.0", "react-select": "^5.10.2", "react-spinners": "^0.17.0", "styled-components": "^6.3.8" }, "peerDependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" } }, "sha512-GM8IRsT3wWh6NZDj6x6ktgqcvAWXgOC5bP9Y83RfB8OKf3JIzl1/xIzcsEtEEnnOUo/FF3lNQ+4X+jIMqAC4/Q=="],
 

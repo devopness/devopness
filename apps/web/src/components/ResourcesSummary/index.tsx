@@ -16,17 +16,14 @@ import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
 import { useNotifications } from 'src/hooks/notification'
-import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { useUser } from 'src/services/hooks/user/user'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import { removeOwnerSlugFromPath } from 'src/utils/removeOwnerSlugFromPath'
 import { getResourceName } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
-import { Redirect } from 'src/utils/router-redirect'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
@@ -69,21 +66,8 @@ type ResourcesSummaryPageParams = Pick<
   | 'resourceType'
   | 'teamId'
   | 'networkId'
-  | 'ownerSlug'
+  | 'urlSlug'
 >
-
-const USER_EXCLUSIVE_RESOURCES = [
-  'user-team-invitations',
-  'projects',
-] as const satisfies Array<keyof ReturnType<typeof useResourceList>>
-
-const OWNER_EXCLUSIVE_RESOURCES = [
-  'team-memberships',
-  'roles',
-  'members',
-  'invitations',
-  'teams',
-] as const satisfies Array<keyof ReturnType<typeof useResourceList>>
 
 const TEAMS_SUBRESOURCES = [
   'invitations',
@@ -140,7 +124,7 @@ function useLegacyResourceType(
       : legacyParameters.networkId
     const ownerSlugParam = props.ownerSlug
       ? String(props.ownerSlug)
-      : legacyParameters.ownerSlug
+      : legacyParameters.urlSlug
 
     // Fallback: Extract ownerSlug from pathname if useParams fails (e.g. due to wrapper issues)
     const ownerSlugMatch = currentPathname?.match(/^\/(@[^\/]+)/)
@@ -182,7 +166,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     environmentId,
     teamId,
     networkId,
-    ownerSlug,
+    urlSlug,
   } = useLegacyResourceType(props)
   const { user } = useUser()
 
@@ -210,7 +194,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     environmentId: int(environmentId),
     teamId: int(teamId),
     networkId: int(networkId),
-    ownerSlug: ownerSlug?.replace(/^@/, '') ?? '',
+    ownerSlug: urlSlug?.replace(/^@/, '') ?? '',
     resourceType: resourceType ?? '',
     page: currentPage,
     options: {
@@ -220,8 +204,6 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     },
     isArchived: isArchivedEnvironmentsRoute,
   })
-  const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
-    useIsProjectOwner(int(projectId))
   const { triggerNotification } = useNotifications()
   const { data: staticResourceTypeData } = useStaticResourceType(resourceType)
 
@@ -350,33 +332,12 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     return <NotFound />
   }
 
-  if (
-    !isLoadingIsProjectOwner &&
-    OWNER_EXCLUSIVE_RESOURCES.includes(
-      resourceType as (typeof OWNER_EXCLUSIVE_RESOURCES)[number]
-    ) &&
-    !isProjectOwner
-  )
-    return (
-      <Redirect
-        to=".."
-        alert={{
-          type: 'error',
-          message: 'Project ownership required to access this page',
-        }}
-      />
-    )
-
   const {
     data,
     pageCount,
     isLoading: isLoadingResource,
   } = resources[resourceType]
-  const isLoading = USER_EXCLUSIVE_RESOURCES.includes(
-    resourceType as (typeof USER_EXCLUSIVE_RESOURCES)[number]
-  )
-    ? isLoadingResource
-    : isLoadingIsProjectOwner || isLoadingResource
+  const isLoading = isLoadingResource
 
   const navigateCallback: NavigateCallbackProps = (action, rowData) => {
     if (action === 'accept') {
@@ -442,20 +403,6 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     })
   }
 
-  /**
-   * Fixes navigation from the slugged project summary route (`/@ownerSlug/projects`).
-   *
-   * When accessing the summary under a slugged path, internal navigation links
-   * (e.g., to `/projects/:projectId` or `/projects/:projectId/environments`)
-   * were incorrectly preserving the slug prefix, resulting in invalid routes
-   * like `/@ownerSlug/projects/:projectId`, which don’t have a matching route.
-   *
-   * This adjustment ensures that navigation from the slugged summary route
-   * always redirects to the correct base path under `/projects`, which is
-   * where the project details and nested routes are defined.
-   */
-  const normalizedPath = removeOwnerSlugFromPath(location.pathname)
-
   const tableData = data.map((fields) => {
     const detailsPageUrl = isArchivedEnvironmentsRoute
       ? joinPaths([
@@ -466,7 +413,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
           String(getResourceId(fields)) as ':resourceId',
         ])
       : joinPaths([
-          normalizedPath as `/projects/:projectId/environments/:environmentId/:resourceType`,
+          location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
           String(getResourceId(fields)) as ':resourceId',
         ])
 
@@ -485,7 +432,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
                 <DetailsContent
                   isResourceUrl
                   url={joinPaths([
-                    normalizedPath as '/',
+                    location.pathname as '/',
                     String(getResourceId(fields)) as ':resourceId',
                     // Added this condition because the old "team-memberships" page was replaced.
                     // In the environment summary, teams links should now point to the new "#teams" tab
@@ -543,21 +490,6 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
         'expires_at' in fields ? formatDateTime(fields.expires_at) : undefined,
     }
   })
-  // This check prevents unauthorized access when navigating via slugged routes.
-  // If the projects request has finished loading (`!isLoading`), the table
-  // contains no data (`tableData.length === 0`), the URL contains an owner slug,
-  // and that slug does NOT match the currently logged-in user (`ownerSlug !== user?.url_slug`),
-  // it means the user is trying to access another user's projects.
-  //
-  // In this case, we render the `NotFound` banner instead of showing an empty list.
-  if (
-    !isLoading &&
-    tableData.length === 0 &&
-    ownerSlug &&
-    ownerSlug !== `@${user?.url_slug}`
-  ) {
-    return <NotFound />
-  }
 
   if (
     !isLoading &&
@@ -591,13 +523,13 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
           url: joinPaths(
             isTeamSubresource
               ? [
-                  normalizedPath as `/projects/:projectId/teams/:teamId/:resourceType`,
+                  location.pathname as `/projects/:projectId/teams/:teamId/:resourceType`,
                   '../',
                   'invitations',
                   'add',
                 ]
               : [
-                  normalizedPath as `/`,
+                  location.pathname as `/`,
                   'add',
                 ]
           ),

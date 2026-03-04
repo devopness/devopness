@@ -1,7 +1,10 @@
 import { useMemo } from 'react'
+import { TabTableWrapper } from '@components/Resources/Details/styled'
+import { Tabs } from '@devopness/ui-react'
 import { useLocation, useParams } from '@tanstack/react-router'
 import type { CardListProps } from 'src/components/CardList'
 import { CardContent, CardList } from 'src/components/CardList'
+import { TeamMembershipsSummary } from 'src/components/Teams/TeamMembershipsSummary'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -11,24 +14,21 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import useIsProjectOwner from 'src/hooks/useIsProjectOwner'
 import useProject from 'src/services/hooks/project'
 import { joinPaths } from 'src/utils/joinPaths'
-import { Redirect } from 'src/utils/router-redirect'
+import { isDefined } from 'src/utils/type-guards'
 
-function ProjectDashboard() {
-  const { projectId } = useParams({ from: '/projects/$projectId/' })
+interface ProjectDashboardProps {
+  projectId: number
+}
+
+function ProjectDashboard({ projectId }: ProjectDashboardProps) {
   const { pathname } = useLocation()
   const {
     data: project,
     isLoading: isLoadingProject,
     isError: isErrorProject,
   } = useProject(projectId)
-  const {
-    data: isProjectOwner,
-    isLoading: isLoadingIsProjectOwner,
-    isError: isErrorIsProjectOwner,
-  } = useIsProjectOwner(projectId)
   const basePath = pathname as '/projects/:projectId'
 
   const modulesData = useMemo(
@@ -49,6 +49,7 @@ function ProjectDashboard() {
                   basePath,
                   resource_type_plural as ResourceTypePlural,
                 ])}
+                parentResourceType="project"
                 parentResourceId={projectId}
                 resourceTypePlural={resource_type_plural as ResourceTypePlural}
               />
@@ -90,24 +91,50 @@ function ProjectDashboard() {
     ]
   )
 
-  // TODO: Update this to use Tanstack Router after migrating the environments route
-  if (!isLoadingIsProjectOwner && !isErrorIsProjectOwner && !isProjectOwner) {
-    return (
-      <Redirect
-        to={joinPaths([
-          basePath,
-          'environments',
-        ])}
-      />
-    )
-  }
+  const tabsData = [
+    {
+      tabId: 'resources',
+      label: 'Dashboard',
+      component: (
+        <TabTableWrapper>
+          <CardList
+            data={modulesData}
+            isLoading={isLoadingProject}
+            isError={isErrorProject}
+            loadingCardsCount={4}
+          />
+        </TabTableWrapper>
+      ),
+    },
+    {
+      tabId: 'teams',
+      label: 'Teams',
+      component: (
+        <TabTableWrapper>
+          <TeamMembershipsSummary
+            scope="project"
+            projectId={projectId}
+          />
+        </TabTableWrapper>
+      ),
+    },
+  ]
+
+  const tabAnchor = location.hash.slice(1)
+  const tabAnchorIndex = Math.max(
+    tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
+    0
+  )
 
   return (
-    <CardList
-      data={modulesData}
-      isLoading={isLoadingProject}
-      isError={isErrorProject}
-      loadingCardsCount={4}
+    <Tabs
+      data={tabsData}
+      currentTabIndex={tabAnchorIndex}
+      onTabClick={({ index }) => {
+        const tabData = tabsData.at(index)
+        if (!isDefined(tabData)) return
+        location.hash = `#${tabData.tabId}`
+      }}
     />
   )
 }

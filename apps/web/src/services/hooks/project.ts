@@ -61,14 +61,17 @@ const useProject = (
   }
 
   const add = (
-    data: SdkModels.ProjectCreate,
+    data: SdkModels.ProjectOrganizationCreate & { organizationId: string },
     callbackSuccess?: (
-      response: Awaited<ReturnType<typeof devopnessApi.projects.addProject>>
+      response: Awaited<
+        ReturnType<typeof devopnessApi.projects.addOrganizationProject>
+      >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
-      () => devopnessApi.projects.addProject(data),
+      () =>
+        devopnessApi.projects.addOrganizationProject(data.organizationId, data),
       callbackSuccess,
       callbackError
     )

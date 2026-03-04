@@ -13,6 +13,7 @@ import { Route as SignupIndexRouteImport } from './_routes/signup/index'
 import { Route as SigninIndexRouteImport } from './_routes/signin/index'
 import { Route as ProjectsIndexRouteImport } from './_routes/projects/index'
 import { Route as OrganizationsIndexRouteImport } from './_routes/organizations/index'
+import { Route as AtChar123urlSlugChar125IndexRouteImport } from './_routes/@{$urlSlug}/index'
 import { Route as ProjectsAddIndexRouteImport } from './_routes/projects/add/index'
 import { Route as ProjectsProjectIdIndexRouteImport } from './_routes/projects/$projectId/index'
 import { Route as ProfilePersonalAccessTokensIndexRouteImport } from './_routes/profile/personal-access-tokens/index'
@@ -20,12 +21,12 @@ import { Route as ProfileBillingIndexRouteImport } from './_routes/profile/billi
 import { Route as OrganizationsAddIndexRouteImport } from './_routes/organizations/add/index'
 import { Route as OauthAuthorizeIndexRouteImport } from './_routes/oauth/authorize/index'
 import { Route as ActionsActionIdIndexRouteImport } from './_routes/actions/$actionId/index'
-import { Route as OwnerSlugProjectsIndexRouteImport } from './_routes/$ownerSlug/projects/index'
+import { Route as AtChar123urlSlugChar125TeamsIndexRouteImport } from './_routes/@{$urlSlug}/teams/index'
+import { Route as AtChar123urlSlugChar125RolesIndexRouteImport } from './_routes/@{$urlSlug}/roles/index'
+import { Route as AtChar123urlSlugChar125ProjectsIndexRouteImport } from './_routes/@{$urlSlug}/projects/index'
 import { Route as OauthAuthorizeSplatRouteImport } from './_routes/oauth/authorize/$'
 import { Route as TeamInvitationsInvitationIdRejectIndexRouteImport } from './_routes/team-invitations/$invitationId/reject/index'
 import { Route as TeamInvitationsInvitationIdAcceptIndexRouteImport } from './_routes/team-invitations/$invitationId/accept/index'
-import { Route as ProjectsProjectIdTeamsIndexRouteImport } from './_routes/projects/$projectId/teams/index'
-import { Route as ProjectsProjectIdRolesIndexRouteImport } from './_routes/projects/$projectId/roles/index'
 import { Route as ProjectsProjectIdEnvironmentsIndexRouteImport } from './_routes/projects/$projectId/environments/index'
 import { Route as ProjectsProjectIdEditIndexRouteImport } from './_routes/projects/$projectId/edit/index'
 import { Route as ProjectsProjectIdApiTokensIndexRouteImport } from './_routes/projects/$projectId/api-tokens/index'
@@ -34,20 +35,23 @@ import { Route as ProfileSourceProvidersAddIndexRouteImport } from './_routes/pr
 import { Route as ProfilePersonalAccessTokensAddIndexRouteImport } from './_routes/profile/personal-access-tokens/add/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/index'
 import { Route as ProfileBillingPlansIndexRouteImport } from './_routes/profile/billing/plans/index'
-import { Route as ProjectsProjectIdTeamsAddIndexRouteImport } from './_routes/projects/$projectId/teams/add/index'
-import { Route as ProjectsProjectIdTeamsTeamIdIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/index'
-import { Route as ProjectsProjectIdRolesAddIndexRouteImport } from './_routes/projects/$projectId/roles/add/index'
-import { Route as ProjectsProjectIdRolesRoleIdIndexRouteImport } from './_routes/projects/$projectId/roles/$roleId/index'
+import { Route as AtChar123urlSlugChar125TeamsAddIndexRouteImport } from './_routes/@{$urlSlug}/teams/add/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/index'
+import { Route as AtChar123urlSlugChar125RolesAddIndexRouteImport } from './_routes/@{$urlSlug}/roles/add/index'
+import { Route as AtChar123urlSlugChar125RolesRoleIdIndexRouteImport } from './_routes/@{$urlSlug}/roles/$roleId/index'
+import { Route as AtChar123urlSlugChar125ProjectsAddIndexRouteImport } from './_routes/@{$urlSlug}/projects/add/index'
+import { Route as ProjectsProjectIdTeamsLinkIndexRouteImport } from './_routes/projects/$projectId/teams/link/index'
 import { Route as ProjectsProjectIdEnvironmentsArchivedIndexRouteImport } from './_routes/projects/$projectId/environments/archived/index'
 import { Route as ProjectsProjectIdEnvironmentsAddIndexRouteImport } from './_routes/projects/$projectId/environments/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/index'
 import { Route as ProjectsProjectIdApiTokensAddIndexRouteImport } from './_routes/projects/$projectId/api-tokens/add/index'
 import { Route as ProjectsProjectIdApiTokensTokenIdIndexRouteImport } from './_routes/projects/$projectId/api-tokens/$tokenId/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/revoke/index'
-import { Route as ProjectsProjectIdTeamsTeamIdRemoveIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/remove/index'
-import { Route as ProjectsProjectIdTeamsTeamIdEditIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/edit/index'
-import { Route as ProjectsProjectIdRolesRoleIdRemoveIndexRouteImport } from './_routes/projects/$projectId/roles/$roleId/remove/index'
-import { Route as ProjectsProjectIdRolesRoleIdEditIndexRouteImport } from './_routes/projects/$projectId/roles/$roleId/edit/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/remove/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdEditIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/edit/index'
+import { Route as AtChar123urlSlugChar125RolesRoleIdRemoveIndexRouteImport } from './_routes/@{$urlSlug}/roles/$roleId/remove/index'
+import { Route as AtChar123urlSlugChar125RolesRoleIdEditIndexRouteImport } from './_routes/@{$urlSlug}/roles/$roleId/edit/index'
+import { Route as ProjectsProjectIdTeamsTeamIdUnlinkIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/unlink/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/unarchive/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdSubnetsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/subnets/index'
@@ -66,9 +70,10 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsIndexRou
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/actions/index'
 import { Route as ProjectsProjectIdApiTokensTokenIdRotateIndexRouteImport } from './_routes/projects/$projectId/api-tokens/$tokenId/rotate/index'
 import { Route as ProjectsProjectIdApiTokensTokenIdRevokeIndexRouteImport } from './_routes/projects/$projectId/api-tokens/$tokenId/revoke/index'
-import { Route as ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/members/$teamMemberId/index'
-import { Route as ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/invitations/add/index'
-import { Route as ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/environments/link/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/projects/link/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/members/$memberId/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/invitations/add/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/environments/link/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/index'
@@ -106,9 +111,10 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdCredentialsCredentia
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/add/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/actions/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/applications/$applicationId/index'
-import { Route as ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/index'
-import { Route as ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/index'
-import { Route as ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport } from './_routes/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/members/$memberId/remove/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/index'
+import { Route as AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRouteImport } from './_routes/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/index'
@@ -214,6 +220,12 @@ const OrganizationsIndexRoute = OrganizationsIndexRouteImport.update({
   path: '/organizations/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtChar123urlSlugChar125IndexRoute =
+  AtChar123urlSlugChar125IndexRouteImport.update({
+    id: '/@{$urlSlug}/',
+    path: '/@{$urlSlug}/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjectsAddIndexRoute = ProjectsAddIndexRouteImport.update({
   id: '/projects/add/',
   path: '/projects/add/',
@@ -250,11 +262,24 @@ const ActionsActionIdIndexRoute = ActionsActionIdIndexRouteImport.update({
   path: '/actions/$actionId/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OwnerSlugProjectsIndexRoute = OwnerSlugProjectsIndexRouteImport.update({
-  id: '/$ownerSlug/projects/',
-  path: '/$ownerSlug/projects/',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const AtChar123urlSlugChar125TeamsIndexRoute =
+  AtChar123urlSlugChar125TeamsIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/',
+    path: '/@{$urlSlug}/teams/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AtChar123urlSlugChar125RolesIndexRoute =
+  AtChar123urlSlugChar125RolesIndexRouteImport.update({
+    id: '/@{$urlSlug}/roles/',
+    path: '/@{$urlSlug}/roles/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AtChar123urlSlugChar125ProjectsIndexRoute =
+  AtChar123urlSlugChar125ProjectsIndexRouteImport.update({
+    id: '/@{$urlSlug}/projects/',
+    path: '/@{$urlSlug}/projects/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OauthAuthorizeSplatRoute = OauthAuthorizeSplatRouteImport.update({
   id: '/oauth/authorize/$',
   path: '/oauth/authorize/$',
@@ -270,18 +295,6 @@ const TeamInvitationsInvitationIdAcceptIndexRoute =
   TeamInvitationsInvitationIdAcceptIndexRouteImport.update({
     id: '/team-invitations/$invitationId/accept/',
     path: '/team-invitations/$invitationId/accept/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ProjectsProjectIdTeamsIndexRoute =
-  ProjectsProjectIdTeamsIndexRouteImport.update({
-    id: '/projects/$projectId/teams/',
-    path: '/projects/$projectId/teams/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ProjectsProjectIdRolesIndexRoute =
-  ProjectsProjectIdRolesIndexRouteImport.update({
-    id: '/projects/$projectId/roles/',
-    path: '/projects/$projectId/roles/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProjectsProjectIdEnvironmentsIndexRoute =
@@ -332,28 +345,40 @@ const ProfileBillingPlansIndexRoute =
     path: '/profile/billing/plans/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdTeamsAddIndexRoute =
-  ProjectsProjectIdTeamsAddIndexRouteImport.update({
-    id: '/projects/$projectId/teams/add/',
-    path: '/projects/$projectId/teams/add/',
+const AtChar123urlSlugChar125TeamsAddIndexRoute =
+  AtChar123urlSlugChar125TeamsAddIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/add/',
+    path: '/@{$urlSlug}/teams/add/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdTeamsTeamIdIndexRoute =
-  ProjectsProjectIdTeamsTeamIdIndexRouteImport.update({
-    id: '/projects/$projectId/teams/$teamId/',
-    path: '/projects/$projectId/teams/$teamId/',
+const AtChar123urlSlugChar125TeamsTeamIdIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/$teamId/',
+    path: '/@{$urlSlug}/teams/$teamId/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdRolesAddIndexRoute =
-  ProjectsProjectIdRolesAddIndexRouteImport.update({
-    id: '/projects/$projectId/roles/add/',
-    path: '/projects/$projectId/roles/add/',
+const AtChar123urlSlugChar125RolesAddIndexRoute =
+  AtChar123urlSlugChar125RolesAddIndexRouteImport.update({
+    id: '/@{$urlSlug}/roles/add/',
+    path: '/@{$urlSlug}/roles/add/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdRolesRoleIdIndexRoute =
-  ProjectsProjectIdRolesRoleIdIndexRouteImport.update({
-    id: '/projects/$projectId/roles/$roleId/',
-    path: '/projects/$projectId/roles/$roleId/',
+const AtChar123urlSlugChar125RolesRoleIdIndexRoute =
+  AtChar123urlSlugChar125RolesRoleIdIndexRouteImport.update({
+    id: '/@{$urlSlug}/roles/$roleId/',
+    path: '/@{$urlSlug}/roles/$roleId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AtChar123urlSlugChar125ProjectsAddIndexRoute =
+  AtChar123urlSlugChar125ProjectsAddIndexRouteImport.update({
+    id: '/@{$urlSlug}/projects/add/',
+    path: '/@{$urlSlug}/projects/add/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsProjectIdTeamsLinkIndexRoute =
+  ProjectsProjectIdTeamsLinkIndexRouteImport.update({
+    id: '/projects/$projectId/teams/link/',
+    path: '/projects/$projectId/teams/link/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProjectsProjectIdEnvironmentsArchivedIndexRoute =
@@ -394,28 +419,34 @@ const ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
-const ProjectsProjectIdTeamsTeamIdRemoveIndexRoute =
-  ProjectsProjectIdTeamsTeamIdRemoveIndexRouteImport.update({
-    id: '/projects/$projectId/teams/$teamId/remove/',
-    path: '/projects/$projectId/teams/$teamId/remove/',
+const AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/$teamId/remove/',
+    path: '/@{$urlSlug}/teams/$teamId/remove/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdTeamsTeamIdEditIndexRoute =
-  ProjectsProjectIdTeamsTeamIdEditIndexRouteImport.update({
-    id: '/projects/$projectId/teams/$teamId/edit/',
-    path: '/projects/$projectId/teams/$teamId/edit/',
+const AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdEditIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/$teamId/edit/',
+    path: '/@{$urlSlug}/teams/$teamId/edit/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdRolesRoleIdRemoveIndexRoute =
-  ProjectsProjectIdRolesRoleIdRemoveIndexRouteImport.update({
-    id: '/projects/$projectId/roles/$roleId/remove/',
-    path: '/projects/$projectId/roles/$roleId/remove/',
+const AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute =
+  AtChar123urlSlugChar125RolesRoleIdRemoveIndexRouteImport.update({
+    id: '/@{$urlSlug}/roles/$roleId/remove/',
+    path: '/@{$urlSlug}/roles/$roleId/remove/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdRolesRoleIdEditIndexRoute =
-  ProjectsProjectIdRolesRoleIdEditIndexRouteImport.update({
-    id: '/projects/$projectId/roles/$roleId/edit/',
-    path: '/projects/$projectId/roles/$roleId/edit/',
+const AtChar123urlSlugChar125RolesRoleIdEditIndexRoute =
+  AtChar123urlSlugChar125RolesRoleIdEditIndexRouteImport.update({
+    id: '/@{$urlSlug}/roles/$roleId/edit/',
+    path: '/@{$urlSlug}/roles/$roleId/edit/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute =
+  ProjectsProjectIdTeamsTeamIdUnlinkIndexRouteImport.update({
+    id: '/projects/$projectId/teams/$teamId/unlink/',
+    path: '/projects/$projectId/teams/$teamId/unlink/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute =
@@ -534,22 +565,28 @@ const ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute =
     path: '/projects/$projectId/api-tokens/$tokenId/revoke/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute =
-  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport.update({
-    id: '/projects/$projectId/teams/$teamId/members/$teamMemberId/',
-    path: '/projects/$projectId/teams/$teamId/members/$teamMemberId/',
+const AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/$teamId/projects/link/',
+    path: '/@{$urlSlug}/teams/$teamId/projects/link/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute =
-  ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport.update({
-    id: '/projects/$projectId/teams/$teamId/invitations/add/',
-    path: '/projects/$projectId/teams/$teamId/invitations/add/',
+const AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/$teamId/members/$memberId/',
+    path: '/@{$urlSlug}/teams/$teamId/members/$memberId/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute =
-  ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport.update({
-    id: '/projects/$projectId/teams/$teamId/environments/link/',
-    path: '/projects/$projectId/teams/$teamId/environments/link/',
+const AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/$teamId/invitations/add/',
+    path: '/@{$urlSlug}/teams/$teamId/invitations/add/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRouteImport.update({
+    id: '/@{$urlSlug}/teams/$teamId/environments/link/',
+    path: '/@{$urlSlug}/teams/$teamId/environments/link/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute =
@@ -832,25 +869,35 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRo
       getParentRoute: () => rootRouteImport,
     } as any,
   )
-const ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute =
-  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRouteImport.update({
-    id: '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/',
-    path: '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute =
-  ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRouteImport.update(
+const AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRouteImport.update(
     {
-      id: '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/',
-      path: '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/',
+      id: '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/',
+      path: '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
-const ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute =
-  ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport.update(
+const AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRouteImport.update(
     {
-      id: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/',
-      path: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/',
+      id: '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/',
+      path: '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRouteImport.update(
+    {
+      id: '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/',
+      path: '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
+const AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute =
+  AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport.update(
+    {
+      id: '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/',
+      path: '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/',
       getParentRoute: () => rootRouteImport,
     } as any,
   )
@@ -1528,12 +1575,15 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelin
   )
 
 export interface FileRoutesByFullPath {
+  '/@{$urlSlug}/': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
-  '/$ownerSlug/projects/': typeof OwnerSlugProjectsIndexRoute
+  '/@{$urlSlug}/projects/': typeof AtChar123urlSlugChar125ProjectsIndexRoute
+  '/@{$urlSlug}/roles/': typeof AtChar123urlSlugChar125RolesIndexRoute
+  '/@{$urlSlug}/teams/': typeof AtChar123urlSlugChar125TeamsIndexRoute
   '/actions/$actionId/': typeof ActionsActionIdIndexRoute
   '/oauth/authorize/': typeof OauthAuthorizeIndexRoute
   '/organizations/add/': typeof OrganizationsAddIndexRoute
@@ -1541,6 +1591,11 @@ export interface FileRoutesByFullPath {
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
   '/projects/add/': typeof ProjectsAddIndexRoute
+  '/@{$urlSlug}/projects/add/': typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
+  '/@{$urlSlug}/roles/$roleId/': typeof AtChar123urlSlugChar125RolesRoleIdIndexRoute
+  '/@{$urlSlug}/roles/add/': typeof AtChar123urlSlugChar125RolesAddIndexRoute
+  '/@{$urlSlug}/teams/$teamId/': typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
+  '/@{$urlSlug}/teams/add/': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -1549,20 +1604,23 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/api-tokens/': typeof ProjectsProjectIdApiTokensIndexRoute
   '/projects/$projectId/edit/': typeof ProjectsProjectIdEditIndexRoute
   '/projects/$projectId/environments/': typeof ProjectsProjectIdEnvironmentsIndexRoute
-  '/projects/$projectId/roles/': typeof ProjectsProjectIdRolesIndexRoute
-  '/projects/$projectId/teams/': typeof ProjectsProjectIdTeamsIndexRoute
   '/team-invitations/$invitationId/accept/': typeof TeamInvitationsInvitationIdAcceptIndexRoute
   '/team-invitations/$invitationId/reject/': typeof TeamInvitationsInvitationIdRejectIndexRoute
+  '/@{$urlSlug}/roles/$roleId/edit/': typeof AtChar123urlSlugChar125RolesRoleIdEditIndexRoute
+  '/@{$urlSlug}/roles/$roleId/remove/': typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/edit/': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
+  '/@{$urlSlug}/teams/$teamId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add/': typeof ProjectsProjectIdApiTokensAddIndexRoute
   '/projects/$projectId/environments/$environmentId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
   '/projects/$projectId/environments/add/': typeof ProjectsProjectIdEnvironmentsAddIndexRoute
   '/projects/$projectId/environments/archived/': typeof ProjectsProjectIdEnvironmentsArchivedIndexRoute
-  '/projects/$projectId/roles/$roleId/': typeof ProjectsProjectIdRolesRoleIdIndexRoute
-  '/projects/$projectId/roles/add/': typeof ProjectsProjectIdRolesAddIndexRoute
-  '/projects/$projectId/teams/$teamId/': typeof ProjectsProjectIdTeamsTeamIdIndexRoute
-  '/projects/$projectId/teams/add/': typeof ProjectsProjectIdTeamsAddIndexRoute
+  '/projects/$projectId/teams/link/': typeof ProjectsProjectIdTeamsLinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/environments/link/': typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/invitations/add/': typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute
+  '/@{$urlSlug}/teams/$teamId/members/$memberId/': typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute
+  '/@{$urlSlug}/teams/$teamId/projects/link/': typeof AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/revoke/': typeof ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/rotate/': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdActionsIndexRoute
@@ -1581,10 +1639,11 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/subnets/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSubnetsIndexRoute
   '/projects/$projectId/environments/$environmentId/unarchive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
-  '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
-  '/projects/$projectId/roles/$roleId/remove/': typeof ProjectsProjectIdRolesRoleIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
-  '/projects/$projectId/teams/$teamId/remove/': typeof ProjectsProjectIdTeamsTeamIdRemoveIndexRoute
+  '/projects/$projectId/teams/$teamId/unlink/': typeof ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/': typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/': typeof AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
@@ -1622,9 +1681,6 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
-  '/projects/$projectId/teams/$teamId/environments/link/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
-  '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
-  '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/$operationName/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdOperationNameIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
@@ -1673,9 +1729,6 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
-  '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/': typeof ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdIndexRoute
@@ -1714,12 +1767,15 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdRemoveIndexRoute
 }
 export interface FileRoutesByTo {
+  '/@{$urlSlug}': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations': typeof OrganizationsIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/signin': typeof SigninIndexRoute
   '/signup': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
-  '/$ownerSlug/projects': typeof OwnerSlugProjectsIndexRoute
+  '/@{$urlSlug}/projects': typeof AtChar123urlSlugChar125ProjectsIndexRoute
+  '/@{$urlSlug}/roles': typeof AtChar123urlSlugChar125RolesIndexRoute
+  '/@{$urlSlug}/teams': typeof AtChar123urlSlugChar125TeamsIndexRoute
   '/actions/$actionId': typeof ActionsActionIdIndexRoute
   '/oauth/authorize': typeof OauthAuthorizeIndexRoute
   '/organizations/add': typeof OrganizationsAddIndexRoute
@@ -1727,6 +1783,11 @@ export interface FileRoutesByTo {
   '/profile/personal-access-tokens': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId': typeof ProjectsProjectIdIndexRoute
   '/projects/add': typeof ProjectsAddIndexRoute
+  '/@{$urlSlug}/projects/add': typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
+  '/@{$urlSlug}/roles/$roleId': typeof AtChar123urlSlugChar125RolesRoleIdIndexRoute
+  '/@{$urlSlug}/roles/add': typeof AtChar123urlSlugChar125RolesAddIndexRoute
+  '/@{$urlSlug}/teams/$teamId': typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
+  '/@{$urlSlug}/teams/add': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   '/profile/billing/plans': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add': typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -1735,20 +1796,23 @@ export interface FileRoutesByTo {
   '/projects/$projectId/api-tokens': typeof ProjectsProjectIdApiTokensIndexRoute
   '/projects/$projectId/edit': typeof ProjectsProjectIdEditIndexRoute
   '/projects/$projectId/environments': typeof ProjectsProjectIdEnvironmentsIndexRoute
-  '/projects/$projectId/roles': typeof ProjectsProjectIdRolesIndexRoute
-  '/projects/$projectId/teams': typeof ProjectsProjectIdTeamsIndexRoute
   '/team-invitations/$invitationId/accept': typeof TeamInvitationsInvitationIdAcceptIndexRoute
   '/team-invitations/$invitationId/reject': typeof TeamInvitationsInvitationIdRejectIndexRoute
+  '/@{$urlSlug}/roles/$roleId/edit': typeof AtChar123urlSlugChar125RolesRoleIdEditIndexRoute
+  '/@{$urlSlug}/roles/$roleId/remove': typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/edit': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
+  '/@{$urlSlug}/teams/$teamId/remove': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add': typeof ProjectsProjectIdApiTokensAddIndexRoute
   '/projects/$projectId/environments/$environmentId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
   '/projects/$projectId/environments/add': typeof ProjectsProjectIdEnvironmentsAddIndexRoute
   '/projects/$projectId/environments/archived': typeof ProjectsProjectIdEnvironmentsArchivedIndexRoute
-  '/projects/$projectId/roles/$roleId': typeof ProjectsProjectIdRolesRoleIdIndexRoute
-  '/projects/$projectId/roles/add': typeof ProjectsProjectIdRolesAddIndexRoute
-  '/projects/$projectId/teams/$teamId': typeof ProjectsProjectIdTeamsTeamIdIndexRoute
-  '/projects/$projectId/teams/add': typeof ProjectsProjectIdTeamsAddIndexRoute
+  '/projects/$projectId/teams/link': typeof ProjectsProjectIdTeamsLinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/environments/link': typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/invitations/add': typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute
+  '/@{$urlSlug}/teams/$teamId/members/$memberId': typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute
+  '/@{$urlSlug}/teams/$teamId/projects/link': typeof AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/revoke': typeof ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/rotate': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdActionsIndexRoute
@@ -1767,10 +1831,11 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/subnets': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSubnetsIndexRoute
   '/projects/$projectId/environments/$environmentId/unarchive': typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
-  '/projects/$projectId/roles/$roleId/edit': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
-  '/projects/$projectId/roles/$roleId/remove': typeof ProjectsProjectIdRolesRoleIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/edit': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
-  '/projects/$projectId/teams/$teamId/remove': typeof ProjectsProjectIdTeamsTeamIdRemoveIndexRoute
+  '/projects/$projectId/teams/$teamId/unlink': typeof ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink': typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove': typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/members/$memberId/remove': typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink': typeof AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
@@ -1808,9 +1873,6 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
-  '/projects/$projectId/teams/$teamId/environments/link': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
-  '/projects/$projectId/teams/$teamId/invitations/add': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
-  '/projects/$projectId/teams/$teamId/members/$teamMemberId': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/$operationName': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdOperationNameIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
@@ -1859,9 +1921,6 @@ export interface FileRoutesByTo {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
-  '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove': typeof ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdIndexRoute
@@ -1901,12 +1960,15 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/@{$urlSlug}/': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations/': typeof OrganizationsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
-  '/$ownerSlug/projects/': typeof OwnerSlugProjectsIndexRoute
+  '/@{$urlSlug}/projects/': typeof AtChar123urlSlugChar125ProjectsIndexRoute
+  '/@{$urlSlug}/roles/': typeof AtChar123urlSlugChar125RolesIndexRoute
+  '/@{$urlSlug}/teams/': typeof AtChar123urlSlugChar125TeamsIndexRoute
   '/actions/$actionId/': typeof ActionsActionIdIndexRoute
   '/oauth/authorize/': typeof OauthAuthorizeIndexRoute
   '/organizations/add/': typeof OrganizationsAddIndexRoute
@@ -1914,6 +1976,11 @@ export interface FileRoutesById {
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
   '/projects/add/': typeof ProjectsAddIndexRoute
+  '/@{$urlSlug}/projects/add/': typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
+  '/@{$urlSlug}/roles/$roleId/': typeof AtChar123urlSlugChar125RolesRoleIdIndexRoute
+  '/@{$urlSlug}/roles/add/': typeof AtChar123urlSlugChar125RolesAddIndexRoute
+  '/@{$urlSlug}/teams/$teamId/': typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
+  '/@{$urlSlug}/teams/add/': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -1922,20 +1989,23 @@ export interface FileRoutesById {
   '/projects/$projectId/api-tokens/': typeof ProjectsProjectIdApiTokensIndexRoute
   '/projects/$projectId/edit/': typeof ProjectsProjectIdEditIndexRoute
   '/projects/$projectId/environments/': typeof ProjectsProjectIdEnvironmentsIndexRoute
-  '/projects/$projectId/roles/': typeof ProjectsProjectIdRolesIndexRoute
-  '/projects/$projectId/teams/': typeof ProjectsProjectIdTeamsIndexRoute
   '/team-invitations/$invitationId/accept/': typeof TeamInvitationsInvitationIdAcceptIndexRoute
   '/team-invitations/$invitationId/reject/': typeof TeamInvitationsInvitationIdRejectIndexRoute
+  '/@{$urlSlug}/roles/$roleId/edit/': typeof AtChar123urlSlugChar125RolesRoleIdEditIndexRoute
+  '/@{$urlSlug}/roles/$roleId/remove/': typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/edit/': typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
+  '/@{$urlSlug}/teams/$teamId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/revoke/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/': typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   '/projects/$projectId/api-tokens/add/': typeof ProjectsProjectIdApiTokensAddIndexRoute
   '/projects/$projectId/environments/$environmentId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
   '/projects/$projectId/environments/add/': typeof ProjectsProjectIdEnvironmentsAddIndexRoute
   '/projects/$projectId/environments/archived/': typeof ProjectsProjectIdEnvironmentsArchivedIndexRoute
-  '/projects/$projectId/roles/$roleId/': typeof ProjectsProjectIdRolesRoleIdIndexRoute
-  '/projects/$projectId/roles/add/': typeof ProjectsProjectIdRolesAddIndexRoute
-  '/projects/$projectId/teams/$teamId/': typeof ProjectsProjectIdTeamsTeamIdIndexRoute
-  '/projects/$projectId/teams/add/': typeof ProjectsProjectIdTeamsAddIndexRoute
+  '/projects/$projectId/teams/link/': typeof ProjectsProjectIdTeamsLinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/environments/link/': typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/invitations/add/': typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute
+  '/@{$urlSlug}/teams/$teamId/members/$memberId/': typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute
+  '/@{$urlSlug}/teams/$teamId/projects/link/': typeof AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/revoke/': typeof ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute
   '/projects/$projectId/api-tokens/$tokenId/rotate/': typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   '/projects/$projectId/environments/$environmentId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdActionsIndexRoute
@@ -1954,10 +2024,11 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/subnets/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdSubnetsIndexRoute
   '/projects/$projectId/environments/$environmentId/unarchive/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
-  '/projects/$projectId/roles/$roleId/edit/': typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
-  '/projects/$projectId/roles/$roleId/remove/': typeof ProjectsProjectIdRolesRoleIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/edit/': typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
-  '/projects/$projectId/teams/$teamId/remove/': typeof ProjectsProjectIdTeamsTeamIdRemoveIndexRoute
+  '/projects/$projectId/teams/$teamId/unlink/': typeof ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/': typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
+  '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/': typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute
+  '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/': typeof AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
@@ -1995,9 +2066,6 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
-  '/projects/$projectId/teams/$teamId/environments/link/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
-  '/projects/$projectId/teams/$teamId/invitations/add/': typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
-  '/projects/$projectId/teams/$teamId/members/$teamMemberId/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/$operationName/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdOperationNameIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
@@ -2046,9 +2114,6 @@ export interface FileRoutesById {
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
-  '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/': typeof ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
-  '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/': typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdIndexRoute
@@ -2089,12 +2154,15 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/@{$urlSlug}/'
     | '/organizations/'
     | '/projects/'
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
-    | '/$ownerSlug/projects/'
+    | '/@{$urlSlug}/projects/'
+    | '/@{$urlSlug}/roles/'
+    | '/@{$urlSlug}/teams/'
     | '/actions/$actionId/'
     | '/oauth/authorize/'
     | '/organizations/add/'
@@ -2102,6 +2170,11 @@ export interface FileRouteTypes {
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
     | '/projects/add/'
+    | '/@{$urlSlug}/projects/add/'
+    | '/@{$urlSlug}/roles/$roleId/'
+    | '/@{$urlSlug}/roles/add/'
+    | '/@{$urlSlug}/teams/$teamId/'
+    | '/@{$urlSlug}/teams/add/'
     | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
@@ -2110,20 +2183,23 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/'
     | '/projects/$projectId/edit/'
     | '/projects/$projectId/environments/'
-    | '/projects/$projectId/roles/'
-    | '/projects/$projectId/teams/'
     | '/team-invitations/$invitationId/accept/'
     | '/team-invitations/$invitationId/reject/'
+    | '/@{$urlSlug}/roles/$roleId/edit/'
+    | '/@{$urlSlug}/roles/$roleId/remove/'
+    | '/@{$urlSlug}/teams/$teamId/edit/'
+    | '/@{$urlSlug}/teams/$teamId/remove/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
     | '/projects/$projectId/api-tokens/$tokenId/'
     | '/projects/$projectId/api-tokens/add/'
     | '/projects/$projectId/environments/$environmentId/'
     | '/projects/$projectId/environments/add/'
     | '/projects/$projectId/environments/archived/'
-    | '/projects/$projectId/roles/$roleId/'
-    | '/projects/$projectId/roles/add/'
-    | '/projects/$projectId/teams/$teamId/'
-    | '/projects/$projectId/teams/add/'
+    | '/projects/$projectId/teams/link/'
+    | '/@{$urlSlug}/teams/$teamId/environments/link/'
+    | '/@{$urlSlug}/teams/$teamId/invitations/add/'
+    | '/@{$urlSlug}/teams/$teamId/members/$memberId/'
+    | '/@{$urlSlug}/teams/$teamId/projects/link/'
     | '/projects/$projectId/api-tokens/$tokenId/revoke/'
     | '/projects/$projectId/api-tokens/$tokenId/rotate/'
     | '/projects/$projectId/environments/$environmentId/actions/'
@@ -2142,10 +2218,11 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/subnets/'
     | '/projects/$projectId/environments/$environmentId/unarchive/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/'
-    | '/projects/$projectId/roles/$roleId/edit/'
-    | '/projects/$projectId/roles/$roleId/remove/'
-    | '/projects/$projectId/teams/$teamId/edit/'
-    | '/projects/$projectId/teams/$teamId/remove/'
+    | '/projects/$projectId/teams/$teamId/unlink/'
+    | '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/'
+    | '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/'
+    | '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/'
+    | '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/'
     | '/projects/$projectId/environments/$environmentId/applications/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/add/'
@@ -2183,9 +2260,6 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/add/'
-    | '/projects/$projectId/teams/$teamId/environments/link/'
-    | '/projects/$projectId/teams/$teamId/invitations/add/'
-    | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/$operationName/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/'
@@ -2234,9 +2308,6 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove/'
-    | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
-    | '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/'
-    | '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/'
@@ -2275,12 +2346,15 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/@{$urlSlug}'
     | '/organizations'
     | '/projects'
     | '/signin'
     | '/signup'
     | '/oauth/authorize/$'
-    | '/$ownerSlug/projects'
+    | '/@{$urlSlug}/projects'
+    | '/@{$urlSlug}/roles'
+    | '/@{$urlSlug}/teams'
     | '/actions/$actionId'
     | '/oauth/authorize'
     | '/organizations/add'
@@ -2288,6 +2362,11 @@ export interface FileRouteTypes {
     | '/profile/personal-access-tokens'
     | '/projects/$projectId'
     | '/projects/add'
+    | '/@{$urlSlug}/projects/add'
+    | '/@{$urlSlug}/roles/$roleId'
+    | '/@{$urlSlug}/roles/add'
+    | '/@{$urlSlug}/teams/$teamId'
+    | '/@{$urlSlug}/teams/add'
     | '/profile/billing/plans'
     | '/profile/personal-access-tokens/$personalAccessTokenId'
     | '/profile/personal-access-tokens/add'
@@ -2296,20 +2375,23 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens'
     | '/projects/$projectId/edit'
     | '/projects/$projectId/environments'
-    | '/projects/$projectId/roles'
-    | '/projects/$projectId/teams'
     | '/team-invitations/$invitationId/accept'
     | '/team-invitations/$invitationId/reject'
+    | '/@{$urlSlug}/roles/$roleId/edit'
+    | '/@{$urlSlug}/roles/$roleId/remove'
+    | '/@{$urlSlug}/teams/$teamId/edit'
+    | '/@{$urlSlug}/teams/$teamId/remove'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke'
     | '/projects/$projectId/api-tokens/$tokenId'
     | '/projects/$projectId/api-tokens/add'
     | '/projects/$projectId/environments/$environmentId'
     | '/projects/$projectId/environments/add'
     | '/projects/$projectId/environments/archived'
-    | '/projects/$projectId/roles/$roleId'
-    | '/projects/$projectId/roles/add'
-    | '/projects/$projectId/teams/$teamId'
-    | '/projects/$projectId/teams/add'
+    | '/projects/$projectId/teams/link'
+    | '/@{$urlSlug}/teams/$teamId/environments/link'
+    | '/@{$urlSlug}/teams/$teamId/invitations/add'
+    | '/@{$urlSlug}/teams/$teamId/members/$memberId'
+    | '/@{$urlSlug}/teams/$teamId/projects/link'
     | '/projects/$projectId/api-tokens/$tokenId/revoke'
     | '/projects/$projectId/api-tokens/$tokenId/rotate'
     | '/projects/$projectId/environments/$environmentId/actions'
@@ -2328,10 +2410,11 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/subnets'
     | '/projects/$projectId/environments/$environmentId/unarchive'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts'
-    | '/projects/$projectId/roles/$roleId/edit'
-    | '/projects/$projectId/roles/$roleId/remove'
-    | '/projects/$projectId/teams/$teamId/edit'
-    | '/projects/$projectId/teams/$teamId/remove'
+    | '/projects/$projectId/teams/$teamId/unlink'
+    | '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink'
+    | '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove'
+    | '/@{$urlSlug}/teams/$teamId/members/$memberId/remove'
+    | '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId'
     | '/projects/$projectId/environments/$environmentId/applications/actions'
     | '/projects/$projectId/environments/$environmentId/applications/add'
@@ -2369,9 +2452,6 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/actions'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/add'
-    | '/projects/$projectId/teams/$teamId/environments/link'
-    | '/projects/$projectId/teams/$teamId/invitations/add'
-    | '/projects/$projectId/teams/$teamId/members/$teamMemberId'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/$operationName'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments'
@@ -2420,9 +2500,6 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove'
-    | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink'
-    | '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove'
-    | '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId'
@@ -2461,12 +2538,15 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove'
   id:
     | '__root__'
+    | '/@{$urlSlug}/'
     | '/organizations/'
     | '/projects/'
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
-    | '/$ownerSlug/projects/'
+    | '/@{$urlSlug}/projects/'
+    | '/@{$urlSlug}/roles/'
+    | '/@{$urlSlug}/teams/'
     | '/actions/$actionId/'
     | '/oauth/authorize/'
     | '/organizations/add/'
@@ -2474,6 +2554,11 @@ export interface FileRouteTypes {
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
     | '/projects/add/'
+    | '/@{$urlSlug}/projects/add/'
+    | '/@{$urlSlug}/roles/$roleId/'
+    | '/@{$urlSlug}/roles/add/'
+    | '/@{$urlSlug}/teams/$teamId/'
+    | '/@{$urlSlug}/teams/add/'
     | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
@@ -2482,20 +2567,23 @@ export interface FileRouteTypes {
     | '/projects/$projectId/api-tokens/'
     | '/projects/$projectId/edit/'
     | '/projects/$projectId/environments/'
-    | '/projects/$projectId/roles/'
-    | '/projects/$projectId/teams/'
     | '/team-invitations/$invitationId/accept/'
     | '/team-invitations/$invitationId/reject/'
+    | '/@{$urlSlug}/roles/$roleId/edit/'
+    | '/@{$urlSlug}/roles/$roleId/remove/'
+    | '/@{$urlSlug}/teams/$teamId/edit/'
+    | '/@{$urlSlug}/teams/$teamId/remove/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/revoke/'
     | '/projects/$projectId/api-tokens/$tokenId/'
     | '/projects/$projectId/api-tokens/add/'
     | '/projects/$projectId/environments/$environmentId/'
     | '/projects/$projectId/environments/add/'
     | '/projects/$projectId/environments/archived/'
-    | '/projects/$projectId/roles/$roleId/'
-    | '/projects/$projectId/roles/add/'
-    | '/projects/$projectId/teams/$teamId/'
-    | '/projects/$projectId/teams/add/'
+    | '/projects/$projectId/teams/link/'
+    | '/@{$urlSlug}/teams/$teamId/environments/link/'
+    | '/@{$urlSlug}/teams/$teamId/invitations/add/'
+    | '/@{$urlSlug}/teams/$teamId/members/$memberId/'
+    | '/@{$urlSlug}/teams/$teamId/projects/link/'
     | '/projects/$projectId/api-tokens/$tokenId/revoke/'
     | '/projects/$projectId/api-tokens/$tokenId/rotate/'
     | '/projects/$projectId/environments/$environmentId/actions/'
@@ -2514,10 +2602,11 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/subnets/'
     | '/projects/$projectId/environments/$environmentId/unarchive/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/'
-    | '/projects/$projectId/roles/$roleId/edit/'
-    | '/projects/$projectId/roles/$roleId/remove/'
-    | '/projects/$projectId/teams/$teamId/edit/'
-    | '/projects/$projectId/teams/$teamId/remove/'
+    | '/projects/$projectId/teams/$teamId/unlink/'
+    | '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/'
+    | '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/'
+    | '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/'
+    | '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/'
     | '/projects/$projectId/environments/$environmentId/applications/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/add/'
@@ -2555,9 +2644,6 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/actions/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/add/'
-    | '/projects/$projectId/teams/$teamId/environments/link/'
-    | '/projects/$projectId/teams/$teamId/invitations/add/'
-    | '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/$operationName/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/actions/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/deployments/'
@@ -2606,9 +2692,6 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/actions/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/edit/'
     | '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove/'
-    | '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
-    | '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/'
-    | '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/$fileId/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/files/add/'
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/'
@@ -2648,12 +2731,15 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AtChar123urlSlugChar125IndexRoute: typeof AtChar123urlSlugChar125IndexRoute
   OrganizationsIndexRoute: typeof OrganizationsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   SigninIndexRoute: typeof SigninIndexRoute
   SignupIndexRoute: typeof SignupIndexRoute
   OauthAuthorizeSplatRoute: typeof OauthAuthorizeSplatRoute
-  OwnerSlugProjectsIndexRoute: typeof OwnerSlugProjectsIndexRoute
+  AtChar123urlSlugChar125ProjectsIndexRoute: typeof AtChar123urlSlugChar125ProjectsIndexRoute
+  AtChar123urlSlugChar125RolesIndexRoute: typeof AtChar123urlSlugChar125RolesIndexRoute
+  AtChar123urlSlugChar125TeamsIndexRoute: typeof AtChar123urlSlugChar125TeamsIndexRoute
   ActionsActionIdIndexRoute: typeof ActionsActionIdIndexRoute
   OauthAuthorizeIndexRoute: typeof OauthAuthorizeIndexRoute
   OrganizationsAddIndexRoute: typeof OrganizationsAddIndexRoute
@@ -2661,6 +2747,11 @@ export interface RootRouteChildren {
   ProfilePersonalAccessTokensIndexRoute: typeof ProfilePersonalAccessTokensIndexRoute
   ProjectsProjectIdIndexRoute: typeof ProjectsProjectIdIndexRoute
   ProjectsAddIndexRoute: typeof ProjectsAddIndexRoute
+  AtChar123urlSlugChar125ProjectsAddIndexRoute: typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
+  AtChar123urlSlugChar125RolesRoleIdIndexRoute: typeof AtChar123urlSlugChar125RolesRoleIdIndexRoute
+  AtChar123urlSlugChar125RolesAddIndexRoute: typeof AtChar123urlSlugChar125RolesAddIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
+  AtChar123urlSlugChar125TeamsAddIndexRoute: typeof AtChar123urlSlugChar125TeamsAddIndexRoute
   ProfileBillingPlansIndexRoute: typeof ProfileBillingPlansIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   ProfilePersonalAccessTokensAddIndexRoute: typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -2669,20 +2760,23 @@ export interface RootRouteChildren {
   ProjectsProjectIdApiTokensIndexRoute: typeof ProjectsProjectIdApiTokensIndexRoute
   ProjectsProjectIdEditIndexRoute: typeof ProjectsProjectIdEditIndexRoute
   ProjectsProjectIdEnvironmentsIndexRoute: typeof ProjectsProjectIdEnvironmentsIndexRoute
-  ProjectsProjectIdRolesIndexRoute: typeof ProjectsProjectIdRolesIndexRoute
-  ProjectsProjectIdTeamsIndexRoute: typeof ProjectsProjectIdTeamsIndexRoute
   TeamInvitationsInvitationIdAcceptIndexRoute: typeof TeamInvitationsInvitationIdAcceptIndexRoute
   TeamInvitationsInvitationIdRejectIndexRoute: typeof TeamInvitationsInvitationIdRejectIndexRoute
+  AtChar123urlSlugChar125RolesRoleIdEditIndexRoute: typeof AtChar123urlSlugChar125RolesRoleIdEditIndexRoute
+  AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute: typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute
   ProjectsProjectIdApiTokensTokenIdIndexRoute: typeof ProjectsProjectIdApiTokensTokenIdIndexRoute
   ProjectsProjectIdApiTokensAddIndexRoute: typeof ProjectsProjectIdApiTokensAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdIndexRoute
   ProjectsProjectIdEnvironmentsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsAddIndexRoute
   ProjectsProjectIdEnvironmentsArchivedIndexRoute: typeof ProjectsProjectIdEnvironmentsArchivedIndexRoute
-  ProjectsProjectIdRolesRoleIdIndexRoute: typeof ProjectsProjectIdRolesRoleIdIndexRoute
-  ProjectsProjectIdRolesAddIndexRoute: typeof ProjectsProjectIdRolesAddIndexRoute
-  ProjectsProjectIdTeamsTeamIdIndexRoute: typeof ProjectsProjectIdTeamsTeamIdIndexRoute
-  ProjectsProjectIdTeamsAddIndexRoute: typeof ProjectsProjectIdTeamsAddIndexRoute
+  ProjectsProjectIdTeamsLinkIndexRoute: typeof ProjectsProjectIdTeamsLinkIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute
   ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute: typeof ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute
   ProjectsProjectIdApiTokensTokenIdRotateIndexRoute: typeof ProjectsProjectIdApiTokensTokenIdRotateIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdActionsIndexRoute
@@ -2701,10 +2795,11 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdSubnetsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdSubnetsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute
-  ProjectsProjectIdRolesRoleIdEditIndexRoute: typeof ProjectsProjectIdRolesRoleIdEditIndexRoute
-  ProjectsProjectIdRolesRoleIdRemoveIndexRoute: typeof ProjectsProjectIdRolesRoleIdRemoveIndexRoute
-  ProjectsProjectIdTeamsTeamIdEditIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEditIndexRoute
-  ProjectsProjectIdTeamsTeamIdRemoveIndexRoute: typeof ProjectsProjectIdTeamsTeamIdRemoveIndexRoute
+  ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute: typeof ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute
+  AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsAddIndexRoute
@@ -2742,9 +2837,6 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute
-  ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute
-  ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute
-  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdOperationNameIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdOperationNameIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdDeploymentsIndexRoute
@@ -2793,9 +2885,6 @@ export interface RootRouteChildren {
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdActionsIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRoute
-  ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute
-  ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute
-  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdIndexRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdIndexRoute
@@ -2864,6 +2953,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrganizationsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/@{$urlSlug}/': {
+      id: '/@{$urlSlug}/'
+      path: '/@{$urlSlug}'
+      fullPath: '/@{$urlSlug}/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/add/': {
       id: '/projects/add/'
       path: '/projects/add'
@@ -2913,11 +3009,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActionsActionIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$ownerSlug/projects/': {
-      id: '/$ownerSlug/projects/'
-      path: '/$ownerSlug/projects'
-      fullPath: '/$ownerSlug/projects/'
-      preLoaderRoute: typeof OwnerSlugProjectsIndexRouteImport
+    '/@{$urlSlug}/teams/': {
+      id: '/@{$urlSlug}/teams/'
+      path: '/@{$urlSlug}/teams'
+      fullPath: '/@{$urlSlug}/teams/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/@{$urlSlug}/roles/': {
+      id: '/@{$urlSlug}/roles/'
+      path: '/@{$urlSlug}/roles'
+      fullPath: '/@{$urlSlug}/roles/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125RolesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/@{$urlSlug}/projects/': {
+      id: '/@{$urlSlug}/projects/'
+      path: '/@{$urlSlug}/projects'
+      fullPath: '/@{$urlSlug}/projects/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oauth/authorize/$': {
@@ -2939,20 +3049,6 @@ declare module '@tanstack/react-router' {
       path: '/team-invitations/$invitationId/accept'
       fullPath: '/team-invitations/$invitationId/accept/'
       preLoaderRoute: typeof TeamInvitationsInvitationIdAcceptIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/$projectId/teams/': {
-      id: '/projects/$projectId/teams/'
-      path: '/projects/$projectId/teams'
-      fullPath: '/projects/$projectId/teams/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/$projectId/roles/': {
-      id: '/projects/$projectId/roles/'
-      path: '/projects/$projectId/roles'
-      fullPath: '/projects/$projectId/roles/'
-      preLoaderRoute: typeof ProjectsProjectIdRolesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/': {
@@ -3011,32 +3107,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileBillingPlansIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/add/': {
-      id: '/projects/$projectId/teams/add/'
-      path: '/projects/$projectId/teams/add'
-      fullPath: '/projects/$projectId/teams/add/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsAddIndexRouteImport
+    '/@{$urlSlug}/teams/add/': {
+      id: '/@{$urlSlug}/teams/add/'
+      path: '/@{$urlSlug}/teams/add'
+      fullPath: '/@{$urlSlug}/teams/add/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsAddIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/': {
-      id: '/projects/$projectId/teams/$teamId/'
-      path: '/projects/$projectId/teams/$teamId'
-      fullPath: '/projects/$projectId/teams/$teamId/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/': {
+      id: '/@{$urlSlug}/teams/$teamId/'
+      path: '/@{$urlSlug}/teams/$teamId'
+      fullPath: '/@{$urlSlug}/teams/$teamId/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/roles/add/': {
-      id: '/projects/$projectId/roles/add/'
-      path: '/projects/$projectId/roles/add'
-      fullPath: '/projects/$projectId/roles/add/'
-      preLoaderRoute: typeof ProjectsProjectIdRolesAddIndexRouteImport
+    '/@{$urlSlug}/roles/add/': {
+      id: '/@{$urlSlug}/roles/add/'
+      path: '/@{$urlSlug}/roles/add'
+      fullPath: '/@{$urlSlug}/roles/add/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125RolesAddIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/roles/$roleId/': {
-      id: '/projects/$projectId/roles/$roleId/'
-      path: '/projects/$projectId/roles/$roleId'
-      fullPath: '/projects/$projectId/roles/$roleId/'
-      preLoaderRoute: typeof ProjectsProjectIdRolesRoleIdIndexRouteImport
+    '/@{$urlSlug}/roles/$roleId/': {
+      id: '/@{$urlSlug}/roles/$roleId/'
+      path: '/@{$urlSlug}/roles/$roleId'
+      fullPath: '/@{$urlSlug}/roles/$roleId/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125RolesRoleIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/@{$urlSlug}/projects/add/': {
+      id: '/@{$urlSlug}/projects/add/'
+      path: '/@{$urlSlug}/projects/add'
+      fullPath: '/@{$urlSlug}/projects/add/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125ProjectsAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/teams/link/': {
+      id: '/projects/$projectId/teams/link/'
+      path: '/projects/$projectId/teams/link'
+      fullPath: '/projects/$projectId/teams/link/'
+      preLoaderRoute: typeof ProjectsProjectIdTeamsLinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/archived/': {
@@ -3081,32 +3191,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/remove/': {
-      id: '/projects/$projectId/teams/$teamId/remove/'
-      path: '/projects/$projectId/teams/$teamId/remove'
-      fullPath: '/projects/$projectId/teams/$teamId/remove/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdRemoveIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/remove/': {
+      id: '/@{$urlSlug}/teams/$teamId/remove/'
+      path: '/@{$urlSlug}/teams/$teamId/remove'
+      fullPath: '/@{$urlSlug}/teams/$teamId/remove/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/edit/': {
-      id: '/projects/$projectId/teams/$teamId/edit/'
-      path: '/projects/$projectId/teams/$teamId/edit'
-      fullPath: '/projects/$projectId/teams/$teamId/edit/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdEditIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/edit/': {
+      id: '/@{$urlSlug}/teams/$teamId/edit/'
+      path: '/@{$urlSlug}/teams/$teamId/edit'
+      fullPath: '/@{$urlSlug}/teams/$teamId/edit/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/roles/$roleId/remove/': {
-      id: '/projects/$projectId/roles/$roleId/remove/'
-      path: '/projects/$projectId/roles/$roleId/remove'
-      fullPath: '/projects/$projectId/roles/$roleId/remove/'
-      preLoaderRoute: typeof ProjectsProjectIdRolesRoleIdRemoveIndexRouteImport
+    '/@{$urlSlug}/roles/$roleId/remove/': {
+      id: '/@{$urlSlug}/roles/$roleId/remove/'
+      path: '/@{$urlSlug}/roles/$roleId/remove'
+      fullPath: '/@{$urlSlug}/roles/$roleId/remove/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125RolesRoleIdRemoveIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/roles/$roleId/edit/': {
-      id: '/projects/$projectId/roles/$roleId/edit/'
-      path: '/projects/$projectId/roles/$roleId/edit'
-      fullPath: '/projects/$projectId/roles/$roleId/edit/'
-      preLoaderRoute: typeof ProjectsProjectIdRolesRoleIdEditIndexRouteImport
+    '/@{$urlSlug}/roles/$roleId/edit/': {
+      id: '/@{$urlSlug}/roles/$roleId/edit/'
+      path: '/@{$urlSlug}/roles/$roleId/edit'
+      fullPath: '/@{$urlSlug}/roles/$roleId/edit/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125RolesRoleIdEditIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$projectId/teams/$teamId/unlink/': {
+      id: '/projects/$projectId/teams/$teamId/unlink/'
+      path: '/projects/$projectId/teams/$teamId/unlink'
+      fullPath: '/projects/$projectId/teams/$teamId/unlink/'
+      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdUnlinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/virtual-hosts/': {
@@ -3235,25 +3352,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdApiTokensTokenIdRevokeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/members/$teamMemberId/': {
-      id: '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
-      path: '/projects/$projectId/teams/$teamId/members/$teamMemberId'
-      fullPath: '/projects/$projectId/teams/$teamId/members/$teamMemberId/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/projects/link/': {
+      id: '/@{$urlSlug}/teams/$teamId/projects/link/'
+      path: '/@{$urlSlug}/teams/$teamId/projects/link'
+      fullPath: '/@{$urlSlug}/teams/$teamId/projects/link/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/invitations/add/': {
-      id: '/projects/$projectId/teams/$teamId/invitations/add/'
-      path: '/projects/$projectId/teams/$teamId/invitations/add'
-      fullPath: '/projects/$projectId/teams/$teamId/invitations/add/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/members/$memberId/': {
+      id: '/@{$urlSlug}/teams/$teamId/members/$memberId/'
+      path: '/@{$urlSlug}/teams/$teamId/members/$memberId'
+      fullPath: '/@{$urlSlug}/teams/$teamId/members/$memberId/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/environments/link/': {
-      id: '/projects/$projectId/teams/$teamId/environments/link/'
-      path: '/projects/$projectId/teams/$teamId/environments/link'
-      fullPath: '/projects/$projectId/teams/$teamId/environments/link/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/invitations/add/': {
+      id: '/@{$urlSlug}/teams/$teamId/invitations/add/'
+      path: '/@{$urlSlug}/teams/$teamId/invitations/add'
+      fullPath: '/@{$urlSlug}/teams/$teamId/invitations/add/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/@{$urlSlug}/teams/$teamId/environments/link/': {
+      id: '/@{$urlSlug}/teams/$teamId/environments/link/'
+      path: '/@{$urlSlug}/teams/$teamId/environments/link'
+      fullPath: '/@{$urlSlug}/teams/$teamId/environments/link/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/virtual-hosts/add/': {
@@ -3515,25 +3639,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/': {
-      id: '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/'
-      path: '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove'
-      fullPath: '/projects/$projectId/teams/$teamId/members/$teamMemberId/remove/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/': {
+      id: '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/'
+      path: '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink'
+      fullPath: '/@{$urlSlug}/teams/$teamId/projects/$projectId/unlink/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/': {
-      id: '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/'
-      path: '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove'
-      fullPath: '/projects/$projectId/teams/$teamId/invitations/$invitationId/remove/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/': {
+      id: '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/'
+      path: '/@{$urlSlug}/teams/$teamId/members/$memberId/remove'
+      fullPath: '/@{$urlSlug}/teams/$teamId/members/$memberId/remove/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/': {
-      id: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
-      path: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink'
-      fullPath: '/projects/$projectId/teams/$teamId/environments/$environmentId/unlink/'
-      preLoaderRoute: typeof ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport
+    '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/': {
+      id: '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/'
+      path: '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove'
+      fullPath: '/@{$urlSlug}/teams/$teamId/invitations/$invitationId/remove/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/': {
+      id: '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/'
+      path: '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink'
+      fullPath: '/@{$urlSlug}/teams/$teamId/environments/$environmentId/unlink/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/remove/': {
@@ -4128,12 +4259,18 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  AtChar123urlSlugChar125IndexRoute: AtChar123urlSlugChar125IndexRoute,
   OrganizationsIndexRoute: OrganizationsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   SigninIndexRoute: SigninIndexRoute,
   SignupIndexRoute: SignupIndexRoute,
   OauthAuthorizeSplatRoute: OauthAuthorizeSplatRoute,
-  OwnerSlugProjectsIndexRoute: OwnerSlugProjectsIndexRoute,
+  AtChar123urlSlugChar125ProjectsIndexRoute:
+    AtChar123urlSlugChar125ProjectsIndexRoute,
+  AtChar123urlSlugChar125RolesIndexRoute:
+    AtChar123urlSlugChar125RolesIndexRoute,
+  AtChar123urlSlugChar125TeamsIndexRoute:
+    AtChar123urlSlugChar125TeamsIndexRoute,
   ActionsActionIdIndexRoute: ActionsActionIdIndexRoute,
   OauthAuthorizeIndexRoute: OauthAuthorizeIndexRoute,
   OrganizationsAddIndexRoute: OrganizationsAddIndexRoute,
@@ -4141,6 +4278,16 @@ const rootRouteChildren: RootRouteChildren = {
   ProfilePersonalAccessTokensIndexRoute: ProfilePersonalAccessTokensIndexRoute,
   ProjectsProjectIdIndexRoute: ProjectsProjectIdIndexRoute,
   ProjectsAddIndexRoute: ProjectsAddIndexRoute,
+  AtChar123urlSlugChar125ProjectsAddIndexRoute:
+    AtChar123urlSlugChar125ProjectsAddIndexRoute,
+  AtChar123urlSlugChar125RolesRoleIdIndexRoute:
+    AtChar123urlSlugChar125RolesRoleIdIndexRoute,
+  AtChar123urlSlugChar125RolesAddIndexRoute:
+    AtChar123urlSlugChar125RolesAddIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdIndexRoute,
+  AtChar123urlSlugChar125TeamsAddIndexRoute:
+    AtChar123urlSlugChar125TeamsAddIndexRoute,
   ProfileBillingPlansIndexRoute: ProfileBillingPlansIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute,
@@ -4152,12 +4299,18 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsProjectIdEditIndexRoute: ProjectsProjectIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsIndexRoute:
     ProjectsProjectIdEnvironmentsIndexRoute,
-  ProjectsProjectIdRolesIndexRoute: ProjectsProjectIdRolesIndexRoute,
-  ProjectsProjectIdTeamsIndexRoute: ProjectsProjectIdTeamsIndexRoute,
   TeamInvitationsInvitationIdAcceptIndexRoute:
     TeamInvitationsInvitationIdAcceptIndexRoute,
   TeamInvitationsInvitationIdRejectIndexRoute:
     TeamInvitationsInvitationIdRejectIndexRoute,
+  AtChar123urlSlugChar125RolesRoleIdEditIndexRoute:
+    AtChar123urlSlugChar125RolesRoleIdEditIndexRoute,
+  AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute:
+    AtChar123urlSlugChar125RolesRoleIdRemoveIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdEditIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdRemoveIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdRevokeIndexRoute,
   ProjectsProjectIdApiTokensTokenIdIndexRoute:
@@ -4170,12 +4323,15 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsAddIndexRoute,
   ProjectsProjectIdEnvironmentsArchivedIndexRoute:
     ProjectsProjectIdEnvironmentsArchivedIndexRoute,
-  ProjectsProjectIdRolesRoleIdIndexRoute:
-    ProjectsProjectIdRolesRoleIdIndexRoute,
-  ProjectsProjectIdRolesAddIndexRoute: ProjectsProjectIdRolesAddIndexRoute,
-  ProjectsProjectIdTeamsTeamIdIndexRoute:
-    ProjectsProjectIdTeamsTeamIdIndexRoute,
-  ProjectsProjectIdTeamsAddIndexRoute: ProjectsProjectIdTeamsAddIndexRoute,
+  ProjectsProjectIdTeamsLinkIndexRoute: ProjectsProjectIdTeamsLinkIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdEnvironmentsLinkIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdInvitationsAddIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdProjectsLinkIndexRoute,
   ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute:
     ProjectsProjectIdApiTokensTokenIdRevokeIndexRoute,
   ProjectsProjectIdApiTokensTokenIdRotateIndexRoute:
@@ -4212,14 +4368,16 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdUnarchiveIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsIndexRoute,
-  ProjectsProjectIdRolesRoleIdEditIndexRoute:
-    ProjectsProjectIdRolesRoleIdEditIndexRoute,
-  ProjectsProjectIdRolesRoleIdRemoveIndexRoute:
-    ProjectsProjectIdRolesRoleIdRemoveIndexRoute,
-  ProjectsProjectIdTeamsTeamIdEditIndexRoute:
-    ProjectsProjectIdTeamsTeamIdEditIndexRoute,
-  ProjectsProjectIdTeamsTeamIdRemoveIndexRoute:
-    ProjectsProjectIdTeamsTeamIdRemoveIndexRoute,
+  ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute:
+    ProjectsProjectIdTeamsTeamIdUnlinkIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdInvitationsInvitationIdRemoveIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdMembersMemberIdRemoveIndexRoute,
+  AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute:
+    AtChar123urlSlugChar125TeamsTeamIdProjectsProjectIdUnlinkIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsActionsIndexRoute:
@@ -4294,12 +4452,6 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsActionsIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsAddIndexRoute,
-  ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute:
-    ProjectsProjectIdTeamsTeamIdEnvironmentsLinkIndexRoute,
-  ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute:
-    ProjectsProjectIdTeamsTeamIdInvitationsAddIndexRoute,
-  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute:
-    ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdOperationNameIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdOperationNameIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdActionsIndexRoute:
@@ -4396,12 +4548,6 @@ const rootRouteChildren: RootRouteChildren = {
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdEditIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdVirtualHostsVirtualHostIdRemoveIndexRoute,
-  ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute:
-    ProjectsProjectIdTeamsTeamIdEnvironmentsEnvironmentIdUnlinkIndexRoute,
-  ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute:
-    ProjectsProjectIdTeamsTeamIdInvitationsInvitationIdRemoveIndexRoute,
-  ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute:
-    ProjectsProjectIdTeamsTeamIdMembersTeamMemberIdRemoveIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRoute:
     ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesFileIdIndexRoute,
   ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdFilesAddIndexRoute:

@@ -26,6 +26,7 @@ import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMember } from 'src/services/hooks/teamMember/teamMember'
 import { useTeamInvitation } from 'src/services/hooks/teams'
+import { useTeamMemberships } from 'src/services/hooks/teams/teamMembershipList'
 import { useUserToken } from 'src/services/hooks/user'
 import { useVariable } from 'src/services/hooks/variables'
 import { useVirtualHost } from 'src/services/hooks/virtualHost'
@@ -152,9 +153,9 @@ const useResource = ({
   const variablesHook = useVariable({
     variableId: checkResourceId(resourceTypePlural, 'variables', resourceId),
   })
-  const teamsByEnvironmentHook = useTeam(
-    checkResourceId(resourceTypePlural, 'team-memberships', resourceId)
-  )
+  const teamMembershipsHook = useTeamMemberships({
+    teamId: checkResourceId(resourceTypePlural, 'team-memberships', resourceId),
+  })
   const networksHook = useNetwork(
     checkResourceId(resourceTypePlural, 'networks', resourceId)
   )
@@ -243,8 +244,8 @@ const useResource = ({
     },
     variables: variablesHook,
     'team-memberships': {
-      ...teamsByEnvironmentHook,
-      remove: teamsByEnvironmentHook.unlinkTeam,
+      ...teamMembershipsHook,
+      remove: () => {},
     },
     networks: networksHook,
     subnets: subnetsHook,

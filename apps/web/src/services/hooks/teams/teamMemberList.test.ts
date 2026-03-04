@@ -45,7 +45,7 @@ describe('useTeamMembers', () => {
     )
 
     expect(result.current.data).toHaveLength(1)
-    expect(result.current.data[0].user.name).toBe('John Doe')
+    expect(result.current.data[0].user?.name).toBe('John Doe')
     expect(result.current.pageCount).toBe(1)
   })
 

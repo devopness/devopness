@@ -1,0 +1,112 @@
+import { useState } from 'react'
+import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
+import { useNavigate } from '@tanstack/react-router'
+import { FormProvider, useForm } from 'react-hook-form'
+import { Container } from 'src/components/Forms'
+import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import Steppers from 'src/components/Forms/Steppers'
+import { useNotifications } from 'src/hooks/notification'
+import { useTeam } from 'src/services/hooks/team'
+
+import DetailsStep from './DetailsStep'
+
+interface TeamInvitationFormData {
+  type: SdkModels.TeamInvitationType
+  email: string
+}
+
+interface TeamInvitationFormProps {
+  urlSlug: string
+  teamId: number
+}
+
+function TeamInvitationForm({ urlSlug, teamId }: TeamInvitationFormProps) {
+  const navigate = useNavigate()
+
+  const { notifySuccess } = useNotifications()
+
+  const [
+    formError,
+    setFormError,
+  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+
+  const useFormMethods = useForm<TeamInvitationFormData>({
+    mode: 'onChange',
+    defaultValues: {
+      type: SdkModels.TeamInvitationType.Private,
+      email: '',
+    },
+  })
+
+  const { invitation, isSendingInvitation, mutate } = useTeam(teamId)
+
+  const navigateToInvitations = () => {
+    navigate({
+      to: '/@{$urlSlug}/teams/$teamId',
+      params: { urlSlug, teamId },
+      hash: 'invitations',
+    })
+  }
+
+  const onSubmit = (props: TeamInvitationFormData) => {
+    let invitationCreate: SdkModels.InvitationTeamCreate = {
+      type: props.type,
+    }
+
+    if (props.type === SdkModels.TeamInvitationType.Private) {
+      invitationCreate['email'] = props.email
+    }
+
+    const onSuccess: Parameters<typeof invitation>[2] = ({ data }) => {
+      let notificationMessage =
+        'Public invite created — copy the link from the invitations list.'
+
+      if (props.type === SdkModels.TeamInvitationType.Private) {
+        notificationMessage = `Invitation sent to ${props.email} to confirm membership.`
+
+        if (!data.created_by_user?.active) {
+          notificationMessage +=
+            ' Unverified accounts will accept only the most recent invite!'
+        }
+      }
+
+      mutate()
+      notifySuccess(notificationMessage)
+      navigateToInvitations()
+    }
+
+    const onError: Parameters<typeof invitation>[3] = (error) => {
+      setFormError(error)
+    }
+
+    invitation(teamId, invitationCreate, onSuccess, onError)
+  }
+
+  const steppers: StepperDataProps<TeamInvitationFormData>[] = [
+    {
+      label: 'Invitation',
+      component: <DetailsStep />,
+      validateFields: [
+        'type',
+      ],
+    },
+  ]
+
+  return (
+    <Container noTopMargin>
+      <FormProvider {...useFormMethods}>
+        <Steppers<TeamInvitationFormData>
+          useFormMethods={useFormMethods}
+          steppersData={steppers}
+          onSubmit={onSubmit}
+          onCancel={navigateToInvitations}
+          submitting={isSendingInvitation}
+          error={formError}
+        />
+      </FormProvider>
+    </Container>
+  )
+}
+
+export { TeamInvitationForm }
+export type { TeamInvitationFormData }

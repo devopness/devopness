@@ -51,6 +51,7 @@ describe('useBreadcrumbCore', () => {
           navigate: jest.fn(),
           supportedOperations: [],
           windowInstance: mockWindowInstance,
+          organization: undefined,
         })
       )
 

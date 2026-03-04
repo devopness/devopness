@@ -83,11 +83,11 @@ function RootComponent() {
     )
   }
 
-  // Redirect root path to projects
+  // Redirect root path to organizations (Devopness Home)
   if (pathname === '/') {
     return (
       <Navigate
-        to={'/projects' as any}
+        to={'/organizations'}
         replace
       />
     )

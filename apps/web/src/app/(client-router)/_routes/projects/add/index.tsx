@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-
-import ProjectForm from './-components/ProjectForm'
+import LoadingForm from 'src/components/Forms/Loading'
+import { ProjectForm } from 'src/components/Projects/ProjectForm'
+import { useAuth } from 'src/services/clerk/auth'
 
 const headMetadata = {
   meta: [
@@ -18,5 +19,11 @@ export const Route = createFileRoute('/projects/add/')({
 })
 
 function RouteComponent() {
+  const { isLoaded } = useAuth()
+
+  if (!isLoaded) {
+    return <LoadingForm />
+  }
+
   return <ProjectForm />
 }

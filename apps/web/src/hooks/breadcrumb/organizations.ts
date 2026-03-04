@@ -7,8 +7,8 @@ import { getColor } from 'src/helpers/theme'
 import type { BreadcrumbGenerator } from '.'
 
 const icon = {
-  name: resourceTypeToIcon['project'],
-  bgColor: getColor(resourceTypeToColor['project']),
+  name: resourceTypeToIcon['organization'],
+  bgColor: getColor(resourceTypeToColor['organization']),
 }
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
@@ -42,7 +42,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '^/organizations/add[/]?$',
-    generate: ({ staticData: data }) => ({
+    generate: ({ staticData: data, navigate }) => ({
       regex: '^/organizations/add[/]?$',
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
@@ -50,15 +50,26 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: 'Organizations',
             list: [],
-            onClick: () => {},
+            badge: {
+              icon: true,
+              name: icon.name,
+              backgroundColor: icon.bgColor,
+            },
+            onClick: () => {
+              navigate({
+                to: '/organizations',
+              })
+            },
           },
         ],
         subcrumbs: [
           {
             label: 'All organizations',
             list: [],
-            link: {
-              url: '/organizations',
+            onClick: () => {
+              navigate({
+                to: '/organizations',
+              })
             },
           },
           {

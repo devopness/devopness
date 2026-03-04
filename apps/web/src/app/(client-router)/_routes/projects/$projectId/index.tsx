@@ -1,5 +1,7 @@
+import { LoadStarship } from '@devopness/ui-react'
 import { createFileRoute } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
+import { useAuth } from 'src/services/clerk/auth'
 
 import { ProjectDashboard } from './-components/ProjectDashboard'
 
@@ -22,5 +24,12 @@ export const Route = createFileRoute('/projects/$projectId/')({
 })
 
 function RouteComponent() {
-  return <ProjectDashboard />
+  const { isLoaded } = useAuth()
+  const { projectId } = Route.useParams()
+
+  if (!isLoaded) {
+    return <LoadStarship />
+  }
+
+  return <ProjectDashboard projectId={projectId} />
 }

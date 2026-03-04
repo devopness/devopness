@@ -68,7 +68,7 @@ const EnvironmentTypeHumanReadable = (resource: UseResourceListData[number]) =>
 
 function getResourceId(resource: UseResourceListData[number]) {
   if ('id' in resource) return resource.id
-  if ('user' in resource) return resource.user.id
+  if ('user' in resource) return resource.user?.id
   return undefined
 }
 

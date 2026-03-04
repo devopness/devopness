@@ -1,86 +1,54 @@
-import { useCallback } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import devopnessApi from 'src/services/devopness/api'
-import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (environmentId: number, page?: number, perPage?: number) =>
-  devopnessApi.environments.teamMemberships.listEnvironmentTeamMemberships(
-    environmentId,
-    page,
-    perPage
-  )
+type TeamMembershipsFilterBy = 'organization' | 'project' | 'environment'
+
+const fetcher = (
+  teamId: number,
+  page?: number,
+  perPage?: number,
+  filterBy?: TeamMembershipsFilterBy
+) => devopnessApi.teams.listTeamMemberships(teamId, page, perPage, filterBy)
+
+type Fetcher = Awaited<ReturnType<typeof fetcher>>
 
 type UseTeamMembershipsProps = {
-  environmentId?: number
+  teamId?: number
+  filterBy?: TeamMembershipsFilterBy
   page?: number | null
   perPage?: number
-  options?: SWRConfiguration<
-    Awaited<ReturnType<typeof fetcher>>,
-    SdkExceptions.ErrorResponseData
-  >
+  options?: SWRConfiguration<Fetcher, SdkExceptions.ErrorResponseData>
 }
 
 function useTeamMemberships(props?: UseTeamMembershipsProps) {
-  const { environmentId, page, perPage, options = {} } = props ?? {}
-  const { apiMutate, isMutating } = useHandleApiMutate()
+  const { teamId, filterBy, page, perPage, options = {} } = props ?? {}
+
   const { data, error, isValidating, mutate } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>,
+    Fetcher,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(environmentId), [
-      environmentId,
+    handleFetchSWR(isDefined(teamId), [
+      teamId,
       page,
       perPage,
-      `/environments/${environmentId}/team-memberships?page=${page}&perPage=${perPage}`,
+      filterBy,
+      `/teams/${teamId}/memberships?page=${page}&perPage=${perPage}&filterBy=${filterBy}`,
     ]),
-    fetcher,
+    () => fetcher(teamId!, page!, perPage, filterBy),
     options
-  )
-
-  const linkTeam = useCallback(
-    async (
-      data: { environmentId: number; teamId: number; roleId: number },
-      callbackSuccess?: (
-        response: Awaited<
-          ReturnType<
-            typeof devopnessApi.environments.teams.linkTeamToEnvironment
-          >
-        >
-      ) => void,
-      callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
-    ) => {
-      apiMutate(
-        () =>
-          devopnessApi.environments.teams.linkTeamToEnvironment(
-            data.environmentId,
-            data.teamId,
-            {
-              role_id: data.roleId,
-            }
-          ),
-        callbackSuccess,
-        callbackError
-      )
-    },
-
-    [
-      mutate,
-    ]
   )
 
   return {
     data: data?.data ?? [],
     error,
     isError: !!error,
-    isLinking: isMutating,
     isLoading: !error && !data,
-    isMutating,
     isValidating,
-    linkTeam,
+    isSubmitting: isValidating,
     mutate,
     pageCount: data?.pageCount ?? 0,
   }

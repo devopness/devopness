@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import path from 'path'
 import { useEffect, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
@@ -13,8 +14,6 @@ import useProfile from 'src/services/hooks/profile'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
 
-import { CancelButton, ConfirmButton, GridButtons } from './styled'
-
 type PublicInviteProps = {
   token: string | null
   id: string
@@ -24,7 +23,7 @@ type PublicInviteProps = {
 
 function NewMember() {
   const { teamId, projectId } = useParams({
-    from: '/projects/$projectId/teams/$teamId/invitations/add/',
+    from: '/projects/$projectId/teams/$teamId/invitations/add/' as any,
   })
   const methods = useForm<SdkModels.InvitationTeamCreate>({
     defaultValues: {
@@ -110,7 +109,7 @@ function NewMember() {
 
         notifySuccess(
           `Invitation sent to ${newInvitation.email} to confirm membership. ${
-            !data.created_by_user.active
+            !data.created_by_user?.active
               ? 'Unverified accounts will accept only the most recent invite!'
               : ''
           }`
@@ -137,6 +136,10 @@ function NewMember() {
       }
     )
   }
+
+  const GridButtons = (...args: any) => <></>
+  const CancelButton = (...args: any) => <></>
+  const ConfirmButton = (...args: any) => <></>
 
   return (
     <Container>

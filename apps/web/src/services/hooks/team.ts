@@ -33,21 +33,17 @@ const useTeam = (
     options
   )
 
-  interface CreateDataProps {
-    projectId: number
-    team: SdkModels.TeamProjectCreate
-  }
   const create = async (
-    { projectId, team }: CreateDataProps,
+    data: SdkModels.TeamOrganizationCreate & { organizationId: string },
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<typeof devopnessApi.projects.teams.addProjectTeam>
+        ReturnType<typeof devopnessApi.teams.addOrganizationTeam>
       >
     ) => void,
     callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
   ) => {
     apiMutate(
-      () => devopnessApi.projects.teams.addProjectTeam(projectId, team),
+      () => devopnessApi.teams.addOrganizationTeam(data.organizationId, data),
       callbackSuccess,
       callbackError
     )
@@ -114,28 +110,6 @@ const useTeam = (
     )
   }
 
-  const unlinkTeam = async (
-    data: { environmentId: number; resourceId: number },
-    callbackSuccess: (
-      response: Awaited<
-        ReturnType<
-          typeof devopnessApi.environments.teams.unlinkTeamFromEnvironment
-        >
-      >
-    ) => void,
-    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
-  ) => {
-    apiMutate(
-      () =>
-        devopnessApi.environments.teams.unlinkTeamFromEnvironment(
-          data.environmentId,
-          data.resourceId
-        ),
-      callbackSuccess,
-      callbackError
-    )
-  }
-
   const acceptInvitation = async (
     invitationId: string,
     token: string,
@@ -172,7 +146,6 @@ const useTeam = (
     acceptInvitation,
     mutate,
     update,
-    unlinkTeam,
     isUnlinking: isMutating,
     remove,
   }

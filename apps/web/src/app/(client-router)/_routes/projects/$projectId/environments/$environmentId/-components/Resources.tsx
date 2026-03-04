@@ -4,6 +4,7 @@ import { Tabs } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import type { CardListProps } from 'src/components/CardList'
 import { CardContent, CardList } from 'src/components/CardList'
+import { TeamMembershipsSummary } from 'src/components/Teams/TeamMembershipsSummary'
 import type {
   ResourceType,
   ResourceTypePlural,
@@ -18,8 +19,6 @@ import { useNotifications } from 'src/hooks/notification'
 import { useEnvironment } from 'src/services/hooks/environments'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
-
-import { TeamMembershipsSummary } from './TeamMembershipsSummary'
 
 function EnvironmentResources() {
   const { projectId, environmentId } = useParams({
@@ -80,6 +79,7 @@ function EnvironmentResources() {
                     pathToProjectEnvironment,
                     resource_type_plural as ResourceTypePlural,
                   ])}
+                  parentResourceType="environment"
                   parentResourceId={environmentId}
                   resourceTypePlural={
                     resource_type_plural as ResourceTypePlural
@@ -143,7 +143,11 @@ function EnvironmentResources() {
       label: 'Teams',
       component: (
         <TabTableWrapper>
-          <TeamMembershipsSummary />
+          <TeamMembershipsSummary
+            scope="environment"
+            projectId={projectId}
+            environmentId={environmentId}
+          />
         </TabTableWrapper>
       ),
     },

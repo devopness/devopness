@@ -31,7 +31,9 @@ function SslCertificateDetails() {
   )
 
   const formatDetailsToComponent = (
-    sslCertificate: SdkModels.SslCertificate | undefined
+    sslCertificate:
+      | (SdkModels.SslCertificate & { issuer_human_readable: string })
+      | undefined
   ): Details[] => {
     if (!sslCertificate) return []
 

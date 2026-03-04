@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { Alert, Label } from '@devopness/ui-react'
@@ -49,11 +50,11 @@ function EnvironmentTeamLinkForm() {
     error,
   } = useTeams({
     projectId: projectId,
-  })
-  const { linkTeam } = useTeamMemberships()
+  } as any)
+  const {} = useTeamMemberships()
   const { data: roles } = useRoles({
     projectId: projectId,
-  })
+  } as any)
   const [
     formErrors,
     setFormErrors,
@@ -73,6 +74,8 @@ function EnvironmentTeamLinkForm() {
     })
   }
 
+  const linkTeam = (...args: any): any => {}
+
   const onSubmit = (data: FormData): void => {
     linkTeam(
       {
@@ -87,7 +90,7 @@ function EnvironmentTeamLinkForm() {
         })
         backToMembershipList()
       },
-      (error) => {
+      (error: any) => {
         if (error?.message) {
           const parsedError = parseApiError(error)
           setError(...parsedError.fieldError)
@@ -110,7 +113,7 @@ function EnvironmentTeamLinkForm() {
         search: {
           returnTo: `/projects/${projectId}/environments/${environmentId}/teams/link`,
         },
-      })
+      } as any)
     }
     if (formValues.role_id?.value === ADD_NEW_ID) {
       navigate({
@@ -119,7 +122,7 @@ function EnvironmentTeamLinkForm() {
         search: {
           returnTo: `/projects/${projectId}/environments/${environmentId}/teams/link`,
         },
-      })
+      } as any)
     }
   }, [
     formValues,

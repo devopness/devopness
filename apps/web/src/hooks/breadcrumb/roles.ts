@@ -14,12 +14,12 @@ const icon = {
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
-    regex: '/projects/[0-9]+/roles[/]?$',
+    regex: '^/@[a-zA-Z0-9-]+/roles[/]?$',
     generate: ({ staticData: data }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.sharedBreadcrumbs,
+          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -44,12 +44,12 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex: '/projects/[0-9]+/roles/add[/]?$',
-    generate: ({ staticData: data, navigate, projectId }) => ({
+    regex: '^/@[a-zA-Z0-9-]+/roles/add[/]?$',
+    generate: ({ staticData: data, navigate, urlSlug }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.sharedBreadcrumbs,
+          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -57,7 +57,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+            onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
             list: [],
           },
         ],
@@ -65,7 +65,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           {
             label: `All ${label.roles}`,
             list: [],
-            onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+            onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
           },
           {
             label: 'Add',
@@ -76,18 +76,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex: '/projects/[0-9]+/roles/[0-9]+[/]?$',
+    regex: '^/@[a-zA-Z0-9-]+/roles/[0-9]+[/]?$',
     generate: ({
       staticData: data,
       isRolePredefined,
       resourceName: roleName,
       navigate,
-      projectId,
+      urlSlug,
     }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.sharedBreadcrumbs,
+          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -95,24 +95,22 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+            onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
             list: [],
           },
         ],
         subcrumbs: [
           {
             label: roleName,
-            list: data.isProjectOwner
+            list: true
               ? [
                   {
                     label: `All ${label.roles}`,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/roles` }),
+                    onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
                   },
                   {
                     label: `Add ${label.role}`,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/roles/add` }),
+                    onClick: () => navigate({ to: `/@${urlSlug}/roles/add` }),
                   },
                 ]
               : [],
@@ -126,18 +124,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex: '/projects/[0-9]+/roles/[0-9]+/edit[/]?$',
+    regex: '^/@[a-zA-Z0-9-]+/roles/[0-9]+/edit[/]?$',
     generate: ({
       staticData: data,
       resourceName: roleName,
       navigate,
-      projectId,
+      urlSlug,
       resourceId: roleId,
     }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.sharedBreadcrumbs,
+          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -145,29 +143,26 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+            onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
             list: [],
           },
         ],
         subcrumbs: [
           {
             label: roleName,
-            list: data.isProjectOwner
+            list: true
               ? [
                   {
                     label: `All ${label.roles}`,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/roles` }),
+                    onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
                   },
                   {
                     label: `Add ${label.role}`,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/roles/add` }),
+                    onClick: () => navigate({ to: `/@${urlSlug}/roles/add` }),
                   },
                 ]
               : [],
-            onClick: () =>
-              navigate({ to: `/projects/${projectId}/roles/${roleId}` }),
+            onClick: () => navigate({ to: `/@${urlSlug}/roles/${roleId}` }),
           },
           {
             label: 'Edit',
@@ -178,18 +173,18 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }),
   },
   {
-    regex: '/projects/[0-9]+/roles/[0-9]+/remove[/]?$',
+    regex: '^/@[a-zA-Z0-9-]+/roles/[0-9]+/remove[/]?$',
     generate: ({
       staticData: data,
       resourceName: roleName,
       navigate,
-      projectId,
+      urlSlug,
       resourceId: roleId,
     }) => ({
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.sharedBreadcrumbs,
+          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -197,29 +192,26 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
               name: icon.name,
               backgroundColor: icon.bgColor,
             },
-            onClick: () => navigate({ to: `/projects/${projectId}/roles` }),
+            onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
             list: [],
           },
         ],
         subcrumbs: [
           {
             label: roleName,
-            list: data.isProjectOwner
+            list: true
               ? [
                   {
                     label: `All ${label.roles}`,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/roles` }),
+                    onClick: () => navigate({ to: `/@${urlSlug}/roles` }),
                   },
                   {
                     label: `Add ${label.role}`,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/roles/add` }),
+                    onClick: () => navigate({ to: `/@${urlSlug}/roles/add` }),
                   },
                 ]
               : [],
-            onClick: () =>
-              navigate({ to: `/projects/${projectId}/roles/${roleId}` }),
+            onClick: () => navigate({ to: `/@${urlSlug}/roles/${roleId}` }),
           },
           {
             label: 'Remove',

@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import path from 'path'
 import { useEffect, useState } from 'react'
 import { Alert, Input, Label } from '@devopness/ui-react'
@@ -24,7 +25,7 @@ interface FormData {
 
 function EditTeam() {
   const { teamId, projectId } = useParams({
-    from: '/projects/$projectId/teams/$teamId/edit/',
+    from: '/projects/$projectId/teams/$teamId/edit/' as any,
   })
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()

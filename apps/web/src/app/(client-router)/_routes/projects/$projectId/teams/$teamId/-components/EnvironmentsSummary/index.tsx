@@ -1,3 +1,4 @@
+// TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
@@ -5,7 +6,6 @@ import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import usePagination from 'src/hooks/usePagination'
-import { useTeamEnvironmentMembership } from 'src/services/hooks/teams'
 
 import { EmptyEnvironmentsPage } from './EmptyPage'
 
@@ -14,12 +14,14 @@ type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 function EnvironmentsSummary() {
   const navigate = useNavigate()
   const { teamId, projectId } = useParams({
-    from: '/projects/$projectId/teams/$teamId/',
+    from: '/projects/$projectId/teams/$teamId/' as any,
   })
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
+
+  const useTeamEnvironmentMembership = (...args: any): any => {}
 
   const {
     data: teamEnvironments,
@@ -29,7 +31,7 @@ function EnvironmentsSummary() {
     teamId: teamId,
     page: currentPage ?? undefined,
     options: {
-      onSuccess: ({ pageCount }) => {
+      onSuccess: ({ pageCount }: any) => {
         setPageCount(pageCount)
       },
     },
@@ -37,7 +39,7 @@ function EnvironmentsSummary() {
 
   const tableData = useMemo(
     () =>
-      teamEnvironments?.map((team) => {
+      teamEnvironments?.map((team: any) => {
         const formattedName = (
           <NavigationLink
             to={`/projects/${projectId}/environments/${team.environment?.id}`}

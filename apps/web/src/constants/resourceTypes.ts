@@ -173,7 +173,7 @@ const resourceTypeToIcon = {
   child: undefined,
   'api-token': 'key',
   'personal-access-token': 'key',
-  organization: 'group',
+  organization: 'organization',
 } as const satisfies Record<
   ResourceType | DevopnessResourceType,
   Icon | undefined
@@ -201,7 +201,7 @@ const resourceTypeToColor = {
   role: 'cyan.400',
   team: 'fuchsia.600',
   variable: 'purple.275',
-  project: 'purple.275',
+  project: 'gray.615',
   invitation: 'fuchsia.600',
   'user-team-invitation': 'fuchsia.600',
   'linked-resource': 'purple.275',
@@ -212,7 +212,7 @@ const resourceTypeToColor = {
   child: 'purple.275',
   'api-token': 'red.600',
   'personal-access-token': 'amber.500',
-  organization: 'fuchsia.600',
+  organization: 'blue.750',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 const resourceTypeToBackgroundColor = {
@@ -237,7 +237,7 @@ const resourceTypeToBackgroundColor = {
   role: 'cyan.200',
   team: 'fuchsia.10',
   variable: 'white',
-  project: 'white',
+  project: 'gray.200',
   invitation: 'fuchsia.10',
   'user-team-invitation': 'fuchsia.10',
   'linked-resource': 'white',
@@ -248,7 +248,7 @@ const resourceTypeToBackgroundColor = {
   child: 'white',
   'api-token': 'red.50',
   'personal-access-token': 'amber.50',
-  organization: 'fuchsia.10',
+  organization: 'gray.200',
 } as const satisfies Record<ResourceType | DevopnessResourceType, Color>
 
 /**

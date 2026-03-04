@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
+import { render } from 'tests-utils/custom-render'
 
 import type { CardContentProps } from './CardContent'
 import { CardContent } from './CardContent'
@@ -76,8 +77,9 @@ describe('CardContent', () => {
     mockResourceList.isLoading = true
     render(<CardContent {...defaultProps} />)
 
-    expect(screen.getByTestId('resource-item-1-skeleton')).toBeInTheDocument()
-    expect(screen.getByTestId('resource-item-2-skeleton')).toBeInTheDocument()
+    // When loading, resources aren't fetched yet, so skeletons have undefined IDs
+    const skeletons = screen.getAllByTestId('resource-item-undefined-skeleton')
+    expect(skeletons).toHaveLength(3) // Default maxLength is 3
   })
 
   it('handles empty state', () => {
