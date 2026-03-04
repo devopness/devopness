@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -83,9 +83,16 @@ function TargetStep({
 
   const currentValues = useFormValues<TargetStepFormData>()
 
-  if (!isDefined(currentValues.targets)) {
-    setValue('targets', defaultTargetsOptions)
-  }
+  // Set default targets when they become available (after async load completes)
+  useEffect(() => {
+    if (!isDefined(currentValues.targets) && defaultTargetsOptions.length > 0) {
+      setValue('targets', defaultTargetsOptions)
+    }
+  }, [
+    currentValues.targets,
+    defaultTargetsOptions,
+    setValue,
+  ])
 
   if (
     currentValues.targets?.some(({ value }) => value === ADD_NEW_TARGET.value)
