@@ -1,4 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  RouterProvider,
+} from '@tanstack/react-router'
 
 import SubMenu, { SubMenuButtonType } from './'
 
@@ -9,6 +16,28 @@ export { Default }
 export default {
   title: 'Submenu',
   component: SubMenu,
+  decorators: [
+    (Story) => {
+      // Create a fresh router for each story to avoid state crossing between stories
+      const rootRoute = createRootRoute({
+        component: Story,
+      })
+      const indexRoute = createRoute({
+        getParentRoute: () => rootRoute,
+        path: '*',
+      })
+      const routeTree = rootRoute.addChildren([
+        indexRoute,
+      ])
+
+      const router = createRouter({
+        routeTree,
+        history: createMemoryHistory(),
+      })
+
+      return <RouterProvider router={router} />
+    },
+  ],
   args: {
     navigateButtons: [
       {
@@ -17,6 +46,8 @@ export default {
         icon: 'lock',
         buttonType: 'outlinedAuxiliary',
         disabled: false,
+        isExternalUrl: false,
+        target: '_self',
       },
     ],
     navigateCrumbs: [
@@ -122,6 +153,7 @@ export default {
         message: 'Delete the errors object to enable edit',
       },
     },
-    navigateUrl: (pathname) => pathname,
+    navigateUrl: (pathname: any) => pathname,
+    navigate: (() => {}) as unknown as any,
   },
 } as Meta<Parameters<typeof SubMenu>[0]>
