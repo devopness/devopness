@@ -1,6 +1,8 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import { Tooltip } from '@devopness/ui-react'
 import moment from 'moment'
 import { getMiniCardBackground } from 'src/helpers/theme'
+import { useIsOverflowing } from 'src/hooks/useIsOverflowing'
 
 import {
   Avatar,
@@ -29,6 +31,9 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
   onClick,
   useDynamicColor = false,
 }) => {
+  const nameRef = useRef<HTMLSpanElement>(null)
+  const isOverflowing = useIsOverflowing(nameRef)
+
   const createdLabel = createdAt ? moment(createdAt).fromNow() : undefined
 
   // Calculate color hash from name if dynamic colors enabled (same as table view)
@@ -49,7 +54,12 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
           <Avatar $backgroundColor={backgroundColor}>
             {name.charAt(0).toUpperCase()}
           </Avatar>
-          <Name>{name}</Name>
+          <Tooltip
+            title={name}
+            disableHover={!isOverflowing}
+          >
+            <Name ref={nameRef}>{name}</Name>
+          </Tooltip>
         </Header>
         {(owner || createdLabel) && (
           <MetaGroup>
