@@ -132,6 +132,7 @@ node_modules
 
 # Antigravity - personal settings only
 .agents/*
+_pull-requests/*
 
 # Tanstack Router
 .tanstack/*
