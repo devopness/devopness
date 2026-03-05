@@ -127,38 +127,54 @@ function ResourceName({
   detailsPageUrl,
   hideDefaultResourceIcon = false,
   tooltip,
+  useDynamicColor = false,
 }: {
   resourceType: ResourceTypePlural | DevopnessResourceTypePlural
   name: string | undefined | null
   detailsPageUrl: string | undefined
   hideDefaultResourceIcon?: boolean
   tooltip?: string
+  useDynamicColor?: boolean
 }) {
   if (!isDefined(name)) {
     return undefined
   }
 
-  const icon =
+  const nameHash = name
+    .split('')
+    .reduce((sum, char) => sum + char.charCodeAt(0), 0)
+
+  const icon = useDynamicColor ? (
+    <span
+      style={{
+        fontSize: '11px',
+        fontWeight: '700',
+        fontFamily: getFont('roboto'),
+        textTransform: 'uppercase',
+      }}
+    >
+      {name.charAt(0)}
+    </span>
+  ) : (
     resourceTypeToIcon[formatResourceTypePluralToSingular(resourceType)] ||
     (!hideDefaultResourceIcon ? (
       <DefaultResourceIcon char={name.at(0) ?? EMPTY_CONTENT} />
     ) : undefined)
+  )
+
+  const iconBackgroundColor = useDynamicColor
+    ? getMiniCardBackground(nameHash)
+    : resourceType !== 'projects'
+      ? getColor(
+          resourceTypeToColor[formatResourceTypePluralToSingular(resourceType)]
+        )
+      : getMiniCardBackground(nameHash)
 
   return (
     <CellWrapper
       icon={icon}
       iconTooltip={formatResourceTypePluralToHumanReadable(resourceType)}
-      iconBackgroundColor={
-        resourceType !== 'projects'
-          ? getColor(
-              resourceTypeToColor[
-                formatResourceTypePluralToSingular(resourceType)
-              ]
-            )
-          : getMiniCardBackground(
-              name.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0)
-            )
-      }
+      iconBackgroundColor={iconBackgroundColor}
       value={
         <div
           style={{

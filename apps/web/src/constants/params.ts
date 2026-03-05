@@ -26,6 +26,7 @@ const paramsValidators = {
   memberId: z.coerce.number().int().positive(),
   networkId: z.coerce.number().int().positive(),
   networkRuleId: z.coerce.number().int().positive(),
+  organizationId: z.coerce.number().int().positive(),
   operationName: z
     .string()
     .min(1)

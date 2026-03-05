@@ -89,6 +89,9 @@ type ResourcesSummaryProps = {
   teamId?: number | string
   networkId?: number | string
   ownerSlug?: string
+  /** Optional page size for the resource list (e.g. to force pagination in tests). */
+  perPage?: number
+  useDynamicColor?: boolean
 }
 
 /*
@@ -197,6 +200,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     ownerSlug: urlSlug?.replace(/^@/, '') ?? '',
     resourceType: resourceType ?? '',
     page: currentPage,
+    perPage: props.perPage,
     options: {
       onSuccess: ({ pageCount }) => {
         setPageCount(pageCount)
@@ -404,23 +408,31 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
   }
 
   const tableData = data.map((fields) => {
+    const resourceId = getResourceId(fields)
     const detailsPageUrl = isArchivedEnvironmentsRoute
       ? joinPaths([
           '/',
           'projects',
           String(projectId) as ':projectId',
           'environments',
-          String(getResourceId(fields)) as ':resourceId',
+          String(resourceId) as ':resourceId',
         ])
-      : joinPaths([
-          location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
-          String(getResourceId(fields)) as ':resourceId',
-        ])
+      : resourceType === 'projects' && urlSlug
+        ? joinPaths([
+            '/',
+            'projects',
+            String(resourceId) as ':projectId',
+          ])
+        : joinPaths([
+            location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
+            String(resourceId) as ':resourceId',
+          ])
 
     const name = ResourceName({
       resourceType,
       name: getResourceName(fields),
       detailsPageUrl,
+      useDynamicColor: props.useDynamicColor,
     })
 
     const summaryFields =

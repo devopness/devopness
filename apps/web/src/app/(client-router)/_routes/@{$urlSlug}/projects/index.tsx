@@ -1,8 +1,11 @@
 import { LoadStarship } from '@devopness/ui-react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
 import CardGrid from 'src/components/CardGrid'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import { parseParams } from 'src/constants/params'
 import usePagination from 'src/hooks/usePagination'
+import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
 import { useAuth } from 'src/services/clerk/auth'
 import { useProjects } from 'src/services/hooks/projects'
 
@@ -34,27 +37,38 @@ function RouteComponent() {
   const { isLoaded: isAuthInitialized } = useAuth()
   const { urlSlug } = Route.useParams()
 
+  const { view, setView } = useResourceViewMode({
+    defaultView: 'grid',
+    storageKey: 'organization-projects:view-mode',
+  })
+
   const navigate = useNavigate()
 
   const { pagination, currentPage, setPageCount } = usePagination()
+
+  const isGridView = view === 'grid'
 
   const {
     data: projects,
     isLoading: isLoadingProjects,
     pageCount,
-  } = useProjects({
-    shouldFetch: true,
-    ownerSlug: urlSlug,
-    page: currentPage ?? 1,
-    perPage: PROJECTS_PER_PAGE,
-    options: {
-      onSuccess: ({ pageCount }) => {
-        setPageCount(pageCount)
-      },
-    },
-  })
+  } = useProjects(
+    isGridView
+      ? {
+          shouldFetch: true,
+          ownerSlug: urlSlug,
+          page: currentPage ?? 1,
+          perPage: PROJECTS_PER_PAGE,
+          options: {
+            onSuccess: ({ pageCount }) => {
+              setPageCount(pageCount)
+            },
+          },
+        }
+      : ({ shouldFetch: false } as const)
+  )
 
-  if (!isAuthInitialized || isLoadingProjects) {
+  if (!isAuthInitialized || (isGridView && isLoadingProjects)) {
     return <LoadStarship />
   }
 
@@ -75,12 +89,28 @@ function RouteComponent() {
   }
 
   return (
-    <CardGrid
-      resources={formattedProjects}
-      resourceType="Project"
-      onCreateResource={handleCreateResource}
-      pageCount={pageCount}
-      pagination={pagination}
-    />
+    <>
+      <ResourceViewToolbar
+        mode={view}
+        onChange={setView}
+      />
+
+      {isGridView ? (
+        <CardGrid
+          resources={formattedProjects}
+          resourceType="Project"
+          onCreateResource={handleCreateResource}
+          pageCount={pageCount}
+          pagination={pagination}
+        />
+      ) : (
+        <ResourcesSummary
+          resourceType="projects"
+          ownerSlug={urlSlug}
+          perPage={PROJECTS_PER_PAGE}
+          useDynamicColor
+        />
+      )}
+    </>
   )
 }

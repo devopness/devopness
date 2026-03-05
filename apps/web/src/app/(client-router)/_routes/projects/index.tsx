@@ -1,14 +1,13 @@
 import { LoadStarship } from '@devopness/ui-react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
 import CardGrid from 'src/components/CardGrid'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import usePagination from 'src/hooks/usePagination'
+import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
 import { useAuth } from 'src/services/clerk/auth'
 import { useProjects } from 'src/services/hooks/projects'
 
-/**
- * Projects grid page size: 4 columns x 2 rows = 8 total cards
- * 7 project cards + 1 "Create Project" card = 8 total
- */
 const PROJECTS_PER_PAGE = 7
 
 const headMetadata = {
@@ -27,28 +26,39 @@ export const Route = createFileRoute('/projects/')({
 })
 
 function RouteComponent() {
+  const { view, setView } = useResourceViewMode({
+    defaultView: 'grid',
+    storageKey: 'projects:view-mode',
+  })
   const { isLoaded: isAuthInitialized } = useAuth()
 
   const navigate = useNavigate()
 
   const { pagination, currentPage, setPageCount } = usePagination()
 
+  const isGridView = view === 'grid'
+
   const {
     data: projects,
     isLoading: isLoadingProjects,
     pageCount,
-  } = useProjects({
-    shouldFetch: true,
-    page: currentPage ?? 1,
-    perPage: PROJECTS_PER_PAGE,
-    options: {
-      onSuccess: ({ pageCount }) => {
-        setPageCount(pageCount)
-      },
-    },
-  })
+  } = useProjects(
+    isGridView
+      ? {
+          shouldFetch: true,
+          page: currentPage ?? 1,
+          perPage: PROJECTS_PER_PAGE,
+          options: {
+            onSuccess: ({ pageCount }) => {
+              setPageCount(pageCount)
+            },
+          },
+        }
+      : // When in table view, skip fetching projects list for the grid.
+        ({ shouldFetch: false } as const)
+  )
 
-  if (!isAuthInitialized || isLoadingProjects) {
+  if (!isAuthInitialized || (isGridView && isLoadingProjects)) {
     return <LoadStarship />
   }
 
@@ -75,12 +85,27 @@ function RouteComponent() {
   }
 
   return (
-    <CardGrid
-      resources={formattedProjects}
-      resourceType="Project"
-      onCreateResource={handleCreateResource}
-      pageCount={pageCount}
-      pagination={pagination}
-    />
+    <>
+      <ResourceViewToolbar
+        mode={view}
+        onChange={setView}
+      />
+
+      {isGridView ? (
+        <CardGrid
+          resources={formattedProjects}
+          resourceType="Project"
+          onCreateResource={handleCreateResource}
+          pageCount={pageCount}
+          pagination={pagination}
+        />
+      ) : (
+        <ResourcesSummary
+          resourceType="projects"
+          perPage={PROJECTS_PER_PAGE}
+          useDynamicColor
+        />
+      )}
+    </>
   )
 }

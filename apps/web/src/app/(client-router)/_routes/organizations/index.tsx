@@ -1,7 +1,10 @@
 import { LoadStarship } from '@devopness/ui-react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
 import CardGrid from 'src/components/CardGrid'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import usePagination from 'src/hooks/usePagination'
+import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
 import { useAuth } from 'src/services/clerk/auth'
 import { useOrganizations } from 'src/services/hooks/organizations'
 
@@ -27,27 +30,37 @@ export const Route = createFileRoute('/organizations/')({
 })
 
 function RouteComponent() {
+  const { view, setView } = useResourceViewMode({
+    defaultView: 'grid',
+    storageKey: 'organizations:view-mode',
+  })
   const { isLoaded: isAuthInitialized } = useAuth()
 
   const navigate = useNavigate()
 
   const { pagination, currentPage, setPageCount } = usePagination()
 
+  const isGridView = view === 'grid'
+
   const {
     data: organizations,
     isLoading: isLoadingOrganizations,
     pageCount,
-  } = useOrganizations({
-    page: currentPage ?? 1,
-    perPage: ORGANIZATIONS_PER_PAGE,
-    options: {
-      onSuccess: ({ pageCount }) => {
-        setPageCount(pageCount)
-      },
-    },
-  })
+  } = useOrganizations(
+    isGridView
+      ? {
+          page: currentPage ?? 1,
+          perPage: ORGANIZATIONS_PER_PAGE,
+          options: {
+            onSuccess: ({ pageCount }) => {
+              setPageCount(pageCount)
+            },
+          },
+        }
+      : ({ shouldFetch: false } as const)
+  )
 
-  if (!isAuthInitialized || isLoadingOrganizations) {
+  if (!isAuthInitialized || (isGridView && isLoadingOrganizations)) {
     return <LoadStarship />
   }
 
@@ -64,12 +77,27 @@ function RouteComponent() {
   }))
 
   return (
-    <CardGrid
-      resources={formattedOrganizations}
-      resourceType="Organization"
-      onCreateResource={() => navigate({ to: '/organizations/add' })}
-      pageCount={pageCount}
-      pagination={pagination}
-    />
+    <>
+      <ResourceViewToolbar
+        mode={view}
+        onChange={setView}
+      />
+
+      {isGridView ? (
+        <CardGrid
+          resources={formattedOrganizations}
+          resourceType="Organization"
+          onCreateResource={() => navigate({ to: '/organizations/add' })}
+          pageCount={pageCount}
+          pagination={pagination}
+        />
+      ) : (
+        <ResourcesSummary
+          resourceType="organizations"
+          perPage={ORGANIZATIONS_PER_PAGE}
+          useDynamicColor
+        />
+      )}
+    </>
   )
 }
