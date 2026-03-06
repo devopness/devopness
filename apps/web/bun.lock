@@ -16,7 +16,7 @@
         "@tanstack/react-router": "^1.166.2",
         "animate.css": "^4.1.1",
         "babel-polyfill": "^6.26.0",
-        "cidr-tools": "^11.0.10",
+        "cidr-tools": "^11.2.0",
         "clsx": "^2.1.1",
         "dotenv-cli": "^11.0.0",
         "framer-motion": "^12.34.5",
@@ -1057,7 +1057,7 @@
 
     "cidr-regex": ["cidr-regex@5.0.3", "", {}, "sha512-zfPT2uurEroxXqefaL2L7/fT5ED2XTutC6UwFbSZfqSOk1vk5VFY6xa6/R6pBxB4Uc8MNPbRW5ykqutFG5P5ww=="],
 
-    "cidr-tools": ["cidr-tools@11.0.11", "", { "dependencies": { "ip-bigint": "^8.2.7" } }, "sha512-Hly4TDDsqtNTXrZij/5BydGjTMCjqUzzXZDHs63ihnaMum09c5Dn3TMBQ0ge38di7fJqQ8Ipyfwyv/+Ad4jpDA=="],
+    "cidr-tools": ["cidr-tools@11.2.0", "", { "dependencies": { "ip-bigint": "^8.2.9" } }, "sha512-WJM2u3wfOhzGR3SQiXS1n+Y1/a7ONSZ19HP4n/5a0+xaxKyy/nRngDZfxw/zCXp04VVBHpdD6JryoR1Tv+LOcg=="],
 
     "cipher-base": ["cipher-base@1.0.7", "", { "dependencies": { "inherits": "^2.0.4", "safe-buffer": "^5.2.1", "to-buffer": "^1.2.2" } }, "sha512-Mz9QMT5fJe7bKI7MH31UilT5cEK5EHHRCccw/YRFsRY47AuNgaV6HY3rscp0/I4Q+tTW/5zoqpSeRRI54TkDWA=="],
 
@@ -2476,6 +2476,8 @@
     "chalk-template/chalk": ["chalk@4.1.2", "", { "dependencies": { "ansi-styles": "^4.1.0", "supports-color": "^7.1.0" } }, "sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA=="],
 
     "chokidar/glob-parent": ["glob-parent@5.1.2", "", { "dependencies": { "is-glob": "^4.0.1" } }, "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow=="],
+
+    "cidr-tools/ip-bigint": ["ip-bigint@8.2.9", "", {}, "sha512-CmHqqG0L+PYBNu71jDBfF13G2q9xn+rhM3+OzyI+BFgnyGVjUYdVFTjGKcUqTCNrOALIN/vDxdv83exnoLyVdA=="],
 
     "cliui/wrap-ansi": ["wrap-ansi@7.0.0", "", { "dependencies": { "ansi-styles": "^4.0.0", "string-width": "^4.1.0", "strip-ansi": "^6.0.0" } }, "sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q=="],
 
