@@ -66,6 +66,8 @@
     "out/",
     "public/",
     "src/components/**/*.stories.tsx",
+    "src/app/**/*.stories.tsx",
+    "src/hooks/**/*.stories.tsx",
     ".storybook"
   ],
   "include": [

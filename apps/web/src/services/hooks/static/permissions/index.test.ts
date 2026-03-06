@@ -47,6 +47,11 @@ describe('useStaticPermissions', () => {
     const { result } = renderHook(() =>
       useStaticPermissions({
         cacheKey: someKeyToForceReFetch,
+        options: {
+          // Disable SWR error retries to prevent `isValidating` (and thus `isLoading`)
+          // from being stuck as `true` causing the `waitFor` timeout to fail.
+          shouldRetryOnError: false,
+        },
       })
     )
 

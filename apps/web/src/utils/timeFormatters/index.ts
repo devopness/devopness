@@ -26,9 +26,12 @@ function formatTime(time: string, options: FormatTimeOptionsProps) {
   return moment.utc(time).local().format(format)
 }
 
-function formatDateTime(datetime?: string | null) {
+function formatDateTime(
+  datetime?: string | null,
+  format: string = 'MMMM DD, YYYY, HH:mm:ss'
+) {
   return formatTime(datetime ?? '', {
-    format: 'MMMM DD, YYYY, HH:mm:ss',
+    format,
   })
 }
 
@@ -110,11 +113,11 @@ function getAPITokenExpirationDate(days: number): string {
 }
 
 export {
-  formatTime,
-  formatTimestamp,
+  ApiTokenExpirationInterval,
+  formatAPITokenExpirationLabel,
   formatDateTime,
   formatDurationTime,
-  formatAPITokenExpirationLabel,
+  formatTime,
+  formatTimestamp,
   getAPITokenExpirationDate,
-  ApiTokenExpirationInterval,
 }
