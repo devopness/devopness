@@ -2,25 +2,26 @@ import React, { useEffect, useState } from 'react'
 import { getColor, getFont } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import { useEventListener } from 'src/hooks/useEventListener'
-import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTechnicalDetails'
+
+const DISCORD_URL =
+  import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ??
+  'https://discord.com/invite/5KphsWxHeJ'
+
+const GITHUB_URL =
+  import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT ??
+  'https://github.com/devopness/devopness/issues'
 
 /**
  * Not Found Banner Content
  *
- * This component handles the Banner Content,
- * for event handling and focus logic see <BannerNotFound />
- *
- * TODO: Refactor to compose `src/components/ErrorBanner` internally for the outer
- * layout/styling, which is nearly identical. This would reduce duplication across
- * BannerErrorBoundary, BannerNotFoundContent, and BannerServerErrorContent.
+ * Presents a 404 error as a Devopness action card — the product's native
+ * language for "something went wrong". Both developers and non-technical
+ * founders recognise the action detail format from the dashboard, making
+ * the error immediately legible to all audiences.
  *
  * @see {<BannerNotFound /> @ src/router/templates/BannerNotFound/index.tsx}
  */
-function BannerNotFoundContent(
-  props: Partial<
-    React.ComponentPropsWithoutRef<typeof BannerErrorTechnicalDetails>
-  >
-) {
+function BannerNotFoundContent() {
   return (
     <div
       style={{
@@ -28,39 +29,228 @@ function BannerNotFoundContent(
         justifyContent: 'center',
         alignItems: 'center',
         fontFamily: getFont('roboto'),
-        color: getColor('blue.800'),
-        fontSize: '1.25rem',
-        lineHeight: '1.75rem',
         height: '100%',
         flex: '1',
+        padding: '2rem 1.5rem',
+        boxSizing: 'border-box',
+        overflowY: 'auto',
+        backgroundColor: getColor('blue.750'),
       }}
     >
       <div
         style={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'start',
-          gap: '1.875rem',
+          width: '100%',
+          maxWidth: '880px',
+          backgroundColor: getColor('white'),
+          border: `1px solid ${getColor('gray.300')}`,
+          borderRadius: '6px',
+          boxShadow: '0 4px 24px rgba(0, 0, 0, 0.35)',
+          overflow: 'hidden',
         }}
       >
-        <h1
+        {/* Card header: status badge + action number */}
+        <div
           style={{
-            margin: '0',
-            fontSize: '1.875rem',
-            lineHeight: '2.25rem',
-            fontWeight: 500,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0.875rem 1.75rem',
+            borderBottom: `1px solid ${getColor('gray.300')}`,
+            backgroundColor: getColor('gray.200'),
           }}
         >
-          Devopness could not find the page you are looking for
-        </h1>
-        <span>
-          Please contact the project owner to check if you have the required
-          permissions to view this page
-        </span>
-        <BannerErrorTechnicalDetails
-          timestamp={new Date()}
-          {...props}
-        />
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              color: getColor('red.500'),
+              fontWeight: 600,
+              fontSize: '0.8125rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+            }}
+          >
+            <span
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                backgroundColor: getColor('red.500'),
+                flexShrink: 0,
+              }}
+            />
+            Failed
+          </div>
+          <span
+            style={{
+              color: getColor('slate.400'),
+              fontSize: '0.8125rem',
+              fontFamily: 'ui-monospace, SFMono-Regular, monospace',
+              letterSpacing: '0.03em',
+            }}
+          >
+            ACTION #404
+          </span>
+        </div>
+
+        {/* Card body: field rows */}
+        <div
+          style={{
+            padding: '1.5rem 1.75rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.875rem',
+          }}
+        >
+          {(
+            [
+              {
+                label: 'Operation',
+                value: 'Page Access',
+              },
+              {
+                label: 'Resource',
+                value: (
+                  <code
+                    style={{
+                      fontFamily: 'ui-monospace, SFMono-Regular, monospace',
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    {window.location.pathname}
+                  </code>
+                ),
+              },
+              {
+                label: 'Status reason',
+                value:
+                  'Page not found or access denied. Check with project owner that you have required permissions.',
+              },
+            ] as { label: string; value: React.ReactNode }[]
+          ).map(({ label, value }) => (
+            <div
+              key={label}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(130px, 160px) 1fr',
+                columnGap: '1.5rem',
+                alignItems: 'baseline',
+                fontSize: '0.9375rem',
+                lineHeight: '1.5rem',
+                color: getColor('blue.800'),
+              }}
+            >
+              <span
+                style={{
+                  color: getColor('gray.600'),
+                  fontSize: '0.8125rem',
+                  fontWeight: 500,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {label}
+              </span>
+              <span>{value}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Card footer: navigation CTAs */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.75rem',
+            padding: '0.875rem 1.75rem',
+            borderTop: `1px solid ${getColor('gray.300')}`,
+            backgroundColor: getColor('gray.200'),
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => window.history.back()}
+              style={{
+                padding: '0.5rem 1rem',
+                backgroundColor: 'transparent',
+                color: getColor('blue.600'),
+                border: `1px solid ${getColor('gray.300')}`,
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                cursor: 'pointer',
+                fontFamily: getFont('roboto'),
+              }}
+            >
+              Go back
+            </button>
+            <span
+              style={{
+                fontFamily: 'ui-monospace, SFMono-Regular, monospace',
+                fontSize: '0.75rem',
+                color: getColor('slate.400'),
+              }}
+            >
+              or
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                window.location.href = '/projects'
+              }}
+              style={{
+                padding: '0.5rem 1.25rem',
+                backgroundColor: getColor('blue.800'),
+                color: getColor('white'),
+                border: 'none',
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontWeight: 500,
+                cursor: 'pointer',
+                fontFamily: getFont('roboto'),
+              }}
+            >
+              Go home
+            </button>
+          </div>
+        </div>
+
+        {/* Support links */}
+        <div
+          style={{
+            borderTop: `1px solid ${getColor('gray.300')}`,
+            padding: '0.75rem 1.75rem',
+            fontSize: '0.8125rem',
+            color: getColor('gray.600'),
+          }}
+        >
+          Have questions or suggestions? Find us on{' '}
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: getColor('blue.600') }}
+          >
+            Discord
+          </a>{' '}
+          or{' '}
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: getColor('blue.600') }}
+          >
+            GitHub
+          </a>
+          .
+        </div>
       </div>
     </div>
   )
@@ -78,20 +268,19 @@ function BannerNotFoundContent(
  */
 function BannerNotFound({ children }: React.PropsWithChildren) {
   const [
-    errorTimestamp,
-    setErrorTimestamp,
-  ] = useState<Date | undefined>(undefined)
-  const isBannerVisible = !!errorTimestamp
+    isBannerVisible,
+    setIsBannerVisible,
+  ] = useState(false)
 
-  useEventListener('@devopness-404-API-Error', ({ detail }) => {
-    setErrorTimestamp(detail.timestamp)
+  useEventListener('@devopness-404-API-Error', () => {
+    setIsBannerVisible(true)
   })
 
   const { pathname } = useLocation()
 
   /** Disable Banner on route navigations */
   useEffect(() => {
-    setErrorTimestamp(undefined)
+    setIsBannerVisible(false)
   }, [
     pathname,
   ])
@@ -100,7 +289,7 @@ function BannerNotFound({ children }: React.PropsWithChildren) {
     return children
   }
 
-  return <BannerNotFoundContent timestamp={errorTimestamp} />
+  return <BannerNotFoundContent />
 }
 
 export { BannerNotFound, BannerNotFoundContent }

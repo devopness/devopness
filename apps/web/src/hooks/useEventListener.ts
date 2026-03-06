@@ -34,6 +34,12 @@ declare global {
      * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Responses}
      */
     '@devopness-500-API-Error': CustomEvent<{}>
+    /**
+     * Event represents Devopness API has returned 503 <Service Unavailable>
+     *
+     * @see {@link https://api-docs.devopness.com/#tag/API-Reference/Responses}
+     */
+    '@devopness-503-API-Error': CustomEvent<{}>
   }
 }
 

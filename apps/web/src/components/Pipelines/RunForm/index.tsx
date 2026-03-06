@@ -426,7 +426,7 @@ function RunPipelineForm({
   const isSupportedOperation = isDefined(operationStatic)
 
   if (!isSupportedOperation) {
-    return <BannerNotFound timestamp={new Date()} />
+    return <BannerNotFound />
   }
 
   const isSubmitting = isSubmittingPipelineAction || isSubmittingResourceAction

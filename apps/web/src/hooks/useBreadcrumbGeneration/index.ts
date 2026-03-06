@@ -1,11 +1,13 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useStaticResourceType } from '@hooks/static'
 import {
   NavigateFn,
+  useLocation,
   useNavigate,
   useParams as useTanstackRouterParams,
 } from '@tanstack/react-router'
 import startCase from 'lodash/startCase'
+import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
 import {
   environmentResourceTypePluralOptions,
   resourceTypeHumanReadable as label,
@@ -16,6 +18,7 @@ import {
   getResourceIdFromUrl,
   getResourceTypePluralFromUrl,
 } from 'src/helpers/resourceType'
+import { getColor } from 'src/helpers/theme'
 import type { BreadcrumbGenerator } from 'src/hooks/breadcrumb'
 import {
   breadcrumbFetchOptions,
@@ -39,6 +42,7 @@ import { breadcrumb as teamInvitationsBreadcrumbs } from 'src/hooks/breadcrumb/t
 import { breadcrumb as teamBreadcrumbs } from 'src/hooks/breadcrumb/teams'
 import { breadcrumb as urlSlugBreadcrumbs } from 'src/hooks/breadcrumb/urlSlug'
 import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
+import { useEventListener } from 'src/hooks/useEventListener'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { useResource } from 'src/hooks/useResource'
@@ -290,9 +294,23 @@ const SUBRESOURCE_MAPPER = {
 
 function useBreadcrumb() {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const params = useTanstackRouterParams({
     strict: false,
   }) as Params
+
+  const [
+    is503BannerVisible,
+    setIs503BannerVisible,
+  ] = useState(false)
+  useEventListener('@devopness-503-API-Error', () => {
+    setIs503BannerVisible(true)
+  })
+  useEffect(() => {
+    setIs503BannerVisible(false)
+  }, [
+    pathname,
+  ])
 
   const { data: project } = useProject(
     int(params?.projectId),
@@ -438,6 +456,40 @@ function useBreadcrumb() {
     supportedOperations,
     windowInstance: window,
   })
+
+  // Override breadcrumbs when 503 banner is visible
+  if (is503BannerVisible && result.data) {
+    const serviceBreadcrumb: BreadCrumbOption[] = [
+      {
+        label: 'Service unavailable',
+        list: [],
+        badge: {
+          icon: true,
+          name: 'cloudWarning',
+          backgroundColor: getColor('red.500'),
+        },
+        onClick: () => {},
+      },
+    ]
+
+    return {
+      ...result,
+      data: {
+        ...result.data,
+        meta: {
+          ...result.data.meta,
+          breadcrumbsStyle: {
+            ...result.data.meta.breadcrumbsStyle,
+            backgroundColor: getColor('red.50'),
+          },
+          breadcrumbs: [
+            ...serviceBreadcrumb,
+          ],
+        },
+      },
+    }
+  }
+
   return result
 }
 

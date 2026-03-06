@@ -51,6 +51,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   const { dispatchEvent: dispatchEventServerError } = useEventListener(
     '@devopness-500-API-Error'
   )
+  const { dispatchEvent: dispatchEventServiceUnavailable } = useEventListener(
+    '@devopness-503-API-Error'
+  )
 
   /**
    * Predicate function passed to SWR’s `mutate` to target all cached keys.
@@ -334,6 +337,8 @@ export const useGlobalConfig: UseGlobalConfig = () => {
           return dispatchEventNotFound()
         case 500:
           return dispatchEventServerError()
+        case 503:
+          return dispatchEventServiceUnavailable()
         default:
           break
       }
