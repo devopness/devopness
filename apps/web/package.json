@@ -41,7 +41,7 @@
     "@mui/icons-material": "^7.3.9",
     "@mui/material": "^7.3.9",
     "@paddle/paddle-js": "^1.6.1",
-    "@segment/analytics-next": "^1.81.1",
+    "@segment/analytics-next": "^1.82.0",
     "@tanstack/react-router": "^1.166.2",
     "animate.css": "^4.1.1",
     "babel-polyfill": "^6.26.0",
