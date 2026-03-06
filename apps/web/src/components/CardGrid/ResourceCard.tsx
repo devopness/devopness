@@ -16,7 +16,7 @@ import {
 
 export interface ResourceCardProps {
   name: string
-  owner?: string
+  organization?: string
   /** Raw date (ISO string or Date); displayed as relative time (e.g. "5 minutes ago") */
   createdAt?: string
   onClick?: () => void
@@ -26,7 +26,7 @@ export interface ResourceCardProps {
 
 const ResourceCard: React.FC<ResourceCardProps> = ({
   name,
-  owner,
+  organization,
   createdAt,
   onClick,
   useDynamicColor = false,
@@ -61,9 +61,9 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
             <Name ref={nameRef}>{name}</Name>
           </Tooltip>
         </Header>
-        {(owner || createdLabel) && (
+        {(organization || createdLabel) && (
           <MetaGroup>
-            {owner && <Meta>Owner: {owner}</Meta>}
+            {organization && <Meta>Organization: {organization}</Meta>}
             {createdLabel && <Meta>Created: {createdLabel}</Meta>}
           </MetaGroup>
         )}

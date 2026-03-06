@@ -46,6 +46,7 @@ import {
   ResourceName,
   ResourceNetworkRegion,
   ResourceNetworkRulePort,
+  ResourceOrganization,
   ResourceProtocol,
   ResourceProvider,
   ResourceRepository,
@@ -417,16 +418,21 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
           'environments',
           String(resourceId) as ':resourceId',
         ])
-      : resourceType === 'projects' && urlSlug
+      : resourceType === 'organizations' && 'url_slug' in fields
         ? joinPaths([
             '/',
-            'projects',
-            String(resourceId) as ':projectId',
+            `@${(fields as any).url_slug}` as ':urlSlug',
           ])
-        : joinPaths([
-            location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
-            String(resourceId) as ':resourceId',
-          ])
+        : resourceType === 'projects' && urlSlug
+          ? joinPaths([
+              '/',
+              'projects',
+              String(resourceId) as ':projectId',
+            ])
+          : joinPaths([
+              location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
+              String(resourceId) as ':resourceId',
+            ])
 
     const name = ResourceName({
       resourceType,
@@ -490,6 +496,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
       team_invitation_status: ResourceTeamInvitationStatus(fields),
       type: EnvironmentTypeHumanReadable(fields),
       created_by_user: ResourceCreatedByUser(fields),
+      organization: ResourceOrganization(fields),
       direction: ResourceDirection(fields),
       project_name: 'project' in fields ? fields.project?.name : undefined,
       team_name: getResourceTeam(fields),

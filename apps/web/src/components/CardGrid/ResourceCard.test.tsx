@@ -15,14 +15,14 @@ describe('ResourceCard', () => {
     expect(screen.getByText('D')).toBeInTheDocument()
   })
 
-  it('renders owner when provided', () => {
+  it('renders organization when provided', () => {
     render(
       <ResourceCard
         name="My App"
-        owner="Alice"
+        organization="Alice"
       />
     )
-    expect(screen.getByText('Owner: Alice')).toBeInTheDocument()
+    expect(screen.getByText('Organization: Alice')).toBeInTheDocument()
   })
 
   it('renders relative "Created" label when createdAt is provided', () => {
@@ -36,23 +36,23 @@ describe('ResourceCard', () => {
     expect(screen.getByText(/Created:/)).toBeInTheDocument()
   })
 
-  it('renders both owner and createdAt together', () => {
+  it('renders both organization and createdAt together', () => {
     render(
       <ResourceCard
         name="Full Card"
-        owner="Bob"
+        organization="Bob"
         createdAt="2024-01-01T00:00:00Z"
       />
     )
-    expect(screen.getByText('Owner: Bob')).toBeInTheDocument()
+    expect(screen.getByText('Organization: Bob')).toBeInTheDocument()
     expect(screen.getByText(/Created:/)).toBeInTheDocument()
   })
 
   // ─── Edge cases: optional props absent ────────────────────────────────
 
-  it('does NOT render meta section when owner and createdAt are both absent', () => {
+  it('does NOT render meta section when organization and createdAt are both absent', () => {
     render(<ResourceCard name="Minimal" />)
-    expect(screen.queryByText(/Owner:/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Organization:/)).not.toBeInTheDocument()
     expect(screen.queryByText(/Created:/)).not.toBeInTheDocument()
   })
 
@@ -60,14 +60,14 @@ describe('ResourceCard', () => {
     render(
       <ResourceCard
         name="No Date"
-        owner="Alice"
+        organization="Alice"
       />
     )
-    expect(screen.getByText('Owner: Alice')).toBeInTheDocument()
+    expect(screen.getByText('Organization: Alice')).toBeInTheDocument()
     expect(screen.queryByText(/Created:/)).not.toBeInTheDocument()
   })
 
-  it('does NOT render "Owner" when owner is omitted', () => {
+  it('does NOT render "Owner" when organization is omitted', () => {
     render(
       <ResourceCard
         name="No Owner"
@@ -75,7 +75,7 @@ describe('ResourceCard', () => {
       />
     )
     expect(screen.getByText(/Created:/)).toBeInTheDocument()
-    expect(screen.queryByText(/Owner:/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Organization:/)).not.toBeInTheDocument()
   })
 
   // ─── Edge cases: name boundary values ─────────────────────────────────
@@ -240,7 +240,7 @@ describe('ResourceCard', () => {
     const { container } = render(
       <ResourceCard
         name="Complete Card"
-        owner="DevOps Team"
+        organization="DevOps Team"
         createdAt="2025-06-15T10:30:00Z"
         useDynamicColor
         onClick={() => {}}
@@ -251,7 +251,7 @@ describe('ResourceCard', () => {
     // Name
     expect(screen.getByText('Complete Card')).toBeInTheDocument()
     // Meta fields
-    expect(screen.getByText('Owner: DevOps Team')).toBeInTheDocument()
+    expect(screen.getByText('Organization: DevOps Team')).toBeInTheDocument()
     expect(screen.getByText(/Created:/)).toBeInTheDocument()
     // Container should not be empty
     expect(container.firstChild).not.toBeNull()

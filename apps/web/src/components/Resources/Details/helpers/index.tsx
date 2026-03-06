@@ -1420,6 +1420,7 @@ const resourceDataToDetails = {
     }
   },
   'team-memberships': (_: NonNullable<UseResourceData>) => undefined,
+  organization: (_: NonNullable<UseResourceData>) => undefined,
 } as const satisfies Record<string, ResourceDataToViewDetails>
 
 const applicationDeploymentSection = [

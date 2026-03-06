@@ -322,6 +322,25 @@ function ResourceVirtualHosts(resource: UseResourceListData[number]) {
   return undefined
 }
 
+function ResourceOrganization(resource: UseResourceListData[number]) {
+  if ('organization' in resource && resource.organization) {
+    const orgName = resource.organization.name
+    const orgUrlSlug = resource.organization.url_slug
+
+    if (!orgUrlSlug) return orgName
+
+    return (
+      <DetailsContent
+        isResourceUrl
+        url={`/@${orgUrlSlug}`}
+        value={orgName}
+      />
+    )
+  }
+
+  return undefined
+}
+
 export {
   EnvironmentTypeHumanReadable,
   getResourceId,
@@ -339,6 +358,7 @@ export {
   ResourceName,
   ResourceNetworkRegion,
   ResourceNetworkRulePort,
+  ResourceOrganization,
   ResourceProtocol,
   ResourceProvider,
   ResourceRepository,

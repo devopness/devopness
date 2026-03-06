@@ -28,8 +28,8 @@ const RESOURCE_SCHEMAS = {
       name: 'name',
     },
     {
-      name: 'created_by_user',
-      header: 'owner',
+      name: 'organization',
+      header: 'organization',
     },
   ],
   environments: [

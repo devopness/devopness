@@ -64,7 +64,7 @@ function RouteComponent() {
 
   const formattedProjects = projects.map((project) => ({
     name: project.name,
-    owner: project.organization?.name,
+    organization: project.organization?.name,
     createdAt: project.created_at,
     onClick: () =>
       navigate({
