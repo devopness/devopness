@@ -17,23 +17,21 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: 'Active ' + label.environments,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: 'Active ' + label.environments,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/environments` }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: 'Archived ' + label.environments,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/archived`,
-                      }),
-                  },
-                ]
-              : [],
+            list: [
+              {
+                label: 'Active ' + label.environments,
+                onClick: () =>
+                  navigate({ to: `/projects/${projectId}/environments` }),
+                activeColor: getColor('purple.400'),
+              },
+              {
+                label: 'Archived ' + label.environments,
+                onClick: () =>
+                  navigate({
+                    to: `/projects/${projectId}/environments/archived`,
+                  }),
+              },
+            ],
           },
         ],
         submenu: {
@@ -51,23 +49,21 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: 'Archived ' + label.environments,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: 'Active ' + label.environments,
-                    onClick: () =>
-                      navigate({ to: `/projects/${projectId}/environments` }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: 'Archived ' + label.environments,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/archived`,
-                      }),
-                  },
-                ]
-              : [],
+            list: [
+              {
+                label: 'Active ' + label.environments,
+                onClick: () =>
+                  navigate({ to: `/projects/${projectId}/environments` }),
+                activeColor: getColor('purple.400'),
+              },
+              {
+                label: 'Archived ' + label.environments,
+                onClick: () =>
+                  navigate({
+                    to: `/projects/${projectId}/environments/archived`,
+                  }),
+              },
+            ],
           },
         ],
       },
@@ -142,7 +138,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
-            label: '',
+            label: 'Environment',
             list: [],
           },
         ],
@@ -340,26 +336,24 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         subcrumbs: [
           {
             label: resourceName,
-            list: data.isProjectOwner
-              ? [
-                  {
-                    label: 'All ' + label.teams,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}#teams`,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                  {
-                    label: 'Link ' + label.team,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/teams/link`,
-                      }),
-                    activeColor: getColor('purple.400'),
-                  },
-                ]
-              : [],
+            list: [
+              {
+                label: 'All ' + label.teams,
+                onClick: () =>
+                  navigate({
+                    to: `/projects/${projectId}/environments/${environmentId}#teams`,
+                  }),
+                activeColor: getColor('purple.400'),
+              },
+              {
+                label: 'Link ' + label.team,
+                onClick: () =>
+                  navigate({
+                    to: `/projects/${projectId}/environments/${environmentId}/teams/link`,
+                  }),
+                activeColor: getColor('purple.400'),
+              },
+            ],
             onClick: () =>
               navigate({
                 to: `/projects/${projectId}/environments/${environmentId}#teams`,

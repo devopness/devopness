@@ -377,15 +377,10 @@ function getSharedBreadcrumbs({
           },
           label: project?.name ?? 'Project',
           onClick: isDefined(project)
-            ? isProjectOwner
-              ? () =>
-                  navigate({
-                    to: `/projects/${project.id}`,
-                  })
-              : () =>
-                  navigate({
-                    to: `/projects/${project.id}/environments`,
-                  })
+            ? () =>
+                navigate({
+                  to: `/projects/${project.id}`,
+                })
             : () => {},
           list: [],
           queue: 0,

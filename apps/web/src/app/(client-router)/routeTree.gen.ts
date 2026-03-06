@@ -25,6 +25,7 @@ import { Route as ActionsActionIdIndexRouteImport } from './_routes/actions/$act
 import { Route as AtChar123urlSlugChar125TeamsIndexRouteImport } from './_routes/@{$urlSlug}/teams/index'
 import { Route as AtChar123urlSlugChar125RolesIndexRouteImport } from './_routes/@{$urlSlug}/roles/index'
 import { Route as AtChar123urlSlugChar125ProjectsIndexRouteImport } from './_routes/@{$urlSlug}/projects/index'
+import { Route as AtChar123urlSlugChar125EditIndexRouteImport } from './_routes/@{$urlSlug}/edit/index'
 import { Route as OauthAuthorizeSplatRouteImport } from './_routes/oauth/authorize/$'
 import { Route as TeamInvitationsInvitationIdRejectIndexRouteImport } from './_routes/team-invitations/$invitationId/reject/index'
 import { Route as TeamInvitationsInvitationIdAcceptIndexRouteImport } from './_routes/team-invitations/$invitationId/accept/index'
@@ -285,6 +286,12 @@ const AtChar123urlSlugChar125ProjectsIndexRoute =
   AtChar123urlSlugChar125ProjectsIndexRouteImport.update({
     id: '/@{$urlSlug}/projects/',
     path: '/@{$urlSlug}/projects/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AtChar123urlSlugChar125EditIndexRoute =
+  AtChar123urlSlugChar125EditIndexRouteImport.update({
+    id: '/@{$urlSlug}/edit/',
+    path: '/@{$urlSlug}/edit/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const OauthAuthorizeSplatRoute = OauthAuthorizeSplatRouteImport.update({
@@ -1588,6 +1595,7 @@ export interface FileRoutesByFullPath {
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/@{$urlSlug}/edit/': typeof AtChar123urlSlugChar125EditIndexRoute
   '/@{$urlSlug}/projects/': typeof AtChar123urlSlugChar125ProjectsIndexRoute
   '/@{$urlSlug}/roles/': typeof AtChar123urlSlugChar125RolesIndexRoute
   '/@{$urlSlug}/teams/': typeof AtChar123urlSlugChar125TeamsIndexRoute
@@ -1781,6 +1789,7 @@ export interface FileRoutesByTo {
   '/signin': typeof SigninIndexRoute
   '/signup': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/@{$urlSlug}/edit': typeof AtChar123urlSlugChar125EditIndexRoute
   '/@{$urlSlug}/projects': typeof AtChar123urlSlugChar125ProjectsIndexRoute
   '/@{$urlSlug}/roles': typeof AtChar123urlSlugChar125RolesIndexRoute
   '/@{$urlSlug}/teams': typeof AtChar123urlSlugChar125TeamsIndexRoute
@@ -1975,6 +1984,7 @@ export interface FileRoutesById {
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
+  '/@{$urlSlug}/edit/': typeof AtChar123urlSlugChar125EditIndexRoute
   '/@{$urlSlug}/projects/': typeof AtChar123urlSlugChar125ProjectsIndexRoute
   '/@{$urlSlug}/roles/': typeof AtChar123urlSlugChar125RolesIndexRoute
   '/@{$urlSlug}/teams/': typeof AtChar123urlSlugChar125TeamsIndexRoute
@@ -2170,6 +2180,7 @@ export interface FileRouteTypes {
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
+    | '/@{$urlSlug}/edit/'
     | '/@{$urlSlug}/projects/'
     | '/@{$urlSlug}/roles/'
     | '/@{$urlSlug}/teams/'
@@ -2363,6 +2374,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/signup'
     | '/oauth/authorize/$'
+    | '/@{$urlSlug}/edit'
     | '/@{$urlSlug}/projects'
     | '/@{$urlSlug}/roles'
     | '/@{$urlSlug}/teams'
@@ -2556,6 +2568,7 @@ export interface FileRouteTypes {
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
+    | '/@{$urlSlug}/edit/'
     | '/@{$urlSlug}/projects/'
     | '/@{$urlSlug}/roles/'
     | '/@{$urlSlug}/teams/'
@@ -2750,6 +2763,7 @@ export interface RootRouteChildren {
   SigninIndexRoute: typeof SigninIndexRoute
   SignupIndexRoute: typeof SignupIndexRoute
   OauthAuthorizeSplatRoute: typeof OauthAuthorizeSplatRoute
+  AtChar123urlSlugChar125EditIndexRoute: typeof AtChar123urlSlugChar125EditIndexRoute
   AtChar123urlSlugChar125ProjectsIndexRoute: typeof AtChar123urlSlugChar125ProjectsIndexRoute
   AtChar123urlSlugChar125RolesIndexRoute: typeof AtChar123urlSlugChar125RolesIndexRoute
   AtChar123urlSlugChar125TeamsIndexRoute: typeof AtChar123urlSlugChar125TeamsIndexRoute
@@ -3049,6 +3063,13 @@ declare module '@tanstack/react-router' {
       path: '/@{$urlSlug}/projects'
       fullPath: '/@{$urlSlug}/projects/'
       preLoaderRoute: typeof AtChar123urlSlugChar125ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/@{$urlSlug}/edit/': {
+      id: '/@{$urlSlug}/edit/'
+      path: '/@{$urlSlug}/edit'
+      fullPath: '/@{$urlSlug}/edit/'
+      preLoaderRoute: typeof AtChar123urlSlugChar125EditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oauth/authorize/$': {
@@ -4286,6 +4307,7 @@ const rootRouteChildren: RootRouteChildren = {
   SigninIndexRoute: SigninIndexRoute,
   SignupIndexRoute: SignupIndexRoute,
   OauthAuthorizeSplatRoute: OauthAuthorizeSplatRoute,
+  AtChar123urlSlugChar125EditIndexRoute: AtChar123urlSlugChar125EditIndexRoute,
   AtChar123urlSlugChar125ProjectsIndexRoute:
     AtChar123urlSlugChar125ProjectsIndexRoute,
   AtChar123urlSlugChar125RolesIndexRoute:

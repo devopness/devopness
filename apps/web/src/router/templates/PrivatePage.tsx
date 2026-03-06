@@ -24,6 +24,7 @@ import {
 } from 'src/helpers/resourceType'
 import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
 import { useIsInvalidProjectSlug } from 'src/hooks/useIsInvalidProjectSlug'
+import useIsOrganizationOwner from 'src/hooks/useIsOrganizationOwner'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -67,13 +68,19 @@ function checkPermission({
     ReturnType<typeof getResourceTypePluralFromUrl>
   >
 
-  // Special case: Project API tokens can only be managed by organization owner
-  if (resourceTypePlural === 'api-tokens') {
+  // Special case: resources that can only be managed by organization owners
+  const organizationOwnerOnlyResourceTypes: string[] = [
+    'api-tokens',
+    'organizations',
+  ]
+
+  if (organizationOwnerOnlyResourceTypes.includes(resourceTypePlural)) {
     if (!isProjectOwner) {
       return {
-        message: 'Only the organization owner can manage API tokens.',
+        message: `Only the organization owner can manage ${resourceTypePlural}.`,
       }
     }
+
     return undefined
   }
 
@@ -105,23 +112,23 @@ function PrivatePage({ children }: PropsWithChildren) {
   const tanstackParams = useParams({ strict: false })
 
   const params = {
-    projectId: tanstackParams.projectId,
-    environmentId: tanstackParams.environmentId,
-    teamId: tanstackParams.teamId,
-    urlSlug: tanstackParams.urlSlug,
     applicationId: tanstackParams.applicationId,
     credentialId: tanstackParams.credentialId,
     cronJobId: tanstackParams.cronJobId,
     daemonId: tanstackParams.daemonId,
+    environmentId: tanstackParams.environmentId,
     networkId: tanstackParams.networkId,
     networkRuleId: tanstackParams.networkRuleId,
     pipelineId: (tanstackParams as Record<string, string | undefined>)
       .pipelineId,
+    projectId: tanstackParams.projectId,
     serverId: tanstackParams.serverId,
-    subnetId: tanstackParams.subnetId,
     serviceId: tanstackParams.serviceId,
     sshKeyId: tanstackParams.sshKeyId,
     sslCertificateId: tanstackParams.sslCertificateId,
+    subnetId: tanstackParams.subnetId,
+    teamId: tanstackParams.teamId,
+    urlSlug: tanstackParams.urlSlug,
     virtualHostId: tanstackParams.virtualHostId,
   } as RouteParams
 
@@ -138,25 +145,36 @@ function PrivatePage({ children }: PropsWithChildren) {
     params?.sshKeyId ??
     params?.sslCertificateId ??
     params?.subnetId ??
+    params?.urlSlug ??
     params?.virtualHostId ??
     params?.resourceId
-  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
-  const projectId = int(params?.projectId)
+
   const { asyncClose, close, isOpened, open } = useHelpCenter()
 
+  const resourceTypePlural = getResourceTypePluralFromUrl(location.pathname)
+
+  const environmentId = int(params?.environmentId)
+  const projectId = int(params?.projectId)
   const organizationId = params?.urlSlug
-  const hasEnvironmentId = isDefined(params?.environmentId)
+
+  const hasEnvironmentId = isDefined(environmentId)
   const hasProjectId = isDefined(projectId)
   const hasOrganizationId = isDefined(organizationId)
 
   const { isUserAllowedTo } = useUserPermissions({
     shouldFetch: hasEnvironmentId || hasProjectId || hasOrganizationId,
-    environmentId: params?.environmentId,
+    environmentId,
     projectId,
     organizationId,
   })
 
+  const { data: isOrganizationOwner } = useIsOrganizationOwner(organizationId)
   const { data: isProjectOwner } = useIsProjectOwner(projectId)
+
+  /**
+   * Determines if the current user is the owner of organization that the resource belongs to.
+   */
+  const isOwner = isOrganizationOwner || isProjectOwner
 
   // SWR's built-in polling mechanism is enabled here to refresh data
   // every 10 seconds, ensuring the list of actions is always up-to-date.
@@ -292,7 +310,7 @@ function PrivatePage({ children }: PropsWithChildren) {
               errors: checkPermission({
                 resourceTypePlural,
                 operation: 'create',
-                isProjectOwner: isProjectOwner ?? false,
+                isProjectOwner: isOwner ?? false,
                 isUserAllowedTo,
               }),
             }}
@@ -319,7 +337,7 @@ function PrivatePage({ children }: PropsWithChildren) {
                   : checkPermission({
                       resourceTypePlural,
                       operation: 'update',
-                      isProjectOwner: isProjectOwner ?? false,
+                      isProjectOwner: isOwner ?? false,
                       isUserAllowedTo,
                     }),
             }}
@@ -333,7 +351,7 @@ function PrivatePage({ children }: PropsWithChildren) {
                   : checkPermission({
                       resourceTypePlural,
                       operation: 'delete',
-                      isProjectOwner: isProjectOwner ?? false,
+                      isProjectOwner: isOwner ?? false,
                       isUserAllowedTo,
                     }),
             }}
@@ -347,7 +365,7 @@ function PrivatePage({ children }: PropsWithChildren) {
                   : checkPermission({
                       resourceTypePlural,
                       operation: 'delete',
-                      isProjectOwner: isProjectOwner ?? false,
+                      isProjectOwner: isOwner ?? false,
                       isUserAllowedTo,
                     }),
             }}

@@ -82,18 +82,34 @@ function getResourceTypePluralFromUrl(pageUrl: string = location.pathname) {
 
   if (currentPathSegments.length === 0) return undefined
 
-  // Ignore slug segment (e.g., /@my-slug)
-  // The slug must be ignored because in routes like /@slug/projects,
-  // it was mistakenly treated as the resourceTypePlural, breaking permission
-  // checks (e.g., for showing the “Add Project” button) that rely on the correct resource type.
-  if (currentPathSegments[0]?.startsWith('@')) {
-    currentPathSegments.shift()
-  }
-
   let lastSegment = currentPathSegments.pop()
 
   if (!isDefined(lastSegment)) {
     return undefined
+  }
+
+  // Handle organization slug routes early
+  // For /@slug (direct org route), lastSegment will be '@slug'
+  if (lastSegment.startsWith('@')) {
+    return 'organizations'
+  }
+
+  // For nested routes like /@slug/teams/... or /@slug/edit or /@slug/remove
+  if (currentPathSegments[0]?.startsWith('@')) {
+    // Check if this is an organization operation (e.g., /@slug/edit, /@slug/remove)
+    const isOrganizationOperation =
+      currentPathSegments.length === 1 &&
+      OPERATIONS_ON_EXISTING_INSTANCE.includes(
+        lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
+      )
+
+    if (isOrganizationOperation) {
+      return 'organizations'
+    }
+
+    // For nested routes (e.g., /@slug/teams/...), remove the slug prefix
+    // and continue processing the rest of the path
+    currentPathSegments.shift()
   }
 
   if (
@@ -140,7 +156,10 @@ function getResourceTypePluralFromUrl(pageUrl: string = location.pathname) {
     model = currentPathSegments.pop() ?? ''
   }
 
-  // remove linked-resources data from URL: e.g model/:id/linked-resources/servers/123/unlink
+  // Handle linked-resources operations (link/unlink)
+  // Supports two URL patterns:
+  // 1. /model/:id/linked-resources/:resource/:resourceId/link (with 'linked-resources' segment)
+  // 2. /model/:id/:resource/link (direct linking pattern, e.g., /teams/860/projects/link)
   if (
     LINKED_RESOURCES_OPERATIONS.includes(
       model as (typeof LINKED_RESOURCES_OPERATIONS)[number]
@@ -149,11 +168,26 @@ function getResourceTypePluralFromUrl(pageUrl: string = location.pathname) {
       lastSegment as (typeof LINKED_RESOURCES_OPERATIONS)[number]
     )
   ) {
-    while (model !== 'linked-resources') {
-      model = currentPathSegments.pop() ?? 'linked-resources'
+    // Check if 'linked-resources' segment exists in the path
+    const hasLinkedResourcesSegment =
+      currentPathSegments.includes('linked-resources')
+
+    if (hasLinkedResourcesSegment) {
+      // Pattern 1: /model/:id/linked-resources/:resource/:resourceId/link
+      while (model !== 'linked-resources') {
+        model = currentPathSegments.pop() ?? 'linked-resources'
+      }
+      lastSegment = currentPathSegments.pop() ?? ''
+      model = currentPathSegments.pop() ?? ''
+    } else {
+      // Pattern 2: /model/:id/:resource/link (e.g., /teams/860/projects/link)
+      // Get the parent resource by popping the resource ID
+      const lastItem = currentPathSegments[currentPathSegments.length - 1]
+      if (lastItem && isModelId(lastItem)) {
+        currentPathSegments.pop() // Remove the parent resource ID
+      }
+      model = currentPathSegments.pop() ?? model // Get the parent resource type
     }
-    lastSegment = currentPathSegments.pop() ?? ''
-    model = currentPathSegments.pop() ?? ''
   }
 
   // handle routes with parent models, e.g: parentModel/:id/model
@@ -236,6 +270,12 @@ function getResourceIdFromUrl(
   pathname: string = location.pathname
 ) {
   if (!resourceTypePlural) return undefined
+
+  if (resourceTypePlural === 'organizations') {
+    const urlSlug = pathname.split('/@').at(1)?.split('/').at(0)
+
+    return urlSlug
+  }
 
   const resourceId = pathname
     .split(resourceTypePlural as string)

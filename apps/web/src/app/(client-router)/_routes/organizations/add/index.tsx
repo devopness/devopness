@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useAuth } from 'src/services/clerk/auth'
 import { useUser } from 'src/services/hooks/user/user'
 
-import { Form } from './-components/Form'
+import { OrganizationForm } from '../-components/OrganizationForm'
 
 const headMetadata = {
   meta: [
@@ -29,5 +29,10 @@ function RouteComponent() {
     return <LoadStarship />
   }
 
-  return <Form userName={currentUser.name} />
+  return (
+    <OrganizationForm
+      userName={currentUser.name}
+      mode="add"
+    />
+  )
 }

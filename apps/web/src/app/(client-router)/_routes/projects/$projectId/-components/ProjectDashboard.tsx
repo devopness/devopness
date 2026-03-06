@@ -94,7 +94,7 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
   const tabsData = [
     {
       tabId: 'resources',
-      label: 'Dashboard',
+      label: 'Resources',
       component: (
         <TabTableWrapper>
           <CardList

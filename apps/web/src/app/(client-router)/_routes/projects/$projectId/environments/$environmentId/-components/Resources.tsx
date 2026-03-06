@@ -126,7 +126,7 @@ function EnvironmentResources() {
   const tabsData = [
     {
       tabId: 'resources',
-      label: 'Environment Resources',
+      label: 'Resources',
       component: (
         <TabTableWrapper>
           <CardList

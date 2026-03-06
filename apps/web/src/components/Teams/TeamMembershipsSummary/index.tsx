@@ -102,7 +102,7 @@ function TeamMembershipsSummary({
       }) ?? [],
     [
       memberships,
-      projectId,
+      project?.organization?.url_slug,
     ]
   )
 
@@ -142,7 +142,7 @@ function TeamMembershipsSummary({
     scope,
   ])
 
-  if (isLoading) return <LoadStarship />
+  if (isLoading || isProjectLoading) return <LoadStarship />
 
   if (!memberships.length) {
     switch (scope) {
@@ -199,7 +199,10 @@ function TeamMembershipsSummary({
             if (action === 'link') {
               navigate({
                 to: '/projects/$projectId/environments/$environmentId/teams/link',
-                params: { projectId, environmentId: rowEnvironmentId },
+                params: {
+                  projectId,
+                  environmentId: environmentId ?? rowEnvironmentId,
+                },
               })
             }
 

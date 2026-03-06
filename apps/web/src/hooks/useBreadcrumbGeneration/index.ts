@@ -412,7 +412,10 @@ function useBreadcrumb() {
   )
   const resources = useResource({
     resourceTypePlural: resourceTypePluralFromUrl,
-    resourceId: int(resourceIdFromUrl),
+    resourceId:
+      resourceTypePlural === 'organizations'
+        ? resourceIdFromUrl
+        : int(resourceIdFromUrl),
   })
   const resource = isObjectKeyValidator(resources)(resourceTypePluralFromUrl)
     ? resources[resourceTypePluralFromUrl].data

@@ -110,7 +110,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         breadcrumbs: data.sharedBreadcrumbs,
         subcrumbs: [
           {
-            label: 'Project resources',
+            label: 'Project',
             list: [],
           },
         ],

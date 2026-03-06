@@ -22,6 +22,12 @@ type UseOrganizationCreateProps = {
   name: string
 }
 
+type UseOrganizationUpdateProps = {
+  organizationId: string
+  name: string
+  urlSlug: string
+}
+
 export const useOrganization = (props?: UseOrganizationProps) => {
   const { organizationId, options } = props ?? {}
 
@@ -53,8 +59,26 @@ export const useOrganization = (props?: UseOrganizationProps) => {
     )
   }
 
+  const update = async (
+    props: UseOrganizationUpdateProps,
+    callbackSuccess?: (response: ApiResponse<void>) => void,
+    callbackError?: (error: SdkExceptions.ErrorResponseData) => void
+  ) => {
+    apiMutate(
+      () =>
+        devopnessApi.organizations.updateOrganization(props.organizationId, {
+          id: props.organizationId,
+          name: props.name,
+          url_slug: props.urlSlug,
+        }),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     create,
+    update,
     data: data?.data,
     error,
     isError: !!error,
