@@ -7,6 +7,7 @@ import { isDefined } from './type-guards'
 type RedirectProps = {
   to: string
   replace?: boolean
+  search?: Record<string, unknown>
   alert?: {
     message: string
     type: 'success' | 'error'
@@ -23,7 +24,7 @@ type RedirectProps = {
  * This component exists in Reach Router but it is not available in React Router v6
  * @see {@link https://reactrouter.com/en/main/upgrading/reach#what-about-clicking-links-that-arent-updated}
  */
-function Redirect({ alert, to, replace }: RedirectProps) {
+function Redirect({ alert, to, replace, search }: RedirectProps) {
   const navigate = useNavigate()
   const { notifyError, notifySuccess } = useNotifications()
   const notificationsByType = {
@@ -35,7 +36,7 @@ function Redirect({ alert, to, replace }: RedirectProps) {
   >
 
   useEffect(() => {
-    navigate({ to, replace })
+    navigate({ to, replace, search })
 
     return () => {
       if (!isDefined(alert)) return

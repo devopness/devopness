@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import type { OptionProps } from '@components/Forms'
 import { Illustration, Select, Text } from '@components/Forms'
 import { RadioInput } from '@components/Forms/Input/RadioSelectCards'
 import { SdkModels } from '@devopness/sdk-js'
 import { Label } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
-import { useParams } from '@tanstack/react-router'
+import { useLocation, useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import {
@@ -172,10 +172,16 @@ function CredentialStep() {
     register,
   ])
 
+  const { pathname } = useLocation()
+
   if (credential_id?.value === 'add-credential') {
     return (
       <Redirect
         to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
+        search={{
+          returnTo: pathname,
+          provider: credential_provider?.value,
+        }}
       />
     )
   }

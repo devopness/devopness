@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext, useWatch } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
@@ -27,11 +27,25 @@ type ProviderStepProps = {
       }
     >
   >
+  selectedValue?: string
 }
 
-function ProviderStep({ credential, providers }: ProviderStepProps) {
+function ProviderStep({
+  credential,
+  providers,
+  selectedValue,
+}: ProviderStepProps) {
   const { formState, register, setValue, clearErrors } =
     useFormContext<ProviderStepFormData>()
+
+  // We use useWatch to force the component to re-render when the 'provider' value
+  // changes. This is necessary because the form is in 'onBlur' mode, and programmatic
+  // changes via setValue wouldn't otherwise trigger an immediate visual update in
+  // this component's mapped data (selected cards).
+  const watchedProvider = useWatch({
+    name: 'provider',
+  }) as ProviderStepFormData['provider']
+  const localSelectedValue = watchedProvider?.value ?? selectedValue
 
   useEffect(() => {
     register('provider_type')
@@ -68,21 +82,28 @@ function ProviderStep({ credential, providers }: ProviderStepProps) {
         error={formState.errors?.provider}
         inputProps={{
           onChange: (event) => {
-            const selectedProvider = providers.find(
+            const selectedProviderOption = providers.find(
               (provider) => provider.value === event.target.value
             )
 
-            if (!isDefined(selectedProvider)) return
+            if (!isDefined(selectedProviderOption)) return
 
-            setValue('provider', selectedProvider)
-            setValue('provider_type', selectedProvider.credential_type)
+            // We pass shouldValidate and shouldDirty to ensure the form state is updated
+            // correctly and triggers the expected side effects/re-renders.
+            setValue('provider', selectedProviderOption, {
+              shouldValidate: true,
+              shouldDirty: true,
+            })
+            setValue('provider_type', selectedProviderOption.credential_type, {
+              shouldValidate: true,
+              shouldDirty: true,
+            })
             clearErrors([
               'provider',
               'provider_type',
             ])
           },
           disabled: isDefined(credential),
-          defaultChecked: isDefined(credential) ? true : undefined,
         }}
         data={
           isDefined(credential)
@@ -91,9 +112,13 @@ function ProviderStep({ credential, providers }: ProviderStepProps) {
                   value: credential.provider.code,
                   label: credential.provider.code_human_readable,
                   icon: credential.provider.code,
+                  checked: true,
                 },
               ]
-            : providers
+            : providers.map((provider) => ({
+                ...provider,
+                checked: provider.value === localSelectedValue,
+              }))
         }
       />
     </>

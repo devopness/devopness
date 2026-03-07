@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Button, Input } from '@devopness/ui-react'
+import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -255,10 +256,16 @@ function RepositoryStep({
     setValue,
   ])
 
+  const { pathname } = useLocation()
+
   if (formValues.credential_id?.value === 'add-credential') {
     return (
       <Redirect
         to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
+        search={{
+          returnTo: pathname,
+          provider: formValues.credential_provider?.value,
+        }}
       />
     )
   }

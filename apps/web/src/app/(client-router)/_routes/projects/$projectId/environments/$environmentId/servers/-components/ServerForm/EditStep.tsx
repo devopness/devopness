@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Input, Label } from '@devopness/ui-react'
-import { useParams } from '@tanstack/react-router'
+import { useLocation, useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -135,10 +135,16 @@ function EditStep({ server }: EditStepProps) {
     register,
   ])
 
+  const { pathname } = useLocation()
+
   if (credential_id?.value === 'add-credential') {
     return (
       <Redirect
         to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
+        search={{
+          returnTo: pathname,
+          provider: credentialProvider?.value,
+        }}
       />
     )
   }

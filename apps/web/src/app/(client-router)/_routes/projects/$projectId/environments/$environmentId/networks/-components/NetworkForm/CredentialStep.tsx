@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Label } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
+import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
@@ -135,6 +136,8 @@ function CredentialStep({
     setValue,
   ])
 
+  const { pathname } = useLocation()
+
   if (credential?.value === 'add-credential') {
     return (
       <Redirect
@@ -143,6 +146,10 @@ function CredentialStep({
             ? `/projects/${projectId}/environments/${environmentId}/credentials/add`
             : `/projects/${projectId}/environments/${environmentId}/credentials/add`
         }
+        search={{
+          returnTo: pathname,
+          provider: credentialProvider?.value,
+        }}
       />
     )
   }

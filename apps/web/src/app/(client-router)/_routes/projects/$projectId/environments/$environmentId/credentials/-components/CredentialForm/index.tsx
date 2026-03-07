@@ -1,8 +1,8 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
-import { useNavigate } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
@@ -14,7 +14,6 @@ import {
   fetcher as fetchCredentialSettings,
   useCredentialSettings,
 } from 'src/services/hooks/credentials/credentialSettings'
-import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { CredentialStepFormData } from './CredentialStep'
@@ -40,12 +39,51 @@ function CredentialForm({
 }: CredentialFormProps) {
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
+  const { search } = useLocation()
+  const returnTo = (search as any).returnTo as string | undefined
+  const providerParam = (search as any).provider as string | undefined
+
+  const {
+    data: staticCredentialData,
+    isLoading: isLoadingStaticCredentialData,
+  } = useStaticCredential()
+
+  const providerOptions = (staticCredentialData?.supported_providers
+    .filter(({ code }) => code !== SdkModels.StaticCloudProviderCode.SelfHosted)
+    .map(({ name, code, type }) => ({
+      value: code,
+      label: name,
+      icon: code,
+      credential_type: type,
+      // The SDK defines providers with string types for retrieval (e.g. Credential.provider_type)
+      // but expects strict enums for creation (e.g. CredentialEnvironmentCreate.provider_type).
+      // This discrepancy prevents the mapped data array from perfectly satisfying the
+      // strict generic types expected by the RadioSelectCards/ProviderStep component props.
+      // see: https://linear.app/devopness/issue/DVN-16638/sdk-js-21470-credential-tipagem-credentialprovider-type
+      // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
+    })) ?? []) satisfies React.ComponentPropsWithoutRef<
+    typeof ProviderStep
+  >['providers']
+
+  const isEditRoute = mode === 'edit'
+
   const useFormMethods = useForm<MutateCredentialFormData>({
     mode: 'onBlur',
+    defaultValues:
+      !isEditRoute && isDefined(providerParam) && providerOptions.length > 0
+        ? {
+            provider: providerOptions.find(
+              ({ value }) => value === providerParam
+            ) as any,
+            provider_type: providerOptions.find(
+              ({ value }) => value === providerParam
+            )?.credential_type as any,
+          }
+        : undefined,
   })
   const credentialType = useFormMethods.watch('provider_type')
   const isSourceCredential = credentialType === 'source_provider'
-  const isEditRoute = mode === 'edit'
+
   const {
     data: credential,
     create,
@@ -72,22 +110,6 @@ function CredentialForm({
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
 
-  const {
-    data: staticCredentialData,
-    isLoading: isLoadingStaticCredentialData,
-  } = useStaticCredential()
-  const providerOptions = (staticCredentialData?.supported_providers
-    .filter(({ code }) => code !== SdkModels.StaticCloudProviderCode.SelfHosted)
-    .map(({ name, code, type }) => ({
-      value: code,
-      label: name,
-      icon: code,
-      credential_type: type,
-      // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
-    })) ?? []) satisfies React.ComponentPropsWithoutRef<
-    typeof ProviderStep
-  >['providers']
-
   const providerCode = useFormMethods.watch('provider')?.value
   const { data: credentialSettings } = useCredentialSettings({
     environmentId,
@@ -99,20 +121,47 @@ function CredentialForm({
   const isLoadingStaticData = isLoadingStaticCredentialData
   const isLoading = (isEditRoute && isLoadingCredential) || isLoadingStaticData
 
-  React.useEffect(() => {
-    if (!isDefined(credential) || useFormMethods.formState.isDirty) return
+  useEffect(() => {
+    if (isEditRoute) {
+      if (!isDefined(credential) || useFormMethods.formState.isDirty) return
 
-    useFormMethods.reset({
-      name: credential.name,
-      provider_type: credential.provider_type,
-      provider: {
-        value: credential.provider.code,
-        label: credential.provider.code_human_readable,
-        icon: credential.provider.code,
-      },
-    })
+      useFormMethods.reset({
+        name: credential.name,
+        provider_type: credential.provider_type,
+        provider: {
+          value: credential.provider.code,
+          label: credential.provider.code_human_readable,
+          icon: credential.provider.code,
+        },
+      })
+    } else {
+      if (!isDefined(providerParam) || providerOptions.length === 0) return
+
+      const currentProvider = useFormMethods.getValues('provider')
+
+      // If the provider has already been initialized (either by defaultValues or
+      // by the user actively selecting a component), we shouldn't overwrite it
+      // so we avoid locking the user into a single 'providerParam' option.
+      if (isDefined(currentProvider)) return
+
+      const selectedProvider = providerOptions.find(
+        ({ value }) => value === providerParam
+      )
+
+      if (selectedProvider) {
+        useFormMethods.setValue('provider', selectedProvider as any)
+        useFormMethods.setValue(
+          'provider_type',
+          selectedProvider.credential_type as any
+        )
+      }
+    }
   }, [
     credential,
+    isEditRoute,
+    providerParam,
+    providerOptions,
+    useFormMethods,
   ])
 
   if (isLoading) {
@@ -131,6 +180,7 @@ function CredentialForm({
           credential={credential}
           // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
           providers={providerOptions}
+          selectedValue={providerCode}
         />
       ),
       validateFields: [
@@ -159,6 +209,11 @@ function CredentialForm({
   ]
 
   const onCancel = () => {
+    if (returnTo) {
+      navigate({ to: returnTo as any })
+      return
+    }
+
     navigate({
       to:
         isEditRoute && isDefined(credentialId)
@@ -178,7 +233,13 @@ function CredentialForm({
       const { connect_url } = credentialSettings.data.settings
       if (!isDefined(connect_url)) return
 
-      window.location.href = connect_url
+      const finalUrl = new URL(connect_url)
+
+      if (returnTo) {
+        finalUrl.searchParams.append('return_to', returnTo)
+      }
+
+      window.location.href = finalUrl.toString()
       return
     }
 
@@ -216,6 +277,11 @@ function CredentialForm({
           navigate({
             to: `/projects/${projectId}/environments/${environmentId}/credentials/${credentialId}`,
           })
+          return
+        }
+
+        if (returnTo) {
+          navigate({ to: returnTo as any })
           return
         }
 
