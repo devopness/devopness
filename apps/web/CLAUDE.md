@@ -261,19 +261,32 @@ When requested:
 
 **CRITICAL: Follow the PR template at `.github/PULL_REQUEST_TEMPLATE.md` exactly. CI validates section headings and checklist structure.**
 
-The exact section headings required are:
+### PR Title
 
-1. `## Description of change` — checklist of what changed and what's pending
-2. `## Issues resolved by this PR` — checklist with `- [x] [DVN-<number>]` (use `DVN-0000` if no ticket)
-3. `## Quality Assurance` — success criteria + YES/NO remote testing checklist (check exactly one)
-4. `## More info` — optional additional context
+Format: `type(scope): imperative description`
+Example: `fix(auth): resolve login redirect bug`
+Types: `fix`, `feat`, `docs`, `refactor`, `test`, `ci`, `chore`, `build`, `perf`, `style`
 
-**Description of change — use checklists for progress tracking:**
+### Required Sections (in order)
 
-Always use checkbox items in `## Description of change`. Mark completed items `[x]` and pending items `[ ]`. This makes draft PRs scannable — reviewers can see at a glance what's done vs in progress.
+#### 1. `## Description of change`
+
+Use checkbox lists to track progress. Mark completed items `[x]`, pending items `[ ]`. This makes draft PRs scannable — reviewers see what's done vs in progress at a glance.
+
+✅ Good:
 
 ```markdown
 ## Description of change
+
+### Problem to be fixed
+
+<short description of main problem(s) solved by this PR>
+
+- One problem per bullet
+
+### Solution
+
+Focus on functional/user impact, not code implementation (no "added comments", "refactored", etc.).
 
 - [x] Migrated `/signup` route to TanStack Router
 - [x] Fixed naming conventions on `signin` and `actions` routes
@@ -281,8 +294,86 @@ Always use checkbox items in `## Description of change`. Mark completed items `[
 - [ ] Remove legacy router fallback
 ```
 
-When updating an existing PR (e.g., after addressing review feedback or completing pending work), edit the PR body to check off newly completed items and add any new items discovered during implementation.
+❌ Wrong:
 
-**PR title format:** `type(scope): imperative description` (e.g., `fix(auth): resolve login redirect bug`)
+```markdown
+## Description of change
 
-Types: `fix`, `feat`, `docs`, `refactor`, `test`, `ci`, `chore`, `build`, `perf`, `style`
+Migrated /signup route to TanStack Router and fixed naming conventions.
+```
+
+#### 2. `## Issues resolved by this PR`
+
+Use DVN ticket numbers. Use `DVN-0000` if no ticket exists.
+
+✅ Good:
+
+```markdown
+## Issues resolved by this PR
+
+- [x] [DVN-1234]
+- [x] [DVN-5678]
+```
+
+❌ Wrong:
+
+```markdown
+## Issues resolved by this PR
+
+- Fixed 404 banner issue
+```
+
+#### 3. `## Quality Assurance`
+
+**MUST include:**
+
+1. Clear success criteria (what users see when deployed)
+2. **Exactly one** testing option checked: `YES` or `NO`
+3. If `YES`: include URL of non-production environment tested
+4. If `NO`: include reason why remote testing is not possible
+
+✅ Good:
+
+```markdown
+## Quality Assurance
+
+- Once this change is deployed, success criteria is: <success criteria here>
+
+- Is this change tested in a remote non-production environment?
+  - [x] YES, I have tested this change in a remote non-production environment
+    - URL of web app instance used for testing this change: https://staging.devopness.com
+  - [ ] NO, it's not possible to test this change in a remote instance
+    - Reason this PR cannot be tested remotely:
+```
+
+❌ Wrong:
+
+```markdown
+## Quality Assurance
+
+- [x] YES
+- [ ] NO
+```
+
+❌ Wrong:
+
+```markdown
+## Quality Assurance
+
+- [x] YES
+- [x] NO
+```
+
+#### 4. `## More info`
+
+Optional. Use for links, images, videos, or additional context.
+
+- DO NOT list related commits, it's useless as pull request UIs already show that
+
+### Updating an Existing PR
+
+When addressing feedback or completing pending work, edit the PR body to:
+
+- Check off newly completed items in `## Description of change`
+- Add any new items discovered during implementation
+- Update success criteria in `## Quality Assurance` if needed

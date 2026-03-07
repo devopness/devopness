@@ -272,13 +272,14 @@ function BannerNotFound({ children }: React.PropsWithChildren) {
     setIsBannerVisible,
   ] = useState(false)
 
+  // Make banner visible when an event is triggered with API returning a 404
   useEventListener('@devopness-404-API-Error', () => {
     setIsBannerVisible(true)
   })
 
   const { pathname } = useLocation()
 
-  /** Disable Banner on route navigations */
+  // Clear sticky banner state whenever route changes (pathname changes)
   useEffect(() => {
     setIsBannerVisible(false)
   }, [

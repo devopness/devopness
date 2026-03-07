@@ -361,6 +361,10 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
             from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
           }
+          @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+          }
           .devopness-terminal-input {
             background: transparent;
             border: none;
@@ -484,10 +488,10 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
                   width: '8px',
                   height: '8px',
                   borderRadius: '50%',
-                  backgroundColor: '#00ff00',
+                  backgroundColor: '#ffaa00',
                   flexShrink: 0,
                   animation: allowMotion
-                    ? 'pulse 2s ease-in-out infinite'
+                    ? 'pulse 3s ease-in-out infinite'
                     : 'none',
                 }}
               />
