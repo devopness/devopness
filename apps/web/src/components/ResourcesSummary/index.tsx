@@ -444,25 +444,42 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     const summaryFields =
       'resource_summary' in fields
         ? fields.resource_summary?.reduce(
-            (summaryFields, { resource_type_plural, summary }) => ({
-              ...summaryFields,
-              [resource_type_plural]: (
-                <DetailsContent
-                  isResourceUrl
-                  url={joinPaths([
+            (summaryFields, { resource_type_plural, summary }) => {
+              // When viewing projects from a workspace (e.g., /@workspace-slug/projects/),
+              // resource summary links should point to /projects/{projectId}/{resourceType}
+              // not /@workspace-slug/projects/{projectId}/{resourceType}
+              const isWorkspaceProjectsRoute =
+                urlSlug && resourceType === 'projects'
+              const summaryBasePath = isWorkspaceProjectsRoute
+                ? joinPaths([
+                    '/',
+                    'projects',
+                    String(getResourceId(fields)) as ':projectId',
+                  ])
+                : joinPaths([
                     location.pathname as '/',
                     String(getResourceId(fields)) as ':resourceId',
-                    // Added this condition because the old "team-memberships" page was replaced.
-                    // In the environment summary, teams links should now point to the new "#teams" tab
-                    // in environments instead of the removed route.
-                    (resource_type_plural === 'team-memberships'
-                      ? '#teams'
-                      : (resource_type_plural as ':resourceTypePlural')) as any,
-                  ])}
-                  value={summary.count}
-                />
-              ),
-            }),
+                  ])
+
+              return {
+                ...summaryFields,
+                [resource_type_plural]: (
+                  <DetailsContent
+                    isResourceUrl
+                    url={joinPaths([
+                      summaryBasePath,
+                      // Added this condition because the old "team-memberships" page was replaced.
+                      // In the environment summary, teams links should now point to the new "#teams" tab
+                      // in environments instead of the removed route.
+                      (resource_type_plural === 'team-memberships'
+                        ? '#teams'
+                        : (resource_type_plural as ':resourceTypePlural')) as any,
+                    ])}
+                    value={summary.count}
+                  />
+                ),
+              }
+            },
             {} as Record<string, React.ReactNode>
           )
         : undefined
