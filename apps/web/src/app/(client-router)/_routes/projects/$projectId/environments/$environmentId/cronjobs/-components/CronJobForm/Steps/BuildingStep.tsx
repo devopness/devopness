@@ -5,7 +5,10 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { Label, Text } from 'src/components/Forms'
 import Select from 'src/components/Forms/Select'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
+import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 import { textDefinitions } from 'src/utils/text-definitions'
+
+import CronExpressionEditor from '../../CronExpressionEditor'
 
 interface SelectOption {
   label: string
@@ -30,8 +33,10 @@ function BuildingStep({
   const frequencyOptions =
     staticCronJobOptions?.frequencies.map(
       (frequency: SdkModels.StaticCronJobFrequency) => ({
-        label: frequency.human_readable,
         value: frequency.value,
+        label:
+          getHumanReadableCronFrequency(frequency.value).value ??
+          frequency.human_readable,
       })
     ) ?? []
 
@@ -117,28 +122,21 @@ function BuildingStep({
         <>
           <Label
             value="Frequency"
-            helpValue={`
-          All daily basis tasks run at 00:00,
-          machines configurated by devopness use
-          the UTC+00 timezone by default.`}
+            helpValue="Set the frequency of the task using a 'Cron Expression'. You can select a predefined frequency or enter a custom cron expression."
           />
           <Controller
             control={control}
-            render={({ ref, ...controllerProps }) => (
-              <Select
-                inputref={ref}
+            name="pattern"
+            rules={{ required: true }}
+            defaultValue=""
+            render={({ value, onChange, ...controllerProps }) => (
+              <CronExpressionEditor
+                value={value || ''}
                 options={frequencyOptions}
-                error={formState.errors?.pattern}
-                {...controllerProps}
+                setInputValue={onChange}
+                controllerProps={controllerProps}
               />
             )}
-            key="pattern"
-            name="pattern"
-            placeholder="Select a frequency"
-            rules={{
-              required: true,
-            }}
-            defaultValue={null}
           />
         </>
       )}

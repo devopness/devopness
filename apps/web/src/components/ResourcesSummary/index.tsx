@@ -518,6 +518,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
       project_name: 'project' in fields ? fields.project?.name : undefined,
       team_name: getResourceTeam(fields),
       role: 'role' in fields ? fields.role?.name : undefined,
+      pattern: ResourceFrequency(fields),
       frequency: ResourceFrequency(fields),
       virtual_hosts: ResourceVirtualHosts(fields),
       created_at: formatDateTime(fields.created_at),

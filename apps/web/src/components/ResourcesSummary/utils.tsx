@@ -21,6 +21,7 @@ import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont, getMiniCardBackground } from 'src/helpers/theme'
 import type { UseResourceListData } from 'src/hooks/useResourceList'
+import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -109,7 +110,13 @@ function ResourceDirection(resource: UseResourceListData[number]) {
 
 function ResourceFrequency(resource: UseResourceListData[number]) {
   if ('pattern' in resource) {
-    return `${resource.pattern_human_readable} (${resource.pattern})`
+    const { ok, value: patternHumanReadable } = getHumanReadableCronFrequency(
+      resource.pattern
+    )
+
+    if (!ok) return `${resource.pattern_human_readable} (${resource.pattern})`
+
+    return `${patternHumanReadable} (${resource.pattern})`
   }
 
   return undefined

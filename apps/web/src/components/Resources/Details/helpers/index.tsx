@@ -13,6 +13,7 @@ import {
 import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
 import { comparePaths } from 'src/helpers/comparePaths'
 import type { UseResourceData } from 'src/hooks/useResource'
+import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 import { joinPaths } from 'src/utils/joinPaths'
 import {
   getOsInfoFromVersionCode,
@@ -700,9 +701,17 @@ const resourceDataToDetails = {
   },
   pattern: (data: NonNullable<UseResourceData>) => {
     if ('pattern' in data) {
+      const { ok, value: patternHumanReadable } = getHumanReadableCronFrequency(
+        (data as any).pattern
+      )
+
+      const frequencyValue = ok
+        ? `${patternHumanReadable} (${(data as any).pattern})`
+        : `${(data as any).pattern_human_readable} (${(data as any).pattern})`
+
       return {
         label: 'frequency',
-        value: `${(data as any).pattern_human_readable} (${(data as any).pattern})`,
+        value: frequencyValue,
       }
     }
     return {

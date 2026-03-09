@@ -23,7 +23,7 @@ interface SelectOption {
 interface CronJobsFormProps {
   name: string
   command: string
-  pattern: SelectOption
+  pattern: string
   run_as_user: SelectOption
 }
 
@@ -84,13 +84,11 @@ function CronJobForm({
             label: cronJob.run_as_user,
             value: cronJob.run_as_user,
           },
-          pattern: {
-            label: cronJob.pattern_human_readable,
-            value: cronJob.pattern,
-          },
+          pattern: cronJob.pattern,
         }
       : {
           run_as_user: userOptions.at(0),
+          pattern: '',
         },
   })
 
@@ -98,7 +96,7 @@ function CronJobForm({
     const cronJobCreateData = {
       name: cronjob.name,
       command: cronjob.command,
-      pattern: cronjob.pattern.value,
+      pattern: cronjob.pattern,
       run_as_user: cronjob.run_as_user.value,
       linked_resources:
         isDefined(linkedResourceType) && isDefined(linkedResourceId)
