@@ -4,7 +4,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
@@ -110,11 +110,19 @@ function CredentialForm({
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
 
-  const providerCode = useFormMethods.watch('provider')?.value
-  const { data: credentialSettings } = useCredentialSettings({
-    environmentId,
-    provider: providerCode,
+  // 'useWatch' ensures the component re-renders immediately upon provider selection,
+  // bypassing the 'onBlur' delay to trigger 'useCredentialSettings' without waiting
+  // for field focus loss, which prevents the "missing inputs" issue in the next step.
+  const { provider } = useWatch<MutateCredentialFormData>({
+    control: useFormMethods.control,
   })
+  const providerCode = provider?.value
+
+  const { data: credentialSettings, isLoading: isLoadingCredentialSettings } =
+    useCredentialSettings({
+      environmentId,
+      provider: providerCode,
+    })
   const credentialFields =
     credentialSettings?.settings.input_settings.map(({ name }) => name) ?? []
 
@@ -158,10 +166,6 @@ function CredentialForm({
     }
   }, [
     credential,
-    isEditRoute,
-    providerParam,
-    providerOptions,
-    useFormMethods,
   ])
 
   if (isLoading) {
@@ -183,9 +187,14 @@ function CredentialForm({
           selectedValue={providerCode}
         />
       ),
-      validateFields: [
-        'provider',
-      ],
+      // Skip 'provider' validation in edit mode to avoid react-hook-form errors for the
+      // disabled and read-only field, as the provider is already fixed and doesn't
+      // require further validation.
+      validateFields: isEditRoute
+        ? []
+        : [
+            'provider',
+          ],
     },
     isSourceCredential
       ? {
@@ -197,6 +206,10 @@ function CredentialForm({
           label: 'Configuration',
           component: (
             <CredentialStep
+              // Force component re-mount using 'providerCode' as a key to ensure a full refresh
+              // of dynamic fields when the provider changes, avoiding stale states and ensuring
+              // the configuration step is properly re-initialized.
+              key={providerCode}
               credential={credential}
               settings={credentialSettings?.settings.input_settings ?? []}
             />
@@ -225,10 +238,19 @@ function CredentialForm({
   const onSubmit: SubmitHandler<MutateCredentialFormData> = async (data) => {
     if (!isDefined(environmentId)) return
 
-    if (data.provider_type === 'source_provider') {
+    const { provider_type, provider, name, ...credentialData } =
+      data as typeof data & SdkModels.CredentialInputSettings['credential']
+
+    // Safely resolve provider details using fallback from the existing 'credential' data
+    // to prevent 'undefined' property errors during submission when fields are disabled
+    // or missing from the form context.
+    const providerCode = provider?.value ?? credential?.provider.code
+    const providerType = provider_type ?? credential?.provider_type
+
+    if (providerType === 'source_provider') {
       const credentialSettings = await fetchCredentialSettings(
         environmentId,
-        data.provider.value
+        providerCode
       )
       const { connect_url } = credentialSettings.data.settings
       if (!isDefined(connect_url)) return
@@ -243,9 +265,6 @@ function CredentialForm({
       return
     }
 
-    const { provider_type, provider, name, ...credentialData } =
-      data as typeof data & SdkModels.CredentialInputSettings['credential']
-
     const mutate = isEditRoute ? update : create
 
     mutate(
@@ -254,9 +273,11 @@ function CredentialForm({
         environmentId,
         active: true,
         name,
+        // SDK requires strict enums for provider_type and provider_code during creation/update,
+        // but generic models return these as strings. See: https://linear.app/devopness/issue/DVN-16638
         // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
-        provider_type,
-        provider_code: provider.value,
+        provider_type: providerType,
+        provider_code: providerCode,
         settings: {
           credential: credentialData,
         },
@@ -265,7 +286,7 @@ function CredentialForm({
         Analytics.trackActionEvent('Resource Operation', {
           operation: isEditRoute ? 'update' : 'create',
           name: 'credential',
-          provider_name: data.provider.value,
+          provider_name: providerCode,
           id: data.name,
         })
         triggerNotification({

@@ -144,7 +144,17 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
   // data and cannot be validated at the type level
   const genericFormMethods = formMethods as unknown as UseFormMethods
 
-  const { provider } = useFormValues<ProviderStepFormData>()
+  const { provider: providerDataFromForm } =
+    useFormValues<ProviderStepFormData>()
+  // Prioritize the credential prop as the source of truth for provider labels in edit mode
+  // to avoid UI flickers or 'undefined' values while form state is synchronizing.
+  const provider = credential
+    ? {
+        value: credential.provider.code,
+        label: credential.provider.code_human_readable,
+      }
+    : providerDataFromForm
+
   const [
     showSettingsEditWarningMessage,
     setShowSettingsEditWarningMessage,
@@ -254,17 +264,16 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       </ConditionalComponent>
 
       {/*
-        Name input field for the credential.
-        - Uses key={defaultCredentialName} to force re-render when provider changes
-        - This ensures the default name updates in the UI when switching providers
-        - For existing credentials (editing mode), keeps the original name
+        Use a stable key (edit-{id}) for the name input in edit mode to prevent React from 
+        re-mounting the component and losing user focus or input state when neighboring
+        fields are updated.
       */}
       <Input
         labelProps={{
           value: 'Name',
           helpValue: 'A name to easily identify your credential',
         }}
-        key={defaultCredentialName}
+        key={credential ? `edit-${credential.id}` : defaultCredentialName}
         name="name"
         type="text"
         autoComplete="off"
