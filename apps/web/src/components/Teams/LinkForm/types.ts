@@ -151,10 +151,10 @@ export function getSubtitleForContext(
 ): string {
   if (context === 'RESOURCE_TO_TEAM') {
     return resourceLevel === 'PROJECT'
-      ? 'Select a team and role to grant access to this project'
-      : 'Select a team and role to grant access to this environment'
+      ? 'Select a team and role to grant access to this project. The role defines what permissions team members will have.'
+      : 'Select a team and role to grant access to this environment. The role defines what permissions team members will have.'
   }
   return resourceLevel === 'PROJECT'
-    ? 'Select a project and role to grant this team access'
-    : 'Select an environment and role to grant this team access'
+    ? 'Select a project and role to grant this team access. The role defines what permissions team members will have in the selected project.'
+    : 'Select an environment and role to grant this team access. The role defines what permissions team members will have in the selected environment.'
 }

@@ -95,7 +95,7 @@ function FormStep({ showOrganizationSelector = true }: FormStepProps) {
         <>
           <Label
             value="Organization"
-            helpValue="The organization that will own this project."
+            helpValue="Select which organization will own and manage this project. All team members with access to this organization can be granted roles in this project."
           />
           <Controller
             control={control}
@@ -120,7 +120,7 @@ function FormStep({ showOrganizationSelector = true }: FormStepProps) {
 
       <Label
         value="Name"
-        helpValue="The name of your project."
+        helpValue="A descriptive name that identifies this project. Examples: 'E-commerce Platform', 'Mobile Backend API', 'Marketing Website', 'Data Pipeline', 'Internal Tools'."
       />
       <Input
         key="project_name"

@@ -41,7 +41,10 @@ function DetailsStep() {
     <>
       <Header />
 
-      <Label value="Invitation type" />
+      <Label
+        value="Invitation type"
+        helpValue="'Public' creates a shareable link anyone can use. 'Restricted' sends a private email to a specific person."
+      />
       <Controller
         control={control}
         name="type"
@@ -72,7 +75,10 @@ function DetailsStep() {
 
       {isPrivate && (
         <>
-          <Label value="Email" />
+          <Label
+            value="Email"
+            helpValue="The email address of the person to invite. Example: developer@company.com"
+          />
           <Input
             name="email"
             type="email"

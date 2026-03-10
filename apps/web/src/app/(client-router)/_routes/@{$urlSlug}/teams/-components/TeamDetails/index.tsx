@@ -1,10 +1,10 @@
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor, Tabs } from '@devopness/ui-react'
-import NavigationLink from 'src/components/NavigationLink'
+import { Tabs } from '@devopness/ui-react'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMemberships } from 'src/services/hooks/teams/teamMembershipList'
@@ -42,45 +42,17 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
 
     const organizationRole: Details['items'][0] = isDefined(membership)
       ? {
-          label: 'Role',
+          label: 'Organization role',
           isResourceUrl: true,
-          tooltip: `The organization ${label.role} grants permissions for organization-wide actions`,
+          tooltip: `The ${label.organization} ${label.role} assigned to this ${label.team} that grants permissions for organization level actions, such as add a project, create a new team, edit an organization role, etc.`,
           value: membership.role?.name,
           url: `/@${urlSlug}/roles/${membership.role?.id}`,
         }
       : {
-          label: 'Role',
-          value: (
-            <NavigationLink
-              to={`/@${urlSlug}/teams/${teamId}/edit`}
-              style={{
-                display: 'block',
-                marginRight: 'auto',
-              }}
-              hideUnderline
-              hideUnderlineOnHover
-            >
-              <Button
-                noMargin
-                noPadding
-                typeSize="medium"
-                buttonType="borderless"
-                color={getColor('purple.800')}
-                style={{
-                  alignItems: 'start',
-                  fontWeight: 500,
-                  height: 'auto',
-                }}
-                noPointerEvents
-              >
-                Edit team to assign a role
-              </Button>
-            </NavigationLink>
-          ),
+          label: 'Organization role',
+          value: EMPTY_CONTENT,
           tooltip: {
-            value: `This ${label.team} DOES NOT have an organization ${label.role}.
-               Without a ${label.role}, ${label.team} members cannot perform organization-wide actions.
-               Click \`EDIT TEAM\` to assign a ${label.role}.`,
+            value: `This ${label.team} does not have an ${label.organization} ${label.role}. Without an ${label.organization} ${label.role}, ${label.team} members cannot perform organization level actions.`,
           },
         }
 

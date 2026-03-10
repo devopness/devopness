@@ -171,10 +171,8 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
   return (
     <StyledWrapper width="25rem">
       <Text
-        title={`Access permissions for ${label.members} of this ${label.role}`}
-        subTitle={`
-          Check which operations will be allowed on each resource in an ${label.environment}.
-        `}
+        title={`Access permissions for ${label.team} ${label.members} of this ${label.role}`}
+        subTitle="Select which operations will be allowed on each resource type. Combine permissions to create the exact access level you need."
       />
       <TableWrapper
         loadingTableCells={LOADING_TABLE_SCHEMA}

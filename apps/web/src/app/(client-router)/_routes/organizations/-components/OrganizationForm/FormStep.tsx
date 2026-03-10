@@ -22,10 +22,10 @@ function FormStep(props: FormStepProps) {
 
   return (
     <>
-      <FormHeader />
+      <FormHeader mode={mode} />
       <Label
         value="Name"
-        helpValue={`A unique name for this organization.`}
+        helpValue={`The display name for your organization. Examples: "Acme Corp", "Engineering Team", "Startup Inc", "DevOps Agency".`}
       />
       <Input
         key="organization_name"
@@ -47,7 +47,7 @@ function FormStep(props: FormStepProps) {
         <>
           <Label
             value="URL Slug"
-            helpValue="The URL-friendly identifier for your organization. Must contain only letters, numbers, and hyphens, and cannot have consecutive or leading/trailing hyphens."
+            helpValue="Your organization's unique identifier in URLs (e.g., devopness.com/@acme-corp). This slug will appear in all links to your projects, teams, and roles. Must contain only letters, numbers, and hyphens. Examples: 'acme-corp', 'my-startup', 'dev-team'."
           />
           <Input
             key="organization_url_slug"

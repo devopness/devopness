@@ -220,7 +220,12 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
   const steppers: StepperDataProps<FormData>[] = [
     {
       label: 'Details',
-      component: <DetailsStep role={role} />,
+      component: (
+        <DetailsStep
+          role={role}
+          mode={mode}
+        />
+      ),
       validateFields: [
         'name',
         'description',

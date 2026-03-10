@@ -111,11 +111,11 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
   const [
     shouldEnableRoleEdit,
     setShouldEnableRoleEdit,
-  ] = useState(false)
+  ] = useState(mode === 'add')
 
   // Handle role-id query parameter when returning from role creation
   useEffect(() => {
-    if (!isEditRoute || isLoadingRoles) return
+    if (isLoadingRoles) return
 
     const searchParams = queryString.parse(window.location.search)
     const roleIdFromQuery = searchParams['role-id']
@@ -142,7 +142,6 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
       mutateRoles()
     }
   }, [
-    isEditRoute,
     isLoadingRoles,
     roleOptions,
     useFormMethods,
@@ -220,12 +219,30 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
       return
     }
 
+    // Add mode: create team then optionally link role
+    const roleValue = formData.role?.value
+    const roleId = typeof roleValue === 'number' ? roleValue : undefined
+
     create(
       {
         name: formData.name,
         organizationId: urlSlug,
       },
-      (response) => handleSuccessNavigation(response.data.id),
+      (response) => {
+        const newTeamId = response.data.id
+
+        // Link role if selected
+        if (isDefined(roleId)) {
+          link(
+            { organizationId: urlSlug, teamId: newTeamId, roleId },
+            () => handleSuccessNavigation(newTeamId),
+            setFormError
+          )
+          return
+        }
+
+        handleSuccessNavigation(newTeamId)
+      },
       setFormError
     )
   }
@@ -245,8 +262,8 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
   }
 
   const isLoading =
-    isEditRoute &&
-    (isLoadingTeam || isLoadingOrganizationMemberships || isLoadingRoles)
+    isLoadingRoles ||
+    (isEditRoute && (isLoadingTeam || isLoadingOrganizationMemberships))
 
   if (isLoading) {
     return (
@@ -267,7 +284,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
           roleOptions={roleOptions}
           currentRoleId={currentRole?.id}
           isLoadingRoles={isLoadingRoles}
-          isEditMode={isEditRoute}
+          mode={mode}
           shouldEnableRoleEdit={shouldEnableRoleEdit}
         />
       ),
@@ -275,20 +292,16 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
         'name',
       ],
     },
-    ...(isEditRoute
-      ? [
-          {
-            label: 'Review',
-            component: (
-              <ReviewStep
-                teamName={team?.name}
-                roles={roles}
-              />
-            ),
-            validateFields: [],
-          } as StepperDataProps<TeamFormData>,
-        ]
-      : []),
+    {
+      label: 'Review',
+      component: (
+        <ReviewStep
+          teamName={team?.name}
+          roles={roles}
+        />
+      ),
+      validateFields: [],
+    },
   ]
 
   return (

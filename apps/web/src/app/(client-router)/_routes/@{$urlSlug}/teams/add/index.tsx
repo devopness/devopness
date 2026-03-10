@@ -8,9 +8,9 @@ import { TeamForm } from '../-components/TeamForm'
 const headMetadata = {
   meta: [
     {
-      title: 'Team Add - Devopness',
+      title: 'Add Team - Devopness',
       name: 'description',
-      content: 'Add a new team to this organization.',
+      content: 'Create a team to group team members with shared access needs.',
     },
   ],
 }

@@ -1,6 +1,7 @@
 import { Label } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import Select from 'src/components/Forms/Select'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 
 interface RoleSelectorProps {
   roleOptions: Array<{
@@ -18,7 +19,10 @@ function RoleSelector({ roleOptions, isLoading }: RoleSelectorProps) {
 
   return (
     <>
-      <Label value="Role" />
+      <Label
+        value="Role"
+        helpValue="Define what permissions the team will have. Examples: 'Project Admin' for full control, 'Developer' for deployment access, 'Read-Only Viewer' for monitoring only."
+      />
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (

@@ -44,23 +44,18 @@ function DetailsStep({ environment }: DetailsStepProps) {
   return (
     <>
       <Text
-        title={`
-          Ease your ${label.project} management by gathering its
-          resources by ${label.environments}
-        `}
-        subTitle={`
-          With Devopness, you can organize ${label.project} resources
-          by as many ${label.environments} as you wish, possibiliting a
-          reduction of mean time to repair and better organizational
-          control and migration.
-        `}
+        title="Create an environment"
+        subTitle={`In Devopness, environments are where your resources actually live. Within a project, you can create multiple environments like Production, Staging, and Development. Each environment contains its own applications, servers, databases, credentials, and other infrastructure resources.`}
       />
 
       <Illustration>
         <Img src={environmentImage} />
       </Illustration>
 
-      <Label value="Name" />
+      <Label
+        value="Name"
+        helpValue="A name that identifies this environment. Examples: 'Production', 'Staging', 'Development', 'QA', 'Demo'."
+      />
       <Input
         type="text"
         name="name"
@@ -74,11 +69,7 @@ function DetailsStep({ environment }: DetailsStepProps) {
 
       <Label
         value="Type"
-        helpValue={`
-          The ${label.environment} type doesn't apply any changes
-          in your configuration, it's just a tag that will help
-          in organizing
-        `}
+        helpValue="An organizational tag to identify the environment's purpose and risk level. This is a visual label—it doesn't change technical configuration but helps prevent mistakes like deploying to the wrong environment."
       />
       <Controller
         control={control}
@@ -109,6 +100,7 @@ function DetailsStep({ environment }: DetailsStepProps) {
       <Label
         value="Description"
         isOptional
+        helpValue="Optional notes about this environment. Examples: 'Customer-facing production with auto-scaling', 'Staging for QA testing', 'Development for sprint 23'."
       />
       <TextArea
         type="text"

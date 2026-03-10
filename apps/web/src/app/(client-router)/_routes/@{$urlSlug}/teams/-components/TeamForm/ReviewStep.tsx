@@ -71,7 +71,7 @@ function ReviewStep({ teamName, roles }: ReviewStepProps) {
       <ConditionalComponent condition={!!selectedRole}>
         <ReviewBoxComponent type="default">
           <ReviewContentComponent
-            content={`${label.role}: ${selectedRole?.name || EMPTY_CONTENT}`}
+            content={`Organization Role: ${selectedRole?.name || EMPTY_CONTENT}`}
             icon={resourceTypeToIcon.role}
             iconColor={getColor('slate.400')}
           />
@@ -140,7 +140,7 @@ function ReviewStep({ teamName, roles }: ReviewStepProps) {
       <ConditionalComponent condition={!selectedRole}>
         <ReviewBoxComponent type="default">
           <ReviewContentComponent
-            content={`${label.role}: No role assigned`}
+            content={`Organization Role: ${EMPTY_CONTENT}`}
             icon={resourceTypeToIcon.role}
             iconColor={getColor('slate.400')}
           />

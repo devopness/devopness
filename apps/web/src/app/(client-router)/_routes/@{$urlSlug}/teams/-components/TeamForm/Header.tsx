@@ -1,12 +1,16 @@
-import { Container, Text } from 'src/components/Forms'
+import { Text } from 'src/components/Forms'
 
-function Header() {
+interface HeaderProps {
+  mode: 'add' | 'edit'
+}
+
+function Header({ mode }: HeaderProps) {
+  const isAddMode = mode === 'add'
+
   return (
     <Text
-      title="Manage your resources with teams"
-      subTitle={`In Devopness, a team groups members, roles, and permissions to manage
-                   Organization, Project, and Environment resources. It enables structured collaboration,
-                   centralized access control, and clear ownership across your infrastructure.`}
+      title={isAddMode ? 'Create a team' : 'Edit team'}
+      subTitle="In Devopness, teams enable collaboration within your organization. Teams can be granted access to specific projects or environments with different permission levels through roles."
     />
   )
 }

@@ -28,7 +28,7 @@ interface DetailsStepProps {
   }>
   currentRoleId?: number
   isLoadingRoles: boolean
-  isEditMode: boolean
+  mode: 'add' | 'edit'
   shouldEnableRoleEdit: boolean
 }
 
@@ -39,11 +39,13 @@ function DetailsStep({
   roleOptions,
   currentRoleId,
   isLoadingRoles,
-  isEditMode,
+  mode,
   shouldEnableRoleEdit,
 }: DetailsStepProps) {
   const { register, errors, control, formState } = useFormContext()
   const formValues = useFormValues<TeamFormData>()
+
+  const isEditMode = mode === 'edit'
 
   const [
     isRoleEditReadOnly,
@@ -56,9 +58,13 @@ function DetailsStep({
   ] = useState(false)
 
   // Handle "Add role" option selected
-  if (isEditMode && formValues.role?.value === 'add-new-role') {
+  if (formValues.role?.value === 'add-new-role') {
+    const returnPath = isEditMode
+      ? `/@${urlSlug}/teams/${teamId}/edit`
+      : `/@${urlSlug}/teams/add`
+
     const queryParams = queryString.stringify({
-      returnTo: `/@${urlSlug}/teams/${teamId}/edit`,
+      returnTo: returnPath,
     })
 
     return <Redirect to={`/@${urlSlug}/roles/add?${queryParams}`} />
@@ -66,11 +72,11 @@ function DetailsStep({
 
   return (
     <>
-      <Header />
+      <Header mode={mode} />
 
       <Label
         value="Name"
-        helpValue={`The name of your team.`}
+        helpValue="A name that identifies this team. Examples: 'Backend Developers', 'DevOps Engineers', 'QA Team', 'Frontend Team', 'Security Team'."
       />
       <Input
         key="team_name"
@@ -84,82 +90,74 @@ function DetailsStep({
         })}
       />
 
-      {isEditMode && (
-        <>
-          <Label
-            key="role_label"
-            value="Role"
-            isOptional
-            helpValue={`The organization ${label.role} grants permissions for organization-wide actions`}
-          />
-          <div
+      <Label
+        key="role_label"
+        value="Organization role"
+        isOptional
+        helpValue="Grants organization-level permissions to all team members. Examples: 'Organization Admin' can create projects and manage teams, 'Organization Member' can only view projects, 'Billing Manager' can manage subscriptions."
+      />
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.625rem',
+        }}
+      >
+        <Controller
+          control={control}
+          render={({ ref, ...controllerProps }) => (
+            <Select<number | string>
+              isClearable={!isRoleEditReadOnly}
+              inputref={ref}
+              options={roleOptions}
+              error={formState.errors?.role}
+              isLoading={isLoadingRoles}
+              readOnly={isRoleEditReadOnly}
+              shouldAutoSelectSingleOption={false}
+              {...controllerProps}
+            />
+          )}
+          key="role"
+          name="role"
+          defaultValue={
+            currentRoleId
+              ? (roleOptions.find((r) => r.value === currentRoleId) ?? null)
+              : null
+          }
+        />
+        <ConditionalComponent condition={isDefined(team)}>
+          <Button
+            type="button"
             style={{
-              display: 'flex',
-              gap: '0.625rem',
+              borderColor: getColor('slate.300'),
+              backgroundColor: getColor('gray.200'),
+            }}
+            buttonType="outlinedAuxiliary"
+            onClick={() => {
+              setIsRoleEditReadOnly((enabled) => !enabled)
+              setShowRoleEditWarningMessage((enabled) => !enabled)
             }}
           >
-            <Controller
-              control={control}
-              render={({ ref, ...controllerProps }) => (
-                <Select<number | string>
-                  isClearable={!isRoleEditReadOnly}
-                  inputref={ref}
-                  options={roleOptions}
-                  error={formState.errors?.role}
-                  isLoading={isLoadingRoles}
-                  readOnly={isRoleEditReadOnly}
-                  shouldAutoSelectSingleOption={false}
-                  {...controllerProps}
-                />
-              )}
-              key="role"
-              name="role"
-              defaultValue={
-                currentRoleId
-                  ? (roleOptions.find((r) => r.value === currentRoleId) ?? null)
-                  : null
-              }
-            />
-            <ConditionalComponent condition={isDefined(team)}>
-              <Button
-                type="button"
-                style={{
-                  borderColor: getColor('slate.300'),
-                  backgroundColor: getColor('gray.200'),
-                }}
-                buttonType="outlinedAuxiliary"
-                onClick={() => {
-                  setIsRoleEditReadOnly((enabled) => !enabled)
-                  setShowRoleEditWarningMessage((enabled) => !enabled)
-                }}
-              >
-                {iconLoader('edit', 18, getColor('slate.400'))}
-              </Button>
-            </ConditionalComponent>
-          </div>
+            {iconLoader('edit', 18, getColor('slate.400'))}
+          </Button>
+        </ConditionalComponent>
+      </div>
 
-          <ConditionalComponent condition={showRoleEditWarningMessage}>
-            <div
-              style={{
-                paddingTop: '1rem',
-              }}
-            >
-              <ReviewContentComponent
-                icon="cloudWarning"
-                iconColor={getColor('amber.500')}
-                backgroundColor={getColor('amber.150')}
-                noPrefixMargin
-                prefix="WARNING:"
-                content={`
-                  After changing the organization ${label.role}, ${label.team} members will have
-                  different permissions for organization-wide actions. This does not affect ${label.roles}
-                  assigned when the ${label.team} is linked to ${label.projects} or ${label.environments}.
-                `}
-              />
-            </div>
-          </ConditionalComponent>
-        </>
-      )}
+      <ConditionalComponent condition={showRoleEditWarningMessage}>
+        <div
+          style={{
+            paddingTop: '1rem',
+          }}
+        >
+          <ReviewContentComponent
+            icon="cloudWarning"
+            iconColor={getColor('amber.500')}
+            backgroundColor={getColor('amber.150')}
+            noPrefixMargin
+            prefix="WARNING: "
+            content={`Changing the ${label.organization} ${label.role} will affect ${label.team} members permissions at organization level.`}
+          />
+        </div>
+      </ConditionalComponent>
     </>
   )
 }

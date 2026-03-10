@@ -2,7 +2,6 @@ import React from 'react'
 import { Input, Label } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import { Text, TextArea } from 'src/components/Forms'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useRole from 'src/services/hooks/role'
 
 type DetailsStepFormData = {
@@ -12,22 +11,24 @@ type DetailsStepFormData = {
 
 interface DetailsStepProps {
   role: ReturnType<typeof useRole>['data']
+  mode: 'add' | 'edit'
 }
 
-function DetailsStep({ role }: DetailsStepProps) {
+function DetailsStep({ role, mode }: DetailsStepProps) {
   const { register, formState } = useFormContext<DetailsStepFormData>()
+  const isAddMode = mode === 'add'
 
   return (
     <>
       <Text
-        title={`Edit ${label.roles} and access permissions to your ${label.project}`}
-        subTitle={`
-          ${label.roles} allow you to link to ${label.teams} in your ${label.project}, access
-          specific operations that can be performed within an ${label.environment}.
-        `}
+        title={isAddMode ? 'Create a role' : 'Edit role'}
+        subTitle="In Devopness, roles define permissions that control what actions team members can perform. Roles are used to link teams to organizations, projects, or environments with specific access levels."
       />
 
-      <Label value="Name" />
+      <Label
+        value="Name"
+        helpValue="A name that describes this role's purpose. Examples: 'Project Admin', 'Developer', 'Read-Only Viewer', 'Database Manager', 'DevOps Engineer'."
+      />
       <Input
         type="text"
         key="name"
@@ -37,11 +38,13 @@ function DetailsStep({ role }: DetailsStepProps) {
           required: true,
         })}
         defaultValue={role?.name}
+        placeholder="Project Admin"
       />
 
       <Label
         value="Description"
         isOptional
+        helpValue="Explain what this role can do. Examples: 'Can deploy applications and manage environments', 'Read-only access for monitoring', 'Full database configuration access'."
       />
       <TextArea
         type="text"
@@ -50,6 +53,7 @@ function DetailsStep({ role }: DetailsStepProps) {
         error={formState.errors?.description}
         inputref={register()}
         defaultValue={role?.description}
+        placeholder="Can deploy applications and manage environment settings"
       />
     </>
   )
