@@ -32,7 +32,7 @@ function CrumbImage({
 }: CrumbImageProps) {
   return animationHideAndResizeImage ? (
     <Tooltip
-      title="All projects"
+      title="All organizations"
       placement="bottom-end"
     >
       <Container

@@ -8,6 +8,7 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
 import type { RenderedCrumbProps } from '..'
+import { getTooltipTitle } from './getTooltipTitle'
 import {
   Container,
   ContentBadge,
@@ -157,27 +158,6 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
     },
   }
 
-  const tooltipLabel = [
-    (label: string) =>
-      `${label === 'Projects' ? 'All projects' : `Project owner: ${label}`}`,
-    (label: string) => `Project: ${label}`,
-    (label: string) => {
-      switch (label) {
-        case 'Environments':
-          return 'Project: All environments'
-        case 'Teams':
-          return 'Project: All teams'
-        case 'Roles':
-          return 'Project: All roles'
-        default:
-          return `Project environment: ${label}`
-      }
-    },
-    (label: string) => `Environment resource: ${label || 'All environments'}`,
-  ]
-
-  const getTooltipTitle = tooltipLabel[index - 1]
-
   return (
     <Container
       $last={totalCrumbs === index + 1 && isPresent}
@@ -193,7 +173,11 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
       <Wrapper>
         <NodeContentContainer>
           <Tooltip
-            title={getTooltipTitle && getTooltipTitle(crumb?.label || '')}
+            title={getTooltipTitle(
+              crumb?.label || '',
+              index,
+              window.location.pathname
+            )}
           >
             <NodeContent
               id="node-content"
