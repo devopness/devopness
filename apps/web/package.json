@@ -50,7 +50,7 @@
     "cron-validate": "^1.5.3",
     "cronstrue": "^3.13.0",
     "dotenv-cli": "^11.0.0",
-    "framer-motion": "^12.34.5",
+    "framer-motion": "^12.35.2",
     "ip-bigint": "^8.2.10",
     "is-cidr": "^6.0.3",
     "lodash": "^4.17.23",
