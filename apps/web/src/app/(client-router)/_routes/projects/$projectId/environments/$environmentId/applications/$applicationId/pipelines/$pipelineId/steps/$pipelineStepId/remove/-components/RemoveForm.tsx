@@ -1,149 +1,82 @@
-import { useCallback, useState } from 'react'
-import type { SdkExceptions } from '@devopness/sdk-js'
-import { useNavigate } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { ConfirmationStep } from 'src/components/Resources/Remove/ConfirmationStep'
-import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { useNotifications } from 'src/hooks/notification'
+import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
-import { isValidAction } from 'src/utils/type-guards'
+import int from 'src/utils/int'
 
 interface PipelineStepRemoveFormProps {
-  projectId: number
-  environmentId: number
-  pipelineDetailsUrl: string
-  pipelineId: number
-  pipelineStepId: number
+  projectId: string | number
+  environmentId: string | number
+  applicationId: string | number
+  pipelineId: string | number
+  pipelineStepId: string | number
 }
 
 function PipelineStepRemoveForm({
   projectId,
   environmentId,
-  pipelineDetailsUrl,
+  applicationId,
   pipelineId,
   pipelineStepId,
 }: PipelineStepRemoveFormProps) {
-  const navigate = useNavigate()
-  const useFormMethods = useForm({
-    defaultValues: {
-      confirmCheckbox: false,
-      resourceName: '',
-    },
-    mode: 'onSubmit',
-  })
-  const { triggerNotification } = useNotifications()
-  const [
-    error,
-    setError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-
+  const pipelineResourceId = int(pipelineId)
+  const pipelineStepResourceId = int(pipelineStepId)
   const {
     data: pipelineStep,
+    error,
+    isError,
     isLoading,
+    isValidating,
     remove,
     isSubmitting,
   } = usePipelineStep({
-    pipelineId: pipelineId,
-    stepId: pipelineStepId,
+    pipelineId: pipelineResourceId,
+    stepId: pipelineStepResourceId,
   })
 
-  const onSubmit = useCallback(() => {
-    const onSuccess = (response: any) => {
-      triggerNotification({
-        resourceType: 'step',
-        operation: 'remove',
-      })
-
-      const actionId = response?.actionId
-      if (isValidAction(actionId)) {
-        navigate({
-          to: `/actions/${String(actionId)}` as any,
-        })
-      } else {
-        navigate({
-          to: pipelineDetailsUrl,
-          hash: 'steps',
-        })
-      }
-    }
-
-    const onError = (response: SdkExceptions.ErrorResponseData) => {
-      setError(response)
-    }
-
-    if (!remove) return
-
-    remove(
-      {
-        resourceId: pipelineStepId,
+  const pipelineStepResourceContext = {
+    data: pipelineStep,
+    error,
+    isError,
+    isLoading,
+    isSubmitting,
+    isValidating,
+    remove: (
+      _payload: {
+        resourceId?: string | number
+        teamInvitationId?: string | number
+        subResourceId?: string | number
+        destroyServerDisk?: boolean
       },
-      onSuccess,
-      onError
-    )
-  }, [
-    remove,
-    pipelineStepId,
-    pipelineDetailsUrl,
-    navigate,
-    triggerNotification,
-  ])
-
-  const onCancel = useCallback(() => {
-    navigate({
-      to: `${pipelineDetailsUrl}/steps/${pipelineStepId}`,
-    })
-  }, [
-    navigate,
-    pipelineDetailsUrl,
-    pipelineStepId,
-  ])
-
-  const steppers: StepperDataProps<any>[] = [
-    {
-      label: 'Confirmation',
-      component: (
-        <ConfirmationStep
-          cspName=""
-          resource={{
-            id: pipelineStepId,
-            name: pipelineStep?.name ?? label.step,
-            type: 'steps',
-            humanReadableType: label.step,
-            baseUrl: `/projects/${projectId}/environments/${environmentId}`,
-          }}
-          isDeleteOperation={false}
-        />
-      ),
-      validateFields: [
-        'confirmCheckbox',
-        'resourceName',
-      ],
+      onSuccess: (response: unknown) => void,
+      onError?: (response: unknown) => void
+    ) => {
+      const resolvedResourceId =
+        int(_payload.resourceId) ?? pipelineStepResourceId
+      if (resolvedResourceId === undefined) return
+      remove(
+        {
+          resourceId: resolvedResourceId,
+        },
+        onSuccess,
+        onError
+      )
     },
-  ]
-
-  if (isLoading) {
-    return (
-      <Container>
-        <Loading />
-      </Container>
-    )
   }
 
   return (
-    <Container noTopMargin>
-      <FormProvider {...useFormMethods}>
-        <Steppers
-          useFormMethods={useFormMethods}
-          steppersData={steppers}
-          onSubmit={onSubmit}
-          onCancel={onCancel}
-          submitting={isSubmitting}
-          error={error}
-        />
-      </FormProvider>
-    </Container>
+    <RemoveResourceForm
+      collection="steps"
+      collectionId={pipelineStepId}
+      resourceContext={pipelineStepResourceContext}
+      cancelRedirect={`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/pipelines/${pipelineId}/steps/${pipelineStepId}`}
+      fallbackRedirect={`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/pipelines/${pipelineId}#steps`}
+      resourceBaseUrl={`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/pipelines/${pipelineId}`}
+      notificationResourceType="step"
+      confirmationStepConfig={{
+        confirmationActionVerb: 'remove',
+        confirmationActionNoun: 'removal',
+        confirmationFieldName: 'resourceName',
+      }}
+    />
   )
 }
 

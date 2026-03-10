@@ -26,7 +26,7 @@ export const Route = createFileRoute(
       <PipelineStepRemoveForm
         projectId={projectId}
         environmentId={environmentId}
-        pipelineDetailsUrl={`/projects/${projectId}/environments/${environmentId}/applications/${applicationId}/pipelines/${pipelineId}`}
+        applicationId={applicationId}
         pipelineId={pipelineId}
         pipelineStepId={pipelineStepId}
       />

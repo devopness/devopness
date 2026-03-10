@@ -91,11 +91,33 @@ export const useProjectAPIToken = (
   }
 
   /**
-   * This function is added here to fulfill the type requirements of type (ResourceHook) on `useResource` hook.
+   * This function is used by the shared remove flow wrapper for project API token
+   * revoke screens (via `RemoveResourceContent`) and performs the same destructive
+   * action as `revoke`.
    *
    * @see useResource implementation: `src/hooks/useResource.ts:57`
    */
-  const remove = () => {}
+  const remove = async (
+    data: {
+      resourceId: string | number
+    },
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (error: SdkExceptions.ErrorResponseData) => void
+  ) => {
+    const { resourceId: projectTokenId } = data
+
+    if (!isDefined(projectId) || !isDefined(projectTokenId)) return
+
+    apiMutate(
+      () =>
+        devopnessApi.apiTokens.revokeProjectApiToken(
+          projectId,
+          String(projectTokenId)
+        ),
+      callbackSuccess,
+      callbackError
+    )
+  }
 
   return {
     isError: !!error,

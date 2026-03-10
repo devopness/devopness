@@ -1,94 +1,30 @@
-import { useState } from 'react'
-import type { SdkExceptions } from '@devopness/sdk-js'
-import { getColor } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import { useNotifications } from 'src/hooks/notification'
+import { useParams } from '@tanstack/react-router'
+import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
 import { useUserToken } from 'src/services/hooks/user'
-
-import { FormStep } from './FormStep'
-
-interface TokenFormProps {
-  name: string
-}
 
 function RevokeTokenForm() {
   const { personalAccessTokenId } = useParams({
     from: '/profile/personal-access-tokens/$personalAccessTokenId/revoke/',
   })
-
-  const { triggerNotification } = useNotifications()
-  const navigate = useNavigate()
-
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-
-  const useFormMethods = useForm<TokenFormProps>({
-    mode: 'onChange',
-    reValidateMode: 'onChange',
-  })
-
-  const {
-    data: token,
-    revoke,
-    isMutating: submitting,
-  } = useUserToken(personalAccessTokenId)
-
-  const onSubmit = () => {
-    const onSuccess: Parameters<typeof revoke>[0] = () => {
-      triggerNotification({
-        resourceType: 'personal-access-token',
-        operation: 'revoke',
-      })
-
-      navigateToTokens()
-    }
-
-    const onError: Parameters<typeof revoke>[1] = (err) => {
-      setFormError(err)
-    }
-
-    revoke(onSuccess, onError)
-  }
-
-  const navigateToTokens = () => {
-    navigate({ to: '/profile/personal-access-tokens' })
-  }
-
-  const steppers: StepperDataProps<TokenFormProps>[] = [
-    {
-      label: 'Token',
-      component: <FormStep name={token?.name as string} />,
-      validateFields: [
-        'name',
-      ],
-    },
-  ]
+  const personalAccessToken = useUserToken(personalAccessTokenId)
 
   return (
-    <Container noTopMargin>
-      <FormProvider {...useFormMethods}>
-        <Steppers<TokenFormProps>
-          useFormMethods={useFormMethods}
-          steppersData={steppers}
-          onSubmit={onSubmit}
-          onCancel={navigateToTokens}
-          submitting={submitting}
-          error={formError}
-          confirmButton={{
-            value: 'Revoke Token',
-            backgroundColor: getColor('red.500'),
-            borderColor: getColor('red.500'),
-          }}
-        />
-      </FormProvider>
-    </Container>
+    <RemoveResourceForm
+      collection="personal-access-tokens"
+      collectionId={personalAccessTokenId}
+      cancelRedirect="/profile/personal-access-tokens"
+      fallbackRedirect="/profile/personal-access-tokens"
+      resourceContext={personalAccessToken}
+      confirmationStepConfig={{
+        confirmationActionVerb: 'revoke',
+        confirmationActionNoun: 'revocation',
+        confirmationFieldName: 'name',
+        customDangerMessage:
+          'Proceeding with this action will permanently revoke this token. This action CANNOT BE UNDONE!',
+      }}
+      notificationResourceType="personal-access-token"
+    />
   )
 }
 
 export { RevokeTokenForm as Revoke }
-export type { TokenFormProps }

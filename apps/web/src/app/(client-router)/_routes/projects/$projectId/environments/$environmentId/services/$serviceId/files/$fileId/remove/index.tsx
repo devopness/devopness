@@ -1,25 +1,27 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
 import LoadingForm from 'src/components/Forms/Loading'
-import { RemoveResourceContent } from 'src/components/Resources/Remove/RemoveResourceContent'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
+
+import { ServiceFileRemoveForm } from './-components/RemoveForm'
 
 export const Route = createFileRoute(
   '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/remove/'
 )({
   component: () => {
     const { isLoaded } = useAuth()
-    const { projectId, environmentId } = useParams({
+    const { projectId, environmentId, serviceId, fileId } = useParams({
       from: '/projects/$projectId/environments/$environmentId/services/$serviceId/files/$fileId/remove/',
     })
 
     if (!isLoaded) return <LoadingForm />
 
     return (
-      <RemoveResourceContent
+      <ServiceFileRemoveForm
         projectId={projectId}
-        collection="environments"
-        collectionId={environmentId}
+        environmentId={environmentId}
+        serviceId={serviceId}
+        fileId={fileId}
       />
     )
   },

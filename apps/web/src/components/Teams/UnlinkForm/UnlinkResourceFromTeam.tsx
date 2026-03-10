@@ -1,10 +1,4 @@
-import { useState } from 'react'
-import type { SdkExceptions } from '@devopness/sdk-js'
-import { useNavigate } from '@tanstack/react-router'
-import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers, Text } from 'src/components/Forms'
-import { getColor } from 'src/helpers/theme'
-import { useNotifications } from 'src/hooks/notification'
+import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
 import { useEnvironment } from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import { useTeam } from 'src/services/hooks/team'
@@ -12,12 +6,6 @@ import {
   useEnvironmentTeamMemberships,
   useProjectTeamMemberships,
 } from 'src/services/hooks/teams'
-
-import { ConfirmationStep } from './ConfirmationStep'
-
-type UnlinkFormData = {
-  teamName: string
-}
 
 interface UnlinkResourceFromTeamProps {
   resourceLevel: 'PROJECT' | 'ENVIRONMENT'
@@ -28,130 +16,106 @@ interface UnlinkResourceFromTeamProps {
 }
 
 export function UnlinkResourceFromTeam(props: UnlinkResourceFromTeamProps) {
-  const navigate = useNavigate()
-  const { triggerNotification } = useNotifications()
+  const isProjectResource = props.resourceLevel === 'PROJECT'
+  const {
+    data: team,
+    isLoading: isTeamLoading,
+    isError: isTeamError,
+    error: teamError,
+    isValidating: isTeamValidating,
+  } = useTeam(props.teamId)
 
-  const { data: team, isLoading: isTeamLoading } = useTeam(props.teamId)
+  const {
+    data: project,
+    isLoading: isProjectLoading,
+    isError: isProjectError,
+    error: projectError,
+    isValidating: isProjectValidating,
+  } = useProject(isProjectResource ? props.projectId : undefined)
 
-  const { data: project, isLoading: isProjectLoading } = useProject(
-    props.resourceLevel === 'PROJECT' ? props.projectId : undefined
-  )
-
-  const { data: environment, isLoading: isEnvironmentLoading } = useEnvironment(
-    props.resourceLevel === 'ENVIRONMENT' ? props.environmentId : undefined
-  )
+  const {
+    data: environment,
+    isLoading: isEnvironmentLoading,
+    isError: isEnvironmentError,
+    error: environmentError,
+    isValidating: isEnvironmentValidating,
+  } = useEnvironment(isProjectResource ? undefined : props.environmentId)
 
   const projectMemberships = useProjectTeamMemberships({
-    projectId: props.resourceLevel === 'PROJECT' ? props.projectId : undefined,
+    projectId: isProjectResource ? props.projectId : undefined,
   })
 
   const environmentMemberships = useEnvironmentTeamMemberships({
-    environmentId:
-      props.resourceLevel === 'ENVIRONMENT' ? props.environmentId : undefined,
+    environmentId: isProjectResource ? undefined : props.environmentId,
   })
 
-  const form = useForm<UnlinkFormData>({ mode: 'onBlur' })
-
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-
-  const navigateToSuccess = () => {
-    navigate({
-      to: '/@{$urlSlug}/teams/$teamId',
-      params: {
-        urlSlug: props.urlSlug,
-        teamId: props.teamId,
-      },
-      hash: props.resourceLevel === 'PROJECT' ? 'projects' : 'environments',
-    })
-  }
-
-  const onSubmit = () => {
-    const callbackSuccess = () => {
-      triggerNotification({
-        operation: 'unlink',
-        resourceType: props.resourceLevel.toLowerCase(),
-      })
-      navigateToSuccess()
-    }
-
-    const callbackError = (err: SdkExceptions.ApiError<unknown>) => {
-      setFormError(err.response?.data ?? null)
-    }
-
-    if (props.resourceLevel === 'PROJECT') {
-      projectMemberships.unlink(
-        { projectId: props.projectId, teamId: props.teamId },
-        callbackSuccess,
-        callbackError
-      )
-      return
-    }
-
-    environmentMemberships.unlink(
-      { environmentId: props.environmentId!, teamId: props.teamId },
-      callbackSuccess,
-      callbackError
-    )
-  }
-
+  const resourceType = isProjectResource ? 'project' : 'environment'
+  const resourceId = isProjectResource ? props.projectId : props.environmentId!
+  const resourceCollection = isProjectResource ? 'projects' : 'environments'
+  const resourceName = isProjectResource ? project?.name : environment?.name
+  const teamName = team?.name || 'this team'
   const isMutating =
     projectMemberships.isMutating || environmentMemberships.isMutating
-
-  const resourceType = props.resourceLevel.toLowerCase()
-  const resourceName =
-    props.resourceLevel === 'PROJECT' ? project?.name : environment?.name
-  const teamName = team?.name
-
-  const subtitle = `By unlinking the ${resourceType} "${resourceName}" from team "${teamName}", all team members will lose access to this ${resourceType} and its resources.`
-
   const isLoading =
     isTeamLoading ||
-    (props.resourceLevel === 'PROJECT' && isProjectLoading) ||
-    (props.resourceLevel === 'ENVIRONMENT' && isEnvironmentLoading)
+    (isProjectResource ? isProjectLoading : isEnvironmentLoading)
+  const isError =
+    isTeamError || (isProjectResource ? isProjectError : isEnvironmentError)
+  const contextError = isProjectResource ? projectError : environmentError
+  const isValidating =
+    isTeamValidating ||
+    (isProjectResource ? isProjectValidating : isEnvironmentValidating)
+  const fallbackRoute = isProjectResource
+    ? `/@${props.urlSlug}/teams/${props.teamId}#projects`
+    : `/@${props.urlSlug}/teams/${props.teamId}#environments`
+  const customDangerMessage = `By unlinking the ${resourceType} "${resourceName ?? resourceType}" from team "${teamName}", all team members will lose access to this ${resourceType} and its resources.`
 
-  if (isLoading) {
-    return (
-      <Container>
-        <Loading />
-      </Container>
-    )
+  const unlinkResourceFromTeamContext = {
+    data: {
+      name: resourceName,
+      id: resourceId,
+    },
+    error: teamError ?? contextError,
+    isError,
+    isLoading,
+    isSubmitting: isMutating,
+    isValidating,
+    remove: (
+      _payload: { teamInvitationId?: string | number },
+      onSuccess: (response: unknown) => void,
+      onError?: (response: unknown) => void
+    ) => {
+      if (isProjectResource) {
+        return projectMemberships.unlink(
+          { projectId: props.projectId, teamId: props.teamId },
+          onSuccess,
+          onError
+        )
+      }
+
+      return environmentMemberships.unlink(
+        { environmentId: props.environmentId!, teamId: props.teamId },
+        onSuccess,
+        onError
+      )
+    },
   }
 
   return (
-    <Container noTopMargin>
-      <FormProvider<UnlinkFormData> {...form}>
-        <Steppers<UnlinkFormData>
-          useFormMethods={form}
-          steppersData={[
-            {
-              label: `Unlink ${resourceType}`,
-              component: (
-                <ConfirmationStep
-                  teamName={teamName ?? ''}
-                  resourceType={resourceType}
-                  resourceName={resourceName ?? ''}
-                  isUnlinkFromTeam={true}
-                />
-              ),
-              validateFields: [
-                'teamName',
-              ],
-            },
-          ]}
-          onSubmit={onSubmit}
-          onCancel={navigateToSuccess}
-          submitting={isMutating}
-          error={formError}
-          confirmButton={{
-            backgroundColor: getColor('red.450'),
-            borderColor: getColor('white'),
-            value: 'Unlink',
-          }}
-        />
-      </FormProvider>
-    </Container>
+    <RemoveResourceForm
+      collection={resourceCollection}
+      collectionId={resourceId}
+      notificationOperation="unlink"
+      resourceContext={unlinkResourceFromTeamContext}
+      confirmationStepConfig={{
+        confirmationActionVerb: 'unlink',
+        confirmationActionNoun: 'unlinking',
+        confirmationFieldName: 'resourceName',
+        resourceLabel: resourceName || resourceType,
+        customDangerMessage,
+      }}
+      fallbackRedirect={fallbackRoute}
+      cancelRedirect={fallbackRoute}
+    />
   )
 }

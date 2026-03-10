@@ -1,102 +1,154 @@
-import { Button } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm } from 'react-hook-form'
-import { Container, Loading, Text } from 'src/components/Forms'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import { useNotifications } from 'src/hooks/notification'
-import { parseApiError } from 'src/hooks/useFormError'
+import { useMemo } from 'react'
+import { useStaticResourceType } from '@hooks/static'
+import { useParams } from '@tanstack/react-router'
+import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
+import { ResourceName } from 'src/components/ResourcesSummary/utils'
+import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import {
+  resourceTypeHumanReadable as label,
+  MAX_RESOURCES_PER_PAGE,
+} from 'src/constants/resourceTypes'
+import { usePagination } from 'src/hooks/usePagination'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import { useEnvironment } from 'src/services/hooks/environments'
-
-import { ButtonsGrid } from './index.styled'
-
-type UnarchiveFormFields = Record<string, never>
+import { useEnvironment } from 'src/services/hooks/environment'
+import { useServers } from 'src/services/hooks/servers'
+import { joinPaths } from 'src/utils/joinPaths'
 
 function EnvironmentUnarchiveForm() {
-  const navigate = useNavigate()
   const { projectId, environmentId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/unarchive/',
   })
-  const { triggerNotification, notifyError } = useNotifications()
-  const { handleSubmit } = useForm<UnarchiveFormFields>()
   const {
     data: environment,
-    isLoading,
-    isError,
     unarchive,
     isUnarchiving,
-    mutate,
+    isLoading,
+    isError,
+    error,
+    isValidating,
   } = useEnvironment(environmentId)
-  const environmentName = environment?.name ?? 'Environment'
-
-  const onSubmit: SubmitHandler<UnarchiveFormFields> = async () => {
-    await unarchive(
-      environment?.id,
-      () => {
-        triggerNotification({
-          resourceType: 'environment',
-          operation: 'unarchive',
-        })
-        mutate()
-        navigate({
-          to: '/projects/$projectId/environments',
-          params: { projectId },
-        })
+  const { pagination } = usePagination({
+    ignoreUrlParams: true,
+  })
+  const { data: staticServerResourceType } = useStaticResourceType('servers')
+  const serverTypeHumanReadable =
+    staticServerResourceType?.resource_type_human_readable ?? label.server
+  const { data: servers = [], isLoading: isLoadingServers } = useServers({
+    environmentId: environmentId,
+    perPage: MAX_RESOURCES_PER_PAGE,
+  })
+  const environmentPathname =
+    `/projects/${projectId}/environments/${environmentId}` as const
+  const shouldShowLinkedResourcesTable = !isLoadingServers && servers.length > 0
+  const tableData = useMemo(
+    () =>
+      servers.map((server) => ({
+        id: server.id,
+        name: ResourceName({
+          name: server.name,
+          resourceType: 'servers',
+          detailsPageUrl: joinPaths([
+            environmentPathname,
+            'servers' as const,
+            String(server.id) as ':resourceId',
+          ]),
+        }),
+        type: serverTypeHumanReadable,
+      })),
+    [
+      environmentPathname,
+      servers,
+      serverTypeHumanReadable,
+    ]
+  )
+  const environmentServersTable = shouldShowLinkedResourcesTable ? (
+    <ResourceSummaryTable
+      data={tableData}
+      schema={[
+        {
+          name: 'name',
+        },
+        {
+          name: 'type',
+        },
+      ]}
+      isLoading={isLoadingServers}
+      navigateCallback={() => {}}
+      pageCount={1}
+      pagination={pagination}
+      tableWrapperProps={{
+        height: 'min-content',
+      }}
+    />
+  ) : undefined
+  const environmentResourceContext = {
+    data: environment,
+    error,
+    isError,
+    isLoading,
+    isSubmitting: isUnarchiving,
+    isValidating,
+    remove: (
+      _payload: {
+        resourceId?: string | number | undefined
       },
-      (error) => {
-        const parsedError = parseApiError(error as Error)
-        notifyError(parsedError.formError.apiMessage)
-      }
+      onSuccess: (response: unknown) => void,
+      onError?: (response: unknown) => void
+    ) => {
+      if (environment?.id === undefined) return
+      void unarchive(environment.id, onSuccess, onError)
+    },
+  }
+  if (isError) {
+    return <NotFound />
+  }
+
+  const formTitle = `Unarchive ${label.environment} ${environment?.name ?? ''}`
+  const formDescription = `Unarchiving an ${label.environment} brings back the ability to manage its resources and run pipelines. It also restores team member access to the environment, as archived environments can only be accessed by the project owner.`
+
+  if (shouldShowLinkedResourcesTable) {
+    return (
+      <RemoveResourceForm
+        collection="environments"
+        collectionId={environmentId}
+        cancelRedirect={`/projects/${projectId}/environments/${environmentId}`}
+        fallbackRedirect={`/projects/${projectId}/environments`}
+        resourceContext={environmentResourceContext}
+        resourceBaseUrl={`/projects/${projectId}/environments/${environmentId}`}
+        notificationResourceType="environment"
+        notificationOperation="unarchive"
+        formTitle={formTitle}
+        formDescription={formDescription}
+        confirmationStepConfig={{
+          confirmationActionVerb: 'unarchive',
+          confirmationActionNoun: 'unarchiving',
+          confirmationFieldName: 'environmentName',
+          showLinkedResourcesTable: true,
+          linkedResourcesTable: environmentServersTable,
+        }}
+      />
     )
   }
 
-  if (isError) return <NotFound />
-
-  if (isLoading)
-    return (
-      <Container>
-        <Loading />
-      </Container>
-    )
-
   return (
-    <Container>
-      <Text
-        title={`Unarchive environment ${environmentName}`}
-        subTitle="Unarchiving an environment brings back the ability to manage its resources and run pipelines. It also restores team members access to the environment, as archived environments can only be accessed by the project owner."
-      />
-      <ConditionalComponent condition={!!environment?.name}>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <ButtonsGrid>
-            <Button
-              key="cancel"
-              type="button"
-              onClick={() =>
-                navigate({
-                  to: '/projects/$projectId/environments/$environmentId',
-                  params: { projectId, environmentId },
-                })
-              }
-              buttonType="outlinedSecondary"
-            >
-              Cancel
-            </Button>
-            <Button
-              key="submit"
-              type="submit"
-              buttonType="outlinedSecondary"
-              color="#FFFFFF"
-              backgroundColor="#FF6666"
-              borderColor="#FFFFFF"
-              disabled={isUnarchiving}
-            >
-              Unarchive
-            </Button>
-          </ButtonsGrid>
-        </form>
-      </ConditionalComponent>
-    </Container>
+    <RemoveResourceForm
+      collection="environments"
+      collectionId={environmentId}
+      cancelRedirect={`/projects/${projectId}/environments/${environmentId}`}
+      fallbackRedirect={`/projects/${projectId}/environments`}
+      resourceContext={environmentResourceContext}
+      resourceBaseUrl={`/projects/${projectId}/environments/${environmentId}`}
+      notificationResourceType="environment"
+      notificationOperation="unarchive"
+      formTitle={formTitle}
+      formDescription={formDescription}
+      confirmationStepConfig={{
+        confirmationActionVerb: 'unarchive',
+        confirmationActionNoun: 'unarchiving',
+        confirmationFieldName: 'environmentName',
+        showLinkedResourcesTable: false,
+      }}
+    />
   )
 }
 

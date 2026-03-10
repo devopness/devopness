@@ -1,68 +1,45 @@
 import { useMemo } from 'react'
-import { Button, Input } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import { useNavigate, useParams } from '@tanstack/react-router'
-import type { SubmitHandler } from 'react-hook-form'
-import { useForm } from 'react-hook-form'
-import { Container, Label, Loading, Text } from 'src/components/Forms'
+import { useParams } from '@tanstack/react-router'
+import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
 import { ResourceName } from 'src/components/ResourcesSummary/utils'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,
   MAX_RESOURCES_PER_PAGE,
 } from 'src/constants/resourceTypes'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import { useNotifications } from 'src/hooks/notification'
-import { parseApiError } from 'src/hooks/useFormError'
-import usePagination from 'src/hooks/usePagination'
+import { usePagination } from 'src/hooks/usePagination'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
-import { useEnvironment } from 'src/services/hooks/environments'
+import { useEnvironment } from 'src/services/hooks/environment'
 import { useServers } from 'src/services/hooks/servers'
 import { joinPaths } from 'src/utils/joinPaths'
-import { isDefined } from 'src/utils/type-guards'
-
-import { ButtonsGrid } from './index.styled'
-
-type ArchiveFormFields = {
-  environmentName: string
-}
 
 function EnvironmentArchiveForm() {
-  const navigate = useNavigate()
   const { projectId, environmentId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/archive/',
   })
+  const {
+    data: environment,
+    archive,
+    isArchiving,
+    isLoading,
+    isError,
+    error,
+    isValidating,
+  } = useEnvironment(environmentId)
   const { pagination } = usePagination({
     ignoreUrlParams: true,
   })
   const { data: staticServerResourceType } = useStaticResourceType('servers')
   const serverTypeHumanReadable =
     staticServerResourceType?.resource_type_human_readable ?? label.server
-  const { triggerNotification, notifyError } = useNotifications()
-  const {
-    handleSubmit,
-    register,
-    formState: { errors },
-    setError,
-  } = useForm<ArchiveFormFields>()
-  const {
-    data: environment,
-    archive,
-    isArchiving,
-    mutate,
-    isError,
-    isLoading,
-  } = useEnvironment(environmentId)
-  const { data: servers, isLoading: isLoadingServers } = useServers({
+  const { data: servers = [], isLoading: isLoadingServers } = useServers({
     environmentId: environmentId,
     perPage: MAX_RESOURCES_PER_PAGE,
   })
-  const environmentName = environment?.name ?? label.environment
-  const shouldShowEnvironmentServersTable =
-    !isLoadingServers && servers.length > 0
   const environmentPathname =
     `/projects/${projectId}/environments/${environmentId}` as const
-
+  const shouldShowLinkedResourcesTable = !isLoadingServers && servers.length > 0
   const tableData = useMemo(
     () =>
       servers.map((server) => ({
@@ -77,131 +54,101 @@ function EnvironmentArchiveForm() {
           ]),
         }),
         type: serverTypeHumanReadable,
-      })) ?? [],
+      })),
     [
       environmentPathname,
       servers,
       serverTypeHumanReadable,
     ]
   )
-
-  const onSubmit: SubmitHandler<ArchiveFormFields> = async ({
-    environmentName: inputName,
-  }) => {
-    if (inputName !== environmentName) {
-      setError('environmentName', {
-        type: 'validate',
-        message: "input does not match the environment's name",
-      })
-      return
-    }
-
-    await archive(
-      environment?.id,
-      () => {
-        triggerNotification({
-          resourceType: 'environment',
-          operation: 'archive',
-        })
-        mutate()
-        navigate({
-          to: '/projects/$projectId/environments',
-          params: { projectId },
-        })
+  const environmentServersTable = shouldShowLinkedResourcesTable ? (
+    <ResourceSummaryTable
+      data={tableData}
+      schema={[
+        {
+          name: 'name',
+        },
+        {
+          name: 'type',
+        },
+      ]}
+      isLoading={isLoadingServers}
+      navigateCallback={() => {}}
+      pageCount={1}
+      pagination={pagination}
+      tableWrapperProps={{
+        height: 'min-content',
+      }}
+    />
+  ) : undefined
+  const environmentResourceContext = {
+    data: environment,
+    error,
+    isError,
+    isLoading,
+    isSubmitting: isArchiving,
+    isValidating,
+    remove: (
+      _payload: {
+        resourceId?: string | number | undefined
       },
-      (error) => {
-        const parsedError = parseApiError(error as Error)
-        notifyError(parsedError.formError.apiMessage)
-      }
-    )
+      onSuccess: (response: unknown) => void,
+      onError?: (response: unknown) => void
+    ) => {
+      if (environment?.id === undefined) return
+      void archive(environment.id, onSuccess, onError)
+    },
   }
-
   if (isError) {
     return <NotFound />
   }
 
-  if (isLoading) {
+  const formTitle = `Archive ${label.environment} ${environment?.name ?? ''}`
+  const formDescription = `No linked resources will be deleted during the archiving process of an ${label.environment}; however, they will remain unavailable until the ${label.environment} is unarchived. It is strongly recommended to review the listed cloud resources to avoid unnecessary costs.`
+
+  if (shouldShowLinkedResourcesTable) {
     return (
-      <Container>
-        <Loading />
-      </Container>
+      <RemoveResourceForm
+        collection="environments"
+        collectionId={environmentId}
+        cancelRedirect={`/projects/${projectId}/environments/${environmentId}`}
+        fallbackRedirect={`/projects/${projectId}/environments`}
+        resourceContext={environmentResourceContext}
+        resourceBaseUrl={`/projects/${projectId}/environments/${environmentId}`}
+        notificationResourceType="environment"
+        notificationOperation="archive"
+        formTitle={formTitle}
+        formDescription={formDescription}
+        confirmationStepConfig={{
+          confirmationActionVerb: 'archive',
+          confirmationActionNoun: 'archiving',
+          confirmationFieldName: 'environmentName',
+          showLinkedResourcesTable: true,
+          linkedResourcesTable: environmentServersTable,
+        }}
+      />
     )
   }
 
   return (
-    <Container>
-      <Text
-        title={`Archive ${label.environment} ${environmentName}`}
-        subTitle={`No linked resources will be deleted during the archiving process of an ${label.environment}; however, they will remain unavailable until the ${label.environment} is unarchived. It is strongly recommended to thoroughly review the listed cloud resources to avoid incurring unnecessary costs.`}
-      />
-      <ConditionalComponent condition={shouldShowEnvironmentServersTable}>
-        <ResourceSummaryTable
-          data={tableData}
-          schema={[
-            {
-              name: 'name',
-            },
-            {
-              name: 'type',
-            },
-          ]}
-          isLoading={isLoadingServers}
-          navigateCallback={() => {}}
-          pageCount={1}
-          pagination={pagination}
-          tableWrapperProps={{
-            height: 'min-content',
-          }}
-        />
-      </ConditionalComponent>
-
-      <ConditionalComponent condition={isDefined(environmentName)}>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Label
-            value={
-              <>
-                Type <strong>{environmentName}</strong> in the input below to
-                allow this archive operation
-              </>
-            }
-          />
-          <Input
-            name="environmentName"
-            type="text"
-            error={errors?.environmentName}
-            ref={register({
-              required: true,
-            })}
-          />
-          <ButtonsGrid>
-            <Button
-              key="cancel"
-              type="button"
-              onClick={() =>
-                navigate({
-                  to: '/projects/$projectId/environments/$environmentId',
-                  params: { projectId, environmentId },
-                })
-              }
-              buttonType="outlinedSecondary"
-            >
-              Cancel
-            </Button>
-            <Button
-              key="submit"
-              type="submit"
-              buttonType="outlinedSecondary"
-              color="#FFFFFF"
-              backgroundColor="#FF6666"
-              borderColor="#FFFFFF"
-              disabled={isArchiving}
-            >
-              Archive
-            </Button>
-          </ButtonsGrid>
-        </form>
-      </ConditionalComponent>
-    </Container>
+    <RemoveResourceForm
+      collection="environments"
+      collectionId={environmentId}
+      cancelRedirect={`/projects/${projectId}/environments/${environmentId}`}
+      fallbackRedirect={`/projects/${projectId}/environments`}
+      resourceContext={environmentResourceContext}
+      resourceBaseUrl={`/projects/${projectId}/environments/${environmentId}`}
+      notificationResourceType="environment"
+      notificationOperation="archive"
+      formTitle={formTitle}
+      formDescription={formDescription}
+      confirmationStepConfig={{
+        confirmationActionVerb: 'archive',
+        confirmationActionNoun: 'archiving',
+        confirmationFieldName: 'environmentName',
+        showLinkedResourcesTable: false,
+      }}
+    />
   )
 }
 

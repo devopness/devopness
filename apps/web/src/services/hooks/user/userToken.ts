@@ -10,6 +10,23 @@ import { useHandleApiMutate } from '../handleApiMutate'
 const fetcher = (tokenId: string) =>
   devopnessApi.apiTokens.getUserPersonalAccessToken(tokenId)
 
+/**
+ * Hook for operations on a single user Personal Access Token.
+ *
+ * Responsibility split:
+ * - fetch a single token by id for token detail screens
+ * - execute create / rotate / revoke actions for the current token
+ * - expose a `remove` adapter used by the shared `RemoveResourceContent` flow
+ *
+ * This hook intentionally stays separate from `useUserTokens` (list hook) because
+ * list use-cases are paginated collection reads, while this hook is focused on
+ * single-resource lifecycle operations.
+ *
+ * @remarks
+ * If you plan to rename/reorganize PAT hooks:
+ * keep this hook as the single-resource counterpart to avoid breaking
+ * shared remove/revoke consumers that rely on this interface.
+ */
 export const useUserToken = (
   tokenId?: string,
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
@@ -85,11 +102,19 @@ export const useUserToken = (
   }
 
   /**
-   * This function is added here to fulfill the type requirements of type (ResourceHook) on `useResource` hook.
+   * This function is used by the shared remove flow wrapper for PAT revoke
+   * screens (via `RemoveResourceContent`) and performs the same destructive
+   * action as `revoke`.
    *
    * @see useResource implementation: `src/hooks/useResource.ts:57`
    */
-  const remove = () => {}
+  const remove = async (
+    _data: { resourceId: string | number },
+    callbackSuccess: (response: ApiResponse<void>) => void,
+    callbackError?: (error: SdkExceptions.ErrorResponseData) => void
+  ) => {
+    await revoke(callbackSuccess, callbackError)
+  }
 
   return {
     isError: !!error,

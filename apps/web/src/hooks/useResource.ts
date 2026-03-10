@@ -49,6 +49,7 @@ type UseResourceProps = {
 type ResourceIdType<T extends UseResourceResourceType> = T extends
   | 'invitations'
   | 'personal-access-tokens'
+  | 'api-tokens'
   ? string
   : number
 
@@ -169,8 +170,14 @@ const useResource = ({
     checkResourceId(resourceTypePlural, 'credentials', resourceId)
   )
   const projectApiTokenHook = useProjectAPIToken(
+    undefined,
     checkResourceId(resourceTypePlural, 'api-tokens', resourceId)
   )
+  /**
+   * PAT single-token hook is intentionally paired with `useUserToken`:
+   * - collection reads live in `useUserTokens`
+   * - single-token detail + destructive mutation (`remove`) stay here
+   */
   const personalApiTokenHook = useUserToken(
     checkResourceId(resourceTypePlural, 'personal-access-tokens', resourceId)
   )

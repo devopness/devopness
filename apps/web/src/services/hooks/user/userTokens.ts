@@ -7,6 +7,14 @@ import useSWR from 'swr'
 const fetcher = (page?: number, perPage?: number) =>
   devopnessApi.apiTokens.listUserPersonalAccessTokens(page, perPage)
 
+/**
+ * Hook for listing Personal Access Tokens (collection view).
+ *
+ * Responsibility split:
+ * - single-token reads/mutations are handled by `useUserToken`
+ * - this hook is for paginated collection reads used by token summaries/lists
+ */
+
 interface UseUserTokensProps {
   page?: number | null
   perPage?: number
