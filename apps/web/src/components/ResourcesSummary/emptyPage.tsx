@@ -167,6 +167,8 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
         fontFamily: getFont('roboto'),
         color: getColor('blue.800'),
         height: '70vh',
+        padding: '0 16px',
+        boxSizing: 'border-box',
       }}
     >
       <div

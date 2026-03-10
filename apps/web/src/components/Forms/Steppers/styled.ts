@@ -47,6 +47,10 @@ export const GridButtons = styled.div`
   display: grid;
   grid-template-columns: auto 1fr 1fr 1fr auto auto;
   grid-column-gap: 30px;
+
+  @media (max-width: 768px) {
+    grid-column-gap: 16px;
+  }
 `
 
 export const PreviousButtons = styled.div<ButtonContentProps>`

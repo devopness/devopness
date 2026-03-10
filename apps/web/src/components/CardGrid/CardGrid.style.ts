@@ -7,11 +7,11 @@ export const GridWrapper = styled.div`
   flex-direction: column;
   min-height: 70vh;
   box-sizing: border-box;
-  padding: 1.25rem;
-  padding-left: max(1.25rem, env(safe-area-inset-left));
-  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding: 16px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
 
-  @media (min-width: 641px) {
+  @media (min-width: 768px) {
     padding-top: 2rem;
     padding-bottom: 2rem;
     padding-left: max(2.25rem, env(safe-area-inset-left));

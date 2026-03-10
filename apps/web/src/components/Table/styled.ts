@@ -49,9 +49,9 @@ const TableWrapper = styled.div<TableWrapperProps>`
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 
-  @media (max-width: 640px) {
-    padding-left: 8px;
-    padding-right: 8px;
+  @media (max-width: 768px) {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 `
 

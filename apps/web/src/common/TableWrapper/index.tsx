@@ -38,11 +38,19 @@ function TableWrapper({
       return (
         <React.Fragment>
           {children}
-          <EmptyData
-            isSmallContainer={Boolean(emptyData?.isSmallContainer)}
-            image={emptyData.image}
-            message={emptyData.message || ''}
-          />
+          <div
+            style={{
+              padding: '0 16px',
+              boxSizing: 'border-box',
+              width: '100%',
+            }}
+          >
+            <EmptyData
+              isSmallContainer={Boolean(emptyData?.isSmallContainer)}
+              image={emptyData.image}
+              message={emptyData.message || ''}
+            />
+          </div>
         </React.Fragment>
       )
     }

@@ -5,6 +5,11 @@ import styled from 'styled-components'
 const StyledCardListContainer = styled.section`
   padding: 0px 30px;
   padding-top: 10px;
+
+  @media (max-width: 768px) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 `
 
 const StyledGrid = styled.div`

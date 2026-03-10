@@ -28,7 +28,7 @@ export const FlexContainer = styled.div`
   display: flex;
   justify-content: space-between;
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     gap: 16px;
     flex-direction: column;
   }

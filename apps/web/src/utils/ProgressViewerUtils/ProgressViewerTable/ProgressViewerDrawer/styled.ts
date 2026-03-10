@@ -11,6 +11,12 @@ export const DrawerContainer = styled.aside<{
   min-height: calc(100vh - 254px);
   border-left: 1px solid #e3e8f9;
   transition: 0.5s all;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    border-left: 0;
+    min-height: auto;
+  }
 `
 
 export const DrawerHeader = styled.div`
@@ -22,6 +28,10 @@ export const DrawerHeader = styled.div`
   border-bottom: 1px solid #e3e8f9;
   padding: 10px 30px;
   box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 10px 16px;
+  }
 `
 
 export const DrawerBody = styled.div`
@@ -31,6 +41,10 @@ export const DrawerBody = styled.div`
   grid-row-gap: 42px;
   padding: 42px 30px;
   display: flex;
+
+  @media (max-width: 768px) {
+    padding: 30px 16px;
+  }
 `
 
 export const DrawerTitle = styled.h2`
