@@ -5,6 +5,7 @@ import { Button, Dropdown, Link, Popover, Tooltip } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import {
   Link as TanstackLink,
+  useLocation,
   useNavigate,
   type NavigateFn,
 } from '@tanstack/react-router'
@@ -753,14 +754,14 @@ function SubMenu({
     anchorEl,
     setAnchorEl,
   ] = React.useState<HTMLDivElement | null>(null)
-  const anchorRef = React.useRef<HTMLDivElement>(null)
+  const location = useLocation()
   const helpLinkWithoutQueryParams = helpLink.split('?')[0]
 
-  const handleClick = () => {
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     Analytics.trackActionEvent('Help Button Clicked', {
       page_title: document.title,
     })
-    setAnchorEl(anchorRef.current)
+    setAnchorEl(event.currentTarget as HTMLDivElement)
   }
 
   const open = Boolean(anchorEl)
@@ -848,14 +849,13 @@ function SubMenu({
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
         navigate={navigate}
-        ref={anchorRef}
       />
       <MobileButton
+        key={location.pathname}
         handleClick={handleClick}
         {...buttonGroupsProps}
         navigateButtons={deprecatedNavigateButtons}
         navigate={navigate}
-        ref={anchorRef}
       />
     </Container>
   )

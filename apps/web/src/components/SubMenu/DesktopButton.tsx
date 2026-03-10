@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import React from 'react'
 import { FlexContainer, Tooltip } from '@devopness/ui-react'
 import { Divider } from '@mui/material'
 import type { NavigateFn } from '@tanstack/react-router'
@@ -13,70 +13,62 @@ type ButtonDesktopProps = {
   navigateButtons: SubMenuProps['navigateButtons']
   isShowActionsDivider: boolean
   isShowCrudDivider?: boolean
-  handleClick: () => void
+  handleClick: (event: React.MouseEvent<HTMLElement>) => void
   navigate: NavigateFn
 } & SubmenuButtonsProps
 
-export const DesktopButtons = forwardRef<HTMLDivElement, ButtonDesktopProps>(
-  (
-    {
-      navigateButtons,
-      isShowActionsDivider,
-      handleClick,
-      isShowCrudDivider,
-      navigate,
-      ...buttonGroupProps
-    },
-    ref
-  ) => (
-    <ButtonsWrapperDesktop>
-      <SubMenuButtons data={navigateButtons} />
-      {isShowActionsDivider && (
-        <Divider
-          orientation="vertical"
-          flexItem
-          color={getColor('slate.300')}
-          style={{
-            marginLeft: '10px',
-            marginRight: '10px',
-          }}
-        />
-      )}
-      <ActionButtons {...buttonGroupProps} />
-      {isShowCrudDivider && (
-        <Divider
-          orientation="vertical"
-          flexItem
-          color={getColor('slate.300')}
-          style={{
-            marginLeft: '10px',
-            marginRight: '10px',
-          }}
-        />
-      )}
-      <CrudButtons
-        {...buttonGroupProps}
-        navigate={navigate}
+export const DesktopButtons = ({
+  navigateButtons,
+  isShowActionsDivider,
+  handleClick,
+  isShowCrudDivider,
+  navigate,
+  ...buttonGroupProps
+}: ButtonDesktopProps) => (
+  <ButtonsWrapperDesktop>
+    <SubMenuButtons data={navigateButtons} />
+    {isShowActionsDivider && (
+      <Divider
+        orientation="vertical"
+        flexItem
+        color={getColor('slate.300')}
+        style={{
+          marginLeft: '10px',
+          marginRight: '10px',
+        }}
       />
-      <HelpButtonWrapper
-        id="simple-popover"
-        ref={ref}
+    )}
+    <ActionButtons {...buttonGroupProps} />
+    {isShowCrudDivider && (
+      <Divider
+        orientation="vertical"
+        flexItem
+        color={getColor('slate.300')}
+        style={{
+          marginLeft: '10px',
+          marginRight: '10px',
+        }}
+      />
+    )}
+    <CrudButtons
+      {...buttonGroupProps}
+      navigate={navigate}
+    />
+    <HelpButtonWrapper id="simple-popover">
+      <FlexContainer
+        justify="center"
+        align="center"
       >
-        <FlexContainer
-          justify="center"
-          align="center"
-        >
-          <Tooltip title="Help">
-            <IconLoader
-              accessorName="help"
-              size={28}
-              color={getColor('purple.800')}
-              onClick={handleClick}
-              buttonType="borderless"
-            />
-          </Tooltip>
-        </FlexContainer>
-      </HelpButtonWrapper>
-    </ButtonsWrapperDesktop>
-  )
+        <Tooltip title="Help">
+          <IconLoader
+            accessorName="help"
+            size={28}
+            color={getColor('purple.800')}
+            onClick={handleClick}
+            buttonType="borderless"
+          />
+        </Tooltip>
+      </FlexContainer>
+    </HelpButtonWrapper>
+  </ButtonsWrapperDesktop>
 )
