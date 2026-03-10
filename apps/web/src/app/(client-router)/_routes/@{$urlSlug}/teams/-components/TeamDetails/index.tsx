@@ -1,11 +1,13 @@
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
-import { useParams } from '@tanstack/react-router'
+import { Button, getColor, Tabs } from '@devopness/ui-react'
+import NavigationLink from 'src/components/NavigationLink'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useTeam } from 'src/services/hooks/team'
+import { useTeamMemberships } from 'src/services/hooks/teams/teamMembershipList'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -20,21 +22,77 @@ interface TeamDetailsProps {
 }
 
 function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
-  const { data: team, isLoading } = useTeam(teamId)
+  const { data: team, isLoading: isLoadingTeam } = useTeam(teamId)
 
-  const formatDetailsToComponent = (team: SdkModels.Team | undefined) => {
+  const {
+    data: organizationMemberships,
+    isLoading: isLoadingOrganizationMemberships,
+  } = useTeamMemberships({ teamId, filterBy: 'organization' })
+
+  const formatDetailsToComponent = (
+    team: SdkModels.Team | undefined,
+    organizationMemberships: SdkModels.MembershipRelation[]
+  ): Details[] => {
+    if (!team) return []
+
+    const membership =
+      organizationMemberships.length > 0
+        ? organizationMemberships[0]
+        : undefined
+
+    const organizationRole: Details['items'][0] = isDefined(membership)
+      ? {
+          label: 'Role',
+          isResourceUrl: true,
+          tooltip: `The organization ${label.role} grants permissions for organization-wide actions`,
+          value: membership.role?.name,
+          url: `/@${urlSlug}/roles/${membership.role?.id}`,
+        }
+      : {
+          label: 'Role',
+          value: (
+            <NavigationLink
+              to={`/@${urlSlug}/teams/${teamId}/edit`}
+              style={{
+                display: 'block',
+                marginRight: 'auto',
+              }}
+              hideUnderline
+              hideUnderlineOnHover
+            >
+              <Button
+                noMargin
+                noPadding
+                typeSize="medium"
+                buttonType="borderless"
+                color={getColor('purple.800')}
+                style={{
+                  alignItems: 'start',
+                  fontWeight: 500,
+                  height: 'auto',
+                }}
+                noPointerEvents
+              >
+                Edit team to assign a role
+              </Button>
+            </NavigationLink>
+          ),
+          tooltip: {
+            value: `This ${label.team} DOES NOT have an organization ${label.role}.
+               Without a ${label.role}, ${label.team} members cannot perform organization-wide actions.
+               Click \`EDIT TEAM\` to assign a ${label.role}.`,
+          },
+        }
+
     const detailsToComponent: Details[] = [
       {
         label: 'Team',
         items: [
           {
             label: 'Name',
-            value: team?.name,
+            value: team.name,
           },
-          {
-            label: 'Organization',
-            value: team?.organization?.name,
-          },
+          organizationRole,
         ],
       },
       {
@@ -42,15 +100,15 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
         items: [
           {
             label: 'Created at',
-            value: formatDateTime(team?.created_at),
+            value: formatDateTime(team.created_at),
           },
           {
             label: 'Updated at',
-            value: formatDateTime(team?.updated_at),
+            value: formatDateTime(team.updated_at),
           },
           {
             label: 'Created by',
-            value: team?.created_by_user?.name,
+            value: team.created_by_user?.name,
           },
         ],
       },
@@ -65,7 +123,9 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
       label: 'Details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(team)} />
+          <ViewDetails
+            data={formatDetailsToComponent(team, organizationMemberships)}
+          />
         </TabTableWrapper>
       ),
     },
@@ -125,7 +185,9 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
     0
   )
 
-  if (isLoading || !team) return <Loading />
+  const isLoading = isLoadingTeam || isLoadingOrganizationMemberships || !team
+
+  if (isLoading) return <Loading />
 
   return (
     <Tabs
@@ -139,4 +201,5 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
     />
   )
 }
+
 export { TeamDetails }

@@ -164,8 +164,10 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
           operation: isEditRoute ? 'edit' : 'add',
         })
 
-        if (searchParams.returnTo) {
-          navigate({ to: searchParams.returnTo as string })
+        if (searchParams.returnTo && isDefined(data?.id)) {
+          const returnTo = searchParams.returnTo as string
+          const separator = returnTo.includes('?') ? '&' : '?'
+          navigate({ to: `${returnTo}${separator}role-id=${data.id}` })
           return
         }
 

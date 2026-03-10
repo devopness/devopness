@@ -1,18 +1,31 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
+import queryString from 'query-string'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
+import Loading from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
+import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
+import { useRoles } from 'src/services/hooks/roles'
 import { useTeam } from 'src/services/hooks/team'
+import {
+  useOrganizationTeamMemberships,
+  useTeamMemberships,
+} from 'src/services/hooks/teams'
+import { isDefined } from 'src/utils/type-guards'
 
 import DetailsStep from './DetailsStep'
+import { ReviewStep } from './ReviewStep'
 
 interface TeamFormData {
   name: string
+  role?: { value: number | string; label: string }
 }
+
+const ADD_ROLE_VALUE = 'add-new-role'
 
 interface TeamFormProps {
   urlSlug: string
@@ -41,7 +54,102 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
     update,
     data: team,
     isSubmitting,
+    isLoading: isLoadingTeam,
   } = useTeam(isEditRoute ? teamId : undefined)
+
+  const {
+    data: organizationMemberships,
+    isLoading: isLoadingOrganizationMemberships,
+  } = useTeamMemberships({
+    teamId: isEditRoute ? teamId : undefined,
+    filterBy: 'organization',
+  })
+
+  const {
+    link,
+    unlink,
+    isMutating: isMutatingMembership,
+  } = useOrganizationTeamMemberships()
+
+  const {
+    data: roles,
+    isLoading: isLoadingRoles,
+    mutate: mutateRoles,
+  } = useRoles({
+    urlSlug,
+  })
+
+  const currentRole = useMemo(
+    () =>
+      organizationMemberships.length > 0
+        ? organizationMemberships[0].role
+        : undefined,
+    [
+      organizationMemberships,
+    ]
+  )
+
+  const roleOptions = useMemo(
+    () => [
+      ...roles.map(({ id, name }) => ({
+        label: name,
+        value: id,
+      })),
+      {
+        label: `Add ${label.role}`,
+        value: ADD_ROLE_VALUE,
+        icon: 'add',
+        isCreateLink: true,
+      },
+    ],
+    [
+      roles,
+    ]
+  )
+
+  const fetchedRoleIdRef = useRef<number | null>(null)
+  const [
+    shouldEnableRoleEdit,
+    setShouldEnableRoleEdit,
+  ] = useState(false)
+
+  // Handle role-id query parameter when returning from role creation
+  useEffect(() => {
+    if (!isEditRoute || isLoadingRoles) return
+
+    const searchParams = queryString.parse(window.location.search)
+    const roleIdFromQuery = searchParams['role-id']
+
+    if (!roleIdFromQuery) return
+
+    const roleId =
+      typeof roleIdFromQuery === 'string' ? Number(roleIdFromQuery) : undefined
+
+    if (!roleId) return
+
+    const selectedRoleOption = roleOptions.find((r) => r.value === roleId)
+
+    if (selectedRoleOption) {
+      // Role found, set it and enable editing
+      useFormMethods.setValue('role', selectedRoleOption)
+      setShouldEnableRoleEdit(true)
+      // Clear query param
+      window.history.replaceState({}, '', window.location.pathname)
+      fetchedRoleIdRef.current = null
+    } else if (fetchedRoleIdRef.current !== roleId) {
+      // Role not found yet, trigger refetch
+      fetchedRoleIdRef.current = roleId
+      mutateRoles()
+    }
+  }, [
+    isEditRoute,
+    isLoadingRoles,
+    roleOptions,
+    useFormMethods,
+    mutateRoles,
+  ])
+
+  const searchParams = queryString.parse(window.location.search)
 
   const navigateToTeams = () => {
     navigate({ to: '/@{$urlSlug}/teams', params: { urlSlug } })
@@ -51,48 +159,83 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
     navigate({ to: '/@{$urlSlug}/teams/$teamId', params: { urlSlug, teamId } })
   }
 
+  const handleSuccessNavigation = (teamId: number) => {
+    triggerNotification({
+      resourceType: 'team',
+      operation: isEditRoute ? 'edit' : 'add',
+    })
+
+    if (searchParams.returnTo && !isEditRoute) {
+      const returnTo = searchParams.returnTo as string
+      const separator = returnTo.includes('?') ? '&' : '?'
+      navigate({ to: `${returnTo}${separator}team-id=${teamId}` })
+      return
+    }
+
+    navigateToTheTeam(teamId)
+  }
+
   const onSubmit = (formData: TeamFormData) => {
     if (isEditRoute && teamId) {
+      const currentRoleId = currentRole?.id
+      const roleValue = formData.role?.value
+      // Only process if it's a number (actual role ID), not the "add-new-role" string
+      const newRoleId = typeof roleValue === 'number' ? roleValue : undefined
+
+      const handleRoleUpdate = () => {
+        // No role change
+        if (currentRoleId === newRoleId) {
+          handleSuccessNavigation(teamId)
+          return
+        }
+
+        // Unlink if role was cleared
+        if (isDefined(currentRoleId) && !isDefined(newRoleId)) {
+          unlink(
+            { organizationId: urlSlug, teamId },
+            () => handleSuccessNavigation(teamId),
+            setFormError
+          )
+          return
+        }
+
+        // Link new role
+        if (isDefined(newRoleId)) {
+          link(
+            { organizationId: urlSlug, teamId, roleId: newRoleId },
+            () => handleSuccessNavigation(teamId),
+            setFormError
+          )
+        }
+      }
+
       update(
         {
           teamId,
           name: formData.name,
         },
-        (response) => {
-          triggerNotification({
-            resourceType: 'team',
-            operation: 'edit',
-          })
-
-          navigateToTheTeam(teamId)
-        },
-        (err) => {
-          setFormError(err)
-        }
+        handleRoleUpdate,
+        setFormError
       )
-    } else {
-      create(
-        {
-          name: formData.name,
-          organizationId: urlSlug,
-        },
-        (response) => {
-          triggerNotification({
-            resourceType: 'team',
-            operation: 'add',
-          })
-
-          const id = response.data.id
-          navigateToTheTeam(id)
-        },
-        (err) => {
-          setFormError(err)
-        }
-      )
+      return
     }
+
+    create(
+      {
+        name: formData.name,
+        organizationId: urlSlug,
+      },
+      (response) => handleSuccessNavigation(response.data.id),
+      setFormError
+    )
   }
 
   const onCancel = () => {
+    if (searchParams.returnTo) {
+      navigate({ to: searchParams.returnTo as string })
+      return
+    }
+
     if (isEditRoute && teamId) {
       navigateToTheTeam(teamId)
       return
@@ -101,14 +244,51 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
     navigateToTeams()
   }
 
+  const isLoading =
+    isEditRoute &&
+    (isLoadingTeam || isLoadingOrganizationMemberships || isLoadingRoles)
+
+  if (isLoading) {
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
+  }
+
   const steppers: StepperDataProps<TeamFormData>[] = [
     {
       label: 'Team',
-      component: <DetailsStep team={team} />,
+      component: (
+        <DetailsStep
+          team={team}
+          urlSlug={urlSlug}
+          teamId={teamId}
+          roleOptions={roleOptions}
+          currentRoleId={currentRole?.id}
+          isLoadingRoles={isLoadingRoles}
+          isEditMode={isEditRoute}
+          shouldEnableRoleEdit={shouldEnableRoleEdit}
+        />
+      ),
       validateFields: [
         'name',
       ],
     },
+    ...(isEditRoute
+      ? [
+          {
+            label: 'Review',
+            component: (
+              <ReviewStep
+                teamName={team?.name}
+                roles={roles}
+              />
+            ),
+            validateFields: [],
+          } as StepperDataProps<TeamFormData>,
+        ]
+      : []),
   ]
 
   return (
@@ -119,7 +299,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}
-          submitting={isSubmitting}
+          submitting={isSubmitting || isMutatingMembership}
           error={formError}
         />
       </FormProvider>

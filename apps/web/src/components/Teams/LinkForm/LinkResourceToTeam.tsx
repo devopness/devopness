@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
+import queryString from 'query-string'
 import type { Control } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { Container, Steppers, Text } from 'src/components/Forms'
@@ -108,11 +109,9 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
     if (!formData.organizationSlug || !teamIdValue?.value) return
     if (teamIdValue.value !== ADD_NEW_OPTION_ID) return
 
-    navigate({
-      to: '/@{$urlSlug}/teams/add',
-      params: { urlSlug: formData.organizationSlug },
-      search: { returnTo: getReturnPath() },
-    })
+    const returnTo = getReturnPath()
+    const queryParams = queryString.stringify({ returnTo })
+    navigate({ to: `/@${formData.organizationSlug}/teams/add?${queryParams}` })
   }, [
     teamIdValue,
     formData.organizationSlug,
@@ -122,14 +121,70 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
     if (!formData.organizationSlug || !roleIdValue?.value) return
     if (roleIdValue.value !== ADD_NEW_OPTION_ID) return
 
-    navigate({
-      to: '/@{$urlSlug}/roles/add',
-      params: { urlSlug: formData.organizationSlug },
-      search: { returnTo: getReturnPath() },
-    })
+    const returnTo = getReturnPath()
+    const queryParams = queryString.stringify({ returnTo })
+    navigate({ to: `/@${formData.organizationSlug}/roles/add?${queryParams}` })
   }, [
     roleIdValue,
     formData.organizationSlug,
+  ])
+
+  // Handle team-id query parameter when returning from team creation
+  useEffect(() => {
+    if (formData.loading.teams) return
+
+    const searchParams = queryString.parse(window.location.search)
+    const teamIdFromQuery = searchParams['team-id']
+
+    if (!teamIdFromQuery) return
+
+    const teamId =
+      typeof teamIdFromQuery === 'string' ? Number(teamIdFromQuery) : undefined
+
+    if (!teamId) return
+
+    const selectedTeamOption = formData.options.teams.find(
+      (t) => t.value === String(teamId)
+    )
+
+    if (selectedTeamOption) {
+      form.setValue('team_id', selectedTeamOption)
+      // Clear query param
+      window.history.replaceState({}, '', window.location.pathname)
+    }
+  }, [
+    formData.loading.teams,
+    formData.options.teams,
+    form,
+  ])
+
+  // Handle role-id query parameter when returning from role creation
+  useEffect(() => {
+    if (formData.loading.roles) return
+
+    const searchParams = queryString.parse(window.location.search)
+    const roleIdFromQuery = searchParams['role-id']
+
+    if (!roleIdFromQuery) return
+
+    const roleId =
+      typeof roleIdFromQuery === 'string' ? Number(roleIdFromQuery) : undefined
+
+    if (!roleId) return
+
+    const selectedRoleOption = formData.options.roles.find(
+      (r) => r.value === String(roleId)
+    )
+
+    if (selectedRoleOption) {
+      form.setValue('role_id', selectedRoleOption)
+      // Clear query param
+      window.history.replaceState({}, '', window.location.pathname)
+    }
+  }, [
+    formData.loading.roles,
+    formData.options.roles,
+    form,
   ])
 
   const handleSubmit = (data: ResourceToTeamFormData) => {
