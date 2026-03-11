@@ -42,11 +42,74 @@ const RESOURCE_SETTINGS_SUFFIXES = [
 ]
 
 /**
+ * Analyzes URL segments to detect organization slug-based route patterns.
+ *
+ * ARCHITECTURAL EXCEPTION: Organizations use `/@{urlSlug}` instead of `/<collection>/{id}`
+ *
+ * Standard pattern: /projects/123, .../servers/456, .../teams/789
+ * Organization pattern: /@myorg, /@devopness, /@company-name
+ *
+ * WHY: Direct slug URLs avoid redirect layers (/organizations/123 → /@slug) that cause
+ * browser cache issues when the slug changes.
+ *
+ * PATTERNS DETECTED:
+ * 1. Direct org:      /@myorg           → isOrganizationRoute=true, shouldStripSlugPrefix=false
+ * 2. Org operation:   /@myorg/edit      → isOrganizationRoute=true, shouldStripSlugPrefix=false
+ * 3. Nested resource: /@myorg/teams/123 → isOrganizationRoute=false, shouldStripSlugPrefix=true (process as /teams/123)
+ *
+ * @param lastSegment - Last URL segment after pop (e.g., '@myorg', 'edit', '123')
+ * @param remainingSegments - Segments remaining after pop (e.g., [], ['@myorg'], ['@myorg', 'teams'])
+ * @returns Route classification for decision-making by consuming functions
+ *
+ * @example
+ * ```ts
+ * parseOrganizationSlugPattern('@myorg', [])               // → { isOrganizationRoute: true,  shouldStripSlugPrefix: false }
+ * parseOrganizationSlugPattern('edit', ['@myorg'])         // → { isOrganizationRoute: true,  shouldStripSlugPrefix: false }
+ * parseOrganizationSlugPattern('123', ['@myorg', 'teams']) // → { isOrganizationRoute: false, shouldStripSlugPrefix: true  }
+ * parseOrganizationSlugPattern('123', ['projects'])        // → { isOrganizationRoute: false, shouldStripSlugPrefix: false }
+ * ```
+ */
+function parseOrganizationSlugPattern(
+  lastSegment: string,
+  remainingSegments: string[]
+): {
+  /** True if route represents an organization (/@myorg or /@myorg/edit) */
+  isOrganizationRoute: boolean
+  /** True if @slug prefix should be stripped to process nested resources (/@myorg/teams/123) */
+  shouldStripSlugPrefix: boolean
+} {
+  // Pattern 1: Direct organization route (/@myorg)
+  const isDirectOrganization = lastSegment.startsWith('@')
+
+  // Pattern 2: Organization operation (/@myorg/edit or /@myorg/remove)
+  const isOrganizationOperation =
+    remainingSegments.length === 1 &&
+    remainingSegments[0].startsWith('@') &&
+    OPERATIONS_ON_EXISTING_INSTANCE.includes(
+      lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
+    )
+
+  // Combine: both patterns lead to 'organizations' resource type
+  const isOrganizationRoute = isDirectOrganization || isOrganizationOperation
+
+  // Pattern 3: Nested resource under organization (/@myorg/teams/123)
+  // First remaining segment starts with @, but not an organization route itself
+  const shouldStripSlugPrefix =
+    !isOrganizationRoute && (remainingSegments[0]?.startsWith('@') ?? false)
+
+  return {
+    isOrganizationRoute,
+    shouldStripSlugPrefix,
+  }
+}
+
+/**
  * Extracts the plural form of the resource type from a URL path.
  *
  * This function analyzes a URL path and determines the resource type by:
  * - Removing trailing slashes
  * - Handling special routes (404, billing, etc.)
+ * - Handling organization slug routes (/@{urlSlug})
  * - Processing action routes (e.g., /actions/123)
  * - Managing linked resources
  * - Supporting nested resources
@@ -59,6 +122,11 @@ const RESOURCE_SETTINGS_SUFFIXES = [
  * // Basic resource routes
  * getResourceTypePluralFromUrl('/projects/123') // returns 'projects'
  * getResourceTypePluralFromUrl('/servers/456/actions') // returns 'servers'
+ *
+ * // Organization slug routes
+ * getResourceTypePluralFromUrl('/@myorg') // returns 'organizations'
+ * getResourceTypePluralFromUrl('/@myorg/edit') // returns 'organizations'
+ * getResourceTypePluralFromUrl('/@myorg/teams/123') // returns 'teams'
  *
  * // Nested resource routes
  * getResourceTypePluralFromUrl('/projects/123/environments/456') // returns 'environments'
@@ -88,27 +156,17 @@ function getResourceTypePluralFromUrl(pageUrl: string = location.pathname) {
     return undefined
   }
 
-  // Handle organization slug routes early
-  // For /@slug (direct org route), lastSegment will be '@slug'
-  if (lastSegment.startsWith('@')) {
+  // Detect organization slug-based route patterns
+  const { isOrganizationRoute, shouldStripSlugPrefix } =
+    parseOrganizationSlugPattern(lastSegment, currentPathSegments)
+
+  // Pattern 1 & 2: Organization route (/@myorg or /@myorg/edit) → 'organizations'
+  if (isOrganizationRoute) {
     return 'organizations'
   }
 
-  // For nested routes like /@slug/teams/... or /@slug/edit or /@slug/remove
-  if (currentPathSegments[0]?.startsWith('@')) {
-    // Check if this is an organization operation (e.g., /@slug/edit, /@slug/remove)
-    const isOrganizationOperation =
-      currentPathSegments.length === 1 &&
-      OPERATIONS_ON_EXISTING_INSTANCE.includes(
-        lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
-      )
-
-    if (isOrganizationOperation) {
-      return 'organizations'
-    }
-
-    // For nested routes (e.g., /@slug/teams/...), remove the slug prefix
-    // and continue processing the rest of the path
+  // Pattern 3: Nested resource (/@myorg/teams/123) → strip @slug, process /teams/123
+  if (shouldStripSlugPrefix) {
     currentPathSegments.shift()
   }
 
@@ -246,18 +304,15 @@ function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
 
   if (!isDefined(lastSegment)) return undefined
 
-  // Handle organization slug routes
-  // For /@slug/edit or /@slug/remove, we should return 'organizations'
-  if (currentPathSegments[0]?.startsWith('@')) {
-    const isOrganizationOperation =
-      currentPathSegments.length === 1 &&
-      OPERATIONS_ON_EXISTING_INSTANCE.includes(
-        lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
-      )
+  // Detect organization slug-based route patterns
+  const { isOrganizationRoute } = parseOrganizationSlugPattern(
+    lastSegment,
+    currentPathSegments
+  )
 
-    if (isOrganizationOperation) {
-      return 'organizations'
-    }
+  // Pattern 1 & 2: Organization route (/@myorg or /@myorg/edit) → 'organizations'
+  if (isOrganizationRoute) {
+    return 'organizations'
   }
 
   while (

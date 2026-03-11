@@ -234,6 +234,96 @@ const routeVariations = [
       '/projects/123/teams/123/invitations/ec1005d1-5101-4246-81d5-9f381f7fd33a/remove',
     expectedResourceTypePlural: 'invitations',
   },
+  // Organization slug-based routes
+  {
+    route: '/@myorg',
+    expectedResourceTypePlural: 'organizations',
+  },
+  {
+    route: '/@devopness-test',
+    expectedResourceTypePlural: 'organizations',
+  },
+  {
+    route: '/@myorg/edit',
+    expectedResourceTypePlural: 'organizations',
+  },
+  {
+    route: '/@myorg/remove',
+    expectedResourceTypePlural: 'organizations',
+  },
+  {
+    route: '/@myorg/teams',
+    expectedResourceTypePlural: 'teams',
+  },
+  {
+    route: '/@myorg/teams/add',
+    expectedResourceTypePlural: 'teams',
+  },
+  {
+    route: '/@myorg/teams/123',
+    expectedResourceTypePlural: 'teams',
+  },
+  {
+    route: '/@myorg/teams/123/edit',
+    expectedResourceTypePlural: 'teams',
+  },
+  {
+    route: '/@myorg/teams/123/remove',
+    expectedResourceTypePlural: 'teams',
+  },
+  {
+    route: '/@myorg/teams/123/members',
+    expectedResourceTypePlural: 'members',
+  },
+  {
+    route: '/@myorg/teams/123/members/456',
+    expectedResourceTypePlural: 'members',
+  },
+  {
+    route: '/@myorg/teams/123/members/456/remove',
+    expectedResourceTypePlural: 'members',
+  },
+  {
+    route: '/@myorg/teams/123/invitations',
+    expectedResourceTypePlural: 'invitations',
+  },
+  {
+    route: '/@myorg/teams/123/invitations/add',
+    expectedResourceTypePlural: 'invitations',
+  },
+  {
+    route:
+      '/@myorg/teams/123/invitations/ec1005d1-5101-4246-81d5-9f381f7fd33a/remove',
+    expectedResourceTypePlural: 'invitations',
+  },
+  {
+    route: '/@myorg/roles',
+    expectedResourceTypePlural: 'roles',
+  },
+  {
+    route: '/@myorg/roles/add',
+    expectedResourceTypePlural: 'roles',
+  },
+  {
+    route: '/@myorg/roles/123',
+    expectedResourceTypePlural: 'roles',
+  },
+  {
+    route: '/@myorg/roles/123/edit',
+    expectedResourceTypePlural: 'roles',
+  },
+  {
+    route: '/@myorg/roles/123/remove',
+    expectedResourceTypePlural: 'roles',
+  },
+  {
+    route: '/@myorg/projects',
+    expectedResourceTypePlural: 'projects',
+  },
+  {
+    route: '/@myorg/projects/add',
+    expectedResourceTypePlural: 'projects',
+  },
 ] satisfies Array<{
   route: string
   expectedResourceTypePlural: ReturnType<typeof getResourceTypePluralFromUrl>

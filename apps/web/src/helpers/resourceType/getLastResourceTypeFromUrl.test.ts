@@ -89,6 +89,43 @@ const routeVariations = [
     route: '/projects/123/environments/123/servers/123/remove',
     expectedResourceType: 'servers',
   },
+  // Organization slug-based routes
+  {
+    route: '/@myorg',
+    expectedResourceType: 'organizations',
+  },
+  {
+    route: '/@myorg/edit',
+    expectedResourceType: 'organizations',
+  },
+  {
+    route: '/@myorg/remove',
+    expectedResourceType: 'organizations',
+  },
+  {
+    route: '/@myorg/teams/123',
+    expectedResourceType: 'teams',
+  },
+  {
+    route: '/@myorg/teams/123/edit',
+    expectedResourceType: 'teams',
+  },
+  {
+    route: '/@myorg/teams/123/remove',
+    expectedResourceType: 'teams',
+  },
+  {
+    route: '/@myorg/teams/123/members/456',
+    expectedResourceType: 'members',
+  },
+  {
+    route: '/@myorg/roles/123',
+    expectedResourceType: 'roles',
+  },
+  {
+    route: '/@myorg/roles/123/edit',
+    expectedResourceType: 'roles',
+  },
 ] satisfies Array<{
   route: string
   expectedResourceType: ReturnType<typeof getLastResourceTypeFromUrl>
