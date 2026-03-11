@@ -1,20 +1,22 @@
 import { useEffect, useMemo } from 'react'
 import type { OptionProps } from '@components/Forms'
-import { Select, Text } from '@components/Forms'
+import { Text } from '@components/Forms'
 import Table from '@components/Table'
 import { RowVariation } from '@components/Table/Loading'
 import { ErrorMessage } from '@devopness/ui-react'
 import type { useStaticPermissions } from '@hooks/static'
-import { isEmpty } from 'lodash'
+import isEmpty from 'lodash/isEmpty'
 import type { NestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import type { Cell, Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { extractNestedPermissionError } from 'src/helpers/form-errors'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
 
+import { PermissionSelectCell } from './PermissionsStep/PermissionSelectCell'
 import { StyledWrapper } from './styled'
 
 const LOADING_TABLE_SCHEMA = [
@@ -124,45 +126,29 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
             (typeof tableData)[number]['options']
           >,
           'value' | 'row'
-        >) => (
-          <Select
-            isMulti
-            key={row.original.resource_type}
-            error={undefined}
-            options={options}
-            onChange={(selectedOptions) => {
-              clearErrors('permissions')
-              if (!selectedOptions) return
-              setValue('permissions', {
-                ...selectedPermissions,
-                [row.original.resource_type]: {
-                  human_readable: row.original.human_readable,
-                  resource_type: row.original.resource_type,
-                  operations: Array.isArray(selectedOptions)
-                    ? selectedOptions.map(({ label, value }) => ({
-                        human_readable: label,
-                        name: value,
-                      }))
-                    : [],
-                },
-              })
-            }}
-            defaultValue={selectedPermissions?.[
-              row.original.resource_type
-            ]?.operations.map(({ human_readable, name }) => ({
-              label: human_readable ?? '',
-              value: name,
-            }))}
-            menuPortalTarget={
-              typeof window !== 'undefined' ? document.body : null
-            }
-            menuPosition="fixed"
-          />
-        ),
+        >) => {
+          const permissionError = extractNestedPermissionError(
+            formState.errors,
+            row.original.resource_type
+          )
+
+          return (
+            <PermissionSelectCell
+              resourceType={row.original.resource_type}
+              humanReadable={row.original.human_readable}
+              options={options}
+              selectedPermissions={selectedPermissions}
+              permissionError={permissionError}
+              clearErrors={clearErrors}
+              setValue={setValue}
+            />
+          )
+        },
       },
     ],
     [
       clearErrors,
+      formState.errors,
       selectedPermissions,
       setValue,
     ]
@@ -188,9 +174,6 @@ function PermissionsStep({ isEditRoute, permissions }: PermissionsStepProps) {
           cellMaxWidth="none"
         />
       </TableWrapper>
-      {formState.errors.permissions && (
-        <ErrorMessage error={formState.errors.permissions} />
-      )}
     </StyledWrapper>
   )
 }

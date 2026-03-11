@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticPermissions } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
-import { isEmpty } from 'lodash'
+import isEmpty from 'lodash/isEmpty'
 import queryString from 'query-string'
 import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -11,6 +11,11 @@ import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
+import {
+  clearNestedPermissionError,
+  setNestedPermissionError,
+} from 'src/helpers/form-errors'
+import { validateRequiredPermissions } from 'src/helpers/permissions'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import type { Permission } from 'src/hooks/useUserPermissions'
@@ -126,6 +131,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
     staticPermissions,
     useFormMethods,
   ])
+
   const isLoading = isLoadingPermissions || (isEditRoute && isLoadingRole)
   const isRolePredefined = isDefined(role) && role.is_predefined
   const shouldRedirectUser = !isLoading && isRolePredefined
@@ -156,7 +162,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
         organizationId: urlSlug,
         name,
         permissions,
-        description: description?.length ? description : undefined,
+        description,
       },
       ({ data }) => {
         triggerNotification({
@@ -164,17 +170,21 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
           operation: isEditRoute ? 'edit' : 'add',
         })
 
-        if (searchParams.returnTo && isDefined(data?.id)) {
+        // Determine the role ID to use for navigation
+        const resolvedRoleId = data?.id ?? roleId
+
+        if (searchParams.returnTo && isDefined(resolvedRoleId)) {
           const returnTo = searchParams.returnTo as string
           const separator = returnTo.includes('?') ? '&' : '?'
-          navigate({ to: `${returnTo}${separator}role-id=${data.id}` })
+          navigate({ to: `${returnTo}${separator}role-id=${resolvedRoleId}` })
           return
         }
 
-        if (isDefined(data?.id)) {
+        // Always navigate to role details after successful submission
+        if (isDefined(resolvedRoleId)) {
           navigate({
             to: '/@{$urlSlug}/roles/$roleId',
-            params: { urlSlug, roleId: data.id },
+            params: { urlSlug, roleId: resolvedRoleId },
           })
           return
         }
@@ -263,6 +273,62 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
             params: { urlSlug },
           })
 
+  // Permissions step index (0: Details, 1: Permissions, 2: Review)
+  const PERMISSIONS_STEP_INDEX = steppers.findIndex(
+    (step) => step.label === 'Permissions'
+  )
+
+  // Validate required permissions before moving to Review step
+  const handleStepValidation = (currentStep: number): boolean => {
+    if (currentStep !== PERMISSIONS_STEP_INDEX) return true
+
+    const selectedPermissions = useFormMethods.getValues('permissions') ?? {}
+    const validationResult = validateRequiredPermissions(
+      selectedPermissions,
+      staticPermissions
+    )
+
+    // Set inline errors for each resource type with validation issues
+    if (!validationResult.isValid) {
+      // Set specific errors for each resource type
+      Object.entries(validationResult.errorsByResourceType).forEach(
+        ([
+          resourceType,
+          resourceErrors,
+        ]) => {
+          setNestedPermissionError(
+            useFormMethods.setError,
+            resourceType,
+            resourceErrors.join('\n')
+          )
+        }
+      )
+
+      // Scroll to first error element after DOM updates
+      setTimeout(() => {
+        const firstErrorElement = document.querySelector(
+          '[data-has-error="true"]'
+        ) as HTMLElement | null
+
+        if (firstErrorElement) {
+          firstErrorElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center',
+          })
+        }
+      }, 300)
+
+      return false
+    }
+
+    // Clear all errors
+    Object.keys(selectedPermissions).forEach((resourceType) => {
+      clearNestedPermissionError(useFormMethods.clearErrors, resourceType)
+    })
+
+    return true
+  }
+
   return (
     <Container noTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
@@ -273,6 +339,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
           error={formError}
           submitting={isMutating}
           onCancel={onCancel}
+          externalStepValidation={handleStepValidation}
         />
       </FormProvider>
     </Container>
