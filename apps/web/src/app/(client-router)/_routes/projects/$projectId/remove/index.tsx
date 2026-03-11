@@ -38,8 +38,15 @@ function RouteComponent() {
   const { projectId } = useParams({
     from: '/projects/$projectId/remove/',
   })
-  const { data, error, isError, isLoading, isSubmitting, isValidating } =
-    useProject(projectId)
+  const {
+    data,
+    error,
+    isError,
+    isLoading,
+    isSubmitting,
+    isValidating,
+    remove,
+  } = useProject(projectId)
 
   const projectResourceContext = {
     data: data
@@ -60,7 +67,7 @@ function RouteComponent() {
       _onSuccess: (response: unknown) => void,
       _onError?: (response: unknown) => void
     ) => {
-      return
+      return remove({ resourceId: projectId }, _onSuccess, _onError)
     },
   }
 

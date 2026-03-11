@@ -28,10 +28,17 @@ function RouteComponent() {
   const { urlSlug } = useParams({
     from: '/@{$urlSlug}/remove/',
   })
-  const { data, error, isError, isLoading, isSubmitting, isValidating } =
-    useOrganization({
-      organizationId: urlSlug,
-    })
+  const {
+    data,
+    error,
+    isError,
+    isLoading,
+    isSubmitting,
+    isValidating,
+    remove,
+  } = useOrganization({
+    organizationId: urlSlug,
+  })
 
   const organizationResourceContext = {
     data,
@@ -47,7 +54,7 @@ function RouteComponent() {
       _onSuccess: (response: unknown) => void,
       _onError?: (response: unknown) => void
     ) => {
-      return
+      return remove({ resourceId: urlSlug }, _onSuccess, _onError)
     },
   }
 

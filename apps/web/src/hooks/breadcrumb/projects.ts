@@ -116,8 +116,28 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         submenu: {
           edit: true,
-          remove: false,
+          remove: true,
         },
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/remove[/]?$',
+    generate: ({ staticData: data, projectName, navigate, projectId }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.sharedBreadcrumbs,
+        subcrumbs: [
+          {
+            label: projectName,
+            list: [],
+            onClick: () => navigate({ to: `/projects/${projectId}` }),
+          },
+          {
+            label: 'Remove',
+            list: [],
+          },
+        ],
       },
     }),
   },

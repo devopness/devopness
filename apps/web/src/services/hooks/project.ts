@@ -77,6 +77,27 @@ const useProject = (
     )
   }
 
+  /**
+   * Remove (delete) a project
+   *
+   * @param data.resourceId - Uses generic `resourceId` param for consistency with RemoveResourceContent component
+   * which calls remove() on any resource type. Destructured to `projectId` for clarity within this hook.
+   */
+  const remove = async (
+    data: { resourceId: number },
+    callbackSuccess: (
+      response: Awaited<ReturnType<typeof devopnessApi.projects.deleteProject>>
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    const { resourceId: projectId } = data
+    apiMutate(
+      () => devopnessApi.projects.deleteProject(projectId),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     project: data,
     data: data?.data,
@@ -87,6 +108,7 @@ const useProject = (
     mutate,
     add,
     modify,
+    remove,
     isUpdating: isMutating,
     isSubmitting: isMutating,
   }

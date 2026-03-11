@@ -117,6 +117,29 @@ const useEnvironment = (
     )
   }
 
+  /**
+   * Remove (delete) an environment
+   *
+   * @param data.resourceId - Uses generic `resourceId` param for consistency with RemoveResourceContent component
+   * which calls remove() on any resource type. Destructured to `environmentId` for clarity within this hook.
+   */
+  const remove = async (
+    data: { resourceId: number },
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.environments.deleteEnvironment>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    const { resourceId: environmentId } = data
+    apiMutate(
+      () => devopnessApi.environments.deleteEnvironment(environmentId),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     isValidating,
     isUpdating: isMutating,
@@ -132,6 +155,7 @@ const useEnvironment = (
     isUnarchiving: isMutating,
     archive,
     isArchiving: isMutating,
+    remove,
     isMutating,
   }
 }

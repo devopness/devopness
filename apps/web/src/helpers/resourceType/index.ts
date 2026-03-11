@@ -246,6 +246,20 @@ function getLastResourceTypeFromUrl(pageUrl: string = location.pathname) {
 
   if (!isDefined(lastSegment)) return undefined
 
+  // Handle organization slug routes
+  // For /@slug/edit or /@slug/remove, we should return 'organizations'
+  if (currentPathSegments[0]?.startsWith('@')) {
+    const isOrganizationOperation =
+      currentPathSegments.length === 1 &&
+      OPERATIONS_ON_EXISTING_INSTANCE.includes(
+        lastSegment as (typeof OPERATIONS_ON_EXISTING_INSTANCE)[number]
+      )
+
+    if (isOrganizationOperation) {
+      return 'organizations'
+    }
+  }
+
   while (
     isDefined(lastSegment) &&
     (isModelId(lastSegment) ||

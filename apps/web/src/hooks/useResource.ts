@@ -183,36 +183,12 @@ const useResource = ({
   )
 
   return {
-    organizations: {
-      ...organizationsHook,
-      /**
-       * Organizations are not removable
-       *
-       * Added here for type consistency
-       */
-      remove: () => {},
-    },
+    organizations: organizationsHook,
     applications: applicationHook,
     cronjobs: cronjobHook,
     daemons: daemonsHook,
-    projects: {
-      ...projectsHook,
-      /**
-       * Projects are not removable
-       *
-       * Added here for type consistency
-       */
-      remove: () => {},
-    },
-    environments: {
-      ...environmentsHook,
-      /**
-       * Environments are not removable
-       *
-       * Added here for type consistency
-       */
-      remove: () => {},
-    },
+    projects: projectsHook,
+    environments: environmentsHook,
     files: filesHook,
     invitations: teamInvitationHook,
     members: membersHook,

@@ -149,7 +149,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             unarchive: isEnvironmentArchived,
           },
           edit: true,
-          remove: false,
+          remove: true,
         },
       },
     }),
@@ -268,6 +268,46 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
           },
           {
             label: 'Unarchive',
+            list: [],
+          },
+        ],
+      },
+    }),
+  },
+  {
+    regex: '/projects/[0-9]+/environments/[0-9]+/remove[/]?$',
+    generate: ({
+      staticData: data,
+      environmentName,
+      navigate,
+      projectId,
+      environmentId,
+    }) => ({
+      meta: {
+        breadcrumbsStyle: data.breadcrumbsStyle,
+        breadcrumbs: data.sharedBreadcrumbs,
+        subcrumbs: [
+          {
+            label: environmentName,
+            list: [
+              {
+                label: 'All ' + label.environments,
+                onClick: () =>
+                  navigate({ to: `/projects/${projectId}/environments` }),
+              },
+              {
+                label: 'Add ' + label.environment,
+                onClick: () =>
+                  navigate({ to: `/projects/${projectId}/environments/add` }),
+              },
+            ],
+            onClick: () =>
+              navigate({
+                to: `/projects/${projectId}/environments/${environmentId}`,
+              }),
+          },
+          {
+            label: 'Remove',
             list: [],
           },
         ],

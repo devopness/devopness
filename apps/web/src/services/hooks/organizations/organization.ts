@@ -76,9 +76,34 @@ export const useOrganization = (props?: UseOrganizationProps) => {
     )
   }
 
+  /**
+   * Remove (delete) an organization
+   *
+   * @param data.resourceId - Uses generic `resourceId` param for consistency with RemoveResourceContent component
+   * which calls remove() on any resource type. For organizations, resourceId is the URL slug (string).
+   */
+  const remove = async (
+    data: { resourceId: string | number },
+    callbackSuccess: (
+      response: Awaited<
+        ReturnType<typeof devopnessApi.organizations.deleteOrganization>
+      >
+    ) => void,
+    callbackError?: (error: SdkExceptions.ApiError<unknown>) => void
+  ) => {
+    const { resourceId: organizationId } = data
+    apiMutate(
+      () =>
+        devopnessApi.organizations.deleteOrganization(String(organizationId)),
+      callbackSuccess,
+      callbackError
+    )
+  }
+
   return {
     create,
     update,
+    remove,
     data: data?.data,
     error,
     isError: !!error,
