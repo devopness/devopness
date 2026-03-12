@@ -1,11 +1,16 @@
+import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
+import { Tabs } from '@devopness/ui-react'
 import { useStaticPermissions } from '@hooks/static'
-import { useParams } from '@tanstack/react-router'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import useRole from 'src/services/hooks/role'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import { isDefined } from 'src/utils/type-guards'
+
+import { RoleDetailsPermissions } from './Permissions'
 
 interface RoleDetailsProps {
   roleId: number
@@ -17,24 +22,10 @@ function RoleDetails({ roleId }: RoleDetailsProps) {
     useStaticPermissions()
 
   const formatDetailsToComponent = (
-    role: SdkModels.Role | undefined,
-    permissions: SdkModels.PermissionRelation[]
-  ) => {
+    role: SdkModels.Role | undefined
+  ): Details[] => {
     if (!role) return []
 
-    // Create sections for each resource type with their permissions
-    // Add "Permissions" suffix to prevent duplicate React keys (ViewDetails uses label as key)
-    const permissionSections: Details[] = permissions.map((permission) => ({
-      label: `${permission.human_readable} Permissions`,
-      items: permission.permissions.map((item) => ({
-        label: item.human_readable,
-        value: role.permissions.includes(
-          `${permission.resource_type}:${item.name}`
-        ),
-      })),
-    }))
-
-    // Add role info section at the beginning
     const detailsToComponent: Details[] = [
       {
         label: 'Role',
@@ -45,13 +36,12 @@ function RoleDetails({ roleId }: RoleDetailsProps) {
           },
           {
             label: 'Description',
-            value: role.description ?? '-',
+            value: role.description ?? EMPTY_CONTENT,
           },
         ],
       },
-      ...permissionSections,
       {
-        label: 'Details',
+        label: '',
         items: [
           {
             label: 'Created at',
@@ -72,12 +62,52 @@ function RoleDetails({ roleId }: RoleDetailsProps) {
     return detailsToComponent
   }
 
+  const tabsData = [
+    {
+      tabId: 'details',
+      label: 'Details',
+      component: (
+        <TabTableWrapper>
+          <ViewDetails data={formatDetailsToComponent(role)} />
+        </TabTableWrapper>
+      ),
+    },
+    {
+      tabId: 'permissions',
+      label: 'Permissions',
+      component: (
+        <TabTableWrapper>
+          {role && staticPermissions && (
+            <RoleDetailsPermissions
+              role={role}
+              staticPermissions={staticPermissions}
+            />
+          )}
+        </TabTableWrapper>
+      ),
+    },
+  ]
+
+  const tabAnchor = window.location.hash.slice(1)
+  const tabAnchorIndex = Math.max(
+    tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
+    0
+  )
+
   if (isLoadingRole || isLoadingPermissions || !role || !staticPermissions) {
     return <Loading />
   }
 
   return (
-    <ViewDetails data={formatDetailsToComponent(role, staticPermissions)} />
+    <Tabs
+      data={tabsData}
+      currentTabIndex={tabAnchorIndex}
+      onTabClick={({ index }) => {
+        const tabData = tabsData.at(index)
+        if (!isDefined(tabData)) return
+        window.location.hash = `#${tabData.tabId}`
+      }}
+    />
   )
 }
 
