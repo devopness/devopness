@@ -51,7 +51,7 @@
     "cronstrue": "^3.13.0",
     "dotenv-cli": "^11.0.0",
     "framer-motion": "^12.35.2",
-    "ip-bigint": "^8.2.10",
+    "ip-bigint": "^8.2.12",
     "is-cidr": "^6.0.3",
     "lodash": "^4.17.23",
     "material-ui-popup-state": "^5.3.6",
