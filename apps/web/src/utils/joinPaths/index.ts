@@ -152,19 +152,41 @@ function joinPaths<
   Segment extends ValidPathSegment | `${string}/${string}`,
   const Paths extends Array<Segment>,
 >(paths: Paths): PrettifyPath<FullPath<Paths>> {
-  let result = (paths as string[]).join('/').replace(/\/+/g, '/') // Replace multiple slashes with a single slash
+  // Join paths and normalize multiple slashes
+  let result = (paths as string[]).join('/').replace(/\/+/g, '/')
 
-  // Resolve '../' segments at runtime to match the type-level ReducePath behavior
-  while (result.includes('/../')) {
-    result = result.replace(/\/[^/]+\/\.\.\//g, '/')
+  // Track if path was absolute (started with /)
+  const isAbsolute = result.startsWith('/')
+
+  // Extract query params and hash to preserve them
+  const queryMatch = result.match(/\?.*$/)
+  const hashMatch = !queryMatch ? result.match(/#.*$/) : null
+  const suffix = queryMatch?.[0] || hashMatch?.[0] || ''
+  if (suffix) {
+    result = result.slice(0, -suffix.length)
   }
 
-  // Remove trailing '/.' left by '../' resolution
+  // Resolve '../' segments using a stack-based approach
+  const segments = result.split('/').filter((seg) => seg.length > 0)
+  const stack: string[] = []
+
+  for (const segment of segments) {
+    // Go up one level (remove last segment from stack)
+    if (segment === '..') stack.pop()
+    // Add segment to stack (ignore '.' as it means current directory)
+    else if (segment !== '.') stack.push(segment)
+  }
+
+  // Reconstruct path (preserve absolute/relative nature)
+  result = isAbsolute ? '/' + stack.join('/') : stack.join('/')
+
+  // Remove trailing '/.' if present
   result = result.replace(/\/\.$/, '')
 
-  return result.replace('/#', '#').replace('/?', '?') as PrettifyPath<
-    FullPath<Paths>
-  >
+  // Add back query params and hash
+  const prettifiedResult = (result + suffix) as PrettifyPath<FullPath<Paths>>
+
+  return prettifiedResult
 }
 
 export type { ValidPathSegment }
