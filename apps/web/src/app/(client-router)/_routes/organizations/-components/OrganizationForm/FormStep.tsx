@@ -31,8 +31,9 @@ function FormStep(props: FormStepProps) {
         key="organization_name"
         name="name"
         type="text"
-        defaultValue={!isEditMode ? `${userName} Workspace` : undefined}
-        placeholder="The name of your organization"
+        placeholder={
+          userName ? `${userName} Workspace` : 'The name of your organization'
+        }
         error={errors?.name}
         ref={register({
           required: true,

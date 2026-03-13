@@ -1,5 +1,5 @@
 import { Button } from '@devopness/ui-react'
-import { useNavigate } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import iconLoader from 'src/helpers/iconLoader'
 
 import Avatar from '../../router/wrappers/RouterNavigate/Avatar'
@@ -13,6 +13,7 @@ type HeaderProps = {
 
 export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const validatedColor = colorTheme === '#dfe6ff' ? 'black' : colorTheme
 
   // Fallback values
@@ -24,19 +25,24 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
     ? currentCrumb?.badge?.backgroundColor
     : '#ccc'
   const hasIcon = Boolean(iconName)
+  const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+    .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
+  const isHomepage = pathname === DEVOPNESS_WEB_APP_HOMEPAGE
 
   return (
     <Container>
-      <Button
-        buttonType="borderless"
-        iconSize={32}
-        icon="arrowLeft"
-        noMargin
-        noIconMargin
-        noPadding
-        onClick={() => navigate({ to: '..' })}
-        color={validatedColor}
-      />
+      {!isHomepage && (
+        <Button
+          buttonType="borderless"
+          iconSize={32}
+          icon="arrowLeft"
+          noMargin
+          noIconMargin
+          noPadding
+          onClick={() => navigate({ to: '..' })}
+          color={validatedColor}
+        />
+      )}
       <ContainerTitle>
         {hasIcon && (
           <ContentBadge

@@ -26,6 +26,7 @@ const envVariables = z.object({
   // (This is the standard pattern recommended by Vite documentation)
   VITE_DEVOPNESS_URL_API: z.string().url(),
   VITE_DEVOPNESS_URL_WEB_APP: z.string().url(),
+  VITE_DEVOPNESS_WEB_APP_HOMEPAGE: z.string(),
   VITE_DEVOPNESS_URL_SITE: z.string().url(),
   VITE_DEVOPNESS_URL_DOCS: z.string().url(),
   VITE_DEVOPNESS_URL_PRICING: z.string().url(),

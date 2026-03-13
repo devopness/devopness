@@ -17,7 +17,8 @@ import PrivatePage from 'src/router/templates/PrivatePage'
 import { useAuth } from 'src/services/clerk/auth'
 
 // Default private landing route used after sign-in and root redirect.
-const LANDING_PAGE_LOGGED_IN_USER = '/organizations'
+const LANDING_PAGE_LOGGED_IN_USER = import.meta.env
+  .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
 
 /**
  * Normalize path values before comparison.

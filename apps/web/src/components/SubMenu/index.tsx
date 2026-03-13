@@ -4,7 +4,6 @@ import type { ButtonProps, DropdownOption } from '@devopness/ui-react'
 import { Button, Dropdown, Link, Popover, Tooltip } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import {
-  Link as TanstackLink,
   useLocation,
   useNavigate,
   type NavigateFn,
@@ -33,7 +32,6 @@ import {
 const SUBMENU_ICON_SIZE = 18
 
 enum SubMenuButtonType {
-  AppRouterLink = 'appRouterLink',
   NavigationLink = 'link',
   Dialog = 'dialog',
   Dropdown = 'dropdown',
@@ -238,55 +236,6 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
     }
 
     switch (typeAction) {
-      case 'appRouterLink':
-        return (
-          <ConditionalWrapper
-            condition={!!tooltipValue}
-            wrapper={(children) => (
-              <Tooltip
-                title={tooltipValue!}
-                style={{
-                  marginLeft: '15px',
-                }}
-              >
-                {children}
-              </Tooltip>
-            )}
-          >
-            <WrapperDiv
-              cursor={restProps.disabled ? 'not-allowed' : 'auto'}
-              $padding={tooltipValue ? 'auto' : '0 0 0 15px'}
-            >
-              <ConditionalWrapper
-                condition={!restProps.disabled}
-                wrapper={(children) => (
-                  <TanstackLink
-                    to={redirectUrl as string}
-                    style={{
-                      display: 'block',
-                      marginRight: 'auto',
-                      textDecoration: 'none',
-                    }}
-                    target={target}
-                  >
-                    {children}
-                  </TanstackLink>
-                )}
-              >
-                <Button
-                  id={`button_submenu_${index}`}
-                  key={`button_submenu_${index}`}
-                  noMargin
-                  typeSize="medium"
-                  noPointerEvents={!!tooltipValue}
-                  {...restProps}
-                >
-                  {label}
-                </Button>
-              </ConditionalWrapper>
-            </WrapperDiv>
-          </ConditionalWrapper>
-        )
       case 'dropdown':
         return (
           <WrapperDiv
@@ -337,13 +286,17 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                 wrapper={(children) => (
                   <NavigationLink
                     to={redirectUrl}
-                    style={{
-                      display: 'block',
-                      marginRight: 'auto',
-                    }}
+                    style={
+                      !isExternalUrl
+                        ? {
+                            display: 'block',
+                            marginRight: 'auto',
+                          }
+                        : {}
+                    }
                     hideUnderline
                     isExternalUrl={isExternalUrl}
-                    hideExternalUrlIcon
+                    hideExternalUrlIcon={!isExternalUrl}
                     target={target}
                     hideUnderlineOnHover
                   >
@@ -674,7 +627,7 @@ function SubMenuIndividualButton({
             <NavigationLink
               to={url}
               isExternalUrl={isExternalUrl}
-              hideExternalUrlIcon
+              hideExternalUrlIcon={!isExternalUrl}
               target="_self"
               hideUnderline
               hideUnderlineOnHover
@@ -796,6 +749,11 @@ function SubMenu({
     )
   }
 
+  const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+    .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
+  const { pathname } = useLocation()
+  const isHomepage = pathname === DEVOPNESS_WEB_APP_HOMEPAGE
+
   return (
     <Container
       style={{
@@ -829,18 +787,20 @@ function SubMenu({
           }}
         />
       </Popover>
-      <ContainerIcon>
-        <Button
-          buttonType="borderless"
-          iconSize={33}
-          icon="home"
-          noMargin
-          noIconMargin
-          noPadding
-          onClick={() => navigate({ to: '/projects' })}
-          color={getColor('purple.800')}
-        />
-      </ContainerIcon>
+      {!isHomepage && (
+        <ContainerIcon>
+          <Button
+            buttonType="borderless"
+            iconSize={33}
+            icon="home"
+            noMargin
+            noIconMargin
+            noPadding
+            onClick={() => navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })}
+            color={getColor('purple.800')}
+          />
+        </ContainerIcon>
+      )}
       <NavigateCrumbs />
       <DesktopButtons
         isShowActionsDivider={!!showActionsDivider}

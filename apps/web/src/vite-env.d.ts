@@ -12,6 +12,7 @@
 interface ImportMetaEnv {
   readonly VITE_DEVOPNESS_URL_API: string
   readonly VITE_DEVOPNESS_URL_WEB_APP: string
+  readonly VITE_DEVOPNESS_WEB_APP_HOMEPAGE: string
   readonly VITE_DEVOPNESS_URL_SITE: string
   readonly VITE_DEVOPNESS_URL_DOCS: string
   readonly VITE_DEVOPNESS_URL_PRICING: string

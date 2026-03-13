@@ -48,7 +48,6 @@ export const ContentBadge = styled.span<ContentBadgeProps>`
     font-weight: bold;
     font-size: 14px;
     color: ${$badgeColor || getColor('blue.800')};
-    margin-left: 10px;
 
     > svg {
       color: #fff;

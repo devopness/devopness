@@ -1,6 +1,6 @@
 import path from 'path'
 import type { PropsWithChildren } from 'react'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Button, LoadStarship } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@tanstack/react-router'
@@ -23,7 +23,6 @@ import {
   getResourceTypePluralFromUrl,
 } from 'src/helpers/resourceType'
 import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
-import { useIsInvalidProjectSlug } from 'src/hooks/useIsInvalidProjectSlug'
 import useIsOrganizationOwner from 'src/hooks/useIsOrganizationOwner'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
@@ -110,6 +109,8 @@ function checkPermission({
 function PrivatePage({ children }: PropsWithChildren) {
   const navigate = useNavigate()
   const tanstackParams = useParams({ strict: false })
+  const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+    .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
 
   const params = {
     applicationId: tanstackParams.applicationId,
@@ -259,7 +260,7 @@ function PrivatePage({ children }: PropsWithChildren) {
           }
           theme={ImageThemes.Purple}
           imageOnClick={() => {
-            navigate({ to: '/organizations' })
+            navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
           }}
         />
         <AvatarContainer>
