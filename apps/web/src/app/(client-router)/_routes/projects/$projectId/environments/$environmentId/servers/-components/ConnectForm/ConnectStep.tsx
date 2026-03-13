@@ -1,4 +1,5 @@
 import { Alert, CopyToClipboard, Label } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useServer from 'src/services/hooks/server'
@@ -18,6 +19,8 @@ interface ConnectionStepProps {
 }
 
 function ConnectStep(props: ConnectionStepProps) {
+  const isMobile = useMediaQuery('(max-width:600px)')
+
   return (
     <>
       <Text
@@ -34,7 +37,10 @@ function ConnectStep(props: ConnectionStepProps) {
         value="Connect to your server"
         helpValue="Use this commandto SSH into your server"
       />
-      <CopyToClipboard id="server-ip">
+      <CopyToClipboard
+        id="server-ip"
+        alwaysVisible={isMobile}
+      >
         <StyledPre>
           <code>ssh root@{props.ipAddress}</code>
         </StyledPre>
@@ -44,7 +50,10 @@ function ConnectStep(props: ConnectionStepProps) {
         value="Run the connection command"
         helpValue="This command will set up the necessary permissions for Devopness"
       />
-      <CopyToClipboard id="connect-command">
+      <CopyToClipboard
+        id="connect-command"
+        alwaysVisible={isMobile}
+      >
         <StyledPre>
           <code>{props.connectCommand}</code>
         </StyledPre>

@@ -10,6 +10,7 @@ import {
   Label,
   LoadStarship,
 } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useNotifications } from 'src/hooks/notification'
@@ -44,6 +45,8 @@ function ApiTokenRotateForm() {
     mode: 'onChange',
     reValidateMode: 'onChange',
   })
+
+  const isMobile = useMediaQuery('(max-width:600px)')
 
   const {
     data: token,
@@ -135,7 +138,10 @@ function ApiTokenRotateForm() {
             value="Token String"
             helpValue="This is your API Token. Copy it now!"
           />
-          <CopyToClipboard id="token">
+          <CopyToClipboard
+            id="token"
+            alwaysVisible={isMobile}
+          >
             <StyledPre>
               <code>{rotateToken?.token}</code>
             </StyledPre>

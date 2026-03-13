@@ -1,5 +1,6 @@
 import React from 'react'
 import { CopyToClipboard, Tooltip } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import uniqueId from 'lodash/uniqueId'
 import NavigationLink from 'src/components/NavigationLink'
 import { ToggleContent } from 'src/components/ToggleContent'
@@ -67,6 +68,7 @@ function DetailsContent({
   tooltip,
   disableTextWrap = false,
 }: DetailsContentProps) {
+  const isMobile = useMediaQuery('(max-width:600px)')
   const isBoolean = typeof value === 'boolean'
   const formattedValue = (() => {
     if (isBoolean) return value ? 'Yes' : 'No'
@@ -155,7 +157,10 @@ function DetailsContent({
             <ConditionalWrapper
               condition={copyToClipboard && isDefined(formattedValue)}
               wrapper={(children) => (
-                <CopyToClipboard id={uniqueId(label)}>
+                <CopyToClipboard
+                  id={uniqueId(label)}
+                  alwaysVisible={isMobile}
+                >
                   {children}
                 </CopyToClipboard>
               )}

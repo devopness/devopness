@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Button, CopyToClipboard, Tooltip } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
+import { useMediaQuery } from '@mui/material'
 import type { Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
@@ -65,6 +66,7 @@ interface StepData {
 }
 
 function PipelineSteps() {
+  const isMobile = useMediaQuery('(max-width:600px)')
   const pipelineId = getResourceIdFromUrl('pipelines', location.pathname)
   const { notifyError } = useNotifications()
   const [
@@ -131,7 +133,10 @@ function PipelineSteps() {
             return <>{EMPTY_CONTENT}</>
           }
           return (
-            <CopyToClipboard id={`command${data.row.index}`}>
+            <CopyToClipboard
+              id={`command${data.row.index}`}
+              alwaysVisible={isMobile}
+            >
               <Tooltip
                 title={data.row.original.command}
                 enableOnlyWithEllipsisPoints

@@ -1,6 +1,7 @@
 import { Text } from '@components/Forms'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert, Button, CopyToClipboard, Label } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 
 import { StyledPre } from './styled'
 
@@ -10,6 +11,8 @@ interface TokenRevealProps {
 }
 
 function TokenReveal({ token, onFinish }: TokenRevealProps) {
+  const isMobile = useMediaQuery('(max-width:600px)')
+
   return (
     <>
       <Text title={`Token generated: ${token?.name}`} />
@@ -23,7 +26,10 @@ function TokenReveal({ token, onFinish }: TokenRevealProps) {
         value="Token"
         helpValue="Use this token to authenticate and manage resources through the Devopness API and SDKs"
       />
-      <CopyToClipboard id="token">
+      <CopyToClipboard
+        id="token"
+        alwaysVisible={isMobile}
+      >
         <StyledPre>
           <code>{token?.token}</code>
         </StyledPre>

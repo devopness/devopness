@@ -555,7 +555,12 @@ function CrudButtons({
               icon="delete"
               buttonType="borderless"
               color={getColor('red.500')}
-              iconSize={SUBMENU_ICON_SIZE}
+              iconSize={18}
+              style={{
+                justifyContent: 'start',
+                width: '100%',
+                display: 'flex',
+              }}
               onClick={() => navigate({ to: navigateUrl('revoke') as any })}
               disabled={isDefined(navigateButtons.revoke?.errors)}
               noPointerEvents={isDefined(navigateButtons.revoke?.errors)}

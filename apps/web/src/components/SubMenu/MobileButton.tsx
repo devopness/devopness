@@ -12,7 +12,6 @@ import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { isDefined } from 'src/utils/type-guards'
 
-import { GenericSubmenuButton, SubMenuIndividualButton, ThreeDots } from '.'
 import type {
   ActionButtonsProps,
   CrudButtonsProps,
@@ -20,6 +19,7 @@ import type {
   SubmenuButtonsProps,
   SubMenuProps,
 } from '.'
+import { GenericSubmenuButton, SubMenuIndividualButton, ThreeDots } from '.'
 import NavigationLink from '../NavigationLink'
 import {
   ButtonsWrapperMobile,
@@ -178,6 +178,7 @@ export const MobileButton = ({
           url={navigateUrl('edit')}
           {...crud.edit}
           noPadding
+          noMargin
           icon="edit"
           buttonType="borderless"
           color={getColor('blue.800')}
@@ -197,6 +198,7 @@ export const MobileButton = ({
           url={navigateUrl('remove')}
           {...crud.remove}
           noPadding
+          noMargin
           icon="delete"
           buttonType="borderless"
           color={getColor('red.500')}
@@ -226,6 +228,7 @@ export const MobileButton = ({
           >
             <Button
               noPadding
+              noMargin
               icon="delete"
               buttonType="borderless"
               color={getColor('red.500')}
