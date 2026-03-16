@@ -1,4 +1,4 @@
-import { getColor } from 'src/helpers/theme'
+import { getColor, getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
 
 export const StyledLabel = styled.label`
@@ -8,6 +8,11 @@ export const StyledLabel = styled.label`
   padding: 1.25rem;
   max-width: 10rem;
   cursor: pointer;
+
+  @media (max-width: 600px) {
+    max-width: none;
+    padding: 0.5rem;
+  }
 
   &:has(input[type='radio']:not(:checked)) {
     border: 1px solid ${getColor('slate.300')};
@@ -63,5 +68,74 @@ export const StyledLabel = styled.label`
       border: 2px solid #f2f2f2;
       border-radius: 50%;
     }
+  }
+`
+
+export const RadioGrid = styled.div<{ $hasError?: boolean }>`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 3rem 2.5rem;
+  box-sizing: border-box;
+  border: ${({ $hasError }) =>
+    Boolean($hasError) ? `1px solid ${getColor('red.500')}` : 'none'};
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+`
+
+export const CardContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  @media (max-width: 600px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+`
+
+export const IconWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  @media (max-width: 600px) {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0;
+    flex: 0 0 auto;
+
+    /* Constrain SVG icon size on mobile */
+    svg,
+    img {
+      width: 26px !important;
+      height: 26px !important;
+    }
+  }
+`
+
+export const LabelText = styled.span`
+  color: ${getColor('blue.950')};
+  font-family: ${getFont('roboto')};
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.016rem;
+
+  @media (max-width: 600px) {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+    white-space: normal;
+    font-size: 0.75rem;
   }
 `

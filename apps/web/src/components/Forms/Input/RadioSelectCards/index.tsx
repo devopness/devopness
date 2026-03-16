@@ -5,7 +5,13 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor, getFont } from 'src/helpers/theme'
 import type { Unwrap } from 'src/utils/type-guards'
 
-import { StyledLabel } from './styled'
+import {
+  CardContent,
+  IconWrapper,
+  LabelText,
+  RadioGrid,
+  StyledLabel,
+} from './styled'
 
 type CardRadioInputProps = Unwrap<
   Required<
@@ -41,20 +47,8 @@ function CardRadioInput({
 
   return (
     <StyledLabel htmlFor={inputId}>
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1.75rem',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: '0.5rem',
-          }}
-        >
+      <CardContent>
+        <IconWrapper>
           {typeof icon === 'string' && (
             <>{iconLoader(icon as Icon, ICON_SIZE_IN_PX)}</>
           )}
@@ -72,19 +66,9 @@ function CardRadioInput({
             {...props}
             {...inputProps}
           />
-        </div>
-        <span
-          style={{
-            color: getColor('blue.950'),
-            fontFamily: getFont('roboto'),
-            fontSize: '0.8125rem',
-            fontWeight: 500,
-            letterSpacing: '0.01625rem',
-          }}
-        >
-          {label}
-        </span>
-      </div>
+        </IconWrapper>
+        <LabelText>{label}</LabelText>
+      </CardContent>
     </StyledLabel>
   )
 }
@@ -134,16 +118,9 @@ function RadioInput({
 
   return (
     <>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(10rem, 1fr))',
-          gap: '3rem 2.5rem',
-          border: Boolean(error)
-            ? `1px solid ${getColor('red.500')}`
-            : undefined,
-          ...style,
-        }}
+      <RadioGrid
+        $hasError={Boolean(error)}
+        style={style}
       >
         {data.map(({ defaultChecked, checked, disabled, ...props }, index) => {
           const isControlled =
@@ -167,7 +144,7 @@ function RadioInput({
             />
           )
         })}
-      </div>
+      </RadioGrid>
       {Boolean(error) && (
         <div
           style={{
