@@ -40,6 +40,7 @@ const ExpandCollapseButton = styled.button`
   color: ${getColor('blue.800')};
   font-size: 14px;
   font-weight: 500;
+  font-family: ${getFont('roboto')};
   cursor: pointer;
   padding: 6px 12px;
   border-radius: 8px;

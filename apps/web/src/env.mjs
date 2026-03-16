@@ -4,6 +4,7 @@ const envVariables = z.object({
   // Legacy variables
   DEVOPNESS_URL_API: z.string().url(),
   DEVOPNESS_URL_WEB_APP: z.string().url(),
+  DEVOPNESS_WEB_APP_HOMEPAGE: z.string(),
   DEVOPNESS_URL_SITE: z.string().url(),
   DEVOPNESS_URL_DOCS: z.string().url(),
   DEVOPNESS_URL_PRICING: z.string().url(),
