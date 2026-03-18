@@ -100,7 +100,7 @@
         "minimatch": "^10.2.4",
         "msw": "^2.12.13",
         "prettier": "^3.8.1",
-        "prettier-plugin-multiline-arrays": "^4.1.4",
+        "prettier-plugin-multiline-arrays": "^4.1.5",
         "prettier-plugin-sort-json": "^4.1.1",
         "process": "^0.11.10",
         "storybook": "10.2.19",
@@ -1901,7 +1901,7 @@
 
     "prettier-linter-helpers": ["prettier-linter-helpers@1.0.1", "", { "dependencies": { "fast-diff": "^1.1.2" } }, "sha512-SxToR7P8Y2lWmv/kTzVLC1t/GDI2WGjMwNhLLE9qtH8Q13C+aEmuRlzDst4Up4s0Wc8sF2M+J57iB3cMLqftfg=="],
 
-    "prettier-plugin-multiline-arrays": ["prettier-plugin-multiline-arrays@4.1.4", "", { "dependencies": { "@augment-vir/assert": "^31.59.3", "@augment-vir/common": "^31.59.3", "proxy-vir": "^2.0.2" }, "peerDependencies": { "prettier": ">=3.0.0 <4.0.0" } }, "sha512-33xcBKg7UC5rEKCkPn5LyB3f0mqK4wd+W5rzGO6gbps8jxAHnO/t95SuGqz6TR09ysXUjaKu1m5rknBVzlhKlw=="],
+    "prettier-plugin-multiline-arrays": ["prettier-plugin-multiline-arrays@4.1.5", "", { "dependencies": { "@augment-vir/assert": "^31.59.3", "@augment-vir/common": "^31.59.3", "proxy-vir": "^2.0.2" }, "peerDependencies": { "prettier": ">=3.0.0 <4.0.0" } }, "sha512-eDrP12o6egIqvPg8eCAt94L/jxzMwU6vrOOBooe3FdUPh2h4cfu90ixH1keAkqPyArM2wPsNTBCZo+tY948UdA=="],
 
     "prettier-plugin-sort-json": ["prettier-plugin-sort-json@4.2.0", "", { "peerDependencies": { "prettier": "^3.0.0" } }, "sha512-jK1w3/7otTvHtv1eoLji2U9mEoOGeyl7QQQ/afLnjht1YtRLSUUk8o0rIIC/HUVXhoGPCFe4SVZbRGYjjUVgvA=="],
 
