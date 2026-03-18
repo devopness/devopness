@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useMediaQuery } from '@mui/material'
+import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -8,6 +9,7 @@ import usePagination from 'src/hooks/usePagination'
 import { useRoles } from 'src/services/hooks/roles'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
+import { OrganizationRoleMobileCards } from '../RolesMobileCards'
 import { EmptyState } from './EmptyState'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
@@ -18,6 +20,7 @@ interface RoleSummaryProps {
 
 function RoleSummary({ urlSlug }: RoleSummaryProps) {
   const navigate = useNavigate()
+  const isMobile = useMediaQuery('(max-width:600px)')
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
@@ -60,6 +63,7 @@ function RoleSummary({ urlSlug }: RoleSummaryProps) {
       }),
     [
       roles,
+      urlSlug,
     ]
   )
 
@@ -87,6 +91,18 @@ function RoleSummary({ urlSlug }: RoleSummaryProps) {
 
   if (isLoading) {
     return <LoadStarship />
+  }
+
+  if (isMobile) {
+    return (
+      <OrganizationRoleMobileCards
+        roles={roles}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+        urlSlug={urlSlug}
+      />
+    )
   }
 
   if (!roles.length) {

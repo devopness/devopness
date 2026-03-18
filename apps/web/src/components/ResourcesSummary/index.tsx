@@ -516,6 +516,8 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
       organization: ResourceOrganization(fields),
       direction: ResourceDirection(fields),
       project_name: 'project' in fields ? fields.project?.name : undefined,
+      organization_name:
+        'organization' in fields ? fields.organization?.name : undefined,
       team_name: getResourceTeam(fields),
       role: 'role' in fields ? fields.role?.name : undefined,
       pattern: ResourceFrequency(fields),

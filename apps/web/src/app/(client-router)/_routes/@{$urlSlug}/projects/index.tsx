@@ -1,4 +1,5 @@
 import { LoadStarship } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
 import CardGrid from 'src/components/CardGrid'
@@ -8,6 +9,8 @@ import usePagination from 'src/hooks/usePagination'
 import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
 import { useAuth } from 'src/services/clerk/auth'
 import { useProjects } from 'src/services/hooks/projects'
+
+import { OrganizationProjectsMobileCards } from './-components/ProjectsMobileCards'
 
 /**
  * Projects grid page size: 4 columns x 2 rows = 8 total cards
@@ -36,6 +39,7 @@ export const Route = createFileRoute('/@{$urlSlug}/projects/')({
 function RouteComponent() {
   const { isLoaded: isAuthInitialized } = useAuth()
   const { urlSlug } = Route.useParams()
+  const isMobile = useMediaQuery('(max-width:600px)')
 
   const { view, setView } = useResourceViewMode({
     defaultView: 'grid',
@@ -53,7 +57,7 @@ function RouteComponent() {
     isLoading: isLoadingProjects,
     pageCount,
   } = useProjects(
-    isGridView
+    isGridView || isMobile
       ? {
           shouldFetch: true,
           ownerSlug: urlSlug,
@@ -68,8 +72,20 @@ function RouteComponent() {
       : ({ shouldFetch: false } as const)
   )
 
-  if (!isAuthInitialized || (isGridView && isLoadingProjects)) {
+  if (!isAuthInitialized || ((isGridView || isMobile) && isLoadingProjects)) {
     return <LoadStarship />
+  }
+
+  if (isMobile) {
+    return (
+      <OrganizationProjectsMobileCards
+        projects={projects}
+        isLoading={isLoadingProjects}
+        pageCount={pageCount}
+        pagination={pagination}
+        urlSlug={urlSlug}
+      />
+    )
   }
 
   const formattedProjects = projects.map((project) => ({

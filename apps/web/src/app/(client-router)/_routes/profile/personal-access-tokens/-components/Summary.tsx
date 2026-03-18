@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor, Link, LoadStarship } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -12,10 +13,12 @@ import { useUserTokens } from 'src/services/hooks/user'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 import { EmptyTokenState } from './EmptyTokenState'
+import { PersonalAccessTokensMobileCards } from './PATsMobileCards'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
 function PersonalAccessTokensSummary() {
+  const isMobile = useMediaQuery('(max-width:600px)')
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
@@ -133,6 +136,18 @@ function PersonalAccessTokensSummary() {
       <EmptyTokenState
         url="/profile/personal-access-tokens/add"
         resourceType={resourceType as ResourceTypePlural}
+      />
+    )
+  }
+
+  if (isMobile) {
+    return (
+      <PersonalAccessTokensMobileCards
+        tokens={preFormattedTokens}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+        onAdd={() => navigate({ to: '/profile/personal-access-tokens/add' })}
       />
     )
   }

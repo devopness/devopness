@@ -1223,6 +1223,7 @@ const resourceDataToDetails = {
     }
   },
   role: (_: NonNullable<UseResourceData>) => undefined,
+  organization_name: (_: NonNullable<UseResourceData>) => undefined,
   project_name: (_: NonNullable<UseResourceData>) => undefined,
   team_name: (_: NonNullable<UseResourceData>) => undefined,
   virtual_hosts: (data: NonNullable<UseResourceData>) => {

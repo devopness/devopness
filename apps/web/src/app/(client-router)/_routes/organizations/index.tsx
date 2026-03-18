@@ -1,4 +1,5 @@
 import { LoadStarship } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
 import CardGrid from 'src/components/CardGrid'
@@ -7,6 +8,8 @@ import usePagination from 'src/hooks/usePagination'
 import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
 import { useAuth } from 'src/services/clerk/auth'
 import { useOrganizations } from 'src/services/hooks/organizations'
+
+import { OrganizationMobileCards } from './-components/OrganizationsMobileCards'
 
 /**
  * Organizations grid page size: 4 columns x 2 rows = 8 total cards
@@ -41,13 +44,14 @@ function RouteComponent() {
   const { pagination, currentPage, setPageCount } = usePagination()
 
   const isGridView = view === 'grid'
+  const isMobile = useMediaQuery('(max-width:600px)')
 
   const {
     data: organizations,
     isLoading: isLoadingOrganizations,
     pageCount,
   } = useOrganizations(
-    isGridView
+    isGridView || isMobile
       ? {
           page: currentPage ?? 1,
           perPage: ORGANIZATIONS_PER_PAGE,
@@ -60,8 +64,22 @@ function RouteComponent() {
       : ({ shouldFetch: false } as const)
   )
 
-  if (!isAuthInitialized || (isGridView && isLoadingOrganizations)) {
+  if (
+    !isAuthInitialized ||
+    ((isGridView || isMobile) && isLoadingOrganizations)
+  ) {
     return <LoadStarship />
+  }
+
+  if (isMobile) {
+    return (
+      <OrganizationMobileCards
+        organizations={organizations}
+        isLoading={isLoadingOrganizations}
+        pageCount={pageCount}
+        pagination={pagination}
+      />
+    )
   }
 
   const formattedOrganizations = organizations.map((organization) => ({

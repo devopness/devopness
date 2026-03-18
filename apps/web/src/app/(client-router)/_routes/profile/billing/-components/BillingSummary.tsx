@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import {
   Button,
   FormLoading as LoadingForm,
   Tooltip,
 } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import Text from 'src/app/_components/Text'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -16,6 +17,7 @@ import int from 'src/utils/int'
 import { QuestionIcon } from 'src/utils/QuestionIcon'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
+import { BillingMobileCards } from './BillingMobileCards'
 import {
   BarContainer,
   BarSegment,
@@ -190,6 +192,7 @@ export function CreditUsageTable({
   pageCount: number
   pagination: ReturnType<typeof usePagination>['pagination']
 }) {
+  const isMobile = useMediaQuery('(max-width:600px)')
   const tableData = useMemo(
     () =>
       data?.map(({ id, name, used_credits, project }) => {
@@ -229,7 +232,7 @@ export function CreditUsageTable({
               <Button
                 type="button"
                 typeSize="medium"
-                buttonType="outlinedSecondary"
+                style={{ margin: 'auto' }}
               >
                 actions
               </Button>
@@ -241,6 +244,17 @@ export function CreditUsageTable({
       data,
     ]
   )
+
+  if (isMobile) {
+    return (
+      <BillingMobileCards
+        tableData={tableData}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+      />
+    )
+  }
 
   return (
     <ResourceSummaryTable

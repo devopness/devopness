@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useMediaQuery } from '@mui/material'
+import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
@@ -8,6 +9,7 @@ import usePagination from 'src/hooks/usePagination'
 import { useTeams } from 'src/services/hooks/teams'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
+import { OrganizationTeamMobileCards } from '../TeamsMobileCards'
 import { EmptyState } from './EmptyState'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
@@ -18,6 +20,7 @@ interface TeamSummaryProps {
 
 function TeamSummary({ urlSlug }: TeamSummaryProps) {
   const navigate = useNavigate()
+  const isMobile = useMediaQuery('(max-width:600px)')
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
@@ -59,10 +62,11 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
       }),
     [
       teams,
+      urlSlug,
     ]
   )
 
-  const tokensSchema: TableSchemaColumn[] = useMemo(
+  const teamsSchema: TableSchemaColumn[] = useMemo(
     () => [
       {
         name: 'name',
@@ -84,6 +88,18 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
     return <LoadStarship />
   }
 
+  if (isMobile) {
+    return (
+      <OrganizationTeamMobileCards
+        teams={teams}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+        urlSlug={urlSlug}
+      />
+    )
+  }
+
   if (!teams.length) {
     return <EmptyState url={`/@${urlSlug}/teams/add`} />
   }
@@ -94,7 +110,7 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
       isLoading={isLoading}
       pageCount={pageCount}
       pagination={pagination}
-      schema={tokensSchema}
+      schema={teamsSchema}
       navigateCallback={(action, rowData) => {
         if (action === 'remove') {
           navigate({
@@ -102,7 +118,7 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
           })
         }
       }}
-      resourceTypeHumanReadable="token"
+      resourceTypeHumanReadable="team"
     />
   )
 }

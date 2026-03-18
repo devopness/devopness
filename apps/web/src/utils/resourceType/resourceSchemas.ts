@@ -341,7 +341,7 @@ const RESOURCE_SCHEMAS = {
   ],
   'user-team-invitations': [
     {
-      name: 'project_name',
+      name: 'organization_name',
     },
     {
       name: 'team_name',

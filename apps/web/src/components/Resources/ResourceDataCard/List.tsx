@@ -1,0 +1,101 @@
+import React from 'react'
+import { EmptyData, Pagination } from '@devopness/ui-react'
+import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
+
+import ResourceDataCardAdd from './AddCard'
+import { ResourceDataCard, ResourceDataCardProps } from './index'
+import ResourceDataCardLoading from './Loading'
+import { CardsContainer } from './styled'
+
+export interface ResourceDataCardListProps extends Pick<
+  ResourceSummaryTableProps,
+  | 'isLoading'
+  | 'pageCount'
+  | 'pagination'
+  | 'emptyTableImage'
+  | 'emptyTableMessage'
+> {
+  cards: ResourceDataCardProps[]
+  paddingTop?: string
+  header?: React.ReactNode
+  description?: React.ReactNode
+  onAdd?: () => void
+  resourceTypeHumanReadable?: string
+}
+
+const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
+  cards,
+  isLoading,
+  pageCount,
+  pagination,
+  emptyTableImage,
+  emptyTableMessage,
+  paddingTop,
+  header,
+  description,
+  onAdd,
+  resourceTypeHumanReadable,
+}) => {
+  if (isLoading) {
+    return <ResourceDataCardLoading paddingTop={paddingTop} />
+  }
+
+  const showEmptyState = cards.length === 0 && !onAdd
+
+  if (showEmptyState) {
+    return (
+      <div
+        style={{
+          padding: '0 16px',
+          boxSizing: 'border-box',
+          width: '100%',
+          paddingTop,
+        }}
+      >
+        <EmptyData
+          image={emptyTableImage}
+          message={emptyTableMessage || ''}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {(header || description) && (
+        <div style={{ padding: '0 16px', marginTop: '16px' }}>
+          {header && (
+            <div style={{ fontSize: '18px', fontWeight: 600 }}>{header}</div>
+          )}
+          {description && (
+            <div style={{ fontSize: '14px', color: '#666' }}>{description}</div>
+          )}
+        </div>
+      )}
+      <CardsContainer style={{ paddingTop }}>
+        {onAdd && (
+          <ResourceDataCardAdd
+            resourceType={resourceTypeHumanReadable || 'Resource'}
+            onClick={onAdd}
+          />
+        )}
+        {cards.map((cardProps, index) => (
+          <ResourceDataCard
+            key={
+              cardProps?.viewDetailsHref ??
+              `${cardProps.title}-${index}-expandable-data-card`
+            }
+            {...cardProps}
+          />
+        ))}
+        {pageCount && pageCount > 1 && pagination && (
+          <div style={{ marginTop: '16px' }}>
+            <Pagination {...pagination} />
+          </div>
+        )}
+      </CardsContainer>
+    </div>
+  )
+}
+
+export { ResourceDataCardList }
