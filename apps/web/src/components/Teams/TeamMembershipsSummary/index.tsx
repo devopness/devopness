@@ -3,6 +3,7 @@ import NavigationLink from '@components/NavigationLink'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from '@components/ResourceSummaryTable/types'
 import { LoadStarship } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import usePagination from 'src/hooks/usePagination'
 import useProject from 'src/services/hooks/project'
@@ -15,6 +16,7 @@ import {
   EnvironmentMembershipsEmptySummary,
   ProjectMembershipsEmptySummary,
 } from './EmptySummary'
+import { TeamMembershipsMobileCards } from './TeamMembershipsMobileCards'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
@@ -30,6 +32,7 @@ function TeamMembershipsSummary({
   environmentId,
 }: TeamMembershipsSummaryProps) {
   const navigate = useNavigate()
+  const isMobile = useMediaQuery('(max-width:768px)')
 
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
@@ -160,6 +163,21 @@ function TeamMembershipsSummary({
           />
         )
     }
+  }
+
+  if (isMobile) {
+    return (
+      <TeamMembershipsMobileCards
+        memberships={memberships}
+        scope={scope}
+        projectId={projectId}
+        environmentId={environmentId}
+        orgUrlSlug={project?.organization?.url_slug}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+      />
+    )
   }
 
   return (

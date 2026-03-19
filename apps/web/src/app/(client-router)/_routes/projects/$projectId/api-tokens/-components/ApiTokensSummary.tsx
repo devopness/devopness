@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor, LoadStarship } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -10,9 +11,11 @@ import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import usePagination from 'src/hooks/usePagination'
 import { useAuth } from 'src/services/clerk/auth'
+import useProject from 'src/services/hooks/project'
 import { useProjectAPITokens } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
+import { ApiTokensMobileCards } from './ApiTokensMobileCards'
 import { EmptyTokenState } from './EmptyTokenState'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
@@ -21,6 +24,7 @@ function ApiTokensSummary() {
   const { isLoaded: isAuthInitialized } = useAuth()
   const { projectId } = useParams({ from: '/projects/$projectId/api-tokens/' })
   const navigate = useNavigate()
+  const isMobile = useMediaQuery('(max-width:768px)')
 
   const resourceType = getResourceTypePluralFromUrl(location.pathname)
 
@@ -28,6 +32,7 @@ function ApiTokensSummary() {
     ignoreUrlParams: true,
   })
 
+  const { data: project } = useProject(projectId)
   const {
     data: tokens,
     isLoading,
@@ -146,6 +151,19 @@ function ApiTokensSummary() {
       <EmptyTokenState
         url={`/projects/${projectId}/api-tokens/add`}
         resourceType={resourceType as ResourceTypePlural}
+      />
+    )
+  }
+
+  if (isMobile) {
+    return (
+      <ApiTokensMobileCards
+        tokens={tokens}
+        projectId={projectId}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+        orgUrlSlug={project?.organization?.url_slug}
       />
     )
   }

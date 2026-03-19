@@ -1,4 +1,5 @@
 import { LoadStarship } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import { createFileRoute, useNavigate, useParams } from '@tanstack/react-router'
 import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
 import CardGrid from 'src/components/CardGrid'
@@ -8,6 +9,8 @@ import usePagination from 'src/hooks/usePagination'
 import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
 import { useEnvironments } from 'src/services/hooks/environments'
 import int from 'src/utils/int'
+
+import { EnvironmentsMobileCards } from './-components/EnvironmentsMobileCards'
 
 const ENVIRONMENTS_PER_PAGE = 7
 
@@ -41,6 +44,7 @@ function RouteComponent() {
   })
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
+  const isMobile = useMediaQuery('(max-width:768px)')
 
   const isGridView = view === 'grid'
 
@@ -49,7 +53,7 @@ function RouteComponent() {
     isLoading: isLoadingEnvironments,
     pageCount,
   } = useEnvironments(
-    isGridView && projectIdInt
+    (isGridView || isMobile) && projectIdInt
       ? {
           projectId: projectIdInt,
           page: currentPage ?? 1,
@@ -62,10 +66,6 @@ function RouteComponent() {
         }
       : { projectId: undefined }
   )
-
-  if (projectIdInt && isGridView && isLoadingEnvironments) {
-    return <LoadStarship />
-  }
 
   const formattedEnvironments = (environments ?? []).map(
     (env: {
@@ -86,11 +86,27 @@ function RouteComponent() {
     })
   )
 
+  if (projectIdInt && (isGridView || isMobile) && isLoadingEnvironments) {
+    return <LoadStarship />
+  }
+
   const handleCreateResource = () => {
     navigate({
       to: '/projects/$projectId/environments/add',
       params: { projectId: projectIdInt! },
     })
+  }
+
+  if (isMobile) {
+    return (
+      <EnvironmentsMobileCards
+        environments={environments}
+        projectId={projectIdInt!}
+        isLoading={isLoadingEnvironments}
+        pageCount={pageCount}
+        pagination={pagination}
+      />
+    )
   }
 
   return (

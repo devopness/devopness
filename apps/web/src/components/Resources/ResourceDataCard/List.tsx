@@ -4,6 +4,7 @@ import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTa
 
 import ResourceDataCardAdd from './AddCard'
 import { ResourceDataCard, ResourceDataCardProps } from './index'
+import ResourceDataCardLink from './LinkCard'
 import ResourceDataCardLoading from './Loading'
 import { CardsContainer } from './styled'
 
@@ -20,6 +21,8 @@ export interface ResourceDataCardListProps extends Pick<
   header?: React.ReactNode
   description?: React.ReactNode
   onAdd?: () => void
+  /** When set, renders a "Link {resource}" card (with link icon) instead of the "Add" card */
+  onLink?: () => void
   resourceTypeHumanReadable?: string
 }
 
@@ -34,13 +37,14 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
   header,
   description,
   onAdd,
+  onLink,
   resourceTypeHumanReadable,
 }) => {
   if (isLoading) {
     return <ResourceDataCardLoading paddingTop={paddingTop} />
   }
 
-  const showEmptyState = cards.length === 0 && !onAdd
+  const showEmptyState = cards.length === 0 && !onAdd && !onLink
 
   if (showEmptyState) {
     return (
@@ -73,6 +77,12 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
         </div>
       )}
       <CardsContainer style={{ paddingTop }}>
+        {onLink && (
+          <ResourceDataCardLink
+            resourceType={resourceTypeHumanReadable || 'Resource'}
+            onClick={onLink}
+          />
+        )}
         {onAdd && (
           <ResourceDataCardAdd
             resourceType={resourceTypeHumanReadable || 'Resource'}
