@@ -45,7 +45,7 @@
     "@tanstack/react-router": "^1.167.5",
     "animate.css": "^4.1.1",
     "babel-polyfill": "^6.26.0",
-    "cidr-tools": "^11.2.1",
+    "cidr-tools": "^11.3.1",
     "clsx": "^2.1.1",
     "cron-validate": "^1.5.3",
     "cronstrue": "^3.13.0",
