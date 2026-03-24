@@ -88,21 +88,23 @@ function DetailsContent({
         {isDefined(label) && (
           <Label className="translate">
             {label}
-            {typeof tooltip === 'object' && isDefined(tooltip.label) && (
-              <Tooltip
-                title={tooltip.label}
-                placement="right-start"
-                styles={{
-                  color: getColor('white'),
-                }}
-                style={{
-                  padding: '0 2px',
-                  height: '16px',
-                }}
-              >
-                <QuestionIcon />
-              </Tooltip>
-            )}
+            {typeof tooltip === 'object' &&
+              isDefined(tooltip.label) &&
+              !isMobile && (
+                <Tooltip
+                  title={tooltip.label}
+                  placement="right-start"
+                  styles={{
+                    color: getColor('white'),
+                  }}
+                  style={{
+                    padding: '0 2px',
+                    height: '16px',
+                  }}
+                >
+                  <QuestionIcon />
+                </Tooltip>
+              )}
             {isBoolean ? '?' : ':'}
           </Label>
         )}
@@ -221,22 +223,24 @@ function DetailsContent({
           </ConditionalWrapper>
         )}
 
-        {typeof tooltip === 'object' && isDefined(tooltip.value) && (
-          <Tooltip
-            title={tooltip.value}
-            placement="right-start"
-            styles={{
-              color: getColor('white'),
-            }}
-            style={{
-              padding: '0 2px',
-              height: '16px',
-              overflow: 'visible',
-            }}
-          >
-            <QuestionIcon />
-          </Tooltip>
-        )}
+        {typeof tooltip === 'object' &&
+          isDefined(tooltip.value) &&
+          !isMobile && (
+            <Tooltip
+              title={tooltip.value}
+              placement="right-start"
+              styles={{
+                color: getColor('white'),
+              }}
+              style={{
+                padding: '0 2px',
+                height: '16px',
+                overflow: 'visible',
+              }}
+            >
+              <QuestionIcon />
+            </Tooltip>
+          )}
       </Paragraph>
     </ConditionalWrapper>
   )
@@ -297,5 +301,5 @@ function ViewDetails({ data }: ViewDetailsProps) {
   )
 }
 
-export { ViewDetails, DetailsContent }
+export { DetailsContent, ViewDetails }
 export type { Details, IconProps }

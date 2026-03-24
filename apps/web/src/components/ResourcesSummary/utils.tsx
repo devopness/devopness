@@ -52,7 +52,12 @@ function DefaultResourceIcon({ char }: { char: string }) {
   )
 }
 
-function resourceSummaryToDetails<
+/**
+ * TODO: update this comment after ResourcesSummary is fully refactored
+ * Shared utility functions for formatting resource data in summary views.
+ * Used by both LegacyResourcesSummary and new specialized hooks.
+ */
+export function resourceSummaryToDetails<
   Name extends keyof typeof resourceDataToDetails,
 >(fieldName: Name, resource: Record<Name, any>) {
   const props = resourceDataToDetails[fieldName](resource as any)

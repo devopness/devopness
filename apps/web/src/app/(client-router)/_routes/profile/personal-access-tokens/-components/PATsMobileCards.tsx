@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
+import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
 import { getMiniCardBackground } from 'src/helpers/theme'
 import { getTextContent } from 'src/utils/getTextContent'
 
@@ -40,7 +41,9 @@ export function PersonalAccessTokensMobileCards({
         { label: 'Created At', value: token.created_at },
       ],
       viewDetailsHref: `/profile/personal-access-tokens/${token.id}`,
-      actions: token.revoke ? <>{token.revoke}</> : undefined,
+      actions: token.revoke ? (
+        <ActionsContainer>{token.revoke}</ActionsContainer>
+      ) : undefined,
     }
   })
 

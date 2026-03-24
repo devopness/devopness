@@ -6,7 +6,6 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 
 import {
-  ActionsContainer,
   CardBodyContent,
   CardBodyInner,
   CardBodyWrapper,
@@ -163,7 +162,7 @@ const ResourceDataCard: React.FC<ResourceDataCardProps> = ({
                 </DataRow>
               ))}
               <ConditionalComponent condition={Boolean(actions)}>
-                <ActionsContainer>{actions}</ActionsContainer>
+                {actions}
               </ConditionalComponent>
             </CardBodyInner>
           </CardBodyContent>

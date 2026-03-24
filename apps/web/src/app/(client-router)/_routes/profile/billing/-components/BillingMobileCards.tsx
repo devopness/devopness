@@ -1,5 +1,6 @@
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
+import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
 import { getMiniCardBackground } from 'src/helpers/theme'
 import { getTextContent } from 'src/utils/getTextContent'
 
@@ -32,7 +33,7 @@ export function BillingMobileCards({
         { label: 'Project', value: row.project },
       ],
       viewDetailsHref: row.name.props?.to,
-      actions: row.actions,
+      actions: <ActionsContainer>{row.actions}</ActionsContainer>,
     }
   })
 

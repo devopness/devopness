@@ -1,20 +1,29 @@
 import React, { useMemo } from 'react'
 import { useStaticResourceType } from '@hooks/static'
+import { useMediaQuery } from '@mui/material'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import { DynamicActionButtons } from 'src/components/Resources/ResourceDataCard/DynamicActionButtons'
+import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import type { NavigateCallbackProps } from 'src/components/ResourceSummaryTable/types'
+import type {
+  NavigateCallbackProps,
+  ResourceSummaryTableProps,
+} from 'src/components/ResourceSummaryTable/types'
 import { DetailsContent } from 'src/components/ViewDetails'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import {
+  DevopnessResourceTypePlural,
   formatResourceTypePluralToHumanReadable,
   formatResourceTypePluralToSingular,
   resourceTypeHumanReadable as label,
+  ResourceTypePlural,
   resourceTypePluralToHumanReadablePlural,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
+import { getMiniCardBackground } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
@@ -75,16 +84,61 @@ const TEAMS_SUBRESOURCES = [
   'members',
 ]
 
+interface DynamicResourceEmptyPageProps {
+  /**
+   * The plural identifier of the resource type.
+   * Used as the base for deriving singular form, labels, icons, and descriptions.
+   *
+   * Example: "applications", "servers", "virtual-hosts", etc.
+   */
+  resourceType: ResourceTypePlural | DevopnessResourceTypePlural
+  /**
+   * Custom human-readable name for the resource (plural form).
+   * Overrides the default derived value from `resourceType`.
+   *
+   * Example: "Virtual Host" instead of auto-generated value.
+   */
+  customResourceHumanReadable?: string
+  /**
+   * Custom human-readable name for the resource (plural form).
+   * Overrides the default derived plural label.
+   *
+   * Example: "Virtual Hosts" instead of auto-generated value.
+   */
+  customResourceHumanReadablePlural?: string
+  /**
+   * Custom label for the "add resource" button.
+   * If not provided, defaults to: `add ${resourceHumanReadable}`.
+   *
+   * Example: "Create Virtual Host"
+   */
+  customAddButtonText?: string
+  /**
+   * Custom action verb used across the UI (title, description, etc.).
+   * Defaults to "Create".
+   *
+   * Example: "Invite Member", "Deploy"
+   */
+  customUserActionText?: string
+  /**
+   * Custom URL for the "add resource" page.
+   * If not provided, defaults to `${pathname}/add`.
+   *
+   * Example: "/project/123/servers/add"
+   */
+  customAddPageUrl?: string
+}
+
 // Added an optional `resourceType` prop to pass the value directly to ResourcesSummary.
 // This allows the project summary route to use an absolute path instead of the generic
 // `:resourceType` param, which was causing routing conflicts in the Router.
 // For example, `/profile` was being incorrectly matched by the generic `:resourceType` route,
 // preventing the correct page from rendering.
-type ResourcesSummaryProps = {
+type ResourcesSummaryProps = Partial<ResourceSummaryTableProps> & {
   /**
    * Used to override the resource type from the URL param
    */
-  resourceType?: string
+  resourceType?: ResourceTypePlural | DevopnessResourceTypePlural
   projectId?: number | string
   environmentId?: number | string
   teamId?: number | string
@@ -93,6 +147,11 @@ type ResourcesSummaryProps = {
   /** Optional page size for the resource list (e.g. to force pagination in tests). */
   perPage?: number
   useDynamicColor?: boolean
+
+  /** Pagination state and controls for the resource list. */
+  pagination?: any
+  /** Props to pass to the empty page component. */
+  emptyPageProps?: Omit<DynamicResourceEmptyPageProps, 'resourceType'>
 }
 
 /*
@@ -161,9 +220,114 @@ function useLegacyResourceType(
   }
 }
 
-function ResourcesSummary(props: ResourcesSummaryProps) {
+/**
+ * TODO: Remove this function and all pages migrated to the ResourcesSummary component.
+ * Handles custom empty page props for team subresources.
+ * @param resourceType - The type of the resource.
+ * @param pathname - The current pathname.
+ * @returns An object containing custom empty page props.
+ */
+const handleTeamsResourcesCustomEmptyPageProps = (
+  resourceType: ResourceTypePlural | DevopnessResourceTypePlural,
+  pathname: string
+): Omit<DynamicResourceEmptyPageProps, 'resourceType'> => {
+  const isTeamSubresource =
+    isDefined(resourceType) && TEAMS_SUBRESOURCES.includes(resourceType)
+
+  if (!isTeamSubresource) {
+    return {}
+  }
+
+  const customResourceHumanReadable = label.member.toLowerCase()
+  const customResourceHumanReadablePlural = label.members.toLowerCase()
+  const customAddButtonText = 'invite member'
+  const customUserActionText = 'Invite'
+  const customAddPageUrl = joinPaths([
+    pathname as `/projects/:projectId/teams/:teamId/:resourceType`,
+    '../',
+    'invitations',
+    'add',
+  ])
+
+  return {
+    customResourceHumanReadable,
+    customResourceHumanReadablePlural,
+    customUserActionText,
+    customAddButtonText,
+    customAddPageUrl,
+  }
+}
+
+/**
+ * Renders an empty state page for a dynamic resource type.
+ *
+ * This component generates contextual UI content (title, subtitle, description,
+ * and CTA button) based on the provided `resourceType` and optional overrides.
+ */
+function DynamicResourceEmptyPage({
+  resourceType,
+  customResourceHumanReadable,
+  customResourceHumanReadablePlural,
+  customAddButtonText,
+  customUserActionText,
+  customAddPageUrl,
+}: DynamicResourceEmptyPageProps) {
+  const { pathname } = useLocation()
+  const isResourceDefined = isDefined(resourceType)
+
+  const resourceHumanReadable =
+    customResourceHumanReadable ??
+    (isResourceDefined
+      ? formatResourceTypePluralToHumanReadable(
+          resourceType as any
+        ).toLowerCase()
+      : '')
+
+  const resourceHumanReadablePlural =
+    customResourceHumanReadablePlural ??
+    ((isResourceDefined &&
+      (resourceTypePluralToHumanReadablePlural as any)[
+        resourceType
+      ]?.toLowerCase()) ||
+      '')
+
+  const addButtonText = customAddButtonText ?? `add ${resourceHumanReadable}`
+  const userActionText = customUserActionText ?? 'Create'
+
+  return (
+    <EmptyPage
+      icon={
+        isResourceDefined
+          ? (resourceTypeToIcon as any)[formatTextToSingular(resourceType)]
+          : undefined
+      }
+      title={`${userActionText} your first ${resourceHumanReadable} on Devopness`}
+      subtitle={
+        isResourceDefined
+          ? `Add ${resourceHumanReadablePlural} to ${(resourceTypePluralToDescription as any)[resourceType]}`
+          : ''
+      }
+      description={`
+        To ${userActionText.toLowerCase()} your first ${resourceHumanReadable},
+        click \`${addButtonText.toUpperCase()}\`.
+      `}
+      buttonProps={{
+        label: addButtonText,
+        url:
+          customAddPageUrl ??
+          joinPaths([
+            pathname as `/`,
+            'add',
+          ]),
+      }}
+    />
+  )
+}
+
+function LegacyResourcesSummary(props: ResourcesSummaryProps) {
   const { resourceType: resourceTypeProp } = props
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const {
     resourceType: resourceTypeParam,
     projectId,
@@ -536,43 +700,13 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     // Show empty table on profile/invitations page
     resourceType !== 'user-team-invitations'
   ) {
-    const resourceHumanReadable = isTeamSubresource
-      ? label.member.toLowerCase()
-      : formatResourceTypePluralToHumanReadable(resourceType).toLowerCase()
-    const resourceHumanReadablePlural = isTeamSubresource
-      ? label.members.toLowerCase()
-      : resourceTypePluralToHumanReadablePlural[resourceType].toLowerCase()
-
-    const addButtonText = isTeamSubresource
-      ? 'invite member'
-      : `add ${resourceHumanReadable}`
-    const userActionText = isTeamSubresource ? 'Invite' : 'Create'
+    const customTeamsResourcesEmptyPageProps =
+      handleTeamsResourcesCustomEmptyPageProps(resourceType, pathname)
 
     return (
-      <EmptyPage
-        icon={resourceTypeToIcon[formatTextToSingular(resourceType)]}
-        title={`${userActionText} your first ${resourceHumanReadable} on Devopness`}
-        subtitle={`Add ${resourceHumanReadablePlural} to ${resourceTypePluralToDescription[resourceType]}`}
-        description={`
-          To ${userActionText.toLowerCase()} your first ${resourceHumanReadable},
-          click \`${addButtonText.toUpperCase()}\`.
-        `}
-        buttonProps={{
-          label: addButtonText,
-          url: joinPaths(
-            isTeamSubresource
-              ? [
-                  location.pathname as `/projects/:projectId/teams/:teamId/:resourceType`,
-                  '../',
-                  'invitations',
-                  'add',
-                ]
-              : [
-                  location.pathname as `/`,
-                  'add',
-                ]
-          ),
-        }}
+      <DynamicResourceEmptyPage
+        resourceType={resourceType}
+        {...customTeamsResourcesEmptyPageProps}
       />
     )
   }
@@ -616,6 +750,127 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
         }}
       />
     </>
+  )
+}
+
+/**
+ * Main Resource Summary component that supports two modes:
+ * 1. New (Props-driven): Receives pre-transformed data and handles responsive rendering.
+ * 2. Legacy: Fallback to internal data fetching and transformation.
+ * TODO: update this comment when we remove the legacy mode
+ */
+function ResourcesSummary(props: ResourcesSummaryProps) {
+  const {
+    resourceType: resourceTypeProp,
+    data,
+    schema,
+    emptyPageProps,
+    isLoading = false,
+    pagination,
+    pageCount = 0,
+    navigateCallback = () => {},
+  } = props
+  // TODO: Remove this after we remove the legacy mode
+  const { resourceType: resourceTypeParam } = useLegacyResourceType(props)
+  const resourceType = (resourceTypeProp ?? resourceTypeParam) as
+    | ResourceTypePlural
+    | DevopnessResourceTypePlural
+  const isMobile = useMediaQuery('(max-width:768px)')
+  const { pathname } = useLocation()
+
+  if (!data || !schema) {
+    // Fallback to legacy logic for backward compatibility
+    return <LegacyResourcesSummary {...props} />
+  }
+
+  if (!isLoading && !data?.length) {
+    /**
+     * TODO: remove this after we remove the legacy mode and pass
+     * emptyPageProps from the function parameters directly to
+     * DynamicResourceEmptyPage component
+     */
+    const customTeamsResourcesEmptyPageProps =
+      handleTeamsResourcesCustomEmptyPageProps(resourceType, pathname) ??
+      emptyPageProps
+
+    return (
+      <DynamicResourceEmptyPage
+        resourceType={resourceType}
+        {...customTeamsResourcesEmptyPageProps}
+      />
+    )
+  }
+
+  if (isMobile) {
+    const dataCards = data.map((row) => {
+      const { namePlain, cardHeaderLabel, detailsPageUrl } = row
+      const title: string = namePlain || row[schema[0].name]
+      const nameHash = title
+        .split('')
+        .reduce((sum, char) => sum + char.charCodeAt(0), 0)
+      const avatarColor = getMiniCardBackground(nameHash)
+      const items = schema.slice(1).map((col) => {
+        const humanReadableLabel = (col.name || col.header)?.replace(/_/g, ' ')
+
+        return {
+          label: humanReadableLabel,
+          value: row[col.name],
+        }
+      })
+
+      return {
+        title,
+        headerLabel: cardHeaderLabel,
+        prefixNode: title.charAt(0).toUpperCase(),
+        prefixBackgroundColor: avatarColor,
+        items,
+        viewDetailsHref: detailsPageUrl,
+        actions:
+          row.actions ||
+          (props.actions && (
+            <DynamicActionButtons
+              actions={props.actions}
+              navigateCallback={navigateCallback}
+              row={row}
+              pathname={pathname}
+            />
+          )),
+      }
+    })
+
+    return (
+      <ResourceDataCardList
+        cards={dataCards}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+        paddingTop="40px"
+      />
+    )
+  }
+
+  return (
+    <ResourceSummaryTable
+      data={data}
+      isLoading={isLoading}
+      pageCount={pageCount}
+      pagination={pagination}
+      schema={schema}
+      navigateCallback={navigateCallback}
+      navigateUrl={
+        props.navigateUrl ||
+        ((operation, row) =>
+          joinPaths([
+            pathname as '/',
+            String(row.id) as ':resourceId',
+            operation as '/',
+          ]))
+      }
+      emptyTableImage={props.emptyTableImage || DEFAULT_EMPTY_TABLE_IMAGE}
+      emptyTableMessage={props.emptyTableMessage}
+      disabledDeployTooltipMessage={props.disabledDeployTooltipMessage}
+      actions={props.actions}
+    />
   )
 }
 

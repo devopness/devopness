@@ -79,8 +79,8 @@ export const PrefixContainer = styled.div<{ $backgroundColor?: string }>`
 export const Title = styled.h3`
   margin: 0;
   font-family: ${getFont('roboto')};
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   color: ${getColor('blue.950')};
   line-height: normal;
   text-align: left;
@@ -89,7 +89,7 @@ export const Title = styled.h3`
 
 export const HeaderLabel = styled.span`
   font-family: ${getFont('roboto')};
-  font-size: 11px;
+  font-size: 10px;
   color: ${getColor('gray.600')};
   line-height: normal;
   margin-bottom: 0px;
@@ -143,16 +143,21 @@ export const DataRow = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 0;
   border-bottom: 1px solid ${getColor('purple.300')};
+
+  &:last-child {
+    border-bottom: none;
+  }
 `
 
 export const DataLabel = styled.span`
   font-family: ${getFont('roboto')};
   font-size: 14px;
+  text-transform: capitalize;
   color: ${getColor('blue.950')};
   letter-spacing: 0.02em;
-  flex-shrink: 0;
+  flex: 0 0 37%;
+  min-width: 80px;
 `
 
 export const DataValue = styled.div`

@@ -39,8 +39,15 @@ type CustomAction = Omit<ButtonProps, 'children' | 'onClick'> & {
   name: string
 }
 
+interface CustomTableData extends TableData {
+  /** Plain text version of the resource name for mobile cards */
+  namePlain?: string | null
+  /** Label displayed above the title in mobile cards (e.g., 'NAME') */
+  cardHeaderLabel?: React.ReactNode
+}
+
 type ResourceSummaryTableProps = {
-  data: TableData[]
+  data: CustomTableData[]
   /** Table schema defining how to handle each column */
   schema: readonly {
     /** whether to align the column header to the left, center or right */
@@ -132,8 +139,9 @@ type ResourceSummaryTableProps = {
 } & Pick<ReturnType<typeof usePagination>, 'pagination'>
 
 export type {
+  CustomTableData,
   NavigateCallbackProps,
   ResourceSummaryTableProps,
-  TableData,
   TableColumns,
+  TableData,
 }

@@ -1,6 +1,7 @@
 import { Button } from '@devopness/ui-react'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
+import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
 import { DetailsContent } from 'src/components/ViewDetails'
 import {
   invitationStatusToColor,
@@ -108,7 +109,7 @@ export function InvitationMobileCards({
           },
         ],
         actions: (
-          <>
+          <ActionsContainer>
             <Button
               type="button"
               typeSize="medium"
@@ -127,7 +128,7 @@ export function InvitationMobileCards({
             >
               reject
             </Button>
-          </>
+          </ActionsContainer>
         ),
       }
     }
