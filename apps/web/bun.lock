@@ -19,7 +19,7 @@
         "cidr-tools": "^11.3.1",
         "clsx": "^2.1.1",
         "cron-validate": "^1.5.3",
-        "cronstrue": "^3.13.0",
+        "cronstrue": "^3.14.0",
         "dotenv-cli": "^11.0.0",
         "framer-motion": "^12.38.0",
         "ip-bigint": "^8.3.1",
@@ -1127,7 +1127,7 @@
 
     "cron-validate": ["cron-validate@1.5.3", "", { "dependencies": { "yup": "1.7.1" } }, "sha512-jcu8g/3wZL8OBr4MkEcbeIdLpM8pp5Y6UoOlRktcJG3WjgpifijR0s26Yac7ywR0gC2ABtevOsz5mlD3l3gzwA=="],
 
-    "cronstrue": ["cronstrue@3.13.0", "", { "bin": { "cronstrue": "bin/cli.js" } }, "sha512-M06cKwRIN46AyuM8BOmF1HUkBTkd3/h7uYImnrH1T3wtRKBGOibVo3jZ42VheEvx8LtgZbG/4GI35vfIxYxMug=="],
+    "cronstrue": ["cronstrue@3.14.0", "", { "bin": { "cronstrue": "bin/cli.js" } }, "sha512-XnW4vuK/jPJjmTyDWiej1Zq36Od7ITwxaV2O1pzHZuyMVvdy7NAvyvIBzybt+idqSpfqYuoDG7uf/ocGtJVWxA=="],
 
     "cross-spawn": ["cross-spawn@7.0.6", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA=="],
 
