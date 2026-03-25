@@ -52,6 +52,8 @@ type ResourceSummaryTableProps = {
   schema: readonly {
     /** whether to align the column header to the left, center or right */
     alignColumn?: 'left' | 'center' | 'right'
+    /** label to be displayed in mobile cards */
+    label?: string
     /** column header, overrides name */
     header?: string
     /** column name, used to access fields from data and as header, if undefined */

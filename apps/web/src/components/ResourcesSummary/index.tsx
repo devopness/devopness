@@ -475,6 +475,7 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
             alignColumn: 'right' as const,
             name: resource_type_plural,
             header: resource_type_human_readable_plural,
+            label: resource_type_human_readable_plural,
             tooltip: `
               Number of ${resource_type_human_readable_plural}.
               Click to view all ${resource_type_human_readable_plural}.
@@ -810,10 +811,8 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
         .reduce((sum, char) => sum + char.charCodeAt(0), 0)
       const avatarColor = getMiniCardBackground(nameHash)
       const items = schema.slice(1).map((col) => {
-        const humanReadableLabel = (col.name || col.header)?.replace(/_/g, ' ')
-
         return {
-          label: humanReadableLabel,
+          label: col.label,
           value: row[col.name],
         }
       })

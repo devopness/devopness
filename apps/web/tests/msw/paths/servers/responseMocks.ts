@@ -163,10 +163,11 @@ const serverResponseMock: SdkModels.Server = {
   project: null,
   created_by_user: userMock,
   provision_input: provisionInputMock,
+  server_region: (provisionInputMock.settings as any)?.region,
   credential: null,
   created_at: faker.date.past().toISOString(),
   updated_at: faker.date.past().toISOString(),
-}
+} as any
 
 const serverResponseAWSMock: SdkModels.Server = {
   ...serverResponseMock,

@@ -1,7 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
+import LoadingForm from 'src/components/Forms/Loading'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import { parseParams } from 'src/constants/params'
-
-import { ServersSummary } from './-components/ServersSummary'
+import { useAuth } from 'src/services/clerk/auth'
+import { useServerSummary } from 'src/services/hooks/resourcesSummary/useServerSummary'
 
 const headMetadata = {
   meta: [
@@ -16,7 +18,38 @@ const headMetadata = {
 export const Route = createFileRoute(
   '/projects/$projectId/environments/$environmentId/servers/'
 )({
-  component: ServersSummary,
+  component: () => {
+    const { isLoaded } = useAuth()
+    const { projectId, environmentId } = Route.useParams()
+
+    if (!isLoaded) return <LoadingForm />
+
+    const {
+      data,
+      schema,
+      isLoading,
+      pageCount,
+      pagination,
+      navigateCallback,
+      actions,
+    } = useServerSummary({
+      projectId,
+      environmentId,
+    })
+
+    return (
+      <ResourcesSummary
+        data={data}
+        schema={schema}
+        isLoading={isLoading}
+        pageCount={pageCount}
+        pagination={pagination}
+        navigateCallback={navigateCallback}
+        actions={actions}
+        resourceType="servers"
+      />
+    )
+  },
   head: () => headMetadata,
   params: { parse: parseParams },
 })
