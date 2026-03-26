@@ -3,6 +3,7 @@ import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
+import { useCronJobSummary } from 'src/services/hooks/resourcesSummary/useCronJobSummary'
 
 const headMetadata = {
   meta: [
@@ -19,12 +20,23 @@ export const Route = createFileRoute(
 )({
   component: () => {
     const { isLoaded } = useAuth()
+    const { projectId, environmentId } = Route.useParams()
+
+    const cronJobSummaryProps = useCronJobSummary({
+      projectId,
+      environmentId,
+    })
 
     if (!isLoaded) {
       return <ViewDetailsLoading />
     }
 
-    return <ResourcesSummary resourceType="cronjobs" />
+    return (
+      <ResourcesSummary
+        {...cronJobSummaryProps}
+        resourceType="cronjobs"
+      />
+    )
   },
   head: () => headMetadata,
   params: { parse: parseParams },

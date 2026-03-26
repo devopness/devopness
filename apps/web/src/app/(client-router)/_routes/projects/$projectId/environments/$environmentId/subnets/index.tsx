@@ -3,6 +3,7 @@ import ViewDetailsLoading from '@components/ViewDetails/Loading'
 import { createFileRoute } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
+import { useSubnetSummary } from 'src/services/hooks/resourcesSummary/useSubnetSummary'
 
 const headMetadata = {
   meta: [
@@ -19,12 +20,23 @@ export const Route = createFileRoute(
 )({
   component: () => {
     const { isLoaded } = useAuth()
+    const { projectId, environmentId } = Route.useParams()
+
+    const subnetSummary = useSubnetSummary({
+      projectId,
+      environmentId,
+    })
 
     if (!isLoaded) {
       return <ViewDetailsLoading />
     }
 
-    return <ResourcesSummary resourceType="subnets" />
+    return (
+      <ResourcesSummary
+        {...subnetSummary}
+        resourceType="subnets"
+      />
+    )
   },
   head: () => headMetadata,
   params: {

@@ -19,22 +19,17 @@ export const Container = styled.div`
   padding: 0 30px;
   box-sizing: border-box;
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     display: flex;
     padding: 0 16px;
-    overflow-x: auto;
     white-space: nowrap;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    justify-content: space-between;
   }
 `
 
 export const NavigateWrapper = styled.div`
   display: flex;
-  flex-shrink: 0;
+  flex: 1;
   min-width: 0;
 `
 
@@ -53,9 +48,10 @@ export const ButtonsWrapperDesktop = styled.div`
 export const ButtonsWrapperMobile = styled.div`
   display: none;
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     display: flex;
     justify-content: flex-end;
+    flex-shrink: 0;
   }
 `
 
@@ -91,6 +87,7 @@ export const Text = styled.p`
 export const ContainerIcon = styled.div`
   display: block;
   margin-right: 12px;
+  flex-shrink: 0;
 
   @media (min-width: 600px) {
     display: none;

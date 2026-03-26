@@ -23,6 +23,7 @@ export const NavigateContent = styled.div<NavigateContentStyledProps>`
   align-items: center;
   gap: 5px;
   margin-right: 10px;
+  min-width: 0;
   cursor: ${({ $cursorPointer }) => ($cursorPointer ? 'pointer' : 'default')};
 
   ${(props) => {
@@ -71,6 +72,12 @@ export const NavigateText = styled.span<NavigateTextProps>`
 
   &:hover {
     color: ${getColor('blue.950')};
+  }
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+    word-break: break-word;
+    white-space: normal;
   }
 `
 
