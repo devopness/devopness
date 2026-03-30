@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { DynamicActionButtons } from 'src/components/Resources/ResourceDataCard/DynamicActionButtons'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
@@ -23,7 +24,6 @@ import {
 import type { RouteParams } from 'src/constants/routes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
-import { getMiniCardBackground } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
@@ -806,10 +806,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     const dataCards = data.map((row) => {
       const { namePlain, cardHeaderLabel, detailsPageUrl } = row
       const title: string = namePlain || row[schema[0].name]
-      const nameHash = title
-        .split('')
-        .reduce((sum, char) => sum + char.charCodeAt(0), 0)
-      const avatarColor = getMiniCardBackground(nameHash)
+      const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(title)
       const items = schema.slice(1).map((col) => {
         return {
           label: col.label,
@@ -818,10 +815,10 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
       })
 
       return {
-        title,
         headerLabel: cardHeaderLabel,
-        prefixNode: title.charAt(0).toUpperCase(),
-        prefixBackgroundColor: avatarColor,
+        title,
+        prefixNode,
+        prefixBackgroundColor,
         items,
         viewDetailsHref: detailsPageUrl,
         actions:

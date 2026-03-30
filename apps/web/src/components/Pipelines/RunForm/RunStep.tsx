@@ -5,8 +5,12 @@ import NavigationLink from '@components/NavigationLink'
 import Table from '@components/Table'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import type { UnpackNestedValue } from 'react-hook-form'
 import TableWrapper from 'src/common/TableWrapper'
+import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
+import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import {
   ResourceName,
   ResourceProvider,
@@ -45,6 +49,7 @@ function RunStep({
   operationName,
   resourceTypePlural,
 }: RunStepProps) {
+  const isMobile = useMediaQuery('(max-width:768px)')
   const {
     source_type: sourceTypeField,
     source_ref: sourceRefField,
@@ -72,6 +77,63 @@ function RunStep({
         : undefined
 
   const warning = getOperationWarning(operationName, resourceTypePlural)
+
+  const data =
+    targets
+      ?.filter(
+        (
+          target
+        ): target is {
+          label: string
+          value: Extract<(typeof targets)[number]['value'], { id: number }>
+        } => {
+          return (
+            target.value !== 'add-server' &&
+            isDefined(target.value) &&
+            isDefined(target.label)
+          )
+        }
+      )
+      .toSorted(({ label: firstName }, { label: secondName }) =>
+        firstName.localeCompare(secondName)
+      )
+      .map(({ label: name, value }) => {
+        if (!isMobile) {
+          return {
+            name: ResourceName({
+              resourceType: 'servers',
+              name,
+              detailsPageUrl: joinPaths([
+                environmentUrl,
+                'servers',
+                String(value.id) as ':resourceId',
+              ]),
+            }),
+            provider: ResourceProvider(value),
+          }
+        }
+
+        const { prefixNode, prefixBackgroundColor } =
+          getResourceCardAvatar(name)
+
+        return {
+          title: name,
+          headerLabel: label.server,
+          prefixNode,
+          prefixBackgroundColor,
+          items: [
+            {
+              label: 'Provider',
+              value: ResourceProvider(value),
+            },
+          ],
+          viewDetailsHref: joinPaths([
+            environmentUrl,
+            'servers',
+            String(value.id) as ':resourceId',
+          ]),
+        }
+      }) ?? []
 
   return (
     <>
@@ -159,57 +221,33 @@ function RunStep({
           </ReviewBoxComponent>
         )}
       </>
-      {targets && (
-        <TableWrapper>
-          <Table
-            columns={[
-              {
-                accessor: 'name',
-                Header: label.server,
-              },
-              {
-                accessor: 'provider',
-                Header: 'Provider',
-              },
-            ]}
-            data={
-              targets
-                .filter(
-                  (
-                    target
-                  ): target is {
-                    label: string
-                    value: Extract<
-                      (typeof targets)[number]['value'],
-                      { id: number }
-                    >
-                  } =>
-                    target.value !== 'add-server' &&
-                    isDefined(target.value) &&
-                    isDefined(target.label)
-                )
-                .toSorted(
-                  ({ label: firstName }, { label: secondName }) =>
-                    firstName.localeCompare(secondName) ?? 0
-                )
-                .map(({ label: name, value }) => ({
-                  name: ResourceName({
-                    resourceType: 'servers',
-                    name,
-                    detailsPageUrl: joinPaths([
-                      environmentUrl,
-                      'servers',
-                      String(value.id) as ':resourceId',
-                    ]),
-                  }),
-                  provider: ResourceProvider(value),
-                })) ?? []
-            }
-            hoverColor={getColor('indigo.10')}
-            alignEndLastColumn={false}
+      {targets &&
+        (isMobile ? (
+          <ResourceDataCardList
+            isLoading={false}
+            paddingLeft="0"
+            paddingRight="0"
+            cards={data as ResourceDataCardProps[]}
           />
-        </TableWrapper>
-      )}
+        ) : (
+          <TableWrapper>
+            <Table
+              columns={[
+                {
+                  accessor: 'name',
+                  Header: label.server,
+                },
+                {
+                  accessor: 'provider',
+                  Header: 'Provider',
+                },
+              ]}
+              data={data}
+              hoverColor={getColor('indigo.10')}
+              alignEndLastColumn={false}
+            />
+          </TableWrapper>
+        ))}
     </>
   )
 }

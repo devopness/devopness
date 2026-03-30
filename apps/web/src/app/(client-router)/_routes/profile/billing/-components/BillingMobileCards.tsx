@@ -1,7 +1,7 @@
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
-import { getMiniCardBackground } from 'src/helpers/theme'
 import { getTextContent } from 'src/utils/getTextContent'
 
 interface BillingMobileCardsProps {
@@ -18,16 +18,15 @@ export function BillingMobileCards({
   pagination,
 }: BillingMobileCardsProps) {
   const cards: ResourceDataCardProps[] = tableData.map((row) => {
-    const titleText = getTextContent(row.name)
-    const nameHash = titleText
-      .split('')
-      .reduce((sum: number, char: string) => sum + char.charCodeAt(0), 0)
+    const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(
+      row.name
+    )
 
     return {
-      title: titleText,
       headerLabel: 'ENVIRONMENT',
-      prefixNode: titleText.charAt(0).toUpperCase(),
-      prefixBackgroundColor: getMiniCardBackground(nameHash),
+      title: getTextContent(row.name),
+      prefixNode,
+      prefixBackgroundColor,
       items: [
         { label: 'Used Credits', value: String(row.used_credits ?? 0) },
         { label: 'Project', value: row.project },

@@ -2,9 +2,9 @@ import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { DetailsContent } from 'src/components/ViewDetails'
-import { getMiniCardBackground } from 'src/helpers/theme'
 
 interface TeamMembershipsMobileCardsProps {
   memberships: SdkModels.TeamMembershipRelation[]
@@ -31,9 +31,8 @@ export function TeamMembershipsMobileCards({
 
   const cards: ResourceDataCardProps[] = memberships.map((membership) => {
     const teamName = membership.team?.name ?? 'Team'
-    const nameHash = teamName
-      .split('')
-      .reduce((sum, char) => sum + char.charCodeAt(0), 0)
+    const { prefixNode, prefixBackgroundColor } =
+      getResourceCardAvatar(teamName)
 
     const items: ResourceDataCardProps['items'] = [
       {
@@ -78,10 +77,10 @@ export function TeamMembershipsMobileCards({
         : `/projects/${projectId}/teams/${teamId}/unlink`
 
     return {
-      title: teamName,
       headerLabel: 'Team',
-      prefixNode: teamName.charAt(0).toUpperCase(),
-      prefixBackgroundColor: getMiniCardBackground(nameHash),
+      title: teamName,
+      prefixNode,
+      prefixBackgroundColor,
       items,
       viewDetailsHref: `/@${orgUrlSlug}/teams/${teamId}`,
       actions: (

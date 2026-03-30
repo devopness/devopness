@@ -1,8 +1,7 @@
-import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
-import { getMiniCardBackground } from 'src/helpers/theme'
 import { getTextContent } from 'src/utils/getTextContent'
 
 interface PersonalAccessTokensMobileCardsProps {
@@ -20,19 +19,16 @@ export function PersonalAccessTokensMobileCards({
   pagination,
   onAdd,
 }: PersonalAccessTokensMobileCardsProps) {
-  const navigate = useNavigate()
-
   const cards: ResourceDataCardProps[] = tokens.map((token) => {
-    const titleText = getTextContent(token.name)
-    const nameHash = titleText
-      .split('')
-      .reduce((sum: number, char: string) => sum + char.charCodeAt(0), 0)
+    const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(
+      token.name
+    )
 
     return {
-      title: titleText,
       headerLabel: 'NAME',
-      prefixNode: titleText.charAt(0).toUpperCase(),
-      prefixBackgroundColor: getMiniCardBackground(nameHash),
+      title: getTextContent(token.name),
+      prefixNode,
+      prefixBackgroundColor,
       items: [
         { label: 'Status', value: token.status },
         { label: 'Expiration', value: token.expires_at },

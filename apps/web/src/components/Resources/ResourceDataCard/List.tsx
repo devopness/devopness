@@ -1,4 +1,5 @@
 import React from 'react'
+import type { PaginationProps } from '@devopness/ui-react'
 import { EmptyData, Pagination } from '@devopness/ui-react'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 
@@ -10,19 +11,19 @@ import { CardsContainer } from './styled'
 
 export interface ResourceDataCardListProps extends Pick<
   ResourceSummaryTableProps,
-  | 'isLoading'
-  | 'pageCount'
-  | 'pagination'
-  | 'emptyTableImage'
-  | 'emptyTableMessage'
+  'isLoading' | 'emptyTableImage' | 'emptyTableMessage'
 > {
   cards: ResourceDataCardProps[]
   paddingTop?: string
+  paddingLeft?: string
+  paddingRight?: string
   header?: React.ReactNode
   description?: React.ReactNode
   onAdd?: () => void
   /** When set, renders a "Link {resource}" card (with link icon) instead of the "Add" card */
   onLink?: () => void
+  pageCount?: number | null
+  pagination?: PaginationProps
   resourceTypeHumanReadable?: string
 }
 
@@ -34,6 +35,8 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
   emptyTableImage,
   emptyTableMessage,
   paddingTop,
+  paddingLeft,
+  paddingRight,
   header,
   description,
   onAdd,
@@ -76,7 +79,11 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
           )}
         </div>
       )}
-      <CardsContainer style={{ paddingTop }}>
+      <CardsContainer
+        $paddingLeft={paddingLeft}
+        $paddingRight={paddingRight}
+        style={{ paddingTop }}
+      >
         {onLink && (
           <ResourceDataCardLink
             resourceType={resourceTypeHumanReadable || 'Resource'}

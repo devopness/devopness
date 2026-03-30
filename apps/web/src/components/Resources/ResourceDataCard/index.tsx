@@ -3,7 +3,8 @@ import { iconLoader } from '@devopness/ui-react'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import NavigationLink from 'src/components/NavigationLink'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
-import { getColor } from 'src/helpers/theme'
+import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { getTextContent } from 'src/utils/getTextContent'
 
 import {
   CardBodyContent,
@@ -81,6 +82,18 @@ export interface ResourceDataCardProps {
    * Label for the footer link. Defaults to "View Details".
    */
   viewDetailsLabel?: string
+}
+
+const getResourceCardAvatar = (name: string) => {
+  const titleText = getTextContent(name)
+  const nameHash = titleText
+    .split('')
+    .reduce((sum: number, char: string) => sum + char.charCodeAt(0), 0)
+
+  return {
+    prefixNode: titleText.charAt(0).toUpperCase(),
+    prefixBackgroundColor: getMiniCardBackground(nameHash),
+  }
 }
 
 const ResourceDataCard: React.FC<ResourceDataCardProps> = ({
@@ -182,4 +195,4 @@ const ResourceDataCard: React.FC<ResourceDataCardProps> = ({
   )
 }
 
-export { ResourceDataCard }
+export { getResourceCardAvatar, ResourceDataCard }

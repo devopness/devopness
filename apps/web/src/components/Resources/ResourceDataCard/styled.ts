@@ -2,14 +2,19 @@ import { CustomDevopnessLink } from 'src/components/NavigationLink/styled'
 import { getColor, getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
 
-export const CardsContainer = styled.div`
+export const CardsContainer = styled.div<{
+  $paddingLeft?: string
+  $paddingRight?: string
+}>`
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding-top: 16px;
   padding-bottom: 16px;
-  padding-left: max(16px, env(safe-area-inset-left));
-  padding-right: max(16px, env(safe-area-inset-right));
+  padding-left: ${({ $paddingLeft }) =>
+    $paddingLeft || 'max(16px, env(safe-area-inset-left))'};
+  padding-right: ${({ $paddingRight }) =>
+    $paddingRight || 'max(16px, env(safe-area-inset-right))'};
 `
 
 export const CardWrapper = styled.div`

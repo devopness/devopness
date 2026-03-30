@@ -51,6 +51,8 @@ const CommitDescription = styled.span`
   font-family: Roboto;
   font-size: 13px;
   line-height: 18px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 `
 
 const CommitedAtDescription = styled.span`

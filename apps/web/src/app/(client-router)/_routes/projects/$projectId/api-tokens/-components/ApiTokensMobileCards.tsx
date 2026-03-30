@@ -2,10 +2,10 @@ import { SdkModels } from '@devopness/sdk-js'
 import { Button, getColor } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { TokenStatus } from 'src/components/TokenStatus'
 import { DetailsContent } from 'src/components/ViewDetails'
-import { getMiniCardBackground } from 'src/helpers/theme'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 interface ApiTokensMobileCardsProps {
@@ -29,9 +29,7 @@ export function ApiTokensMobileCards({
 
   const cards: ResourceDataCardProps[] = tokens.map((token) => {
     const name = token.name ?? 'API Token'
-    const nameHash = name
-      .split('')
-      .reduce((sum, char) => sum + char.charCodeAt(0), 0)
+    const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(name)
 
     const formattedExpiresAt =
       (token.status === SdkModels.ApiTokenStatus.Active ||
@@ -41,10 +39,10 @@ export function ApiTokensMobileCards({
         : '-'
 
     return {
-      title: name,
       headerLabel: 'Name',
-      prefixNode: name.charAt(0).toUpperCase(),
-      prefixBackgroundColor: getMiniCardBackground(nameHash),
+      title: name,
+      prefixNode,
+      prefixBackgroundColor,
       items: [
         {
           label: 'Role',

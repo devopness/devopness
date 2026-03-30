@@ -1,9 +1,9 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { DetailsContent } from 'src/components/ViewDetails'
-import { getMiniCardBackground } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'
 
 interface ProjectsMobileCardsProps {
@@ -22,18 +22,15 @@ export function ProjectsMobileCards({
   const navigate = useNavigate()
 
   const cards: ResourceDataCardProps[] = projects.map((project) => {
-    const name = project.name
-    const nameHash = name
-      .split('')
-      .reduce((sum, char) => sum + char.charCodeAt(0), 0)
-
-    const avatarColor = getMiniCardBackground(nameHash)
+    const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(
+      project.name
+    )
 
     return {
-      title: name,
       headerLabel: 'NAME',
-      prefixNode: name.charAt(0).toUpperCase(),
-      prefixBackgroundColor: avatarColor,
+      title: project.name,
+      prefixNode,
+      prefixBackgroundColor,
       items: [
         {
           label: 'Organization',

@@ -1,9 +1,9 @@
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { DetailsContent } from 'src/components/ViewDetails'
-import { getMiniCardBackground } from 'src/helpers/theme'
 
 interface EnvironmentsMobileCardsProps {
   environments:
@@ -29,19 +29,17 @@ export function EnvironmentsMobileCards({
 
   const cards: ResourceDataCardProps[] = environments.map((env) => {
     const name = env.name ?? 'Environment'
-    const nameHash = name
-      .split('')
-      .reduce((sum, char) => sum + char.charCodeAt(0), 0)
+    const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(name)
 
     const teamsSummary = env.resource_summary?.find(
       (s) => s.resource_type_plural === 'team-memberships'
     )
 
     return {
-      title: name,
       headerLabel: 'Name',
-      prefixNode: name.charAt(0).toUpperCase(),
-      prefixBackgroundColor: getMiniCardBackground(nameHash),
+      title: name,
+      prefixNode,
+      prefixBackgroundColor,
       items: [
         {
           label: 'Type',

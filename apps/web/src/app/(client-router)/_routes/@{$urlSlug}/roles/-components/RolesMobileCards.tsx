@@ -1,8 +1,8 @@
 import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { DetailsContent } from 'src/components/ViewDetails'
-import { getMiniCardBackground } from 'src/helpers/theme'
 import { getTextContent } from 'src/utils/getTextContent'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -24,16 +24,15 @@ export function OrganizationRoleMobileCards({
   const navigate = useNavigate()
 
   const cards: ResourceDataCardProps[] = roles.map((role) => {
-    const titleText = getTextContent(role.name)
-    const nameHash = titleText
-      .split('')
-      .reduce((sum: number, char: string) => sum + char.charCodeAt(0), 0)
+    const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(
+      role.name
+    )
 
     return {
-      title: titleText,
       headerLabel: 'NAME',
-      prefixNode: titleText.charAt(0).toUpperCase(),
-      prefixBackgroundColor: getMiniCardBackground(nameHash),
+      title: getTextContent(role.name),
+      prefixNode,
+      prefixBackgroundColor,
       items: [
         {
           label: 'Description',

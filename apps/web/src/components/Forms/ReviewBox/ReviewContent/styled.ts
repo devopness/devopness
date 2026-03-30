@@ -29,6 +29,7 @@ export const DetailContentInformation = styled.article<DetailContentInformationP
       ? 'auto'
       : '20px auto'};
     padding-left: ${$noIcon || $isIconAfterLabel ? '10px' : '5px'};
+    min-width: 0;
   `}
   background-color: ${(props) =>
     props?.$backgroundColor && props.$backgroundColor};
@@ -42,7 +43,8 @@ export const DetailContentValue = styled.span<DetailContentValueProps>`
   ${({ $fontWeightBold }) => css`
     font-weight: ${$fontWeightBold ? 'bold' : 'normal'};
   `}
-  word-break: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 `
 
 export const PrefixWrapper = styled.span<{

@@ -1,5 +1,6 @@
 import { Button } from '@devopness/ui-react'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
+import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
 import { DetailsContent } from 'src/components/ViewDetails'
@@ -7,7 +8,7 @@ import {
   invitationStatusToColor,
   invitationStatusToIcon,
 } from 'src/constants/invitation'
-import { getColor, getMiniCardBackground } from 'src/helpers/theme'
+import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations'
 import { getTextContent } from 'src/utils/getTextContent'
@@ -54,15 +55,14 @@ export function InvitationMobileCards({
         invitation.team_name || invitation.team?.name || '-'
       )
 
-      const nameHash = teamName
-        .split('')
-        .reduce((sum: number, char: string) => sum + char.charCodeAt(0), 0)
+      const { prefixNode, prefixBackgroundColor } =
+        getResourceCardAvatar(teamName)
 
       return {
-        title: teamName,
         headerLabel: 'TEAM NAME',
-        prefixNode: teamName.charAt(0).toUpperCase(),
-        prefixBackgroundColor: getMiniCardBackground(nameHash),
+        title: teamName,
+        prefixNode,
+        prefixBackgroundColor,
         items: [
           {
             label: 'Organization Name',
