@@ -126,7 +126,7 @@
     "jest-environment-jsdom": "^30.3.0",
     "jest-fail-on-console": "^3.3.4",
     "jest-fixed-jsdom": "^0.0.11",
-    "minimatch": "^10.2.4",
+    "minimatch": "^10.2.5",
     "msw": "^2.12.14",
     "prettier": "^3.8.1",
     "prettier-plugin-multiline-arrays": "^4.1.5",
