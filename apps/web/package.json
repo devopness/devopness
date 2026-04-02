@@ -134,7 +134,7 @@
     "process": "^0.11.10",
     "storybook": "10.3.3",
     "svgo": "^4.0.1",
-    "ts-jest": "^29.4.6",
+    "ts-jest": "^29.4.9",
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.58.0",
     "url": "^0.11.4",
