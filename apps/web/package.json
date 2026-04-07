@@ -139,7 +139,7 @@
     "typescript-eslint": "^8.58.0",
     "url": "^0.11.4",
     "util": "^0.12.5",
-    "vite": "^8.0.3",
+    "vite": "^8.0.5",
     "vite-plugin-node-polyfills": "^0.26.0"
   },
   "resolutions": {
