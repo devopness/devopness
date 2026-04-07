@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "rootDir": ".",
     "rootDirs": [
       "src",
       "tests"
@@ -18,8 +19,11 @@
     "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-    "module": "esnext",
-    "moduleResolution": "node",
+    // Using 'bundler' resolution for better compatibility with modern bundlers (like Vite) in TS 6.0.
+    "moduleResolution": "bundler",
+    // Silencing deprecation warnings for 'node' resolution used by external tools (e.g., ts-jest).
+    // TODO: Remove this once all dev tools support 'bundler' or modern node resolution.
+    "ignoreDeprecations": "6.0",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
