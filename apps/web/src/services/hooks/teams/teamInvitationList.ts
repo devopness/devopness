@@ -5,8 +5,15 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (teamId: number, page?: number, perPage?: number) =>
-  devopnessApi.teams.invitations.listTeamInvitations(teamId, page, perPage)
+const fetcher = ([
+  teamId,
+  page,
+  perPage,
+]: [
+  number,
+  number?,
+  number?,
+]) => devopnessApi.teams.invitations.listTeamInvitations(teamId, page, perPage)
 
 type UseTeamInvitationsProps = {
   teamId: number | undefined

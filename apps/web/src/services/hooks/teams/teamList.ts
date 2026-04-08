@@ -5,8 +5,16 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (urlSlug: string, page?: number, perPage?: number) =>
-  devopnessApi.teams.listOrganizationTeams(urlSlug, page, perPage)
+const fetcher = ([
+  urlSlug,
+  page,
+  perPage,
+]: [
+  string,
+  number?,
+  number?,
+  string?,
+]) => devopnessApi.teams.listOrganizationTeams(urlSlug, page, perPage)
 
 type UseTeamsProps = {
   urlSlug: string | undefined

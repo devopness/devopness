@@ -18,6 +18,7 @@ describe('Daemon', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -41,6 +42,7 @@ describe('Daemon', () => {
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: {
         message: 'Daemon not found',
@@ -63,6 +65,7 @@ describe('Daemon', () => {
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,
@@ -81,6 +84,7 @@ describe('Daemon', () => {
   it('should not be able to return data without id', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,
@@ -102,6 +106,7 @@ describe('Daemon', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -156,6 +161,7 @@ describe('Daemon', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -210,6 +216,7 @@ describe('Daemon', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -260,6 +267,7 @@ describe('Daemon', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {

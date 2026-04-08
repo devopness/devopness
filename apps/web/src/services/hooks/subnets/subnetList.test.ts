@@ -44,6 +44,7 @@ describe('useSubnets', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -72,6 +73,7 @@ describe('useSubnets', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -103,6 +105,7 @@ describe('useSubnets', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>

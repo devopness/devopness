@@ -4,14 +4,15 @@ import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import { ChildrenSummaryTable } from 'src/components/ResourceSummary/Credentials/ChildrenSummaryTable'
-import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useCredential } from 'src/services/hooks/credentials'
 import { isDefined } from 'src/utils/type-guards'
 
 function CredentialDetails() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { projectId, environmentId, credentialId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/',
   })
@@ -69,9 +70,6 @@ function CredentialDetails() {
     },
   ]
 
-  // Use window.location.hash (not TanStack Router's location.hash) for tab navigation
-  // See Learning 12: useLocation().hash shadows window.location
-  const tabAnchor = window.location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -86,7 +84,7 @@ function CredentialDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        window.location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

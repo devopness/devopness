@@ -16,6 +16,7 @@ describe('User urls', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -37,6 +38,7 @@ describe('User urls', () => {
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: {
         message: 'User urls not found',
@@ -57,6 +59,7 @@ describe('User urls', () => {
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,

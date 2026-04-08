@@ -6,8 +6,12 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (networkId: number) =>
-  devopnessApi.networks.getNetwork(networkId)
+const fetcher = ([
+  networkId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.networks.getNetwork(networkId)
 
 function useNetwork(
   networkId: number | null | undefined,

@@ -5,8 +5,15 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (actionId: number, targetId: number, actionStepOrder: number) =>
-  devopnessApi.logs.getActionLog(actionId, actionStepOrder, targetId)
+const fetcher = ([
+  actionId,
+  targetId,
+  actionStepOrder,
+]: [
+  number,
+  number,
+  number,
+]) => devopnessApi.logs.getActionLog(actionId, actionStepOrder, targetId)
 
 const useLog = (
   actionId: number | undefined,

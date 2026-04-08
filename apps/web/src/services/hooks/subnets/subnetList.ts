@@ -6,8 +6,16 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (environmentId: number, page?: number, perPage?: number) =>
-  devopnessApi.subnets.listEnvironmentSubnets(environmentId, page, perPage)
+const fetcher = ([
+  environmentId,
+  page,
+  perPage,
+]: [
+  number,
+  number?,
+  number?,
+  string?,
+]) => devopnessApi.subnets.listEnvironmentSubnets(environmentId, page, perPage)
 
 type UseSubnetsProps = {
   environmentId: number | undefined

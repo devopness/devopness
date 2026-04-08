@@ -26,6 +26,7 @@ describe('useProjects', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -45,6 +46,7 @@ describe('useProjects', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
     const { result } = renderHook(() =>
       useProjects({
@@ -66,6 +68,7 @@ describe('useProjects', () => {
       error: mockError,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() => useProjects())

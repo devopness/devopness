@@ -23,6 +23,7 @@ describe('useStaticNetworkRules', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: responseDataMock,

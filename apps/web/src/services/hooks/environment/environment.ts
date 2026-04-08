@@ -3,8 +3,12 @@ import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async (environmentId: number) =>
-  devopnessApi.environments.getEnvironment(environmentId)
+const fetcher = async ([
+  environmentId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.environments.getEnvironment(environmentId)
 
 export const useEnvironment = (
   environmentId: number,

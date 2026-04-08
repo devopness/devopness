@@ -9,10 +9,12 @@ import { useParams } from '@tanstack/react-router'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useCronJob from 'src/services/hooks/cronJob'
 import { isDefined } from 'src/utils/type-guards'
 
 function CronJobDetails() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { projectId, environmentId, cronJobId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/cronjobs/$cronJobId/',
   })
@@ -119,7 +121,6 @@ function CronJobDetails() {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -134,7 +135,7 @@ function CronJobDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

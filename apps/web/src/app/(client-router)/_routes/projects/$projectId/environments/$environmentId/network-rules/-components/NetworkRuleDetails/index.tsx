@@ -9,10 +9,12 @@ import { useParams } from '@tanstack/react-router'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import { isDefined } from 'src/utils/type-guards'
 
 function NetworkRuleDetails() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { projectId, environmentId, networkRuleId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/network-rules/$networkRuleId/',
   })
@@ -100,7 +102,6 @@ function NetworkRuleDetails() {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -115,7 +116,7 @@ function NetworkRuleDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

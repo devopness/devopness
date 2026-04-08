@@ -2,18 +2,19 @@ import { useMemo } from 'react'
 import { LinkedResourceTable } from '@components/Resources/Details'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
-import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
 import { isDefined } from 'src/utils/type-guards'
 
 function SubnetDetails() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { projectId, environmentId, subnetId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/subnets/$subnetId/',
   })
@@ -118,7 +119,6 @@ function SubnetDetails() {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -133,7 +133,7 @@ function SubnetDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

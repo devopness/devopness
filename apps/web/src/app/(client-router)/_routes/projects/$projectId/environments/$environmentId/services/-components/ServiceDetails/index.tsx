@@ -11,10 +11,12 @@ import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useService } from 'src/services/hooks/service'
 import { isDefined } from 'src/utils/type-guards'
 
 function ServiceDetails() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { projectId, environmentId, serviceId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/services/$serviceId/',
   })
@@ -148,7 +150,6 @@ function ServiceDetails() {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -163,7 +164,7 @@ function ServiceDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

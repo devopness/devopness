@@ -5,13 +5,19 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (
-  parentResourceId: number,
-  page?: number,
-  perPage?: number,
-  provider?: string,
-  type?: string
-) =>
+const fetcher = ([
+  parentResourceId,
+  page,
+  perPage,
+  provider,
+  type,
+]: [
+  number,
+  number?,
+  number?,
+  string?,
+  string?,
+]) =>
   devopnessApi.credentials.listEnvironmentCredentials(
     parentResourceId,
     page,

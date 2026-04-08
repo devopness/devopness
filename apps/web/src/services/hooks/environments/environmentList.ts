@@ -5,12 +5,18 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (
-  projectId: number,
-  page?: number,
-  perPage?: number,
-  getArchivedEnvironments?: boolean
-) =>
+const fetcher = ([
+  projectId,
+  page,
+  perPage,
+  getArchivedEnvironments,
+]: [
+  number,
+  number?,
+  number?,
+  boolean?,
+  string?,
+]) =>
   getArchivedEnvironments
     ? devopnessApi.projects.archivedEnvironments.listProjectArchivedEnvironments(
         projectId,

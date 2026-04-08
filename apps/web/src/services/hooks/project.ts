@@ -6,8 +6,12 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 
-const fetcher = async (projectId: number) =>
-  devopnessApi.projects.getProject(projectId)
+const fetcher = async ([
+  projectId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.projects.getProject(projectId)
 
 // TODO: refactor this hook to receive an object, like:
 // {

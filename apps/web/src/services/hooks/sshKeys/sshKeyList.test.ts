@@ -27,6 +27,7 @@ describe('useSshKeys', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -47,6 +48,7 @@ describe('useSshKeys', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
     const { result } = renderHook(() =>
       useSshKeys({
@@ -68,6 +70,7 @@ describe('useSshKeys', () => {
       error: mockError,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>

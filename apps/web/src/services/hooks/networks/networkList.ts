@@ -3,14 +3,21 @@ import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (
-  environmentId: number,
-  page?: number,
-  perPage?: number,
-  includeDefaultNetwork?: boolean,
-  providerName?: string,
-  regionName?: string
-) =>
+const fetcher = ([
+  environmentId,
+  page,
+  perPage,
+  includeDefaultNetwork,
+  providerName,
+  regionName,
+]: [
+  number,
+  number?,
+  number?,
+  boolean?,
+  string?,
+  string?,
+]) =>
   devopnessApi.networks.listEnvironmentNetworks(
     environmentId,
     page,

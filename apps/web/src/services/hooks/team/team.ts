@@ -5,7 +5,12 @@ import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async (teamId: number) => devopnessApi.teams.getTeam(teamId)
+const fetcher = async ([
+  teamId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.teams.getTeam(teamId)
 
 export const useTeam = (teamId?: number, options: SWRConfiguration = {}) => {
   const [

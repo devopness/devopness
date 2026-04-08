@@ -5,8 +5,16 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (projectId: number, page?: number, perPage?: number) =>
-  devopnessApi.apiTokens.listProjectApiTokens(projectId, page, perPage)
+const fetcher = ([
+  projectId,
+  page,
+  perPage,
+]: [
+  number,
+  number?,
+  number?,
+  string?,
+]) => devopnessApi.apiTokens.listProjectApiTokens(projectId, page, perPage)
 
 interface UseProjectAPITokensProps {
   projectId: number | undefined

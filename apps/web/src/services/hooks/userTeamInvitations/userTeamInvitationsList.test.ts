@@ -31,6 +31,7 @@ describe('useUserTeamInvitations', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -50,6 +51,7 @@ describe('useUserTeamInvitations', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
     const { result } = renderHook(() =>
       useUserTeamInvitations({
@@ -71,6 +73,7 @@ describe('useUserTeamInvitations', () => {
       error: mockError,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() => useUserTeamInvitations())

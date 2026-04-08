@@ -27,6 +27,7 @@ describe('useSslCertificates', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -48,6 +49,7 @@ describe('useSslCertificates', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
     const { result } = renderHook(() =>
       useSslCertificates({
@@ -69,6 +71,7 @@ describe('useSslCertificates', () => {
       error: mockError,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>

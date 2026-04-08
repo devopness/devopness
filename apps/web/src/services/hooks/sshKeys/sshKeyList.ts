@@ -5,8 +5,15 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (environmentId: number, page?: number, perPage?: number) =>
-  devopnessApi.sshKeys.listEnvironmentSshKeys(environmentId, page, perPage)
+const fetcher = ([
+  environmentId,
+  page,
+  perPage,
+]: [
+  number,
+  number?,
+  number?,
+]) => devopnessApi.sshKeys.listEnvironmentSshKeys(environmentId, page, perPage)
 
 type UseSshKeysProps = {
   environmentId: number | undefined

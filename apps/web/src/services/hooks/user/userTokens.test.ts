@@ -28,6 +28,7 @@ describe('useUserTokens', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: mockTokens,
@@ -49,6 +50,7 @@ describe('useUserTokens', () => {
   it('should be able to return an error', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: {
         message: 'Tokens not found',
@@ -74,6 +76,7 @@ describe('useUserTokens', () => {
   it('should be able to return isLoading as true', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,
@@ -97,6 +100,7 @@ describe('useUserTokens', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: mockTokens,

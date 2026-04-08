@@ -15,14 +15,25 @@ type ActionResourceTypePlural =
   | ResourceTypePlural
   | Extract<DevopnessResourceTypePlural, 'pipelines' | 'environments'>
 
-const fetcher = async (
-  _key: string,
-  resourceType: Singularize<ActionResourceTypePlural>,
-  resourceId: number | undefined,
-  environmentId: number,
-  page: number | undefined,
-  getTargets: boolean
-) => {
+const fetcher = async ([
+  _key,
+  resourceType,
+  resourceId,
+  environmentId,
+  page,
+  getTargets,
+]: [
+  string,
+  Singularize<ActionResourceTypePlural>,
+  (
+    number | undefined
+  ),
+  number,
+  (
+    number | undefined
+  ),
+  boolean,
+]) => {
   if (resourceType === 'pipeline' && resourceId)
     return await devopnessApi.pipelines.actions.listPipelineActions(
       resourceId,

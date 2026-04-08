@@ -4,8 +4,14 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (page?: number, perPage?: number) =>
-  devopnessApi.apiTokens.listUserPersonalAccessTokens(page, perPage)
+const fetcher = ([
+  page,
+  perPage,
+]: [
+  number?,
+  number?,
+  string?,
+]) => devopnessApi.apiTokens.listUserPersonalAccessTokens(page, perPage)
 
 /**
  * Hook for listing Personal Access Tokens (collection view).

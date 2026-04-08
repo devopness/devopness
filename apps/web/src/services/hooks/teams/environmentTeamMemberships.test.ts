@@ -114,6 +114,7 @@ describe('useEnvironmentTeamMemberships', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -138,6 +139,7 @@ describe('useEnvironmentTeamMemberships', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: true,
     })
 
     const { result } = renderHook(() =>
@@ -160,6 +162,7 @@ describe('useEnvironmentTeamMemberships', () => {
       error: mockError,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -198,6 +201,7 @@ describe('useEnvironmentTeamMemberships', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const callbackSuccess = jest.fn()
@@ -251,6 +255,7 @@ describe('useEnvironmentTeamMemberships', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const callbackSuccess = jest.fn()
@@ -305,6 +310,7 @@ describe('useEnvironmentTeamMemberships', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const callbackSuccess = jest.fn()
@@ -345,6 +351,7 @@ describe('useEnvironmentTeamMemberships', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>

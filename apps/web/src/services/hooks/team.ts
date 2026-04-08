@@ -8,8 +8,13 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (_key: string, teamId: number) =>
-  devopnessApi.teams.getTeam(teamId)
+const fetcher = ([
+  _key,
+  teamId,
+]: [
+  string,
+  number,
+]) => devopnessApi.teams.getTeam(teamId)
 
 const useTeam = (
   teamId?: number | undefined,

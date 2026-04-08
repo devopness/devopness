@@ -6,9 +6,14 @@ import useSWR from 'swr'
 
 import devopnessApi from '../../../devopness/api'
 
-const fetcher = async (
-  cloudProviderServiceCode: SdkModels.CloudProviderServiceCode
-) => devopnessApi.static.getStaticCloudProviderService(cloudProviderServiceCode)
+const fetcher = async ([
+  cloudProviderServiceCode,
+  _key,
+]: [
+  SdkModels.CloudProviderServiceCode,
+  string?,
+]) =>
+  devopnessApi.static.getStaticCloudProviderService(cloudProviderServiceCode)
 
 /**
  * @deprecated use hook `useCredentialSettings().credentialCloudService` instead

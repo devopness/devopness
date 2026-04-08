@@ -20,6 +20,7 @@ describe('Team member', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -49,6 +50,7 @@ describe('Team member', () => {
   it('should be able to return a error', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: {
         message: 'Team member not found',
@@ -73,6 +75,7 @@ describe('Team member', () => {
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,
@@ -94,6 +97,7 @@ describe('Team member', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -155,6 +159,7 @@ describe('Team member', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {

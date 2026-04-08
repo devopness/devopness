@@ -7,7 +7,14 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (environmentId: number, providerCode: string) =>
+const fetcher = ([
+  environmentId,
+  providerCode,
+]: [
+  number,
+  string,
+  string?,
+]) =>
   devopnessApi.credentials.getEnvironmentCredentialSettings(
     environmentId,
     providerCode
@@ -65,4 +72,4 @@ function useCredentialSettings({
   }
 }
 
-export { useCredentialSettings, fetcher }
+export { fetcher, useCredentialSettings }

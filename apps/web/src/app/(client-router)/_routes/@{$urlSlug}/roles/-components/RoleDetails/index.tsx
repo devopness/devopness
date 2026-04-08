@@ -6,6 +6,7 @@ import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { EMPTY_CONTENT } from 'src/constants/content'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useRole from 'src/services/hooks/role'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
@@ -17,6 +18,7 @@ interface RoleDetailsProps {
 }
 
 function RoleDetails({ roleId }: RoleDetailsProps) {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { data: role, isLoading: isLoadingRole } = useRole(roleId)
   const { data: staticPermissions, isLoading: isLoadingPermissions } =
     useStaticPermissions()
@@ -88,7 +90,6 @@ function RoleDetails({ roleId }: RoleDetailsProps) {
     },
   ]
 
-  const tabAnchor = window.location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -105,7 +106,7 @@ function RoleDetails({ roleId }: RoleDetailsProps) {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        window.location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

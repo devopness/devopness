@@ -7,8 +7,12 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (...props: Parameters<typeof devopnessApi.roles.getRole>) =>
-  devopnessApi.roles.getRole(...props)
+const fetcher = ([
+  roleId,
+]: [
+  number,
+  string,
+]) => devopnessApi.roles.getRole(roleId)
 
 function useRole(
   roleId: number | undefined,

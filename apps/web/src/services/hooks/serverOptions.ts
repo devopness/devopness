@@ -4,9 +4,13 @@ import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
-const fetcher = async (
-  cloudProviderService: string
-): Promise<ApiResponse<SdkModels.CloudProviderService>> =>
+const fetcher = async ([
+  cloudProviderService,
+  _key,
+]: [
+  string,
+  string?,
+]): Promise<ApiResponse<SdkModels.CloudProviderService>> =>
   devopnessApi.static.getStaticCloudProviderService(cloudProviderService)
 
 function useServerOptions(

@@ -16,11 +16,13 @@ import {
 } from 'src/constants/resourceTypes'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useEnvironment } from 'src/services/hooks/environments'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 function EnvironmentResources() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('resources')
   const { projectId, environmentId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/',
   })
@@ -153,7 +155,6 @@ function EnvironmentResources() {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -166,7 +167,7 @@ function EnvironmentResources() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

@@ -7,8 +7,12 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = (organizationId: string) =>
-  devopnessApi.organizations.getOrganization(organizationId)
+const fetcher = ([
+  organizationId,
+]: [
+  string,
+  string?,
+]) => devopnessApi.organizations.getOrganization(organizationId)
 
 type UseOrganizationProps = {
   organizationId: string | number | undefined

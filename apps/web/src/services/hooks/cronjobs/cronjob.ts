@@ -4,8 +4,12 @@ import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async (cronJobId: number) =>
-  devopnessApi.cronjobs.getCronJob(cronJobId)
+const fetcher = async ([
+  cronJobId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.cronjobs.getCronJob(cronJobId)
 
 function useCronJob(cronJobId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()

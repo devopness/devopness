@@ -31,6 +31,7 @@ describe('useProjectAPITokens', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: mockTokens,
@@ -58,6 +59,7 @@ describe('useProjectAPITokens', () => {
   it('should be able to return an error', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: {
         message: 'Project not found',
@@ -89,6 +91,7 @@ describe('useProjectAPITokens', () => {
   it('should be able to return isLoading as true', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,
@@ -114,6 +117,7 @@ describe('useProjectAPITokens', () => {
   it('should not make an API call without a projectId', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,
@@ -147,6 +151,7 @@ describe('useProjectAPITokens', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: mockTokens,

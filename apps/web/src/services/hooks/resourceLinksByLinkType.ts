@@ -1,5 +1,5 @@
-import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { isResourceTypePlural } from 'src/utils/resourceType'
 import type { SWRConfiguration } from 'swr'
@@ -15,14 +15,25 @@ interface UseResourceLinksByLinkTypeDataProps {
   page: number | null
 }
 
-const fetcher = async (
-  resourceType: string,
-  resourceId: number,
-  linkType: 'child' | 'parent',
-  page: number | undefined,
-  perPage: number = 50,
-  _key: string
-) =>
+const fetcher = async ([
+  resourceType,
+  resourceId,
+  linkType,
+  page,
+  perPage,
+  _key,
+]: [
+  string,
+  number,
+  (
+    'child' | 'parent'
+  ),
+  (
+    number | undefined
+  ),
+  number,
+  string?,
+]) =>
   devopnessApi.resourceLinks.listResourceLinksByResourceTypeAndLinkType(
     linkType,
     resourceId,

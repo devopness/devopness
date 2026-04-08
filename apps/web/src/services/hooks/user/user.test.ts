@@ -15,6 +15,7 @@ describe('User', () => {
     useSWRMock.mockReturnValue({
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       data: {
         data: {
@@ -36,6 +37,7 @@ describe('User', () => {
   it('should be able to return an error', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: {
         message: 'User not found',
@@ -56,6 +58,7 @@ describe('User', () => {
   it('should be able to return is loading true', () => {
     useSWRMock.mockReturnValue({
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
       error: undefined,
       data: undefined,

@@ -5,7 +5,15 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (parentResourceId: number, page?: number, perPage?: number) =>
+const fetcher = ([
+  parentResourceId,
+  page,
+  perPage,
+]: [
+  number,
+  number?,
+  number?,
+]) =>
   devopnessApi.virtualHosts.listEnvironmentVirtualHosts(
     parentResourceId,
     page,

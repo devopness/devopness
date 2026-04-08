@@ -30,6 +30,7 @@ describe('useRoles', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -50,6 +51,7 @@ describe('useRoles', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
     const { result } = renderHook(() =>
       useRoles({
@@ -71,6 +73,7 @@ describe('useRoles', () => {
       error: mockError,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>

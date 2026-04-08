@@ -37,6 +37,7 @@ describe('useNetworkRule', () => {
         },
       },
       mutate: jest.fn(),
+      isLoading: false,
       error: undefined,
       isValidating: false,
     })
@@ -60,6 +61,7 @@ describe('useNetworkRule', () => {
       data: undefined,
       error: mockError,
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
     })
 
@@ -77,6 +79,7 @@ describe('useNetworkRule', () => {
       data: undefined,
       error: undefined,
       mutate: jest.fn(),
+      isLoading: false,
       isValidating: false,
     })
 
@@ -124,6 +127,7 @@ describe('useNetworkRule', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const callbackSuccess = jest.fn()
@@ -182,6 +186,7 @@ describe('useNetworkRule', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const callbackSuccess = jest.fn()

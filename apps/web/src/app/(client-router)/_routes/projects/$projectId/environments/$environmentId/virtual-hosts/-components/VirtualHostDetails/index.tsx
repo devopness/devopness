@@ -10,10 +10,12 @@ import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useVirtualHost } from 'src/services/hooks/virtualHost'
 import { isDefined } from 'src/utils/type-guards'
 
 function VirtualHostDetails() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { projectId, environmentId, virtualHostId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/virtual-hosts/$virtualHostId/',
   })
@@ -119,7 +121,6 @@ function VirtualHostDetails() {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -134,7 +135,7 @@ function VirtualHostDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

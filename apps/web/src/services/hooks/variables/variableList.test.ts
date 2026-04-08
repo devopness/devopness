@@ -44,6 +44,7 @@ describe('useVariables', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -85,6 +86,7 @@ describe('useVariables', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() =>
@@ -119,6 +121,7 @@ describe('useVariables', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
     useHandleApiMutateMock.mockReturnValue({
       apiMutate: mockApiMutate,

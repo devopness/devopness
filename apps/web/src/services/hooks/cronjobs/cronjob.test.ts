@@ -45,6 +45,7 @@ describe('useCronJob', () => {
       error: undefined,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() => useCronJob(1))
@@ -65,6 +66,7 @@ describe('useCronJob', () => {
       error: mockError,
       isValidating: false,
       mutate: jest.fn(),
+      isLoading: false,
     })
 
     const { result } = renderHook(() => useCronJob(1))

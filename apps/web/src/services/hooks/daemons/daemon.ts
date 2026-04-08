@@ -6,7 +6,12 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = (daemonId: number) => devopnessApi.daemons.getDaemon(daemonId)
+const fetcher = ([
+  daemonId,
+]: [
+  number,
+  string,
+]) => devopnessApi.daemons.getDaemon(daemonId)
 
 export const useDaemon = (
   daemonId?: number,

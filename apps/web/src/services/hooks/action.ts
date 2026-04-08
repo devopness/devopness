@@ -5,7 +5,11 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (actionId: number) => devopnessApi.actions.getAction(actionId)
+const fetcher = ([
+  actionId,
+]: [
+  number,
+]) => devopnessApi.actions.getAction(actionId)
 
 function useAction(
   actionId: number | null | undefined,

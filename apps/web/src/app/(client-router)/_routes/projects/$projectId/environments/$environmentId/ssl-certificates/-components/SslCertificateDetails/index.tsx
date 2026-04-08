@@ -9,10 +9,12 @@ import { useParams } from '@tanstack/react-router'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useSslCertificate } from 'src/services/hooks/sslCertificates/sslCertificate'
 import { isDefined } from 'src/utils/type-guards'
 
 function SslCertificateDetails() {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { projectId, environmentId, sslCertificateId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/ssl-certificates/$sslCertificateId/',
   })
@@ -120,7 +122,6 @@ function SslCertificateDetails() {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -135,7 +136,7 @@ function SslCertificateDetails() {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

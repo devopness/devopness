@@ -5,7 +5,13 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async (applicationId: number, _key: string) => {
+const fetcher = async ([
+  applicationId,
+  _key,
+]: [
+  number,
+  string?,
+]) => {
   const {
     data: {
       credential,
@@ -18,7 +24,12 @@ const fetcher = async (applicationId: number, _key: string) => {
     throw new Error('useRepositoryByApplication::fetcher: credential is null')
   }
 
-  return fetchRepository(repositoryOwner, repositoryName, credential.id)
+  return fetchRepository([
+    repositoryOwner,
+    repositoryName,
+    credential.id,
+    '',
+  ])
 }
 
 const useRepositoryByApplication = (

@@ -6,8 +6,13 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (_key: string, resourceId: number) =>
-  devopnessApi.virtualHosts.getVirtualHost(resourceId)
+const fetcher = ([
+  _key,
+  resourceId,
+]: [
+  string,
+  number,
+]) => devopnessApi.virtualHosts.getVirtualHost(resourceId)
 
 function useVirtualHost(
   virtualHostId: number | null | undefined,

@@ -6,8 +6,12 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 
-const fetcher = async (serviceId: number) =>
-  devopnessApi.services.getService(serviceId)
+const fetcher = async ([
+  serviceId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.services.getService(serviceId)
 
 function useService(serviceId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()

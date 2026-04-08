@@ -7,8 +7,12 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = (environmentId: number) =>
-  devopnessApi.environments.getEnvironment(environmentId)
+const fetcher = ([
+  environmentId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.environments.getEnvironment(environmentId)
 
 const useEnvironment = (
   environmentId?: number,

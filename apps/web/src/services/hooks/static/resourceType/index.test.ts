@@ -50,7 +50,7 @@ describe('useStaticResourceType', () => {
         const someKeyToForceReFetch = faker.word.words()
 
         const { result } = renderHook(() =>
-          useStaticResourceType('applications', true, someKeyToForceReFetch)
+          useStaticResourceType(resourceType, true, someKeyToForceReFetch)
         )
 
         await waitFor(() => {
@@ -64,7 +64,7 @@ describe('useStaticResourceType', () => {
       it('should not fetch data when "fetch" is false', async () => {
         const someKeyToForceReFetch = faker.word.words()
         const { result } = renderHook(() =>
-          useStaticResourceType('applications', false, someKeyToForceReFetch)
+          useStaticResourceType(resourceType, false, someKeyToForceReFetch)
         )
 
         expect(result.current.data).toBeUndefined()

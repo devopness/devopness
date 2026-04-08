@@ -10,7 +10,11 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async () => devopnessApi.static.listStaticResourceTypes()
+const fetcher = ([
+  _key,
+]: [
+  string?,
+]) => devopnessApi.static.listStaticResourceTypes()
 
 function useStaticResourceType(
   resourceTypePlural:
@@ -31,7 +35,13 @@ function useStaticResourceType(
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
-  >(handleFetchSWR(fetch && isDefined(resourceType), key), fetcher, options)
+  >(
+    handleFetchSWR(fetch && isDefined(resourceType), [
+      key,
+    ]),
+    fetcher,
+    options
+  )
 
   const staticResourceType = isDefined(resourceType)
     ? data?.data?.find((resource) => resource.resource_type === resourceType)

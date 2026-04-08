@@ -37,6 +37,7 @@ describe('useServerCommands', () => {
       useSWRMock.mockReturnValue({
         isValidating: false,
         mutate: jest.fn(),
+        isLoading: false,
         error: undefined,
         data: {
           data: mockServerCommands,
@@ -66,7 +67,10 @@ describe('useServerCommands', () => {
       // Verify that the fetcher function is called with the correct serverId
       const fetcherFn = useSWRMock.mock.calls[0][1]
       expect(fetcherFn).toBeDefined()
-      fetcherFn?.(serverId)
+      fetcherFn?.([
+        serverId,
+        `/servers/${serverId}/commands`,
+      ])
 
       expect(devopnessApiMock.servers.getServerCommands).toHaveBeenCalledWith(
         serverId
@@ -89,6 +93,7 @@ describe('useServerCommands', () => {
 
       useSWRMock.mockReturnValue({
         mutate: jest.fn(),
+        isLoading: false,
         isValidating: false,
         error: errorMock,
         data: undefined,
@@ -118,7 +123,12 @@ describe('useServerCommands', () => {
 
       // Verify that the fetcher function handles the error
       const fetcherFn = useSWRMock.mock.calls[0][1]
-      await expect(fetcherFn?.(serverId)).rejects.toThrow('API Error')
+      await expect(
+        fetcherFn?.([
+          serverId,
+          `/servers/${serverId}/commands`,
+        ])
+      ).rejects.toThrow('API Error')
     })
   })
 
@@ -129,6 +139,7 @@ describe('useServerCommands', () => {
     it('should return loading state while fetching data', () => {
       useSWRMock.mockReturnValue({
         mutate: jest.fn(),
+        isLoading: false,
         isValidating: true,
         error: undefined,
         data: undefined,
@@ -154,6 +165,7 @@ describe('useServerCommands', () => {
     it('should not fetch data when serverId is undefined', () => {
       useSWRMock.mockReturnValue({
         mutate: jest.fn(),
+        isLoading: false,
         isValidating: false,
         error: undefined,
         data: undefined,

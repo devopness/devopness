@@ -1,18 +1,25 @@
 import type { ApiResponse, SdkModels } from '@devopness/sdk-js'
-import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import devopnessApi from 'src/services/devopness/api'
 import { isResourceTypePlural } from 'src/utils/resourceType'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async (
-  resourceType: string,
-  resourceId: number,
-  page: number | undefined,
-  perPage: number = 50,
-  _key: string
-) => {
+const fetcher = async ([
+  resourceType,
+  resourceId,
+  page,
+  _key,
+]: [
+  string,
+  number,
+  (
+    number | undefined
+  ),
+  string?,
+]) => {
+  const perPage = 50
   const response =
     await devopnessApi.resourceLinks.listResourceLinksByResourceType(
       resourceId,

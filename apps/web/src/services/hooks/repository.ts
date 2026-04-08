@@ -4,11 +4,17 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async (
-  repositoryOwner: string,
-  repositoryName: string,
-  credentialId: number
-) =>
+const fetcher = async ([
+  repositoryOwner,
+  repositoryName,
+  credentialId,
+  _key,
+]: [
+  string,
+  string,
+  number,
+  string?,
+]) =>
   devopnessApi.credentials.repositories.getCredentialRepository(
     credentialId,
     repositoryName,
@@ -66,4 +72,4 @@ function useRepository({
   }
 }
 
-export { useRepository, fetcher }
+export { fetcher, useRepository }

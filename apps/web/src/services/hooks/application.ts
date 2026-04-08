@@ -5,8 +5,12 @@ import useSWR from 'swr'
 import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
 
-const fetcher = async (applicationId: number) =>
-  devopnessApi.applications.getApplication(applicationId)
+const fetcher = async ([
+  applicationId,
+]: [
+  number,
+  string?,
+]) => devopnessApi.applications.getApplication(applicationId)
 
 function useApplication(
   applicationId?: number,

@@ -6,6 +6,7 @@ import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamMemberships } from 'src/services/hooks/teams/teamMembershipList'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -22,6 +23,7 @@ interface TeamDetailsProps {
 }
 
 function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
+  const { tabAnchor, setTabAnchor } = useTabAnchor('details')
   const { data: team, isLoading: isLoadingTeam } = useTeam(teamId)
 
   const {
@@ -151,7 +153,6 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
     },
   ]
 
-  const tabAnchor = location.hash.slice(1)
   const tabAnchorIndex = Math.max(
     tabsData.findIndex(({ tabId }) => tabId === tabAnchor),
     0
@@ -168,7 +169,7 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
       onTabClick={({ index }) => {
         const tabData = tabsData.at(index)
         if (!isDefined(tabData)) return
-        location.hash = `#${tabData.tabId}`
+        setTabAnchor(tabData.tabId)
       }}
     />
   )

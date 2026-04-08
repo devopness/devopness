@@ -5,7 +5,15 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (environmentId: number, page?: number, perPage?: number) =>
+const fetcher = ([
+  environmentId,
+  page,
+  perPage,
+]: [
+  number,
+  number?,
+  number?,
+]) =>
   devopnessApi.cronjobs.listEnvironmentCronJobs(environmentId, page, perPage)
 
 type UseCronjobsProps = {

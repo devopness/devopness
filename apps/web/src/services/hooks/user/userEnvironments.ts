@@ -4,12 +4,17 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = (
-  userId: string,
-  subscriptionId?: number,
-  page?: number,
-  perPage?: number
-) =>
+const fetcher = ([
+  userId,
+  subscriptionId,
+  page,
+  perPage,
+]: [
+  string,
+  number?,
+  number?,
+  number?,
+]) =>
   devopnessApi.users.environments.listUserEnvironments(
     userId,
     page,

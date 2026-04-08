@@ -248,10 +248,10 @@ function CredentialForm({
     const providerType = provider_type ?? credential?.provider_type
 
     if (providerType === 'source_provider') {
-      const credentialSettings = await fetchCredentialSettings(
+      const credentialSettings = await fetchCredentialSettings([
         environmentId,
-        providerCode
-      )
+        providerCode,
+      ])
       const { connect_url } = credentialSettings.data.settings
       if (!isDefined(connect_url)) return
 

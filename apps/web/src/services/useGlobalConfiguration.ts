@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { useAuth } from 'src/services/clerk/auth'
 import type { SWRConfiguration } from 'swr'
@@ -39,6 +39,24 @@ export const useGlobalConfig: UseGlobalConfig = () => {
    */
   const isCriticalLogoutDispatched = useRef(false)
 
+  /**
+   * Refs to hold the latest values of auth state and functions, so that memoized
+   * callbacks always access current values without needing them as dependencies.
+   * This is critical for SWR v2, which uses useSyncExternalStore and triggers
+   * synchronous re-renders when the SWRConfig value changes. Without stable
+   * references, new config objects on every render cause a re-render cascade.
+   */
+  const getTokenRef = useRef(getToken)
+  getTokenRef.current = getToken
+  const isLoggedRef = useRef(isLogged)
+  isLoggedRef.current = isLogged
+  const isLoadedRef = useRef(isLoaded)
+  isLoadedRef.current = isLoaded
+  const logoutRef = useRef(logout)
+  logoutRef.current = logout
+  const mutateRef = useRef(mutate)
+  mutateRef.current = mutate
+
   const { dispatchEvent: dispatchEventPaymentRequired } = useEventListener(
     '@devopness-402-API-Error'
   )
@@ -55,51 +73,26 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     '@devopness-503-API-Error'
   )
 
-  /**
-   * Predicate function passed to SWR’s `mutate` to target all cached keys.
-   *
-   * SWR calls this function for each key in the cache. Since it always returns `true`,
-   * it effectively selects the entire cache for mutation.
-   *
-   * In this case, it's used to clear all cache entries (without triggering immediate revalidation),
-   * which is especially useful during logout to prevent unnecessary fetches with invalid credentials.
-   */
-  const shouldRevalidateAllKeysPredicate = () => true
-
-  /**
-   * This argument tells SWR not to replace the current cache with any new data.
-   *
-   * By setting it to `undefined`, we’re only invalidating the cache based on the predicate,
-   * without updating it with new values.
-   */
-  const newDataToMutate = undefined
-
-  /**
-   * This argument controls whether SWR should automatically trigger a fetch (revalidation)
-   * for the affected keys immediately after this `mutate` call.
-   *
-   * When set to `false`, it means "do NOT automatically revalidate immediately after this mutation."
-   *
-   * This is crucial on logout, as trying to revalidate immediately would likely result in 401 errors,
-   * since the user is no longer authenticated. We're only clearing the cache, not refetching.
-   */
-  const disableRevalidationImmediately = false
+  const dispatchEventPaymentRequiredRef = useRef(dispatchEventPaymentRequired)
+  dispatchEventPaymentRequiredRef.current = dispatchEventPaymentRequired
+  const dispatchEventUnauthorizedRef = useRef(dispatchEventUnauthorized)
+  dispatchEventUnauthorizedRef.current = dispatchEventUnauthorized
+  const dispatchEventNotFoundRef = useRef(dispatchEventNotFound)
+  dispatchEventNotFoundRef.current = dispatchEventNotFound
+  const dispatchEventServerErrorRef = useRef(dispatchEventServerError)
+  dispatchEventServerErrorRef.current = dispatchEventServerError
 
   /**
    * Helper function to clear all SWR cache entries.
+   *
+   * Uses a predicate that matches all keys, sets data to undefined (clearing the cache),
+   * and disables immediate revalidation. This is crucial during logout to prevent
+   * unnecessary fetches with invalid credentials.
    */
   const clearGlobalCache = useCallback(() => {
-    mutate(
-      shouldRevalidateAllKeysPredicate,
-      newDataToMutate,
-      disableRevalidationImmediately
-    )
-    authFailureCountByKey.current = {} // Reset error counter when clearing cache
-  }, [
-    mutate,
-    newDataToMutate,
-    disableRevalidationImmediately,
-  ])
+    mutateRef.current(() => true, undefined, { revalidate: false })
+    authFailureCountByKey.current = {}
+  }, [])
 
   /**
    * Forces a full logout, clears the cache, and resets internal states.
@@ -124,10 +117,9 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       So we need to investigate a better way to handle this notification
     */
 
-    await logout()
+    await logoutRef.current()
     clearGlobalCache()
   }, [
-    logout,
     clearGlobalCache,
   ])
 
@@ -139,11 +131,11 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   const authMiddleware = useCallback(
     (SWRNext: any) => (key: any, fetcher: any, config: any) => {
       const wrappedFetcher = async (...args: any[]) => {
-        if (!isLoaded || !isLogged) {
+        if (!isLoadedRef.current || !isLoggedRef.current) {
           return null
         }
 
-        const currentToken = await getToken()
+        const currentToken = await getTokenRef.current()
 
         if (!currentToken) {
           throw new Error('No authentication token available.')
@@ -167,11 +159,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
       return SWRNext(key, wrappedFetcher, config)
     },
-    [
-      isLoaded,
-      isLogged,
-      getToken,
-    ]
+    []
   )
 
   /**
@@ -179,41 +167,46 @@ export const useGlobalConfig: UseGlobalConfig = () => {
    * If successful, it re-triggers the original SWR fetch. If refresh fails, it signs out the user.
    * @param key The SWR key of the fetch that resulted in a 401 error.
    */
-  const refreshTokenAndHandleLogout = async (key: string) => {
-    if (isCriticalLogoutDispatched.current) {
-      return
-    }
-
-    authFailureCountByKey.current[key] =
-      (authFailureCountByKey.current[key] || 0) + 1
-
-    if (authFailureCountByKey.current[key] >= MAX_ATTEMPTS_REFRESH_TOKEN) {
-      await performLogout()
-      return
-    }
-
-    if (!isRefreshingToken.current && isLogged) {
-      isRefreshingToken.current = true
-
-      try {
-        const newToken = await getToken()
-
-        if (newToken) {
-          devopnessApi.accessToken = newToken
-
-          mutate(key) // Re-trigger the SWR fetch that failed with 401
-        } else {
-          // If `getToken()` resolves but returns no token, it indicates an unexpected state. Sign out.
-          await performLogout()
-        }
-      } catch (_) {
-        // If `getToken()` throws, it indicates an unexpected state. Sign out.
-        await performLogout()
-      } finally {
-        isRefreshingToken.current = false
+  const refreshTokenAndHandleLogout = useCallback(
+    async (key: string) => {
+      if (isCriticalLogoutDispatched.current) {
+        return
       }
-    }
-  }
+
+      authFailureCountByKey.current[key] =
+        (authFailureCountByKey.current[key] || 0) + 1
+
+      if (authFailureCountByKey.current[key] >= MAX_ATTEMPTS_REFRESH_TOKEN) {
+        await performLogout()
+        return
+      }
+
+      if (!isRefreshingToken.current && isLoggedRef.current) {
+        isRefreshingToken.current = true
+
+        try {
+          const newToken = await getTokenRef.current()
+
+          if (newToken) {
+            devopnessApi.accessToken = newToken
+
+            mutateRef.current(key) // Re-trigger the SWR fetch that failed with 401
+          } else {
+            // If `getToken()` resolves but returns no token, it indicates an unexpected state. Sign out.
+            await performLogout()
+          }
+        } catch (_) {
+          // If `getToken()` throws, it indicates an unexpected state. Sign out.
+          await performLogout()
+        } finally {
+          isRefreshingToken.current = false
+        }
+      }
+    },
+    [
+      performLogout,
+    ]
+  )
 
   /**
    * This useEffect hook sets up a background process to proactively refresh the Clerk session token.
@@ -232,7 +225,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
     const renewTokenAndLogTime = async () => {
       try {
-        const token = await getToken({
+        const token = await getTokenRef.current({
           skipCache: true,
         })
         if (token) {
@@ -259,7 +252,6 @@ export const useGlobalConfig: UseGlobalConfig = () => {
   }, [
     isLoaded,
     isLogged,
-    getToken,
   ])
 
   useEffect(() => {
@@ -278,8 +270,14 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     clearGlobalCache,
   ])
 
-  return {
-    onErrorRetry: (error, _key, _config, revalidate, { retryCount }) => {
+  const onErrorRetry = useCallback(
+    (
+      error: any,
+      _key: any,
+      _config: any,
+      revalidate: any,
+      { retryCount }: any
+    ) => {
       if (error.status === 404) return
 
       if (error.status === 401) {
@@ -315,12 +313,20 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         1000
       )
     },
+    []
+  )
 
-    use: [
+  const middlewares = useMemo(
+    () => [
       authMiddleware,
     ],
+    [
+      authMiddleware,
+    ]
+  )
 
-    onError: async (error, key) => {
+  const onError = useCallback(
+    async (error: any, key: any) => {
       if (isCriticalLogoutDispatched.current) return
 
       switch (error.status) {
@@ -328,13 +334,13 @@ export const useGlobalConfig: UseGlobalConfig = () => {
           await refreshTokenAndHandleLogout(key)
           break
         case 402:
-          return dispatchEventPaymentRequired({
+          return dispatchEventPaymentRequiredRef.current({
             message: error.message,
           })
         case 403:
-          return dispatchEventUnauthorized()
+          return dispatchEventUnauthorizedRef.current()
         case 404:
-          return dispatchEventNotFound()
+          return dispatchEventNotFoundRef.current()
         case 500:
           return dispatchEventServerError()
         case 503:
@@ -343,7 +349,23 @@ export const useGlobalConfig: UseGlobalConfig = () => {
           break
       }
     },
-  }
+    [
+      refreshTokenAndHandleLogout,
+    ]
+  )
+
+  return useMemo(
+    () => ({
+      onErrorRetry,
+      use: middlewares,
+      onError,
+    }),
+    [
+      onErrorRetry,
+      middlewares,
+      onError,
+    ]
+  )
 }
 
 export default useGlobalConfig
