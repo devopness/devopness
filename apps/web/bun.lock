@@ -8,7 +8,7 @@
         "@clerk/clerk-react": "^5.61.3",
         "@devopness/sdk-js": "^3.3.1",
         "@devopness/ui-react": "^2.184.6",
-        "@melloware/react-logviewer": "~6.5.1",
+        "@melloware/react-logviewer": "~6.5.2",
         "@mui/icons-material": "^7.3.9",
         "@mui/material": "^7.3.9",
         "@paddle/paddle-js": "^1.6.1",
@@ -429,7 +429,7 @@
 
     "@mdx-js/react": ["@mdx-js/react@3.1.1", "", { "dependencies": { "@types/mdx": "^2.0.0" }, "peerDependencies": { "@types/react": ">=16", "react": ">=16" } }, "sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw=="],
 
-    "@melloware/react-logviewer": ["@melloware/react-logviewer@6.5.1", "", { "dependencies": { "hotkeys-js": "4.0.3", "immutable": "5.1.5", "mitt": "3.0.1", "react-string-replace": "2.0.1", "virtua": "0.49.0" }, "peerDependencies": { "react": ">=17.0.0", "react-dom": ">=17.0.0" } }, "sha512-ZDC8ATqdmvzPx+He7mZyG2/8nRnt0Hkn3ZWNOyzFw0LZ8RME4/t2ZStmaUK9YqJlAWnnUyMVHIg/wqaG2skZRg=="],
+    "@melloware/react-logviewer": ["@melloware/react-logviewer@6.5.2", "", { "dependencies": { "hotkeys-js": "4.0.3", "immutable": "5.1.5", "mitt": "3.0.1", "react-string-replace": "2.0.1", "virtua": "0.49.0" }, "peerDependencies": { "react": ">=17.0.0", "react-dom": ">=17.0.0" } }, "sha512-ZvlwhkJzM+aX+z3DaJOiL4Tm+0QwU44jupuQyyAAza3PNPeJ4QQIaYGRkM3rYKRPbXVO7SO1zvOYHRfrGzpKww=="],
 
     "@mswjs/interceptors": ["@mswjs/interceptors@0.41.3", "", { "dependencies": { "@open-draft/deferred-promise": "^2.2.0", "@open-draft/logger": "^0.3.0", "@open-draft/until": "^2.0.0", "is-node-process": "^1.2.0", "outvariant": "^1.4.3", "strict-event-emitter": "^0.5.1" } }, "sha512-cXu86tF4VQVfwz8W1SPbhoRyHJkti6mjH/XJIxp40jhO4j2k1m4KYrEykxqWPkFF3vrK4rgQppBh//AwyGSXPA=="],
 
