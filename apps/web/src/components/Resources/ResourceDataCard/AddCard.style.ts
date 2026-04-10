@@ -63,6 +63,7 @@ export const AddCardLabel = styled.span`
   font-weight: 500;
   color: #6b7280;
   transition: color 0.2s ease;
+  text-transform: capitalize;
 
   ${AddCardContainer}:hover & {
     color: #64748b;

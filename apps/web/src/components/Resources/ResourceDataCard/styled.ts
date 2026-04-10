@@ -148,6 +148,7 @@ export const DataRow = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  padding: 10px 0;
   border-bottom: 1px solid ${getColor('purple.300')};
 
   &:last-child {
@@ -176,6 +177,7 @@ export const DataValue = styled.div`
   justify-content: flex-end;
   gap: 8px;
   text-align: right;
+  min-width: 0;
 `
 
 export const ActionsContainer = styled.div`

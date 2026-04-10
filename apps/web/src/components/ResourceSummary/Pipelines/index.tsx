@@ -1,8 +1,8 @@
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import { ResourceName } from 'src/components/ResourcesSummary/utils'
-import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToIcon,
@@ -37,8 +37,8 @@ function PipelinesSummaryTable({
 }: PipelinesSummaryTableProps) {
   const pipelineResourceId = subResourceId ?? resourceId
   const pipelineResourceType = subResourceType ?? resourceType
-  const basePath =
-    location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
+  const basePath = window.location
+    .pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
 
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination()
@@ -57,7 +57,7 @@ function PipelinesSummaryTable({
     },
   })
   const navigateCallback: Parameters<
-    typeof ResourceSummaryTable
+    typeof ResourcesSummary
   >[0]['navigateCallback'] = (action, rowData) => {
     const actionPathMapper = {
       run: joinPaths([
@@ -84,12 +84,14 @@ function PipelinesSummaryTable({
     navigate({
       to: actionPathMapper[action] as any,
       state: {
-        pipeline: JSON.stringify(tableData.find(({ id }) => rowData.id === id)),
+        pipeline: JSON.stringify(
+          (tableData ?? []).find(({ id }) => rowData.id === id)
+        ),
       } as any,
     })
   }
 
-  if (!isLoading && tableData.length === 0) {
+  if (!isLoading && !tableData?.length) {
     const resourceTypeLabel = isResourceTypePlural(pipelineResourceType)
       ? label[
           formatTextToSingular(
@@ -126,36 +128,56 @@ function PipelinesSummaryTable({
     )
   }
 
+  const tableSchema = RESOURCE_SCHEMAS['pipelines']
+
   return (
-    <ResourceSummaryTable
-      data={tableData.map((data) => ({
-        ...data,
-        projectId: undefined,
-        name: ResourceName({
-          name: getResourceName(data),
-          resourceType: 'pipelines',
-          detailsPageUrl: joinPaths([
-            basePath,
-            'pipelines',
-            String(data.id) as ':pipelineId',
-          ]),
-          hideDefaultResourceIcon: true,
-        }),
-        operation_type: data.operation_human_readable,
-        created_at: formatDateTime(data.created_at),
-        updated_at: formatDateTime(data.updated_at),
-      }))}
+    <ResourcesSummary
+      data={(tableData ?? []).map((data) => {
+        const detailsPageUrl = joinPaths([
+          basePath,
+          'pipelines',
+          String(data.id) as ':pipelineId',
+        ])
+        const namePlain = getResourceName(data)
+
+        return {
+          ...data,
+          projectId: undefined,
+          detailsPageUrl,
+          namePlain: namePlain,
+          cardHeaderLabel: tableSchema[0].label,
+          name: ResourceName({
+            name: namePlain,
+            resourceType: 'pipelines',
+            detailsPageUrl,
+            hideDefaultResourceIcon: true,
+          }),
+          operation_type: data.operation_human_readable,
+          created_at: formatDateTime(data.created_at),
+          updated_at: formatDateTime(data.updated_at),
+        }
+      })}
       navigateCallback={navigateCallback}
       pageCount={pageCount}
       isLoading={isLoading}
       pagination={pagination}
       resourceTypeHumanReadable={label.pipeline}
-      schema={RESOURCE_SCHEMAS['pipelines']}
+      schema={tableSchema}
       actions={{
         add: true,
         run: true,
         remove: true,
       }}
+      onAdd={() =>
+        navigate({
+          to: joinPaths([
+            basePath,
+            'pipelines',
+            'add',
+          ]) as any,
+        })
+      }
+      primaryActionType="add"
     />
   )
 }

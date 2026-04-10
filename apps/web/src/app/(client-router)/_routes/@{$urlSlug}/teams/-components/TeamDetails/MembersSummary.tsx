@@ -1,13 +1,11 @@
 import { useMemo } from 'react'
 import { LoadStarship } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
-import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMembers } from 'src/services/hooks/teams'
-import int from 'src/utils/int'
-import { joinPaths } from 'src/utils/joinPaths'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 import { MembersEmptySummary } from './EmptySummary'
@@ -24,7 +22,6 @@ function TeamDetailsMembersSummary({
   teamId,
 }: TeamDetailsMembersSummaryProps) {
   const navigate = useNavigate()
-
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
@@ -48,10 +45,10 @@ function TeamDetailsMembersSummary({
       members
         ?.filter((member) => member.user !== null)
         .map((member) => {
+          const detailsPageUrl = `/@${urlSlug}/teams/${teamId}/members/${member.user!.id}`
+
           const formattedName = (
-            <NavigationLink
-              to={`/@${urlSlug}/teams/${teamId}/members/${member.user!.id}`}
-            >
+            <NavigationLink to={detailsPageUrl}>
               {member.user!.name}
             </NavigationLink>
           )
@@ -59,6 +56,9 @@ function TeamDetailsMembersSummary({
           return {
             id: member.user!.id,
             name: formattedName,
+            namePlain: member.user!.name,
+            cardHeaderLabel: 'Name',
+            detailsPageUrl,
             email: member.user!.email,
             joined_at: formatDateTime(member.created_at),
           }
@@ -79,10 +79,12 @@ function TeamDetailsMembersSummary({
       {
         name: 'email',
         header: 'Email',
+        label: 'Email',
       },
       {
         name: 'joined_at',
         header: 'Joined at',
+        label: 'Joined at',
       },
     ],
     []
@@ -92,31 +94,27 @@ function TeamDetailsMembersSummary({
     return <LoadStarship />
   }
 
+  const addMemberUrl = `/@${urlSlug}/teams/${teamId}/invitations/add`
+
   if (!members.length) {
-    return (
-      <MembersEmptySummary
-        url={`/@${urlSlug}/teams/${teamId}/invitations/add`}
-      />
-    )
+    return <MembersEmptySummary url={addMemberUrl} />
   }
 
   return (
-    <ResourceSummaryTable
+    <ResourcesSummary
       data={tableData || []}
       isLoading={isLoading}
       pageCount={pageCount}
       pagination={pagination}
       schema={membersSchema}
+      primaryActionType="invite"
+      onAdd={() => navigate({ to: addMemberUrl })}
       navigateCallback={(action, rowData) => {
+        if (action === 'invite') return navigate({ to: addMemberUrl })
+
         if (action === 'remove') {
           navigate({
             to: `/@${urlSlug}/teams/${teamId}/members/${rowData.id}/remove`,
-          })
-        }
-
-        if (action === 'invite') {
-          navigate({
-            to: `/@${urlSlug}/teams/${teamId}/invitations/add`,
           })
         }
       }}
@@ -131,7 +129,7 @@ function TeamDetailsMembersSummary({
           },
         ],
       }}
-      resourceTypeHumanReadable="invitation"
+      resourceTypeHumanReadable="member"
     />
   )
 }

@@ -3,12 +3,12 @@ import { Alert } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
 import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/components/Forms/Variables/utils'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import {
   ResourceName,
   ResourceValue,
 } from 'src/components/ResourcesSummary/utils'
-import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   formatResourceTypePluralToSingular,
   resourceTypeHumanReadable as label,
@@ -40,7 +40,7 @@ function VariablesSummaryTable({
   type = 'variables',
 }: VariablesSummaryTableProps) {
   const navigate = useNavigate()
-  const currentPathname = location.pathname as `/${string}/${string}`
+  const currentPathname = window.location.pathname as `/${string}/${string}`
   const variableTypeHumanReadable = label[formatTextToSingular(type)]
 
   const { pagination, currentPage, setPageCount } = usePagination()
@@ -84,7 +84,7 @@ function VariablesSummaryTable({
   }
 
   const navigateCallback: Parameters<
-    typeof ResourceSummaryTable
+    typeof ResourcesSummary
   >[0]['navigateCallback'] = (action, rowData) => {
     const actionPathMapper: Record<string, any> = {
       deploy: joinPaths([
@@ -155,18 +155,22 @@ function VariablesSummaryTable({
   }
 
   return (
-    <ResourceSummaryTable
+    <ResourcesSummary
       data={tableData.map((data) => {
+        const detailsPageUrl = isValidResourceId(data.id)
+          ? (joinPaths([
+              currentPathname,
+              type,
+              String(data.id) as any,
+            ]) as any)
+          : undefined
+
+        const namePlain = getResourceName(data)
+
         const name = ResourceName({
-          name: getResourceName(data),
+          name: namePlain,
+          detailsPageUrl,
           resourceType: 'variables',
-          detailsPageUrl: isValidResourceId(data.id)
-            ? (joinPaths([
-                currentPathname,
-                type,
-                String(data.id) as any,
-              ]) as any)
-            : undefined,
           hideDefaultResourceIcon: true,
           tooltip: data.description ?? undefined,
         })
@@ -176,6 +180,9 @@ function VariablesSummaryTable({
           projectId: undefined,
           name,
           key: name,
+          detailsPageUrl,
+          namePlain: namePlain?.replace('.', ''),
+          cardHeaderLabel: RESOURCE_SCHEMAS[type][0].label,
           created_at: isValidResourceId(data.id)
             ? formatDateTime(data.created_at)
             : undefined,
@@ -195,6 +202,16 @@ function VariablesSummaryTable({
         add: true,
         remove: true,
       }}
+      onAdd={() =>
+        navigate({
+          to: joinPaths([
+            currentPathname,
+            type,
+            'add',
+          ]) as any,
+        })
+      }
+      primaryActionType="add"
     />
   )
 }

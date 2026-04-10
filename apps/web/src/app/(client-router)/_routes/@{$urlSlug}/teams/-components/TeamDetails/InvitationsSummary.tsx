@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { getColor, LoadStarship } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { capitalize } from 'lodash'
-import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import { DetailsContent } from 'src/components/ViewDetails'
 import {
@@ -12,7 +12,6 @@ import {
 } from 'src/constants/invitation'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamInvitations } from 'src/services/hooks/teams'
-import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -99,6 +98,8 @@ function TeamDetailsInvitationsSummary({
 
         return {
           ...invitation,
+          namePlain: invitation.email || `Invitation ${invitation.id}`,
+          cardHeaderLabel: 'Target',
           type: capitalize(invitation.type),
           target: (
             <DetailsContent
@@ -124,24 +125,28 @@ function TeamDetailsInvitationsSummary({
   const invitationsSchema: TableSchemaColumn[] = useMemo(
     () => [
       {
-        name: 'type',
-        header: 'Type',
-      },
-      {
         name: 'target',
         header: 'Target',
       },
       {
+        name: 'type',
+        header: 'Type',
+        label: 'Type',
+      },
+      {
         name: 'created_at',
         header: 'Created at',
+        label: 'Created at',
       },
       {
         name: 'expires_at',
         header: 'Expires at',
+        label: 'Expires at',
       },
       {
         name: 'status',
         header: 'Status',
+        label: 'Status',
       },
     ],
     []
@@ -151,31 +156,27 @@ function TeamDetailsInvitationsSummary({
     return <LoadStarship />
   }
 
+  const addInvitationUrl = `/@${urlSlug}/teams/${teamId}/invitations/add`
+
   if (!invitations.length) {
-    return (
-      <InvitationsEmptySummary
-        url={`/@${urlSlug}/teams/${teamId}/invitations/add`}
-      />
-    )
+    return <InvitationsEmptySummary url={addInvitationUrl} />
   }
 
   return (
-    <ResourceSummaryTable
+    <ResourcesSummary
       data={preFormattedInvitations || []}
       isLoading={isLoading}
       pageCount={pageCount}
       pagination={pagination}
       schema={invitationsSchema}
+      primaryActionType="invite"
+      onAdd={() => navigate({ to: addInvitationUrl })}
       navigateCallback={(action, row) => {
+        if (action === 'invite') return navigate({ to: addInvitationUrl })
+
         if (action === 'remove') {
           navigate({
             to: `/@${urlSlug}/teams/${teamId}/invitations/${row.id}/remove`,
-          })
-        }
-
-        if (action === 'invite') {
-          navigate({
-            to: `/@${urlSlug}/teams/${teamId}/invitations/add`,
           })
         }
       }}

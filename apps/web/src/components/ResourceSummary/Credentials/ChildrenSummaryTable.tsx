@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import {
   EmptyPage,
   resourceTypePluralToDescription,
@@ -7,7 +8,6 @@ import {
   getResourceId,
   ResourceName,
 } from 'src/components/ResourcesSummary/utils'
-import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToHumanReadable,
@@ -82,18 +82,23 @@ function ChildrenSummaryTable({
           ),
         }
 
+        const detailsPageUrl = joinPaths([
+          basePath,
+          '../..',
+          `${resource.resource_type as ResourceType}s`,
+          String(getResourceId(summaryFields as any)) as ':resourceId',
+        ])
+
         return {
           ...summaryFields,
           id: undefined,
+          detailsPageUrl,
+          namePlain: summaryFields.name,
+          cardHeaderLabel: RESOURCE_SCHEMAS.children[0].label,
           name: ResourceName({
             resourceType: `${resource.resource_type as ResourceType}s`,
             name: getResourceName(summaryFields as any),
-            detailsPageUrl: joinPaths([
-              basePath,
-              '../..',
-              `${resource.resource_type as ResourceType}s`,
-              String(getResourceId(summaryFields as any)) as ':resourceId',
-            ]),
+            detailsPageUrl,
           }),
           created_at: formatDateTime(summaryFields.created_at),
           updated_at: formatDateTime(summaryFields.updated_at),
@@ -105,7 +110,7 @@ function ChildrenSummaryTable({
     ]
   )
 
-  if (!isLoading && tableData.length === 0) {
+  if (!isLoading && !tableData?.length) {
     if (
       !isResourceTypePlural(resourceTypePlural) ||
       resourceTypePlural !== 'credentials'
@@ -201,14 +206,25 @@ function ChildrenSummaryTable({
     )
   }
 
+  const credential = resourceData?.data
+  const isSourceProvider =
+    isDefined(credential) &&
+    'provider' in credential &&
+    credential.provider.type === 'source_provider'
+
+  const resourceTypeHumanReadableNoun = isSourceProvider
+    ? label.application
+    : label.server
+
   return (
-    <ResourceSummaryTable
+    <ResourcesSummary
       navigateCallback={() => {}}
       data={tableData}
       pageCount={pageCount}
       isLoading={isLoading}
       pagination={pagination}
       schema={RESOURCE_SCHEMAS.children}
+      resourceTypeHumanReadable={resourceTypeHumanReadableNoun}
     />
   )
 }

@@ -8,6 +8,7 @@ import {
 } from './AddCard.style'
 
 export interface ResourceDataCardAddProps {
+  actionType: string
   resourceType: string
   onClick?: () => void
 }
@@ -15,16 +16,17 @@ export interface ResourceDataCardAddProps {
 const ResourceDataCardAdd: React.FC<ResourceDataCardAddProps> = ({
   resourceType,
   onClick,
+  actionType,
 }) => {
   return (
     <AddCardContainer
       onClick={onClick}
       type="button"
-      aria-label={`Add ${resourceType}`}
+      aria-label={`${actionType} ${resourceType}`}
     >
       <AddCardInner>
         <PlusIconWrapper aria-hidden="true">+</PlusIconWrapper>
-        <AddCardLabel>Add {resourceType}</AddCardLabel>
+        <AddCardLabel>{`${actionType} ${resourceType}`}</AddCardLabel>
       </AddCardInner>
     </AddCardContainer>
   )

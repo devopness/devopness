@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import NavigationLink from '@components/NavigationLink'
-import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
-import type { ResourceSummaryTableProps } from '@components/ResourceSummaryTable/types'
 import { LoadStarship } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
+import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMemberships } from 'src/services/hooks/teams'
 
@@ -21,7 +21,6 @@ function TeamDetailsEnvironmentsSummary({
   teamId,
 }: TeamDetailsEnvironmentsSummaryProps) {
   const navigate = useNavigate()
-
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
@@ -44,10 +43,10 @@ function TeamDetailsEnvironmentsSummary({
   const tableData = useMemo(
     () =>
       memberships.map((membership) => {
+        const detailsPageUrl = `/projects/${membership.project?.id}/environments/${membership.environment?.id}`
+
         const formattedEnvironment = (
-          <NavigationLink
-            to={`/projects/${membership.project?.id}/environments/${membership.environment?.id}`}
-          >
+          <NavigationLink to={detailsPageUrl}>
             {membership.environment?.name}
           </NavigationLink>
         )
@@ -68,6 +67,9 @@ function TeamDetailsEnvironmentsSummary({
           id: membership.environment?.id,
           projectId: membership.project?.id,
           environment: formattedEnvironment,
+          namePlain: membership.environment?.name,
+          cardHeaderLabel: 'Environment',
+          detailsPageUrl,
           project: formattedProject,
           role: formattedRole,
         }
@@ -87,10 +89,12 @@ function TeamDetailsEnvironmentsSummary({
       {
         name: 'project',
         header: 'Project',
+        label: 'Project',
       },
       {
         name: 'role',
         header: 'Role',
+        label: 'Role',
       },
     ],
     []
@@ -100,29 +104,25 @@ function TeamDetailsEnvironmentsSummary({
     return <LoadStarship />
   }
 
+  const addEnvironmentUrl = `/@${urlSlug}/teams/${teamId}/environments/link`
+
   if (!memberships.length) {
-    return (
-      <EnvironmentsEmptySummary
-        url={`/@${urlSlug}/teams/${teamId}/environments/link`}
-      />
-    )
+    return <EnvironmentsEmptySummary url={addEnvironmentUrl} />
   }
 
   return (
-    <ResourceSummaryTable
+    <ResourcesSummary
       data={tableData}
       isLoading={isLoading}
       pageCount={pageCount}
       pagination={pagination}
       schema={environmentsSchema}
+      primaryActionType="link"
+      onLink={() => navigate({ to: addEnvironmentUrl })}
       navigateCallback={(action, row) => {
-        const environmentId = row.id
+        if (action === 'link') return navigate({ to: addEnvironmentUrl })
 
-        if (action === 'link') {
-          navigate({
-            to: `/@${urlSlug}/teams/${teamId}/environments/link`,
-          })
-        }
+        const environmentId = row.id
 
         if (action === 'unlink') {
           navigate({
@@ -131,8 +131,15 @@ function TeamDetailsEnvironmentsSummary({
         }
       }}
       actions={{
-        link: true,
         unlink: true,
+        customActions: [
+          {
+            name: 'link',
+            label: 'Link Environment',
+            icon: 'link',
+            inHeader: true,
+          },
+        ],
       }}
       resourceTypeHumanReadable="environment"
     />

@@ -152,6 +152,12 @@ type ResourcesSummaryProps = Partial<ResourceSummaryTableProps> & {
   pagination?: any
   /** Props to pass to the empty page component. */
   emptyPageProps?: Omit<DynamicResourceEmptyPageProps, 'resourceType'>
+  /** Callback for the "add resource" action. */
+  onAdd?: () => void
+  /** Callback for the "link resource" action. */
+  onLink?: () => void
+  /** Type of the primary action to be displayed in the header. */
+  primaryActionType?: string
 }
 
 /*
@@ -765,6 +771,9 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     resourceType: resourceTypeProp,
     data,
     schema,
+    onAdd,
+    onLink,
+    primaryActionType,
     emptyPageProps,
     isLoading = false,
     pagination,
@@ -841,6 +850,10 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
         pageCount={pageCount}
         pagination={pagination}
         paddingTop="40px"
+        onAdd={onAdd}
+        onLink={onLink}
+        primaryActionType={primaryActionType}
+        resourceTypeHumanReadable={props.resourceTypeHumanReadable}
       />
     )
   }
@@ -866,6 +879,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
       emptyTableMessage={props.emptyTableMessage}
       disabledDeployTooltipMessage={props.disabledDeployTooltipMessage}
       actions={props.actions}
+      resourceTypeHumanReadable={props.resourceTypeHumanReadable}
     />
   )
 }

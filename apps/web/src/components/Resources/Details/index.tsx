@@ -1,5 +1,5 @@
 import path from 'path'
-import React, { useEffect, useMemo } from 'react'
+import React, { useMemo } from 'react'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
 import { ViewDetails } from '@components/ViewDetails'
 import Loading from '@components/ViewDetails/Loading'
@@ -7,6 +7,7 @@ import { Tabs } from '@devopness/ui-react'
 import { useStaticPermissions, useStaticResourceType } from '@hooks/static'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import {
   EmptyPage,
   resourceTypePluralToDescription,
@@ -55,7 +56,6 @@ import {
 } from 'src/helpers/resourceType'
 import { getPipelineIdFromParams } from 'src/hooks/breadcrumb'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
-import { parseApiError } from 'src/hooks/useFormError'
 import usePagination from 'src/hooks/usePagination'
 import { useResource } from 'src/hooks/useResource'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
@@ -133,17 +133,22 @@ const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
   framework: [
     {
       name: 'stack',
+      label: 'Stack',
     },
   ],
   source_provider: [],
   last_deployments: [
     {
       name: 'current_version',
+      header: 'Current Version',
+      label: 'Current Version',
     },
   ],
   provider_name: [
     {
       name: 'provider',
+      header: 'Provider',
+      label: 'Provider',
     },
   ],
   provider_name_human_readable: [],
@@ -153,38 +158,46 @@ const getFieldNameMapper = (resourceTypePlural: ResourceTypePlural) => ({
           {
             name: 'subnet_zone',
             header: 'zone',
+            label: 'Zone',
           },
           {
             name: 'cidr_block',
             header: 'cidr block / ip range',
+            label: 'CIDR Block / IP Range',
           },
         ]
       : [
           {
             name: 'network_region',
             header: 'region',
+            label: 'Region',
           },
           {
             name: 'cidr_block',
             header: 'cidr block / ip range',
+            label: 'CIDR Block / IP Range',
           },
         ],
   pattern_human_readable: [],
   pattern: [
     {
       name: 'frequency',
+      header: 'Frequency',
+      label: 'Frequency',
     },
   ],
   cidr_block: [
     {
       name: 'cidr_block',
       header: 'cidr block / ip range',
+      label: 'CIDR Block / IP Range',
     },
   ],
   active: [
     {
       name: 'active',
       header: 'status',
+      label: 'Status',
     },
   ],
 })
@@ -213,6 +226,7 @@ function LinkedResourceTable({
   >[]
 }) {
   const resourceTypePlural = `${resourceType}s` as ResourceTypePlural
+  const location = useLocation()
   const navigate = useNavigate()
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
@@ -279,6 +293,7 @@ function LinkedResourceTable({
       resourceType,
     ]
   )
+
   const environmentBasePath = location.pathname
     .split('/')
     .slice(0, 5)
@@ -318,7 +333,13 @@ function LinkedResourceTable({
 
     const targetPath = actionPathMapper[action]
 
-    if (action === 'deploy' || action === 'add') {
+    if (
+      [
+        'deploy',
+        'add',
+        'link',
+      ].includes(action)
+    ) {
       navigate({ to: targetPath })
       return
     }
@@ -340,6 +361,8 @@ function LinkedResourceTable({
   const tableSchema = [
     {
       name: 'name',
+      header: 'name',
+      label: 'Name',
     },
     ...(tableData
       .at(0)
@@ -351,6 +374,7 @@ function LinkedResourceTable({
                 {
                   name: field_name,
                   header: field_name_human_readable,
+                  label: field_name_human_readable,
                 },
               ]
       )
@@ -368,7 +392,7 @@ function LinkedResourceTable({
   if (
     isResourceTypePlural(parentResourceTypePlural) &&
     !isLoading &&
-    tableData.length === 0
+    !tableData?.length
   ) {
     const resourceTypeHumanReadable =
       formatResourceTypePluralToHumanReadable(resourceTypePlural)
@@ -477,47 +501,58 @@ function LinkedResourceTable({
     )
   }
 
+  const resourceTypeHumanReadable =
+    label[camelCase(resourceType) as CamelCase<typeof resourceType>]
+  const buttonUrl = manageButtonUrl || manageUrl
+
+  const formattedTableData = tableData?.map((data) => {
+    const detailsPageUrl = joinPaths([
+      environmentBasePath,
+      resourceTypePlural,
+      String(data.id) as ':resourceId',
+    ])
+
+    return {
+      ...data,
+      projectId: undefined,
+      namePlain: data.name,
+      detailsPageUrl,
+      cardHeaderLabel: tableSchema[0].label,
+      name: ResourceName({
+        name: data.name,
+        resourceType: resourceTypePlural,
+        detailsPageUrl,
+      }),
+      stack: ResourceStack(data as any),
+      current_version: ResourceCurrentVersion(data as any),
+      repository: ResourceRepository(data as any),
+      provider: ResourceProvider(data as any),
+      command: ResourceCommand(data as any),
+      server_region: ResourceServerRegion(data as any),
+      network_region: ResourceNetworkRegion(data as any),
+      subnet_zone: ResourceSubnetZone(data as any),
+      cidr_block: ResourceCidrBlock(data as any),
+      ip_address: ResourceIpAddress(data as any),
+      protocol: ResourceProtocol(data as any),
+      direction: ResourceDirection(data as any),
+      frequency: ResourceFrequency(data as any),
+      created_at: formatDateTime(data.created_at),
+      updated_at: formatDateTime(data.updated_at),
+      active: ResourceStatus(data as any),
+      ssl_certificate_status: ResourceStatus(data as any),
+      credential: ResourceCredential(data as any),
+    }
+  })
+
   return (
-    <ResourceSummaryTable
-      data={tableData.map((data) => ({
-        ...data,
-        projectId: undefined,
-        name: ResourceName({
-          name: data.name,
-          resourceType: resourceTypePlural,
-          detailsPageUrl: joinPaths([
-            environmentBasePath,
-            resourceTypePlural,
-            String(data.id) as ':resourceId',
-          ]),
-        }),
-        stack: ResourceStack(data as any),
-        current_version: ResourceCurrentVersion(data as any),
-        repository: ResourceRepository(data as any),
-        provider: ResourceProvider(data as any),
-        command: ResourceCommand(data as any),
-        server_region: ResourceServerRegion(data as any),
-        network_region: ResourceNetworkRegion(data as any),
-        subnet_zone: ResourceSubnetZone(data as any),
-        cidr_block: ResourceCidrBlock(data as any),
-        ip_address: ResourceIpAddress(data as any),
-        protocol: ResourceProtocol(data as any),
-        direction: ResourceDirection(data as any),
-        frequency: ResourceFrequency(data as any),
-        created_at: formatDateTime(data.created_at),
-        updated_at: formatDateTime(data.updated_at),
-        active: ResourceStatus(data as any),
-        ssl_certificate_status: ResourceStatus(data as any),
-        credential: ResourceCredential(data as any),
-      }))}
+    <ResourcesSummary
+      data={formattedTableData}
       navigateCallback={navigateCallback}
       isLoading={isLoading}
       pageCount={pageCount}
       pagination={pagination}
       emptyTableImage={DEFAULT_EMPTY_TABLE_IMAGE}
-      resourceTypeHumanReadable={
-        label[camelCase(resourceType) as CamelCase<typeof resourceType>]
-      }
+      resourceTypeHumanReadable={resourceTypeHumanReadable}
       schema={tableSchema}
       actions={{
         link: (showManageButton && !manageButtonUrl) || undefined,
@@ -525,6 +560,17 @@ function LinkedResourceTable({
         deploy: supportedOperations.includes('deploy'),
         unlink: canResourceTypeBeUnlinked,
       }}
+      primaryActionType={manageButtonText || (manageButtonUrl ? 'add' : 'link')}
+      onLink={
+        showManageButton && !manageButtonUrl
+          ? () => navigate({ to: buttonUrl as any })
+          : undefined
+      }
+      onAdd={
+        showManageButton && manageButtonUrl
+          ? () => navigate({ to: buttonUrl as any })
+          : undefined
+      }
     />
   )
 }
@@ -533,7 +579,6 @@ export { LinkedResourceTable }
 
 function ResourceDetails() {
   const params = useParams({ strict: false }) as ResourceDetailsProps
-  const navigate = useNavigate()
   const location = useLocation()
   const { projectId, environmentId, teamId } = params
   const resourceTypePlural = getLastResourceTypeFromUrl(location.pathname)
@@ -545,7 +590,7 @@ function ResourceDetails() {
   const resourceSupportedOperations = useMemo(
     () =>
       staticResourceData?.supported_operations
-        .map(({ operation }) => operation)
+        ?.map(({ operation }) => operation)
         .filter(isDefined) ?? [],
     [
       staticResourceData,
@@ -553,13 +598,13 @@ function ResourceDetails() {
   )
   const resourcesCanBeLinkedTo = useMemo(
     () =>
-      staticResourceData?.can_be_parent_of
+      (staticResourceData?.can_be_parent_of ?? [])
         .map((parentResource) => ({
           ...parentResource,
           linkType: 'parent',
         }))
         .concat(
-          staticResourceData.can_be_child_of.map((childResource) => ({
+          (staticResourceData?.can_be_child_of ?? []).map((childResource) => ({
             ...childResource,
             linkType: 'child',
           }))
@@ -606,22 +651,18 @@ function ResourceDetails() {
       })
     ),
   })
-  const {
-    data: resourceData,
-    isError,
-    error,
-    isLoading: isLoadingResourceData,
-  } = useBreadcrumbState(
-    isDefined(resourceTypePlural) && resourceTypePlural in resources
-      ? resources[resourceTypePlural as keyof typeof resources]
-      : {
-          data: undefined,
-          isValidating: false,
-          isLoading: false,
-          isError: false,
-          error: undefined,
-        }
-  )
+  const { data: resourceData, isLoading: isLoadingResourceData } =
+    useBreadcrumbState(
+      isDefined(resourceTypePlural) && resourceTypePlural in resources
+        ? resources[resourceTypePlural as keyof typeof resources]
+        : {
+            data: undefined,
+            isValidating: false,
+            isLoading: false,
+            isError: false,
+            error: undefined,
+          }
+    )
 
   // Self-hosted server redirect logic moved to ServerDetails component
   // (no longer needed in generic ResourceDetails)

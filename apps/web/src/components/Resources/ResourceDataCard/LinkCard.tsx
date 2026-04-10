@@ -27,7 +27,7 @@ const ResourceDataCardLink: React.FC<ResourceDataCardLinkProps> = ({
         <PlusIconWrapper aria-hidden="true">
           {iconLoader('link', 20)}
         </PlusIconWrapper>
-        <AddCardLabel>Link {resourceType}</AddCardLabel>
+        <AddCardLabel>{`Link ${resourceType}`}</AddCardLabel>
       </AddCardInner>
     </AddCardContainer>
   )

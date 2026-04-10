@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import NavigationLink from '@components/NavigationLink'
-import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
-import type { ResourceSummaryTableProps } from '@components/ResourceSummaryTable/types'
 import { LoadStarship } from '@devopness/ui-react'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
+import { ResourcesSummary } from 'src/components/ResourcesSummary'
+import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import usePagination from 'src/hooks/usePagination'
 import { useTeamMemberships } from 'src/services/hooks/teams'
 
@@ -21,7 +21,6 @@ function TeamDetailsProjectsSummary({
   teamId,
 }: TeamDetailsProjectsSummaryProps) {
   const navigate = useNavigate()
-
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
@@ -44,8 +43,10 @@ function TeamDetailsProjectsSummary({
   const tableData = useMemo(
     () =>
       memberships.map((membership) => {
+        const detailsPageUrl = `/projects/${membership.project?.id}`
+
         const formattedProject = (
-          <NavigationLink to={`/projects/${membership.project?.id}`}>
+          <NavigationLink to={detailsPageUrl}>
             {membership.project?.name}
           </NavigationLink>
         )
@@ -59,6 +60,9 @@ function TeamDetailsProjectsSummary({
         return {
           id: membership.project?.id,
           project: formattedProject,
+          namePlain: membership.project?.name,
+          cardHeaderLabel: 'Project',
+          detailsPageUrl,
           role: formattedRole,
         }
       }),
@@ -77,6 +81,7 @@ function TeamDetailsProjectsSummary({
       {
         name: 'role',
         header: 'Role',
+        label: 'Role',
       },
     ],
     []
@@ -86,29 +91,25 @@ function TeamDetailsProjectsSummary({
     return <LoadStarship />
   }
 
+  const addProjectUrl = `/@${urlSlug}/teams/${teamId}/projects/link`
+
   if (!memberships.length) {
-    return (
-      <ProjectsEmptySummary
-        url={`/@${urlSlug}/teams/${teamId}/projects/link`}
-      />
-    )
+    return <ProjectsEmptySummary url={addProjectUrl} />
   }
 
   return (
-    <ResourceSummaryTable
+    <ResourcesSummary
       data={tableData}
       isLoading={isLoading}
       pageCount={pageCount}
       pagination={pagination}
       schema={projectsSchema}
+      primaryActionType="link"
+      onLink={() => navigate({ to: addProjectUrl })}
       navigateCallback={(action, row) => {
-        const projectId = Number(row.id)
+        if (action === 'link') return navigate({ to: addProjectUrl })
 
-        if (action === 'link') {
-          navigate({
-            to: `/@${urlSlug}/teams/${teamId}/projects/link`,
-          })
-        }
+        const projectId = Number(row.id)
 
         if (action === 'unlink') {
           navigate({
@@ -117,8 +118,15 @@ function TeamDetailsProjectsSummary({
         }
       }}
       actions={{
-        link: true,
         unlink: true,
+        customActions: [
+          {
+            name: 'link',
+            label: 'Link Project',
+            icon: 'link',
+            inHeader: true,
+          },
+        ],
       }}
       resourceTypeHumanReadable="project"
     />

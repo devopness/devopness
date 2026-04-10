@@ -138,6 +138,8 @@ type ResourceSummaryTableProps = {
   tableWrapperProps?: React.ComponentPropsWithoutRef<typeof TableWrapper>
   tableProps?: React.ComponentPropsWithoutRef<typeof Table>
   resourceTypeHumanReadable?: string
+  onAdd?: () => void
+  onLink?: () => void
 } & Pick<ReturnType<typeof usePagination>, 'pagination'>
 
 export type {

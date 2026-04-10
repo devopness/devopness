@@ -83,6 +83,7 @@ const RESOURCE_SCHEMAS = {
     },
     {
       name: 'last_action_status',
+      header: 'last action status',
       label: 'Last Action Status',
     },
   ],

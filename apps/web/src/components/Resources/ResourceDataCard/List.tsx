@@ -22,6 +22,7 @@ export interface ResourceDataCardListProps extends Pick<
   onAdd?: () => void
   /** When set, renders a "Link {resource}" card (with link icon) instead of the "Add" card */
   onLink?: () => void
+  primaryActionType?: string
   pageCount?: number | null
   pagination?: PaginationProps
   resourceTypeHumanReadable?: string
@@ -41,6 +42,7 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
   description,
   onAdd,
   onLink,
+  primaryActionType,
   resourceTypeHumanReadable,
 }) => {
   if (isLoading) {
@@ -92,6 +94,7 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
         )}
         {onAdd && (
           <ResourceDataCardAdd
+            actionType={primaryActionType || 'add'}
             resourceType={resourceTypeHumanReadable || 'Resource'}
             onClick={onAdd}
           />

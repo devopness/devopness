@@ -57,6 +57,19 @@ export function DynamicActionButtons({
           }}
         />
       )}
+      {isDefined(actions?.run) && (
+        <Button
+          type="button"
+          buttonType="outlinedSecondary"
+          iconSize={18}
+          typeSize="medium"
+          onClick={() => navigateCallback('run', row)}
+          disabled={!actions?.run || row.id === 0}
+          icon="devopness"
+        >
+          run
+        </Button>
+      )}
       {isDefined(actions?.remove) && (
         <Button
           noMargin
@@ -83,6 +96,20 @@ export function DynamicActionButtons({
           disabled={!actions?.reject || row.id === 0}
         >
           reject
+        </Button>
+      )}
+      {isDefined(actions?.unlink) && (
+        <Button
+          noMargin
+          noPadding
+          typeSize="medium"
+          icon="unlink"
+          buttonType="borderless"
+          color={getColor('red.500')}
+          onClick={() => navigateCallback('unlink', row)}
+          disabled={!actions?.unlink || row.id === 0}
+        >
+          unlink
         </Button>
       )}
     </ActionsContainer>
