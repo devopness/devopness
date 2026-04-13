@@ -23,22 +23,36 @@ function Autocomplete({ inputProps, autocompleteProps }: AutocompleteProps) {
     <MuiAutocomplete
       {...autocompleteProps}
       freeSolo
-      PopperComponent={AutocompletePopper}
-      renderInput={({
-        size: _size,
-        fullWidth: _fullWidth,
-        InputLabelProps: _InputLabelProps,
-        InputProps: muiInputProps,
-        ...params
-      }) => (
-        <div ref={muiInputProps.ref}>
-          <Input
-            {...params}
-            {...inputProps}
-            type="text"
-          />
-        </div>
-      )}
+      slots={{ popper: AutocompletePopper }}
+      renderInput={(params) => {
+        const {
+          slotProps,
+          size: _size,
+          fullWidth: _fullWidth,
+          ...restParams
+        } = params as any
+
+        const { className: _muiClassName, ...htmlInputProps } =
+          slotProps?.htmlInput || {}
+
+        return (
+          <div ref={slotProps?.input?.ref}>
+            <Input
+              ref={slotProps?.htmlInput?.ref}
+              {...restParams}
+              {...htmlInputProps}
+              {...inputProps}
+              style={{
+                height: '30px',
+                padding: '10px 15px',
+                ...htmlInputProps?.style,
+                ...inputProps?.style,
+              }}
+              type="text"
+            />
+          </div>
+        )
+      }}
     />
   )
 }

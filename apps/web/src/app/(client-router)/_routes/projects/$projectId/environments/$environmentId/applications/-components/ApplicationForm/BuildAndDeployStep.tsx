@@ -283,6 +283,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         ref={register({
           required: false,
         })}
+        style={{ height: '30px' }}
       />
 
       <Label

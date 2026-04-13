@@ -31,7 +31,7 @@ import {
 
 interface StyleStepIconProps {
   active: boolean
-  icon: any
+  icon: React.ReactNode
 }
 
 interface StepperDataProps<T extends FieldValues> {
@@ -490,7 +490,7 @@ function StepForm<T extends FieldValues>({
                 >
                   <StepLabel
                     className="translate"
-                    StepIconComponent={StyleStepIcon}
+                    slots={{ stepIcon: StyleStepIcon }}
                   >
                     <StepLabelTypography
                       $active={index === stepCurrent}
