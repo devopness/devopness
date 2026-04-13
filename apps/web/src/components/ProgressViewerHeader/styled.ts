@@ -64,6 +64,7 @@ export const FirstLine = styled.div<StatusProps>`
 
 export const SecondLine = styled.div<StatusProps>`
   display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   min-height: 42px;
   color: ${getColor('blue.800')};

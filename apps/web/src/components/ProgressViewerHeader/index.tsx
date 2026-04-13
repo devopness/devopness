@@ -1,6 +1,7 @@
 import { Fragment, memo } from 'react'
-import type { SdkModels } from '@devopness/sdk-js'
-import { Tooltip } from '@devopness/ui-react'
+import NavigationLink from '@components/NavigationLink'
+import { SdkModels } from '@devopness/sdk-js'
+import { Button, Tooltip } from '@devopness/ui-react'
 
 import type { IconType } from '../../helpers/iconLoader'
 import iconLoader from '../../helpers/iconLoader'
@@ -59,6 +60,10 @@ interface ProgressViewerHeaderData {
    * Current action status
    */
   status: SdkModels.ActionStatus
+  /**
+   * Action ID that was retried
+   */
+  retryOf?: SdkModels.Action['retry_of']
   /**
    * Current action status human readable
    */
@@ -124,6 +129,10 @@ interface ProgressViewerHeaderData {
    * Action data object that contains the information about the action, such as commit message, commit author, etc.
    */
   data?: SdkModels.ActionData | null
+  /**
+   * Retry action function
+   */
+  retryAction?: () => Promise<void>
 }
 
 function ProgressViewerHeader({
@@ -143,6 +152,8 @@ function ProgressViewerHeader({
   successCounter,
   failedCounter,
   isLoading,
+  retryOf,
+  retryAction,
 }: ProgressViewerHeaderData) {
   return (
     <GridWrapper>
@@ -215,6 +226,41 @@ function ProgressViewerHeader({
             <CrumbLoading widthLoadingBar={240} />
           ) : (
             <>Status Reason: {statusReasonHumanReadable}</>
+          )}
+        </TopicContent>
+        <TopicContent
+          key="retryOf"
+          $isDisabled={false}
+          $justifySelf="right"
+        >
+          {isLoading ? (
+            <CrumbLoading widthLoadingBar={240} />
+          ) : (
+            <div style={{ display: 'flex', gap: '16px' }}>
+              <div
+                style={{ display: 'flex', gap: '8px', alignItems: 'center' }}
+              >
+                Retry of:{' '}
+                {retryOf ? (
+                  <NavigationLink
+                    title={`${retryOf}`}
+                    to={`/actions/${retryOf}`}
+                  >
+                    {retryOf}
+                  </NavigationLink>
+                ) : (
+                  '—'
+                )}
+              </div>
+              <Button
+                noMargin
+                onClick={retryAction}
+                typeSize="medium"
+                disabled={status === SdkModels.ActionStatus.Pending}
+              >
+                Retry
+              </Button>
+            </div>
           )}
         </TopicContent>
       </SecondLine>

@@ -25,6 +25,7 @@ const UNTYPED_OPERATIONS_WITH_PAST_TENSE = [
   'start',
   'stop',
   'provision',
+  'retry',
 ] as const satisfies (typeof SUPPORTED_OPERATIONS)[number][]
 
 const OPERATIONS_WITH_PAST_TENSE =
@@ -37,6 +38,7 @@ type Operation =
   | 'deploy'
   | 'rotate'
   | 'revoke'
+  | 'retry'
 
 type OperationToPastTense<TOperation extends Operation> =
   TOperation extends 'stop'
@@ -54,6 +56,8 @@ function formatOperationToPastTense<TOperation extends Operation>(
   operation: TOperation
 ): OperationToPastTense<TOperation> {
   if (operation === 'stop') return 'stopped' as OperationToPastTense<TOperation>
+  if (operation === 'retry')
+    return 'retried' as OperationToPastTense<TOperation>
   if (operation.endsWith('e'))
     return `${operation}d` as OperationToPastTense<TOperation>
   return `${operation}ed` as OperationToPastTense<TOperation>

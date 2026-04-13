@@ -132,10 +132,11 @@ function useResourceActions<
 
     const resourceOperations = devopnessApi[resourceTypePlural]
 
-    const resourceTypeHumanReadable =
-      `${resourceTypePlural[0].toUpperCase()}${resourceTypePlural.slice(1, -1)}` as Singularize<
-        Capitalize<typeof resourceTypePlural>
-      >
+    const resourceTypeHumanReadable = (
+      resourceTypePlural === 'cronjobs'
+        ? 'CronJob'
+        : `${resourceTypePlural[0].toUpperCase()}${resourceTypePlural.slice(1, -1)}`
+    ) as Singularize<Capitalize<typeof resourceTypePlural>>
 
     const resourceOperation =
       `${operation}${resourceTypeHumanReadable}` as const

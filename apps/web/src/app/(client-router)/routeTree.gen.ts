@@ -39,6 +39,7 @@ import { Route as ProfileSourceProvidersAddIndexRouteImport } from './_routes/pr
 import { Route as ProfilePersonalAccessTokensAddIndexRouteImport } from './_routes/profile/personal-access-tokens/add/index'
 import { Route as ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRouteImport } from './_routes/profile/personal-access-tokens/$personalAccessTokenId/index'
 import { Route as ProfileBillingPlansIndexRouteImport } from './_routes/profile/billing/plans/index'
+import { Route as ActionsActionIdRetryIndexRouteImport } from './_routes/actions/$actionId/retry/index'
 import { Route as AtChar123urlSlugChar125TeamsAddIndexRouteImport } from './_routes/@{$urlSlug}/teams/add/index'
 import { Route as AtChar123urlSlugChar125TeamsTeamIdIndexRouteImport } from './_routes/@{$urlSlug}/teams/$teamId/index'
 import { Route as AtChar123urlSlugChar125RolesAddIndexRouteImport } from './_routes/@{$urlSlug}/roles/add/index'
@@ -372,6 +373,12 @@ const ProfileBillingPlansIndexRoute =
   ProfileBillingPlansIndexRouteImport.update({
     id: '/profile/billing/plans/',
     path: '/profile/billing/plans/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ActionsActionIdRetryIndexRoute =
+  ActionsActionIdRetryIndexRouteImport.update({
+    id: '/actions/$actionId/retry/',
+    path: '/actions/$actionId/retry/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AtChar123urlSlugChar125TeamsAddIndexRoute =
@@ -1634,6 +1641,7 @@ export interface FileRoutesByFullPath {
   '/@{$urlSlug}/roles/add/': typeof AtChar123urlSlugChar125RolesAddIndexRoute
   '/@{$urlSlug}/teams/$teamId/': typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
   '/@{$urlSlug}/teams/add/': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
+  '/actions/$actionId/retry/': typeof ActionsActionIdRetryIndexRoute
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -1831,6 +1839,7 @@ export interface FileRoutesByTo {
   '/@{$urlSlug}/roles/add': typeof AtChar123urlSlugChar125RolesAddIndexRoute
   '/@{$urlSlug}/teams/$teamId': typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
   '/@{$urlSlug}/teams/add': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
+  '/actions/$actionId/retry': typeof ActionsActionIdRetryIndexRoute
   '/profile/billing/plans': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add': typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -2029,6 +2038,7 @@ export interface FileRoutesById {
   '/@{$urlSlug}/roles/add/': typeof AtChar123urlSlugChar125RolesAddIndexRoute
   '/@{$urlSlug}/teams/$teamId/': typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
   '/@{$urlSlug}/teams/add/': typeof AtChar123urlSlugChar125TeamsAddIndexRoute
+  '/actions/$actionId/retry/': typeof ActionsActionIdRetryIndexRoute
   '/profile/billing/plans/': typeof ProfileBillingPlansIndexRoute
   '/profile/personal-access-tokens/$personalAccessTokenId/': typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   '/profile/personal-access-tokens/add/': typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -2228,6 +2238,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/roles/add/'
     | '/@{$urlSlug}/teams/$teamId/'
     | '/@{$urlSlug}/teams/add/'
+    | '/actions/$actionId/retry/'
     | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
@@ -2425,6 +2436,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/roles/add'
     | '/@{$urlSlug}/teams/$teamId'
     | '/@{$urlSlug}/teams/add'
+    | '/actions/$actionId/retry'
     | '/profile/billing/plans'
     | '/profile/personal-access-tokens/$personalAccessTokenId'
     | '/profile/personal-access-tokens/add'
@@ -2622,6 +2634,7 @@ export interface FileRouteTypes {
     | '/@{$urlSlug}/roles/add/'
     | '/@{$urlSlug}/teams/$teamId/'
     | '/@{$urlSlug}/teams/add/'
+    | '/actions/$actionId/retry/'
     | '/profile/billing/plans/'
     | '/profile/personal-access-tokens/$personalAccessTokenId/'
     | '/profile/personal-access-tokens/add/'
@@ -2820,6 +2833,7 @@ export interface RootRouteChildren {
   AtChar123urlSlugChar125RolesAddIndexRoute: typeof AtChar123urlSlugChar125RolesAddIndexRoute
   AtChar123urlSlugChar125TeamsTeamIdIndexRoute: typeof AtChar123urlSlugChar125TeamsTeamIdIndexRoute
   AtChar123urlSlugChar125TeamsAddIndexRoute: typeof AtChar123urlSlugChar125TeamsAddIndexRoute
+  ActionsActionIdRetryIndexRoute: typeof ActionsActionIdRetryIndexRoute
   ProfileBillingPlansIndexRoute: typeof ProfileBillingPlansIndexRoute
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute: typeof ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute
   ProfilePersonalAccessTokensAddIndexRoute: typeof ProfilePersonalAccessTokensAddIndexRoute
@@ -3203,6 +3217,13 @@ declare module '@tanstack/react-router' {
       path: '/profile/billing/plans'
       fullPath: '/profile/billing/plans/'
       preLoaderRoute: typeof ProfileBillingPlansIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actions/$actionId/retry/': {
+      id: '/actions/$actionId/retry/'
+      path: '/actions/$actionId/retry'
+      fullPath: '/actions/$actionId/retry/'
+      preLoaderRoute: typeof ActionsActionIdRetryIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/@{$urlSlug}/teams/add/': {
@@ -4397,6 +4418,7 @@ const rootRouteChildren: RootRouteChildren = {
     AtChar123urlSlugChar125TeamsTeamIdIndexRoute,
   AtChar123urlSlugChar125TeamsAddIndexRoute:
     AtChar123urlSlugChar125TeamsAddIndexRoute,
+  ActionsActionIdRetryIndexRoute: ActionsActionIdRetryIndexRoute,
   ProfileBillingPlansIndexRoute: ProfileBillingPlansIndexRoute,
   ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute:
     ProfilePersonalAccessTokensPersonalAccessTokenIdIndexRoute,

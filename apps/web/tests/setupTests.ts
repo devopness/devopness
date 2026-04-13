@@ -1,3 +1,5 @@
+import React from 'react'
+
 import '@testing-library/jest-dom'
 
 import failOnConsole from 'jest-fail-on-console'
@@ -11,6 +13,7 @@ import server from './msw/server'
 jest.mock('@tanstack/react-router', () => ({
   ...jest.requireActual('@tanstack/react-router'),
   useNavigate: () => jest.fn(),
+  Link: (props: any) => React.createElement('a', props),
 }))
 
 // Fail tests on console.error (including React warnings like act() and findDOMNode)

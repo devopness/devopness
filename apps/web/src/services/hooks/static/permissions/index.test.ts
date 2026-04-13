@@ -2,7 +2,7 @@ import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
-import { BASE_URL } from 'src/services/devopness/api'
+import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
 import { permissionsStaticMock } from 'tests-utils/msw/static/permissions/responseMock'
 import { BASE_ENDPOINT_GET_PERMISSIONS } from 'tests-utils/msw/static/permissions/utils'
 import server from 'tests-utils/server'
@@ -35,7 +35,7 @@ describe('useStaticPermissions', () => {
   it('should return error correctly', async () => {
     server.resetHandlers(
       http.get(
-        path.join(BASE_URL, BASE_ENDPOINT_GET_PERMISSIONS),
+        buildMockUrl(BASE_ENDPOINT_GET_PERMISSIONS),
         () =>
           new HttpResponse('Internal Server Error', {
             status: 500,

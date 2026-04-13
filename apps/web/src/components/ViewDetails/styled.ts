@@ -1,9 +1,14 @@
 import { getColor, getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
 
-export const Container = styled.div`
+interface ContainerProps {
+  $fullWidth?: boolean
+}
+
+export const Container = styled.div<ContainerProps>`
   display: grid;
-  grid-template-columns: 1fr minmax(290px, 50%) 1fr;
+  grid-template-columns: ${(props) =>
+    props.$fullWidth ? '1fr' : '1fr minmax(290px, 50%) 1fr'};
   grid-column-gap: 2em;
   grid-row-gap: 42px;
 
@@ -16,8 +21,8 @@ export const Container = styled.div`
   }
 `
 
-export const DetailViewSection = styled.div`
-  grid-column: 2 / 3;
+export const DetailViewSection = styled.div<ContainerProps>`
+  grid-column: ${(props) => (props.$fullWidth ? '1 / -1' : '2 / 3')};
   padding-bottom: 1rem;
   border-bottom: 1px solid ${getColor('slate.300')};
 `

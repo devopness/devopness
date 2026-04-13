@@ -116,6 +116,7 @@ function ActionDetails() {
     data: action,
     error,
     isLoading,
+    retryAction,
   } = useBreadcrumbState(
     useAction(actionId, {
       /** Polling data options */
@@ -160,6 +161,7 @@ function ActionDetails() {
       <ProgressViewerHeader
         action={action}
         isLoading={isLoading}
+        retryAction={retryAction}
       />
       <ActionViewerContent action={action} />
     </div>

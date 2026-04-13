@@ -1,9 +1,7 @@
-import React from 'react'
-
 import '@testing-library/jest-dom'
 
 import { SdkModels } from '@devopness/sdk-js'
-import { render } from '@testing-library/react'
+import { fireEvent, render } from '@testing-library/react'
 import moment from 'moment'
 import { buildModuleSubDescription } from 'src/utils/ProgressViewerUtils/ProgressViewerHeader'
 
@@ -159,6 +157,47 @@ describe('ProgressViewerHeader', () => {
         'background-color: #feebc6'
       )
       expect(crumbsProgressViewersContainers[0]).toHaveTextContent('Pending')
+    })
+  })
+
+  describe('when the action fails', () => {
+    it('should render the "Retry" button', () => {
+      const { getByText } = render(
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.Failed}
+        />
+      )
+
+      expect(getByText('Retry')).toBeInTheDocument()
+    })
+
+    it('should call the retryAction function when the button is clicked', () => {
+      const retryAction = jest.fn()
+      const { getByText } = render(
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.Failed}
+          retryAction={retryAction}
+        />
+      )
+
+      fireEvent.click(getByText('Retry'))
+      expect(retryAction).toHaveBeenCalledTimes(1)
+    })
+
+    it('should render the "Retry of" information when provided', () => {
+      const retryOf = 12345
+      const { getByText } = render(
+        <ProgressViewerHeader
+          {...progressViewerHeaderProps}
+          status={SdkModels.ActionStatus.Failed}
+          retryOf={retryOf}
+        />
+      )
+
+      expect(getByText('Retry of:')).toBeInTheDocument()
+      expect(getByText(`${retryOf}`)).toBeInTheDocument()
     })
   })
 })

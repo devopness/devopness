@@ -251,17 +251,19 @@ type ViewDetailsProps = {
     label: string | undefined
     items: DetailsContentProps[]
   }[]
+  fullWidth?: boolean
 }
 
 type Details = React.ComponentPropsWithoutRef<
   typeof ViewDetails
 >['data'][number]
 
-function ViewDetails({ data }: ViewDetailsProps) {
+function ViewDetails({ data, fullWidth }: ViewDetailsProps) {
   return (
-    <Container>
+    <Container $fullWidth={fullWidth}>
       {data.map((section) => (
         <DetailViewSection
+          $fullWidth={fullWidth}
           key={
             section.label ??
             `details_undefined_section_${section.items.length}_items`

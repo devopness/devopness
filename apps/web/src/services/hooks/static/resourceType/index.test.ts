@@ -2,7 +2,7 @@ import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
-import { BASE_URL } from 'src/services/devopness/api'
+import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
 import { resourceTypesOptionsStaticMock } from 'tests-utils/msw/static/resource-types/responseMock'
 import {
   BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS,
@@ -39,7 +39,7 @@ describe('useStaticResourceType', () => {
       it('should return error correctly', async () => {
         server.use(
           http.get(
-            path.join(BASE_URL, BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS),
+            buildMockUrl(BASE_ENDPOINT_GET_RESOURCE_TYPES_OPTIONS),
             () =>
               new HttpResponse('Internal Server Error', {
                 status: 500,

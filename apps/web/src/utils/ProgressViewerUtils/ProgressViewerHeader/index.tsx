@@ -1,15 +1,17 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
+import { useNavigate } from '@tanstack/react-router'
 import type { ProgressViewerHeaderData } from 'src/components/ProgressViewerHeader'
 import ProgressViewerHeaderComponent from 'src/components/ProgressViewerHeader'
+import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToSingular,
   resourceTypePluralOptions,
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import type { ResourceType } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
+import { useNotifications } from 'src/hooks/notification'
 import type { useAction } from 'src/services/hooks/action'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
@@ -39,6 +41,7 @@ const getModuleIcon = (
 interface ProgressViewerHeaderProps {
   action: ReturnType<typeof useAction>['data']
   isLoading: ReturnType<typeof useAction>['isLoading']
+  retryAction?: ReturnType<typeof useAction>['retryAction']
 }
 
 const buildModuleSubDescription = (
@@ -49,7 +52,17 @@ const buildModuleSubDescription = (
 function ProgressViewerHeader({
   action: openedAction,
   isLoading,
+  retryAction,
 }: ProgressViewerHeaderProps) {
+  const { triggerNotification, notifyResponseErrors } = useNotifications()
+  const navigate = useNavigate()
+
+  const handleRetryAction = async () => {
+    if (openedAction?.id && retryAction) {
+      navigate({ to: `/actions/${openedAction.id}/retry` })
+    }
+  }
+
   const progressViewerHeader: ProgressViewerHeaderData = useMemo(
     () => ({
       actionTypeHumanReadable: openedAction?.type_human_readable || '',
@@ -68,6 +81,8 @@ function ProgressViewerHeader({
       failedCounter: openedAction?.summary?.targets.failed || 0,
       isLoading,
       data: openedAction?.action_data,
+      retryOf: openedAction?.retry_of,
+      retryAction: handleRetryAction,
     }),
 
     [
@@ -117,8 +132,10 @@ function ProgressViewerHeader({
       moduleSubDescription={moduleSubDescriptions}
       isLoading={progressViewerHeader.isLoading}
       showModuleSubDescription={progressViewerHeader.showModuleSubDescription}
+      retryOf={progressViewerHeader.retryOf}
+      retryAction={progressViewerHeader.retryAction}
     />
   )
 }
 
-export { ProgressViewerHeader, buildModuleSubDescription, getModuleIcon }
+export { buildModuleSubDescription, getModuleIcon, ProgressViewerHeader }
