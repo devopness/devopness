@@ -40,7 +40,7 @@
     "@melloware/react-logviewer": "~6.5.2",
     "@mui/icons-material": "^9.0.0",
     "@mui/material": "^9.0.0",
-    "@paddle/paddle-js": "^1.6.1",
+    "@paddle/paddle-js": "^1.6.4",
     "@segment/analytics-next": "^1.83.0",
     "@tanstack/react-router": "^1.168.23",
     "animate.css": "^4.1.1",
