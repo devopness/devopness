@@ -13,6 +13,7 @@ interface UseResourceLinksByLinkTypeDataProps {
   resourceId: number | undefined
   linkType: 'child' | 'parent' | null
   page: number | null
+  linkedResourceType?: string
 }
 
 const fetcher = async ([
@@ -20,8 +21,8 @@ const fetcher = async ([
   resourceId,
   linkType,
   page,
-  perPage,
   _key,
+  linkedResourceType,
 ]: [
   string,
   number,
@@ -31,7 +32,7 @@ const fetcher = async ([
   (
     number | undefined
   ),
-  number,
+  string?,
   string?,
 ]) =>
   devopnessApi.resourceLinks.listResourceLinksByResourceTypeAndLinkType(
@@ -39,7 +40,8 @@ const fetcher = async ([
     resourceId,
     resourceType,
     page,
-    perPage
+    undefined,
+    linkedResourceType
   )
 
 const useResourceLinksByLinkType = (
@@ -48,10 +50,10 @@ const useResourceLinksByLinkType = (
     resourceId,
     linkType,
     page,
+    linkedResourceType,
   }: UseResourceLinksByLinkTypeDataProps,
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
-  const pageSize = 50
   const resourceType = isResourceTypePlural(resourceTypePlural)
     ? formatResourceTypePluralToSingular(resourceTypePlural)
     : undefined
@@ -64,8 +66,8 @@ const useResourceLinksByLinkType = (
           resourceId,
           linkType,
           page,
-          pageSize,
-          `${resourceType}/${resourceId}/${linkType}?page=${page}`,
+          `${resourceType}/${resourceId}/${linkType}?page=${page}${linkedResourceType ? `&linked_resource_type=${linkedResourceType}` : ''}`,
+          linkedResourceType,
         ]
       : undefined,
     fetcher,

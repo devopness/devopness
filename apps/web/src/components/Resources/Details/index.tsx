@@ -237,6 +237,7 @@ function LinkedResourceTable({
       resourceId: int(parentResourceId),
       linkType: linkType === 'parent' ? 'child' : 'parent',
       page: currentPage,
+      linkedResourceType: resourceType,
     },
     {
       onSuccess: ({ pageCount }) => {
@@ -274,23 +275,20 @@ function LinkedResourceTable({
   )
   const tableData = useMemo(
     () =>
-      data
-        ?.map((resource) => ({
-          resourceType: resource.resource_type as ResourceType,
-          ...resource.linked_resource_data,
-          ...resource.linked_resource_data.summary_fields?.reduce(
-            (schema, { field_name, value }) => ({
-              ...schema,
-              [field_name]: value,
-            }),
-            {}
-          ),
-          linked_resource_data: resource.linked_resource_data,
-        }))
-        .filter(({ resourceType: type }) => type === resourceType) ?? [],
+      data?.map((resource) => ({
+        resourceType: resource.resource_type as ResourceType,
+        ...resource.linked_resource_data,
+        ...resource.linked_resource_data.summary_fields?.reduce(
+          (schema, { field_name, value }) => ({
+            ...schema,
+            [field_name]: value,
+          }),
+          {}
+        ),
+        linked_resource_data: resource.linked_resource_data,
+      })) ?? [],
     [
       data,
-      resourceType,
     ]
   )
 
