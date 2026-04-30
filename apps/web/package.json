@@ -74,7 +74,7 @@
     "serve": "^14.2.6",
     "styled-components": "^6.1.19",
     "swr": "^2.4.0",
-    "zod": "^4.3.6"
+    "zod": "^4.4.1"
   },
   "devDependencies": {
     "@babel/preset-typescript": "^7.28.5",
