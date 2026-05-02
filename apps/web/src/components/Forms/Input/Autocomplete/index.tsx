@@ -32,21 +32,24 @@ function Autocomplete({ inputProps, autocompleteProps }: AutocompleteProps) {
           ...restParams
         } = params as any
 
-        const { className: _muiClassName, ...htmlInputProps } =
-          slotProps?.htmlInput || {}
+        const {
+          className: _muiClassName,
+          ref: htmlInputRef,
+          ...htmlInputProps
+        } = slotProps?.htmlInput || {}
 
         return (
           <div ref={slotProps?.input?.ref}>
             <Input
-              ref={slotProps?.htmlInput?.ref}
+              {...inputProps}
               {...restParams}
               {...htmlInputProps}
-              {...inputProps}
+              ref={htmlInputRef}
               style={{
                 height: '30px',
                 padding: '10px 15px',
-                ...htmlInputProps?.style,
                 ...inputProps?.style,
+                ...htmlInputProps?.style,
               }}
               type="text"
             />
