@@ -4,8 +4,8 @@ import styled, { keyframes } from 'styled-components'
 
 import { ImageThemes } from '.'
 
-const logoDevopness = getImageAssetURLFor('logo_devopness_symbol.png')
-const logoDevopnessComplete = getImageAssetURLFor('logo_devopness_complete.png')
+const logoDevopness = getImageAssetURLFor('logo-symbol-devopness.svg')
+const logoDevopnessComplete = getImageAssetURLFor('logo-devopness-primary.svg')
 const logoDevopnessDark = getImageAssetURLFor('logo_devopness_symbol_dark.png')
 const logoDevopnessCompleteDark = getImageAssetURLFor(
   'logo_devopness_complete_dark.png'
@@ -185,15 +185,16 @@ const handleAnimations = (
 
 export const ContentImage = styled.div<ContentImageProps>`
   max-width: 130px;
-  width: auto;
+  width: ${(props) => (props.$animationHideAndResizeImage ? '23px' : '130px')};
   height: 21px;
   margin-left: 30px;
   margin-right: 7px;
   background-image: ${(props) => {
-    if (props.theme === ImageThemes.Dark) {
-      return props.theme && `url(${themes.dark.logoCompleted})`
-    }
-    return props.theme && `url(${themes.purple.logoCompleted})`
+    const themeKey = props.theme === ImageThemes.Dark ? 'dark' : 'purple'
+    const image = props.$animationHideAndResizeImage
+      ? themes[themeKey].logo
+      : themes[themeKey].logoCompleted
+    return `url(${image})`
   }};
   background-repeat: no-repeat;
   background-size: contain;
