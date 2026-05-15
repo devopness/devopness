@@ -21,6 +21,8 @@ import { useEnvironment } from 'src/services/hooks/environments'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
+import { CredentialsSummary } from './CredentialsSummary'
+
 function EnvironmentResources() {
   const { tabAnchor, setTabAnchor } = useTabAnchor('resources')
   const { projectId, environmentId } = useParams({
@@ -59,11 +61,16 @@ function EnvironmentResources() {
       environment?.resource_summary
         ?.filter(
           /**
-           * Disable team-membership module on environment details view
+           * Disable team-membership and credential modules on environment details view
            *
-           * Otherwise, it would be included as an environment resource card
+           * Otherwise, they would be included as environment resource cards
+           * Both are now implemented as dedicated tabs instead
            */
-          ({ resource_type }) => resource_type !== 'team-membership'
+          ({ resource_type }) =>
+            ![
+              'credential',
+              'team-membership',
+            ].includes(resource_type)
         )
         .map(
           ({
@@ -136,6 +143,18 @@ function EnvironmentResources() {
             isLoading={isLoading}
             isError={isError}
             loadingCardsCount={11}
+          />
+        </TabTableWrapper>
+      ),
+    },
+    {
+      tabId: 'credentials',
+      label: 'Credentials',
+      component: (
+        <TabTableWrapper>
+          <CredentialsSummary
+            projectId={projectId}
+            environmentId={environmentId}
           />
         </TabTableWrapper>
       ),

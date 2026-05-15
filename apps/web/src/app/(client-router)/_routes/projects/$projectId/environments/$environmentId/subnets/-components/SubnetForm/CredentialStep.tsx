@@ -2,12 +2,12 @@ import { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
 import { Input, Label } from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Illustration, Select, Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
-import { useCredentialSettings } from 'src/services/hooks/credentials'
+import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetworks } from 'src/services/hooks/network/networkList'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
@@ -26,10 +26,14 @@ type CredentialStepProps = {
 }
 
 function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
-  const { control, formState, watch, setValue, register } =
+  const { control, formState, setValue, register } =
     useFormContext<CredentialStepFormData>()
 
-  const selectedNetwork = watch('network')
+  // 'useWatch' ensures the component re-renders immediately upon network selection,
+  // triggering 'useCredentialSettings' to fetch provider-specific region details.
+  const { network: selectedNetwork } = useWatch<CredentialStepFormData>({
+    control,
+  })
 
   const { data: networksData, isLoading: isLoadingNetworks } = useNetworks({
     environmentId: environmentId,
@@ -44,8 +48,8 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
       ? selectedNetwork.value.provider_name
       : undefined
 
-  const { credentialCloudService } = useCredentialSettings({
-    environmentId: environmentId,
+  const { credentialCloudService } = useEnvironmentCredentialSettings({
+    environmentId,
     provider: selectedNetworkProvider,
     resourceType: 'network',
   })
@@ -87,7 +91,7 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
     if (!networkRegionCode || !credentialCloudService?.regions) return undefined
 
     const matchingRegion = credentialCloudService.regions.find(
-      (r) => r.code === networkRegionCode
+      (r: SdkModels.CloudProviderServiceRegion) => r.code === networkRegionCode
     )
 
     return matchingRegion
@@ -114,7 +118,7 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
     setValue,
   ])
 
-  if (watch('network')?.value === 'add-network') {
+  if (selectedNetwork?.value === 'add-network') {
     return (
       <Redirect
         to={`/projects/${projectId}/environments/${environmentId}/networks/add`}

@@ -2,8 +2,8 @@ import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Tabs } from '@devopness/ui-react'
-import { useParams } from '@tanstack/react-router'
 import { ChildrenSummaryTable } from 'src/components/ResourceSummary/Credentials/ChildrenSummaryTable'
+import { EnvironmentsSummaryTable } from 'src/components/ResourceSummary/Credentials/EnvironmentsSummaryTable'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
@@ -11,11 +11,17 @@ import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useCredential } from 'src/services/hooks/credentials'
 import { isDefined } from 'src/utils/type-guards'
 
-function CredentialDetails() {
+type CredentialDetailsProps = {
+  organizationId: number | string
+  credentialId: number
+}
+
+function CredentialDetails({
+  organizationId,
+  credentialId,
+}: CredentialDetailsProps) {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')
-  const { projectId, environmentId, credentialId } = useParams({
-    from: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/',
-  })
+
   const { data: credential, isLoading } = useCredential(credentialId)
 
   const formatDetailsToComponent = (
@@ -53,6 +59,18 @@ function CredentialDetails() {
       component: (
         <TabTableWrapper>
           <ViewDetails data={formatDetailsToComponent(credential)} />
+        </TabTableWrapper>
+      ),
+    },
+    {
+      tabId: 'environments',
+      label: 'Environments',
+      component: (
+        <TabTableWrapper>
+          <EnvironmentsSummaryTable
+            credentialId={credentialId}
+            organizationId={String(organizationId)}
+          />
         </TabTableWrapper>
       ),
     },

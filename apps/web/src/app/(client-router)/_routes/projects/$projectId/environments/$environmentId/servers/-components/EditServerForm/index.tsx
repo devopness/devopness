@@ -26,7 +26,7 @@ import { useNotifications } from 'src/hooks/notification'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import { useCredentials } from 'src/services/hooks/credentials'
+import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
@@ -86,7 +86,7 @@ interface EditStepFormData {
   credential_provider: NestedValue<OptionProps<string>>
   credential_id?: NestedValue<
     OptionProps<
-      | ReturnType<typeof useCredentials>['data'][number]['id']
+      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
       | (typeof ADD_NEW_CREDENTIAL)['value']
     >
   >
@@ -111,13 +111,12 @@ function EditStep({ server, projectId, environmentId }: EditStepProps) {
       }
     : undefined
 
-  const { data: credentials, isLoading: isLoadingCredentials } = useCredentials(
-    {
+  const { data: credentials, isLoading: isLoadingCredentials } =
+    useCredentialEnvironmentLink({
       environmentId: int(environmentId),
       type: 'cloud_provider',
       provider: server?.provider_name,
-    }
-  )
+    })
   const credentialOptions = useMemo(
     () => [
       ...credentials.map(({ id, name }) => ({

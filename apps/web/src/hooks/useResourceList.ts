@@ -96,7 +96,6 @@ const useResourceList = ({
     expectedResource: UseResourceListResourceType,
     successReturn?: Success
   ) => (resourceName === expectedResource ? successReturn : undefined)
-
   const organizationsHook = useOrganizations({
     shouldFetch: checkResource(resourceType, 'organizations', true) ?? false,
     page: currentPage,
@@ -259,7 +258,7 @@ const useResourceList = ({
     options: options as Parameters<typeof useSslCertificates>[0]['options'],
   })
   const credentialsHook = useCredentials({
-    environmentId: checkResource(resourceType, 'credentials', environmentId),
+    organizationId: checkResource(resourceType, 'credentials', ownerSlug),
     page: currentPage,
     perPage: perPage,
     options: options as Parameters<typeof useCredentials>[0]['options'],
@@ -309,9 +308,9 @@ const useResourceList = ({
   }
 }
 
+export { useResourceList }
 export type {
-  UseResourceListProps,
   UseResourceListData,
   UseResourceListOptions,
+  UseResourceListProps,
 }
-export { useResourceList }

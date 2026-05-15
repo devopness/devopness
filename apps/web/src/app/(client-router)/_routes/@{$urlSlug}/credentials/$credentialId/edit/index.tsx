@@ -1,4 +1,4 @@
-import { createFileRoute, useParams } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import LoadingForm from 'src/components/Forms/Loading'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
@@ -6,20 +6,17 @@ import { useAuth } from 'src/services/clerk/auth'
 import { CredentialForm } from '../../-components/CredentialForm'
 
 export const Route = createFileRoute(
-  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/'
+  '/@{$urlSlug}/credentials/$credentialId/edit/'
 )({
   component: () => {
     const { isLoaded } = useAuth()
-    const { projectId, environmentId, credentialId } = useParams({
-      from: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/edit/',
-    })
+    const { urlSlug, credentialId } = Route.useParams()
 
     if (!isLoaded) return <LoadingForm />
 
     return (
       <CredentialForm
-        projectId={projectId}
-        environmentId={environmentId}
+        organizationId={urlSlug}
         credentialId={credentialId}
         mode="edit"
       />

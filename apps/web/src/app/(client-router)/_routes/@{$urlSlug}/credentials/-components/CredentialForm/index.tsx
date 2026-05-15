@@ -12,8 +12,8 @@ import { useNotifications } from 'src/hooks/notification'
 import { useCredential } from 'src/services/hooks/credentials'
 import {
   fetcher as fetchCredentialSettings,
-  useCredentialSettings,
-} from 'src/services/hooks/credentials/credentialSettings'
+  useOrganizationCredentialSettings,
+} from 'src/services/hooks/credentials/organizationCredentialSettings'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { CredentialStepFormData } from './CredentialStep'
@@ -25,15 +25,13 @@ import { RedirectStep } from './RedirectStep'
 type MutateCredentialFormData = ProviderStepFormData & CredentialStepFormData
 
 interface CredentialFormProps {
-  projectId: number
-  environmentId: number
+  organizationId: string
   credentialId?: number
   mode: 'add' | 'edit'
 }
 
 function CredentialForm({
-  projectId,
-  environmentId,
+  organizationId,
   credentialId,
   mode,
 }: CredentialFormProps) {
@@ -119,8 +117,8 @@ function CredentialForm({
   const providerCode = provider?.value
 
   const { data: credentialSettings, isLoading: isLoadingCredentialSettings } =
-    useCredentialSettings({
-      environmentId,
+    useOrganizationCredentialSettings({
+      organizationId,
       provider: providerCode,
     })
   const credentialFields =
@@ -230,13 +228,13 @@ function CredentialForm({
     navigate({
       to:
         isEditRoute && isDefined(credentialId)
-          ? `/projects/${projectId}/environments/${environmentId}/credentials/${credentialId}`
-          : `/projects/${projectId}/environments/${environmentId}/credentials`,
+          ? `/@${organizationId}/credentials/${credentialId}`
+          : `/@${organizationId}/credentials`,
     })
   }
 
   const onSubmit: SubmitHandler<MutateCredentialFormData> = async (data) => {
-    if (!isDefined(environmentId)) return
+    if (!isDefined(organizationId)) return
 
     const { provider_type, provider, name, ...credentialData } =
       data as typeof data & SdkModels.CredentialInputSettings['credential']
@@ -249,7 +247,7 @@ function CredentialForm({
 
     if (providerType === 'source_provider') {
       const credentialSettings = await fetchCredentialSettings([
-        environmentId,
+        organizationId,
         providerCode,
       ])
       const { connect_url } = credentialSettings.data.settings
@@ -270,7 +268,7 @@ function CredentialForm({
     mutate(
       {
         id: credentialId,
-        environmentId,
+        organizationId,
         active: true,
         name,
         // SDK requires strict enums for provider_type and provider_code during creation/update,
@@ -296,7 +294,7 @@ function CredentialForm({
 
         if (isEditRoute) {
           navigate({
-            to: `/projects/${projectId}/environments/${environmentId}/credentials/${credentialId}`,
+            to: `/@${organizationId}/credentials/${credentialId}`,
           })
           return
         }
@@ -308,11 +306,11 @@ function CredentialForm({
 
         if (isDefined(response?.id)) {
           navigate({
-            to: `/projects/${projectId}/environments/${environmentId}/credentials/${response.id}`,
+            to: `/@${organizationId}/credentials/${response.id}`,
           })
         } else {
           navigate({
-            to: `/projects/${projectId}/environments/${environmentId}/credentials`,
+            to: `/@${organizationId}/credentials`,
           })
         }
       },

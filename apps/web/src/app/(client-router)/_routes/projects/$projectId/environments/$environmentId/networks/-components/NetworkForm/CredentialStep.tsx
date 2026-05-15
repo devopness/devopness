@@ -11,7 +11,7 @@ import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useCredentials } from 'src/services/hooks/credentials'
+import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import type { useNetwork } from 'src/services/hooks/network/network'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
@@ -24,7 +24,7 @@ type CredentialStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>
   credential: NestedValue<
     OptionProps<
-      | ReturnType<typeof useCredentials>['data'][number]['id']
+      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
       | ReturnType<typeof buildAddNewResourceTypeOption>['value']
     >
   >
@@ -92,7 +92,7 @@ function CredentialStep({
     ]
   )
 
-  const { data: credentials } = useCredentials({
+  const { data: credentials } = useCredentialEnvironmentLink({
     environmentId: environmentId,
     type: 'cloud_provider',
     provider: credentialProvider?.value,

@@ -13,9 +13,8 @@ import { useIsOverflowing } from 'src/hooks/useIsOverflowing'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
-import type { CamelCase, TypeGuardReadonlyArray } from 'src/utils/type-guards'
+import type { CamelCase } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 
 import {
@@ -89,6 +88,7 @@ function CardContent({
     // we set the page size to the maximum length of the resource list preview
     perPage: maxLength,
     resourceType: resourceTypePlural,
+    parentResourceType,
   }
 
   switch (parentResourceType) {

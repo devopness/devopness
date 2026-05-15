@@ -1,4 +1,4 @@
-import { createFileRoute, useParams } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { ActionsSummary } from 'src/components/ResourceSummary/Actions'
 import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
 import { parseParams } from 'src/constants/params'
@@ -16,9 +16,7 @@ const headMetadata = {
 
 function CredentialActionsWrapper() {
   const { isLoaded } = useAuth()
-  const { projectId, environmentId, credentialId } = useParams({
-    from: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/',
-  })
+  const { urlSlug, credentialId } = Route.useParams()
 
   if (!isLoaded) {
     return <ViewDetailsLoading />
@@ -26,8 +24,6 @@ function CredentialActionsWrapper() {
 
   return (
     <ActionsSummary
-      projectId={projectId}
-      environmentId={environmentId}
       resourceType="credentials"
       resourceId={credentialId}
     />
@@ -35,7 +31,7 @@ function CredentialActionsWrapper() {
 }
 
 export const Route = createFileRoute(
-  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/actions/'
+  '/@{$urlSlug}/credentials/$credentialId/actions/'
 )({
   component: CredentialActionsWrapper,
   head: () => headMetadata,

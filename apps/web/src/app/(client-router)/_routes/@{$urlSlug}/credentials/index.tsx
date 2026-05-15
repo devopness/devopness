@@ -10,17 +10,15 @@ const headMetadata = {
     {
       title: 'Credentials List - Devopness',
       name: 'description',
-      content: 'View your environment credentials.',
+      content: 'View the organization credentials.',
     },
   ],
 }
 
-export const Route = createFileRoute(
-  '/projects/$projectId/environments/$environmentId/credentials/'
-)({
+export const Route = createFileRoute('/@{$urlSlug}/credentials/')({
   component: () => {
     const { isLoaded } = useAuth()
-    const { projectId, environmentId } = Route.useParams()
+    const { urlSlug } = Route.useParams()
 
     if (!isLoaded) {
       return <ViewDetailsLoading />
@@ -35,8 +33,7 @@ export const Route = createFileRoute(
       navigateCallback,
       actions,
     } = useCredentialSummary({
-      projectId,
-      environmentId,
+      organizationId: urlSlug,
     })
 
     return (

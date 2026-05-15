@@ -1,9 +1,8 @@
 import { useMemo } from 'react'
+import type { ResourceSummaryTableProps } from '@components/ResourceSummaryTable/types'
+import { SdkModels } from '@devopness/sdk-js'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
-import {
-  EmptyPage,
-  resourceTypePluralToDescription,
-} from 'src/components/ResourcesSummary/emptyPage'
+import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import {
   getResourceId,
   ResourceName,
@@ -22,7 +21,6 @@ import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkTy
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'
-import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -35,9 +33,6 @@ function ChildrenSummaryTable({
   resourceTypePlural,
   resourceId,
 }: ChildrenSummaryTableProps) {
-  const basePath =
-    location.pathname as '/projects/:projectId/environments/:environments/:resourceType/:resourceId'
-
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
@@ -68,9 +63,35 @@ function ChildrenSummaryTable({
 
   const isLoading = resourceData?.isLoading || isLoadingChildren
 
+  const usedBySchema: ResourceSummaryTableProps['schema'] = useMemo(
+    () => [
+      {
+        name: 'name',
+        header: 'resource',
+        label: 'Resource',
+      },
+      {
+        name: 'environment',
+        header: 'environment',
+        label: 'Environment',
+      },
+      {
+        name: 'project',
+        header: 'project',
+        label: 'Project',
+      },
+      {
+        name: 'linked_at',
+        header: 'linked at',
+        label: 'Linked At',
+      },
+    ],
+    []
+  )
+
   const tableData = useMemo(
     () =>
-      data?.map((resource) => {
+      data?.map((resource: SdkModels.ResourceLinkRelation) => {
         const summaryFields = {
           ...resource.linked_resource_data,
           ...resource.linked_resource_data.summary_fields?.reduce(
@@ -82,31 +103,51 @@ function ChildrenSummaryTable({
           ),
         }
 
+        const linkedResourceData = resource.linked_resource_data
+
         const detailsPageUrl = joinPaths([
-          basePath,
-          '../..',
+          '/projects',
+          String(linkedResourceData.project_id ?? '') as ':projectId',
+          'environments',
+          String(linkedResourceData.environment_id ?? '') as ':environmentId',
           `${resource.resource_type as ResourceType}s`,
           String(getResourceId(summaryFields as any)) as ':resourceId',
         ])
 
+        const formattedResource = ResourceName({
+          resourceType: `${resource.resource_type as ResourceType}s`,
+          name: getResourceName(summaryFields as any),
+          detailsPageUrl,
+        })
+
+        const formattedEnvironment = ResourceName({
+          resourceType: 'environments',
+          name: linkedResourceData.environment_name ?? null,
+          detailsPageUrl: joinPaths([
+            '/projects',
+            String(linkedResourceData.project_id ?? '') as ':projectId',
+            'environments',
+            String(linkedResourceData.environment_id ?? '') as ':environmentId',
+          ]),
+        })
+
+        const formattedProject = ResourceName({
+          resourceType: 'projects',
+          name: linkedResourceData.project_name,
+          detailsPageUrl: `/projects/${linkedResourceData.project_id}`,
+        })
+
         return {
           ...summaryFields,
-          id: undefined,
-          detailsPageUrl,
-          namePlain: summaryFields.name,
-          cardHeaderLabel: RESOURCE_SCHEMAS.children[0].label,
-          name: ResourceName({
-            resourceType: `${resource.resource_type as ResourceType}s`,
-            name: getResourceName(summaryFields as any),
-            detailsPageUrl,
-          }),
-          created_at: formatDateTime(summaryFields.created_at),
-          updated_at: formatDateTime(summaryFields.updated_at),
+          id: `${linkedResourceData.id}-${resource.resource_type}`,
+          name: formattedResource,
+          environment: formattedEnvironment,
+          project: formattedProject,
+          linked_at: formatDateTime(resource.updated_at),
         }
       }) ?? [],
     [
       data,
-      basePath,
     ]
   )
 
@@ -158,21 +199,12 @@ function ChildrenSummaryTable({
         <EmptyPage
           icon={resourceTypeToIcon.credential}
           title={`No ${label.application} is currently using this ${label.credential}`}
-          subtitle={`Add an ${label.application} to this ${label.environment} so you and your team can ${resourceTypePluralToDescription.applications}`}
-          description={`
-            To add an ${label.application} using this ${label.credential}, click
-            \`ADD ${label.application.toUpperCase()}\`
-          `}
+          subtitle={`Link this ${label.credential} to an ${label.environment} first, then add ${label.applications} that use it.`}
           buttonProps={{
+            disabled: true,
             icon: 'plus',
             label: `add ${label.application.toLowerCase()}`,
-            url: joinPaths([
-              basePath,
-              '../..',
-              'applications',
-              'add',
-              `?credential-id=${resourceId}`,
-            ]),
+            url: '#',
           }}
         />
       )
@@ -181,26 +213,13 @@ function ChildrenSummaryTable({
     return (
       <EmptyPage
         icon={resourceTypeToIcon.credential}
-        title={`No ${label.server}, ${label.network} or ${label.subnet} are currently using this ${label.credential}`}
-        subtitle={`
-          Add ${label.cloudProvider} resources to this ${label.environment}
-          so you and your team can manage and deploy them using Devopness
-          web interface or through automated workflows.
-        `}
-        description={`
-          To add a ${label.server} using this ${label.credential}, click
-          \`ADD ${label.server.toUpperCase()}\`
-        `}
+        title={`No cloud resources are currently using this ${label.credential}`}
+        subtitle={`Link this ${label.credential} to an ${label.environment} first, then add cloud resources that use it.`}
         buttonProps={{
+          disabled: true,
           icon: 'plus',
           label: `add ${label.server.toLowerCase()}`,
-          url: joinPaths([
-            basePath,
-            '../..',
-            'servers',
-            'add',
-            `?credential-id=${resourceId}`,
-          ]),
+          url: '#',
         }}
       />
     )
@@ -223,7 +242,7 @@ function ChildrenSummaryTable({
       pageCount={pageCount}
       isLoading={isLoading}
       pagination={pagination}
-      schema={RESOURCE_SCHEMAS.children}
+      schema={usedBySchema}
       resourceTypeHumanReadable={resourceTypeHumanReadableNoun}
     />
   )

@@ -48,8 +48,8 @@ type RunPipelineFormData = SourceStepFormData & TargetStepFormData
 type FormStepsData<T extends {}> = StepperDataProps<T>[]
 
 interface RunPipelineFormProps {
-  projectId: number
-  environmentId: number
+  projectId?: number
+  environmentId?: number
   resourceTypePlural: string | undefined
   resourceId: number | undefined
   operationName: string

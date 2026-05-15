@@ -39,6 +39,8 @@ const childLinkedResourceMock: SdkModels.ResourceLinkRelation[] = mockArray.map(
         created_at: faker.date.past().toISOString(),
         updated_at: faker.date.past().toISOString(),
       },
+      created_at: faker.date.past().toISOString(),
+      updated_at: faker.date.past().toISOString(),
     }
   }
 )

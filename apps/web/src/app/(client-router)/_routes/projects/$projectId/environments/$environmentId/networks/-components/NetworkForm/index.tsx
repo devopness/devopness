@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react'
-import { SdkModels } from '@devopness/sdk-js'
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { Container, Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -11,7 +11,7 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
-import { useCredentialSettings } from 'src/services/hooks/credentials'
+import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetwork } from 'src/services/hooks/network'
 import int from 'src/utils/int'
 import { isDefined, isValidAction } from 'src/utils/type-guards'
@@ -69,11 +69,14 @@ function NetworkForm({
     mode: 'all',
   })
 
-  const cloudProviderSelected = useFormMethods.watch('credential_provider') as
-    | FormData['credential_provider']
-    | undefined
+  // 'useWatch' ensures the component re-renders immediately upon provider selection,
+  // bypassing the 'onBlur' delay to trigger 'useCredentialSettings' without waiting
+  // for field focus loss, which prevents the "missing inputs" issue in the next step.
+  const { credential_provider: cloudProviderSelected } = useWatch<FormData>({
+    control: useFormMethods.control,
+  })
 
-  const { credentialCloudService } = useCredentialSettings({
+  const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: environmentIdInt,
     provider: cloudProviderSelected?.value,
     resourceType: 'network',
@@ -83,14 +86,19 @@ function NetworkForm({
     credentialCloudService?.code as `${NonNullable<typeof credentialCloudService>['code']}`
 
   const regionAsFormOptions =
-    credentialCloudService?.regions?.map(({ code, name }) => ({
-      value: code,
-      label: name,
-    })) ?? []
+    credentialCloudService?.regions?.map(
+      ({ code, name }: SdkModels.CloudProviderServiceRegion) => ({
+        value: code,
+        label: name,
+      })
+    ) ?? []
 
   const filteredCloudProviderServiceByResourceType =
     credentialCloudService?.resource_types?.find(
-      ({ devopness_resource_type }) => devopness_resource_type === 'network'
+      ({
+        devopness_resource_type,
+      }: SdkModels.CloudProviderServiceResourceType) =>
+        devopness_resource_type === 'network'
     )
 
   const onSubmit: SubmitHandler<FormData> = useCallback(
@@ -318,6 +326,5 @@ function NetworkForm({
   )
 }
 
-export { NetworkForm }
-export { addNetworkImage }
+export { addNetworkImage, NetworkForm }
 export type { FormData, NetworkFormProps }

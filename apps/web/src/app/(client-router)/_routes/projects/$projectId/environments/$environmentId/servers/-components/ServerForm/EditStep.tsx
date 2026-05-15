@@ -10,7 +10,7 @@ import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useCredentials } from 'src/services/hooks/credentials'
+import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials'
 import type useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
@@ -70,7 +70,7 @@ interface EditStepFormData {
   credential_provider: NestedValue<OptionProps<string>>
   credential_id?: NestedValue<
     OptionProps<
-      | ReturnType<typeof useCredentials>['data'][number]['id']
+      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
       | (typeof ADD_NEW_CREDENTIAL)['value']
     >
   >
@@ -94,13 +94,12 @@ function EditStep({ server }: EditStepProps) {
       }
     : undefined
 
-  const { data: credentials, isLoading: isLoadingCredentials } = useCredentials(
-    {
+  const { data: credentials, isLoading: isLoadingCredentials } =
+    useCredentialEnvironmentLink({
       environmentId: int(environmentId),
       type: 'cloud_provider',
       provider: server?.provider_name,
-    }
-  )
+    })
   const credentialOptions = useMemo(
     () => [
       ...credentials.map(({ id, name }) => ({

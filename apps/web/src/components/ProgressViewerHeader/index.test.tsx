@@ -14,7 +14,8 @@ const moduleName = 'Server'
 const progressViewerHeaderProps: ProgressViewerHeaderData = {
   actionTypeHumanReadable,
   registeredModuleName: 'Devopness',
-  environmentName: 'Production',
+  actionContext: 'environment',
+  actionContextName: 'Production',
   status: SdkModels.ActionStatus.InProgress,
   statusHumanReadable: 'In progress',
   statusReasonHumanReadable:

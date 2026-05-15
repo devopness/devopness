@@ -16,7 +16,7 @@
     "check:env": "dotenv -e .env -- node src/env.mjs",
     "dev": "vite --port 9000",
     "ensure_bundled_file_within_limits": "bash check-js-build-size.sh",
-    "lint": "echo '🔍Linting with:' && echo -n '  Prettier: ' && prettier -v && echo -n '  ESLint: ' && eslint -v && echo -n '  TypeScript: ' && tsc -v && echo '' && echo -n 'Running ESLint ...' && echo '' && eslint . && echo -n 'Running Prettier ...' && echo '' && prettier --check . && echo -n 'Running TypeScript ...' && echo '' && tsc --noEmit -p tsconfig.json",
+    "lint": "echo '🔍Linting with:' && echo -n '  Prettier: ' && prettier -v && echo -n '  ESLint: ' && eslint -v && echo -n '  TypeScript: ' && tsc -v && echo '' && echo -n 'Running ESLint ...' && echo '' && eslint . && echo -n 'Running Prettier ...' && echo '' && prettier --check . && echo -n 'Running TypeScript ...' && echo '' && tsc --noEmit -p tsconfig.json --pretty false",
     "lint:fix": "eslint --fix . && prettier --write . && bun run lint",
     "inspect:mcp": "npx -y @modelcontextprotocol/inspector",
     "reset:vite": "rm -rf ./build ./dist && bun run build",
@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.61.3",
-    "@devopness/sdk-js": "^3.3.2",
+    "@devopness/sdk-js": "3.4.0",
     "@devopness/ui-react": "^2.184.6",
     "@melloware/react-logviewer": "~6.5.2",
     "@mui/icons-material": "^9.0.0",

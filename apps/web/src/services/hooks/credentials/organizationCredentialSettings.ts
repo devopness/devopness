@@ -8,20 +8,19 @@ import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
 const fetcher = ([
-  environmentId,
+  organizationId,
   providerCode,
 ]: [
-  number,
   string,
-  string?,
+  string,
 ]) =>
-  devopnessApi.credentials.getEnvironmentCredentialSettings(
-    environmentId,
+  devopnessApi.credentials.getOrganizationCredentialSettings(
+    organizationId,
     providerCode
   )
 
-type UseStaticCredentialProps = {
-  environmentId: number | undefined
+type UseOrganizationCredentialSettingsProps = {
+  organizationId: number | string | undefined
   provider:
     | `${SdkModels.StaticCloudProviderCode}`
     | Omit<string, `${SdkModels.StaticCloudProviderCode}`>
@@ -30,19 +29,19 @@ type UseStaticCredentialProps = {
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
 }
 
-function useCredentialSettings({
-  environmentId,
+function useOrganizationCredentialSettings({
+  organizationId,
   provider,
   resourceType,
   options = {},
-}: UseStaticCredentialProps) {
+}: UseOrganizationCredentialSettingsProps) {
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
-    handleFetchSWR(isDefined(environmentId) && isDefined(provider), [
-      environmentId,
+    handleFetchSWR(isDefined(organizationId) && isDefined(provider), [
+      organizationId,
       provider,
-      `/environments/${environmentId}/credentials/${provider}/settings`,
+      `/organizations/${organizationId}/credentials/${provider}/settings`,
     ]),
     fetcher,
     options
@@ -52,9 +51,11 @@ function useCredentialSettings({
     if (!isDefined(resourceType)) return undefined
 
     return data?.data.settings.cloud_services?.find(
-      ({ resource_types }) =>
+      ({ resource_types }: SdkModels.CloudProviderService) =>
         !!resource_types?.some(
-          ({ devopness_resource_type }) =>
+          ({
+            devopness_resource_type,
+          }: SdkModels.CloudProviderServiceResourceType) =>
             devopness_resource_type === resourceType
         )
     )
@@ -72,4 +73,4 @@ function useCredentialSettings({
   }
 }
 
-export { fetcher, useCredentialSettings }
+export { useOrganizationCredentialSettings, fetcher }

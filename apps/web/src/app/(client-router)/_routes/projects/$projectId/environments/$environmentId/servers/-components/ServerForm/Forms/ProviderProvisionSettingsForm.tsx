@@ -19,7 +19,7 @@ import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { convertMegabytesToGB } from 'src/helpers/format'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useCredentialSettings } from 'src/services/hooks/credentials'
+import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetworks } from 'src/services/hooks/network/networkList'
 import { useStaticCloudProviderServiceInstances } from 'src/services/hooks/static/cloudProviderServicesInstances'
 import { useSubnets } from 'src/services/hooks/subnet/subnetList'
@@ -74,7 +74,7 @@ function ProviderProvisionSettingsForm() {
   const providerName = credentialProvider?.value
   const { projectId, environmentId } = useParams({ strict: false })
 
-  const { credentialCloudService } = useCredentialSettings({
+  const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: int(environmentId),
     provider: providerName,
     resourceType: 'server',
@@ -88,9 +88,10 @@ function ProviderProvisionSettingsForm() {
    * logic across the codebase and avoid duplicated or hardcoded validations.
    */
   const showDiskSizeInput = credentialCloudService?.resource_types?.some(
-    (resourceType) =>
+    (resourceType: SdkModels.CloudProviderServiceResourceType) =>
       resourceType.input_settings.some(
-        (setting) => setting.name === 'storage_size'
+        (setting: SdkModels.CloudProviderInputSettings) =>
+          setting.name === 'storage_size'
       )
   )
 
@@ -103,7 +104,8 @@ function ProviderProvisionSettingsForm() {
    */
   const isProviderNetworkResourceGlobal =
     credentialCloudService?.resource_types?.some(
-      (rt) => rt.devopness_resource_type === 'network' && rt.scope === 'global'
+      (rt: SdkModels.CloudProviderServiceResourceType) =>
+        rt.devopness_resource_type === 'network' && rt.scope === 'global'
     ) ?? false
 
   const isNetworkDefault =
@@ -127,10 +129,12 @@ function ProviderProvisionSettingsForm() {
   })
 
   const regionOptions =
-    credentialCloudService?.regions?.map(({ code, name }) => ({
-      value: code,
-      label: name,
-    })) ?? []
+    credentialCloudService?.regions?.map(
+      ({ code, name }: SdkModels.CloudProviderServiceRegion) => ({
+        value: code,
+        label: name,
+      })
+    ) ?? []
 
   const subnetOptionsAsFormOptions = subnetsData.map((subnet) => ({
     value: {

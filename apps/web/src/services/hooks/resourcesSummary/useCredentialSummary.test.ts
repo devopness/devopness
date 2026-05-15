@@ -5,7 +5,6 @@ import {
   ResourceProvider,
 } from 'src/components/ResourcesSummary/utils'
 import { useCredentials } from 'src/services/hooks/credentials/credentialList'
-import { joinPaths } from 'src/utils/joinPaths'
 
 import { useCredentialSummary } from './useCredentialSummary'
 import { useResourceActions } from './useResourceActions'
@@ -31,7 +30,7 @@ jest.mock('src/utils/resourceType', () => ({
 
 describe('useCredentialSummary', () => {
   const mockNavigate = jest.fn()
-  const mockLocation = { pathname: '/projects/3/environments/3/credentials' }
+  const mockLocation = { pathname: '/@org-1/credentials' }
 
   beforeEach(() => {
     jest.clearAllMocks()
@@ -60,7 +59,9 @@ describe('useCredentialSummary', () => {
     })
 
     const { result } = renderHook(() =>
-      useCredentialSummary({ projectId: 3, environmentId: 3 })
+      useCredentialSummary({
+        organizationId: 'org-1',
+      })
     )
 
     expect(result.current.data[0]).toMatchObject({
@@ -86,13 +87,15 @@ describe('useCredentialSummary', () => {
     })
 
     const { result } = renderHook(() =>
-      useCredentialSummary({ projectId: 3, environmentId: 3 })
+      useCredentialSummary({
+        organizationId: 'org-1',
+      })
     )
 
     result.current.navigateCallback('get-status', { id: 10 } as any)
 
     expect(mockNavigate).toHaveBeenCalledWith({
-      to: '/projects/3/environments/3/credentials/10/get-status',
+      to: '/@org-1/credentials/10/get-status',
       state: {
         credential: JSON.stringify(mockCredentials[0]),
       },

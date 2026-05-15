@@ -1,3 +1,5 @@
 export { useCredential } from './credential'
 export { useCredentials } from './credentialList'
-export { useCredentialSettings } from './credentialSettings'
+export { useOrganizationCredentialSettings } from './organizationCredentialSettings'
+export { useEnvironmentCredentialSettings } from './environmentCredentialSettings'
+export { useCredentialEnvironmentLink } from './credentialEnvironmentLink'

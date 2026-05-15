@@ -2,6 +2,10 @@ import { Fragment, memo } from 'react'
 import NavigationLink from '@components/NavigationLink'
 import { SdkModels } from '@devopness/sdk-js'
 import { Button, Tooltip } from '@devopness/ui-react'
+import {
+  resourceTypeToColor,
+  resourceTypeToIcon,
+} from 'src/constants/resourceTypes'
 
 import type { IconType } from '../../helpers/iconLoader'
 import iconLoader from '../../helpers/iconLoader'
@@ -29,6 +33,26 @@ type ModuleSubDescription = {
   link?: string
 }
 
+type ActionContext = 'organization' | 'project' | 'environment'
+
+const ACTION_CONTEXT_CONFIG = {
+  organization: {
+    label: 'Organization',
+    iconName: resourceTypeToIcon.organization,
+    bgColorIcon: getColor(resourceTypeToColor.organization),
+  },
+  project: {
+    label: 'Project',
+    iconName: resourceTypeToIcon.project,
+    bgColorIcon: getColor(resourceTypeToColor.project),
+  },
+  environment: {
+    label: 'Environment',
+    iconName: resourceTypeToIcon.environment,
+    bgColorIcon: getColor(resourceTypeToColor.environment),
+  },
+} as const
+
 interface ProgressViewerHeaderData {
   /**
    *
@@ -47,9 +71,13 @@ interface ProgressViewerHeaderData {
    */
   moduleName: string
   /**
-   * Environment linked to action
+   * Action context (organization/project/environment level)
    */
-  environmentName: string
+  actionContext: ActionContext
+  /**
+   * Name of the context (organization name, project name, or environment name)
+   */
+  actionContextName: string
   /**
    * Informs the data of the icon that refers to the module.
    * The name that is entered in the 'iconName' property, can be found in file src/helper/iconLoader.
@@ -138,7 +166,8 @@ interface ProgressViewerHeaderData {
 function ProgressViewerHeader({
   actionTypeHumanReadable,
   moduleName,
-  environmentName,
+  actionContext,
+  actionContextName,
   moduleIcon,
   status,
   statusHumanReadable,
@@ -155,6 +184,8 @@ function ProgressViewerHeader({
   retryOf,
   retryAction,
 }: ProgressViewerHeaderData) {
+  const contextData = ACTION_CONTEXT_CONFIG[actionContext]
+
   return (
     <GridWrapper>
       <FirstLine
@@ -198,12 +229,12 @@ function ProgressViewerHeader({
         </CrumbProgressViewer>
         <CrumbProgressViewer
           key="3"
-          moduleName="Environment"
+          moduleName={contextData.label}
           moduleIcon={{
-            iconName: 'cubes',
-            bgColorIcon: getColor('orange.600'),
+            iconName: contextData.iconName,
+            bgColorIcon: contextData.bgColorIcon,
           }}
-          registeredModuleName={environmentName}
+          registeredModuleName={actionContextName}
           status={status}
           loading={isLoading}
           typeWrapperIcon="wrapperSquareIcon"
@@ -342,4 +373,4 @@ function ProgressViewerHeader({
 }
 
 export default memo(ProgressViewerHeader)
-export type { ModuleSubDescription, ProgressViewerHeaderData }
+export type { ActionContext, ModuleSubDescription, ProgressViewerHeaderData }

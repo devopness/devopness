@@ -63,14 +63,30 @@ function ProgressViewerHeader({
     }
   }
 
-  const progressViewerHeader: ProgressViewerHeaderData = useMemo(
-    () => ({
+  const progressViewerHeader: ProgressViewerHeaderData = useMemo(() => {
+    // Determine action context and name
+    let actionContext: ProgressViewerHeaderData['actionContext'] = 'environment'
+    let actionContextName = ''
+
+    if (openedAction?.environment) {
+      actionContext = 'environment'
+      actionContextName = openedAction.environment.name
+    } else if (openedAction?.project) {
+      actionContext = 'project'
+      actionContextName = openedAction.project.name
+    } else if (openedAction?.organization) {
+      actionContext = 'organization'
+      actionContextName = openedAction.organization.name
+    }
+
+    return {
       actionTypeHumanReadable: openedAction?.type_human_readable || '',
       moduleName: openedAction?.resource?.type_human_readable || '',
       moduleIcon: getModuleIcon(openedAction?.resource?.type),
       registeredModuleName: openedAction?.resource?.data?.name,
       showModuleSubDescription: true,
-      environmentName: openedAction?.environment?.name || '',
+      actionContext,
+      actionContextName,
       status: openedAction?.status || SdkModels.ActionStatus.Pending,
       statusHumanReadable: openedAction?.status_human_readable || 'Pending',
       statusReasonHumanReadable:
@@ -83,12 +99,12 @@ function ProgressViewerHeader({
       data: openedAction?.action_data,
       retryOf: openedAction?.retry_of,
       retryAction: handleRetryAction,
-    }),
-
-    [
-      openedAction,
-    ]
-  )
+    }
+  }, [
+    openedAction,
+    isLoading,
+    handleRetryAction,
+  ])
 
   // This piece of code is a prototype to show relevant additional information in `Action` page (for more details, see: https://devopness.atlassian.net/browse/DVN-13352)
   // In this case, only show for `Application` resource type, that has a `commit` information (for more details, see: https://devopness.atlassian.net/browse/DVN-12561)
@@ -121,7 +137,8 @@ function ProgressViewerHeader({
       moduleName={progressViewerHeader.moduleName}
       moduleIcon={progressViewerHeader.moduleIcon}
       registeredModuleName={progressViewerHeader.registeredModuleName}
-      environmentName={progressViewerHeader.environmentName}
+      actionContext={progressViewerHeader.actionContext}
+      actionContextName={progressViewerHeader.actionContextName}
       status={progressViewerHeader.status}
       statusHumanReadable={progressViewerHeader.statusHumanReadable}
       statusReasonHumanReadable={progressViewerHeader.statusReasonHumanReadable}

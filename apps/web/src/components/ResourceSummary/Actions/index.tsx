@@ -22,8 +22,8 @@ import { formatDateTime } from 'src/utils/timeFormatters'
 const DEFAULT_EMPTY_TABLE_IMAGE = getImageAssetURLFor('applications_module.svg')
 
 interface ActionsSummaryProps {
-  projectId: number | string
-  environmentId: number | string
+  projectId?: number | string
+  environmentId?: number | string
   resourceId?: number | string
   resourceType?: string
   subResourceId?: number | string

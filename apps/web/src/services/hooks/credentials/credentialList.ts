@@ -12,14 +12,16 @@ const fetcher = ([
   provider,
   type,
 ]: [
-  number,
+  (
+    number | string
+  ),
   number?,
   number?,
   string?,
   string?,
 ]) =>
-  devopnessApi.credentials.listEnvironmentCredentials(
-    parentResourceId,
+  devopnessApi.credentials.listOrganizationCredentials(
+    String(parentResourceId),
     page,
     perPage,
     provider,
@@ -27,7 +29,7 @@ const fetcher = ([
   )
 
 type UseCredentialsProps = {
-  environmentId: number | undefined
+  organizationId: number | string | undefined
   page?: number
   perPage?: number
   provider?: string
@@ -38,13 +40,10 @@ type UseCredentialsProps = {
   >
 }
 
-const DEFAULT_PAGE_SIZE = 50
-const FIRST_PAGE_NUMBER = 1
-
 function useCredentials({
-  environmentId,
-  page = FIRST_PAGE_NUMBER,
-  perPage = DEFAULT_PAGE_SIZE,
+  organizationId,
+  page,
+  perPage,
   options = {},
   provider,
   type,
@@ -53,13 +52,13 @@ function useCredentials({
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(environmentId), [
-      environmentId,
-      page,
+    handleFetchSWR(isDefined(organizationId), [
+      organizationId,
+      page || 1,
       perPage,
       provider,
       type,
-      `/environments/${environmentId}/credentials?provider=${provider}&type=${type}&page=${page}`,
+      `/organizations/${organizationId}/credentials?provider=${provider}&type=${type}&page=${page}`,
     ]),
     fetcher,
     options

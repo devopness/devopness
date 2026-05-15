@@ -16,7 +16,10 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useCredential, useCredentials } from 'src/services/hooks/credentials'
+import {
+  useCredential,
+  useCredentialEnvironmentLink,
+} from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
@@ -30,7 +33,7 @@ type CredentialStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>
   credential_id?: NestedValue<
     OptionProps<
-      | ReturnType<typeof useCredentials>['data'][number]['id']
+      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
       | ReturnType<typeof buildAddNewResourceTypeOption>['value']
     >
   >
@@ -120,7 +123,7 @@ function CredentialStep() {
       staticCredentialData,
     ]
   )
-  const { data: credentials } = useCredentials({
+  const { data: credentials } = useCredentialEnvironmentLink({
     environmentId:
       isDefined(credential_provider) && !isDefined(credential)
         ? int(environmentId)

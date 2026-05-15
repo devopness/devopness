@@ -176,11 +176,9 @@ function ResourceName({
 
   const iconBackgroundColor = useDynamicColor
     ? getMiniCardBackground(nameHash)
-    : resourceType !== 'projects'
-      ? getColor(
-          resourceTypeToColor[formatResourceTypePluralToSingular(resourceType)]
-        )
-      : getMiniCardBackground(nameHash)
+    : getColor(
+        resourceTypeToColor[formatResourceTypePluralToSingular(resourceType)]
+      )
 
   return (
     <CellWrapper

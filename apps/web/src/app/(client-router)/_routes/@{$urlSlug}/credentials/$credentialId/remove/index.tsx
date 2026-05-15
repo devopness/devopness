@@ -1,4 +1,4 @@
-import { createFileRoute, useParams } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import LoadingForm from 'src/components/Forms/Loading'
 import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
 import { parseParams } from 'src/constants/params'
@@ -7,13 +7,11 @@ import { useCredential } from 'src/services/hooks/credentials/credential'
 import int from 'src/utils/int'
 
 export const Route = createFileRoute(
-  '/projects/$projectId/environments/$environmentId/credentials/$credentialId/remove/'
+  '/@{$urlSlug}/credentials/$credentialId/remove/'
 )({
   component: () => {
     const { isLoaded } = useAuth()
-    const { projectId, environmentId, credentialId } = useParams({
-      from: '/projects/$projectId/environments/$environmentId/credentials/$credentialId/remove/',
-    })
+    const { urlSlug, credentialId } = Route.useParams()
     const {
       data,
       error,
@@ -57,9 +55,9 @@ export const Route = createFileRoute(
         confirmationStepConfig={{
           showLinkedResourcesTable: true,
         }}
-        resourceBaseUrl={`/projects/${projectId}/environments/${environmentId}`}
-        cancelRedirect={`/projects/${projectId}/environments/${environmentId}/credentials`}
-        fallbackRedirect={`/projects/${projectId}/environments/${environmentId}/credentials`}
+        resourceBaseUrl={`/@${urlSlug}/credentials`}
+        cancelRedirect={`/@${urlSlug}/credentials/${credentialId}`}
+        fallbackRedirect={`/@${urlSlug}/credentials/${credentialId}`}
       />
     )
   },

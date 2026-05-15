@@ -32,9 +32,8 @@ describe('useCredentials', () => {
 
     const { result } = renderHook(() =>
       useCredentials({
-        environmentId: 1,
+        organizationId: 1,
         page: 1,
-        perPage: 50,
         provider: 'aws',
         type: 'cloud_provider',
       })
@@ -58,7 +57,7 @@ describe('useCredentials', () => {
 
     const { result } = renderHook(() =>
       useCredentials({
-        environmentId: 1,
+        organizationId: 1,
       })
     )
 
@@ -82,7 +81,7 @@ describe('useCredentials', () => {
 
     const { result } = renderHook(() =>
       useCredentials({
-        environmentId: 1,
+        organizationId: 1,
       })
     )
 
@@ -91,10 +90,10 @@ describe('useCredentials', () => {
     expect(result.current.data).toHaveLength(0)
   })
 
-  it('should not fetch when environmentId is undefined', () => {
+  it('should not fetch when organizationId is undefined', () => {
     const { result } = renderHook(() =>
       useCredentials({
-        environmentId: undefined,
+        organizationId: undefined,
       })
     )
 

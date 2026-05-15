@@ -10,6 +10,8 @@ const pipelineResponseMock: SdkModels.Pipeline = {
   id: 1,
   name: faker.string.alpha(),
   environment_id: 1,
+  project_id: 1,
+  organization_id: 1,
   max_parallel_actions: faker.number.int({
     min: 0,
     max: 10,
@@ -24,7 +26,6 @@ const pipelineResponseMock: SdkModels.Pipeline = {
   resource_id: 1,
   resource_type: resource_type,
   resource_type_human_readable: capitalize(resource_type),
-  project_id: 1,
   // TODO: populate steps with dynamic data from SDK or Faker
   steps: [],
   created_by_user: userMock,

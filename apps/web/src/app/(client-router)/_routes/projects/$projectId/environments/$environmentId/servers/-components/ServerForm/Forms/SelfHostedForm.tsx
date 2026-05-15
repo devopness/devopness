@@ -5,7 +5,7 @@ import { useParams } from '@tanstack/react-router'
 import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useCredentialSettings } from 'src/services/hooks/credentials'
+import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -34,7 +34,7 @@ function SelfHostedForm() {
   const { cloud_service: cloudService } =
     useFormValues<SelfHostedStepFormData>()
   const { environmentId } = useParams({ strict: false })
-  const { credentialCloudService } = useCredentialSettings({
+  const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: int(environmentId),
     provider: SdkModels.StaticCloudProviderCode.SelfHosted,
     resourceType: 'server',

@@ -18,13 +18,11 @@ import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { useResourceActions } from './useResourceActions'
 
 interface UseCredentialSummaryProps {
-  projectId: number
-  environmentId: number
+  organizationId: number | string | undefined
 }
 
 export function useCredentialSummary({
-  projectId,
-  environmentId,
+  organizationId = undefined,
 }: UseCredentialSummaryProps): ResourceSummaryTableProps {
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -36,8 +34,8 @@ export function useCredentialSummary({
     isLoading,
     pageCount,
   } = useCredentials({
-    environmentId,
-    page: environmentId ? (currentPage ?? 1) : undefined,
+    organizationId,
+    page: currentPage ?? 1,
     options: {
       onSuccess: (response) => {
         setPageCount(response.pageCount ?? 0)
@@ -49,7 +47,7 @@ export function useCredentialSummary({
     action,
     rowData
   ) => {
-    const resourceSummaryPath = `/projects/${projectId}/environments/${environmentId}/credentials`
+    const resourceSummaryPath = `/@${organizationId}/credentials`
 
     // Map actions to their respective routes
     const actionPathMapper: Record<string, string> = {
@@ -113,8 +111,7 @@ export function useCredentialSummary({
   }, [
     rawData,
     pathname,
-    projectId,
-    environmentId,
+    organizationId,
     actionsMetadata,
   ])
 

@@ -4,7 +4,6 @@ import { useNavigate } from '@tanstack/react-router'
 import { ErrorBanner } from 'src/components/ErrorBanner'
 import { getAssetURLFor } from 'src/helpers/assets'
 import { useCredential } from 'src/services/hooks/credentials'
-import int from 'src/utils/int'
 import { isDefined } from 'src/utils/type-guards'
 
 const GIF_SPACESHIP = getAssetURLFor('images/devopness_spaceship.gif')
@@ -22,7 +21,7 @@ const ERROR_MESSAGES: Record<
   missing_params: {
     title: 'Missing authorization parameters',
     description:
-      'This page is an OAuth callback endpoint and requires valid query parameters (provider, code, project_id, environment_id). Please start the credential creation flow from the Credentials page.',
+      'This page is an OAuth callback endpoint and requires valid query parameters (provider, code, organization_id). Please start the credential creation flow from the Credentials page.',
   },
   provider_error: {
     title: 'Source provider authorization failed',
@@ -38,7 +37,7 @@ const ERROR_MESSAGES: Record<
 
 /**
  * Handles the OAuth callback from source providers (GitHub, GitLab, Bitbucket, etc.).
- * Reads query params (provider, code, project_id, environment_id) from the redirect URL,
+ * Reads query params (provider, code, organization_id) from the redirect URL,
  * creates the credential via API, and navigates to the credential details page on success.
  *
  * NOTE: This route and `/oauth/authorize` both deal with OAuth flows but serve opposite
@@ -55,10 +54,9 @@ const ERROR_MESSAGES: Record<
 function SourceProviderForm() {
   const navigate = useNavigate()
   const query: URLSearchParams = new URLSearchParams(window.location.search)
-  const projectId = query.get('project_id') || ''
-  const environmentId = query.get('environment_id') || ''
+  const organizationId = query.get('organization_id') || ''
 
-  const { create: addEnvironmentCredential, isMutating: isCreating } =
+  const { create: addOrganizationCredential, isMutating: isCreating } =
     useCredential(null)
 
   const [
@@ -72,13 +70,9 @@ function SourceProviderForm() {
   ] = useState<string | undefined>(undefined)
 
   const pathToCredentials = useMemo(
-    () =>
-      projectId && environmentId
-        ? `/projects/${projectId}/environments/${environmentId}/credentials`
-        : null,
+    () => (organizationId ? `/@${organizationId}/credentials` : null),
     [
-      projectId,
-      environmentId,
+      organizationId,
     ]
   )
 
@@ -92,16 +86,16 @@ function SourceProviderForm() {
     const provider = query.get('provider') || ''
     const code = query.get('code') || ''
 
-    if (!provider || !code || !projectId || !environmentId) {
+    if (!provider || !code || !organizationId) {
       setError('missing_params')
       return
     }
 
     if (isCreating) return
 
-    addEnvironmentCredential(
+    addOrganizationCredential(
       {
-        environmentId: int(environmentId),
+        organizationId: organizationId,
         // @ts-expect-error @see {@link https://devopness.atlassian.net/browse/DVN-16638 | DVN-16638}
         provider_code: provider,
         name: provider,

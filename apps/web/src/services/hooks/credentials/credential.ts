@@ -34,23 +34,26 @@ function useCredential(
 
   const create = async (
     {
-      environmentId,
+      organizationId,
       ...data
-    }: { environmentId?: number } & Parameters<
-      typeof devopnessApi.credentials.addEnvironmentCredential
+    }: { organizationId?: string } & Parameters<
+      typeof devopnessApi.credentials.addOrganizationCredential
     >[1],
     callbackSuccess?: (
       response: Awaited<
-        ReturnType<typeof devopnessApi.credentials.addEnvironmentCredential>
+        ReturnType<typeof devopnessApi.credentials.addOrganizationCredential>
       >
     ) => void,
     callbackError?: (response: SdkExceptions.ApiError<unknown>) => void
   ) => {
-    if (!isDefined(environmentId)) return
+    if (!isDefined(organizationId)) return
 
     apiMutate(
       () =>
-        devopnessApi.credentials.addEnvironmentCredential(environmentId, data),
+        devopnessApi.credentials.addOrganizationCredential(
+          organizationId,
+          data
+        ),
       callbackSuccess,
       callbackError
     )

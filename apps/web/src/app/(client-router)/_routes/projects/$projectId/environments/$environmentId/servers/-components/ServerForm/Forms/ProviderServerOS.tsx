@@ -16,7 +16,7 @@ import { DetailsContent } from 'src/components/ViewDetails'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useFormValues } from 'src/hooks/useFormValues'
-import { useCredentialSettings } from 'src/services/hooks/credentials'
+import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import useEnvironment from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
 import { useServers } from 'src/services/hooks/servers'
@@ -45,7 +45,7 @@ function ProviderServerOS() {
     server_os: serverOs,
   } = useFormValues<FormData>()
 
-  const { credentialCloudService } = useCredentialSettings({
+  const { credentialCloudService } = useEnvironmentCredentialSettings({
     environmentId: int(environmentId),
     provider: credentialProvider?.value,
     resourceType: 'server',
@@ -58,12 +58,16 @@ function ProviderServerOS() {
 
   const operatingSystemList =
     credentialCloudService?.resource_types?.find(
-      ({ devopness_resource_type }) => devopness_resource_type === 'server'
+      ({
+        devopness_resource_type,
+      }: SdkModels.CloudProviderServiceResourceType) =>
+        devopness_resource_type === 'server'
     )?.os ?? []
 
   const supportedOsVersions =
-    operatingSystemList.find((item) => serverOs?.value === item.code)
-      ?.supported_versions ?? []
+    operatingSystemList.find(
+      (item: SdkModels.OperatingSystem) => serverOs?.value === item.code
+    )?.supported_versions ?? []
 
   useEffect(() => {
     if (supportedOsVersions.length > 0) {
@@ -134,11 +138,13 @@ function ProviderServerOS() {
             render={({ ref, ...controllerProps }) => (
               <Select
                 inputref={ref}
-                options={operatingSystemList.map(({ code, name }) => ({
-                  label: name,
-                  value: code,
-                  icon: code,
-                }))}
+                options={operatingSystemList.map(
+                  ({ code, name }: SdkModels.OperatingSystem) => ({
+                    label: name,
+                    value: code,
+                    icon: code,
+                  })
+                )}
                 error={formState.errors?.serverOs}
                 {...controllerProps}
               />
@@ -162,7 +168,10 @@ function ProviderServerOS() {
               <Select
                 inputref={ref}
                 options={supportedOsVersions.map(
-                  ({ os_version_code, name }) => ({
+                  ({
+                    os_version_code,
+                    name,
+                  }: SdkModels.OperatingSystemVersion) => ({
                     label: name,
                     value: os_version_code,
                   })

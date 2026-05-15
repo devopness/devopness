@@ -161,6 +161,36 @@ const lineColorByStatus = {
   },
 }
 
+/**
+ * Builds the navigation path to an action target resource based on the action's scope
+ * @param action - The action containing scope information (organization/project/environment)
+ * @param resourceType - The type of resource (e.g., 'credential', 'server')
+ * @param resourceId - The ID of the resource
+ * @returns The navigation path to the resource
+ */
+function buildActionTargetResourcePath(
+  action: SdkModels.Action | undefined,
+  resourceType: string,
+  resourceId: number
+): string {
+  // Organization-level resources (e.g., credentials)
+  if (action?.organization && !action?.project && !action?.environment) {
+    return `/@${action.organization.url_slug}/${resourceType}s/${resourceId}`
+  }
+
+  // Project-level resources
+  if (action?.project && !action?.environment) {
+    return `/projects/${action.project.id}/${resourceType}s/${resourceId}`
+  }
+
+  // Environment-level resources (default)
+  if (action?.project && action?.environment) {
+    return `/projects/${action.project.id}/environments/${action.environment.id}/${resourceType}s/${resourceId}`
+  }
+
+  return '/'
+}
+
 function Timer(
   actionStep: SdkModels.ActionRelation | SdkModels.ActionStep | SdkModels.Action
 ) {
@@ -434,23 +464,11 @@ function ProgressViewerTable({
               >
                 <NavigationLink
                   isExternalUrl={false}
-                  to={joinPaths([
-                    '/',
-                    'projects',
-                    openedAction?.project
-                      ? (String(openedAction?.project.id) as ':projectId')
-                      : '/',
-                    'environments',
-                    openedAction?.environment
-                      ? (String(
-                          openedAction?.environment.id
-                        ) as ':environmentId')
-                      : '/',
-                    `${data.row.original.resourceType}s` as ':resourceType',
-                    data.row.original.resource_id
-                      ? (String(data.row.original.resource_id) as ':resourceId')
-                      : '/',
-                  ])}
+                  to={buildActionTargetResourcePath(
+                    openedAction,
+                    data.row.original.resourceType!,
+                    data.row.original.resource_id!
+                  )}
                 >
                   {data.value}
                 </NavigationLink>

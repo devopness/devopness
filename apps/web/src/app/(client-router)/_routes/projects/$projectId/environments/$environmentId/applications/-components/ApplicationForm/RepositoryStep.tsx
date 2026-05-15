@@ -14,7 +14,10 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useApplication } from 'src/services/hooks/application'
-import { useCredential, useCredentials } from 'src/services/hooks/credentials'
+import {
+  useCredential,
+  useCredentialEnvironmentLink,
+} from 'src/services/hooks/credentials'
 import { useRepositoriesByCredential } from 'src/services/hooks/repositoriesBySourceProvider'
 import { useRepository } from 'src/services/hooks/repository'
 import { useStaticCredential } from 'src/services/hooks/static/credentials'
@@ -28,7 +31,7 @@ type RepositoryStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>
   credential_id: NestedValue<
     OptionProps<
-      | ReturnType<typeof useCredentials>['data'][number]['id']
+      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
       | ReturnType<typeof buildAddNewResourceTypeOption>['value']
     >
   >
@@ -100,10 +103,11 @@ function RepositoryStep({
       shouldFetch: !isSourceProviderFieldReadOnly,
     })
 
-  const { data: credentials } = useCredentials({
+  const { data: credentials } = useCredentialEnvironmentLink({
     environmentId: isDefined(formValues.credential_provider)
       ? int(environmentId)
       : undefined,
+    type: 'source_provider',
     provider: formValues.credential_provider?.value,
     options: {
       onError: (error) => {

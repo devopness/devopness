@@ -330,7 +330,6 @@ const resourceTypePluralWithLinkedResourcesHidden = [
  * List of all visible environment resource types
  */
 const environmentResourceTypePluralOptions = [
-  'credentials',
   'networks',
   'subnets',
   'servers',
