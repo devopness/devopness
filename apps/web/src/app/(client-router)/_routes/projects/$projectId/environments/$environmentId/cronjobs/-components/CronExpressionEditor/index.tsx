@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import type { OptionProps } from 'src/components/Forms'
 import { Autocomplete as InputAutoComplete } from 'src/components/Forms/Input/Autocomplete'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 
@@ -74,15 +73,31 @@ export default function CronExpressionEditor({
         autocompleteProps={{
           value: cron,
           options: options,
-          onChange: (_, data: OptionProps<string>) => {
+          getOptionLabel: (option) =>
+            typeof option === 'string'
+              ? option
+              : (option as SelectOption).value,
+          renderOption: (props, option) => (
+            <li {...props}>
+              {typeof option === 'string'
+                ? option
+                : (option as SelectOption).label}
+            </li>
+          ),
+          onChange: (_, data) => {
             if (!data) {
               return
             }
 
-            setCron(data.value)
-            setInputValue(data.value)
+            const nextValue =
+              typeof data === 'string' ? data : (data as SelectOption).value
+            setCron(nextValue)
+            setInputValue(nextValue)
           },
-          onInputChange: (_, data: string) => {
+          onInputChange: (_, data: string, reason) => {
+            if (reason !== 'input') {
+              return
+            }
             setCron(data)
             setInputValue(data)
           },

@@ -1,8 +1,17 @@
 import React from 'react'
 import { Input } from '@devopness/ui-react'
-import MuiAutocomplete from '@mui/material/Autocomplete'
+import MuiAutocomplete, {
+  type AutocompleteProps as MuiAutocompleteProps,
+} from '@mui/material/Autocomplete'
 
 import { AutocompletePopper } from './styled'
+
+type FreeSoloAutocompleteProps = MuiAutocompleteProps<
+  unknown,
+  boolean | undefined,
+  boolean | undefined,
+  true
+>
 
 type AutocompleteProps = {
   /**
@@ -13,8 +22,16 @@ type AutocompleteProps = {
    * Props passed directly to MUI Autocomplete component
    */
   autocompleteProps: Pick<
-    React.ComponentPropsWithoutRef<typeof MuiAutocomplete>,
-    'options' | 'onInputChange' | 'onChange' | 'onBlur' | 'value' | 'open'
+    FreeSoloAutocompleteProps,
+    | 'options'
+    | 'onInputChange'
+    | 'onChange'
+    | 'onBlur'
+    | 'value'
+    | 'open'
+    | 'getOptionLabel'
+    | 'renderOption'
+    | 'isOptionEqualToValue'
   >
 }
 
