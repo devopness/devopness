@@ -1,7 +1,9 @@
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
+import { Alert, Button, Tabs } from '@devopness/ui-react'
+import { useLocation } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import { ChildrenSummaryTable } from 'src/components/ResourceSummary/Credentials/ChildrenSummaryTable'
 import { EnvironmentsSummaryTable } from 'src/components/ResourceSummary/Credentials/EnvironmentsSummaryTable'
 import type { Details } from 'src/components/ViewDetails'
@@ -9,6 +11,7 @@ import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useCredential } from 'src/services/hooks/credentials'
+import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import { isDefined } from 'src/utils/type-guards'
 
 type CredentialDetailsProps = {
@@ -21,8 +24,85 @@ function CredentialDetails({
   credentialId,
 }: CredentialDetailsProps) {
   const { tabAnchor, setTabAnchor } = useTabAnchor('details')
+  const { search } = useLocation()
 
   const { data: credential, isLoading } = useCredential(credentialId)
+
+  const {
+    data: linkedEnvironments,
+    isLoading: isLoadingLinkedEnvironments,
+    isError: isLinkedEnvironmentsError,
+  } = useResourceLinksByLinkType({
+    resourceId: credentialId,
+    resourceType: 'credentials',
+    linkedResourceType: 'environment',
+    linkType: 'child',
+    page: 1,
+  })
+
+  const returnTo =
+    search && typeof search === 'object' && 'returnTo' in search
+      ? String(search.returnTo)
+      : undefined
+
+  const noLinkedEnvironmentsBanner = () => {
+    if (isLoadingLinkedEnvironments || isLinkedEnvironmentsError) return null
+    if (linkedEnvironments.length > 0) return null
+
+    let linkEnvironmentUrl = `/@${organizationId}/credentials/${credentialId}/environments/link`
+
+    if (returnTo) {
+      const encodedReturnTo = encodeURIComponent(returnTo)
+      linkEnvironmentUrl += `?returnTo=${encodedReturnTo}`
+    }
+
+    const isSourceProvider = credential?.provider_type === 'source_provider'
+    const resourceExamples = isSourceProvider
+      ? 'applications'
+      : 'servers and networks'
+
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr minmax(290px, 50%) 1fr',
+          gridColumnGap: '2em',
+        }}
+      >
+        <div style={{ gridColumn: '2' }}>
+          <Alert
+            type="warning"
+            noPadding
+            canClose={false}
+            alertDescription={
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '16px',
+                }}
+              >
+                <span>
+                  This credential is not linked to an environment. Please link
+                  it to at least one environment to use it in {resourceExamples}
+                  .
+                </span>
+                <div>
+                  <NavigationLink
+                    to={linkEnvironmentUrl}
+                    hideUnderline
+                    hideUnderlineOnHover
+                  >
+                    <Button>Link Environment</Button>
+                  </NavigationLink>
+                </div>
+              </div>
+            }
+          />
+        </div>
+      </div>
+    )
+  }
 
   const formatDetailsToComponent = (
     credential: SdkModels.Credential | undefined
@@ -58,6 +138,7 @@ function CredentialDetails({
       label: 'Details',
       component: (
         <TabTableWrapper>
+          {noLinkedEnvironmentsBanner()}
           <ViewDetails data={formatDetailsToComponent(credential)} />
         </TabTableWrapper>
       ),
