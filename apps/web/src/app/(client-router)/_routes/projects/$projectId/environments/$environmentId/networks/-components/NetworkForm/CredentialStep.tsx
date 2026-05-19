@@ -5,6 +5,7 @@ import { useStaticCredential } from '@hooks/static'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
+import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from 'src/components/Forms'
 import { Illustration, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
@@ -34,12 +35,14 @@ type CredentialStepProps = {
   network: ReturnType<typeof useNetwork>['data']
   projectId: number
   environmentId: number
+  organizationSlug?: string
 }
 
 function CredentialStep({
   network,
   projectId,
   environmentId,
+  organizationSlug,
 }: CredentialStepProps) {
   const {
     register,
@@ -97,6 +100,11 @@ function CredentialStep({
     type: 'cloud_provider',
     provider: credentialProvider?.value,
   })
+  const shouldShowNoLinkedCredentialBanner =
+    isCredentialProviderSelected && credentials.length === 0
+  const shouldDisableCredentialSelector =
+    !shouldEnableCredentialSelect || shouldShowNoLinkedCredentialBanner
+
   const credentialOptions = useMemo(() => {
     const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
       resourceType: 'credential',
@@ -193,6 +201,7 @@ function CredentialStep({
           disabled: isNetworkCredentialDefined || undefined,
         }}
       />
+
       <Label value={label.credential} />
       <Controller
         control={control}
@@ -203,7 +212,7 @@ function CredentialStep({
             inputref={ref}
             options={credentialOptions}
             error={formState.errors?.credential}
-            isDisabled={!shouldEnableCredentialSelect}
+            isDisabled={shouldDisableCredentialSelector}
             isClearable
             {...controllerProps}
           />
@@ -221,6 +230,15 @@ function CredentialStep({
               }
             : null
         }
+      />
+      <NoLinkedCredentialInfoBanner
+        projectId={projectId}
+        environmentId={environmentId}
+        organizationSlug={organizationSlug}
+        providerCode={credentialProvider?.value}
+        providerName={credentialProvider?.label}
+        resourceType="network"
+        shouldShow={shouldShowNoLinkedCredentialBanner}
       />
     </>
   )

@@ -3,6 +3,7 @@ import { Button, Input } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
+import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Loading, Select, Text } from 'src/components/Forms'
 import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
@@ -42,7 +43,8 @@ type RepositoryStepFormData = {
 type RepositoryStepPageProps = {
   application: ReturnType<typeof useApplication>['data']
   projectId: number
-  environmentId: number | string
+  environmentId: number
+  organizationSlug?: string
 }
 
 function validateRepositoryFormat(field: { label: string }) {
@@ -56,6 +58,7 @@ function RepositoryStep({
   application,
   projectId,
   environmentId,
+  organizationSlug,
 }: RepositoryStepPageProps) {
   const urlSearchParams = new URL(location.href).searchParams
   const credentialId = int(urlSearchParams.get('credential-id'))
@@ -105,7 +108,7 @@ function RepositoryStep({
 
   const { data: credentials } = useCredentialEnvironmentLink({
     environmentId: isDefined(formValues.credential_provider)
-      ? int(environmentId)
+      ? environmentId
       : undefined,
     type: 'source_provider',
     provider: formValues.credential_provider?.value,
@@ -275,6 +278,12 @@ function RepositoryStep({
   }
 
   const isLoading = isLoadingUserSourceProviders || isLoadingCredential
+  const shouldShowNoLinkedCredentialBanner =
+    isDefined(formValues.credential_provider) && credentials.length === 0
+  const shouldDisableCredentialSelector =
+    isSourceProviderFieldReadOnly ||
+    !isDefined(formValues.credential_provider) ||
+    shouldShowNoLinkedCredentialBanner
 
   if (isLoading) {
     return <Loading />
@@ -395,10 +404,7 @@ function RepositoryStep({
               inputref={ref}
               options={credentialOptions}
               error={formState.errors?.credential_id}
-              readOnly={
-                isSourceProviderFieldReadOnly ||
-                !isDefined(formValues.credential_provider)
-              }
+              readOnly={shouldDisableCredentialSelector}
               isLoading={isLoadingUserSourceProviders}
               isClearable={
                 !isSourceProviderFieldReadOnly &&
@@ -443,6 +449,16 @@ function RepositoryStep({
           </Button>
         </ConditionalComponent>
       </div>
+
+      <NoLinkedCredentialInfoBanner
+        projectId={projectId}
+        environmentId={environmentId}
+        organizationSlug={organizationSlug}
+        providerCode={formValues.credential_provider?.value}
+        providerName={formValues.credential_provider?.label}
+        resourceType="application"
+        shouldShow={shouldShowNoLinkedCredentialBanner}
+      />
 
       <Label
         key="repository_label"

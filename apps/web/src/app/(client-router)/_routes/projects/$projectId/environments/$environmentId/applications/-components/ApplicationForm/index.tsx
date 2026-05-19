@@ -10,6 +10,7 @@ import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import useApplication from 'src/services/hooks/application'
+import { useProject } from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
@@ -61,6 +62,7 @@ function ApplicationForm({
     isLoading: isLoadingApplication,
     isSubmitting,
   } = useApplication(applicationId)
+  const { data: project } = useProject(projectId)
 
   const submitForm: SubmitHandler<MutateApplicationFormData> = (formData) => {
     if (typeof formData?.credential_id?.value !== 'number') return
@@ -141,6 +143,7 @@ function ApplicationForm({
           application={application}
           projectId={projectId}
           environmentId={environmentId}
+          organizationSlug={project?.organization?.url_slug}
         />
       ),
       validateFields: [

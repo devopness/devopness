@@ -13,6 +13,7 @@ import { getImageAssetURLFor } from 'src/helpers/assets'
 import { useNotifications } from 'src/hooks/notification'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
 import { useNetwork } from 'src/services/hooks/network'
+import { useProject } from 'src/services/hooks/project'
 import int from 'src/utils/int'
 import { isDefined, isValidAction } from 'src/utils/type-guards'
 
@@ -57,6 +58,7 @@ function NetworkForm({
     update,
     isMutating,
   } = useNetwork(networkIdInt)
+  const { data: project } = useProject(projectId)
 
   const isLoading = isEditRoute && isLoadingNetwork
 
@@ -259,6 +261,7 @@ function NetworkForm({
           network={network}
           projectId={projectId}
           environmentId={environmentId}
+          organizationSlug={project?.organization?.url_slug}
         />
       ),
       validateFields: [

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import NoLinkedCredentialInfoBanner from '@components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from '@components/Forms'
 import { Illustration, Select, Text } from '@components/Forms'
 import { RadioInput } from '@components/Forms/Input/RadioSelectCards'
@@ -39,10 +40,16 @@ type CredentialStepFormData = {
   >
 } & ProvisionSettingsStepFormData
 
-function CredentialStep() {
+type CredentialStepProps = {
+  organizationSlug?: string
+}
+
+function CredentialStep({ organizationSlug }: CredentialStepProps) {
   const urlSearchParams = new URL(location.href).searchParams
   const credentialId = int(urlSearchParams.get('credential-id'))
   const { projectId, environmentId } = useParams({ strict: false })
+  const parsedProjectId = Number(projectId)
+  const parsedEnvironmentId = Number(environmentId)
 
   const {
     formState,
@@ -193,6 +200,13 @@ function CredentialStep() {
     !isDefined(credential) &&
     isDefined(credential_provider) &&
     credential_provider.value !== SdkModels.StaticCloudProviderCode.SelfHosted
+  const shouldShowNoLinkedCredentialBanner =
+    shouldEnableCredentialInput &&
+    credential_provider?.value !==
+      SdkModels.StaticCloudProviderCode.SelfHosted &&
+    credentials.length === 0
+  const shouldDisableCredentialSelector =
+    !shouldEnableCredentialInput || shouldShowNoLinkedCredentialBanner
 
   return (
     <>
@@ -260,7 +274,7 @@ function CredentialStep() {
             error={formState.errors?.credential_id}
             isClearable
             readOnly={isDefined(credential)}
-            isDisabled={!shouldEnableCredentialInput}
+            isDisabled={shouldDisableCredentialSelector}
             shouldAutoSelectSingleOption={shouldEnableCredentialInput}
             {...controllerProps}
           />
@@ -274,6 +288,16 @@ function CredentialStep() {
             credential_provider?.value !==
             SdkModels.StaticCloudProviderCode.SelfHosted,
         }}
+      />
+
+      <NoLinkedCredentialInfoBanner
+        projectId={parsedProjectId}
+        environmentId={parsedEnvironmentId}
+        organizationSlug={organizationSlug}
+        providerCode={credential_provider?.value}
+        providerName={credential_provider?.label}
+        resourceType="server"
+        shouldShow={shouldShowNoLinkedCredentialBanner}
       />
     </>
   )

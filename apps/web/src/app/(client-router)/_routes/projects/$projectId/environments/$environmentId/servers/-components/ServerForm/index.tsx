@@ -10,6 +10,7 @@ import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
+import { useProject } from 'src/services/hooks/project'
 import { useServers } from 'src/services/hooks/servers'
 import int from 'src/utils/int'
 import { isValidAction as isValidId } from 'src/utils/type-guards'
@@ -50,6 +51,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
   const { add, isSubmitting, convertToHostname } = useServers({
     environmentId: int(environmentId),
   })
+  const { data: project } = useProject(Number(projectId))
 
   const useFormMethods = useForm<FormData>({
     mode: 'onBlur',
@@ -168,7 +170,9 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
   const steppers: StepperDataProps<FormData>[] = [
     {
       label: label.credential,
-      component: <CredentialStep />,
+      component: (
+        <CredentialStep organizationSlug={project?.organization?.url_slug} />
+      ),
       validateFields: [
         'credential_provider',
         'credential_id',
