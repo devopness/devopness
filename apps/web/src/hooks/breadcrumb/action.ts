@@ -17,6 +17,19 @@ const getActionContext = (
 ): 'organization' | 'project' | 'environment' => {
   if (!isDefined(openedAction)) return 'organization'
 
+  // TODO: Remove this temporary compatibility workaround for legacy credentials.
+  //
+  // Credentials created before the "Credential at Organization Level" project
+  // still include `project` and `environment` fields in the API response.
+  // So the context check logic below does not work properly, and returns as
+  // "environment-scoped" instead of "organization-scoped".
+  //
+  // Remove this special handling once the API no longer returns those fields for
+  // migrated credentials.
+  if (openedAction.resource.type === 'credential') {
+    return 'organization'
+  }
+
   return !isDefined(openedAction.project) &&
     !isDefined(openedAction.environment)
     ? 'organization'
@@ -109,19 +122,16 @@ function generateActionBreadcrumbs(
       }),
   }
 
-  // Organization-level actions (no project, no environment)
-  if (
-    !isDefined(openedAction.project) &&
-    !isDefined(openedAction.environment)
-  ) {
+  // Organization-level actions (explicit context override or no project/environment)
+  if (context === 'organization') {
     return [
       organizationBreadcrumb,
       resourceBreadcrumb,
     ]
   }
 
-  // Project-level actions (project exists, no environment)
-  if (isDefined(openedAction.project) && !isDefined(openedAction.environment)) {
+  // Project-level actions
+  if (context === 'project') {
     return [
       organizationBreadcrumb,
       projectBreadcrumb,
@@ -130,7 +140,7 @@ function generateActionBreadcrumbs(
   }
 
   // Environment-level actions (full hierarchy)
-  if (isDefined(openedAction.project) && isDefined(openedAction.environment)) {
+  if (context === 'environment') {
     return [
       organizationBreadcrumb,
       projectBreadcrumb,
