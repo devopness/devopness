@@ -57,7 +57,7 @@ export const Route = createFileRoute(
         }}
         resourceBaseUrl={`/@${urlSlug}/credentials`}
         cancelRedirect={`/@${urlSlug}/credentials/${credentialId}`}
-        fallbackRedirect={`/@${urlSlug}/credentials/${credentialId}`}
+        fallbackRedirect={`/@${urlSlug}/credentials`}
       />
     )
   },
