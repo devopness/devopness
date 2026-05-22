@@ -23,6 +23,7 @@ function Avatar() {
       linkProps: {
         hideExternalUrlIcon: true,
         color: 'black',
+        target: '_self' as const,
       },
     },
     {
@@ -37,6 +38,7 @@ function Avatar() {
       linkProps: {
         hideExternalUrlIcon: true,
         color: 'black',
+        target: '_self' as const,
       },
     },
     {
@@ -51,6 +53,7 @@ function Avatar() {
       linkProps: {
         hideExternalUrlIcon: true,
         color: 'black',
+        target: '_self' as const,
       },
     },
     {
@@ -65,6 +68,7 @@ function Avatar() {
       linkProps: {
         hideExternalUrlIcon: true,
         color: 'black',
+        target: '_self' as const,
       },
     },
     {
