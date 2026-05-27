@@ -80,6 +80,7 @@ export function DynamicActionButtons({
           color={getColor('red.500')}
           onClick={() => navigateCallback('remove', row)}
           disabled={!actions?.remove || row.id === 0}
+          style={{ padding: '0 8px' }}
         >
           remove
         </Button>
@@ -94,6 +95,7 @@ export function DynamicActionButtons({
           color={getColor('red.500')}
           onClick={() => navigateCallback('reject', row)}
           disabled={!actions?.reject || row.id === 0}
+          style={{ padding: '0 8px' }}
         >
           reject
         </Button>
@@ -108,6 +110,7 @@ export function DynamicActionButtons({
           color={getColor('red.500')}
           onClick={() => navigateCallback('unlink', row)}
           disabled={!actions?.unlink || row.id === 0}
+          style={{ padding: '0 8px' }}
         >
           unlink
         </Button>

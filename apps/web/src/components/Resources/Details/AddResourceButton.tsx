@@ -38,6 +38,7 @@ function AddResourceButton(props: {
           alignItems: 'start',
           fontWeight: 500,
           height: 'auto',
+          padding: '0 8px',
         }}
         disabled={props.disabled}
         noPointerEvents={!props.disabled}

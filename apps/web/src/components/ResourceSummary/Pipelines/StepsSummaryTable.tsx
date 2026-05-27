@@ -216,6 +216,7 @@ function PipelineSteps() {
                 buttonType="borderless"
                 color={getColor('red.500')}
                 iconSize={ACTION_ICON_SIZE}
+                style={{ padding: '0 8px' }}
               >
                 remove
               </Button>

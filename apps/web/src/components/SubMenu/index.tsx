@@ -195,13 +195,14 @@ function GenericSubmenuButton({
           <Button
             noMargin
             typeSize="medium"
-            style={{
-              width: '100%',
-              display: 'flex',
-            }}
             noPointerEvents={isDefined(errors)}
             disabled={isDefined(errors)}
             {...buttonProps}
+            style={{
+              width: '100%',
+              display: 'flex',
+              ...buttonProps.style,
+            }}
           >
             {label}
           </Button>
@@ -476,6 +477,7 @@ function CrudButtons({
                 isDefined(navigateButtons.settings.errors) ||
                 Object.keys(navigateButtons.settings).length === 0,
               iconSize: SUBMENU_ICON_SIZE,
+              style: { padding: '0 8px' },
             }}
             options={(
               [
@@ -526,22 +528,22 @@ function CrudButtons({
         label="edit"
         url={navigateUrl('edit')}
         {...navigateButtons.edit}
-        noPadding
         icon="edit"
         iconColor={getColor('blue.800')}
         buttonType="borderless"
         color={getColor('blue.800')}
         iconSize={SUBMENU_ICON_SIZE}
+        style={{ padding: '0 8px' }}
       />
       <GenericSubmenuButton
         label="remove"
         url={navigateUrl('remove')}
         {...navigateButtons.remove}
-        noPadding
         icon="delete"
         buttonType="borderless"
         color={getColor('red.500')}
         iconSize={SUBMENU_ICON_SIZE}
+        style={{ padding: '0 8px' }}
       />
       {navigateButtons.revoke?.enable && (
         <Tooltip title={navigateButtons.revoke?.errors?.message ?? ''}>
@@ -560,6 +562,7 @@ function CrudButtons({
                 justifyContent: 'start',
                 width: '100%',
                 display: 'flex',
+                padding: '0 8px',
               }}
               onClick={() => navigate({ to: navigateUrl('revoke') as any })}
               disabled={isDefined(navigateButtons.revoke?.errors)}
@@ -803,6 +806,7 @@ function SubMenu({
             noPadding
             onClick={() => navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })}
             color={getColor('purple.800')}
+            style={{ padding: '0 8px' }}
           />
         </ContainerIcon>
       )}

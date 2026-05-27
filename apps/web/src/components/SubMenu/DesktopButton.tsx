@@ -1,8 +1,7 @@
 import React from 'react'
-import { FlexContainer, Tooltip } from '@devopness/ui-react'
+import { IconButton, Tooltip } from '@devopness/ui-react'
 import { Divider } from '@mui/material'
 import type { NavigateFn } from '@tanstack/react-router'
-import { IconLoader } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 
 import { ActionButtons, CrudButtons, SubMenuButtons } from '.'
@@ -55,20 +54,16 @@ export const DesktopButtons = ({
       navigate={navigate}
     />
     <HelpButtonWrapper id="simple-popover">
-      <FlexContainer
-        justify="center"
-        align="center"
-      >
-        <Tooltip title="Help">
-          <IconLoader
-            accessorName="help"
-            size={28}
-            color={getColor('purple.800')}
-            onClick={handleClick}
-            buttonType="borderless"
-          />
-        </Tooltip>
-      </FlexContainer>
+      <Tooltip title="Help">
+        <IconButton
+          variant="ghost"
+          name="help"
+          color="purple.800"
+          size={24}
+          onClick={handleClick}
+          aria-label="Help"
+        />
+      </Tooltip>
     </HelpButtonWrapper>
   </ButtonsWrapperDesktop>
 )

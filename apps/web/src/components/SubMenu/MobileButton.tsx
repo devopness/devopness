@@ -185,6 +185,7 @@ export const MobileButton = ({
           iconSize={18}
           style={{
             justifyContent: 'start',
+            padding: '0 8px',
           }}
         />
       )
@@ -205,6 +206,7 @@ export const MobileButton = ({
           iconSize={18}
           style={{
             justifyContent: 'start',
+            padding: '0 8px',
           }}
         />
       )
@@ -237,6 +239,7 @@ export const MobileButton = ({
                 justifyContent: 'start',
                 width: '100%',
                 display: 'flex',
+                padding: '0 8px',
               }}
               onClick={() => navigate({ to: navigateUrl('revoke') as any })}
               disabled={isDefined(crud.revoke?.errors)}

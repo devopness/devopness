@@ -8,6 +8,11 @@ const StyledCardListContainer = styled.section`
     padding-left: 16px;
     padding-right: 16px;
   }
+
+  [data-testid='card-footer'].only-child button,
+  [data-testid='card-footer'].only-child button:hover {
+    background-color: transparent;
+  }
 `
 
 const StyledGrid = styled.div`

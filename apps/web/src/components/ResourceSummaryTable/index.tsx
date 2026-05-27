@@ -293,6 +293,7 @@ function ResourceSummaryTable({
                 onClick={() => navigateCallback('reject', row.original)}
                 iconSize={ACTION_ICON_SIZE}
                 disabled={!actions?.reject || row.original.id === 0}
+                style={{ padding: '0 8px' }}
               >
                 reject
               </Button>
@@ -357,6 +358,7 @@ function ResourceSummaryTable({
                   onClick={() => navigateCallback('remove', row.original)}
                   iconSize={ACTION_ICON_SIZE}
                   disabled={!actions?.remove || row.original.id === 0}
+                  style={{ padding: '0 8px' }}
                 >
                   remove
                 </Button>
@@ -380,6 +382,7 @@ function ResourceSummaryTable({
                   onClick={() => navigateCallback('unlink', row.original)}
                   iconSize={ACTION_ICON_SIZE}
                   disabled={!actions?.unlink || row.original.id === 0}
+                  style={{ padding: '0 8px' }}
                 >
                   unlink
                 </Button>

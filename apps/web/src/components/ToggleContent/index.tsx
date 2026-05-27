@@ -79,6 +79,7 @@ function ToggleContentButton({
       noPadding
       {...props}
       icon={buttonIcon}
+      style={{ padding: '0 8px', ...props.style }}
     >
       {buttonText}
     </Button>

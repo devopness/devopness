@@ -14,17 +14,17 @@ export const ContentAvatar = styled.div`
   justify-content: center;
   align-items: center;
 
-  min-height: 28px;
-  min-width: 28px;
+  height: 32px;
+  width: 32px;
   border-radius: 50%;
   cursor: pointer;
   background-color: ${getColor('slate.600')};
   color: #fff;
   border: none;
+  transition: filter 0.15s ease;
 
   &:hover {
-    background-color: ${getColor('blue.800')};
-    filter: brightness(70%);
+    filter: brightness(85%);
   }
 `
 
