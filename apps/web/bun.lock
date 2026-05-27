@@ -7,7 +7,7 @@
       "dependencies": {
         "@clerk/clerk-react": "^5.61.3",
         "@devopness/sdk-js": "3.4.0",
-        "@devopness/ui-react": "^2.186.1",
+        "@devopness/ui-react": "^2.187.1",
         "@melloware/react-logviewer": "~6.5.5",
         "@mui/icons-material": "^9.0.1",
         "@mui/material": "^9.0.1",
@@ -237,7 +237,7 @@
 
     "@devopness/sdk-js": ["@devopness/sdk-js@3.4.0", "", { "dependencies": { "@types/parse-link-header": "^2.0.3", "axios": "^1.16.1", "parse-link-header": "^2.0.0" } }, "sha512-6mxVkP66g5DrMx8ZtVgto00L2iT6r43IKf2sEkPYQUX3XhdWncEnwsRfUJ6bOwLRV7zh3XzHXVPvLv2wfKM2OA=="],
 
-    "@devopness/ui-react": ["@devopness/ui-react@2.186.1", "", { "dependencies": { "@mui/material": "^9.0.1", "@mui/styled-engine-sc": "^9.0.1", "@radix-ui/react-slot": "^1.2.4", "@radix-ui/themes": "^3.3.0", "classnames": "^2.5.1", "ldrs": "^1.1.9", "lodash": "^4.18.1", "material-ui-popup-state": "^5.3.7", "path-browserify": "^1.0.1", "react-icons": "^5.6.0", "react-select": "^5.10.2", "react-spinners": "^0.17.0", "styled-components": "^6.4.2" }, "peerDependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" } }, "sha512-rvJ1wqcn5PjCplVMB189Vl4nwJejLAbUqZd41yodm59IywiWIirWv9ZtjR5M+nQn6gZ0/QelmDW3LLnBXyfsOQ=="],
+    "@devopness/ui-react": ["@devopness/ui-react@2.187.1", "", { "dependencies": { "@mui/material": "^9.0.1", "@mui/styled-engine-sc": "^9.0.1", "@radix-ui/react-slot": "^1.2.4", "@radix-ui/themes": "^3.3.0", "classnames": "^2.5.1", "ldrs": "^1.1.9", "lodash": "^4.18.1", "material-ui-popup-state": "^5.3.7", "path-browserify": "^1.0.1", "react-icons": "^5.6.0", "react-select": "^5.10.2", "react-spinners": "^0.17.0", "styled-components": "^6.4.2" }, "peerDependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" } }, "sha512-wsY5c5jhiU1YXA5vCR/Ev+PkkuEYZbJRaekoAqqUieBObKwSLwqrdI1PABOV5KX/CPOmmNEmpLn7oZ9gQXSnMQ=="],
 
     "@emnapi/core": ["@emnapi/core@1.9.2", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.1", "tslib": "^2.4.0" } }, "sha512-UC+ZhH3XtczQYfOlu3lNEkdW/p4dsJ1r/bP7H8+rhao3TTTMO1ATq/4DdIi23XuGoFY+Cz0JmCbdVl0hz9jZcA=="],
 
