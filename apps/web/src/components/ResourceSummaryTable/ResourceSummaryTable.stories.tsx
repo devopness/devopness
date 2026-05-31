@@ -2,10 +2,9 @@ import React from 'react'
 import { Tooltip } from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import NavigationLink from 'src/components/NavigationLink'
-import { SourceAndHash } from 'src/components/SourceAndHash'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import { DetailsContent } from 'src/components/ViewDetails'
 import iconLoader from 'src/helpers/iconLoader'
-import { formatDateTime } from 'src/utils/timeFormatters'
 
 import { ResourceSummaryTable } from './'
 
@@ -42,22 +41,10 @@ export default {
         created_at: '2021-09-01T00:00:00.000Z',
         updated_at: '2021-09-01T00:00:00.000Z',
         current_version: (
-          <SourceAndHash
-            commit={{
-              hash: 'f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
-              url: 'https://gitlab.com/owner/repo/-/commit/f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
-              message: 'This is a commit message',
-            }}
-            deployment={{
-              source_ref: 'f414c5ca2bcf8660dc99a7ffe9264d289e5577fc',
-              source_type: 'commit',
-            }}
-            tooltipOptions={{
-              title: `Deployed at: ${formatDateTime(
-                '2021-09-01T00:00:00.000Z'
-              )}`,
-            }}
-            maxDisplayCharacters={8}
+          <DetailsContent
+            value="f414c5ca"
+            url="https://gitlab.com/owner/repo/-/commit/f414c5ca2bcf8660dc99a7ffe9264d289e5577fc"
+            tooltip={{ value: 'This is a commit message' }}
           />
         ),
         repository: (
