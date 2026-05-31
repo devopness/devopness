@@ -10,14 +10,18 @@ import useSWR from 'swr'
 const fetcher = ([
   environmentId,
   providerCode,
+  state,
 ]: [
   number,
   string,
-  string?,
+  (
+    string | undefined
+  ),
 ]) =>
   devopnessApi.credentials.getEnvironmentCredentialSettings(
     environmentId,
-    providerCode
+    providerCode,
+    state
   )
 
 type UseEnvironmentCredentialSettingsProps = {
@@ -27,6 +31,7 @@ type UseEnvironmentCredentialSettingsProps = {
     | Omit<string, `${SdkModels.StaticCloudProviderCode}`>
     | undefined
   resourceType?: ResourceType
+  state?: Record<string, unknown>
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
 }
 
@@ -34,14 +39,28 @@ function useEnvironmentCredentialSettings({
   environmentId,
   provider,
   resourceType,
+  state,
   options = {},
 }: UseEnvironmentCredentialSettingsProps) {
+  // Encode state as base64 JSON if provided
+  const encodedState = useMemo(() => {
+    if (!state || Object.keys(state).length === 0) return undefined
+    try {
+      return btoa(JSON.stringify(state))
+    } catch {
+      return undefined
+    }
+  }, [
+    state,
+  ])
+
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
     handleFetchSWR(isDefined(environmentId) && isDefined(provider), [
       environmentId,
       provider,
+      encodedState,
       `/environments/${environmentId}/credentials/${provider}/settings`,
     ]),
     fetcher,
@@ -50,9 +69,20 @@ function useEnvironmentCredentialSettings({
 
   const credentialCloudService = useMemo(() => {
     if (!isDefined(resourceType)) return undefined
+    if (!data?.data.settings) return undefined
 
-    return data?.data.settings.cloud_services?.find(
-      ({ resource_types }: SdkModels.CloudProviderService) =>
+    // Type guard: check if settings is CloudProviderSettings
+    const isCloudProviderSettings = (
+      settings: SdkModels.ProviderSettings
+    ): settings is SdkModels.CloudProviderSettings => {
+      return 'cloud_services' in settings
+    }
+
+    const settings = data.data.settings
+    if (!isCloudProviderSettings(settings)) return undefined
+
+    return settings.cloud_services?.find(
+      ({ resource_types }) =>
         !!resource_types?.some(
           ({
             devopness_resource_type,

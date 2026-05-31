@@ -2,10 +2,8 @@ import path from 'path'
 import { useMemo, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input } from '@devopness/ui-react'
-import type { UseFormMethods } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
-import DynamicField from 'src/components/Forms/DynamicField'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from 'src/components/NavigationLink'
 import { ToggleContentButton } from 'src/components/ToggleContent'
@@ -16,18 +14,12 @@ import { useFormValues } from 'src/hooks/useFormValues'
 import type { useCredential } from 'src/services/hooks/credentials'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-import type { ProviderStepFormData } from './ProviderStep'
+import { DynamicFieldRenderer } from '../../components/DynamicFieldRenderer'
+import type { ProviderStepFormData } from '../ProviderStep'
 
 interface CredentialStepProps {
   credential: ReturnType<typeof useCredential>['data']
   settings: SdkModels.ProviderInputSettings[]
-}
-
-enum FieldType {
-  integer = 'number',
-  string = 'string',
-  boolean = 'boolean',
-  text = 'text',
 }
 
 /** TODO: Remove this mapper when API includes this field in listStaticCloudProviderOptions
@@ -121,28 +113,9 @@ function DocLink({
 }
 
 function CredentialStep({ credential, settings }: CredentialStepProps) {
-  const normalizedSettings = settings.map(
-    ({ name, validation, default_value, name_human_readable, sensitive }) => ({
-      name,
-      sensitive,
-      defaultValue: default_value,
-      name_human_readable,
-      placeholder: PLACEHOLDERS_BY_FIELD_NAME[name],
-      validation: {
-        ...validation,
-        type: isDefined(validation.type)
-          ? FieldType[validation.type as keyof typeof FieldType]
-          : FieldType.text,
-      },
-    })
-  )
   const formMethods = useFormContext<
     ProviderStepFormData & CredentialStepFormData
   >()
-  // Useful to avoid type validation in DynamicField,
-  // as its used to generate form fields based on API
-  // data and cannot be validated at the type level
-  const genericFormMethods = formMethods as unknown as UseFormMethods
 
   const { provider: providerDataFromForm } =
     useFormValues<ProviderStepFormData>()
@@ -222,7 +195,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
             backgroundColor={getColor('amber.150')}
             prefix="WARNING:"
             content={`
-              Editing these ${label.credential} settings will overwrite the current configuration, potentially disrupting access to cloud services and to existing resources.
+              Editing these ${label.credential} settings will overwrite the current configuration, potentially disrupting access to cloud services and existing resources.
               Be certain of the changes before proceeding.
             `}
           />
@@ -232,42 +205,13 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       <ConditionalComponent
         condition={!isDefined(credential) || showSettingsEditWarningMessage}
       >
-        {normalizedSettings?.map(
-          ({
-            name,
-            placeholder,
-            defaultValue,
-            validation,
-            name_human_readable,
-            sensitive,
-          }) => (
-            <DynamicField
-              defaultValue={defaultValue}
-              validation={{
-                ...validation,
-                required: !!validation.required,
-                min: validation.min ?? Number.MIN_VALUE,
-                max: validation.max ?? Number.MAX_VALUE,
-              }}
-              key={name}
-              name={name}
-              sensitive={sensitive}
-              form={genericFormMethods}
-              error={genericFormMethods.errors[name]}
-              labelProps={{
-                value: name_human_readable,
-              }}
-              placeholder={placeholder}
-            />
-          )
-        )}
+        <DynamicFieldRenderer
+          inputSettings={settings}
+          placeholdersByFieldName={PLACEHOLDERS_BY_FIELD_NAME}
+        />
       </ConditionalComponent>
 
-      {/*
-        Use a stable key (edit-{id}) for the name input in edit mode to prevent React from 
-        re-mounting the component and losing user focus or input state when neighboring
-        fields are updated.
-      */}
+      {/* Stable key prevents React from unmounting input when neighboring fields update */}
       <Input
         labelProps={{
           value: 'Name',

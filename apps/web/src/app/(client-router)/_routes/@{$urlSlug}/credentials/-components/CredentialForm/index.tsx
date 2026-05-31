@@ -14,15 +14,21 @@ import {
   fetcher as fetchCredentialSettings,
   useOrganizationCredentialSettings,
 } from 'src/services/hooks/credentials/organizationCredentialSettings'
+import type { OAuthCallbackState } from 'src/utils/oauth-state'
+import { encodeOAuthState } from 'src/utils/oauth-state'
 import { isDefined } from 'src/utils/type-guards'
 
-import type { CredentialStepFormData } from './CredentialStep'
-import { CredentialStep } from './CredentialStep'
-import type { ProviderStepFormData } from './ProviderStep'
-import ProviderStep from './ProviderStep'
-import { RedirectStep } from './RedirectStep'
+import type { CredentialStepFormData } from './steps/cloud-provider/CredentialStep'
+import { CredentialStep } from './steps/cloud-provider/CredentialStep'
+import type { ProviderStepFormData } from './steps/ProviderStep'
+import ProviderStep from './steps/ProviderStep'
+import { AuthMethodStep } from './steps/source-provider/AuthMethodStep'
+import { ProviderRedirectStep } from './steps/source-provider/ProviderRedirectStep'
 
-type MutateCredentialFormData = ProviderStepFormData & CredentialStepFormData
+type MutateCredentialFormData = ProviderStepFormData &
+  CredentialStepFormData & {
+    auth_method?: string
+  }
 
 interface CredentialFormProps {
   organizationId: string
@@ -76,8 +82,11 @@ function CredentialForm({
             provider_type: providerOptions.find(
               ({ value }) => value === providerParam
             )?.credential_type as any,
+            auth_method: undefined,
           }
-        : undefined,
+        : {
+            auth_method: undefined,
+          },
   })
   const credentialType = useFormMethods.watch('provider_type')
   const isSourceCredential = credentialType === 'source_provider'
@@ -100,6 +109,7 @@ function CredentialForm({
           label: data.provider.code_human_readable,
           icon: data.provider.code,
         },
+        auth_method: data.provider_auth_type,
       })
     },
   })
@@ -108,10 +118,8 @@ function CredentialForm({
     setFormError,
   ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
 
-  // 'useWatch' ensures the component re-renders immediately upon provider selection,
-  // bypassing the 'onBlur' delay to trigger 'useCredentialSettings' without waiting
-  // for field focus loss, which prevents the "missing inputs" issue in the next step.
-  const { provider } = useWatch<MutateCredentialFormData>({
+  // Using useWatch instead of watch() to avoid onBlur delay that causes missing inputs
+  const { provider, auth_method } = useWatch<MutateCredentialFormData>({
     control: useFormMethods.control,
   })
   const providerCode = provider?.value
@@ -120,9 +128,53 @@ function CredentialForm({
     useOrganizationCredentialSettings({
       organizationId,
       provider: providerCode,
+      state: {
+        ...(returnTo && { return_to: returnTo }),
+      },
     })
-  const credentialFields =
-    credentialSettings?.settings.input_settings.map(({ name }) => name) ?? []
+
+  // Check if settings has auth_methods (source provider with auth methods)
+  const isSourceProviderSettings = (
+    settings: unknown
+  ): settings is SdkModels.SourceProviderSettings => {
+    return (
+      typeof settings === 'object' &&
+      settings !== null &&
+      'auth_methods' in settings &&
+      Array.isArray((settings as SdkModels.SourceProviderSettings).auth_methods)
+    )
+  }
+
+  const authMethods: SdkModels.SourceProviderAuthMethodSettings[] =
+    isSourceProviderSettings(credentialSettings?.settings)
+      ? credentialSettings.settings.auth_methods
+      : []
+
+  // Form state stores auth_method as object {value, label} in add mode (from SelectCustom),
+  // but as string in edit mode (from credential.provider_auth_type). This normalizes both.
+  const getAuthTypeValue = (
+    authMethod: string | { value: string } | undefined
+  ): string | undefined => {
+    if (!authMethod) return undefined
+
+    if (typeof authMethod === 'string') return authMethod
+
+    if (typeof authMethod === 'object' && 'value' in authMethod) {
+      return authMethod.value
+    }
+
+    return undefined
+  }
+
+  const isSourceProviderWithAuthMethods = authMethods.length > 0
+
+  const credentialFields = isSourceProviderWithAuthMethods
+    ? []
+    : isSourceProviderSettings(credentialSettings?.settings)
+      ? []
+      : ((
+          credentialSettings?.settings as SdkModels.CloudProviderSettings
+        )?.input_settings?.map(({ name }) => name) ?? [])
 
   const isLoadingStaticData = isLoadingStaticCredentialData
   const isLoading = (isEditRoute && isLoadingCredential) || isLoadingStaticData
@@ -139,6 +191,7 @@ function CredentialForm({
           label: credential.provider.code_human_readable,
           icon: credential.provider.code,
         },
+        auth_method: credential.provider_auth_type,
       })
     } else {
       if (!isDefined(providerParam) || providerOptions.length === 0) return
@@ -166,6 +219,33 @@ function CredentialForm({
     credential,
   ])
 
+  // Set default auth_method when auth methods are loaded
+  useEffect(() => {
+    if (!isSourceCredential || !isSourceProviderWithAuthMethods) return
+
+    const currentAuthMethod = useFormMethods.getValues('auth_method')
+
+    // If user has already selected a method or in edit mode with existing credential, don't override
+    if (isDefined(currentAuthMethod)) return
+
+    // In edit mode, don't auto-select - wait for credential data to load
+    if (isEditRoute) return
+
+    // Auto-select if only one method available
+    if (authMethods.length === 1) {
+      useFormMethods.setValue('auth_method', authMethods[0].auth_type)
+    }
+    // For multiple methods, set to undefined to show selection step
+    else if (authMethods.length > 1) {
+      useFormMethods.setValue('auth_method', undefined)
+    }
+  }, [
+    isSourceCredential,
+    isSourceProviderWithAuthMethods,
+    authMethods,
+    isEditRoute,
+  ])
+
   if (isLoading) {
     return (
       <Container>
@@ -173,6 +253,24 @@ function CredentialForm({
       </Container>
     )
   }
+
+  // Determine if we have fully loaded credential settings for the selected provider.
+  // This prevents flickering by ensuring steps remain stable until data is ready.
+  const hasLoadedProviderSettings =
+    !isDefined(providerCode) || // No provider selected yet - initial state is stable
+    !isLoadingCredentialSettings // Provider selected and settings finished loading
+
+  // Only determine credential type and auth methods when settings are loaded to prevent
+  // premature step changes that cause flickering
+  const resolvedIsSourceCredential =
+    hasLoadedProviderSettings && isSourceCredential
+
+  const resolvedIsSourceProviderWithAuthMethods =
+    hasLoadedProviderSettings && isSourceProviderWithAuthMethods
+
+  const resolvedCredentialFields = hasLoadedProviderSettings
+    ? credentialFields
+    : []
 
   const steppersData: StepperDataProps<MutateCredentialFormData>[] = [
     {
@@ -194,29 +292,68 @@ function CredentialForm({
             'provider',
           ],
     },
-    isSourceCredential
-      ? {
-          label: 'Authentication',
-          component: <RedirectStep />,
-          validateFields: [],
-        }
-      : {
-          label: 'Configuration',
-          component: (
-            <CredentialStep
-              // Force component re-mount using 'providerCode' as a key to ensure a full refresh
-              // of dynamic fields when the provider changes, avoiding stale states and ensuring
-              // the configuration step is properly re-initialized.
-              key={providerCode}
-              credential={credential}
-              settings={credentialSettings?.settings.input_settings ?? []}
-            />
-          ),
-          validateFields: [
-            'name',
-            ...credentialFields,
-          ],
-        },
+    // Configuration step - always present to maintain stable stepper UI
+    {
+      label: 'Configuration',
+      component: hasLoadedProviderSettings ? (
+        // Show actual configuration based on provider type once settings are loaded
+        resolvedIsSourceCredential &&
+        resolvedIsSourceProviderWithAuthMethods ? (
+          <AuthMethodStep
+            providerCode={providerCode ?? ''}
+            authMethods={authMethods}
+            providerLabel={provider?.label}
+            mode={mode}
+            credentialName={credential?.name}
+          />
+        ) : (
+          <CredentialStep
+            // Force component re-mount using 'providerCode' as a key to ensure a full refresh
+            // of dynamic fields when the provider changes, avoiding stale states and ensuring
+            // the configuration step is properly re-initialized.
+            key={providerCode}
+            credential={credential}
+            settings={
+              credentialSettings?.settings &&
+              !isSourceProviderSettings(credentialSettings.settings)
+                ? (credentialSettings.settings.input_settings ?? [])
+                : []
+            }
+          />
+        )
+      ) : (
+        // Show loading placeholder while credential settings are being fetched
+        <Loading />
+      ),
+      validateFields:
+        resolvedIsSourceCredential && resolvedIsSourceProviderWithAuthMethods
+          ? [
+              'name',
+              'auth_method',
+            ]
+          : [
+              'name',
+              ...resolvedCredentialFields,
+            ],
+    },
+    // For source providers: show redirect warning step when auth method is selected
+    ...(resolvedIsSourceCredential &&
+    resolvedIsSourceProviderWithAuthMethods &&
+    auth_method
+      ? [
+          {
+            label: 'Authentication',
+            component: (
+              <ProviderRedirectStep
+                authMethodSettings={authMethods.find(
+                  (method) => method.auth_type === getAuthTypeValue(auth_method)
+                )}
+              />
+            ),
+            validateFields: [],
+          },
+        ]
+      : []),
   ]
 
   const onCancel = () => {
@@ -236,7 +373,7 @@ function CredentialForm({
   const onSubmit: SubmitHandler<MutateCredentialFormData> = async (data) => {
     if (!isDefined(organizationId)) return
 
-    const { provider_type, provider, name, ...credentialData } =
+    const { provider_type, provider, name, auth_method, ...credentialData } =
       data as typeof data & SdkModels.CredentialInputSettings['credential']
 
     // Safely resolve provider details using fallback from the existing 'credential' data
@@ -246,20 +383,76 @@ function CredentialForm({
     const providerType = provider_type ?? credential?.provider_type
 
     if (providerType === 'source_provider') {
+      if (!isDefined(name)) {
+        // Credential name is required for source provider flow
+        return
+      }
+
+      // Fetch credential settings to get auth methods and connect_url
       const credentialSettings = await fetchCredentialSettings([
         organizationId,
         providerCode,
+        undefined, // Don't encode state yet - we'll build it properly below
       ])
-      const { connect_url } = credentialSettings.data.settings
-      if (!isDefined(connect_url)) return
 
-      const finalUrl = new URL(connect_url)
+      // Access auth_methods from settings object
+      const authMethods = isSourceProviderSettings(
+        credentialSettings.data.settings
+      )
+        ? credentialSettings.data.settings.auth_methods
+        : []
 
-      if (returnTo) {
-        finalUrl.searchParams.append('return_to', returnTo)
+      if (authMethods.length === 0) return
+
+      // Find the selected auth method or default to first one
+      const authTypeValue = getAuthTypeValue(auth_method)
+      const selectedMethod =
+        authMethods.find((method) => method.auth_type === authTypeValue) ??
+        authMethods[0]
+
+      const providerConfig = selectedMethod?.provider_config ?? []
+
+      // Build complete OAuth state with all required information
+      const oauthState: OAuthCallbackState = {
+        provider: providerCode,
+        auth_type: selectedMethod.auth_type,
+        organization_id: organizationId,
+        name: name,
+        mode: mode,
+        ...(mode === 'edit' && credentialId && { credential_id: credentialId }),
+        ...(returnTo && { return_to: returnTo }),
+        provider_config: providerConfig,
       }
 
-      window.location.href = finalUrl.toString()
+      // Encode state for OAuth flow (UTF-8 safe)
+      const encodedState = encodeOAuthState(oauthState)
+
+      // Re-fetch credential settings with encoded state to get final connect_url
+      const finalCredentialSettings = await fetchCredentialSettings([
+        organizationId,
+        providerCode,
+        encodedState,
+      ])
+
+      const finalAuthMethods = isSourceProviderSettings(
+        finalCredentialSettings.data.settings
+      )
+        ? finalCredentialSettings.data.settings.auth_methods
+        : []
+
+      const finalMethod =
+        finalAuthMethods.find((method) => method.auth_type === authTypeValue) ??
+        finalAuthMethods[0]
+
+      const redirectUrl = finalMethod?.connect_url
+
+      if (!isDefined(redirectUrl)) {
+        // No redirect URL received from provider settings
+        return
+      }
+
+      // Redirect to provider authorization
+      window.location.href = redirectUrl
       return
     }
 

@@ -229,9 +229,22 @@ const resourceDataToDetails = {
         data as any
       ).provider
 
+      // For source provider credentials, append authentication method
+      const isSourceProvider =
+        'provider_type' in data &&
+        (data as any).provider_type === 'source_provider'
+      const hasAuthType =
+        'provider_auth_type_human_readable' in data &&
+        isDefined((data as any).provider_auth_type_human_readable)
+
+      const displayValue =
+        isSourceProvider && hasAuthType
+          ? `${providerName} ${(data as any).provider_auth_type_human_readable}`
+          : providerName
+
       return {
         label: 'provider',
-        value: providerName,
+        value: displayValue,
         icon: iconName,
       }
     }

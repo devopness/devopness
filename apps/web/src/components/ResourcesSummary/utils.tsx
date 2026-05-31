@@ -253,8 +253,22 @@ function ResourceProvider(resource: UseResourceListData[number]) {
   if ('provider' in resource) {
     const { code_human_readable: providerName, code: iconName } =
       resource.provider
+
+    // For source provider credentials, append authentication method
+    const isSourceProvider =
+      'provider_type' in resource &&
+      resource.provider_type === 'source_provider'
+    const hasAuthType =
+      'provider_auth_type_human_readable' in resource &&
+      resource.provider_auth_type_human_readable
+
+    const displayValue =
+      isSourceProvider && hasAuthType
+        ? `${providerName} ${resource.provider_auth_type_human_readable}`
+        : providerName
+
     return (
-      <CellWrapper value={providerName}>{iconLoader(iconName)}</CellWrapper>
+      <CellWrapper value={displayValue}>{iconLoader(iconName)}</CellWrapper>
     )
   }
 
