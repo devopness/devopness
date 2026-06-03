@@ -1,16 +1,31 @@
 import React, { useState } from 'react'
-import { Input } from '@devopness/ui-react'
+import {
+  getColor,
+  Input,
+  Review,
+  ToggleContentButton,
+} from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import { Label, Text, TextArea } from 'src/components/Forms'
-import {
-  ToggleContentButton,
-  WarningShowHiddenContent,
-} from 'src/components/ToggleContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import type { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 import { isDefined } from 'src/utils/type-guards'
+
+function WarningShowHiddenContent() {
+  return (
+    <div style={{ paddingBottom: '0.625rem' }}>
+      <Review
+        icon="cloudWarning"
+        iconColor={getColor('amber.500')}
+        backgroundColor={getColor('amber.150')}
+        prefix="WARNING:"
+        content="You're now revealing values that may contain secret data!"
+      />
+    </div>
+  )
+}
 
 type MutateStepFormData = {
   key: string
@@ -92,6 +107,7 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         <ConditionalComponent condition={isDefined(file)}>
           <ToggleContentButton
             showContent={showFileContent}
+            style={{ padding: '0 8px' }}
             onClick={() => {
               setShowFileContent((oldIsFileContentVisible) => {
                 const isFileContentVisible = !oldIsFileContentVisible

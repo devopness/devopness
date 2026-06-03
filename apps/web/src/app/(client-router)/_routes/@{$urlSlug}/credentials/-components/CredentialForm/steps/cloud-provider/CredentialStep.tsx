@@ -1,12 +1,11 @@
 import path from 'path'
 import { useMemo, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input } from '@devopness/ui-react'
+import { Input, ToggleContentButton } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from 'src/components/NavigationLink'
-import { ToggleContentButton } from 'src/components/ToggleContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -178,6 +177,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
             setShowSettingsEditWarningMessage((previousValue) => !previousValue)
           }}
           style={{
+            padding: '0 8px',
             paddingTop: '1rem',
           }}
         />

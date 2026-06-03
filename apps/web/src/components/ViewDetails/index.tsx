@@ -1,9 +1,8 @@
 import React from 'react'
-import { CopyToClipboard, Tooltip } from '@devopness/ui-react'
+import { CopyToClipboard, ToggleContent, Tooltip } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import uniqueId from 'lodash/uniqueId'
 import NavigationLink from 'src/components/NavigationLink'
-import { ToggleContent } from 'src/components/ToggleContent'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import type { IconType as Icon } from 'src/helpers/iconLoader'
@@ -140,6 +139,9 @@ function DetailsContent({
             style: {
               width: '100%',
             },
+          }}
+          buttonProps={{
+            style: { padding: '0 8px' },
           }}
         >
           {isDefined(url) ? (
