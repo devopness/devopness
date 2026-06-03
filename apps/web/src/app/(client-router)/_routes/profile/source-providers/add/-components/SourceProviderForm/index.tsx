@@ -18,7 +18,6 @@ type CallbackError =
   | 'missing_state'
   | 'invalid_state'
   | 'missing_required_params'
-  | 'missing_name'
   | 'provider_error'
   | 'request_failed'
   | 'credential_not_found'
@@ -41,11 +40,6 @@ const ERROR_MESSAGES: Record<
     title: 'Connection incomplete',
     description:
       'Some required information is missing. Please try again from the Credentials page.',
-  },
-  missing_name: {
-    title: 'Credential name required',
-    description:
-      'A name is required for your credential. Please try again from the Credentials page.',
   },
   provider_error: {
     title: 'Authorization cancelled or failed',
@@ -148,12 +142,6 @@ function SourceProviderForm() {
 
     setState(decodedState)
 
-    // Validate required fields in state
-    if (!decodedState.name) {
-      setError('missing_name')
-      return
-    }
-
     // Extract provider-specific query parameters
     const { valid, params, missing } = extractProviderQueryParams(
       query,
@@ -191,7 +179,7 @@ function SourceProviderForm() {
       {
         organizationId: state.organization_id,
         provider_code: state.provider as SdkModels.ProviderCode,
-        name: state.name!,
+        name: 'auto-generated-by-api',
         provider_type: SdkModels.ProviderType.SourceProvider,
         active: true,
         settings: {
@@ -251,7 +239,7 @@ function SourceProviderForm() {
     updateCredential(
       {
         id: credentialId,
-        name: state.name!,
+        name: 'auto-generated-by-api',
         settings: {
           credential: credentialSettings,
         },

@@ -328,7 +328,6 @@ function CredentialForm({
       validateFields:
         resolvedIsSourceCredential && resolvedIsSourceProviderWithAuthMethods
           ? [
-              'name',
               'auth_method',
             ]
           : [
@@ -383,11 +382,6 @@ function CredentialForm({
     const providerType = provider_type ?? credential?.provider_type
 
     if (providerType === 'source_provider') {
-      if (!isDefined(name)) {
-        // Credential name is required for source provider flow
-        return
-      }
-
       // Fetch credential settings to get auth methods and connect_url
       const credentialSettings = await fetchCredentialSettings([
         organizationId,
@@ -417,7 +411,6 @@ function CredentialForm({
         provider: providerCode,
         auth_type: selectedMethod.auth_type,
         organization_id: organizationId,
-        name: name,
         mode: mode,
         ...(mode === 'edit' && credentialId && { credential_id: credentialId }),
         ...(returnTo && { return_to: returnTo }),

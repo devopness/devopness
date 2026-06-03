@@ -79,7 +79,7 @@ describe('SourceProviderForm - Generic OAuth Callback Handler', () => {
           expect.objectContaining({
             organizationId: 'org_123',
             provider_code: 'github',
-            name: 'My GitHub',
+            name: 'auto-generated-by-api',
             provider_type: 'source_provider',
             active: true,
             settings: {
@@ -131,7 +131,7 @@ describe('SourceProviderForm - Generic OAuth Callback Handler', () => {
           expect.objectContaining({
             organizationId: 'org_123',
             provider_code: 'github',
-            name: 'My GitHub App',
+            name: 'auto-generated-by-api',
             provider_type: 'source_provider',
             active: true,
             settings: {
@@ -220,7 +220,7 @@ describe('SourceProviderForm - Generic OAuth Callback Handler', () => {
           expect.objectContaining({
             organizationId: 'org_123',
             provider_code: 'gitlab',
-            name: 'My GitLab',
+            name: 'auto-generated-by-api',
             provider_type: 'source_provider',
             active: true,
             settings: {
@@ -285,34 +285,6 @@ describe('SourceProviderForm - Generic OAuth Callback Handler', () => {
 
       await waitFor(() => {
         expect(getByText('Connection incomplete')).toBeInTheDocument()
-      })
-    })
-
-    it('should show error when credential name is missing', async () => {
-      const state = btoa(
-        JSON.stringify({
-          provider: 'github',
-          auth_type: 'oauth',
-          organization_id: 'org_123',
-          // name is missing
-          mode: 'add',
-          provider_config: [
-            {
-              field: 'callback_code',
-              query_string: 'code',
-              required: true,
-              type: 'string',
-            },
-          ],
-        })
-      )
-
-      mockSearch = `?state=${state}&code=abc123`
-
-      const { getByText } = render(<SourceProviderForm />)
-
-      await waitFor(() => {
-        expect(getByText('Credential name required')).toBeInTheDocument()
       })
     })
 

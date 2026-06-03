@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components'
 
 const ellipsisStyle = css`
   text-overflow: ellipsis;
-  max-width: calc(100% - 16px);
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
 `

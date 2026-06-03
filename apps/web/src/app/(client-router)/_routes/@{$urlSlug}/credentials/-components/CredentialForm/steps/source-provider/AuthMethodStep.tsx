@@ -71,24 +71,6 @@ function AuthMethodStep({
     currentAuthMethodValue,
   ])
 
-  /**
-   * Default name for new credentials using the format:
-   * {provider}-YYYY-MM-DD-HH-mm (e.g. github-2024-03-20-13-21)
-   *
-   * Updates whenever provider changes to help users maintain consistent naming
-   * across different source providers.
-   */
-  const defaultCredentialName = useMemo(() => {
-    const timestamp = new Date()
-      .toISOString()
-      .slice(0, 16)
-      .replace('T', '-')
-      .replace(':', '-')
-    return `${providerCode}-${timestamp}`
-  }, [
-    providerCode,
-  ])
-
   return (
     <>
       <Text
@@ -128,24 +110,6 @@ function AuthMethodStep({
           required: true,
         }}
         defaultValue={defaultAuthMethod}
-      />
-
-      {/* Stable key prevents React from unmounting input when neighboring fields update */}
-      <Input
-        labelProps={{
-          value: 'Name',
-          helpValue: 'A name to easily identify your credential',
-        }}
-        key={credentialName ? `edit-${credentialName}` : defaultCredentialName}
-        name="name"
-        type="text"
-        autoComplete="off"
-        ref={register({
-          required: true,
-        })}
-        error={errors?.name}
-        defaultValue={credentialName ?? defaultCredentialName}
-        disabled={mode === 'edit'}
       />
     </>
   )
