@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { PageLoader } from '@devopness/ui-react'
+import { ErrorBanner, PageLoader } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { ErrorBanner } from 'src/components/ErrorBanner'
 import { getAssetURLFor } from 'src/helpers/assets'
 import { useCredential } from 'src/services/hooks/credentials'
 import {

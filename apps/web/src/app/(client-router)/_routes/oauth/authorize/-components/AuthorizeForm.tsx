@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import { ErrorBanner } from '@devopness/ui-react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { ErrorBanner } from 'src/components/ErrorBanner'
 import { Container, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useAuth } from 'src/services/clerk/auth'
