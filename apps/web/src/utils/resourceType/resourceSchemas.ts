@@ -102,6 +102,11 @@ const RESOURCE_SCHEMAS = {
       header: 'provider type',
       label: 'Provider Type',
     },
+    {
+      name: 'connection_type',
+      header: 'connection type',
+      label: 'Connection Type',
+    },
   ],
   applications: [
     {

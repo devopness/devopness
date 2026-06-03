@@ -116,6 +116,7 @@ function CredentialDetails({
           resourceDataToDetails.name(credential),
           resourceDataToDetails.provider_name_human_readable(credential),
           resourceDataToDetails.provider_type_human_readable(credential),
+          resourceDataToDetails.connection_type(credential),
         ],
       },
       {

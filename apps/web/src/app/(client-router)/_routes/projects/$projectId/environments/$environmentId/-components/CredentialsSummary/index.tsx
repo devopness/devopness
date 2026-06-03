@@ -62,6 +62,10 @@ export function CredentialsSummary({
         const providerTypeDetails =
           resourceDataToDetails.provider_type_human_readable(credential as any)
 
+        const connectionTypeDetails = resourceDataToDetails.connection_type(
+          credential as any
+        )
+
         const formattedName = (
           <CellWrapper
             icon={resourceTypeToIcon.credential}
@@ -91,6 +95,7 @@ export function CredentialsSummary({
           name: formattedName,
           provider: formattedProvider,
           providerType: providerTypeDetails.value,
+          connectionType: connectionTypeDetails.value,
         }
       }) ?? [],
     [
@@ -112,6 +117,10 @@ export function CredentialsSummary({
       {
         name: 'providerType',
         header: 'Provider Type',
+      },
+      {
+        name: 'connectionType',
+        header: 'Connection Type',
       },
     ],
     []

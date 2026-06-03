@@ -91,6 +91,10 @@ export function useCredentialSummary({
         namePlain: plainResourceName,
         cardHeaderLabel: 'NAME',
         provider_name_human_readable: ResourceProvider(fields),
+        connection_type:
+          'provider_auth_type_human_readable' in fields
+            ? fields.provider_auth_type_human_readable
+            : undefined,
         actions: (
           <ActionsContainer>
             <Button
