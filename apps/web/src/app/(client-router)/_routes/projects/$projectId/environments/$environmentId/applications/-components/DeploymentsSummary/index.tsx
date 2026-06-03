@@ -2,13 +2,12 @@ import path from 'path'
 import { Fragment, useMemo, useState } from 'react'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, Tooltip } from '@devopness/ui-react'
+import { Button, TimerCounter, Tooltip } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import type { CellProps, Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
-import TimerCounter from 'src/components/TimerCounter'
 import { DetailsContent } from 'src/components/ViewDetails'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -18,7 +17,7 @@ import usePagination from 'src/hooks/usePagination'
 import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
 import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
-import { formatDateTime } from 'src/utils/timeFormatters'
+import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 
 const EMPTY_APPLICATIONS = getImageAssetURLFor('applications_module.svg')
 
@@ -86,8 +85,10 @@ function DeploymentsSummary() {
         key={deploy.id}
         timerStartDate={deploy.started_at}
         timerFinalDate={deploy.completed_at}
-        resetTimer={resetTimer}
-        stopTimer={stopTimer}
+        shouldResetTimer={resetTimer}
+        shouldStopTimer={stopTimer}
+        formatDurationTime={formatDurationTime}
+        formatDateTime={formatDateTime}
       />
     )
   }

@@ -1,13 +1,12 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, Tooltip } from '@devopness/ui-react'
+import { Button, TimerCounter, Tooltip } from '@devopness/ui-react'
 import type { Column, Row, RowOriginalProps } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import Status from 'src/components/Status'
 import Table from 'src/components/Table'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import TimerCounter from 'src/components/TimerCounter'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import {
@@ -25,6 +24,7 @@ import { isActionStatusFinished } from 'src/utils/isActionStatusFinished'
 import { joinPaths } from 'src/utils/joinPaths'
 import LoggerUtils from 'src/utils/LoggerUtils'
 import { shouldExpandLogsByDefault } from 'src/utils/shouldExpandActionLogsByDefault'
+import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 import ProgressViewerDrawer from './ProgressViewerDrawer'
@@ -213,9 +213,11 @@ function Timer(
       key={`timer${actionStep.id}`}
       timerStartDate={actionStep.started_at}
       timerFinalDate={actionStep.completed_at}
-      resetTimer={resetTimer}
-      stopTimer={stopTimer}
-      startTimer={startTimer}
+      shouldResetTimer={resetTimer}
+      shouldStopTimer={stopTimer}
+      shouldStartTimer={startTimer}
+      formatDurationTime={formatDurationTime}
+      formatDateTime={formatDateTime}
     />
   )
 }
