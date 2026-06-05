@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { PermissionCheckboxChip } from '@devopness/ui-react'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import UnfoldLessIcon from '@mui/icons-material/UnfoldLess'
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore'
@@ -7,7 +8,6 @@ import isEmpty from 'lodash/isEmpty'
 import type { NestedValue } from 'react-hook-form'
 import { useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
-import { PermissionCheckboxChip } from 'src/components/PermissionCheckboxChip'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import {
   clearNestedPermissionError,
