@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { Radio } from '@devopness/ui-react'
+import { Controller, useFormContext } from 'react-hook-form'
 import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
-import { Radio } from 'src/components/Radio'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 
@@ -16,7 +16,7 @@ function DiskVolumesStep({
   cspName,
   canKeepPersistentDisks,
 }: DiskVolumesStepProps) {
-  const { control, watch, setValue } = useFormContext()
+  const { control, errors, watch, setValue } = useFormContext()
   const isNoSelected = watch('deletePersistentDisks') === 'no'
 
   useEffect(() => {
@@ -35,25 +35,35 @@ function DiskVolumesStep({
       />
 
       <Container>
-        <Radio.Root
-          label="Delete persistent disks after deleting server?"
+        <Controller
+          control={control}
+          name="deletePersistentDisks"
           rules={{
             required: true,
           }}
-          name="deletePersistentDisks"
-          control={control}
-        >
-          <Radio.Item
-            label={`No. Keep persistent disks. I am aware this will incur extra costs on my ${cspName} account.`}
-            value="no"
-            disabled={!canKeepPersistentDisks}
-          />
-          <Radio.Item
-            label="Yes. Delete this server and its persistent disks, losing all data in the server."
-            value="yes"
-            disabled={!canKeepPersistentDisks}
-          />
-        </Radio.Root>
+          render={({ name, value, onChange }) => (
+            <Radio.Root
+              label="Delete persistent disks after deleting server?"
+              name={name}
+              value={value}
+              onChange={onChange}
+              error={
+                errors?.deletePersistentDisks?.message as string | undefined
+              }
+            >
+              <Radio.Item
+                label={`No. Keep persistent disks. I am aware this will incur extra costs on my ${cspName} account.`}
+                value="no"
+                disabled={!canKeepPersistentDisks}
+              />
+              <Radio.Item
+                label="Yes. Delete this server and its persistent disks, losing all data in the server."
+                value="yes"
+                disabled={!canKeepPersistentDisks}
+              />
+            </Radio.Root>
+          )}
+        />
       </Container>
 
       <ConditionalComponent condition={isNoSelected}>
