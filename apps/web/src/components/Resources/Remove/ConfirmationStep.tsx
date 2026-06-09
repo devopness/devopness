@@ -1,6 +1,5 @@
 import { CheckBox, FlexContainer, Input, Label } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Paragraph } from 'src/components/FormCheckbox/style'
 import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { ResourceLinksTable } from 'src/components/ResourcesSummary/linksTable'
@@ -8,6 +7,8 @@ import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
+
+import { AcknowledgmentText } from './ConfirmationStep.styled'
 
 const resourceNameErrorMsg = 'The typed name must match the resource name'
 const resourceNameInputKey = 'resourceName'
@@ -212,11 +213,11 @@ function ConfirmationStep({
                   />
                 )}
               />
-              <Paragraph color="black">
+              <AcknowledgmentText>
                 I acknowledge potential post-deletion financial implications for
                 this <strong>{cspName}</strong> server's account related to disk
                 volumes maintenance.
-              </Paragraph>
+              </AcknowledgmentText>
             </FlexContainer>
           </ConditionalComponent>
         </div>
