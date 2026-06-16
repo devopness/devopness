@@ -130,14 +130,15 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
       staticCredentialData,
     ]
   )
-  const { data: credentials } = useCredentialEnvironmentLink({
-    environmentId:
-      isDefined(credential_provider) && !isDefined(credential)
-        ? int(environmentId)
-        : undefined,
-    type: 'cloud_provider',
-    provider: credential_provider?.value,
-  })
+  const { data: credentials, isValidating: isValidatingCredentials } =
+    useCredentialEnvironmentLink({
+      environmentId:
+        isDefined(credential_provider) && !isDefined(credential)
+          ? int(environmentId)
+          : undefined,
+      type: 'cloud_provider',
+      provider: credential_provider?.value,
+    })
 
   const credentialOptions = useMemo(() => {
     const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
@@ -204,6 +205,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
     shouldEnableCredentialInput &&
     credential_provider?.value !==
       SdkModels.StaticCloudProviderCode.SelfHosted &&
+    !isValidatingCredentials &&
     credentials.length === 0
   const shouldDisableCredentialSelector =
     !shouldEnableCredentialInput || shouldShowNoLinkedCredentialBanner

@@ -106,20 +106,21 @@ function RepositoryStep({
       shouldFetch: !isSourceProviderFieldReadOnly,
     })
 
-  const { data: credentials } = useCredentialEnvironmentLink({
-    environmentId: isDefined(formValues.credential_provider)
-      ? environmentId
-      : undefined,
-    type: 'source_provider',
-    provider: formValues.credential_provider?.value,
-    options: {
-      onError: (error) => {
-        setError('credential_provider', {
-          message: error.message,
-        })
+  const { data: credentials, isValidating: isValidatingCredentials } =
+    useCredentialEnvironmentLink({
+      environmentId: isDefined(formValues.credential_provider)
+        ? environmentId
+        : undefined,
+      type: 'source_provider',
+      provider: formValues.credential_provider?.value,
+      options: {
+        onError: (error) => {
+          setError('credential_provider', {
+            message: error.message,
+          })
+        },
       },
-    },
-  })
+    })
 
   const {
     formState,
@@ -137,6 +138,7 @@ function RepositoryStep({
   const {
     data: currentSourceProviderRepositories,
     isLoading: isLoadingRepositories,
+    isValidating,
   } = useRepositoriesByCredential({
     credentialId:
       isDefined(formValues.credential_id) &&
@@ -279,7 +281,9 @@ function RepositoryStep({
 
   const isLoading = isLoadingUserSourceProviders || isLoadingCredential
   const shouldShowNoLinkedCredentialBanner =
-    isDefined(formValues.credential_provider) && credentials.length === 0
+    isDefined(formValues.credential_provider) &&
+    !isValidatingCredentials &&
+    credentials.length === 0
   const shouldDisableCredentialSelector =
     isSourceProviderFieldReadOnly ||
     !isDefined(formValues.credential_provider) ||
@@ -298,7 +302,6 @@ function RepositoryStep({
           is hosted and give your ${label.application} an unique name.
         `}
       />
-
       <ConditionalComponent condition={showSourceProviderEditWarningMessage}>
         <div
           style={{
@@ -320,7 +323,6 @@ function RepositoryStep({
           />
         </div>
       </ConditionalComponent>
-
       <Label
         key="credential_provider_label"
         value={label.sourceProvider}
@@ -381,7 +383,6 @@ function RepositoryStep({
           </Button>
         </ConditionalComponent>
       </div>
-
       <Label
         key="credential_label"
         value={label.credential}
@@ -457,7 +458,11 @@ function RepositoryStep({
         providerCode={formValues.credential_provider?.value}
         providerName={formValues.credential_provider?.label}
         resourceType="application"
-        shouldShow={shouldShowNoLinkedCredentialBanner}
+        shouldShow={
+          !isValidating &&
+          !repositories.length &&
+          shouldShowNoLinkedCredentialBanner
+        }
       />
 
       <Label
@@ -563,7 +568,6 @@ function RepositoryStep({
           </Button>
         </ConditionalComponent>
       </div>
-
       <Label
         key="name_label"
         value="Name"

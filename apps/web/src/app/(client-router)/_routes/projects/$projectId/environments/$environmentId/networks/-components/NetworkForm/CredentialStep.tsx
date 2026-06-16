@@ -95,13 +95,16 @@ function CredentialStep({
     ]
   )
 
-  const { data: credentials } = useCredentialEnvironmentLink({
-    environmentId: environmentId,
-    type: 'cloud_provider',
-    provider: credentialProvider?.value,
-  })
+  const { data: credentials, isValidating: isValidatingCredentials } =
+    useCredentialEnvironmentLink({
+      environmentId: environmentId,
+      type: 'cloud_provider',
+      provider: credentialProvider?.value,
+    })
   const shouldShowNoLinkedCredentialBanner =
-    isCredentialProviderSelected && credentials.length === 0
+    isCredentialProviderSelected &&
+    !isValidatingCredentials &&
+    credentials.length === 0
   const shouldDisableCredentialSelector =
     !shouldEnableCredentialSelect || shouldShowNoLinkedCredentialBanner
 
