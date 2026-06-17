@@ -1,4 +1,4 @@
-import { Button } from '@devopness/ui-react'
+import { Button, Tooltip } from '@devopness/ui-react'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import iconLoader from 'src/helpers/iconLoader'
 
@@ -53,13 +53,18 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
             {iconLoader(iconName, 14)}
           </ContentBadge>
         )}
-        <HeaderTitle
-          style={{
-            color: validatedColor,
-          }}
+        <Tooltip
+          title={label}
+          enableOnlyWithEllipsisPoints
         >
-          {label}
-        </HeaderTitle>
+          <HeaderTitle
+            style={{
+              color: validatedColor,
+            }}
+          >
+            {label}
+          </HeaderTitle>
+        </Tooltip>
       </ContainerTitle>
       <Avatar />
     </Container>

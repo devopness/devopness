@@ -15,6 +15,7 @@ import SWRConfigProvider from 'src/providers/swrConfig.provider'
 import { BannerNotFoundContent } from 'src/router/templates/BannerNotFound'
 import PrivatePage from 'src/router/templates/PrivatePage'
 import { useAuth } from 'src/services/clerk/auth'
+import { useOrganizations } from 'src/services/hooks/organizations'
 
 // Default private landing route used after sign-in and root redirect.
 const LANDING_PAGE_LOGGED_IN_USER = import.meta.env
@@ -62,6 +63,49 @@ export const Route = createRootRoute({
   notFoundComponent: () => <BannerNotFoundContent />,
 })
 
+function RootRedirect() {
+  const { isLoaded, isLogged } = useAuth()
+  const { data: organizations, isLoading: isLoadingOrganizations } =
+    useOrganizations({
+      page: 1,
+      perPage: 1,
+      shouldFetch: isLoaded && isLogged,
+    })
+  const firstOrganizationSlug = organizations[0]?.url_slug
+
+  if (!isLoaded) {
+    return <LoadStarship isFullContainer />
+  }
+
+  if (!isLogged) {
+    return (
+      <Navigate
+        to="/signin"
+        replace
+      />
+    )
+  }
+
+  // Wait for organizations before choosing redirect target; otherwise we fall
+  // through to /organizations while data is still loading.
+  if (isLoadingOrganizations) {
+    return <LoadStarship isFullContainer />
+  }
+
+  // Business rule: if user has organizations, send root traffic to the first
+  // organization context. Fallback keeps legacy behavior when none exist yet.
+  const targetRoute = firstOrganizationSlug
+    ? (`/@${firstOrganizationSlug}` as const)
+    : LANDING_PAGE_LOGGED_IN_USER
+
+  return (
+    <Navigate
+      to={targetRoute}
+      replace
+    />
+  )
+}
+
 function RootComponent() {
   const matches = useMatches()
   const pathname = useLocation().pathname
@@ -108,11 +152,12 @@ function RootComponent() {
 
   // Route-level redirect: users landing on '/' are sent to the authenticated home.
   if (pathname === '/') {
+    // RootRedirect fetches organizations via SWR; wrap in SWRConfigProvider so
+    // auth middleware attaches the Clerk token before the API call.
     return (
-      <Navigate
-        to={LANDING_PAGE_LOGGED_IN_USER}
-        replace
-      />
+      <SWRConfigProvider>
+        <RootRedirect />
+      </SWRConfigProvider>
     )
   }
 

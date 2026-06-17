@@ -147,7 +147,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
           {
             label: 'Projects',
             list: [],
@@ -161,6 +160,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
             list: [],
           },
         ],
+        submenu: {
+          add: true,
+        },
       },
     }),
   },
@@ -204,13 +206,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
-          {
-            label: projectName || 'Project',
-            list: [],
-            badge: getIconBadge('project'),
-            onClick: () => navigate({ to: `/projects/${projectId}` }),
-          },
+          ...data.sharedBreadcrumbs,
           {
             label: 'Teams',
             badge: getIconBadge('team'),
@@ -244,13 +240,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
-          {
-            label: projectName || 'Project',
-            list: [],
-            badge: getIconBadge('project'),
-            onClick: () => navigate({ to: `/projects/${projectId}` }),
-          },
+          ...data.sharedBreadcrumbs,
           {
             label: 'Teams',
             badge: getIconBadge('team'),

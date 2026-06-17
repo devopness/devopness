@@ -14,10 +14,15 @@ export const Container = styled.div`
   grid-template-areas: 'navigate buttons';
   align-items: center;
   justify-content: space-between;
-  width: 100vw;
+  width: 100%;
   min-height: 42px;
   padding: 0 30px;
   box-sizing: border-box;
+  border-bottom: 1px solid ${getColor('slate.300')};
+
+  @media (max-width: 599px) {
+    border-top: 1px solid ${getColor('slate.300')};
+  }
 
   @media (max-width: 768px) {
     display: flex;

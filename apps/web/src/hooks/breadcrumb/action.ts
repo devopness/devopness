@@ -133,7 +133,6 @@ function generateActionBreadcrumbs(
   // Project-level actions
   if (context === 'project') {
     return [
-      organizationBreadcrumb,
       projectBreadcrumb,
       resourceBreadcrumb,
     ]
@@ -142,7 +141,6 @@ function generateActionBreadcrumbs(
   // Environment-level actions (full hierarchy)
   if (context === 'environment') {
     return [
-      organizationBreadcrumb,
       projectBreadcrumb,
       environmentBreadcrumb,
       resourceBreadcrumb,

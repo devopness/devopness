@@ -29,6 +29,10 @@ interface CrumbProps {
    */
   index: number
   /**
+   * First visible crumb when the Devopness logo crumb is hidden
+   */
+  isLeadingWithoutLogo?: boolean
+  /**
    * Current crumb data, includes label, icon, list, etc
    */
   crumbValue: RenderedCrumbProps
@@ -36,7 +40,12 @@ interface CrumbProps {
 
 const DROPDOWN_ICON_SIZE = 24
 
-function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
+function CrumbContent({
+  totalCrumbs,
+  index,
+  isLeadingWithoutLogo = false,
+  crumbValue,
+}: CrumbProps) {
   const [
     crumb,
     setCrumb,
@@ -162,6 +171,7 @@ function CrumbContent({ totalCrumbs, index, crumbValue }: CrumbProps) {
     <Container
       $last={totalCrumbs === index + 1 && isPresent}
       $zIndex={crumbValue.zIndex}
+      $isLeadingWithoutLogo={isLeadingWithoutLogo}
       id="container-crumb"
       className="container-crumb"
       as={motion.article}

@@ -73,12 +73,6 @@ export const NavigateText = styled.span<NavigateTextProps>`
   &:hover {
     color: ${getColor('blue.950')};
   }
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-    word-break: break-word;
-    white-space: normal;
-  }
 `
 
 export const NavigateIcon = styled.div`

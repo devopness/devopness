@@ -6,6 +6,7 @@ interface StyledProps {
   // transient prop to avoid forwarding to DOM
   $zIndex?: number
   $last?: boolean
+  $isLeadingWithoutLogo?: boolean
 }
 
 interface NodeContentProps {
@@ -29,7 +30,8 @@ export const Container = styled.div<StyledProps>`
   z-index: ${(props) => props.$zIndex};
   position: relative;
   cursor: pointer;
-  margin-left: -32px;
+  margin-left: ${({ $isLeadingWithoutLogo }) =>
+    $isLeadingWithoutLogo ? 0 : '-32px'};
 
   &:hover {
     &:after {
@@ -108,6 +110,10 @@ export const Text = styled.span`
   font-size: 14px;
   line-height: normal;
   user-select: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `
 
 export const ContentIconArrow = styled.span<ContentIconArrowProps>`

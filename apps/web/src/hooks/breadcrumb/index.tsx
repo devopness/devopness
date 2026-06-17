@@ -417,6 +417,10 @@ function getSharedBreadcrumbs({
   ].filter(isDefined)
 }
 
+function isProjectDepthRoute(pathname: string) {
+  return /^\/projects\/[0-9]+/.test(pathname)
+}
+
 function getStaticData({
   resourceTypePlural,
   organization,
@@ -443,15 +447,18 @@ function getStaticData({
     navigate,
     pathname
   )
-  const sharedBreadcrumbs = [
-    profileBreadcrumb,
-    ...getSharedBreadcrumbs({
-      project,
-      environment,
-      isProjectOwner,
-      navigate,
-    }),
-  ]
+  const projectDepthBreadcrumbs = getSharedBreadcrumbs({
+    project,
+    environment,
+    isProjectOwner,
+    navigate,
+  })
+  const sharedBreadcrumbs = isProjectDepthRoute(pathname ?? '')
+    ? projectDepthBreadcrumbs
+    : [
+        profileBreadcrumb,
+        ...projectDepthBreadcrumbs,
+      ]
 
   const organizationBreadcrumb: BreadCrumbOption[] = [
     {

@@ -10,7 +10,9 @@ export const Container = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 16px 0 16px;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 16px 0 44px;
 
   @media (min-width: 600px) {
     display: none;
@@ -22,21 +24,26 @@ export const ContainerTitle = styled.div`
   gap: 8px;
   justify-content: center;
   align-items: center;
-  max-width: 80%;
+  flex: 1;
+  min-width: 0;
 `
 
 export const HeaderTitle = styled.h2`
   font-family: ${getFont('roboto')};
   font-size: 24px;
   font-weight: 500;
-  word-break: break-word;
-  max-width: 100%;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `
 
 export const ContentBadge = styled.span<ContentBadgeProps>`
   ${({ $badgeBgColor, $badgeColor }) => css`
     grid-area: badge;
     display: flex;
+    flex-shrink: 0;
     justify-content: center;
     align-items: center;
     width: 24px;

@@ -120,6 +120,23 @@ type ActionEventParams = {
   'Server Connect Successful': {
     id: string | number | undefined
   }
+  'Sidebar Toggled': {
+    collapsed: boolean
+    trigger: 'button' | 'keyboard'
+    width?: number
+  }
+  'Sidebar Resized': {
+    width: number
+  }
+  'Organization Switched': {
+    from_slug: string
+    to_slug: string
+    source: 'sidebar'
+  }
+  'Sidebar Nav Clicked': {
+    item: 'home' | 'projects' | 'credentials' | 'teams' | 'roles'
+    organization_slug: string
+  }
 }
 
 class Analytics {

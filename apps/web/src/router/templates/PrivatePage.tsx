@@ -3,8 +3,14 @@ import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
 import { Button, LoadStarship } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { ErrorBoundary } from 'react-error-boundary'
+import AppSidebar from 'src/components/AppSidebar'
+import {
+  MobileSidebarDrawer,
+  SidebarMobileMenuButton,
+} from 'src/components/AppSidebar/MobileSidebarDrawer'
+import SidebarBrandToggle from 'src/components/AppSidebar/SidebarBrandToggle'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import { useHelpCenter } from 'src/components/HelpCenter'
@@ -13,6 +19,7 @@ import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
+import { SidebarProvider, useSidebar } from 'src/context/sidebar.context'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -27,6 +34,7 @@ import useIsOrganizationOwner from 'src/hooks/useIsOrganizationOwner'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
+import shouldHideSubmenuNavigateCrumbs from 'src/router/templates/shouldHideSubmenuNavigateCrumbs'
 import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
 import int from 'src/utils/int'
@@ -42,11 +50,15 @@ import { BannerServerError } from './BannerServerError'
 import { BannerServiceUnavailable } from './BannerServiceUnavailable'
 import { BannerUpgradePlan } from './BannerUpgradePlan'
 import {
+  AppTopBar,
+  AppTopBarBrandSlot,
+  AppTopBarNavSlot,
   AvatarContainer,
   Footer,
   GridPrivatePages,
   Img,
   Nav,
+  NavContent,
   PageContainer,
 } from './styled'
 
@@ -107,6 +119,17 @@ function checkPermission({
 }
 
 function PrivatePage({ children }: PropsWithChildren) {
+  return (
+    <SidebarProvider>
+      <PrivatePageContent>{children}</PrivatePageContent>
+    </SidebarProvider>
+  )
+}
+
+function PrivatePageContent({ children }: PropsWithChildren) {
+  const { isCollapsed, isDesktop, isResizing, sidebarWidth } = useSidebar()
+  const { pathname } = useLocation()
+  const isOrgScopedRoute = /^\/@[^/]+/.test(pathname)
   const navigate = useNavigate()
   const tanstackParams = useParams({ strict: false })
   const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
@@ -195,6 +218,25 @@ function PrivatePage({ children }: PropsWithChildren) {
   const is503BannerVisible = currentBreadcrumb.meta.breadcrumbs.some(
     (crumb) => crumb.label === 'Service unavailable'
   )
+  const breadcrumbCrumbs = currentBreadcrumb.meta.breadcrumbs
+  const showBreadcrumbBar = !isOrgScopedRoute || breadcrumbCrumbs.length > 0
+  const headerCrumb =
+    breadcrumbCrumbs[breadcrumbCrumbs.length - 1] ??
+    currentBreadcrumb.meta.subcrumbs[
+      currentBreadcrumb.meta.subcrumbs.length - 1
+    ]
+  const hideSubmenuNavigateCrumbs = shouldHideSubmenuNavigateCrumbs(
+    pathname,
+    isDesktop,
+    breadcrumbCrumbs.length,
+    currentBreadcrumb.meta.subcrumbs
+  )
+  const submenuNavigateCrumbs = hideSubmenuNavigateCrumbs
+    ? []
+    : currentBreadcrumb.meta.subcrumbs
+  const breadcrumbBackgroundColor =
+    currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
+  const showDesktopTopBar = isDesktop
   const {
     edit: enableEdit,
     remove: enableRemove,
@@ -247,188 +289,228 @@ function PrivatePage({ children }: PropsWithChildren) {
   }, [])
 
   return (
-    <GridPrivatePages>
-      <Nav>
-        <BreadCrumbs
-          isLoading={isLoading}
-          backgroundColor={
-            currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
-          }
-          navigateCrumbs={currentBreadcrumb.meta.breadcrumbs}
-          animationHideAndResizeImage={
-            currentBreadcrumb.meta.breadcrumbs.length > 1
-          }
-          theme={ImageThemes.Purple}
-          imageOnClick={() => {
-            navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
-          }}
-        />
-        <AvatarContainer>
-          <Avatar />
-        </AvatarContainer>
-        <Header
-          currentCrumb={
-            currentBreadcrumb.meta.breadcrumbs[
-              currentBreadcrumb.meta.breadcrumbs.length - 1
-            ]
-          }
-          colorTheme={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
-        />
-        {!is503BannerVisible && (
-          <Submenu
-            usingLegacyWebapp
-            navigateCrumbs={currentBreadcrumb.meta.subcrumbs}
-            navigateButtons={currentBreadcrumb.meta.submenuButtons}
-            deploy={{
-              enable: isDefined(submenuButtons.deploy) ? true : undefined,
-              errors:
-                submenuButtons.deploy === false
-                  ? {
-                      message: `This ${lastSegmentResourceTypeHumanReadable} cannot be deployed`,
-                    }
-                  : undefined,
-            }}
-            actions={{
-              enable: isDefined(submenuButtons.actions),
-              operations: isDefined(resourceId)
-                ? supportedOperations.map(
-                    ({ operation, operation_human_readable: label }) => ({
-                      label,
-                      name: operation?.replaceAll('_', '-') ?? '',
-                    })
-                  )
-                : undefined,
-              errors:
-                submenuButtons.actions === false
-                  ? {
-                      message: `This ${lastSegmentResourceTypeHumanReadable} has no actions`,
-                    }
-                  : undefined,
-            }}
-            add={{
-              enable: !!submenuButtons.add,
-              resourceTypeHumanReadable: lastSegmentResourceTypeHumanReadable,
-              errors: checkPermission({
-                resourceTypePlural,
-                operation: 'create',
-                isProjectOwner: isOwner ?? false,
-                isUserAllowedTo,
-              }),
-            }}
-            settings={
-              isDefined(submenuButtons.settings)
-                ? {
-                    ...submenuButtons.settings,
-                    errors:
-                      submenuButtons.settings === false
-                        ? {
-                            message: `This ${lastSegmentResourceTypeHumanReadable} has no settings`,
-                          }
-                        : undefined,
-                  }
-                : undefined
-            }
-            edit={{
-              enable: isDefined(enableEdit) ? true : undefined,
-              errors:
-                enableEdit === false
-                  ? {
-                      message: `This ${lastSegmentResourceTypeHumanReadable} cannot be edited`,
-                    }
-                  : checkPermission({
-                      resourceTypePlural,
-                      operation: 'update',
-                      isProjectOwner: isOwner ?? false,
-                      isUserAllowedTo,
-                    }),
-            }}
-            remove={{
-              enable: isDefined(enableRemove) ? true : undefined,
-              errors:
-                enableRemove === false
-                  ? {
-                      message: `This ${lastSegmentResourceTypeHumanReadable} cannot be removed`,
-                    }
-                  : checkPermission({
-                      resourceTypePlural,
-                      operation: 'delete',
-                      isProjectOwner: isOwner ?? false,
-                      isUserAllowedTo,
-                    }),
-            }}
-            revoke={{
-              enable: isDefined(enableRevoke) ? true : undefined,
-              errors:
-                enableRevoke === false
-                  ? {
-                      message: `This ${lastSegmentResourceTypeHumanReadable} cannot be revoked`,
-                    }
-                  : checkPermission({
-                      resourceTypePlural,
-                      operation: 'delete',
-                      isProjectOwner: isOwner ?? false,
-                      isUserAllowedTo,
-                    }),
-            }}
-            navigateUrl={(action) => {
-              const isParentResourceAction = !(
-                [
-                  'add',
-                  'archive',
-                  'edit',
-                  'remove',
-                  'unarchive',
-                ] as unknown as TypeGuardReadonlyArray<typeof action>
-              ).includes(action)
-              return path.join(
-                location.pathname,
-                isParentResourceAction
-                  ? relativePathToResourceTypeDetails({
-                      resourceTypePlural,
-                      pathname: location.pathname,
-                    })
-                  : '',
-                action as string
-              )
-            }}
-            navigate={navigate}
-            helpLink={buildHelpLinkFromUrl()}
-            helpCenter={{
-              footer: import.meta.env.VITE_PRODUCT_FRUITS_WORKSPACE_ID ? (
-                <>
-                  <Button
-                    backgroundColor="#121126"
-                    borderColor="#121126"
-                    onClick={handleToggleHelpCenter}
-                  >
-                    Support
-                  </Button>
-                </>
-              ) : null,
-              onClose: async () => await asyncClose(),
-            }}
-          />
+    <>
+      <GridPrivatePages
+        $hasAppTopBar={showDesktopTopBar}
+        $isResizing={isResizing}
+        $showSidebar={isDesktop}
+        $sidebarWidth={sidebarWidth}
+      >
+        {showDesktopTopBar && (
+          <AppTopBar>
+            <AppTopBarBrandSlot
+              $collapsed={isCollapsed}
+              $isResizing={isResizing}
+              $sidebarWidth={sidebarWidth}
+            >
+              <SidebarBrandToggle />
+            </AppTopBarBrandSlot>
+            <AppTopBarNavSlot
+              $backgroundColor={
+                showBreadcrumbBar ? undefined : breadcrumbBackgroundColor
+              }
+            >
+              {showBreadcrumbBar && (
+                <BreadCrumbs
+                  isLoading={isLoading}
+                  backgroundColor={breadcrumbBackgroundColor}
+                  navigateCrumbs={breadcrumbCrumbs}
+                  animationHideAndResizeImage={breadcrumbCrumbs.length > 1}
+                  showLogoCrumb={false}
+                  hasAdjacentBrand
+                  theme={ImageThemes.Purple}
+                  imageOnClick={() => {
+                    navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
+                  }}
+                />
+              )}
+              <AvatarContainer>
+                <Avatar />
+              </AvatarContainer>
+            </AppTopBarNavSlot>
+          </AppTopBar>
         )}
-      </Nav>
-      <Suspense fallback={<LoadStarship />}>
-        <ErrorBoundary fallback={<BannerErrorBoundary />}>
-          <PageContainer>
-            <BannerServiceUnavailable>
-              <BannerNotFound>
-                <BannerServerError>{children}</BannerServerError>
-              </BannerNotFound>
-            </BannerServiceUnavailable>
-            <BannerUpgradePlan />
-          </PageContainer>
-        </ErrorBoundary>
-      </Suspense>
-      <Footer>
-        <Img
-          src={getImageAssetURLFor('signature.svg')}
-          alt="Made by Devopness"
-        />
-      </Footer>
-    </GridPrivatePages>
+        <AppSidebar />
+        <Nav>
+          <NavContent>
+            {!isDesktop && <SidebarMobileMenuButton />}
+            {!showDesktopTopBar && showBreadcrumbBar && (
+              <BreadCrumbs
+                isLoading={isLoading}
+                backgroundColor={breadcrumbBackgroundColor}
+                navigateCrumbs={breadcrumbCrumbs}
+                animationHideAndResizeImage={breadcrumbCrumbs.length > 1}
+                showLogoCrumb
+                theme={ImageThemes.Purple}
+                imageOnClick={() => {
+                  navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
+                }}
+              />
+            )}
+            <Header
+              currentCrumb={headerCrumb}
+              colorTheme={currentBreadcrumb.meta.breadcrumbsStyle.borderColor}
+            />
+            {!is503BannerVisible && (
+              <Submenu
+                usingLegacyWebapp
+                showHomeButton={!isDesktop}
+                navigateCrumbs={submenuNavigateCrumbs}
+                navigateButtons={currentBreadcrumb.meta.submenuButtons}
+                deploy={{
+                  enable: isDefined(submenuButtons.deploy) ? true : undefined,
+                  errors:
+                    submenuButtons.deploy === false
+                      ? {
+                          message: `This ${lastSegmentResourceTypeHumanReadable} cannot be deployed`,
+                        }
+                      : undefined,
+                }}
+                actions={{
+                  enable: isDefined(submenuButtons.actions),
+                  operations: isDefined(resourceId)
+                    ? supportedOperations.map(
+                        ({ operation, operation_human_readable: label }) => ({
+                          label,
+                          name: operation?.replaceAll('_', '-') ?? '',
+                        })
+                      )
+                    : undefined,
+                  errors:
+                    submenuButtons.actions === false
+                      ? {
+                          message: `This ${lastSegmentResourceTypeHumanReadable} has no actions`,
+                        }
+                      : undefined,
+                }}
+                add={{
+                  enable: !!submenuButtons.add,
+                  resourceTypeHumanReadable:
+                    lastSegmentResourceTypeHumanReadable,
+                  errors: checkPermission({
+                    resourceTypePlural,
+                    operation: 'create',
+                    isProjectOwner: isOwner ?? false,
+                    isUserAllowedTo,
+                  }),
+                }}
+                settings={
+                  isDefined(submenuButtons.settings)
+                    ? {
+                        ...submenuButtons.settings,
+                        errors:
+                          submenuButtons.settings === false
+                            ? {
+                                message: `This ${lastSegmentResourceTypeHumanReadable} has no settings`,
+                              }
+                            : undefined,
+                      }
+                    : undefined
+                }
+                edit={{
+                  enable: isDefined(enableEdit) ? true : undefined,
+                  errors:
+                    enableEdit === false
+                      ? {
+                          message: `This ${lastSegmentResourceTypeHumanReadable} cannot be edited`,
+                        }
+                      : checkPermission({
+                          resourceTypePlural,
+                          operation: 'update',
+                          isProjectOwner: isOwner ?? false,
+                          isUserAllowedTo,
+                        }),
+                }}
+                remove={{
+                  enable: isDefined(enableRemove) ? true : undefined,
+                  errors:
+                    enableRemove === false
+                      ? {
+                          message: `This ${lastSegmentResourceTypeHumanReadable} cannot be removed`,
+                        }
+                      : checkPermission({
+                          resourceTypePlural,
+                          operation: 'delete',
+                          isProjectOwner: isOwner ?? false,
+                          isUserAllowedTo,
+                        }),
+                }}
+                revoke={{
+                  enable: isDefined(enableRevoke) ? true : undefined,
+                  errors:
+                    enableRevoke === false
+                      ? {
+                          message: `This ${lastSegmentResourceTypeHumanReadable} cannot be revoked`,
+                        }
+                      : checkPermission({
+                          resourceTypePlural,
+                          operation: 'delete',
+                          isProjectOwner: isOwner ?? false,
+                          isUserAllowedTo,
+                        }),
+                }}
+                navigateUrl={(action) => {
+                  const isParentResourceAction = !(
+                    [
+                      'add',
+                      'archive',
+                      'edit',
+                      'remove',
+                      'unarchive',
+                    ] as unknown as TypeGuardReadonlyArray<typeof action>
+                  ).includes(action)
+                  return path.join(
+                    location.pathname,
+                    isParentResourceAction
+                      ? relativePathToResourceTypeDetails({
+                          resourceTypePlural,
+                          pathname: location.pathname,
+                        })
+                      : '',
+                    action as string
+                  )
+                }}
+                navigate={navigate}
+                helpLink={buildHelpLinkFromUrl()}
+                helpCenter={{
+                  footer: import.meta.env.VITE_PRODUCT_FRUITS_WORKSPACE_ID ? (
+                    <>
+                      <Button
+                        backgroundColor="#121126"
+                        borderColor="#121126"
+                        onClick={handleToggleHelpCenter}
+                      >
+                        Support
+                      </Button>
+                    </>
+                  ) : null,
+                  onClose: async () => await asyncClose(),
+                }}
+              />
+            )}
+          </NavContent>
+        </Nav>
+        <Suspense fallback={<LoadStarship />}>
+          <ErrorBoundary fallback={<BannerErrorBoundary />}>
+            <PageContainer>
+              <BannerServiceUnavailable>
+                <BannerNotFound>
+                  <BannerServerError>{children}</BannerServerError>
+                </BannerNotFound>
+              </BannerServiceUnavailable>
+              <BannerUpgradePlan />
+            </PageContainer>
+          </ErrorBoundary>
+        </Suspense>
+        <Footer>
+          <Img
+            src={getImageAssetURLFor('signature.svg')}
+            alt="Made by Devopness"
+          />
+        </Footer>
+      </GridPrivatePages>
+      <MobileSidebarDrawer />
+    </>
   )
 }
 

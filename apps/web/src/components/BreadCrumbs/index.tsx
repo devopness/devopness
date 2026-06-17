@@ -56,14 +56,29 @@ interface BreadCrumbProps {
    * Loading state flag to show loading animation
    */
   isLoading?: boolean
+  /**
+   * When false, hides the Devopness logo crumb (e.g. org routes where sidebar owns branding).
+   * @default true
+   */
+  showLogoCrumb?: boolean
+  /**
+   * When true, logo sits in the column immediately left (desktop top bar).
+   * @default false
+   */
+  hasAdjacentBrand?: boolean
 }
 
-const handleCrumbList = (crumbs: RenderedCrumbProps[]) =>
+const handleCrumbList = (
+  crumbs: RenderedCrumbProps[],
+  showLogoCrumb: boolean,
+  hasAdjacentBrand: boolean
+) =>
   crumbs.map((crumb, index) => (
     <Crumb
       key={`crumb${index + 1}`}
       index={index + 1}
-      totalCrumbs={crumbs.length + 1}
+      totalCrumbs={showLogoCrumb ? crumbs.length + 1 : crumbs.length}
+      isLeadingWithoutLogo={(!showLogoCrumb || hasAdjacentBrand) && index === 0}
       crumbValue={crumb}
     />
   ))
@@ -133,6 +148,8 @@ export function BreadCrumbs({
   theme,
   isLoading = false,
   imageOnClick,
+  showLogoCrumb = true,
+  hasAdjacentBrand = false,
 }: BreadCrumbProps) {
   const [
     renderedNavigateCrumbs,
@@ -185,15 +202,23 @@ export function BreadCrumbs({
           id="container-breadcrumb"
           className="container-breadcrumb"
           $backgroundColor={backgroundColor}
+          $hasLogoCrumb={showLogoCrumb}
+          $hasAdjacentBrand={hasAdjacentBrand}
         >
-          <CrumbImage
-            key="crumbDefault"
-            imageOnClick={imageOnClick}
-            animationHideAndResizeImage={animationHideAndResizeImage}
-            theme={theme}
-          />
+          {showLogoCrumb && (
+            <CrumbImage
+              key="crumbDefault"
+              imageOnClick={imageOnClick}
+              animationHideAndResizeImage={animationHideAndResizeImage}
+              theme={theme}
+            />
+          )}
           <AnimatePresence>
-            {handleCrumbList(renderedNavigateCrumbs)}
+            {handleCrumbList(
+              renderedNavigateCrumbs,
+              showLogoCrumb,
+              hasAdjacentBrand
+            )}
           </AnimatePresence>
         </Crumbs>
 

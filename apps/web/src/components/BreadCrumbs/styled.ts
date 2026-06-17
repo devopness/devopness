@@ -14,6 +14,8 @@ export const Container = styled.div`
 interface CrumbsProps {
   // transient prop to avoid forwarding to DOM
   $backgroundColor?: string
+  $hasLogoCrumb?: boolean
+  $hasAdjacentBrand?: boolean
 }
 
 export const Crumbs = styled.div<CrumbsProps>`
@@ -21,6 +23,8 @@ export const Crumbs = styled.div<CrumbsProps>`
   max-width: 100%;
   height: 65px;
   position: relative;
+  padding-left: ${({ $hasLogoCrumb = true, $hasAdjacentBrand = false }) =>
+    $hasLogoCrumb || $hasAdjacentBrand ? 0 : '16px'};
 `
 
 interface BorderProps {

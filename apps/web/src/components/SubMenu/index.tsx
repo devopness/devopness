@@ -142,6 +142,11 @@ type SubMenuProps = {
    */
   usingLegacyWebapp: boolean
   /**
+   * When false, hides the home shortcut (e.g. desktop sidebar already provides it).
+   * @default true
+   */
+  showHomeButton?: boolean
+  /**
    * TanStack Router navigate function
    */
   navigate: NavigateFn
@@ -708,6 +713,7 @@ function SubMenu({
   helpCenter,
   helpLink,
   usingLegacyWebapp,
+  showHomeButton = true,
   navigate,
   ...buttonGroupsProps
 }: SubMenuProps) {
@@ -763,12 +769,7 @@ function SubMenu({
   const isHomepage = pathname === DEVOPNESS_WEB_APP_HOMEPAGE
 
   return (
-    <Container
-      style={{
-        borderBottom: '1px solid #E3E3E3',
-        borderTop: '1px solid #E3E3E3',
-      }}
-    >
+    <Container>
       <Popover
         title="Help Documentation"
         anchorEl={anchorEl}
@@ -795,7 +796,7 @@ function SubMenu({
           }}
         />
       </Popover>
-      {!isHomepage && (
+      {!isHomepage && showHomeButton && (
         <ContainerIcon>
           <Button
             buttonType="borderless"
