@@ -1,4 +1,4 @@
-import isNonOrgRoute from './isNonOrgRoute'
+import isNonOrgRoute, { shouldShowOrgSidebar } from './isNonOrgRoute'
 
 describe('isNonOrgRoute', () => {
   it('matches routes without organization context', () => {
@@ -19,5 +19,74 @@ describe('isNonOrgRoute', () => {
     expect(isNonOrgRoute('/actions/42068')).toBe(false)
     expect(isNonOrgRoute('/actions/42068/retry')).toBe(false)
     expect(isNonOrgRoute('/@acme/projects/add')).toBe(false)
+  })
+})
+
+describe('shouldShowOrgSidebar', () => {
+  const noContext = {
+    hasOrganizationContext: false,
+    isResolvingOrgContext: false,
+  }
+
+  it('hides sidebar on explicit non-org routes', () => {
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/oauth/authorize',
+        hasOrganizationContext: true,
+        isResolvingOrgContext: false,
+      })
+    ).toBe(false)
+  })
+
+  it('shows sidebar on /organizations without selected org', () => {
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/organizations',
+        ...noContext,
+      })
+    ).toBe(true)
+  })
+
+  it('shows sidebar when organization context is resolved', () => {
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/@acme/projects',
+        hasOrganizationContext: true,
+        isResolvingOrgContext: false,
+      })
+    ).toBe(true)
+  })
+
+  it('shows sidebar while resolving org on inferrable routes', () => {
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/actions/42068',
+        ...noContext,
+        isResolvingOrgContext: true,
+      })
+    ).toBe(true)
+  })
+
+  it('hides sidebar on unknown or removed paths without org context', () => {
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/projects/add',
+        ...noContext,
+      })
+    ).toBe(false)
+
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/teams/add',
+        ...noContext,
+      })
+    ).toBe(false)
+
+    expect(
+      shouldShowOrgSidebar({
+        pathname: '/does-not-exist',
+        ...noContext,
+      })
+    ).toBe(false)
   })
 })

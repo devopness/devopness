@@ -33,9 +33,10 @@ import {
 import { useBreadcrumb } from 'src/hooks/useBreadcrumbGeneration'
 import useIsOrganizationOwner from 'src/hooks/useIsOrganizationOwner'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
+import { useOrganizationContext } from 'src/hooks/useOrganizationContext'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import isNonOrgRoute from 'src/router/templates/isNonOrgRoute'
+import { shouldShowOrgSidebar } from 'src/router/templates/isNonOrgRoute'
 import shouldHideSubmenuNavigateCrumbs from 'src/router/templates/shouldHideSubmenuNavigateCrumbs'
 import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
@@ -238,8 +239,14 @@ function PrivatePageContent({ children }: PropsWithChildren) {
     : currentBreadcrumb.meta.subcrumbs
   const breadcrumbBackgroundColor =
     currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
+  const { hasOrganizationContext, isLoading: isResolvingOrgContext } =
+    useOrganizationContext()
   const showDesktopTopBar = isDesktop
-  const showOrgSidebar = !isNonOrgRoute(pathname)
+  const showOrgSidebar = shouldShowOrgSidebar({
+    pathname,
+    hasOrganizationContext,
+    isResolvingOrgContext,
+  })
   const topBarBrandWidth =
     isDesktop && showOrgSidebar ? sidebarWidth : SIDEBAR_BRAND_ONLY_WIDTH_PX
   const {
