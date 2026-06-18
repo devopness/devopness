@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
-import type { NestedValue } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container } from 'src/components/Forms'
-import type { OptionProps } from 'src/components/Forms/Select'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
@@ -15,15 +13,11 @@ import FormStep from './FormStep'
 
 interface ProjectFormData {
   name: string
-  organizationId: NestedValue<OptionProps<string>>
 }
 
 interface ProjectFormProps {
-  /**
-   * URL slug for the organization. When provided, this is used as the
-   * organization ID and the organization selector is hidden.
-   */
-  urlSlug?: string
+  /** Organization URL slug; project is created in this org. */
+  urlSlug: string
 }
 
 function ProjectForm({ urlSlug }: ProjectFormProps) {
@@ -43,7 +37,7 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
   const onSubmit = (project: ProjectFormData) => {
     const projectCreate: Parameters<typeof add>[0] = {
       name: project.name,
-      organizationId: urlSlug || String(project.organizationId.value),
+      organizationId: urlSlug,
     }
 
     const onSuccess: Parameters<typeof add>[1] = (response) => {
@@ -77,11 +71,7 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
       step_name: 'Add Project',
     })
 
-    if (urlSlug) {
-      navigate({ to: '/@{$urlSlug}/projects', params: { urlSlug } })
-    } else {
-      navigate({ to: import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE })
-    }
+    navigate({ to: '/@{$urlSlug}/projects', params: { urlSlug } })
   }
 
   const navigateToTheProject = (projectId: number) => {
@@ -91,20 +81,13 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
     })
   }
 
-  const validateFields: (keyof ProjectFormData)[] = urlSlug
-    ? [
-        'name',
-      ]
-    : [
-        'name',
-        'organizationId',
-      ]
-
   const steppers: StepperDataProps<ProjectFormData>[] = [
     {
       label: 'Project',
-      component: <FormStep showOrganizationSelector={!urlSlug} />,
-      validateFields,
+      component: <FormStep />,
+      validateFields: [
+        'name',
+      ],
     },
   ]
 

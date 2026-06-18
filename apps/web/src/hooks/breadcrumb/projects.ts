@@ -1,45 +1,7 @@
-import {
-  resourceTypeToColor,
-  resourceTypeToIcon,
-} from 'src/constants/resourceTypes'
-import { getColor } from 'src/helpers/theme'
-
 import type { BreadcrumbGenerator } from './'
 import getIconBadge from './utils/getIconBadge'
 
-const icon = {
-  name: resourceTypeToIcon['project'],
-  bgColor: getColor(resourceTypeToColor['project']),
-}
-
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
-  {
-    regex: '^/projects/add[/]?$',
-    generate: ({ staticData: data, navigate }) => ({
-      regex: '/projects/add[/]?$',
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          {
-            label: 'Projects',
-            list: [],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
-            },
-            onClick: () => {},
-          },
-        ],
-        subcrumbs: [
-          {
-            label: 'Add',
-            list: [],
-          },
-        ],
-      },
-    }),
-  },
   {
     regex: '/projects/[0-9]+/edit[/]?$',
     generate: ({
@@ -51,6 +13,9 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     }) => {
       const orgProjectsPath = project?.organization?.url_slug
         ? `/@${project.organization.url_slug}/projects`
+        : import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE
+      const orgAddProjectPath = project?.organization?.url_slug
+        ? `/@${project.organization.url_slug}/projects/add`
         : import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE
 
       return {
@@ -67,7 +32,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
                 },
                 {
                   label: 'Add project',
-                  onClick: () => navigate({ to: '/projects/add' }),
+                  onClick: () => navigate({ to: orgAddProjectPath }),
                 },
               ],
               onClick: () => navigate({ to: `/projects/${projectId}` }),

@@ -13,7 +13,6 @@ import { Route as SignupIndexRouteImport } from './_routes/signup/index'
 import { Route as SigninIndexRouteImport } from './_routes/signin/index'
 import { Route as OrganizationsIndexRouteImport } from './_routes/organizations/index'
 import { Route as AtChar123urlSlugChar125IndexRouteImport } from './_routes/@{$urlSlug}/index'
-import { Route as ProjectsAddIndexRouteImport } from './_routes/projects/add/index'
 import { Route as ProjectsProjectIdIndexRouteImport } from './_routes/projects/$projectId/index'
 import { Route as ProfilePersonalAccessTokensIndexRouteImport } from './_routes/profile/personal-access-tokens/index'
 import { Route as ProfileBillingIndexRouteImport } from './_routes/profile/billing/index'
@@ -231,11 +230,6 @@ const AtChar123urlSlugChar125IndexRoute =
     path: '/@{$urlSlug}/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProjectsAddIndexRoute = ProjectsAddIndexRouteImport.update({
-  id: '/projects/add/',
-  path: '/projects/add/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProjectsProjectIdIndexRoute = ProjectsProjectIdIndexRouteImport.update({
   id: '/projects/$projectId/',
   path: '/projects/$projectId/',
@@ -1664,7 +1658,6 @@ export interface FileRoutesByFullPath {
   '/profile/billing/': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
-  '/projects/add/': typeof ProjectsAddIndexRoute
   '/@{$urlSlug}/credentials/$credentialId/': typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
   '/@{$urlSlug}/credentials/add/': typeof AtChar123urlSlugChar125CredentialsAddIndexRoute
   '/@{$urlSlug}/projects/add/': typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
@@ -1866,7 +1859,6 @@ export interface FileRoutesByTo {
   '/profile/billing': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId': typeof ProjectsProjectIdIndexRoute
-  '/projects/add': typeof ProjectsAddIndexRoute
   '/@{$urlSlug}/credentials/$credentialId': typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
   '/@{$urlSlug}/credentials/add': typeof AtChar123urlSlugChar125CredentialsAddIndexRoute
   '/@{$urlSlug}/projects/add': typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
@@ -2069,7 +2061,6 @@ export interface FileRoutesById {
   '/profile/billing/': typeof ProfileBillingIndexRoute
   '/profile/personal-access-tokens/': typeof ProfilePersonalAccessTokensIndexRoute
   '/projects/$projectId/': typeof ProjectsProjectIdIndexRoute
-  '/projects/add/': typeof ProjectsAddIndexRoute
   '/@{$urlSlug}/credentials/$credentialId/': typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
   '/@{$urlSlug}/credentials/add/': typeof AtChar123urlSlugChar125CredentialsAddIndexRoute
   '/@{$urlSlug}/projects/add/': typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
@@ -2273,7 +2264,6 @@ export interface FileRouteTypes {
     | '/profile/billing/'
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
-    | '/projects/add/'
     | '/@{$urlSlug}/credentials/$credentialId/'
     | '/@{$urlSlug}/credentials/add/'
     | '/@{$urlSlug}/projects/add/'
@@ -2475,7 +2465,6 @@ export interface FileRouteTypes {
     | '/profile/billing'
     | '/profile/personal-access-tokens'
     | '/projects/$projectId'
-    | '/projects/add'
     | '/@{$urlSlug}/credentials/$credentialId'
     | '/@{$urlSlug}/credentials/add'
     | '/@{$urlSlug}/projects/add'
@@ -2677,7 +2666,6 @@ export interface FileRouteTypes {
     | '/profile/billing/'
     | '/profile/personal-access-tokens/'
     | '/projects/$projectId/'
-    | '/projects/add/'
     | '/@{$urlSlug}/credentials/$credentialId/'
     | '/@{$urlSlug}/credentials/add/'
     | '/@{$urlSlug}/projects/add/'
@@ -2880,7 +2868,6 @@ export interface RootRouteChildren {
   ProfileBillingIndexRoute: typeof ProfileBillingIndexRoute
   ProfilePersonalAccessTokensIndexRoute: typeof ProfilePersonalAccessTokensIndexRoute
   ProjectsProjectIdIndexRoute: typeof ProjectsProjectIdIndexRoute
-  ProjectsAddIndexRoute: typeof ProjectsAddIndexRoute
   AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute: typeof AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute
   AtChar123urlSlugChar125CredentialsAddIndexRoute: typeof AtChar123urlSlugChar125CredentialsAddIndexRoute
   AtChar123urlSlugChar125ProjectsAddIndexRoute: typeof AtChar123urlSlugChar125ProjectsAddIndexRoute
@@ -3092,13 +3079,6 @@ declare module '@tanstack/react-router' {
       path: '/@{$urlSlug}'
       fullPath: '/@{$urlSlug}/'
       preLoaderRoute: typeof AtChar123urlSlugChar125IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/add/': {
-      id: '/projects/add/'
-      path: '/projects/add'
-      fullPath: '/projects/add/'
-      preLoaderRoute: typeof ProjectsAddIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$projectId/': {
@@ -4493,7 +4473,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileBillingIndexRoute: ProfileBillingIndexRoute,
   ProfilePersonalAccessTokensIndexRoute: ProfilePersonalAccessTokensIndexRoute,
   ProjectsProjectIdIndexRoute: ProjectsProjectIdIndexRoute,
-  ProjectsAddIndexRoute: ProjectsAddIndexRoute,
   AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute:
     AtChar123urlSlugChar125CredentialsCredentialIdIndexRoute,
   AtChar123urlSlugChar125CredentialsAddIndexRoute:

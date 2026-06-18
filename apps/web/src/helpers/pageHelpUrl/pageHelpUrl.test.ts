@@ -32,7 +32,7 @@ const routeVariations = [
     expectedUrl: `${DOCS_HOMEPAGE}/projects/list-projects`,
   },
   {
-    route: '/projects/add',
+    route: '/@myorg/projects/add',
     expectedUrl: `${DOCS_HOMEPAGE}/projects/add-project`,
   },
   {

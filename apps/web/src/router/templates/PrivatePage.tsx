@@ -35,7 +35,7 @@ import useIsOrganizationOwner from 'src/hooks/useIsOrganizationOwner'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
-import isUserScopedRoute from 'src/router/templates/isUserScopedRoute'
+import isNonOrgRoute from 'src/router/templates/isNonOrgRoute'
 import shouldHideSubmenuNavigateCrumbs from 'src/router/templates/shouldHideSubmenuNavigateCrumbs'
 import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
@@ -239,7 +239,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
   const breadcrumbBackgroundColor =
     currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
   const showDesktopTopBar = isDesktop
-  const showOrgSidebar = !isUserScopedRoute(pathname)
+  const showOrgSidebar = !isNonOrgRoute(pathname)
   const topBarBrandWidth =
     isDesktop && showOrgSidebar ? sidebarWidth : SIDEBAR_BRAND_ONLY_WIDTH_PX
   const {

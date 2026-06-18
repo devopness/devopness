@@ -30,7 +30,7 @@ const routeVariations = [
     expectedResourceTypePlural: 'projects',
   },
   {
-    route: '/projects/add',
+    route: '/@myorg/projects/add',
     expectedResourceTypePlural: 'projects',
   },
   {

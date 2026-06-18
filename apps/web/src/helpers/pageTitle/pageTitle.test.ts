@@ -30,7 +30,7 @@ const routeVariations = [
     expectedPageName: 'Project List',
   },
   {
-    route: '/projects/add',
+    route: '/@myorg/projects/add',
     expectedPageName: 'Project Add',
   },
   {
