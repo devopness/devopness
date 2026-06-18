@@ -48,7 +48,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -86,7 +85,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -134,7 +132,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {
@@ -183,7 +180,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
           {
             label: label.roles,
             badge: {

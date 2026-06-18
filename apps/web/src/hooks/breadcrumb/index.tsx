@@ -317,7 +317,10 @@ const navigationModuleOptions = (
 }
 
 const GET_BASE_PATH = {
-  projects: () => '/projects',
+  projects: ({ project }: { project?: SdkModels.Project }) =>
+    project?.organization?.url_slug
+      ? `/@${project.organization.url_slug}/projects`
+      : import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE,
   billing: () => '/profile/billing',
   environments: ({ project }: { project?: SdkModels.Project }) =>
     isDefined(project)

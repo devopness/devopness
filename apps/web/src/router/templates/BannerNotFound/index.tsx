@@ -7,6 +7,9 @@ const DISCORD_URL =
   import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD ??
   'https://discord.com/invite/5KphsWxHeJ'
 
+const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+  .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
+
 const GITHUB_URL =
   import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT ??
   'https://github.com/devopness/devopness/issues'
@@ -203,7 +206,7 @@ function BannerNotFoundContent() {
             <button
               type="button"
               onClick={() => {
-                window.location.href = '/projects'
+                window.location.href = DEVOPNESS_WEB_APP_HOMEPAGE
               }}
               style={{
                 padding: '0.5rem 1.25rem',

@@ -460,6 +460,16 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
       return []
     }
 
+    const omitOrganizationColumn =
+      resourceType === 'projects' && isDefined(urlSlug)
+
+    const filterSchema = (
+      schema: (typeof RESOURCE_SCHEMAS)[typeof resourceType]
+    ) =>
+      omitOrganizationColumn
+        ? schema.filter((column) => column.name !== 'organization')
+        : schema
+
     const { data: resourceData } = resources[resourceType]
     const isEnvironmentsView = resourceType === 'environments'
     /**
@@ -490,15 +500,16 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
         ) ?? []
 
       return [
-        ...RESOURCE_SCHEMAS[resourceType],
+        ...filterSchema(RESOURCE_SCHEMAS[resourceType]),
         ...additionalSummaryColumns,
       ]
     }
 
-    return RESOURCE_SCHEMAS[resourceType]
+    return filterSchema(RESOURCE_SCHEMAS[resourceType])
   }, [
     resources,
     resourceType,
+    urlSlug,
   ])
 
   if (

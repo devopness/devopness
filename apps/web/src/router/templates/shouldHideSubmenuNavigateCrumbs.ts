@@ -1,12 +1,12 @@
+/**
+ * Hides redundant submenu navigate labels when the sidebar already establishes
+ * page context (e.g. org home). List pages keep "All projects" / "All credentials"
+ * visible on desktop so the submenu row stays actionable.
+ */
 type SubcrumbLike = {
   list: unknown[]
 }
 
-/**
- * Hides redundant submenu navigate labels when the sidebar already
- * establishes page context. List pages (All projects, All credentials, …)
- * stay visible on desktop so the submenu row remains actionable.
- */
 function shouldHideSubmenuNavigateCrumbs(
   pathname: string,
   isDesktop: boolean,

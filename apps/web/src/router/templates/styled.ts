@@ -26,6 +26,13 @@ export const GridPrivatePages = styled.div<{
     'sidebar main'
     'sidebar footer'`
     }
+    if ($hasAppTopBar && !$showSidebar) {
+      return `
+    'topbar'
+    'navigation'
+    'main'
+    'footer'`
+    }
     if ($showSidebar) {
       return `
     'sidebar navigation'

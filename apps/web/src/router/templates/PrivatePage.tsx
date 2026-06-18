@@ -18,6 +18,7 @@ import Submenu from 'src/components/SubMenu'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
+import { SIDEBAR_BRAND_ONLY_WIDTH_PX } from 'src/constants/sidebar'
 import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
 import { SidebarProvider, useSidebar } from 'src/context/sidebar.context'
 import { Analytics } from 'src/helpers/Analytics'
@@ -34,6 +35,7 @@ import useIsOrganizationOwner from 'src/hooks/useIsOrganizationOwner'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import type { Operation } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
+import isUserScopedRoute from 'src/router/templates/isUserScopedRoute'
 import shouldHideSubmenuNavigateCrumbs from 'src/router/templates/shouldHideSubmenuNavigateCrumbs'
 import { useActions } from 'src/services/hooks/actions'
 import { useUser } from 'src/services/hooks/user/user'
@@ -237,6 +239,9 @@ function PrivatePageContent({ children }: PropsWithChildren) {
   const breadcrumbBackgroundColor =
     currentBreadcrumb.meta.breadcrumbsStyle.backgroundColor
   const showDesktopTopBar = isDesktop
+  const showOrgSidebar = !isUserScopedRoute(pathname)
+  const topBarBrandWidth =
+    isDesktop && showOrgSidebar ? sidebarWidth : SIDEBAR_BRAND_ONLY_WIDTH_PX
   const {
     edit: enableEdit,
     remove: enableRemove,
@@ -293,7 +298,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
       <GridPrivatePages
         $hasAppTopBar={showDesktopTopBar}
         $isResizing={isResizing}
-        $showSidebar={isDesktop}
+        $showSidebar={isDesktop && showOrgSidebar}
         $sidebarWidth={sidebarWidth}
       >
         {showDesktopTopBar && (
@@ -301,9 +306,11 @@ function PrivatePageContent({ children }: PropsWithChildren) {
             <AppTopBarBrandSlot
               $collapsed={isCollapsed}
               $isResizing={isResizing}
-              $sidebarWidth={sidebarWidth}
+              $sidebarWidth={topBarBrandWidth}
             >
-              <SidebarBrandToggle />
+              <SidebarBrandToggle
+                enableSidebarToggle={isDesktop && showOrgSidebar}
+              />
             </AppTopBarBrandSlot>
             <AppTopBarNavSlot
               $backgroundColor={
@@ -330,10 +337,10 @@ function PrivatePageContent({ children }: PropsWithChildren) {
             </AppTopBarNavSlot>
           </AppTopBar>
         )}
-        <AppSidebar />
+        {isDesktop && showOrgSidebar && <AppSidebar />}
         <Nav>
           <NavContent>
-            {!isDesktop && <SidebarMobileMenuButton />}
+            {showOrgSidebar && !isDesktop && <SidebarMobileMenuButton />}
             {!showDesktopTopBar && showBreadcrumbBar && (
               <BreadCrumbs
                 isLoading={isLoading}
@@ -509,7 +516,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
           />
         </Footer>
       </GridPrivatePages>
-      <MobileSidebarDrawer />
+      {showOrgSidebar && !isDesktop && <MobileSidebarDrawer />}
     </>
   )
 }

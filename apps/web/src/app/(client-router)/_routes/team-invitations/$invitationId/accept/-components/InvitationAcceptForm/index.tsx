@@ -16,6 +16,9 @@ interface InvitationAcceptFormProps {
   invitationId: string
 }
 
+const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+  .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
+
 function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
   const navigate = useNavigate()
   const searchParams = useMemo(
@@ -51,7 +54,7 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
         operation: 'accept',
       })
 
-      navigate({ to: '/projects' })
+      navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
     }
 
     if (isPublicAccept) {
@@ -93,7 +96,9 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
           onSubmit={onSubmit}
           onCancel={() =>
             navigate({
-              to: isPublicAccept ? '/projects' : '/profile/teams/invitations',
+              to: isPublicAccept
+                ? DEVOPNESS_WEB_APP_HOMEPAGE
+                : '/profile/teams/invitations',
             })
           }
           submitting={isSendingInvitation || isAcceptingAuthenticated}

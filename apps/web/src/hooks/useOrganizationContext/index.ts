@@ -1,4 +1,9 @@
+/**
+ * Single source of organization context for the sidebar (switcher + nav).
+ * Resolves urlSlug from the route or from the loaded project's organization.
+ */
 import { useParams } from '@tanstack/react-router'
+import { useAction } from 'src/services/hooks/action'
 import {
   useOrganization,
   useOrganizations,
@@ -6,33 +11,52 @@ import {
 import useProject from 'src/services/hooks/project'
 import int from 'src/utils/int'
 
+import { resolveOrganizationUrlSlug } from './resolveOrganizationUrlSlug'
+
 function useOrganizationContext() {
   const params = useParams({ strict: false })
-  const projectId = int(params.projectId)
+  const routeProjectId = int(params.projectId)
+  const actionId = int(params.actionId)
   const urlSlugFromRoute = params.urlSlug
 
-  const { data: project } = useProject(projectId)
+  // useAction is called on every route (hooks can't be conditional). When params
+  // has no actionId, SWR skips the fetch; on /actions/{id} we read project.id
+  // from the payload so org context resolves via useProject below.
+  const { data: action, isLoading: isLoadingAction } = useAction(actionId)
+  const projectId = routeProjectId ?? int(action?.project?.id)
+  // Same pattern: useProject only fetches when projectId is defined.
+  const { data: project, isLoading: isLoadingProject } = useProject(projectId)
   const { data: organizations, isLoading: isLoadingOrganizations } =
     useOrganizations({
       page: 1,
       perPage: 3,
     })
 
-  // Do not auto-pick org here. Root-level redirect decides default org for "/".
-  // On neutral routes (e.g. "/organizations"), keep switcher unselected.
-  const urlSlug = urlSlugFromRoute ?? project?.organization?.url_slug
+  // Do not auto-pick org on neutral routes without a project parent (e.g. /organizations, /profile/*).
+  const urlSlug = resolveOrganizationUrlSlug({
+    urlSlugFromRoute,
+    projectOrganizationUrlSlug: project?.organization?.url_slug,
+  })
 
   const { data: organization, isLoading: isLoadingOrganization } =
     useOrganization({
       organizationId: urlSlug,
     })
 
+  const isResolvingProjectIdFromAction =
+    !!actionId && !routeProjectId && isLoadingAction
+  const isResolvingProjectOrganization =
+    !!projectId && !urlSlugFromRoute && isLoadingProject
+
   return {
     urlSlug,
     organization,
     organizations,
     isLoadingOrganizations,
-    isLoading: !!urlSlug && isLoadingOrganization,
+    isLoading:
+      (!!urlSlug && isLoadingOrganization) ||
+      isResolvingProjectIdFromAction ||
+      isResolvingProjectOrganization,
     hasOrganizationContext: !!urlSlug,
   }
 }

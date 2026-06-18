@@ -1,3 +1,9 @@
+/**
+ * Layout constants and width helpers for the organization sidebar.
+ * Keeps collapse snap, resize bounds, brand wordmark threshold, and collapsed
+ * icon alignment in one place so AppSidebar, PrivatePage grid, and
+ * SidebarBrandToggle do not drift apart.
+ */
 export const SIDEBAR_WIDTH_COLLAPSED_PX = 64
 export const SIDEBAR_WIDTH_DEFAULT_PX = 240
 /** @deprecated Use SIDEBAR_WIDTH_DEFAULT_PX */
@@ -8,6 +14,8 @@ export const SIDEBAR_WIDTH_MAX_PX = 360
 export const SIDEBAR_COLLAPSE_SNAP_THRESHOLD_PX = 120
 /** Minimum width to show the full wordmark in the brand slot (symbol below this). */
 export const SIDEBAR_BRAND_WORDMARK_MIN_WIDTH_PX = SIDEBAR_WIDTH_MIN_EXPANDED_PX
+/** Top-bar brand column when the org sidebar is hidden (e.g. /profile/*). */
+export const SIDEBAR_BRAND_ONLY_WIDTH_PX = SIDEBAR_BRAND_WORDMARK_MIN_WIDTH_PX
 
 const SIDEBAR_COLLAPSED_SIDE_PADDING_PX = 8
 const SIDEBAR_ITEM_PADDING_PX = 8

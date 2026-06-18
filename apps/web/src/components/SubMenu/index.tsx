@@ -238,7 +238,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
     } = props
     const tooltipValue = restProps?.tooltip?.value ?? restProps?.title
     if (notAppear) {
-      return <Fragment />
+      return null
     }
 
     switch (typeAction) {
@@ -327,16 +327,23 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
     }
   }
 
+  // Render as a keyed child list — `{...array}` inside JSX does not pass React keys
+  // and triggered "unique key" warnings on profile routes (e.g. billing submenu).
   const generatedButtons = useMemo(
-    () => data?.map((button, index) => createButton(button, index)),
+    () =>
+      data?.map((button, index) => (
+        <Fragment key={`submenu-button-${index}`}>
+          {createButton(button, index)}
+        </Fragment>
+      )),
     [
       data,
     ]
   )
 
-  if (!isDefined(generatedButtons)) return <Fragment />
+  if (!isDefined(generatedButtons)) return null
 
-  return <>{...generatedButtons}</>
+  return <>{generatedButtons}</>
 }
 
 function ActionButtons({

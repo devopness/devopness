@@ -6,11 +6,7 @@ import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
 
 import type { BreadcrumbGenerator } from '.'
-import {
-  getCrumbConfigurationOption,
-  getProfileBreadcrumb,
-  navigationModuleOptions,
-} from '.'
+import { getCrumbConfigurationOption, navigationModuleOptions } from '.'
 
 const getActionContext = (
   openedAction: SdkModels.Action | undefined
@@ -54,19 +50,11 @@ const handleGetActionLabel = (action: SdkModels.Action | undefined) => {
  */
 function generateActionBreadcrumbs(
   openedAction: SdkModels.Action | undefined,
-  profileId: number | undefined,
   navigate: ReturnType<typeof import('@tanstack/react-router').useNavigate>
 ): BreadCrumbOption[] {
   if (!isDefined(openedAction)) return []
 
   const context = getActionContext(openedAction)
-
-  const organizationBreadcrumb = getProfileBreadcrumb({
-    navigate,
-    ownerName: openedAction.organization?.name,
-    ownerSlug: openedAction.organization?.url_slug,
-    isProjectOwner: openedAction.organization?.owner?.id === profileId,
-  })
 
   const projectBreadcrumb = {
     badge: {
@@ -122,10 +110,9 @@ function generateActionBreadcrumbs(
       }),
   }
 
-  // Organization-level actions (explicit context override or no project/environment)
+  // Organization-level actions: sidebar establishes org context.
   if (context === 'organization') {
     return [
-      organizationBreadcrumb,
       resourceBreadcrumb,
     ]
   }
@@ -244,7 +231,7 @@ function generateActionSubcrumbs(
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
     regex: '/actions/[0-9]+[/]?$',
-    generate: ({ action: openedAction, profileId, navigate }) => {
+    generate: ({ action: openedAction, navigate }) => {
       const navigateCrumbSettings = getCrumbConfigurationOption(
         isDefined(openedAction)
           ? (`${openedAction.resource.type}s` as const)
@@ -254,11 +241,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
 
       return {
         meta: {
-          breadcrumbs: generateActionBreadcrumbs(
-            openedAction,
-            profileId,
-            navigate
-          ),
+          breadcrumbs: generateActionBreadcrumbs(openedAction, navigate),
           subcrumbs: generateActionSubcrumbs(openedAction, navigate, false),
           breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
         },
@@ -267,7 +250,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/actions/[0-9]+/retry[/]?$',
-    generate: ({ action: openedAction, profileId, navigate }) => {
+    generate: ({ action: openedAction, navigate }) => {
       const navigateCrumbSettings = getCrumbConfigurationOption(
         isDefined(openedAction)
           ? (`${openedAction.resource.type}s` as const)
@@ -277,11 +260,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
 
       return {
         meta: {
-          breadcrumbs: generateActionBreadcrumbs(
-            openedAction,
-            profileId,
-            navigate
-          ),
+          breadcrumbs: generateActionBreadcrumbs(openedAction, navigate),
           subcrumbs: generateActionSubcrumbs(openedAction, navigate, true),
           breadcrumbsStyle: navigateCrumbSettings.breadcrumbsStyle,
         },
@@ -289,3 +268,5 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
     },
   },
 ] as const
+
+export { generateActionBreadcrumbs, generateActionSubcrumbs, getActionContext }

@@ -20,6 +20,7 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     // Using 'bundler' resolution for better compatibility with modern bundlers (like Vite) in TS 6.0.
+    "module": "esnext",
     "moduleResolution": "bundler",
     // Silencing deprecation warnings for 'node' resolution used by external tools (e.g., ts-jest).
     // TODO: Remove this once all dev tools support 'bundler' or modern node resolution.

@@ -1,3 +1,8 @@
+/**
+ * Desktop sidebar shell state: width, collapse, resize drag, and mobile drawer.
+ * Persists user preferences (width, collapsed rail) in localStorage and wires
+ * analytics for toggle/resize interactions.
+ */
 import type {
   PropsWithChildren,
   PointerEvent as ReactPointerEvent,

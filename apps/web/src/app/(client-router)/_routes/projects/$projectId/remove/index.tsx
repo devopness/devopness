@@ -75,7 +75,7 @@ function RouteComponent() {
 
   /**
    * Redirects to the organization-level projects list after a successful removal.
-   * Falls back to the global projects list when slug is unavailable.
+   * Falls back to the app homepage when slug is unavailable.
    */
   const getProjectSuccessRedirect: RemoveResourceSuccessRedirect<
     ProjectResourcePayload
@@ -84,7 +84,7 @@ function RouteComponent() {
 
     return organizationUrlSlug
       ? `/@${organizationUrlSlug}/projects`
-      : '/projects'
+      : import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE
   }
 
   return (

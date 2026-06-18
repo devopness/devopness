@@ -1,3 +1,7 @@
+/**
+ * Desktop organization sidebar column: org switcher, org-scoped nav, resize handle.
+ * Brand/logo and collapse toggle live in AppTopBar (SidebarBrandToggle), not here.
+ */
 import { useSidebar } from 'src/context/sidebar.context'
 import { useOrganizationContext } from 'src/hooks/useOrganizationContext'
 

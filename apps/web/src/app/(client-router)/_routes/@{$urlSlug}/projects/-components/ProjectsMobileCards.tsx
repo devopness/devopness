@@ -34,16 +34,6 @@ export function OrganizationProjectsMobileCards({
       prefixNode,
       prefixBackgroundColor,
       items: [
-        {
-          label: 'Organization',
-          value: (
-            <DetailsContent
-              isResourceUrl
-              url={`/@${project.organization?.url_slug}`}
-              value={project.organization?.name || '-'}
-            />
-          ),
-        },
         ...((project as any).resource_summary?.map((summary: any) => ({
           label: summary.resource_type_human_readable_plural,
           value: (

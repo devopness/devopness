@@ -1,3 +1,8 @@
+/**
+ * Active-state rules for organization sidebar nav items (Home, Projects, …).
+ * Extracted from SidebarNav so matching logic is unit-testable and stays
+ * aligned with route depth (e.g. Projects highlighted inside /projects/{id}/…).
+ */
 function normalizePath(pathname: string) {
   if (pathname.length > 1 && pathname.endsWith('/')) {
     return pathname.slice(0, -1)

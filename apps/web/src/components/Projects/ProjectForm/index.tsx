@@ -80,7 +80,7 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
     if (urlSlug) {
       navigate({ to: '/@{$urlSlug}/projects', params: { urlSlug } })
     } else {
-      navigate({ to: '/projects' })
+      navigate({ to: import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE })
     }
   }
 

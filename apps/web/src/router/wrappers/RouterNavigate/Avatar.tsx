@@ -14,21 +14,6 @@ function Avatar() {
     {
       badge: {
         icon: true,
-        name: 'folder',
-        color: 'black',
-      },
-      label: 'All projects',
-      onClick: () => navigate({ to: '/projects' }),
-      url: '/projects',
-      linkProps: {
-        hideExternalUrlIcon: true,
-        color: 'black',
-        target: '_self' as const,
-      },
-    },
-    {
-      badge: {
-        icon: true,
         name: 'teamOutline',
         color: 'black',
       },

@@ -14,34 +14,6 @@ const icon = {
 
 export const breadcrumb: readonly BreadcrumbGenerator[] = [
   {
-    regex: '^/projects[/]?$',
-    generate: ({ staticData: data }) => ({
-      regex: '/projects[/]?$',
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: [
-          {
-            label: 'Projects',
-            list: [],
-            badge: {
-              icon: true,
-              name: icon.name,
-              backgroundColor: icon.bgColor,
-            },
-            onClick: () => {},
-          },
-        ],
-        subcrumbs: [
-          {
-            label: 'All projects',
-            list: [],
-          },
-        ],
-        submenu: {},
-      },
-    }),
-  },
-  {
     regex: '^/projects/add[/]?$',
     generate: ({ staticData: data, navigate }) => ({
       regex: '/projects/add[/]?$',
@@ -61,11 +33,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
         ],
         subcrumbs: [
           {
-            label: 'All projects',
-            list: [],
-            onClick: () => navigate({ to: '/projects' }),
-          },
-          {
             label: 'Add',
             list: [],
           },
@@ -75,32 +42,44 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
   },
   {
     regex: '/projects/[0-9]+/edit[/]?$',
-    generate: ({ staticData: data, resourceName, navigate, projectId }) => ({
-      meta: {
-        breadcrumbsStyle: data.breadcrumbsStyle,
-        breadcrumbs: data.sharedBreadcrumbs,
-        subcrumbs: [
-          {
-            label: resourceName,
-            list: [
-              {
-                label: 'All projects',
-                onClick: () => navigate({ to: '/projects' }),
-              },
-              {
-                label: 'Add project',
-                onClick: () => navigate({ to: '/projects/add' }),
-              },
-            ],
-            onClick: () => navigate({ to: `/projects/${projectId}` }),
-          },
-          {
-            label: 'Edit',
-            list: [],
-          },
-        ],
-      },
-    }),
+    generate: ({
+      staticData: data,
+      resourceName,
+      navigate,
+      projectId,
+      project,
+    }) => {
+      const orgProjectsPath = project?.organization?.url_slug
+        ? `/@${project.organization.url_slug}/projects`
+        : import.meta.env.VITE_DEVOPNESS_WEB_APP_HOMEPAGE
+
+      return {
+        meta: {
+          breadcrumbsStyle: data.breadcrumbsStyle,
+          breadcrumbs: data.sharedBreadcrumbs,
+          subcrumbs: [
+            {
+              label: resourceName,
+              list: [
+                {
+                  label: 'All projects',
+                  onClick: () => navigate({ to: orgProjectsPath }),
+                },
+                {
+                  label: 'Add project',
+                  onClick: () => navigate({ to: '/projects/add' }),
+                },
+              ],
+              onClick: () => navigate({ to: `/projects/${projectId}` }),
+            },
+            {
+              label: 'Edit',
+              list: [],
+            },
+          ],
+        },
+      }
+    },
   },
   {
     regex: '/projects/[0-9]+[/]?$',
@@ -172,7 +151,6 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       meta: {
         breadcrumbsStyle: data.breadcrumbsStyle,
         breadcrumbs: [
-          ...data.organizationBreadcrumb,
           {
             label: 'Projects',
             list: [],

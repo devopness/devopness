@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ArrowHead, Tooltip } from '@devopness/ui-react'
+import { useNavigate } from '@tanstack/react-router'
 import { motion } from 'framer-motion'
 import {
   Container,
@@ -16,6 +17,8 @@ import { BrandCrumbLogo, BrandCrumbWordmark } from './styled'
 const BRAND_LAYOUT_ID = 'devopness-sidebar-brand'
 const SYMBOL_SRC = getImageAssetURLFor('logo-symbol-devopness.svg')
 const WORDMARK_SRC = getImageAssetURLFor('logo-devopness-primary.svg')
+const DEVOPNESS_WEB_APP_HOMEPAGE = import.meta.env
+  .VITE_DEVOPNESS_WEB_APP_HOMEPAGE
 
 const brandTransition = {
   type: 'spring' as const,
@@ -51,12 +54,19 @@ const BrandNodeContent = styled(NodeContent)<{ $compact?: boolean }>`
   overflow: ${({ $compact }) => ($compact ? 'visible' : 'hidden')};
 `
 
-function SidebarBrandToggle() {
+function SidebarBrandToggle({
+  enableSidebarToggle = true,
+}: {
+  enableSidebarToggle?: boolean
+}) {
+  const navigate = useNavigate()
   const { isCollapsed, isDesktop, isResizing, sidebarWidth, toggleCollapsed } =
     useSidebar()
   const wasCollapsedRef = useRef(isCollapsed)
   const isCollapsing = wasCollapsedRef.current === false && isCollapsed
-  const showWordmark = shouldShowSidebarBrandWordmark(sidebarWidth)
+  const showWordmark = enableSidebarToggle
+    ? shouldShowSidebarBrandWordmark(sidebarWidth)
+    : true
   const showSymbol = !showWordmark
   const useBrandLayoutAnimation = !isResizing && !isCollapsing
 
@@ -71,14 +81,29 @@ function SidebarBrandToggle() {
   const shortcutHint = navigator.platform.includes('Mac') ? '⌘B' : 'Ctrl+B'
   const actionLabel = isCollapsed ? 'Expand' : 'Collapse'
 
-  const handleClick = () => toggleCollapsed('button')
+  const handleClick = () => {
+    if (enableSidebarToggle) {
+      toggleCollapsed('button')
+      return
+    }
+
+    navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
+  }
+
+  const tooltipTitle = enableSidebarToggle
+    ? `${actionLabel} sidebar (${shortcutHint})`
+    : 'Go to organization home'
 
   return (
-    <Tooltip title={`${actionLabel} sidebar (${shortcutHint})`}>
+    <Tooltip title={tooltipTitle}>
       <BrandCrumbButton
         type="button"
-        aria-label={`${actionLabel} sidebar`}
-        aria-expanded={!isCollapsed}
+        aria-label={
+          enableSidebarToggle
+            ? `${actionLabel} sidebar`
+            : 'Go to organization home'
+        }
+        aria-expanded={enableSidebarToggle ? !isCollapsed : undefined}
         onClick={handleClick}
       >
         <BrandNodeContent $compact={showSymbol}>
@@ -114,10 +139,12 @@ function SidebarBrandToggle() {
             />
           )}
         </BrandNodeContent>
-        <ArrowHead
-          fill="white"
-          stroke={getColor('slate.300')}
-        />
+        {enableSidebarToggle && (
+          <ArrowHead
+            fill="white"
+            stroke={getColor('slate.300')}
+          />
+        )}
       </BrandCrumbButton>
     </Tooltip>
   )

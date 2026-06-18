@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './_routes/__root'
 import { Route as SignupIndexRouteImport } from './_routes/signup/index'
 import { Route as SigninIndexRouteImport } from './_routes/signin/index'
-import { Route as ProjectsIndexRouteImport } from './_routes/projects/index'
 import { Route as OrganizationsIndexRouteImport } from './_routes/organizations/index'
 import { Route as AtChar123urlSlugChar125IndexRouteImport } from './_routes/@{$urlSlug}/index'
 import { Route as ProjectsAddIndexRouteImport } from './_routes/projects/add/index'
@@ -219,11 +218,6 @@ const SignupIndexRoute = SignupIndexRouteImport.update({
 const SigninIndexRoute = SigninIndexRouteImport.update({
   id: '/signin/',
   path: '/signin/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrganizationsIndexRoute = OrganizationsIndexRouteImport.update({
@@ -1654,7 +1648,6 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelin
 export interface FileRoutesByFullPath {
   '/@{$urlSlug}/': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations/': typeof OrganizationsIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
@@ -1857,7 +1850,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/@{$urlSlug}': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations': typeof OrganizationsIndexRoute
-  '/projects': typeof ProjectsIndexRoute
   '/signin': typeof SigninIndexRoute
   '/signup': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
@@ -2061,7 +2053,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/@{$urlSlug}/': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations/': typeof OrganizationsIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
   '/signin/': typeof SigninIndexRoute
   '/signup/': typeof SignupIndexRoute
   '/oauth/authorize/$': typeof OauthAuthorizeSplatRoute
@@ -2266,7 +2257,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/@{$urlSlug}/'
     | '/organizations/'
-    | '/projects/'
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
@@ -2469,7 +2459,6 @@ export interface FileRouteTypes {
   to:
     | '/@{$urlSlug}'
     | '/organizations'
-    | '/projects'
     | '/signin'
     | '/signup'
     | '/oauth/authorize/$'
@@ -2672,7 +2661,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/@{$urlSlug}/'
     | '/organizations/'
-    | '/projects/'
     | '/signin/'
     | '/signup/'
     | '/oauth/authorize/$'
@@ -2876,7 +2864,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AtChar123urlSlugChar125IndexRoute: typeof AtChar123urlSlugChar125IndexRoute
   OrganizationsIndexRoute: typeof OrganizationsIndexRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
   SigninIndexRoute: typeof SigninIndexRoute
   SignupIndexRoute: typeof SignupIndexRoute
   OauthAuthorizeSplatRoute: typeof OauthAuthorizeSplatRoute
@@ -3091,13 +3078,6 @@ declare module '@tanstack/react-router' {
       path: '/signin'
       fullPath: '/signin/'
       preLoaderRoute: typeof SigninIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/': {
-      id: '/projects/'
-      path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/organizations/': {
@@ -4492,7 +4472,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   AtChar123urlSlugChar125IndexRoute: AtChar123urlSlugChar125IndexRoute,
   OrganizationsIndexRoute: OrganizationsIndexRoute,
-  ProjectsIndexRoute: ProjectsIndexRoute,
   SigninIndexRoute: SigninIndexRoute,
   SignupIndexRoute: SignupIndexRoute,
   OauthAuthorizeSplatRoute: OauthAuthorizeSplatRoute,

@@ -45,6 +45,7 @@ import { breadcrumb as urlSlugBreadcrumbs } from 'src/hooks/breadcrumb/urlSlug'
 import { createBreadcrumbForResourceType } from 'src/hooks/breadcrumb/utils'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
+import { resolveOrganizationUrlSlug } from 'src/hooks/useOrganizationContext/resolveOrganizationUrlSlug'
 import type { UseResourceData } from 'src/hooks/useResource'
 import { useResource } from 'src/hooks/useResource'
 import { useAction } from 'src/services/hooks/action'
@@ -314,13 +315,22 @@ function useBreadcrumb() {
     pathname,
   ])
 
-  const { data: project } = useProject(
-    int(params?.projectId),
+  const { data: action } = useAction(
+    int(params?.actionId),
     breadcrumbFetchOptions
   )
 
+  const projectId = int(params?.projectId) ?? int(action?.project?.id)
+
+  const { data: project } = useProject(projectId, breadcrumbFetchOptions)
+
+  const organizationUrlSlug = resolveOrganizationUrlSlug({
+    urlSlugFromRoute: params?.urlSlug,
+    projectOrganizationUrlSlug: project?.organization?.url_slug,
+  })
+
   const { data: organization } = useOrganization({
-    organizationId: params?.urlSlug ?? project?.organization?.url_slug,
+    organizationId: organizationUrlSlug,
     options: breadcrumbFetchOptions,
   })
 
@@ -330,11 +340,6 @@ function useBreadcrumb() {
   )
 
   const { data: userToken } = useUserToken(params?.personalAccessTokenId)
-
-  const { data: action } = useAction(
-    int(params?.actionId),
-    breadcrumbFetchOptions
-  )
 
   const { data: environment } = useEnvironment(
     int(
