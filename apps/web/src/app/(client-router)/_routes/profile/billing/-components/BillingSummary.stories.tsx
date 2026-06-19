@@ -9,15 +9,13 @@ import {
 
 import {
   CreditUsageTable,
-  SubscriptionDetails,
   UsageProgressBar,
-  type SubscriptionDetailsProps,
   type UsageProgressBarProps,
 } from './BillingSummary'
 
-const meta: Meta<typeof SubscriptionDetails> = {
+const meta: Meta<typeof UsageProgressBar> = {
   title: 'Billing/Components',
-  component: SubscriptionDetails,
+  component: UsageProgressBar,
   parameters: {
     layout: 'centered',
   },
@@ -50,56 +48,6 @@ const meta: Meta<typeof SubscriptionDetails> = {
 }
 
 export default meta
-
-type SubscriptionDetailsStory = StoryObj<typeof SubscriptionDetails>
-
-export const SubscriptionDetailsProMatched: SubscriptionDetailsStory = {
-  render: (args: SubscriptionDetailsProps) => <SubscriptionDetails {...args} />,
-  args: {
-    subscription: {
-      plan_name: 'Pro',
-      current_balance: {
-        credits: {
-          limit: 1000,
-          remaining: 800,
-        },
-        billing_period_ends_at: '2026-12-31T23:59:59Z',
-      },
-    } as SubscriptionDetailsProps['subscription'],
-  },
-}
-
-export const SubscriptionDetailsLowCredits: SubscriptionDetailsStory = {
-  render: (args: SubscriptionDetailsProps) => <SubscriptionDetails {...args} />,
-  args: {
-    subscription: {
-      plan_name: 'Free',
-      current_balance: {
-        credits: {
-          limit: 500,
-          remaining: 50,
-        },
-        billing_period_ends_at: '2026-12-31T23:59:59Z',
-      },
-    } as SubscriptionDetailsProps['subscription'],
-  },
-}
-
-export const SubscriptionDetailsNoCredits: SubscriptionDetailsStory = {
-  render: (args: SubscriptionDetailsProps) => <SubscriptionDetails {...args} />,
-  args: {
-    subscription: {
-      plan_name: 'Pro',
-      current_balance: {
-        credits: {
-          limit: 1000,
-          remaining: 0,
-        },
-        billing_period_ends_at: '2026-12-31T23:59:59Z',
-      },
-    } as SubscriptionDetailsProps['subscription'],
-  },
-}
 
 type UsageProgressBarStory = StoryObj<typeof UsageProgressBar>
 

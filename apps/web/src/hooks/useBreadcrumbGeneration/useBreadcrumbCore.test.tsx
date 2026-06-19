@@ -7,7 +7,7 @@ import { useBreadcrumbCore } from '.'
 const routeVariations = [
   {
     route: '/profile/billing',
-    subcrumbLabel: 'Subscription plan',
+    subcrumbLabel: 'Billing and usage',
   },
   {
     route: '/profile/teams/invitations',

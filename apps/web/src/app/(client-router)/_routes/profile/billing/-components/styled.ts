@@ -1,79 +1,276 @@
 import { getColor, getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
 
-const Italic = styled.i`
-  padding-right: 0.25em; // NOTE: default HTML space between words, using 'word-spacing: normal'
-`
-
 const Container = styled.div`
-  width: 90%;
+  width: 100%;
+  max-width: 72rem;
   margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+  box-sizing: border-box;
 
   @media (min-width: 1024px) {
-    width: 60%;
+    padding: 0 2rem 2rem;
   }
 `
 
-const Grid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-`
-
-const Card = styled.div`
+const UsageSection = styled.div`
+  margin: 1.5rem 0;
+  padding: 1.25rem;
   background-color: ${getColor('white')};
   border: 1px solid ${getColor('gray.200')};
   border-radius: 0.5rem;
-  padding: 1.25rem;
   box-shadow:
     0 1px 3px 0 rgba(0, 0, 0, 0.1),
     0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  font-family: ${getFont('roboto')};
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+`
+
+const UsageHero = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  align-items: start;
+  margin-bottom: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+`
+
+const UsageHeroPanel = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  font-family: ${getFont('roboto')};
-`
-
-const CardLabel = styled.div`
-  font-size: 0.875rem;
-  color: ${getColor('gray.500')};
-  font-weight: 500;
-  display: flex;
-  align-items: center;
   gap: 0.25rem;
+  min-width: 0;
 `
 
-const CardValue = styled.div`
-  font-size: 1.5rem;
-  color: ${getColor('gray.800')};
-  font-weight: 600;
+const UsageHeroPlanValue = styled.div`
+  color: ${getColor('gray.900')};
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: break-word;
 `
 
-const UsageSection = styled.div`
-  margin: 2rem 0;
-  padding: 1.5rem;
-  background-color: ${getColor('white')};
-  border: 1px solid ${getColor('gray.200')};
-  border-radius: 0.5rem;
-  box-shadow:
-    0 1px 3px 0 rgba(0, 0, 0, 0.1),
-    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+const UsageHeroBalanceValue = styled.div<{
+  $tone?: 'good' | 'warning' | 'critical'
+}>`
+  color: ${({ $tone }) =>
+    $tone === 'critical'
+      ? getColor('red.600')
+      : $tone === 'warning'
+        ? getColor('amber.800')
+        : getColor('green.600')};
   font-family: ${getFont('roboto')};
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
 `
 
-const UsageHeader = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-`
-
-const UsageTitle = styled.h3`
-  font-size: 1rem;
+const UsageHeroBalanceLabel = styled.div`
+  color: ${getColor('gray.600')};
+  font-size: 0.875rem;
   font-weight: 600;
-  color: ${getColor('gray.800')};
+  text-transform: lowercase;
+  margin-top: -0.1rem;
+`
+
+const UsageHeroUsage = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  min-width: 0;
+  padding: 0.25rem 0 0 0;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+`
+
+const UsageSummaryValue = styled.div`
+  color: ${getColor('gray.600')};
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+`
+
+const UsageHeroActions = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  align-items: stretch;
+  justify-self: end;
+  width: min(100%, 14.5rem);
+  max-width: 100%;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+`
+
+const UsageMobileActions = styled.div`
+  display: none;
+  flex-direction: column;
+  gap: 0.375rem;
+  align-items: stretch;
+  width: 100%;
+  margin-top: 0.75rem;
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+`
+
+const UsageHeroActionButtonSlot = styled.div`
+  width: 100%;
+  display: block;
+`
+
+const UsageSummaryLine = styled.div`
+  color: ${getColor('gray.600')};
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-weight: 600;
+  word-break: break-word;
+`
+
+const UsageProgressBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+  margin-top: 0;
+
+  @media (max-width: 768px) {
+    gap: 0.25rem;
+  }
+`
+
+const UsageHeroPlanBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+`
+
+const UsageCallout = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid ${getColor('amber.200')};
+  background-color: ${getColor('amber.50')};
+`
+
+const UsageCalloutTitle = styled.div`
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: ${getColor('amber.800')};
+`
+
+const UsageCalloutBody = styled.p`
   margin: 0;
+  color: ${getColor('amber.800')};
+  font-size: 0.875rem;
+  line-height: 1.35rem;
+`
+
+const LoadingPanel = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`
+
+const BillingMobileList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+`
+
+const BillingMobileCard = styled.div`
+  border-bottom: 1px solid ${getColor('gray.200')};
+  background-color: transparent;
+  padding: 0.75rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+`
+
+const BillingMobileField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+`
+
+const BillingMobileFieldLabel = styled.div`
+  color: ${getColor('gray.500')};
+  font-family: ${getFont('roboto')};
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: normal;
+  text-transform: uppercase;
+`
+
+const BillingMobileFieldValue = styled.div`
+  color: ${getColor('gray.900')};
+  font-family: ${getFont('roboto')};
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+`
+
+const BillingMobileUsedCreditsValue = styled(BillingMobileFieldValue)`
+  font-size: 0.95rem;
+`
+
+const BillingMobileLoadingList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+`
+
+const BillingMobileLoadingCard = styled.div`
+  border-bottom: 1px solid ${getColor('gray.200')};
+  padding: 0.75rem 0.25rem;
+`
+
+const BillingMobileLoadingLine = styled.div<{
+  $width: string
+  $height: string
+  $marginTop?: string
+}>`
+  width: ${({ $width }) => $width};
+  height: ${({ $height }) => $height};
+  margin-top: ${({ $marginTop }) => $marginTop ?? '0'};
+  border-radius: 9999px;
+  background-color: ${getColor('gray.200')};
+`
+
+const BillingMobileEmptyWrapper = styled.div`
+  padding: 0 16px;
+  box-sizing: border-box;
+  width: 100%;
+`
+
+const BillingMobilePaginationWrapper = styled.div`
+  margin-top: 8px;
+`
+
+const BillingMobileCardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 `
 
 const BarContainer = styled.div`
@@ -83,7 +280,7 @@ const BarContainer = styled.div`
   border-radius: 9999px;
   overflow: hidden;
   display: flex;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.8rem;
 `
 
 const BarSegment = styled.div<{ $width: number; $color: string }>`
@@ -96,13 +293,21 @@ const BarSegment = styled.div<{ $width: number; $color: string }>`
 const LegendContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    gap: 0.5rem;
+  }
 `
 
 const LegendItem = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
+
+  @media (max-width: 768px) {
+    gap: 0.25rem;
+  }
 `
 
 const LegendColor = styled.div<{ $color: string }>`
@@ -113,32 +318,50 @@ const LegendColor = styled.div<{ $color: string }>`
 `
 
 const LegendLabel = styled.span`
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: ${getColor('gray.600')};
-`
 
-const LegendValue = styled.span`
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: ${getColor('gray.800')};
-  margin-left: auto;
+  @media (max-width: 768px) {
+    font-size: 0.75rem;
+  }
 `
 
 export {
   BarContainer,
   BarSegment,
-  Card,
-  CardLabel,
-  CardValue,
+  BillingMobileCard,
+  BillingMobileCardBody,
+  BillingMobileEmptyWrapper,
+  BillingMobileField,
+  BillingMobileFieldLabel,
+  BillingMobileFieldValue,
+  BillingMobileLoadingCard,
+  BillingMobileLoadingLine,
+  BillingMobileLoadingList,
+  BillingMobileList,
+  BillingMobilePaginationWrapper,
+  BillingMobileUsedCreditsValue,
   Container,
-  Grid,
-  Italic,
   LegendColor,
   LegendContainer,
   LegendItem,
   LegendLabel,
-  LegendValue,
-  UsageHeader,
   UsageSection,
-  UsageTitle,
+  UsageCallout,
+  UsageCalloutBody,
+  UsageCalloutTitle,
+  UsageHero,
+  UsageHeroBalanceLabel,
+  UsageHeroBalanceValue,
+  UsageHeroPanel,
+  UsageHeroPlanBlock,
+  UsageHeroPlanValue,
+  UsageHeroActionButtonSlot,
+  UsageHeroUsage,
+  UsageHeroActions,
+  UsageMobileActions,
+  UsageProgressBlock,
+  UsageSummaryValue,
+  UsageSummaryLine,
+  LoadingPanel,
 }
