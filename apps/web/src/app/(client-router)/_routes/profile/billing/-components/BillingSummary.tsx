@@ -24,19 +24,19 @@ import {
   LegendItem,
   LegendLabel,
   LoadingPanel,
+  UsageActionBlock,
+  UsageActionButtonSlot,
+  UsageBillingStack,
   UsageCallout,
   UsageCalloutBody,
   UsageCalloutTitle,
   UsageHero,
-  UsageHeroActionButtonSlot,
-  UsageHeroActions,
   UsageHeroBalanceLabel,
   UsageHeroBalanceValue,
   UsageHeroPanel,
   UsageHeroPlanBlock,
   UsageHeroPlanValue,
   UsageHeroUsage,
-  UsageMobileActions,
   UsageProgressBlock,
   UsageSection,
   UsageSummaryLine,
@@ -51,79 +51,153 @@ interface CloudProviderOptions {
 /** The percentage that defines "the user is low on credits" */
 export const CREDITS_LOW_THRESHOLD_PERCENTAGE = 20
 
+const DAY_DURATION_IN_MS = 24 * 60 * 60 * 1000
+
+const formatDaysUntilReset = (targetDateTime: string) => {
+  const targetDate = new Date(targetDateTime)
+  const today = new Date()
+
+  // Compare dates at UTC midnight so the result stays stable across timezones.
+  const targetUtcMidnight = Date.UTC(
+    targetDate.getUTCFullYear(),
+    targetDate.getUTCMonth(),
+    targetDate.getUTCDate()
+  )
+  const todayUtcMidnight = Date.UTC(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+    today.getUTCDate()
+  )
+
+  const differenceInDays = Math.round(
+    (targetUtcMidnight - todayUtcMidnight) / DAY_DURATION_IN_MS
+  )
+
+  if (differenceInDays === 0) {
+    return 'today'
+  }
+
+  if (differenceInDays > 0) {
+    return `in ${differenceInDays} days`
+  }
+
+  return `${Math.abs(differenceInDays)} days ago`
+}
+
 function BillingSummaryLoading() {
   return (
     <LoadingPanel>
       <UsageSection>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 16rem) minmax(0, 1fr)',
-            gap: '1rem 1.5rem',
-            alignItems: 'center',
-          }}
-        >
-          <div>
+        <UsageHero>
+          <UsageHeroPanel>
             <Skeleton
               width={96}
               height={18}
               borderRadius={4}
             />
-            <div style={{ marginTop: '0.5rem' }}>
+            <Skeleton
+              width={64}
+              height={56}
+              borderRadius={4}
+            />
+            <Skeleton
+              width={120}
+              height={18}
+              borderRadius={4}
+            />
+          </UsageHeroPanel>
+          <UsageHeroUsage>
+            <UsageHeroPlanBlock>
               <Skeleton
-                width={120}
-                height={56}
+                width={180}
+                height={24}
+                borderRadius={4}
+              />
+              <Skeleton
+                width={220}
+                height={16}
+                borderRadius={4}
+              />
+            </UsageHeroPlanBlock>
+          </UsageHeroUsage>
+        </UsageHero>
+        <UsageBillingStack>
+          <UsageProgressBlock>
+            <div style={{ width: '70%' }}>
+              <Skeleton
+                width={220}
+                height={18}
                 borderRadius={4}
               />
             </div>
-          </div>
-          <div>
+            <Skeleton
+              width={320}
+              height={12}
+              borderRadius={9999}
+            />
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(0, 1fr) auto',
-                gap: '1rem 1.5rem',
+                display: 'flex',
+                gap: '1rem',
+                flexWrap: 'wrap',
               }}
             >
-              <div>
+              <Skeleton
+                width={76}
+                height={18}
+                borderRadius={4}
+              />
+              <Skeleton
+                width={96}
+                height={18}
+                borderRadius={4}
+              />
+            </div>
+          </UsageProgressBlock>
+          <UsageCallout>
+            <UsageCalloutTitle>
+              <div style={{ width: '48%' }}>
                 <Skeleton
-                  width={160}
-                  height={24}
+                  width={180}
+                  height={18}
                   borderRadius={4}
                 />
-                <div style={{ marginTop: '0.5rem' }}>
+              </div>
+            </UsageCalloutTitle>
+            <UsageCalloutBody>
+              <Skeleton
+                width={320}
+                height={16}
+                borderRadius={4}
+              />
+              <div style={{ marginTop: '0.5rem' }}>
+                <div style={{ width: '85%' }}>
                   <Skeleton
-                    width={180}
+                    width={280}
                     height={16}
                     borderRadius={4}
                   />
                 </div>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <Skeleton
-                  width={200}
-                  height={44}
-                  borderRadius={8}
-                />
-                <Skeleton
-                  width={200}
-                  height={44}
-                  borderRadius={8}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <Skeleton
-          width={320}
-          height={22}
-          borderRadius={9999}
-        />
-        <Skeleton
-          width={320}
-          height={12}
-          borderRadius={9999}
-        />
+            </UsageCalloutBody>
+          </UsageCallout>
+          <UsageActionBlock>
+            <UsageActionButtonSlot>
+              <Skeleton
+                width={240}
+                height={36}
+                borderRadius={9999}
+              />
+            </UsageActionButtonSlot>
+            <UsageActionButtonSlot>
+              <Skeleton
+                width={240}
+                height={36}
+                borderRadius={9999}
+              />
+            </UsageActionButtonSlot>
+          </UsageActionBlock>
+        </UsageBillingStack>
       </UsageSection>
       <div>
         <Skeleton
@@ -172,7 +246,7 @@ function BillingActionButtons({
 }: BillingActionButtonsProps) {
   return (
     <>
-      <UsageHeroActionButtonSlot>
+      <UsageActionButtonSlot>
         <Button
           type="button"
           typeSize="auto"
@@ -183,7 +257,7 @@ function BillingActionButtons({
         >
           UPGRADE PLAN
         </Button>
-      </UsageHeroActionButtonSlot>
+      </UsageActionButtonSlot>
       <Tooltip
         title={
           hasBillingManagementUrl
@@ -192,7 +266,7 @@ function BillingActionButtons({
         }
         disableHoverListener={hasBillingManagementUrl}
       >
-        <UsageHeroActionButtonSlot>
+        <UsageActionButtonSlot>
           <Button
             type="button"
             typeSize="auto"
@@ -211,7 +285,7 @@ function BillingActionButtons({
           >
             MANAGE BILLING
           </Button>
-        </UsageHeroActionButtonSlot>
+        </UsageActionButtonSlot>
       </Tooltip>
     </>
   )
@@ -222,7 +296,6 @@ export function UsageProgressBar({
   billingManagementUrl,
 }: UsageProgressBarProps) {
   const navigate = useNavigate()
-  const isMobile = useMediaQuery('(max-width:768px)')
   const hasBillingManagementUrl = isDefined(billingManagementUrl)
   const subscriptionLimit = subscription?.current_balance?.credits?.limit ?? 0
   const creditsRemaining =
@@ -248,8 +321,8 @@ export function UsageProgressBar({
   const billingActionButtonStyle = {
     width: '100%',
     boxSizing: 'border-box' as const,
-    height: isMobile ? '2rem' : '2.25rem',
-    padding: isMobile ? '0 0.75rem' : '0 0.875rem',
+    height: '2.25rem',
+    padding: '0 1rem',
     whiteSpace: 'normal' as const,
     textAlign: 'center' as const,
     lineHeight: 1,
@@ -262,19 +335,12 @@ export function UsageProgressBar({
       : usedPercentage.toFixed(1)
   }%`
   const usageSummaryLabel = `${totalUsed.toLocaleString()} / ${subscriptionLimit.toLocaleString()} (${usedPercentageLabel}) of credits used`
-  const billingPeriodLabel =
-    currentBalance?.billing_period_started_at &&
-    currentBalance?.billing_period_ends_at
-      ? `${formatDateTime(
-          currentBalance.billing_period_started_at,
-          'MMM D, YYYY'
-        )} - ${formatDateTime(
-          currentBalance.billing_period_ends_at,
-          'MMM D, YYYY'
-        )}`
-      : currentBalance?.billing_period_ends_at
-        ? formatDateTime(currentBalance.billing_period_ends_at, 'MMMM DD, YYYY')
-        : 'N/A'
+  const billingResetLabel = currentBalance?.billing_period_ends_at
+    ? `Resets on ${formatDateTime(
+        currentBalance.billing_period_ends_at,
+        'MMM D, YYYY'
+      )} (${formatDaysUntilReset(currentBalance.billing_period_ends_at)})`
+    : 'Resets on N/A'
   const navigateToPlans = () => {
     navigate({ to: '/profile/billing/plans' })
   }
@@ -290,68 +356,50 @@ export function UsageProgressBar({
         <UsageHeroUsage>
           <UsageHeroPlanBlock>
             <UsageHeroPlanValue>{planName}</UsageHeroPlanValue>
-            <UsageSummaryValue>{billingPeriodLabel}</UsageSummaryValue>
+            <UsageSummaryValue>{billingResetLabel}</UsageSummaryValue>
           </UsageHeroPlanBlock>
-          <UsageHeroActions>
-            <BillingActionButtons
-              billingActionButtonStyle={billingActionButtonStyle}
-              billingManagementUrl={billingManagementUrl}
-              hasBillingManagementUrl={hasBillingManagementUrl}
-              navigateToPlans={navigateToPlans}
-            />
-          </UsageHeroActions>
         </UsageHeroUsage>
       </UsageHero>
-      <UsageProgressBlock>
-        <UsageSummaryLine>{usageSummaryLabel}</UsageSummaryLine>
-        <BarContainer>
-          <BarSegment
-            $width={usedPercentage}
-            $color={USAGE_COLORS.used}
-            data-testid="usage-segment-used"
+      <UsageBillingStack>
+        <UsageProgressBlock>
+          <UsageSummaryLine>{usageSummaryLabel}</UsageSummaryLine>
+          <BarContainer>
+            <BarSegment
+              $width={usedPercentage}
+              $color={USAGE_COLORS.used}
+              data-testid="usage-segment-used"
+            />
+          </BarContainer>
+          <LegendContainer>
+            <LegendItem>
+              <LegendColor $color={USAGE_COLORS.used} />
+              <LegendLabel>Used</LegendLabel>
+            </LegendItem>
+            <LegendItem>
+              <LegendColor $color={USAGE_COLORS.remaining} />
+              <LegendLabel>Remaining</LegendLabel>
+            </LegendItem>
+          </LegendContainer>
+        </UsageProgressBlock>
+        {isLowCredit && (
+          <UsageCallout>
+            <UsageCalloutTitle>
+              You are running low on credits
+            </UsageCalloutTitle>
+            <UsageCalloutBody>
+              Upgrade now to avoid interruptions.
+            </UsageCalloutBody>
+          </UsageCallout>
+        )}
+        <UsageActionBlock>
+          <BillingActionButtons
+            billingActionButtonStyle={billingActionButtonStyle}
+            billingManagementUrl={billingManagementUrl}
+            hasBillingManagementUrl={hasBillingManagementUrl}
+            navigateToPlans={navigateToPlans}
           />
-        </BarContainer>
-        <LegendContainer>
-          <LegendItem>
-            <LegendColor $color={USAGE_COLORS.used} />
-            <LegendLabel>Used</LegendLabel>
-          </LegendItem>
-          <LegendItem>
-            <LegendColor $color={USAGE_COLORS.remaining} />
-            <LegendLabel>Remaining</LegendLabel>
-          </LegendItem>
-        </LegendContainer>
-      </UsageProgressBlock>
-      <UsageMobileActions>
-        <BillingActionButtons
-          billingActionButtonStyle={billingActionButtonStyle}
-          billingManagementUrl={billingManagementUrl}
-          hasBillingManagementUrl={hasBillingManagementUrl}
-          navigateToPlans={navigateToPlans}
-        />
-      </UsageMobileActions>
-      {isLowCredit && (
-        <UsageCallout>
-          <UsageCalloutTitle>You are running low on credits</UsageCalloutTitle>
-          <UsageCalloutBody>
-            Upgrade now to avoid interruptions before your next billing cycle
-            reset.
-          </UsageCalloutBody>
-          <div>
-            <Button
-              type="button"
-              typeSize="auto"
-              noMargin
-              noPadding
-              onClick={() => {
-                navigate({ to: '/profile/billing/plans' })
-              }}
-            >
-              UPGRADE PLAN
-            </Button>
-          </div>
-        </UsageCallout>
-      )}
+        </UsageActionBlock>
+      </UsageBillingStack>
     </UsageSection>
   )
 }

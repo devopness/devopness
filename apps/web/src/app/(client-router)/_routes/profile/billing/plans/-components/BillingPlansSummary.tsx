@@ -64,6 +64,8 @@ function PlansSummary() {
 
   const customerPortalUrl = userUrls?.billing_management_url
 
+  // The current API flow does not support plan changes directly. When a portal URL
+  // exists we guide users there first so they can cancel before selecting a new plan.
   if (customerPortalUrl) {
     return <BannerActivePlan customerPortalUrl={customerPortalUrl} />
   }

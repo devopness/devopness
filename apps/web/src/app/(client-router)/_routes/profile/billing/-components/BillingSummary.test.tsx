@@ -93,6 +93,15 @@ jest.mock('src/utils/timeFormatters', () => ({
 }))
 
 describe('BillingAndPlansSummary', () => {
+  beforeAll(() => {
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date('2026-06-19T00:00:00Z'))
+  })
+
+  afterAll(() => {
+    jest.useRealTimers()
+  })
+
   const renderComponent = () =>
     render(
       <ThemeProvider theme={{}}>
@@ -116,7 +125,9 @@ describe('BillingAndPlansSummary', () => {
     expect(screen.getByText('Pro')).toBeInTheDocument()
     expect(screen.getByText('credits remaining')).toBeInTheDocument()
     expect(screen.getByText('400')).toBeInTheDocument()
-    expect(screen.getByText('Jul 8, 2026 - Dec 31, 2026')).toBeInTheDocument()
+    expect(
+      screen.getByText('Resets on Dec 31, 2026 (in 195 days)')
+    ).toBeInTheDocument()
     expect(
       screen.getByText('600 / 1,000 (60%) of credits used')
     ).toBeInTheDocument()
@@ -131,7 +142,9 @@ describe('BillingAndPlansSummary', () => {
     renderComponent()
 
     expect(screen.getByText('Usage by environment')).toBeInTheDocument()
-    expect(screen.getByText('Jul 8, 2026 - Dec 31, 2026')).toBeInTheDocument()
+    expect(
+      screen.getByText('Resets on Dec 31, 2026 (in 195 days)')
+    ).toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: 'UPGRADE PLAN' })
     ).toBeInTheDocument()
@@ -188,8 +201,8 @@ describe('BillingAndPlansSummary', () => {
       screen.getByText('You are running low on credits')
     ).toBeInTheDocument()
     expect(
-      screen.getAllByRole('button', { name: 'UPGRADE PLAN' })
-    ).toHaveLength(2)
+      screen.queryAllByRole('button', { name: 'UPGRADE PLAN' })
+    ).toHaveLength(1)
   })
 
   it('disables subscription management when billing portal url is unavailable', () => {
@@ -212,7 +225,7 @@ describe('BillingAndPlansSummary', () => {
       screen.getByRole('button', { name: 'MANAGE BILLING' })
     ).toBeDisabled()
     expect(
-      screen.getAllByLabelText('Use the upgrade button to select a paid plan.')
-    ).toHaveLength(2)
+      screen.getByLabelText('Use the upgrade button to select a paid plan.')
+    ).toBeInTheDocument()
   })
 })

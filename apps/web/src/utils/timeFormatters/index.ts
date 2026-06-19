@@ -38,18 +38,25 @@ function formatDateTime(
 /**
  * DateTime formatter to show timestamps to the user
  *
+ * Normalizes zero-offset timezones so the result stays stable across
+ * operating systems and ICU implementations.
+ *
  * @example "November 21, 2024 at 13:46:07 GMT-3"
  */
-const formatTimestamp = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: '2-digit',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  timeZoneName: 'shortOffset',
-  hourCycle: 'h24',
-}).format
+function formatTimestamp(date: Date) {
+  const formatted = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    timeZoneName: 'shortOffset',
+    hourCycle: 'h24',
+  }).format(date)
+
+  return formatted.replace(/\sGMT(?:[+-]0|[+-]00|[+-]00:00)$/, ' GMT')
+}
 
 function formatDurationTime(
   startDate?: string | null,

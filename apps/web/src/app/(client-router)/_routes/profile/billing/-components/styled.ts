@@ -103,56 +103,61 @@ const UsageSummaryValue = styled.div`
   line-height: 1.35;
 `
 
-const UsageHeroActions = styled.div`
+const UsageActionBlock = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  align-items: stretch;
-  justify-self: end;
-  width: min(100%, 14.5rem);
-  max-width: 100%;
-
-  @media (max-width: 768px) {
-    display: none;
-  }
-`
-
-const UsageMobileActions = styled.div`
-  display: none;
-  flex-direction: column;
-  gap: 0.375rem;
-  align-items: stretch;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: flex-start;
   width: 100%;
   margin-top: 0.75rem;
 
   @media (max-width: 768px) {
-    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
   }
 `
 
-const UsageHeroActionButtonSlot = styled.div`
-  width: 100%;
-  display: block;
+const UsageActionButtonSlot = styled.div`
+  flex: 0 1 12rem;
+  width: 12rem;
+  max-width: 100%;
+  display: inline-flex;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    flex-basis: auto;
+    align-self: stretch;
+  }
 `
 
 const UsageSummaryLine = styled.div`
-  color: ${getColor('gray.600')};
-  font-size: 0.95rem;
+  color: ${getColor('gray.500')};
+  font-size: 0.875rem;
   line-height: 1.4;
-  font-weight: 600;
+  font-weight: 500;
   word-break: break-word;
 `
 
 const UsageProgressBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.5rem;
   width: 100%;
   margin-top: 0;
 
   @media (max-width: 768px) {
-    gap: 0.25rem;
+    gap: 0.375rem;
   }
+`
+
+const UsageBillingStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
 `
 
 const UsageHeroPlanBlock = styled.div`
@@ -165,16 +170,17 @@ const UsageHeroPlanBlock = styled.div`
 const UsageCallout = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
+  gap: 0.625rem;
+  padding: 1.125rem 1rem;
+  border-radius: 0.875rem;
   border: 1px solid ${getColor('amber.200')};
   background-color: ${getColor('amber.50')};
 `
 
 const UsageCalloutTitle = styled.div`
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 700;
+  line-height: 1.35;
   color: ${getColor('amber.800')};
 `
 
@@ -183,6 +189,7 @@ const UsageCalloutBody = styled.p`
   color: ${getColor('amber.800')};
   font-size: 0.875rem;
   line-height: 1.35rem;
+  max-width: 52rem;
 `
 
 const LoadingPanel = styled.div`
@@ -356,10 +363,10 @@ export {
   UsageHeroPanel,
   UsageHeroPlanBlock,
   UsageHeroPlanValue,
-  UsageHeroActionButtonSlot,
   UsageHeroUsage,
-  UsageHeroActions,
-  UsageMobileActions,
+  UsageActionBlock,
+  UsageActionButtonSlot,
+  UsageBillingStack,
   UsageProgressBlock,
   UsageSummaryValue,
   UsageSummaryLine,

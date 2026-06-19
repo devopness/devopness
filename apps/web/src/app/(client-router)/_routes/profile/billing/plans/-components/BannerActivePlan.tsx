@@ -35,7 +35,7 @@ function BannerActivePlan({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'start',
-          gap: '1.5rem',
+          gap: '1rem',
           maxWidth: '48rem',
         }}
       >
@@ -49,24 +49,47 @@ function BannerActivePlan({
         >
           You already have an active subscription
         </h1>
-        <span>
-          To update your payment method, cancel your plan, or check billing
-          details, please go to the{' '}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.75rem',
+            fontSize: '1rem',
+            lineHeight: '1.5rem',
+            color: getColor('blue.800'),
+          }}
+        >
+          <p style={{ margin: 0 }}>
+            Plan changes are not available yet. To switch plans, you need to
+            cancel your current subscription first.
+          </p>
+          <ol
+            style={{
+              margin: 0,
+              paddingLeft: '1.25rem',
+              display: 'grid',
+              gap: '0.5rem',
+            }}
+          >
+            <li>Open the Customer Portal and cancel your current plan.</li>
+            <li>Come back here and choose a new plan.</li>
+          </ol>
           <Link
             to={customerPortalUrl}
             target="_blank"
             style={{
-              fontSize: '1.25rem',
-              lineHeight: '1.75rem',
-              display: 'inline',
+              alignSelf: 'flex-start',
+              fontSize: '1rem',
+              lineHeight: '1.5rem',
+              display: 'inline-flex',
               marginRight: 0,
               color: getColor('blue.600'),
+              fontWeight: 600,
             }}
           >
-            Customer Portal
+            Open Customer Portal
           </Link>
-          .
-        </span>
+        </div>
       </div>
     </div>
   )
