@@ -1,5 +1,6 @@
 {
   "lockfileVersion": 1,
+  "configVersion": 0,
   "workspaces": {
     "": {
       "name": "devopness-web",
@@ -15,7 +16,7 @@
         "@tanstack/react-router": "^1.170.16",
         "animate.css": "^4.1.1",
         "babel-polyfill": "^6.26.0",
-        "cidr-tools": "^12.0.3",
+        "cidr-tools": "^12.1.1",
         "clsx": "^2.1.1",
         "cron-validate": "^1.5.3",
         "cronstrue": "^3.20.0",
@@ -1166,7 +1167,7 @@
 
     "cidr-regex": ["cidr-regex@6.0.0", "", {}, "sha512-zEbNjf8/Un85X0XYUR9e99CYxZrq6ko4F6Xd6wnrxpgVi9F0Y7096+H2T+RDxYGSYHP6DUptmQE4j6RdRe+f7w=="],
 
-    "cidr-tools": ["cidr-tools@12.0.3", "", { "dependencies": { "ip-bigint": "^9.0.6" } }, "sha512-p5Hpuav9qgBFOcYWw7oehik4cSJSiJwo7f12CVeFvVoj9owyRG/yd7ILqE/ktEbEBprkqJladY8FXX/a4lONHQ=="],
+    "cidr-tools": ["cidr-tools@12.1.1", "", { "dependencies": { "ip-bigint": "^9.0.6" } }, "sha512-Jr4Jtuipb7mvCSDZiCmmq/ovXSSCNKGtvN9eOxTSR5jsUjt/2xNZrC6xGn8oRrabgPmLuBqnPAsbMIwl66J6cQ=="],
 
     "cipher-base": ["cipher-base@1.0.7", "", { "dependencies": { "inherits": "^2.0.4", "safe-buffer": "^5.2.1", "to-buffer": "^1.2.2" } }, "sha512-Mz9QMT5fJe7bKI7MH31UilT5cEK5EHHRCccw/YRFsRY47AuNgaV6HY3rscp0/I4Q+tTW/5zoqpSeRRI54TkDWA=="],
 
