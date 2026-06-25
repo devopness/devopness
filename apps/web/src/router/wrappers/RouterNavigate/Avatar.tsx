@@ -1,14 +1,53 @@
-import { memo } from 'react'
+import { forwardRef, memo } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { useAuth } from 'src/services/clerk/auth'
 
-import { ContentAvatar, InitialLetter } from './styled'
+import {
+  AvatarTrigger,
+  ContentAvatar,
+  InitialLetter,
+  NavbarUserName,
+  UserAvatar,
+  UserBlock,
+  UserBlockDivider,
+  UserEmail,
+  UserInfo,
+  UserName,
+} from './styled'
 
 function Avatar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+
+  const userEmail = user?.emailAddresses[0]?.emailAddress ?? ''
+  const userName = user?.username ?? userEmail
+
+  const getProfileNameInitials = (): string =>
+    userName ? userName[0].toUpperCase() : ''
+
+  const PopoverPaperWithUserHeader = forwardRef<
+    HTMLDivElement,
+    React.HTMLAttributes<HTMLDivElement>
+  >(function PopoverPaperWithUserHeader({ children, ...props }, ref) {
+    return (
+      <div
+        ref={ref}
+        {...props}
+      >
+        <UserBlock>
+          <UserAvatar aria-hidden="true">{getProfileNameInitials()}</UserAvatar>
+          <UserInfo>
+            <UserName title={userName}>{userName}</UserName>
+            <UserEmail title={userEmail}>{userEmail}</UserEmail>
+          </UserInfo>
+        </UserBlock>
+        <UserBlockDivider />
+        {children}
+      </div>
+    )
+  })
 
   const options: DropdownOption[] = [
     {
@@ -86,15 +125,13 @@ function Avatar() {
     },
   ]
 
-  const getProfileNameInitials = (): string =>
-    user?.username ? user.username[0].toUpperCase() : ''
-
   return (
     <Dropdown
       id="breadcrumb-dropdown"
       popoverProps={{
         slotProps: {
           paper: {
+            component: PopoverPaperWithUserHeader,
             style: {
               marginTop: '10px',
               backgroundColor: '#FFF',
@@ -108,10 +145,13 @@ function Avatar() {
       options={options}
       anchorType="content"
       content={
-        <Tooltip title={user?.emailAddresses[0].emailAddress}>
-          <ContentAvatar id="avatar">
-            <InitialLetter>{getProfileNameInitials()}</InitialLetter>
-          </ContentAvatar>
+        <Tooltip title={userEmail}>
+          <AvatarTrigger>
+            <ContentAvatar id="avatar">
+              <InitialLetter>{getProfileNameInitials()}</InitialLetter>
+            </ContentAvatar>
+            {userName && <NavbarUserName>{userName}</NavbarUserName>}
+          </AvatarTrigger>
         </Tooltip>
       }
       transformOrigin={{
