@@ -14,6 +14,7 @@ import CrumbLoading from './CrumbLoading'
 import CrumbProgressViewer from './CrumbProgressViewer'
 import {
   FirstLine,
+  FourthLine,
   GridWrapper,
   RoundIconWrapper,
   SecondLine,
@@ -118,6 +119,10 @@ interface ProgressViewerHeaderData {
    */
   triggeredBy: string
   /**
+   * Optional comment provided when the action was manually triggered
+   */
+  triggerComment?: string
+  /**
    * states whether to insert a description line
    * below the module name using the 'moduleName' and 'actionTypeHumanReadable' properties
    *
@@ -176,6 +181,7 @@ function ProgressViewerHeader({
   registeredModuleNameLink,
   startedAt,
   triggeredBy,
+  triggerComment,
   showModuleSubDescription,
   moduleSubDescription,
   successCounter,
@@ -368,6 +374,27 @@ function ProgressViewerHeader({
           )}
         </StatusInformation>
       </ThirdLine>
+
+      {triggerComment && (
+        <FourthLine $status={status}>
+          <TopicContent
+            key="triggerComment"
+            $justifySelf="left"
+            $isDisabled={false}
+          >
+            {isLoading ? (
+              <CrumbLoading widthLoadingBar={240} />
+            ) : (
+              <Tooltip
+                title={triggerComment}
+                enableOnlyWithEllipsisPoints
+              >
+                Comment: {triggerComment}
+              </Tooltip>
+            )}
+          </TopicContent>
+        </FourthLine>
+      )}
     </GridWrapper>
   )
 }

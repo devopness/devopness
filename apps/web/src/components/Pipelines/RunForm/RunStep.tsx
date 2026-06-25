@@ -1,4 +1,4 @@
-import { Text } from '@components/Forms'
+import { Label, Text, TextArea } from '@components/Forms'
 import ReviewBoxComponent from '@components/Forms/ReviewBox'
 import ReviewContentComponent from '@components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from '@components/NavigationLink'
@@ -6,6 +6,7 @@ import Table from '@components/Table'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Alert } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
+import { Controller, useFormContext } from 'react-hook-form'
 import type { UnpackNestedValue } from 'react-hook-form'
 import TableWrapper from 'src/common/TableWrapper'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
@@ -36,6 +37,7 @@ type RunStepProps = {
   environmentUrl: '/projects/:projectId/environments/:environmentId'
   formTitlePrefix: string
   lastDeployedCommit?: Pick<SdkModels.ActionDeploymentCommit, 'hash'>
+  supportsTriggerComment: boolean
   operationName: string
   resourceName: string
   resourceTypePlural: string | undefined
@@ -45,16 +47,19 @@ function RunStep({
   environmentUrl,
   formTitlePrefix,
   lastDeployedCommit,
+  supportsTriggerComment,
   resourceName,
   operationName,
   resourceTypePlural,
 }: RunStepProps) {
   const isMobile = useMediaQuery('(max-width:768px)')
+  const { control, formState } = useFormContext<RunPipelineFormData>()
   const {
     source_type: sourceTypeField,
     source_ref: sourceRefField,
     targets,
   } = useFormValues<Partial<UnpackNestedValue<RunPipelineFormData>>>()
+  const shouldShowTriggerCommentField = supportsTriggerComment
 
   const sourceTypeName = sourceTypeField?.label
   const sourceTypeValue = sourceTypeField?.value
@@ -221,6 +226,30 @@ function RunStep({
           </ReviewBoxComponent>
         )}
       </>
+      {shouldShowTriggerCommentField && (
+        <>
+          <Controller
+            control={control}
+            name="trigger_comment"
+            defaultValue=""
+            render={({ ref, ...controllerProps }) => (
+              <>
+                <Label
+                  value="Comment"
+                  helpValue="Optional comment to explain why this deploy is being triggered."
+                />
+                <TextArea
+                  {...controllerProps}
+                  inputref={ref}
+                  error={formState.errors.trigger_comment}
+                  maxLength={255}
+                  placeholder="Example: Redeploying to apply updated environment variables."
+                />
+              </>
+            )}
+          />
+        </>
+      )}
       {targets &&
         (isMobile ? (
           <ResourceDataCardList

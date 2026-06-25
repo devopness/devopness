@@ -67,6 +67,8 @@ const getOsInfo = (
         end_of_life_at: '2034-04-01',
       }
   }
+
+  return null as any
 }
 const os = getOsInfo(osVersion)
 

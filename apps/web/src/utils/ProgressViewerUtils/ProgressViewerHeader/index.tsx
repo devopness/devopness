@@ -93,6 +93,7 @@ function ProgressViewerHeader({
         openedAction?.status_reason_human_readable || '',
       startedAt: formatDateTime(openedAction?.started_at),
       triggeredBy: openedAction?.triggered_from?.name || '',
+      triggerComment: openedAction?.trigger_comment || '',
       successCounter: openedAction?.summary?.targets.completed || 0,
       failedCounter: openedAction?.summary?.targets.failed || 0,
       isLoading,
@@ -144,6 +145,7 @@ function ProgressViewerHeader({
       statusReasonHumanReadable={progressViewerHeader.statusReasonHumanReadable}
       startedAt={progressViewerHeader.startedAt}
       triggeredBy={progressViewerHeader.triggeredBy}
+      triggerComment={progressViewerHeader.triggerComment}
       successCounter={progressViewerHeader.successCounter}
       failedCounter={progressViewerHeader.failedCounter}
       moduleSubDescription={moduleSubDescriptions}

@@ -66,6 +66,12 @@ type SafeApiMethod<
     : never
   : never
 
+type PipelineActionParams = Parameters<
+  typeof devopnessApi.pipelines.actions.addPipelineAction
+>[1] & {
+  trigger_comment?: string
+}
+
 /**
  * Hook for handling resource actions with type-safe API operations
  * @param props Configuration for the resource action
@@ -99,12 +105,10 @@ function useResourceActions<
     {
       operation: operationParam,
       servers,
+      trigger_comment: triggerComment,
     }: {
       operation: TOperation | Omit<string, Operation>
-    } & Pick<
-      Parameters<typeof devopnessApi.pipelines.actions.addPipelineAction>[1],
-      'servers'
-    >,
+    } & Pick<PipelineActionParams, 'servers' | 'trigger_comment'>,
     callbackSuccess?: (
       response: Awaited<ReturnType<SafeApiMethod<TResourceType, TOperation>>>
     ) => void,
@@ -159,15 +163,14 @@ function useResourceActions<
           resourceOperations[resourceOperation] as (
             id: number,
             params: { environment_id: number } & Pick<
-              Parameters<
-                typeof devopnessApi.pipelines.actions.addPipelineAction
-              >[1],
-              'servers'
+              PipelineActionParams,
+              'servers' | 'trigger_comment'
             >
           ) => Promise<unknown>
         )(props.resourceId!, {
           environment_id: props.environmentId!,
           servers,
+          trigger_comment: triggerComment,
         }),
       callbackSuccess,
       callbackError

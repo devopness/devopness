@@ -43,7 +43,10 @@ import type { TargetStepFormData } from './TargetStep'
 import type { PipelineOptionData } from './utils'
 import { findLastDeployedRef, formatPipelineToFormOption } from './utils'
 
-type RunPipelineFormData = SourceStepFormData & TargetStepFormData
+type RunPipelineFormData = SourceStepFormData &
+  TargetStepFormData & {
+    trigger_comment?: string
+  }
 
 type FormStepsData<T extends {}> = StepperDataProps<T>[]
 
@@ -101,6 +104,13 @@ function RunPipelineForm({
       : operationName.replaceAll('-', '_')
   const operationStatic = resourceTypeStatic?.supported_operations?.find(
     ({ operation }) => operation === pipelineOperation
+  )
+  const supportsTriggerComment = Boolean(
+    (
+      operationStatic?.pipeline_settings as
+        | { supports_trigger_comment?: boolean }
+        | undefined
+    )?.supports_trigger_comment
   )
   const deployVariable = operationStatic?.pipeline_settings?.variables?.find(
     ({ name }) => name === 'source_ref'
@@ -238,6 +248,7 @@ function RunPipelineForm({
     source_ref,
     source_type,
     targets,
+    trigger_comment,
   }) => {
     if (targets?.some(({ value }) => value === 'add-server')) return
     if (pipeline?.value === 'add-pipeline') return
@@ -268,6 +279,7 @@ function RunPipelineForm({
           ? (source_type.value satisfies `${SdkModels.SourceType}` as SdkModels.SourceType)
           : undefined,
         servers: validTargetIds,
+        trigger_comment: trigger_comment || undefined,
       },
       ({ data, actionId }) => {
         triggerNotification({
@@ -400,12 +412,15 @@ function RunPipelineForm({
           environmentUrl={environmentUrl}
           formTitlePrefix={formSharedTitle}
           lastDeployedCommit={lastDeployedCommit}
+          supportsTriggerComment={supportsTriggerComment}
           operationName={operationName}
           resourceName={getResourceName(resourceData) ?? 'Resource'}
           resourceTypePlural={pipelineResourceTypePlural}
         />
       ),
-      validateFields: [],
+      validateFields: [
+        'trigger_comment',
+      ],
     },
   ].filter(isDefined) satisfies FormStepsData<RunPipelineFormData>
 

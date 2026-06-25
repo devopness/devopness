@@ -94,6 +94,21 @@ export const ThirdLine = styled.div<StatusProps>`
   transition: all ease 0.4s;
 `
 
+export const FourthLine = styled.div<StatusProps>`
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: 42px;
+  color: ${getColor('blue.800')};
+  font-size: 13px;
+  padding: 0 30px;
+  background-color: ${(props) => getCellColor(props.$status)};
+  border-bottom-color: ${(props) => getBorderColor(props.$status)};
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  transition: all ease 0.4s;
+`
+
 export const TopicContent = styled.div<TopicProps>`
   opacity: ${(props) => (props.$isDisabled ? 0.6 : 1)};
   justify-self: ${(props) => props.$justifySelf};
