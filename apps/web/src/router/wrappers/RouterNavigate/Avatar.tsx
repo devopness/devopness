@@ -3,6 +3,7 @@ import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { useAuth } from 'src/services/clerk/auth'
+import { useUser } from 'src/services/hooks/user/user'
 
 import {
   AvatarTrigger,
@@ -56,11 +57,12 @@ const PopoverPaperWithUserHeader = forwardRef<
 })
 
 function Avatar() {
-  const { user, logout } = useAuth()
+  const { logout } = useAuth()
   const navigate = useNavigate()
+  const { user: devopnessUser } = useUser()
 
-  const userEmail = user?.emailAddresses[0]?.emailAddress ?? ''
-  const username = user?.username ?? undefined
+  const userEmail = devopnessUser?.email ?? ''
+  const username = devopnessUser?.name ?? undefined
   const userName = username ?? userEmail
 
   const contextValue = useMemo<AvatarUserContextValue>(
