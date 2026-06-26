@@ -32,6 +32,10 @@ export const NavbarUserName = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 140px;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `
 
 export const ContentAvatar = styled.div`

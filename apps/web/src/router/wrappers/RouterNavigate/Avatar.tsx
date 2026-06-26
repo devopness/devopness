@@ -1,4 +1,4 @@
-import { forwardRef, memo } from 'react'
+import { createContext, forwardRef, memo, useContext, useMemo } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
 import { Dropdown, Tooltip } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
@@ -17,37 +17,65 @@ import {
   UserName,
 } from './styled'
 
+type AvatarUserContextValue = {
+  username: string | undefined
+  userName: string
+  userEmail: string
+  initial: string
+}
+
+const AvatarUserContext = createContext<AvatarUserContextValue>({
+  username: undefined,
+  userName: '',
+  userEmail: '',
+  initial: '',
+})
+
+const PopoverPaperWithUserHeader = forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(function PopoverPaperWithUserHeader({ children, ...props }, ref) {
+  const { username, userEmail, initial } = useContext(AvatarUserContext)
+
+  return (
+    <div
+      ref={ref}
+      {...props}
+    >
+      <UserBlock>
+        <UserAvatar aria-hidden="true">{initial}</UserAvatar>
+        <UserInfo>
+          {username && <UserName title={username}>{username}</UserName>}
+          <UserEmail title={userEmail}>{userEmail}</UserEmail>
+        </UserInfo>
+      </UserBlock>
+      <UserBlockDivider />
+      {children}
+    </div>
+  )
+})
+
 function Avatar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
   const userEmail = user?.emailAddresses[0]?.emailAddress ?? ''
-  const userName = user?.username ?? userEmail
+  const username = user?.username ?? undefined
+  const userName = username ?? userEmail
 
-  const getProfileNameInitials = (): string =>
-    userName ? userName[0].toUpperCase() : ''
-
-  const PopoverPaperWithUserHeader = forwardRef<
-    HTMLDivElement,
-    React.HTMLAttributes<HTMLDivElement>
-  >(function PopoverPaperWithUserHeader({ children, ...props }, ref) {
-    return (
-      <div
-        ref={ref}
-        {...props}
-      >
-        <UserBlock>
-          <UserAvatar aria-hidden="true">{getProfileNameInitials()}</UserAvatar>
-          <UserInfo>
-            <UserName title={userName}>{userName}</UserName>
-            <UserEmail title={userEmail}>{userEmail}</UserEmail>
-          </UserInfo>
-        </UserBlock>
-        <UserBlockDivider />
-        {children}
-      </div>
-    )
-  })
+  const contextValue = useMemo<AvatarUserContextValue>(
+    () => ({
+      username,
+      userName,
+      userEmail,
+      initial: userName ? userName[0].toUpperCase() : '',
+    }),
+    [
+      username,
+      userName,
+      userEmail,
+    ]
+  )
 
   const options: DropdownOption[] = [
     {
@@ -126,43 +154,45 @@ function Avatar() {
   ]
 
   return (
-    <Dropdown
-      id="breadcrumb-dropdown"
-      popoverProps={{
-        slotProps: {
-          paper: {
-            component: PopoverPaperWithUserHeader,
-            style: {
-              marginTop: '10px',
-              backgroundColor: '#FFF',
-              minWidth: '200px',
-              borderRadius: '8px',
-              boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+    <AvatarUserContext.Provider value={contextValue}>
+      <Dropdown
+        id="avatar-dropdown"
+        popoverProps={{
+          slotProps: {
+            paper: {
+              component: PopoverPaperWithUserHeader,
+              style: {
+                marginTop: '10px',
+                backgroundColor: '#FFF',
+                minWidth: '200px',
+                borderRadius: '8px',
+                boxShadow: '0 0 30px 0px rgba(0,0,0,0.15)',
+              },
             },
           },
-        },
-      }}
-      options={options}
-      anchorType="content"
-      content={
-        <Tooltip title={userEmail}>
-          <AvatarTrigger>
-            <ContentAvatar id="avatar">
-              <InitialLetter>{getProfileNameInitials()}</InitialLetter>
-            </ContentAvatar>
-            {userName && <NavbarUserName>{userName}</NavbarUserName>}
-          </AvatarTrigger>
-        </Tooltip>
-      }
-      transformOrigin={{
-        vertical: 'top',
-        horizontal: 'right',
-      }}
-      anchorOrigin={{
-        vertical: 'bottom',
-        horizontal: 'right',
-      }}
-    />
+        }}
+        options={options}
+        anchorType="content"
+        content={
+          <Tooltip title={userEmail}>
+            <AvatarTrigger>
+              <ContentAvatar id="avatar">
+                <InitialLetter>{contextValue.initial}</InitialLetter>
+              </ContentAvatar>
+              {userName && <NavbarUserName>{userName}</NavbarUserName>}
+            </AvatarTrigger>
+          </Tooltip>
+        }
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+      />
+    </AvatarUserContext.Provider>
   )
 }
 
