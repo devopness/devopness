@@ -167,26 +167,31 @@ const UsageHeroPlanBlock = styled.div`
   min-width: 0;
 `
 
-const UsageCallout = styled.div`
+const UsageCallout = styled.div<{ $tone?: 'warning' | 'critical' }>`
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
   padding: 1.125rem 1rem;
   border-radius: 0.875rem;
-  border: 1px solid ${getColor('amber.200')};
-  background-color: ${getColor('amber.50')};
+  border: 1px solid
+    ${({ $tone }) =>
+      $tone === 'critical' ? getColor('red.200') : getColor('amber.200')};
+  background-color: ${({ $tone }) =>
+    $tone === 'critical' ? getColor('red.50') : getColor('amber.50')};
 `
 
-const UsageCalloutTitle = styled.div`
+const UsageCalloutTitle = styled.div<{ $tone?: 'warning' | 'critical' }>`
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.35;
-  color: ${getColor('amber.800')};
+  color: ${({ $tone }) =>
+    $tone === 'critical' ? getColor('red.700') : getColor('amber.800')};
 `
 
-const UsageCalloutBody = styled.p`
+const UsageCalloutBody = styled.p<{ $tone?: 'warning' | 'critical' }>`
   margin: 0;
-  color: ${getColor('amber.800')};
+  color: ${({ $tone }) =>
+    $tone === 'critical' ? getColor('red.700') : getColor('amber.800')};
   font-size: 0.875rem;
   line-height: 1.35rem;
   max-width: 52rem;

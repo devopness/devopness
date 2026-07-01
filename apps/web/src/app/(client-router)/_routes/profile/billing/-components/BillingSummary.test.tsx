@@ -152,13 +152,15 @@ describe('BillingAndPlansSummary', () => {
       screen.getByRole('button', { name: 'MANAGE BILLING' })
     ).toBeInTheDocument()
 
-    expect(screen.getByTestId('usage-segment-used')).toHaveStyle('width: 60%')
-    expect(screen.getByTestId('usage-segment-used')).toHaveStyle(
+    expect(screen.getByTestId('usage-segment-remaining')).toHaveStyle(
+      'width: 40%'
+    )
+    expect(screen.getByTestId('usage-segment-remaining')).toHaveStyle(
       'background-color: #3b82f6'
     )
 
-    expect(screen.getByText('Used')).toBeInTheDocument()
     expect(screen.getByText('Remaining')).toBeInTheDocument()
+    expect(screen.getByText('Used')).toBeInTheDocument()
   })
 
   it('shows a low-credit warning and upgrade CTA when credits are nearly exhausted', () => {
@@ -203,6 +205,47 @@ describe('BillingAndPlansSummary', () => {
     expect(
       screen.queryAllByRole('button', { name: 'UPGRADE PLAN' })
     ).toHaveLength(1)
+  })
+
+  it('shows out-of-credits message when remaining is zero', () => {
+    mockedUseUserBilling.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: {
+        active_subscription: {
+          plan_name: 'Free',
+          current_balance: {
+            credits: { limit: 50, remaining: 0 },
+            billing_period_started_at: '2026-07-08T00:00:00Z',
+            billing_period_ends_at: '2026-12-31T23:59:59Z',
+          },
+        },
+      },
+    }))
+    mockedUseUserBilling.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: {
+        active_subscription: {
+          plan_name: 'Free',
+          current_balance: {
+            credits: { limit: 50, remaining: 0 },
+            billing_period_started_at: '2026-07-08T00:00:00Z',
+            billing_period_ends_at: '2026-12-31T23:59:59Z',
+          },
+        },
+      },
+    }))
+
+    renderComponent()
+
+    expect(screen.getByText("You're out of credits")).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Upgrade now to restore usage and keep your actions running.'
+      )
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('You are running low on credits')
+    ).not.toBeInTheDocument()
   })
 
   it('disables subscription management when billing portal url is unavailable', () => {

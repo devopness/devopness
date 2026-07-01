@@ -228,6 +228,7 @@ export interface UsageProgressBarProps {
 
 export const USAGE_COLORS = {
   used: '#3b82f6', // blue.500
+  low: '#f59e0b', // amber.400
   remaining: '#e5e7eb', // gray.200
 }
 
@@ -310,6 +311,7 @@ export function UsageProgressBar({
   const totalUsed = Math.max(0, subscriptionLimit - creditsRemaining)
   const creditsRemainingPercentage =
     ((creditsRemaining ?? 1) / (subscriptionLimit || 1)) * 100
+  const isOutOfCredits = creditsRemaining === 0
   const isLowCredit =
     subscriptionLimit > 0 &&
     creditsRemainingPercentage <= CREDITS_LOW_THRESHOLD_PERCENTAGE
@@ -365,29 +367,37 @@ export function UsageProgressBar({
           <UsageSummaryLine>{usageSummaryLabel}</UsageSummaryLine>
           <BarContainer>
             <BarSegment
-              $width={usedPercentage}
-              $color={USAGE_COLORS.used}
-              data-testid="usage-segment-used"
+              $width={creditsRemainingPercentage}
+              $color={isLowCredit ? USAGE_COLORS.low : USAGE_COLORS.used}
+              data-testid="usage-segment-remaining"
             />
           </BarContainer>
           <LegendContainer>
-            <LegendItem>
-              <LegendColor $color={USAGE_COLORS.used} />
-              <LegendLabel>Used</LegendLabel>
-            </LegendItem>
+            {!isOutOfCredits && (
+              <LegendItem>
+                <LegendColor
+                  $color={isLowCredit ? USAGE_COLORS.low : USAGE_COLORS.used}
+                />
+                <LegendLabel>Remaining</LegendLabel>
+              </LegendItem>
+            )}
             <LegendItem>
               <LegendColor $color={USAGE_COLORS.remaining} />
-              <LegendLabel>Remaining</LegendLabel>
+              <LegendLabel>Used</LegendLabel>
             </LegendItem>
           </LegendContainer>
         </UsageProgressBlock>
         {isLowCredit && (
-          <UsageCallout>
-            <UsageCalloutTitle>
-              You are running low on credits
+          <UsageCallout $tone={isOutOfCredits ? 'critical' : 'warning'}>
+            <UsageCalloutTitle $tone={isOutOfCredits ? 'critical' : 'warning'}>
+              {isOutOfCredits
+                ? "You're out of credits"
+                : 'You are running low on credits'}
             </UsageCalloutTitle>
-            <UsageCalloutBody>
-              Upgrade now to avoid interruptions.
+            <UsageCalloutBody $tone={isOutOfCredits ? 'critical' : 'warning'}>
+              {isOutOfCredits
+                ? 'Upgrade now to restore usage and keep your actions running.'
+                : 'Upgrade now to keep your actions running without interruption.'}
             </UsageCalloutBody>
           </UsageCallout>
         )}
