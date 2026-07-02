@@ -36,7 +36,7 @@ export const useHandleApiMutate = () => {
     navigate({ to: '..' })
   }
 
-  const callbackErrorDefault = (response: SdkExceptions.ApiError<unknown>) => {
+  const callbackErrorDefault = (response: SdkExceptions.ApiError<any>) => {
     notifyError(response.message)
   }
 
@@ -50,7 +50,7 @@ export const useHandleApiMutate = () => {
         response: Awaited<ReturnType<Fetcher>> | any
       ) => void = callbackSuccessDefault,
       callbackError: (
-        response: SdkExceptions.ApiError<Error>
+        response: SdkExceptions.ApiError<any>
       ) => void = callbackErrorDefault
     ) => {
       try {
@@ -76,7 +76,7 @@ export const useHandleApiMutate = () => {
             break
         }
 
-        return callbackError(error as SdkExceptions.ApiError<unknown>)
+        return callbackError(error as SdkExceptions.ApiError<any>)
       } finally {
         setIsMutating(false)
       }

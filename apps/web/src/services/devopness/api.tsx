@@ -1,4 +1,5 @@
 import { DevopnessApiClient, SdkExceptions } from '@devopness/sdk-js'
+import type { AxiosError } from 'axios'
 
 const BASE_URL = import.meta.env.VITE_DEVOPNESS_URL_API
 
@@ -16,7 +17,7 @@ const UNAUTHENTICATED_STATUS_CODE = 401
 devopnessApi.onTokenExpired = () => {
   throw new SdkExceptions.ApiError({
     status: UNAUTHENTICATED_STATUS_CODE,
-  })
+  } as AxiosError)
 }
 
 export { BASE_URL }

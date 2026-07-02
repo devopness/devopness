@@ -9,7 +9,7 @@ const headMetadata = {
     {
       title: 'Edit Configuration File - Devopness',
       name: 'description',
-      content: 'Edit your configuration file details.',
+      content: 'Edit an application configuration file.',
     },
   ],
 }

@@ -1,4 +1,5 @@
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
+import { isConfigFileSymlink } from 'src/components/Forms/ConfigurationFiles/helpers'
 import type { Details } from 'src/components/ViewDetails'
 import { ViewDetails } from 'src/components/ViewDetails'
 import Loading from 'src/components/ViewDetails/Loading'
@@ -20,12 +21,25 @@ function FileDetails({ fileId, resourceId, resourceType }: FileDetailsProps) {
 
   if (isLoading || !file) return <Loading />
 
+  const isSymlink = isConfigFileSymlink(file)
+  const kindLabel = isSymlink ? 'Symbolic link' : 'File'
+
   const detailsToComponent: Details[] = [
     {
       label: 'Configuration File',
       items: [
         resourceDataToDetails.name(file),
-        resourceDataToDetails.value(file),
+        {
+          label: 'Kind',
+          value: kindLabel,
+        },
+        isSymlink
+          ? {
+              label: 'Link target',
+              value: file.value,
+              copyToClipboard: true,
+            }
+          : resourceDataToDetails.value(file),
         resourceDataToDetails.description(file),
       ],
     },

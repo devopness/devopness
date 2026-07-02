@@ -152,7 +152,9 @@ export function LinkTeamToResource({
     }
 
     const onError = (error: SdkExceptions.ApiError<unknown>) => {
-      setFormError(error.response?.data ?? null)
+      setFormError(
+        error.response?.data as SdkExceptions.ErrorResponseData | null
+      )
       notifyError(error.message)
     }
 

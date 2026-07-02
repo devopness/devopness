@@ -368,25 +368,48 @@ function StepForm<T extends FieldValues>({
 
   const handleDisplayAlertError = (errors: SdkExceptions.ErrorResponseData) => {
     if (errors?.message) {
-      const nonFormFieldErrorsMessage = isDefined(errors.errors)
-        ? Object.entries(errors.errors)
-            .filter(
-              ([
-                key,
-              ]) => !fieldList.includes(key)
+      const formattedErrors: Array<[string, string[]]> = isDefined(
+        errors.errors
+      )
+        ? Array.isArray(errors.errors)
+          ? errors.errors.reduce<Array<[string, string[]]>>(
+              (accumulator, error) =>
+                accumulator.concat(
+                  Object.entries(error as Record<string, string>).map(
+                    ([
+                      key,
+                      errorMessage,
+                    ]) =>
+                      [
+                        key,
+                        [
+                          errorMessage,
+                        ],
+                      ] as [string, string[]]
+                  )
+                ),
+              []
             )
-            .map(
-              ([
-                key,
-                errors,
-              ]) => (
-                <Fragment key={key}>
-                  {key}: {errors.join(', ')}
-                  <br />
-                </Fragment>
-              )
-            )
-        : undefined
+          : Object.entries(errors.errors)
+        : []
+
+      const nonFormFieldErrorsMessage = formattedErrors
+        .filter(
+          ([
+            key,
+          ]) => !fieldList.includes(key)
+        )
+        .map(
+          ([
+            key,
+            errorMessages,
+          ]) => (
+            <Fragment key={key}>
+              {key}: {errorMessages.join(', ')}
+              <br />
+            </Fragment>
+          )
+        )
       if (trackEvents) {
         Analytics.trackActionEvent('Form Error', {
           page_title: document.title,

@@ -33,7 +33,7 @@ const cloudProviderServiceOptionsAWSResponseMock: SdkModels.CloudProviderService
 const cloudProviderServiceCodeGCPResponseMock: SdkModels.CloudProviderService =
   {
     name: 'GCP Compute Engine',
-    code: SdkModels.CloudProviderServiceCode.DigitaloceanDroplet,
+    code: SdkModels.CloudProviderServiceCode.GcpGce,
     provider: {
       active: true,
       code: SdkModels.ProviderCode.Gcp,

@@ -6,6 +6,7 @@ import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Container, Loading, Steppers } from 'src/components/Forms'
 import { getSuccessMessage } from 'src/components/Forms/ConfigurationFiles'
+import { isConfigFileSymlink } from 'src/components/Forms/ConfigurationFiles/helpers'
 import {
   MutateStep,
   WARNING_SHOW_FILE_CONTENT,
@@ -97,15 +98,21 @@ function FileForm({
 
   const onSubmit: SubmitHandler<MutateStepFormData> = (newData) => {
     const handleMutate = mode === 'add' ? add : update
+    const isSymlink = isConfigFileSymlink(newData)
 
     handleMutate(
       {
         id: fileId,
-        target: SdkModels.VariableTarget.ResourceConfigFile,
-        type: SdkModels.VariableType.File,
+        target: isSymlink
+          ? SdkModels.VariableTarget.ResourceSymlink
+          : SdkModels.VariableTarget.ResourceConfigFile,
+        type: isSymlink
+          ? SdkModels.VariableType.Symlink
+          : SdkModels.VariableType.File,
         key: newData.key,
-        value:
-          isDefined(file) && newData.value === WARNING_SHOW_FILE_CONTENT
+        value: isSymlink
+          ? newData.value
+          : isDefined(file) && newData.value === WARNING_SHOW_FILE_CONTENT
             ? (file.value ?? undefined)
             : newData.value,
         // File Value is always visible
@@ -158,6 +165,7 @@ function FileForm({
         />
       ),
       validateFields: [
+        'entry_kind',
         'key',
         'value',
       ],

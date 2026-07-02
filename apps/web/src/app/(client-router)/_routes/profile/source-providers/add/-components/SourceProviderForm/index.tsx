@@ -115,6 +115,21 @@ function SourceProviderForm() {
     isMutating: isCreating,
   } = useCredential(null)
 
+  const getFormattedErrorsMessage = (value: unknown) =>
+    (Array.isArray(value)
+      ? value.flatMap((error) =>
+          Object.entries(error as Record<string, string>)
+        )
+      : Object.entries(value as Record<string, string[]>)
+    )
+      .map(
+        ([
+          key,
+          errors,
+        ]) => `${key}: ${Array.isArray(errors) ? errors.join(', ') : errors}`
+      )
+      .join('')
+
   useEffect(() => {
     // Prevent duplicate processing
     if (processedRef.current) return
@@ -191,16 +206,9 @@ function SourceProviderForm() {
           to: getCredentialNavigationPath(state, data.id),
         })
       },
-      (apiError: { message: string; errors?: Record<string, string[]> }) => {
+      (apiError) => {
         const formattedErrorsMessage = isDefined(apiError.errors)
-          ? Object.entries(apiError.errors)
-              .map(
-                ([
-                  key,
-                  errors,
-                ]) => `${key}: ${errors.join(', ')}`
-              )
-              .join('')
+          ? getFormattedErrorsMessage(apiError.errors)
           : ''
         setErrorDetail(
           formattedErrorsMessage
@@ -251,16 +259,9 @@ function SourceProviderForm() {
         })
       },
       // Error handling - same pattern as handleAddMode
-      (apiError: { message: string; errors?: Record<string, string[]> }) => {
+      (apiError) => {
         const formattedErrorsMessage = isDefined(apiError.errors)
-          ? Object.entries(apiError.errors)
-              .map(
-                ([
-                  key,
-                  errors,
-                ]) => `${key}: ${errors.join(', ')}`
-              )
-              .join('')
+          ? getFormattedErrorsMessage(apiError.errors)
           : ''
         setErrorDetail(
           formattedErrorsMessage

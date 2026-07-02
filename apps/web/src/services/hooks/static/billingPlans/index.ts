@@ -1,6 +1,5 @@
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { ApiResponse } from '@devopness/sdk-js'
-import { ApiBaseService } from '@devopness/sdk-js/dist/services'
+import devopnessApi from 'src/services/devopness/api'
 import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
@@ -19,19 +18,7 @@ interface BillingProduct {
   plans: BillingPlan[]
 }
 
-class StaticBillingPlansOptions extends ApiBaseService {
-  public async getStaticBillingPlansOptions() {
-    const response = await this.get<BillingProduct[]>(
-      '/static/billing-plans-options'
-    )
-
-    return new ApiResponse(response)
-  }
-}
-
-const billingPlansService = new StaticBillingPlansOptions()
-
-const fetcher = () => billingPlansService.getStaticBillingPlansOptions()
+const fetcher = () => devopnessApi.static.listStaticBillingPlansOptions()
 
 type UseBillingPlansProps = {
   /**
@@ -54,7 +41,7 @@ const useBillingPlans = ({
     Awaited<ReturnType<typeof fetcher>>
   >(handleFetchSWR(shouldFetch, 'profile/billing/plans'), fetcher, options)
 
-  let result = (data as Awaited<ReturnType<typeof fetcher>>)?.data ?? []
+  const result = (data?.data ?? []) as BillingProduct[]
 
   return {
     data: result,

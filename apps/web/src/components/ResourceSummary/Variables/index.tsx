@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Alert } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
+import { isConfigFileSymlink } from 'src/components/Forms/ConfigurationFiles/helpers'
 import { SUPPORTED_RESOURCE_TYPES as VARIABLE_RESOURCE_TYPES } from 'src/components/Forms/Variables/utils'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
@@ -64,7 +65,18 @@ function VariablesSummaryTable({
   const tableData = useMemo(
     () =>
       // TODO: Remove this filter when the Devopness API only returns variables in `GET /variables` (https://devopness.atlassian.net/browse/DVN-12353)
-      data.filter((variable) => type.startsWith(variable.type)),
+      data.filter((variable) => {
+        if (type === 'files') {
+          return (
+            variable.type === 'file' ||
+            isConfigFileSymlink({
+              type: variable.type,
+            })
+          )
+        }
+
+        return type.startsWith(variable.type)
+      }),
     [
       data,
       type,

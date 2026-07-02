@@ -6,6 +6,7 @@ import { BASE_URL } from 'src/services/devopness/api'
 import {
   cloudProviderServiceCodeDigitalOceanResponseMock,
   cloudProviderServiceCodeGCPResponseMock,
+  cloudProviderServiceCodeSelfHostedCustomResponseMock,
   cloudProviderServiceOptionsAWSResponseMock,
 } from './responseMock'
 import { BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS } from './utils'
@@ -34,7 +35,7 @@ export const getCloudProviderServiceOptionsStatic = http.get(
 
       case SdkModels.CloudProviderServiceCode.SelfHostedCustom:
         return HttpResponse.json(
-          cloudProviderServiceCodeDigitalOceanResponseMock,
+          cloudProviderServiceCodeSelfHostedCustomResponseMock,
           {
             status: 200,
           }

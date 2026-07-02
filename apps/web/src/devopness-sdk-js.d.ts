@@ -1,13 +1,9 @@
-/* eslint import/group-exports: 0 */
+import type { AxiosError, AxiosResponse } from 'axios'
 
 declare module '@devopness/sdk-js' {
-  export * from '@devopness/sdk-js/dist/DevopnessApiClient'
-  export * from '@devopness/sdk-js/dist/common/ApiResponse'
-  export * as SdkModels from '@devopness/sdk-js/dist/api/generated/models'
-  export * as SdkServices from '@devopness/sdk-js/dist/services'
-
   export namespace SdkExceptions {
     export declare class SdkError extends Error {}
+
     /**
      * TODO: Remove this type when API type is fixed to show current error shape
      *
