@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import { Tabs } from '@devopness/ui-react'
-import { useLocation, useParams } from '@tanstack/react-router'
+import { useLocation } from '@tanstack/react-router'
 import type { CardListProps } from 'src/components/CardList'
 import { CardContent, CardList } from 'src/components/CardList'
 import { TeamMembershipsSummary } from 'src/components/Teams/TeamMembershipsSummary'
@@ -14,6 +14,7 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import useProject from 'src/services/hooks/project'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
@@ -29,6 +30,10 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
     isLoading: isLoadingProject,
     isError: isErrorProject,
   } = useProject(projectId)
+
+  const { isLoading: isLoadingPermissions, isUserAllowedTo } =
+    useUserPermissions({ projectId })
+
   const basePath = pathname as '/projects/:projectId'
 
   const modulesData = useMemo(
@@ -37,6 +42,7 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
         ({
           resource_type,
           resource_type_plural,
+          resource_type_human_readable,
           resource_type_human_readable_plural,
           summary,
         }) =>
@@ -72,6 +78,19 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
                 },
               },
             ],
+            addUrl: {
+              to: joinPaths([
+                basePath,
+                resource_type_plural as ResourceTypePlural,
+                'add',
+              ]),
+              target: '_self',
+              disabled:
+                !isLoadingPermissions &&
+                !isUserAllowedTo(`${resource_type}:create`),
+              disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
+              tooltip: `Add ${resource_type_human_readable}`,
+            },
             icon: resourceTypeToIcon[resource_type as ResourceType],
             indicator: summary.count,
             label: resource_type_human_readable_plural,
@@ -86,6 +105,8 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
       ) ?? [],
     [
       basePath,
+      isLoadingPermissions,
+      isUserAllowedTo,
       project,
       projectId,
     ]

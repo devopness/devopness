@@ -109,8 +109,16 @@ function useUserPermissions(
     currentUserPermissions = environment?.current_user_permissions ?? []
   }
 
-  const isUserAllowedTo = (permission: Permission | Omit<string, Permission>) =>
-    currentUserPermissions.includes(permission as string)
+  const isUserAllowedTo = (
+    permission: Permission | Omit<string, Permission>
+  ) => {
+    // TODO: Remove this workaround once the API exposes 'subnet:*' permissions in 'current_user_permissions'
+    if ((permission as string).startsWith('subnet')) {
+      permission = 'network:update'
+    }
+
+    return currentUserPermissions.includes(permission as string)
+  }
 
   const formatPermissionToHumanReadable = (
     permission: Permission | Omit<string, Permission>

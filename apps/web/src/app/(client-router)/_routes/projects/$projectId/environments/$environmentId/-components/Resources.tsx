@@ -17,6 +17,7 @@ import {
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import { useNotifications } from 'src/hooks/notification'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { useEnvironment } from 'src/services/hooks/environments'
 import { joinPaths } from 'src/utils/joinPaths'
 import { isDefined } from 'src/utils/type-guards'
@@ -28,6 +29,8 @@ function EnvironmentResources() {
   const { projectId, environmentId } = useParams({
     from: '/projects/$projectId/environments/$environmentId/',
   })
+  const { isLoading: isLoadingPermissions, isUserAllowedTo } =
+    useUserPermissions({ environmentId })
   const { notifyWarning } = useNotifications()
   const shouldNotify = useRef(true)
   const {
@@ -76,6 +79,7 @@ function EnvironmentResources() {
           ({
             resource_type,
             resource_type_plural,
+            resource_type_human_readable,
             resource_type_human_readable_plural,
             summary,
           }) =>
@@ -113,6 +117,19 @@ function EnvironmentResources() {
                   },
                 },
               ],
+              addUrl: {
+                to: joinPaths([
+                  pathToProjectEnvironment,
+                  resource_type_plural as ResourceTypePlural,
+                  'add',
+                ]),
+                target: '_self',
+                disabled:
+                  !isLoadingPermissions &&
+                  !isUserAllowedTo(`${resource_type}:create`),
+                disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
+                tooltip: `Add ${resource_type_human_readable}`,
+              },
               icon: resourceTypeToIcon[resource_type as ResourceType],
               indicator: summary.count,
               label: resource_type_human_readable_plural,
@@ -128,6 +145,8 @@ function EnvironmentResources() {
     [
       environment,
       environmentId,
+      isLoadingPermissions,
+      isUserAllowedTo,
       pathToProjectEnvironment,
     ]
   )

@@ -13,6 +13,7 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
+import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
 import { useAuth } from 'src/services/clerk/auth'
 import { useOrganization } from 'src/services/hooks/organizations'
@@ -47,12 +48,16 @@ function RouteComponent() {
     organizationId: urlSlug,
   })
 
+  const { isLoading: isLoadingPermissions, isUserAllowedTo } =
+    useUserPermissions({ organizationId: urlSlug })
+
   const modulesData = useMemo(
     () =>
       organization?.resource_summary?.map(
         ({
           resource_type,
           resource_type_plural,
+          resource_type_human_readable,
           resource_type_human_readable_plural,
           summary,
         }) => {
@@ -67,6 +72,15 @@ function RouteComponent() {
             : undefined
 
           const listUrl = `/@${urlSlug}/${resource_type_plural}/`
+
+          const addUrl = {
+            to: `/@${urlSlug}/${resource_type_plural}/add`,
+            disabled:
+              !isLoadingPermissions &&
+              !isUserAllowedTo(`${resource_type}:create`),
+            disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
+            tooltip: `Add ${resource_type_human_readable}`,
+          }
 
           return {
             backgroundColor:
@@ -95,6 +109,7 @@ function RouteComponent() {
                 },
               },
             ],
+            addUrl,
             icon: resourceTypeToIcon[resource_type as ResourceType],
             indicator: summary.count,
             label: resource_type_human_readable_plural,
@@ -106,6 +121,8 @@ function RouteComponent() {
         }
       ) ?? [],
     [
+      isLoadingPermissions,
+      isUserAllowedTo,
       organization,
       urlSlug,
     ]
