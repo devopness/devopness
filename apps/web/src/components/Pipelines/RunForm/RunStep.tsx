@@ -235,7 +235,7 @@ function RunStep({
             render={({ ref, ...controllerProps }) => (
               <>
                 <Label
-                  value="Comment"
+                  value="Comment (Optional)"
                   helpValue="Optional comment to explain why this deploy is being triggered."
                 />
                 <TextArea

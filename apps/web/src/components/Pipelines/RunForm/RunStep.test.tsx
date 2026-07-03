@@ -50,7 +50,7 @@ describe('RunStep', () => {
   it('shows trigger_comment when the operation supports comments', () => {
     renderRunStep(true)
 
-    expect(screen.getByText('Comment')).toBeInTheDocument()
+    expect(screen.getByText('Comment (Optional)')).toBeInTheDocument()
     expect(
       screen.getByPlaceholderText(
         'Example: Redeploying to apply updated environment variables.'
@@ -61,7 +61,7 @@ describe('RunStep', () => {
   it('hides trigger_comment when the operation does not support comments', () => {
     renderRunStep(false)
 
-    expect(screen.queryByText('Comment')).not.toBeInTheDocument()
+    expect(screen.queryByText('Comment (Optional)')).not.toBeInTheDocument()
     expect(
       screen.queryByPlaceholderText(
         'Example: Redeploying to apply updated environment variables.'
