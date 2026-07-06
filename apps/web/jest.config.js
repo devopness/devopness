@@ -62,7 +62,7 @@ module.exports = {
      * - They are ESM-only and need to be converted to CJS for Jest.
      * - They use `import.meta` or other modern syntax not natively supported by Jest's default loader.
      */
-    'node_modules/(?!(.bun|cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|react-dnd|dnd-core|@react-dnd|react-dnd-html5-backend|@faker-js/faker|msw|rettime|outvariant|strict-event-emitter|until-async))',
+    'node_modules/(?!(.bun|cidr-tools|ip-regex|cidr-regex|ip-bigint|is-cidr|react-dnd|dnd-core|@react-dnd|react-dnd-html5-backend|@faker-js/faker|msw|@mswjs|@open-draft|rettime|outvariant|strict-event-emitter|until-async))',
   ],
   coverageDirectory: 'coverage',
 
