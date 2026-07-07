@@ -323,7 +323,6 @@ function AddResource({
           <Button
             buttonType="outlinedSecondary"
             color={getColor('purple.800')}
-            noMargin
             noPointerEvents={isDefined(userPermissionsErrors)}
             disabled={isDefined(userPermissionsErrors)}
             style={{

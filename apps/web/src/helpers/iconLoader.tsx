@@ -33,7 +33,6 @@ function IconLoader({
       buttonType={buttonType}
       onClick={onClick}
       noPadding
-      noMargin
     >
       <>{iconLoader(accessorName, size, color, opacity, label)}</>
       {text && <span>{text}</span>}

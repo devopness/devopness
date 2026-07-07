@@ -198,7 +198,6 @@ function GenericSubmenuButton({
           )}
         >
           <Button
-            noMargin
             typeSize="medium"
             noPointerEvents={isDefined(errors)}
             disabled={isDefined(errors)}
@@ -313,7 +312,6 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
                 <Button
                   id={`button_submenu_${index}`}
                   key={`button_submenu_${index}`}
-                  noMargin
                   typeSize="medium"
                   noPointerEvents={!!tooltipValue}
                   {...restProps}
@@ -661,7 +659,6 @@ function SubMenuIndividualButton({
           )}
         >
           <Button
-            noMargin
             typeSize="medium"
             noPointerEvents={!!tooltipValue}
             {...rest}
@@ -809,7 +806,6 @@ function SubMenu({
             buttonType="borderless"
             iconSize={33}
             icon="home"
-            noMargin
             noIconMargin
             noPadding
             onClick={() => navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })}

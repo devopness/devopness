@@ -36,7 +36,6 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
           buttonType="borderless"
           iconSize={32}
           icon="arrowLeft"
-          noMargin
           noIconMargin
           noPadding
           onClick={() => navigate({ to: '..' })}

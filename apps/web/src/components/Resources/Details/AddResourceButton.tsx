@@ -29,7 +29,6 @@ function AddResourceButton(props: {
       )}
     >
       <Button
-        noMargin
         noPadding
         typeSize="medium"
         buttonType="borderless"

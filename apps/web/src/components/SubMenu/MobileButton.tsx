@@ -178,7 +178,6 @@ export const MobileButton = ({
           url={navigateUrl('edit')}
           {...crud.edit}
           noPadding
-          noMargin
           icon="edit"
           buttonType="borderless"
           color={getColor('blue.800')}
@@ -199,7 +198,6 @@ export const MobileButton = ({
           url={navigateUrl('remove')}
           {...crud.remove}
           noPadding
-          noMargin
           icon="delete"
           buttonType="borderless"
           color={getColor('red.500')}
@@ -230,7 +228,6 @@ export const MobileButton = ({
           >
             <Button
               noPadding
-              noMargin
               icon="delete"
               buttonType="borderless"
               color={getColor('red.500')}

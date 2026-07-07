@@ -100,7 +100,6 @@ export function useCredentialSummary({
             <Button
               type="button"
               typeSize="medium"
-              noMargin
               onClick={() => navigateCallback('get-status', fields)}
               disabled={fields.id === 0}
             >

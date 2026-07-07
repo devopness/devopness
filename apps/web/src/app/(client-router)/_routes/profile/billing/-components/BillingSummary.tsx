@@ -251,7 +251,6 @@ function BillingActionButtons({
         <Button
           type="button"
           typeSize="auto"
-          noMargin
           noPadding
           style={billingActionButtonStyle}
           onClick={navigateToPlans}
@@ -272,7 +271,6 @@ function BillingActionButtons({
             type="button"
             typeSize="auto"
             buttonType="outlinedSecondary"
-            noMargin
             noPadding
             style={billingActionButtonStyle}
             onClick={() => {

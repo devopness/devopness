@@ -290,7 +290,6 @@ function ProgressViewerHeader({
                 )}
               </div>
               <Button
-                noMargin
                 onClick={retryAction}
                 typeSize="medium"
                 disabled={status === SdkModels.ActionStatus.Pending}

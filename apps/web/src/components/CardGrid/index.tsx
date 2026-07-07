@@ -1,10 +1,10 @@
 import React from 'react'
-import { Pagination } from '@devopness/ui-react'
+import { Pagination, ResourceCard } from '@devopness/ui-react'
+import type { ResourceCardProps } from '@devopness/ui-react'
 import type usePagination from 'src/hooks/usePagination'
 
 import { GridContainer, GridWrapper } from './CardGrid.style'
 import CreateResourceCard from './CreateResourceCard'
-import ResourceCard, { ResourceCardProps } from './ResourceCard'
 
 /**
  * The `CardGrid` component displays a responsive grid of resource cards with pagination.

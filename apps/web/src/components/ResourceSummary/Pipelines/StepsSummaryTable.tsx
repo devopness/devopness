@@ -209,7 +209,6 @@ function PipelineSteps() {
             >
               <Button
                 key={data.row.original.id}
-                noMargin
                 noPadding
                 typeSize="medium"
                 icon="delete"

@@ -25,7 +25,6 @@ export function DynamicActionButtons({
         <Button
           type="button"
           typeSize="medium"
-          noMargin
           onClick={() => navigateCallback('deploy', row)}
           disabled={!actions?.deploy || row.id === 0}
         >
@@ -72,7 +71,6 @@ export function DynamicActionButtons({
       )}
       {isDefined(actions?.remove) && (
         <Button
-          noMargin
           noPadding
           typeSize="medium"
           icon="delete"
@@ -87,7 +85,6 @@ export function DynamicActionButtons({
       )}
       {isDefined(actions?.reject) && (
         <Button
-          noMargin
           noPadding
           typeSize="medium"
           icon="delete"
@@ -102,7 +99,6 @@ export function DynamicActionButtons({
       )}
       {isDefined(actions?.unlink) && (
         <Button
-          noMargin
           noPadding
           typeSize="medium"
           icon="unlink"

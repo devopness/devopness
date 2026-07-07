@@ -284,7 +284,6 @@ function ResourceSummaryTable({
             </ConditionalComponent>
             <ConditionalComponent condition={isDefined(actions?.reject)}>
               <Button
-                noMargin
                 noPadding
                 typeSize="medium"
                 icon="delete"
@@ -349,7 +348,6 @@ function ResourceSummaryTable({
                 }
               >
                 <Button
-                  noMargin
                   noPadding
                   typeSize="medium"
                   icon="delete"
@@ -373,7 +371,6 @@ function ResourceSummaryTable({
                 }
               >
                 <Button
-                  noMargin
                   noPadding
                   typeSize="medium"
                   icon="unlink"

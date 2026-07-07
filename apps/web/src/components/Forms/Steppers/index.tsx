@@ -142,12 +142,11 @@ function StyleStepIcon({ active, icon }: StyleStepIconProps): JSX.Element {
  *
  * @deprecated use Stepper instead of html form
  */
-function FormActionButton(props: Omit<ButtonProps, 'noMargin'>) {
+function FormActionButton(props: ButtonProps) {
   return (
     <WrapperButton>
       <Button
         {...props}
-        noMargin
         style={{
           borderWidth: '1px',
         }}
