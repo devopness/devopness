@@ -1,8 +1,7 @@
-import { LoadStarship } from '@devopness/ui-react'
+import { LoadStarship, ResourceCardGrid } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ResourceViewToolbar } from 'src/app/_components/ResourceViewSwitcher'
-import CardGrid from 'src/components/CardGrid'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceViewMode } from 'src/hooks/useResourceViewMode'
@@ -102,7 +101,7 @@ function RouteComponent() {
       />
 
       {isGridView ? (
-        <CardGrid
+        <ResourceCardGrid
           resources={formattedOrganizations}
           resourceType="Organization"
           onCreateResource={() => navigate({ to: '/organizations/add' })}

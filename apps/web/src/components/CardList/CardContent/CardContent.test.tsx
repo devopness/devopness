@@ -25,11 +25,11 @@ jest.mock('src/hooks/useResourceList', () => ({
   }),
 }))
 
-// Mock NavigationLink to avoid `useRouter` error when rendering without a `RouterProvider`
-jest.mock('src/components/NavigationLink', () => ({
+// Mock CustomDevopnessLink to avoid `useRouter` error when rendering without a `RouterProvider`
+jest.mock('src/components/NavigationLink/styled', () => ({
   __esModule: true,
-  default: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
+  CustomDevopnessLink: ({ children, ...props }: React.ComponentProps<'a'>) => (
+    <a {...props}>{children}</a>
   ),
 }))
 
@@ -77,8 +77,7 @@ describe('CardContent', () => {
     mockResourceList.isLoading = true
     render(<CardContent {...defaultProps} />)
 
-    // When loading, resources aren't fetched yet, so skeletons have undefined IDs
-    const skeletons = screen.getAllByTestId('resource-item-undefined-skeleton')
+    const skeletons = screen.getAllByTestId('resource-item-skeleton')
     expect(skeletons).toHaveLength(3) // Default maxLength is 3
   })
 

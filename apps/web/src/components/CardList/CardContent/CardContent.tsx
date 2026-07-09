@@ -1,28 +1,18 @@
-import { Fragment, useRef } from 'react'
-import { Alert, Button, getColor, Skeleton, Tooltip } from '@devopness/ui-react'
+import type { ResourceItemData } from '@devopness/ui-react'
+import { CardContent as CardContentPresentation } from '@devopness/ui-react'
 import { camelCase } from 'lodash'
-import NavigationLink from 'src/components/NavigationLink'
+import { CustomDevopnessLink } from 'src/components/NavigationLink/styled'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import { formatTextToSingular } from 'src/helpers/format'
-import { useIsOverflowing } from 'src/hooks/useIsOverflowing'
 import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import { useResourceList } from 'src/hooks/useResourceList'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import { joinPaths } from 'src/utils/joinPaths'
 import type { CamelCase } from 'src/utils/type-guards'
-import { isDefined } from 'src/utils/type-guards'
-
-import {
-  StyledAddResourceContainer,
-  StyledDivider,
-  StyledResourceList,
-  StyledResourceName,
-} from './CardContent.styled'
 
 /**
  * The default number of resources to display in the card content
@@ -72,7 +62,9 @@ type CardContentProps = {
 }
 
 /**
- * Card content component for displaying a list of resources
+ * Fetches resources and user permissions, then renders `@devopness/ui-react`'s
+ * presentational `CardContent`, wiring its internal links through
+ * `CustomDevopnessLink` so navigation stays client-side.
  */
 function CardContent({
   basePath,
@@ -148,148 +140,41 @@ function CardContent({
     isLoadingUserPermissions ||
     (isProjectApiTokens && isLoadingIsProjectOwner)
 
-  if (isError) {
-    return (
-      <StyledResourceList
-        style={{
-          alignItems: 'center',
-          minHeight: '9.875rem',
-        }}
-      >
-        <Alert
-          alertDescription={`Failed to load ${resourceTypePluralHumanReadable}`}
-          noPadding
-          type="error"
-        />
-      </StyledResourceList>
-    )
-  }
-
-  // Show loading skeleton while resources or permissions are loading
-  if (isLoading) {
-    return (
-      <StyledResourceList>
-        {Array(maxLength)
-          .fill(undefined)
-          .map((_, index) => (
-            <Fragment key={`skeleton_${index}`}>
-              <ResourceItem
-                resource={undefined}
-                basePath={basePath}
-                isLoading
-                maxLength={maxLength}
-              />
-              {index < maxLength - 1 && <StyledDivider />}
-            </Fragment>
-          ))}
-      </StyledResourceList>
-    )
-  }
-
-  const isEmpty = resources.length === 0
-
   // Check if user has permission to create this resource type
   const resourceTypeSingular = formatTextToSingular(resourceTypePlural)
 
-  let canUserAddResource: boolean
-  let userPermissionsErrors: { message: string } | undefined
+  let userCanAddResource: boolean
+  let userPermissionsErrorMessage: string | undefined
 
   // Special case: Project API tokens require organization owner
   if (isProjectApiTokens) {
-    canUserAddResource = isLoadingIsProjectOwner || (isProjectOwner ?? false)
-    userPermissionsErrors = !canUserAddResource
-      ? {
-          message: 'Only the organization owner can manage API tokens.',
-        }
+    userCanAddResource = isLoadingIsProjectOwner || (isProjectOwner ?? false)
+    userPermissionsErrorMessage = !userCanAddResource
+      ? 'Only the organization owner can manage API tokens.'
       : undefined
   } else {
-    canUserAddResource =
+    userCanAddResource =
       isLoadingUserPermissions ||
       isUserAllowedTo(`${resourceTypeSingular}:create`)
-    userPermissionsErrors = !canUserAddResource
-      ? {
-          message: 'You do not have permission to perform this action.',
-        }
+    userPermissionsErrorMessage = !userCanAddResource
+      ? 'You do not have permission to perform this action.'
       : undefined
   }
 
-  if (isEmpty) {
-    return (
-      <AddResource
-        basePath={basePath}
-        customAddPath={customAddPath}
-        resourceTypePlural={resourceTypePlural}
-        userPermissionsErrors={userPermissionsErrors}
-      />
-    )
-  }
-
-  /**
-   * Calculate the number of empty slots to fill the rest of the list
-   */
-  const emptySlotsCount = maxLength - resources.length
-
-  /**
-   * Create an array of empty slots to fill the rest of the list, if needed
-   */
-  const emptySlots = Array(emptySlotsCount).fill(undefined) as undefined[]
-
-  // Combine the resources and empty slots
-  const allResources = [
-    ...resources,
-    ...emptySlots,
-  ]
-
-  return (
-    <StyledResourceList>
-      {allResources.map((resource, index) => (
-        <Fragment key={resource?.id ?? `$resource_item_${index}`}>
-          <ResourceItem
-            resource={resource}
-            basePath={basePath}
-            isLoading={isLoadingResources}
-            maxLength={maxLength}
-          />
-          {index < maxLength - 1 && <StyledDivider />}
-        </Fragment>
-      ))}
-    </StyledResourceList>
+  const resourceItems: ResourceItemData[] = (resources ?? []).map(
+    (resource) => ({
+      id: resource.id,
+      name: resource.name,
+      url: joinPaths([
+        basePath as '/',
+        String(resource.id) as ':resourceId',
+      ]),
+    })
   )
-}
 
-type AddResourceProps = Pick<
-  CardContentProps,
-  'basePath' | 'resourceTypePlural' | 'customAddPath'
-> & {
-  /**
-   * The errors that occurred when checking user permissions
-   */
-  userPermissionsErrors?: {
-    /**
-     * The error message
-     */
-    message: string
-  }
-}
-
-/**
- * Add Resource component
- */
-function AddResource({
-  basePath,
-  customAddPath,
-  userPermissionsErrors,
-  ...props
-}: AddResourceProps) {
-  const resourceTypePlural = camelCase(props.resourceTypePlural) as CamelCase<
-    typeof props.resourceTypePlural
-  >
-
-  /**
-   * The path to navigate to when adding a new resource.
-   * Defaults to `${basePath}/add` but can be overridden by the `customAddPath` prop.
-   */
-  const pathToNavigateTo =
+  // Always resolve to an explicit path (normalizing slashes via `joinPaths`)
+  // instead of relying on the package's naive `${basePath}/add` fallback
+  const resolvedAddPath =
     customAddPath ??
     joinPaths([
       basePath as '/',
@@ -297,126 +182,25 @@ function AddResource({
     ])
 
   return (
-    <StyledAddResourceContainer>
-      <span
-        style={{
-          color: getColor('blue.950'),
-        }}
-      >{`No ${label[resourceTypePlural]}`}</span>
-      <Tooltip title={userPermissionsErrors?.message ?? ''}>
-        <ConditionalWrapper
-          condition={!isDefined(userPermissionsErrors)}
-          wrapper={(children) => (
-            <NavigationLink
-              hideUnderline
-              hideUnderlineOnHover
-              style={{
-                display: 'block',
-                marginRight: 'auto',
-              }}
-              to={pathToNavigateTo}
-            >
-              {children}
-            </NavigationLink>
-          )}
-        >
-          <Button
-            buttonType="outlinedSecondary"
-            color={getColor('purple.800')}
-            noPointerEvents={isDefined(userPermissionsErrors)}
-            disabled={isDefined(userPermissionsErrors)}
-            style={{
-              alignItems: 'start',
-              cursor: isDefined(userPermissionsErrors)
-                ? 'not-allowed'
-                : 'pointer',
-              fontSize: '0.813rem',
-              height: 'auto',
-            }}
-            typeSize="medium"
+    <CardContentPresentation
+      basePath={basePath}
+      customAddPath={resolvedAddPath}
+      isError={isError}
+      isLoading={isLoading}
+      linkAs={CustomDevopnessLink}
+      maxLength={maxLength}
+      resourceTypeLabelPlural={label[resourceTypePluralHumanReadable]}
+      resourceTypeLabelSingular={
+        label[
+          formatTextToSingular(resourceTypePluralHumanReadable) as CamelCase<
+            typeof resourceTypePlural
           >
-            {`+ add ${label[formatTextToSingular(resourceTypePlural)].toLowerCase()}`}
-          </Button>
-        </ConditionalWrapper>
-      </Tooltip>
-    </StyledAddResourceContainer>
-  )
-}
-
-type ResourceItemProps = {
-  /**
-   * The resource to display
-   */
-  resource:
-    | ReturnType<
-        typeof useResourceList
-      >[CardContentProps['resourceTypePlural']]['data'][number]
-    | undefined
-  /**
-   * The base path to resource details URL
-   */
-  basePath: string
-  /**
-   * Whether the resource is loading
-   */
-  isLoading?: boolean
-  /**
-   * The maximum number of resources to display in the card content
-   */
-  maxLength: number
-}
-
-function ResourceItem({
-  resource,
-  basePath,
-  isLoading,
-  maxLength,
-}: ResourceItemProps) {
-  const elementRef = useRef<HTMLSpanElement>(null)
-  const isOverflowing = useIsOverflowing(elementRef)
-
-  if (isLoading) {
-    return (
-      <StyledResourceName
-        data-testid={`resource-item-${resource?.id}-skeleton`}
-        $disableHover
-      >
-        <Skeleton
-          widthPercent={90}
-          heightPercent={100}
-          borderRadius={2}
-        />
-      </StyledResourceName>
-    )
-  }
-
-  if (!resource) {
-    return <StyledResourceName $disableHover />
-  }
-
-  return (
-    <Tooltip
-      title={resource.name}
-      disableHover={!isOverflowing}
-    >
-      <NavigationLink
-        hideUnderline
-        to={joinPaths([
-          basePath as '/',
-          String(resource.id) as ':resourceId',
-        ])}
-        style={{
-          marginRight: 'auto',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        <StyledResourceName ref={elementRef}>
-          {resource.name}
-        </StyledResourceName>
-      </NavigationLink>
-    </Tooltip>
+        ]
+      }
+      resources={resourceItems}
+      userCanAddResource={userCanAddResource}
+      userPermissionsErrorMessage={userPermissionsErrorMessage}
+    />
   )
 }
 
