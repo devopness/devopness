@@ -38,7 +38,7 @@ function FormStep({ projectId }: FormStepProps) {
 
   const { data: project } = useProject(projectId)
 
-  const urlSlug = project?.organization?.url_slug || ''
+  const urlSlug = project?.organization?.url_slug
 
   const { data: roles } = useRoles({ urlSlug })
 
@@ -50,6 +50,11 @@ function FormStep({ projectId }: FormStepProps) {
 
   // Redirect to role add page when "Create a new role" is selected
   useEffect(() => {
+    // The role dropdown can't be interacted with until roles have loaded,
+    // which requires urlSlug to already be defined — this is just to satisfy
+    // the route param's string type, not a real runtime guard
+    if (!urlSlug) return
+
     if (
       selectedRole &&
       'value' in selectedRole &&

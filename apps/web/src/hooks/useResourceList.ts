@@ -54,6 +54,7 @@ type UseResourceListProps = {
   parentResourceId?: number
   resourceType:
     | UseResourceListResourceType
+    | UseResourceListResourceType[]
     | Omit<string, UseResourceListResourceType>
   page: number | null
   perPage?: number
@@ -95,7 +96,14 @@ const useResourceList = ({
     resourceName: UseResourceListProps['resourceType'],
     expectedResource: UseResourceListResourceType,
     successReturn?: Success
-  ) => (resourceName === expectedResource ? successReturn : undefined)
+  ) => {
+    const resourceNames = Array.isArray(resourceName)
+      ? resourceName
+      : [
+          resourceName,
+        ]
+    return resourceNames.includes(expectedResource) ? successReturn : undefined
+  }
   const organizationsHook = useOrganizations({
     shouldFetch: checkResource(resourceType, 'organizations', true) ?? false,
     page: currentPage,

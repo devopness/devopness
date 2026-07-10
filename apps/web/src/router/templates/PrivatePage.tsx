@@ -16,7 +16,10 @@ import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import { useHelpCenter } from 'src/components/HelpCenter'
 import Submenu from 'src/components/SubMenu'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
-import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import {
+  formatResourceTypePluralToHumanReadable,
+  organizationOwnerOnlyResourceTypes,
+} from 'src/constants/resourceTypes'
 import type { RouteParams } from 'src/constants/routes'
 import { SIDEBAR_BRAND_ONLY_WIDTH_PX } from 'src/constants/sidebar'
 import { useBreadcrumb as useBreadcrumbFromContext } from 'src/context/breadcrumb.context'
@@ -83,12 +86,11 @@ function checkPermission({
   >
 
   // Special case: resources that can only be managed by organization owners
-  const organizationOwnerOnlyResourceTypes: string[] = [
-    'api-tokens',
-    'organizations',
-  ]
-
-  if (organizationOwnerOnlyResourceTypes.includes(resourceTypePlural)) {
+  if (
+    organizationOwnerOnlyResourceTypes.some(
+      (type) => type === resourceTypePlural
+    )
+  ) {
     if (!isProjectOwner) {
       return {
         message: `Only the organization owner can manage ${resourceTypePlural}.`,

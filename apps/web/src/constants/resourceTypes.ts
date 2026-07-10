@@ -53,6 +53,18 @@ type DevopnessResourceTypePlural =
   | 'children'
 
 /**
+ * Resource types that can appear in a resource card's preview list —
+ * i.e. their SDK model has `id`/`name` fields, unlike other
+ * `DevopnessResourceTypePlural` members (e.g. `members`, `invitations`)
+ */
+type CardContentResourceTypePlural =
+  | Extract<
+      DevopnessResourceTypePlural,
+      'environments' | 'teams' | 'roles' | 'api-tokens'
+    >
+  | ResourceTypePlural
+
+/**
  * List of resource types that can be targets for resource actions
  *
  * This constant defines which resource types can be selected as targets
@@ -457,13 +469,29 @@ const resourceTypeHumanReadable = (
  */
 const MAX_RESOURCES_PER_PAGE = 100
 
+/**
+ * Number of resources shown in a resource card's preview list, and the page
+ * size used when fetching them (fetching more would be wasted work, since
+ * the card never displays more than this many)
+ */
+const CARD_CONTENT_PREVIEW_LENGTH = 3
+
 const SELF_HOSTED_SERVER_ICON_COLOR = 'gray.615' as const satisfies Color
+
+/**
+ * Resource types that can only be managed by the organization owner
+ */
+const organizationOwnerOnlyResourceTypes = [
+  'api-tokens',
+  'organizations',
+] satisfies DevopnessResourceTypePlural[] as unknown as TypeGuardReadonlyArray<DevopnessResourceTypePlural>
 
 export type {
   ResourceType,
   ResourceTypePlural,
   DevopnessResourceType,
   DevopnessResourceTypePlural,
+  CardContentResourceTypePlural,
 }
 
 export {
@@ -481,6 +509,8 @@ export {
   resourceTypePluralToSettingsList,
   resourceTypePluralWithEditDisabled,
   environmentResourceTypePluralOptions,
+  organizationOwnerOnlyResourceTypes,
   MAX_RESOURCES_PER_PAGE,
+  CARD_CONTENT_PREVIEW_LENGTH,
   SELF_HOSTED_SERVER_ICON_COLOR,
 }

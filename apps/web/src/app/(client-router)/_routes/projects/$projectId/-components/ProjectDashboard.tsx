@@ -1,22 +1,27 @@
 import { useMemo } from 'react'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
-import { Tabs } from '@devopness/ui-react'
+import { CardContent, CardList, Tabs } from '@devopness/ui-react'
+import type { CardListProps } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
-import type { CardListProps } from 'src/components/CardList'
-import { CardContent, CardList } from 'src/components/CardList'
+import { CustomDevopnessLink } from 'src/components/NavigationLink/styled'
 import { TeamMembershipsSummary } from 'src/components/Teams/TeamMembershipsSummary'
 import type {
+  CardContentResourceTypePlural,
   ResourceType,
-  ResourceTypePlural,
 } from 'src/constants/resourceTypes'
 import {
+  CARD_CONTENT_PREVIEW_LENGTH,
+  organizationOwnerOnlyResourceTypes,
   resourceTypeToBackgroundColor,
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
+import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
+import { useResourceList } from 'src/hooks/useResourceList'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
 import useProject from 'src/services/hooks/project'
 import { joinPaths } from 'src/utils/joinPaths'
+import { resolveCardContentProps } from 'src/utils/resolveCardContentProps'
 import { isDefined } from 'src/utils/type-guards'
 
 interface ProjectDashboardProps {
@@ -36,6 +41,31 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
 
   const basePath = pathname as '/projects/:projectId'
 
+  const resourceTypePlurals = useMemo(
+    () =>
+      project?.resource_summary?.map(
+        ({ resource_type_plural }) =>
+          resource_type_plural as CardContentResourceTypePlural
+      ) ?? [],
+    [
+      project,
+    ]
+  )
+
+  const resourceLists = useResourceList({
+    resourceType: resourceTypePlurals,
+    projectId,
+    page: 1,
+    perPage: CARD_CONTENT_PREVIEW_LENGTH,
+  })
+
+  // Special case: resources that can only be managed by organization owners
+  const hasOrganizationOwnerOnlyResource = resourceTypePlurals.some((type) =>
+    organizationOwnerOnlyResourceTypes.includes(type)
+  )
+  const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
+    useIsProjectOwner(hasOrganizationOwnerOnlyResource ? projectId : undefined)
+
   const modulesData = useMemo(
     () =>
       project?.resource_summary?.map(
@@ -45,19 +75,43 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
           resource_type_human_readable,
           resource_type_human_readable_plural,
           summary,
-        }) =>
-          ({
+        }) => {
+          const resourceTypePluralTyped =
+            resource_type_plural as CardContentResourceTypePlural
+          const { data, isLoading, isError } =
+            resourceLists[resourceTypePluralTyped]
+          const isOrganizationOwnerOnlyResource =
+            organizationOwnerOnlyResourceTypes.includes(resourceTypePluralTyped)
+
+          const cardBasePath = joinPaths([
+            basePath,
+            resourceTypePluralTyped,
+          ])
+
+          return {
             backgroundColor:
               resourceTypeToBackgroundColor[resource_type as ResourceType],
             children: (
               <CardContent
-                basePath={joinPaths([
-                  basePath,
-                  resource_type_plural as ResourceTypePlural,
-                ])}
-                parentResourceType="project"
-                parentResourceId={projectId}
-                resourceTypePlural={resource_type_plural as ResourceTypePlural}
+                {...resolveCardContentProps({
+                  basePath: cardBasePath,
+                  maxLength: CARD_CONTENT_PREVIEW_LENGTH,
+                  resourceType: resource_type,
+                  resourceTypeLabelSingular: resource_type_human_readable,
+                  resourceTypeLabelPlural: resource_type_human_readable_plural,
+                  resources: data,
+                  isLoadingResources: isLoading,
+                  isLoadingPermissions,
+                  isError,
+                  isUserAllowedTo,
+                  isProjectOwner: isOrganizationOwnerOnlyResource
+                    ? {
+                        data: isProjectOwner,
+                        isLoading: isLoadingIsProjectOwner,
+                      }
+                    : undefined,
+                })}
+                linkAs={CustomDevopnessLink}
               />
             ),
             color: resourceTypeToColor[resource_type as ResourceType],
@@ -71,24 +125,20 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
                 },
                 url: {
                   target: '_self',
-                  to: joinPaths([
-                    basePath,
-                    resource_type_plural as ResourceTypePlural,
-                  ]),
+                  to: cardBasePath,
                 },
               },
             ],
             addUrl: {
-              to: joinPaths([
-                basePath,
-                resource_type_plural as ResourceTypePlural,
-                'add',
-              ]),
+              to: `${cardBasePath}/add`,
               target: '_self',
-              disabled:
-                !isLoadingPermissions &&
-                !isUserAllowedTo(`${resource_type}:create`),
-              disabledTooltip: `You don't have permission to create ${resource_type_human_readable}`,
+              disabled: isOrganizationOwnerOnlyResource
+                ? !isLoadingIsProjectOwner && !isProjectOwner
+                : !isLoadingPermissions &&
+                  !isUserAllowedTo(`${resource_type}:create`),
+              disabledTooltip: isOrganizationOwnerOnlyResource
+                ? `Only the organization owner can manage ${resource_type_human_readable_plural}.`
+                : `You don't have permission to create ${resource_type_human_readable}`,
               tooltip: `Add ${resource_type_human_readable}`,
             },
             icon: resourceTypeToIcon[resource_type as ResourceType],
@@ -96,19 +146,19 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
             label: resource_type_human_readable_plural,
             url: {
               target: '_self',
-              to: joinPaths([
-                basePath,
-                resource_type_plural as ResourceTypePlural,
-              ]),
+              to: cardBasePath,
             },
-          }) satisfies CardListProps['data'][number]
+          } satisfies CardListProps['data'][number]
+        }
       ) ?? [],
     [
       basePath,
+      isLoadingIsProjectOwner,
       isLoadingPermissions,
+      isProjectOwner,
       isUserAllowedTo,
       project,
-      projectId,
+      resourceLists,
     ]
   )
 
