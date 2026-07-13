@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input } from '@devopness/ui-react'
+import { Input, RadioSelectCards } from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Label, Text } from 'src/components/Forms'
 import { Autocomplete } from 'src/components/Forms/Input/Autocomplete'
-import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import type { OptionProps } from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -214,7 +213,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
       <Controller
         control={control}
         render={({ onChange, value }) => (
-          <RadioInput
+          <RadioSelectCards
             data={(applicationFrameworkOption ?? frameworksOptions).map(
               (framework) => ({
                 ...framework,

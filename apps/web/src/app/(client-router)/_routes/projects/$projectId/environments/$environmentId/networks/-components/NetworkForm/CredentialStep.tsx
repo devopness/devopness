@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Label } from '@devopness/ui-react'
+import { Label, RadioSelectCards } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
@@ -8,7 +8,6 @@ import { Controller, useFormContext } from 'react-hook-form'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from 'src/components/Forms'
 import { Illustration, Select, Text } from 'src/components/Forms'
-import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -75,6 +74,7 @@ function CredentialStep({
       label: provider.code_human_readable,
       value: provider.code,
       icon: provider.code,
+      checked: true,
     }))
   const credentialProviderOptions = useMemo(
     () =>
@@ -88,7 +88,7 @@ function CredentialStep({
           label: name,
           icon: code,
         })) ?? []) satisfies React.ComponentPropsWithoutRef<
-        typeof RadioInput
+        typeof RadioSelectCards
       >['data'],
     [
       staticCredentialData,
@@ -177,7 +177,7 @@ function CredentialStep({
       </Illustration>
 
       <Label value={label.cloudProvider} />
-      <RadioInput
+      <RadioSelectCards
         data={
           isDefined(network?.credential)
             ? networkProviderOptions
@@ -200,7 +200,6 @@ function CredentialStep({
             setValue('credential', null)
             setValue('region', null)
           },
-          checked: isNetworkCredentialDefined || undefined,
           disabled: isNetworkCredentialDefined || undefined,
         }}
       />

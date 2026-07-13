@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Input, Label } from '@devopness/ui-react'
+import { Input, Label, RadioSelectCards } from '@devopness/ui-react'
 import { useLocation, useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Select, Text } from 'src/components/Forms'
-import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -119,7 +118,9 @@ function EditStep({ server }: EditStepProps) {
   const formValues = useFormValues<EditStepFormData>()
   const credentialProviderOptions = [
     credentialProvider,
-  ].filter(isDefined)
+  ]
+    .filter(isDefined)
+    .map((provider) => ({ ...provider, checked: true }))
 
   if (
     isDefined(credentialProvider) &&
@@ -167,14 +168,13 @@ function EditStep({ server }: EditStepProps) {
         value={label.cloudProvider}
         helpValue={`The ${label.cloudProvider} where the ${label.server} will be provisioned`}
       />
-      <RadioInput
+      <RadioSelectCards
         data={credentialProviderOptions}
         key="credential_provider"
         name="credential_provider"
         error={formState.errors?.credential_provider}
         inputProps={{
           disabled: isDefined(credentialProvider),
-          checked: isDefined(credentialProvider),
         }}
         isLoading={!isDefined(credentialProvider)}
       />

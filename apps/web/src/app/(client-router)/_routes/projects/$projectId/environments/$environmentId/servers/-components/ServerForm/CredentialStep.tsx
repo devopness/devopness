@@ -2,9 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import NoLinkedCredentialInfoBanner from '@components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from '@components/Forms'
 import { Illustration, Select, Text } from '@components/Forms'
-import { RadioInput } from '@components/Forms/Input/RadioSelectCards'
 import { SdkModels } from '@devopness/sdk-js'
-import { Label } from '@devopness/ui-react'
+import { Label, RadioSelectCards } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
@@ -124,7 +123,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
                 : undefined,
           },
         })) ?? []) satisfies React.ComponentPropsWithoutRef<
-        typeof RadioInput
+        typeof RadioSelectCards
       >['data'],
     [
       staticCredentialData,
@@ -225,7 +224,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
         value={label.cloudProvider}
         helpValue={`The ${label.cloudProvider} where the ${label.server} will be provisioned`}
       />
-      <RadioInput
+      <RadioSelectCards
         data={
           isDefined(credential)
             ? [
@@ -233,6 +232,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
                   label: credential.provider.code_human_readable,
                   value: credential.provider.code,
                   icon: credential.provider.code,
+                  checked: true,
                 },
               ]
             : credentialProviderOptions
@@ -257,7 +257,6 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
             setValue('instance', null)
             setValue('storage_size', null)
           },
-          checked: isDefined(credential) || undefined,
           disabled: isDefined(credential) || undefined,
         }}
       />

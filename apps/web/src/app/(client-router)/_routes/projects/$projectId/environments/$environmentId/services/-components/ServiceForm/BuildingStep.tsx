@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Label, LoadStarship } from '@devopness/ui-react'
+import { Label, LoadStarship, RadioSelectCards } from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Select, Text } from 'src/components/Forms'
-import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 
 interface SelectOption {
@@ -100,7 +99,7 @@ function BuildingStep() {
       <Controller
         control={control}
         render={({ onChange, ref }) => (
-          <RadioInput
+          <RadioSelectCards
             data={typeOptions.map((type) => ({
               label: type.human_readable,
               value: type.value,

@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Button, Input } from '@devopness/ui-react'
+import { Button, Input, RadioSelectCards } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Loading, Select, Text } from 'src/components/Forms'
-import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -174,6 +173,7 @@ function RepositoryStep({
           label: provider.code_human_readable,
           value: provider.code,
           icon: provider.code,
+          checked: true,
         })),
     [
       credential,
@@ -194,7 +194,9 @@ function RepositoryStep({
       defaultChecked: isDefined(formValues.credential_provider)
         ? code === formValues.credential_provider.value
         : undefined,
-    })) satisfies React.ComponentPropsWithoutRef<typeof RadioInput>['data']
+    })) satisfies React.ComponentPropsWithoutRef<
+      typeof RadioSelectCards
+    >['data']
   }, [
     staticCredentials,
     formValues.credential_provider,
@@ -333,7 +335,7 @@ function RepositoryStep({
           display: 'flex',
         }}
       >
-        <RadioInput
+        <RadioSelectCards
           data={
             isSourceProviderFieldReadOnly
               ? applicationProviderOptions
@@ -359,7 +361,6 @@ function RepositoryStep({
 
               trigger('credential_provider')
             },
-            checked: isSourceProviderFieldReadOnly || undefined,
             disabled: isSourceProviderFieldReadOnly || undefined,
           }}
           style={{

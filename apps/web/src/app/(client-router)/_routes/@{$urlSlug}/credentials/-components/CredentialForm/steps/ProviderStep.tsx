@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
+import { RadioSelectCards } from '@devopness/ui-react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Text } from 'src/components/Forms'
-import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useCredential } from 'src/services/hooks/credentials'
 import type { Unwrap } from 'src/utils/type-guards'
@@ -21,7 +21,9 @@ type ProviderStepProps = {
   credential: ReturnType<typeof useCredential>['data']
   providers: Array<
     Unwrap<
-      React.ComponentPropsWithoutRef<typeof RadioInput>['data'][number] & {
+      React.ComponentPropsWithoutRef<
+        typeof RadioSelectCards
+      >['data'][number] & {
         value: ProviderStepFormData['provider']['value']
         credential_type: ProviderStepFormData['provider_type']
       }
@@ -77,7 +79,7 @@ function ProviderStep({
           provider" (such as "Bitbucket", "GitHub", "GitLab", etc).
         `}
       />
-      <RadioInput
+      <RadioSelectCards
         name="provider"
         error={formState.errors?.provider}
         inputProps={{

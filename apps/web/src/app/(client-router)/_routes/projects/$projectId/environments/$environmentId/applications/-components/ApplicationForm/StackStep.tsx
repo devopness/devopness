@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
+import { RadioSelectCards } from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Label, Text } from 'src/components/Forms'
-import { RadioInput } from 'src/components/Forms/Input/RadioSelectCards'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -179,7 +179,7 @@ function StackStep({ application }: StackStepPageProps) {
       <Controller
         control={control}
         render={({ onChange }) => (
-          <RadioInput
+          <RadioSelectCards
             data={(applicationLanguageOption ?? supportedLanguagesOptions).map(
               ({ value, ...language }) => ({
                 ...language,
