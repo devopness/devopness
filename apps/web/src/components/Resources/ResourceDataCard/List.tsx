@@ -20,6 +20,8 @@ export interface ResourceDataCardListProps extends Pick<
   header?: React.ReactNode
   description?: React.ReactNode
   onAdd?: () => void
+  disabledAdd?: boolean
+  disabledAddTooltip?: string
   /** When set, renders a "Link {resource}" card (with link icon) instead of the "Add" card */
   onLink?: () => void
   primaryActionType?: string
@@ -41,6 +43,8 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
   header,
   description,
   onAdd,
+  disabledAdd,
+  disabledAddTooltip,
   onLink,
   primaryActionType,
   resourceTypeHumanReadable,
@@ -97,6 +101,8 @@ const ResourceDataCardList: React.FC<ResourceDataCardListProps> = ({
             actionType={primaryActionType || 'add'}
             resourceType={resourceTypeHumanReadable || 'Resource'}
             onClick={onAdd}
+            disabled={disabledAdd}
+            disabledTooltip={disabledAddTooltip}
           />
         )}
         {cards.map((cardProps, index) => (

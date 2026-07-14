@@ -8,7 +8,9 @@ import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
+import { resourceTypePluralToHumanReadablePlural } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
+import { useIsProjectOwner } from 'src/hooks/useIsProjectOwner'
 import usePagination from 'src/hooks/usePagination'
 import { useAuth } from 'src/services/clerk/auth'
 import useProject from 'src/services/hooks/project'
@@ -31,6 +33,12 @@ function ApiTokensSummary() {
   const { pagination, currentPage, setPageCount } = usePagination({
     ignoreUrlParams: true,
   })
+
+  // API tokens can only be managed by the organization owner
+  const { data: isProjectOwner, isLoading: isLoadingIsProjectOwner } =
+    useIsProjectOwner(projectId)
+  const canAddApiToken = isLoadingIsProjectOwner || isProjectOwner
+  const addApiTokenDisabledTooltip = `Only the organization owner can manage ${resourceTypePluralToHumanReadablePlural['api-tokens']}.`
 
   const { data: project } = useProject(projectId)
   const {
@@ -151,6 +159,8 @@ function ApiTokensSummary() {
       <EmptyTokenState
         url={`/projects/${projectId}/api-tokens/add`}
         resourceType={resourceType as ResourceTypePlural}
+        disabled={!canAddApiToken}
+        disabledTooltip={addApiTokenDisabledTooltip}
       />
     )
   }
@@ -164,6 +174,8 @@ function ApiTokensSummary() {
         pageCount={pageCount}
         pagination={pagination}
         orgUrlSlug={project?.organization?.url_slug}
+        disabledAdd={!canAddApiToken}
+        disabledAddTooltip={addApiTokenDisabledTooltip}
       />
     )
   }

@@ -83,4 +83,40 @@ describe('ResourceDataCardList', () => {
 
     expect(getByText('No results found')).toBeInTheDocument()
   })
+
+  it('calls onAdd when the add tile is clicked and not disabled', async () => {
+    const onAdd = jest.fn()
+    const { getByRole, user } = render(
+      <ResourceDataCardList
+        {...defaultProps}
+        onAdd={onAdd}
+        resourceTypeHumanReadable="Resource"
+      />
+    )
+
+    await user.click(getByRole('button', { name: /add resource/i }))
+    expect(onAdd).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not call onAdd when the add tile is disabled, and shows the tooltip', async () => {
+    const onAdd = jest.fn()
+    const { getByRole, findByText, user } = render(
+      <ResourceDataCardList
+        {...defaultProps}
+        onAdd={onAdd}
+        disabledAdd
+        disabledAddTooltip="Only the organization owner can manage this resource."
+        resourceTypeHumanReadable="Resource"
+      />
+    )
+
+    const addTile = getByRole('button', { name: /add resource/i })
+    await user.click(addTile)
+    expect(onAdd).not.toHaveBeenCalled()
+
+    await user.hover(addTile)
+    expect(
+      await findByText('Only the organization owner can manage this resource.')
+    ).toBeInTheDocument()
+  })
 })

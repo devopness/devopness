@@ -13,9 +13,16 @@ import { formatTextToSingular } from 'src/helpers/format'
 type EmptyTokenStateProps = {
   url: string
   resourceType: ResourceTypePlural
+  disabled?: boolean
+  disabledTooltip?: string
 }
 
-function EmptyTokenState({ url, resourceType }: EmptyTokenStateProps) {
+function EmptyTokenState({
+  url,
+  resourceType,
+  disabled,
+  disabledTooltip,
+}: EmptyTokenStateProps) {
   const singularResourceType = formatResourceTypePluralToSingular(resourceType)
   const plural = resourceTypePluralToHumanReadablePlural[resourceType]
 
@@ -28,6 +35,8 @@ function EmptyTokenState({ url, resourceType }: EmptyTokenStateProps) {
       buttonProps={{
         label: `add ${formatTextToSingular(plural)}`,
         url,
+        disabled,
+        disabledTooltip,
       }}
     />
   )

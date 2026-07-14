@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button } from '@devopness/ui-react'
+import { Button, Tooltip } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
@@ -154,10 +154,15 @@ type EmptyTabProps = {
   > & {
     label: string
     url: string
+    /** Shown in a tooltip when `disabled` is true */
+    disabledTooltip?: string
   }
 }
 
-function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
+function EmptyPage({
+  buttonProps: { disabledTooltip, ...buttonProps },
+  ...props
+}: EmptyTabProps) {
   return (
     <div
       style={{
@@ -271,15 +276,27 @@ function EmptyPage({ buttonProps, ...props }: EmptyTabProps) {
             )
           }}
         >
-          <Button
-            {...buttonProps}
-            style={{
-              ...buttonProps.style,
-              maxWidth: 'max-content',
-            }}
+          <Tooltip
+            title={disabledTooltip ?? ''}
+            disableHoverListener={!buttonProps.disabled || !disabledTooltip}
           >
-            {buttonProps.label}
-          </Button>
+            {/* A disabled button (with pointer-events disabled via
+             * `noPointerEvents`) never receives hover events itself, so the
+             * Tooltip needs a plain wrapper to attach its listeners to —
+             * same technique as SubMenu's WrapperDiv. */}
+            <span style={{ display: 'inline-block' }}>
+              <Button
+                {...buttonProps}
+                noPointerEvents={!!buttonProps.disabled}
+                style={{
+                  ...buttonProps.style,
+                  maxWidth: 'max-content',
+                }}
+              >
+                {buttonProps.label}
+              </Button>
+            </span>
+          </Tooltip>
         </ConditionalWrapper>
       </div>
     </div>

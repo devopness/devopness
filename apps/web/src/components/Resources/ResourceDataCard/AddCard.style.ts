@@ -1,18 +1,19 @@
 import { getColor, getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
 
-export const AddCardContainer = styled.button`
+export const AddCardContainer = styled.button<{ $disabled?: boolean }>`
   height: 80px;
   width: 100%;
-  cursor: pointer;
+  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
   background-color: transparent;
   border: none;
   padding: 0;
   box-sizing: border-box;
   text-align: center;
+  opacity: ${({ $disabled }) => ($disabled ? 0.5 : 1)};
 `
 
-export const AddCardInner = styled.div`
+export const AddCardInner = styled.div<{ $disabled?: boolean }>`
   height: 100%;
   border: 1px dashed #d1d5db;
   background-color: #f9fafb;
@@ -24,16 +25,20 @@ export const AddCardInner = styled.div`
   box-sizing: border-box;
   transition: all 0.2s ease;
 
-  &:hover {
-    border-color: #94a3b8;
-    background-color: #f3f4f6;
-  }
+  ${({ $disabled }) =>
+    !$disabled &&
+    `
+    &:hover {
+      border-color: #94a3b8;
+      background-color: #f3f4f6;
+    }
 
-  &:focus-visible {
-    outline: 2px solid ${getColor('purple.400')};
-    outline-offset: -2px;
-    border-color: ${getColor('purple.400')};
-  }
+    &:focus-visible {
+      outline: 2px solid ${getColor('purple.400')};
+      outline-offset: -2px;
+      border-color: ${getColor('purple.400')};
+    }
+  `}
 `
 
 export const PlusIconWrapper = styled.div`

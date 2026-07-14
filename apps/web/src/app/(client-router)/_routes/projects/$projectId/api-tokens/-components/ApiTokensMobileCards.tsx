@@ -15,6 +15,8 @@ interface ApiTokensMobileCardsProps {
   pageCount: number
   pagination: any
   orgUrlSlug?: string
+  disabledAdd?: boolean
+  disabledAddTooltip?: string
 }
 
 export function ApiTokensMobileCards({
@@ -24,6 +26,8 @@ export function ApiTokensMobileCards({
   pageCount,
   pagination,
   orgUrlSlug,
+  disabledAdd,
+  disabledAddTooltip,
 }: ApiTokensMobileCardsProps) {
   const navigate = useNavigate()
 
@@ -117,6 +121,8 @@ export function ApiTokensMobileCards({
           params: { projectId: Number(projectId) },
         })
       }
+      disabledAdd={disabledAdd}
+      disabledAddTooltip={disabledAddTooltip}
       resourceTypeHumanReadable="API Token"
     />
   )
