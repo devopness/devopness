@@ -1,12 +1,15 @@
 import path from 'path'
 import React, { useMemo } from 'react'
 import { ResourceSummaryTable } from '@components/ResourceSummaryTable'
-import { ViewDetails } from '@components/ViewDetails'
-import Loading from '@components/ViewDetails/Loading'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
 import { useStaticPermissions, useStaticResourceType } from '@hooks/static'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { camelCase } from 'lodash'
+import NavigationLink from 'src/components/NavigationLink'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import {
   EmptyPage,
@@ -682,6 +685,7 @@ function ResourceDetails() {
         <Loading />
       ) : (
         <ViewDetails
+          navigationComponent={NavigationLink}
           data={[
             {
               label:

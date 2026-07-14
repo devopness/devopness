@@ -1,8 +1,8 @@
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
+import type { DetailsDataProps } from '@devopness/ui-react'
+import { ViewDetailsLoading as Loading, ViewDetails } from '@devopness/ui-react'
 import { isConfigFileSymlink } from 'src/components/Forms/ConfigurationFiles/helpers'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import NavigationLink from 'src/components/NavigationLink'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { useConfigFile } from 'src/services/hooks/configFiles/configFile'
 
@@ -24,7 +24,7 @@ function FileDetails({ fileId, resourceId, resourceType }: FileDetailsProps) {
   const isSymlink = isConfigFileSymlink(file)
   const kindLabel = isSymlink ? 'Symbolic link' : 'File'
 
-  const detailsToComponent: Details[] = [
+  const detailsToComponent: DetailsDataProps[] = [
     {
       label: 'Configuration File',
       items: [
@@ -37,7 +37,7 @@ function FileDetails({ fileId, resourceId, resourceType }: FileDetailsProps) {
           ? {
               label: 'Link target',
               value: file.value,
-              copyToClipboard: true,
+              isCopyToClipboard: true,
             }
           : resourceDataToDetails.value(file),
         resourceDataToDetails.description(file),
@@ -53,7 +53,12 @@ function FileDetails({ fileId, resourceId, resourceType }: FileDetailsProps) {
     },
   ]
 
-  return <ViewDetails data={detailsToComponent} />
+  return (
+    <ViewDetails
+      navigationComponent={NavigationLink}
+      data={detailsToComponent}
+    />
+  )
 }
 
 export { FileDetails }

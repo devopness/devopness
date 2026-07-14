@@ -1,9 +1,8 @@
-import { Button } from '@devopness/ui-react'
+import { Button, ViewDetailsContent } from '@devopness/ui-react'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
-import { DetailsContent } from 'src/components/ViewDetails'
 import {
   invitationStatusToColor,
   invitationStatusToIcon,
@@ -66,12 +65,12 @@ export function InvitationMobileCards({
         items: [
           {
             label: 'Organization Name',
-            value: <DetailsContent value={organizationName} />,
+            value: <ViewDetailsContent value={organizationName} />,
           },
           {
             label: 'Status',
             value: (
-              <DetailsContent
+              <ViewDetailsContent
                 value={
                   invitation.team_invitation_status_human_readable ||
                   invitation.status_human_readable
@@ -98,13 +97,17 @@ export function InvitationMobileCards({
           {
             label: 'Expires At',
             value: (
-              <DetailsContent value={formatDateTime(invitation.expires_at)} />
+              <ViewDetailsContent
+                value={formatDateTime(invitation.expires_at)}
+              />
             ),
           },
           {
             label: 'Created At',
             value: (
-              <DetailsContent value={formatDateTime(invitation.created_at)} />
+              <ViewDetailsContent
+                value={formatDateTime(invitation.created_at)}
+              />
             ),
           },
         ],

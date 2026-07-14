@@ -3,12 +3,15 @@ import { LinkedResourceTable } from '@components/Resources/Details'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useCronJob from 'src/services/hooks/cronJob'
 import { isDefined } from 'src/utils/type-guards'
@@ -33,10 +36,10 @@ function CronJobDetails() {
 
   const formatDetailsToComponent = (
     cronJob: SdkModels.CronJob | undefined
-  ): Details[] => {
+  ): DetailsDataProps[] => {
     if (!cronJob) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Cron Job',
         items: [
@@ -67,7 +70,10 @@ function CronJobDetails() {
       label: 'Details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(cronJob)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(cronJob)}
+          />
         </TabTableWrapper>
       ),
     },

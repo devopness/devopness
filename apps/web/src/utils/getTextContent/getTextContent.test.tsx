@@ -1,5 +1,5 @@
 import React from 'react'
-import { DetailsContent } from 'src/components/ViewDetails'
+import { ViewDetailsContent } from '@devopness/ui-react'
 
 import { getTextContent } from '.'
 
@@ -76,7 +76,7 @@ describe('getTextContent', () => {
 
     it('handles elements with no children and defined value', () => {
       const element = (
-        <DetailsContent
+        <ViewDetailsContent
           label="Test"
           value="Test"
         />

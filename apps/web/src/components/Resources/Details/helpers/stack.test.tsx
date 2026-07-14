@@ -1,3 +1,5 @@
+import { EMPTY_CONTENT } from 'src/constants/content'
+
 import { resourceDataToDetails } from '.'
 
 /**
@@ -21,9 +23,9 @@ describe('resourceDataToDetails', () => {
       const result = resourceDataToDetails.stack(mockWithoutStack as any)
 
       expect(result).toEqual({
-        disableTextWrap: true,
+        shouldDisableTextWrap: true,
         label: 'stack',
-        value: undefined,
+        value: EMPTY_CONTENT,
       })
     })
 
@@ -44,7 +46,7 @@ describe('resourceDataToDetails', () => {
       )
 
       expect(result).toEqual({
-        disableTextWrap: true,
+        shouldDisableTextWrap: true,
         label: 'stack',
         icon: 'python',
         value: 'Python',
@@ -66,7 +68,7 @@ describe('resourceDataToDetails', () => {
       const result = resourceDataToDetails.stack(mockWithEngineVersion as any)
 
       expect(result).toEqual({
-        disableTextWrap: true,
+        shouldDisableTextWrap: true,
         label: 'stack',
         icon: 'python',
         value: 'Python 3.9',
@@ -89,7 +91,7 @@ describe('resourceDataToDetails', () => {
       const result = resourceDataToDetails.stack(mockFullStack as any)
 
       expect(result).toEqual({
-        disableTextWrap: true,
+        shouldDisableTextWrap: true,
         label: 'stack',
         icon: 'python-django',
         value: 'Django (Python 3.9)',
@@ -133,7 +135,7 @@ describe('resourceDataToDetails', () => {
         const result = resourceDataToDetails.stack(input as any)
 
         expect(result).toEqual({
-          disableTextWrap: true,
+          shouldDisableTextWrap: true,
           label: 'stack',
           icon: expected.icon,
           value: expected.value,

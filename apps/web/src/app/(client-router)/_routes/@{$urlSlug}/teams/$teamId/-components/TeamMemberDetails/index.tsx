@@ -1,8 +1,8 @@
 import type { SdkModels } from '@devopness/sdk-js'
+import type { DetailsDataProps } from '@devopness/ui-react'
+import { ViewDetailsLoading as Loading, ViewDetails } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import NavigationLink from 'src/components/NavigationLink'
 import { useTeamMember } from 'src/services/hooks/teams/teamMember'
 import int from 'src/utils/int'
 import { formatDateTime } from 'src/utils/timeFormatters'
@@ -18,7 +18,7 @@ function TeamMemberDetails({ teamId, memberId }: TeamMemberDetailsProps) {
   const formatDetailsToComponent = (member: SdkModels.Member | undefined) => {
     if (!member) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Member',
         items: [
@@ -67,7 +67,12 @@ function TeamMemberDetails({ teamId, memberId }: TeamMemberDetailsProps) {
     return <Loading />
   }
 
-  return <ViewDetails data={formatDetailsToComponent(teamMember)} />
+  return (
+    <ViewDetails
+      navigationComponent={NavigationLink}
+      data={formatDetailsToComponent(teamMember)}
+    />
+  )
 }
 
 export { TeamMemberDetails }

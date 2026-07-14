@@ -1,11 +1,11 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor } from '@devopness/ui-react'
+import { Button, getColor, ViewDetailsContent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { TokenStatus } from 'src/components/TokenStatus'
-import { DetailsContent } from 'src/components/ViewDetails'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 interface ApiTokensMobileCardsProps {
@@ -51,7 +51,8 @@ export function ApiTokensMobileCards({
         {
           label: 'Role',
           value: (
-            <DetailsContent
+            <ViewDetailsContent
+              navigationComponent={NavigationLink}
               isResourceUrl
               url={`/@${orgUrlSlug}/roles/${token.role?.id}`}
               value={token.role?.name ?? '-'}
@@ -64,12 +65,12 @@ export function ApiTokensMobileCards({
         },
         {
           label: 'Expiration',
-          value: <DetailsContent value={formattedExpiresAt} />,
+          value: <ViewDetailsContent value={formattedExpiresAt} />,
         },
         {
           label: 'Revoked At',
           value: (
-            <DetailsContent
+            <ViewDetailsContent
               value={token.revoked_at ? formatDateTime(token.revoked_at) : '-'}
             />
           ),
@@ -77,7 +78,7 @@ export function ApiTokensMobileCards({
         {
           label: 'Last Usage',
           value: (
-            <DetailsContent
+            <ViewDetailsContent
               value={
                 token.last_used_at ? formatDateTime(token.last_used_at) : '-'
               }
@@ -86,7 +87,9 @@ export function ApiTokensMobileCards({
         },
         {
           label: 'Created At',
-          value: <DetailsContent value={formatDateTime(token.created_at)} />,
+          value: (
+            <ViewDetailsContent value={formatDateTime(token.created_at)} />
+          ),
         },
       ],
       viewDetailsHref: `/projects/${projectId}/api-tokens/${token.id}`,

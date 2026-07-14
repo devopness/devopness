@@ -2,13 +2,16 @@ import { useEffect, useMemo } from 'react'
 import { LinkedResourceTable } from '@components/Resources/Details'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate, useParams } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import useServer from 'src/services/hooks/server/server'
@@ -91,10 +94,12 @@ function ServerDetails() {
     navigate,
   ])
 
-  const formatDetailsToComponent = (server: any | undefined): Details[] => {
+  const formatDetailsToComponent = (
+    server: any | undefined
+  ): DetailsDataProps[] => {
     if (!server) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Server',
         items: [
@@ -132,7 +137,10 @@ function ServerDetails() {
       label: 'details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(serverWithSubnet)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(serverWithSubnet)}
+          />
         </TabTableWrapper>
       ),
     },

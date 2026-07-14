@@ -1,10 +1,10 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor } from '@devopness/ui-react'
+import { Button, getColor, ViewDetailsContent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
-import { DetailsContent } from 'src/components/ViewDetails'
 
 interface TeamMembershipsMobileCardsProps {
   memberships: SdkModels.TeamMembershipRelation[]
@@ -38,7 +38,8 @@ export function TeamMembershipsMobileCards({
       {
         label: 'Role',
         value: (
-          <DetailsContent
+          <ViewDetailsContent
+            navigationComponent={NavigationLink}
             isResourceUrl
             url={`/@${orgUrlSlug}/roles/${membership.role?.id}`}
             value={membership.role?.name ?? '-'}
@@ -48,7 +49,7 @@ export function TeamMembershipsMobileCards({
       {
         label: 'Scope',
         value: (
-          <DetailsContent
+          <ViewDetailsContent
             value={!!membership.environment ? 'Environment' : 'Project'}
           />
         ),
@@ -56,13 +57,14 @@ export function TeamMembershipsMobileCards({
       {
         label: 'Environment',
         value: !!membership.environment ? (
-          <DetailsContent
+          <ViewDetailsContent
+            navigationComponent={NavigationLink}
             isResourceUrl
             url={`/projects/${membership.project?.id}/environments/${membership.environment?.id}`}
             value={membership.environment?.name ?? '-'}
           />
         ) : (
-          <DetailsContent value="-" />
+          <ViewDetailsContent value="-" />
         ),
       },
     ]

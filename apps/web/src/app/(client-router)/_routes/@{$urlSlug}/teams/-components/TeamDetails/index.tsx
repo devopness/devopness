@@ -1,9 +1,12 @@
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
+import NavigationLink from 'src/components/NavigationLink'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
@@ -34,7 +37,7 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
   const formatDetailsToComponent = (
     team: SdkModels.Team | undefined,
     organizationMemberships: SdkModels.MembershipRelation[]
-  ): Details[] => {
+  ): DetailsDataProps[] => {
     if (!team) return []
 
     const membership =
@@ -42,7 +45,7 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
         ? organizationMemberships[0]
         : undefined
 
-    const organizationRole: Details['items'][0] = isDefined(membership)
+    const organizationRole: DetailsDataProps['items'][0] = isDefined(membership)
       ? {
           label: 'Organization role',
           isResourceUrl: true,
@@ -58,7 +61,7 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
           },
         }
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Team',
         items: [
@@ -98,6 +101,7 @@ function TeamDetails({ urlSlug, teamId }: TeamDetailsProps) {
       component: (
         <TabTableWrapper>
           <ViewDetails
+            navigationComponent={NavigationLink}
             data={formatDetailsToComponent(team, organizationMemberships)}
           />
         </TabTableWrapper>

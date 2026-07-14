@@ -3,12 +3,15 @@ import { LinkedResourceTable } from '@components/Resources/Details'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import { isDefined } from 'src/utils/type-guards'
@@ -33,10 +36,10 @@ function NetworkRuleDetails() {
 
   const formatDetailsToComponent = (
     networkRule: SdkModels.NetworkRule | undefined
-  ): Details[] => {
+  ): DetailsDataProps[] => {
     if (!networkRule) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Network Rule',
         items: [
@@ -80,7 +83,10 @@ function NetworkRuleDetails() {
       label: 'Details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(networkRule)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(networkRule)}
+          />
         </TabTableWrapper>
       ),
     },

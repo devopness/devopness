@@ -1,7 +1,9 @@
 import React, { useMemo } from 'react'
+import { ViewDetailsContent } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { DynamicActionButtons } from 'src/components/Resources/ResourceDataCard/DynamicActionButtons'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
@@ -10,7 +12,6 @@ import type {
   NavigateCallbackProps,
   ResourceSummaryTableProps,
 } from 'src/components/ResourceSummaryTable/types'
-import { DetailsContent } from 'src/components/ViewDetails'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import {
   DevopnessResourceTypePlural,
@@ -646,7 +647,8 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
               return {
                 ...summaryFields,
                 [resource_type_plural]: (
-                  <DetailsContent
+                  <ViewDetailsContent
+                    navigationComponent={NavigationLink}
                     isResourceUrl
                     url={joinPaths([
                       summaryBasePath,

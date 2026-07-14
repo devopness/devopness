@@ -1,9 +1,10 @@
 import { SdkModels } from '@devopness/sdk-js'
+import { ViewDetailsContent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
-import { DetailsContent } from 'src/components/ViewDetails'
 
 interface EnvironmentsMobileCardsProps {
   environments:
@@ -43,23 +44,24 @@ export function EnvironmentsMobileCards({
       items: [
         {
           label: 'Type',
-          value: <DetailsContent value={env.type_human_readable || '-'} />,
+          value: <ViewDetailsContent value={env.type_human_readable || '-'} />,
         },
         {
           label: 'Teams',
           value: teamsSummary ? (
-            <DetailsContent
+            <ViewDetailsContent
+              navigationComponent={NavigationLink}
               isResourceUrl
               url={`/projects/${projectId}/environments/${env.id}#teams`}
               value={teamsSummary.summary.count}
             />
           ) : (
-            <DetailsContent value="-" />
+            <ViewDetailsContent value="-" />
           ),
         },
         {
           label: 'Description',
-          value: <DetailsContent value={env.description ?? '-'} />,
+          value: <ViewDetailsContent value={env.description ?? '-'} />,
         },
       ],
       viewDetailsHref: `/projects/${projectId}/environments/${env.id}`,

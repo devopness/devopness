@@ -2,12 +2,15 @@ import { useMemo } from 'react'
 import { LinkedResourceTable } from '@components/Resources/Details'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import NavigationLink from 'src/components/NavigationLink'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
 import { useSubnet } from 'src/services/hooks/subnet/subnet'
@@ -61,10 +64,12 @@ function SubnetDetails() {
     ]
   )
 
-  const formatDetailsToComponent = (subnet: any | undefined): Details[] => {
+  const formatDetailsToComponent = (
+    subnet: any | undefined
+  ): DetailsDataProps[] => {
     if (!subnet) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Subnet',
         items: [
@@ -95,7 +100,10 @@ function SubnetDetails() {
       label: 'Details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(subnetWithNetwork)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(subnetWithNetwork)}
+          />
         </TabTableWrapper>
       ),
     },

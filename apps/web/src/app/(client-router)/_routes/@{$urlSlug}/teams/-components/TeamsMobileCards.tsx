@@ -1,8 +1,8 @@
+import { ViewDetailsContent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
-import { DetailsContent } from 'src/components/ViewDetails'
 import { getTextContent } from 'src/utils/getTextContent'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -36,11 +36,13 @@ export function OrganizationTeamMobileCards({
       items: [
         {
           label: 'Created By',
-          value: <DetailsContent value={team.created_by_user?.name || '-'} />,
+          value: (
+            <ViewDetailsContent value={team.created_by_user?.name || '-'} />
+          ),
         },
         {
           label: 'Created At',
-          value: <DetailsContent value={formatDateTime(team.created_at)} />,
+          value: <ViewDetailsContent value={formatDateTime(team.created_at)} />,
         },
       ],
       viewDetailsHref: `/@${urlSlug}/teams/${team.id}`,

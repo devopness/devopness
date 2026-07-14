@@ -1,10 +1,9 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tooltip } from '@devopness/ui-react'
+import { Tooltip, ViewDetailsContent } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceDataToDetails } from 'src/components/Resources/Details/helpers'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import { DetailsContent } from 'src/components/ViewDetails'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import type {
   DevopnessResourceTypePlural,
@@ -66,7 +65,12 @@ export function resourceSummaryToDetails<
 
   const { label: _, ...status } = props
 
-  return <DetailsContent {...status} />
+  return (
+    <ViewDetailsContent
+      navigationComponent={NavigationLink}
+      {...status}
+    />
+  )
 }
 
 const EnvironmentTypeHumanReadable = (resource: UseResourceListData[number]) =>
@@ -341,7 +345,8 @@ function ResourceOrganization(resource: UseResourceListData[number]) {
     if (!orgUrlSlug) return orgName
 
     return (
-      <DetailsContent
+      <ViewDetailsContent
+        navigationComponent={NavigationLink}
         isResourceUrl
         url={`/@${orgUrlSlug}`}
         value={orgName}

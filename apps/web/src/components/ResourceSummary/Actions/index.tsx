@@ -1,8 +1,7 @@
 import React, { useMemo } from 'react'
-import { Tooltip } from '@devopness/ui-react'
+import { Status, Tooltip } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import Status from 'src/components/Status'
 import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {

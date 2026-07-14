@@ -1,14 +1,18 @@
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Alert, Button, Tabs } from '@devopness/ui-react'
+import {
+  Alert,
+  Button,
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { ChildrenSummaryTable } from 'src/components/ResourceSummary/Credentials/ChildrenSummaryTable'
 import { EnvironmentsSummaryTable } from 'src/components/ResourceSummary/Credentials/EnvironmentsSummaryTable'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useCredential } from 'src/services/hooks/credentials'
 import useResourceLinksByLinkType from 'src/services/hooks/resourceLinksByLinkType'
@@ -106,10 +110,10 @@ function CredentialDetails({
 
   const formatDetailsToComponent = (
     credential: SdkModels.Credential | undefined
-  ): Details[] => {
+  ): DetailsDataProps[] => {
     if (!credential) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Credential',
         items: [
@@ -140,7 +144,10 @@ function CredentialDetails({
       component: (
         <TabTableWrapper>
           {noLinkedEnvironmentsBanner()}
-          <ViewDetails data={formatDetailsToComponent(credential)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(credential)}
+          />
         </TabTableWrapper>
       ),
     },

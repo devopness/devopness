@@ -1,11 +1,15 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import type { Icon } from '@devopness/ui-react'
+import type {
+  DetailsContentProps,
+  Icon,
+  ViewDetails,
+} from '@devopness/ui-react'
 import { getColor } from '@devopness/ui-react'
 import { capitalize } from 'lodash'
 import { VISIBILITY_OPTIONS } from 'src/components/Forms/Variables/DetailsStep'
-import type { IconProps, ViewDetails } from 'src/components/ViewDetails'
 import { actionStatusToColor, actionStatusToIcon } from 'src/constants/action'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   invitationStatusToColor,
   invitationStatusToIcon,
@@ -44,9 +48,22 @@ const SSL_CERTIFICATE_ICONS = {
   },
 } as const
 
+/**
+ * Don't import `IconProps` from '@devopness/ui-react' here — the package
+ * exports two different types under that same name (one for `Icon`, one
+ * for `ViewDetailsContent`), and the barrel re-export silently resolves
+ * to the wrong one, with no compile error. `DetailsContentProps['icon']`
+ * is the correct, unambiguous type for this field.
+ *
+ * TODO: rename or disambiguate the two `IconProps` exports upstream in
+ * @devopness/ui-react (e.g. stop re-exporting `Icon`'s `IconProps` from
+ * the top-level barrel). Once that ships, this can go back to a plain
+ * `IconProps` import.
+ * @see {@link https://github.com/devopness/devopness/issues/3323 | devopness/devopness#3323}
+ */
 const OS_SUPPORT_CYCLE_ICONS = {
   supported: {
-    name: 'checkCircle',
+    name: 'success',
     color: getColor('green.600'),
   },
   unsupported: {
@@ -57,7 +74,7 @@ const OS_SUPPORT_CYCLE_ICONS = {
     name: 'error',
     color: getColor('red.500'),
   },
-} as const satisfies Record<string, IconProps>
+} as const satisfies Record<string, NonNullable<DetailsContentProps['icon']>>
 
 function getSupportStatus(
   versionInfo: SdkModels.OperatingSystemVersion
@@ -80,7 +97,7 @@ type ResourceDataToViewDetails = (
   data: NonNullable<UseResourceData>
 ) => ViewDetailsProps['data'][number]['items'][number] | undefined
 
-const resourceDataToDetails = {
+const resourceDataToDetailsRaw = {
   target_human_readable: (data: NonNullable<UseResourceData>) => {
     // TODO: update this condition when variables and files are separate data strutctures
     if (
@@ -107,8 +124,8 @@ const resourceDataToDetails = {
       return {
         label: 'value',
         value: (data as any).value,
-        copyToClipboard: (data as any).target !== 'resource-config-file',
-        hidden: (data as any).target === 'resource-config-file',
+        isCopyToClipboard: (data as any).target !== 'resource-config-file',
+        isHidden: (data as any).target === 'resource-config-file',
       }
     }
     return {
@@ -431,7 +448,7 @@ const resourceDataToDetails = {
       return {
         label: 'IP',
         value: (data as any).ip_address,
-        copyToClipboard: true,
+        isCopyToClipboard: true,
       }
     }
     return {
@@ -575,7 +592,7 @@ const resourceDataToDetails = {
   cidr_block: (data: NonNullable<UseResourceData>) => {
     if ('cidr_block' in data) {
       return {
-        copyToClipboard: true,
+        isCopyToClipboard: true,
         label: 'CIDR block',
         value: (data as any).cidr_block,
       }
@@ -587,7 +604,7 @@ const resourceDataToDetails = {
     ) {
       const provisionInputSettings = (data as any).provision_input.settings
       return {
-        copyToClipboard: true,
+        isCopyToClipboard: true,
         label: 'CIDR block',
         value:
           'cidr_block' in provisionInputSettings
@@ -655,7 +672,7 @@ const resourceDataToDetails = {
        *
        * @see {@link https://devopness.atlassian.net/browse/DVN-17677 | DVN-17677}
        */
-      disableTextWrap: true,
+      shouldDisableTextWrap: true,
       value: undefined,
     }
 
@@ -665,7 +682,7 @@ const resourceDataToDetails = {
 
     return {
       ...defaultFieldSettings,
-      copyToClipboard: true,
+      isCopyToClipboard: true,
       value: (data as any).command,
     }
   },
@@ -919,7 +936,7 @@ const resourceDataToDetails = {
        *
        * @see {@link https://devopness.atlassian.net/browse/DVN-17677 | DVN-17677}
        */
-      disableTextWrap: true,
+      shouldDisableTextWrap: true,
       value: undefined,
     }
 
@@ -970,8 +987,8 @@ const resourceDataToDetails = {
       return {
         label: 'email',
         value: (data as any).email,
-        copyToClipboard: true,
-        disableTextWrap: true,
+        isCopyToClipboard: true,
+        shouldDisableTextWrap: true,
       }
     }
 
@@ -1075,7 +1092,7 @@ const resourceDataToDetails = {
        *
        * @see {@link https://devopness.atlassian.net/browse/DVN-17677 | DVN-17677}
        */
-      disableTextWrap: true,
+      shouldDisableTextWrap: true,
       value: undefined,
     }
 
@@ -1450,6 +1467,34 @@ const resourceDataToDetails = {
   'team-memberships': (_: NonNullable<UseResourceData>) => undefined,
   organization: (_: NonNullable<UseResourceData>) => undefined,
 } as const satisfies Record<string, ResourceDataToViewDetails>
+
+/**
+ * `ViewDetailsContent` (from @devopness/ui-react) hardcodes an em dash
+ * for empty values with no way to override it, while the rest of this
+ * app shows `EMPTY_CONTENT` ('-') for "no data". This wrapper defaults
+ * every field's value once, here, instead of patching each of the ~55
+ * branches below individually.
+ *
+ * TODO: add an `emptyContent`/fallback-override prop to
+ * `DetailsContentProps` upstream in @devopness/ui-react (or default it
+ * to '-'). Once that ships, remove this wrapper and let the fields below
+ * return `undefined` again.
+ * @see {@link https://github.com/devopness/devopness/issues/3324 | devopness/devopness#3324}
+ */
+const resourceDataToDetails = Object.fromEntries(
+  Object.entries(resourceDataToDetailsRaw).map(
+    ([
+      key,
+      getItem,
+    ]) => [
+      key,
+      (data: NonNullable<UseResourceData>) => {
+        const item = getItem(data)
+        return item && { ...item, value: item.value ?? EMPTY_CONTENT }
+      },
+    ]
+  )
+) as typeof resourceDataToDetailsRaw
 
 const applicationDeploymentSection = [
   'install_dependencies_command',

@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
+import { ViewDetailsLoading as Loading, ViewDetails } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -98,7 +97,12 @@ function ApiTokenDetails() {
     return <Loading />
   }
 
-  return <ViewDetails data={tokenDetails} />
+  return (
+    <ViewDetails
+      navigationComponent={NavigationLink}
+      data={tokenDetails}
+    />
+  )
 }
 
 export { ApiTokenDetails }

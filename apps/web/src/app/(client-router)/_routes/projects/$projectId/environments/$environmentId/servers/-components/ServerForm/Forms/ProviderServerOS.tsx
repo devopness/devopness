@@ -1,6 +1,12 @@
 import { useEffect } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { getColor, getFont, getOpacity, Input } from '@devopness/ui-react'
+import {
+  getColor,
+  getFont,
+  getOpacity,
+  Input,
+  ViewDetailsContent,
+} from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -12,7 +18,6 @@ import {
   Select,
   Text,
 } from 'src/components/Forms'
-import { DetailsContent } from 'src/components/ViewDetails'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -214,7 +219,7 @@ function ProviderServerOS() {
           height: '0.5rem',
         }}
       />
-      <DetailsContent
+      <ViewDetailsContent
         label="Hostname"
         value={
           <span

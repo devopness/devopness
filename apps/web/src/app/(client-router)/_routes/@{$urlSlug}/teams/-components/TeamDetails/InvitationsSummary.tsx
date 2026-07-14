@@ -1,11 +1,12 @@
 import { useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { getColor, LoadStarship } from '@devopness/ui-react'
+import type { DetailsContentProps } from '@devopness/ui-react'
+import { getColor, LoadStarship, ViewDetailsContent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { capitalize } from 'lodash'
+import NavigationLink from 'src/components/NavigationLink'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import type { ResourceSummaryTableProps } from 'src/components/ResourceSummaryTable/types'
-import { DetailsContent } from 'src/components/ViewDetails'
 import {
   invitationStatusToColor,
   invitationStatusToIcon,
@@ -19,20 +20,23 @@ import { InvitationsEmptySummary } from './EmptySummary'
 
 type TableSchemaColumn = ResourceSummaryTableProps['schema'][0]
 
-type InvitationTargetField = {
-  value?: string
-  url?: string
-  copyToClipboard?: boolean
-  disableTextWrap?: boolean
-  isResourceUrl?: boolean
-}
+type InvitationTargetField = Partial<
+  Pick<
+    DetailsContentProps,
+    | 'value'
+    | 'url'
+    | 'isCopyToClipboard'
+    | 'shouldDisableTextWrap'
+    | 'isResourceUrl'
+  >
+>
 
 function getInvitationTargetFieldSettings(
   data: SdkModels.InvitationRelation
 ): InvitationTargetField {
   const defaultFieldSettings: InvitationTargetField = {
-    copyToClipboard: true,
-    disableTextWrap: true,
+    isCopyToClipboard: true,
+    shouldDisableTextWrap: true,
   }
 
   const invitation = data
@@ -102,7 +106,8 @@ function TeamDetailsInvitationsSummary({
           cardHeaderLabel: 'Target',
           type: capitalize(invitation.type),
           target: (
-            <DetailsContent
+            <ViewDetailsContent
+              navigationComponent={NavigationLink}
               {...targetSettings}
               value={targetSettings.value}
             />
@@ -110,7 +115,7 @@ function TeamDetailsInvitationsSummary({
           created_at: formatDateTime(invitation.created_at),
           expires_at: formatDateTime(invitation.expires_at),
           status: (
-            <DetailsContent
+            <ViewDetailsContent
               icon={statusIcon}
               value={invitation.status_human_readable}
             />

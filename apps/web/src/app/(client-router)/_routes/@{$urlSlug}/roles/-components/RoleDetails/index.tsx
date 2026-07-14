@@ -1,10 +1,13 @@
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticPermissions } from '@hooks/static'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import NavigationLink from 'src/components/NavigationLink'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useRole from 'src/services/hooks/role'
@@ -25,10 +28,10 @@ function RoleDetails({ roleId }: RoleDetailsProps) {
 
   const formatDetailsToComponent = (
     role: SdkModels.Role | undefined
-  ): Details[] => {
+  ): DetailsDataProps[] => {
     if (!role) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Role',
         items: [
@@ -70,7 +73,10 @@ function RoleDetails({ roleId }: RoleDetailsProps) {
       label: 'Details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(role)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(role)}
+          />
         </TabTableWrapper>
       ),
     },

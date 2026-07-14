@@ -1,7 +1,7 @@
+import { ViewDetailsLoading } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { createFileRoute } from '@tanstack/react-router'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
-import { ViewDetailsLoading } from 'src/components/ViewDetails/Loading'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import usePagination from 'src/hooks/usePagination'

@@ -1,9 +1,10 @@
 import type { SdkModels } from '@devopness/sdk-js'
+import { ViewDetailsContent } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
 import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
-import { DetailsContent } from 'src/components/ViewDetails'
 import { joinPaths } from 'src/utils/joinPaths'
 
 interface OrganizationMobileCardsProps {
@@ -40,7 +41,8 @@ export function OrganizationMobileCards({
           return {
             label: summary.resource_type_human_readable_plural,
             value: (
-              <DetailsContent
+              <ViewDetailsContent
+                navigationComponent={NavigationLink}
                 isResourceUrl
                 url={joinPaths([
                   '/' as any,

@@ -6,15 +6,18 @@ import {
 } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import { FilesSummaryTable } from 'src/components/ResourceSummary/ConfigurationFiles'
 import { PipelinesSummaryTable } from 'src/components/ResourceSummary/Pipelines'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import useApplication from 'src/services/hooks/application'
 import { isDefined } from 'src/utils/type-guards'
@@ -39,10 +42,10 @@ function ApplicationDetails() {
 
   const formatDetailsToComponent = (
     application: SdkModels.Application | undefined
-  ): Details[] => {
+  ): DetailsDataProps[] => {
     if (!application) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Application',
         items: [
@@ -81,7 +84,10 @@ function ApplicationDetails() {
       label: 'Details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(application)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(application)}
+          />
         </TabTableWrapper>
       ),
     },

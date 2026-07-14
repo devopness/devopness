@@ -1,5 +1,5 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { DetailsContent } from 'src/components/ViewDetails'
+import { ViewDetailsContent } from '@devopness/ui-react'
 import type { IconType } from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { Color } from 'src/helpers/theme'
@@ -28,7 +28,7 @@ function TokenStatus({ status }: { status: SdkModels.ApiTokenStatus }) {
   )
 
   return (
-    <DetailsContent
+    <ViewDetailsContent
       value={statusHumanReadable}
       icon={icon}
     />

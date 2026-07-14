@@ -1,4 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import { formatDateTime } from 'src/utils/timeFormatters'
 import {
   getOsInfo,
@@ -41,7 +42,7 @@ describe('resourceDataToDetails', () => {
 
       expect(result).toEqual({
         label: 'operating system',
-        value: undefined,
+        value: EMPTY_CONTENT,
       })
     })
 

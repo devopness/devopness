@@ -1,7 +1,7 @@
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
+import type { DetailsDataProps } from '@devopness/ui-react'
+import { ViewDetailsLoading as Loading, ViewDetails } from '@devopness/ui-react'
+import NavigationLink from 'src/components/NavigationLink'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { useVariable } from 'src/services/hooks/variables'
 
@@ -24,7 +24,7 @@ function VariableDetails({
 
   if (isLoading || !variable) return <Loading />
 
-  const detailsToComponent: Details[] = [
+  const detailsToComponent: DetailsDataProps[] = [
     {
       label: 'Variable',
       items: [
@@ -45,7 +45,12 @@ function VariableDetails({
     },
   ]
 
-  return <ViewDetails data={detailsToComponent} />
+  return (
+    <ViewDetails
+      navigationComponent={NavigationLink}
+      data={detailsToComponent}
+    />
+  )
 }
 
 export { VariableDetails }

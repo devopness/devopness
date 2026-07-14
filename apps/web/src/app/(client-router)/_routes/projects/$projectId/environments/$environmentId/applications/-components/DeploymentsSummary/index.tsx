@@ -2,13 +2,18 @@ import path from 'path'
 import { Fragment, useMemo, useState } from 'react'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, TimerCounter, Tooltip } from '@devopness/ui-react'
+import {
+  Button,
+  Status,
+  TimerCounter,
+  Tooltip,
+  ViewDetailsContent,
+} from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import type { CellProps, Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
-import Status from 'src/components/Status'
+import NavigationLink from 'src/components/NavigationLink'
 import Table from 'src/components/Table'
-import { DetailsContent } from 'src/components/ViewDetails'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'
@@ -146,7 +151,12 @@ function DeploymentsSummary() {
             },
           } as any)
 
-          return <DetailsContent {...props} />
+          return (
+            <ViewDetailsContent
+              navigationComponent={NavigationLink}
+              {...props}
+            />
+          )
         },
       },
       {

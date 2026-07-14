@@ -1,9 +1,8 @@
 import React from 'react'
-import { Tooltip } from '@devopness/ui-react'
+import { Tooltip, ViewDetailsContent } from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import NavigationLink from 'src/components/NavigationLink'
 import CellWrapper from 'src/components/Table/CellWrapper'
-import { DetailsContent } from 'src/components/ViewDetails'
 import iconLoader from 'src/helpers/iconLoader'
 
 import { ResourceSummaryTable } from './'
@@ -41,7 +40,8 @@ export default {
         created_at: '2021-09-01T00:00:00.000Z',
         updated_at: '2021-09-01T00:00:00.000Z',
         current_version: (
-          <DetailsContent
+          <ViewDetailsContent
+            navigationComponent={NavigationLink}
             value="f414c5ca"
             url="https://gitlab.com/owner/repo/-/commit/f414c5ca2bcf8660dc99a7ffe9264d289e5577fc"
             tooltip={{ value: 'This is a commit message' }}

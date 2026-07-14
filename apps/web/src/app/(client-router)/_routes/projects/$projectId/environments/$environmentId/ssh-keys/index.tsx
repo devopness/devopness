@@ -1,4 +1,4 @@
-import ViewDetailsLoading from '@components/ViewDetails/Loading'
+import { ViewDetailsLoading } from '@devopness/ui-react'
 import { createFileRoute } from '@tanstack/react-router'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import { parseParams } from 'src/constants/params'

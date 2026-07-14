@@ -3,14 +3,17 @@ import { LinkedResourceTable } from '@components/Resources/Details'
 import { resourceDataToDetails } from '@components/Resources/Details/helpers'
 import { TabTableWrapper } from '@components/Resources/Details/styled'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tabs } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  Tabs,
+  ViewDetails,
+} from '@devopness/ui-react'
+import type { DetailsDataProps } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useParams } from '@tanstack/react-router'
+import NavigationLink from 'src/components/NavigationLink'
 import { FilesSummaryTable } from 'src/components/ResourceSummary/ConfigurationFiles'
 import { VariablesSummaryTable } from 'src/components/ResourceSummary/Variables'
-import type { Details } from 'src/components/ViewDetails'
-import { ViewDetails } from 'src/components/ViewDetails'
-import Loading from 'src/components/ViewDetails/Loading'
 import { useTabAnchor } from 'src/hooks/useTabAnchor'
 import { useService } from 'src/services/hooks/service'
 import { isDefined } from 'src/utils/type-guards'
@@ -35,10 +38,10 @@ function ServiceDetails() {
 
   const formatDetailsToComponent = (
     service: SdkModels.Service | undefined
-  ): Details[] => {
+  ): DetailsDataProps[] => {
     if (!service) return []
 
-    const detailsToComponent: Details[] = [
+    const detailsToComponent: DetailsDataProps[] = [
       {
         label: 'Service',
         items: [
@@ -68,7 +71,10 @@ function ServiceDetails() {
       label: 'Details',
       component: (
         <TabTableWrapper>
-          <ViewDetails data={formatDetailsToComponent(service)} />
+          <ViewDetails
+            navigationComponent={NavigationLink}
+            data={formatDetailsToComponent(service)}
+          />
         </TabTableWrapper>
       ),
     },

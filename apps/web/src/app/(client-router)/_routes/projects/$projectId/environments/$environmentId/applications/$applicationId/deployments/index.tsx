@@ -1,5 +1,5 @@
+import { ViewDetailsLoading } from '@devopness/ui-react'
 import { createFileRoute } from '@tanstack/react-router'
-import ViewDetailsLoading from 'src/components/ViewDetails/Loading'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
