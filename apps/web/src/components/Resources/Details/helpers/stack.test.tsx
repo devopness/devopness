@@ -25,7 +25,7 @@ describe('resourceDataToDetails', () => {
       expect(result).toEqual({
         shouldDisableTextWrap: true,
         label: 'stack',
-        value: EMPTY_CONTENT,
+        emptyContent: EMPTY_CONTENT,
       })
     })
 
@@ -50,6 +50,7 @@ describe('resourceDataToDetails', () => {
         label: 'stack',
         icon: 'python',
         value: 'Python',
+        emptyContent: EMPTY_CONTENT,
       })
     })
 
@@ -72,6 +73,7 @@ describe('resourceDataToDetails', () => {
         label: 'stack',
         icon: 'python',
         value: 'Python 3.9',
+        emptyContent: EMPTY_CONTENT,
       })
     })
 
@@ -95,6 +97,7 @@ describe('resourceDataToDetails', () => {
         label: 'stack',
         icon: 'python-django',
         value: 'Django (Python 3.9)',
+        emptyContent: EMPTY_CONTENT,
       })
     })
 
@@ -139,6 +142,7 @@ describe('resourceDataToDetails', () => {
           label: 'stack',
           icon: expected.icon,
           value: expected.value,
+          emptyContent: EMPTY_CONTENT,
         })
       })
     })

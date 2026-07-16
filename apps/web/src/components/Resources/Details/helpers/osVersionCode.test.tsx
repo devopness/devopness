@@ -42,7 +42,7 @@ describe('resourceDataToDetails', () => {
 
       expect(result).toEqual({
         label: 'operating system',
-        value: EMPTY_CONTENT,
+        emptyContent: EMPTY_CONTENT,
       })
     })
 

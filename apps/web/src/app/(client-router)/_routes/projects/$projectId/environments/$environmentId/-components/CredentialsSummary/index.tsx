@@ -7,6 +7,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { resourceDataToDetails } from 'src/components/Resources/Details/helpers'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
 import CellWrapper from 'src/components/Table/CellWrapper'
+import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeToColor,
   resourceTypeToIcon,
@@ -81,7 +82,7 @@ export function CredentialsSummary({
         )
 
         const formattedProvider = isDefined(providerDetails.icon) ? (
-          <CellWrapper value={providerDetails.value}>
+          <CellWrapper value={providerDetails.value ?? EMPTY_CONTENT}>
             {iconLoader(
               providerDetails.icon as `${SdkModels.CloudProviderCode}`
             )}

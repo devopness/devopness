@@ -2,6 +2,7 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import type {
   DetailsContentProps,
+  DetailsIconProps,
   Icon,
   ViewDetails,
 } from '@devopness/ui-react'
@@ -48,19 +49,6 @@ const SSL_CERTIFICATE_ICONS = {
   },
 } as const
 
-/**
- * Don't import `IconProps` from '@devopness/ui-react' here — the package
- * exports two different types under that same name (one for `Icon`, one
- * for `ViewDetailsContent`), and the barrel re-export silently resolves
- * to the wrong one, with no compile error. `DetailsContentProps['icon']`
- * is the correct, unambiguous type for this field.
- *
- * TODO: rename or disambiguate the two `IconProps` exports upstream in
- * @devopness/ui-react (e.g. stop re-exporting `Icon`'s `IconProps` from
- * the top-level barrel). Once that ships, this can go back to a plain
- * `IconProps` import.
- * @see {@link https://github.com/devopness/devopness/issues/3323 | devopness/devopness#3323}
- */
 const OS_SUPPORT_CYCLE_ICONS = {
   supported: {
     name: 'success',
@@ -74,7 +62,7 @@ const OS_SUPPORT_CYCLE_ICONS = {
     name: 'error',
     color: getColor('red.500'),
   },
-} as const satisfies Record<string, NonNullable<DetailsContentProps['icon']>>
+} as const satisfies Record<string, DetailsIconProps>
 
 function getSupportStatus(
   versionInfo: SdkModels.OperatingSystemVersion
@@ -1469,17 +1457,15 @@ const resourceDataToDetailsRaw = {
 } as const satisfies Record<string, ResourceDataToViewDetails>
 
 /**
- * `ViewDetailsContent` (from @devopness/ui-react) hardcodes an em dash
- * for empty values with no way to override it, while the rest of this
- * app shows `EMPTY_CONTENT` ('-') for "no data". This wrapper defaults
- * every field's value once, here, instead of patching each of the ~55
- * branches below individually.
+ * This app shows `EMPTY_CONTENT` ('-') for "no data", while
+ * `ViewDetailsContent`'s (from @devopness/ui-react) own default is an
+ * em dash. The wrapper below sets `emptyContent` on every item's return
+ * value (see the `return` line), instead of patching each of the ~55
+ * branches above individually.
  *
- * TODO: add an `emptyContent`/fallback-override prop to
- * `DetailsContentProps` upstream in @devopness/ui-react (or default it
- * to '-'). Once that ships, remove this wrapper and let the fields below
- * return `undefined` again.
- * @see {@link https://github.com/devopness/devopness/issues/3324 | devopness/devopness#3324}
+ * The double cast is required: spreading in a new `emptyContent` key widens
+ * `Object.fromEntries`'s result past what a single cast to the precise
+ * per-key `resourceDataToDetailsRaw` shape is allowed to assert (TS2352).
  */
 const resourceDataToDetails = Object.fromEntries(
   Object.entries(resourceDataToDetailsRaw).map(
@@ -1490,11 +1476,13 @@ const resourceDataToDetails = Object.fromEntries(
       key,
       (data: NonNullable<UseResourceData>) => {
         const item = getItem(data)
-        return item && { ...item, value: item.value ?? EMPTY_CONTENT }
+        // Spreading `item` after the default lets a branch override
+        // `emptyContent` by defining its own key.
+        return item && { emptyContent: EMPTY_CONTENT, ...item }
       },
     ]
   )
-) as typeof resourceDataToDetailsRaw
+) as unknown as typeof resourceDataToDetailsRaw
 
 const applicationDeploymentSection = [
   'install_dependencies_command',
