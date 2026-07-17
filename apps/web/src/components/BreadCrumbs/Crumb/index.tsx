@@ -172,6 +172,7 @@ function CrumbContent({
       $last={totalCrumbs === index + 1 && isPresent}
       $zIndex={crumbValue.zIndex}
       $isLeadingWithoutLogo={isLeadingWithoutLogo}
+      $shrinkWeight={totalCrumbs - index + 1}
       id="container-crumb"
       className="container-crumb"
       as={motion.article}
@@ -237,6 +238,7 @@ function CrumbContent({
                 <motion.div
                   style={{
                     opacity: 0,
+                    minWidth: 0,
                   }}
                   variants={contentLabelAnimationVariants}
                   initial="hidden"

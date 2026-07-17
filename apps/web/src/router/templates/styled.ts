@@ -116,8 +116,13 @@ export const AppTopBarNavSlot = styled.div<{ $backgroundColor?: string }>`
   flex: 1;
   min-width: 0;
   position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-right: 30px;
   background-color: ${({ $backgroundColor }) =>
     $backgroundColor ?? 'transparent'};
+  transition: background-color 300ms ease;
 
   &::after {
     content: '';
@@ -129,6 +134,10 @@ export const AppTopBarNavSlot = styled.div<{ $backgroundColor?: string }>`
     background-color: ${getColor('slate.300')};
     z-index: 31;
     pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `
 
@@ -191,11 +200,16 @@ export const AvatarContainer = styled.div`
   display: none;
 
   @media (min-width: 600px) {
-    display: block;
-    position: absolute;
-    right: 30px;
-    top: 50%;
-    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: auto;
     z-index: 23;
   }
+`
+
+export const BreadCrumbsSlot = styled.div`
+  flex: 1;
+  min-width: 0;
 `

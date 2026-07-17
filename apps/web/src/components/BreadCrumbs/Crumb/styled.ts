@@ -7,6 +7,11 @@ interface StyledProps {
   $zIndex?: number
   $last?: boolean
   $isLeadingWithoutLogo?: boolean
+  /**
+   * Higher values shrink first when the breadcrumb row runs out of space.
+   * Older crumbs get a higher weight so they give up space before newer ones.
+   */
+  $shrinkWeight?: number
 }
 
 interface NodeContentProps {
@@ -26,8 +31,11 @@ interface ContentBadgeProps {
 export const Container = styled.div<StyledProps>`
   display: flex;
   height: 100%;
+  /* enough room for the icon + ~4 characters of the label, even when squeezed */
+  min-width: calc(96px + 4ch);
   box-sizing: border-box;
   z-index: ${(props) => props.$zIndex};
+  flex-shrink: ${({ $shrinkWeight }) => $shrinkWeight ?? 1};
   position: relative;
   cursor: pointer;
   margin-left: ${({ $isLeadingWithoutLogo }) =>
@@ -48,12 +56,14 @@ export const Container = styled.div<StyledProps>`
 export const Wrapper = styled.article`
   display: flex;
   height: 100%;
+  min-width: 0;
   position: relative;
   margin-left: -23px;
 `
 
 export const NodeContentContainer = styled.div`
   display: flex;
+  min-width: 0;
   justify-items: end;
   align-items: center;
   background-color: white;
@@ -69,6 +79,7 @@ export const NodeContentContainer = styled.div`
 export const NodeContent = styled.div<NodeContentProps>`
   grid-area: nodeContent;
   display: grid;
+  min-width: 0;
   grid-template-columns: auto 1fr;
   grid-template-areas: 'badge text';
   grid-column-gap: 10px;

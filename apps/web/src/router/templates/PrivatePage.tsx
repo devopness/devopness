@@ -14,6 +14,7 @@ import SidebarBrandToggle from 'src/components/AppSidebar/SidebarBrandToggle'
 import BreadCrumbs from 'src/components/BreadCrumbs'
 import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import { useHelpCenter } from 'src/components/HelpCenter'
+import { NotificationsPopover } from 'src/components/Notifications/NotificationsPopover'
 import Submenu from 'src/components/SubMenu'
 import { IGNORED_OPERATIONS_ACTIONS_MENU } from 'src/constants/action'
 import {
@@ -60,6 +61,7 @@ import {
   AppTopBarBrandSlot,
   AppTopBarNavSlot,
   AvatarContainer,
+  BreadCrumbsSlot,
   Footer,
   GridPrivatePages,
   Img,
@@ -321,26 +323,26 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                 enableSidebarToggle={isDesktop && showOrgSidebar}
               />
             </AppTopBarBrandSlot>
-            <AppTopBarNavSlot
-              $backgroundColor={
-                showBreadcrumbBar ? undefined : breadcrumbBackgroundColor
-              }
-            >
+            <AppTopBarNavSlot $backgroundColor={breadcrumbBackgroundColor}>
               {showBreadcrumbBar && (
-                <BreadCrumbs
-                  isLoading={isLoading}
-                  backgroundColor={breadcrumbBackgroundColor}
-                  navigateCrumbs={breadcrumbCrumbs}
-                  animationHideAndResizeImage={breadcrumbCrumbs.length > 1}
-                  showLogoCrumb={false}
-                  hasAdjacentBrand
-                  theme={ImageThemes.Purple}
-                  imageOnClick={() => {
-                    navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
-                  }}
-                />
+                <BreadCrumbsSlot>
+                  <BreadCrumbs
+                    isLoading={isLoading}
+                    backgroundColor={breadcrumbBackgroundColor}
+                    navigateCrumbs={breadcrumbCrumbs}
+                    animationHideAndResizeImage={breadcrumbCrumbs.length > 1}
+                    showLogoCrumb={false}
+                    hasAdjacentBrand
+                    theme={ImageThemes.Purple}
+                    imageOnClick={() => {
+                      navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
+                    }}
+                  />
+                </BreadCrumbsSlot>
               )}
+              {/* desktop-only (AvatarContainer is hidden via CSS at <600px; mobile renders in Header) */}
               <AvatarContainer>
+                <NotificationsPopover />
                 <Avatar />
               </AvatarContainer>
             </AppTopBarNavSlot>

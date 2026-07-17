@@ -4,6 +4,7 @@ import iconLoader from 'src/helpers/iconLoader'
 
 import Avatar from '../../router/wrappers/RouterNavigate/Avatar'
 import type { BreadCrumbOption } from '../BreadCrumbs'
+import { NotificationsPopover } from '../Notifications/NotificationsPopover'
 import { Container, ContainerTitle, ContentBadge, HeaderTitle } from './styled'
 
 type HeaderProps = {
@@ -65,6 +66,8 @@ export default function Header({ currentCrumb, colorTheme }: HeaderProps) {
           </HeaderTitle>
         </Tooltip>
       </ContainerTitle>
+      {/* mobile-only (Header is hidden via CSS at ≥600px; desktop renders in PrivatePage > AvatarContainer) */}
+      <NotificationsPopover />
       <Avatar />
     </Container>
   )

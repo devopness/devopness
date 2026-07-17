@@ -21,6 +21,7 @@ interface CrumbsProps {
 export const Crumbs = styled.div<CrumbsProps>`
   display: flex;
   max-width: 100%;
+  min-width: 0;
   height: 65px;
   position: relative;
   padding-left: ${({ $hasLogoCrumb = true, $hasAdjacentBrand = false }) =>

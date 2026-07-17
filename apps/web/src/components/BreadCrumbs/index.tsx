@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { DropdownOption } from '@devopness/ui-react'
+import { useMediaQuery } from '@mui/material'
 import type { Variants } from 'framer-motion'
 import { AnimatePresence } from 'framer-motion'
 
@@ -156,32 +157,49 @@ export function BreadCrumbs({
     setRenderedNavigateCrumbs,
   ] = useState<RenderedCrumbProps[]>([])
 
+  // Below 900px there isn't room for 3+ crumbs without clipping the newest
+  // one, so only the last two are kept — same array the crumbs would shrink
+  // to on real navigation, so it reuses the exit animation below instead of
+  // a separate CSS-only mechanism (which couldn't close an open crumb
+  // dropdown when the anchor left the layout).
+  const isNarrow = useMediaQuery('(max-width: 900px)')
+  const visibleCrumbs = useMemo(
+    () =>
+      isNarrow && navigateCrumbs.length > 2
+        ? navigateCrumbs.slice(-2)
+        : navigateCrumbs,
+    [
+      isNarrow,
+      navigateCrumbs,
+    ]
+  )
+
   useEffect(() => {
-    if (navigateCrumbs.length === renderedNavigateCrumbs.length) {
-      const crumbs = navigateCrumbs.map((crumb, index) => ({
+    if (visibleCrumbs.length === renderedNavigateCrumbs.length) {
+      const crumbs = visibleCrumbs.map((crumb, index) => ({
         ...crumb,
         queue: 0,
         zIndex: renderedNavigateCrumbs[index]?.zIndex ?? 1,
       }))
       setRenderedNavigateCrumbs(crumbs)
-    } else if (navigateCrumbs.length < renderedNavigateCrumbs.length) {
-      const crumbs = navigateCrumbs.map((crumb, index) => ({
+    } else if (visibleCrumbs.length < renderedNavigateCrumbs.length) {
+      const crumbs = visibleCrumbs.map((crumb, index) => ({
         ...crumb,
         queue: 0,
         zIndex: renderedNavigateCrumbs.length - index,
       }))
       setRenderedNavigateCrumbs(crumbs)
-    } else if (navigateCrumbs.length > renderedNavigateCrumbs.length) {
-      const diff = navigateCrumbs.length - renderedNavigateCrumbs.length
-      const crumbs = navigateCrumbs.map((crumb, index) => ({
+    } else if (visibleCrumbs.length > renderedNavigateCrumbs.length) {
+      const diff = visibleCrumbs.length - renderedNavigateCrumbs.length
+      const crumbs = visibleCrumbs.map((crumb, index) => ({
         ...crumb,
-        queue: Math.max(index + diff - navigateCrumbs.length, 0),
-        zIndex: navigateCrumbs.length - index,
+        queue: Math.max(index + diff - visibleCrumbs.length, 0),
+        zIndex: visibleCrumbs.length - index,
       }))
       setRenderedNavigateCrumbs(crumbs)
     }
   }, [
-    navigateCrumbs,
+    visibleCrumbs,
   ])
 
   return (
