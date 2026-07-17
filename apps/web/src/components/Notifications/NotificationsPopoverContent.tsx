@@ -2,6 +2,7 @@ import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { FeedAction } from 'src/hooks/useNotificationFeed'
 import {
+  actionTimestamp,
   isFailedAction,
   useNotificationFeed,
 } from 'src/hooks/useNotificationFeed'
@@ -20,7 +21,7 @@ const byFailedFirstThenDateDesc = (a: FeedAction, b: FeedAction) => {
   const priorityDiff = Number(!isFailedAction(a)) - Number(!isFailedAction(b))
   if (priorityDiff !== 0) return priorityDiff
 
-  return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  return actionTimestamp(b) - actionTimestamp(a)
 }
 
 function groupByPeriod(actions: FeedAction[]) {
