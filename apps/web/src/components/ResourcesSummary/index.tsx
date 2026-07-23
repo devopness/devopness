@@ -36,6 +36,7 @@ import { getResourceName } from 'src/utils/resourceType'
 import { RESOURCE_SCHEMAS } from 'src/utils/resourceType/resourceSchemas'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { formatDateTime } from 'src/utils/timeFormatters'
+import { toSearchParams } from 'src/utils/toSearchParams'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
 import { EmptyPage, resourceTypePluralToDescription } from './emptyPage'
@@ -415,13 +416,9 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
         ? (rowData.team as { name?: string }).name
         : undefined
 
-    const searchParams = new URLSearchParams()
-    if (projectName) searchParams.set('project', projectName)
-    if (teamName) searchParams.set('team', teamName)
-
     navigate({
       to: `/team-invitations/${invitationId}/accept`,
-      search: Object.fromEntries(searchParams),
+      search: toSearchParams({ project: projectName, team: teamName }),
     })
   }
 
@@ -438,13 +435,9 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
         ? (rowData.project as { name?: string }).name
         : undefined
 
-    const searchParams = new URLSearchParams()
-    if (teamName) searchParams.set('team', teamName)
-    if (projectName) searchParams.set('project', projectName)
-
     navigate({
       to: `/team-invitations/${invitationId}/reject`,
-      search: Object.fromEntries(searchParams),
+      search: toSearchParams({ team: teamName, project: projectName }),
     })
   }
 

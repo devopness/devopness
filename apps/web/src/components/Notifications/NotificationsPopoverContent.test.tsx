@@ -2,7 +2,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { fireEvent, render, screen, within } from 'tests-utils/custom-render'
 
 import { NotificationsPopoverContent } from './NotificationsPopoverContent'
-import { makeFeedAction } from './testFixtures'
+import { makeFeedAction, makeInvitation } from './testFixtures'
 
 jest.mock('src/hooks/useNotificationFeed', () => ({
   ...jest.requireActual('src/hooks/useNotificationFeed'),
@@ -28,6 +28,24 @@ const makeAction = (
     resource: { type: 'application', data: { name: `app-${id}` } } as never,
   })
 
+const mockFeed = (overrides: {
+  failures?: ReturnType<typeof makeAction>[]
+  inProgress?: ReturnType<typeof makeAction>[]
+  invitations?: ReturnType<typeof makeInvitation>[]
+  isLoading?: boolean
+}) =>
+  useNotificationFeedMock.mockReturnValue({
+    failures: [],
+    inProgress: [],
+    invitations: [],
+    mutateInvitations: jest.fn(),
+    isLoading: false,
+    ...overrides,
+  })
+
+const goToInvitationsTab = () =>
+  fireEvent.click(screen.getByText('Invitations'))
+
 describe('NotificationsPopoverContent', () => {
   beforeEach(() => {
     jest.useFakeTimers()
@@ -40,11 +58,7 @@ describe('NotificationsPopoverContent', () => {
   })
 
   it('shows a loading state while the feed is loading', () => {
-    useNotificationFeedMock.mockReturnValue({
-      failures: [],
-      inProgress: [],
-      isLoading: true,
-    })
+    mockFeed({ isLoading: true })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
 
@@ -52,11 +66,10 @@ describe('NotificationsPopoverContent', () => {
   })
 
   it('shows the loading state even when stale cached items exist from a prior fetch', () => {
-    useNotificationFeedMock.mockReturnValue({
+    mockFeed({
       failures: [
         makeAction(1, '2026-07-15T10:00:00.000Z'),
       ],
-      inProgress: [],
       isLoading: true,
     })
 
@@ -66,27 +79,21 @@ describe('NotificationsPopoverContent', () => {
     expect(screen.queryByText('app-1')).not.toBeInTheDocument()
   })
 
-  it('shows an empty state when there are no failures or in-progress actions', () => {
-    useNotificationFeedMock.mockReturnValue({
-      failures: [],
-      inProgress: [],
-      isLoading: false,
-    })
+  it('defaults to the Alerts tab, showing "No alerts" when there are none', () => {
+    mockFeed({})
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
 
-    expect(screen.getByText('All clear')).toBeInTheDocument()
+    expect(screen.getByText('No alerts')).toBeInTheDocument()
   })
 
   it('groups items into Today, This Week and Earlier sections', () => {
-    useNotificationFeedMock.mockReturnValue({
+    mockFeed({
       failures: [
         makeAction(1, '2026-07-15T10:00:00.000Z'), // 2h ago -> Today
         makeAction(2, '2026-07-12T12:00:00.000Z'), // 3 days ago -> This Week
         makeAction(3, '2026-06-01T12:00:00.000Z'), // over a month ago -> Earlier
       ],
-      inProgress: [],
-      isLoading: false,
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -114,7 +121,7 @@ describe('NotificationsPopoverContent', () => {
   })
 
   it('sorts failed items before in-progress items within the same period, even when the in-progress item is more recent', () => {
-    useNotificationFeedMock.mockReturnValue({
+    mockFeed({
       failures: [
         makeAction(
           1,
@@ -129,7 +136,6 @@ describe('NotificationsPopoverContent', () => {
           SdkModels.ActionStatus.InProgress
         ),
       ],
-      isLoading: false,
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -146,12 +152,10 @@ describe('NotificationsPopoverContent', () => {
   })
 
   it('places an item exactly 24h old in This Week, not Today', () => {
-    useNotificationFeedMock.mockReturnValue({
+    mockFeed({
       failures: [
         makeAction(1, '2026-07-14T12:00:00.000Z'),
       ], // exactly 24h ago
-      inProgress: [],
-      isLoading: false,
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -161,12 +165,10 @@ describe('NotificationsPopoverContent', () => {
   })
 
   it('places an item exactly 7 days old in Earlier, not This Week', () => {
-    useNotificationFeedMock.mockReturnValue({
+    mockFeed({
       failures: [
         makeAction(1, '2026-07-08T12:00:00.000Z'),
       ], // exactly 24*7h ago
-      inProgress: [],
-      isLoading: false,
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -176,12 +178,10 @@ describe('NotificationsPopoverContent', () => {
   })
 
   it('omits sections that have no items', () => {
-    useNotificationFeedMock.mockReturnValue({
+    mockFeed({
       failures: [
         makeAction(1, '2026-07-15T10:00:00.000Z'),
       ],
-      inProgress: [],
-      isLoading: false,
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -193,15 +193,135 @@ describe('NotificationsPopoverContent', () => {
 
   it('calls onClose when the close button is clicked', () => {
     const onClose = jest.fn()
-    useNotificationFeedMock.mockReturnValue({
-      failures: [],
-      inProgress: [],
-      isLoading: false,
-    })
+    mockFeed({})
 
     render(<NotificationsPopoverContent onClose={onClose} />)
     fireEvent.click(screen.getByLabelText('Close notifications'))
 
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  describe('tabs', () => {
+    it('hides invitations under the Alerts tab (the default) even when both exist', () => {
+      mockFeed({
+        failures: [
+          makeAction(1, '2026-07-15T10:00:00.000Z'),
+        ],
+        invitations: [
+          makeInvitation({
+            id: 'inv-1',
+            team: { id: 1, name: 'Platform Team' } as never,
+          }),
+        ],
+      })
+
+      render(<NotificationsPopoverContent onClose={jest.fn()} />)
+
+      expect(screen.getByText('app-1')).toBeInTheDocument()
+      expect(screen.queryByText('Platform Team')).not.toBeInTheDocument()
+    })
+
+    it('shows only invitations, hiding actions, after switching to the Invitations tab', () => {
+      mockFeed({
+        failures: [
+          makeAction(1, '2026-07-15T10:00:00.000Z'),
+        ],
+        invitations: [
+          makeInvitation({
+            id: 'inv-1',
+            team: { id: 1, name: 'Platform Team' } as never,
+          }),
+        ],
+      })
+
+      render(<NotificationsPopoverContent onClose={jest.fn()} />)
+      goToInvitationsTab()
+
+      expect(
+        screen.getByText('Platform Team', { exact: false })
+      ).toBeInTheDocument()
+      expect(screen.queryByText('app-1')).not.toBeInTheDocument()
+    })
+
+    it('shows "No pending invitations" on the Invitations tab when there are none', () => {
+      mockFeed({
+        failures: [
+          makeAction(1, '2026-07-15T10:00:00.000Z'),
+        ],
+      })
+
+      render(<NotificationsPopoverContent onClose={jest.fn()} />)
+      goToInvitationsTab()
+
+      expect(screen.getByText('No pending invitations')).toBeInTheDocument()
+      expect(screen.queryByText('app-1')).not.toBeInTheDocument()
+    })
+
+    it('switches back to the Alerts tab', () => {
+      mockFeed({
+        failures: [
+          makeAction(1, '2026-07-15T10:00:00.000Z'),
+        ],
+        invitations: [
+          makeInvitation({ id: 'inv-1' }),
+        ],
+      })
+
+      render(<NotificationsPopoverContent onClose={jest.fn()} />)
+      goToInvitationsTab()
+      fireEvent.click(screen.getByText('Alerts'))
+
+      expect(screen.getByText('app-1')).toBeInTheDocument()
+    })
+  })
+
+  it('renders a pending invitation with its team name', () => {
+    mockFeed({
+      invitations: [
+        makeInvitation({
+          id: 'inv-1',
+          team: { id: 1, name: 'Platform Team' } as never,
+          created_at: '2026-07-15T10:00:00.000Z',
+        }),
+      ],
+    })
+
+    render(<NotificationsPopoverContent onClose={jest.fn()} />)
+    goToInvitationsTab()
+
+    expect(
+      screen.getByText('Platform Team', { exact: false })
+    ).toBeInTheDocument()
+  })
+
+  it('buckets invitations into Today/This Week/Earlier by created_at, same as actions', () => {
+    mockFeed({
+      invitations: [
+        makeInvitation({
+          id: 'inv-1',
+          team: { id: 1, name: 'today-team' } as never,
+          created_at: '2026-07-15T10:00:00.000Z',
+        }),
+        makeInvitation({
+          id: 'inv-2',
+          team: { id: 2, name: 'earlier-team' } as never,
+          created_at: '2026-06-01T12:00:00.000Z',
+        }),
+      ],
+    })
+
+    render(<NotificationsPopoverContent onClose={jest.fn()} />)
+    goToInvitationsTab()
+
+    const todaySection = screen.getByText('Today').parentElement as HTMLElement
+    const earlierSection = screen.getByText('Earlier')
+      .parentElement as HTMLElement
+
+    expect(
+      within(todaySection).getByText('today-team', { exact: false })
+    ).toBeInTheDocument()
+    expect(
+      within(earlierSection).getByText('earlier-team', { exact: false })
+    ).toBeInTheDocument()
   })
 })

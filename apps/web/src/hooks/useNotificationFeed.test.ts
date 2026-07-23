@@ -5,9 +5,25 @@ import { useNotificationFeed } from './useNotificationFeed'
 jest.mock('src/services/hooks/actions', () => ({
   useActions: jest.fn(),
 }))
+jest.mock('src/services/hooks/userTeamInvitations', () => ({
+  useUserTeamInvitations: jest.fn(),
+}))
+jest.mock('swr', () => ({
+  mutate: jest.fn(),
+}))
 
 const useActionsMock = jest.requireMock('src/services/hooks/actions')
   .useActions as jest.Mock
+const useUserTeamInvitationsMock = jest.requireMock(
+  'src/services/hooks/userTeamInvitations'
+).useUserTeamInvitations as jest.Mock
+const mutateGlobalMock = jest.requireMock('swr').mutate as jest.Mock
+
+const makeInvitation = (id: string, status: string) => ({
+  id,
+  status,
+  created_at: '2026-01-01T00:00:00.000Z',
+})
 
 const makeAction = (
   id: number,
@@ -28,6 +44,11 @@ const makeAction = (
 describe('useNotificationFeed', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    useUserTeamInvitationsMock.mockReturnValue({
+      data: [],
+      isLoading: false,
+      mutate: jest.fn(),
+    })
   })
 
   it('splits actions into failures and inProgress by status', () => {
@@ -304,5 +325,114 @@ describe('useNotificationFeed', () => {
     renderHook(() => useNotificationFeed())
 
     expect(useActionsMock).toHaveBeenCalledWith({ fetch: true })
+  })
+
+  it('includes only pending invitations, excluding accepted/expired/rejected/active', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    useUserTeamInvitationsMock.mockReturnValue({
+      data: [
+        makeInvitation('1', 'pending'),
+        makeInvitation('2', 'accepted'),
+        makeInvitation('3', 'expired'),
+        makeInvitation('4', 'rejected'),
+        makeInvitation('5', 'active'),
+      ],
+      isLoading: false,
+      mutate: jest.fn(),
+    })
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.invitations.map((i) => i.id)).toEqual([
+      '1',
+    ])
+  })
+
+  it('leaves failures/inProgress unaffected by invitation data', () => {
+    useActionsMock.mockReturnValue({
+      data: [
+        makeAction(1, 'failed'),
+      ],
+      isLoading: false,
+    })
+    useUserTeamInvitationsMock.mockReturnValue({
+      data: [
+        makeInvitation('1', 'pending'),
+      ],
+      isLoading: false,
+      mutate: jest.fn(),
+    })
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.failures.map((a) => a.id)).toEqual([
+      1,
+    ])
+  })
+
+  it('is loading until both actions and invitations resolve', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: true })
+    useUserTeamInvitationsMock.mockReturnValue({
+      data: [],
+      isLoading: false,
+      mutate: jest.fn(),
+    })
+
+    const { result: r1 } = renderHook(() => useNotificationFeed())
+    expect(r1.current.isLoading).toBe(true)
+
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    useUserTeamInvitationsMock.mockReturnValue({
+      data: [],
+      isLoading: true,
+      mutate: jest.fn(),
+    })
+
+    const { result: r2 } = renderHook(() => useNotificationFeed())
+    expect(r2.current.isLoading).toBe(true)
+  })
+
+  it('requests up to 100 pending invitations, so the badge/panel is not silently truncated at the servers default page size', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+
+    renderHook(() => useNotificationFeed())
+
+    expect(useUserTeamInvitationsMock).toHaveBeenCalledWith({ perPage: 100 })
+  })
+
+  it('mutateInvitations revalidates every team-invitations SWR entry, not just its own page', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+
+    const { result } = renderHook(() => useNotificationFeed())
+    result.current.mutateInvitations()
+
+    expect(mutateGlobalMock).toHaveBeenCalledTimes(1)
+    const matchesKey = mutateGlobalMock.mock.calls[0][0]
+
+    // Its own (no page/perPage) key and the /profile/teams/invitations
+    // page's own (explicitly paginated) key must both match...
+    expect(
+      matchesKey([
+        undefined,
+        100,
+        '/profile/team-invitations?page=undefined&perPage=100',
+      ])
+    ).toBe(true)
+    expect(
+      matchesKey([
+        1,
+        20,
+        '/profile/team-invitations?page=1&perPage=20',
+      ])
+    ).toBe(true)
+    // ...but unrelated SWR keys must not.
+    expect(matchesKey('users/current')).toBe(false)
+    expect(
+      matchesKey([
+        1,
+        20,
+        '/profile/teams?page=1&perPage=20',
+      ])
+    ).toBe(false)
   })
 })

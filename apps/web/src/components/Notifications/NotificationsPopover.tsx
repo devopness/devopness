@@ -4,7 +4,11 @@ import NotificationsIcon from '@mui/icons-material/Notifications'
 import { Popover } from '@mui/material'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import { useNotificationFeed } from 'src/hooks/useNotificationFeed'
+import type { NotificationKind } from 'src/hooks/useNotificationFeed'
+import {
+  NOTIFICATION_KIND_ORDER,
+  useNotificationFeed,
+} from 'src/hooks/useNotificationFeed'
 
 import { NotificationsPopoverContent } from './NotificationsPopoverContent'
 import {
@@ -14,27 +18,55 @@ import {
   PanelContainer,
 } from './styled'
 
+/**
+ * Keeps returning the last `count` seen while `visible` was true, instead of
+ * updating live — so a badge fading out doesn't flip its number away right
+ * as it disappears.
+ */
+function useFrozenCountWhileVisible(count: number, visible: boolean) {
+  const [
+    frozen,
+    setFrozen,
+  ] = useState(count)
+  useEffect(() => {
+    if (visible) setFrozen(count)
+  }, [
+    visible,
+    count,
+  ])
+  return frozen
+}
+
 function NotificationsPopover() {
   const anchorRef = useRef<HTMLButtonElement>(null)
   const [
     open,
     setOpen,
   ] = useState(false)
-  const { failures, inProgress } = useNotificationFeed()
+  const { failures, inProgress, invitations } = useNotificationFeed()
 
   const hasFailures = failures.length > 0
   const hasInProgress = inProgress.length > 0
+  const hasInvitations = invitations.length > 0
 
-  const [
-    lastFailureCount,
-    setLastFailureCount,
-  ] = useState(failures.length)
-  useEffect(() => {
-    if (hasFailures) setLastFailureCount(failures.length)
-  }, [
-    hasFailures,
+  // Which single kind currently "wins" the bell — the same priority order
+  // the panel uses to sort its own items, so the two can't disagree.
+  const kindActive: Record<NotificationKind, boolean> = {
+    failure: hasFailures,
+    inProgress: hasInProgress,
+    invitation: hasInvitations,
+  }
+  const activeKind =
+    NOTIFICATION_KIND_ORDER.find((kind) => kindActive[kind]) ?? null
+
+  const lastFailureCount = useFrozenCountWhileVisible(
     failures.length,
-  ])
+    activeKind === 'failure'
+  )
+  const lastInvitationCount = useFrozenCountWhileVisible(
+    invitations.length,
+    activeKind === 'invitation'
+  )
 
   const tooltip =
     hasFailures && hasInProgress
@@ -43,7 +75,9 @@ function NotificationsPopover() {
         ? `${failures.length} failed action${failures.length !== 1 ? 's' : ''}`
         : hasInProgress
           ? `${inProgress.length} action${inProgress.length !== 1 ? 's' : ''} in progress`
-          : 'Notifications'
+          : hasInvitations
+            ? `${invitations.length} team invitation${invitations.length !== 1 ? 's' : ''}`
+            : 'Notifications'
 
   return (
     <>
@@ -57,21 +91,29 @@ function NotificationsPopover() {
           type="button"
         >
           <NotificationsIcon style={{ fontSize: 20 }} />
-          {(hasFailures || hasInProgress) && (
+          {activeKind !== null && (
             <>
               <BadgeDot
-                $visible={hasFailures}
+                $visible={activeKind === 'failure'}
+                $variant="failure"
                 data-testid="badge-dot"
               >
                 {lastFailureCount > 99 ? '99+' : lastFailureCount}
               </BadgeDot>
               <BadgeSpinner
-                $visible={!hasFailures && hasInProgress}
+                $visible={activeKind === 'inProgress'}
                 data-testid="badge-spinner"
               >
                 {hasInProgress &&
                   iconLoader('loading', 10, getColor('blue.600'))}
               </BadgeSpinner>
+              <BadgeDot
+                $visible={activeKind === 'invitation'}
+                $variant="invitation"
+                data-testid="badge-invitation"
+              >
+                {lastInvitationCount > 99 ? '99+' : lastInvitationCount}
+              </BadgeDot>
             </>
           )}
         </BellButtonWrapper>

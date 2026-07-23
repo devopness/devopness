@@ -23,7 +23,10 @@ export const BellButtonWrapper = styled.button`
   }
 `
 
-export const BadgeDot = styled.span<{ $visible: boolean }>`
+export const BadgeDot = styled.span<{
+  $visible: boolean
+  $variant?: 'failure' | 'invitation'
+}>`
   position: absolute;
   top: 2px;
   right: 2px;
@@ -31,7 +34,8 @@ export const BadgeDot = styled.span<{ $visible: boolean }>`
   height: 16px;
   padding: 0 4px;
   border-radius: 8px;
-  background: ${getColor('red.500')};
+  background: ${({ $variant }) =>
+    $variant === 'invitation' ? getColor('purple.800') : getColor('red.500')};
   color: white;
   font-family: ${getFont('roboto')};
   font-size: 10px;
@@ -109,6 +113,35 @@ export const PanelCloseButton = styled.button`
 
   &:hover {
     background: rgba(0, 0, 0, 0.06);
+    color: ${getColor('blue.800')};
+  }
+`
+
+export const TabsRow = styled.div`
+  display: flex;
+  padding: 0 8px;
+  border-bottom: 1px solid ${getColor('slate.300')};
+  flex-shrink: 0;
+`
+
+export const TabButton = styled.button<{ $active: boolean }>`
+  padding: 10px 8px;
+  margin: 0 4px;
+  border: none;
+  border-bottom: 2px solid
+    ${({ $active }) => ($active ? getColor('blue.800') : 'transparent')};
+  background: transparent;
+  cursor: pointer;
+  font-family: ${getFont('roboto')};
+  font-size: 12px;
+  font-weight: 600;
+  color: ${({ $active }) =>
+    $active ? getColor('blue.800') : getColor('slate.450')};
+  transition:
+    color 120ms ease,
+    border-color 120ms ease;
+
+  &:hover {
     color: ${getColor('blue.800')};
   }
 `
@@ -250,5 +283,44 @@ export const ItemMetaRight = styled.div`
 
   ${ItemRow}:hover & {
     color: ${getColor('blue.800')};
+  }
+`
+
+export const InviteActions = styled.div`
+  display: flex;
+  gap: 6px;
+`
+
+export const InviteAcceptButton = styled.button`
+  padding: 3px 10px;
+  border: none;
+  border-radius: 4px;
+  background: ${getColor('purple.800')};
+  color: white;
+  font-family: ${getFont('roboto')};
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`
+
+export const InviteRejectButton = styled.button`
+  padding: 3px 10px;
+  border: 1px solid ${getColor('slate.300')};
+  border-radius: 4px;
+  background: transparent;
+  color: ${getColor('slate.600')};
+  font-family: ${getFont('roboto')};
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 `

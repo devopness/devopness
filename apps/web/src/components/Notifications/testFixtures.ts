@@ -1,3 +1,4 @@
+import type { SdkModels } from '@devopness/sdk-js'
 import type { FeedAction } from 'src/hooks/useNotificationFeed'
 
 function makeFeedAction(overrides: Partial<FeedAction> = {}): FeedAction {
@@ -18,4 +19,26 @@ function makeFeedAction(overrides: Partial<FeedAction> = {}): FeedAction {
   } as unknown as FeedAction
 }
 
-export { makeFeedAction }
+function makeInvitation(
+  overrides: Partial<SdkModels.TeamInvitationRelation> = {}
+): SdkModels.TeamInvitationRelation {
+  return {
+    id: 'invitation-1',
+    type: 'private' as SdkModels.TeamInvitationType,
+    email: 'jane@example.com',
+    status: 'pending' as SdkModels.TeamInvitationStatus,
+    status_human_readable: 'Pending',
+    public_accept_url: null,
+    accepted_from_ip: null,
+    created_by_user: { id: 1, name: 'Jane Doe' } as SdkModels.UserRelation,
+    team: { id: 1, name: 'Platform Team' } as SdkModels.TeamRelation,
+    organization: null,
+    accepted_at: null,
+    expires_at: '2026-08-01T00:00:00.000Z',
+    created_at: '2026-07-15T11:30:00.000Z',
+    updated_at: '2026-07-15T11:30:00.000Z',
+    ...overrides,
+  }
+}
+
+export { makeFeedAction, makeInvitation }

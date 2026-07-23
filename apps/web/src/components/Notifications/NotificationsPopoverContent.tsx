@@ -1,12 +1,17 @@
+import { useState } from 'react'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
-import type { FeedAction } from 'src/hooks/useNotificationFeed'
+import type { FeedItem, NotificationKind } from 'src/hooks/useNotificationFeed'
 import {
-  actionTimestamp,
+  feedItemTimestamp,
   isFailedAction,
+  NOTIFICATION_KIND_ORDER,
+  toActionItem,
+  toInvitationItem,
   useNotificationFeed,
 } from 'src/hooks/useNotificationFeed'
 
+import { InvitationNotificationItem } from './InvitationNotificationItem'
 import { NotificationItem } from './NotificationItem'
 import {
   EmptyState,
@@ -15,29 +20,44 @@ import {
   PanelHeader,
   PanelSection,
   SectionLabel,
+  TabButton,
+  TabsRow,
 } from './styled'
 
-const byFailedFirstThenDateDesc = (a: FeedAction, b: FeedAction) => {
-  const priorityDiff = Number(!isFailedAction(a)) - Number(!isFailedAction(b))
-  if (priorityDiff !== 0) return priorityDiff
+type Tab = 'alerts' | 'invitations'
 
-  return actionTimestamp(b) - actionTimestamp(a)
+/** Maps a `FeedItem` to its `NotificationKind`, for priority lookups. */
+const itemKind = (item: FeedItem): NotificationKind => {
+  if (item.kind === 'invitation') return 'invitation'
+  return isFailedAction(item.action) ? 'failure' : 'inProgress'
 }
 
-function groupByPeriod(actions: FeedAction[]) {
+/** Lower is more urgent — indexes into the shared `NOTIFICATION_KIND_ORDER`. */
+const priority = (item: FeedItem) =>
+  NOTIFICATION_KIND_ORDER.indexOf(itemKind(item))
+
+/** Sorts most urgent kind first, then most recent first within a kind. */
+const byPriorityThenDateDesc = (a: FeedItem, b: FeedItem) => {
+  const priorityDiff = priority(a) - priority(b)
+  if (priorityDiff !== 0) return priorityDiff
+
+  return feedItemTimestamp(b) - feedItemTimestamp(a)
+}
+
+function groupByPeriod(items: FeedItem[]) {
   const now = Date.now()
-  const groups: { label: string; items: FeedAction[] }[] = []
+  const groups: { label: string; items: FeedItem[] }[] = []
 
-  const today: FeedAction[] = []
-  const thisWeek: FeedAction[] = []
-  const older: FeedAction[] = []
+  const today: FeedItem[] = []
+  const thisWeek: FeedItem[] = []
+  const older: FeedItem[] = []
 
-  for (const a of actions) {
-    const diff = now - new Date(a.created_at).getTime()
+  for (const item of items) {
+    const diff = now - new Date(item.created_at).getTime()
     const hours = diff / (1000 * 60 * 60)
-    if (hours < 24) today.push(a)
-    else if (hours < 24 * 7) thisWeek.push(a)
-    else older.push(a)
+    if (hours < 24) today.push(item)
+    else if (hours < 24 * 7) thisWeek.push(item)
+    else older.push(item)
   }
 
   if (today.length) groups.push({ label: 'Today', items: today })
@@ -54,12 +74,21 @@ interface NotificationsPopoverContentProps {
 function NotificationsPopoverContent({
   onClose,
 }: NotificationsPopoverContentProps) {
-  const { failures, inProgress, isLoading } = useNotificationFeed()
+  const { failures, inProgress, invitations, mutateInvitations, isLoading } =
+    useNotificationFeed()
+  const [
+    tab,
+    setTab,
+  ] = useState<Tab>('alerts')
 
-  const items = [
-    ...failures,
-    ...inProgress,
-  ].sort(byFailedFirstThenDateDesc)
+  const allItems = [
+    ...failures.map(toActionItem),
+    ...inProgress.map(toActionItem),
+    ...invitations.map(toInvitationItem),
+  ].sort(byPriorityThenDateDesc)
+  const items = allItems.filter((item) =>
+    tab === 'alerts' ? item.kind === 'action' : item.kind === 'invitation'
+  )
   const groups = groupByPeriod(items)
 
   return (
@@ -74,21 +103,50 @@ function NotificationsPopoverContent({
           {iconLoader('close', 14, getColor('slate.450'))}
         </PanelCloseButton>
       </PanelHeader>
+      <TabsRow>
+        <TabButton
+          type="button"
+          $active={tab === 'alerts'}
+          onClick={() => setTab('alerts')}
+        >
+          Alerts
+        </TabButton>
+        <TabButton
+          type="button"
+          $active={tab === 'invitations'}
+          onClick={() => setTab('invitations')}
+        >
+          Invitations
+        </TabButton>
+      </TabsRow>
       <PanelBody>
         {isLoading && <EmptyState>Loading…</EmptyState>}
 
-        {!isLoading && items.length === 0 && <EmptyState>All clear</EmptyState>}
+        {!isLoading && items.length === 0 && (
+          <EmptyState>
+            {tab === 'alerts' ? 'No alerts' : 'No pending invitations'}
+          </EmptyState>
+        )}
 
         {!isLoading &&
           groups.map(({ label, items: groupItems }) => (
             <PanelSection key={label}>
               <SectionLabel>{label}</SectionLabel>
-              {groupItems.map((action) => (
-                <NotificationItem
-                  key={action.id}
-                  action={action}
-                />
-              ))}
+              {groupItems.map((item) =>
+                item.kind === 'action' ? (
+                  <NotificationItem
+                    key={`a-${item.action.id}`}
+                    action={item.action}
+                  />
+                ) : (
+                  <InvitationNotificationItem
+                    key={`i-${item.invitation.id}`}
+                    invitation={item.invitation}
+                    onClose={onClose}
+                    onMutated={mutateInvitations}
+                  />
+                )
+              )}
             </PanelSection>
           ))}
       </PanelBody>
