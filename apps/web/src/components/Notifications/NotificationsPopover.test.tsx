@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from 'tests-utils/custom-render'
 
 import { NotificationsPopover } from './NotificationsPopover'
+import { makeCreditWarningItem } from './testFixtures'
 
 jest.mock('src/hooks/useNotificationFeed', () => ({
   ...jest.requireActual('src/hooks/useNotificationFeed'),
@@ -18,12 +19,14 @@ const mockFeed = (overrides: {
   failures?: unknown[]
   inProgress?: unknown[]
   invitations?: unknown[]
+  creditWarning?: ReturnType<typeof makeCreditWarningItem> | null
   isLoading?: boolean
 }) =>
   useNotificationFeedMock.mockReturnValue({
     failures: [],
     inProgress: [],
     invitations: [],
+    creditWarning: null,
     mutateInvitations: jest.fn(),
     isLoading: false,
     ...overrides,
@@ -55,6 +58,7 @@ describe('NotificationsPopover', () => {
     ).toBeInTheDocument()
     expect(screen.queryByTestId('badge-dot')).not.toBeInTheDocument()
     expect(screen.queryByTestId('badge-spinner')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('badge-credit-warning')).not.toBeInTheDocument()
     expect(screen.queryByTestId('badge-invitation')).not.toBeInTheDocument()
   })
 
@@ -262,5 +266,123 @@ describe('NotificationsPopover', () => {
     render(<NotificationsPopover />)
 
     expect(tooltipText()).toBe('1 team invitation')
+  })
+
+  it('shows the credit-warning badge (not the invitation badge) when only a credit warning exists', () => {
+    mockFeed({
+      creditWarning: makeCreditWarningItem({ severity: 'warning' }),
+      invitations: makeFailures(3),
+    })
+
+    render(<NotificationsPopover />)
+
+    expectHidden('badge-dot')
+    expectHidden('badge-spinner')
+    expectVisible('badge-credit-warning')
+    expectHidden('badge-invitation')
+  })
+
+  it.each([
+    [
+      'warning',
+      'rgb(163, 144, 21)', // amber.800
+    ],
+    [
+      'critical',
+      'rgb(176, 0, 32)', // red.700
+    ],
+  ] as const)(
+    'colors the credit-warning badge for %s severity',
+    (severity, expectedBackground) => {
+      mockFeed({ creditWarning: makeCreditWarningItem({ severity }) })
+
+      render(<NotificationsPopover />)
+
+      expect(screen.getByTestId('badge-credit-warning')).toHaveStyle({
+        background: expectedBackground,
+      })
+    }
+  )
+
+  it('renders a warning icon inside the credit-warning badge, in the same circle every other kind uses', () => {
+    mockFeed({ creditWarning: makeCreditWarningItem({ severity: 'warning' }) })
+
+    render(<NotificationsPopover />)
+
+    expect(screen.getByTestId('badge-credit-warning')).toHaveStyle({
+      borderRadius: '8px',
+    })
+    expect(screen.getByTestId('credit-warning-icon')).toBeInTheDocument()
+  })
+
+  it('renders a different icon in the badge for critical severity, matching the panel item (not the same glyph regardless of severity)', () => {
+    mockFeed({ creditWarning: makeCreditWarningItem({ severity: 'critical' }) })
+
+    render(<NotificationsPopover />)
+
+    expect(screen.getByTestId('badge-credit-warning')).toBeInTheDocument()
+    expect(screen.queryByTestId('credit-warning-icon')).not.toBeInTheDocument()
+  })
+
+  it('prioritizes the failure badge over the credit-warning badge', () => {
+    mockFeed({
+      failures: makeFailures(1),
+      creditWarning: makeCreditWarningItem(),
+    })
+
+    render(<NotificationsPopover />)
+
+    expectVisible('badge-dot')
+    expectHidden('badge-credit-warning')
+  })
+
+  it('prioritizes the in-progress spinner over the credit-warning badge', () => {
+    mockFeed({
+      inProgress: makeFailures(1),
+      creditWarning: makeCreditWarningItem(),
+    })
+
+    render(<NotificationsPopover />)
+
+    expectVisible('badge-spinner')
+    expectHidden('badge-credit-warning')
+  })
+
+  it('prioritizes the credit-warning badge over the invitation badge', () => {
+    mockFeed({
+      creditWarning: makeCreditWarningItem(),
+      invitations: makeFailures(3),
+    })
+
+    render(<NotificationsPopover />)
+
+    expectVisible('badge-credit-warning')
+    expectHidden('badge-invitation')
+  })
+
+  it('sets the tooltip text for a critical credit warning — the same sentence the panel item shows', () => {
+    mockFeed({
+      creditWarning: makeCreditWarningItem({
+        severity: 'critical',
+        credits: { limit: 1000, used: 970, remaining: 30 },
+      }),
+    })
+
+    render(<NotificationsPopover />)
+
+    expect(tooltipText()).toBe("You've used 97% of your credits")
+  })
+
+  it('sets the tooltip text for a warning-level credit warning', () => {
+    mockFeed({
+      creditWarning: makeCreditWarningItem({
+        severity: 'warning',
+        credits: { limit: 1000, used: 850, remaining: 150 },
+      }),
+    })
+
+    render(<NotificationsPopover />)
+
+    expect(tooltipText()).toBe("You've used 85% of your credits")
   })
 })

@@ -2,7 +2,11 @@ import { SdkModels } from '@devopness/sdk-js'
 import { fireEvent, render, screen, within } from 'tests-utils/custom-render'
 
 import { NotificationsPopoverContent } from './NotificationsPopoverContent'
-import { makeFeedAction, makeInvitation } from './testFixtures'
+import {
+  makeCreditWarningItem,
+  makeFeedAction,
+  makeInvitation,
+} from './testFixtures'
 
 jest.mock('src/hooks/useNotificationFeed', () => ({
   ...jest.requireActual('src/hooks/useNotificationFeed'),
@@ -32,12 +36,14 @@ const mockFeed = (overrides: {
   failures?: ReturnType<typeof makeAction>[]
   inProgress?: ReturnType<typeof makeAction>[]
   invitations?: ReturnType<typeof makeInvitation>[]
+  creditWarning?: ReturnType<typeof makeCreditWarningItem> | null
   isLoading?: boolean
 }) =>
   useNotificationFeedMock.mockReturnValue({
     failures: [],
     inProgress: [],
     invitations: [],
+    creditWarning: null,
     mutateInvitations: jest.fn(),
     isLoading: false,
     ...overrides,
@@ -257,6 +263,26 @@ describe('NotificationsPopoverContent', () => {
       expect(screen.queryByText('app-1')).not.toBeInTheDocument()
     })
 
+    it('shows a credit warning under the Alerts tab, not Invitations', () => {
+      mockFeed({
+        creditWarning: makeCreditWarningItem({ severity: 'warning' }),
+        invitations: [
+          makeInvitation({ id: 'inv-1' }),
+        ],
+      })
+
+      render(<NotificationsPopoverContent onClose={jest.fn()} />)
+
+      expect(
+        screen.getByText("You've used 85% of your credits")
+      ).toBeInTheDocument()
+
+      goToInvitationsTab()
+      expect(
+        screen.queryByText("You've used 85% of your credits")
+      ).not.toBeInTheDocument()
+    })
+
     it('switches back to the Alerts tab', () => {
       mockFeed({
         failures: [
@@ -323,5 +349,37 @@ describe('NotificationsPopoverContent', () => {
     expect(
       within(earlierSection).getByText('earlier-team', { exact: false })
     ).toBeInTheDocument()
+  })
+
+  it('sorts a credit warning after failures/in-progress but before invitations within the same period', () => {
+    mockFeed({
+      failures: [
+        makeAction(1, '2026-07-15T08:00:00.000Z'),
+      ],
+      inProgress: [
+        makeAction(
+          2,
+          '2026-07-15T09:00:00.000Z',
+          SdkModels.ActionStatus.InProgress
+        ),
+      ],
+      creditWarning: makeCreditWarningItem({
+        // 2026-07-15T11:30:00.000Z default — most recent by date, but
+        // priority must still place it after both action kinds.
+      }),
+    })
+
+    render(<NotificationsPopoverContent onClose={jest.fn()} />)
+
+    const todaySection = screen.getByText('Today').parentElement as HTMLElement
+    const names = within(todaySection)
+      .getAllByText(/^app-|^You've used \d+% of your credits$/)
+      .map((el) => el.textContent)
+
+    expect(names).toEqual([
+      'app-1',
+      'app-2',
+      "You've used 85% of your credits",
+    ])
   })
 })

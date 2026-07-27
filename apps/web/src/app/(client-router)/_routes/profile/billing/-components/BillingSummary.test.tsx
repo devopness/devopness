@@ -207,6 +207,49 @@ describe('BillingAndPlansSummary', () => {
     ).toHaveLength(1)
   })
 
+  it('shows the critical tone/copy once usage crosses 95% — the same threshold the notification bell uses — even though credits are not literally zero yet', () => {
+    mockedUseUserBilling.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: {
+        active_subscription: {
+          plan_name: 'Pro',
+          current_balance: {
+            credits: {
+              limit: 1000,
+              remaining: 30,
+            },
+            billing_period_started_at: '2026-07-08T00:00:00Z',
+            billing_period_ends_at: '2026-12-31T23:59:59Z',
+          },
+        },
+      },
+    }))
+    mockedUseUserBilling.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: {
+        active_subscription: {
+          plan_name: 'Pro',
+          current_balance: {
+            credits: {
+              limit: 1000,
+              remaining: 30,
+            },
+            billing_period_started_at: '2026-07-08T00:00:00Z',
+            billing_period_ends_at: '2026-12-31T23:59:59Z',
+          },
+        },
+      },
+    }))
+
+    renderComponent()
+
+    expect(screen.getByText('Your credits are almost gone')).toBeInTheDocument()
+    expect(
+      screen.queryByText('You are running low on credits')
+    ).not.toBeInTheDocument()
+    expect(screen.queryByText("You're out of credits")).not.toBeInTheDocument()
+  })
+
   it('shows out-of-credits message when remaining is zero', () => {
     mockedUseUserBilling.mockImplementationOnce(() => ({
       isLoading: false,

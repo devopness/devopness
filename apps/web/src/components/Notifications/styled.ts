@@ -1,3 +1,5 @@
+import type { CreditWarningSeverity } from 'src/constants/billing'
+import { creditWarningSeverityToColor } from 'src/constants/billing'
 import { getColor, getFont } from 'src/helpers/theme'
 import styled from 'styled-components'
 
@@ -25,17 +27,25 @@ export const BellButtonWrapper = styled.button`
 
 export const BadgeDot = styled.span<{
   $visible: boolean
-  $variant?: 'failure' | 'invitation'
+  $variant?: 'failure' | 'invitation' | 'creditWarning'
+  $severity?: CreditWarningSeverity
 }>`
   position: absolute;
   top: 2px;
   right: 2px;
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
+  padding: ${({ $variant }) => ($variant === 'creditWarning' ? '0' : '0 4px')};
   border-radius: 8px;
-  background: ${({ $variant }) =>
-    $variant === 'invitation' ? getColor('purple.800') : getColor('red.500')};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: ${({ $variant, $severity }) =>
+    $variant === 'invitation'
+      ? getColor('purple.800')
+      : $variant === 'creditWarning'
+        ? getColor(creditWarningSeverityToColor[$severity ?? 'warning'])
+        : getColor('red.500')};
   color: white;
   font-family: ${getFont('roboto')};
   font-size: 10px;

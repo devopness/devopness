@@ -1,5 +1,9 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import type { FeedAction } from 'src/hooks/useNotificationFeed'
+import type {
+  CreditWarning,
+  FeedAction,
+  FeedItem,
+} from 'src/hooks/useNotificationFeed'
 
 function makeFeedAction(overrides: Partial<FeedAction> = {}): FeedAction {
   return {
@@ -41,4 +45,31 @@ function makeInvitation(
   }
 }
 
-export { makeFeedAction, makeInvitation }
+function makeCreditWarning(
+  overrides: Partial<CreditWarning> = {}
+): CreditWarning {
+  return {
+    severity: 'warning',
+    credits: { limit: 1000, used: 850, remaining: 150 },
+    billingPeriodEndsAt: '2026-08-01T00:00:00.000Z',
+    ...overrides,
+  }
+}
+
+/** Wraps `makeCreditWarning()` into the `FeedItem` envelope the hook returns. */
+function makeCreditWarningItem(
+  overrides: Partial<CreditWarning> = {}
+): Extract<FeedItem, { kind: 'creditWarning' }> {
+  return {
+    kind: 'creditWarning',
+    created_at: '2026-07-15T11:30:00.000Z',
+    creditWarning: makeCreditWarning(overrides),
+  }
+}
+
+export {
+  makeCreditWarning,
+  makeCreditWarningItem,
+  makeFeedAction,
+  makeInvitation,
+}

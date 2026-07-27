@@ -1,15 +1,28 @@
 import type { SdkModels } from '@devopness/sdk-js'
 import { orderBy, uniqBy } from 'lodash'
+import type { CreditWarningSeverity } from 'src/constants/billing'
+import {
+  CREDIT_USAGE_CRITICAL_PERCENTAGE,
+  CREDIT_USAGE_WARNING_PERCENTAGE,
+  getCreditUsagePercentage,
+} from 'src/constants/billing'
 import { useActions } from 'src/services/hooks/actions'
+import { useUserBilling } from 'src/services/hooks/user/userBilling'
 import { useUserTeamInvitations } from 'src/services/hooks/userTeamInvitations'
 import { mutate as mutateGlobalCache } from 'swr'
 
 type FeedAction = NonNullable<ReturnType<typeof useActions>['data']>[number]
 type Invitation = SdkModels.TeamInvitationRelation
+type CreditWarning = {
+  severity: CreditWarningSeverity
+  credits: SdkModels.Credits
+  billingPeriodEndsAt: string | undefined
+}
 
 type FeedItem =
   | { kind: 'action'; created_at: string; action: FeedAction }
   | { kind: 'invitation'; created_at: string; invitation: Invitation }
+  | { kind: 'creditWarning'; created_at: string; creditWarning: CreditWarning }
 
 // Shared priority order for every notification "kind", most urgent first.
 // Both the panel (sorting individual items) and the bell (picking which
@@ -18,6 +31,7 @@ type FeedItem =
 const NOTIFICATION_KIND_ORDER = [
   'failure',
   'inProgress',
+  'creditWarning',
   'invitation',
 ] as const
 type NotificationKind = (typeof NOTIFICATION_KIND_ORDER)[number]
@@ -35,6 +49,22 @@ const toInvitationItem = (invitation: Invitation): FeedItem => ({
   created_at: invitation.created_at,
   invitation,
 })
+
+/**
+ * Derives the credit-usage severity from a subscription's credits, or null
+ * when usage is below the warning threshold. Compares the same rounded
+ * percentage that gets displayed to the user, so severity and the shown
+ * number can never contradict each other at the threshold boundary.
+ */
+function creditWarningSeverity(
+  credits: SdkModels.Credits | undefined
+): CreditWarningSeverity | null {
+  const usedPercentage = getCreditUsagePercentage(credits)
+
+  if (usedPercentage >= CREDIT_USAGE_CRITICAL_PERCENTAGE) return 'critical'
+  if (usedPercentage >= CREDIT_USAGE_WARNING_PERCENTAGE) return 'warning'
+  return null
+}
 
 function isFailedAction(action: FeedAction) {
   return action.status === ('failed' satisfies `${SdkModels.ActionStatus}`)
@@ -117,6 +147,34 @@ function useNotificationFeed() {
       i.status === ('pending' satisfies `${SdkModels.TeamInvitationStatus}`)
   )
 
+  // No refreshInterval (unlike BillingSummary's post-payment-redirect poll)
+  // and no revalidateOnFocus — this mounts app-wide, and credit usage
+  // doesn't change often enough to justify a request on every focus/page.
+  const { data: userBilling } = useUserBilling({ revalidateOnFocus: false })
+  const credits = userBilling?.active_subscription?.current_balance?.credits
+  const severity = creditWarningSeverity(credits)
+  // Not included in `isLoading` below — a slower/failed billing fetch
+  // should never block the rest of the panel; this item just appears once
+  // it resolves.
+  const creditWarning: FeedItem | null =
+    severity && credits
+      ? {
+          kind: 'creditWarning',
+          // No natural event timestamp exists for a live derived state
+          // (unlike an action or invitation) — always "now", so it always
+          // sorts into today's bucket, consistent with it being a current
+          // condition, not a historical event.
+          created_at: new Date().toISOString(),
+          creditWarning: {
+            severity,
+            credits,
+            billingPeriodEndsAt:
+              userBilling?.active_subscription?.current_balance
+                ?.billing_period_ends_at,
+          },
+        }
+      : null
+
   const dedupCandidates = actions.filter(
     (a) => !(NON_TERMINAL_STATUSES as string[]).includes(a.status)
   )
@@ -148,6 +206,7 @@ function useNotificationFeed() {
     failures,
     inProgress,
     invitations,
+    creditWarning,
     mutateInvitations: mutateAllTeamInvitations,
     isLoading: isLoadingActions || isLoadingInvitations,
   }
@@ -155,6 +214,7 @@ function useNotificationFeed() {
 
 export {
   actionTimestamp,
+  creditWarningSeverity,
   feedItemTimestamp,
   isFailedAction,
   NOTIFICATION_KIND_ORDER,
@@ -162,4 +222,4 @@ export {
   toInvitationItem,
   useNotificationFeed,
 }
-export type { FeedAction, FeedItem, NotificationKind }
+export type { CreditWarning, FeedAction, FeedItem, NotificationKind }

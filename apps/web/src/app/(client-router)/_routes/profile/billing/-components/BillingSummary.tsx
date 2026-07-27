@@ -4,6 +4,12 @@ import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import Text from 'src/app/_components/Text'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
+import {
+  CREDIT_USAGE_CRITICAL_PERCENTAGE,
+  CREDITS_LOW_THRESHOLD_PERCENTAGE,
+  formatDaysUntilReset,
+  getCreditUsagePercentage,
+} from 'src/constants/billing'
 import { useNotifications } from 'src/hooks/notification'
 import usePagination from 'src/hooks/usePagination'
 import { useUserBilling } from 'src/services/hooks/user/userBilling'
@@ -46,42 +52,6 @@ import {
 interface CloudProviderOptions {
   label: string
   value: string
-}
-
-/** The percentage that defines "the user is low on credits" */
-export const CREDITS_LOW_THRESHOLD_PERCENTAGE = 20
-
-const DAY_DURATION_IN_MS = 24 * 60 * 60 * 1000
-
-const formatDaysUntilReset = (targetDateTime: string) => {
-  const targetDate = new Date(targetDateTime)
-  const today = new Date()
-
-  // Compare dates at UTC midnight so the result stays stable across timezones.
-  const targetUtcMidnight = Date.UTC(
-    targetDate.getUTCFullYear(),
-    targetDate.getUTCMonth(),
-    targetDate.getUTCDate()
-  )
-  const todayUtcMidnight = Date.UTC(
-    today.getUTCFullYear(),
-    today.getUTCMonth(),
-    today.getUTCDate()
-  )
-
-  const differenceInDays = Math.round(
-    (targetUtcMidnight - todayUtcMidnight) / DAY_DURATION_IN_MS
-  )
-
-  if (differenceInDays === 0) {
-    return 'today'
-  }
-
-  if (differenceInDays > 0) {
-    return `in ${differenceInDays} days`
-  }
-
-  return `${Math.abs(differenceInDays)} days ago`
 }
 
 function BillingSummaryLoading() {
@@ -313,6 +283,12 @@ export function UsageProgressBar({
   const isLowCredit =
     subscriptionLimit > 0 &&
     creditsRemainingPercentage <= CREDITS_LOW_THRESHOLD_PERCENTAGE
+  // Same 95%-used threshold the notification bell badges as "Critical" —
+  // derived from the same constant so the two surfaces can't disagree about
+  // when an account crosses from "running low" into "critical".
+  const isCriticalCredit =
+    subscriptionLimit > 0 &&
+    creditsRemainingPercentage <= 100 - CREDIT_USAGE_CRITICAL_PERCENTAGE
 
   if (!subscription || subscriptionLimit === 0) {
     return null
@@ -328,12 +304,9 @@ export function UsageProgressBar({
     lineHeight: 1,
   }
 
-  const usedPercentage = (totalUsed / subscriptionLimit) * 100
-  const usedPercentageLabel = `${
-    Number.isInteger(usedPercentage)
-      ? usedPercentage.toFixed(0)
-      : usedPercentage.toFixed(1)
-  }%`
+  // Same rounding the notification bell uses for this same fact, so the two
+  // surfaces never show different percentages for the same account state.
+  const usedPercentageLabel = `${getCreditUsagePercentage(subscription?.current_balance?.credits)}%`
   const usageSummaryLabel = `${totalUsed.toLocaleString()} / ${subscriptionLimit.toLocaleString()} (${usedPercentageLabel}) of credits used`
   const billingResetLabel = currentBalance?.billing_period_ends_at
     ? `Resets on ${formatDateTime(
@@ -386,16 +359,22 @@ export function UsageProgressBar({
           </LegendContainer>
         </UsageProgressBlock>
         {isLowCredit && (
-          <UsageCallout $tone={isOutOfCredits ? 'critical' : 'warning'}>
-            <UsageCalloutTitle $tone={isOutOfCredits ? 'critical' : 'warning'}>
+          <UsageCallout $tone={isCriticalCredit ? 'critical' : 'warning'}>
+            <UsageCalloutTitle
+              $tone={isCriticalCredit ? 'critical' : 'warning'}
+            >
               {isOutOfCredits
                 ? "You're out of credits"
-                : 'You are running low on credits'}
+                : isCriticalCredit
+                  ? 'Your credits are almost gone'
+                  : 'You are running low on credits'}
             </UsageCalloutTitle>
-            <UsageCalloutBody $tone={isOutOfCredits ? 'critical' : 'warning'}>
+            <UsageCalloutBody $tone={isCriticalCredit ? 'critical' : 'warning'}>
               {isOutOfCredits
                 ? 'Upgrade now to restore usage and keep your actions running.'
-                : 'Upgrade now to keep your actions running without interruption.'}
+                : isCriticalCredit
+                  ? 'Upgrade now before you run out and your actions stop running.'
+                  : 'Upgrade now to keep your actions running without interruption.'}
             </UsageCalloutBody>
           </UsageCallout>
         )}

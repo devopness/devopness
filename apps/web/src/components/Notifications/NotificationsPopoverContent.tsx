@@ -11,6 +11,7 @@ import {
   useNotificationFeed,
 } from 'src/hooks/useNotificationFeed'
 
+import { CreditWarningNotificationItem } from './CreditWarningNotificationItem'
 import { InvitationNotificationItem } from './InvitationNotificationItem'
 import { NotificationItem } from './NotificationItem'
 import {
@@ -29,6 +30,7 @@ type Tab = 'alerts' | 'invitations'
 /** Maps a `FeedItem` to its `NotificationKind`, for priority lookups. */
 const itemKind = (item: FeedItem): NotificationKind => {
   if (item.kind === 'invitation') return 'invitation'
+  if (item.kind === 'creditWarning') return 'creditWarning'
   return isFailedAction(item.action) ? 'failure' : 'inProgress'
 }
 
@@ -74,8 +76,14 @@ interface NotificationsPopoverContentProps {
 function NotificationsPopoverContent({
   onClose,
 }: NotificationsPopoverContentProps) {
-  const { failures, inProgress, invitations, mutateInvitations, isLoading } =
-    useNotificationFeed()
+  const {
+    failures,
+    inProgress,
+    invitations,
+    creditWarning,
+    mutateInvitations,
+    isLoading,
+  } = useNotificationFeed()
   const [
     tab,
     setTab,
@@ -85,9 +93,17 @@ function NotificationsPopoverContent({
     ...failures.map(toActionItem),
     ...inProgress.map(toActionItem),
     ...invitations.map(toInvitationItem),
+    ...(creditWarning
+      ? [
+          creditWarning,
+        ]
+      : []),
   ].sort(byPriorityThenDateDesc)
+  // Alerts = informational, no explicit decision required (actions, credit
+  // warnings); Invitations = requires an accept/reject decision. Everything
+  // that isn't an invitation belongs in Alerts.
   const items = allItems.filter((item) =>
-    tab === 'alerts' ? item.kind === 'action' : item.kind === 'invitation'
+    tab === 'alerts' ? item.kind !== 'invitation' : item.kind === 'invitation'
   )
   const groups = groupByPeriod(items)
 
@@ -138,12 +154,18 @@ function NotificationsPopoverContent({
                     key={`a-${item.action.id}`}
                     action={item.action}
                   />
-                ) : (
+                ) : item.kind === 'invitation' ? (
                   <InvitationNotificationItem
                     key={`i-${item.invitation.id}`}
                     invitation={item.invitation}
                     onClose={onClose}
                     onMutated={mutateInvitations}
+                  />
+                ) : (
+                  <CreditWarningNotificationItem
+                    key="c-credit-warning"
+                    creditWarning={item.creditWarning}
+                    onClose={onClose}
                   />
                 )
               )}

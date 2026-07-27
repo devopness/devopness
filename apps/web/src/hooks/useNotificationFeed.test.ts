@@ -8,6 +8,9 @@ jest.mock('src/services/hooks/actions', () => ({
 jest.mock('src/services/hooks/userTeamInvitations', () => ({
   useUserTeamInvitations: jest.fn(),
 }))
+jest.mock('src/services/hooks/user/userBilling', () => ({
+  useUserBilling: jest.fn(),
+}))
 jest.mock('swr', () => ({
   mutate: jest.fn(),
 }))
@@ -17,7 +20,21 @@ const useActionsMock = jest.requireMock('src/services/hooks/actions')
 const useUserTeamInvitationsMock = jest.requireMock(
   'src/services/hooks/userTeamInvitations'
 ).useUserTeamInvitations as jest.Mock
+const useUserBillingMock = jest.requireMock(
+  'src/services/hooks/user/userBilling'
+).useUserBilling as jest.Mock
 const mutateGlobalMock = jest.requireMock('swr').mutate as jest.Mock
+
+const makeUserBilling = (limit: number, remaining: number) => ({
+  data: {
+    active_subscription: {
+      current_balance: {
+        credits: { limit, remaining },
+        billing_period_ends_at: '2026-08-01T00:00:00.000Z',
+      },
+    },
+  },
+})
 
 const makeInvitation = (id: string, status: string) => ({
   id,
@@ -49,6 +66,7 @@ describe('useNotificationFeed', () => {
       isLoading: false,
       mutate: jest.fn(),
     })
+    useUserBillingMock.mockReturnValue({ data: undefined })
   })
 
   it('splits actions into failures and inProgress by status', () => {
@@ -434,5 +452,130 @@ describe('useNotificationFeed', () => {
         '/profile/teams?page=1&perPage=20',
       ])
     ).toBe(false)
+  })
+
+  it('has no credit warning below the 80% usage threshold', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    useUserBillingMock.mockReturnValue(makeUserBilling(1000, 300)) // 70% used
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.creditWarning).toBeNull()
+  })
+
+  it.each([
+    [
+      80,
+      'warning',
+    ],
+    [
+      94,
+      'warning',
+    ],
+    [
+      95,
+      'critical',
+    ],
+    [
+      100,
+      'critical',
+    ],
+  ])('flags %i%% credit usage as %s', (usedPercentage, expectedSeverity) => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    useUserBillingMock.mockReturnValue(
+      makeUserBilling(100, 100 - usedPercentage)
+    )
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.creditWarning?.creditWarning.severity).toEqual(
+      expectedSeverity
+    )
+  })
+
+  it('leaves failures/inProgress/invitations unaffected by credit-warning data', () => {
+    useActionsMock.mockReturnValue({
+      data: [
+        makeAction(1, 'failed'),
+      ],
+      isLoading: false,
+    })
+    useUserBillingMock.mockReturnValue(makeUserBilling(100, 0)) // 100% used
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.failures.map((a) => a.id)).toEqual([
+      1,
+    ])
+    expect(result.current.creditWarning?.creditWarning.severity).toEqual(
+      'critical'
+    )
+  })
+
+  it('is not affected by a missing or zero-limit subscription', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    useUserBillingMock.mockReturnValue({
+      data: { active_subscription: null },
+    })
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.creditWarning).toBeNull()
+  })
+
+  it('does not include billing in isLoading — a slow/failed billing fetch must not block the rest of the panel', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    useUserTeamInvitationsMock.mockReturnValue({
+      data: [],
+      isLoading: false,
+      mutate: jest.fn(),
+    })
+    useUserBillingMock.mockReturnValue({ data: undefined, isLoading: true })
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.isLoading).toBe(false)
+  })
+
+  it('requests billing data with no refreshInterval override, and revalidateOnFocus disabled', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+
+    renderHook(() => useNotificationFeed())
+
+    expect(useUserBillingMock).toHaveBeenCalledWith({
+      revalidateOnFocus: false,
+    })
+  })
+
+  it('treats a missing remaining balance as "unknown", not as fully used', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    useUserBillingMock.mockReturnValue({
+      data: {
+        active_subscription: {
+          current_balance: {
+            credits: { limit: 1000 }, // remaining omitted
+            billing_period_ends_at: '2026-08-01T00:00:00.000Z',
+          },
+        },
+      },
+    })
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.creditWarning).toBeNull()
+  })
+
+  it('never lets the displayed percentage disagree with the severity threshold it triggered', () => {
+    useActionsMock.mockReturnValue({ data: [], isLoading: false })
+    // Raw usage is 94.9%, which rounds to 95 for display — severity must be
+    // decided off that same rounded value, not the raw one, or a "critical"
+    // percentage could show up under a "warning" badge.
+    useUserBillingMock.mockReturnValue(makeUserBilling(1000, 51))
+
+    const { result } = renderHook(() => useNotificationFeed())
+
+    expect(result.current.creditWarning?.creditWarning.severity).toEqual(
+      'critical'
+    )
   })
 })

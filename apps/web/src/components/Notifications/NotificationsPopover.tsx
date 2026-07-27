@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Tooltip } from '@devopness/ui-react'
 import NotificationsIcon from '@mui/icons-material/Notifications'
 import { Popover } from '@mui/material'
+import { creditWarningMessage } from 'src/constants/billing'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import type { NotificationKind } from 'src/hooks/useNotificationFeed'
@@ -10,6 +11,7 @@ import {
   useNotificationFeed,
 } from 'src/hooks/useNotificationFeed'
 
+import { CreditWarningIcon } from './CreditWarningNotificationItem'
 import { NotificationsPopoverContent } from './NotificationsPopoverContent'
 import {
   BadgeDot,
@@ -43,17 +45,20 @@ function NotificationsPopover() {
     open,
     setOpen,
   ] = useState(false)
-  const { failures, inProgress, invitations } = useNotificationFeed()
+  const { failures, inProgress, invitations, creditWarning } =
+    useNotificationFeed()
 
   const hasFailures = failures.length > 0
   const hasInProgress = inProgress.length > 0
   const hasInvitations = invitations.length > 0
+  const hasCreditWarning = creditWarning !== null
 
   // Which single kind currently "wins" the bell — the same priority order
   // the panel uses to sort its own items, so the two can't disagree.
   const kindActive: Record<NotificationKind, boolean> = {
     failure: hasFailures,
     inProgress: hasInProgress,
+    creditWarning: hasCreditWarning,
     invitation: hasInvitations,
   }
   const activeKind =
@@ -75,9 +80,11 @@ function NotificationsPopover() {
         ? `${failures.length} failed action${failures.length !== 1 ? 's' : ''}`
         : hasInProgress
           ? `${inProgress.length} action${inProgress.length !== 1 ? 's' : ''} in progress`
-          : hasInvitations
-            ? `${invitations.length} team invitation${invitations.length !== 1 ? 's' : ''}`
-            : 'Notifications'
+          : hasCreditWarning && creditWarning
+            ? creditWarningMessage(creditWarning.creditWarning.credits)
+            : hasInvitations
+              ? `${invitations.length} team invitation${invitations.length !== 1 ? 's' : ''}`
+              : 'Notifications'
 
   return (
     <>
@@ -107,6 +114,19 @@ function NotificationsPopover() {
                 {hasInProgress &&
                   iconLoader('loading', 10, getColor('blue.600'))}
               </BadgeSpinner>
+              <BadgeDot
+                $visible={activeKind === 'creditWarning'}
+                $variant="creditWarning"
+                $severity={creditWarning?.creditWarning.severity}
+                data-testid="badge-credit-warning"
+              >
+                {/* icon instead of a count — this alert is always 0-or-1 */}
+                <CreditWarningIcon
+                  severity={creditWarning?.creditWarning.severity ?? 'warning'}
+                  size={11}
+                  color="white"
+                />
+              </BadgeDot>
               <BadgeDot
                 $visible={activeKind === 'invitation'}
                 $variant="invitation"
