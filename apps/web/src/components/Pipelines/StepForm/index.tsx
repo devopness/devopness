@@ -52,6 +52,17 @@ function PipelineStepForm({
     stepId: isEditRoute ? pipelineStepId : undefined,
   })
 
+  /**
+   * When the edit flow is opened from the pipeline steps tab, return users to
+   * the tab anchor after canceling or saving so they stay on the steps list.
+   */
+  const shouldReturnToSteps = new URLSearchParams(window.location.search).has(
+    'return-to-pipeline-steps'
+  )
+  const editRedirectUrl = shouldReturnToSteps
+    ? `${pipelineDetailsUrl}#steps`
+    : `${pipelineDetailsUrl}/steps/${pipelineStepId}`
+
   if (isLoading) {
     return (
       <Container>
@@ -73,9 +84,7 @@ function PipelineStepForm({
 
   const onCancel = () => {
     if (isEditRoute) {
-      navigate({
-        to: `${pipelineDetailsUrl}/steps/${pipelineStepId}`,
-      })
+      navigate({ to: editRedirectUrl })
     } else {
       navigate({ to: `${pipelineDetailsUrl}#steps` })
     }
@@ -105,9 +114,7 @@ function PipelineStepForm({
         })
 
         if (isEditRoute) {
-          navigate({
-            to: `${pipelineDetailsUrl}/steps/${pipelineStepId}`,
-          })
+          navigate({ to: editRedirectUrl })
           return
         }
 

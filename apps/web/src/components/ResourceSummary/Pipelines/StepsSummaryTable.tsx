@@ -107,6 +107,11 @@ function PipelineSteps() {
     pipeline,
   ])
   const isLoading = isLoadingPipeline || isLoadingStaticResourceType
+  const pipelineDetailsPath =
+    location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id'
+  const editReturnSearch = new URLSearchParams({
+    'return-to-pipeline-steps': '1',
+  }).toString()
 
   const columns: Column<StepData>[] = useMemo(
     () => [
@@ -193,33 +198,64 @@ function PipelineSteps() {
             return <></>
           }
 
+          const stepDetailsPath = joinPaths([
+            pipelineDetailsPath,
+            'steps',
+            String(data.row.original.id) as ':pipelineStepId',
+          ])
+
           return (
-            <NavigationLink
-              to={joinPaths([
-                location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id#steps',
-                'steps',
-                String(data.row.original.id) as ':pipelineStepId',
-                'remove',
-              ])}
-              hideUnderline
-              hideUnderlineOnHover
-              style={{
-                marginRight: 0,
-              }}
-            >
-              <Button
-                key={data.row.original.id}
-                noPadding
-                typeSize="medium"
-                icon="delete"
-                buttonType="borderless"
-                color={getColor('red.500')}
-                iconSize={ACTION_ICON_SIZE}
-                style={{ padding: '0 8px' }}
+            <>
+              <NavigationLink
+                to={`${joinPaths([
+                  stepDetailsPath,
+                  'edit',
+                ])}?${editReturnSearch}`}
+                hideUnderline
+                hideUnderlineOnHover
+                style={{
+                  marginRight: 0,
+                }}
               >
-                remove
-              </Button>
-            </NavigationLink>
+                <Button
+                  key={`${data.row.original.id}-edit`}
+                  noPadding
+                  typeSize="medium"
+                  icon="edit"
+                  buttonType="borderless"
+                  color={getColor('blue.800')}
+                  iconColor={getColor('blue.800')}
+                  iconSize={ACTION_ICON_SIZE}
+                  style={{ padding: '0 8px' }}
+                >
+                  edit
+                </Button>
+              </NavigationLink>
+              <NavigationLink
+                to={joinPaths([
+                  stepDetailsPath,
+                  'remove',
+                ])}
+                hideUnderline
+                hideUnderlineOnHover
+                style={{
+                  marginRight: 0,
+                }}
+              >
+                <Button
+                  key={`${data.row.original.id}-remove`}
+                  noPadding
+                  typeSize="medium"
+                  icon="delete"
+                  buttonType="borderless"
+                  color={getColor('red.500')}
+                  iconSize={ACTION_ICON_SIZE}
+                  style={{ padding: '0 8px' }}
+                >
+                  remove
+                </Button>
+              </NavigationLink>
+            </>
           )
         },
       },
@@ -228,6 +264,7 @@ function PipelineSteps() {
     [
       isDragging,
       isCustomStepsAllowed,
+      pipelineDetailsPath,
     ]
   )
 
