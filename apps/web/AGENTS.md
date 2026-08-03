@@ -20,14 +20,11 @@ bun run lint:fix         # Auto-fix lint issues
 
 # Routing
 bun run tan:generate-routes  # Regenerate route tree (after creating/deleting route files)
-
-# Docker alternative
-make build / make dev / make test / make lint / make format
 ```
 
 ## Environment Setup
 
-1. Copy `.env.example` to `.env`
+1. If `.env` is missing, copy `.env.example` to `.env` before running anything else
 2. Set `DEVOPNESS_URL_API` (e.g., `https://staging-api.devopness.com`)
 3. Restart dev server after `.env` changes (NOT hot-reloaded)
 
@@ -248,7 +245,7 @@ MSW handlers: `tests/msw/paths/[resource]/handlers.ts` + `responseMocks.ts`
 
 **DO NOT perform git operations unless explicitly requested.**
 
-Default: make changes, verify (lint/build/test), report changed files, let user handle git.
+Default: edit files, verify (lint/build/test), report changed files, let user handle git.
 
 When requested:
 

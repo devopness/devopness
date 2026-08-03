@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import { Input } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -40,11 +40,32 @@ function DetailsStep({
   targetOptions,
   isLoadingOptions,
 }: DetailsStepProps) {
-  const { formState, control, register } = useFormContext<DetailsStepFormData>()
+  const { clearErrors, formState, control, getValues, register, setValue } =
+    useFormContext<DetailsStepFormData>()
 
   const targetSelected = isDefined(variable)
     ? targetOptions.find((option) => option.value === variable.target)
     : undefined
+  const targetDefaultValue = isDefined(variable)
+    ? (targetSelected ?? null)
+    : (targetSelected ?? targetOptions[0] ?? null)
+
+  useEffect(() => {
+    if (isDefined(variable)) return
+    if (targetOptions.length !== 1) return
+
+    const currentTarget = getValues('target')
+    if (isDefined(currentTarget)) return
+
+    clearErrors('target')
+    setValue('target', targetOptions[0])
+  }, [
+    clearErrors,
+    getValues,
+    setValue,
+    targetOptions,
+    variable,
+  ])
 
   return (
     <>
@@ -128,7 +149,7 @@ function DetailsStep({
         rules={{
           required: true,
         }}
-        defaultValue={targetSelected ?? null}
+        defaultValue={targetDefaultValue}
       />
 
       <Label
