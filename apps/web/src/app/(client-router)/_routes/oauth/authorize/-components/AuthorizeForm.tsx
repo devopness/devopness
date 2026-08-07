@@ -49,7 +49,10 @@ const ERROR_MESSAGES: Record<
 }
 
 const DEVOPNESS_URL_API = import.meta.env.VITE_DEVOPNESS_URL_API
-const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize`
+
+// The API starts the OAuth flow at /oauth/authorize, this web screen collects consent,
+// and the confirm step finishes the flow on /oauth/authorize/confirm.
+const DEVOPNESS_URL_API_OAUTH_AUTHORIZE = `${DEVOPNESS_URL_API}/oauth/authorize/confirm`
 
 /**
  * Handles the outbound OAuth consent screen — a third-party client (e.g., Devopness MCP
