@@ -1,12 +1,14 @@
 import React, { useMemo } from 'react'
-import { ViewDetailsContent } from '@devopness/ui-react'
+import {
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  ViewDetailsContent,
+} from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
 import { DynamicActionButtons } from 'src/components/Resources/ResourceDataCard/DynamicActionButtons'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import type {
   NavigateCallbackProps,
@@ -830,6 +832,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
       })
 
       return {
+        itemKey: row.id ?? detailsPageUrl ?? title,
         headerLabel: cardHeaderLabel,
         title,
         prefixNode,

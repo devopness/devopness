@@ -1,10 +1,12 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { ViewDetailsContent } from '@devopness/ui-react'
+import {
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  ViewDetailsContent,
+  type ResourceDataCardListItem,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
-import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 
 interface EnvironmentsMobileCardsProps {
   environments:
@@ -28,7 +30,7 @@ export function EnvironmentsMobileCards({
 }: EnvironmentsMobileCardsProps) {
   const navigate = useNavigate()
 
-  const cards: ResourceDataCardProps[] = environments.map((env) => {
+  const cards: ResourceDataCardListItem[] = environments.map((env) => {
     const name = env.name ?? 'Environment'
     const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(name)
 
@@ -37,6 +39,7 @@ export function EnvironmentsMobileCards({
     )
 
     return {
+      itemKey: env.id,
       headerLabel: 'Name',
       title: name,
       prefixNode,

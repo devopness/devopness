@@ -1,10 +1,14 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor, ViewDetailsContent } from '@devopness/ui-react'
+import {
+  Button,
+  getColor,
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  ViewDetailsContent,
+  type ResourceDataCardListItem,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
-import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { TokenStatus } from 'src/components/TokenStatus'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -31,7 +35,7 @@ export function ApiTokensMobileCards({
 }: ApiTokensMobileCardsProps) {
   const navigate = useNavigate()
 
-  const cards: ResourceDataCardProps[] = tokens.map((token) => {
+  const cards: ResourceDataCardListItem[] = tokens.map((token) => {
     const name = token.name ?? 'API Token'
     const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(name)
 
@@ -43,6 +47,7 @@ export function ApiTokensMobileCards({
         : '-'
 
     return {
+      itemKey: token.id,
       headerLabel: 'Name',
       title: name,
       prefixNode,

@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-export const ActionsContainer = styled.div`
+const ActionsContainer = styled.div`
   display: flex;
   justify-content: flex-end;
   min-width: 130px;
@@ -15,7 +15,9 @@ export const ActionsContainer = styled.div`
   }
 `
 
-export const ActionButtonWrapper = styled.div`
+const ActionButtonWrapper = styled.div`
   border-radius: 15px;
   cursor: not-allowed;
 `
+
+export { ActionButtonWrapper, ActionsContainer }

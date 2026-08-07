@@ -1,8 +1,10 @@
-import { ViewDetailsContent } from '@devopness/ui-react'
+import {
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  ViewDetailsContent,
+  type ResourceDataCardListItem,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import { getTextContent } from 'src/utils/getTextContent'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
@@ -23,12 +25,13 @@ export function OrganizationRoleMobileCards({
 }: OrganizationRoleMobileCardsProps) {
   const navigate = useNavigate()
 
-  const cards: ResourceDataCardProps[] = roles.map((role) => {
+  const cards: ResourceDataCardListItem[] = roles.map((role) => {
     const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(
       role.name
     )
 
     return {
+      itemKey: role.id,
       headerLabel: 'NAME',
       title: getTextContent(role.name),
       prefixNode,

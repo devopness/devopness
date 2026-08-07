@@ -4,14 +4,16 @@ import ReviewContentComponent from '@components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from '@components/NavigationLink'
 import Table from '@components/Table'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Alert } from '@devopness/ui-react'
+import {
+  Alert,
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  type ResourceDataCardListItem,
+} from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { UnpackNestedValue } from 'react-hook-form'
 import TableWrapper from 'src/common/TableWrapper'
-import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 import {
   ResourceName,
   ResourceProvider,
@@ -122,6 +124,7 @@ function RunStep({
           getResourceCardAvatar(name)
 
         return {
+          itemKey: value.id,
           title: name,
           headerLabel: label.server,
           prefixNode,
@@ -256,7 +259,7 @@ function RunStep({
             isLoading={false}
             paddingLeft="0"
             paddingRight="0"
-            cards={data as ResourceDataCardProps[]}
+            cards={data as ResourceDataCardListItem[]}
           />
         ) : (
           <TableWrapper>

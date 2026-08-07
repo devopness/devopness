@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
-import { Button } from '@devopness/ui-react'
+import { ActionsContainer, Button } from '@devopness/ui-react'
 import { useLocation, useNavigate } from '@tanstack/react-router'
-import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
 import {
   getResourceId,
   getResourceProjectId,

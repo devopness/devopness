@@ -1,10 +1,14 @@
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor, ViewDetailsContent } from '@devopness/ui-react'
+import {
+  Button,
+  getColor,
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  ViewDetailsContent,
+  type ResourceDataCardListItem,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
-import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
 
 interface TeamMembershipsMobileCardsProps {
   memberships: SdkModels.TeamMembershipRelation[]
@@ -29,12 +33,12 @@ export function TeamMembershipsMobileCards({
 }: TeamMembershipsMobileCardsProps) {
   const navigate = useNavigate()
 
-  const cards: ResourceDataCardProps[] = memberships.map((membership) => {
+  const cards: ResourceDataCardListItem[] = memberships.map((membership) => {
     const teamName = membership.team?.name ?? 'Team'
     const { prefixNode, prefixBackgroundColor } =
       getResourceCardAvatar(teamName)
 
-    const items: ResourceDataCardProps['items'] = [
+    const items: ResourceDataCardListItem['items'] = [
       {
         label: 'Role',
         value: (
@@ -72,6 +76,9 @@ export function TeamMembershipsMobileCards({
     const membershipScope = membership.environment ? 'environment' : 'project'
     const teamId = membership.team?.id
     const rowEnvironmentId = membership.environment?.id
+    const teamKey =
+      teamId ??
+      `${membershipScope}-${membership.role?.id ?? membership.role?.name ?? teamName}`
 
     const unlinkHref =
       membershipScope === 'environment'
@@ -79,12 +86,13 @@ export function TeamMembershipsMobileCards({
         : `/projects/${projectId}/teams/${teamId}/unlink`
 
     return {
+      itemKey: teamKey,
       headerLabel: 'Team',
       title: teamName,
       prefixNode,
       prefixBackgroundColor,
       items,
-      viewDetailsHref: `/@${orgUrlSlug}/teams/${teamId}`,
+      viewDetailsHref: `/@${orgUrlSlug}/teams/${teamKey}`,
       actions: (
         <Button
           icon="unlink"

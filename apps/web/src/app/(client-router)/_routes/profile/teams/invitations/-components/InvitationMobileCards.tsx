@@ -1,8 +1,11 @@
-import { Button, ViewDetailsContent } from '@devopness/ui-react'
-import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
-import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
+import {
+  ActionsContainer,
+  Button,
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  ViewDetailsContent,
+  type ResourceDataCardListItem,
+} from '@devopness/ui-react'
 import {
   invitationStatusToColor,
   invitationStatusToIcon,
@@ -45,7 +48,7 @@ export function InvitationMobileCards({
     })
   }
 
-  const cards: ResourceDataCardProps[] = (invitations || []).map(
+  const cards: ResourceDataCardListItem[] = (invitations || []).map(
     (invitation) => {
       const organizationName = getTextContent(
         invitation.organization_name || invitation.organization?.name || '-'
@@ -58,6 +61,7 @@ export function InvitationMobileCards({
         getResourceCardAvatar(teamName)
 
       return {
+        itemKey: invitation.id,
         headerLabel: 'TEAM NAME',
         title: teamName,
         prefixNode,

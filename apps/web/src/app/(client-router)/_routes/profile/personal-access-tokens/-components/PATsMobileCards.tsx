@@ -1,7 +1,9 @@
-import type { ResourceDataCardProps } from 'src/components/Resources/ResourceDataCard'
-import { getResourceCardAvatar } from 'src/components/Resources/ResourceDataCard'
-import { ResourceDataCardList } from 'src/components/Resources/ResourceDataCard/List'
-import { ActionsContainer } from 'src/components/Resources/ResourceDataCard/styled'
+import {
+  ActionsContainer,
+  getResourceCardAvatar,
+  ResourceDataCardList,
+  type ResourceDataCardListItem,
+} from '@devopness/ui-react'
 import { getTextContent } from 'src/utils/getTextContent'
 
 interface PersonalAccessTokensMobileCardsProps {
@@ -19,12 +21,13 @@ export function PersonalAccessTokensMobileCards({
   pagination,
   onAdd,
 }: PersonalAccessTokensMobileCardsProps) {
-  const cards: ResourceDataCardProps[] = tokens.map((token) => {
+  const cards: ResourceDataCardListItem[] = tokens.map((token) => {
     const { prefixNode, prefixBackgroundColor } = getResourceCardAvatar(
       token.name
     )
 
     return {
+      itemKey: token.id,
       headerLabel: 'NAME',
       title: getTextContent(token.name),
       prefixNode,

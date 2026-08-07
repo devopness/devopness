@@ -22,6 +22,7 @@ const applicationOptionsStaticMock: SdkModels.ApplicationOptions = {
       human_readable: '',
     },
   ],
+  templates: [],
 }
 
 export { applicationOptionsStaticMock }
