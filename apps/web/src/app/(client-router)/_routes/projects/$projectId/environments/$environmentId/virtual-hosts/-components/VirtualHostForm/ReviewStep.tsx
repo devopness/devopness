@@ -10,7 +10,6 @@ import {
   resourceTypeToColor,
   resourceTypeToIcon,
 } from 'src/constants/resourceTypes'
-import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
@@ -30,11 +29,18 @@ function ReviewStep() {
   const formValues = useFormValues<FormData>()
 
   const application = formValues.application
+  const isApplicationLinked = isDefined(application)
 
   const applicationName =
-    isDefined(application) && application.value !== 'redirect'
+    isApplicationLinked && application.value !== 'redirect'
       ? application.label
       : '<default>'
+
+  const normalizedRootDirectory =
+    formValues.root_directory?.replace(/^\/+/, '') ?? ''
+  const rootDirectoryValue = isApplicationLinked
+    ? `${applicationName} / ${normalizedRootDirectory}`
+    : `/${normalizedRootDirectory}`
 
   return (
     <>
@@ -56,16 +62,14 @@ function ReviewStep() {
           content={`Virtual host type: ${formValues.type?.label}`}
           fontWeightBold
         />
-        <ConditionalComponent condition={isDefined(application)}>
-          <ReviewContentComponent
-            content={`Root directory: ${applicationName} / ${formValues.root_directory}`}
-          />
-          <ReviewContentComponent
-            content={`Application listen address: ${formValues.application_listen_address}`}
-            icon="mapPin"
-            iconColor={getColor('slate.400')}
-          />
-        </ConditionalComponent>
+        <ReviewContentComponent
+          content={`Root directory: ${rootDirectoryValue}`}
+        />
+        <ReviewContentComponent
+          content={`Application listen address: ${formValues.application_listen_address}`}
+          icon="mapPin"
+          iconColor={getColor('slate.400')}
+        />
       </ReviewBoxComponent>
     </>
   )

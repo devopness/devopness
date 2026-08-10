@@ -8,7 +8,10 @@ import { Label, Select, Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
 import NavigationLink from 'src/components/NavigationLink'
-import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
+import {
+  formatResourceTypePluralToHumanReadable,
+  resourceTypeHumanReadable as label,
+} from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
 import iconLoader from 'src/helpers/iconLoader'
@@ -108,11 +111,16 @@ function ConfigurationStep({
   }
 
   const application = formValues.application
+  const isApplicationLinked = isDefined(application)
 
   const applicationName =
-    isDefined(application) && application.value !== 'redirect'
+    isApplicationLinked && application.value !== 'redirect'
       ? application.label
       : '<default>'
+
+  const rootDirectoryHelpValue = isApplicationLinked
+    ? `The document root location, within the ${label.application} directory, that contains the public files to be served when a user visits this ${RESOURCE_TYPE}. If no ${label.application} is linked, use an absolute path starting with / instead.`
+    : `The document root location where the index file will be served for this ${RESOURCE_TYPE}. If no ${label.application} is linked, use an absolute path starting with / instead.`
 
   return (
     <>
@@ -217,31 +225,29 @@ function ConfigurationStep({
         </ConditionalComponent>
       </div>
 
-      <ConditionalComponent condition={isDefined(application)}>
-        <Label
-          key="root_directory_label"
-          value="Root directory"
-          isOptional
-          helpValue={`The document root location, within the application directory, that contains the public files to be served when a user visits this ${RESOURCE_TYPE}.`}
-        />
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-          }}
-        >
+      <Label
+        key="root_directory_label"
+        value="Root directory"
+        isOptional
+        helpValue={rootDirectoryHelpValue}
+      />
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+        }}
+      >
+        <ConditionalComponent condition={isApplicationLinked}>
           <RootDirectoryPrefix>
             <ConditionalWrapper
-              condition={
-                isDefined(application) && application.value !== 'redirect'
-              }
+              condition={application?.value !== 'redirect'}
               wrapper={(children) => (
                 <NavigationLink
                   isExternalUrl
                   to={
-                    isDefined(application) && application.value !== 'redirect'
-                      ? `/projects/${projectId}/environments/${environmentId}/applications/${application.value}`
+                    application?.value !== 'redirect'
+                      ? `/projects/${projectId}/environments/${environmentId}/applications/${application?.value}`
                       : undefined
                   }
                 >
@@ -253,45 +259,45 @@ function ConfigurationStep({
             </ConditionalWrapper>
             {' /'}
           </RootDirectoryPrefix>
-          <div
-            style={{
-              flex: '1',
-            }}
-          >
-            <Input
-              type="text"
-              key="root_directory"
-              name="root_directory"
-              placeholder="public"
-              error={formState.errors?.root_directory}
-              ref={register()}
-              disabled={!isDefined(formValues.application)}
-              defaultValue={virtualHost?.root_directory ?? undefined}
-            />
-          </div>
+        </ConditionalComponent>
+        <div
+          style={{
+            flex: '1',
+          }}
+        >
+          <Input
+            type="text"
+            key="root_directory"
+            name="root_directory"
+            placeholder={isApplicationLinked ? 'public' : '/public'}
+            error={formState.errors?.root_directory}
+            ref={register()}
+            defaultValue={virtualHost?.root_directory ?? undefined}
+          />
         </div>
+      </div>
 
-        <Label
-          key="application_listen_address_label"
-          value="Application listen address"
-          isOptional
-          helpValue={`
-            If the virtual host application runs on background (in a container or started by a daemon),
-            the external requests to the virtual host address will be forwarded to the application
-            listening address defined here. This can be an IP address or host name.
-            Examples: http://127.0.0.1:8000 or http://localhost:3000/some/route/
-          `}
-        />
-        <Input
-          type="text"
-          key="application_listen_address"
-          name="application_listen_address"
-          placeholder="http://localhost:3000"
-          error={formState.errors?.application_listen_address}
-          ref={register()}
-          defaultValue={virtualHost?.application_listen_address ?? undefined}
-        />
-      </ConditionalComponent>
+      <Label
+        key="application_listen_address_label"
+        value="Application listen address"
+        isOptional
+        helpValue={`
+          If this ${RESOURCE_TYPE} is linked to an application that runs in the background
+          (for example, in a container or started by a daemon), external requests to the
+          virtual host address are forwarded to the application listening address defined here.
+          This can be an IP address or host name.
+          Examples: http://127.0.0.1:8000 or http://localhost:3000/some/route/
+        `}
+      />
+      <Input
+        type="text"
+        key="application_listen_address"
+        name="application_listen_address"
+        placeholder="http://localhost:3000"
+        error={formState.errors?.application_listen_address}
+        ref={register()}
+        defaultValue={virtualHost?.application_listen_address ?? undefined}
+      />
     </>
   )
 }
