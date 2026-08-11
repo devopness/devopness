@@ -83,10 +83,7 @@ type ResourcesSummaryPageParams = Pick<
   | 'urlSlug'
 >
 
-const TEAMS_SUBRESOURCES = [
-  'invitations',
-  'members',
-]
+const TEAMS_SUBRESOURCES = ['invitations', 'members']
 
 interface DynamicResourceEmptyPageProps {
   /**
@@ -200,7 +197,7 @@ function useLegacyResourceType(
       : legacyParameters.urlSlug
 
     // Fallback: Extract ownerSlug from pathname if useParams fails (e.g. due to wrapper issues)
-    const ownerSlugMatch = currentPathname?.match(/^\/(@[^\/]+)/)
+    const ownerSlugMatch = currentPathname?.match(/^\/(@[^/]+)/)
     let ownerSlug = ownerSlugParam
 
     if (!ownerSlug && ownerSlugMatch && ownerSlugMatch[1]) {
@@ -323,12 +320,7 @@ function DynamicResourceEmptyPage({
       `}
       buttonProps={{
         label: addButtonText,
-        url:
-          customAddPageUrl ??
-          joinPaths([
-            pathname as `/`,
-            'add',
-          ]),
+        url: customAddPageUrl ?? joinPaths([pathname as `/`, 'add']),
       }}
     />
   )
@@ -502,11 +494,7 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
     }
 
     return filterSchema(RESOURCE_SCHEMAS[resourceType])
-  }, [
-    resources,
-    resourceType,
-    urlSlug,
-  ])
+  }, [resources, resourceType, urlSlug])
 
   if (
     !isDefined(resourceType) ||
@@ -597,16 +585,9 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
           String(resourceId) as ':resourceId',
         ])
       : resourceType === 'organizations' && 'url_slug' in fields
-        ? joinPaths([
-            '/',
-            `@${(fields as any).url_slug}` as ':urlSlug',
-          ])
+        ? joinPaths(['/', `@${(fields as any).url_slug}` as ':urlSlug'])
         : resourceType === 'projects' && urlSlug
-          ? joinPaths([
-              '/',
-              'projects',
-              String(resourceId) as ':projectId',
-            ])
+          ? joinPaths(['/', 'projects', String(resourceId) as ':projectId'])
           : joinPaths([
               location.pathname as `/projects/:projectId/environments/:environmentId/:resourceType`,
               String(resourceId) as ':resourceId',
@@ -756,10 +737,7 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
             resourceOperations.length > 0 ? resourceOperations : undefined,
           accept: resourceType === 'user-team-invitations' ? true : undefined,
           reject: resourceType === 'user-team-invitations' ? true : undefined,
-          remove: [
-            'team-memberships',
-            'invitations',
-          ].includes(resourceType)
+          remove: ['team-memberships', 'invitations'].includes(resourceType)
             ? true
             : undefined,
         }}

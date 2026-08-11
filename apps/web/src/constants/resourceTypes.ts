@@ -296,31 +296,18 @@ const resourceTypePluralOptions = [
   .filter(isDefined) as unknown as TypeGuardReadonlyArray<ResourceTypePlural>
 
 const resourceTypePluralToSettingsList = {
-  applications: [
-    'pipelines',
-    'variables',
-    'files',
-  ],
+  applications: ['pipelines', 'variables', 'files'],
   'ssl-certificates': [],
-  servers: [
-    'variables',
-  ],
+  servers: ['variables'],
   'network-rules': [],
   cronjobs: [],
   'ssh-keys': [],
   daemons: [],
-  services: [
-    'variables',
-    'files',
-  ],
+  services: ['variables', 'files'],
   networks: [],
   subnets: [],
-  'virtual-hosts': [
-    'variables',
-  ],
-  credentials: [
-    'children',
-  ],
+  'virtual-hosts': ['variables'],
+  credentials: ['children'],
 } as {
   [settingName in ResourceTypePlural]: Extract<
     DevopnessResourceTypePlural,

@@ -4,15 +4,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  serviceCode,
-  regionCode,
-  _key,
-]: [
-  string,
-  string,
-  string,
-]) =>
+const fetcher = ([serviceCode, regionCode, _key]: [string, string, string]) =>
   devopnessApi.static.listStaticCloudInstancesByCloudProviderServiceCodeAndRegionCode(
     serviceCode,
     regionCode

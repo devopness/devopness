@@ -20,11 +20,7 @@ function ToastButton(props: {
     snackbar.enqueueSnackbar(props.message, {
       variant: props.variant,
     })
-  }, [
-    snackbar,
-    props.message,
-    props.variant,
-  ])
+  }, [snackbar, props.message, props.variant])
 
   return <Button onClick={handleShowSnackbar}>Show toast notification</Button>
 }
@@ -35,11 +31,7 @@ export default {
   argTypes: {
     variant: {
       control: 'radio',
-      options: [
-        'warning',
-        'success',
-        'error',
-      ],
+      options: ['warning', 'success', 'error'],
     },
   },
 }

@@ -29,9 +29,7 @@ function SshKeyDetails() {
       staticResourceData?.supported_operations
         .map(({ operation }) => operation)
         .filter(isDefined) ?? [],
-    [
-      staticResourceData,
-    ]
+    [staticResourceData]
   )
 
   const formatDetailsToComponent = (

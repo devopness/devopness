@@ -63,11 +63,7 @@ function TeamDetailsMembersSummary({
             joined_at: formatDateTime(member.created_at),
           }
         }),
-    [
-      members,
-      urlSlug,
-      teamId,
-    ]
+    [members, urlSlug, teamId]
   )
 
   const membersSchema: TableSchemaColumn[] = useMemo(

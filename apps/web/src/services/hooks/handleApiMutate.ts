@@ -21,10 +21,7 @@ export const useHandleApiMutate = () => {
   const { dispatchEvent: dispatchEventServiceUnavailable } = useEventListener(
     '@devopness-503-API-Error'
   )
-  const [
-    isMutating,
-    setIsMutating,
-  ] = useState(false)
+  const [isMutating, setIsMutating] = useState(false)
   const { notifyError, notifySuccess } = useNotifications()
   const navigate = useNavigate()
 

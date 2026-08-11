@@ -132,11 +132,7 @@ export default {
   parameters: {
     controls: {
       sort: 'requiredFirst',
-      exclude: [
-        'name',
-        'inputref',
-        'publicStyle',
-      ],
+      exclude: ['name', 'inputref', 'publicStyle'],
       expanded: true,
     },
   },

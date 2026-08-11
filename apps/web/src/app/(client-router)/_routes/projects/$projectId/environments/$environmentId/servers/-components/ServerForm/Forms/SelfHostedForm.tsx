@@ -14,11 +14,7 @@ import type { ProvisionSettingsStepFormData } from './ProviderProvisionSettingsF
 
 const selfHostedStepDetails = {
   label: 'Custom',
-  validateFields: [
-    'cloud_service',
-    'ip_address',
-    'ssh_port',
-  ],
+  validateFields: ['cloud_service', 'ip_address', 'ssh_port'],
 } as const satisfies StepDetails
 
 type SelfHostedStepFormData = {
@@ -42,9 +38,7 @@ function SelfHostedForm() {
 
   useEffect(() => {
     register('cloud_service')
-  }, [
-    register,
-  ])
+  }, [register])
 
   useEffect(() => {
     if (
@@ -58,10 +52,7 @@ function SelfHostedForm() {
     }
 
     return () => {}
-  }, [
-    credentialCloudService,
-    cloudService?.value,
-  ])
+  }, [credentialCloudService, cloudService?.value])
 
   return (
     <>

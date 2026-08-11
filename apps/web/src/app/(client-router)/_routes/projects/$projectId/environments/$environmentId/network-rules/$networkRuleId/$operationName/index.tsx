@@ -30,9 +30,7 @@ export const Route = createFileRoute(
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Run Pipeline - Devopness' },
-    ],
+    meta: [{ title: 'Run Pipeline - Devopness' }],
   }),
   params: { parse: parseParams },
 })

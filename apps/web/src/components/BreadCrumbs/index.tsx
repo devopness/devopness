@@ -134,10 +134,7 @@ const bottleLineVariants = {
       transform: '0%',
     },
     animate: {
-      translateX: [
-        '-80%',
-        '650%',
-      ],
+      translateX: ['-80%', '650%'],
     },
   },
 }
@@ -152,10 +149,9 @@ export function BreadCrumbs({
   showLogoCrumb = true,
   hasAdjacentBrand = false,
 }: BreadCrumbProps) {
-  const [
-    renderedNavigateCrumbs,
-    setRenderedNavigateCrumbs,
-  ] = useState<RenderedCrumbProps[]>([])
+  const [renderedNavigateCrumbs, setRenderedNavigateCrumbs] = useState<
+    RenderedCrumbProps[]
+  >([])
 
   // Below 900px there isn't room for 3+ crumbs without clipping the newest
   // one, so only the last two are kept — same array the crumbs would shrink
@@ -168,10 +164,7 @@ export function BreadCrumbs({
       isNarrow && navigateCrumbs.length > 2
         ? navigateCrumbs.slice(-2)
         : navigateCrumbs,
-    [
-      isNarrow,
-      navigateCrumbs,
-    ]
+    [isNarrow, navigateCrumbs]
   )
 
   useEffect(() => {
@@ -198,9 +191,7 @@ export function BreadCrumbs({
       }))
       setRenderedNavigateCrumbs(crumbs)
     }
-  }, [
-    visibleCrumbs,
-  ])
+  }, [visibleCrumbs])
 
   return (
     <>

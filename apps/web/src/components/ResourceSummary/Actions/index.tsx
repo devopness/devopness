@@ -141,10 +141,7 @@ function ActionsSummary({
     if (isTargetActionsRoute) return COLUMNS_BY_RESOURCE_TYPE
 
     return resourceId ? COLUMNS_BY_RESOURCE_ID : COLUMNS_BY_RESOURCE_TYPE
-  }, [
-    isTargetActionsRoute,
-    resourceId,
-  ])
+  }, [isTargetActionsRoute, resourceId])
 
   const tableData = useMemo(
     () =>
@@ -153,11 +150,7 @@ function ActionsSummary({
         operation: `${data.resource.type_human_readable}: ${data.type_human_readable}`,
         action_id: (
           <NavigationLink
-            to={joinPaths([
-              '/',
-              'actions',
-              String(data.id) as ':actionId',
-            ])}
+            to={joinPaths(['/', 'actions', String(data.id) as ':actionId'])}
           >
             #{data.id}
           </NavigationLink>
@@ -208,11 +201,7 @@ function ActionsSummary({
         ),
         duration: Timer(data),
       })) ?? [],
-    [
-      projectId,
-      environmentId,
-      actions,
-    ]
+    [projectId, environmentId, actions]
   )
 
   return (

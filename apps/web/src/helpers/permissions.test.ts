@@ -161,18 +161,13 @@ describe('validateRequiredPermissions', () => {
             name: 'update',
             human_readable: 'Update',
             hint: 'Update applications',
-            required_permissions: [
-              'application:read',
-            ],
+            required_permissions: ['application:read'],
           },
           {
             name: 'delete',
             human_readable: 'Delete',
             hint: 'Delete applications',
-            required_permissions: [
-              'application:read',
-              'application:update',
-            ],
+            required_permissions: ['application:read', 'application:update'],
           },
         ],
       },
@@ -242,9 +237,7 @@ describe('validateRequiredPermissions', () => {
     it('should return invalid when required permission is missing', () => {
       const selectedPermissions = {
         application: {
-          operations: [
-            { name: 'delete', human_readable: 'Delete' },
-          ],
+          operations: [{ name: 'delete', human_readable: 'Delete' }],
         },
       }
 
@@ -315,9 +308,7 @@ describe('validateRequiredPermissions', () => {
     it('should validate permissions across multiple resource types', () => {
       const selectedPermissions = {
         application: {
-          operations: [
-            { name: 'delete', human_readable: 'Delete' },
-          ],
+          operations: [{ name: 'delete', human_readable: 'Delete' }],
         },
         server: {
           operations: [
@@ -378,9 +369,7 @@ describe('validateRequiredPermissions', () => {
     it('should return valid when staticPermissions is empty array', () => {
       const selectedPermissions = {
         application: {
-          operations: [
-            { name: 'read', human_readable: 'Read' },
-          ],
+          operations: [{ name: 'read', human_readable: 'Read' }],
         },
       }
 
@@ -394,9 +383,7 @@ describe('validateRequiredPermissions', () => {
     it('should return valid for null staticPermissions', () => {
       const selectedPermissions = {
         application: {
-          operations: [
-            { name: 'read', human_readable: 'Read' },
-          ],
+          operations: [{ name: 'read', human_readable: 'Read' }],
         },
       }
 
@@ -413,9 +400,7 @@ describe('validateRequiredPermissions', () => {
     it('should return valid for undefined staticPermissions', () => {
       const selectedPermissions = {
         application: {
-          operations: [
-            { name: 'read', human_readable: 'Read' },
-          ],
+          operations: [{ name: 'read', human_readable: 'Read' }],
         },
       }
 
@@ -439,17 +424,13 @@ describe('validateRequiredPermissions', () => {
               name: 'action_a',
               human_readable: 'Action A',
               hint: 'Action A',
-              required_permissions: [
-                'circular:action_b',
-              ],
+              required_permissions: ['circular:action_b'],
             },
             {
               name: 'action_b',
               human_readable: 'Action B',
               hint: 'Action B',
-              required_permissions: [
-                'circular:action_a',
-              ],
+              required_permissions: ['circular:action_a'],
             },
           ],
         },
@@ -457,9 +438,7 @@ describe('validateRequiredPermissions', () => {
 
       const selectedPermissions = {
         circular: {
-          operations: [
-            { name: 'action_a', human_readable: 'Action A' },
-          ],
+          operations: [{ name: 'action_a', human_readable: 'Action A' }],
         },
       }
 
@@ -484,9 +463,7 @@ describe('validateRequiredPermissions', () => {
               name: 'recursive',
               human_readable: 'Recursive',
               hint: 'Recursive action',
-              required_permissions: [
-                'self:recursive',
-              ],
+              required_permissions: ['self:recursive'],
             },
           ],
         },
@@ -494,9 +471,7 @@ describe('validateRequiredPermissions', () => {
 
       const selectedPermissions = {
         self: {
-          operations: [
-            { name: 'recursive', human_readable: 'Recursive' },
-          ],
+          operations: [{ name: 'recursive', human_readable: 'Recursive' }],
         },
       }
 
@@ -520,9 +495,7 @@ describe('validateRequiredPermissions', () => {
               name: 'action',
               human_readable: 'Action',
               hint: 'Some action',
-              required_permissions: [
-                'nonexistent:permission',
-              ],
+              required_permissions: ['nonexistent:permission'],
             },
           ],
         },
@@ -530,9 +503,7 @@ describe('validateRequiredPermissions', () => {
 
       const selectedPermissions = {
         broken: {
-          operations: [
-            { name: 'action', human_readable: 'Action' },
-          ],
+          operations: [{ name: 'action', human_readable: 'Action' }],
         },
       }
 

@@ -7,12 +7,8 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  resourceId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.credentials.getCredential(resourceId)
+const fetcher = ([resourceId]: [number, string?]) =>
+  devopnessApi.credentials.getCredential(resourceId)
 
 function useCredential(
   credentialId: number | null | undefined,
@@ -24,10 +20,7 @@ function useCredential(
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(shouldFetch, [
-      credentialId,
-      `/credentials/${credentialId}`,
-    ]),
+    handleFetchSWR(shouldFetch, [credentialId, `/credentials/${credentialId}`]),
     fetcher,
     options
   )

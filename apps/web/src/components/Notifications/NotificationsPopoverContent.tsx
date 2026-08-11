@@ -84,20 +84,13 @@ function NotificationsPopoverContent({
     mutateInvitations,
     isLoading,
   } = useNotificationFeed()
-  const [
-    tab,
-    setTab,
-  ] = useState<Tab>('alerts')
+  const [tab, setTab] = useState<Tab>('alerts')
 
   const allItems = [
     ...failures.map(toActionItem),
     ...inProgress.map(toActionItem),
     ...invitations.map(toInvitationItem),
-    ...(creditWarning
-      ? [
-          creditWarning,
-        ]
-      : []),
+    ...(creditWarning ? [creditWarning] : []),
   ].sort(byPriorityThenDateDesc)
   // Alerts = informational, no explicit decision required (actions, credit
   // warnings); Invitations = requires an accept/reject decision. Everything

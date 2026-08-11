@@ -193,9 +193,7 @@ function ProviderProvisionSettingsForm() {
           } as const satisfies OptionPropsSelectCustom
         }
       ) ?? [],
-    [
-      instances,
-    ]
+    [instances]
   )
 
   const minStorageSize = useMemo(() => {
@@ -205,16 +203,11 @@ function ProviderProvisionSettingsForm() {
       instances?.find(({ name }) => name === instance.value)
         ?.default_disk_size ?? DEFAULT_MIN_STORAGE_SIZE
     )
-  }, [
-    instances,
-    instance,
-  ])
+  }, [instances, instance])
 
   useEffect(() => {
     register('cloud_service')
-  }, [
-    register,
-  ])
+  }, [register])
 
   useEffect(() => {
     if (
@@ -228,10 +221,7 @@ function ProviderProvisionSettingsForm() {
     }
 
     return () => {}
-  }, [
-    credentialCloudService,
-    cloudService?.value,
-  ])
+  }, [credentialCloudService, cloudService?.value])
 
   if (network?.value === 'add-network') {
     return (
@@ -308,10 +298,7 @@ function ProviderProvisionSettingsForm() {
                 >['value']
               >
                 inputref={ref}
-                options={[
-                  ...networkAsFormOptions,
-                  ADD_NEW_NETWORK,
-                ]}
+                options={[...networkAsFormOptions, ADD_NEW_NETWORK]}
                 error={formState.errors?.network}
                 isLoading={isLoadingNetwork}
                 isDisabled={!isDefined(region?.value)}
@@ -344,13 +331,8 @@ function ProviderProvisionSettingsForm() {
                 inputref={ref}
                 options={
                   isNetworkDefault
-                    ? [
-                        DEFAULT_SUBNET,
-                      ]
-                    : [
-                        ...subnetOptionsAsFormOptions,
-                        ADD_NEW_SUBNET,
-                      ]
+                    ? [DEFAULT_SUBNET]
+                    : [...subnetOptionsAsFormOptions, ADD_NEW_SUBNET]
                 }
                 error={formState.errors?.subnet}
                 isLoading={isLoadingSubnet}

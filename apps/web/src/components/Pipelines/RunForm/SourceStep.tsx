@@ -144,9 +144,7 @@ function SourceStep({
       ...(pipelines?.map(formatPipelineToFormOption) ?? []),
       ADD_NEW_PIPELINE,
     ],
-    [
-      pipelines,
-    ]
+    [pipelines]
   )
   const branchOptions = branches?.map(handleFormatBranchSelectData) ?? []
   const tagOptions =

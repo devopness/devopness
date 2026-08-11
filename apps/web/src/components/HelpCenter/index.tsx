@@ -75,14 +75,8 @@ type ChecklistData = {
   }[]
 }
 const useChecklist = () => {
-  const [
-    checklistOpened,
-    setChecklistOpened,
-  ] = React.useState(false)
-  const [
-    isLoading,
-    setIsLoading,
-  ] = React.useState(true)
+  const [checklistOpened, setChecklistOpened] = React.useState(false)
+  const [isLoading, setIsLoading] = React.useState(true)
 
   // All `window.productFruits.api...` calls is from Product Fruits JS API, for more information see: https://help.productfruits.com/en/article/javascript-api-overview
   const checklists: ChecklistData[] =
@@ -134,10 +128,7 @@ const useChecklist = () => {
 }
 
 const useHelpCenter = () => {
-  const [
-    isOpened,
-    setIsOpened,
-  ] = React.useState(false)
+  const [isOpened, setIsOpened] = React.useState(false)
   const close = () => {
     window.productFruits?.api?.button.close()
     setIsOpened(false)

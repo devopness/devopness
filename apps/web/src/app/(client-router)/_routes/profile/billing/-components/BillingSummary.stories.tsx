@@ -29,9 +29,7 @@ const meta: Meta<typeof UsageProgressBar> = {
         getParentRoute: () => rootRoute,
         path: '*',
       })
-      const routeTree = rootRoute.addChildren([
-        indexRoute,
-      ])
+      const routeTree = rootRoute.addChildren([indexRoute])
 
       const router = createRouter({
         routeTree,

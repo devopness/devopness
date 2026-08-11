@@ -69,18 +69,9 @@ function PipelineSteps() {
   const isMobile = useMediaQuery('(max-width:600px)')
   const pipelineId = getResourceIdFromUrl('pipelines', location.pathname)
   const { notifyError } = useNotifications()
-  const [
-    isDragging,
-    setIsDragging,
-  ] = useState(false)
-  const [
-    stepsData,
-    setStepsData,
-  ] = useState<StepData[]>([])
-  const [
-    pendingUpdate,
-    setPendingUpdate,
-  ] = useState<number>(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const [stepsData, setStepsData] = useState<StepData[]>([])
+  const [pendingUpdate, setPendingUpdate] = useState<number>(0)
   const {
     isLoading: isLoadingPipeline,
     data: pipeline,
@@ -102,10 +93,7 @@ function PipelineSteps() {
     const isOperationUserManaged = !!pipelineSettings?.is_user_managed
 
     return isOperationUserManaged
-  }, [
-    staticResourceType,
-    pipeline,
-  ])
+  }, [staticResourceType, pipeline])
   const isLoading = isLoadingPipeline || isLoadingStaticResourceType
   const pipelineDetailsPath =
     location.pathname as '/projects/:id/environments/:id/:resourceType/:id/pipelines/:id'
@@ -232,10 +220,7 @@ function PipelineSteps() {
                 </Button>
               </NavigationLink>
               <NavigationLink
-                to={joinPaths([
-                  stepDetailsPath,
-                  'remove',
-                ])}
+                to={joinPaths([stepDetailsPath, 'remove'])}
                 hideUnderline
                 hideUnderlineOnHover
                 style={{
@@ -261,11 +246,7 @@ function PipelineSteps() {
       },
     ],
 
-    [
-      isDragging,
-      isCustomStepsAllowed,
-      pipelineDetailsPath,
-    ]
+    [isDragging, isCustomStepsAllowed, pipelineDetailsPath]
   )
 
   const orderData = (
@@ -322,9 +303,7 @@ function PipelineSteps() {
           },
         }))
       )
-  }, [
-    pipeline?.steps,
-  ])
+  }, [pipeline?.steps])
 
   return (
     <StyledDiv>

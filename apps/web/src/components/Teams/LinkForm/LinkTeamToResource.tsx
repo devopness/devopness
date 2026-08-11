@@ -59,10 +59,8 @@ export function LinkTeamToResource({
   const projectMemberships = useProjectTeamMemberships({})
   const environmentMemberships = useEnvironmentTeamMemberships({})
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const fieldList = Object.keys(form.getValues())
   useFormError(
@@ -125,9 +123,7 @@ export function LinkTeamToResource({
       params: { urlSlug },
       search: { returnTo: getReturnPath() },
     })
-  }, [
-    roleIdValue,
-  ])
+  }, [roleIdValue])
 
   useEffect(() => {
     if (!projectIdValue?.value) return
@@ -138,9 +134,7 @@ export function LinkTeamToResource({
       params: { urlSlug },
       search: { returnTo: getReturnPath() },
     })
-  }, [
-    projectIdValue,
-  ])
+  }, [projectIdValue])
 
   const handleSubmit = (data: TeamToResourceFormData) => {
     const selectedProjectId = Number(data.project_id.value)
@@ -302,11 +296,7 @@ function useFormData({
         createAddNewOption('Add role'),
       ],
     }),
-    [
-      projectsQuery.data,
-      environmentsQuery.data,
-      rolesQuery.data,
-    ]
+    [projectsQuery.data, environmentsQuery.data, rolesQuery.data]
   )
 
   return {
@@ -337,9 +327,6 @@ function useSelectedById<T extends { id: number }>(
 ) {
   return useMemo(
     () => items.find((item) => String(item.id) === String(id)),
-    [
-      items,
-      id,
-    ]
+    [items, id]
   )
 }

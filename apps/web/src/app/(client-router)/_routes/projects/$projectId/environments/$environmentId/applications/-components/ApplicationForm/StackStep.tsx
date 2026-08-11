@@ -52,9 +52,7 @@ function StackStep({ application }: StackStepPageProps) {
         name_human_readable: lang.name_human_readable,
       },
     }))
-  }, [
-    staticApplications,
-  ])
+  }, [staticApplications])
 
   const applicationLanguageOption = useMemo(() => {
     if (!application) return undefined
@@ -62,10 +60,7 @@ function StackStep({ application }: StackStepPageProps) {
     return supportedLanguagesOptions.filter(
       ({ value }) => value.name === application.programming_language
     )
-  }, [
-    application,
-    supportedLanguagesOptions,
-  ])
+  }, [application, supportedLanguagesOptions])
 
   const engineVersionOptions = useMemo(() => {
     if (
@@ -92,10 +87,7 @@ function StackStep({ application }: StackStepPageProps) {
             value: version,
           }) satisfies OptionProps<string>
       )
-  }, [
-    programmingLanguageSelected,
-    staticApplications,
-  ])
+  }, [programmingLanguageSelected, staticApplications])
 
   useEffect(() => {
     if (!isDefined(application) || !staticApplications?.language_runtimes)
@@ -128,11 +120,7 @@ function StackStep({ application }: StackStepPageProps) {
       label: engineVersion.version,
       value: engineVersion.version,
     })
-  }, [
-    application,
-    staticApplications,
-    setValue,
-  ])
+  }, [application, staticApplications, setValue])
 
   // Move imperative default selection into effect to avoid setState during render
   useEffect(() => {

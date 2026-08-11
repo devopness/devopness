@@ -22,29 +22,18 @@ export default function CronExpressionEditor({
   setInputValue,
   controllerProps,
 }: CronExpressionEditorProps) {
-  const [
-    cron,
-    setCron,
-  ] = useState(() => {
+  const [cron, setCron] = useState(() => {
     if (typeof value === 'string') return value
     return value?.value || ''
   })
 
-  const [
-    error,
-    setError,
-  ] = useState('')
-  const [
-    description,
-    setDescription,
-  ] = useState('')
+  const [error, setError] = useState('')
+  const [description, setDescription] = useState('')
 
   useEffect(() => {
     const newValue = typeof value === 'string' ? value : value?.value || ''
     setCron(newValue)
-  }, [
-    value,
-  ])
+  }, [value])
 
   useEffect(() => {
     if (!cron) {
@@ -63,9 +52,7 @@ export default function CronExpressionEditor({
 
     setDescription(humanReadable.value)
     setError('')
-  }, [
-    cron,
-  ])
+  }, [cron])
 
   return (
     <Wrapper>

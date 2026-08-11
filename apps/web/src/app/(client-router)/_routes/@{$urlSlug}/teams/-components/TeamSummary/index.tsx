@@ -60,10 +60,7 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
           createdAt: formatDateTime(team.created_at),
         }
       }),
-    [
-      teams,
-      urlSlug,
-    ]
+    [teams, urlSlug]
   )
 
   const teamsSchema: TableSchemaColumn[] = useMemo(

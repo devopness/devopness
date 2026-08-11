@@ -49,10 +49,7 @@ function RouteComponent() {
       hasNotifiedRef.current = true
       notifyError('You do not have permission to edit this organization.')
     }
-  }, [
-    shouldRedirect,
-    notifyError,
-  ])
+  }, [shouldRedirect, notifyError])
 
   if (!isLoaded || isCheckingOwnership) {
     return <LoadStarship />

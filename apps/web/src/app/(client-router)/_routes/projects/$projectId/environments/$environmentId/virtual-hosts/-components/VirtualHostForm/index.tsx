@@ -50,10 +50,9 @@ function VirtualHostForm({
     ? `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}`
     : `/projects/${projectId}/environments/${environmentId}/virtual-hosts`
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | null | undefined
+  >(null)
   const useFormMethods = useForm<VirtualHostFormData>({
     mode: 'onBlur',
   })
@@ -197,10 +196,7 @@ function VirtualHostForm({
           virtualHostTypes={staticResource?.virtual_host_types}
         />
       ),
-      validateFields: [
-        'type',
-        'name',
-      ],
+      validateFields: ['type', 'name'],
     },
     {
       label: 'Configuration',

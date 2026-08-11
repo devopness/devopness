@@ -137,9 +137,7 @@ export default {
   parameters: {
     controls: {
       sort: 'requiredFirst',
-      exclude: [
-        'navigateCallback',
-      ],
+      exclude: ['navigateCallback'],
       expanded: true,
     },
   },

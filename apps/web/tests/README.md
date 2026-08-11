@@ -77,9 +77,7 @@ This avoids mocking libraries like `axios` or `fetch`, and still allows adding b
    ```ts
    import { usersHandlers } from './paths'
 
-   const handlers = [
-     ...Object.values(usersHandlers),
-   ]
+   const handlers = [...Object.values(usersHandlers)]
    ```
 
 ---

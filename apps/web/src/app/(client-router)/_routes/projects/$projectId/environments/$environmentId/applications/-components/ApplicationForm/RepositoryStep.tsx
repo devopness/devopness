@@ -48,7 +48,7 @@ type RepositoryStepPageProps = {
 
 function validateRepositoryFormat(field: { label: string }) {
   return (
-    field.label.match(/[\w\.]+\/[\w\.]+/) ||
+    field.label.match(/[\w.]+\/[\w.]+/) ||
     'repository does not match "owner/repository" format'
   )
 }
@@ -61,10 +61,8 @@ function RepositoryStep({
 }: RepositoryStepPageProps) {
   const urlSearchParams = new URL(location.href).searchParams
   const credentialId = int(urlSearchParams.get('credential-id'))
-  const [
-    isSourceProviderFieldReadOnly,
-    setIsSourceProviderFieldReadOnly,
-  ] = useState(isDefined(application) || isDefined(credentialId))
+  const [isSourceProviderFieldReadOnly, setIsSourceProviderFieldReadOnly] =
+    useState(isDefined(application) || isDefined(credentialId))
 
   const [
     showSourceProviderEditWarningMessage,
@@ -159,15 +157,11 @@ function RepositoryStep({
         label: `${repository.full_name} (${repository.user_name})`,
         value: repository.full_name,
       })),
-    [
-      currentSourceProviderRepositories,
-    ]
+    [currentSourceProviderRepositories]
   )
   const applicationProviderOptions = useMemo(
     () =>
-      [
-        credential ?? application?.credential,
-      ]
+      [credential ?? application?.credential]
         .filter(isDefined)
         .map(({ provider }) => ({
           label: provider.code_human_readable,
@@ -175,10 +169,7 @@ function RepositoryStep({
           icon: provider.code,
           checked: true,
         })),
-    [
-      credential,
-      application?.credential,
-    ]
+    [credential, application?.credential]
   )
 
   const sourceProviderOptions = useMemo(() => {
@@ -197,10 +188,7 @@ function RepositoryStep({
     })) satisfies React.ComponentPropsWithoutRef<
       typeof RadioSelectCards
     >['data']
-  }, [
-    staticCredentials,
-    formValues.credential_provider,
-  ])
+  }, [staticCredentials, formValues.credential_provider])
 
   const credentialOptions = useMemo(() => {
     const formattedCredentials = credentials.map(({ name, id }) => ({
@@ -213,14 +201,8 @@ function RepositoryStep({
       customLabel: `${credentialProvider?.label} credential` || '',
     })
 
-    return [
-      ...formattedCredentials,
-      ADD_NEW_CREDENTIAL,
-    ]
-  }, [
-    credentials,
-    credentialProvider?.label,
-  ])
+    return [...formattedCredentials, ADD_NEW_CREDENTIAL]
+  }, [credentials, credentialProvider?.label])
 
   useRepository({
     shouldFetch:
@@ -248,9 +230,7 @@ function RepositoryStep({
     register('credential_provider', {
       required: true,
     })
-  }, [
-    register,
-  ])
+  }, [register])
 
   useEffect(() => {
     if (

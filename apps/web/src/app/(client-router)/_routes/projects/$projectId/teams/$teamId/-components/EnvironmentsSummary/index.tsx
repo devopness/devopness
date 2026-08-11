@@ -60,10 +60,7 @@ function EnvironmentsSummary() {
           role: formattedRole,
         }
       }),
-    [
-      teamEnvironments,
-      projectId,
-    ]
+    [teamEnvironments, projectId]
   )
 
   const environmentsSchema: TableSchemaColumn[] = useMemo(

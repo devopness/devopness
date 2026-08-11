@@ -82,13 +82,7 @@ export function useDaemonSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-    projectId,
-    environmentId,
-    actionsMetadata,
-  ])
+  }, [rawData, pathname, projectId, environmentId, actionsMetadata])
 
   const navigateCallback: ResourceSummaryTableProps['navigateCallback'] = (
     action,

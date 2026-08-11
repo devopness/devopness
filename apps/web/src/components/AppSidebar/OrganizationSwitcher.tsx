@@ -94,23 +94,13 @@ function OrganizationSwitcher({ collapsed }: OrganizationSwitcherProps) {
         onClick: () => navigate({ to: '/organizations/add' }),
       },
     ]
-  }, [
-    navigate,
-    organizationColor,
-    organizationIcon,
-    organizations,
-    urlSlug,
-  ])
+  }, [navigate, organizationColor, organizationIcon, organizations, urlSlug])
 
   const triggerLabel = useMemo(() => {
     if (isLoading || isLoadingOrganizations) return 'Loading…'
     if (organization?.name) return organization.name
     return 'Select organization'
-  }, [
-    isLoading,
-    isLoadingOrganizations,
-    organization?.name,
-  ])
+  }, [isLoading, isLoadingOrganizations, organization?.name])
 
   const isTriggerLoading = isLoading || isLoadingOrganizations
 

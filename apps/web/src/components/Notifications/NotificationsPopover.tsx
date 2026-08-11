@@ -26,25 +26,16 @@ import {
  * as it disappears.
  */
 function useFrozenCountWhileVisible(count: number, visible: boolean) {
-  const [
-    frozen,
-    setFrozen,
-  ] = useState(count)
+  const [frozen, setFrozen] = useState(count)
   useEffect(() => {
     if (visible) setFrozen(count)
-  }, [
-    visible,
-    count,
-  ])
+  }, [visible, count])
   return frozen
 }
 
 function NotificationsPopover() {
   const anchorRef = useRef<HTMLButtonElement>(null)
-  const [
-    open,
-    setOpen,
-  ] = useState(false)
+  const [open, setOpen] = useState(false)
   const { failures, inProgress, invitations, creditWarning } =
     useNotificationFeed()
 

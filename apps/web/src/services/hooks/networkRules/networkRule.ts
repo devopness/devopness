@@ -7,11 +7,8 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = ([
-  networkRuleId,
-]: [
-  number,
-]) => devopnessApi.networkRules.getNetworkRule(networkRuleId)
+const fetcher = ([networkRuleId]: [number]) =>
+  devopnessApi.networkRules.getNetworkRule(networkRuleId)
 
 function useNetworkRule(
   networkRuleId?: number,

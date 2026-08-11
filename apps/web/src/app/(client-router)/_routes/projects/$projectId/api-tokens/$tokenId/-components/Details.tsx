@@ -88,10 +88,7 @@ function ApiTokenDetails() {
     }
 
     return sections
-  }, [
-    token,
-    projectId,
-  ])
+  }, [token, projectId])
 
   if (isLoading) {
     return <Loading />

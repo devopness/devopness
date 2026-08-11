@@ -113,10 +113,9 @@ function CredentialForm({
       })
     },
   })
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | null | undefined
+  >(null)
 
   // Using useWatch instead of watch() to avoid onBlur delay that causes missing inputs
   const { provider, auth_method } = useWatch<MutateCredentialFormData>({
@@ -215,9 +214,7 @@ function CredentialForm({
         )
       }
     }
-  }, [
-    credential,
-  ])
+  }, [credential])
 
   // Set default auth_method when auth methods are loaded
   useEffect(() => {
@@ -286,11 +283,7 @@ function CredentialForm({
       // Skip 'provider' validation in edit mode to avoid react-hook-form errors for the
       // disabled and read-only field, as the provider is already fixed and doesn't
       // require further validation.
-      validateFields: isEditRoute
-        ? []
-        : [
-            'provider',
-          ],
+      validateFields: isEditRoute ? [] : ['provider'],
     },
     // Configuration step - always present to maintain stable stepper UI
     {
@@ -327,13 +320,8 @@ function CredentialForm({
       ),
       validateFields:
         resolvedIsSourceCredential && resolvedIsSourceProviderWithAuthMethods
-          ? [
-              'auth_method',
-            ]
-          : [
-              'name',
-              ...resolvedCredentialFields,
-            ],
+          ? ['auth_method']
+          : ['name', ...resolvedCredentialFields],
     },
     // For source providers: show redirect warning step when auth method is selected
     ...(resolvedIsSourceCredential &&

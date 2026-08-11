@@ -49,9 +49,7 @@ describe('useTeamMemberships', () => {
     id: 3,
     name: 'Test Role',
     description: 'A test role',
-    permissions: [
-      'application:read',
-    ],
+    permissions: ['application:read'],
     is_predefined: false,
     created_at: '2024-01-01T00:00:00Z',
     updated_at: '2024-01-01T00:00:00Z',
@@ -161,9 +159,7 @@ describe('useTeamMemberships', () => {
   it('should filter memberships by organization', () => {
     useSWRMock.mockReturnValue({
       data: {
-        data: [
-          mockOrganizationMembership,
-        ],
+        data: [mockOrganizationMembership],
         pageCount: 1,
       },
       error: undefined,
@@ -193,9 +189,7 @@ describe('useTeamMemberships', () => {
   it('should filter memberships by project', () => {
     useSWRMock.mockReturnValue({
       data: {
-        data: [
-          mockProjectMembership,
-        ],
+        data: [mockProjectMembership],
         pageCount: 1,
       },
       error: undefined,
@@ -222,9 +216,7 @@ describe('useTeamMemberships', () => {
   it('should filter memberships by environment', () => {
     useSWRMock.mockReturnValue({
       data: {
-        data: [
-          mockEnvironmentMembership,
-        ],
+        data: [mockEnvironmentMembership],
         pageCount: 1,
       },
       error: undefined,

@@ -50,15 +50,7 @@ const getEnvironmentById = http.get(
 const deleteServerById = http.delete(
   `${process.env.DEVOPNESS_URL_API}/servers/:serverId`,
   ({ params }) => {
-    if (
-      [
-        1,
-        2,
-        3,
-        4,
-        5,
-      ].some((id) => id === Number(params.serverId))
-    )
+    if ([1, 2, 3, 4, 5].some((id) => id === Number(params.serverId)))
       return HttpResponse.json(null, {
         status: 204,
         headers: {

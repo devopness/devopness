@@ -18,9 +18,7 @@ export const Route = createFileRoute('/team-invitations/$invitationId/reject/')(
       return <InvitationRejectForm invitationId={invitationId} />
     },
     head: () => ({
-      meta: [
-        { title: 'Reject Invitation - Devopness' },
-      ],
+      meta: [{ title: 'Reject Invitation - Devopness' }],
     }),
     params: {
       parse: parseParams,

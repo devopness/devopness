@@ -15,10 +15,7 @@ describe('useRoles', () => {
       {
         id: 1,
         name: 'Admin',
-        permissions: [
-          'read',
-          'write',
-        ],
+        permissions: ['read', 'write'],
       },
     ],
     pageCount: 1,

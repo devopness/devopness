@@ -155,21 +155,11 @@ function Select<TOption>({
     if ((option as OptionProps<TOption>)?.isCreateLink) return
 
     const value = values[restProps.name]
-    if (Boolean(value)) return
+    if (value) return
 
     clearErrors(restProps.name)
-    setValue(
-      restProps.name,
-      restProps.isMulti
-        ? [
-            option,
-          ]
-        : option
-    )
-  }, [
-    options,
-    shouldGetFirstOption,
-  ])
+    setValue(restProps.name, restProps.isMulti ? [option] : option)
+  }, [options, shouldGetFirstOption])
 
   const SelectComponent =
     isCreatable && !readOnly ? ReactCreatableSelect : ReactSelect

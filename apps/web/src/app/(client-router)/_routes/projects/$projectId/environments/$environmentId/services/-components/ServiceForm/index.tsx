@@ -34,10 +34,8 @@ function ServiceForm({ projectId, environmentId }: ServiceFormProps) {
 
   const { triggerNotification } = useNotifications()
   const { create, isMutating: isCreating } = useService()
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<FormData>({
     mode: 'onBlur',
@@ -101,10 +99,7 @@ function ServiceForm({ projectId, environmentId }: ServiceFormProps) {
     {
       label: 'Building',
       component: <BuildingStep />,
-      validateFields: [
-        'type',
-        'version',
-      ],
+      validateFields: ['type', 'version'],
     },
   ]
 

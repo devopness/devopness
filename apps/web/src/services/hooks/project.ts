@@ -6,12 +6,8 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 
-const fetcher = async ([
-  projectId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.projects.getProject(projectId)
+const fetcher = async ([projectId]: [number, string?]) =>
+  devopnessApi.projects.getProject(projectId)
 
 // TODO: refactor this hook to receive an object, like:
 // {
@@ -32,14 +28,7 @@ const useProject = (
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
-  >(
-    handleFetchSWR(Boolean(projectId), [
-      projectId,
-      key,
-    ]),
-    fetcher,
-    options
-  )
+  >(handleFetchSWR(Boolean(projectId), [projectId, key]), fetcher, options)
 
   interface UpdateDataProps {
     projectId: number

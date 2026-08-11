@@ -20,9 +20,7 @@ export const Route = createFileRoute('/@{$urlSlug}/credentials/add/')({
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Add Credential - Devopness' },
-    ],
+    meta: [{ title: 'Add Credential - Devopness' }],
   }),
   params: {
     parse: parseParams,

@@ -99,9 +99,7 @@ const useResourceList = ({
   ) => {
     const resourceNames = Array.isArray(resourceName)
       ? resourceName
-      : [
-          resourceName,
-        ]
+      : [resourceName]
     return resourceNames.includes(expectedResource) ? successReturn : undefined
   }
   const organizationsHook = useOrganizations({

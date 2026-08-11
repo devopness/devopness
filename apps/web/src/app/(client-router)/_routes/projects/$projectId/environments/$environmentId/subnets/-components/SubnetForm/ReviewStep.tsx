@@ -26,15 +26,11 @@ function ReviewStep() {
   const networkProviderIcon = useMemo(() => {
     if (!network?.value?.provider_name) return undefined
     return network.value.provider_name
-  }, [
-    network,
-  ])
+  }, [network])
 
   const networkCidrBlock = useMemo(() => {
     return network?.value?.provision_input?.settings?.cidr_block
-  }, [
-    network,
-  ])
+  }, [network])
 
   return (
     <>

@@ -5,11 +5,7 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  actionId,
-  targetId,
-  actionStepOrder,
-]: [
+const fetcher = ([actionId, targetId, actionStepOrder]: [
   number,
   number,
   number,

@@ -32,14 +32,10 @@ function ApiTokenRotateForm() {
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const [
-    rotateToken,
-    setRotateToken,
-  ] = useState<SdkModels.ApiTokenRotateResponse | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [rotateToken, setRotateToken] =
+    useState<SdkModels.ApiTokenRotateResponse | null>(null)
 
   const useFormMethods = useForm<TokenFormProps>({
     mode: 'onChange',
@@ -90,11 +86,7 @@ function ApiTokenRotateForm() {
           tokenRole={token?.role?.name || ''}
         />
       ),
-      validateFields: [
-        'expiration',
-        'role',
-        'name',
-      ],
+      validateFields: ['expiration', 'role', 'name'],
     },
   ]
 

@@ -86,13 +86,8 @@ describe('useNotificationFeed', () => {
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.failures.map((a) => a.id)).toEqual([
-      8,
-      1,
-    ])
-    expect(result.current.inProgress.map((a) => a.id)).toEqual([
-      2,
-    ])
+    expect(result.current.failures.map((a) => a.id)).toEqual([8, 1])
+    expect(result.current.inProgress.map((a) => a.id)).toEqual([2])
   })
 
   it('excludes completed, skipped, waiting, pending and queued actions from both groups', () => {
@@ -113,12 +108,7 @@ describe('useNotificationFeed', () => {
     expect(result.current.inProgress).toHaveLength(0)
   })
 
-  it.each([
-    'queued',
-    'pending',
-    'waiting',
-    'skipped',
-  ])(
+  it.each(['queued', 'pending', 'waiting', 'skipped'])(
     'keeps a failed action visible when a newer action on the same resource is only %s (not a real resolution)',
     (nonTerminalStatus) => {
       useActionsMock.mockReturnValue({
@@ -137,9 +127,7 @@ describe('useNotificationFeed', () => {
 
       const { result } = renderHook(() => useNotificationFeed())
 
-      expect(result.current.failures.map((a) => a.id)).toEqual([
-        1,
-      ])
+      expect(result.current.failures.map((a) => a.id)).toEqual([1])
     }
   )
 
@@ -180,9 +168,7 @@ describe('useNotificationFeed', () => {
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.inProgress.map((a) => a.id)).toEqual([
-      2,
-    ])
+    expect(result.current.inProgress.map((a) => a.id)).toEqual([2])
   })
 
   it('breaks a created_at tie by id, not by array order', () => {
@@ -208,9 +194,7 @@ describe('useNotificationFeed', () => {
 
     // id 5 > id 4 at the same timestamp, so the failed action (id 5) is
     // correctly treated as the more recent one despite being listed second.
-    expect(result.current.failures.map((a) => a.id)).toEqual([
-      5,
-    ])
+    expect(result.current.failures.map((a) => a.id)).toEqual([5])
   })
 
   it('keeps a failed action when a newer action on the same resource is a different action type', () => {
@@ -232,9 +216,7 @@ describe('useNotificationFeed', () => {
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.failures.map((a) => a.id)).toEqual([
-      1,
-    ])
+    expect(result.current.failures.map((a) => a.id)).toEqual([1])
   })
 
   it('does not crash on an action with no resource, and keeps it if failed', () => {
@@ -255,10 +237,7 @@ describe('useNotificationFeed', () => {
     const { result } = renderHook(() => useNotificationFeed())
 
     expect(result.current.failures.map((a) => a.id)).toEqual(
-      expect.arrayContaining([
-        1,
-        2,
-      ])
+      expect.arrayContaining([1, 2])
     )
   })
 
@@ -285,10 +264,7 @@ describe('useNotificationFeed', () => {
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.failures.map((a) => a.id)).toEqual([
-      2,
-      1,
-    ])
+    expect(result.current.failures.map((a) => a.id)).toEqual([2, 1])
   })
 
   it('treats a malformed created_at as the oldest, never letting it outrank a real failure', () => {
@@ -308,9 +284,7 @@ describe('useNotificationFeed', () => {
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.failures.map((a) => a.id)).toEqual([
-      2,
-    ])
+    expect(result.current.failures.map((a) => a.id)).toEqual([2])
   })
 
   it('defaults to empty arrays when data is undefined', () => {
@@ -361,31 +335,23 @@ describe('useNotificationFeed', () => {
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.invitations.map((i) => i.id)).toEqual([
-      '1',
-    ])
+    expect(result.current.invitations.map((i) => i.id)).toEqual(['1'])
   })
 
   it('leaves failures/inProgress unaffected by invitation data', () => {
     useActionsMock.mockReturnValue({
-      data: [
-        makeAction(1, 'failed'),
-      ],
+      data: [makeAction(1, 'failed')],
       isLoading: false,
     })
     useUserTeamInvitationsMock.mockReturnValue({
-      data: [
-        makeInvitation('1', 'pending'),
-      ],
+      data: [makeInvitation('1', 'pending')],
       isLoading: false,
       mutate: jest.fn(),
     })
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.failures.map((a) => a.id)).toEqual([
-      1,
-    ])
+    expect(result.current.failures.map((a) => a.id)).toEqual([1])
   })
 
   it('is loading until both actions and invitations resolve', () => {
@@ -437,21 +403,11 @@ describe('useNotificationFeed', () => {
       ])
     ).toBe(true)
     expect(
-      matchesKey([
-        1,
-        20,
-        '/profile/team-invitations?page=1&perPage=20',
-      ])
+      matchesKey([1, 20, '/profile/team-invitations?page=1&perPage=20'])
     ).toBe(true)
     // ...but unrelated SWR keys must not.
     expect(matchesKey('users/current')).toBe(false)
-    expect(
-      matchesKey([
-        1,
-        20,
-        '/profile/teams?page=1&perPage=20',
-      ])
-    ).toBe(false)
+    expect(matchesKey([1, 20, '/profile/teams?page=1&perPage=20'])).toBe(false)
   })
 
   it('has no credit warning below the 80% usage threshold', () => {
@@ -464,22 +420,10 @@ describe('useNotificationFeed', () => {
   })
 
   it.each([
-    [
-      80,
-      'warning',
-    ],
-    [
-      94,
-      'warning',
-    ],
-    [
-      95,
-      'critical',
-    ],
-    [
-      100,
-      'critical',
-    ],
+    [80, 'warning'],
+    [94, 'warning'],
+    [95, 'critical'],
+    [100, 'critical'],
   ])('flags %i%% credit usage as %s', (usedPercentage, expectedSeverity) => {
     useActionsMock.mockReturnValue({ data: [], isLoading: false })
     useUserBillingMock.mockReturnValue(
@@ -495,18 +439,14 @@ describe('useNotificationFeed', () => {
 
   it('leaves failures/inProgress/invitations unaffected by credit-warning data', () => {
     useActionsMock.mockReturnValue({
-      data: [
-        makeAction(1, 'failed'),
-      ],
+      data: [makeAction(1, 'failed')],
       isLoading: false,
     })
     useUserBillingMock.mockReturnValue(makeUserBilling(100, 0)) // 100% used
 
     const { result } = renderHook(() => useNotificationFeed())
 
-    expect(result.current.failures.map((a) => a.id)).toEqual([
-      1,
-    ])
+    expect(result.current.failures.map((a) => a.id)).toEqual([1])
     expect(result.current.creditWarning?.creditWarning.severity).toEqual(
       'critical'
     )

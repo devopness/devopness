@@ -101,11 +101,7 @@ function ProgressViewerHeader({
       retryOf: openedAction?.retry_of,
       retryAction: handleRetryAction,
     }
-  }, [
-    openedAction,
-    isLoading,
-    handleRetryAction,
-  ])
+  }, [openedAction, isLoading, handleRetryAction])
 
   // This piece of code is a prototype to show relevant additional information in `Action` page (for more details, see: https://devopness.atlassian.net/browse/DVN-13352)
   // In this case, only show for `Application` resource type, that has a `commit` information (for more details, see: https://devopness.atlassian.net/browse/DVN-12561)

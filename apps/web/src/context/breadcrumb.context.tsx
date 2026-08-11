@@ -47,10 +47,8 @@ const BreadcrumbContext = createContext<BreadcrumbContextType | undefined>(
 )
 
 function BreadcrumbProvider({ children }: { children: React.ReactNode }) {
-  const [
-    breadcrumbState,
-    setBreadcrumbState,
-  ] = useState<BreadcrumbStateType>(initialState)
+  const [breadcrumbState, setBreadcrumbState] =
+    useState<BreadcrumbStateType>(initialState)
 
   const setBreadcrumb = useCallback((data: Partial<BreadcrumbStateType>) => {
     setBreadcrumbState((prevState) => ({
@@ -65,9 +63,7 @@ function BreadcrumbProvider({ children }: { children: React.ReactNode }) {
         isLoading,
       })
     },
-    [
-      setBreadcrumb,
-    ]
+    [setBreadcrumb]
   )
 
   const setBreadcrumbError = useCallback(
@@ -76,9 +72,7 @@ function BreadcrumbProvider({ children }: { children: React.ReactNode }) {
         isError,
       })
     },
-    [
-      setBreadcrumb,
-    ]
+    [setBreadcrumb]
   )
 
   const setBreadcrumbValidating = useCallback(
@@ -87,9 +81,7 @@ function BreadcrumbProvider({ children }: { children: React.ReactNode }) {
         isValidating,
       })
     },
-    [
-      setBreadcrumb,
-    ]
+    [setBreadcrumb]
   )
 
   const value = useMemo(

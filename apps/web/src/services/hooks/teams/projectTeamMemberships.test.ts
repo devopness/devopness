@@ -60,9 +60,7 @@ describe('useProjectTeamMemberships', () => {
     id: 3,
     name: 'Test Role',
     description: 'A test role',
-    permissions: [
-      'application:read',
-    ],
+    permissions: ['application:read'],
     is_predefined: false,
     created_at: '2024-01-01T00:00:00Z',
     updated_at: '2024-01-01T00:00:00Z',
@@ -82,9 +80,7 @@ describe('useProjectTeamMemberships', () => {
     data: SdkModels.TeamMembershipRelation[]
     pageCount: number
   } = {
-    data: [
-      mockMembership,
-    ],
+    data: [mockMembership],
     pageCount: 1,
   }
 

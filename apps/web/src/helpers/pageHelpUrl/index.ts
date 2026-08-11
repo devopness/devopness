@@ -19,15 +19,9 @@ type MODEL_TYPES =
 
 const DOCS_DEFAULT_PATH = ''
 
-const PUBLIC_ROUTES = [
-  'sign-in',
-  'sign-up',
-] as const
+const PUBLIC_ROUTES = ['sign-in', 'sign-up'] as const
 
-const ROUTES_REDIRECT_TO_DOCS_HOME = [
-  ...PUBLIC_ROUTES,
-  '404',
-]
+const ROUTES_REDIRECT_TO_DOCS_HOME = [...PUBLIC_ROUTES, '404']
 
 const MODEL_TO_FIXED_ROUTE_MAPPER = {
   actions: path.join('actions', 'list-actions'),

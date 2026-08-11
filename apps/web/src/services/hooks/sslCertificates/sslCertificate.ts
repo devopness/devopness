@@ -6,12 +6,8 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = async ([
-  sslCertificateId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.sslCertificates.getSslCertificate(sslCertificateId)
+const fetcher = async ([sslCertificateId]: [number, string?]) =>
+  devopnessApi.sslCertificates.getSslCertificate(sslCertificateId)
 
 export const useSslCertificate = (
   sslCertificateId?: number,
@@ -19,10 +15,7 @@ export const useSslCertificate = (
 ) => {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const useSWRKey = sslCertificateId
-    ? [
-        sslCertificateId,
-        `ssl-certificate/${sslCertificateId}`,
-      ]
+    ? [sslCertificateId, `ssl-certificate/${sslCertificateId}`]
     : undefined
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,

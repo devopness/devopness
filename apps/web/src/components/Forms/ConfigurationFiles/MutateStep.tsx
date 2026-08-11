@@ -50,10 +50,7 @@ const WARNING_SHOW_FILE_CONTENT =
 function MutateStep({ file, resourceType }: MutateStepProps) {
   const { register, formState, setValue, control, watch } =
     useFormContext<MutateStepFormData>()
-  const [
-    showFileContent,
-    setShowFileContent,
-  ] = useState(false)
+  const [showFileContent, setShowFileContent] = useState(false)
 
   const defaultEntryKind = isConfigFileSymlink(file) ? 'symlink' : 'file'
   const isSymlink = isConfigFileSymlink({

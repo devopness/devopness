@@ -15,9 +15,7 @@ export const Route = createFileRoute(
     return <ResourceDetails />
   },
   head: () => ({
-    meta: [
-      { title: 'Pipeline Details - Devopness' },
-    ],
+    meta: [{ title: 'Pipeline Details - Devopness' }],
   }),
   params: { parse: parseParams },
 })

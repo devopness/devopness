@@ -71,21 +71,13 @@ const resolveCardContentProps = ({
     (resource) => ({
       id: resource.id,
       name: resource.name,
-      url: joinPaths([
-        basePath as '/',
-        String(resource.id) as ':resourceId',
-      ]),
+      url: joinPaths([basePath as '/', String(resource.id) as ':resourceId']),
     })
   )
 
   // Always resolve to an explicit path (normalizing slashes via `joinPaths`)
   // instead of relying on the package's naive `${basePath}/add` fallback
-  const resolvedAddPath =
-    customAddPath ??
-    joinPaths([
-      basePath as '/',
-      'add',
-    ])
+  const resolvedAddPath = customAddPath ?? joinPaths([basePath as '/', 'add'])
 
   return {
     basePath,

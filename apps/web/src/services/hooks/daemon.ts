@@ -5,28 +5,15 @@ import useSWR from 'swr'
 import devopnessApi from '../devopness/api'
 import { useHandleApiMutate } from './handleApiMutate'
 
-const fetcher = async ([
-  daemonId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.daemons.getDaemon(daemonId)
+const fetcher = async ([daemonId]: [number, string?]) =>
+  devopnessApi.daemons.getDaemon(daemonId)
 
 function useDaemon(daemonId?: number, options: SWRConfiguration = {}) {
   const { apiMutate, isMutating } = useHandleApiMutate()
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
-  >(
-    daemonId
-      ? [
-          daemonId,
-          `/daemons/${daemonId}`,
-        ]
-      : undefined,
-    fetcher,
-    options
-  )
+  >(daemonId ? [daemonId, `/daemons/${daemonId}`] : undefined, fetcher, options)
 
   const remove = async (
     data: { resourceId: number },

@@ -15,24 +15,15 @@ export const useBreadcrumbState = <T extends BreadcrumbStateProps>(
 
   useEffect(() => {
     setBreadcrumbValidating(data.isValidating)
-  }, [
-    data.isValidating,
-    setBreadcrumbValidating,
-  ])
+  }, [data.isValidating, setBreadcrumbValidating])
 
   useEffect(() => {
     setBreadcrumbLoading(data.isLoading)
-  }, [
-    data.isLoading,
-    setBreadcrumbLoading,
-  ])
+  }, [data.isLoading, setBreadcrumbLoading])
 
   useEffect(() => {
     setBreadcrumbError(!!data.isError)
-  }, [
-    data.isError,
-    setBreadcrumbError,
-  ])
+  }, [data.isError, setBreadcrumbError])
   return data
 }
 

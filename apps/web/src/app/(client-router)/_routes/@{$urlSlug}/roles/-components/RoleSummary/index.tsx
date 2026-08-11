@@ -61,10 +61,7 @@ function RoleSummary({ urlSlug }: RoleSummaryProps) {
           createdAt: formatDateTime(role.created_at),
         }
       }),
-    [
-      roles,
-      urlSlug,
-    ]
+    [roles, urlSlug]
   )
 
   const rolesSchema: TableSchemaColumn[] = useMemo(

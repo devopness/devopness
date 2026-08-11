@@ -132,36 +132,12 @@ describe('NotificationsPopover', () => {
   })
 
   it.each([
-    [
-      0,
-      0,
-      'Notifications',
-    ],
-    [
-      1,
-      0,
-      '1 failed action',
-    ],
-    [
-      3,
-      0,
-      '3 failed actions',
-    ],
-    [
-      0,
-      1,
-      '1 action in progress',
-    ],
-    [
-      0,
-      4,
-      '4 actions in progress',
-    ],
-    [
-      2,
-      5,
-      '2 failed · 5 in progress',
-    ],
+    [0, 0, 'Notifications'],
+    [1, 0, '1 failed action'],
+    [3, 0, '3 failed actions'],
+    [0, 1, '1 action in progress'],
+    [0, 4, '4 actions in progress'],
+    [2, 5, '2 failed · 5 in progress'],
   ])(
     'sets the tooltip text for %i failures and %i in-progress actions',
     (failureCount, inProgressCount, expected) => {

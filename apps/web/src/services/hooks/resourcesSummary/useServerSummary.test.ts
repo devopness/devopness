@@ -61,9 +61,7 @@ describe('useServerSummary', () => {
     useNavigateMock.mockReturnValue(mockNavigate)
     usePaginationMock.mockReturnValue(mockPagination)
     useResourceActionsMock.mockReturnValue({
-      actions: [
-        { name: 'restart', label: 'Restart' },
-      ],
+      actions: [{ name: 'restart', label: 'Restart' }],
     })
     useServersMock.mockReturnValue({
       data: mockServersData,

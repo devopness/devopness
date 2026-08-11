@@ -27,15 +27,9 @@ export function useResourceActions(
       actions: actions.length > 0 ? actions : undefined,
       accept: resourceType === 'user-team-invitations' ? true : undefined,
       reject: resourceType === 'user-team-invitations' ? true : undefined,
-      remove: [
-        'team-memberships',
-        'invitations',
-      ].includes(resourceType)
+      remove: ['team-memberships', 'invitations'].includes(resourceType)
         ? true
         : undefined,
     }
-  }, [
-    staticResourceTypeData,
-    resourceType,
-  ])
+  }, [staticResourceTypeData, resourceType])
 }

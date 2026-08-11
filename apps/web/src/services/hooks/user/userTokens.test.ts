@@ -120,11 +120,7 @@ describe('useUserTokens', () => {
     )
 
     expect(useSWRMock).toHaveBeenCalledWith(
-      [
-        page,
-        perPage,
-        `profile/tokens?page=${page}&perPage=${perPage}`,
-      ],
+      [page, perPage, `profile/tokens?page=${page}&perPage=${perPage}`],
       expect.any(Function),
       expect.any(Object)
     )

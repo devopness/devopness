@@ -49,10 +49,8 @@ function ApplicationForm({
     ? `/projects/${projectId}/environments/${environmentId}/applications/${applicationId}`
     : `/projects/${projectId}/environments/${environmentId}/applications`
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const { triggerNotification } = useNotifications()
   const {
@@ -156,10 +154,7 @@ function ApplicationForm({
     {
       label: 'Build Stack',
       component: <StackStep application={application} />,
-      validateFields: [
-        'programming_language',
-        'engine_version',
-      ],
+      validateFields: ['programming_language', 'engine_version'],
     },
     {
       label: 'Build and deploy',

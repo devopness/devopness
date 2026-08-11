@@ -47,25 +47,16 @@ const SidebarContext = createContext<SidebarContextValue | null>(null)
 function SidebarProvider({ children }: PropsWithChildren) {
   const isDesktop = useMediaQuery('(min-width:600px)')
   const { pathname } = useLocation()
-  const [
-    sidebarWidth,
-    setSidebarWidth,
-  ] = usePersistedLocalStorage(SIDEBAR_WIDTH_KEY, SIDEBAR_WIDTH_DEFAULT_PX)
-  const [
-    lastExpandedWidth,
-    setLastExpandedWidth,
-  ] = usePersistedLocalStorage(
+  const [sidebarWidth, setSidebarWidth] = usePersistedLocalStorage(
+    SIDEBAR_WIDTH_KEY,
+    SIDEBAR_WIDTH_DEFAULT_PX
+  )
+  const [lastExpandedWidth, setLastExpandedWidth] = usePersistedLocalStorage(
     SIDEBAR_EXPANDED_WIDTH_KEY,
     SIDEBAR_WIDTH_DEFAULT_PX
   )
-  const [
-    isMobileOpen,
-    setIsMobileOpen,
-  ] = useState(false)
-  const [
-    isResizing,
-    setIsResizing,
-  ] = useState(false)
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
+  const [isResizing, setIsResizing] = useState(false)
 
   const isCollapsed = isSidebarCollapsed(sidebarWidth)
 
@@ -76,15 +67,11 @@ function SidebarProvider({ children }: PropsWithChildren) {
     if (legacyCollapsed !== null && JSON.parse(legacyCollapsed) === true) {
       setSidebarWidth(SIDEBAR_WIDTH_COLLAPSED_PX)
     }
-  }, [
-    setSidebarWidth,
-  ])
+  }, [setSidebarWidth])
 
   useEffect(() => {
     setIsMobileOpen(false)
-  }, [
-    pathname,
-  ])
+  }, [pathname])
 
   const toggleCollapsed = useCallback(
     (trigger: 'button' | 'keyboard' = 'button') => {
@@ -107,11 +94,7 @@ function SidebarProvider({ children }: PropsWithChildren) {
         return next
       })
     },
-    [
-      lastExpandedWidth,
-      setLastExpandedWidth,
-      setSidebarWidth,
-    ]
+    [lastExpandedWidth, setLastExpandedWidth, setSidebarWidth]
   )
 
   const onResizeHandlePointerDown = useCallback(
@@ -161,11 +144,7 @@ function SidebarProvider({ children }: PropsWithChildren) {
       handle.addEventListener('pointerup', onPointerUp)
       handle.addEventListener('pointercancel', onPointerUp)
     },
-    [
-      setLastExpandedWidth,
-      setSidebarWidth,
-      sidebarWidth,
-    ]
+    [setLastExpandedWidth, setSidebarWidth, sidebarWidth]
   )
 
   useEffect(() => {
@@ -184,10 +163,7 @@ function SidebarProvider({ children }: PropsWithChildren) {
 
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [
-    isDesktop,
-    toggleCollapsed,
-  ])
+  }, [isDesktop, toggleCollapsed])
 
   const value = useMemo(
     () => ({

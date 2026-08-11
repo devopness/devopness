@@ -50,14 +50,11 @@ function CronJobForm({
   const isEditing = mode === 'edit'
 
   const { triggerNotification } = useNotifications()
-  const [
-    errorData,
-    setErrorData,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const [
-    loadPageError,
-    setLoadPageError,
-  ] = useState<string | undefined>(undefined)
+  const [errorData, setErrorData] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [loadPageError, setLoadPageError] = useState<string | undefined>(
+    undefined
+  )
 
   const { data: openedProject } = useProject(projectId)
   const {
@@ -180,12 +177,7 @@ function CronJobForm({
           loadPageError={loadPageError}
         />
       ),
-      validateFields: [
-        'name',
-        'command',
-        'pattern',
-        'run_as_user',
-      ],
+      validateFields: ['name', 'command', 'pattern', 'run_as_user'],
     },
   ]
 

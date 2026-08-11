@@ -25,8 +25,6 @@ export const Route = createFileRoute(
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Remove Configuration File - Devopness' },
-    ],
+    meta: [{ title: 'Remove Configuration File - Devopness' }],
   }),
 })

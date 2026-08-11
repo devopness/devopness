@@ -51,14 +51,14 @@ New contributions to Devopness Component library should be made to package [@dev
 1. Update [Production Storybook instance](https://dogfood-app.devopness.com/projects/25/environments/78/applications/159) to the latest version
 1. Update web app dependency [@devopness/ui-react](https://www.npmjs.com/package/@devopness/ui-react) to the latest version
 1. Remove local component code and use the open source version, keeping imports to avoid breaking existing code
-1. Update ESLint rule [no-restricted-imports](https://eslint.org/docs/latest/rules/no-restricted-imports#group) group option to include path to recently migrated component, to deprecate import through `"src/components/<component_name>"`
+1. Update the Vite+ lint configuration to include the deprecated import path for the recently migrated component so imports through `"src/components/<component_name>"` are flagged.
 1. Replace imports from `"src/components"` to `"@devopness/ui-react"` in files using deprecated imports [4]
 1. After all imports are updated, remove `src/components/<component_name>/index.ts` file
 
-[4] You can use ESLint to check all files that use deprecated imports
+[4] You can use Vite+ lint to check all files that use deprecated imports
 
 ```bash
-$ yarn check:eslint src 2>/dev/null | grep -E "no-restricted-imports" -B 1
+$ bun run lint 2>/dev/null | grep -E "no-restricted-imports" -B 1
 /devopness-web-app/src/components/SubMenu/SubMenu.stories.tsx
   4:1  warning  'src/components/Button' import is restricted from being used by a pattern. Please use @devopness/ui-react instead  no-restricted-imports
 --

@@ -9,10 +9,7 @@
 function toSearchParams(fields: Record<string, string | undefined>) {
   const searchParams = new URLSearchParams()
 
-  for (const [
-    key,
-    value,
-  ] of Object.entries(fields)) {
+  for (const [key, value] of Object.entries(fields)) {
     if (value) searchParams.set(key, value)
   }
 

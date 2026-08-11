@@ -100,10 +100,7 @@ export function useServiceSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-  ])
+  }, [rawData, pathname])
 
   return {
     data,

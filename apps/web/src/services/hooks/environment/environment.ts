@@ -3,12 +3,8 @@ import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  environmentId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.environments.getEnvironment(environmentId)
+const fetcher = async ([environmentId]: [number, string?]) =>
+  devopnessApi.environments.getEnvironment(environmentId)
 
 export const useEnvironment = (
   environmentId: number,
@@ -16,10 +12,7 @@ export const useEnvironment = (
 ) => {
   const { data, error, mutate } = useSWR<ApiResponse<SdkModels.Environment>>(
     environmentId
-      ? [
-          environmentId,
-          `environments/${environmentId}`,
-        ]
+      ? [environmentId, `environments/${environmentId}`]
       : undefined,
     fetcher,
     options

@@ -20,15 +20,11 @@ function NewTokenForm() {
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
-  const [
-    createdToken,
-    setCreatedToken,
-  ] = useState<SdkModels.PersonalAccessToken | null>(null)
+  const [createdToken, setCreatedToken] =
+    useState<SdkModels.PersonalAccessToken | null>(null)
 
   const useFormMethods = useForm<NewTokenFormProps>({
     mode: 'onChange',
@@ -67,10 +63,7 @@ function NewTokenForm() {
     {
       label: 'Token',
       component: <FormStep />,
-      validateFields: [
-        'name',
-        'expiration',
-      ],
+      validateFields: ['name', 'expiration'],
     },
   ]
 

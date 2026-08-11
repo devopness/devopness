@@ -30,10 +30,8 @@ function OrganizationForm({ userName, urlSlug, mode }: OrganizationFormProps) {
 
   const { triggerNotification } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<FormProps>({
     mode: 'onChange',
@@ -61,11 +59,7 @@ function OrganizationForm({ userName, urlSlug, mode }: OrganizationFormProps) {
       setValue('name', organization.name)
       setValue('urlSlug', organization.url_slug)
     }
-  }, [
-    isEditMode,
-    organization,
-    setValue,
-  ])
+  }, [isEditMode, organization, setValue])
 
   const onSubmit = (formData: FormProps) => {
     if (isEditMode && urlSlug) {
@@ -157,10 +151,7 @@ function OrganizationForm({ userName, urlSlug, mode }: OrganizationFormProps) {
               mode={mode}
             />
           ),
-          validateFields: [
-            'name',
-            'urlSlug',
-          ],
+          validateFields: ['name', 'urlSlug'],
         },
         {
           label: 'Review',
@@ -179,9 +170,7 @@ function OrganizationForm({ userName, urlSlug, mode }: OrganizationFormProps) {
               mode={mode}
             />
           ),
-          validateFields: [
-            'name',
-          ],
+          validateFields: ['name'],
         },
       ]
 

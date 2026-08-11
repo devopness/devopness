@@ -88,9 +88,7 @@ function PersonalAccessTokensSummary() {
           ),
         }
       }),
-    [
-      tokens,
-    ]
+    [tokens]
   )
 
   const tokensSchema: TableSchemaColumn[] = useMemo(

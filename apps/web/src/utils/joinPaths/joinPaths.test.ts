@@ -3,11 +3,7 @@ import { joinPaths } from '.'
 describe('joinPaths utils', () => {
   describe('Basic path joining', () => {
     it('Should join relative paths without leading slash', () => {
-      const result = joinPaths([
-        ':resourceType',
-        ':resourceId',
-        'edit',
-      ])
+      const result = joinPaths([':resourceType', ':resourceId', 'edit'])
       expect(result).toEqual(':resourceType/:resourceId/edit')
     })
 
@@ -35,11 +31,7 @@ describe('joinPaths utils', () => {
 
   describe('Hash fragments', () => {
     it('Should remove slashes between path and anchors', () => {
-      const result = joinPaths([
-        ':resourceType',
-        ':resourceId',
-        '#details',
-      ])
+      const result = joinPaths([':resourceType', ':resourceId', '#details'])
       expect(result).toEqual(':resourceType/:resourceId#details')
     })
 
@@ -298,11 +290,7 @@ describe('joinPaths utils', () => {
 
     describe('Actions navigation', () => {
       it('Should create absolute action path from root', () => {
-        const result = joinPaths([
-          '/',
-          'actions',
-          '12345' as any,
-        ])
+        const result = joinPaths(['/', 'actions', '12345' as any])
         expect(result).toEqual('/actions/12345')
       })
 
@@ -391,12 +379,7 @@ describe('joinPaths utils', () => {
       })
 
       it('Should handle single directory with multiple ../', () => {
-        const result = joinPaths([
-          '/projects' as any,
-          '../',
-          '../',
-          'test',
-        ])
+        const result = joinPaths(['/projects' as any, '../', '../', 'test'])
         expect(result).toEqual('/test')
       })
     })
@@ -414,10 +397,7 @@ describe('joinPaths utils', () => {
       })
 
       it('Should handle ./ at the beginning', () => {
-        const result = joinPaths([
-          './projects' as any,
-          'environments',
-        ])
+        const result = joinPaths(['./projects' as any, 'environments'])
         expect(result).toEqual('projects/environments')
       })
     })

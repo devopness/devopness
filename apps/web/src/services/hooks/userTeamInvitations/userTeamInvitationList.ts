@@ -4,13 +4,8 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  page,
-  perPage,
-]: [
-  number,
-  number,
-]) => devopnessApi.users.teamInvitations.listUserTeamInvitations(page, perPage)
+const fetcher = ([page, perPage]: [number, number]) =>
+  devopnessApi.users.teamInvitations.listUserTeamInvitations(page, perPage)
 
 type UseProjectsProps = {
   shouldFetch?: boolean

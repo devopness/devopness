@@ -18,10 +18,7 @@ const envVariables = z.object({
   PRODUCT_FRUITS_CHECKLIST_ID: z.string().optional(),
   CLERK_PUBLISHABLE_KEY: z.string(),
   PADDLE_CLIENT_SIDE_TOKEN: z.string(),
-  PADDLE_ENVIRONMENT: z.enum([
-    'sandbox',
-    'production',
-  ]),
+  PADDLE_ENVIRONMENT: z.enum(['sandbox', 'production']),
 
   // Public variables, made accessible by browser code, by using the `VITE_` prefix
   // (This is the standard pattern recommended by Vite documentation)
@@ -41,10 +38,7 @@ const envVariables = z.object({
   VITE_PRODUCT_FRUITS_CHECKLIST_ID: z.string().optional(),
   VITE_CLERK_PUBLISHABLE_KEY: z.string(),
   VITE_PADDLE_CLIENT_SIDE_TOKEN: z.string(),
-  VITE_PADDLE_ENVIRONMENT: z.enum([
-    'sandbox',
-    'production',
-  ]),
+  VITE_PADDLE_ENVIRONMENT: z.enum(['sandbox', 'production']),
 })
 
 const shouldSkipValidation =

@@ -119,9 +119,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
 
     await logoutRef.current()
     clearGlobalCache()
-  }, [
-    clearGlobalCache,
-  ])
+  }, [clearGlobalCache])
 
   /**
    * Middleware to proactively update `devopnessApi.accessToken` with the latest Clerk token.
@@ -203,9 +201,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
         }
       }
     },
-    [
-      performLogout,
-    ]
+    [performLogout]
   )
 
   /**
@@ -249,10 +245,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     return () => {
       clearTimeout(timerId)
     }
-  }, [
-    isLoaded,
-    isLogged,
-  ])
+  }, [isLoaded, isLogged])
 
   useEffect(() => {
     if (isLoaded && !isLogged) {
@@ -264,11 +257,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     if (isLoaded && isLogged) {
       isCriticalLogoutDispatched.current = false
     }
-  }, [
-    isLoaded,
-    isLogged,
-    clearGlobalCache,
-  ])
+  }, [isLoaded, isLogged, clearGlobalCache])
 
   const onErrorRetry = useCallback(
     (
@@ -316,14 +305,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
     []
   )
 
-  const middlewares = useMemo(
-    () => [
-      authMiddleware,
-    ],
-    [
-      authMiddleware,
-    ]
-  )
+  const middlewares = useMemo(() => [authMiddleware], [authMiddleware])
 
   const onError = useCallback(
     async (error: any, key: any) => {
@@ -349,9 +331,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
           break
       }
     },
-    [
-      refreshTokenAndHandleLogout,
-    ]
+    [refreshTokenAndHandleLogout]
   )
 
   return useMemo(
@@ -360,11 +340,7 @@ export const useGlobalConfig: UseGlobalConfig = () => {
       use: middlewares,
       onError,
     }),
-    [
-      onErrorRetry,
-      middlewares,
-      onError,
-    ]
+    [onErrorRetry, middlewares, onError]
   )
 }
 

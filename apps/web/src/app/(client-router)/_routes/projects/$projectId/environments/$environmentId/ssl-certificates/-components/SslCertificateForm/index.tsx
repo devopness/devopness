@@ -40,10 +40,9 @@ function SslCertificateForm({
   const { triggerNotification } = useNotifications()
 
   const { create, isSubmitting } = useSslCertificate(undefined)
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ApiError<unknown> | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ApiError<unknown> | null | undefined
+  >(null)
   const useFormMethods = useForm<SslCertificateFormData>()
 
   const submitForm: SubmitHandler<SslCertificateFormData> = (formData) => {
@@ -120,10 +119,7 @@ function SslCertificateForm({
           environmentId={environmentId}
         />
       ),
-      validateFields: [
-        'virtualHost',
-        'issuer',
-      ],
+      validateFields: ['virtualHost', 'issuer'],
     },
   ]
 

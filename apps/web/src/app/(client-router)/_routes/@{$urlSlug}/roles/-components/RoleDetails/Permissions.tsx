@@ -139,10 +139,9 @@ function RoleDetailsPermissions({
   role,
   staticPermissions,
 }: RoleDetailsPermissionsProps) {
-  const [
-    expandedAccordions,
-    setExpandedAccordions,
-  ] = useState<Record<string, boolean>>({})
+  const [expandedAccordions, setExpandedAccordions] = useState<
+    Record<string, boolean>
+  >({})
 
   const handleAccordionChange =
     (resourceType: string) =>

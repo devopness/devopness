@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react'
 
 const useWindowSize = () => {
-  const [
-    size,
-    setSize,
-  ] = useState<number[]>([
-    0,
-    0,
-  ])
+  const [size, setSize] = useState<number[]>([0, 0])
 
   const updateSize = () => {
-    setSize([
-      window.innerWidth,
-      window.innerHeight,
-    ])
+    setSize([window.innerWidth, window.innerHeight])
   }
 
   useEffect(() => {

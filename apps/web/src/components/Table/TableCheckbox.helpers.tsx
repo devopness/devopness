@@ -74,9 +74,7 @@ export function RowCheckbox({
   }
 
   const rowCheckboxHandler = (id: string) => {
-    const selectedClone = [
-      ...selected,
-    ]
+    const selectedClone = [...selected]
 
     if (selected.find((e: string) => e === id)) {
       const index = selected.findIndex((e: string) => e === id)

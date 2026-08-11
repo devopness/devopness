@@ -106,10 +106,7 @@ export function useVirtualHostSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-  ])
+  }, [rawData, pathname])
 
   return {
     data,

@@ -195,17 +195,9 @@ function Timer(
 ) {
   const { Failed, Pending, Completed, InProgress, Skipped } =
     SdkModels.ActionStatus
-  const resetTimer = [
-    Pending,
-  ].includes(actionStep.status)
-  const stopTimer = [
-    Failed,
-    Skipped,
-    Completed,
-  ].includes(actionStep.status)
-  const startTimer = [
-    InProgress,
-  ].includes(actionStep.status)
+  const resetTimer = [Pending].includes(actionStep.status)
+  const stopTimer = [Failed, Skipped, Completed].includes(actionStep.status)
+  const startTimer = [InProgress].includes(actionStep.status)
 
   return (
     <TimerCounter
@@ -224,19 +216,10 @@ function Timer(
 function ProgressViewerTable({
   action: openedAction,
 }: ProgressViewerTableProps) {
-  const [
-    actionLogStorage,
-    setActionLogStorage,
-  ] = useState<ActionLog[]>([])
-  const [
-    actionStatus,
-    setActionStatus,
-  ] = useState<SdkModels.ActionStatus>()
+  const [actionLogStorage, setActionLogStorage] = useState<ActionLog[]>([])
+  const [actionStatus, setActionStatus] = useState<SdkModels.ActionStatus>()
 
-  const [
-    selectedLog,
-    setSelectedLog,
-  ] = useState<LogReference | null>(null)
+  const [selectedLog, setSelectedLog] = useState<LogReference | null>(null)
 
   const hasRelatedActions =
     !!openedAction?.parent || (openedAction?.children.length ?? 0) > 0
@@ -258,10 +241,7 @@ function ProgressViewerTable({
 
       return actionLog || null
     },
-    [
-      actionLogStorage,
-      openedAction,
-    ]
+    [actionLogStorage, openedAction]
   )
 
   const handleFetchActionStepLog = (
@@ -342,11 +322,7 @@ function ProgressViewerTable({
                     step.status_reason_human_readable ?? '',
                 },
                 subRows: [],
-                disabled: [
-                  Pending,
-                  Queued,
-                  Skipped,
-                ].includes(step.status),
+                disabled: [Pending, Queued, Skipped].includes(step.status),
                 fixedLine: {
                   activated: step.status === InProgress,
                   lineBackgroundColor: lineColorByStatus.subRow(step.status)
@@ -390,11 +366,7 @@ function ProgressViewerTable({
               subRows: subRowsTargetSteps,
               disabled:
                 !!target.status &&
-                [
-                  Pending,
-                  Queued,
-                  Skipped,
-                ].includes(target.status),
+                [Pending, Queued, Skipped].includes(target.status),
               fixedLine: {
                 activated: true,
                 lineBackgroundColor: getColor('purple.50'),
@@ -419,9 +391,7 @@ function ProgressViewerTable({
         return tableData
       }
       return []
-    }, [
-      openedAction,
-    ])
+    }, [openedAction])
 
   const customSubRowInjection = (row: Row<ProgressViewerTableData>) => {
     const { resource_id, order } = row.original
@@ -601,19 +571,13 @@ function ProgressViewerTable({
     if (openedAction?.status && !actionStatus) {
       setActionStatus(openedAction?.status)
     }
-  }, [
-    setActionStatus,
-    actionStatus,
-    openedAction?.status,
-  ])
+  }, [setActionStatus, actionStatus, openedAction?.status])
 
   useEffect(() => {
     if (openedActionStepLog !== null) {
       handleActionLogStorage()
     }
-  }, [
-    openedActionStepLog,
-  ])
+  }, [openedActionStepLog])
 
   /**
    * "Wow Effect"
@@ -655,9 +619,7 @@ function ProgressViewerTable({
       .forEach((step) => {
         handleFetchActionStepLog(step.action_target_id, step.order)
       })
-  }, [
-    openedAction,
-  ])
+  }, [openedAction])
 
   const layout =
     progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0

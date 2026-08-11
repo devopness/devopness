@@ -37,10 +37,9 @@ function PipelineForm({
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
   const useFormMethods = useForm<MutatePipelineFormData>()
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | null | undefined
+  >(null)
 
   const isEditRoute = mode === 'edit'
 
@@ -71,11 +70,7 @@ function PipelineForm({
           isEditRoute={isEditRoute}
         />
       ),
-      validateFields: [
-        'operation',
-        'name',
-        'max_parallel_actions',
-      ],
+      validateFields: ['operation', 'name', 'max_parallel_actions'],
     },
   ]
 

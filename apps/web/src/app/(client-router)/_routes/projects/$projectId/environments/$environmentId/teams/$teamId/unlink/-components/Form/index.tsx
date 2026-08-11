@@ -20,10 +20,7 @@ function EnvironmentTeamUnlinkForm() {
     mode: 'onBlur',
   })
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<any>(null)
+  const [formError, setFormError] = useState<any>(null)
 
   const unlinkTeam = (...args: any) => {}
 

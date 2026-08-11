@@ -23,14 +23,9 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
   const { triggerNotification, notifyResponseErrors } = useNotifications()
   const formMethods = useForm()
 
-  const [
-    isSubmitting,
-    setIsSubmitting,
-  ] = useState(false)
-  const [
-    retryError,
-    setRetryError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [retryError, setRetryError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const handleConfirmRetry = async () => {
     setIsSubmitting(true)
@@ -69,10 +64,7 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
 
       if (!projectId) return null
 
-      const urlParts: any[] = [
-        '/projects',
-        String(projectId),
-      ]
+      const urlParts: any[] = ['/projects', String(projectId)]
       if (environmentId) {
         urlParts.push('environments', String(environmentId))
       }

@@ -98,10 +98,7 @@ export function useSubnetSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-  ])
+  }, [rawData, pathname])
 
   return {
     data,

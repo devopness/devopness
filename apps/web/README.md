@@ -118,13 +118,15 @@ Open a browser at `http://localhost:9000`.
 
 ## Code style
 
-We use [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/) for consistent code style.
+We use [Vite+](https://viteplus.dev/) for consistent code style with linting and formatting.
 
-It’s recommended to integrate them into your IDE for real-time feedback.
+It’s recommended to integrate it into your IDE for real-time feedback.
 
-- If you are using an IDE which supports Prettier make sure to set prettier as your default formatter, on VS Code for example you can do it by clicking with the right button in a javascript file and selecting `Format Document With...` and then `Configure Default Formatter` selecting `Prettier - Code Formatter` to be your `default` code formatter.
+- Use `bun run lint` to run the Vite+ lint pass locally.
+- Use `bun run lint:fix` to apply automatic fixes where supported.
+- Use `vp check` when you want format, lint, and type-check in a single pass.
 
-- Docs: [ESLint Editor Integration](https://eslint.org/docs/user-guide/integrations#editors), [Prettier Editor Integration](https://prettier.io/docs/en/editors.html).
+- Docs: [Vite+ Lint](https://viteplus.dev/guide/lint), [Vite+ Format](https://viteplus.dev/guide/fmt), [Vite+ Check](https://viteplus.dev/guide/check).
 
 ---
 

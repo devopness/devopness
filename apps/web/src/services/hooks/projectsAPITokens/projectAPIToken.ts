@@ -7,14 +7,8 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = ([
-  projectId,
-  tokenId,
-]: [
-  number,
-  string,
-  string?,
-]) => devopnessApi.apiTokens.getProjectApiToken(projectId, tokenId)
+const fetcher = ([projectId, tokenId]: [number, string, string?]) =>
+  devopnessApi.apiTokens.getProjectApiToken(projectId, tokenId)
 
 export const useProjectAPIToken = (
   projectId: number | undefined,

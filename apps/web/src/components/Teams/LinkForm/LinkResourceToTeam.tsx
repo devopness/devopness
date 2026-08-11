@@ -57,10 +57,8 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
       props.resourceLevel === 'ENVIRONMENT' ? props.environmentId : undefined,
   })
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const fieldList = Object.keys(form.getValues())
   useFormError(
@@ -112,10 +110,7 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
     const returnTo = getReturnPath()
     const queryParams = queryString.stringify({ returnTo })
     navigate({ to: `/@${formData.organizationSlug}/teams/add?${queryParams}` })
-  }, [
-    teamIdValue,
-    formData.organizationSlug,
-  ])
+  }, [teamIdValue, formData.organizationSlug])
 
   useEffect(() => {
     if (!formData.organizationSlug || !roleIdValue?.value) return
@@ -124,10 +119,7 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
     const returnTo = getReturnPath()
     const queryParams = queryString.stringify({ returnTo })
     navigate({ to: `/@${formData.organizationSlug}/roles/add?${queryParams}` })
-  }, [
-    roleIdValue,
-    formData.organizationSlug,
-  ])
+  }, [roleIdValue, formData.organizationSlug])
 
   // Handle team-id query parameter when returning from team creation
   useEffect(() => {
@@ -152,11 +144,7 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
       // Clear query param
       window.history.replaceState({}, '', window.location.pathname)
     }
-  }, [
-    formData.loading.teams,
-    formData.options.teams,
-    form,
-  ])
+  }, [formData.loading.teams, formData.options.teams, form])
 
   // Handle role-id query parameter when returning from role creation
   useEffect(() => {
@@ -181,11 +169,7 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
       // Clear query param
       window.history.replaceState({}, '', window.location.pathname)
     }
-  }, [
-    formData.loading.roles,
-    formData.options.roles,
-    form,
-  ])
+  }, [formData.loading.roles, formData.options.roles, form])
 
   const handleSubmit = (data: ResourceToTeamFormData) => {
     const teamId = Number(data.team_id.value)
@@ -325,10 +309,7 @@ function useFormData(
         createAddNewOption('Add role'),
       ],
     }),
-    [
-      teamsQuery.data,
-      rolesQuery.data,
-    ]
+    [teamsQuery.data, rolesQuery.data]
   )
 
   return {
@@ -358,9 +339,6 @@ function useSelectedById<T extends { id: number }>(
 ) {
   return useMemo(
     () => items.find((item) => String(item.id) === String(id)),
-    [
-      items,
-      id,
-    ]
+    [items, id]
   )
 }

@@ -31,12 +31,7 @@ function NotificationItem({ action }: NotificationItemProps) {
 
   const envName = action.environment?.name ?? null
   const projectName = action.project?.name ?? null
-  const context = [
-    envName,
-    projectName,
-  ]
-    .filter(Boolean)
-    .join(' · ')
+  const context = [envName, projectName].filter(Boolean).join(' · ')
 
   const statusColor = getColor(actionStatusToColor[action.status])
   const timeAgo = moment(action.created_at).fromNow()

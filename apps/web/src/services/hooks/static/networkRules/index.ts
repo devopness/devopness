@@ -4,11 +4,8 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  _key,
-]: [
-  string?,
-]) => devopnessApi.static.getStaticNetworkRuleOptions()
+const fetcher = ([_key]: [string?]) =>
+  devopnessApi.static.getStaticNetworkRuleOptions()
 
 function useStaticNetworkRules(
   shouldFetch: boolean = true,
@@ -21,13 +18,7 @@ function useStaticNetworkRules(
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
-  >(
-    handleFetchSWR(shouldFetch, [
-      key,
-    ]),
-    fetcher,
-    options
-  )
+  >(handleFetchSWR(shouldFetch, [key]), fetcher, options)
 
   return {
     data: data?.data,

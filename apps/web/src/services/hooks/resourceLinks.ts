@@ -6,17 +6,10 @@ import { isResourceTypePlural } from 'src/utils/resourceType'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  resourceType,
-  resourceId,
-  page,
-  _key,
-]: [
+const fetcher = async ([resourceType, resourceId, page, _key]: [
   string,
   number,
-  (
-    number | undefined
-  ),
+  number | undefined,
   string?,
 ]) => {
   const perPage = 50

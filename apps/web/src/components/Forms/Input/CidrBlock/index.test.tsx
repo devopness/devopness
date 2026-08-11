@@ -75,9 +75,7 @@ describe('<CidrBlock />', () => {
       }
     )
 
-    const shouldNotShowIncorrectCidrFormatMsgVariations = [
-      '1.1.0.0/15',
-    ]
+    const shouldNotShowIncorrectCidrFormatMsgVariations = ['1.1.0.0/15']
     it.each(shouldNotShowIncorrectCidrFormatMsgVariations)(
       'should not show incorrect CIDR format error (value: %p)',
       async (cidrBlock) => {

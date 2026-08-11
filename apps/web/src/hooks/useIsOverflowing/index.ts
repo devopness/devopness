@@ -22,10 +22,7 @@ import { useEffect, useState } from 'react'
  * ```
  */
 function useIsOverflowing(elementRef: RefObject<HTMLElement>): boolean {
-  const [
-    isOverflowing,
-    setIsOverflowing,
-  ] = useState(false)
+  const [isOverflowing, setIsOverflowing] = useState(false)
 
   useEffect(() => {
     const checkOverflow = () => {
@@ -43,9 +40,7 @@ function useIsOverflowing(elementRef: RefObject<HTMLElement>): boolean {
 
     // Cleanup
     return () => window.removeEventListener('resize', checkOverflow)
-  }, [
-    elementRef,
-  ]) // Only re-run if ref changes
+  }, [elementRef]) // Only re-run if ref changes
 
   return isOverflowing
 }

@@ -112,26 +112,17 @@ function generateActionBreadcrumbs(
 
   // Organization-level actions: sidebar establishes org context.
   if (context === 'organization') {
-    return [
-      resourceBreadcrumb,
-    ]
+    return [resourceBreadcrumb]
   }
 
   // Project-level actions
   if (context === 'project') {
-    return [
-      projectBreadcrumb,
-      resourceBreadcrumb,
-    ]
+    return [projectBreadcrumb, resourceBreadcrumb]
   }
 
   // Environment-level actions (full hierarchy)
   if (context === 'environment') {
-    return [
-      projectBreadcrumb,
-      environmentBreadcrumb,
-      resourceBreadcrumb,
-    ]
+    return [projectBreadcrumb, environmentBreadcrumb, resourceBreadcrumb]
   }
 
   return []
@@ -146,9 +137,7 @@ function generateActionSubcrumbs(
   includeRetrySubcrumb = false
 ): NavigateOptionProps[] {
   if (!isDefined(openedAction)) {
-    return [
-      { label: 'Action', list: [] },
-    ]
+    return [{ label: 'Action', list: [] }]
   }
 
   const context = getActionContext(openedAction)

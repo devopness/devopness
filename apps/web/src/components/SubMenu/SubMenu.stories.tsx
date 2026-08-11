@@ -26,9 +26,7 @@ export default {
         getParentRoute: () => rootRoute,
         path: '*',
       })
-      const routeTree = rootRoute.addChildren([
-        indexRoute,
-      ])
+      const routeTree = rootRoute.addChildren([indexRoute])
 
       const router = createRouter({
         routeTree,
@@ -117,12 +115,7 @@ export default {
       },
     },
     actions: {
-      operations: [
-        'Start',
-        'Stop',
-        'Restart',
-        'Get Status',
-      ].map((label) => ({
+      operations: ['Start', 'Stop', 'Restart', 'Get Status'].map((label) => ({
         label,
         name: label,
       })),

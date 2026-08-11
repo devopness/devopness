@@ -624,521 +624,520 @@ function createBreadcrumbForResourceType(
         },
       }),
     },
-    ...resourceTypePluralToSettingsList[RESOURCE_TYPE_PLURAL].map(
-      (settingNamePlural) =>
-        [
-          {
-            regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/add[/]?$`,
-            generate: ({
-              navigate,
-              staticData: data,
-              projectId,
-              environmentId,
-              resourceId,
-              resourceName,
-            }) => ({
-              meta: {
-                breadcrumbsStyle: data.breadcrumbsStyle,
-                breadcrumbs: [
-                  ...data.sharedBreadcrumbs,
-                  {
-                    label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                      }),
-                    list: navigationModuleOptions(
-                      projectId,
-                      environmentId,
-                      navigate
-                    ),
-                    badge: {
-                      icon: true,
-                      name: resourceTypeToIcon[RESOURCE_TYPE],
-                      backgroundColor: getColor(
-                        resourceTypeToColor[RESOURCE_TYPE]
+    ...resourceTypePluralToSettingsList[RESOURCE_TYPE_PLURAL]
+      .map(
+        (settingNamePlural) =>
+          [
+            {
+              regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/add[/]?$`,
+              generate: ({
+                navigate,
+                staticData: data,
+                projectId,
+                environmentId,
+                resourceId,
+                resourceName,
+              }) => ({
+                meta: {
+                  breadcrumbsStyle: data.breadcrumbsStyle,
+                  breadcrumbs: [
+                    ...data.sharedBreadcrumbs,
+                    {
+                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                        }),
+                      list: navigationModuleOptions(
+                        projectId,
+                        environmentId,
+                        navigate
                       ),
+                      badge: {
+                        icon: true,
+                        name: resourceTypeToIcon[RESOURCE_TYPE],
+                        backgroundColor: getColor(
+                          resourceTypeToColor[RESOURCE_TYPE]
+                        ),
+                      },
                     },
-                  },
-                ],
-                subcrumbs: [
-                  {
-                    label: resourceName,
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                      }),
-                    list: [
+                  ],
+                  subcrumbs: [
+                    {
+                      label: resourceName,
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                        }),
+                      list: [
+                        {
+                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                          onClick: () =>
+                            navigate({
+                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                            }),
+                        },
+                        {
+                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                          onClick: () =>
+                            navigate({
+                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
+                            }),
+                        },
+                      ],
+                    },
+                    {
+                      label:
+                        resourceTypePluralToHumanReadablePlural[
+                          settingNamePlural
+                        ],
+                      onClick: () =>
+                        navigate({
+                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
+                        }),
+                      list: [],
+                    },
+                    {
+                      label: 'Add',
+                      list: [],
+                    },
+                  ],
+                },
+              }),
+            },
+            {
+              regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+[/]?$`,
+              generate: ({
+                navigate,
+                staticData: data,
+                projectId,
+                environmentId,
+                resourceId,
+                resourceName,
+                settingNames,
+                isPipelineAutoGenerated,
+              }) => {
+                return {
+                  meta: {
+                    breadcrumbsStyle: data.breadcrumbsStyle,
+                    breadcrumbs: [
+                      ...data.sharedBreadcrumbs,
                       {
-                        label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                        label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
                         onClick: () =>
                           navigate({
                             to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
                           }),
+                        list: navigationModuleOptions(
+                          projectId,
+                          environmentId,
+                          navigate
+                        ),
+                        badge: {
+                          icon: true,
+                          name: resourceTypeToIcon[RESOURCE_TYPE],
+                          backgroundColor: getColor(
+                            resourceTypeToColor[RESOURCE_TYPE]
+                          ),
+                        },
                       },
+                    ],
+                    subcrumbs: [
                       {
-                        label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                        label: resourceName,
                         onClick: () =>
                           navigate({
-                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
                           }),
+                        list: [
+                          {
+                            label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                              }),
+                          },
+                          {
+                            label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
+                              }),
+                          },
+                        ],
+                      },
+                      {
+                        label:
+                          settingNames[formatTextToSingular(settingNamePlural)],
+                        list: [
+                          {
+                            label:
+                              'All ' +
+                              resourceTypePluralToHumanReadablePlural[
+                                settingNamePlural
+                              ].toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
+                              }),
+                          },
+                          {
+                            label:
+                              'Add ' +
+                              formatResourceTypePluralToHumanReadable(
+                                settingNamePlural
+                              ).toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
+                              }),
+                          },
+                        ],
+                      },
+                    ],
+                    submenu: {
+                      deploy: true,
+                      actions: true,
+                      edit:
+                        settingNamePlural === 'pipelines'
+                          ? !isPipelineAutoGenerated
+                          : true,
+                      remove:
+                        settingNamePlural === 'pipelines'
+                          ? !isPipelineAutoGenerated
+                          : true,
+                    },
+                  },
+                }
+              },
+            },
+            {
+              regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/actions[/]?$`,
+              generate: ({
+                navigate,
+                staticData: data,
+                projectId,
+                environmentId,
+                resourceId,
+                resourceName,
+                settingNames,
+              }) => {
+                // Extract setting ID from pathname
+                const ids = extractIdsFromPathname(
+                  data.pathname ?? location.pathname
+                )
+                const settingId = ids[3]
+
+                return {
+                  meta: {
+                    breadcrumbsStyle: data.breadcrumbsStyle,
+                    breadcrumbs: [
+                      ...data.sharedBreadcrumbs,
+                      {
+                        label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                          }),
+                        list: navigationModuleOptions(
+                          projectId,
+                          environmentId,
+                          navigate
+                        ),
+                        badge: {
+                          icon: true,
+                          name: resourceTypeToIcon[RESOURCE_TYPE],
+                          backgroundColor: getColor(
+                            resourceTypeToColor[RESOURCE_TYPE]
+                          ),
+                        },
+                      },
+                    ],
+                    subcrumbs: [
+                      {
+                        label: resourceName,
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                          }),
+                        list: [
+                          {
+                            label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                              }),
+                          },
+                          {
+                            label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
+                              }),
+                          },
+                        ],
+                      },
+                      {
+                        label:
+                          settingNames[formatTextToSingular(settingNamePlural)],
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
+                          }),
+                        list: [
+                          {
+                            label:
+                              'All ' +
+                              resourceTypePluralToHumanReadablePlural[
+                                settingNamePlural
+                              ].toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
+                              }),
+                          },
+                          {
+                            label:
+                              'Add ' +
+                              formatResourceTypePluralToHumanReadable(
+                                settingNamePlural
+                              ).toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
+                              }),
+                          },
+                        ],
+                      },
+                      {
+                        label: 'Actions',
+                        list: [],
                       },
                     ],
                   },
-                  {
-                    label:
-                      resourceTypePluralToHumanReadablePlural[
-                        settingNamePlural
-                      ],
-                    onClick: () =>
-                      navigate({
-                        to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                      }),
-                    list: [],
-                  },
-                  {
-                    label: 'Add',
-                    list: [],
-                  },
-                ],
+                }
               },
-            }),
-          },
-          {
-            regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+[/]?$`,
-            generate: ({
-              navigate,
-              staticData: data,
-              projectId,
-              environmentId,
-              resourceId,
-              resourceName,
-              settingNames,
-              isPipelineAutoGenerated,
-            }) => {
-              return {
-                meta: {
-                  breadcrumbsStyle: data.breadcrumbsStyle,
-                  breadcrumbs: [
-                    ...data.sharedBreadcrumbs,
-                    {
-                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                        }),
-                      list: navigationModuleOptions(
-                        projectId,
-                        environmentId,
-                        navigate
-                      ),
-                      badge: {
-                        icon: true,
-                        name: resourceTypeToIcon[RESOURCE_TYPE],
-                        backgroundColor: getColor(
-                          resourceTypeToColor[RESOURCE_TYPE]
+            },
+            {
+              regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/edit[/]?$`,
+              generate: ({
+                navigate,
+                staticData: data,
+                projectId,
+                environmentId,
+                resourceId,
+                resourceName,
+                settingNames,
+              }) => {
+                // Extract setting ID from pathname
+                const ids = extractIdsFromPathname(
+                  data.pathname ?? location.pathname
+                )
+                const settingId = ids[3]
+
+                return {
+                  meta: {
+                    breadcrumbsStyle: data.breadcrumbsStyle,
+                    breadcrumbs: [
+                      ...data.sharedBreadcrumbs,
+                      {
+                        label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                          }),
+                        list: navigationModuleOptions(
+                          projectId,
+                          environmentId,
+                          navigate
                         ),
+                        badge: {
+                          icon: true,
+                          name: resourceTypeToIcon[RESOURCE_TYPE],
+                          backgroundColor: getColor(
+                            resourceTypeToColor[RESOURCE_TYPE]
+                          ),
+                        },
                       },
-                    },
-                  ],
-                  subcrumbs: [
-                    {
-                      label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
-                      list: [
-                        {
-                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
-                        },
-                        {
-                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                    {
-                      label:
-                        settingNames[formatTextToSingular(settingNamePlural)],
-                      list: [
-                        {
-                          label:
-                            'All ' +
-                            resourceTypePluralToHumanReadablePlural[
-                              settingNamePlural
-                            ].toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                            }),
-                        },
-                        {
-                          label:
-                            'Add ' +
-                            formatResourceTypePluralToHumanReadable(
-                              settingNamePlural
-                            ).toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                  ],
-                  submenu: {
-                    deploy: true,
-                    actions: true,
-                    edit:
-                      settingNamePlural === 'pipelines'
-                        ? !isPipelineAutoGenerated
-                        : true,
-                    remove:
-                      settingNamePlural === 'pipelines'
-                        ? !isPipelineAutoGenerated
-                        : true,
+                    ],
+                    subcrumbs: [
+                      {
+                        label: resourceName,
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                          }),
+                        list: [
+                          {
+                            label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                              }),
+                          },
+                          {
+                            label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
+                              }),
+                          },
+                        ],
+                      },
+                      {
+                        label:
+                          settingNames[formatTextToSingular(settingNamePlural)],
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
+                          }),
+                        list: [
+                          {
+                            label:
+                              'All ' +
+                              resourceTypePluralToHumanReadablePlural[
+                                settingNamePlural
+                              ].toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
+                              }),
+                          },
+                          {
+                            label:
+                              'Add ' +
+                              formatResourceTypePluralToHumanReadable(
+                                settingNamePlural
+                              ).toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
+                              }),
+                          },
+                        ],
+                      },
+                      {
+                        label: 'Edit',
+                        list: [],
+                      },
+                    ],
                   },
-                },
-              }
+                }
+              },
             },
-          },
-          {
-            regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/actions[/]?$`,
-            generate: ({
-              navigate,
-              staticData: data,
-              projectId,
-              environmentId,
-              resourceId,
-              resourceName,
-              settingNames,
-            }) => {
-              // Extract setting ID from pathname
-              const ids = extractIdsFromPathname(
-                data.pathname ?? location.pathname
-              )
-              const settingId = ids[3]
+            {
+              regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/remove[/]?$`,
+              generate: ({
+                navigate,
+                staticData: data,
+                projectId,
+                environmentId,
+                resourceId, // Destructured resourceId
+                resourceName,
+                settingNames,
+              }) => {
+                // Extract setting ID from pathname
+                const ids = extractIdsFromPathname(
+                  data.pathname ?? location.pathname
+                )
+                const settingId = ids[3]
 
-              return {
-                meta: {
-                  breadcrumbsStyle: data.breadcrumbsStyle,
-                  breadcrumbs: [
-                    ...data.sharedBreadcrumbs,
-                    {
-                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                        }),
-                      list: navigationModuleOptions(
-                        projectId,
-                        environmentId,
-                        navigate
-                      ),
-                      badge: {
-                        icon: true,
-                        name: resourceTypeToIcon[RESOURCE_TYPE],
-                        backgroundColor: getColor(
-                          resourceTypeToColor[RESOURCE_TYPE]
+                return {
+                  meta: {
+                    breadcrumbsStyle: data.breadcrumbsStyle,
+                    breadcrumbs: [
+                      ...data.sharedBreadcrumbs,
+                      {
+                        label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                          }),
+                        list: navigationModuleOptions(
+                          projectId,
+                          environmentId,
+                          navigate
                         ),
+                        badge: {
+                          icon: true,
+                          name: resourceTypeToIcon[RESOURCE_TYPE],
+                          backgroundColor: getColor(
+                            resourceTypeToColor[RESOURCE_TYPE]
+                          ),
+                        },
                       },
-                    },
-                  ],
-                  subcrumbs: [
-                    {
-                      label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
-                      list: [
-                        {
-                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
-                        },
-                        {
-                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                    {
-                      label:
-                        settingNames[formatTextToSingular(settingNamePlural)],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
-                        }),
-                      list: [
-                        {
-                          label:
-                            'All ' +
-                            resourceTypePluralToHumanReadablePlural[
-                              settingNamePlural
-                            ].toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                            }),
-                        },
-                        {
-                          label:
-                            'Add ' +
-                            formatResourceTypePluralToHumanReadable(
-                              settingNamePlural
-                            ).toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                    {
-                      label: 'Actions',
-                      list: [],
-                    },
-                  ],
-                },
-              }
-            },
-          },
-          {
-            regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/edit[/]?$`,
-            generate: ({
-              navigate,
-              staticData: data,
-              projectId,
-              environmentId,
-              resourceId,
-              resourceName,
-              settingNames,
-            }) => {
-              // Extract setting ID from pathname
-              const ids = extractIdsFromPathname(
-                data.pathname ?? location.pathname
-              )
-              const settingId = ids[3]
-
-              return {
-                meta: {
-                  breadcrumbsStyle: data.breadcrumbsStyle,
-                  breadcrumbs: [
-                    ...data.sharedBreadcrumbs,
-                    {
-                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                        }),
-                      list: navigationModuleOptions(
-                        projectId,
-                        environmentId,
-                        navigate
-                      ),
-                      badge: {
-                        icon: true,
-                        name: resourceTypeToIcon[RESOURCE_TYPE],
-                        backgroundColor: getColor(
-                          resourceTypeToColor[RESOURCE_TYPE]
-                        ),
+                    ],
+                    subcrumbs: [
+                      {
+                        label: resourceName,
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
+                          }),
+                        list: [
+                          {
+                            label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
+                              }),
+                          },
+                          {
+                            label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
+                              }),
+                          },
+                        ],
                       },
-                    },
-                  ],
-                  subcrumbs: [
-                    {
-                      label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
-                      list: [
-                        {
-                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
-                        },
-                        {
-                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                    {
-                      label:
-                        settingNames[formatTextToSingular(settingNamePlural)],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
-                        }),
-                      list: [
-                        {
-                          label:
-                            'All ' +
-                            resourceTypePluralToHumanReadablePlural[
-                              settingNamePlural
-                            ].toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                            }),
-                        },
-                        {
-                          label:
-                            'Add ' +
-                            formatResourceTypePluralToHumanReadable(
-                              settingNamePlural
-                            ).toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                    {
-                      label: 'Edit',
-                      list: [],
-                    },
-                  ],
-                },
-              }
-            },
-          },
-          {
-            regex: `/projects/[0-9]+/environments/[0-9]+/${RESOURCE_TYPE_PLURAL}/[0-9]+/${settingNamePlural}/[0-9]+/remove[/]?$`,
-            generate: ({
-              navigate,
-              staticData: data,
-              projectId,
-              environmentId,
-              resourceId, // Destructured resourceId
-              resourceName,
-              settingNames,
-            }) => {
-              // Extract setting ID from pathname
-              const ids = extractIdsFromPathname(
-                data.pathname ?? location.pathname
-              )
-              const settingId = ids[3]
-
-              return {
-                meta: {
-                  breadcrumbsStyle: data.breadcrumbsStyle,
-                  breadcrumbs: [
-                    ...data.sharedBreadcrumbs,
-                    {
-                      label: RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                        }),
-                      list: navigationModuleOptions(
-                        projectId,
-                        environmentId,
-                        navigate
-                      ),
-                      badge: {
-                        icon: true,
-                        name: resourceTypeToIcon[RESOURCE_TYPE],
-                        backgroundColor: getColor(
-                          resourceTypeToColor[RESOURCE_TYPE]
-                        ),
+                      {
+                        label:
+                          settingNames[formatTextToSingular(settingNamePlural)],
+                        onClick: () =>
+                          navigate({
+                            to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
+                          }),
+                        list: [
+                          {
+                            label:
+                              'All ' +
+                              resourceTypePluralToHumanReadablePlural[
+                                settingNamePlural
+                              ].toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
+                              }),
+                          },
+                          {
+                            label:
+                              'Add ' +
+                              formatResourceTypePluralToHumanReadable(
+                                settingNamePlural
+                              ).toLowerCase(),
+                            onClick: () =>
+                              navigate({
+                                to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
+                              }),
+                          },
+                        ],
                       },
-                    },
-                  ],
-                  subcrumbs: [
-                    {
-                      label: resourceName,
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}`,
-                        }),
-                      list: [
-                        {
-                          label: 'All ' + RESOURCE_TYPE_HUMAN_READABLE_PLURAL,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}`,
-                            }),
-                        },
-                        {
-                          label: 'Add ' + RESOURCE_TYPE_HUMAN_READABLE,
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                    {
-                      label:
-                        settingNames[formatTextToSingular(settingNamePlural)],
-                      onClick: () =>
-                        navigate({
-                          to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/${settingId}`,
-                        }),
-                      list: [
-                        {
-                          label:
-                            'All ' +
-                            resourceTypePluralToHumanReadablePlural[
-                              settingNamePlural
-                            ].toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}#${settingNamePlural}`,
-                            }),
-                        },
-                        {
-                          label:
-                            'Add ' +
-                            formatResourceTypePluralToHumanReadable(
-                              settingNamePlural
-                            ).toLowerCase(),
-                          onClick: () =>
-                            navigate({
-                              to: `/projects/${projectId}/environments/${environmentId}/${RESOURCE_TYPE_PLURAL}/${resourceId}/${settingNamePlural}/add`,
-                            }),
-                        },
-                      ],
-                    },
-                    {
-                      label: 'Remove',
-                      list: [],
-                    },
-                  ],
-                },
-              }
+                      {
+                        label: 'Remove',
+                        list: [],
+                      },
+                    ],
+                  },
+                }
+              },
             },
-          },
-        ] satisfies BreadcrumbGenerator[]
-    ).reduce(
-      (breadcrumbs, current) => [
-        ...breadcrumbs,
-        ...current,
-      ],
-      [] as BreadcrumbGenerator[]
-    ),
+          ] satisfies BreadcrumbGenerator[]
+      )
+      .reduce(
+        (breadcrumbs, current) => [...breadcrumbs, ...current],
+        [] as BreadcrumbGenerator[]
+      ),
     ...(resourceTypePluralToSettingsList[RESOURCE_TYPE_PLURAL]?.includes(
       'pipelines'
     )

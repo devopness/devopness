@@ -272,9 +272,7 @@ function LinkedResourceTable({
      * @see {@link https://devopness.atlassian.net/browse/DVN-17642 | DVN-17642}
      */
     () => data.at(0)?.can_be_unlinked,
-    [
-      data,
-    ]
+    [data]
   )
   const tableData = useMemo(
     () =>
@@ -290,9 +288,7 @@ function LinkedResourceTable({
         ),
         linked_resource_data: resource.linked_resource_data,
       })) ?? [],
-    [
-      data,
-    ]
+    [data]
   )
 
   const environmentBasePath = location.pathname
@@ -334,13 +330,7 @@ function LinkedResourceTable({
 
     const targetPath = actionPathMapper[action]
 
-    if (
-      [
-        'deploy',
-        'add',
-        'link',
-      ].includes(action)
-    ) {
+    if (['deploy', 'add', 'link'].includes(action)) {
       navigate({ to: targetPath })
       return
     }
@@ -379,13 +369,7 @@ function LinkedResourceTable({
                 },
               ]
       )
-      .reduce(
-        (mappedColumns, column) => [
-          ...mappedColumns,
-          ...column,
-        ],
-        []
-      ) ??
+      .reduce((mappedColumns, column) => [...mappedColumns, ...column], []) ??
       RESOURCE_SCHEMAS[resourceTypePlural] ??
       []),
   ]
@@ -593,9 +577,7 @@ function ResourceDetails() {
       staticResourceData?.supported_operations
         ?.map(({ operation }) => operation)
         .filter(isDefined) ?? [],
-    [
-      staticResourceData,
-    ]
+    [staticResourceData]
   )
   const resourcesCanBeLinkedTo = useMemo(
     () =>
@@ -638,9 +620,7 @@ function ResourceDetails() {
             return 0
           }
         ) ?? [],
-    [
-      staticResourceData,
-    ]
+    [staticResourceData]
   )
   const resources = useResource({
     resourceTypePlural: resourceTypePlural ?? '',

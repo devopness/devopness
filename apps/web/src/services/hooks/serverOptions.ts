@@ -4,10 +4,7 @@ import useSWR from 'swr'
 
 import devopnessApi from '../devopness/api'
 
-const fetcher = async ([
-  cloudProviderService,
-  _key,
-]: [
+const fetcher = async ([cloudProviderService, _key]: [
   string,
   string?,
 ]): Promise<ApiResponse<SdkModels.CloudProviderService>> =>
@@ -21,10 +18,7 @@ function useServerOptions(
     Awaited<ReturnType<typeof fetcher>>
   >(
     cloudProviderService
-      ? [
-          cloudProviderService,
-          `cloud-provider-options/${cloudProviderService}`,
-        ]
+      ? [cloudProviderService, `cloud-provider-options/${cloudProviderService}`]
       : undefined,
     fetcher,
     {

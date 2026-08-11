@@ -37,10 +37,9 @@ function SshKeyForm({
 
   const isEditRoute = mode === 'edit'
 
-  const [
-    errors,
-    setErrors,
-  ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
+  const [errors, setErrors] = useState<
+    SdkExceptions.ErrorResponseData | undefined
+  >(undefined)
   const { triggerNotification } = useNotifications()
   const useFormMethods = useForm<SshKeyFormData>({
     mode: 'onBlur',
@@ -132,10 +131,7 @@ function SshKeyForm({
     {
       label: 'Building',
       component: <BuildingStep sshKey={sshKey} />,
-      validateFields: [
-        'name',
-        'public_key',
-      ],
+      validateFields: ['name', 'public_key'],
     },
   ]
 

@@ -58,10 +58,7 @@ function TeamMembershipsSummary() {
           role: formattedRole,
         }
       }) ?? [],
-    [
-      memberships,
-      projectId,
-    ]
+    [memberships, projectId]
   )
 
   const membershipsSchema: TableSchemaColumn[] = useMemo(

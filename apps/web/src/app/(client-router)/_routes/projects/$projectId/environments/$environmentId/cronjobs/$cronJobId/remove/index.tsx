@@ -64,9 +64,7 @@ export const Route = createFileRoute(
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Remove Cron Job - Devopness' },
-    ],
+    meta: [{ title: 'Remove Cron Job - Devopness' }],
   }),
   params: {
     parse: parseParams,

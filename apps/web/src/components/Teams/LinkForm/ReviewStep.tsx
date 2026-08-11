@@ -69,9 +69,7 @@ function ReviewStep({
 
   const sortedPermissions = useMemo(
     () => selectedRole!.permissions.toSorted(),
-    [
-      selectedRole,
-    ]
+    [selectedRole]
   )
 
   return (

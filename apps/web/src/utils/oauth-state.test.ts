@@ -268,9 +268,7 @@ describe('oauth-state utilities', () => {
       expect(result).toEqual({
         valid: false,
         params: {},
-        missing: [
-          'code',
-        ],
+        missing: ['code'],
       })
     })
 

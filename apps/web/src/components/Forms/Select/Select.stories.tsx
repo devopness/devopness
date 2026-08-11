@@ -67,13 +67,7 @@ SelectHelp.args = {
 
 const SelectCreateLink = (args: any) => Default(args)
 
-const createLinkIcons = [
-  'add',
-  'connect',
-  'launch',
-  'edit',
-  'settings',
-]
+const createLinkIcons = ['add', 'connect', 'launch', 'edit', 'settings']
 
 SelectCreateLink.args = {
   options: [
@@ -179,10 +173,7 @@ export default {
   parameters: {
     controls: {
       sort: 'requiredFirst',
-      exclude: [
-        'name',
-        'publicStyle',
-      ],
+      exclude: ['name', 'publicStyle'],
       expanded: true,
     },
   },

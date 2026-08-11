@@ -1,12 +1,8 @@
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 module.exports = {
-  setupFiles: [
-    '<rootDir>/jest.polyfills.js',
-  ],
+  setupFiles: ['<rootDir>/jest.polyfills.js'],
 
-  setupFilesAfterEnv: [
-    '<rootDir>/tests/setupTests.ts',
-  ],
+  setupFilesAfterEnv: ['<rootDir>/tests/setupTests.ts'],
   testEnvironment: 'jest-fixed-jsdom',
 
   moduleFileExtensions: [
@@ -45,10 +41,7 @@ module.exports = {
     '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
       '<rootDir>config/fileTransformer.ts',
     // Support transforming both standard TS/JS and ESM-only modules (`.mjs`)
-    '\\.[jt]sx?$|\\.m[jt]s$': [
-      '<rootDir>/tests/importMetaTransformer.js',
-      {},
-    ],
+    '\\.[jt]sx?$|\\.m[jt]s$': ['<rootDir>/tests/importMetaTransformer.js', {}],
   },
 
   /**
@@ -66,9 +59,7 @@ module.exports = {
   ],
   coverageDirectory: 'coverage',
 
-  testMatch: [
-    '**/?(*.)+(spec|test).[tj]s?(x)',
-  ],
+  testMatch: ['**/?(*.)+(spec|test).[tj]s?(x)'],
 
   clearMocks: true,
 
@@ -78,9 +69,6 @@ module.exports = {
      * MSW 2.x uses `exports` in its `package.json` to provide different bundles.
      * This tells Jest to prefer the 'node' environment bundles for compatibility.
      */
-    customExportConditions: [
-      'node',
-      'node-addons',
-    ],
+    customExportConditions: ['node', 'node-addons'],
   },
 }

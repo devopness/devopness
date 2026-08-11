@@ -42,11 +42,7 @@ const ENVIRONMENT_ROUTES_PATH =
  * Resources that don't support edit operations
  * These are typically immutable resources (e.g., SSL certificates, services, subnets)
  */
-const RESOURCES_WITHOUT_EDIT = [
-  'ssl-certificates',
-  'services',
-  'subnets',
-]
+const RESOURCES_WITHOUT_EDIT = ['ssl-certificates', 'services', 'subnets']
 
 /**
  * Resources with separate edit forms (not reusing the add form)
@@ -537,10 +533,7 @@ function main() {
     const environmentResources = getAllResourcesInPath(
       ENVIRONMENT_ROUTES_PATH
     ).map((path) => ({ path, level: 'environment' as const }))
-    resourcesToValidate = [
-      ...projectResources,
-      ...environmentResources,
-    ]
+    resourcesToValidate = [...projectResources, ...environmentResources]
 
     if (resourcesToValidate.length === 0) {
       console.error('No resources found to validate')
@@ -576,9 +569,7 @@ function main() {
       ]
       console.log(`Validating environment-level resource: ${pathPattern}\n`)
     } else if (existsSync(projectResourcePath)) {
-      resourcesToValidate = [
-        { path: projectResourcePath, level: 'project' },
-      ]
+      resourcesToValidate = [{ path: projectResourcePath, level: 'project' }]
       console.log(`Validating project-level resource: ${pathPattern}\n`)
     } else {
       console.error(

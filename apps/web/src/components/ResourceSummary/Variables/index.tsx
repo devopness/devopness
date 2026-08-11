@@ -77,10 +77,7 @@ function VariablesSummaryTable({
 
         return type.startsWith(variable.type)
       }),
-    [
-      data,
-      type,
-    ]
+    [data, type]
   )
 
   const resourceType = isResourceTypePlural(resourceTypePlural)
@@ -99,21 +96,14 @@ function VariablesSummaryTable({
     typeof ResourcesSummary
   >[0]['navigateCallback'] = (action, rowData) => {
     const actionPathMapper: Record<string, any> = {
-      deploy: joinPaths([
-        currentPathname,
-        'deploy',
-      ]),
+      deploy: joinPaths([currentPathname, 'deploy']),
       remove: joinPaths([
         currentPathname,
         type,
         String(rowData.id) as any,
         'remove',
       ]),
-      add: joinPaths([
-        currentPathname,
-        type,
-        'add',
-      ]),
+      add: joinPaths([currentPathname, type, 'add']),
     }
 
     if (!isObjectKeyValidator(actionPathMapper)(action)) return
@@ -156,11 +146,7 @@ function VariablesSummaryTable({
         buttonProps={{
           icon: 'plus',
           label: `add ${variableTypeHumanReadable}`,
-          url: joinPaths([
-            currentPathname,
-            type,
-            'add',
-          ]),
+          url: joinPaths([currentPathname, type, 'add']),
         }}
       />
     )
@@ -170,11 +156,7 @@ function VariablesSummaryTable({
     <ResourcesSummary
       data={tableData.map((data) => {
         const detailsPageUrl = isValidResourceId(data.id)
-          ? (joinPaths([
-              currentPathname,
-              type,
-              String(data.id) as any,
-            ]) as any)
+          ? (joinPaths([currentPathname, type, String(data.id) as any]) as any)
           : undefined
 
         const namePlain = getResourceName(data)
@@ -216,11 +198,7 @@ function VariablesSummaryTable({
       }}
       onAdd={() =>
         navigate({
-          to: joinPaths([
-            currentPathname,
-            type,
-            'add',
-          ]) as any,
+          to: joinPaths([currentPathname, type, 'add']) as any,
         })
       }
       primaryActionType="add"

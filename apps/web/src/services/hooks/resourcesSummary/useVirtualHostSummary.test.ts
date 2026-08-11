@@ -53,9 +53,7 @@ describe('useVirtualHostSummary', () => {
       pageCount: 1,
     })
     ;(useResourceActions as jest.Mock).mockReturnValue({
-      actions: [
-        { label: 'Deploy', name: 'deploy' },
-      ],
+      actions: [{ label: 'Deploy', name: 'deploy' }],
     })
     ;(ResourceName as jest.Mock).mockReturnValue('Example Host JSX')
     ;(resourceSummaryToDetails as jest.Mock).mockImplementation(
@@ -80,9 +78,7 @@ describe('useVirtualHostSummary', () => {
       last_action_status: 'Completed JSX',
     })
     expect(result.current.actions).toMatchObject({
-      actions: [
-        { label: 'Deploy', name: 'deploy' },
-      ],
+      actions: [{ label: 'Deploy', name: 'deploy' }],
     })
     expect(result.current.navigateCallback).toBeDefined()
   })

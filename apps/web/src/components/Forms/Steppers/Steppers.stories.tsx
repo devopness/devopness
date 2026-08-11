@@ -26,10 +26,7 @@ const Template: ComponentStory<typeof Steppers> = ({
   forwardButton,
   ...args
 }) => {
-  const [
-    currentStep,
-    setCurrentStep,
-  ] = useState<number>(0)
+  const [currentStep, setCurrentStep] = useState<number>(0)
   const useFormMethods = useForm()
 
   const updateStep = (step: number) => {
@@ -73,9 +70,7 @@ Default.args = {
   error: {
     message: 'error message',
     errors: {
-      validate: [
-        'not possible',
-      ],
+      validate: ['not possible'],
     },
   },
 }
@@ -106,9 +101,7 @@ CustomConfirmationButton.args = {
   error: {
     message: 'it is a error message',
     errors: {
-      validate: [
-        'not possible',
-      ],
+      validate: ['not possible'],
     },
   },
 }

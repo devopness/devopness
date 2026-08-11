@@ -36,9 +36,7 @@ function DetailsStep({ environment }: DetailsStepProps) {
         ...environmentType,
         label: environmentType.human_readable,
       })) ?? [],
-    [
-      environmentStaticData,
-    ]
+    [environmentStaticData]
   )
 
   return (

@@ -62,10 +62,8 @@ function NetworkForm({
 
   const isLoading = isEditRoute && isLoadingNetwork
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<FormData>({
     mode: 'all',
@@ -187,13 +185,7 @@ function NetworkForm({
           ? `/projects/${projectId}/environments/${environmentId}/networks/${networkId}`
           : `/projects/${projectId}/environments/${environmentId}/networks`,
     })
-  }, [
-    navigate,
-    projectId,
-    environmentId,
-    networkId,
-    isEditRoute,
-  ])
+  }, [navigate, projectId, environmentId, networkId, isEditRoute])
 
   const getRegionStepInputs = (
     scope: SdkModels.CloudProviderServiceResourceTypeScope | undefined
@@ -264,10 +256,7 @@ function NetworkForm({
           organizationSlug={project?.organization?.url_slug}
         />
       ),
-      validateFields: [
-        'credential_provider',
-        'credential',
-      ],
+      validateFields: ['credential_provider', 'credential'],
     },
     {
       label: 'Region',
@@ -278,10 +267,7 @@ function NetworkForm({
           )}
         />
       ),
-      validateFields: [
-        'region',
-        'zone',
-      ],
+      validateFields: ['region', 'zone'],
     },
     {
       label: 'Details',
@@ -293,10 +279,7 @@ function NetworkForm({
           }
         />
       ),
-      validateFields: [
-        'name',
-        'cidr_block',
-      ],
+      validateFields: ['name', 'cidr_block'],
     },
     {
       label: 'Review',

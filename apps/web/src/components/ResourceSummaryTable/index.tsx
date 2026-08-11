@@ -403,16 +403,12 @@ function ResourceSummaryTable({
   const uniqueColumns = useMemo(
     () => [
       ...new Map(
-        columns.slice(0, !isDefined(actions) ? -1 : undefined).map((column) => [
-          column.accessor,
-          column,
-        ])
+        columns
+          .slice(0, !isDefined(actions) ? -1 : undefined)
+          .map((column) => [column.accessor, column])
       ).values(),
     ],
-    [
-      actions,
-      columns,
-    ]
+    [actions, columns]
   )
 
   const loadingSkeleton = useMemo(
@@ -421,10 +417,7 @@ function ResourceSummaryTable({
         data: uniqueColumns,
         actions,
       }),
-    [
-      uniqueColumns,
-      actions,
-    ]
+    [uniqueColumns, actions]
   )
 
   return (

@@ -91,10 +91,8 @@ function RunPipelineForm({
       | RunPipelineFormData['pipeline']
       | undefined
   )?.value
-  const [
-    errorData,
-    setErrorData,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [errorData, setErrorData] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
   const isApplication = pipelineResourceTypePlural === 'applications'
   const { data: resourceTypeStatic, isLoading: isLoadingStaticResourceType } =
     useStaticResourceType(pipelineResourceTypePlural)
@@ -306,10 +304,7 @@ function RunPipelineForm({
 
   const onFormCancel = useCallback(() => {
     navigate({ to: resourceDetailsUrl as any })
-  }, [
-    navigate,
-    resourceDetailsUrl,
-  ])
+  }, [navigate, resourceDetailsUrl])
 
   const isOperationUserManaged =
     !!operationStatic?.pipeline_settings?.is_user_managed
@@ -358,9 +353,7 @@ function RunPipelineForm({
       resourceLinks?.filter(({ resource_type }) =>
         ALLOWED_TARGET_RESOURCE_TYPES.includes(resource_type)
       ),
-    [
-      resourceLinks,
-    ]
+    [resourceLinks]
   )
 
   const formSteps = [
@@ -383,10 +376,7 @@ function RunPipelineForm({
               }}
             />
           ),
-          validateFields: [
-            'pipeline',
-            'source_ref',
-          ] as const,
+          validateFields: ['pipeline', 'source_ref'] as const,
         }
       : undefined,
     shouldShowTargetsStep
@@ -400,9 +390,7 @@ function RunPipelineForm({
               servers={servers}
             />
           ),
-          validateFields: [
-            'targets',
-          ],
+          validateFields: ['targets'],
         }
       : undefined,
     {
@@ -418,9 +406,7 @@ function RunPipelineForm({
           resourceTypePlural={pipelineResourceTypePlural}
         />
       ),
-      validateFields: [
-        'trigger_comment',
-      ],
+      validateFields: ['trigger_comment'],
     },
   ].filter(isDefined) satisfies FormStepsData<RunPipelineFormData>
 

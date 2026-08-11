@@ -441,9 +441,7 @@ export function CreditUsageTable({
           viewDetailsHref: environmentUrl,
         } satisfies BillingUsageRow
       }) ?? [],
-    [
-      data,
-    ]
+    [data]
   )
 
   if (isMobile) {

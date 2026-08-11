@@ -784,15 +784,19 @@ const resourceDataToDetailsRaw = {
       url: joinPaths(
         isResourceDetailsPage
           ? [
-              currentPathname as Extract<typeof currentPathname,
-                `${string}/:resourceId`>,
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceId`
+              >,
               '../../',
               'credentials',
               String((data as any).credential?.id) as ':credentialId',
             ]
           : [
-              currentPathname as Extract<typeof currentPathname,
-                `${string}/:resourceType`>,
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceType`
+              >,
               '../',
               'credentials',
               String((data as any).credential?.id) as ':credentialId',
@@ -830,15 +834,19 @@ const resourceDataToDetailsRaw = {
       url: joinPaths(
         isResourceDetailsPage
           ? [
-              currentPathname as Extract<typeof currentPathname,
-                `${string}/:resourceId`>,
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceId`
+              >,
               '../../',
               'subnets',
               String((data as any).subnet?.id) as ':subnetId',
             ]
           : [
-              currentPathname as Extract<typeof currentPathname,
-                `${string}/:resourceType`>,
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceType`
+              >,
               '../',
               'subnets',
               String((data as any).subnet?.id) as ':subnetId',
@@ -876,15 +884,19 @@ const resourceDataToDetailsRaw = {
       url: joinPaths(
         isResourceDetailsPage
           ? [
-              currentPathname as Extract<typeof currentPathname,
-                `${string}/:resourceId`>,
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceId`
+              >,
               '../../',
               'networks',
               String((data as any).network?.id) as ':networkId',
             ]
           : [
-              currentPathname as Extract<typeof currentPathname,
-                `${string}/:resourceType`>,
+              currentPathname as Extract<
+                typeof currentPathname,
+                `${string}/:resourceType`
+              >,
               '../',
               'networks',
               String((data as any).network?.id) as ':networkId',
@@ -1468,20 +1480,15 @@ const resourceDataToDetailsRaw = {
  * per-key `resourceDataToDetailsRaw` shape is allowed to assert (TS2352).
  */
 const resourceDataToDetails = Object.fromEntries(
-  Object.entries(resourceDataToDetailsRaw).map(
-    ([
-      key,
-      getItem,
-    ]) => [
-      key,
-      (data: NonNullable<UseResourceData>) => {
-        const item = getItem(data)
-        // Spreading `item` after the default lets a branch override
-        // `emptyContent` by defining its own key.
-        return item && { emptyContent: EMPTY_CONTENT, ...item }
-      },
-    ]
-  )
+  Object.entries(resourceDataToDetailsRaw).map(([key, getItem]) => [
+    key,
+    (data: NonNullable<UseResourceData>) => {
+      const item = getItem(data)
+      // Spreading `item` after the default lets a branch override
+      // `emptyContent` by defining its own key.
+      return item && { emptyContent: EMPTY_CONTENT, ...item }
+    },
+  ])
 ) as unknown as typeof resourceDataToDetailsRaw
 
 const applicationDeploymentSection = [

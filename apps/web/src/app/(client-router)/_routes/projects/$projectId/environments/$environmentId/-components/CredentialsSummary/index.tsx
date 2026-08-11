@@ -99,10 +99,7 @@ export function CredentialsSummary({
           connectionType: connectionTypeDetails.value,
         }
       }) ?? [],
-    [
-      credentials,
-      project?.organization?.url_slug,
-    ]
+    [credentials, project?.organization?.url_slug]
   )
 
   const credentialsSchema: TableSchemaColumn[] = useMemo(

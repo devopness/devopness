@@ -124,10 +124,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
           icon: `${selectedLanguage.name}-${framework.name}`,
         })),
     ]
-  }, [
-    currentValues.programming_language,
-    staticApplications,
-  ])
+  }, [currentValues.programming_language, staticApplications])
 
   const applicationFrameworkOption = useMemo(() => {
     if (!isDefined(application)) return undefined
@@ -135,10 +132,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
     return frameworksOptions.filter(
       (framework) => framework.value === application.framework
     )
-  }, [
-    application,
-    frameworksOptions,
-  ])
+  }, [application, frameworksOptions])
 
   useEffect(() => {
     // Pre-select the framework when only one option is available

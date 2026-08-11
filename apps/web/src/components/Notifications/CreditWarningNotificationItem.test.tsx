@@ -165,10 +165,7 @@ describe('CreditWarningNotificationItem', () => {
 
     fireEvent.click(screen.getByTestId('credit-warning-row'))
 
-    expect(callOrder).toEqual([
-      'close',
-      'navigate',
-    ])
+    expect(callOrder).toEqual(['close', 'navigate'])
   })
 
   it('supports keyboard activation of the row (Enter and Space)', () => {

@@ -8,32 +8,21 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  _key,
-  teamId,
-]: [
-  string,
-  number,
-]) => devopnessApi.teams.getTeam(teamId)
+const fetcher = ([_key, teamId]: [string, number]) =>
+  devopnessApi.teams.getTeam(teamId)
 
 const useTeam = (
   teamId?: number | undefined,
   options: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>> = {}
 ) => {
-  const [
-    isRemoving,
-    setIsRemoving,
-  ] = useState(false)
+  const [isRemoving, setIsRemoving] = useState(false)
   const { apiMutate, isMutating } = useHandleApiMutate()
 
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(teamId), [
-      `/teams/${teamId}`,
-      int(teamId),
-    ]),
+    handleFetchSWR(isDefined(teamId), [`/teams/${teamId}`, int(teamId)]),
     fetcher,
     options
   )

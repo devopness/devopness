@@ -86,9 +86,7 @@ function ServerRemoveWithDiskOptions({
           canKeepPersistentDisks={canKeepPersistentDisks}
         />
       ),
-      validateFields: [
-        'deletePersistentDisks',
-      ],
+      validateFields: ['deletePersistentDisks'],
     },
   ]
 

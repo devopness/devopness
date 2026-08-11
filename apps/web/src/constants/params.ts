@@ -136,10 +136,7 @@ export function parseParams<K extends AllowedKeys>(
    * We only validate what the route actually declares.
    */
   const shape = Object.fromEntries(
-    Object.keys(rawParams).map((key) => [
-      key,
-      paramsValidators[key as K],
-    ])
+    Object.keys(rawParams).map((key) => [key, paramsValidators[key as K]])
   ) as Pick<Validators, K>
 
   /**

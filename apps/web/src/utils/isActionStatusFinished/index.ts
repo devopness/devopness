@@ -23,9 +23,8 @@ export function isActionStatusFinished(
 ): status is SdkModels.ActionStatus.Completed | SdkModels.ActionStatus.Failed {
   return (
     !!status &&
-    [
-      SdkModels.ActionStatus.Completed,
-      SdkModels.ActionStatus.Failed,
-    ].includes(status)
+    [SdkModels.ActionStatus.Completed, SdkModels.ActionStatus.Failed].includes(
+      status
+    )
   )
 }

@@ -71,10 +71,9 @@ function BannerServerErrorContent(
  * @see {<BannerServerErrorContent /> @ src/router/templates/ServerErrorBanner/index.tsx}
  */
 function BannerServerError({ children }: React.PropsWithChildren) {
-  const [
-    errorTimestamp,
-    setErrorTimestamp,
-  ] = useState<Date | undefined>(undefined)
+  const [errorTimestamp, setErrorTimestamp] = useState<Date | undefined>(
+    undefined
+  )
   const isBannerVisible = !!errorTimestamp
 
   useEventListener('@devopness-500-API-Error', ({ detail }) => {
@@ -86,9 +85,7 @@ function BannerServerError({ children }: React.PropsWithChildren) {
   /** Disable Banner on route navigations */
   useEffect(() => {
     setErrorTimestamp(undefined)
-  }, [
-    pathname,
-  ])
+  }, [pathname])
 
   if (!isBannerVisible) {
     return children

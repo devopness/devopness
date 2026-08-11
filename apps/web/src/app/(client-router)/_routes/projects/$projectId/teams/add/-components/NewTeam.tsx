@@ -25,10 +25,7 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
   const { triggerNotification } = useNotifications()
   const searchParams = queryString.parse(window.location.search)
   const { create, isCreating } = useTeam()
-  const [
-    formError,
-    setFormError,
-  ] = useState<string | null>(null)
+  const [formError, setFormError] = useState<string | null>(null)
 
   const { data: project, isLoading: isLoadingProject } = useProject(projectId, {
     revalidateOnFocus: true,
@@ -46,12 +43,7 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
         })
       }
     }
-  }, [
-    navigate,
-    profile,
-    project,
-    projectId,
-  ])
+  }, [navigate, profile, project, projectId])
 
   const backToTeamsList = () =>
     navigate({

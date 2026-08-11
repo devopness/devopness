@@ -129,10 +129,9 @@ const TAB_INDEX_DISABLE_KEYBOARD_FOCUS = -1
  * @see {<BannerUpgradePlanContent /> @ src/router/templates/UpgradePlanBanner/index.tsx}
  */
 function BannerUpgradePlan() {
-  const [
-    errorMessage,
-    setErrorMessage,
-  ] = useState<string | undefined>(undefined)
+  const [errorMessage, setErrorMessage] = useState<string | undefined>(
+    undefined
+  )
   const isBannerVisible = isDefined(errorMessage)
   const { pathname } = useLocation()
 
@@ -150,9 +149,7 @@ function BannerUpgradePlan() {
   /** Disable Banner on route navigations */
   useEffect(() => {
     setErrorMessage(undefined)
-  }, [
-    pathname,
-  ])
+  }, [pathname])
 
   if (!isBannerVisible) {
     return <></>
@@ -192,11 +189,7 @@ function BannerUpgradePlan() {
           `}
           buttonProps={{
             label: 'upgrade now',
-            url: joinPaths([
-              '/',
-              'profile',
-              'billing',
-            ]),
+            url: joinPaths(['/', 'profile', 'billing']),
           }}
         />
       </div>

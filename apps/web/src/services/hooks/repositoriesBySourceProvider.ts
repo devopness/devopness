@@ -5,13 +5,7 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  credentialId,
-  _key,
-]: [
-  number,
-  string?,
-]) =>
+const fetcher = async ([credentialId, _key]: [number, string?]) =>
   devopnessApi.credentials.repositories.listCredentialRepositories(credentialId)
 
 type UseRepositoriesByCredentialProps = {

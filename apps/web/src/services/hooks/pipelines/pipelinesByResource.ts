@@ -13,21 +13,11 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = ([
-  resourceType,
-  resourceId,
-  page,
-  perPage,
-  _key,
-]: [
+const fetcher = ([resourceType, resourceId, page, perPage, _key]: [
   string,
   number,
-  (
-    number | undefined
-  ),
-  (
-    number | undefined
-  ),
+  number | undefined,
+  number | undefined,
   string,
 ]) =>
   devopnessApi.pipelines.listPipelinesByResourceType(

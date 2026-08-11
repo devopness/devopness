@@ -103,10 +103,7 @@ function TeamMembershipsSummary({
           environmentId: membership.environment?.id,
         }
       }) ?? [],
-    [
-      memberships,
-      project?.organization?.url_slug,
-    ]
+    [memberships, project?.organization?.url_slug]
   )
 
   const membershipsSchema: TableSchemaColumn[] = useMemo(() => {
@@ -141,9 +138,7 @@ function TeamMembershipsSummary({
         header: 'Role',
       },
     ]
-  }, [
-    scope,
-  ])
+  }, [scope])
 
   if (isLoading || isProjectLoading) return <LoadStarship />
 

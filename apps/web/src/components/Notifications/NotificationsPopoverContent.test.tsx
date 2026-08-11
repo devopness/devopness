@@ -73,9 +73,7 @@ describe('NotificationsPopoverContent', () => {
 
   it('shows the loading state even when stale cached items exist from a prior fetch', () => {
     mockFeed({
-      failures: [
-        makeAction(1, '2026-07-15T10:00:00.000Z'),
-      ],
+      failures: [makeAction(1, '2026-07-15T10:00:00.000Z')],
       isLoading: true,
     })
 
@@ -151,17 +149,12 @@ describe('NotificationsPopoverContent', () => {
       .getAllByText(/^app-/)
       .map((el) => el.textContent)
 
-    expect(names).toEqual([
-      'app-1',
-      'app-2',
-    ])
+    expect(names).toEqual(['app-1', 'app-2'])
   })
 
   it('places an item exactly 24h old in This Week, not Today', () => {
     mockFeed({
-      failures: [
-        makeAction(1, '2026-07-14T12:00:00.000Z'),
-      ], // exactly 24h ago
+      failures: [makeAction(1, '2026-07-14T12:00:00.000Z')], // exactly 24h ago
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -172,9 +165,7 @@ describe('NotificationsPopoverContent', () => {
 
   it('places an item exactly 7 days old in Earlier, not This Week', () => {
     mockFeed({
-      failures: [
-        makeAction(1, '2026-07-08T12:00:00.000Z'),
-      ], // exactly 24*7h ago
+      failures: [makeAction(1, '2026-07-08T12:00:00.000Z')], // exactly 24*7h ago
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -185,9 +176,7 @@ describe('NotificationsPopoverContent', () => {
 
   it('omits sections that have no items', () => {
     mockFeed({
-      failures: [
-        makeAction(1, '2026-07-15T10:00:00.000Z'),
-      ],
+      failures: [makeAction(1, '2026-07-15T10:00:00.000Z')],
     })
 
     render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -210,9 +199,7 @@ describe('NotificationsPopoverContent', () => {
   describe('tabs', () => {
     it('hides invitations under the Alerts tab (the default) even when both exist', () => {
       mockFeed({
-        failures: [
-          makeAction(1, '2026-07-15T10:00:00.000Z'),
-        ],
+        failures: [makeAction(1, '2026-07-15T10:00:00.000Z')],
         invitations: [
           makeInvitation({
             id: 'inv-1',
@@ -229,9 +216,7 @@ describe('NotificationsPopoverContent', () => {
 
     it('shows only invitations, hiding actions, after switching to the Invitations tab', () => {
       mockFeed({
-        failures: [
-          makeAction(1, '2026-07-15T10:00:00.000Z'),
-        ],
+        failures: [makeAction(1, '2026-07-15T10:00:00.000Z')],
         invitations: [
           makeInvitation({
             id: 'inv-1',
@@ -251,9 +236,7 @@ describe('NotificationsPopoverContent', () => {
 
     it('shows "No pending invitations" on the Invitations tab when there are none', () => {
       mockFeed({
-        failures: [
-          makeAction(1, '2026-07-15T10:00:00.000Z'),
-        ],
+        failures: [makeAction(1, '2026-07-15T10:00:00.000Z')],
       })
 
       render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -266,9 +249,7 @@ describe('NotificationsPopoverContent', () => {
     it('shows a credit warning under the Alerts tab, not Invitations', () => {
       mockFeed({
         creditWarning: makeCreditWarningItem({ severity: 'warning' }),
-        invitations: [
-          makeInvitation({ id: 'inv-1' }),
-        ],
+        invitations: [makeInvitation({ id: 'inv-1' })],
       })
 
       render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -285,12 +266,8 @@ describe('NotificationsPopoverContent', () => {
 
     it('switches back to the Alerts tab', () => {
       mockFeed({
-        failures: [
-          makeAction(1, '2026-07-15T10:00:00.000Z'),
-        ],
-        invitations: [
-          makeInvitation({ id: 'inv-1' }),
-        ],
+        failures: [makeAction(1, '2026-07-15T10:00:00.000Z')],
+        invitations: [makeInvitation({ id: 'inv-1' })],
       })
 
       render(<NotificationsPopoverContent onClose={jest.fn()} />)
@@ -353,9 +330,7 @@ describe('NotificationsPopoverContent', () => {
 
   it('sorts a credit warning after failures/in-progress but before invitations within the same period', () => {
     mockFeed({
-      failures: [
-        makeAction(1, '2026-07-15T08:00:00.000Z'),
-      ],
+      failures: [makeAction(1, '2026-07-15T08:00:00.000Z')],
       inProgress: [
         makeAction(
           2,
@@ -376,10 +351,6 @@ describe('NotificationsPopoverContent', () => {
       .getAllByText(/^app-|^You've used \d+% of your credits$/)
       .map((el) => el.textContent)
 
-    expect(names).toEqual([
-      'app-1',
-      'app-2',
-      "You've used 85% of your credits",
-    ])
+    expect(names).toEqual(['app-1', 'app-2', "You've used 85% of your credits"])
   })
 })

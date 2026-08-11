@@ -7,12 +7,8 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  roleId,
-]: [
-  number,
-  string,
-]) => devopnessApi.roles.getRole(roleId)
+const fetcher = ([roleId]: [number, string]) =>
+  devopnessApi.roles.getRole(roleId)
 
 function useRole(
   roleId: number | undefined,
@@ -22,18 +18,12 @@ function useRole(
   > = {}
 ) {
   const { apiMutate, isMutating } = useHandleApiMutate()
-  const [
-    isRemoving,
-    setIsRemoving,
-  ] = useState<boolean>(false)
+  const [isRemoving, setIsRemoving] = useState<boolean>(false)
   const { data, error, isValidating, mutate } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(roleId), [
-      roleId,
-      `/roles/${roleId}`,
-    ]),
+    handleFetchSWR(isDefined(roleId), [roleId, `/roles/${roleId}`]),
     fetcher,
     options
   )

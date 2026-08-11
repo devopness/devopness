@@ -1,17 +1,10 @@
 {
   "compilerOptions": {
     "rootDir": ".",
-    "rootDirs": [
-      "src",
-      "tests"
-    ],
+    "rootDirs": ["src", "tests"],
     "outDir": "./dist",
     "target": "esnext",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "checkJs": false,
     "skipLibCheck": true,
@@ -31,37 +24,17 @@
     "baseUrl": ".",
     "incremental": true,
     "paths": {
-      "@components/*": [
-        "src/components/*"
-      ],
-      "src/*": [
-        "src/*"
-      ],
-      "app": [
-        "src/app/*"
-      ],
-      "assets": [
-        "src/assets/*"
-      ],
-      "@assets/*": [
-        "src/assets/*"
-      ],
-      "tests-utils/custom-render": [
-        "tests/custom-render.tsx"
-      ],
-      "tests-utils/msw/*": [
-        "tests/msw/paths/*"
-      ],
-      "tests-utils/server": [
-        "tests/msw/server.ts"
-      ],
-      "@hooks/static": [
-        "src/services/hooks/static/index.ts"
-      ]
+      "@components/*": ["src/components/*"],
+      "src/*": ["src/*"],
+      "app": ["src/app/*"],
+      "assets": ["src/assets/*"],
+      "@assets/*": ["src/assets/*"],
+      "tests-utils/custom-render": ["tests/custom-render.tsx"],
+      "tests-utils/msw/*": ["tests/msw/paths/*"],
+      "tests-utils/server": ["tests/msw/server.ts"],
+      "@hooks/static": ["src/services/hooks/static/index.ts"]
     },
-    "types": [
-      "vite/client"
-    ],
+    "types": ["vite/client"],
     "noEmit": true
   },
   "exclude": [

@@ -59,13 +59,7 @@ function DetailsStep({
 
     clearErrors('target')
     setValue('target', targetOptions[0])
-  }, [
-    clearErrors,
-    getValues,
-    setValue,
-    targetOptions,
-    variable,
-  ])
+  }, [clearErrors, getValues, setValue, targetOptions, variable])
 
   return (
     <>

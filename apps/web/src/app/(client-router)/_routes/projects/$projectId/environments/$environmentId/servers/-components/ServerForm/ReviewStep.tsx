@@ -51,11 +51,7 @@ function ReviewStep() {
       hostname: convertToHostname(name ?? '') || EMPTY_CONTENT,
       environment: environment?.name || EMPTY_CONTENT,
     }),
-    [
-      name,
-      environment,
-      convertToHostname,
-    ]
+    [name, environment, convertToHostname]
   )
 
   const providers = useMemo(
@@ -64,19 +60,14 @@ function ReviewStep() {
       instance: instance?.label || EMPTY_CONTENT,
       details: instance?.labelDescription || EMPTY_CONTENT,
     }),
-    [
-      instance,
-      region,
-    ]
+    [instance, region]
   )
 
   const nameIconProvider = useMemo(() => {
     if (provider === SdkModels.StaticCloudProviderCode.SelfHosted)
       return 'server'
     return provider ?? ''
-  }, [
-    provider,
-  ])
+  }, [provider])
 
   return (
     <>

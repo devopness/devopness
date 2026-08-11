@@ -7,16 +7,10 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  environmentId,
-  providerCode,
-  state,
-]: [
+const fetcher = ([environmentId, providerCode, state]: [
   number,
   string,
-  (
-    string | undefined
-  ),
+  string | undefined,
 ]) =>
   devopnessApi.credentials.getEnvironmentCredentialSettings(
     environmentId,
@@ -50,9 +44,7 @@ function useEnvironmentCredentialSettings({
     } catch {
       return undefined
     }
-  }, [
-    state,
-  ])
+  }, [state])
 
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
@@ -90,10 +82,7 @@ function useEnvironmentCredentialSettings({
             devopness_resource_type === resourceType
         )
     )
-  }, [
-    data,
-    resourceType,
-  ])
+  }, [data, resourceType])
 
   return {
     credentialCloudService,

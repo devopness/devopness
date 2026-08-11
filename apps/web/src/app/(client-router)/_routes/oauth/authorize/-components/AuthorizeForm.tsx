@@ -77,25 +77,13 @@ function AuthorizeForm() {
     mode: 'onBlur',
   })
 
-  const [
-    error,
-    setError,
-  ] = useState<AuthorizeError>(null)
+  const [error, setError] = useState<AuthorizeError>(null)
 
-  const [
-    errorDetail,
-    setErrorDetail,
-  ] = useState<string | undefined>(undefined)
+  const [errorDetail, setErrorDetail] = useState<string | undefined>(undefined)
 
-  const [
-    isLoading,
-    setIsLoading,
-  ] = useState<boolean>(false)
+  const [isLoading, setIsLoading] = useState<boolean>(false)
 
-  const [
-    params,
-    setParams,
-  ] = useState<Record<string, string> | null>(null)
+  const [params, setParams] = useState<Record<string, string> | null>(null)
 
   const searchParams = useMemo(
     () => new URLSearchParams(window.location.search),
@@ -123,9 +111,7 @@ function AuthorizeForm() {
       setErrorDetail(err instanceof Error ? err.message : String(err))
       setError('invalid_params')
     }
-  }, [
-    searchParams,
-  ])
+  }, [searchParams])
 
   const steppersData: StepperDataProps<OauthAuthorizeFormData>[] = [
     {
@@ -164,11 +150,8 @@ function AuthorizeForm() {
       }
 
       const url = new URL(DEVOPNESS_URL_API_OAUTH_AUTHORIZE)
-      Object.entries(params).forEach(
-        ([
-          key,
-          value,
-        ]) => url.searchParams.append(key, value)
+      Object.entries(params).forEach(([key, value]) =>
+        url.searchParams.append(key, value)
       )
 
       // TODO: refactor to invoke this endpoint using Devopness SDK-JS,

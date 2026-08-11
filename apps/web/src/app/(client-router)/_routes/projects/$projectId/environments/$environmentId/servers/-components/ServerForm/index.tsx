@@ -42,10 +42,8 @@ interface ServerFormProps {
 }
 
 function ServerForm({ projectId, environmentId }: ServerFormProps) {
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
   const navigate = useNavigate()
 
   const { add, isSubmitting, convertToHostname } = useServers({
@@ -162,10 +160,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
     return {
       label: matchedProvider?.name ?? 'Cloud provider',
     } as const
-  }, [
-    credentialProvider,
-    staticCredentialData,
-  ])
+  }, [credentialProvider, staticCredentialData])
 
   const steppers: StepperDataProps<FormData>[] = [
     {
@@ -173,10 +168,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
       component: (
         <CredentialStep organizationSlug={project?.organization?.url_slug} />
       ),
-      validateFields: [
-        'credential_provider',
-        'credential_id',
-      ],
+      validateFields: ['credential_provider', 'credential_id'],
     },
     {
       validateFields: [
@@ -195,12 +187,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
     {
       label: 'Server OS',
       component: <ServerOsStep />,
-      validateFields: [
-        'server_os',
-        'name',
-        'hostname',
-        'os_version_code',
-      ],
+      validateFields: ['server_os', 'name', 'hostname', 'os_version_code'],
     },
     {
       label: 'Review',

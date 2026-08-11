@@ -68,12 +68,7 @@ function FormStep({ projectId }: FormStepProps) {
         },
       })
     }
-  }, [
-    selectedRole,
-    navigate,
-    projectId,
-    urlSlug,
-  ])
+  }, [selectedRole, navigate, projectId, urlSlug])
 
   const roleOptions = useMemo(
     () => [
@@ -83,9 +78,7 @@ function FormStep({ projectId }: FormStepProps) {
       })),
       getAddNewOption('Create a new role'),
     ],
-    [
-      roles,
-    ]
+    [roles]
   )
 
   /**

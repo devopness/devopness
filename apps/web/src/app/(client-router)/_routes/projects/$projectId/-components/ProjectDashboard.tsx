@@ -47,9 +47,7 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
         ({ resource_type_plural }) =>
           resource_type_plural as CardContentResourceTypePlural
       ) ?? [],
-    [
-      project,
-    ]
+    [project]
   )
 
   const resourceLists = useResourceList({
@@ -83,10 +81,7 @@ function ProjectDashboard({ projectId }: ProjectDashboardProps) {
           const isOrganizationOwnerOnlyResource =
             organizationOwnerOnlyResourceTypes.includes(resourceTypePluralTyped)
 
-          const cardBasePath = joinPaths([
-            basePath,
-            resourceTypePluralTyped,
-          ])
+          const cardBasePath = joinPaths([basePath, resourceTypePluralTyped])
 
           return {
             backgroundColor:

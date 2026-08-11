@@ -60,21 +60,14 @@ function PipelinesSummaryTable({
     typeof ResourcesSummary
   >[0]['navigateCallback'] = (action, rowData) => {
     const actionPathMapper = {
-      run: joinPaths([
-        basePath,
-        'deploy',
-      ]),
+      run: joinPaths([basePath, 'deploy']),
       remove: joinPaths([
         basePath,
         'pipelines',
         String(rowData.id) as ':pipelineId',
         'remove',
       ]),
-      add: joinPaths([
-        basePath,
-        'pipelines',
-        'add',
-      ]),
+      add: joinPaths([basePath, 'pipelines', 'add']),
     } as const satisfies {
       [key in typeof action]?: string
     }
@@ -118,11 +111,7 @@ function PipelinesSummaryTable({
         buttonProps={{
           icon: 'plus',
           label: `add ${label.pipeline}`,
-          url: joinPaths([
-            basePath,
-            'pipelines',
-            'add',
-          ]),
+          url: joinPaths([basePath, 'pipelines', 'add']),
         }}
       />
     )
@@ -170,11 +159,7 @@ function PipelinesSummaryTable({
       }}
       onAdd={() =>
         navigate({
-          to: joinPaths([
-            basePath,
-            'pipelines',
-            'add',
-          ]) as any,
+          to: joinPaths([basePath, 'pipelines', 'add']) as any,
         })
       }
       primaryActionType="add"

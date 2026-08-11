@@ -43,11 +43,7 @@ function ActionViewerContent({ action }: ActionViewerContentProps) {
         `}
         buttonProps={{
           label: 'go to billing',
-          url: joinPaths([
-            '/',
-            'profile',
-            'billing',
-          ]),
+          url: joinPaths(['/', 'profile', 'billing']),
         }}
       />
     )
@@ -108,10 +104,7 @@ function ActionDetails() {
     from: '/actions/$actionId/',
   })
 
-  const [
-    shouldPollData,
-    setShouldPollData,
-  ] = useState(true)
+  const [shouldPollData, setShouldPollData] = useState(true)
   const {
     data: action,
     error,

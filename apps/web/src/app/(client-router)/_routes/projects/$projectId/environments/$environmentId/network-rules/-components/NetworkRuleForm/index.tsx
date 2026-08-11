@@ -36,10 +36,8 @@ function NetworkRuleForm({
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const {
     data: networkRule,
@@ -128,13 +126,7 @@ function NetworkRuleForm({
     {
       label: 'Details',
       component: <DetailsStep networkRule={networkRule} />,
-      validateFields: [
-        'name',
-        'direction',
-        'protocol',
-        'cidr_block',
-        'port',
-      ],
+      validateFields: ['name', 'direction', 'protocol', 'cidr_block', 'port'],
     },
   ]
 

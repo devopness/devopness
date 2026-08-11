@@ -60,9 +60,7 @@ function RouteComponent() {
         ({ resource_type_plural }) =>
           resource_type_plural as CardContentResourceTypePlural
       ) ?? [],
-    [
-      organization,
-    ]
+    [organization]
   )
 
   const resourceLists = useResourceList({

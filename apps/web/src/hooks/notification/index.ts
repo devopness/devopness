@@ -202,9 +202,7 @@ const useNotificationWithEffect = (
         notifiedList.push(notification)
       }
     }
-  }, [
-    notification,
-  ])
+  }, [notification])
 }
 
 export { useNotifications, useNotificationWithEffect }

@@ -54,9 +54,7 @@ function ProviderStep({
     register('provider', {
       required: true,
     })
-  }, [
-    register,
-  ])
+  }, [register])
 
   return (
     <>
@@ -100,10 +98,7 @@ function ProviderStep({
               shouldValidate: true,
               shouldDirty: true,
             })
-            clearErrors([
-              'provider',
-              'provider_type',
-            ])
+            clearErrors(['provider', 'provider_type'])
           },
           disabled: isDefined(credential),
         }}

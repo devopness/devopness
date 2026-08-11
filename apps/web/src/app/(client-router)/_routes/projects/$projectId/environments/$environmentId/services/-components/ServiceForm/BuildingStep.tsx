@@ -17,10 +17,7 @@ interface ServiceType extends SdkModels.StaticServiceType {
 }
 
 function BuildingStep() {
-  const [
-    supportedVersions,
-    setSupportedVersions,
-  ] = useState<SelectOption[]>([])
+  const [supportedVersions, setSupportedVersions] = useState<SelectOption[]>([])
   const { control, formState, watch, setValue } = useFormContext()
 
   const { data: staticServices, isLoading, isError } = useStaticServices(true)
@@ -57,9 +54,7 @@ function BuildingStep() {
     if (watchFieldType) {
       handleSupportedVersions(watchFieldType)
     }
-  }, [
-    watchFieldType,
-  ])
+  }, [watchFieldType])
 
   // Auto-select first version when versions list loads
   useEffect(() => {
@@ -70,12 +65,7 @@ function BuildingStep() {
     ) {
       setValue('version', supportedVersions.at(0))
     }
-  }, [
-    supportedVersions,
-    watchFieldType,
-    watchFieldVersion,
-    setValue,
-  ])
+  }, [supportedVersions, watchFieldType, watchFieldVersion, setValue])
 
   if (isLoading) {
     return <LoadStarship isFullContainer />

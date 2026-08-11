@@ -4,12 +4,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  repositoryOwner,
-  repositoryName,
-  credentialId,
-  _key,
-]: [
+const fetcher = async ([repositoryOwner, repositoryName, credentialId, _key]: [
   string,
   string,
   number,

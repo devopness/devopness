@@ -22,9 +22,7 @@ function RegionStep({ inputs }: RegionStepProps) {
 
   useEffect(() => {
     setValue('zone', null)
-  }, [
-    watchRegion,
-  ])
+  }, [watchRegion])
 
   return (
     <>

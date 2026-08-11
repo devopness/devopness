@@ -21,14 +21,11 @@ function ApiTokenForm({ projectId }: { projectId: number }) {
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
-  const [
-    createdToken,
-    setCreatedToken,
-  ] = useState<SdkModels.ApiToken | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [createdToken, setCreatedToken] = useState<SdkModels.ApiToken | null>(
+    null
+  )
 
   const useFormMethods = useForm<ApiTokenFormProps>({
     mode: 'onChange',
@@ -70,11 +67,7 @@ function ApiTokenForm({ projectId }: { projectId: number }) {
     {
       label: 'Token',
       component: <FormStep projectId={projectId} />,
-      validateFields: [
-        'name',
-        'expiration',
-        'role',
-      ],
+      validateFields: ['name', 'expiration', 'role'],
     },
   ]
 

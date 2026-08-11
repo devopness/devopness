@@ -105,11 +105,7 @@ function ApiTokensSummary() {
           ),
         }
       }),
-    [
-      tokens,
-      projectId,
-      navigate,
-    ]
+    [tokens, projectId, navigate]
   )
 
   const tokensSchema: TableSchemaColumn[] = useMemo(

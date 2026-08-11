@@ -122,9 +122,7 @@ function TeamDetailsInvitationsSummary({
           ),
         }
       }),
-    [
-      invitations,
-    ]
+    [invitations]
   )
 
   const invitationsSchema: TableSchemaColumn[] = useMemo(

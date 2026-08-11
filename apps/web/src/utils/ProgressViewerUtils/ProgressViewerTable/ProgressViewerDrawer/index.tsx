@@ -173,11 +173,7 @@ function ListCards({ relatedActions }: ListCardsProps) {
           key={`${action.title}_${actionId}`}
           url={{
             target: '_self',
-            to: joinPaths([
-              '/',
-              'actions',
-              String(actionId) as ':actionId',
-            ]),
+            to: joinPaths(['/', 'actions', String(actionId) as ':actionId']),
           }}
           footer={[
             ...(action.footer ?? []),
@@ -206,11 +202,7 @@ function ListCards({ relatedActions }: ListCardsProps) {
 
 function ProgressViewerDrawer({ active, actionData }: DrawerContainerProps) {
   const childrenRelatedActions = actionData?.children || []
-  const parentRelatedActions = actionData?.parent
-    ? [
-        actionData.parent,
-      ]
-    : []
+  const parentRelatedActions = actionData?.parent ? [actionData.parent] : []
   const relatedActions = [
     ...mountListRelatedActions(parentRelatedActions, 'parent'),
     ...mountListRelatedActions(childrenRelatedActions, 'children'),

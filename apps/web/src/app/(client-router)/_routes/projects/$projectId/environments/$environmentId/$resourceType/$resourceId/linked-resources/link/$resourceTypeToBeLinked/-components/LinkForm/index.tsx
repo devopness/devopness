@@ -54,10 +54,9 @@ function LinkForm({
     useUserPermissions({ environmentId })
   const { create: createLinkBetweenResources, isCreating: isSubmitting } =
     useResourceLink()
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | null | undefined
+  >(null)
   const useFormMethods = useForm<LinkResourceFormData>({
     mode: 'onBlur',
   })

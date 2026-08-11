@@ -58,9 +58,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
           defaults: protocol.defaults,
         },
       })) ?? [],
-    [
-      staticNetworkRules,
-    ]
+    [staticNetworkRules]
   )
   const protocolDefaultValue = useMemo(
     () =>
@@ -69,20 +67,13 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             ({ value }) => value.protocol === networkRule?.protocol
           )
         : null,
-    [
-      protocolOptions,
-      networkRule,
-    ]
+    [protocolOptions, networkRule]
   )
   useEffect(() => {
     if (isDefined(protocolDefaultValue) && !isDefined(protocol)) {
       setValue('protocol', protocolDefaultValue)
     }
-  }, [
-    protocolDefaultValue,
-    protocol,
-    setValue,
-  ])
+  }, [protocolDefaultValue, protocol, setValue])
 
   const directionOptions = useMemo(
     () =>
@@ -90,9 +81,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
         label: direction.human_readable,
         value: direction.value,
       })) ?? [],
-    [
-      staticNetworkRules,
-    ]
+    [staticNetworkRules]
   )
   const directionDefaultValue = useMemo(
     () =>
@@ -100,21 +89,14 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
       directionOptions.find(
         ({ value }) => value === SdkModels.NetworkRuleDirection.Inbound
       ),
-    [
-      directionOptions,
-      networkRule,
-    ]
+    [directionOptions, networkRule]
   )
 
   useEffect(() => {
     if (isDefined(directionDefaultValue) && !isDefined(direction)) {
       setValue('direction', directionDefaultValue)
     }
-  }, [
-    directionDefaultValue,
-    direction,
-    setValue,
-  ])
+  }, [directionDefaultValue, direction, setValue])
 
   return (
     <>

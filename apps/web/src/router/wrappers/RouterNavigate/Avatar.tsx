@@ -72,11 +72,7 @@ function Avatar() {
       userEmail,
       initial: userName ? userName[0].toUpperCase() : '',
     }),
-    [
-      username,
-      userName,
-      userEmail,
-    ]
+    [username, userName, userEmail]
   )
 
   const options: DropdownOption[] = [

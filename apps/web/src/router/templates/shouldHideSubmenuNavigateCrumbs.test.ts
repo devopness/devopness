@@ -17,22 +17,16 @@ describe('shouldHideSubmenuNavigateCrumbs', () => {
       ])
     ).toBe(false)
     expect(
-      shouldHideSubmenuNavigateCrumbs('/@acme/teams', true, 0, [
-        { list: [] },
-      ])
+      shouldHideSubmenuNavigateCrumbs('/@acme/teams', true, 0, [{ list: [] }])
     ).toBe(false)
     expect(
-      shouldHideSubmenuNavigateCrumbs('/@acme/roles', true, 0, [
-        { list: [] },
-      ])
+      shouldHideSubmenuNavigateCrumbs('/@acme/roles', true, 0, [{ list: [] }])
     ).toBe(false)
   })
 
   it('keeps navigate crumbs on the organizations list (desktop)', () => {
     expect(
-      shouldHideSubmenuNavigateCrumbs('/organizations', true, 1, [
-        { list: [] },
-      ])
+      shouldHideSubmenuNavigateCrumbs('/organizations', true, 1, [{ list: [] }])
     ).toBe(false)
   })
 
@@ -44,9 +38,7 @@ describe('shouldHideSubmenuNavigateCrumbs', () => {
 
   it('hides generic project dashboard label when breadcrumb shows the project', () => {
     expect(
-      shouldHideSubmenuNavigateCrumbs('/projects/123', true, 1, [
-        { list: [] },
-      ])
+      shouldHideSubmenuNavigateCrumbs('/projects/123', true, 1, [{ list: [] }])
     ).toBe(true)
   })
 

@@ -31,10 +31,7 @@ function AuthMethodStep({
           value: method.auth_type,
         }
       }),
-    [
-      authMethods,
-      mode,
-    ]
+    [authMethods, mode]
   )
 
   // Get current auth_method value (can be string or object)
@@ -65,11 +62,7 @@ function AuthMethodStep({
     return authMethodOptions.find(
       (opt) => opt.value === defaultMethod.auth_type
     )
-  }, [
-    authMethods,
-    authMethodOptions,
-    currentAuthMethodValue,
-  ])
+  }, [authMethods, authMethodOptions, currentAuthMethodValue])
 
   return (
     <>

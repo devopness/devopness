@@ -125,9 +125,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
         })) ?? []) satisfies React.ComponentPropsWithoutRef<
         typeof RadioSelectCards
       >['data'],
-    [
-      staticCredentialData,
-    ]
+    [staticCredentialData]
   )
   const { data: credentials, isValidating: isValidatingCredentials } =
     useCredentialEnvironmentLink({
@@ -152,10 +150,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
       })),
       ADD_NEW_CREDENTIAL,
     ]
-  }, [
-    credentials,
-    credentialProvider?.label,
-  ])
+  }, [credentials, credentialProvider?.label])
 
   const isCredentialDefined = isDefined(credential_id?.value)
   const isCredentialProviderDefined = isDefined(credential_provider?.value)
@@ -178,9 +173,7 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
     register('credential_provider', {
       required: true,
     })
-  }, [
-    register,
-  ])
+  }, [register])
 
   const { pathname } = useLocation()
 

@@ -46,14 +46,8 @@ function CrumbContent({
   isLeadingWithoutLogo = false,
   crumbValue,
 }: CrumbProps) {
-  const [
-    crumb,
-    setCrumb,
-  ] = useState<DropdownOption>()
-  const [
-    isOpenedDropdown,
-    setIsOpenedDropdown,
-  ] = useState<boolean>(false)
+  const [crumb, setCrumb] = useState<DropdownOption>()
+  const [isOpenedDropdown, setIsOpenedDropdown] = useState<boolean>(false)
   const isPresent = useIsPresent()
 
   const handleGetPopupState = (popupState: PopupStateProps) => {
@@ -85,10 +79,7 @@ function CrumbContent({
     if (isPathLabelDifferent) setCrumb(crumbValue)
 
     return () => {}
-  }, [
-    crumbValue,
-    crumb,
-  ])
+  }, [crumbValue, crumb])
 
   const containerAnimationVariants: Variants = {
     hidden: {

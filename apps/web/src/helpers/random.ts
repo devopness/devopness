@@ -48,12 +48,7 @@ const getRandomCharacters = (type: RandomCharacterProps, size: number = 1) => {
     return randomCharacterBySize(numbers, size)
   }
 
-  if (
-    [
-      'charactersAndNumbers',
-      'numbersAndCharacters',
-    ].includes(type)
-  ) {
+  if (['charactersAndNumbers', 'numbersAndCharacters'].includes(type)) {
     const strCharacter: string = getRandomCharacters('characters', size)
     const strNumber: string = getRandomCharacters('numbers', size)
 

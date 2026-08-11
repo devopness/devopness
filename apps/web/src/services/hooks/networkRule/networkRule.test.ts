@@ -34,10 +34,7 @@ describe('Network rules', () => {
         },
       },
     })
-    useStateMock.mockReturnValue([
-      true,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([true, () => null])
 
     const networkRules = useNetworkRule(1)
 
@@ -59,10 +56,7 @@ describe('Network rules', () => {
       },
       data: undefined,
     })
-    useStateMock.mockReturnValue([
-      true,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([true, () => null])
 
     const networkRules = useNetworkRule(1)
 
@@ -81,10 +75,7 @@ describe('Network rules', () => {
       error: undefined,
       data: undefined,
     })
-    useStateMock.mockReturnValue([
-      true,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([true, () => null])
 
     const networkRules = useNetworkRule(1)
 
@@ -122,10 +113,7 @@ describe('Network rules', () => {
       status: 204,
       success: true,
     })
-    useStateMock.mockReturnValue([
-      false,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([false, () => null])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 
@@ -178,10 +166,7 @@ describe('Network rules', () => {
       success: false,
       message: 'Internal server error',
     })
-    useStateMock.mockReturnValue([
-      false,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([false, () => null])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 

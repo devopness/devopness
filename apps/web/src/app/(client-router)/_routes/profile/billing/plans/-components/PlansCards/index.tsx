@@ -132,10 +132,7 @@ function Card({
   dropdown?: React.ReactNode
   providerPlanId: string
 }) {
-  const [
-    paddle,
-    setPaddle,
-  ] = useState<Paddle>()
+  const [paddle, setPaddle] = useState<Paddle>()
   const { user } = useUser()
   const navigate = useNavigate()
 
@@ -243,10 +240,9 @@ function PlansCards({
 }: {
   subscriptionProducts: BillingProductWithFeatures[]
 }) {
-  const [
-    selectedCredits,
-    setSelectedCredits,
-  ] = useState<Record<string, number>>(() => {
+  const [selectedCredits, setSelectedCredits] = useState<
+    Record<string, number>
+  >(() => {
     const initialState: Record<string, number> = {}
     subscriptionProducts.forEach((plan) => {
       if (plan.plans.length > 0) {

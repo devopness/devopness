@@ -158,9 +158,7 @@ describe('PermissionsStep Component', () => {
         application: {
           resource_type: 'application',
           human_readable: 'Application',
-          operations: [
-            { name: 'application:edit', human_readable: 'Edit' },
-          ],
+          operations: [{ name: 'application:edit', human_readable: 'Edit' }],
         },
       },
     }

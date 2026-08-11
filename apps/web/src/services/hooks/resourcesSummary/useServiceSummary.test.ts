@@ -45,9 +45,7 @@ describe('useServiceSummary', () => {
   })
 
   it('maps data correctly', () => {
-    const mockServices = [
-      { id: 20, name: 'Docker', version: '20.10' },
-    ]
+    const mockServices = [{ id: 20, name: 'Docker', version: '20.10' }]
     ;(useServices as jest.Mock).mockReturnValue({
       data: mockServices,
       isLoading: false,
@@ -71,9 +69,7 @@ describe('useServiceSummary', () => {
   })
 
   it('navigates correctly on deploy action', () => {
-    const mockServices = [
-      { id: 20, name: 'Docker' },
-    ]
+    const mockServices = [{ id: 20, name: 'Docker' }]
     ;(useServices as jest.Mock).mockReturnValue({
       data: mockServices,
       isLoading: false,
@@ -95,9 +91,7 @@ describe('useServiceSummary', () => {
   })
 
   it('navigates correctly on get-status action', () => {
-    const mockServices = [
-      { id: 20, name: 'Docker' },
-    ]
+    const mockServices = [{ id: 20, name: 'Docker' }]
     ;(useServices as jest.Mock).mockReturnValue({
       data: mockServices,
       isLoading: false,

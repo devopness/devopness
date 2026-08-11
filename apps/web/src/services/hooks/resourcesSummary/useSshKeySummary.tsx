@@ -72,10 +72,7 @@ export function useSshKeySummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-  ])
+  }, [rawData, pathname])
 
   const navigateCallback: NavigateCallbackProps = (action, row) => {
     const resourceSummaryPath = `/projects/${projectId}/environments/${environmentId}/ssh-keys`

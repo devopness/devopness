@@ -45,13 +45,7 @@ const useAction = (
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
-  >(
-    handleFetchSWR(isDefined(actionId), [
-      actionId,
-    ]),
-    fetcher,
-    options
-  )
+  >(handleFetchSWR(isDefined(actionId), [actionId]), fetcher, options)
 
   return {
     data: data?.data,

@@ -50,9 +50,7 @@ export function LinkCredentialToEnvironmentForm({
         value: String(id),
         icon: provider.code,
       })) ?? [],
-    [
-      credentialsQuery.data,
-    ]
+    [credentialsQuery.data]
   )
 
   const navigateToEnvironmentCredentials = () => {
@@ -113,9 +111,7 @@ export function LinkCredentialToEnvironmentForm({
     {
       label: 'Select Credential',
       component: renderConfigStep(),
-      validateFields: [
-        'credential_id',
-      ],
+      validateFields: ['credential_id'],
     },
   ]
 

@@ -281,10 +281,7 @@ function Empty() {
 }
 
 function WithCheckbox() {
-  const [
-    checkedRows,
-    setCheckedRows,
-  ] = useState([])
+  const [checkedRows, setCheckedRows] = useState([])
 
   const columnsWithCheckbox: Column<RowData>[] = [
     {
@@ -367,11 +364,7 @@ const rowsWithTooltip: RowTooltipTable[] = [
     framework: 'none',
     lang: 'nodejs',
     directory: '/public',
-    servers: [
-      'server 01 [test]',
-      'server 02 [test]',
-      'server 03 [test]',
-    ],
+    servers: ['server 01 [test]', 'server 02 [test]', 'server 03 [test]'],
   },
   {
     name: 'domain.com.br',
@@ -379,11 +372,7 @@ const rowsWithTooltip: RowTooltipTable[] = [
     framework: 'none',
     lang: 'golang',
     directory: '/public',
-    servers: [
-      'server 01 [test]',
-      'server 02 [test]',
-      'server 03 [test]',
-    ],
+    servers: ['server 01 [test]', 'server 02 [test]', 'server 03 [test]'],
   },
   {
     name: 'address.org',
@@ -391,10 +380,7 @@ const rowsWithTooltip: RowTooltipTable[] = [
     framework: 'none',
     lang: 'ruby',
     directory: '/public',
-    servers: [
-      'server [test]',
-      'server [test]',
-    ],
+    servers: ['server [test]', 'server [test]'],
   },
   {
     name: 'reference.gov.uk',
@@ -764,10 +750,7 @@ function WithActionStates() {
 }
 
 function MediumSizeTableDefaultWithCheckbox() {
-  const [
-    checkedRows,
-    setCheckedRows,
-  ] = useState([])
+  const [checkedRows, setCheckedRows] = useState([])
 
   const columnsMinimumTableDefalt: Column<MediumSizeTableRowData>[] = [
     {
@@ -892,10 +875,7 @@ function MediumSizeTableLoading() {
 }
 
 function MediumSizeTableEmpty() {
-  const [
-    checkedRows,
-    setCheckedRows,
-  ] = useState([])
+  const [checkedRows, setCheckedRows] = useState([])
 
   return (
     <Container>

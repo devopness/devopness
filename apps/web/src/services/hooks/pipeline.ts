@@ -4,12 +4,8 @@ import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  pipelineId,
-]: [
-  number,
-  string,
-]) => devopnessApi.pipelines.getPipeline(pipelineId)
+const fetcher = ([pipelineId]: [number, string]) =>
+  devopnessApi.pipelines.getPipeline(pipelineId)
 
 const usePipeline = (
   pipelineId?: number | null,
@@ -23,12 +19,7 @@ const usePipeline = (
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    pipelineId
-      ? [
-          pipelineId,
-          `/pipelines/${pipelineId}/`,
-        ]
-      : null,
+    pipelineId ? [pipelineId, `/pipelines/${pipelineId}/`] : null,
     fetcher,
     options
   )

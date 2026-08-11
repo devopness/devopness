@@ -7,13 +7,7 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = ([
-  parentResourceId,
-  page,
-  perPage,
-  provider,
-  type,
-]: [
+const fetcher = ([parentResourceId, page, perPage, provider, type]: [
   number,
   number?,
   number?,

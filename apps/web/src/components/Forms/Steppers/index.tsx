@@ -176,22 +176,11 @@ function StepForm<T extends FieldValues>({
 }: StepFormProps<T>): JSX.Element {
   const isSingleStep = steppersData.length === 1
   /** Step controls */
-  const [
-    stepCurrent,
-    setStepCurrent,
-  ] = useState<number>(0)
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(error)
-  const [
-    fieldList,
-    setFieldList,
-  ] = useState<string[]>([])
-  const [
-    stepWithError,
-    setStepWithError,
-  ] = useState<boolean>(false)
+  const [stepCurrent, setStepCurrent] = useState<number>(0)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(error)
+  const [fieldList, setFieldList] = useState<string[]>([])
+  const [stepWithError, setStepWithError] = useState<boolean>(false)
 
   const hasSomeInputError =
     Object.keys(useFormMethods.formState.errors).length > 0
@@ -204,10 +193,7 @@ function StepForm<T extends FieldValues>({
       event_name: 'Show Step',
     })
     updateCurrentStep && updateCurrentStep(stepCurrent)
-  }, [
-    stepCurrent,
-    updateCurrentStep,
-  ])
+  }, [stepCurrent, updateCurrentStep])
 
   const getStepFields = () => {
     const currentStepData = steppersData[stepCurrent]
@@ -375,16 +361,8 @@ function StepForm<T extends FieldValues>({
               (accumulator, error) =>
                 accumulator.concat(
                   Object.entries(error as Record<string, string>).map(
-                    ([
-                      key,
-                      errorMessage,
-                    ]) =>
-                      [
-                        key,
-                        [
-                          errorMessage,
-                        ],
-                      ] as [string, string[]]
+                    ([key, errorMessage]) =>
+                      [key, [errorMessage]] as [string, string[]]
                   )
                 ),
               []
@@ -393,22 +371,13 @@ function StepForm<T extends FieldValues>({
         : []
 
       const nonFormFieldErrorsMessage = formattedErrors
-        .filter(
-          ([
-            key,
-          ]) => !fieldList.includes(key)
-        )
-        .map(
-          ([
-            key,
-            errorMessages,
-          ]) => (
-            <Fragment key={key}>
-              {key}: {errorMessages.join(', ')}
-              <br />
-            </Fragment>
-          )
-        )
+        .filter(([key]) => !fieldList.includes(key))
+        .map(([key, errorMessages]) => (
+          <Fragment key={key}>
+            {key}: {errorMessages.join(', ')}
+            <br />
+          </Fragment>
+        ))
       if (trackEvents) {
         Analytics.trackActionEvent('Form Error', {
           page_title: document.title,
@@ -464,10 +433,7 @@ function StepForm<T extends FieldValues>({
 
   useEffect(() => {
     handleActionButtonInErrorStep()
-  }, [
-    useFormMethods.formState,
-    stepCurrent,
-  ])
+  }, [useFormMethods.formState, stepCurrent])
 
   useEffect(() => {
     if (error !== null) {
@@ -478,11 +444,7 @@ function StepForm<T extends FieldValues>({
     } else if (!hasSomeInputError) {
       setFormError(null)
     }
-  }, [
-    error,
-    success,
-    hasSomeInputError,
-  ])
+  }, [error, success, hasSomeInputError])
 
   useEffect(() => {
     if (steppersData.length > 6) {
@@ -491,9 +453,7 @@ function StepForm<T extends FieldValues>({
       const fieldList: string[] = Object.keys(useFormMethods.getValues())
       setFieldList(fieldList)
     }
-  }, [
-    steppersData,
-  ])
+  }, [steppersData])
 
   return (
     <StepperContainer>

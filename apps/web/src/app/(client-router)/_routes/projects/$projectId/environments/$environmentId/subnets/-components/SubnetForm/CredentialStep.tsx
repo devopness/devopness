@@ -57,9 +57,7 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
   // Register region field so it's part of the form
   useEffect(() => {
     register('region')
-  }, [
-    register,
-  ])
+  }, [register])
 
   const networkOptions = useMemo(() => {
     const ADD_NEW_NETWORK = buildAddNewResourceTypeOption({
@@ -74,9 +72,7 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
       })),
       ADD_NEW_NETWORK,
     ]
-  }, [
-    networksData,
-  ])
+  }, [networksData])
 
   // Extract region code from selected network
   const networkRegionCode =
@@ -103,20 +99,14 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
           label: networkRegionCode,
           value: networkRegionCode,
         }
-  }, [
-    networkRegionCode,
-    credentialCloudService,
-  ])
+  }, [networkRegionCode, credentialCloudService])
 
   // Auto-set region when network is selected
   useEffect(() => {
     if (networkRegion) {
       setValue('region', networkRegion)
     }
-  }, [
-    networkRegion,
-    setValue,
-  ])
+  }, [networkRegion, setValue])
 
   if (selectedNetwork?.value === 'add-network') {
     return (

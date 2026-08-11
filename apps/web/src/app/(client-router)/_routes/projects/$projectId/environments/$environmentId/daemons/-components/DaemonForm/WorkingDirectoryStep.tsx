@@ -45,15 +45,11 @@ function WorkingDirectoryStep({
   const applicationId = int(
     new URL(location.href).searchParams.get('application-id')
   )
-  const [
-    isApplicationReadOnly,
-    setIsApplicationReadOnly,
-  ] = useState(false)
+  const [isApplicationReadOnly, setIsApplicationReadOnly] = useState(false)
 
-  const [
-    isApplicationEditReadOnly,
-    setIsApplicationEditReadOnly,
-  ] = useState(isDefined(daemon))
+  const [isApplicationEditReadOnly, setIsApplicationEditReadOnly] = useState(
+    isDefined(daemon)
+  )
 
   const [
     showApplicationEditWarningMessage,
@@ -87,9 +83,7 @@ function WorkingDirectoryStep({
       })),
       ADD_NEW_APPLICATION,
     ],
-    [
-      data,
-    ]
+    [data]
   )
 
   const formValues = useFormValues<WorkingDirectoryStepFormData>()

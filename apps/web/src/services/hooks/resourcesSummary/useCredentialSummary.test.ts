@@ -37,9 +37,7 @@ describe('useCredentialSummary', () => {
     ;(useNavigate as jest.Mock).mockReturnValue(mockNavigate)
     ;(useLocation as jest.Mock).mockReturnValue(mockLocation)
     ;(useResourceActions as jest.Mock).mockReturnValue({
-      actions: [
-        { label: 'Get Status', name: 'get-status' },
-      ],
+      actions: [{ label: 'Get Status', name: 'get-status' }],
     })
   })
 
@@ -77,9 +75,7 @@ describe('useCredentialSummary', () => {
   })
 
   it('navigates correctly on get-status action', () => {
-    const mockCredentials = [
-      { id: 10, name: 'Cred 1' },
-    ]
+    const mockCredentials = [{ id: 10, name: 'Cred 1' }]
     ;(useCredentials as jest.Mock).mockReturnValue({
       data: mockCredentials,
       isLoading: false,

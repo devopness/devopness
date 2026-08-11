@@ -16,11 +16,7 @@ const Default: Story = {
     },
     autocompleteProps: {
       open: true,
-      options: [
-        'github',
-        'gitlab',
-        'bitbucket',
-      ],
+      options: ['github', 'gitlab', 'bitbucket'],
     },
   },
 }

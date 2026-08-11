@@ -183,17 +183,7 @@ function useNotificationFeed() {
   // gives no ordering guarantee, so two actions with the same timestamp
   // must not have their "latest" pick depend on array order.
   const latestPerResource = uniqBy(
-    orderBy(
-      dedupCandidates,
-      [
-        actionTimestamp,
-        'id',
-      ],
-      [
-        'desc',
-        'desc',
-      ]
-    ),
+    orderBy(dedupCandidates, [actionTimestamp, 'id'], ['desc', 'desc']),
     resourceActionKey
   )
 

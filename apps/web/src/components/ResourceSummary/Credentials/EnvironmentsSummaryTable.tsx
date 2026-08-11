@@ -107,9 +107,7 @@ function EnvironmentsSummaryTable({
           linked_at: formatDateTime(resource.updated_at),
         }
       }) ?? [],
-    [
-      data,
-    ]
+    [data]
   )
 
   const environmentsSchema: ResourceSummaryTableProps['schema'] = useMemo(

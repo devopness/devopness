@@ -57,9 +57,7 @@ function useProjectTeamMemberships(props?: UseProjectTeamMembershipsProps) {
         callbackError
       )
     },
-    [
-      apiMutate,
-    ]
+    [apiMutate]
   )
 
   const unlink = useCallback(
@@ -79,9 +77,7 @@ function useProjectTeamMemberships(props?: UseProjectTeamMembershipsProps) {
         callbackError
       )
     },
-    [
-      apiMutate,
-    ]
+    [apiMutate]
   )
 
   return {

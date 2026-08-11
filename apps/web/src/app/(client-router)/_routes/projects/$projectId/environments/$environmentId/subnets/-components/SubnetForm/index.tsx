@@ -52,10 +52,8 @@ interface SubnetFormProps {
 function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
   const { triggerNotification } = useNotifications()
   const navigate = useNavigate()
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
   const { create: add, isMutating: isSubmitting } = useSubnet(undefined)
   const useFormMethods = useForm<FormData>({
     mode: 'all',
@@ -151,24 +149,17 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
             environmentId={environmentId}
           />
         ),
-        validateFields: [
-          'network',
-        ],
+        validateFields: ['network'],
       },
       {
         label: 'Details',
         component: <DetailsStep typeOptions={typeOptions} />,
-        validateFields: [
-          'name',
-          'type',
-        ],
+        validateFields: ['name', 'type'],
       },
       {
         label: 'CIDR Block',
         component: <CidrBlockStep />,
-        validateFields: [
-          'cidr_block',
-        ],
+        validateFields: ['cidr_block'],
       },
       {
         label: 'Review',
@@ -187,9 +178,7 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
       'type',
       typeOptions.find(({ value }) => value === 'public')
     )
-  }, [
-    setValue,
-  ])
+  }, [setValue])
 
   return (
     <Container noTopMargin>

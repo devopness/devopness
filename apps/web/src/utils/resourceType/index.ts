@@ -20,9 +20,7 @@ function isValidResourceType(resourceOptions: Array<Resource>) {
 
 function isResourceType<T extends Resource>(resourceName: T) {
   return (resourceType: string | undefined): resourceType is T =>
-    isValidResourceType([
-      resourceName,
-    ])(resourceType!)
+    isValidResourceType([resourceName])(resourceType!)
 }
 
 function isResourceTypePlural(
@@ -79,11 +77,7 @@ function getOsInfoFromVersionCode<
   Major extends string,
   Minor extends string,
 >(code: `${Name}_${Major}_${Minor}`) {
-  const [
-    name,
-    versionMajor,
-    versionMinor,
-  ] = code.split('_')
+  const [name, versionMajor, versionMinor] = code.split('_')
 
   return {
     name: name as Name,

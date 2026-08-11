@@ -26,12 +26,8 @@ const fetcher = async ([
 ]: [
   string,
   number,
-  (
-    'child' | 'parent'
-  ),
-  (
-    number | undefined
-  ),
+  'child' | 'parent',
+  number | undefined,
   string?,
   string?,
 ]) =>

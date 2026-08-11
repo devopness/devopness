@@ -67,9 +67,7 @@ function useOrganizationTeamMemberships(
         callbackError
       )
     },
-    [
-      apiMutate,
-    ]
+    [apiMutate]
   )
 
   const unlink = useCallback(
@@ -92,9 +90,7 @@ function useOrganizationTeamMemberships(
         callbackError
       )
     },
-    [
-      apiMutate,
-    ]
+    [apiMutate]
   )
 
   return {

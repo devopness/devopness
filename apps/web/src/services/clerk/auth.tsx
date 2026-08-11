@@ -10,10 +10,7 @@ interface ClerkAuthHandlerProps {
 
 export function ClerkAuthHandler({ children }: ClerkAuthHandlerProps) {
   const { isSignedIn, getToken, isLoaded } = useClerkAuth()
-  const [
-    isAuthInitialized,
-    setIsAuthInitialized,
-  ] = useState(false)
+  const [isAuthInitialized, setIsAuthInitialized] = useState(false)
 
   useEffect(() => {
     if (!isLoaded) return
@@ -29,11 +26,7 @@ export function ClerkAuthHandler({ children }: ClerkAuthHandlerProps) {
       }
       setIsAuthInitialized(true)
     })
-  }, [
-    isLoaded,
-    isSignedIn,
-    getToken,
-  ])
+  }, [isLoaded, isSignedIn, getToken])
 
   if (!isAuthInitialized) {
     return <LoadStarship isFullContainer />

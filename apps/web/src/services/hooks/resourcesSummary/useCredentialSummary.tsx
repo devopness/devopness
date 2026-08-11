@@ -110,12 +110,7 @@ export function useCredentialSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-    organizationId,
-    actionsMetadata,
-  ])
+  }, [rawData, pathname, organizationId, actionsMetadata])
 
   return {
     data,

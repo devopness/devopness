@@ -16,9 +16,7 @@ export const Route = createFileRoute(
     return <DeploymentsSummary />
   },
   head: () => ({
-    meta: [
-      { title: 'Application Deployments - Devopness' },
-    ],
+    meta: [{ title: 'Application Deployments - Devopness' }],
   }),
   params: { parse: parseParams },
 })

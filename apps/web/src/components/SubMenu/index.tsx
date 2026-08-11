@@ -334,9 +334,7 @@ function SubMenuButtons({ data }: { data: SubMenuButtonProps[] | undefined }) {
           {createButton(button, index)}
         </Fragment>
       )),
-    [
-      data,
-    ]
+    [data]
   )
 
   if (!isDefined(generatedButtons)) return null
@@ -360,7 +358,7 @@ function ActionButtons({
       style={{
         display: 'flex',
         gap: '5px',
-        ...(styles || {}),
+        ...styles,
       }}
     >
       <GenericSubmenuButton
@@ -432,10 +430,7 @@ function ActionButtons({
         )}
       <GenericSubmenuButton
         label={`add ${resourceTypeHumanReadable ?? ''}`}
-        url={joinPaths([
-          location.pathname as ValidPathSegment,
-          'add',
-        ])}
+        url={joinPaths([location.pathname as ValidPathSegment, 'add'])}
         {...addProps}
         buttonType="Default"
       />
@@ -455,7 +450,7 @@ function CrudButtons({
       style={{
         display: 'flex',
         gap: '10px',
-        ...(styles || {}),
+        ...styles,
       }}
     >
       {isDefined(navigateButtons.settings) && (
@@ -721,10 +716,7 @@ function SubMenu({
   navigate,
   ...buttonGroupsProps
 }: SubMenuProps) {
-  const [
-    anchorEl,
-    setAnchorEl,
-  ] = React.useState<HTMLDivElement | null>(null)
+  const [anchorEl, setAnchorEl] = React.useState<HTMLDivElement | null>(null)
   const location = useLocation()
   const helpLinkWithoutQueryParams = helpLink.split('?')[0]
 

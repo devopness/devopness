@@ -46,10 +46,9 @@ function VariableForm({
 
   const resourceType = formatResourceTypePluralToSingular(resourceTypePlural)
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | null | undefined
+  >(null)
 
   const useFormMethods = useForm<FormData>({
     defaultValues: {
@@ -106,10 +105,7 @@ function VariableForm({
           label: name_human_readable || '',
         })) ?? []
       )
-    }, [
-      staticResource,
-      resourceData,
-    ])
+    }, [staticResource, resourceData])
 
   const isLoading =
     isLoadingVariable ||
@@ -212,11 +208,7 @@ function VariableForm({
           isLoadingOptions={isLoadingStaticData}
         />
       ),
-      validateFields: [
-        'target',
-        'key',
-        'value',
-      ],
+      validateFields: ['target', 'key', 'value'],
     },
   ]
 

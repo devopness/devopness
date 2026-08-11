@@ -64,9 +64,7 @@ export const Route = createFileRoute(
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Remove Network - Devopness' },
-    ],
+    meta: [{ title: 'Remove Network - Devopness' }],
   }),
   params: {
     parse: parseParams,

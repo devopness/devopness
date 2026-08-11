@@ -44,11 +44,7 @@ function BillingMobileCards({
   if (isLoading) {
     return (
       <BillingMobileLoadingList>
-        {[
-          0,
-          1,
-          2,
-        ].map((index) => (
+        {[0, 1, 2].map((index) => (
           <BillingMobileLoadingCard key={index}>
             <BillingMobileLoadingLine
               $width="42%"

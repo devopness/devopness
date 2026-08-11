@@ -51,10 +51,9 @@ const DROPDOWN_ICON_SIZE = 15
 const DROPDOWN_ICON_COLOR = 'blue.950'
 
 function Navigate({ isLastNavigate, navigateOption }: NavigateProps) {
-  const [
-    dropdownIcon,
-    setDropdownIcon,
-  ] = useState<'arrowDown' | 'arrowUp'>('arrowDown')
+  const [dropdownIcon, setDropdownIcon] = useState<'arrowDown' | 'arrowUp'>(
+    'arrowDown'
+  )
   const hasOptions = navigateOption.list.length > 0
 
   const mappedOptions: LocalDropdownOption[] = navigateOption.list.map(

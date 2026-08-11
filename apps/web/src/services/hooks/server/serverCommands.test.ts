@@ -67,10 +67,7 @@ describe('useServerCommands', () => {
       // Verify that the fetcher function is called with the correct serverId
       const fetcherFn = useSWRMock.mock.calls[0][1]
       expect(fetcherFn).toBeDefined()
-      fetcherFn?.([
-        serverId,
-        `/servers/${serverId}/commands`,
-      ])
+      fetcherFn?.([serverId, `/servers/${serverId}/commands`])
 
       expect(devopnessApiMock.servers.getServerCommands).toHaveBeenCalledWith(
         serverId
@@ -124,10 +121,7 @@ describe('useServerCommands', () => {
       // Verify that the fetcher function handles the error
       const fetcherFn = useSWRMock.mock.calls[0][1]
       await expect(
-        fetcherFn?.([
-          serverId,
-          `/servers/${serverId}/commands`,
-        ])
+        fetcherFn?.([serverId, `/servers/${serverId}/commands`])
       ).rejects.toThrow('API Error')
     })
   })

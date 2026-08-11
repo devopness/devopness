@@ -55,10 +55,8 @@ function EnvironmentTeamLinkForm() {
   const { data: roles } = useRoles({
     projectId: projectId,
   } as any)
-  const [
-    formErrors,
-    setFormErrors,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formErrors, setFormErrors] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
   const useFormMethods = useForm<FormData>()
   const { handleSubmit, formState, getValues, setError, control, watch } =
     useFormMethods
@@ -101,10 +99,7 @@ function EnvironmentTeamLinkForm() {
     )
   }
 
-  const formValues = watch([
-    'team_id',
-    'role_id',
-  ])
+  const formValues = watch(['team_id', 'role_id'])
   useEffect(() => {
     if (formValues.team_id?.value === ADD_NEW_ID) {
       navigate({
@@ -124,11 +119,7 @@ function EnvironmentTeamLinkForm() {
         },
       } as any)
     }
-  }, [
-    formValues,
-    projectId,
-    navigate,
-  ])
+  }, [formValues, projectId, navigate])
 
   const teamOptions = useMemo(
     () => [
@@ -138,9 +129,7 @@ function EnvironmentTeamLinkForm() {
       })),
       getAddNewOption('Add team'),
     ],
-    [
-      teams,
-    ]
+    [teams]
   )
   const roleOptions = useMemo(
     () => [
@@ -151,9 +140,7 @@ function EnvironmentTeamLinkForm() {
       })),
       getAddNewOption('Create a new role'),
     ],
-    [
-      roles,
-    ]
+    [roles]
   )
 
   return (

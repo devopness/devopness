@@ -17,9 +17,7 @@ export const Route = createFileRoute('/actions/$actionId/retry/')({
     return <ActionRetryForm actionId={actionId} />
   },
   head: () => ({
-    meta: [
-      { title: 'Retry Action - Devopness' },
-    ],
+    meta: [{ title: 'Retry Action - Devopness' }],
   }),
   params: { parse: parseParams },
 })

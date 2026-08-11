@@ -42,17 +42,11 @@ export interface UsePaginationProps {
  */
 export const usePagination = (props?: UsePaginationProps) => {
   const shouldUpdatePageUrlParam = !props?.ignoreUrlParams
-  const [
-    pageCount,
-    setPageCount,
-  ] = useState<number | null>(null)
+  const [pageCount, setPageCount] = useState<number | null>(null)
   const tanStackNavigate = useNavigate()
 
   const navigate = (path: string) => {
-    const [
-      pathname,
-      search,
-    ] = path.split('?')
+    const [pathname, search] = path.split('?')
     const searchParams = search ? new URLSearchParams(search) : undefined
     const searchObject = searchParams
       ? {
@@ -61,10 +55,9 @@ export const usePagination = (props?: UsePaginationProps) => {
       : undefined
     tanStackNavigate({ to: pathname, search: searchObject })
   }
-  const [
-    currentPage,
-    setCurrentPage,
-  ] = useState<number | null>(parseInt(getUrlParam('page') || '') || null)
+  const [currentPage, setCurrentPage] = useState<number | null>(
+    parseInt(getUrlParam('page') || '') || null
+  )
   const getPageParams = (page: number | null) => `?page=${page}`
 
   useEffect(() => {
@@ -140,10 +133,7 @@ export const usePagination = (props?: UsePaginationProps) => {
           navigate(getPathNameWithoutTheLastSlash(window.location.pathname))
       }
     }
-  }, [
-    pageCount,
-    currentPage,
-  ])
+  }, [pageCount, currentPage])
   return {
     currentPage,
     setPageCount: (pageCount: number) => setPageCount(pageCount),

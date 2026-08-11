@@ -15,9 +15,7 @@ describe('useVirtualHosts', () => {
       {
         id: 1,
         name: 'test.example.com',
-        server_names: [
-          'test.example.com',
-        ],
+        server_names: ['test.example.com'],
       },
     ],
     pageCount: 1,

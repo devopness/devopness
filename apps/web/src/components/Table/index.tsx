@@ -22,10 +22,7 @@ import {
 type TableProps<T extends object = {}> = TableOptions<T> &
   Pick<BaseTableProps, '$headerColor' | '$alignEndLastColumn'>
 function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
-  const [
-    dataTable,
-    setDataTable,
-  ] = useState<T[]>([])
+  const [dataTable, setDataTable] = useState<T[]>([])
 
   const skipPageRef = useRef<any>({
     autoReset: false,
@@ -38,9 +35,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
       skipPageRef.current.autoReset = true
       setDataTable(props.data)
     }
-  }, [
-    props.data,
-  ])
+  }, [props.data])
 
   useEffect(() => {
     // After the table has updated, always remove the flag
@@ -65,9 +60,7 @@ function Table<T extends object = {}>(props: TableProps<T>): ReactElement {
 
   useEffect(() => {
     tableInstance.toggleAllRowsExpanded(false)
-  }, [
-    tableInstance?.data[0]?.tableId,
-  ])
+  }, [tableInstance?.data[0]?.tableId])
 
   return (
     <TableWrapper

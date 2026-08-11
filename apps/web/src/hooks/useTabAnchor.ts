@@ -36,9 +36,7 @@ export function useTabAnchor(defaultTab = 'details') {
     (tabId: string | undefined) => {
       navigate({ hash: tabId, replace: true })
     },
-    [
-      navigate,
-    ]
+    [navigate]
   )
 
   return { tabAnchor, setTabAnchor }

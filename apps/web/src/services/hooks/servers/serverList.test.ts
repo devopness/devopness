@@ -20,9 +20,7 @@ const useHandleApiMutateMock = useHandleApiMutate as jest.MockedFunction<
 
 describe('useServers', () => {
   const mockData = {
-    data: [
-      serverResponseMock,
-    ],
+    data: [serverResponseMock],
     pageCount: 1,
   }
 

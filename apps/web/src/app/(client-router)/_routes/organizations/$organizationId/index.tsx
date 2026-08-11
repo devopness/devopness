@@ -47,10 +47,7 @@ function RouteComponent() {
       params: { urlSlug: organization.url_slug },
       replace: true,
     })
-  }, [
-    organization?.url_slug,
-    navigate,
-  ])
+  }, [organization?.url_slug, navigate])
 
   if (isLoading) {
     return <LoadStarship />

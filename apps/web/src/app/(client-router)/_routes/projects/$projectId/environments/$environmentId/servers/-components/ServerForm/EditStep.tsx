@@ -107,18 +107,14 @@ function EditStep({ server }: EditStepProps) {
       })),
       ADD_NEW_CREDENTIAL,
     ],
-    [
-      credentials,
-    ]
+    [credentials]
   )
 
   const isServerSelfHosted =
     credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
 
   const formValues = useFormValues<EditStepFormData>()
-  const credentialProviderOptions = [
-    credentialProvider,
-  ]
+  const credentialProviderOptions = [credentialProvider]
     .filter(isDefined)
     .map((provider) => ({ ...provider, checked: true }))
 
@@ -131,9 +127,7 @@ function EditStep({ server }: EditStepProps) {
 
   useEffect(() => {
     register('credential_provider')
-  }, [
-    register,
-  ])
+  }, [register])
 
   const { pathname } = useLocation()
 

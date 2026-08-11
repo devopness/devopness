@@ -4,12 +4,7 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  userId,
-  subscriptionId,
-  page,
-  perPage,
-]: [
+const fetcher = ([userId, subscriptionId, page, perPage]: [
   string,
   number?,
   number?,

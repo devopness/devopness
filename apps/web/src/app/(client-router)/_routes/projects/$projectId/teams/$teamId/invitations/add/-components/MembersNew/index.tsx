@@ -45,10 +45,7 @@ function NewMember() {
   const navigate = useNavigate()
   const { invitation, isSendingInvitation, mutate } = useTeam(teamId)
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<string | null>(null)
+  const [formError, setFormError] = useState<string | null>(null)
 
   const invitationType = watch('type')
 
@@ -78,12 +75,7 @@ function NewMember() {
         })
       }
     }
-  }, [
-    navigate,
-    profile,
-    project,
-    projectId,
-  ])
+  }, [navigate, profile, project, projectId])
 
   const backToInvitationsList = () =>
     navigate({
@@ -121,10 +113,7 @@ function NewMember() {
         if (error?.errors) {
           const parsedError = parseApiError(error as Error)
           setFormError(parsedError.formError.apiMessage)
-          const [
-            field,
-            options,
-          ] = parsedError.fieldError
+          const [field, options] = parsedError.fieldError
           if (field === 'email') {
             setError('email', options)
           }

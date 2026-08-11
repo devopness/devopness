@@ -26,22 +26,23 @@ const MAX_PROCESS_COUNT = 99
 function DetailsStep({ daemon, project }: DetailsStepProps) {
   const { register, formState, control } = useFormContext<DetailsStepFormData>()
 
-  const userOptions = /**
-   * Overriding `os_users` type because API-docs declares this field as OsUsers array,
-   * but SDK-JS declares as a generic object array.
-   *
-   * Remove this type override after SDK-JS updates type of ProjectRelation.os_users
-   *
-   * @see {@link https://api-docs.devopness.com/#tag/Daemons/operation/getDaemon | getDaemon}
-   * @see {@link https://github.com/devopness/devopness/blob/3257aca31f909fbbb3bf908c0423b627c54bf95e/packages/sdks/javascript/src/api/generated/models/project-relation.ts#L52 }
-   * @see {@link https://devopness.atlassian.net/browse/DVN-15041 | DVN-15041 }
-   */
-  (
-    (daemon?.project ?? project)?.os_users as { name: string }[] | undefined
-  )?.map(({ name: osUserName }) => ({
-    label: osUserName,
-    value: osUserName,
-  }))
+  const userOptions =
+    /**
+     * Overriding `os_users` type because API-docs declares this field as OsUsers array,
+     * but SDK-JS declares as a generic object array.
+     *
+     * Remove this type override after SDK-JS updates type of ProjectRelation.os_users
+     *
+     * @see {@link https://api-docs.devopness.com/#tag/Daemons/operation/getDaemon | getDaemon}
+     * @see {@link https://github.com/devopness/devopness/blob/3257aca31f909fbbb3bf908c0423b627c54bf95e/packages/sdks/javascript/src/api/generated/models/project-relation.ts#L52 }
+     * @see {@link https://devopness.atlassian.net/browse/DVN-15041 | DVN-15041 }
+     */
+    (
+      (daemon?.project ?? project)?.os_users as { name: string }[] | undefined
+    )?.map(({ name: osUserName }) => ({
+      label: osUserName,
+      value: osUserName,
+    }))
 
   return (
     <>

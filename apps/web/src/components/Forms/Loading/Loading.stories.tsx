@@ -19,8 +19,6 @@ export const Default = Template.bind({})
 
 Default.parameters = {
   controls: {
-    exclude: [
-      'ariaLabel',
-    ],
+    exclude: ['ariaLabel'],
   },
 }

@@ -33,10 +33,7 @@ describe('Team member', () => {
         },
       },
     })
-    useStateMock.mockReturnValue([
-      true,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([true, () => null])
 
     const teamMember = useTeamMember(1, 1)
 
@@ -58,10 +55,7 @@ describe('Team member', () => {
       },
       data: undefined,
     })
-    useStateMock.mockReturnValue([
-      true,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([true, () => null])
 
     const teamMember = useTeamMember(1, 1)
 
@@ -80,10 +74,7 @@ describe('Team member', () => {
       error: undefined,
       data: undefined,
     })
-    useStateMock.mockReturnValue([
-      true,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([true, () => null])
 
     const teamMember = useTeamMember(1, 1)
 
@@ -127,10 +118,7 @@ describe('Team member', () => {
       status: 204,
       success: true,
     })
-    useStateMock.mockReturnValue([
-      false,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([false, () => null])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 
@@ -190,10 +178,7 @@ describe('Team member', () => {
       success: false,
       message: 'Internal server error',
     })
-    useStateMock.mockReturnValue([
-      false,
-      () => null,
-    ])
+    useStateMock.mockReturnValue([false, () => null])
     const callbackSuccess = jest.fn()
     const callbackError = jest.fn()
 

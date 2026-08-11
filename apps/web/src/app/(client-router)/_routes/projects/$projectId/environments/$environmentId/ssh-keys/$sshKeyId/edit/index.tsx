@@ -26,9 +26,7 @@ export const Route = createFileRoute(
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Edit SSH Key - Devopness' },
-    ],
+    meta: [{ title: 'Edit SSH Key - Devopness' }],
   }),
   params: {
     parse: parseParams,

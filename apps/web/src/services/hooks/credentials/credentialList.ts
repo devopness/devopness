@@ -5,16 +5,8 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  parentResourceId,
-  page,
-  perPage,
-  provider,
-  type,
-]: [
-  (
-    number | string
-  ),
+const fetcher = ([parentResourceId, page, perPage, provider, type]: [
+  number | string,
   number?,
   number?,
   string?,

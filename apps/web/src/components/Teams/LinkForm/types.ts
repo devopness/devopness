@@ -114,21 +114,11 @@ export function getValidationFields(
   resourceLevel: LinkFormResourceLevel
 ): readonly string[] {
   if (context === 'RESOURCE_TO_TEAM') {
-    return [
-      'team_id',
-      'role_id',
-    ]
+    return ['team_id', 'role_id']
   }
   return resourceLevel === 'PROJECT'
-    ? [
-        'project_id',
-        'role_id',
-      ]
-    : [
-        'project_id',
-        'environment_id',
-        'role_id',
-      ]
+    ? ['project_id', 'role_id']
+    : ['project_id', 'environment_id', 'role_id']
 }
 
 export function getTitleForContext(

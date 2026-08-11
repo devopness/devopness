@@ -255,10 +255,7 @@ describe('InvitationNotificationItem', () => {
 
     fireEvent.click(screen.getByText('Reject'))
 
-    expect(callOrder).toEqual([
-      'close',
-      'navigate',
-    ])
+    expect(callOrder).toEqual(['close', 'navigate'])
   })
 
   it('disables both buttons while accepting is in flight, until revalidation completes', async () => {

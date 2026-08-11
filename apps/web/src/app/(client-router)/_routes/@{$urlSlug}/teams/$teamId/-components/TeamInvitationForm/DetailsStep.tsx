@@ -20,11 +20,7 @@ function DetailsStep() {
       setValue('email', '')
       unregister('email')
     }
-  }, [
-    isPrivate,
-    setValue,
-    unregister,
-  ])
+  }, [isPrivate, setValue, unregister])
 
   const selectOptions = [
     {

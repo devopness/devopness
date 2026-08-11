@@ -14,18 +14,13 @@ import { isResourceId as isModelId, isResourceId } from 'src/utils/isResourceId'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined, isObjectKeyValidator } from 'src/utils/type-guards'
 
-const NON_RESOURCE_ROUTES = [
-  ...PUBLIC_ROUTES,
-] as const
+const NON_RESOURCE_ROUTES = [...PUBLIC_ROUTES] as const
 
 const PROFILE_RESOURCE_TYPES = [
   'invitations',
 ] satisfies DevopnessResourceTypePlural[] as unknown as TypeGuardReadonlyArray<'invitations'>
 
-const ACTION_SUFFIXES = [
-  'actions',
-  'targets',
-]
+const ACTION_SUFFIXES = ['actions', 'targets']
 
 const LINKED_RESOURCES_OPERATIONS = [
   'link',

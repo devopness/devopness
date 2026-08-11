@@ -5,12 +5,7 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  projectId,
-  page,
-  perPage,
-  getArchivedEnvironments,
-]: [
+const fetcher = ([projectId, page, perPage, getArchivedEnvironments]: [
   number,
   number?,
   number?,

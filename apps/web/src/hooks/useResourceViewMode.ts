@@ -17,10 +17,7 @@ export function useResourceViewMode({
   defaultView,
   storageKey,
 }: UseResourceViewModeOptions) {
-  const [
-    view,
-    setViewState,
-  ] = useState<ResourceViewMode>(() => {
+  const [view, setViewState] = useState<ResourceViewMode>(() => {
     if (typeof window === 'undefined' || !storageKey) {
       return defaultView
     }

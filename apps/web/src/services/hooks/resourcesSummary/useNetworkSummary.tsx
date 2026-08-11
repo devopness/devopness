@@ -88,10 +88,7 @@ export function useNetworkSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-  ])
+  }, [rawData, pathname])
 
   const navigateCallback: ResourceSummaryTableProps['navigateCallback'] = (
     action,

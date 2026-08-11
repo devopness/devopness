@@ -119,11 +119,7 @@ export default {
     },
     optionsSize: {
       control: 'select',
-      options: [
-        'Default',
-        'Avatar icon',
-        'Avatar card',
-      ],
+      options: ['Default', 'Avatar icon', 'Avatar card'],
     },
   },
 } as ComponentMeta<typeof BreadCrumbs>
@@ -135,10 +131,7 @@ const Template: ComponentStory<typeof BreadCrumbs> = (args) => (
 export const Default = Template.bind({})
 
 Default.args = {
-  navigateCrumbs: [
-    newCrumb,
-    modules,
-  ],
+  navigateCrumbs: [newCrumb, modules],
   backgroundColor: '#FFF',
   animationHideAndResizeImage: false,
   theme: ImageThemes.Purple,

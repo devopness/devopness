@@ -44,10 +44,8 @@ function FileForm({
 
   const { notifySuccess } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const {
     data: file,
@@ -164,11 +162,7 @@ function FileForm({
           resourceType={resourceType}
         />
       ),
-      validateFields: [
-        'entry_kind',
-        'key',
-        'value',
-      ],
+      validateFields: ['entry_kind', 'key', 'value'],
     },
   ]
 

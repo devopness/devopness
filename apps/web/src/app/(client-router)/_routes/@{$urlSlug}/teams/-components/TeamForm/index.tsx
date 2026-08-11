@@ -40,10 +40,8 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
 
   const { triggerNotification } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<TeamFormData>({
     mode: 'onChange',
@@ -84,9 +82,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
       organizationMemberships.length > 0
         ? organizationMemberships[0].role
         : undefined,
-    [
-      organizationMemberships,
-    ]
+    [organizationMemberships]
   )
 
   const roleOptions = useMemo(
@@ -102,16 +98,13 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
         isCreateLink: true,
       },
     ],
-    [
-      roles,
-    ]
+    [roles]
   )
 
   const fetchedRoleIdRef = useRef<number | null>(null)
-  const [
-    shouldEnableRoleEdit,
-    setShouldEnableRoleEdit,
-  ] = useState(mode === 'add')
+  const [shouldEnableRoleEdit, setShouldEnableRoleEdit] = useState(
+    mode === 'add'
+  )
 
   // Handle role-id query parameter when returning from role creation
   useEffect(() => {
@@ -141,12 +134,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
       fetchedRoleIdRef.current = roleId
       mutateRoles()
     }
-  }, [
-    isLoadingRoles,
-    roleOptions,
-    useFormMethods,
-    mutateRoles,
-  ])
+  }, [isLoadingRoles, roleOptions, useFormMethods, mutateRoles])
 
   const searchParams = queryString.parse(window.location.search)
 
@@ -288,9 +276,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
           shouldEnableRoleEdit={shouldEnableRoleEdit}
         />
       ),
-      validateFields: [
-        'name',
-      ],
+      validateFields: ['name'],
     },
     {
       label: 'Review',

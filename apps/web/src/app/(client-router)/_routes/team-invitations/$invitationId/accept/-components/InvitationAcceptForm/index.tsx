@@ -38,10 +38,7 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
 
   const { triggerNotification } = useNotifications()
 
-  const [
-    error,
-    setError,
-  ] = useState('')
+  const [error, setError] = useState('')
 
   const { acceptInvitation, isSendingInvitation } = useTeam()
   const { accept: acceptAuthenticated, isMutating: isAcceptingAuthenticated } =

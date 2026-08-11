@@ -72,9 +72,7 @@ function SidebarBrandToggle({
 
   useEffect(() => {
     wasCollapsedRef.current = isCollapsed
-  }, [
-    isCollapsed,
-  ])
+  }, [isCollapsed])
 
   if (!isDesktop) return null
 

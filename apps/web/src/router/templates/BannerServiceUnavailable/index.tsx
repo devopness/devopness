@@ -89,42 +89,15 @@ const easterEggCommands: Record<string, string | ((mins: number) => string)> = {
 }
 
 function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
-  const [
-    retryState,
-    setRetryState,
-  ] = useState<RetryState>('idle')
-  const [
-    tick,
-    setTick,
-  ] = useState(0)
-  const [
-    allowMotion,
-    setAllowMotion,
-  ] = useState(true)
-  const [
-    terminalInput,
-    setTerminalInput,
-  ] = useState('')
-  const [
-    terminalOutput,
-    setTerminalOutput,
-  ] = useState<string | null>(null)
-  const [
-    displayedOutput,
-    setDisplayedOutput,
-  ] = useState('')
-  const [
-    lastCommand,
-    setLastCommand,
-  ] = useState<string | null>(null)
-  const [
-    isBlinking,
-    setIsBlinking,
-  ] = useState(true)
-  const [
-    currentTip,
-    setCurrentTip,
-  ] = useState(0)
+  const [retryState, setRetryState] = useState<RetryState>('idle')
+  const [tick, setTick] = useState(0)
+  const [allowMotion, setAllowMotion] = useState(true)
+  const [terminalInput, setTerminalInput] = useState('')
+  const [terminalOutput, setTerminalOutput] = useState<string | null>(null)
+  const [displayedOutput, setDisplayedOutput] = useState('')
+  const [lastCommand, setLastCommand] = useState<string | null>(null)
+  const [isBlinking, setIsBlinking] = useState(true)
+  const [currentTip, setCurrentTip] = useState(0)
   const terminalInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -153,17 +126,13 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
     }, 30)
 
     return () => clearInterval(interval)
-  }, [
-    terminalOutput,
-  ])
+  }, [terminalOutput])
 
   useEffect(() => {
     if (!allowMotion) return
     const cursorInterval = setInterval(() => setIsBlinking((v) => !v), 700)
     return () => clearInterval(cursorInterval)
-  }, [
-    allowMotion,
-  ])
+  }, [allowMotion])
 
   useEffect(() => {
     if (!window.matchMedia) {
@@ -317,11 +286,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
     // Invalid command - show help
     setTerminalOutput(easterEggCommands.help as string)
     setLastCommand('invalid')
-  }, [
-    terminalInput,
-    maintenanceStartedAt,
-    handleRetry,
-  ])
+  }, [terminalInput, maintenanceStartedAt, handleRetry])
 
   const handleTerminalKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -340,9 +305,7 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
         handleTerminalSubmit()
       }
     },
-    [
-      handleTerminalSubmit,
-    ]
+    [handleTerminalSubmit]
   )
 
   return (
@@ -891,10 +854,9 @@ function BannerServiceUnavailableContent({ timestamp }: { timestamp: Date }) {
 }
 
 function BannerServiceUnavailable({ children }: React.PropsWithChildren) {
-  const [
-    errorTimestamp,
-    setErrorTimestamp,
-  ] = useState<Date | undefined>(undefined)
+  const [errorTimestamp, setErrorTimestamp] = useState<Date | undefined>(
+    undefined
+  )
   const isBannerVisible = !!errorTimestamp
 
   useEventListener('@devopness-503-API-Error', ({ detail }) => {
@@ -905,9 +867,7 @@ function BannerServiceUnavailable({ children }: React.PropsWithChildren) {
 
   useEffect(() => {
     setErrorTimestamp(undefined)
-  }, [
-    pathname,
-  ])
+  }, [pathname])
 
   if (!isBannerVisible) {
     return children

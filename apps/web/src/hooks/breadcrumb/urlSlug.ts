@@ -7,9 +7,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       return {
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.organizationBreadcrumb,
-          ],
+          breadcrumbs: [...data.organizationBreadcrumb],
           subcrumbs: [
             {
               label: 'Organization',
@@ -35,9 +33,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       return {
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.organizationBreadcrumb,
-          ],
+          breadcrumbs: [...data.organizationBreadcrumb],
           subcrumbs: [
             {
               label: organizationName,
@@ -77,9 +73,7 @@ export const breadcrumb: readonly BreadcrumbGenerator[] = [
       return {
         meta: {
           breadcrumbsStyle: data.breadcrumbsStyle,
-          breadcrumbs: [
-            ...data.organizationBreadcrumb,
-          ],
+          breadcrumbs: [...data.organizationBreadcrumb],
           subcrumbs: [
             {
               label: organizationName,

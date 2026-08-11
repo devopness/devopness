@@ -81,10 +81,7 @@ function ProviderServerOS() {
         value: supportedOsVersions[0].os_version_code,
       })
     }
-  }, [
-    supportedOsVersions,
-    setValue,
-  ])
+  }, [supportedOsVersions, setValue])
 
   /* if (
     isDefined(credentialCloudService) &&
@@ -103,9 +100,7 @@ function ProviderServerOS() {
 
   useEffect(() => {
     register('cloud_service')
-  }, [
-    register,
-  ])
+  }, [register])
 
   useEffect(() => {
     if (
@@ -119,10 +114,7 @@ function ProviderServerOS() {
     }
 
     return () => {}
-  }, [
-    credentialCloudService,
-    cloudService?.value,
-  ])
+  }, [credentialCloudService, cloudService?.value])
 
   return (
     <>

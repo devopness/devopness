@@ -29,10 +29,7 @@ function EditTeam() {
   })
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
-  const [
-    formError,
-    setFormError,
-  ] = useState<null | {
+  const [formError, setFormError] = useState<null | {
     field: string
     apiMessage: string
   }>(null)
@@ -51,12 +48,7 @@ function EditTeam() {
         })
       }
     }
-  }, [
-    navigate,
-    profile,
-    project,
-    projectId,
-  ])
+  }, [navigate, profile, project, projectId])
 
   const {
     data: team,
@@ -68,9 +60,10 @@ function EditTeam() {
   } = useTeam(teamId, {
     revalidateOnFocus: false,
   })
-  const [
-    persistedProjectOnboarding,
-  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
+  const [persistedProjectOnboarding] = usePersistedLocalStorage(
+    '@project_on_boarding',
+    'false'
+  )
   const { setValue, setError, register, handleSubmit, formState } =
     useForm<FormData>()
 
@@ -108,10 +101,7 @@ function EditTeam() {
 
   useEffect(() => {
     setValue('name', team?.name)
-  }, [
-    setValue,
-    team,
-  ])
+  }, [setValue, team])
 
   return (
     <Container>

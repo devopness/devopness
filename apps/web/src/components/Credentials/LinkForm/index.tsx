@@ -66,9 +66,7 @@ export function LinkCredentialForm({
         label,
         value: String(id),
       })) ?? [],
-    [
-      projectsQuery.data,
-    ]
+    [projectsQuery.data]
   )
 
   const environmentOptions: OptionProps<string>[] = useMemo(
@@ -77,9 +75,7 @@ export function LinkCredentialForm({
         label,
         value: String(id),
       })) ?? [],
-    [
-      environmentsQuery.data,
-    ]
+    [environmentsQuery.data]
   )
 
   const navigateToCredentialDetails = () => {
@@ -159,10 +155,7 @@ export function LinkCredentialForm({
     {
       label: 'Select Environment',
       component: renderConfigStep(),
-      validateFields: [
-        'project_id',
-        'environment_id',
-      ],
+      validateFields: ['project_id', 'environment_id'],
     },
   ]
 

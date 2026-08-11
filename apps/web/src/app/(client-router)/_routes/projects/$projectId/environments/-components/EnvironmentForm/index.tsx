@@ -29,10 +29,9 @@ function EnvironmentForm({
 
   const isEditRoute = mode === 'edit'
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | undefined
+  >(undefined)
   const { triggerNotification } = useNotifications()
   const {
     data: environment,
@@ -42,10 +41,8 @@ function EnvironmentForm({
     isMutating,
   } = useEnvironment(environmentId)
   const useFormMethods = useForm<FormData>()
-  const [
-    persistedProjectOnboarding,
-    setPersistedProjectOnboarding,
-  ] = usePersistedLocalStorage('@project_on_boarding', 'false')
+  const [persistedProjectOnboarding, setPersistedProjectOnboarding] =
+    usePersistedLocalStorage('@project_on_boarding', 'false')
   const projectOnBoarding = persistedProjectOnboarding.includes('true')
 
   const isLoading = isEditRoute && isLoadingEnvironment
@@ -114,10 +111,7 @@ function EnvironmentForm({
     {
       label: 'Details',
       component: <DetailsStep environment={environment} />,
-      validateFields: [
-        'type',
-        'name',
-      ],
+      validateFields: ['type', 'name'],
     },
   ]
 

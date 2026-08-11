@@ -56,10 +56,7 @@ function EnvironmentResources() {
 
   const pathToProjectEnvironment = useMemo(
     () => `/projects/${projectId}/environments/${environmentId}` as '/',
-    [
-      projectId,
-      environmentId,
-    ]
+    [projectId, environmentId]
   )
 
   /**
@@ -72,14 +69,9 @@ function EnvironmentResources() {
     () =>
       environment?.resource_summary?.filter(
         ({ resource_type }) =>
-          ![
-            'credential',
-            'team-membership',
-          ].includes(resource_type)
+          !['credential', 'team-membership'].includes(resource_type)
       ) ?? [],
-    [
-      environment,
-    ]
+    [environment]
   )
 
   const resourceTypePlurals = useMemo(
@@ -88,9 +80,7 @@ function EnvironmentResources() {
         ({ resource_type_plural }) =>
           resource_type_plural as CardContentResourceTypePlural
       ),
-    [
-      filteredResourceSummary,
-    ]
+    [filteredResourceSummary]
   )
 
   const resourceLists = useResourceList({

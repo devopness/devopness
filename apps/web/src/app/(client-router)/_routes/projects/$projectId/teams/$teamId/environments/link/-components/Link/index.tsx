@@ -59,10 +59,8 @@ function LinkTeamToEnvironment() {
     projectId: projectId,
   } as any)
 
-  const [
-    formErrors,
-    setFormErrors,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formErrors, setFormErrors] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<FormData>()
 
@@ -107,10 +105,7 @@ function LinkTeamToEnvironment() {
     )
   }
 
-  const formValues = watch([
-    'environment_id',
-    'role_id',
-  ])
+  const formValues = watch(['environment_id', 'role_id'])
 
   useEffect(() => {
     if (formValues.environment_id?.value === ADD_NEW_ID) {
@@ -131,12 +126,7 @@ function LinkTeamToEnvironment() {
         },
       } as any)
     }
-  }, [
-    formValues,
-    projectId,
-    teamId,
-    tanstackNavigate,
-  ])
+  }, [formValues, projectId, teamId, tanstackNavigate])
 
   const environmentOptions = useMemo(
     () => [
@@ -146,9 +136,7 @@ function LinkTeamToEnvironment() {
       })),
       getAddNewOption('Add environment'),
     ],
-    [
-      environments,
-    ]
+    [environments]
   )
 
   const roleOptions = useMemo(
@@ -160,9 +148,7 @@ function LinkTeamToEnvironment() {
       })),
       getAddNewOption('Create a new role'),
     ],
-    [
-      roles,
-    ]
+    [roles]
   )
 
   return (

@@ -44,11 +44,7 @@ function AuthGuard({ children }: { children: ReactNode }) {
     if (isLoaded && !isLogged) {
       navigate({ to: '/signin' as any, replace: true })
     }
-  }, [
-    isLoaded,
-    isLogged,
-    navigate,
-  ])
+  }, [isLoaded, isLogged, navigate])
 
   // Do not render protected content until auth is loaded and valid.
   if (!isLoaded || !isLogged) {
@@ -123,12 +119,7 @@ function RootComponent() {
     !hasMatchedChild &&
     withoutTrailingSlash(pathname) === LANDING_PAGE_LOGGED_IN_USER
   const isPublicPath = new RegExp(
-    `^/(${[
-      'signin',
-      'signup',
-    ]
-      .map((path) => path)
-      .join('|')})/?$`
+    `^/(${['signin', 'signup'].map((path) => path).join('|')})/?$`
   ).test(pathname)
 
   if (hasMatchedChild) {

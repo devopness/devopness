@@ -66,9 +66,7 @@ function CredentialStep({
   const shouldEnableCredentialSelect =
     (isNetworkCredentialDefined ? !isLoadingCredentialProviders : true) &&
     isCredentialProviderSelected
-  const networkProviderOptions = [
-    network?.credential,
-  ]
+  const networkProviderOptions = [network?.credential]
     .filter(isDefined)
     .map(({ provider }) => ({
       label: provider.code_human_readable,
@@ -90,9 +88,7 @@ function CredentialStep({
         })) ?? []) satisfies React.ComponentPropsWithoutRef<
         typeof RadioSelectCards
       >['data'],
-    [
-      staticCredentialData,
-    ]
+    [staticCredentialData]
   )
 
   const { data: credentials, isValidating: isValidatingCredentials } =
@@ -121,18 +117,13 @@ function CredentialStep({
       })),
       ADD_NEW_CREDENTIAL,
     ]
-  }, [
-    credentials,
-    selectedCredentialProvider?.label,
-  ])
+  }, [credentials, selectedCredentialProvider?.label])
 
   useEffect(() => {
     register('credential_provider', {
       required: true,
     })
-  }, [
-    register,
-  ])
+  }, [register])
 
   useEffect(() => {
     if (
@@ -141,11 +132,7 @@ function CredentialStep({
     ) {
       setValue('credential_provider', networkProviderOptions.at(0))
     }
-  }, [
-    networkProviderOptions,
-    credentialProvider?.value,
-    setValue,
-  ])
+  }, [networkProviderOptions, credentialProvider?.value, setValue])
 
   const { pathname } = useLocation()
 

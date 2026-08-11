@@ -62,9 +62,7 @@ function TargetStep({
       ) ?? []),
       ADD_NEW_TARGET,
     ],
-    [
-      servers,
-    ]
+    [servers]
   )
 
   const defaultTargetsOptions = useMemo(
@@ -75,10 +73,7 @@ function TargetStep({
             value !== ADD_NEW_TARGET.value && value.id === resource_id
         )
       ),
-    [
-      defaultTargets,
-      targets,
-    ]
+    [defaultTargets, targets]
   )
 
   const currentValues = useFormValues<TargetStepFormData>()
@@ -88,24 +83,12 @@ function TargetStep({
     if (!isDefined(currentValues.targets) && defaultTargetsOptions.length > 0) {
       setValue('targets', defaultTargetsOptions)
     }
-  }, [
-    currentValues.targets,
-    defaultTargetsOptions,
-    setValue,
-  ])
+  }, [currentValues.targets, defaultTargetsOptions, setValue])
 
   if (
     currentValues.targets?.some(({ value }) => value === ADD_NEW_TARGET.value)
   ) {
-    return (
-      <Redirect
-        to={joinPaths([
-          environmentUrl,
-          'servers',
-          'add',
-        ])}
-      />
-    )
+    return <Redirect to={joinPaths([environmentUrl, 'servers', 'add'])} />
   }
 
   return (

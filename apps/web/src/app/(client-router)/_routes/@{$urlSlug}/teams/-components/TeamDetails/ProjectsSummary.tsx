@@ -66,10 +66,7 @@ function TeamDetailsProjectsSummary({
           role: formattedRole,
         }
       }),
-    [
-      urlSlug,
-      memberships,
-    ]
+    [urlSlug, memberships]
   )
 
   const projectsSchema: TableSchemaColumn[] = useMemo(

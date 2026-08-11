@@ -4,12 +4,8 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  serverId,
-]: [
-  number,
-  string,
-]) => devopnessApi.servers.getServerCommands(serverId)
+const fetcher = ([serverId]: [number, string]) =>
+  devopnessApi.servers.getServerCommands(serverId)
 
 type UseServerCommandsProps = {
   serverId: number | undefined

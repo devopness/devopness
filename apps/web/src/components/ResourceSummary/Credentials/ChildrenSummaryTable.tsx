@@ -146,9 +146,7 @@ function ChildrenSummaryTable({
           linked_at: formatDateTime(resource.updated_at),
         }
       }) ?? [],
-    [
-      data,
-    ]
+    [data]
   )
 
   if (!isLoading && !tableData?.length) {

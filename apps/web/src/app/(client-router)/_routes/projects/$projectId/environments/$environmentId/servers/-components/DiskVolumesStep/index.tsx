@@ -23,9 +23,7 @@ function DiskVolumesStep({
     if (!canKeepPersistentDisks) {
       setValue('deletePersistentDisks', 'yes')
     }
-  }, [
-    canKeepPersistentDisks,
-  ])
+  }, [canKeepPersistentDisks])
 
   return (
     <>

@@ -30,17 +30,12 @@ function ReviewStep({ teamName, roles }: ReviewStepProps) {
 
   const selectedRole = useMemo(
     () => roles.find((role) => role.id === selectedRoleId),
-    [
-      roles,
-      selectedRoleId,
-    ]
+    [roles, selectedRoleId]
   )
 
   const sortedPermissions = useMemo(
     () => (selectedRole?.permissions ?? []).toSorted(),
-    [
-      selectedRole,
-    ]
+    [selectedRole]
   )
 
   if (!formValues.name) {

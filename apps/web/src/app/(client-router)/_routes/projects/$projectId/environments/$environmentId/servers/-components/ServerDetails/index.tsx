@@ -51,19 +51,14 @@ function ServerDetails() {
     }
 
     return server
-  }, [
-    server,
-    parentSubnets,
-  ])
+  }, [server, parentSubnets])
 
   const resourceSupportedOperations = useMemo(
     () =>
       staticResourceData?.supported_operations
         .map(({ operation }) => operation)
         .filter(isDefined) ?? [],
-    [
-      staticResourceData,
-    ]
+    [staticResourceData]
   )
 
   // Redirect self-hosted servers to connect page if not yet processed
@@ -86,13 +81,7 @@ function ServerDetails() {
     navigate({
       to: `/projects/${projectId}/environments/${environmentId}/servers/${serverId}/connect`,
     })
-  }, [
-    server,
-    projectId,
-    environmentId,
-    serverId,
-    navigate,
-  ])
+  }, [server, projectId, environmentId, serverId, navigate])
 
   const formatDetailsToComponent = (
     server: any | undefined

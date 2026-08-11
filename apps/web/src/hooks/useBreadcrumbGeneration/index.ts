@@ -157,10 +157,8 @@ function useBreadcrumbCore({
     environment,
     ownerName: profile?.url_slug,
     isProjectOwner:
-      [
-        'user-team-invitations',
-        'billings',
-      ].includes(resourceTypePlural!) || isProjectOwner,
+      ['user-team-invitations', 'billings'].includes(resourceTypePlural!) ||
+      isProjectOwner,
     pathname: currentPathname,
     navigate,
   })
@@ -302,18 +300,13 @@ function useBreadcrumb() {
     strict: false,
   }) as Params
 
-  const [
-    is503BannerVisible,
-    setIs503BannerVisible,
-  ] = useState(false)
+  const [is503BannerVisible, setIs503BannerVisible] = useState(false)
   useEventListener('@devopness-503-API-Error', () => {
     setIs503BannerVisible(true)
   })
   useEffect(() => {
     setIs503BannerVisible(false)
-  }, [
-    pathname,
-  ])
+  }, [pathname])
 
   const { data: action } = useAction(
     int(params?.actionId),
@@ -492,9 +485,7 @@ function useBreadcrumb() {
             ...result.data.meta.breadcrumbsStyle,
             backgroundColor: getColor('red.50'),
           },
-          breadcrumbs: [
-            ...serviceBreadcrumb,
-          ],
+          breadcrumbs: [...serviceBreadcrumb],
         },
       },
     }

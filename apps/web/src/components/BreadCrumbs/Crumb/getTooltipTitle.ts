@@ -42,12 +42,7 @@ export function getTooltipTitle(
 
   // First breadcrumb
   if (index === 1) {
-    if (
-      [
-        'organizations',
-        'projects',
-      ].includes(label.toLowerCase())
-    ) {
+    if (['organizations', 'projects'].includes(label.toLowerCase())) {
       return `All ${label}`
     }
 

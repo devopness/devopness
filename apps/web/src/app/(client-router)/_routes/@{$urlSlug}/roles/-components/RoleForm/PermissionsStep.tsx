@@ -69,10 +69,9 @@ function PermissionsStep({
   const { permissions: selectedPermissions } =
     useFormValues<PermissionsStepFormData>()
 
-  const [
-    expandedAccordions,
-    setExpandedAccordions,
-  ] = useState<Record<string, boolean>>({})
+  const [expandedAccordions, setExpandedAccordions] = useState<
+    Record<string, boolean>
+  >({})
 
   const handleAccordionChange =
     (resourceType: string) =>
@@ -111,9 +110,7 @@ function PermissionsStep({
         return `Select at least one permission for the ${label.role}`
       },
     })
-  }, [
-    register,
-  ])
+  }, [register])
 
   const handlePermissionChange = (
     isChecked: boolean,
@@ -128,9 +125,7 @@ function PermissionsStep({
       operations: [],
     }
 
-    let nextOperations = [
-      ...currentResource.operations,
-    ]
+    let nextOperations = [...currentResource.operations]
 
     if (isChecked) {
       if (!nextOperations.some((op: any) => op.name === operationName)) {

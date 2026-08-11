@@ -4,12 +4,8 @@ import { useHandleApiMutate } from 'src/services/hooks/handleApiMutate'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  serverId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.servers.getServer(serverId)
+const fetcher = async ([serverId]: [number, string?]) =>
+  devopnessApi.servers.getServer(serverId)
 
 type apiMutateType = ReturnType<typeof useHandleApiMutate>['apiMutate']
 type apiMutateParameters = Parameters<apiMutateType>
@@ -22,16 +18,7 @@ export default function useServer(
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
-  >(
-    serverId
-      ? [
-          serverId,
-          `server/${serverId}`,
-        ]
-      : undefined,
-    fetcher,
-    options
-  )
+  >(serverId ? [serverId, `server/${serverId}`] : undefined, fetcher, options)
 
   const add = async (
     environmentId: number,

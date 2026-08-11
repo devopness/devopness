@@ -564,28 +564,12 @@ const RESOURCE_SCHEMAS = {
  * Resource fields to be rendered on details page not defined in RESOURCE_SCHEMAS
  */
 const RESOURCE_DETAILS_EXTRA_FIELDS = {
-  applications: [
-    'credential',
-    'virtual_hosts',
-    'daemons',
-  ],
-  cronjobs: [
-    'is_auto_generated',
-  ],
-  daemons: [
-    'process_count',
-    'is_auto_generated',
-  ],
-  files: [
-    'value',
-    'description',
-  ],
-  networks: [
-    'credential',
-  ],
-  'network-rules': [
-    'is_auto_generated',
-  ],
+  applications: ['credential', 'virtual_hosts', 'daemons'],
+  cronjobs: ['is_auto_generated'],
+  daemons: ['process_count', 'is_auto_generated'],
+  files: ['value', 'description'],
+  networks: ['credential'],
+  'network-rules': ['is_auto_generated'],
   servers: [
     'credential',
     'server_instance_type',
@@ -594,20 +578,10 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
     'max_parallel_actions',
     'status',
   ],
-  services: [
-    'description',
-    'is_auto_generated',
-  ],
-  subnets: [
-    'credential',
-  ],
-  variables: [
-    'variable_hidden',
-    'description',
-  ],
-  'virtual-hosts': [
-    'application',
-  ],
+  services: ['description', 'is_auto_generated'],
+  subnets: ['credential'],
+  variables: ['variable_hidden', 'description'],
+  'virtual-hosts': ['application'],
 } as const satisfies {
   [label in SchemaSupportedResourceTypes]?: (keyof typeof resourceDataToDetails)[]
 }
@@ -618,13 +592,7 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
  * Merges RESOURCE_SCHEMAS & RESOURCE_DETAILS_EXTRA_FIELDS
  */
 const RESOURCE_FIELDS = Object.entries(RESOURCE_SCHEMAS).reduce(
-  (
-    resourceDetailsSection,
-    [
-      resourceTypePlural,
-      fields,
-    ]
-  ) => ({
+  (resourceDetailsSection, [resourceTypePlural, fields]) => ({
     ...resourceDetailsSection,
     [resourceTypePlural]: [
       ...fields

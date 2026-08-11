@@ -124,26 +124,20 @@ function EditStep({ server, projectId, environmentId }: EditStepProps) {
       })),
       ADD_NEW_CREDENTIAL,
     ],
-    [
-      credentials,
-    ]
+    [credentials]
   )
 
   const isServerSelfHosted =
     credentialProvider?.value === SdkModels.StaticCloudProviderCode.SelfHosted
 
   const formValues = useFormValues<EditStepFormData>()
-  const credentialProviderOptions = [
-    credentialProvider,
-  ]
+  const credentialProviderOptions = [credentialProvider]
     .filter(isDefined)
     .map((provider) => ({ ...provider, checked: true }))
 
   useEffect(() => {
     register('credential_provider')
-  }, [
-    register,
-  ])
+  }, [register])
 
   useEffect(() => {
     if (
@@ -152,11 +146,7 @@ function EditStep({ server, projectId, environmentId }: EditStepProps) {
     ) {
       setValue('credential_provider', credentialProvider)
     }
-  }, [
-    credentialProvider,
-    formValues.credential_provider?.value,
-    setValue,
-  ])
+  }, [credentialProvider, formValues.credential_provider?.value, setValue])
 
   if (credential_id?.value === 'add-credential') {
     return (
@@ -325,10 +315,8 @@ function EditServerForm({
 }: EditServerFormProps) {
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const pathToRedirect = `/projects/${projectId}/environments/${environmentId}/servers/${serverId}`
 
@@ -411,11 +399,7 @@ function EditServerForm({
           environmentId={environmentId}
         />
       ),
-      validateFields: [
-        'ip_address',
-        'ssh_port',
-        'max_parallel_actions',
-      ],
+      validateFields: ['ip_address', 'ssh_port', 'max_parallel_actions'],
     },
   ]
 

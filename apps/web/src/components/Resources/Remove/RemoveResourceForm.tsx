@@ -332,10 +332,9 @@ function RemoveResourceForm<TResourceData = unknown>({
     mode: 'onSubmit',
   })
   const { triggerNotification } = useNotifications()
-  const [
-    error,
-    setError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [error, setError] = useState<SdkExceptions.ErrorResponseData | null>(
+    null
+  )
 
   const resourceTypePlural = collection
   const resolvedResourceId = collectionId
@@ -592,10 +591,7 @@ function RemoveResourceForm<TResourceData = unknown>({
           isDeleteOperation={isDeleteOperation}
         />
       ),
-      validateFields: [
-        confirmationFieldName,
-        confirmCheckboxInputKey,
-      ],
+      validateFields: [confirmationFieldName, confirmCheckboxInputKey],
     },
   ]
 

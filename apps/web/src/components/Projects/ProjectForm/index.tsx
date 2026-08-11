@@ -23,10 +23,8 @@ interface ProjectFormProps {
 function ProjectForm({ urlSlug }: ProjectFormProps) {
   const navigate = useNavigate()
   const { triggerNotification } = useNotifications()
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<ProjectFormData>({
     mode: 'onChange',
@@ -85,9 +83,7 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
     {
       label: 'Project',
       component: <FormStep />,
-      validateFields: [
-        'name',
-      ],
+      validateFields: ['name'],
     },
   ]
 

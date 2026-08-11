@@ -5,35 +5,16 @@ import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  teamId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.teams.getTeam(teamId)
+const fetcher = async ([teamId]: [number, string?]) =>
+  devopnessApi.teams.getTeam(teamId)
 
 export const useTeam = (teamId?: number, options: SWRConfiguration = {}) => {
-  const [
-    isRemoving,
-    setIsRemoving,
-  ] = useState(false)
-  const [
-    isUpdating,
-    setIsUpdating,
-  ] = useState(false)
+  const [isRemoving, setIsRemoving] = useState(false)
+  const [isUpdating, setIsUpdating] = useState(false)
   const { notifyError } = useNotifications()
   const { data, error, isValidating, mutate } = useSWR<
     ApiResponse<SdkModels.Team>
-  >(
-    teamId
-      ? [
-          teamId,
-          `teams/${teamId}`,
-        ]
-      : undefined,
-    fetcher,
-    options
-  )
+  >(teamId ? [teamId, `teams/${teamId}`] : undefined, fetcher, options)
 
   const remove = async (
     teamId: number,

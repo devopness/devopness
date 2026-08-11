@@ -62,9 +62,7 @@ export const Route = createFileRoute(
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Remove Credential - Devopness' },
-    ],
+    meta: [{ title: 'Remove Credential - Devopness' }],
   }),
   params: {
     parse: parseParams,

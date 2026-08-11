@@ -25,13 +25,9 @@ const fetcher = async ([
 ]: [
   string,
   Singularize<ActionResourceTypePlural>,
-  (
-    number | undefined
-  ),
+  number | undefined,
   number,
-  (
-    number | undefined
-  ),
+  number | undefined,
   boolean,
 ]) => {
   if (resourceType === 'pipeline' && resourceId)
@@ -88,10 +84,9 @@ const useActionsByResourceType = ({
   const resourceType =
     isResourceTypePlural(resourceTypePlural) ||
     (
-      [
-        'pipelines',
-        'environments',
-      ] as unknown as TypeGuardReadonlyArray<'pipelines' | 'environments'>
+      ['pipelines', 'environments'] as unknown as TypeGuardReadonlyArray<
+        'pipelines' | 'environments'
+      >
     ).includes(resourceTypePlural)
       ? formatTextToSingular(resourceTypePlural)
       : undefined

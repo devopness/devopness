@@ -60,12 +60,6 @@ Default.args = {
 
 Default.parameters = {
   controls: {
-    include: [
-      'hasError',
-      'error',
-      'readOnly',
-      'placeholder',
-      'noResize',
-    ],
+    include: ['hasError', 'error', 'readOnly', 'placeholder', 'noResize'],
   },
 }

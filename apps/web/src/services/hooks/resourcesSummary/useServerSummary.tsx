@@ -88,13 +88,7 @@ export function useServerSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-    projectId,
-    environmentId,
-    actionsMetadata,
-  ])
+  }, [rawData, pathname, projectId, environmentId, actionsMetadata])
 
   const navigateCallback: ResourceSummaryTableProps['navigateCallback'] = (
     action,

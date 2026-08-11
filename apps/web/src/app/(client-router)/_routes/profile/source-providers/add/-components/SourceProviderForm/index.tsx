@@ -92,18 +92,9 @@ function SourceProviderForm() {
   const navigate = useNavigate()
   const query = new URLSearchParams(window.location.search)
 
-  const [
-    error,
-    setError,
-  ] = useState<CallbackError>(null)
-  const [
-    errorDetail,
-    setErrorDetail,
-  ] = useState<string | undefined>(undefined)
-  const [
-    state,
-    setState,
-  ] = useState<OAuthCallbackState | null>(null)
+  const [error, setError] = useState<CallbackError>(null)
+  const [errorDetail, setErrorDetail] = useState<string | undefined>(undefined)
+  const [state, setState] = useState<OAuthCallbackState | null>(null)
 
   // React strict mode (development only) intentionally double-invokes useEffect.
   // Use ref to prevent processing OAuth callback twice, which would create duplicate credentials.
@@ -123,10 +114,8 @@ function SourceProviderForm() {
       : Object.entries(value as Record<string, string[]>)
     )
       .map(
-        ([
-          key,
-          errors,
-        ]) => `${key}: ${Array.isArray(errors) ? errors.join(', ') : errors}`
+        ([key, errors]) =>
+          `${key}: ${Array.isArray(errors) ? errors.join(', ') : errors}`
       )
       .join('')
 

@@ -47,15 +47,11 @@ function DetailsStep({
 
   const isEditMode = mode === 'edit'
 
-  const [
-    isRoleEditReadOnly,
-    setIsRoleEditReadOnly,
-  ] = useState(!shouldEnableRoleEdit)
+  const [isRoleEditReadOnly, setIsRoleEditReadOnly] =
+    useState(!shouldEnableRoleEdit)
 
-  const [
-    showRoleEditWarningMessage,
-    setShowRoleEditWarningMessage,
-  ] = useState(false)
+  const [showRoleEditWarningMessage, setShowRoleEditWarningMessage] =
+    useState(false)
 
   // Handle "Add role" option selected
   if (formValues.role?.value === 'add-new-role') {

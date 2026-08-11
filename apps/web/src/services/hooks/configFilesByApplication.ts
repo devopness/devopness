@@ -2,11 +2,7 @@ import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  _key,
-  applicationId,
-  currentPage,
-]: [
+const fetcher = async ([_key, applicationId, currentPage]: [
   string,
   number,
   number,

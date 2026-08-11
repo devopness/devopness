@@ -10,14 +10,7 @@ const fetcher = ([
   includeDefaultNetwork,
   providerName,
   regionName,
-]: [
-  number,
-  number?,
-  number?,
-  boolean?,
-  string?,
-  string?,
-]) =>
+]: [number, number?, number?, boolean?, string?, string?]) =>
   devopnessApi.networks.listEnvironmentNetworks(
     environmentId,
     page,

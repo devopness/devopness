@@ -125,10 +125,7 @@ function useUserPermissions(
   ) => {
     const splittedPermission = permission.split(':')
     if (splittedPermission.length < 2) return undefined
-    const [
-      resource,
-      operation,
-    ] = splittedPermission
+    const [resource, operation] = splittedPermission
     return `${operation} ${resource}`
   }
 

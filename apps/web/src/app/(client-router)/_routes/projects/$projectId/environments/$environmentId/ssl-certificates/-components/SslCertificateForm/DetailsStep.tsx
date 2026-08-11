@@ -41,10 +41,7 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
   const virtualHostId = int(
     new URL(window.location.href).searchParams.get('virtual-host-id')
   )
-  const [
-    isVirtualHostReadOnly,
-    setIsVirtualHostReadOnly,
-  ] = useState(false)
+  const [isVirtualHostReadOnly, setIsVirtualHostReadOnly] = useState(false)
 
   const { data, isLoading: isLoadingVirtualHosts } = useVirtualHosts({
     environmentId,
@@ -71,9 +68,7 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
       })),
       ADD_NEW_VIRTUAL_HOST,
     ],
-    [
-      data,
-    ]
+    [data]
   )
 
   const formValues = useFormValues<DetailsStepFormData>()

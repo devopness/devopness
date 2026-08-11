@@ -5,11 +5,8 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  actionId,
-]: [
-  number,
-]) => devopnessApi.actions.getAction(actionId)
+const fetcher = ([actionId]: [number]) =>
+  devopnessApi.actions.getAction(actionId)
 
 function useAction(
   actionId: number | null | undefined,
@@ -21,13 +18,7 @@ function useAction(
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
-  >(
-    handleFetchSWR(isDefined(actionId), [
-      actionId,
-    ]),
-    fetcher,
-    options
-  )
+  >(handleFetchSWR(isDefined(actionId), [actionId]), fetcher, options)
 
   const retryAction = async (
     action: {

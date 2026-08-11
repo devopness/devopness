@@ -55,11 +55,7 @@ function EnvironmentUnarchiveForm() {
         }),
         type: serverTypeHumanReadable,
       })),
-    [
-      environmentPathname,
-      servers,
-      serverTypeHumanReadable,
-    ]
+    [environmentPathname, servers, serverTypeHumanReadable]
   )
   const environmentServersTable = shouldShowLinkedResourcesTable ? (
     <ResourceSummaryTable

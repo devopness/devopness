@@ -57,9 +57,7 @@ function useProjectTeamMemberships(props?: UseProjectTeamMembershipsProps) {
       )
     },
 
-    [
-      mutate,
-    ]
+    [mutate]
   )
 
   return {

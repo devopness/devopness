@@ -39,10 +39,9 @@ function DaemonForm({
   const applicationId = int(urlSearchParams.get('application-id'))
 
   const navigate = useNavigate()
-  const [
-    errors,
-    setErrors,
-  ] = useState<SdkExceptions.ErrorResponseData | undefined>(undefined)
+  const [errors, setErrors] = useState<
+    SdkExceptions.ErrorResponseData | undefined
+  >(undefined)
   const { triggerNotification } = useNotifications()
   const useFormMethods = useForm<DaemonFormData>({
     mode: 'onBlur',
@@ -173,12 +172,7 @@ function DaemonForm({
           project={project}
         />
       ),
-      validateFields: [
-        'name',
-        'command',
-        'run_as_user',
-        'process_count',
-      ],
+      validateFields: ['name', 'command', 'run_as_user', 'process_count'],
     },
     {
       label: 'Working Directory',
@@ -189,9 +183,7 @@ function DaemonForm({
           environmentId={environmentId}
         />
       ),
-      validateFields: [
-        'working_directory',
-      ],
+      validateFields: ['working_directory'],
     },
     {
       label: 'Review',

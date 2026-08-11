@@ -60,20 +60,15 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
     isMutating,
   } = useRole(isEditRoute && !isLoadingPermissions ? roleId : undefined)
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   // Populate form with role permissions data when editing
   useEffect(() => {
     if (isDefined(role) && isEmpty(useFormMethods.getValues().permissions)) {
       const permissions = role.permissions.reduce(
         (permissionsPerResourceType, permission) => {
-          const [
-            resourceType,
-            operation,
-          ] = permission.split(':')
+          const [resourceType, operation] = permission.split(':')
 
           return {
             ...permissionsPerResourceType,
@@ -126,11 +121,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
 
       useFormMethods.setValue('permissions', permissionsAsFormValue)
     }
-  }, [
-    role,
-    staticPermissions,
-    useFormMethods,
-  ])
+  }, [role, staticPermissions, useFormMethods])
 
   const isLoading = isLoadingPermissions || (isEditRoute && isLoadingRole)
   const isRolePredefined = isDefined(role) && role.is_predefined
@@ -236,10 +227,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
           mode={mode}
         />
       ),
-      validateFields: [
-        'name',
-        'description',
-      ],
+      validateFields: ['name', 'description'],
     },
     {
       label: 'Permissions',
@@ -249,9 +237,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
           permissions={staticPermissions}
         />
       ),
-      validateFields: [
-        'permissions',
-      ],
+      validateFields: ['permissions'],
     },
     {
       label: 'Review',
@@ -292,10 +278,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
     if (!validationResult.isValid) {
       // Set specific errors for each resource type
       Object.entries(validationResult.errorsByResourceType).forEach(
-        ([
-          resourceType,
-          resourceErrors,
-        ]) => {
+        ([resourceType, resourceErrors]) => {
           setNestedPermissionError(
             useFormMethods.setError,
             resourceType,

@@ -26,9 +26,7 @@ export const Route = createFileRoute(
     )
   },
   head: () => ({
-    meta: [
-      { title: 'Edit Application - Devopness' },
-    ],
+    meta: [{ title: 'Edit Application - Devopness' }],
   }),
   params: { parse: parseParams },
 })

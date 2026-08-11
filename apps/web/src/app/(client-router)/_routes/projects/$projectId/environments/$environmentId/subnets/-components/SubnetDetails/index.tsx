@@ -49,19 +49,14 @@ function SubnetDetails() {
     }
 
     return subnet
-  }, [
-    subnet,
-    parentNetworks,
-  ])
+  }, [subnet, parentNetworks])
 
   const resourceSupportedOperations = useMemo(
     () =>
       staticResourceData?.supported_operations
         .map(({ operation }) => operation)
         .filter(isDefined) ?? [],
-    [
-      staticResourceData,
-    ]
+    [staticResourceData]
   )
 
   const formatDetailsToComponent = (

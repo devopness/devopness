@@ -16,10 +16,7 @@ interface EditProjectsProps {
 
 function EditProjects({ projectId }: EditProjectsProps) {
   const navigate = useNavigate()
-  const [
-    formError,
-    setFormError,
-  ] = useState<null | {
+  const [formError, setFormError] = useState<null | {
     field: string
     apiMessage: string
   }>(null)
@@ -69,9 +66,7 @@ function EditProjects({ projectId }: EditProjectsProps) {
     if (project) {
       setValue('name', project?.name)
     }
-  }, [
-    project,
-  ])
+  }, [project])
 
   return (
     <Container>

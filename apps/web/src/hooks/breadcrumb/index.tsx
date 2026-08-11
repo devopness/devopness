@@ -414,10 +414,7 @@ function getSharedBreadcrumbs({
         }
       : undefined
 
-  return [
-    projectBreadcrumb,
-    environmentBreadcrumb,
-  ].filter(isDefined)
+  return [projectBreadcrumb, environmentBreadcrumb].filter(isDefined)
 }
 
 function isProjectDepthRoute(pathname: string) {
@@ -458,10 +455,7 @@ function getStaticData({
   })
   const sharedBreadcrumbs = isProjectDepthRoute(pathname ?? '')
     ? projectDepthBreadcrumbs
-    : [
-        profileBreadcrumb,
-        ...projectDepthBreadcrumbs,
-      ]
+    : [profileBreadcrumb, ...projectDepthBreadcrumbs]
 
   const organizationBreadcrumb: BreadCrumbOption[] = [
     {
@@ -581,10 +575,7 @@ function getVariableIdFromParams({
 }) {
   if (!isDefined(params)) return undefined
 
-  const VARIABLE_RESOURCE_TYPES = [
-    'variables',
-    'files',
-  ]
+  const VARIABLE_RESOURCE_TYPES = ['variables', 'files']
 
   const resourceType = params.resourceType as ResourceTypePlural | undefined
   if (isDefined(resourceType) && VARIABLE_RESOURCE_TYPES.includes(resourceType))

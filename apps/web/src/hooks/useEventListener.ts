@@ -69,9 +69,7 @@ function useEventListener<
 
   useEffect(() => {
     savedHandler.current = handler
-  }, [
-    handler,
-  ])
+  }, [handler])
 
   useEffect(() => {
     /**
@@ -98,10 +96,7 @@ function useEventListener<
         options
       )
     }
-  }, [
-    eventName,
-    options,
-  ])
+  }, [eventName, options])
 
   /**
    * `document.dispatchEvent` with added types

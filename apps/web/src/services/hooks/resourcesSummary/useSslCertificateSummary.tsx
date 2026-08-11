@@ -102,10 +102,7 @@ export function useSslCertificateSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-  ])
+  }, [rawData, pathname])
 
   return {
     data,

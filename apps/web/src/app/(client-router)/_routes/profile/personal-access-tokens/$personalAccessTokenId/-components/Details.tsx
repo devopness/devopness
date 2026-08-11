@@ -78,9 +78,7 @@ function TokenDetails() {
     }
 
     return sections
-  }, [
-    token,
-  ])
+  }, [token])
 
   if (isLoading) {
     return <Loading />

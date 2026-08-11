@@ -74,10 +74,7 @@ function TeamDetailsEnvironmentsSummary({
           role: formattedRole,
         }
       }),
-    [
-      urlSlug,
-      memberships,
-    ]
+    [urlSlug, memberships]
   )
 
   const environmentsSchema: TableSchemaColumn[] = useMemo(

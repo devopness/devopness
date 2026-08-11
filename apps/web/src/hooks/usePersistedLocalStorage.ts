@@ -7,10 +7,7 @@ function usePersistedLocalStorage<T>(
   key: string,
   initialValue: T
 ): Response<T> {
-  const [
-    state,
-    setState,
-  ] = useState(() => {
+  const [state, setState] = useState(() => {
     const storageValue = localStorage.getItem(key)
 
     if (storageValue) {
@@ -21,15 +18,9 @@ function usePersistedLocalStorage<T>(
 
   useEffect(() => {
     localStorage.setItem(key, JSON.stringify(state))
-  }, [
-    key,
-    state,
-  ])
+  }, [key, state])
 
-  return [
-    state,
-    setState,
-  ]
+  return [state, setState]
 }
 
 export default usePersistedLocalStorage

@@ -6,12 +6,8 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  subnetId,
-]: [
-  number,
-  string,
-]) => devopnessApi.subnets.getSubnet(subnetId)
+const fetcher = ([subnetId]: [number, string]) =>
+  devopnessApi.subnets.getSubnet(subnetId)
 
 function useSubnet(
   subnetId: number | null | undefined,
@@ -25,10 +21,7 @@ function useSubnet(
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(subnetId), [
-      subnetId,
-      `/subnetId/${subnetId}`,
-    ]),
+    handleFetchSWR(isDefined(subnetId), [subnetId, `/subnetId/${subnetId}`]),
     fetcher,
     options
   )

@@ -46,10 +46,7 @@ function InvitationNotificationItem({
 }: InvitationNotificationItemProps) {
   const navigate = useNavigate()
   const { notifySuccess, notifyError } = useNotifications()
-  const [
-    isMutating,
-    setIsMutating,
-  ] = useState(false)
+  const [isMutating, setIsMutating] = useState(false)
 
   const teamName = invitation.team?.name ?? 'a team'
   const invitedBy = invitation.created_by_user?.name

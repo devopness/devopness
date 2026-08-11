@@ -34,9 +34,7 @@ export const useProjectBreadcrumb = () => {
     if (currentOptions) {
       setBreadcrumb({ ...currentOptions, path: location.pathname })
     }
-  }, [
-    location,
-  ])
+  }, [location])
 }
 ```
 
@@ -107,9 +105,7 @@ export const useDeploymentBreadcrumb = () => {
         setBreadcrumb({ ...currentOptions, path: location.pathname })
       }
     }
-  }, [
-    profile,
-  ])
+  }, [profile])
   return null
 }
 ```

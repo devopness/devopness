@@ -10,10 +10,7 @@ export default {
   component: ReviewBoxComponent,
   argTypes: {
     type: {
-      options: [
-        'default',
-        'warning',
-      ],
+      options: ['default', 'warning'],
       control: {
         type: 'radio',
       },

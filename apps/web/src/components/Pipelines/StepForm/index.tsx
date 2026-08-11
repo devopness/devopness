@@ -34,10 +34,9 @@ function PipelineStepForm({
   const useFormMethods = useForm<MutatePipelineStepFormData>({
     mode: 'onBlur',
   })
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | null | undefined
+  >(null)
 
   const isEditRoute = mode === 'edit'
 
@@ -75,10 +74,7 @@ function PipelineStepForm({
     {
       label: 'Details',
       component: <DetailsStep pipelineStep={pipelineStep} />,
-      validateFields: [
-        'name',
-        'command',
-      ],
+      validateFields: ['name', 'command'],
     },
   ]
 

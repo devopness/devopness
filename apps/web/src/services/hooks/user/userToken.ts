@@ -7,11 +7,8 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from '../handleApiMutate'
 
-const fetcher = ([
-  tokenId,
-]: [
-  string,
-]) => devopnessApi.apiTokens.getUserPersonalAccessToken(tokenId)
+const fetcher = ([tokenId]: [string]) =>
+  devopnessApi.apiTokens.getUserPersonalAccessToken(tokenId)
 
 /**
  * Hook for operations on a single user Personal Access Token.

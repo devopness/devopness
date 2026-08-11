@@ -68,10 +68,9 @@ function UnlinkForm({
     ? `${environmentBasePath}/${childResourceTypePlural}/${childResourceId}#${resourceTypePlural ?? 'details'}`
     : environmentBasePath
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null | undefined>(null)
+  const [formError, setFormError] = useState<
+    SdkExceptions.ErrorResponseData | null | undefined
+  >(null)
   const useFormMethods = useForm<UnlinkResourceFormData>({
     mode: 'onBlur',
   })

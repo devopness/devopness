@@ -8,13 +8,8 @@ import useSWR from 'swr'
 
 import { useVariables } from './variableList'
 
-const fetcher = ([
-  _key,
-  variableId,
-]: [
-  string,
-  number,
-]) => devopnessApi.variables.getVariable(variableId)
+const fetcher = ([_key, variableId]: [string, number]) =>
+  devopnessApi.variables.getVariable(variableId)
 
 type UseVariableProps = {
   variableId?: number

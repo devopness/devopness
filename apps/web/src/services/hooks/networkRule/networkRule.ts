@@ -5,28 +5,18 @@ import devopnessApi from 'src/services/devopness/api'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = async ([
-  networkRuleId,
-]: [
-  number,
-  string?,
-]) => devopnessApi.networkRules.getNetworkRule(networkRuleId)
+const fetcher = async ([networkRuleId]: [number, string?]) =>
+  devopnessApi.networkRules.getNetworkRule(networkRuleId)
 
 export const useNetworkRule = (
   networkRuleId: number,
   options: SWRConfiguration = {}
 ) => {
-  const [
-    isRemoving,
-    setIsRemoving,
-  ] = useState(false)
+  const [isRemoving, setIsRemoving] = useState(false)
   const { notifyError } = useNotifications()
   const { data, error } = useSWR<ApiResponse<SdkModels.NetworkRule>>(
     networkRuleId
-      ? [
-          networkRuleId,
-          `network-rules/${networkRuleId}`,
-        ]
+      ? [networkRuleId, `network-rules/${networkRuleId}`]
       : undefined,
     fetcher,
     options

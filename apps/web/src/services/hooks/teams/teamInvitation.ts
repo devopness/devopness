@@ -24,10 +24,7 @@ function useTeamInvitation({
 
   const teamInvitation = useMemo(
     () => data.find(({ id }) => id === teamInvitationId),
-    [
-      data,
-      teamInvitationId,
-    ]
+    [data, teamInvitationId]
   )
 
   const remove = async (

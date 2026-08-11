@@ -25,10 +25,8 @@ function TeamInvitationForm({ urlSlug, teamId }: TeamInvitationFormProps) {
 
   const { notifySuccess } = useNotifications()
 
-  const [
-    formError,
-    setFormError,
-  ] = useState<SdkExceptions.ErrorResponseData | null>(null)
+  const [formError, setFormError] =
+    useState<SdkExceptions.ErrorResponseData | null>(null)
 
   const useFormMethods = useForm<TeamInvitationFormData>({
     mode: 'onChange',
@@ -86,9 +84,7 @@ function TeamInvitationForm({ urlSlug, teamId }: TeamInvitationFormProps) {
     {
       label: 'Invitation',
       component: <DetailsStep />,
-      validateFields: [
-        'type',
-      ],
+      validateFields: ['type'],
     },
   ]
 

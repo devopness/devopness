@@ -270,10 +270,7 @@ function BannerNotFoundContent() {
  * @see {<BannerNotFoundContent /> @ src/router/templates/BannerNotFound/index.tsx}
  */
 function BannerNotFound({ children }: React.PropsWithChildren) {
-  const [
-    isBannerVisible,
-    setIsBannerVisible,
-  ] = useState(false)
+  const [isBannerVisible, setIsBannerVisible] = useState(false)
 
   // Make banner visible when an event is triggered with API returning a 404
   useEventListener('@devopness-404-API-Error', () => {
@@ -285,9 +282,7 @@ function BannerNotFound({ children }: React.PropsWithChildren) {
   // Clear sticky banner state whenever route changes (pathname changes)
   useEffect(() => {
     setIsBannerVisible(false)
-  }, [
-    pathname,
-  ])
+  }, [pathname])
 
   if (!isBannerVisible) {
     return children

@@ -7,12 +7,8 @@ import useSWR from 'swr'
 
 import { useHandleApiMutate } from './handleApiMutate'
 
-const fetcher = ([
-  sshKeyId,
-]: [
-  number,
-  string,
-]) => devopnessApi.sshKeys.getSshKey(sshKeyId)
+const fetcher = ([sshKeyId]: [number, string]) =>
+  devopnessApi.sshKeys.getSshKey(sshKeyId)
 
 function useSshKey(
   sshKeyId?: number,
@@ -23,10 +19,7 @@ function useSshKey(
     Awaited<ReturnType<typeof fetcher>>,
     SdkExceptions.ErrorResponseData
   >(
-    handleFetchSWR(isDefined(sshKeyId), [
-      sshKeyId,
-      `ssh-keys/${sshKeyId}`,
-    ]),
+    handleFetchSWR(isDefined(sshKeyId), [sshKeyId, `ssh-keys/${sshKeyId}`]),
     fetcher,
     options
   )

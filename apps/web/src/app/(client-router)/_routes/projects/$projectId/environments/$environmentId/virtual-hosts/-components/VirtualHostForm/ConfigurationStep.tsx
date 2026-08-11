@@ -53,15 +53,11 @@ function ConfigurationStep({
   const applicationId = int(
     new URL(location.href).searchParams.get('application-id')
   )
-  const [
-    isApplicationReadOnly,
-    setIsApplicationReadOnly,
-  ] = useState(false)
+  const [isApplicationReadOnly, setIsApplicationReadOnly] = useState(false)
 
-  const [
-    isApplicationEditReadOnly,
-    setIsApplicationEditReadOnly,
-  ] = useState(isDefined(virtualHost))
+  const [isApplicationEditReadOnly, setIsApplicationEditReadOnly] = useState(
+    isDefined(virtualHost)
+  )
 
   const [
     showApplicationEditWarningMessage,
@@ -95,9 +91,7 @@ function ConfigurationStep({
       })),
       ADD_NEW_APPLICATION,
     ],
-    [
-      data,
-    ]
+    [data]
   )
 
   const formValues = useFormValues<ConfigurationStepFormData>()

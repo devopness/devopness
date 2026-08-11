@@ -163,15 +163,11 @@ function SelectCustom({
     if (!isDefined(option)) return
 
     const value = getValues()[restProps.name]
-    if (Boolean(value)) return
+    if (value) return
 
     clearErrors(restProps.name)
     setValue(restProps.name, option)
-  }, [
-    restProps.name,
-    shouldGetFirstOption,
-    options,
-  ])
+  }, [restProps.name, shouldGetFirstOption, options])
 
   return (
     <Container>

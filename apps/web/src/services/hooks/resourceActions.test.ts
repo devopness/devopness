@@ -42,17 +42,13 @@ describe('useResourceActions', () => {
 
     await result.current.create({
       operation: 'deploy',
-      servers: [
-        2443,
-      ],
+      servers: [2443],
       trigger_comment: 'Deploying daemon with comment',
     })
 
     expect(devopnessApiMock.daemons.deployDaemon).toHaveBeenCalledWith(1812, {
       environment_id: 2,
-      servers: [
-        2443,
-      ],
+      servers: [2443],
       trigger_comment: 'Deploying daemon with comment',
     })
   })

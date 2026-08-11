@@ -88,13 +88,7 @@ export function useApplicationSummary({
         detailsPageUrl,
       }
     })
-  }, [
-    rawData,
-    pathname,
-    projectId,
-    environmentId,
-    navigate,
-  ])
+  }, [rawData, pathname, projectId, environmentId, navigate])
 
   const navigateCallback: ResourceSummaryTableProps['navigateCallback'] = (
     action,

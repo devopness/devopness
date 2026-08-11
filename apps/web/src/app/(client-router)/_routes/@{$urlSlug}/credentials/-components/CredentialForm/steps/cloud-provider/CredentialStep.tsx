@@ -127,10 +127,8 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       }
     : providerDataFromForm
 
-  const [
-    showSettingsEditWarningMessage,
-    setShowSettingsEditWarningMessage,
-  ] = useState(false)
+  const [showSettingsEditWarningMessage, setShowSettingsEditWarningMessage] =
+    useState(false)
 
   /**
    * Default name for new credentials using the format:
@@ -147,9 +145,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
       .replace(':', '-')
     const providerName = provider?.value || 'csp'
     return `${providerName}-${timestamp}`
-  }, [
-    provider,
-  ])
+  }, [provider])
 
   return (
     <>

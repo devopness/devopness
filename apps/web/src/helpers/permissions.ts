@@ -69,10 +69,7 @@ export function parsePermissionKey(key: string): {
     )
   }
 
-  const [
-    resourceType,
-    operation,
-  ] = parts
+  const [resourceType, operation] = parts
 
   if (!resourceType || !operation) {
     throw new Error(
@@ -115,10 +112,7 @@ function buildPermissionSet(
   const permissionSet = new Set<string>()
 
   Object.entries(selectedPermissions).forEach(
-    ([
-      resourceType,
-      { operations },
-    ]) => {
+    ([resourceType, { operations }]) => {
       operations.forEach(({ name }) => {
         permissionSet.add(buildPermissionKey(resourceType, name))
       })

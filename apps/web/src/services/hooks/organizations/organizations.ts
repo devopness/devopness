@@ -4,14 +4,8 @@ import { handleFetchSWR } from 'src/utils/handleFetchSWR'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-const fetcher = ([
-  page,
-  perPage,
-]: [
-  number?,
-  number?,
-  string?,
-]) => devopnessApi.organizations.listOrganizations(page, perPage)
+const fetcher = ([page, perPage]: [number?, number?, string?]) =>
+  devopnessApi.organizations.listOrganizations(page, perPage)
 
 type UseOrganizationsProps = {
   page?: number | null
