@@ -15,8 +15,7 @@ bun run test             # Run all tests
 bun run test <path>      # Run specific test
 
 # Code quality
-bun run lint             # ESLint + Prettier + TypeScript
-bun run lint:fix         # Auto-fix lint issues
+bun run lint:fix         # ESLint + Prettier + TypeScript, with auto-fixes
 
 # Routing
 bun run tan:generate-routes  # Regenerate route tree (after creating/deleting route files)
@@ -253,6 +252,7 @@ When requested:
 - Commits: Conventional Commits (`feat:`, `fix:`, `refactor:`, `chore:`, etc.)
 - Main branch: `main`, staging: `devel`
 - Avoid `--amend`, PRs squash on merge
+- Do not rewrite shared branch history with `rebase`, `reset --hard`, `commit --amend`, or `push --force` unless the user explicitly asks for it and accepts the history rewrite
 
 ## Pull Requests
 

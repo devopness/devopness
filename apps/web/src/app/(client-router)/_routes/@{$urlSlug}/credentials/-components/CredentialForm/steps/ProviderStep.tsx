@@ -21,9 +21,9 @@ type ProviderStepProps = {
   credential: ReturnType<typeof useCredential>['data']
   providers: Array<
     Unwrap<
-      React.ComponentPropsWithoutRef<
-        typeof RadioSelectCards
-      >['data'][number] & {
+      NonNullable<
+        React.ComponentPropsWithoutRef<typeof RadioSelectCards>['data']
+      >[number] & {
         value: ProviderStepFormData['provider']['value']
         credential_type: ProviderStepFormData['provider_type']
       }

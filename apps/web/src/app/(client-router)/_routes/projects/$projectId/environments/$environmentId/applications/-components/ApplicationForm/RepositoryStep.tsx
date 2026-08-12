@@ -323,6 +323,10 @@ function RepositoryStep({
           }
           name="credential_provider"
           error={formState.errors?.credential_provider}
+          style={{
+            gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
+            flex: 1,
+          }}
           inputProps={{
             onChange: ({ target }) => {
               const selectedCredentialType = sourceProviderOptions.find(
@@ -342,9 +346,6 @@ function RepositoryStep({
               trigger('credential_provider')
             },
             disabled: isSourceProviderFieldReadOnly || undefined,
-          }}
-          style={{
-            flex: 1,
           }}
         />
         <ConditionalComponent condition={isDefined(application)}>

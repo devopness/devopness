@@ -8,6 +8,7 @@ import {
   TimerCounter,
   Tooltip,
   ViewDetailsContent,
+  ActionsContainer,
 } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import type { CellProps, Column } from 'react-table'
@@ -20,7 +21,6 @@ import { getColor } from 'src/helpers/theme'
 import useBreadcrumbState from 'src/hooks/breadcrumb/useBreadcrumbState'
 import usePagination from 'src/hooks/usePagination'
 import { useActionsByResourceType } from 'src/services/hooks/actionsByResource'
-import { ActionsContainer } from 'src/utils/ActionsContainerUtils'
 import int from 'src/utils/int'
 import { formatDateTime, formatDurationTime } from 'src/utils/timeFormatters'
 

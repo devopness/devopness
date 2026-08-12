@@ -33,7 +33,8 @@ const MCP_URL =
   import.meta.env.VITE_DEVOPNESS_URL_MCP ?? 'https://www.devopness.com/mcp/'
 const DISCORD_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_DISCORD
 const GITHUB_URL = import.meta.env.VITE_DEVOPNESS_URL_COMMUNITY_SUPPORT
-const DEVOPNESS_API_URL = import.meta.env.VITE_DEVOPNESS_URL_API
+const DEVOPNESS_API_URL =
+  import.meta.env.VITE_DEVOPNESS_URL_API ?? 'https://dev-api.devopness.com'
 const HEALTH_CHECK_URL = `${DEVOPNESS_API_URL.replace(/\/$/, '')}/static/resource-types`
 
 type RetryState = 'idle' | 'checking' | 'restored' | 'still-down'

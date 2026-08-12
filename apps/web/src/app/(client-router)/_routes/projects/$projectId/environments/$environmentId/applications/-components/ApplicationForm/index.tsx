@@ -15,10 +15,12 @@ import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
+import { ApplicationSetupStep } from './ApplicationSetupStep'
 import type { BuildAndDeployFormData } from './BuildAndDeployStep'
 import { BuildAndDeployStep } from './BuildAndDeployStep'
 import type { RepositoryStepFormData } from './RepositoryStep'
 import { RepositoryStep } from './RepositoryStep'
+import { parseStackSelectionValue } from './stackSelection'
 import type { StackStepFormData } from './StackStep'
 import { StackStep } from './StackStep'
 
@@ -66,6 +68,11 @@ function ApplicationForm({
     if (typeof formData?.credential_id?.value !== 'number') return
 
     const mutate = isEditRoute ? update : create
+    const selectedStack = parseStackSelectionValue(formData.stack_selection)
+    const programmingLanguage = selectedStack?.programmingLanguage
+    const framework = selectedStack?.framework
+
+    if (!programmingLanguage || !framework) return
 
     const payload = {
       environmentId,
@@ -73,8 +80,8 @@ function ApplicationForm({
       name: formData.name,
       credential_id: formData.credential_id.value,
       repository: formData.repository.value,
-      programming_language: formData.programming_language.value.name,
-      framework: formData.framework.value,
+      programming_language: programmingLanguage,
+      framework,
       engine_version: formData.engine_version.value,
       install_dependencies_command: formData.install_dependencies_command,
       build_command: formData.build_command,
@@ -127,13 +134,25 @@ function ApplicationForm({
   }
 
   const { isUserAllowedTo, isLoading: isLoadingUserPermissions } =
-    useUserPermissions({ environmentId })
+    useUserPermissions({
+      environmentId,
+    })
 
   const useFormMethods = useForm<MutateApplicationFormData>({
     mode: 'onBlur',
   })
 
-  const steppers: StepperDataProps<MutateApplicationFormData>[] = [
+  const addSteppers: StepperDataProps<MutateApplicationFormData>[] = [
+    {
+      label: 'Application setup',
+      component: <ApplicationSetupStep />,
+      validateFields: [],
+    },
+    {
+      label: 'Stack',
+      component: <StackStep application={application} />,
+      validateFields: ['stack_selection'],
+    },
     {
       label: 'Repository',
       component: (
@@ -152,16 +171,11 @@ function ApplicationForm({
       ],
     },
     {
-      label: 'Build Stack',
-      component: <StackStep application={application} />,
-      validateFields: ['programming_language', 'engine_version'],
-    },
-    {
       label: 'Build and deploy',
       component: <BuildAndDeployStep application={application} />,
       validateFields: [
+        'engine_version',
         'build_command',
-        'framework',
         'install_dependencies_command',
       ],
     },
@@ -198,7 +212,7 @@ function ApplicationForm({
       <FormProvider<MutateApplicationFormData> {...useFormMethods}>
         <Steppers<MutateApplicationFormData>
           useFormMethods={useFormMethods}
-          steppersData={steppers}
+          steppersData={isEditRoute ? addSteppers.slice(1) : addSteppers}
           onSubmit={submitForm}
           onCancel={onCancel}
           submitting={isSubmitting}

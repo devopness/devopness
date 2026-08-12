@@ -1,7 +1,8 @@
 import { DevopnessApiClient, SdkExceptions } from '@devopness/sdk-js'
 import type { AxiosError } from 'axios'
 
-const BASE_URL = import.meta.env.VITE_DEVOPNESS_URL_API
+const BASE_URL =
+  import.meta.env.VITE_DEVOPNESS_URL_API ?? 'https://dev-api.devopness.com'
 
 const devopnessApi = new DevopnessApiClient({
   baseURL: BASE_URL,
