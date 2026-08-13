@@ -88,7 +88,7 @@
     "@tanstack/react-router-devtools": "^1.167.1",
     "@tanstack/router-cli": "^1.167.25",
     "@tanstack/router-plugin": "^1.168.27",
-    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "16.3.2",
     "@testing-library/user-event": "^14.6.3",
     "@types/jest": "^30.0.0",
