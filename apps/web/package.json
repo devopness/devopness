@@ -108,7 +108,7 @@
     "jest-environment-jsdom": "^30.4.1",
     "jest-fail-on-console": "^3.3.4",
     "jest-fixed-jsdom": "^0.0.11",
-    "minimatch": "^10.2.5",
+    "minimatch": "^10.2.6",
     "msw": "^2.15.0",
     "process": "^0.11.10",
     "storybook": "10.5.7",
