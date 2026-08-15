@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.61.3",
-    "@devopness/sdk-js": "^3.5.5",
+    "@devopness/sdk-js": "^3.6.0",
     "@devopness/ui-react": "^2.198.0",
     "@melloware/react-logviewer": "~6.5.5",
     "@mui/icons-material": "^9.3.1",

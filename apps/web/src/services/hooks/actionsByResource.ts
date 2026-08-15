@@ -11,9 +11,23 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
+/** Action-list routes cover normal resources plus pipeline/environment pages. */
 type ActionResourceTypePlural =
   | ResourceTypePlural
   | Extract<DevopnessResourceTypePlural, 'pipelines' | 'environments'>
+
+/**
+ * Positional args SWR forwards from the cache key to the fetcher.
+ * Must stay in sync with the array built in `useActionsByResourceType`.
+ */
+type ActionsByResourceFetcherArgs = [
+  string,
+  Singularize<ActionResourceTypePlural>,
+  number | undefined,
+  number,
+  number | undefined,
+  boolean,
+]
 
 const fetcher = async ([
   _key,
@@ -22,20 +36,15 @@ const fetcher = async ([
   environmentId,
   page,
   getTargets,
-]: [
-  string,
-  Singularize<ActionResourceTypePlural>,
-  number | undefined,
-  number,
-  number | undefined,
-  boolean,
-]) => {
+]: ActionsByResourceFetcherArgs) => {
+  /** Pipelines use a dedicated endpoint — not routed through environment actions. */
   if (resourceType === 'pipeline' && resourceId)
     return await devopnessApi.pipelines.actions.listPipelineActions(
       resourceId,
       page
     )
 
+  /** Target actions are a different relation on the actions API. */
   if (getTargets && resourceId)
     return await devopnessApi.actions.listActionsByTargetResourceType(
       resourceId,
@@ -43,6 +52,7 @@ const fetcher = async ([
       page
     )
 
+  /** Single-resource pages scope actions to one entity. */
   if (resourceId)
     return await devopnessApi.actions.listActionsByResourceType(
       resourceId,
@@ -50,6 +60,7 @@ const fetcher = async ([
       page
     )
 
+  /** Environment-wide pages list every action in the environment. */
   if (resourceType === 'environment') {
     return await devopnessApi.environments.actions.listEnvironmentActions(
       environmentId,
@@ -57,6 +68,7 @@ const fetcher = async ([
     )
   }
 
+  /** Resource-type list pages (e.g. all servers) filter by type within the environment. */
   return await devopnessApi.environments.actions.listEnvironmentActionsByResourceType(
     environmentId,
     resourceType,
@@ -81,6 +93,11 @@ const useActionsByResourceType = ({
   getTargets?: boolean
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
 }) => {
+  /**
+   * URL segments are plural (`servers`); API calls expect singular (`server`).
+   * Pipelines/environments are valid action-list routes but sit outside the main
+   * resource-type map, so we allow them explicitly.
+   */
   const resourceType =
     isResourceTypePlural(resourceTypePlural) ||
     (
@@ -90,6 +107,7 @@ const useActionsByResourceType = ({
     ).includes(resourceTypePlural)
       ? formatTextToSingular(resourceTypePlural)
       : undefined
+
   const { data, error, isValidating } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(

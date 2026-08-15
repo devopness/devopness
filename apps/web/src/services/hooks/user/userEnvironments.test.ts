@@ -43,12 +43,11 @@ describe('useUserEnvironment', () => {
     expect(result.current.data.length).toBe(0)
 
     await waitFor(() => {
-      expect(result.current.isLoading).toBeFalsy()
+      expect(result.current.isError).toBe(true)
     })
 
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isValidating).toBe(false)
-    expect(result.current.isError).toBe(true)
     expect(result.current.data.length).toBe(0)
   })
 })

@@ -1,4 +1,3 @@
-import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
@@ -33,7 +32,7 @@ describe('useStaticPermissions', () => {
   })
 
   it('should return error correctly', async () => {
-    server.resetHandlers(
+    server.use(
       http.get(
         buildMockUrl(BASE_ENDPOINT_GET_PERMISSIONS),
         () =>
@@ -42,11 +41,10 @@ describe('useStaticPermissions', () => {
           })
       )
     )
-    const someKeyToForceReFetch = faker.word.words()
 
     const { result } = renderHook(() =>
       useStaticPermissions({
-        cacheKey: someKeyToForceReFetch,
+        cacheKey: 'static/permissions-error',
         options: {
           // Disable SWR error retries to prevent `isValidating` (and thus `isLoading`)
           // from being stuck as `true` causing the `waitFor` timeout to fail.
@@ -60,12 +58,11 @@ describe('useStaticPermissions', () => {
     expect(result.current.isError).toBeFalsy()
 
     await waitFor(() => {
-      expect(result.current.isLoading).toBeFalsy()
+      expect(result.current.isError).toBeTruthy()
     })
 
     expect(result.current.data.length).toEqual(0)
     expect(result.current.isLoading).toBeFalsy()
-    expect(result.current.isError).toBeTruthy()
   })
 
   it('should not fetch data if shouldFetch is false', async () => {

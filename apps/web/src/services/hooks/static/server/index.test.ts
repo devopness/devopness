@@ -1,4 +1,3 @@
-import path from 'path'
 import { faker } from '@faker-js/faker'
 import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
@@ -33,7 +32,7 @@ describe('useStaticServer', () => {
   })
 
   it('should return error correctly', async () => {
-    server.resetHandlers(
+    server.use(
       http.get(
         buildMockUrl(BASE_ENDPOINT_GET_SERVER_OPTIONS),
         () =>
@@ -42,10 +41,9 @@ describe('useStaticServer', () => {
           })
       )
     )
-    const someKeyToForceReFetch = faker.word.words()
 
     const { result } = renderHook(() =>
-      useStaticServer(true, someKeyToForceReFetch)
+      useStaticServer(true, 'static/server-options-error')
     )
 
     expect(result.current.data).toBeUndefined()
@@ -53,12 +51,11 @@ describe('useStaticServer', () => {
     expect(result.current.isError).toBeFalsy()
 
     await waitFor(() => {
-      expect(result.current.isLoading).toBeFalsy()
+      expect(result.current.isError).toBeTruthy()
     })
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBeFalsy()
-    expect(result.current.isError).toBeTruthy()
   })
 
   it('should not fetch data if shouldFetch is false', async () => {

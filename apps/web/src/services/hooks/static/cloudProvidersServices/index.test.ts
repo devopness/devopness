@@ -1,9 +1,8 @@
-import path from 'path'
 import { SdkModels } from '@devopness/sdk-js'
 import { faker } from '@faker-js/faker'
 import { renderHook, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
-import { BASE_URL } from 'src/services/devopness/api'
+import { buildMockUrl } from 'tests-utils/msw/buildMockUrl'
 import {
   cloudProviderServiceCodeDigitalOceanResponseMock,
   cloudProviderServiceCodeGCPResponseMock,
@@ -15,9 +14,6 @@ import server from 'tests-utils/server'
 import { useStaticCloudProviderServices } from '.'
 
 describe('useStaticCloudProvidersServices', () => {
-  afterEach(() => {
-    server.resetHandlers()
-  })
   // TODO: create a type that get dynamically the type of the response mocks without the need to declare it manually
   type Data =
     | typeof cloudProviderServiceOptionsAWSResponseMock
@@ -75,10 +71,7 @@ describe('useStaticCloudProvidersServices', () => {
       it('should return error correctly', async () => {
         server.use(
           http.get(
-            path.join(
-              BASE_URL,
-              BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS
-            ),
+            buildMockUrl(BASE_ENDPOINT_GET_CLOUD_PROVIDER_SERVICE_OPTIONS),
             () =>
               new HttpResponse('Internal Server Error', {
                 status: 500,
@@ -86,12 +79,10 @@ describe('useStaticCloudProvidersServices', () => {
           )
         )
 
-        const someKeyToForceReFetch = faker.word.words()
-
         const { result } = renderHook(() =>
           useStaticCloudProviderServices(
             cloudProviderServiceCode,
-            someKeyToForceReFetch
+            `static/cloud-provider-error-${cloudProviderServiceCode}`
           )
         )
 
@@ -100,12 +91,11 @@ describe('useStaticCloudProvidersServices', () => {
         expect(result.current.isError).toBeFalsy()
 
         await waitFor(() => {
-          expect(result.current.isLoading).toBeFalsy()
+          expect(result.current.isError).toBeTruthy()
         })
 
         expect(result.current.data).toBeUndefined()
         expect(result.current.isLoading).toBeFalsy()
-        expect(result.current.isError).toBeTruthy()
       })
 
       it('should not fetch data if "cloudProviderServiceCode" is not provided', async () => {

@@ -3,6 +3,7 @@ import React from 'react'
 import '@testing-library/jest-dom'
 
 import failOnConsole from 'jest-fail-on-console'
+import { mutate } from 'swr'
 
 import server from './msw/server'
 
@@ -27,8 +28,21 @@ server.events.on('request:start', requestSpy)
 
 // Establish API mocking before all tests.
 beforeAll(() => server.listen())
-// Reset any request handlers that we may add during the tests,
-// so they don't affect other tests.
+
+/**
+ * SWR shares its default cache across hook renders. Clear it because cached
+ * success data can make a later error test report `isLoading: false` before
+ * its mocked error response resolves.
+ */
+beforeEach(() => {
+  mutate(() => true, undefined, { revalidate: false })
+})
+
+/**
+ * Error tests use `server.use()` so their handlers take precedence without
+ * replacing the initial success handlers. Reset them here to keep overrides
+ * from leaking into the next test.
+ */
 afterEach(() => {
   server.resetHandlers()
 })
