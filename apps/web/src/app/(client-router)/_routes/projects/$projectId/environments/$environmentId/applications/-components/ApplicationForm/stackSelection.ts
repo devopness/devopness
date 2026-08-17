@@ -3,6 +3,10 @@ type StackSelectionValue = {
   framework: string
 }
 
+/**
+ * Decode the persisted stack token so edit mode can preload the selection
+ * without storing extra form fields.
+ */
 function parseStackSelectionValue(
   stackSelection?: string
 ): StackSelectionValue | undefined {

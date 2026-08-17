@@ -127,6 +127,11 @@ interface StepFormProps<T extends FieldValues> {
   updateCurrentStep?(step: number): void
 
   /**
+   * This property sets the step displayed when the form first mounts.
+   */
+  initialStep?: number
+
+  /**
    * This property enables a Analytics.trackActionEvent call
    * for buttons and form events: prev, next, submit and error.
    */
@@ -172,11 +177,12 @@ function StepForm<T extends FieldValues>({
   forwardButton,
   confirmButton: confirmButtonParam,
   updateCurrentStep,
+  initialStep = 0,
   trackEvents = true,
 }: StepFormProps<T>): JSX.Element {
   const isSingleStep = steppersData.length === 1
   /** Step controls */
-  const [stepCurrent, setStepCurrent] = useState<number>(0)
+  const [stepCurrent, setStepCurrent] = useState<number>(initialStep)
   const [formError, setFormError] =
     useState<SdkExceptions.ErrorResponseData | null>(error)
   const [fieldList, setFieldList] = useState<string[]>([])

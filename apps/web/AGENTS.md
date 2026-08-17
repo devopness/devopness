@@ -196,6 +196,19 @@ generate: ({ navigate, projectId, resourceId }) => ({
 - `import type { ... }` for type-only imports
 - Each array element / object property on its own line
 
+### Comments
+
+Comment only when the **decision** is not obvious: why this path exists, why this choice, and what tradeoff it accepts. Write in simple English.
+
+- Say the real motive (if it is performance, say performance). Do not imply a different one.
+- Keep comments that still explain why; improve wording instead of deleting them.
+- Name the actual helper, limit, or path. Do not invent a hard-coded value the code does not use.
+- Don't overstate. Say what you know, not more.
+
+Do not restate the next line, use vague phrasing ("keep it fast", "save the request"), or make the comment more abstract than the code.
+
+**Tests:** Skip a method JSDoc that only repeats the test name or describes setup. Put inner decisions inline. Name the helper you are avoiding and why it would change the payload or hide the bug.
+
 ### Restricted Imports
 
 Use `@devopness/ui-react` instead of: `src/components/Button`, `Label`, `Tooltip`, `Pagination`, `ErrorMessage`, `Dropdown`, `Skeleton`

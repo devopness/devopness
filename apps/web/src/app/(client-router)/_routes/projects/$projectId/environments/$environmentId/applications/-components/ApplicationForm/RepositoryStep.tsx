@@ -3,21 +3,16 @@ import { Button, Input, RadioSelectCards } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from 'src/components/Forms'
 import { Label, Loading, Select, Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
-import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useApplication } from 'src/services/hooks/application'
-import {
-  useCredential,
-  useCredentialEnvironmentLink,
-} from 'src/services/hooks/credentials'
+import { useCredential } from 'src/services/hooks/credentials'
 import { useRepositoriesByCredential } from 'src/services/hooks/repositoriesBySourceProvider'
 import { useRepository } from 'src/services/hooks/repository'
 import { useStaticCredential } from 'src/services/hooks/static/credentials'
@@ -26,15 +21,11 @@ import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
 
 import { getOwnerRepoFromUrl } from './getOwnerRepoFromUrl'
+import { SourceCredentialSelect } from './SourceCredentialSelect'
 
 type RepositoryStepFormData = {
   credential_provider: NestedValue<OptionProps<string>>
-  credential_id: NestedValue<
-    OptionProps<
-      | ReturnType<typeof useCredentialEnvironmentLink>['data'][number]['id']
-      | ReturnType<typeof buildAddNewResourceTypeOption>['value']
-    >
-  >
+  credential_id: NestedValue<OptionProps<number | 'add-credential'>>
   repository: NestedValue<OptionProps<string>>
   name: string
 }
@@ -103,22 +94,6 @@ function RepositoryStep({
       shouldFetch: !isSourceProviderFieldReadOnly,
     })
 
-  const { data: credentials, isValidating: isValidatingCredentials } =
-    useCredentialEnvironmentLink({
-      environmentId: isDefined(formValues.credential_provider)
-        ? environmentId
-        : undefined,
-      type: 'source_provider',
-      provider: formValues.credential_provider?.value,
-      options: {
-        onError: (error) => {
-          setError('credential_provider', {
-            message: error.message,
-          })
-        },
-      },
-    })
-
   const {
     formState,
     control,
@@ -126,16 +101,12 @@ function RepositoryStep({
     setValue,
     clearErrors,
     trigger,
-    watch,
     setError,
   } = useFormContext<RepositoryStepFormData>()
-
-  const credentialProvider = watch('credential_provider')
 
   const {
     data: currentSourceProviderRepositories,
     isLoading: isLoadingRepositories,
-    isValidating,
   } = useRepositoriesByCredential({
     credentialId:
       isDefined(formValues.credential_id) &&
@@ -189,20 +160,6 @@ function RepositoryStep({
       typeof RadioSelectCards
     >['data']
   }, [staticCredentials, formValues.credential_provider])
-
-  const credentialOptions = useMemo(() => {
-    const formattedCredentials = credentials.map(({ name, id }) => ({
-      label: name,
-      value: id,
-    }))
-
-    const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
-      resourceType: 'credential',
-      customLabel: `${credentialProvider?.label} credential` || '',
-    })
-
-    return [...formattedCredentials, ADD_NEW_CREDENTIAL]
-  }, [credentials, credentialProvider?.label])
 
   useRepository({
     shouldFetch:
@@ -262,15 +219,6 @@ function RepositoryStep({
   }
 
   const isLoading = isLoadingUserSourceProviders || isLoadingCredential
-  const shouldShowNoLinkedCredentialBanner =
-    isDefined(formValues.credential_provider) &&
-    !isValidatingCredentials &&
-    credentials.length === 0
-  const shouldDisableCredentialSelector =
-    isSourceProviderFieldReadOnly ||
-    !isDefined(formValues.credential_provider) ||
-    shouldShowNoLinkedCredentialBanner
-
   if (isLoading) {
     return <Loading />
   }
@@ -365,86 +313,36 @@ function RepositoryStep({
           </Button>
         </ConditionalComponent>
       </div>
-      <Label
-        key="credential_label"
-        value={label.credential}
-        helpValue={`The ${label.sourceProvider} account used to fetch repository details`}
-      />
-      <div
-        style={{
-          display: 'flex',
-          gap: '0.625rem',
-        }}
-      >
-        <Controller
-          control={control}
-          render={({ ref, onChange, ...controllerProps }) => (
-            <Select<
-              UnpackNestedValue<
-                RepositoryStepFormData['credential_id']
-              >['value']
-            >
-              inputref={ref}
-              options={credentialOptions}
-              error={formState.errors?.credential_id}
-              readOnly={shouldDisableCredentialSelector}
-              isLoading={isLoadingUserSourceProviders}
-              isClearable={
-                !isSourceProviderFieldReadOnly &&
-                isDefined(formValues.credential_provider)
-              }
-              onChange={async (e) => {
-                onChange(e)
-                setValue('repository', null)
-                clearErrors('repository')
-              }}
-              {...controllerProps}
-            />
-          )}
-          key="credential_id"
-          name="credential_id"
-          rules={{
-            required: true,
-          }}
-          defaultValue={
-            isDefined(application?.credential)
-              ? {
-                  label: application.credential.name,
-                  value: application.credential.id,
-                }
-              : null
-          }
-        />
-        <ConditionalComponent condition={isDefined(application)}>
-          <Button
-            type="button"
-            style={{
-              borderColor: getColor('slate.300'),
-              backgroundColor: getColor('gray.200'),
-            }}
-            buttonType="outlinedAuxiliary"
-            onClick={() => {
-              setIsSourceProviderFieldReadOnly(false)
-              setShowSourceProviderEditWarningMessage(true)
-            }}
-          >
-            {iconLoader('edit', 18, getColor('slate.400'))}
-          </Button>
-        </ConditionalComponent>
-      </div>
-
-      <NoLinkedCredentialInfoBanner
-        projectId={projectId}
+      <SourceCredentialSelect
         environmentId={environmentId}
+        projectId={projectId}
         organizationSlug={organizationSlug}
         providerCode={formValues.credential_provider?.value}
         providerName={formValues.credential_provider?.label}
-        resourceType="application"
-        shouldShow={
-          !isValidating &&
-          !repositories.length &&
-          shouldShowNoLinkedCredentialBanner
+        labelValue={label.credential}
+        helpValue={`The ${label.sourceProvider} account used to fetch repository details`}
+        isReadOnly={isSourceProviderFieldReadOnly}
+        defaultValue={
+          isDefined(application?.credential)
+            ? {
+                label: application.credential.name,
+                value: application.credential.id,
+              }
+            : null
         }
+        showEditButton={isDefined(application)}
+        onEdit={
+          isDefined(application)
+            ? () => {
+                setIsSourceProviderFieldReadOnly(false)
+                setShowSourceProviderEditWarningMessage(true)
+              }
+            : undefined
+        }
+        onChange={() => {
+          setValue('repository', null)
+          clearErrors('repository')
+        }}
       />
 
       <Label
