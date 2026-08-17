@@ -7,6 +7,10 @@ import { mutate } from 'swr'
 
 import server from './msw/server'
 
+// Jest reads `import.meta.env` as `process.env`, so provide the docs URL in
+// test runs even when `.env` is missing in the workspace.
+process.env.VITE_DEVOPNESS_URL_DOCS ??= 'https://www.devopness.com/docs'
+
 // Mock TanStack Router's useNavigate to avoid "useRouter must be used inside
 // a <RouterProvider>" warning in hook tests that indirectly call useNavigate
 // (e.g. via useHandleApiMutate). No test files directly import from

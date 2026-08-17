@@ -1,3 +1,4 @@
+import type { SdkModels } from '@devopness/sdk-js'
 import type {
   DevopnessResourceTypePlural,
   ResourceTypePlural,
@@ -16,6 +17,9 @@ type ActionResourceTypePlural =
   | ResourceTypePlural
   | Extract<DevopnessResourceTypePlural, 'pipelines' | 'environments'>
 
+/** Keeps filter typing aligned with `listEnvironmentActions` API params. */
+type EnvironmentActionsFilter = SdkModels.ListEnvironmentActionsFilterParameter
+
 /**
  * Positional args SWR forwards from the cache key to the fetcher.
  * Must stay in sync with the array built in `useActionsByResourceType`.
@@ -29,6 +33,32 @@ type ActionsByResourceFetcherArgs = [
   boolean,
 ]
 
+/**
+ * Several action-list endpoints were replaced with one `listEnvironmentActions`
+ * call that accepts optional filters. This helper translates route params into that
+ * filter shape.
+ *
+ * Returns `undefined` for environment-wide pages on purpose: no filter means "all
+ * actions in this environment". Passing `resource_type: environment` would wrongly
+ * narrow the list.
+ *
+ * Kept as a pure function (and out of the SWR key) so filter rules live in one
+ * place and can be tested without mocking SWR.
+ */
+function buildResourceTypeFilter(
+  resourceType: Singularize<ActionResourceTypePlural> | undefined,
+  resourceId: number | undefined
+): EnvironmentActionsFilter | undefined {
+  if (!isDefined(resourceType) || resourceType === 'environment') {
+    return undefined
+  }
+
+  return {
+    ...(isDefined(resourceId) ? { resource_id: resourceId } : {}),
+    resource_type: resourceType,
+  }
+}
+
 const fetcher = async ([
   _key,
   resourceType,
@@ -37,14 +67,22 @@ const fetcher = async ([
   page,
   getTargets,
 ]: ActionsByResourceFetcherArgs) => {
-  /** Pipelines use a dedicated endpoint — not routed through environment actions. */
+  /**
+   * TODO: route through `listEnvironmentActions` once the API accepts
+   * `filter[pipeline_id]` (pipeline actions are not scoped by `resource_type`).
+   */
   if (resourceType === 'pipeline' && resourceId)
     return await devopnessApi.pipelines.actions.listPipelineActions(
       resourceId,
       page
     )
 
-  /** Target actions are a different relation on the actions API. */
+  /**
+   * TODO: route through `listEnvironmentActions` once the API accepts target-resource
+   * filters (`target_resource_id` / `target_resource_type`). Target actions list what
+   * ran *on* a resource, not actions *of* that resource — `resource_id` alone cannot
+   * express that relation.
+   */
   if (getTargets && resourceId)
     return await devopnessApi.actions.listActionsByTargetResourceType(
       resourceId,
@@ -52,27 +90,17 @@ const fetcher = async ([
       page
     )
 
-  /** Single-resource pages scope actions to one entity. */
-  if (resourceId)
-    return await devopnessApi.actions.listActionsByResourceType(
-      resourceId,
-      resourceType,
-      page
-    )
-
-  /** Environment-wide pages list every action in the environment. */
-  if (resourceType === 'environment') {
-    return await devopnessApi.environments.actions.listEnvironmentActions(
-      environmentId,
-      page
-    )
-  }
-
-  /** Resource-type list pages (e.g. all servers) filter by type within the environment. */
-  return await devopnessApi.environments.actions.listEnvironmentActionsByResourceType(
+  /**
+   * Routes that are not pipeline/target go through the unified environment actions endpoint.
+   * Filter is built in the fetcher, not stored in the SWR key — it is always
+   * derivable from `resourceType` and `resourceId`, so duplicating it would
+   * only add noise and drift risk.
+   */
+  return await devopnessApi.environments.actions.listEnvironmentActions(
     environmentId,
-    resourceType,
-    page
+    page,
+    undefined, // perPage — API default
+    buildResourceTypeFilter(resourceType, resourceId)
   )
 }
 
@@ -94,7 +122,7 @@ const useActionsByResourceType = ({
   options?: SWRConfiguration<Awaited<ReturnType<typeof fetcher>>>
 }) => {
   /**
-   * URL segments are plural (`servers`); API calls expect singular (`server`).
+   * URL segments are plural (`servers`); the API filter expects singular (`server`).
    * Pipelines/environments are valid action-list routes but sit outside the main
    * resource-type map, so we allow them explicitly.
    */
@@ -136,4 +164,5 @@ const useActionsByResourceType = ({
   }
 }
 
-export { useActionsByResourceType }
+/** `buildResourceTypeFilter` is exported so filter rules can be unit-tested without SWR. */
+export { buildResourceTypeFilter, useActionsByResourceType }
