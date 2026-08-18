@@ -119,7 +119,8 @@ const blueprintMock: SdkModels.ServerBlueprint = {
   created_at: faker.date.past().toISOString(),
   updated_at: faker.date.past().toISOString(),
 }
-const provisionInputMock: SdkModels.ServerProvisionInput = {
+
+const provisionInputMock = {
   subnet_id: faker.number.int({
     min: 1,
     max: 10,
@@ -134,8 +135,12 @@ const provisionInputMock: SdkModels.ServerProvisionInput = {
       min: 1,
       max: 10,
     }),
+    instance_spec: {
+      vcpus: 2,
+      memory: 8192,
+    },
   },
-}
+} as SdkModels.ServerProvisionInput
 const serverResponseMock: SdkModels.Server = {
   id: 1,
   created_by: 1,

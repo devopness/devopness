@@ -18,6 +18,7 @@ import {
 import { resourceTypeHumanReadable as labels } from 'src/constants/resourceTypes'
 import { comparePaths } from 'src/helpers/comparePaths'
 import type { UseResourceData } from 'src/hooks/useResource'
+import { convertMegabytesToGB } from 'src/helpers/format'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 import { joinPaths } from 'src/utils/joinPaths'
 import {
@@ -320,6 +321,32 @@ const resourceDataToDetailsRaw = {
     }
 
     return defaultFieldSettings
+  },
+  server_spec: (data: NonNullable<UseResourceData>) => {
+    const defaultFieldSettings = {
+      label: 'spec',
+      value: undefined,
+    }
+
+    // Server details only call this helper for server records, so the SDK's
+    // `Server` model is the right source of truth for the provision payload.
+    const instanceSpec = (data as SdkModels.Server).provision_input?.settings
+      ?.instance_spec
+
+    if (!isDefined(instanceSpec)) {
+      return defaultFieldSettings
+    }
+
+    const { vcpus, memory } = instanceSpec
+
+    if (!isDefined(vcpus) || !isDefined(memory)) {
+      return defaultFieldSettings
+    }
+
+    return {
+      ...defaultFieldSettings,
+      value: `${vcpus} vCPUs, ${convertMegabytesToGB(memory)} GB RAM`,
+    }
   },
   server_storage_size: (data: NonNullable<UseResourceData>) => {
     const defaultFieldSettings = {

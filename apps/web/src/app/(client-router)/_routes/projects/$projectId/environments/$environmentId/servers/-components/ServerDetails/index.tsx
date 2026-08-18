@@ -100,6 +100,7 @@ function ServerDetails() {
           resourceDataToDetails.subnet(server),
           resourceDataToDetails.credential(server),
           resourceDataToDetails.server_instance_type(server),
+          resourceDataToDetails.server_spec(server),
           resourceDataToDetails.server_storage_size(server),
           resourceDataToDetails.os_version_code(server),
           resourceDataToDetails.max_parallel_actions(server),
