@@ -50,16 +50,15 @@ function NoLinkedCredentialInfoBanner({
               flexWrap: 'wrap',
             }}
           >
-            Could not find a {providerName} credential linked to this
-            environment. Please{' '}
+            No {providerName} credential is linked to this environment.{' '}
             <NavigationLink to={linkToAddCredential}>
-              create a new credential
+              Create a new credential
             </NavigationLink>{' '}
             or{' '}
             <NavigationLink to={linkToLinkCredential}>
               link an existing one
             </NavigationLink>{' '}
-            to {resourceAction}.
+            to continue.
           </span>
         }
       />

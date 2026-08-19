@@ -228,9 +228,10 @@ function RepositoryStep({
       <Text
         title="Connect your code repository"
         subTitle={`
-          Select the Git repository where your ${label.application} source code
-          is hosted and give your ${label.application} an unique name.
+          Select the Git repository where your source code is hosted and give
+          your ${label.application} a unique name.
         `}
+        showLine={false}
       />
       <ConditionalComponent condition={showSourceProviderEditWarningMessage}>
         <div
@@ -253,23 +254,23 @@ function RepositoryStep({
           />
         </div>
       </ConditionalComponent>
-      <Label
-        key="credential_provider_label"
-        value={label.sourceProvider}
-        helpValue={`The ${label.sourceProvider} where the repository is stored`}
-      />
       <div
         style={{
           display: 'flex',
         }}
       >
         <RadioSelectCards
-          data={
-            isSourceProviderFieldReadOnly
-              ? applicationProviderOptions
-              : sourceProviderOptions
-          }
+          groups={[
+            {
+              label: label.sourceProvider,
+              data: isSourceProviderFieldReadOnly
+                ? applicationProviderOptions
+                : sourceProviderOptions,
+            },
+          ]}
           name="credential_provider"
+          density="compact"
+          showSelectionIndicator={false}
           error={formState.errors?.credential_provider}
           style={{
             gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',

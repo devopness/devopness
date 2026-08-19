@@ -27,6 +27,8 @@ import {
 import { parseStackSelectionValue } from './stackSelection'
 import type { StackStepFormData } from './StackStep'
 import { StackStep } from './StackStep'
+import type { SourceStepFormData } from './SourceStep'
+import { SourceStep } from './SourceStep'
 import { TemplateConfigureStep } from './TemplateConfigureStep'
 import { useApplyApplicationTemplate } from 'src/services/hooks/applications/applyTemplate'
 import {
@@ -35,7 +37,8 @@ import {
 } from './applicationSubmit'
 import { readTemplateDraft } from './templateDraft'
 
-type MutateApplicationFormData = RepositoryStepFormData &
+type MutateApplicationFormData = SourceStepFormData &
+  RepositoryStepFormData &
   StackStepFormData &
   BuildAndDeployFormData &
   TemplateConfigureSubmitFormData
@@ -261,12 +264,92 @@ function ApplicationForm({
       environmentId,
     })
 
-  const customSteppers = useMemo<StepperDataProps<MutateApplicationFormData>[]>(
+  const addCustomSteppers = useMemo<
+    StepperDataProps<MutateApplicationFormData>[]
+  >(
+    () => [
+      {
+        label: 'Source',
+        component: (
+          <SourceStep
+            projectId={projectId}
+            environmentId={environmentId}
+            organizationSlug={project?.organization?.url_slug}
+          />
+        ),
+        validateFields: [
+          'setup_mode',
+          'credential_provider',
+          'credential_id',
+          'repository',
+          'name',
+        ],
+      },
+      {
+        label: 'Stack',
+        component: <StackStep application={application} />,
+        validateFields: ['stack_selection'],
+      },
+      {
+        label: 'Build and deploy',
+        component: <BuildAndDeployStep application={application} />,
+        validateFields: [
+          'engine_version',
+          'build_command',
+          'install_dependencies_command',
+        ],
+      },
+    ],
+    [application, environmentId, project?.organization?.url_slug, projectId]
+  )
+
+  const templateSteppers = useMemo<
+    StepperDataProps<MutateApplicationFormData>[]
+  >(
+    () => [
+      {
+        label: 'Source',
+        component: (
+          <SourceStep
+            projectId={projectId}
+            environmentId={environmentId}
+            organizationSlug={project?.organization?.url_slug}
+          />
+        ),
+        validateFields: ['setup_mode', 'template_id'],
+      },
+      {
+        label: 'Configure',
+        component: selectedTemplate ? (
+          <TemplateConfigureStep
+            key={selectedTemplate.id}
+            template={selectedTemplate}
+            projectId={projectId}
+            environmentId={environmentId}
+            organizationSlug={project?.organization?.url_slug}
+          />
+        ) : (
+          <Loading />
+        ),
+        validateFields: templateValidationFields,
+      },
+    ],
+    [
+      application,
+      environmentId,
+      project?.organization?.url_slug,
+      projectId,
+      selectedTemplate,
+      templateValidationFields,
+    ]
+  )
+
+  const editSteppers = useMemo<StepperDataProps<MutateApplicationFormData>[]>(
     () => [
       {
         label: 'Stack',
         component: <StackStep application={application} />,
-        validateFields: ['stack_selection', 'template_id'],
+        validateFields: ['stack_selection'],
       },
       {
         label: 'Repository',
@@ -298,45 +381,16 @@ function ApplicationForm({
     [application, environmentId, project?.organization?.url_slug, projectId]
   )
 
-  const templateSteppers = useMemo<
-    StepperDataProps<MutateApplicationFormData>[]
-  >(
-    () => [
-      {
-        label: 'Stack',
-        component: <StackStep application={application} />,
-        validateFields: ['stack_selection', 'template_id'],
-      },
-      {
-        label: 'Configure',
-        component: selectedTemplate ? (
-          <TemplateConfigureStep
-            key={selectedTemplate.id}
-            template={selectedTemplate}
-            projectId={projectId}
-            environmentId={environmentId}
-            organizationSlug={project?.organization?.url_slug}
-          />
-        ) : (
-          <Loading />
-        ),
-        validateFields: templateValidationFields,
-      },
-    ],
-    [
-      application,
-      environmentId,
-      project?.organization?.url_slug,
-      projectId,
-      selectedTemplate,
-      templateValidationFields,
-    ]
-  )
-
   const activeSteppers = useMemo(() => {
-    if (isEditRoute) return customSteppers
-    return isTemplateFlow ? templateSteppers : customSteppers
-  }, [customSteppers, isEditRoute, isTemplateFlow, templateSteppers])
+    if (isEditRoute) return editSteppers
+    return isTemplateFlow ? templateSteppers : addCustomSteppers
+  }, [
+    addCustomSteppers,
+    editSteppers,
+    isEditRoute,
+    isTemplateFlow,
+    templateSteppers,
+  ])
 
   const isLoading =
     (isEditRoute && isLoadingApplication) || isLoadingUserPermissions
