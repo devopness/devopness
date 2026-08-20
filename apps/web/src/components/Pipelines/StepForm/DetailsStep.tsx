@@ -1,7 +1,7 @@
 import React from 'react'
-import { Input } from '@devopness/ui-react'
+import { Input, FormText as Text, TextArea } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Label, Text, TextArea } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 
@@ -53,13 +53,12 @@ function DetailsStep({ pipelineStep }: DetailsStepProps) {
         `}
       />
       <TextArea
-        type="text"
         aria-label="command"
         key="command"
         name="command"
         placeholder='echo "start application"'
         error={formState.errors?.command}
-        inputref={register({
+        inputRef={register({
           required: true,
         })}
         defaultValue={pipelineStep?.command}

@@ -1,7 +1,7 @@
 import React from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
+import { FormText as Text } from '@devopness/ui-react'
 import TableWrapper from 'src/common/TableWrapper'
-import { Text } from 'src/components/Forms'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import Table from 'src/components/Table'

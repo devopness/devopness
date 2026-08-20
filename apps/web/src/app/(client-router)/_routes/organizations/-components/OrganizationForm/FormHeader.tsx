@@ -1,4 +1,4 @@
-import { Text } from '@components/Forms'
+import { FormText as Text } from '@devopness/ui-react'
 import NavigationLink from '@components/NavigationLink'
 
 interface FormHeaderProps {

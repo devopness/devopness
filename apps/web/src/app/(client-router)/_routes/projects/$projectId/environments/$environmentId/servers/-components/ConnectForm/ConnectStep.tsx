@@ -1,6 +1,10 @@
-import { Alert, CopyToClipboard, Label } from '@devopness/ui-react'
+import {
+  Alert,
+  CopyToClipboard,
+  Label,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
-import { Text } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type useServer from 'src/services/hooks/server'
 import type { useServerCommands } from 'src/services/hooks/server'

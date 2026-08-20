@@ -1,11 +1,9 @@
 import type { RefObject } from 'react'
 import React from 'react'
-import { Input } from '@devopness/ui-react'
+import { Input, TextArea } from '@devopness/ui-react'
 import type { UseFormMethods } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 import { Select } from 'src/components/Forms'
-
-import TextArea from '../TextArea'
 
 export interface LabelProps {
   value: string
@@ -25,7 +23,7 @@ interface MapFieldProps {
     help?: boolean
     helpValue?: string
   }
-  inputref: RefObject<HTMLSelectElement>
+  inputref: RefObject<HTMLSelectElement> | RefObject<HTMLTextAreaElement>
   error?: { message: string } | null
 }
 export interface DynamicFieldProps {
@@ -51,7 +49,7 @@ export interface DynamicFieldProps {
   labelProps?: LabelProps
 }
 
-const MapField = ({ type, sensitive, ...props }: MapFieldProps) =>
+const MapField = ({ type, inputref, sensitive, ...props }: MapFieldProps) =>
   ({
     string: (
       <Input
@@ -62,8 +60,9 @@ const MapField = ({ type, sensitive, ...props }: MapFieldProps) =>
     ),
     text: (
       <TextArea
+        label={props.labelProps}
+        inputRef={inputref as RefObject<HTMLTextAreaElement>}
         {...props}
-        type={type}
         autoComplete="off"
       />
     ),
@@ -76,7 +75,7 @@ const MapField = ({ type, sensitive, ...props }: MapFieldProps) =>
     ),
     boolean: (
       <Select
-        {...props}
+        inputref={inputref as RefObject<HTMLSelectElement>}
         options={[
           {
             label: 'Yes',

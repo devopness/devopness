@@ -1,5 +1,5 @@
-import { Text } from 'src/components/Forms'
 import { getColor, getFont } from 'src/helpers/theme'
+import { FormText as Text } from '@devopness/ui-react'
 
 interface RedirectStepProps {
   clientName: string

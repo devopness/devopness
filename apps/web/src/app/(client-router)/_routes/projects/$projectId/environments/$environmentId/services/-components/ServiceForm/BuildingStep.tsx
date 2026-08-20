@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Label, LoadStarship, RadioSelectCards } from '@devopness/ui-react'
+import {
+  Label,
+  LoadStarship,
+  RadioSelectCards,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Select, Text } from 'src/components/Forms'
+import { Select } from 'src/components/Forms'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 
 interface SelectOption {

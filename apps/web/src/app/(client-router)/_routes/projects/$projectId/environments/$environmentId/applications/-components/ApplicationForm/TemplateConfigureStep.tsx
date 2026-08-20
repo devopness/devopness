@@ -1,9 +1,9 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input } from '@devopness/ui-react'
+import { Input, FormText as Text, TextArea } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label, Select, Text, TextArea } from 'src/components/Forms'
+import { Label, Select } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms'
 import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -258,11 +258,10 @@ function TemplateTextAreaField({
   return (
     <TextArea
       name={fieldName}
-      type={isPasswordField ? 'password' : 'text'}
       autoComplete={isPasswordField ? 'new-password' : 'off'}
       defaultValue={defaultValue ?? ''}
       error={error}
-      inputref={register({
+      inputRef={register({
         required,
       })}
     />

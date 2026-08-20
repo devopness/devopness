@@ -5,9 +5,11 @@ import {
   Radio,
   Review,
   ToggleContentButton,
+  FormText as Text,
+  TextArea,
 } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label, Text, TextArea } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -193,11 +195,10 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         />
       ) : (
         <TextArea
-          type="text"
           key="value"
           name="value"
           error={formState.errors?.value}
-          inputref={register({
+          inputRef={register({
             required: true,
           })}
           placeholder={`var_1: "example1"
@@ -221,13 +222,12 @@ function MutateStep({ file, resourceType }: MutateStepProps) {
         `}
       />
       <TextArea
-        type="text"
         key="description"
         name="description"
         placeholder={`Add a description to this ${label.file}`}
         error={formState.errors?.description}
         defaultValue={file?.description ?? undefined}
-        inputref={register()}
+        inputRef={register()}
       />
     </>
   )

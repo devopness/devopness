@@ -1,4 +1,4 @@
-import { Label, Text, TextArea } from '@components/Forms'
+import { Label } from '@components/Forms'
 import ReviewBoxComponent from '@components/Forms/ReviewBox'
 import ReviewContentComponent from '@components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from '@components/NavigationLink'
@@ -8,6 +8,8 @@ import {
   Alert,
   getResourceCardAvatar,
   ResourceDataCardList,
+  FormText as Text,
+  TextArea,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
@@ -243,7 +245,7 @@ function RunStep({
                 />
                 <TextArea
                   {...controllerProps}
-                  inputref={ref}
+                  inputRef={ref}
                   error={formState.errors.trigger_comment}
                   maxLength={255}
                   placeholder="Example: Redeploying to apply updated environment variables."

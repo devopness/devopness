@@ -6,6 +6,7 @@ import {
   getOpacity,
   Input,
   ViewDetailsContent,
+  FormText as Text,
 } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import type { NestedValue } from 'react-hook-form'
@@ -16,7 +17,6 @@ import {
   Label,
   MultipleFieldWrapper,
   Select,
-  Text,
 } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'

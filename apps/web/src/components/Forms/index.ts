@@ -9,8 +9,6 @@ import type { OptionProps } from './Select'
 import Select from './Select'
 import SelectCustom from './SelectCustom'
 import Steppers, { FormActionButton } from './Steppers'
-import Text from './Text'
-import TextArea from './TextArea'
 
 export {
   FormActionButton as Button,
@@ -23,8 +21,6 @@ export {
   Select,
   SelectCustom,
   Steppers,
-  Text,
-  TextArea,
 }
 
 export type { LabelProps, OptionProps }

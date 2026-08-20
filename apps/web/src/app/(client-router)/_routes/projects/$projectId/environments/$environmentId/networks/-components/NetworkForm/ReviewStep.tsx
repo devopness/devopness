@@ -1,4 +1,4 @@
-import { Text } from 'src/components/Forms'
+import { FormText as Text } from '@devopness/ui-react'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { EMPTY_CONTENT } from 'src/constants/content'

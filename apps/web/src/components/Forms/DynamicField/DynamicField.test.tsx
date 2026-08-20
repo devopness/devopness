@@ -87,7 +87,6 @@ describe('DynamicField', () => {
     const element = screen.getByTestId('rendered-field')
 
     expect(element.tagName).toEqual('TEXTAREA')
-    expect(element.getAttribute('type')).toEqual('text')
   })
 
   it('renders a textarea field when passed type as text', () => {

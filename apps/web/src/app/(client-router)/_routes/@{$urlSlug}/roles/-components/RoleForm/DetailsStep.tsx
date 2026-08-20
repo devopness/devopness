@@ -1,8 +1,8 @@
 import React from 'react'
 import { Input, Label } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Text, TextArea } from 'src/components/Forms'
 import type useRole from 'src/services/hooks/role'
+import { FormText as Text, TextArea } from '@devopness/ui-react'
 
 type DetailsStepFormData = {
   name: string
@@ -47,11 +47,10 @@ function DetailsStep({ role, mode }: DetailsStepProps) {
         helpValue="Explain what this role can do. Examples: 'Can deploy applications and manage environments', 'Read-only access for monitoring', 'Full database configuration access'."
       />
       <TextArea
-        type="text"
         key="description"
         name="description"
         error={formState.errors?.description}
-        inputref={register()}
+        inputRef={register()}
         defaultValue={role?.description}
         placeholder="Can deploy applications and manage environment settings"
       />

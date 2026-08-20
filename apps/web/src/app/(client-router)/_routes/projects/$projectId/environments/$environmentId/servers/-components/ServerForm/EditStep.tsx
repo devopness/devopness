@@ -1,11 +1,16 @@
 import React, { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Input, Label, RadioSelectCards } from '@devopness/ui-react'
+import {
+  Input,
+  Label,
+  RadioSelectCards,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useLocation, useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Select, Text } from 'src/components/Forms'
+import { Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'

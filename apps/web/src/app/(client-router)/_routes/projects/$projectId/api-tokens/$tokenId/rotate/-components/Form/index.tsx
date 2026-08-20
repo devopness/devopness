@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Container, Steppers, Text } from '@components/Forms'
+import { Container, Steppers } from '@components/Forms'
 import type { StepperDataProps } from '@components/Forms/Steppers'
 import { TokenStatus } from '@components/TokenStatus'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
@@ -9,6 +9,7 @@ import {
   CopyToClipboard,
   Label,
   LoadStarship,
+  FormText as Text,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate, useParams } from '@tanstack/react-router'

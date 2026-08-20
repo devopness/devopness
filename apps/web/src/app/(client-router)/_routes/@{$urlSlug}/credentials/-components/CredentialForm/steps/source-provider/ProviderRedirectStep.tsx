@@ -1,6 +1,6 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Text } from 'src/components/Forms'
+import { FormText as Text } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor, getFont } from 'src/helpers/theme'
 import { useFormValues } from 'src/hooks/useFormValues'

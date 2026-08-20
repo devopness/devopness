@@ -1,9 +1,12 @@
 import path from 'path'
 import { useMemo, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input, ToggleContentButton } from '@devopness/ui-react'
+import {
+  Input,
+  ToggleContentButton,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'

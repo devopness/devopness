@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
-import { Radio } from '@devopness/ui-react'
+import { Radio, FormText as Text } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'

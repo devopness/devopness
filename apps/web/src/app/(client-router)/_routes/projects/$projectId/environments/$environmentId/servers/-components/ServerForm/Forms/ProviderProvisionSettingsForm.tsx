@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input } from '@devopness/ui-react'
+import { Input, FormText as Text } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -11,7 +11,6 @@ import {
   Label,
   MultipleFieldWrapper,
   Select,
-  Text,
 } from 'src/components/Forms'
 import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
 import SelectCustom from 'src/components/Forms/SelectCustom'

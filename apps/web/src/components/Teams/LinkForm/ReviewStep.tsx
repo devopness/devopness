@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react'
-import { Alert, LoadStarship } from '@devopness/ui-react'
-import { Text } from 'src/components/Forms'
+import { Alert, LoadStarship, FormText as Text } from '@devopness/ui-react'
 import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { EMPTY_CONTENT } from 'src/constants/content'

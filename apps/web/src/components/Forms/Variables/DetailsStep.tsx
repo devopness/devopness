@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input } from '@devopness/ui-react'
+import { Input, FormText as Text, TextArea } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Label, Select, Text, TextArea } from 'src/components/Forms'
+import { Label, Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useVariable } from 'src/services/hooks/variables'
 import { isDefined } from 'src/utils/type-guards'
@@ -102,12 +102,11 @@ function DetailsStep({
         `}
       />
       <TextArea
-        type="text"
         aria-label="value"
         key="value"
         name="value"
         error={formState.errors?.value}
-        inputref={register({
+        inputRef={register({
           required: true,
         })}
         defaultValue={variable?.value ?? undefined}
@@ -185,13 +184,12 @@ function DetailsStep({
         `}
       />
       <TextArea
-        type="text"
         key="description"
         name="description"
         placeholder={`Add a description to this ${label.variable}`}
         error={formState.errors?.description}
         defaultValue={variable?.description ?? undefined}
-        inputref={register()}
+        inputRef={register()}
       />
     </>
   )

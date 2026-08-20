@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input } from '@devopness/ui-react'
+import { FormText as Text } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label, SelectCustom, Text } from 'src/components/Forms'
+import { Label, SelectCustom } from 'src/components/Forms'
 
 interface AuthMethodStepProps {
   providerCode: string

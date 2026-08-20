@@ -1,6 +1,11 @@
-import { Text } from '@components/Forms'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Alert, Button, CopyToClipboard, Label } from '@devopness/ui-react'
+import {
+  Alert,
+  Button,
+  CopyToClipboard,
+  Label,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 
 import { StyledPre } from './TokenReveal.styled'

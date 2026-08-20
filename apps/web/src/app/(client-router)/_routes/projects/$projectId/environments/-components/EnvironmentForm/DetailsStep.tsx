@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
-import { Input, Label } from '@devopness/ui-react'
+import { Input, Label, FormText as Text, TextArea } from '@devopness/ui-react'
 import { useStaticEnvironment } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Illustration, Text, TextArea } from 'src/components/Forms'
+import { Illustration } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -101,13 +101,12 @@ function DetailsStep({ environment }: DetailsStepProps) {
         helpValue="Optional notes about this environment. Examples: 'Customer-facing production with auto-scaling', 'Staging for QA testing', 'Development for sprint 23'."
       />
       <TextArea
-        type="text"
         key="description"
         name="description"
         placeholder={`Add a description to this ${label.environment}`}
         error={formState.errors?.description}
         defaultValue={environment?.description ?? undefined}
-        inputref={register()}
+        inputRef={register()}
       />
     </>
   )

@@ -1,7 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
-import { Input, Label, RadioSelectCards } from '@devopness/ui-react'
+import {
+  Input,
+  Label,
+  RadioSelectCards,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import {
@@ -11,13 +16,7 @@ import {
   useFormContext,
 } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import {
-  Container,
-  Loading,
-  Select,
-  Steppers,
-  Text,
-} from 'src/components/Forms'
+import { Container, Loading, Select, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'

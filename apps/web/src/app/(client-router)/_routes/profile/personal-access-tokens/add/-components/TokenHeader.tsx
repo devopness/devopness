@@ -1,4 +1,5 @@
-import { Illustration, Text } from '@components/Forms'
+import { FormText as Text } from '@devopness/ui-react'
+import { Illustration } from '@components/Forms'
 import NavigationLink from '@components/NavigationLink'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 

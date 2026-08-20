@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Line, Paragraph, Title } from '@components/Forms/Text/styled'
+import { Line, Paragraph, Title } from 'src/app/_components/Text/styled'
 import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
 import { Alert } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'

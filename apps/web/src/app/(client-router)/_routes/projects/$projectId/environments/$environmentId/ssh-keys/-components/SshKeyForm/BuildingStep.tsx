@@ -1,6 +1,6 @@
-import { Input, Label } from '@devopness/ui-react'
+import { Input, Label, FormText as Text, TextArea } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Illustration, Text, TextArea } from 'src/components/Forms'
+import { Illustration } from 'src/components/Forms'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useSshKey from 'src/services/hooks/sshKey'
 import { isDefined } from 'src/utils/type-guards'
@@ -63,7 +63,6 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
         `}
       />
       <TextArea
-        type="text"
         key="public_key"
         name="public_key"
         placeholder="Add your public key"
@@ -73,7 +72,7 @@ function BuildingStep({ sshKey }: BuildingStepProps) {
             ? 'The public SSH key is hidden for security reasons'
             : undefined
         }
-        inputref={register({
+        inputRef={register({
           required: true,
         })}
         error={errors?.public_key}

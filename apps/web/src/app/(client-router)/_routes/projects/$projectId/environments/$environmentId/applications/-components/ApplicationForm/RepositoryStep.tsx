@@ -1,10 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Button, Input, RadioSelectCards } from '@devopness/ui-react'
+import {
+  Button,
+  Input,
+  RadioSelectCards,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Label, Loading, Select, Text } from 'src/components/Forms'
+import { Label, Loading, Select } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'

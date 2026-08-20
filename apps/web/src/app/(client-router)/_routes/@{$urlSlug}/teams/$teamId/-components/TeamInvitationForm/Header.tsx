@@ -1,4 +1,4 @@
-import { Text } from 'src/components/Forms'
+import { FormText as Text } from '@devopness/ui-react'
 
 function Header() {
   return (

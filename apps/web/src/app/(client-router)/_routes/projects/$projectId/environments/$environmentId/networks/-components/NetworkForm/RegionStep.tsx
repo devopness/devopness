@@ -1,7 +1,8 @@
 import React from 'react'
 import type { OptionProps } from '@components/Forms'
-import { Illustration, Label, Select, Text } from '@components/Forms'
+import { Illustration, Label, Select } from '@components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
+import { FormText as Text } from '@devopness/ui-react'
 
 import { addNetworkImage } from './index'
 import { Img } from './styled'

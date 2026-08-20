@@ -1,6 +1,11 @@
-import { CheckBox, FlexContainer, Input, Label } from '@devopness/ui-react'
+import {
+  CheckBox,
+  FlexContainer,
+  Input,
+  Label,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Text } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { ResourceLinksTable } from 'src/components/ResourcesSummary/linksTable'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'

@@ -1,9 +1,8 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { CheckBox, Input } from '@devopness/ui-react'
+import { CheckBox, Input, TextArea } from '@devopness/ui-react'
 import type { UseFormMethods } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Label } from 'src/components/Forms'
-import TextArea from 'src/components/Forms/TextArea'
 import { isDefined } from 'src/utils/type-guards'
 
 type InputSetting = SdkModels.ProviderInputSettings & {
@@ -122,13 +121,12 @@ function DynamicFieldRenderer({
           return (
             <TextArea
               key={name}
-              labelProps={{
+              label={{
                 value: name_human_readable,
               }}
               name={name}
-              type={actualFieldType}
               autoComplete="off"
-              inputref={genericFormMethods.register(validationRules)}
+              inputRef={genericFormMethods.register(validationRules)}
               error={genericFormMethods.errors?.[name]}
               defaultValue={default_value ?? ''}
               placeholder={placeholder}
