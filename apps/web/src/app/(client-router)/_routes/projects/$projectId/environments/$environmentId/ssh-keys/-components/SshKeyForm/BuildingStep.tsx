@@ -1,6 +1,11 @@
-import { Input, Label, FormText as Text, TextArea } from '@devopness/ui-react'
+import {
+  Input,
+  Label,
+  FormText as Text,
+  TextArea,
+  Illustration,
+} from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Illustration } from 'src/components/Forms'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useSshKey from 'src/services/hooks/sshKey'
 import { isDefined } from 'src/utils/type-guards'

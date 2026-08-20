@@ -1,9 +1,14 @@
 import { useMemo } from 'react'
-import { Input, Label, FormText as Text, TextArea } from '@devopness/ui-react'
+import {
+  Input,
+  Label,
+  FormText as Text,
+  TextArea,
+  Illustration,
+} from '@devopness/ui-react'
 import { useStaticEnvironment } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Illustration } from 'src/components/Forms'
 import type { OptionProps } from 'src/components/Forms/Select'
 import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'

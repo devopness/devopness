@@ -1,9 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import NoLinkedCredentialInfoBanner from '@components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from '@components/Forms'
-import { Illustration, Select } from '@components/Forms'
+import { Select } from '@components/Forms'
 import { SdkModels } from '@devopness/sdk-js'
-import { Label, RadioSelectCards, FormText as Text } from '@devopness/ui-react'
+import {
+  Label,
+  RadioSelectCards,
+  FormText as Text,
+  Illustration,
+} from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'

@@ -1,13 +1,18 @@
 import { useEffect, useMemo } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Label, RadioSelectCards, FormText as Text } from '@devopness/ui-react'
+import {
+  Label,
+  RadioSelectCards,
+  FormText as Text,
+  Illustration,
+} from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
 import type { OptionProps } from 'src/components/Forms'
-import { Illustration, Select } from 'src/components/Forms'
+import { Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'

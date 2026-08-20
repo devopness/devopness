@@ -1,8 +1,13 @@
 import React, { useMemo } from 'react'
 import type { OptionProps } from '@components/Forms'
-import { Illustration, Select, SelectCustom } from '@components/Forms'
+import { Select, SelectCustom } from '@components/Forms'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input, Label, FormText as Text } from '@devopness/ui-react'
+import {
+  Input,
+  Label,
+  FormText as Text,
+  Illustration,
+} from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { EMPTY_CONTENT } from 'src/constants/content'

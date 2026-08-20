@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
-import { Label, FormText as Text } from '@devopness/ui-react'
+import { Label, FormText as Text, Illustration } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Illustration, Select } from 'src/components/Forms'
+import { Select } from 'src/components/Forms'
 
 import { addSubnetImage } from '.'
 import { Img } from './styled'

@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText as Text, Illustration } from '@devopness/ui-react'
 import EMPTY_SERVER_IMAGE from 'src/assets/images/empty-server-image.png'
-import { Button, Container, Illustration } from 'src/components/Forms'
+import { Button, Container } from 'src/components/Forms'
 import { Analytics } from 'src/helpers/Analytics'
 
 import { ButtonGroup, Img } from './styled'
