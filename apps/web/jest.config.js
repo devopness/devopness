@@ -41,7 +41,12 @@ module.exports = {
     '\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
       '<rootDir>config/fileTransformer.ts',
     // Support transforming both standard TS/JS and ESM-only modules (`.mjs`)
-    '\\.[jt]sx?$|\\.m[jt]s$': ['<rootDir>/tests/importMetaTransformer.js', {}],
+    '\\.[jt]sx?$|\\.m[jt]s$': [
+      '<rootDir>/tests/importMetaTransformer.js',
+      {
+        compiler: 'typescript6',
+      },
+    ],
   },
 
   /**

@@ -28,7 +28,7 @@
     "storybook-static-serve": "serve -l 4000 ./storybook-static",
     "tan:generate-routes": "tsr generate",
     "tan:watch-routes": "tsr watch",
-    "test": "TZ=GMT dotenv -e .env -- jest",
+    "test": "NODE_OPTIONS=--require=./tests/typescript6-shim.js TZ=GMT dotenv -e .env -- jest",
     "test:staged": "dotenv -e .env -- jest --findRelatedTests --passWithNoTests --testTimeout=10000",
     "test:watch": "bun run test --watch",
     "validate:routes": "bun scripts/validate-route-structure.ts"
@@ -114,7 +114,8 @@
     "storybook": "10.5.8",
     "svgo": "^4.0.2",
     "ts-jest": "^29.4.12",
-    "typescript": "~6.0.3",
+    "typescript": "~7.0.2",
+    "typescript6": "npm:typescript@6.0.3",
     "url": "^0.11.4",
     "util": "^0.12.5",
     "vite": "^8.2.1",

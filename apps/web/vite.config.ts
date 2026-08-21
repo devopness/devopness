@@ -9,6 +9,18 @@ export default defineConfig({
     outDir: 'build',
   },
   fmt: {
+    ignorePatterns: [
+      'package-lock.json',
+      'yarn.lock',
+      'node_modules',
+      'dist',
+      '*.yml',
+      '*.yaml',
+      '.eslintignore',
+      '.prettierignore',
+      '.gitignore',
+      '**/routeTree.gen.ts',
+    ],
     printWidth: 80,
     semi: false,
     singleAttributePerLine: true,
