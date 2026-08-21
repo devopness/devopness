@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { LoadStarship } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
@@ -86,10 +85,6 @@ function RoleSummary({ urlSlug }: RoleSummaryProps) {
     []
   )
 
-  if (isLoading) {
-    return <LoadStarship />
-  }
-
   if (isMobile) {
     return (
       <OrganizationRoleMobileCards
@@ -102,7 +97,7 @@ function RoleSummary({ urlSlug }: RoleSummaryProps) {
     )
   }
 
-  if (!roles.length) {
+  if (!isLoading && !roles.length) {
     return <EmptyState url={`/@${urlSlug}/roles/add`} />
   }
 

@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { LoadStarship } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
@@ -81,10 +80,6 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
     []
   )
 
-  if (isLoading) {
-    return <LoadStarship />
-  }
-
   if (isMobile) {
     return (
       <OrganizationTeamMobileCards
@@ -97,7 +92,7 @@ function TeamSummary({ urlSlug }: TeamSummaryProps) {
     )
   }
 
-  if (!teams.length) {
+  if (!isLoading && !teams.length) {
     return <EmptyState url={`/@${urlSlug}/teams/add`} />
   }
 
