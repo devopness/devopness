@@ -1,74 +1,45 @@
 import React, { useEffect, useState } from 'react'
-import { getColor, getFont } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
+import { BannerShell } from 'src/components/BannerShell'
 import { useEventListener } from 'src/hooks/useEventListener'
 import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTechnicalDetails'
 
 /**
- * Server Error Banner Content
+ * BannerServerErrorContent shows the banner body for API 500 errors.
  *
- * This component handles the Banner Content,
- * for event handling and focus logic see <BannerServerError />
+ * Use this for the visible error card. Keep the event listener and route-reset
+ * logic in `BannerServerError` so the UI stays easy to reuse.
  *
- * TODO: Refactor to compose `src/components/ErrorBanner` internally for the outer
- * layout/styling, which is nearly identical. This would reduce duplication across
- * BannerErrorBoundary, BannerNotFoundContent, and BannerServerErrorContent.
- *
- * @see {<BannerServerError /> @ src/router/templates/ServerErrorBanner/index.tsx}
+ * The support details are shared with other error banners.
  */
 function BannerServerErrorContent(
   props: React.ComponentPropsWithoutRef<typeof BannerErrorTechnicalDetails>
 ) {
   return (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        fontFamily: getFont('roboto'),
-        color: getColor('blue.800'),
-        fontSize: '1.25rem',
-        lineHeight: '1.75rem',
-        height: '100%',
-        flex: '1',
-      }}
-    >
-      <div
+    <BannerShell>
+      <h1
         style={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'start',
-          gap: '1.875rem',
+          margin: '0',
+          fontSize: '1.875rem',
+          lineHeight: '2.25rem',
+          fontWeight: 500,
         }}
       >
-        <h1
-          style={{
-            margin: '0',
-            fontSize: '1.875rem',
-            lineHeight: '2.25rem',
-            fontWeight: 500,
-          }}
-        >
-          Devopness internal error
-        </h1>
-        <span>
-          We could not complete your request due to an unexpected error.
-        </span>
-        <BannerErrorTechnicalDetails {...props} />
-      </div>
-    </div>
+        Devopness internal error
+      </h1>
+      <span>
+        We could not complete your request due to an unexpected error.
+      </span>
+      <BannerErrorTechnicalDetails {...props} />
+    </BannerShell>
   )
 }
 
 /**
- * Banner to be rendered on PrivatePage Template when API response is "500 server error"
+ * BannerServerError listens for the app-wide 500 event and swaps in the banner.
  *
- * This component handles event listening,
- * for banner content see <BannerServerErrorContent />
- *
- * The banner content will be visible when @devopness-500-API-Error events are dispatched.
- *
- * @see {<BannerServerErrorContent /> @ src/router/templates/ServerErrorBanner/index.tsx}
+ * Use this wrapper for visibility control only. Keep the actual banner copy in
+ * `BannerServerErrorContent`.
  */
 function BannerServerError({ children }: React.PropsWithChildren) {
   const [errorTimestamp, setErrorTimestamp] = useState<Date | undefined>(

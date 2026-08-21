@@ -1,69 +1,83 @@
 import React from 'react'
-import { Button, getColor, getFont } from '@devopness/ui-react'
+import type { FallbackProps } from 'react-error-boundary'
+import { Button } from '@devopness/ui-react'
+import { BannerShell } from 'src/components/BannerShell'
 import { BannerErrorTechnicalDetails } from 'src/router/templates/BannerErrorTechnicalDetails'
 
-const styles = {
-  container: {
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontFamily: getFont('roboto'),
-    color: getColor('blue.800'),
-    fontSize: '1.25rem',
-    lineHeight: '1.75rem',
-    height: '100%',
-    flex: '1',
-  },
-  banner: {
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'start',
-    gap: '1rem',
-  },
-  title: {
-    fontSize: '2rem',
-    marginBottom: '1rem',
-    fontWeight: 500,
-  },
-  message: {
-    color: getColor('blue.800'),
-    marginBottom: '0',
-  },
-} as const satisfies Record<string, React.CSSProperties>
+/**
+ * BannerErrorBoundary is the visible fallback for runtime crashes.
+ *
+ * Use this when a React error boundary catches a thrown error and the app
+ * should show a friendly crash screen with the main error message.
+ *
+ * The direct `BannerErrorBoundary` component is also used in a few route-state
+ * branches that want the same visual result without React error-boundary props.
+ */
+interface BannerErrorBoundaryProps {
+  /**
+   * Optional runtime error from the boundary.
+   *
+   * We still render the banner when the error is missing so the page does not
+   * fall back to a blank screen.
+   */
+  error?: Error
+}
 
 /**
- * Banner Error Boundary
+ * BannerErrorBoundary shows the generic runtime error banner inside BannerShell.
  *
- * This component shows user technical details
- * about the page and how to contact support.
- *
- * TODO: Refactor to compose `src/components/ErrorBanner` internally for the outer
- * layout/styling, which is nearly identical. This would reduce duplication across
- * BannerErrorBoundary, BannerNotFoundContent, and BannerServerErrorContent.
+ * Keep the shell defaults intact so this banner stays aligned with the rest of
+ * the browser error family.
  */
-function BannerErrorBoundary() {
+function BannerErrorBoundary({ error }: BannerErrorBoundaryProps) {
+  /**
+   * A reload is the simplest recovery path after a runtime error.
+   */
   const handleRetry = () => {
     window.location.reload()
   }
 
+  const errorMessage = error?.message.trim()
+
   return (
-    <div style={styles.container}>
-      <div style={styles.banner}>
-        <h1 style={styles.title}>Devopness client error</h1>
-        <p style={styles.message}>We're sorry, something went wrong! :-(</p>
-        <Button
-          style={{
-            alignSelf: 'center',
-          }}
-          onClick={handleRetry}
-        >
-          Try Again
-        </Button>
-        <BannerErrorTechnicalDetails timestamp={new Date()} />
-      </div>
-    </div>
+    <BannerShell>
+      <h1
+        style={{
+          margin: '0',
+          fontSize: '1.75rem',
+          lineHeight: '2.25rem',
+          fontWeight: 600,
+        }}
+      >
+        Devopness client error
+      </h1>
+      <p
+        style={{
+          margin: '0',
+        }}
+      >
+        We're sorry, something went wrong! :-(
+      </p>
+      <Button
+        style={{
+          alignSelf: 'flex-start',
+        }}
+        onClick={handleRetry}
+      >
+        Try Again
+      </Button>
+      <BannerErrorTechnicalDetails
+        errorMessage={errorMessage}
+        timestamp={new Date()}
+      />
+    </BannerShell>
   )
 }
 
-export { BannerErrorBoundary }
+function BannerErrorBoundaryFallback({ error }: FallbackProps) {
+  return (
+    <BannerErrorBoundary error={error instanceof Error ? error : undefined} />
+  )
+}
+
+export { BannerErrorBoundary, BannerErrorBoundaryFallback }

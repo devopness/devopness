@@ -15,14 +15,13 @@ const GITHUB_URL =
   'https://github.com/devopness/devopness/issues'
 
 /**
- * Not Found Banner Content
+ * BannerNotFoundContent is the private-page 404 and permission banner.
  *
- * Presents a 404 error as a Devopness action card — the product's native
- * language for "something went wrong". Both developers and non-technical
- * founders recognise the action detail format from the dashboard, making
- * the error immediately legible to all audiences.
+ * Use this when the route is missing or the user cannot access the page.
+ * The action-card layout is intentional so the 404 and permission cases feel
+ * like a normal Devopness object screen instead of a raw browser error.
  *
- * @see {<BannerNotFound /> @ src/router/templates/BannerNotFound/index.tsx}
+ * Keep the wrapper separate so route visibility rules stay simple.
  */
 function BannerNotFoundContent() {
   return (
@@ -260,14 +259,10 @@ function BannerNotFoundContent() {
 }
 
 /**
- * Banner to be rendered on PrivatePage Template when API response is "404 not found"
+ * BannerNotFound shows or hides the 404/permission banner on private pages.
  *
- * This component handles event listening,
- * for banner content see <BannerNotFoundContent />
- *
- * The banner content will be visible when @devopness-404-API-Error events are dispatched.
- *
- * @see {<BannerNotFoundContent /> @ src/router/templates/BannerNotFound/index.tsx}
+ * Use this wrapper for the event listener and route reset logic. Keep the
+ * visible card itself in `BannerNotFoundContent`.
  */
 function BannerNotFound({ children }: React.PropsWithChildren) {
   const [isBannerVisible, setIsBannerVisible] = useState(false)

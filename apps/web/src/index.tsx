@@ -9,7 +9,7 @@ import { RouterProvider } from '@tanstack/react-router'
 import { ContextProviders } from 'src/context'
 import iconLoader from 'src/helpers/iconLoader'
 import { IconContainer } from 'src/hooks/notification/styled'
-import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
+import { BannerErrorBoundaryFallback } from 'src/router/templates/BannerErrorBoundary'
 import { router } from 'src/tanstack-router'
 
 export function App() {
@@ -30,7 +30,7 @@ export function App() {
         warning: <IconContainer>{iconLoader('warning', 16)}</IconContainer>,
       }}
     >
-      <ErrorBoundary fallback={<BannerErrorBoundary />}>
+      <ErrorBoundary FallbackComponent={BannerErrorBoundaryFallback}>
         {/*
           The `ContextProviders` component sets up custom contexts such as `BreadcrumbProvider`.
           By wrapping `RouterProvider` here, we ensure all TanStack Router routes

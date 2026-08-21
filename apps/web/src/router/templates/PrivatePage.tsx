@@ -51,7 +51,7 @@ import { mutate } from 'swr'
 
 import Header from '../../components/Header'
 import Avatar from '../wrappers/RouterNavigate/Avatar'
-import { BannerErrorBoundary } from './BannerErrorBoundary'
+import { BannerErrorBoundaryFallback } from './BannerErrorBoundary'
 import { BannerNotFound } from './BannerNotFound'
 import { BannerServerError } from './BannerServerError'
 import { BannerServiceUnavailable } from './BannerServiceUnavailable'
@@ -509,7 +509,7 @@ function PrivatePageContent({ children }: PropsWithChildren) {
           </NavContent>
         </Nav>
         <Suspense fallback={<LoadStarship />}>
-          <ErrorBoundary fallback={<BannerErrorBoundary />}>
+          <ErrorBoundary FallbackComponent={BannerErrorBoundaryFallback}>
             <PageContainer>
               <BannerServiceUnavailable>
                 <BannerNotFound>
