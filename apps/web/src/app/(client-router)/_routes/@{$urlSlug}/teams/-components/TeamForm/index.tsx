@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container } from 'src/components/Forms'
 import Loading from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -291,7 +291,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
         <Steppers<TeamFormData>
           useFormMethods={useFormMethods}

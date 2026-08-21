@@ -6,6 +6,7 @@ import {
   Label,
   RadioSelectCards,
   FormText as Text,
+  Container,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
@@ -16,7 +17,7 @@ import {
   useFormContext,
 } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Container, Loading, Select, Steppers } from 'src/components/Forms'
+import { Loading, Select, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -403,7 +404,7 @@ function EditServerForm({
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<EditStepFormData> {...useFormMethods}>
         <Steppers<EditStepFormData>
           useFormMethods={useFormMethods}

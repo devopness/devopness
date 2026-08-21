@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { Container } from '@devopness/ui-react'
 import { SdkModels } from '@devopness/sdk-js'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers } from 'src/components/Forms'
+import { Loading, Steppers } from 'src/components/Forms'
 import { getSuccessMessage } from 'src/components/Forms/ConfigurationFiles'
 import { isConfigFileSymlink } from 'src/components/Forms/ConfigurationFiles/helpers'
 import {
@@ -167,7 +168,7 @@ function FileForm({
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
         <Steppers<FormData>
           useFormMethods={useFormMethods}

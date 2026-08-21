@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { Container } from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers } from 'src/components/Forms'
+import { Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import type { ResourceType } from 'src/constants/resourceTypes'
@@ -305,7 +306,7 @@ function LinkForm({
   }
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<LinkResourceFormData> {...useFormMethods}>
         <Steppers<LinkResourceFormData>
           useFormMethods={useFormMethods}

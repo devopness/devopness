@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
+import { Container } from '@devopness/ui-react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
@@ -6,7 +7,7 @@ import camelCase from 'lodash/camelCase'
 import startCase from 'lodash/startCase'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading } from 'src/components/Forms'
+import { Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
@@ -433,7 +434,7 @@ function RunPipelineForm({
   const isSubmitting = isSubmittingPipelineAction || isSubmittingResourceAction
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<RunPipelineFormData> {...useFormMethods}>
         <Steppers<RunPipelineFormData>
           useFormMethods={useFormMethods}

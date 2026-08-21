@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
-import { Alert } from '@devopness/ui-react'
+import { Alert, Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
@@ -79,7 +79,7 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       {error && (
         <Alert
           type="error"

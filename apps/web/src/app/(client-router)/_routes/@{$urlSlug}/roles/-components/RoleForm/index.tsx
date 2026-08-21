@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { Container } from '@devopness/ui-react'
 import { useStaticPermissions } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import isEmpty from 'lodash/isEmpty'
 import queryString from 'query-string'
 import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
@@ -313,7 +313,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
   }
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
         <Steppers<FormData>
           useFormMethods={useFormMethods}

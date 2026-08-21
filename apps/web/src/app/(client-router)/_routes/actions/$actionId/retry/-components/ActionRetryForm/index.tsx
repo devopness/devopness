@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Line, Paragraph, Title } from 'src/app/_components/Text/styled'
 import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
-import { Alert } from '@devopness/ui-react'
+import { Alert, Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase, startCase } from 'lodash'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers } from 'src/components/Forms'
+import { Loading, Steppers } from 'src/components/Forms'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
@@ -138,7 +138,7 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...formMethods}>
         <Steppers
           useFormMethods={formMethods}

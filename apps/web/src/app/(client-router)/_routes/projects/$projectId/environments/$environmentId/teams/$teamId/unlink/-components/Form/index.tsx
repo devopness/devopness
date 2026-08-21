@@ -1,9 +1,9 @@
 // TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useState } from 'react'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText as Text, Container } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
@@ -58,7 +58,7 @@ function EnvironmentTeamUnlinkForm() {
     })
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<UnlinkTeamMembershipFormData> {...useFormMethods}>
         <Steppers<UnlinkTeamMembershipFormData>
           useFormMethods={useFormMethods}

@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
+import { Container } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useStaticResource } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers } from 'src/components/Forms'
+import { Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
@@ -221,7 +222,7 @@ function VirtualHostForm({
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<VirtualHostFormData> {...useFormMethods}>
         <Steppers<VirtualHostFormData>
           useFormMethods={useFormMethods}

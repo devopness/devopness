@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
@@ -182,7 +182,7 @@ function CronJobForm({
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
         <Steppers<CronJobsFormProps>
           useFormMethods={useFormMethods}

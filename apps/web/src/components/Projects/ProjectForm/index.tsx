@@ -1,8 +1,8 @@
 import { useState } from 'react'
+import { Container } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
@@ -88,7 +88,7 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
         <Steppers<ProjectFormData>
           useFormMethods={useFormMethods}

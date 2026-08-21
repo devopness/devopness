@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
+import { Container } from '@devopness/ui-react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers } from 'src/components/Forms'
+import { Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
@@ -124,7 +125,7 @@ function EnvironmentForm({
   }
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
         <Steppers<FormData>
           useFormMethods={useFormMethods}

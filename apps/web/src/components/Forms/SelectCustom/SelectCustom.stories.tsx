@@ -1,11 +1,10 @@
 import React from 'react'
-import { Label } from '@devopness/ui-react'
+import { Label, Container } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react-vite'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import type { OptionProps } from '.'
 import SelectCustom from '.'
-import Container from '../Container'
 
 const options: OptionProps[] = [
   {

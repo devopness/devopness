@@ -3,7 +3,7 @@ import type { ComponentMeta, ComponentStory } from '@storybook/react-vite'
 import { getColor } from 'src/helpers/theme'
 
 import ReviewBoxComponent from '.'
-import Container from '../Container'
+import { Container } from '@devopness/ui-react'
 import ReviewContentComponent from './ReviewContent'
 
 export default {

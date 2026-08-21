@@ -1,11 +1,17 @@
 // TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useEffect, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Alert, Input, Label, FormText as Text } from '@devopness/ui-react'
+import {
+  Alert,
+  Input,
+  Label,
+  FormText as Text,
+  Container,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import { useForm } from 'react-hook-form'
-import { Button, Container } from 'src/components/Forms'
+import { Button } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'

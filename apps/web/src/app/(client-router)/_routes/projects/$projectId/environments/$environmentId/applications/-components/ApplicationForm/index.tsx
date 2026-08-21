@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
+import { Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Container, Loading } from 'src/components/Forms'
+import { Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
@@ -419,7 +420,7 @@ function ApplicationForm({
   const onCancel = () => navigate({ to: pathToRedirect } as any)
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<MutateApplicationFormData> {...useFormMethods}>
         <Steppers<MutateApplicationFormData>
           useFormMethods={useFormMethods}

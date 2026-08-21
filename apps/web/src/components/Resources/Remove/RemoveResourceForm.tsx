@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText as Text, Container } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading, Steppers } from 'src/components/Forms'
+import { Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import {
   ConfirmationStep,
@@ -608,7 +608,7 @@ function RemoveResourceForm<TResourceData = unknown>({
   if (resource?.isError) return <NotFound />
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       {(formTitle || formDescription) && (
         <div
           style={{

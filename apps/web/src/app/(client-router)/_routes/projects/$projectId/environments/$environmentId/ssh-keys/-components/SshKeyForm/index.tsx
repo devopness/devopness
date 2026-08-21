@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { Container } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Loading } from 'src/components/Forms'
+import { Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
@@ -145,7 +146,7 @@ function SshKeyForm({
     )
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
         <Steppers<SshKeyFormData>
           useFormMethods={useFormMethods}

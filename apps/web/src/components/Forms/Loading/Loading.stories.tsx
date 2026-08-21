@@ -2,7 +2,7 @@ import React from 'react'
 import type { ComponentMeta, ComponentStory } from '@storybook/react-vite'
 
 import LoadingStepper from '.'
-import Container from '../Container'
+import { Container } from '@devopness/ui-react'
 
 export default {
   title: 'Form/Loading',

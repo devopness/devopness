@@ -1,10 +1,9 @@
 import type { ComponentPropsWithoutRef } from 'react'
 import React from 'react'
 import type { LabelProps } from '@devopness/ui-react'
-import { Label } from '@devopness/ui-react'
+import { Label, Container } from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container } from 'src/components/Forms'
 
 import { InputCidrBlock } from '.'
 

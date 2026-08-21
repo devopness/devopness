@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
-import { Alert } from '@devopness/ui-react'
+import { Alert, Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import type { OptionProps } from 'src/components/Forms'
-import { Container, Loading, Steppers } from 'src/components/Forms'
+import { Loading, Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { DetailsStepFormData as FormData } from 'src/components/Forms/Variables/DetailsStep'
 import { DetailsStep } from 'src/components/Forms/Variables/DetailsStep'
@@ -213,7 +213,7 @@ function VariableForm({
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
         <Steppers<FormData>
           useFormMethods={useFormMethods}

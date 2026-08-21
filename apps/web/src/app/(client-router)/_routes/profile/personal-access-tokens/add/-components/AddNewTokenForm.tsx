@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
+import { Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
@@ -68,7 +68,7 @@ function NewTokenForm() {
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       {createdToken ? (
         <TokenReveal
           token={createdToken}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ErrorBanner } from '@devopness/ui-react'
+import { ErrorBanner, Container } from '@devopness/ui-react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Container, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useAuth } from 'src/services/clerk/auth'
 
@@ -211,7 +211,7 @@ function AuthorizeForm() {
   }
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
         <Steppers
           useFormMethods={useFormMethods}

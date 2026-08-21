@@ -1,10 +1,9 @@
 import React from 'react'
-import { Label } from '@devopness/ui-react'
+import { Label, Container } from '@devopness/ui-react'
 import type { Meta } from '@storybook/react-vite'
 import { FormProvider, useForm } from 'react-hook-form'
 
 import Select from '.'
-import Container from '../Container'
 
 function Default({ error, helpValue, ...args }: any) {
   const useFormMethods = useForm()

@@ -1,10 +1,11 @@
 import { useCallback, useState } from 'react'
+import { Container } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Container, Loading } from 'src/components/Forms'
+import { Loading } from 'src/components/Forms'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -290,14 +291,14 @@ function NetworkForm({
 
   if (isLoading) {
     return (
-      <Container noTopMargin>
+      <Container shouldRemoveTopMargin>
         <Loading />
       </Container>
     )
   }
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
         <Steppers<FormData>
           useFormMethods={useFormMethods}

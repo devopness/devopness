@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
-import { Label, FormText as Text } from '@devopness/ui-react'
+import { Label, FormText as Text, Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Container, Select, Steppers } from 'src/components/Forms'
+import { Select, Steppers } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import type { OptionProps } from 'src/components/Forms/Select'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -160,7 +160,7 @@ export function LinkCredentialForm({
   ]
 
   return (
-    <Container noTopMargin>
+    <Container shouldRemoveTopMargin>
       <FormProvider {...form}>
         <Steppers<LinkCredentialFormData>
           useFormMethods={form}
