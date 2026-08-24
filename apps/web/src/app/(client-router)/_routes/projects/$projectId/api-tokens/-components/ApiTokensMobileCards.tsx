@@ -5,11 +5,11 @@ import {
   getResourceCardAvatar,
   ResourceDataCardList,
   ViewDetailsContent,
+  TokenStatus,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
-import { TokenStatus } from 'src/components/TokenStatus'
 import { formatDateTime } from 'src/utils/timeFormatters'
 
 interface ApiTokensMobileCardsProps {

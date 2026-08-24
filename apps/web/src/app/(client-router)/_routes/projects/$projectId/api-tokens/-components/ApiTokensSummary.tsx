@@ -1,7 +1,11 @@
 import { useMemo } from 'react'
-import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, getColor, LoadStarship } from '@devopness/ui-react'
+import {
+  Button,
+  getColor,
+  LoadStarship,
+  TokenStatus,
+} from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'

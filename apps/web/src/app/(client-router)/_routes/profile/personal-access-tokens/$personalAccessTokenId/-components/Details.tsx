@@ -1,7 +1,10 @@
 import { useMemo } from 'react'
-import { TokenStatus } from '@components/TokenStatus'
 import { SdkModels } from '@devopness/sdk-js'
-import { ViewDetailsLoading as Loading, ViewDetails } from '@devopness/ui-react'
+import {
+  ViewDetailsLoading as Loading,
+  ViewDetails,
+  TokenStatus,
+} from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import NavigationLink from 'src/components/NavigationLink'
 import { useUserToken } from 'src/services/hooks/user'

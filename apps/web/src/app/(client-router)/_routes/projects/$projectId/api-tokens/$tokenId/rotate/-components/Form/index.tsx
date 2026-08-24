@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Steppers } from '@components/Forms'
 import type { StepperDataProps } from '@components/Forms/Steppers'
-import { TokenStatus } from '@components/TokenStatus'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import {
   Alert,
@@ -11,6 +10,7 @@ import {
   LoadStarship,
   FormText as Text,
   Container,
+  TokenStatus,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate, useParams } from '@tanstack/react-router'
