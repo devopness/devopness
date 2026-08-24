@@ -1,5 +1,5 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import type { OptionProps } from 'src/components/Forms'
+import type { OptionProps } from '@devopness/ui-react'
 import { isDefined } from 'src/utils/type-guards'
 
 import {

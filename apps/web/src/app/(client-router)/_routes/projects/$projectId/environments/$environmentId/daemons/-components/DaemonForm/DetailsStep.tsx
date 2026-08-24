@@ -1,7 +1,11 @@
-import { Input, Label, FormText as Text } from '@devopness/ui-react'
+import {
+  Input,
+  Label,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Select } from 'src/components/Forms'
 import type { useDaemon } from 'src/services/hooks/daemon'
 import type { useProject } from 'src/services/hooks/project'
 import { isDefined } from 'src/utils/type-guards'
@@ -100,7 +104,7 @@ function DetailsStep({ daemon, project }: DetailsStepProps) {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={userOptions ?? []}
                 isDisabled={!isDefined(userOptions)}
                 error={formState.errors?.run_as_user}

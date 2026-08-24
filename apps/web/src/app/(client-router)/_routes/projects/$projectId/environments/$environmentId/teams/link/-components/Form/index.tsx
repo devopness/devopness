@@ -1,11 +1,16 @@
 // TODO: This component is no longer used, and to be removed in a follow-up PR
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Alert, Label, FormText as Text, Container } from '@devopness/ui-react'
+import {
+  Alert,
+  Label,
+  FormText as Text,
+  Container,
+  Select,
+} from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { Button } from 'src/components/Forms'
-import Select from 'src/components/Forms/Select'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError, { parseApiError } from 'src/hooks/useFormError'
 import { useRoles } from 'src/services/hooks/roles'
@@ -159,7 +164,7 @@ function EnvironmentTeamLinkForm() {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={teamOptions}
                 error={formState.errors?.team_id}
                 isLoading={false}
@@ -178,7 +183,7 @@ function EnvironmentTeamLinkForm() {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={roleOptions}
                 error={formState.errors?.role_id}
                 isLoading={false}

@@ -7,17 +7,13 @@ import {
   Input,
   ViewDetailsContent,
   FormText as Text,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import {
-  FieldWrapper,
-  Label,
-  MultipleFieldWrapper,
-  Select,
-} from 'src/components/Forms'
+import { FieldWrapper, Label, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -134,7 +130,7 @@ function ProviderServerOS() {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={operatingSystemList.map(
                   ({ code, name }: SdkModels.OperatingSystem) => ({
                     label: name,
@@ -163,7 +159,7 @@ function ProviderServerOS() {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={supportedOsVersions.map(
                   ({
                     os_version_code,

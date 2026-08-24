@@ -1,10 +1,15 @@
 import { useMemo, useState } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Button, Input, FormText as Text } from '@devopness/ui-react'
+import {
+  Button,
+  Input,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Label, Select } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
 import NavigationLink from 'src/components/NavigationLink'
@@ -168,12 +173,11 @@ function ConfigurationStep({
               >['value']
             >
               isClearable={!isApplicationReadOnly && !isApplicationEditReadOnly}
-              inputref={ref}
+              inputRef={ref}
               options={applicationOptions}
               error={formState.errors?.application}
               isLoading={isLoadingApplications}
-              readOnly={isApplicationReadOnly || isApplicationEditReadOnly}
-              shouldAutoSelectSingleOption={false}
+              isReadOnly={isApplicationReadOnly || isApplicationEditReadOnly}
               onChange={async (e) => {
                 // await onChange is needed to trigger repository
                 // validation with the updated source provider value

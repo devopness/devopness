@@ -1,12 +1,13 @@
 import React, { useMemo } from 'react'
-import type { OptionProps } from '@components/Forms'
-import { Select, SelectCustom } from '@components/Forms'
+import { SelectCustom } from '@components/Forms'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
   Label,
   FormText as Text,
   Illustration,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -225,7 +226,7 @@ function SourceStep({
               NonNullable<SourceStepFormData['pipeline']>
             >['value']
           >
-            inputref={ref}
+            inputRef={ref}
             options={pipelineOptions}
             error={formState.errors?.pipeline}
             isLoading={loading?.pipelines}
@@ -250,7 +251,7 @@ function SourceStep({
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={deployVariables.map(({ human_readable, name }) => ({
                   label: human_readable,
                   value: name,

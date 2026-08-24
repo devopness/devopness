@@ -8,11 +8,12 @@ import {
   Label,
   FormText as Text,
   Container,
+  Select,
 } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
-import { Button, Select } from 'src/components/Forms'
+import { Button } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
@@ -186,7 +187,7 @@ function NewMember() {
                     }}
                     value={selectedOption}
                     error={formState.errors?.type}
-                    inputref={ref}
+                    inputRef={ref}
                     {...restProps}
                   />
                 )

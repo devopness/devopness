@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo } from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText as Text, Select, type OptionProps } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Label, Select } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -110,7 +109,7 @@ function TargetStep({
       >
         defaultValue={defaultTargetsOptions}
         error={formState.errors?.targets}
-        inputref={
+        inputRef={
           register('targets', {
             required: true,
             validate: (value) => {

@@ -1,6 +1,5 @@
-import { Label } from '@devopness/ui-react'
+import { Label, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import Select from 'src/components/Forms/Select'
 
 interface ProjectSelectorProps {
   projectOptions: Array<{
@@ -22,7 +21,7 @@ function ProjectSelector({ projectOptions, isLoading }: ProjectSelectorProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={projectOptions}
             error={formState.errors?.project_id}
             isLoading={isLoading}

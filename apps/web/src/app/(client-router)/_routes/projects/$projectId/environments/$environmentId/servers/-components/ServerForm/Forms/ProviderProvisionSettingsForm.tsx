@@ -1,17 +1,16 @@
 import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input, FormText as Text } from '@devopness/ui-react'
+import {
+  Input,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { MultiValue } from 'react-select'
-import type { OptionProps } from 'src/components/Forms'
-import {
-  FieldWrapper,
-  Label,
-  MultipleFieldWrapper,
-  Select,
-} from 'src/components/Forms'
+import { FieldWrapper, Label, MultipleFieldWrapper } from 'src/components/Forms'
 import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
 import SelectCustom from 'src/components/Forms/SelectCustom'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -259,7 +258,7 @@ function ProviderProvisionSettingsForm() {
         control={control}
         render={({ ref, onChange, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={regionOptions}
             error={formState.errors?.region}
             onChange={(...props) => {
@@ -296,7 +295,7 @@ function ProviderProvisionSettingsForm() {
                   ProvisionSettingsStepFormData['network']
                 >['value']
               >
-                inputref={ref}
+                inputRef={ref}
                 options={[...networkAsFormOptions, ADD_NEW_NETWORK]}
                 error={formState.errors?.network}
                 isLoading={isLoadingNetwork}
@@ -327,7 +326,7 @@ function ProviderProvisionSettingsForm() {
                   ProvisionSettingsStepFormData['subnet']
                 >['value']
               >
-                inputref={ref}
+                inputRef={ref}
                 options={
                   isNetworkDefault
                     ? [DEFAULT_SUBNET]

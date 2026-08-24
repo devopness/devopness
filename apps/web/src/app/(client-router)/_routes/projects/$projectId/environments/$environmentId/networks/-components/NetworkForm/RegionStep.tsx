@@ -1,8 +1,12 @@
 import React from 'react'
-import type { OptionProps } from '@components/Forms'
-import { Label, Select } from '@components/Forms'
+import { Label } from '@components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
-import { FormText as Text, Illustration } from '@devopness/ui-react'
+import {
+  FormText as Text,
+  Illustration,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 
 import { addNetworkImage } from './index'
 import { Img } from './styled'
@@ -43,10 +47,10 @@ function RegionStep({ inputs }: RegionStepProps) {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={options}
                 error={formState.errors ? formState.errors[key] : null}
-                readOnly={!!initialValue}
+                isReadOnly={!!initialValue}
                 {...controllerProps}
               />
             )}

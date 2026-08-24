@@ -1,8 +1,7 @@
 import { useEffect } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Input, Label } from '@devopness/ui-react'
+import { Input, Label, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Select } from 'src/components/Forms'
 
 import Header from './Header'
 
@@ -62,7 +61,7 @@ function DetailsStep() {
               }}
               value={selectedOption}
               error={formState.errors?.type}
-              inputref={ref}
+              inputRef={ref}
               {...restProps}
             />
           )

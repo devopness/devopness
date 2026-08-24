@@ -1,9 +1,13 @@
 import { useEffect, useMemo } from 'react'
-import type { OptionProps } from '@components/Forms'
-import { Label, Select } from '@components/Forms'
+import { Label } from '@components/Forms'
 import { InputCidrBlock } from '@components/Forms/Input/CidrBlock'
 import { SdkModels } from '@devopness/sdk-js'
-import { Input, FormText as Text } from '@devopness/ui-react'
+import {
+  Input,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { useStaticNetworkRules } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -134,7 +138,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={directionOptions}
                 error={formState.errors?.direction}
                 isLoading={isDefined(networkRule) && !isDefined(direction)}
@@ -158,7 +162,7 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={protocolOptions}
                 error={formState.errors?.protocol}
                 isLoading={isDefined(networkRule) && !isDefined(protocol)}

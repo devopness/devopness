@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText as Text, Select, type OptionProps } from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Label, Select } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'
@@ -109,12 +108,12 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
               UnpackNestedValue<DetailsStepFormData['virtualHost']>
             >['value']
           >
-            inputref={ref}
+            inputRef={ref}
             options={virtualHostOptions}
             error={formState.errors?.virtualHost}
             isLoading={isLoadingVirtualHosts}
             {...controllerProps}
-            readOnly={isVirtualHostReadOnly}
+            isReadOnly={isVirtualHostReadOnly}
           />
         )}
         key="virtualHost"
@@ -138,10 +137,10 @@ function DetailsStep({ projectId, environmentId }: DetailsStepProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={SSL_CERTIFICATE_ISSUERS}
             error={formState.errors?.issuer}
-            readOnly
+            isReadOnly
             {...controllerProps}
           />
         )}

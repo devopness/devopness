@@ -1,10 +1,15 @@
 import { useMemo } from 'react'
-import { Label, FormText as Text, Container } from '@devopness/ui-react'
+import {
+  Label,
+  FormText as Text,
+  Container,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Select, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
 import LoadingForm from 'src/components/Forms/Loading'
-import type { OptionProps } from 'src/components/Forms/Select'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredential } from 'src/services/hooks/credentials'
@@ -113,7 +118,7 @@ export function LinkCredentialForm({
         control={form.control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             placeholder="Select a project"
             options={projectOptions}
             isLoading={projectsQuery.isLoading}
@@ -131,7 +136,7 @@ export function LinkCredentialForm({
         control={form.control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             placeholder="Select an environment"
             options={environmentOptions}
             isLoading={environmentsQuery.isLoading}

@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input, FormText as Text } from '@devopness/ui-react'
+import {
+  Input,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Label } from 'src/components/Forms'
 import { Autocomplete } from 'src/components/Forms/Input/Autocomplete'
-import Select from 'src/components/Forms/Select'
-import type { OptionProps } from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'
@@ -202,7 +205,7 @@ function BuildAndDeployStep({ application }: BuildAndDeployStepProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={engineVersionOptions}
             error={formState.errors?.engine_version}
             isDisabled={!selectedLanguage}

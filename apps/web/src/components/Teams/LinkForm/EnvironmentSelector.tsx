@@ -1,6 +1,5 @@
-import { Label } from '@devopness/ui-react'
+import { Label, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import Select from 'src/components/Forms/Select'
 
 interface EnvironmentSelectorProps {
   environmentOptions: Array<{
@@ -27,7 +26,7 @@ function EnvironmentSelector({
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={environmentOptions}
             error={formState.errors?.environment_id}
             isLoading={isLoading}

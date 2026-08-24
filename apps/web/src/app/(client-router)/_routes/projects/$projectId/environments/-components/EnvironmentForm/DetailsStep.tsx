@@ -5,12 +5,12 @@ import {
   FormText as Text,
   TextArea,
   Illustration,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticEnvironment } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms/Select'
-import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import type useEnvironment from 'src/services/hooks/environment'
@@ -78,7 +78,7 @@ function DetailsStep({ environment }: DetailsStepProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={typeOptions}
             error={formState.errors?.type}
             isLoading={isLoadingStaticData}

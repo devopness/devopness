@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Button, Input } from '@devopness/ui-react'
+import { Button, Input, Select } from '@devopness/ui-react'
 import queryString from 'query-string'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label, Select } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -103,11 +103,11 @@ function DetailsStep({
           render={({ ref, ...controllerProps }) => (
             <Select<number | string>
               isClearable={!isRoleEditReadOnly}
-              inputref={ref}
+              inputRef={ref}
               options={roleOptions}
               error={formState.errors?.role}
               isLoading={isLoadingRoles}
-              readOnly={isRoleEditReadOnly}
+              isReadOnly={isRoleEditReadOnly}
               shouldAutoSelectSingleOption={false}
               {...controllerProps}
             />

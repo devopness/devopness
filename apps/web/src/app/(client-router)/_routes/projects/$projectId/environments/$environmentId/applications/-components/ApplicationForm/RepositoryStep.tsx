@@ -4,12 +4,13 @@ import {
   Input,
   RadioSelectCards,
   FormText as Text,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Label, Loading, Select } from 'src/components/Forms'
+import { Label, Loading } from 'src/components/Forms'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -379,7 +380,7 @@ function RepositoryStep({
               placeholder={`${
                 formValues.credential_provider?.label ?? ''
               } owner/repository or paste a repository URL`}
-              inputref={ref}
+              inputRef={ref}
               options={repositories}
               error={formState.errors?.repository}
               isLoading={
@@ -417,7 +418,9 @@ function RepositoryStep({
                 }
               }}
               {...controllerProps}
-              readOnly={isSourceProviderFieldReadOnly && isDefined(application)}
+              isReadOnly={
+                isSourceProviderFieldReadOnly && isDefined(application)
+              }
             />
           )}
           key="repository"

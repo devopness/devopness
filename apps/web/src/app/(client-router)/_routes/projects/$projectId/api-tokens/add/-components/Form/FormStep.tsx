@@ -1,8 +1,7 @@
 import { useEffect, useMemo } from 'react'
-import { Input, Label } from '@devopness/ui-react'
+import { Input, Label, Select } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
-import Select from 'src/components/Forms/Select'
 import { useProject } from 'src/services/hooks/project'
 import { useRoles } from 'src/services/hooks/roles'
 import {
@@ -137,7 +136,7 @@ function FormStep({ projectId }: FormStepProps) {
             key="token_expiration"
             options={allowedExpirations}
             error={errors?.expiration}
-            inputref={ref}
+            inputRef={ref}
             {...fieldWithoutRef}
           />
         )}
@@ -157,7 +156,7 @@ function FormStep({ projectId }: FormStepProps) {
         render={({ ref, ...controllerProps }) => (
           <Select
             key="role"
-            inputref={ref}
+            inputRef={ref}
             options={roleOptions}
             error={errors?.role}
             isLoading={false}

@@ -1,6 +1,5 @@
-import { Label } from '@devopness/ui-react'
+import { Label, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import Select from 'src/components/Forms/Select'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 
 interface TeamSelectorProps {
@@ -26,7 +25,7 @@ function TeamSelector({ teamOptions, isLoading }: TeamSelectorProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={teamOptions}
             error={formState.errors?.team_id}
             isLoading={isLoading}

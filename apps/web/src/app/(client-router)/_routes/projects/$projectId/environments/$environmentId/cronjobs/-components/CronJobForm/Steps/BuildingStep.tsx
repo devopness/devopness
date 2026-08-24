@@ -1,9 +1,8 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Alert, Input, FormText as Text } from '@devopness/ui-react'
+import { Alert, Input, FormText as Text, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Label } from 'src/components/Forms'
-import Select from 'src/components/Forms/Select'
 import { useStaticCronJobs } from 'src/services/hooks/static/cronJobs'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
 import { textDefinitions } from 'src/utils/text-definitions'
@@ -101,7 +100,7 @@ function BuildingStep({
             control={control}
             render={({ ref, ...controllerProps }) => (
               <Select
-                inputref={ref}
+                inputRef={ref}
                 options={userOptions}
                 error={formState.errors?.run_as_user}
                 {...controllerProps}

@@ -5,12 +5,12 @@ import {
   Label,
   RadioSelectCards,
   FormText as Text,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import { useLocation, useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue, Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -187,7 +187,7 @@ function EditStep({ server }: EditStepProps) {
               UnpackNestedValue<EditStepFormData['credential_id']>
             >['value']
           >
-            inputref={ref}
+            inputRef={ref}
             options={credentialOptions}
             error={formState.errors?.credential_id}
             isClearable={!isServerSelfHosted}

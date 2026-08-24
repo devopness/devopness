@@ -1,8 +1,11 @@
 import React from 'react'
-import { Label, FormText as Text } from '@devopness/ui-react'
+import {
+  Label,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Select } from 'src/components/Forms'
-import type { OptionProps } from 'src/components/Forms/Select'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -80,7 +83,7 @@ function LinkStep({
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={resourceOptions}
             error={formState.errors?.resource}
             placeholder={`Select...`}

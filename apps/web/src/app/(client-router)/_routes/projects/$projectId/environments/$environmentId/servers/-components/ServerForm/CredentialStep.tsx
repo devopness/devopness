@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import NoLinkedCredentialInfoBanner from '@components/Credentials/NoLinkedCredentialInfoBanner'
-import type { OptionProps } from '@components/Forms'
-import { Select } from '@components/Forms'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   Label,
   RadioSelectCards,
   FormText as Text,
   Illustration,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useParams } from '@tanstack/react-router'
@@ -268,11 +268,11 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
               UnpackNestedValue<CredentialStepFormData['credential_id']>
             >['value']
           >
-            inputref={ref}
+            inputRef={ref}
             options={credentialOptions}
             error={formState.errors?.credential_id}
             isClearable
-            readOnly={isDefined(credential)}
+            isReadOnly={isDefined(credential)}
             isDisabled={shouldDisableCredentialSelector}
             shouldAutoSelectSingleOption={shouldEnableCredentialInput}
             {...controllerProps}

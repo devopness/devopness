@@ -1,5 +1,5 @@
 import { camelCase } from 'lodash'
-import type { OptionProps } from 'src/components/Forms'
+import { type OptionProps } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type {
   DevopnessResourceType,

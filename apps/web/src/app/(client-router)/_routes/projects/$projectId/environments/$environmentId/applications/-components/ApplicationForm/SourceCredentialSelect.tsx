@@ -1,10 +1,9 @@
 import React, { useEffect, useMemo } from 'react'
-import { Button } from '@devopness/ui-react'
+import { Button, Select, type OptionProps } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import { Controller, useFormContext } from 'react-hook-form'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
-import { Label, Select } from 'src/components/Forms'
-import type { OptionProps } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import iconLoader from 'src/helpers/iconLoader'
 import { getColor } from 'src/helpers/theme'
@@ -175,10 +174,10 @@ function SourceCredentialSelect({
                 SourceCredentialFieldFormData['credential_id']
               >['value']
             >
-              inputref={ref}
+              inputRef={ref}
               options={credentialOptions}
               error={formState.errors?.credential_id}
-              readOnly={shouldDisableCredentialSelector}
+              isReadOnly={shouldDisableCredentialSelector}
               isLoading={isValidating}
               isClearable={!isReadOnly && isDefined(providerCode)}
               onChange={(event) => {

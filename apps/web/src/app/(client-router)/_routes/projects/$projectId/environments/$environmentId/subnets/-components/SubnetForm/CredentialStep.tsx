@@ -5,11 +5,11 @@ import {
   Label,
   FormText as Text,
   Illustration,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useEnvironmentCredentialSettings } from 'src/services/hooks/credentials'
@@ -137,7 +137,7 @@ function CredentialStep({ projectId, environmentId }: CredentialStepProps) {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select<UnpackNestedValue<CredentialStepFormData['network']>['value']>
-            inputref={ref}
+            inputRef={ref}
             options={networkOptions}
             error={formState.errors?.network}
             isLoading={isLoadingNetworks}

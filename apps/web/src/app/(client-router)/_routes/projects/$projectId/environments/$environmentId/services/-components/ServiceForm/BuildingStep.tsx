@@ -5,10 +5,10 @@ import {
   LoadStarship,
   RadioSelectCards,
   FormText as Text,
+  Select,
 } from '@devopness/ui-react'
 import { useStaticServices } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Select } from 'src/components/Forms'
 import { BannerErrorBoundary } from 'src/router/templates/BannerErrorBoundary'
 
 interface SelectOption {
@@ -129,7 +129,7 @@ function BuildingStep() {
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={supportedVersions}
             error={formState.errors?.version}
             {...controllerProps}

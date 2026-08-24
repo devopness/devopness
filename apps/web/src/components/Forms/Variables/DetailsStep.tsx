@@ -1,9 +1,14 @@
 import React, { useEffect } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input, FormText as Text, TextArea } from '@devopness/ui-react'
+import {
+  Input,
+  FormText as Text,
+  TextArea,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
-import { Label, Select } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useVariable } from 'src/services/hooks/variables'
 import { isDefined } from 'src/utils/type-guards'
@@ -127,12 +132,12 @@ function DetailsStep({
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={targetOptions}
             isLoading={isLoadingOptions}
             error={formState.errors?.target}
             {...controllerProps}
-            readOnly={isDefined(variable)}
+            isReadOnly={isDefined(variable)}
           />
         )}
         aria-label="target"
@@ -155,7 +160,7 @@ function DetailsStep({
         control={control}
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={VISIBILITY_OPTIONS}
             error={formState.errors?.hidden}
             {...controllerProps}

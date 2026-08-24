@@ -1,6 +1,5 @@
-import { Input, Label } from '@devopness/ui-react'
+import { Input, Label, Select } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import Select from 'src/components/Forms/Select'
 import {
   ApiTokenExpirationInterval,
   formatAPITokenExpirationLabel,
@@ -75,7 +74,7 @@ function FormStep() {
             key="token_expiration"
             options={allowedExpirations}
             error={errors?.expiration}
-            inputref={ref}
+            inputRef={ref}
             {...fieldWithoutRef}
           />
         )}

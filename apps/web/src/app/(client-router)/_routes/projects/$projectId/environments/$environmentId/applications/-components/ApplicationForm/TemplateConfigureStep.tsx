@@ -1,10 +1,15 @@
 import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Input, FormText as Text, TextArea } from '@devopness/ui-react'
+import {
+  Input,
+  FormText as Text,
+  TextArea,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label, Select } from 'src/components/Forms'
-import type { OptionProps } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -355,7 +360,7 @@ function TemplateResourceSelectField({
         control={control}
         render={({ ref, onChange, ...controllerProps }) => (
           <Select<number | string>
-            inputref={ref}
+            inputRef={ref}
             options={options}
             error={error}
             isLoading={isLoading}

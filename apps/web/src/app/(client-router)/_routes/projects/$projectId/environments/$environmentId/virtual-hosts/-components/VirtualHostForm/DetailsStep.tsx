@@ -1,10 +1,14 @@
 import React from 'react'
-import { Input, FormText as Text } from '@devopness/ui-react'
+import {
+  Input,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import type { useStaticResource } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { NestedValue } from 'react-hook-form'
-import { Label, Select } from 'src/components/Forms'
-import type { OptionProps } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'
@@ -66,10 +70,10 @@ function DetailsStep({ virtualHost, virtualHostTypes }: DetailsStepPageProps) {
         name="type"
         render={({ ref, ...controllerProps }) => (
           <Select
-            inputref={ref}
+            inputRef={ref}
             options={virtualHostTypeOptions}
             error={formState.errors?.type}
-            readOnly={isDefined(virtualHost)}
+            isReadOnly={isDefined(virtualHost)}
             {...controllerProps}
           />
         )}

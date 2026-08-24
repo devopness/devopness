@@ -5,14 +5,14 @@ import {
   RadioSelectCards,
   FormText as Text,
   Illustration,
+  Select,
+  type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import NoLinkedCredentialInfoBanner from 'src/components/Credentials/NoLinkedCredentialInfoBanner'
-import type { OptionProps } from 'src/components/Forms'
-import { Select } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
@@ -203,7 +203,7 @@ function CredentialStep({
           <Select<
             UnpackNestedValue<CredentialStepFormData['credential']>['value']
           >
-            inputref={ref}
+            inputRef={ref}
             options={credentialOptions}
             error={formState.errors?.credential}
             isDisabled={shouldDisableCredentialSelector}

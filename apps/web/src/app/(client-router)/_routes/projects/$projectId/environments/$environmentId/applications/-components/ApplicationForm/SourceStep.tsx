@@ -1,7 +1,10 @@
 import React, { useEffect, useMemo } from 'react'
-import { RadioSelectCards, FormText as Text } from '@devopness/ui-react'
+import {
+  RadioSelectCards,
+  FormText as Text,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import type { OptionProps } from 'src/components/Forms'
 import { useStaticApplications } from '@hooks/static'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'

@@ -1,4 +1,4 @@
-import type { OptionProps } from 'src/components/Forms'
+import type { OptionProps } from '@devopness/ui-react'
 
 type TemplateDraft = {
   setup_mode?: 'custom' | 'template'
