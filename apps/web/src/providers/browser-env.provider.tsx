@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { BannerStartupError } from 'src/router/templates/BannerStartupError'
+import { BannerStartupError } from 'src/routing/templates/BannerStartupError'
 
 import { getBrowserEnvIssues } from 'src/helpers/browserEnv'
 

@@ -45,7 +45,7 @@ The app runs on `http://localhost:9000`.
 
 ## Working In The Repo
 
-- Routes live in [`/src/app/(client-router)/_routes/`](</src/app/(client-router)/_routes/>)
+- Routes live in [`/src/routes/`](/src/routes/)
 - Route conventions are documented in [`AGENTS.md`](AGENTS.md)
 - Data fetching uses SWR hooks from [`/src/services/hooks/`](/src/services/hooks/)
 - Breadcrumb logic lives in [`/src/hooks/breadcrumb/`](/src/hooks/breadcrumb/)

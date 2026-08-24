@@ -33,10 +33,9 @@ interface ResourceConfig {
   resourceIdParam: string // e.g., "$daemonId"
 }
 
-const PROJECT_ROUTES_PATH =
-  'src/app/(client-router)/_routes/projects/$projectId'
+const PROJECT_ROUTES_PATH = 'src/routes/projects/$projectId'
 const ENVIRONMENT_ROUTES_PATH =
-  'src/app/(client-router)/_routes/projects/$projectId/environments/$environmentId'
+  'src/routes/projects/$projectId/environments/$environmentId'
 
 /**
  * Resources that don't support edit operations

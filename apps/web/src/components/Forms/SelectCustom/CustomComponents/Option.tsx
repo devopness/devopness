@@ -53,7 +53,7 @@ function Option({
 }: OptionReactSelectProps<OptionProps, boolean, GroupBase<OptionProps>>) {
   const iconNameLabel = data.iconNameLabel
   const label: string = data.label
-  const labelDescription: string = data.labelDescription
+  const labelDescription: string = data.labelDescription ?? ''
   const iconNameLabelDescription = data.iconNameLabelDescription
 
   const { hideFirstIcon, hideSecondIcon } = (args.selectProps as any) ?? {}

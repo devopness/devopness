@@ -9,7 +9,7 @@ import { RouterProvider } from '@tanstack/react-router'
 import { ContextProviders } from 'src/context'
 import iconLoader from 'src/helpers/iconLoader'
 import { IconContainer } from 'src/hooks/notification/styled'
-import { BannerErrorBoundaryFallback } from 'src/router/templates/BannerErrorBoundary'
+import { BannerErrorBoundaryFallback } from 'src/routing/templates/BannerErrorBoundary'
 import { router } from 'src/tanstack-router'
 
 export function App() {

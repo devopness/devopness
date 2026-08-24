@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { ClerkProvider } from '@clerk/clerk-react'
 import { getColor } from '@devopness/ui-react'
-import { BannerErrorBoundaryFallback } from 'src/router/templates/BannerErrorBoundary'
+import { BannerErrorBoundaryFallback } from 'src/routing/templates/BannerErrorBoundary'
 import { ClerkAuthHandler } from 'src/services/clerk/auth'
 import { ClerkOverrides } from 'src/styles/clerkOverride'
 import { ErrorBoundary } from 'react-error-boundary'

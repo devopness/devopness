@@ -21,7 +21,7 @@ import {
 import { formatTextToSingular } from 'src/helpers/format'
 import { getColor } from 'src/helpers/theme'
 import { useNotifications } from 'src/hooks/notification'
-import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
+import { BannerNotFoundContent as NotFound } from 'src/routing/templates/BannerNotFound'
 import type { UseResourceLinksByLinkTypeDataProps } from 'src/services/hooks/resourceLinksByLinkType'
 import int from 'src/utils/int'
 import { getResourceName, isResourceTypePlural } from 'src/utils/resourceType'

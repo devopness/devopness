@@ -19,7 +19,7 @@ export default defineConfig({
       '.eslintignore',
       '.prettierignore',
       '.gitignore',
-      '**/routeTree.gen.ts',
+      '**/*routeTree.gen.ts',
     ],
     printWidth: 80,
     semi: false,

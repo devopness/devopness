@@ -30,7 +30,7 @@ import { formatTextToSingular } from 'src/helpers/format'
 import { useNotifications } from 'src/hooks/notification'
 import usePagination from 'src/hooks/usePagination'
 import { useResourceList } from 'src/hooks/useResourceList'
-import { BannerNotFoundContent as NotFound } from 'src/router/templates/BannerNotFound'
+import { BannerNotFoundContent as NotFound } from 'src/routing/templates/BannerNotFound'
 import { useUser } from 'src/services/hooks/user/user'
 import int from 'src/utils/int'
 import { joinPaths } from 'src/utils/joinPaths'
@@ -162,7 +162,7 @@ type ResourcesSummaryProps = Partial<ResourceSummaryTableProps> & {
 }
 
 /*
- * Route wrappers in `src/router/templates/PrivatePage.tsx` still use this to
+ * Route wrappers in `src/routing/templates/PrivatePage.tsx` still use this to
  * map route params to a resource type.
  * TODO: remove after those wrappers are deleted.
  * This function checks if the current route is a profile team invitations route

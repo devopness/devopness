@@ -44,7 +44,8 @@ bun run tan:generate-routes  # Regenerate route tree (after creating/deleting ro
 
 ```
 src/
-├── app/(client-router)/_routes/  # TanStack Router routes
+├── routes/                       # TanStack Router routes
+├── routing/                      # Shared routing helpers and wrappers
 ├── components/                   # Shared UI components
 ├── services/hooks/               # SWR hooks by resource type (~77 files)
 ├── hooks/                        # Generic React hooks
@@ -77,7 +78,7 @@ const { data } = useResource({
 
 ### TanStack Router (Use for ALL routes)
 
-**Location:** `src/app/(client-router)/_routes/`
+**Location:** `src/routes/`
 
 **Route directory structure:**
 
@@ -185,7 +186,7 @@ generate: ({ navigate, projectId, resourceId }) => ({
 4. **Missing parseParams:** Routes without `params: { parse: parseParams }` get string params instead of numbers
 5. **Hash-based tabs:** Use `window.location.hash`, NOT `location.hash` from `useLocation()` — TanStack Router silently swallows hash mutations
 
-**Reference implementation:** `src/app/(client-router)/_routes/projects/$projectId/roles/`
+**Reference implementation:** `src/routes/projects/$projectId/roles/`
 
 ## Code Conventions
 

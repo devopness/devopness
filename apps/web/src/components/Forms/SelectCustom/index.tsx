@@ -22,7 +22,7 @@ import { Container, ReactSelect } from './styled'
 interface OptionProps {
   label: string
   iconNameLabel?: string
-  labelDescription: string
+  labelDescription?: string
   iconNameLabelDescription?: string
   value: any
 }

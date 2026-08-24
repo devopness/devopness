@@ -15,7 +15,7 @@ export default ({
 }: OptionReactSelectProps<OptionProps, boolean, GroupBase<OptionProps>>) => {
   const iconNameLabel = (data as any).iconNameLabel as string | undefined
   const label: string = (data as any).label
-  const labelDescription: string = (data as any).labelDescription
+  const labelDescription: string = (data as any).labelDescription ?? ''
   const iconNameLabelDescription = (data as any).iconNameLabelDescription as
     | string
     | undefined
