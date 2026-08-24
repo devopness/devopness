@@ -99,7 +99,7 @@ describe('buildResourceTypeFilter', () => {
 
 /**
  * Hook integration: SWR wiring + fetcher → API call.
- * Pipeline and target cases still assert legacy endpoints — see TODOs in `fetcher`.
+ * Pipeline and target cases still assert older endpoints — see TODOs in `fetcher`.
  */
 describe('useActionsByResourceType', () => {
   beforeEach(() => {

@@ -1,228 +1,63 @@
 # Devopness Web
 
-[![CI pipeline status](https://github.com/devopness/devopness-web-app/actions/workflows/lint-pr-title.yml/badge.svg)]([https://github.com/devopness/devopness/actions/workflows/sdk-javascript-ci.yml]%28https://github.com/devopness/devopness-web-app/actions/workflows/lint-pr-title.yml%29)
+Frontend web app for Devopness.
 
-`Devopness` aims to drastically change the way software developers deploy applications and manage cloud infrastructure resources, in a secure and performant fashion.
+This repo uses:
 
-By streamlining essential DevOps practices we're making first-class software deployment and server management tools accessible and affordable to every developer in the world.
+- Bun for package management and scripts
+- Vite+ for linting and formatting
+- TanStack Router for file-based routing
+- SWR for server state
 
-This project is the `Devopness` frontend web application.
+The app is built as static HTML and runs in the browser. It is served without a server-side route layer.
 
----
-
-# Development & Testing - Docker (recommended)
-
-## Prerequisites
-
-- [Docker](https://www.docker.com/products/docker-desktop/)
-- [Docker Buildx](https://github.com/docker/buildx)
-  - The `docker buildx` command is a Docker extension that provides advanced capabilities for building Docker images via BuildKit. It is a newer and more functional replacement for `docker build`.
-  - [Docker Build Concepts](https://docs.docker.com/build/concepts/overview/)
-
-- [make](https://www.gnu.org/software/make/)
-  - `make` is pre-installed in most Linux systems.
-  - In `macOS` it is included as part of the `Xcode` command line utils. It can be installed with the following command:
-
-  ```bash
-  xcode-select --install
-  ```
-
-## Setup local environment
-
-Build the dev image with the same tools used in CI/CD:
+## Quick Start
 
 ```bash
-# build the dev image. Once successful, an image will be available
-# with dependencies already installed in `node_modules`.
-# P.S.: if your host OS is different from the container OS,
-# the `node_modules` in your host will be updated by `npm`
-# to use container OS versions of all packages.
-make build
-```
-
-### Setup environment variables
-
-Make sure you have a valid `.env` file and adjust its variable values if needed.
-If a `.env` file is not present, copy `.env.example`:
-
-```bash
+bun install
 cp .env.example .env
 ```
 
-## Run tests in local environment
+Set `CLERK_PUBLISHABLE_KEY` in `.env` if you want the app to load in the browser, then run:
 
 ```bash
-# run tests, using the image built with `make build`
-# if the image is not built, this command will build it
-make test
+bun run dev
 ```
 
-## Run the application in dev mode
+The app runs on `http://localhost:9000`.
 
-```bash
-# start the application in dev mode with hot reload enabled
-make dev
-```
+## Common Commands
 
----
+- `bun run dev`
+  Start the app in development mode. Requires `.env` with `DEVOPNESS_URL_API` set.
+- `bun run build`
+  Generate routes, type-check the app, and build production assets.
+- `bun run lint`
+  Run the Vite+ style and rule checks.
+- `bun run lint:fix`
+  Preferred when you want Vite+ to fix what it can automatically.
+- `vp check`
+  Run format, lint, and type-check in one pass.
+- `bun run test`
+  Run the Jest suite. Requires `.env` because the test environment reads app variables at startup.
+- `bun run tan:generate-routes`
+  Regenerate the TanStack Router route tree.
 
-# Setup and run locally with Node.js (without Docker)
+## Working In The Repo
 
-- In a terminal window, run `node -v` to check if you have the latest stable Node.js® version installed.
-  - If not available, install Node.js®: [https://nodejs.org/en/download/package-manager](https://nodejs.org/en/download/package-manager)
-  - Verify installation with `node -v`
-
-- Install Bun: [https://bun.sh/docs/installation](https://bun.sh/docs/installation)
-- Clone this repo;
-- In the project root folder:
-  - Run `bun install` to install dependencies;
-  - Copy `.env.example` to `.env`;
-
-- In the `.env` file, set the URL of the API server your app will use.
-
-**Example:**
-
-```env
-VITE_DEVOPNESS_URL_API="https://staging-api.devopness.com"
-```
-
-> Note: The Vite development server process needs to be restarted after `.env` file changes (Vite automatically caches and loads environment variables at startup).
-
----
-
-## Useful commands
-
-### `bun run dev`
-
-Start the project in development mode with Hot Module Replacement (HMR) enabled.
-Open a browser at `http://localhost:9000`.
-
-### `bun run build`
-
-Build production assets for deployment. The output is generated in the `build/` directory.
-
-### `bun run serve`
-
-Serve the pre-built production assets locally. Useful for testing the production build before deployment.
-Open a browser at `http://localhost:9000`.
-
-> Note: You must run `bun run build` before running `bun run serve`.
->
-> To change the default port for the dev server (`9000`), edit the `dev` script in `package.json` or run:
->
-> ```bash
-> bun run dev -- --port 9999
-> ```
-
----
-
-## Code style
-
-We use [Vite+](https://viteplus.dev/) for consistent code style with linting and formatting.
-
-It’s recommended to integrate it into your IDE for real-time feedback.
-
-- Use `bun run lint` to run the Vite+ lint pass locally.
-- Use `bun run lint:fix` to apply automatic fixes where supported.
-- Use `vp check` when you want format, lint, and type-check in a single pass.
-
-- Docs: [Vite+ Lint](https://viteplus.dev/guide/lint), [Vite+ Format](https://viteplus.dev/guide/fmt), [Vite+ Check](https://viteplus.dev/guide/check).
-
----
-
-## How to work with SWR on the Devopness Web App
-
-The application uses [SWR](https://swr.vercel.app/) for data fetching and state management.
-
-A dedicated guide is available here:
-👉 [SWR Hook](src/services/hooks/README.md)
-
----
-
-## How to work with Breadcrumbs on the Devopness Web App
-
-Breadcrumbs are dynamically generated based on the current route and predefined configuration.
-
-A detailed guide is available here:
-👉 [Breadcrumbs Hook](src/hooks/breadcrumb/README.md)
-
----
-
-## How to work with Tests on the Devopness Web App
-
-All tests for the Devopness Web App follow the project's predefined structure and conventions.
-They ensure that features work as expected and help maintain code quality over time.
-
-For detailed instructions on writing, running, and organizing tests, please refer to:
-👉 [Tests Guide](./tests/README.md)
-
----
-
-## How to use `navigation` on the Devopness Web App
-
-We use [TanStack Router](https://tanstack.com/router) with file-based routing.
-
-Routes live in `src/app/(client-router)/_routes/` and are generated with:
-
-```bash
-bun run tan:generate-routes
-```
-
-### Adding a new route
-
-Create a route file following the file-based convention:
-
-```
-src/app/(client-router)/_routes/projects/$projectId/{resource}/
-├── index.tsx           # List route
-├── add/index.tsx       # Add route
-├── -components/        # Shared components (form, details)
-└── $resourceId/
-    ├── index.tsx       # Details route
-    └── edit/index.tsx  # Edit route
-```
-
-### Navigating with `navigate`
-
-```tsx
-import { useNavigate } from '@tanstack/react-router'
-
-function Component() {
-  const navigate = useNavigate()
-  return <button onClick={() => navigate({ to: '/resources' })}>Go</button>
-}
-```
-
-### Accessing route params
-
-Use the `useParams` hook from `@tanstack/react-router`. It provides full type safety based on your route definitions.
-
-```tsx
-import { useParams } from '@tanstack/react-router'
-
-function Component() {
-  const { resourceType } = useParams({
-    from: '/projects/$projectId/$resourceType/',
-  })
-  return <p>{resourceType}</p>
-}
-```
-
----
+- Routes live in [`/src/app/(client-router)/_routes/`](</src/app/(client-router)/_routes/>)
+- Route conventions are documented in [`AGENTS.md`](AGENTS.md)
+- Data fetching uses SWR hooks from [`/src/services/hooks/`](/src/services/hooks/)
+- Breadcrumb logic lives in [`/src/hooks/breadcrumb/`](/src/hooks/breadcrumb/)
+- Tests follow the guidance in [`tests/README.md`](tests/README.md)
 
 ## Contributing
 
 Contributions to this project are always welcome.
-Before you start reporting issues or committing new features and bug fixes, please read - and make sure you agree to - the contents of the following docs:
+
+Before you start reporting issues or committing new features and bug fixes, please read, and make sure you agree to, the following docs:
 
 - [Code of Conduct](docs/CODE_OF_CONDUCT.md)
-- \[Coding Standards]\(TO BE DONE)
-- [Branching model and Git Best Practices](docs/git.md)
+- We use trunk-based development with [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
 
-Look for `#good-first-issue` or 🍋 tasks for beginner-friendly contributions.
-
----
-
-✨ Have a nice coding! 😎
-
----
+Look for `#good-first-issue`, 🍋 tasks, or other low-hanging fruit if you want something small to start with.

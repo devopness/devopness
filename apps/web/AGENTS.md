@@ -29,9 +29,9 @@ bun run tan:generate-routes  # Regenerate route tree (after creating/deleting ro
 
 ## Tech Stack (DO NOT deviate)
 
-- **Next.js 16** (App Router) — build tool, static export
+- **Vite** — build tool, static export
 - **React 18** — client components only
-- **TypeScript 5** — strict mode
+- **TypeScript 7** — strict mode
 - **TanStack Router 1** — file-based routing
 - **SWR 1** — server state (NO Redux/Zustand)
 - **Clerk** — authentication (automatic token refresh)
@@ -192,7 +192,7 @@ generate: ({ navigate, projectId, resourceId }) => ({
 ### ESLint (DO NOT disable)
 
 - Arrow functions for callbacks/utilities; function declarations for React components
-- NEVER default exports (except Next.js pages/layouts)
+- NEVER default exports
 - `import type { ... }` for type-only imports
 - Each array element / object property on its own line
 
@@ -301,7 +301,7 @@ Focus on functional/user impact, not code implementation (no "added comments", "
 - [x] Migrated `/signup` route to TanStack Router
 - [x] Fixed naming conventions on `signin` and `actions` routes
 - [ ] Update breadcrumbs for new routes
-- [ ] Remove legacy router fallback
+- [ ] Remove router fallback
 ```
 
 ❌ Wrong:

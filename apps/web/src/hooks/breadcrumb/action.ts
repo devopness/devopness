@@ -13,15 +13,12 @@ const getActionContext = (
 ): 'organization' | 'project' | 'environment' => {
   if (!isDefined(openedAction)) return 'organization'
 
-  // TODO: Remove this temporary compatibility workaround for legacy credentials.
+  // TODO: Remove this temporary workaround for credentials created before the
+  // "Credential at Organization Level" project.
   //
-  // Credentials created before the "Credential at Organization Level" project
-  // still include `project` and `environment` fields in the API response.
-  // So the context check logic below does not work properly, and returns as
-  // "environment-scoped" instead of "organization-scoped".
-  //
-  // Remove this special handling once the API no longer returns those fields for
-  // migrated credentials.
+  // Those credentials still include `project` and `environment` fields in the
+  // API response, so the context check below does not work correctly.
+  // Remove this special handling once the API no longer returns those fields.
   if (openedAction.resource.type === 'credential') {
     return 'organization'
   }

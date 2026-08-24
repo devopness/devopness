@@ -138,9 +138,7 @@ type SubMenuProps = {
   helpLink: string
   helpCenter?: HelpCenter
   /**
-   * Extended compatibility with Next.js App Router
    */
-  usingLegacyWebapp: boolean
   /**
    * When false, hides the home shortcut (e.g. desktop sidebar already provides it).
    * @default true
@@ -711,7 +709,6 @@ function SubMenu({
   navigateButtons: deprecatedNavigateButtons,
   helpCenter,
   helpLink,
-  usingLegacyWebapp,
   showHomeButton = true,
   navigate,
   ...buttonGroupsProps

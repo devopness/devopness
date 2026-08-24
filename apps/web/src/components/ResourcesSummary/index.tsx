@@ -162,17 +162,18 @@ type ResourcesSummaryProps = Partial<ResourceSummaryTableProps> & {
 }
 
 /*
- * Handles resource type extraction for legacy routes using Reach Router and
- * new Next.js App Router.
+ * Route wrappers in `src/router/templates/PrivatePage.tsx` still use this to
+ * map route params to a resource type.
+ * TODO: remove after those wrappers are deleted.
  * This function checks if the current route is a profile team invitations route
  * and extracts the resource type accordingly.
  */
-function useLegacyResourceType(
+function useRouteResourceType(
   props: ResourcesSummaryProps
 ): Partial<ResourcesSummaryPageParams> {
   const { resourceType } = props
   const currentPathname = useLocation().pathname
-  const legacyParameters = useParams({
+  const routeParameters = useParams({
     strict: false,
   }) as ResourcesSummaryPageParams
 
@@ -181,20 +182,20 @@ function useLegacyResourceType(
     isProfileRoute && resourceType === 'user-team-invitations'
 
   if (!isProfileTeamInvitationsRoute) {
-    // Use props if available, otherwise fall back to legacy params
+    // Use props if available, otherwise fall back to route params
     const projectId = props.projectId
       ? String(props.projectId)
-      : legacyParameters.projectId
+      : routeParameters.projectId
     const environmentId = props.environmentId
       ? String(props.environmentId)
-      : legacyParameters.environmentId
-    const teamId = props.teamId ? String(props.teamId) : legacyParameters.teamId
+      : routeParameters.environmentId
+    const teamId = props.teamId ? String(props.teamId) : routeParameters.teamId
     const networkId = props.networkId
       ? String(props.networkId)
-      : legacyParameters.networkId
+      : routeParameters.networkId
     const ownerSlugParam = props.ownerSlug
       ? String(props.ownerSlug)
-      : legacyParameters.urlSlug
+      : routeParameters.urlSlug
 
     // Fallback: Extract ownerSlug from pathname if useParams fails (e.g. due to wrapper issues)
     const ownerSlugMatch = currentPathname?.match(/^\/(@[^/]+)/)
@@ -205,7 +206,7 @@ function useLegacyResourceType(
     }
 
     const params = {
-      ...legacyParameters,
+      ...routeParameters,
       projectId,
       environmentId,
       teamId,
@@ -326,7 +327,17 @@ function DynamicResourceEmptyPage({
   )
 }
 
-function LegacyResourcesSummary(props: ResourcesSummaryProps) {
+/**
+ * Renders resource summaries by reading route params and fetching the data
+ * itself.
+ *
+ * Intent: keep resource summary pages working when callers do not pass
+ * `data` and `schema`.
+ * Motivation: those pages still need route params and local fetching.
+ * Decision: use route params and local fetching as the fallback path.
+ * Way out: remove this component once every caller passes `data` and `schema`.
+ */
+function DataFetchingResourcesSummary(props: ResourcesSummaryProps) {
   const { resourceType: resourceTypeProp } = props
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -337,7 +348,7 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
     teamId,
     networkId,
     urlSlug,
-  } = useLegacyResourceType(props)
+  } = useRouteResourceType(props)
   const { user } = useUser()
 
   const effectiveResourceType = resourceTypeProp ?? resourceTypeParam
@@ -748,9 +759,8 @@ function LegacyResourcesSummary(props: ResourcesSummaryProps) {
 
 /**
  * Main Resource Summary component that supports two modes:
- * 1. New (Props-driven): Receives pre-transformed data and handles responsive rendering.
- * 2. Legacy: Fallback to internal data fetching and transformation.
- * TODO: update this comment when we remove the legacy mode
+ * 1. Props-driven: Receives pre-transformed data and handles responsive rendering.
+ * 2. Route-driven data fetch: Reads params and fetches data itself.
  */
 function ResourcesSummary(props: ResourcesSummaryProps) {
   const {
@@ -766,8 +776,7 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
     pageCount = 0,
     navigateCallback = () => {},
   } = props
-  // TODO: Remove this after we remove the legacy mode
-  const { resourceType: resourceTypeParam } = useLegacyResourceType(props)
+  const { resourceType: resourceTypeParam } = useRouteResourceType(props)
   const resourceType = (resourceTypeProp ?? resourceTypeParam) as
     | ResourceTypePlural
     | DevopnessResourceTypePlural
@@ -775,13 +784,12 @@ function ResourcesSummary(props: ResourcesSummaryProps) {
   const { pathname } = useLocation()
 
   if (!data || !schema) {
-    // Fallback to legacy logic for backward compatibility
-    return <LegacyResourcesSummary {...props} />
+    return <DataFetchingResourcesSummary {...props} />
   }
 
   if (!isLoading && !data?.length) {
     /**
-     * TODO: remove this after we remove the legacy mode and pass
+     * TODO: remove this after we drop the route-driven fallback and pass
      * emptyPageProps from the function parameters directly to
      * DynamicResourceEmptyPage component
      */

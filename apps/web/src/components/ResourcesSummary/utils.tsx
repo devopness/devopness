@@ -52,9 +52,8 @@ function DefaultResourceIcon({ char }: { char: string }) {
 }
 
 /**
- * TODO: update this comment after ResourcesSummary is fully refactored
  * Shared utility functions for formatting resource data in summary views.
- * Used by both LegacyResourcesSummary and new specialized hooks.
+ * Used by the route-driven fallback and the data-driven summary flow.
  */
 export function resourceSummaryToDetails<
   Name extends keyof typeof resourceDataToDetails,

@@ -1,70 +1,40 @@
 # SWR Hooks
 
-This section explains how to structure and consume **SWR hooks** for data fetching.
+This folder holds the hooks we use to read and change data from the Devopness SDK with SWR.
 
-## Service hook folder structure
+## Folder layout
 
-Each SDK resource should have its **own folder named in plural** under `src/services/hooks`. Inside this folder, include the hooks for data manipulation (e.g. create, edit, delete, ...), fetching list of data, and the corresponding tests.
-
-**Example structure for the `daemons` resource:**
-
-```
-src/services/hooks/daemons/
-├─ daemon.ts          -- Hook for data manipulation (e.g. create, edit, delete, ...)
-├─ daemon.test.ts     -- Tests for data manipulation (e.g. create, edit, delete, ...)
-├─ daemonList.ts      -- Hook for fetching the list of daemons
-├─ daemonList.test.ts -- Tests for fetching the list of daemons
-└─ index.ts           -- Exports both hooks
+```text
+src/services/hooks/<resource-type-plural>/
+├─ <resource-type-single>.ts
+├─ <resource-type-single>.test.ts
+├─ <resource-type-single>List.ts
+├─ <resource-type-single>List.test.ts
+└─ index.ts
 ```
 
-**Usage example:**
+Examples:
+
+- `src/services/hooks/daemons/daemon.ts`
+- `src/services/hooks/servers/serverList.ts`
+- `src/services/hooks/applications/application.test.ts`
+
+Use `resource type` for the general kind of thing, like `server`, `daemon`, or `application`.
+Use `resource` for one specific item, like `server-01` or `daemon-123`.
+
+## How to use them
+
+- Import from the folder `index.ts`, for example:
 
 ```ts
-import { useDaemon, useDaemons } from 'src/services/daemons'
+import { useDaemon, useDaemons } from 'src/services/hooks/daemons'
 ```
 
-### Hook file structure
+- Keep fetchers small and close to the SDK method they call
+- Return the usual SWR fields from the hook
+- Put tests next to the hook
 
-#### Fetcher
+## Notes
 
-```ts
-const fetcher = async (actionId: string) =>
-  devopnessApi.actions.getAction(actionId)
-```
-
-#### Main function (hook)
-
-```ts
-const useAction = (
-  actionId: number | undefined,
-  options: SWRConfiguration<
-    Awaited<ReturnType<typeof fetcher>>,
-    SdkExceptions.ErrorResponseData
-  > = {}
-) => {
-  const { data, error, isValidating } = useSWR<
-    Awaited<ReturnType<typeof fetcher>>,
-    SdkExceptions.ErrorResponseData
-  >(handleFetchSWR(isDefined(actionId), [actionId]), fetcher, options)
-
-  return {
-    data: data?.data,
-    isLoading: !error && !data,
-    isValidating,
-    isError: error,
-  }
-}
-```
-
-`useSWR` is receiving 3 parameters:
-
-- `actionId`: a unique identifier (to reference a specific cache).
-- `fetcher`: fetcher function (which is going to be called with the previous params.
-  - If the previous params is an `undefined` value this hook is going to be skipped and return the cached value).
-- `options`: A object with specific config ([object's keys](https://swr.vercel.app/docs/options#options)).
-
-**Usage example:**
-
-```ts
-const { data, isLoading, isValidating, isError } = useAction(actionId)
-```
+- Use plural folder names for new resources
+- Keep old top-level wrapper files only when something still imports them

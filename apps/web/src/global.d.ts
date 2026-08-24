@@ -13,7 +13,8 @@ declare module '*.mp4'
  * support modern 'moduleResolution: bundler' correctly (missing 'types' in package.json exports).
  * It explicitly points to the library's internal index file to ensure types are resolved.
  *
- * TODO: REMOVE this and 'src/react-hook-form-legacy.d.ts' after upgrading 'react-hook-form' to v7+.
+ * TODO: REMOVE this and 'src/react-hook-form-compat.d.ts' after upgrading
+ * 'react-hook-form' to v7+.
  */
 declare module 'react-hook-form' {
   export * from '../node_modules/react-hook-form/dist/index'

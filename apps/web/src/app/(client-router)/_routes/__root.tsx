@@ -88,8 +88,8 @@ function RootRedirect() {
     return <LoadStarship isFullContainer />
   }
 
-  // Business rule: if user has organizations, send root traffic to the first
-  // organization context. Fallback keeps legacy behavior when none exist yet.
+  // Business rule: if the user has no organizations yet, keep them on the
+  // logged-in landing page.
   const targetRoute = firstOrganizationSlug
     ? (`/@${firstOrganizationSlug}` as const)
     : LANDING_PAGE_LOGGED_IN_USER

@@ -1,4 +1,4 @@
-# Using Node.js base image, instead of `oven/bun`, for better compatibility with Storybook, Next.js tooling
+# Using Node.js base image, instead of `oven/bun`, for better compatibility with Storybook and the current toolchain
 FROM node:22-bookworm
 
 # Install Bun

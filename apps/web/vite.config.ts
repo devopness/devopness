@@ -49,7 +49,7 @@ export default defineConfig({
       autoCodeSplitting: true,
     }),
     react({
-      // Enable styled-components support (matching Next.js config)
+      // Enable styled-components support
       babel: {
         plugins: [
           [

@@ -63,8 +63,8 @@ function SidebarProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     if (localStorage.getItem(SIDEBAR_WIDTH_KEY) !== null) return
 
-    const legacyCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_KEY)
-    if (legacyCollapsed !== null && JSON.parse(legacyCollapsed) === true) {
+    const previousCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_KEY)
+    if (previousCollapsed !== null && JSON.parse(previousCollapsed) === true) {
       setSidebarWidth(SIDEBAR_WIDTH_COLLAPSED_PX)
     }
   }, [setSidebarWidth])

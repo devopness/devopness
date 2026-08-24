@@ -371,7 +371,6 @@ function PrivatePageContent({ children }: PropsWithChildren) {
             />
             {!is503BannerVisible && (
               <Submenu
-                usingLegacyWebapp
                 showHomeButton={!isDesktop}
                 navigateCrumbs={submenuNavigateCrumbs}
                 navigateButtons={currentBreadcrumb.meta.submenuButtons}
