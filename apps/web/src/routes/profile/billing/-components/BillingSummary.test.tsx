@@ -77,11 +77,6 @@ jest.mock('src/components/NavigationLink', () => ({
   ),
 }))
 
-jest.mock('src/app/_components/Text', () => ({
-  __esModule: true,
-  default: ({ title }: { title: string }) => <div>{title}</div>,
-}))
-
 // Mock Date formatting to be predictable
 jest.mock('src/utils/timeFormatters', () => ({
   formatDateTime: jest.fn((value: string) => {

@@ -1,8 +1,12 @@
 import React, { useEffect, useMemo } from 'react'
-import { Button, Skeleton, Tooltip } from '@devopness/ui-react'
+import {
+  Button,
+  Skeleton,
+  Tooltip,
+  FormText as Text,
+} from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
 import { useNavigate } from '@tanstack/react-router'
-import Text from 'src/app/_components/Text'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
 import {
   CREDIT_USAGE_CRITICAL_PERCENTAGE,

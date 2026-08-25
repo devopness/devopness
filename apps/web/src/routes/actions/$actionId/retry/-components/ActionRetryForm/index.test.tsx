@@ -117,7 +117,7 @@ describe('ActionRetryForm', () => {
     })
 
     render(<ActionRetryForm actionId={123} />)
-    expect(screen.getByText(/in: —/)).toBeInTheDocument()
+    expect(screen.getByText('—')).toBeInTheDocument()
     expect(screen.queryByText('web-server-01')).not.toBeInTheDocument()
   })
 

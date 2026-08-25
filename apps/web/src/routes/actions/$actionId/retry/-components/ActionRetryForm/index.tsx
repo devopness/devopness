@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { Line, Paragraph, Title } from 'src/app/_components/Text/styled'
 import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
-import { Alert, Container } from '@devopness/ui-react'
+import { Alert, Container, FormText as Text } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase, startCase } from 'lodash'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -51,7 +50,13 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
     )
   }
 
-  if (isLoading || !action) return <Loading />
+  if (isLoading || !action) {
+    return (
+      <Container>
+        <Loading />
+      </Container>
+    )
+  }
 
   const targetResourcesList = (action.targets || [])
     .map((target) => {
@@ -79,7 +84,7 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
 
       return (
         <li key={serializedData.id}>
-          <span>{labelText}: </span>
+          <span style={{ fontFamily: 'Roboto' }}>{labelText}: </span>
           <NavigationLink
             style={{ display: 'inline-flex' }}
             to={joinPaths(urlParts as any)}
@@ -97,20 +102,27 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
       validateFields: [],
       component: (
         <>
-          <Title>{`Retry "${action.type_human_readable} ${action.resource.type_human_readable}"`}</Title>
-          <Line style={{ marginBottom: '16px' }} />
-          <Paragraph as="div">
-            Retry the action{' '}
-            <NavigationLink
-              style={{ display: 'inline-flex' }}
-              to={`/actions/${action.id}`}
-            >
-              #{action.id}
-            </NavigationLink>
-            {''}
-            &quot;
-            {action.type_human_readable} {action.resource.type_human_readable}
-            &quot; ({action.status_human_readable}) in:
+          <Text
+            title={`Retry "${action.type_human_readable} ${action.resource.type_human_readable}"`}
+            subTitle={
+              <>
+                Retry the action{' '}
+                <NavigationLink
+                  style={{ display: 'inline-flex' }}
+                  to={`/actions/${action.id}`}
+                >
+                  #{action.id}
+                </NavigationLink>
+                {''}
+                &quot;
+                {action.type_human_readable}{' '}
+                {action.resource.type_human_readable}
+                &quot; ({action.status_human_readable}) in:
+              </>
+            }
+          />
+
+          <div style={{ fontSize: '13px', lineHeight: 1.5 }}>
             {targetResourcesList.length > 0 ? (
               <ul style={{ paddingLeft: '20px', marginTop: '8px' }}>
                 {targetResourcesList}
@@ -118,7 +130,7 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
             ) : (
               ' —'
             )}
-          </Paragraph>
+          </div>
 
           <Alert
             noPadding
