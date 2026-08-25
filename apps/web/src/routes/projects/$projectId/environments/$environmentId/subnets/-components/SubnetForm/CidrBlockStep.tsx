@@ -1,6 +1,10 @@
-import { Input, FormText as Text, Illustration } from '@devopness/ui-react'
+import {
+  Input,
+  Label,
+  FormText as Text,
+  Illustration,
+} from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { textDefinitions } from 'src/utils/text-definitions'

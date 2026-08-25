@@ -1,6 +1,7 @@
 import React from 'react'
 import {
   Input,
+  Label,
   FormText as Text,
   Select,
   type OptionProps,
@@ -8,7 +9,6 @@ import {
 import type { useStaticResource } from '@hooks/static'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { NestedValue } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { formatResourceTypePluralToHumanReadable } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useVirtualHost } from 'src/services/hooks/virtualHost'

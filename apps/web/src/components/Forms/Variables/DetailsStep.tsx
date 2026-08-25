@@ -2,13 +2,13 @@ import React, { useEffect } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
+  Label,
   FormText as Text,
   TextArea,
   Select,
   type OptionProps,
 } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useVariable } from 'src/services/hooks/variables'
 import { isDefined } from 'src/utils/type-guards'

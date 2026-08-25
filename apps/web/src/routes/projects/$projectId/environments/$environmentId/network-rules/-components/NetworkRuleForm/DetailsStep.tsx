@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from 'react'
-import { Label } from '@components/Forms'
 import { InputCidrBlock } from '@components/Forms/Input/CidrBlock'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
+  Label,
   FormText as Text,
   Select,
   type OptionProps,

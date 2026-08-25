@@ -1,6 +1,7 @@
 import React from 'react'
 import {
   Input,
+  Label,
   FormText as Text,
   Select,
   type OptionProps,
@@ -8,7 +9,6 @@ import {
 import { useStaticResourceType } from '@hooks/static'
 import type { Validate } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getResourceTypePluralFromUrl } from 'src/helpers/resourceType'
 import type { usePipeline } from 'src/services/hooks/pipeline'

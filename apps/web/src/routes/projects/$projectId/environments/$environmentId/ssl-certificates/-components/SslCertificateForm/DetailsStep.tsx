@@ -1,9 +1,13 @@
 import React, { useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { FormText as Text, Select, type OptionProps } from '@devopness/ui-react'
+import {
+  Label,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { useVirtualHosts } from 'src/services/hooks/virtualHost'

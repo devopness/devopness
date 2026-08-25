@@ -1,7 +1,7 @@
 import React from 'react'
-import { Label } from '@components/Forms'
 import { Controller, useFormContext } from 'react-hook-form'
 import {
+  Label,
   FormText as Text,
   Illustration,
   Select,

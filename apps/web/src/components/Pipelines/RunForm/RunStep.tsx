@@ -1,4 +1,3 @@
-import { Label } from '@components/Forms'
 import ReviewBoxComponent from '@components/Forms/ReviewBox'
 import ReviewContentComponent from '@components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from '@components/NavigationLink'
@@ -7,6 +6,7 @@ import type { SdkModels } from '@devopness/sdk-js'
 import {
   Alert,
   getResourceCardAvatar,
+  Label,
   ResourceDataCardList,
   FormText as Text,
   TextArea,

@@ -1,8 +1,7 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { CheckBox, Input, TextArea } from '@devopness/ui-react'
+import { CheckBox, Input, Label, TextArea } from '@devopness/ui-react'
 import type { UseFormMethods } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { isDefined } from 'src/utils/type-guards'
 
 type InputSetting = SdkModels.ProviderInputSettings & {

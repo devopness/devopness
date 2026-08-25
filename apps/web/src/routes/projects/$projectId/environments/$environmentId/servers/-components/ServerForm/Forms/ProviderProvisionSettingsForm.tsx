@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
+  Label,
   FormText as Text,
   Select,
   type OptionProps,
@@ -10,7 +11,7 @@ import { useParams } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { MultiValue } from 'react-select'
-import { FieldWrapper, Label, MultipleFieldWrapper } from 'src/components/Forms'
+import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
 import SelectCustom from 'src/components/Forms/SelectCustom'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'

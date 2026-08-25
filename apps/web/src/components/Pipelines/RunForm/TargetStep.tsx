@@ -1,8 +1,12 @@
 import React, { useEffect, useMemo } from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
-import { FormText as Text, Select, type OptionProps } from '@devopness/ui-react'
+import {
+  Label,
+  FormText as Text,
+  Select,
+  type OptionProps,
+} from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'

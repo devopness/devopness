@@ -5,6 +5,7 @@ import {
   getFont,
   getOpacity,
   Input,
+  Label,
   ViewDetailsContent,
   FormText as Text,
   Select,
@@ -13,7 +14,7 @@ import {
 import { useParams } from '@tanstack/react-router'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { FieldWrapper, Label, MultipleFieldWrapper } from 'src/components/Forms'
+import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getRandomCharacters } from 'src/helpers/random'
 import { useFormValues } from 'src/hooks/useFormValues'

@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react'
 import {
+  Label,
   RadioSelectCards,
   FormText as Text,
   type OptionProps,
 } from '@devopness/ui-react'
 import { useFormContext, useWatch } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { useCredential } from 'src/services/hooks/credentials'
 import type { Unwrap } from 'src/utils/type-guards'

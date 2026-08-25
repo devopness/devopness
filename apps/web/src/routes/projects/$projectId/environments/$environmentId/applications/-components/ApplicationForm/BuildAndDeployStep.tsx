@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
+  Label,
   FormText as Text,
   Select,
   type OptionProps,
@@ -9,7 +10,6 @@ import {
 import { useStaticApplications } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { Autocomplete } from 'src/components/Forms/Input/Autocomplete'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'

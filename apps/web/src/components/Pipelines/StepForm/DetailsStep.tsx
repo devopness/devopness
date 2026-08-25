@@ -1,7 +1,6 @@
 import React from 'react'
-import { Input, FormText as Text, TextArea } from '@devopness/ui-react'
+import { Input, Label, FormText as Text, TextArea } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { usePipelineStep } from 'src/services/hooks/pipelineSteps'
 

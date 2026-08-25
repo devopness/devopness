@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import {
   getColor,
   Input,
+  Label,
   Radio,
   Review,
   ToggleContentButton,
@@ -9,7 +10,6 @@ import {
   TextArea,
 } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'

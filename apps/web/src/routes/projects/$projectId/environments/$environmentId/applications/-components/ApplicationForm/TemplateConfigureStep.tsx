@@ -2,6 +2,7 @@ import React from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
+  Label,
   FormText as Text,
   TextArea,
   Select,
@@ -9,7 +10,6 @@ import {
 } from '@devopness/ui-react'
 import { useLocation } from '@tanstack/react-router'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label } from 'src/components/Forms'
 import { MAX_RESOURCES_PER_PAGE } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useFormValues } from 'src/hooks/useFormValues'
