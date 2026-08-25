@@ -11,7 +11,7 @@ import {
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { Button } from 'src/components/Forms'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
@@ -120,7 +120,7 @@ function EditTeam() {
 
       {isLoadingProfile || isLoadingProject ? (
         <Container>
-          <LoadingForm />
+          <FormLoading />
         </Container>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)}>

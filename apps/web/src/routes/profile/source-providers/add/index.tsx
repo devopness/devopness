@@ -6,7 +6,7 @@
  * a standalone resource — they are credential types managed under /credentials.
  */
 import { createFileRoute } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { SourceProviderForm } from './-components/SourceProviderForm'
@@ -25,7 +25,7 @@ export const Route = createFileRoute('/profile/source-providers/add/')({
   component: () => {
     const { isLoaded } = useAuth()
 
-    if (!isLoaded) return <LoadingForm />
+    if (!isLoaded) return <FormLoading />
 
     return <SourceProviderForm />
   },

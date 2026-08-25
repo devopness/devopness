@@ -1,5 +1,5 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { VariableRemoveForm } from './-components/RemoveForm'
@@ -13,7 +13,7 @@ export const Route = createFileRoute(
       from: '/projects/$projectId/environments/$environmentId/applications/$applicationId/variables/$variableId/remove/',
     })
 
-    if (!isLoaded) return <LoadingForm />
+    if (!isLoaded) return <FormLoading />
 
     return (
       <VariableRemoveForm

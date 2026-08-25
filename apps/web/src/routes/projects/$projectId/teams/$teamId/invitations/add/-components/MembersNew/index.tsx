@@ -14,7 +14,7 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { Button } from 'src/components/Forms'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useProfile from 'src/services/hooks/profile'
@@ -148,7 +148,7 @@ function NewMember() {
 
       {isLoadingProfile || isLoadingProject ? (
         <Container>
-          <LoadingForm />
+          <FormLoading />
         </Container>
       ) : (
         <FormProvider {...methods}>

@@ -10,7 +10,8 @@ import {
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Label, Loading } from 'src/components/Forms'
+import { Label } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -226,7 +227,7 @@ function RepositoryStep({
 
   const isLoading = isLoadingUserSourceProviders || isLoadingCredential
   if (isLoading) {
-    return <Loading />
+    return <FormLoading />
   }
 
   return (

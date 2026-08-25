@@ -1,5 +1,5 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import {
   RemoveResourceForm,
   type RemoveResourceSuccessRedirect,
@@ -71,7 +71,7 @@ function RouteComponent() {
     },
   }
 
-  if (!isLoaded) return <LoadingForm />
+  if (!isLoaded) return <FormLoading />
 
   /**
    * Redirects to the organization-level projects list after a successful removal.

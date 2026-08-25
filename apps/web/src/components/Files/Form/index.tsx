@@ -5,7 +5,8 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Loading, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import { getSuccessMessage } from 'src/components/Forms/ConfigurationFiles'
 import { isConfigFileSymlink } from 'src/components/Forms/ConfigurationFiles/helpers'
 import {
@@ -72,7 +73,7 @@ function FileForm({
   if (isLoading) {
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }

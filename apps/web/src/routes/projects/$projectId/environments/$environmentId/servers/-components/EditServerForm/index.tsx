@@ -18,7 +18,8 @@ import {
   useForm,
   useFormContext,
 } from 'react-hook-form'
-import { Loading, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
@@ -340,7 +341,7 @@ function EditServerForm({
   if (isLoading) {
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }

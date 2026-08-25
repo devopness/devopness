@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import { Container, FormLoading } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import { FormProvider, useForm } from 'react-hook-form'
-import Loading from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -256,7 +255,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
   if (isLoading) {
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }

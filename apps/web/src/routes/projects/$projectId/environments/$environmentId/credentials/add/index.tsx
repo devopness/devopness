@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 import useProject from 'src/services/hooks/project'
@@ -31,7 +31,7 @@ function RouteComponent() {
   const { data: project, isLoading: isProjectLoading } = useProject(projectId)
 
   if (!isLoaded || isProjectLoading) {
-    return <LoadingForm />
+    return <FormLoading />
   }
 
   const urlSlug = project?.organization?.url_slug ?? ''

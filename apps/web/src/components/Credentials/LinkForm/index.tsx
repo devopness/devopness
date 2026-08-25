@@ -5,11 +5,11 @@ import {
   Container,
   Select,
   type OptionProps,
+  FormLoading,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
 import { Steppers } from 'src/components/Forms'
-import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredential } from 'src/services/hooks/credentials'
@@ -153,7 +153,7 @@ export function LinkCredentialForm({
   )
 
   if (isLoadingCredential || !credential) {
-    return <LoadingForm />
+    return <FormLoading />
   }
 
   const steps: StepperDataProps<LinkCredentialFormData>[] = [

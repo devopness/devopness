@@ -4,7 +4,7 @@ import { Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Loading } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
@@ -198,7 +198,7 @@ function DaemonForm({
   if (isLoading)
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
 

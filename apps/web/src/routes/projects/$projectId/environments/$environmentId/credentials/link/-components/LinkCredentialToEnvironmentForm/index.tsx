@@ -9,7 +9,7 @@ import {
 import { useNavigate } from '@tanstack/react-router'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { Steppers } from 'src/components/Forms'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredentials } from 'src/services/hooks/credentials'
@@ -109,7 +109,7 @@ export function LinkCredentialToEnvironmentForm({
   )
 
   if (isLoadingProject || isLoadingEnvironment) {
-    return <LoadingForm />
+    return <FormLoading />
   }
 
   const steps: StepperDataProps<LinkCredentialToEnvironmentFormData>[] = [

@@ -6,7 +6,8 @@ import { useStaticCredential } from '@hooks/static'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Loading, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
@@ -247,7 +248,7 @@ function CredentialForm({
   if (isLoading) {
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }
@@ -317,7 +318,7 @@ function CredentialForm({
         )
       ) : (
         // Show loading placeholder while credential settings are being fetched
-        <Loading />
+        <FormLoading />
       ),
       validateFields:
         resolvedIsSourceCredential && resolvedIsSourceProviderWithAuthMethods

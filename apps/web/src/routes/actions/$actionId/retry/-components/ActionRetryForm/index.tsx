@@ -4,7 +4,8 @@ import { Alert, Container, FormText as Text } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase, startCase } from 'lodash'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Loading, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
@@ -53,7 +54,7 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
   if (isLoading || !action) {
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }

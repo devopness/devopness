@@ -1,5 +1,5 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
@@ -29,7 +29,7 @@ function RouteComponent() {
     from: '/projects/$projectId/environments/$environmentId/servers/$serverId/edit/',
   })
 
-  if (!isLoaded) return <LoadingForm />
+  if (!isLoaded) return <FormLoading />
 
   return (
     <EditServerForm

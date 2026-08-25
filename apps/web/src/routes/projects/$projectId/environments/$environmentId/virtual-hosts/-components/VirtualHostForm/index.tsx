@@ -5,7 +5,8 @@ import { useStaticResource } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Loading, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
@@ -79,7 +80,7 @@ function VirtualHostForm({
   if (isLoading) {
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }

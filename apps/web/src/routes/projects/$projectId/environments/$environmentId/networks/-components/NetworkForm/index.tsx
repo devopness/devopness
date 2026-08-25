@@ -5,7 +5,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Loading } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -292,7 +292,7 @@ function NetworkForm({
   if (isLoading) {
     return (
       <Container shouldRemoveTopMargin>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }

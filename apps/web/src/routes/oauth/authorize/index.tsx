@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { AuthorizeForm } from './-components/AuthorizeForm'
@@ -19,7 +19,7 @@ export const Route = createFileRoute('/oauth/authorize/')({
     const { isLoaded } = useAuth()
 
     if (!isLoaded) {
-      return <LoadingForm />
+      return <FormLoading />
     }
 
     return <AuthorizeForm />

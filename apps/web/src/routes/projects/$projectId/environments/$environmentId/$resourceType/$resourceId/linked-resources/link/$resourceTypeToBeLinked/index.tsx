@@ -1,5 +1,5 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 
@@ -24,7 +24,7 @@ export const Route = createFileRoute(
       from: '/projects/$projectId/environments/$environmentId/$resourceType/$resourceId/linked-resources/link/$resourceTypeToBeLinked/',
     })
 
-    if (!isLoaded) return <LoadingForm />
+    if (!isLoaded) return <FormLoading />
 
     return <LinkForm {...params} />
   },

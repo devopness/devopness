@@ -5,7 +5,8 @@ import { Alert, Container, type OptionProps } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Loading, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import type { DetailsStepFormData as FormData } from 'src/components/Forms/Variables/DetailsStep'
 import { DetailsStep } from 'src/components/Forms/Variables/DetailsStep'
@@ -115,7 +116,7 @@ function VariableForm({
   if (isLoading) {
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
   }

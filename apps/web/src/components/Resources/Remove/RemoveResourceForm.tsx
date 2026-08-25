@@ -5,7 +5,8 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Loading, Steppers } from 'src/components/Forms'
+import { Steppers } from 'src/components/Forms'
+import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import {
   ConfirmationStep,
@@ -601,7 +602,7 @@ function RemoveResourceForm<TResourceData = unknown>({
   if (isLoading)
     return (
       <Container>
-        <Loading />
+        <FormLoading />
       </Container>
     )
 

@@ -12,7 +12,7 @@ import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import { useForm } from 'react-hook-form'
 import { Button } from 'src/components/Forms'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import useProfile from 'src/services/hooks/profile'
@@ -105,7 +105,7 @@ function NewTeamForm({ projectId }: NewTeamFormProps) {
 
       {isLoadingProfile || isLoadingProject ? (
         <Container>
-          <LoadingForm />
+          <FormLoading />
         </Container>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)}>

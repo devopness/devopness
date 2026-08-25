@@ -121,7 +121,7 @@ const { data } = useResource({
 import { createFileRoute, useParams } from '@tanstack/react-router'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { DaemonForm } from '../-components/DaemonForm'
 
 export const Route = createFileRoute(
@@ -132,7 +132,7 @@ export const Route = createFileRoute(
     const { projectId, environmentId } = useParams({
       from: '/projects/$projectId/environments/$environmentId/daemons/add/',
     })
-    if (!isLoaded) return <LoadingForm />
+    if (!isLoaded) return <FormLoading />
     return <DaemonForm projectId={projectId} environmentId={environmentId} mode="add" />
   },
   head: () => ({ meta: [{ title: 'Add Daemon - Devopness' }] }),

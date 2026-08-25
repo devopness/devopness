@@ -1,11 +1,10 @@
 import React, { useState } from 'react'
-import { Container } from '@devopness/ui-react'
+import { Container, FormLoading } from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Steppers } from 'src/components/Forms'
-import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { formatTextToSingular } from 'src/helpers/format'
@@ -57,7 +56,7 @@ function PipelineForm({
   if (isLoading) {
     return (
       <Container>
-        <LoadingForm />
+        <FormLoading />
       </Container>
     )
   }

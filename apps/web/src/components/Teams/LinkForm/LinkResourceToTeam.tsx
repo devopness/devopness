@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { FormText as Text, Container } from '@devopness/ui-react'
+import { FormText as Text, Container, FormLoading } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import type { Control } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { Steppers } from 'src/components/Forms'
-import LoadingForm from 'src/components/Forms/Loading'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
@@ -237,7 +236,7 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
   )
 
   if (!formData.organizationSlug) {
-    return <LoadingForm />
+    return <FormLoading />
   }
 
   const steps: StepperDataProps<ResourceToTeamFormData>[] = [

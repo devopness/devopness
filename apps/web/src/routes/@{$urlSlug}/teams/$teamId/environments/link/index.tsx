@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import LoadingForm from 'src/components/Forms/Loading'
+import { FormLoading } from '@devopness/ui-react'
 import { LinkTeamForm } from 'src/components/Teams/LinkForm'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
@@ -29,7 +29,7 @@ function RouteComponent() {
   const { urlSlug, teamId } = Route.useParams()
 
   if (!isLoaded) {
-    return <LoadingForm />
+    return <FormLoading />
   }
 
   return (
