@@ -1,6 +1,4 @@
-import { Alert, FormText as Text } from '@devopness/ui-react'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { Alert, FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToIcon,
@@ -29,18 +27,18 @@ function ReviewStep({ originalUrlSlug }: ReviewStepProps) {
         title={`Review ${label.organization} details`}
         subTitle={`Check your ${label.organization} settings before saving.`}
       />
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      <ReviewBox type="default">
+        <Review
           content={`Name: ${formValues.name}`}
           icon={resourceTypeToIcon['organization']}
           iconColor={iconColor}
         />
-        <ReviewContentComponent
+        <Review
           content={`URL Slug: ${formValues.urlSlug}`}
           icon="link"
           iconColor={iconColor}
         />
-      </ReviewBoxComponent>
+      </ReviewBox>
 
       {hasUrlSlugChanged && (
         <div style={{ marginTop: '1rem' }}>

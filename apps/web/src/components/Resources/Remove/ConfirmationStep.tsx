@@ -4,9 +4,9 @@ import {
   Input,
   Label,
   FormText as Text,
+  Review,
 } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { ResourceLinksTable } from 'src/components/ResourcesSummary/linksTable'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -150,7 +150,7 @@ function ConfirmationStep({
           paddingTop: '1rem',
         }}
       >
-        <ReviewContentComponent
+        <Review
           content={getDangerMessage()}
           prefix="DANGER:"
           icon="cloudWarning"

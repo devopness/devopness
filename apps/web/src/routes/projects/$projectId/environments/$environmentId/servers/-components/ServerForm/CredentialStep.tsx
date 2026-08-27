@@ -7,6 +7,7 @@ import {
   FormText as Text,
   Illustration,
   type OptionProps,
+  Select,
 } from '@devopness/ui-react'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useParams } from '@tanstack/react-router'
@@ -27,7 +28,6 @@ import {
 import int from 'src/utils/int'
 import { Redirect } from 'src/utils/router-redirect'
 import { isDefined } from 'src/utils/type-guards'
-import SelectCustom from 'src/components/Forms/SelectCustom'
 
 import type { ProvisionSettingsStepFormData } from './Forms/ProviderProvisionSettingsForm'
 import { Img } from './styled'
@@ -263,13 +263,17 @@ function CredentialStep({ organizationSlug }: CredentialStepProps) {
       <Controller
         control={control}
         render={({ ref, ...controllerProps }) => (
-          <SelectCustom
-            inputref={ref}
+          <Select<
+            NonNullable<
+              UnpackNestedValue<CredentialStepFormData['credential_id']>
+            >['value']
+          >
+            inputRef={ref}
             options={credentialOptions}
             error={formState.errors?.credential_id}
             isClearable
-            readOnly={isDefined(credential)}
-            disabled={shouldDisableCredentialSelector}
+            isReadOnly={isDefined(credential)}
+            isDisabled={shouldDisableCredentialSelector}
             shouldAutoSelectSingleOption={shouldEnableCredentialInput}
             {...controllerProps}
           />

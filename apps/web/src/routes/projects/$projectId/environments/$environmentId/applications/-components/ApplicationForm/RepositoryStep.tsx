@@ -11,8 +11,7 @@ import {
 import { useLocation } from '@tanstack/react-router'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { FormLoading } from '@devopness/ui-react'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { FormLoading, Review } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
@@ -246,7 +245,7 @@ function RepositoryStep({
             paddingTop: '1rem',
           }}
         >
-          <ReviewContentComponent
+          <Review
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
             backgroundColor={getColor('amber.150')}

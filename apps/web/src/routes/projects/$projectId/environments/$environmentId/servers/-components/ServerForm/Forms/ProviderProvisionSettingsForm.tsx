@@ -291,12 +291,16 @@ function ProviderProvisionSettingsForm() {
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
-              <SelectCustom
-                inputref={ref}
+              <Select<
+                UnpackNestedValue<
+                  ProvisionSettingsStepFormData['network']
+                >['value']
+              >
+                inputRef={ref}
                 options={[...networkAsFormOptions, ADD_NEW_NETWORK]}
                 error={formState.errors?.network}
                 isLoading={isLoadingNetwork}
-                disabled={!isDefined(region?.value)}
+                isDisabled={!isDefined(region?.value)}
                 shouldAutoSelectSingleOption={!isLoadingNetwork}
                 {...controllerProps}
               />
@@ -318,8 +322,12 @@ function ProviderProvisionSettingsForm() {
           <Controller
             control={control}
             render={({ ref, ...controllerProps }) => (
-              <SelectCustom
-                inputref={ref}
+              <Select<
+                UnpackNestedValue<
+                  ProvisionSettingsStepFormData['subnet']
+                >['value']
+              >
+                inputRef={ref}
                 options={
                   isNetworkDefault
                     ? [DEFAULT_SUBNET]
@@ -327,7 +335,7 @@ function ProviderProvisionSettingsForm() {
                 }
                 error={formState.errors?.subnet}
                 isLoading={isLoadingSubnet}
-                disabled={!isDefined(network?.value)}
+                isDisabled={!isDefined(network?.value)}
                 shouldAutoSelectSingleOption={!isLoadingSubnet}
                 {...controllerProps}
               />

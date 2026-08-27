@@ -1,9 +1,6 @@
-import React from 'react'
 import type { UnpackNestedValue } from 'react-hook-form'
-import { FormText as Text } from '@devopness/ui-react'
+import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
 import TableWrapper from 'src/common/TableWrapper'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import Table from 'src/components/Table'
 import {
   resourceTypeHumanReadable as label,
@@ -24,18 +21,18 @@ function ReviewStep() {
         title={`Review ${label.role} details`}
         subTitle={`Check your ${label.role} settings.`}
       />
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      <ReviewBox type="default">
+        <Review
           content={`Name: ${formValues.name}`}
           icon={resourceTypeToIcon['role']}
           iconBackgroundColor={getColor(resourceTypeToColor['role'])}
         />
-        <ReviewContentComponent
+        <Review
           content={`Description: ${formValues.description}`}
           icon="description"
           iconColor={getColor('slate.400')}
         />
-      </ReviewBoxComponent>
+      </ReviewBox>
 
       <TableWrapper>
         <Table

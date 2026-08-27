@@ -4,14 +4,14 @@ import {
   Input,
   Label,
   FormText as Text,
+  Review,
   type OptionProps,
+  Select,
 } from '@devopness/ui-react'
 import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { RootDirectoryPrefix } from 'src/components/Forms/RootDirectoryPrefix'
 import NavigationLink from 'src/components/NavigationLink'
-import SelectCustom from 'src/components/Forms/SelectCustom'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import ConditionalWrapper from 'src/helpers/ConditionalWrapper'
@@ -119,11 +119,11 @@ function WorkingDirectoryStep({
             paddingTop: '1rem',
           }}
         >
-          <ReviewContentComponent
+          <Review
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
             backgroundColor={getColor('amber.150')}
-            noPrefixMargin
+            hasPrefixMargin={false}
             prefix="WARNING:"
             content={`
               After changing the ${label.application}, remember
@@ -150,13 +150,17 @@ function WorkingDirectoryStep({
         <Controller
           control={control}
           render={({ ref, onChange, ...controllerProps }) => (
-            <SelectCustom
+            <Select<
+              NonNullable<
+                UnpackNestedValue<WorkingDirectoryStepFormData['application']>
+              >['value']
+            >
               isClearable={!isApplicationReadOnly && !isApplicationEditReadOnly}
-              inputref={ref}
+              inputRef={ref}
               options={applicationOptions}
               error={formState.errors?.application}
               isLoading={isLoadingApplications}
-              readOnly={isApplicationReadOnly || isApplicationEditReadOnly}
+              isReadOnly={isApplicationReadOnly || isApplicationEditReadOnly}
               shouldAutoSelectSingleOption={false}
               onChange={async (e) => {
                 // await onChange is needed to trigger repository

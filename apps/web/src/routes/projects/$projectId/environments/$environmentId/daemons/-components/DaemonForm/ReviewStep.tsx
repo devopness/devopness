@@ -1,8 +1,5 @@
 import path from 'path'
-import React from 'react'
-import { FormText as Text } from '@devopness/ui-react'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToColor,
@@ -28,33 +25,33 @@ function ReviewStep() {
         title={`Review ${label.daemon} details`}
         subTitle={`Check your ${label.daemon} settings.`}
       />
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      <ReviewBox type="default">
+        <Review
           content={`Name: ${formValues.name}`}
           icon={resourceTypeToIcon['daemon']}
           iconColor={getColor(resourceTypeToColor['daemon'])}
         />
-        <ReviewContentComponent
+        <Review
           content={`Command: ${formValues.command}`}
           icon="terminal"
           iconColor={getColor('slate.400')}
         />
-        <ReviewContentComponent
+        <Review
           content={`Run as: ${formValues.run_as_user?.label}`}
           icon="user"
           iconColor={getColor('slate.400')}
         />
-        <ReviewContentComponent
+        <Review
           content={`Processes: ${formValues.process_count}`}
           icon="treeView"
           iconColor={getColor('slate.400')}
         />
-        <ReviewContentComponent
+        <Review
           content={`Working directory: ${path.join(applicationName, formValues.working_directory ?? '')}`}
           icon="folder"
           iconColor={getColor('slate.400')}
         />
-      </ReviewBoxComponent>
+      </ReviewBox>
     </>
   )
 }

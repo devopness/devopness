@@ -5,9 +5,9 @@ import {
   Input,
   ToggleContentButton,
   FormText as Text,
+  Review,
 } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
@@ -188,7 +188,7 @@ function CredentialStep({ credential, settings }: CredentialStepProps) {
             paddingTop: '1rem',
           }}
         >
-          <ReviewContentComponent
+          <Review
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
             backgroundColor={getColor('amber.150')}

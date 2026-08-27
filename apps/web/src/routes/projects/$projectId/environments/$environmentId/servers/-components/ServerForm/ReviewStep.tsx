@@ -1,8 +1,6 @@
-import React, { useMemo } from 'react'
-import { FormText as Text } from '@devopness/ui-react'
+import { useMemo } from 'react'
+import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
 import { SdkModels } from '@devopness/sdk-js'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeHumanReadable as label,
@@ -78,27 +76,27 @@ function ReviewStep() {
           on your ${label.server}.
         `}
       />
-      <ReviewBoxComponent>
-        <ReviewContentComponent
+      <ReviewBox>
+        <Review
           content={`Hostname: ${headerInformation.hostname}`}
           icon={resourceTypeToIcon.server}
           iconBackgroundColor={getColor(resourceTypeToColor.server)}
           iconColor={getColor(resourceTypeToBackgroundColor.server)}
-          fontWeightBold
+          isBoldFontWeight
         />
-        <ReviewContentComponent
+        <Review
           content={`${label.environment}: ${headerInformation.environment}`}
           icon={resourceTypeToIcon.environment}
           iconBackgroundColor={getColor(resourceTypeToColor.environment)}
           iconColor={getColor(resourceTypeToBackgroundColor.environment)}
-          fontWeightBold
+          isBoldFontWeight
         />
-      </ReviewBoxComponent>
-      <ReviewBoxComponent type="default">
+      </ReviewBox>
+      <ReviewBox type="default">
         <ConditionalComponent
           condition={provider !== SdkModels.StaticCloudProviderCode.SelfHosted}
         >
-          <ReviewContentComponent
+          <Review
             content={`${label.cloudProvider}: ${
               credentialProvider?.label || EMPTY_CONTENT
             }`}
@@ -106,32 +104,32 @@ function ReviewStep() {
             iconColor={getColor('slate.400')}
             isIconAfterLabel={true}
           />
-          <ReviewContentComponent
+          <Review
             content={`Region: ${providers.region}`}
             icon="mapPin"
             iconColor={getColor('slate.400')}
           />
-          <ReviewContentComponent
+          <Review
             content={`${label.network}: ${(network?.value !== 'add-network' && network?.value?.name) || 'default'}`}
             icon={resourceTypeToIcon.network}
             iconColor={getColor('slate.400')}
           />
-          <ReviewContentComponent
+          <Review
             content={`${label.subnet}: ${(subnet?.value !== 'add-subnet' && subnet?.value?.name) || 'default'}`}
             icon={resourceTypeToIcon.subnet}
             iconColor={getColor('slate.400')}
           />
-          <ReviewContentComponent
+          <Review
             content={`Instance: ${providers.instance}`}
             icon={resourceTypeToIcon.server}
             iconColor={getColor('slate.400')}
           />
-          <ReviewContentComponent
+          <Review
             content={`Details: ${providers.details}`}
             icon="storage"
             iconColor={getColor('slate.400')}
           />
-          <ReviewContentComponent
+          <Review
             content={`Disk size: ${storageSize} GB`}
             icon="plusCircle"
             iconColor={getColor('slate.400')}
@@ -140,23 +138,23 @@ function ReviewStep() {
         <ConditionalComponent
           condition={provider === SdkModels.StaticCloudProviderCode.SelfHosted}
         >
-          <ReviewContentComponent
+          <Review
             content={`Public IP Address: ${ipAddress}`}
             icon="mapPin"
             iconColor={getColor('slate.400')}
           />
-          <ReviewContentComponent
+          <Review
             content={`SSH Port: ${sshPort}`}
             icon="shieldOutline"
             iconColor={getColor('slate.400')}
           />
         </ConditionalComponent>
-        <ReviewContentComponent
+        <Review
           content={`${label.server} OS: ${serverOs?.label} ${osVersionCode?.label}`}
           icon={serverOs?.icon}
           isIconAfterLabel={true}
         />
-      </ReviewBoxComponent>
+      </ReviewBox>
     </>
   )
 }

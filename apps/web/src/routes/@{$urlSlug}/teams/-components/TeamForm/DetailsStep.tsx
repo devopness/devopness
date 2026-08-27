@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { Button, Input, Label } from '@devopness/ui-react'
+import { Button, Input, Label, Review, Select } from '@devopness/ui-react'
 import queryString from 'query-string'
 import { Controller, useFormContext } from 'react-hook-form'
-import SelectCustom from 'src/components/Forms/SelectCustom'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import iconLoader from 'src/helpers/iconLoader'
@@ -101,13 +99,13 @@ function DetailsStep({
         <Controller
           control={control}
           render={({ ref, ...controllerProps }) => (
-            <SelectCustom
+            <Select<number | string>
               isClearable={!isRoleEditReadOnly}
-              inputref={ref}
+              inputRef={ref}
               options={roleOptions}
               error={formState.errors?.role}
               isLoading={isLoadingRoles}
-              readOnly={isRoleEditReadOnly}
+              isReadOnly={isRoleEditReadOnly}
               shouldAutoSelectSingleOption={false}
               {...controllerProps}
             />
@@ -144,11 +142,11 @@ function DetailsStep({
             paddingTop: '1rem',
           }}
         >
-          <ReviewContentComponent
+          <Review
             icon="cloudWarning"
             iconColor={getColor('amber.500')}
             backgroundColor={getColor('amber.150')}
-            noPrefixMargin
+            hasPrefixMargin={false}
             prefix="WARNING: "
             content={`Changing the ${label.organization} ${label.role} will affect ${label.team} members permissions at organization level.`}
           />

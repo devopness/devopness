@@ -1,6 +1,4 @@
-import { FormText as Text } from '@devopness/ui-react'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { getColor } from 'src/helpers/theme'
@@ -30,50 +28,50 @@ function ReviewStep({ environmentId }: ReviewStepProps) {
         title={`Review ${label.network} details`}
         subTitle="Check your settings"
       />
-      <ReviewBoxComponent>
-        <ReviewContentComponent
+      <ReviewBox>
+        <Review
           content={`${label.network} name: ${name || EMPTY_CONTENT}`}
           icon="network"
           iconBackgroundColor={getColor('cyan.300')}
           iconColor={getColor('white')}
-          fontWeightBold
+          isBoldFontWeight
         />
-        <ReviewContentComponent
+        <Review
           content={`${label.environment}: ${environment?.name || EMPTY_CONTENT}`}
           icon="cubes"
           iconBackgroundColor={getColor('orange.600')}
           iconColor={getColor('white')}
-          fontWeightBold
+          isBoldFontWeight
         />
-      </ReviewBoxComponent>
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      </ReviewBox>
+      <ReviewBox type="default">
+        <Review
           content={`${label.cloudProvider}: ${credentialType?.label || EMPTY_CONTENT}`}
           icon={credentialType?.value}
           iconColor={getColor('slate.400')}
         />
-      </ReviewBoxComponent>
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      </ReviewBox>
+      <ReviewBox type="default">
+        <Review
           content={`Region: ${region?.label || EMPTY_CONTENT}`}
           icon="mapPin"
           iconColor={getColor('slate.400')}
         />
-      </ReviewBoxComponent>
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      </ReviewBox>
+      <ReviewBox type="default">
+        <Review
           content={`Zone: ${zone || EMPTY_CONTENT}`}
           icon="globe"
           iconColor={getColor('slate.400')}
         />
-      </ReviewBoxComponent>
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      </ReviewBox>
+      <ReviewBox type="default">
+        <Review
           content={`CIDR Block: ${cidrBlock || EMPTY_CONTENT}`}
           icon="storage"
           iconColor={getColor('slate.400')}
         />
-      </ReviewBoxComponent>
+      </ReviewBox>
     </>
   )
 }

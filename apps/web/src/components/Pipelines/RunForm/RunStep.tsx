@@ -1,5 +1,3 @@
-import ReviewBoxComponent from '@components/Forms/ReviewBox'
-import ReviewContentComponent from '@components/Forms/ReviewBox/ReviewContent'
 import NavigationLink from '@components/NavigationLink'
 import Table from '@components/Table'
 import type { SdkModels } from '@devopness/sdk-js'
@@ -10,6 +8,8 @@ import {
   ResourceDataCardList,
   FormText as Text,
   TextArea,
+  ReviewBox,
+  Review,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'
@@ -159,9 +159,9 @@ function RunStep({
       )}
       <>
         {isDefined(sourceRefName) && (
-          <ReviewBoxComponent>
-            <ReviewBoxComponent type="default">
-              <ReviewContentComponent
+          <ReviewBox>
+            <ReviewBox type="default">
+              <Review
                 content={`${sourceTypeName}: ${sourceRefName}`}
                 icon={sourceTypeValue ?? ''}
                 iconColor={getColor('slate.400')}
@@ -171,7 +171,7 @@ function RunStep({
                   {'url' in sourceRefCommit &&
                     isDefined(sourceRefCommit.url) &&
                     isDefined(sourceRefCommit.hash) && (
-                      <ReviewContentComponent
+                      <Review
                         content={
                           <CommitDescription>
                             {`Commit: `}
@@ -196,7 +196,7 @@ function RunStep({
                   {'committed_at' in sourceRefCommit &&
                     isDefined(sourceRefCommit.committed_at) &&
                     isDefined(sourceRefCommit.author_name) && (
-                      <ReviewContentComponent
+                      <Review
                         content={
                           <CommitedAtDescription>
                             {`Commited at: ${formatDateTime(
@@ -211,7 +211,7 @@ function RunStep({
                     )}
                 </>
               )}
-            </ReviewBoxComponent>
+            </ReviewBox>
             {isDefined(lastDeployedCommit) &&
               isDefined(sourceRefCommit) &&
               lastDeployedCommit.hash.startsWith(sourceRefCommit.hash) && (
@@ -228,7 +228,7 @@ function RunStep({
                   </CommitDescription>
                 </BranchInformationAlert>
               )}
-          </ReviewBoxComponent>
+          </ReviewBox>
         )}
       </>
       {shouldShowTriggerCommentField && (

@@ -1,7 +1,5 @@
 import { useMemo } from 'react'
-import { Alert, FormText as Text } from '@devopness/ui-react'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { Alert, FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeHumanReadable as label,
@@ -52,35 +50,35 @@ function ReviewStep({ teamName, roles }: ReviewStepProps) {
         title="Review team details"
         subTitle="Check your team settings before submitting"
       />
-      <ReviewBoxComponent>
-        <ReviewContentComponent
+      <ReviewBox>
+        <Review
           content={`${label.team}: ${formValues.name || teamName || EMPTY_CONTENT}`}
           icon={resourceTypeToIcon.team}
           iconBackgroundColor={getColor(resourceTypeToColor.team)}
           iconColor={getColor(resourceTypeToBackgroundColor.team)}
-          fontWeightBold
+          isBoldFontWeight
         />
-      </ReviewBoxComponent>
+      </ReviewBox>
 
       <ConditionalComponent condition={!!selectedRole}>
-        <ReviewBoxComponent type="default">
-          <ReviewContentComponent
+        <ReviewBox type="default">
+          <Review
             content={`Organization Role: ${selectedRole?.name || EMPTY_CONTENT}`}
             icon={resourceTypeToIcon.role}
             iconColor={getColor('slate.400')}
           />
-          <ReviewContentComponent
+          <Review
             content={`Description: ${selectedRole?.description || EMPTY_CONTENT}`}
             icon="description"
             iconColor={getColor('slate.400')}
           />
-        </ReviewBoxComponent>
-        <ReviewBoxComponent type="default">
-          <ReviewContentComponent
+        </ReviewBox>
+        <ReviewBox type="default">
+          <Review
             content={`Permissions (${selectedRole?.permissions.length ?? 0})`}
             icon="key"
             iconColor={getColor('slate.400')}
-            fontWeightBold
+            isBoldFontWeight
           />
           <ConditionalComponent condition={sortedPermissions.length > 0}>
             <div
@@ -128,17 +126,17 @@ function ReviewStep({ teamName, roles }: ReviewStepProps) {
               No permissions assigned to this role
             </div>
           </ConditionalComponent>
-        </ReviewBoxComponent>
+        </ReviewBox>
       </ConditionalComponent>
 
       <ConditionalComponent condition={!selectedRole}>
-        <ReviewBoxComponent type="default">
-          <ReviewContentComponent
+        <ReviewBox type="default">
+          <Review
             content={`Organization Role: ${EMPTY_CONTENT}`}
             icon={resourceTypeToIcon.role}
             iconColor={getColor('slate.400')}
           />
-        </ReviewBoxComponent>
+        </ReviewBox>
       </ConditionalComponent>
     </>
   )

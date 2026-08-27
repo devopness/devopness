@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
-import { Radio, FormText as Text } from '@devopness/ui-react'
+import { Radio, FormText as Text, Review } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
 
@@ -64,7 +63,7 @@ function DiskVolumesStep({
       </Container>
 
       <ConditionalComponent condition={isNoSelected}>
-        <ReviewContentComponent
+        <Review
           content={
             <>
               Maintaining persistent disks will incur extra costs on your{' '}
@@ -79,7 +78,7 @@ function DiskVolumesStep({
         />
       </ConditionalComponent>
       <ConditionalComponent condition={!isNoSelected}>
-        <ReviewContentComponent
+        <Review
           content="All persistent disks will be permanently destroyed."
           prefix="DANGER:"
           icon="cloudWarning"

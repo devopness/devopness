@@ -25,6 +25,7 @@ interface OptionProps {
   labelDescription?: string
   iconNameLabelDescription?: string
   value: any
+  isCreateLink?: boolean
 }
 
 interface SelectProps
@@ -154,7 +155,9 @@ function SelectCustom({
   })
 
   const shouldGetFirstOption =
-    shouldAutoSelectSingleOption && !readOnly && options.length === 1
+    shouldAutoSelectSingleOption &&
+    !readOnly &&
+    options.filter((option) => !option.isCreateLink).length === 1
 
   useEffect(() => {
     if (!shouldGetFirstOption) return

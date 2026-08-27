@@ -1,7 +1,4 @@
-import React from 'react'
-import { FormText as Text } from '@devopness/ui-react'
-import ReviewBoxComponent from 'src/components/Forms/ReviewBox'
-import ReviewContentComponent from 'src/components/Forms/ReviewBox/ReviewContent'
+import { FormText as Text, ReviewBox, Review } from '@devopness/ui-react'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToHumanReadable,
@@ -48,29 +45,27 @@ function ReviewStep() {
         title={`Review ${RESOURCE_TYPE_HUMAN_READABLE} details`}
         subTitle={`Check your ${RESOURCE_TYPE_HUMAN_READABLE} settings.`}
       />
-      <ReviewBoxComponent type="default">
-        <ReviewContentComponent
+      <ReviewBox type="default">
+        <Review
           content={`Hostname: ${formValues.name}`}
           icon={resourceTypeToIcon[RESOURCE_TYPE]}
           iconBackgroundColor={getColor(
             resourceTypeToBackgroundColor[RESOURCE_TYPE]
           )}
           iconColor={getColor(resourceTypeToColor[RESOURCE_TYPE])}
-          fontWeightBold
+          isBoldFontWeight
         />
-        <ReviewContentComponent
+        <Review
           content={`Virtual host type: ${formValues.type?.label}`}
-          fontWeightBold
+          isBoldFontWeight
         />
-        <ReviewContentComponent
-          content={`Root directory: ${rootDirectoryValue}`}
-        />
-        <ReviewContentComponent
+        <Review content={`Root directory: ${rootDirectoryValue}`} />
+        <Review
           content={`Application listen address: ${formValues.application_listen_address}`}
           icon="mapPin"
           iconColor={getColor('slate.400')}
         />
-      </ReviewBoxComponent>
+      </ReviewBox>
     </>
   )
 }
