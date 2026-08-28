@@ -5,12 +5,12 @@ import {
   Label,
   FormText as Text,
   Select,
+  Autocomplete,
   type OptionProps,
 } from '@devopness/ui-react'
 import { useStaticApplications } from '@hooks/static'
 import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
-import { Autocomplete } from 'src/components/Forms/Input/Autocomplete'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useFormValues } from 'src/hooks/useFormValues'
 import { isDefined } from 'src/utils/type-guards'

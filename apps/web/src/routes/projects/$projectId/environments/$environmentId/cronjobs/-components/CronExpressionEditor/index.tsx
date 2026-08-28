@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Autocomplete as InputAutoComplete } from 'src/components/Forms/Input/Autocomplete'
 import getHumanReadableCronFrequency from 'src/utils/getHumanReadableCronFrequency'
+import { Autocomplete } from '@devopness/ui-react'
 
 import { Description, Error, Wrapper } from './styled'
 
@@ -56,7 +56,7 @@ export default function CronExpressionEditor({
 
   return (
     <Wrapper>
-      <InputAutoComplete
+      <Autocomplete
         autocompleteProps={{
           value: cron,
           options: options,
