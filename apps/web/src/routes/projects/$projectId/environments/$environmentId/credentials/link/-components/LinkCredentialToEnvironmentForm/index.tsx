@@ -38,10 +38,8 @@ export function LinkCredentialToEnvironmentForm({
   const { data: environment, isLoading: isLoadingEnvironment } =
     useEnvironment(environmentId)
 
-  const urlSlug = project?.organization?.url_slug ?? ''
-
   const credentialsQuery = useCredentials({
-    organizationId: urlSlug,
+    organizationId: project?.organization?.url_slug,
   })
 
   const form = useForm<LinkCredentialToEnvironmentFormData>({
@@ -109,7 +107,11 @@ export function LinkCredentialToEnvironmentForm({
   )
 
   if (isLoadingProject || isLoadingEnvironment) {
-    return <FormLoading />
+    return (
+      <Container>
+        <FormLoading />
+      </Container>
+    )
   }
 
   const steps: StepperDataProps<LinkCredentialToEnvironmentFormData>[] = [
