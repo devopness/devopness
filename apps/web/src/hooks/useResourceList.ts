@@ -63,10 +63,12 @@ type UseResourceListProps = {
   isArchived?: boolean
   ownerSlug?: string
 } & {
-  [param in Extract<
-    Params,
-    'projectId' | 'environmentId' | 'teamId' | 'networkId'
-  >]?: number
+  [
+    param in Extract<
+      Params,
+      'projectId' | 'environmentId' | 'teamId' | 'networkId'
+    >
+  ]?: number
 }
 
 type UseResourceListData = ReturnType<

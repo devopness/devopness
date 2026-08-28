@@ -286,11 +286,11 @@ const SUBRESOURCE_MAPPER = {
   members: 'teams',
   deployments: 'applications',
 } satisfies {
-  [key in
-    | NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>
-    | 'deployments']?: NonNullable<
-    NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>
-  >
+  [
+    key in
+      | NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>
+      | 'deployments'
+  ]?: NonNullable<NonNullable<ReturnType<typeof getResourceTypePluralFromUrl>>>
 }
 
 function useBreadcrumb() {

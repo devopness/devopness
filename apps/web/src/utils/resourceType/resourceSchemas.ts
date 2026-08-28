@@ -583,7 +583,9 @@ const RESOURCE_DETAILS_EXTRA_FIELDS = {
   variables: ['variable_hidden', 'description'],
   'virtual-hosts': ['application'],
 } as const satisfies {
-  [label in SchemaSupportedResourceTypes]?: (keyof typeof resourceDataToDetails)[]
+  [
+    label in SchemaSupportedResourceTypes
+  ]?: (keyof typeof resourceDataToDetails)[]
 }
 
 /**
