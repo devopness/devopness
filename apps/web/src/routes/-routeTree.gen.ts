@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './__root'
+import { Route as IndexRouteImport } from './index'
 import { Route as AtChar123urlSlugChar125IndexRouteImport } from './@{$urlSlug}/index'
 import { Route as OrganizationsIndexRouteImport } from './organizations/index'
 import { Route as SigninIndexRouteImport } from './signin/index'
@@ -209,6 +210,11 @@ import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicat
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdEditIndexRouteImport } from './projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/edit/index'
 import { Route as ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdRemoveIndexRouteImport } from './projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/index'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AtChar123urlSlugChar125IndexRoute =
   AtChar123urlSlugChar125IndexRouteImport.update({
     id: '/@{$urlSlug}/',
@@ -1640,6 +1646,7 @@ const ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelin
   )
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
   '/@{$urlSlug}/': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations/': typeof OrganizationsIndexRoute
   '/signin/': typeof SigninIndexRoute
@@ -1841,6 +1848,7 @@ export interface FileRoutesByFullPath {
   '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/': typeof ProjectsProjectIdEnvironmentsEnvironmentIdApplicationsApplicationIdPipelinesPipelineIdStepsPipelineStepIdRemoveIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/@{$urlSlug}': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations': typeof OrganizationsIndexRoute
   '/signin': typeof SigninIndexRoute
@@ -2043,6 +2051,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/@{$urlSlug}/': typeof AtChar123urlSlugChar125IndexRoute
   '/organizations/': typeof OrganizationsIndexRoute
   '/signin/': typeof SigninIndexRoute
@@ -2246,6 +2255,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/@{$urlSlug}/'
     | '/organizations/'
     | '/signin/'
@@ -2447,6 +2457,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/@{$urlSlug}'
     | '/organizations'
     | '/signin'
@@ -2648,6 +2659,7 @@ export interface FileRouteTypes {
     | '/projects/$projectId/environments/$environmentId/applications/$applicationId/pipelines/$pipelineId/steps/$pipelineStepId/remove'
   id:
     | '__root__'
+    | '/'
     | '/@{$urlSlug}/'
     | '/organizations/'
     | '/signin/'
@@ -2850,6 +2862,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AtChar123urlSlugChar125IndexRoute: typeof AtChar123urlSlugChar125IndexRoute
   OrganizationsIndexRoute: typeof OrganizationsIndexRoute
   SigninIndexRoute: typeof SigninIndexRoute
@@ -3053,6 +3066,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/@{$urlSlug}/': {
       id: '/@{$urlSlug}/'
       path: '/@{$urlSlug}'
@@ -4450,6 +4470,7 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AtChar123urlSlugChar125IndexRoute: AtChar123urlSlugChar125IndexRoute,
   OrganizationsIndexRoute: OrganizationsIndexRoute,
   SigninIndexRoute: SigninIndexRoute,

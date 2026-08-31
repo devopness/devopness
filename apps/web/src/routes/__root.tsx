@@ -4,7 +4,6 @@ import { LoadStarship } from '@devopness/ui-react'
 import {
   createRootRoute,
   HeadContent,
-  Navigate,
   Outlet,
   useLocation,
   useMatches,
@@ -15,7 +14,6 @@ import SWRConfigProvider from 'src/providers/swrConfig.provider'
 import { BannerNotFoundContent } from 'src/routing/templates/BannerNotFound'
 import PrivatePage from 'src/routing/templates/PrivatePage'
 import { useAuth } from 'src/services/clerk/auth'
-import { useOrganizations } from 'src/services/hooks/organizations'
 
 // Default private landing route used after sign-in and root redirect.
 const LANDING_PAGE_LOGGED_IN_USER = import.meta.env
@@ -59,49 +57,6 @@ export const Route = createRootRoute({
   notFoundComponent: () => <BannerNotFoundContent />,
 })
 
-function RootRedirect() {
-  const { isLoaded, isLogged } = useAuth()
-  const { data: organizations, isLoading: isLoadingOrganizations } =
-    useOrganizations({
-      page: 1,
-      perPage: 1,
-      shouldFetch: isLoaded && isLogged,
-    })
-  const firstOrganizationSlug = organizations[0]?.url_slug
-
-  if (!isLoaded) {
-    return <LoadStarship isFullContainer />
-  }
-
-  if (!isLogged) {
-    return (
-      <Navigate
-        to="/signin"
-        replace
-      />
-    )
-  }
-
-  // Wait for organizations before choosing redirect target; otherwise we fall
-  // through to /organizations while data is still loading.
-  if (isLoadingOrganizations) {
-    return <LoadStarship isFullContainer />
-  }
-
-  // Business rule: if the user has no organizations yet, keep them on the
-  // logged-in landing page.
-  const targetRoute = firstOrganizationSlug
-    ? (`/@${firstOrganizationSlug}` as const)
-    : LANDING_PAGE_LOGGED_IN_USER
-
-  return (
-    <Navigate
-      to={targetRoute}
-      replace
-    />
-  )
-}
-
 function RootComponent() {
   const matches = useMatches()
   const pathname = useLocation().pathname
@@ -138,17 +93,6 @@ function RootComponent() {
           </SWRConfigProvider>
         )}
       </>
-    )
-  }
-
-  // Route-level redirect: users landing on '/' are sent to the authenticated home.
-  if (pathname === '/') {
-    // RootRedirect fetches organizations via SWR; wrap in SWRConfigProvider so
-    // auth middleware attaches the Clerk token before the API call.
-    return (
-      <SWRConfigProvider>
-        <RootRedirect />
-      </SWRConfigProvider>
     )
   }
 
