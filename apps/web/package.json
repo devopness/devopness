@@ -101,7 +101,7 @@
     "@types/react-select": "^5.0.1",
     "@types/react-table": "^7.7.20",
     "@types/styled-components": "^5.1.9",
-    "@vitejs/plugin-react": "^6.1.0",
+    "@vitejs/plugin-react": "^6.1.1",
     "babel-plugin-styled-components": "^2.3.0",
     "buffer": "^6.0.3",
     "jest": "^30.5.0",
