@@ -236,7 +236,11 @@ export function LinkResourceToTeam(props: LinkResourceToTeamProps) {
   )
 
   if (!formData.organizationSlug) {
-    return <FormLoading />
+    return (
+      <Container>
+        <FormLoading />
+      </Container>
+    )
   }
 
   const steps: StepperDataProps<ResourceToTeamFormData>[] = [

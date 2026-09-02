@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { UnlinkCredentialForm } from 'src/components/Credentials/UnlinkForm'
-import { FormLoading } from '@devopness/ui-react'
+import { Container, FormLoading } from '@devopness/ui-react'
 import { parseParams } from 'src/constants/params'
 import { useAuth } from 'src/services/clerk/auth'
 import useProject from 'src/services/hooks/project'
@@ -31,7 +31,11 @@ function RouteComponent() {
   const { data: project, isLoading: isProjectLoading } = useProject(projectId)
 
   if (!isLoaded || isProjectLoading) {
-    return <FormLoading />
+    return (
+      <Container>
+        <FormLoading />
+      </Container>
+    )
   }
 
   const urlSlug = project?.organization?.url_slug ?? ''

@@ -1,4 +1,4 @@
-import { LoadStarship } from '@devopness/ui-react'
+import { Container, FormLoading } from '@devopness/ui-react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useAuth } from 'src/services/clerk/auth'
 import { useUser } from 'src/services/hooks/user/user'
@@ -26,7 +26,11 @@ function RouteComponent() {
   const { user: currentUser } = useUser()
 
   if (!isAuthInitialized || !currentUser) {
-    return <LoadStarship />
+    return (
+      <Container>
+        <FormLoading />
+      </Container>
+    )
   }
 
   return (
