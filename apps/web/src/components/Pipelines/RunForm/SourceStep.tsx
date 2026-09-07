@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react'
-import { SelectCustom } from '@components/Forms'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
@@ -61,10 +60,11 @@ type SourceStepProps = {
 function handleFormatBranchSelectData(branch: SdkModels.RepositoryBranch) {
   const option = {
     label: '',
-    iconNameLabel: 'branch' satisfies Icon,
+    icon: 'branch' satisfies Icon,
     labelDescription: EMPTY_CONTENT,
-    iconNameLabelDescription: 'commit' satisfies Icon,
+    labelDescriptionIconName: 'commit' satisfies Icon,
     value: branch,
+    iconSize: 11,
   }
 
   if (branch.name) {
@@ -166,7 +166,7 @@ function SourceStep({
     pipeline.value !== ADD_NEW_PIPELINE.value &&
     pipeline.value.operation === 'deploy'
 
-  type SelectCustomProps = Omit<Parameters<typeof SelectCustom>[0], 'name'>
+  type SelectCustomProps = Omit<Parameters<typeof Select>[0], 'name'>
   const variableOptions = {
     branch: {
       options: branchOptions,
@@ -298,10 +298,10 @@ function SourceStep({
                           value={controllerProps.value ?? ''}
                         />
                       ) : (
-                        <SelectCustom
+                        <Select
                           {...getVariableOptions(name)}
                           error={formState.errors.source_ref}
-                          inputref={ref}
+                          inputRef={ref}
                           isLoading={loading.variables}
                           {...controllerProps}
                         />

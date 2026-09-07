@@ -12,8 +12,6 @@ import type { NestedValue, UnpackNestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { MultiValue } from 'react-select'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
-import type { OptionProps as OptionPropsSelectCustom } from 'src/components/Forms/SelectCustom'
-import SelectCustom from 'src/components/Forms/SelectCustom'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { convertMegabytesToGB } from 'src/helpers/format'
@@ -38,7 +36,7 @@ type ProvisionSettingsStepFormData = {
       SdkModels.SubnetRelation | (typeof ADD_NEW_SUBNET)['value'] | null
     >
   >
-  instance: OptionPropsSelectCustom
+  instance: OptionProps
   storage_size: number
   cloud_service: NestedValue<OptionProps<`${SdkModels.ServerCloudServiceCode}`>>
 }
@@ -168,12 +166,13 @@ function ProviderProvisionSettingsForm() {
           const memoryInGB = convertMegabytesToGB(memory)
 
           const formattedOption = {
+            iconSize: 11,
             label: `${name} (${family})`,
-            iconNameLabel: 'server',
+            icon: 'server',
             labelDescription: `${vcpus} vCPUs (${architecture}), ${memoryInGB} GB Memory`,
-            iconNameLabelDescription: 'storage',
+            labelDescriptionIconName: 'storage',
             value: name,
-          } as const satisfies OptionPropsSelectCustom
+          } as const satisfies OptionProps
 
           const priceHourlyFormatted =
             price_hourly > 0 ? `${price_currency} ${price_hourly}/hour` : ''
@@ -189,7 +188,7 @@ function ProviderProvisionSettingsForm() {
           return {
             ...formattedOption,
             labelDescription: `${formattedOption.labelDescription}, ${priceFormatted}`,
-          } as const satisfies OptionPropsSelectCustom
+          } as const satisfies OptionProps
         }
       ) ?? [],
     [instances]
@@ -362,25 +361,22 @@ function ProviderProvisionSettingsForm() {
       <Controller
         control={control}
         render={({ ref, onChange, ...controllerProps }) => (
-          <SelectCustom
-            inputref={ref}
+          <Select
+            inputRef={ref}
             options={instanceOptions}
             isDisabled={!isDefined(region?.value)}
             error={formState.errors?.instance}
             onChange={async (
-              e:
-                | OptionPropsSelectCustom
-                | MultiValue<OptionPropsSelectCustom>
-                | null
+              e: OptionProps | MultiValue<OptionProps> | null
             ) => {
               onChange(e)
               clearErrors('storage_size')
               if (!e) return
               let value: string | undefined
               if (Array.isArray(e)) {
-                value = (e[0] as OptionPropsSelectCustom)?.value
+                value = e[0].value
               } else {
-                value = (e as OptionPropsSelectCustom).value
+                value = (e as OptionProps).value as string
               }
               if (!isDefined(value)) return
               const storageSize =

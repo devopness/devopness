@@ -88,7 +88,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
           .value as SdkModels.ServerCloudServiceCode,
         settings: {
           storage_size: formData.storage_size ?? DEFAULT_STORAGE_SIZE,
-          instance_type: formData.instance?.value,
+          instance_type: formData.instance?.value as string,
           region: formData.region?.value,
           os_version_code: formData.os_version_code.value,
         },

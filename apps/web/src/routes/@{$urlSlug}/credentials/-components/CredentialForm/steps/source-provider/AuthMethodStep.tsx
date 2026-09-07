@@ -1,8 +1,7 @@
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import type { SdkModels } from '@devopness/sdk-js'
-import { Label, FormText as Text } from '@devopness/ui-react'
+import { Label, Select, FormText as Text } from '@devopness/ui-react'
 import { Controller, useFormContext } from 'react-hook-form'
-import { SelectCustom } from 'src/components/Forms'
 
 interface AuthMethodStepProps {
   providerCode: string
@@ -29,6 +28,7 @@ function AuthMethodStep({
           label: label,
           labelDescription: method.hint || '',
           value: method.auth_type,
+          iconSize: 11,
         }
       }),
     [authMethods, mode]
@@ -85,11 +85,11 @@ function AuthMethodStep({
               : value
 
           return (
-            <SelectCustom
-              inputref={ref}
+            <Select
+              inputRef={ref}
               options={authMethodOptions}
               error={formState.errors?.auth_method}
-              disabled={mode === 'edit'}
+              isDisabled={mode === 'edit'}
               value={selectedValue}
               onChange={onChange}
               {...controllerProps}
