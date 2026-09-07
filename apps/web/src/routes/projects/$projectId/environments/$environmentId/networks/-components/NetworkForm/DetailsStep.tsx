@@ -6,8 +6,8 @@ import {
   Illustration,
 } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
+import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import type { useNetwork } from 'src/services/hooks/network/network'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { isDefined } from 'src/utils/type-guards'
@@ -63,12 +63,16 @@ function DetailsStep({ inputSettings, network }: DetailsStepProps) {
           value="CIDR block"
           helpValue={textDefinitions.cidrBlockTooltip}
         />
-        <InputCidrBlock
+        <Input
           type="text"
           key="provision_input.settings.cidr_block"
           name="cidr_block"
           placeholder={textDefinitions.cidrBlockPlaceholder}
           error={formState.errors?.cidr_block}
+          ref={register({
+            required: true,
+            validate: (value) => validateCidrBlock(value),
+          })}
           defaultValue={
             isDefined(network) &&
             'cidr_block' in network.provision_input.settings

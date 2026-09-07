@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react'
-import { InputCidrBlock } from '@components/Forms/Input/CidrBlock'
 import { SdkModels } from '@devopness/sdk-js'
 import {
   Input,
@@ -13,6 +12,7 @@ import type { NestedValue } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import { FieldWrapper, MultipleFieldWrapper } from 'src/components/Forms'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import { useFormValues } from 'src/hooks/useFormValues'
 import type { useNetworkRule } from 'src/services/hooks/networkRule'
 import { textDefinitions as textDefinitionsCidrBlock } from 'src/utils/text-definitions'
@@ -185,15 +185,22 @@ function DetailsStep({ networkRule }: DetailsStepProps) {
             value={textDefinitions.cidrBlock.label}
             helpValue={textDefinitionsCidrBlock.cidrBlockTooltip}
           />
-          <InputCidrBlock
+          <Input
             type="text"
             key="cidr_block"
             name="cidr_block"
             placeholder="10.108.0.0/20"
+            error={formState.errors?.cidr_block}
             required
-            minCidrSuffix={0}
-            maxCidrSuffix={32}
             defaultValue={networkRule?.cidr_block}
+            ref={register({
+              required: true,
+              validate: (value) =>
+                validateCidrBlock(value, {
+                  minCidrSuffix: 0,
+                  maxCidrSuffix: 32,
+                }),
+            })}
           />
         </FieldWrapper>
         <FieldWrapper size={45}>

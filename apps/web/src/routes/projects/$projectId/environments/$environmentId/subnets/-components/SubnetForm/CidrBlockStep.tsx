@@ -5,8 +5,8 @@ import {
   Illustration,
 } from '@devopness/ui-react'
 import { useFormContext } from 'react-hook-form'
-import { InputCidrBlock } from 'src/components/Forms/Input/CidrBlock'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
+import { validateCidrBlock } from 'src/helpers/validateCidrBlock'
 import { textDefinitions } from 'src/utils/text-definitions'
 import { isDefined } from 'src/utils/type-guards'
 
@@ -18,7 +18,7 @@ type CidrBlockStepFormData = {
 }
 
 function CidrBlockStep() {
-  const { formState, watch } = useFormContext()
+  const { formState, register, watch } = useFormContext()
   const selectedNetwork = watch('network')
   const networkCidrBlock =
     selectedNetwork?.value?.provision_input?.settings?.cidr_block
@@ -59,16 +59,22 @@ function CidrBlockStep() {
         value="Subnet CIDR block"
         helpValue={textDefinitions.cidrBlockTooltip}
       />
-      <InputCidrBlock
+      <Input
         type="text"
         key="provision_input.settings.cidr_block"
         name="cidr_block"
         placeholder={textDefinitions.cidrBlockPlaceholder}
         error={formState.errors?.cidr_block}
         required={true}
-        parentNetwork={networkCidrBlock}
-        minCidrSuffix={16}
-        maxCidrSuffix={28}
+        ref={register({
+          required: true,
+          validate: (value) =>
+            validateCidrBlock(value, {
+              parentNetwork: networkCidrBlock,
+              minCidrSuffix: 16,
+              maxCidrSuffix: 28,
+            }),
+        })}
       />
     </>
   )
