@@ -127,7 +127,13 @@ function TargetStep({
         name="targets"
         options={targets}
         onChange={(value) => {
-          setValue('targets', value)
+          // Environments with one available server select it automatically. Select emits
+          // that choice as one option, so normalize it to the multi-server form shape used
+          // by validation, review, and action submission.
+          setValue(
+            'targets',
+            isDefined(value) ? (Array.isArray(value) ? value : [value]) : []
+          )
           clearErrors('targets')
         }}
         placeholder={`Select ${label.servers} to run the operation`}
