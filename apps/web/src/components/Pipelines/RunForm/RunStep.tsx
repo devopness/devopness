@@ -1,5 +1,4 @@
 import NavigationLink from '@components/NavigationLink'
-import Table from '@components/Table'
 import type { SdkModels } from '@devopness/sdk-js'
 import {
   Alert,
@@ -10,6 +9,7 @@ import {
   TextArea,
   ReviewBox,
   Review,
+  Table,
   type ResourceDataCardListItem,
 } from '@devopness/ui-react'
 import { useMediaQuery } from '@mui/material'

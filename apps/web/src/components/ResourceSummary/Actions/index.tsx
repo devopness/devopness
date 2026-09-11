@@ -1,8 +1,7 @@
 import React, { useMemo } from 'react'
-import { Status, Tooltip } from '@devopness/ui-react'
+import { Status, Tooltip, TableCellWrapper } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceSummaryTable } from 'src/components/ResourceSummaryTable'
-import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeToColor,
@@ -169,7 +168,7 @@ function ActionsSummary({
           triggeredBy: data.triggered_from.name,
         }),
         name: (
-          <CellWrapper
+          <TableCellWrapper
             iconTooltip={data.resource.type_human_readable}
             icon={
               resourceTypeToIcon[

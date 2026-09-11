@@ -1,9 +1,12 @@
 import type { SdkModels } from '@devopness/sdk-js'
-import { Tooltip, ViewDetailsContent } from '@devopness/ui-react'
+import {
+  Tooltip,
+  ViewDetailsContent,
+  TableCellWrapper,
+} from '@devopness/ui-react'
 import { capitalize } from 'lodash'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceDataToDetails } from 'src/components/Resources/Details/helpers'
-import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import type {
   DevopnessResourceTypePlural,
@@ -184,7 +187,7 @@ function ResourceName({
       )
 
   return (
-    <CellWrapper
+    <TableCellWrapper
       icon={icon}
       iconTooltip={formatResourceTypePluralToHumanReadable(resourceType)}
       iconBackgroundColor={iconBackgroundColor}
@@ -239,7 +242,7 @@ function ResourceProtocol(resource: UseResourceListData[number]) {
 function ResourceProvider(resource: UseResourceListData[number]) {
   if ('provider_name' in resource) {
     return (
-      <CellWrapper value={resource.provider_name_human_readable}>
+      <TableCellWrapper value={resource.provider_name_human_readable}>
         {resource.provider_name === 'self-hosted'
           ? iconLoader(
               resource.provider_name,
@@ -249,7 +252,7 @@ function ResourceProvider(resource: UseResourceListData[number]) {
           : iconLoader(
               resource.provider_name as `${SdkModels.CloudProviderCode}`
             )}
-      </CellWrapper>
+      </TableCellWrapper>
     )
   }
 
@@ -258,7 +261,9 @@ function ResourceProvider(resource: UseResourceListData[number]) {
       resource.provider
 
     return (
-      <CellWrapper value={providerName}>{iconLoader(iconName)}</CellWrapper>
+      <TableCellWrapper value={providerName}>
+        {iconLoader(iconName)}
+      </TableCellWrapper>
     )
   }
 
@@ -267,7 +272,7 @@ function ResourceProvider(resource: UseResourceListData[number]) {
     const network = (resource as any).network
     if ('provider_name' in network) {
       return (
-        <CellWrapper value={network.provider_name_human_readable}>
+        <TableCellWrapper value={network.provider_name_human_readable}>
           {network.provider_name === 'self-hosted'
             ? iconLoader(
                 network.provider_name,
@@ -277,7 +282,7 @@ function ResourceProvider(resource: UseResourceListData[number]) {
             : iconLoader(
                 network.provider_name as `${SdkModels.CloudProviderCode}`
               )}
-        </CellWrapper>
+        </TableCellWrapper>
       )
     }
   }

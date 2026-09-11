@@ -1,8 +1,11 @@
 import React from 'react'
-import { Tooltip, ViewDetailsContent } from '@devopness/ui-react'
+import {
+  Tooltip,
+  ViewDetailsContent,
+  TableCellWrapper,
+} from '@devopness/ui-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import NavigationLink from 'src/components/NavigationLink'
-import CellWrapper from 'src/components/Table/CellWrapper'
 import iconLoader from 'src/helpers/iconLoader'
 
 import { ResourceSummaryTable } from './'
@@ -21,7 +24,7 @@ export default {
         projectId: 2,
         name: 'Name',
         stack: (
-          <CellWrapper
+          <TableCellWrapper
             icon="nodejs"
             value={
               <Tooltip
@@ -48,7 +51,7 @@ export default {
           />
         ),
         repository: (
-          <CellWrapper
+          <TableCellWrapper
             icon="github"
             value={
               <Tooltip
@@ -70,9 +73,9 @@ export default {
           />
         ),
         provider: (
-          <CellWrapper value="DigitalOcean">
+          <TableCellWrapper value="DigitalOcean">
             {iconLoader('digitalocean')}
-          </CellWrapper>
+          </TableCellWrapper>
         ),
       },
     ],

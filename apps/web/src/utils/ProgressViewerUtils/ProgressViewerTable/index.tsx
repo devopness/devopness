@@ -1,11 +1,16 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { SdkModels } from '@devopness/sdk-js'
-import { Button, Status, TimerCounter, Tooltip } from '@devopness/ui-react'
+import {
+  Button,
+  Status,
+  TimerCounter,
+  Tooltip,
+  Table,
+  TableCellWrapper,
+} from '@devopness/ui-react'
 import type { Column, Row, RowOriginalProps } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
-import Table from 'src/components/Table'
-import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import {
@@ -408,9 +413,10 @@ function ProgressViewerTable({
       accessor: 'name',
       Header: targetColumnName || 'Target',
       Cell: (data) => {
-        if (!isDefined(data.value)) return <CellWrapper value={EMPTY_CONTENT} />
+        if (!isDefined(data.value))
+          return <TableCellWrapper value={EMPTY_CONTENT} />
         if (data.row.original.rowType !== RowTypes.Row)
-          return <CellWrapper value={data.value} />
+          return <TableCellWrapper value={data.value} />
 
         const { resourceType } = data.row.original
         const icon: Icon | undefined =
@@ -425,7 +431,7 @@ function ProgressViewerTable({
             : DEFAULT_TARGET_COLOR
 
         return (
-          <CellWrapper
+          <TableCellWrapper
             iconBackgroundColor={getColor(color)}
             icon={icon}
             value={
@@ -459,7 +465,7 @@ function ProgressViewerTable({
             status={data.row.values.duration.status.key}
           />
         ) : (
-          <CellWrapper value={EMPTY_CONTENT} />
+          <TableCellWrapper value={EMPTY_CONTENT} />
         ),
     },
     {
@@ -495,7 +501,7 @@ function ProgressViewerTable({
             }
           />
         ) : (
-          <CellWrapper value={EMPTY_CONTENT} />
+          <TableCellWrapper value={EMPTY_CONTENT} />
         )
       },
     },
@@ -623,7 +629,7 @@ function ProgressViewerTable({
 
   const layout =
     progressViewerTableData && progressViewerTableData[0]?.subRows?.length === 0
-      ? 'default'
+      ? undefined
       : 'indented'
 
   return (

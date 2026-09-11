@@ -30,61 +30,6 @@ jest.mock('src/components/ResourcesSummary/utils', () => ({
   ResourceName: ({ name }: { name: string }) => <span>{name}</span>,
 }))
 
-jest.mock('src/components/Table/TableRowDragDrop', () => {
-  return {
-    __esModule: true,
-    default: ({
-      columns,
-      data,
-    }: {
-      columns: Array<{
-        Header: ReactNode
-        Cell?: (props: {
-          row: {
-            original: Record<string, unknown>
-            index: number
-          }
-        }) => ReactNode
-      }>
-      data: Array<Record<string, unknown>>
-    }) => (
-      <table>
-        <thead>
-          <tr>
-            {columns.map((column, index) => (
-              <th key={index}>
-                {(() => {
-                  const header = column.Header as ReactNode | (() => ReactNode)
-
-                  return typeof header === 'function' ? header() : header
-                })()}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row, rowIndex) => (
-            <tr key={String((row as { id?: number }).id ?? rowIndex)}>
-              {columns.map((column, columnIndex) => (
-                <td key={columnIndex}>
-                  {column.Cell
-                    ? column.Cell({
-                        row: {
-                          original: row,
-                          index: rowIndex,
-                        },
-                      })
-                    : null}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    ),
-  }
-})
-
 jest.mock('src/services/hooks/pipeline', () => ({
   __esModule: true,
   default: (...args: unknown[]) => mockedUsePipeline(...args),

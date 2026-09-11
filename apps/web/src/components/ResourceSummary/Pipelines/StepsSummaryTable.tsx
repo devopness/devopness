@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Button, CopyToClipboard, Tooltip } from '@devopness/ui-react'
+import {
+  Button,
+  CopyToClipboard,
+  Tooltip,
+  type TableMovingDataParams,
+  TableRowDragDrop,
+} from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
 import type { Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceName } from 'src/components/ResourcesSummary/utils'
-import type { MovingDataParams } from 'src/components/Table/TableRowDragDrop'
-import TableRowDragDrop from 'src/components/Table/TableRowDragDrop'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
@@ -250,7 +254,7 @@ function PipelineSteps() {
   )
 
   const orderData = (
-    { fromIndex, toIndex }: MovingDataParams,
+    { fromIndex, toIndex }: TableMovingDataParams,
     sortedData: StepData[]
   ) => {
     const itemToUpdate = pipeline?.steps.at(fromIndex)
@@ -320,7 +324,6 @@ function PipelineSteps() {
           data={stepsData}
           onDrop={orderData}
           onDrag={setIsDragging}
-          hoverColor={getColor('purple.50')}
         />
       </TableWrapper>
     </StyledDiv>

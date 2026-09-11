@@ -2,11 +2,10 @@ import { useMemo } from 'react'
 import NavigationLink from '@components/NavigationLink'
 import type { ResourceSummaryTableProps } from '@components/ResourceSummaryTable/types'
 import type { SdkModels } from '@devopness/sdk-js'
-import { LoadStarship } from '@devopness/ui-react'
+import { LoadStarship, TableCellWrapper } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { resourceDataToDetails } from 'src/components/Resources/Details/helpers'
 import { ResourcesSummary } from 'src/components/ResourcesSummary'
-import CellWrapper from 'src/components/Table/CellWrapper'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import {
   resourceTypeToColor,
@@ -68,7 +67,7 @@ export function CredentialsSummary({
         )
 
         const formattedName = (
-          <CellWrapper
+          <TableCellWrapper
             icon={resourceTypeToIcon.credential}
             iconBackgroundColor={getColor(resourceTypeToColor.credential)}
             value={
@@ -82,11 +81,11 @@ export function CredentialsSummary({
         )
 
         const formattedProvider = isDefined(providerDetails.icon) ? (
-          <CellWrapper value={providerDetails.value ?? EMPTY_CONTENT}>
+          <TableCellWrapper value={providerDetails.value ?? EMPTY_CONTENT}>
             {iconLoader(
               providerDetails.icon as `${SdkModels.CloudProviderCode}`
             )}
-          </CellWrapper>
+          </TableCellWrapper>
         ) : (
           providerDetails.value
         )

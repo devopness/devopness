@@ -9,12 +9,12 @@ import {
   Tooltip,
   ViewDetailsContent,
   ActionsContainer,
+  Table,
 } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import type { CellProps, Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
-import Table from 'src/components/Table'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import { getImageAssetURLFor } from 'src/helpers/assets'
 import { getColor } from 'src/helpers/theme'

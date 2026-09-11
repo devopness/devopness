@@ -1,7 +1,6 @@
 import type { PropsWithChildren } from 'react'
 import React, { memo } from 'react'
-import { EmptyData, Pagination } from '@devopness/ui-react'
-import LoadingTable from 'src/components/Table/Loading'
+import { EmptyData, Pagination, TableLoading } from '@devopness/ui-react'
 import useDebounce from 'src/hooks/useDebounce'
 
 import { TableGridWithPagination } from './styled'
@@ -33,7 +32,7 @@ function TableWrapper({
   const delay = useDebounce<boolean>(isLoading, 500)
   if (children) {
     if ((isLoading || delay) && loadingTableCells?.length) {
-      return <LoadingTable cells={loadingTableCells} />
+      return <TableLoading cells={loadingTableCells} />
     } else if (isEmpty && emptyData) {
       return (
         <React.Fragment>

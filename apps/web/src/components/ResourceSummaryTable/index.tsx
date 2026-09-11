@@ -1,12 +1,16 @@
 import { useMemo } from 'react'
-import { ActionsContainer, Button, Tooltip } from '@devopness/ui-react'
+import {
+  ActionsContainer,
+  Button,
+  Tooltip,
+  Table,
+  TableLoading,
+  TableRowVariation,
+} from '@devopness/ui-react'
 import type { Column } from 'react-table'
 import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import { ActionButtons } from 'src/components/SubMenu'
-import Table from 'src/components/Table'
-import type LoadingTable from 'src/components/Table/Loading'
-import { RowVariation } from 'src/components/Table/Loading'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import ConditionalComponent from 'src/helpers/ConditionalComponent'
 import { getColor } from 'src/helpers/theme'
@@ -40,12 +44,12 @@ function generateLoadingSkeleton({
         name: typeof Header === 'function' ? '' : getTextContent(Header),
         rowVariation:
           accessor !== 'actions'
-            ? RowVariation.BAR_EFFECT
+            ? TableRowVariation.BAR_EFFECT
             : Object.keys(actions ?? {}).length > 1
-              ? RowVariation.TWO_BUTTONS_EFFECT
-              : RowVariation.ONE_BUTTON_EFFECT,
+              ? TableRowVariation.TWO_BUTTONS_EFFECT
+              : TableRowVariation.ONE_BUTTON_EFFECT,
         alignEnd: accessor === 'actions',
-      }) satisfies Parameters<typeof LoadingTable>[0]['cells'][number]
+      }) satisfies Parameters<typeof TableLoading>[0]['cells'][number]
   )
 }
 
