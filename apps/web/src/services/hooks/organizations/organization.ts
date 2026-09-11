@@ -33,7 +33,7 @@ export const useOrganization = (props?: UseOrganizationProps) => {
 
   const { apiMutate, isMutating } = useHandleApiMutate()
 
-  const { data, error, isValidating } = useSWR<
+  const { data, error, isValidating, isLoading } = useSWR<
     Awaited<ReturnType<typeof fetcher>>
   >(
     handleFetchSWR(isDefined(organizationId), [
@@ -107,7 +107,7 @@ export const useOrganization = (props?: UseOrganizationProps) => {
     data: data?.data,
     error,
     isError: !!error,
-    isLoading: !error && !data,
+    isLoading,
     isMutating,
     isValidating,
     isSubmitting: isMutating,
