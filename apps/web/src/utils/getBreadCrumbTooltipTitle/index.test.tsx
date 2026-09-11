@@ -1,4 +1,4 @@
-import { getTooltipTitle } from './getTooltipTitle'
+import getBreadCrumbTooltipTitle from '.'
 
 interface CrumbTestCase {
   pathname: string
@@ -197,7 +197,7 @@ const testCases: CrumbTestCase[] = [
   },
 ]
 
-describe('getTooltipTitle', () => {
+describe('getBreadCrumbTooltipTitle', () => {
   testCases.forEach((testCase) => {
     it(`should show correct tooltips for ${testCase.pathname}`, () => {
       const { pathname, expectedCrumbs } = testCase
@@ -205,9 +205,9 @@ describe('getTooltipTitle', () => {
       expectedCrumbs.forEach((crumb, index) => {
         const crumbIndex = index + 1
 
-        expect(getTooltipTitle(crumb.label, crumbIndex, pathname)).toBe(
-          crumb.tooltip
-        )
+        expect(
+          getBreadCrumbTooltipTitle(crumb.label, crumbIndex, pathname)
+        ).toBe(crumb.tooltip)
       })
     })
   })

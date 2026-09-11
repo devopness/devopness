@@ -1,5 +1,5 @@
 import { SdkModels } from '@devopness/sdk-js'
-import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
+import type { BreadCrumbOption } from '@devopness/ui-react'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import { getMiniCardBackground } from 'src/helpers/theme'
 import { joinPaths } from 'src/utils/joinPaths'

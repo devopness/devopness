@@ -1,11 +1,11 @@
 import path from 'path'
 import { SdkModels } from '@devopness/sdk-js'
-import type { DropdownOption } from '@devopness/ui-react'
-import type { NavigateFn } from '@tanstack/react-router'
 import type {
   BreadCrumbOption,
-  RenderedCrumbProps,
-} from 'src/components/BreadCrumbs'
+  RenderedCrumb,
+  DropdownOption,
+} from '@devopness/ui-react'
+import type { NavigateFn } from '@tanstack/react-router'
 import type { SubMenuButtonProps, SubMenuProps } from 'src/components/SubMenu'
 import type { NavigateOptionProps } from 'src/components/SubMenu/Navigate'
 import type {
@@ -372,8 +372,8 @@ function getSharedBreadcrumbs({
   environment: SdkModels.Environment | undefined
   isProjectOwner: boolean
   navigate: NavigateFn
-}): RenderedCrumbProps[] {
-  const projectBreadcrumb: RenderedCrumbProps | undefined =
+}): RenderedCrumb[] {
+  const projectBreadcrumb: RenderedCrumb | undefined =
     location.pathname.includes('projects') && project
       ? {
           badge: {
@@ -392,7 +392,7 @@ function getSharedBreadcrumbs({
         }
       : undefined
 
-  const environmentBreadcrumb: RenderedCrumbProps | undefined =
+  const environmentBreadcrumb: RenderedCrumb | undefined =
     location.pathname.includes('environments') && environment && project
       ? {
           badge: {

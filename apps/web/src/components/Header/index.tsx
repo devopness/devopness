@@ -1,9 +1,8 @@
-import { Button, Tooltip } from '@devopness/ui-react'
+import { Button, Tooltip, type BreadCrumbOption } from '@devopness/ui-react'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import iconLoader from 'src/helpers/iconLoader'
 
 import Avatar from 'src/routing/wrappers/RouterNavigate/Avatar'
-import type { BreadCrumbOption } from '../BreadCrumbs'
 import { NotificationsPopover } from '../Notifications/NotificationsPopover'
 import { Container, ContainerTitle, ContentBadge, HeaderTitle } from './styled'
 

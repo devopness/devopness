@@ -2,10 +2,6 @@ import { useEffect, useRef } from 'react'
 import { ArrowHead, Tooltip } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { motion } from 'framer-motion'
-import {
-  Container,
-  NodeContent,
-} from 'src/components/BreadCrumbs/CrumbImage/styled'
 import { shouldShowSidebarBrandWordmark } from 'src/constants/sidebar'
 import { useSidebar } from 'src/context/sidebar.context'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -25,6 +21,30 @@ const brandTransition = {
   stiffness: 400,
   damping: 35,
 }
+
+const Container = styled.article`
+  display: flex;
+  height: 100%;
+  z-index: 10;
+  position: relative;
+  cursor: pointer;
+
+  &:hover svg {
+    fill: ${getColor('indigo.10')};
+  }
+`
+
+export const NodeContent = styled.div`
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 65px;
+  background-color: white;
+
+  ${Container}:hover & {
+    background-color: ${getColor('indigo.10')};
+  }
+`
 
 const BrandCrumbButton = styled(Container).attrs({ as: 'button' })`
   display: flex;

@@ -1,7 +1,12 @@
 import path from 'path'
 import type { PropsWithChildren } from 'react'
 import { Suspense, useEffect } from 'react'
-import { Button, LoadStarship } from '@devopness/ui-react'
+import {
+  Button,
+  LoadStarship,
+  BreadCrumbs,
+  ImageThemes,
+} from '@devopness/ui-react'
 import { useStaticResourceType } from '@hooks/static'
 import { useLocation, useNavigate, useParams } from '@tanstack/react-router'
 import { ErrorBoundary } from 'react-error-boundary'
@@ -11,8 +16,6 @@ import {
   SidebarMobileMenuButton,
 } from 'src/components/AppSidebar/MobileSidebarDrawer'
 import SidebarBrandToggle from 'src/components/AppSidebar/SidebarBrandToggle'
-import BreadCrumbs from 'src/components/BreadCrumbs'
-import { ImageThemes } from 'src/components/BreadCrumbs/CrumbImage'
 import { useHelpCenter } from 'src/components/HelpCenter'
 import { NotificationsPopover } from 'src/components/Notifications/NotificationsPopover'
 import Submenu from 'src/components/SubMenu'
@@ -48,6 +51,7 @@ import int from 'src/utils/int'
 import type { TypeGuardReadonlyArray } from 'src/utils/type-guards'
 import { isDefined } from 'src/utils/type-guards'
 import { mutate } from 'swr'
+import getBreadCrumbTooltipTitle from 'src/utils/getBreadCrumbTooltipTitle'
 
 import Header from '../../components/Header'
 import Avatar from '../wrappers/RouterNavigate/Avatar'
@@ -337,6 +341,9 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                     imageOnClick={() => {
                       navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
                     }}
+                    getTooltipTitle={(label, index) =>
+                      getBreadCrumbTooltipTitle(label, index)
+                    }
                   />
                 </BreadCrumbsSlot>
               )}
@@ -363,6 +370,9 @@ function PrivatePageContent({ children }: PropsWithChildren) {
                 imageOnClick={() => {
                   navigate({ to: DEVOPNESS_WEB_APP_HOMEPAGE })
                 }}
+                getTooltipTitle={(label, index) =>
+                  getBreadCrumbTooltipTitle(label, index)
+                }
               />
             )}
             <Header

@@ -7,7 +7,7 @@ import {
   useParams as useTanstackRouterParams,
 } from '@tanstack/react-router'
 import startCase from 'lodash/startCase'
-import type { BreadCrumbOption } from 'src/components/BreadCrumbs'
+import type { BreadCrumbOption } from '@devopness/ui-react'
 import {
   environmentResourceTypePluralOptions,
   resourceTypeHumanReadable as label,

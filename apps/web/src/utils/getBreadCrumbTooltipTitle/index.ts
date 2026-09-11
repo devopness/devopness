@@ -18,20 +18,20 @@
  *
  * @example
  * // On /@org/teams route
- * getTooltipTitle('My Org', 1, '/@org/teams') // => 'Organization: My Org'
- * getTooltipTitle('Teams', 2, '/@org/teams')  // => 'All Teams'
+ * getBreadCrumbTooltipTitle('My Org', 1, '/@org/teams') // => 'Organization: My Org'
+ * getBreadCrumbTooltipTitle('Teams', 2, '/@org/teams')  // => 'All Teams'
  *
  * @example
  * // On /actions/123 route
- * getTooltipTitle('My Org', 1, '/actions/123')     // => 'Organization: My Org'
- * getTooltipTitle('Project', 2, '/actions/123')    // => 'Project: Project'
- * getTooltipTitle('Production', 3, '/actions/123') // => 'Environment: Production'
- * getTooltipTitle('Credentials', 4, '/actions/123') // => 'All Credentials'
+ * getBreadCrumbTooltipTitle('My Org', 1, '/actions/123')     // => 'Organization: My Org'
+ * getBreadCrumbTooltipTitle('Project', 2, '/actions/123')    // => 'Project: Project'
+ * getBreadCrumbTooltipTitle('Production', 3, '/actions/123') // => 'Environment: Production'
+ * getBreadCrumbTooltipTitle('Credentials', 4, '/actions/123') // => 'All Credentials'
  */
-export function getTooltipTitle(
+function getBreadCrumbTooltipTitle(
   label: string,
   index: number,
-  pathname: string
+  pathname: string = window.location.pathname
 ): string {
   // Path matchers
   const isActionRoute = pathname.match(/^\/actions\/\d+/)
@@ -69,3 +69,5 @@ export function getTooltipTitle(
   // Fourth+ breadcrumb
   return `All ${label}`
 }
+
+export default getBreadCrumbTooltipTitle
