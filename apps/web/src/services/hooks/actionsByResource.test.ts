@@ -44,12 +44,17 @@ function setupHook(hookArgs: Parameters<typeof useActionsByResourceType>[0]) {
     data: [],
     pageCount: 0,
   })
+  const listActionsByResourceType = jest.fn().mockResolvedValue({
+    data: [],
+    pageCount: 0,
+  })
   const listEnvironmentActions = jest.fn().mockResolvedValue({
     data: [],
     pageCount: 0,
   })
 
   devopnessApiMock.pipelines.actions.listPipelineActions = listPipelineActions
+  devopnessApiMock.actions.listActionsByResourceType = listActionsByResourceType
   devopnessApiMock.actions.listActionsByTargetResourceType =
     listActionsByTargetResourceType
   devopnessApiMock.environments.actions.listEnvironmentActions =
@@ -66,6 +71,7 @@ function setupHook(hookArgs: Parameters<typeof useActionsByResourceType>[0]) {
 
   return {
     fetcher,
+    listActionsByResourceType,
     listActionsByTargetResourceType,
     listEnvironmentActions,
     listPipelineActions,
@@ -191,6 +197,25 @@ describe('useActionsByResourceType', () => {
       1,
       undefined,
       undefined
+    )
+  })
+
+  it('supports organization credential actions pages', async () => {
+    const { fetcher, listActionsByResourceType, swrKey } = setupHook({
+      resourceTypePlural: 'credentials',
+      resourceId: 9038,
+      environmentId: undefined,
+      page: 1,
+    })
+
+    expect(swrKey[0]).toBe('actions/credential/9038?page=1')
+
+    await fetcher(swrKey)
+
+    expect(listActionsByResourceType).toHaveBeenCalledWith(
+      9038,
+      'credential',
+      1
     )
   })
 })

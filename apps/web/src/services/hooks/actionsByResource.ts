@@ -12,10 +12,13 @@ import { isDefined } from 'src/utils/type-guards'
 import type { SWRConfiguration } from 'swr'
 import useSWR from 'swr'
 
-/** Action-list routes cover normal resources plus pipeline/environment pages. */
+/** Action-list routes cover normal resources plus pipeline, environment, and credential pages. */
 type ActionResourceTypePlural =
   | ResourceTypePlural
-  | Extract<DevopnessResourceTypePlural, 'pipelines' | 'environments'>
+  | Extract<
+      DevopnessResourceTypePlural,
+      'pipelines' | 'environments' | 'credentials'
+    >
 
 /** Keeps filter typing aligned with `listEnvironmentActions` API params. */
 type EnvironmentActionsFilter = SdkModels.ListEnvironmentActionsFilterParameter
@@ -78,6 +81,18 @@ const fetcher = async ([
     )
 
   /**
+   * Credential actions are org-scoped, so they must use the generic actions
+   * endpoint. The environment-scoped list would never receive an environment id
+   * on `/credentials/:id/actions`.
+   */
+  if (resourceType === 'credential' && resourceId)
+    return await devopnessApi.actions.listActionsByResourceType(
+      resourceId,
+      resourceType,
+      page
+    )
+
+  /**
    * TODO: route through `listEnvironmentActions` once the API accepts target-resource
    * filters (`target_resource_id` / `target_resource_type`). Target actions list what
    * ran *on* a resource, not actions *of* that resource — `resource_id` alone cannot
@@ -129,8 +144,12 @@ const useActionsByResourceType = ({
   const resourceType =
     isResourceTypePlural(resourceTypePlural) ||
     (
-      ['pipelines', 'environments'] as unknown as TypeGuardReadonlyArray<
-        'pipelines' | 'environments'
+      [
+        'credentials',
+        'pipelines',
+        'environments',
+      ] as unknown as TypeGuardReadonlyArray<
+        'credentials' | 'pipelines' | 'environments'
       >
     ).includes(resourceTypePlural)
       ? formatTextToSingular(resourceTypePlural)
