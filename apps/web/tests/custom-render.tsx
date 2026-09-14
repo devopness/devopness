@@ -5,7 +5,11 @@ import userEvent from '@testing-library/user-event'
 import { SnackbarProvider } from 'notistack'
 import { ContextProviders } from 'src/context'
 import iconLoader from 'src/helpers/iconLoader'
-import { IconContainer } from 'src/hooks/notification/styled'
+import styled from 'styled-components'
+
+export const IconContainer = styled.div`
+  margin: 5px 5px 0 0;
+`
 
 function AllTheProviders({ children }: { children: React.ReactNode }) {
   return (

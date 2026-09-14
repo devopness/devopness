@@ -1,3 +1,7 @@
+/*
+  toast notification using notistack library
+  see docs: https://notistack.com/features/customization
+*/
 import type React from 'react'
 import { useEffect } from 'react'
 import { camelCase, isArray } from 'lodash'

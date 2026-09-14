@@ -8,9 +8,13 @@ import 'normalize.css'
 import { RouterProvider } from '@tanstack/react-router'
 import { ContextProviders } from 'src/context'
 import iconLoader from 'src/helpers/iconLoader'
-import { IconContainer } from 'src/hooks/notification/styled'
 import { BannerErrorBoundaryFallback } from 'src/routing/templates/BannerErrorBoundary'
 import { router } from 'src/tanstack-router'
+import styled from 'styled-components'
+
+export const IconContainer = styled.div`
+  margin: 5px 5px 0 0;
+`
 
 export function App() {
   return (

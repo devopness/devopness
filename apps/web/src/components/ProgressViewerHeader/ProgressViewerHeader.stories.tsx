@@ -18,26 +18,26 @@ type Story = StoryObj<
   }
 >
 
-const Default: Story = {
+const OrganizationActionContext: Story = {
   args: {
     actionTypeHumanReadable: 'Add',
-    registeredModuleName: 'Devopness',
-    environmentName: 'Production',
+    registeredModuleName: 'devopness',
+    actionContext: 'organization',
     status: SdkModels.ActionStatus.InProgress,
-    statusHumanReadable: 'In progress',
+    statusHumanReadable: 'In Progress',
     showModuleSubDescription: true,
     moduleSubDescription: [
       {
-        content: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+        content: 'Credential: Get Status',
       },
     ],
-    registeredModuleNameLink: 'sssss',
     startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),
-    triggeredBy: 'triggeredBy',
+    triggeredBy: 'devopness',
     successCounter: 1,
     failedCounter: 1,
     isLoading: false,
-    resourceTypePlural: 'servers',
+    resourceTypePlural: 'credentials',
+    statusReasonHumanReadable: 'Action is running.',
   },
   render: ({ resourceTypePlural, ...props }) => (
     <ProgressViewerHeader
@@ -50,7 +50,77 @@ const Default: Story = {
   ),
 }
 
-export { Default }
+const EnvironmentActionContext: Story = {
+  args: {
+    actionTypeHumanReadable: 'Add',
+    registeredModuleName: 'Devopness',
+    actionContext: 'environment',
+    status: SdkModels.ActionStatus.Completed,
+    statusHumanReadable: 'Completed',
+    showModuleSubDescription: true,
+    moduleSubDescription: [
+      {
+        content: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+      },
+    ],
+    registeredModuleNameLink: 'sssss',
+    startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),
+    triggeredBy: 'devopness',
+    successCounter: 1,
+    failedCounter: 1,
+    isLoading: false,
+    resourceTypePlural: 'deploy',
+    statusReasonHumanReadable: 'Succesfully deployed the application.',
+  },
+  render: ({ resourceTypePlural, ...props }) => (
+    <ProgressViewerHeader
+      {...props}
+      moduleName={resourceTypePluralToHumanReadablePlural[resourceTypePlural]}
+      moduleIcon={getModuleIcon(
+        formatResourceTypePluralToSingular(resourceTypePlural)
+      )}
+    />
+  ),
+}
+
+const ProjectActionContext: Story = {
+  args: {
+    actionTypeHumanReadable: 'Add',
+    registeredModuleName: 'Devopness',
+    actionContext: 'project',
+    status: SdkModels.ActionStatus.Queued,
+    statusHumanReadable: 'Queued',
+    showModuleSubDescription: true,
+    moduleSubDescription: [
+      {
+        content: 'Branch: fea/DFE-103_UI_Component_View_devopness',
+      },
+    ],
+    registeredModuleNameLink: 'sssss',
+    startedAt: moment().format('MMMM DD, YYYY, HH:mm:ss'),
+    triggeredBy: 'devopness',
+    successCounter: 1,
+    failedCounter: 1,
+    isLoading: false,
+    resourceTypePlural: 'servers',
+    statusReasonHumanReadable: 'Action is queued.',
+  },
+  render: ({ resourceTypePlural, ...props }) => (
+    <ProgressViewerHeader
+      {...props}
+      moduleName={resourceTypePluralToHumanReadablePlural[resourceTypePlural]}
+      moduleIcon={getModuleIcon(
+        formatResourceTypePluralToSingular(resourceTypePlural)
+      )}
+    />
+  ),
+}
+
+export {
+  OrganizationActionContext,
+  EnvironmentActionContext,
+  ProjectActionContext,
+}
 
 export default {
   title: 'ProgressViewer',
@@ -63,6 +133,10 @@ export default {
     status: {
       control: 'select',
       options: Object.values(SdkModels.ActionStatus),
+    },
+    actionContext: {
+      control: 'select',
+      options: ['organization', 'project', 'environment'],
     },
   },
 } as Meta<typeof ProgressViewerHeader>
