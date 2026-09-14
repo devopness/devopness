@@ -7,7 +7,7 @@ import {
   type OptionProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
-import { Controller, FormProvider, useForm } from 'react-hook-form'
+import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
 import { Steppers } from 'src/components/Forms'
 import { FormLoading } from '@devopness/ui-react'
 import type { StepperDataProps } from 'src/components/Forms/Steppers'
@@ -16,6 +16,8 @@ import { useCredentials } from 'src/services/hooks/credentials'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials/credentialEnvironmentLink'
 import { useEnvironment } from 'src/services/hooks/environment'
 import useProject from 'src/services/hooks/project'
+import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
+import { Redirect } from 'src/utils/router-redirect'
 
 type LinkCredentialToEnvironmentFormData = {
   credential_id: OptionProps<string>
@@ -25,6 +27,10 @@ interface LinkCredentialToEnvironmentFormProps {
   projectId: number
   environmentId: number
 }
+
+const ADD_NEW_CREDENTIAL = buildAddNewResourceTypeOption({
+  resourceType: 'credential',
+})
 
 export function LinkCredentialToEnvironmentForm({
   projectId,
@@ -46,13 +52,20 @@ export function LinkCredentialToEnvironmentForm({
     mode: 'onChange',
   })
 
+  const credentialIdValue = useWatch({
+    name: 'credential_id',
+    control: form.control,
+  }) as { value: string } | undefined
+
   const credentialOptions: OptionProps<string>[] = useMemo(
-    () =>
-      credentialsQuery.data?.map(({ name: label, id, provider }) => ({
+    () => [
+      ...(credentialsQuery.data?.map(({ name: label, id, provider }) => ({
         label,
         value: String(id),
         icon: provider.code,
-      })) ?? [],
+      })) ?? []),
+      ADD_NEW_CREDENTIAL,
+    ],
     [credentialsQuery.data]
   )
 
@@ -111,6 +124,14 @@ export function LinkCredentialToEnvironmentForm({
       <Container>
         <FormLoading />
       </Container>
+    )
+  }
+
+  if (credentialIdValue?.value === ADD_NEW_CREDENTIAL.value) {
+    return (
+      <Redirect
+        to={`/projects/${projectId}/environments/${environmentId}/credentials/add`}
+      />
     )
   }
 
