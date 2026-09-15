@@ -89,10 +89,6 @@ const testCases: CrumbTestCase[] = [
     pathname: '/projects/123',
     expectedCrumbs: [
       {
-        label: 'Devopness Workspace',
-        tooltip: 'Organization: Devopness Workspace',
-      },
-      {
         label: 'Mega Corp',
         tooltip: 'Project: Mega Corp',
       },
@@ -101,10 +97,6 @@ const testCases: CrumbTestCase[] = [
   {
     pathname: '/projects/123/environments',
     expectedCrumbs: [
-      {
-        label: 'Devopness Workspace',
-        tooltip: 'Organization: Devopness Workspace',
-      },
       {
         label: 'Mega Corp',
         tooltip: 'Project: Mega Corp',
@@ -119,10 +111,6 @@ const testCases: CrumbTestCase[] = [
     pathname: '/projects/123/environments/456',
     expectedCrumbs: [
       {
-        label: 'Devopness Workspace',
-        tooltip: 'Organization: Devopness Workspace',
-      },
-      {
         label: 'Mega Corp',
         tooltip: 'Project: Mega Corp',
       },
@@ -135,10 +123,6 @@ const testCases: CrumbTestCase[] = [
   {
     pathname: '/projects/123/environments/456/applications',
     expectedCrumbs: [
-      {
-        label: 'Devopness Workspace',
-        tooltip: 'Organization: Devopness Workspace',
-      },
       {
         label: 'Mega Corp',
         tooltip: 'Project: Mega Corp',
@@ -156,10 +140,6 @@ const testCases: CrumbTestCase[] = [
   {
     pathname: '/projects/123/environments/456/applications/789',
     expectedCrumbs: [
-      {
-        label: 'Devopness Workspace',
-        tooltip: 'Organization: Devopness Workspace',
-      },
       {
         label: 'Mega Corp',
         tooltip: 'Project: Mega Corp',

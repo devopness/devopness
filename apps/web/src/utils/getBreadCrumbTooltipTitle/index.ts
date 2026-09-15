@@ -3,10 +3,11 @@
  * and the current route context.
  *
  * Breadcrumb hierarchy:
- * - Index 1: Organization/User/Projects list
- * - Index 2: Resource type (Teams, Roles, etc.) or Project name
- * - Index 3: Environment name or resource list
- * - Index 4+: Resource list or resource detail
+ * - Organization-scoped routes: Index 1 is Organization/User and Index 2 is
+ *   Project or a resource list.
+ *
+ * - Project-scoped routes: Index 1 is Project and Index 2 is Environment.
+ * - The remaining indexes describe resource lists or resource details.
  *
  * Special cases:
  * - /actions/$actionId: Org > Project > Environment > Resource
@@ -47,6 +48,7 @@ function getBreadCrumbTooltipTitle(
     }
 
     if (isProfileRoute) return label ? `User: ${label}` : 'User'
+    if (isProjectRoute) return `Project: ${label}`
 
     return `Organization: ${label}`
   }
@@ -54,14 +56,17 @@ function getBreadCrumbTooltipTitle(
   // Second breadcrumb
   if (index === 2) {
     if (isBillingRoute) return 'Billing'
-    if (isProjectRoute || isActionRoute) return `Project: ${label}`
+    if (isProjectRoute && isEnvironmentRoute) {
+      return `Environment: ${label}`
+    }
+    if (isActionRoute) return `Project: ${label}`
 
     return `All ${label}`
   }
 
   // Third breadcrumb
   if (index === 3) {
-    if (isEnvironmentRoute || isActionRoute) return `Environment: ${label}`
+    if (isActionRoute) return `Environment: ${label}`
 
     return `All ${label}`
   }
