@@ -245,6 +245,13 @@ function StackStep({ application }: StackStepPageProps) {
     setIsStackSelectionEditable(false)
   }, [isEdit])
 
+  useEffect(() => {
+    if (!isEdit || !isDefined(selectedStackSelection)) return
+
+    setValue('stack_selection', selectedStackSelection)
+    clearErrors('stack_selection')
+  }, [clearErrors, isEdit, selectedStackSelection, setValue])
+
   const handleStackSelectionChange = (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
