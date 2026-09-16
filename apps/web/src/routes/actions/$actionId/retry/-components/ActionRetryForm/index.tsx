@@ -1,11 +1,16 @@
 import { useState } from 'react'
 import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
-import { Alert, Container, FormText as Text } from '@devopness/ui-react'
+import {
+  Alert,
+  Container,
+  FormText as Text,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { camelCase, startCase } from 'lodash'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
 import NavigationLink from 'src/components/NavigationLink'
 import { resourceTypeHumanReadable } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
@@ -97,7 +102,7 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
     })
     .filter(isDefined)
 
-  const steppersData = [
+  const steppersData: StepperDataProps[] = [
     {
       label: 'Confirm Retry',
       validateFields: [],
@@ -153,8 +158,13 @@ export function ActionRetryForm({ actionId }: ActionRetryFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...formMethods}>
-        <Steppers
-          useFormMethods={formMethods}
+        <MultiStepForm
+          getValues={formMethods.getValues}
+          trigger={formMethods.trigger}
+          setError={formMethods.setError}
+          errors={formMethods.formState.errors}
+          clearErrors={formMethods.clearErrors}
+          handleSubmit={formMethods.handleSubmit}
           steppersData={steppersData}
           onSubmit={handleConfirmRetry}
           onCancel={() => navigate({ to: `/actions/${actionId}` })}

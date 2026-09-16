@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { SdkModels, type SdkExceptions } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
 
@@ -80,7 +82,7 @@ function TeamInvitationForm({ urlSlug, teamId }: TeamInvitationFormProps) {
     invitation(teamId, invitationCreate, onSuccess, onError)
   }
 
-  const steppers: StepperDataProps<TeamInvitationFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Invitation',
       component: <DetailsStep />,
@@ -91,8 +93,13 @@ function TeamInvitationForm({ urlSlug, teamId }: TeamInvitationFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<TeamInvitationFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<TeamInvitationFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={navigateToInvitations}

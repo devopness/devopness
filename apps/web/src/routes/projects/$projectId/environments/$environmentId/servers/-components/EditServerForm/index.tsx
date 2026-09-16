@@ -18,9 +18,11 @@ import {
   useForm,
   useFormContext,
 } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import {
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { buildAddNewResourceTypeOption } from 'src/helpers/buildCreateNewResourceTypeOption'
 import { useNotifications } from 'src/hooks/notification'
@@ -391,7 +393,7 @@ function EditServerForm({
 
   const onCancel = () => navigate({ to: pathToRedirect })
 
-  const steppers: StepperDataProps<EditStepFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: `Edit ${label.server}`,
       component: (
@@ -408,8 +410,13 @@ function EditServerForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<EditStepFormData> {...useFormMethods}>
-        <Steppers<EditStepFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<EditStepFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

@@ -1,13 +1,16 @@
 import { useCallback, useState } from 'react'
-import { FormText as Text, Container } from '@devopness/ui-react'
+import {
+  FormText as Text,
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCloudProviderServices } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import {
   ConfirmationStep,
   confirmCheckboxInputKey,
@@ -140,7 +143,7 @@ export type RemoveResourceResourceNameResolver<TResourceData = unknown> = (
 interface RemoveResourceContentBaseProps<TResourceData = unknown> {
   collection: string | undefined
   collectionId: number | string | undefined
-  additionalSteppers?: StepperDataProps<any>[]
+  additionalSteppers?: StepperDataProps[]
   /**
    * Optional explicit resource context.
    *
@@ -559,7 +562,7 @@ function RemoveResourceForm<TResourceData = unknown>({
 
   const baseUrl = shouldShowLinkedResourcesTable ? resolveBaseUrl() : ''
 
-  const steppers: StepperDataProps<any>[] = [
+  const steppers: StepperDataProps[] = [
     ...additionalSteppers,
     {
       label: 'Confirmation',
@@ -623,8 +626,13 @@ function RemoveResourceForm<TResourceData = unknown>({
         </div>
       )}
       <FormProvider {...useFormMethods}>
-        <Steppers
-          useFormMethods={useFormMethods}
+        <MultiStepForm
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           error={error}
           onSubmit={handleConfirmSubmit}

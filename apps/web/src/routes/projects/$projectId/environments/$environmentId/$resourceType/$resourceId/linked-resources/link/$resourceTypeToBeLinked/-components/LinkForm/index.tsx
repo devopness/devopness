@@ -5,9 +5,11 @@ import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import {
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { EmptyPage } from 'src/components/ResourcesSummary/emptyPage'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
@@ -259,7 +261,7 @@ function LinkForm({
 
   const resourceName = getResourceName(resourceData)
 
-  const steppers: StepperDataProps<LinkResourceFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Link',
       component: (
@@ -309,8 +311,13 @@ function LinkForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<LinkResourceFormData> {...useFormMethods}>
-        <Steppers<LinkResourceFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<LinkResourceFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={submitForm}
           submitting={isSubmitting}

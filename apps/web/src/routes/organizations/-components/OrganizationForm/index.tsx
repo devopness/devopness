@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useOrganization } from 'src/services/hooks/organizations'
 
@@ -141,7 +143,7 @@ function OrganizationForm({ userName, urlSlug, mode }: OrganizationFormProps) {
     })
   }
 
-  const steppers: StepperDataProps<FormProps>[] = isEditMode
+  const steppers: StepperDataProps[] = isEditMode
     ? [
         {
           label: 'Details',
@@ -185,8 +187,13 @@ function OrganizationForm({ userName, urlSlug, mode }: OrganizationFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<FormProps>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormProps>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

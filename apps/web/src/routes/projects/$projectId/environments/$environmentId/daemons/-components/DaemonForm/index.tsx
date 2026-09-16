@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useDaemon } from 'src/services/hooks/daemons'
 import { useProject } from 'src/services/hooks/project'
@@ -164,7 +166,7 @@ function DaemonForm({
     )
   }
 
-  const steppers: StepperDataProps<DaemonFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Details',
       component: (
@@ -205,8 +207,13 @@ function DaemonForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<DaemonFormData> {...useFormMethods}>
-        <Steppers<DaemonFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<DaemonFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={handleSubmit}
           onCancel={handleCancel}

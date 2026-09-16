@@ -6,11 +6,11 @@ import {
   Select,
   type OptionProps,
   FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
 } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { Controller, FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredential } from 'src/services/hooks/credentials'
 import { useCredentialEnvironmentLink } from 'src/services/hooks/credentials/credentialEnvironmentLink'
@@ -156,7 +156,7 @@ export function LinkCredentialForm({
     return <FormLoading />
   }
 
-  const steps: StepperDataProps<LinkCredentialFormData>[] = [
+  const steps: StepperDataProps[] = [
     {
       label: 'Select Environment',
       component: renderConfigStep(),
@@ -167,8 +167,13 @@ export function LinkCredentialForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...form}>
-        <Steppers<LinkCredentialFormData>
-          useFormMethods={form}
+        <MultiStepForm<LinkCredentialFormData>
+          getValues={form.getValues}
+          trigger={form.trigger}
+          setError={form.setError}
+          errors={form.formState.errors}
+          clearErrors={form.clearErrors}
+          handleSubmit={form.handleSubmit}
           steppersData={steps}
           onSubmit={handleSubmit}
           onCancel={navigateToCredentialDetails}

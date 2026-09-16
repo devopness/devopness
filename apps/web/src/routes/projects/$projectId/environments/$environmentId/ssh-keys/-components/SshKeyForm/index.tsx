@@ -5,8 +5,7 @@ import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
 import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
+import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import useSshKey from 'src/services/hooks/sshKey'
 import int from 'src/utils/int'
@@ -128,7 +127,7 @@ function SshKeyForm({
     }
   }
 
-  const steppers: StepperDataProps<SshKeyFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Building',
       component: <BuildingStep sshKey={sshKey} />,
@@ -148,8 +147,13 @@ function SshKeyForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<SshKeyFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<SshKeyFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

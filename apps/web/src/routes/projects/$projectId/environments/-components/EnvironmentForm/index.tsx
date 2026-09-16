@@ -4,9 +4,11 @@ import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import {
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import usePersistedLocalStorage from 'src/hooks/usePersistedLocalStorage'
@@ -109,7 +111,7 @@ function EnvironmentForm({
           params: { projectId },
         })
 
-  const steppers: StepperDataProps<FormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Details',
       component: <DetailsStep environment={environment} />,
@@ -128,8 +130,13 @@ function EnvironmentForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
-        <Steppers<FormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           submitting={isMutating}

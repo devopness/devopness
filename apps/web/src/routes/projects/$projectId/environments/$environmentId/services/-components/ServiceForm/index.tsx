@@ -5,8 +5,7 @@ import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
+import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { parseApiError } from 'src/hooks/useFormError'
 import { useService } from 'src/services/hooks/service'
@@ -94,7 +93,7 @@ function ServiceForm({ projectId, environmentId }: ServiceFormProps) {
     })
   }
 
-  const steppers: StepperDataProps<FormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Building',
       component: <BuildingStep />,
@@ -105,8 +104,13 @@ function ServiceForm({ projectId, environmentId }: ServiceFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<FormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

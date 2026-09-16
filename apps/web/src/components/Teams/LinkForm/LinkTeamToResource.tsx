@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { FormText as Text, Container, FormLoading } from '@devopness/ui-react'
+import {
+  FormText as Text,
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { Control } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import useFormError from 'src/hooks/useFormError'
 import { useEnvironments } from 'src/services/hooks/environments'
@@ -208,7 +212,7 @@ export function LinkTeamToResource({
     return <FormLoading />
   }
 
-  const steps: StepperDataProps<TeamToResourceFormData>[] = [
+  const steps: StepperDataProps[] = [
     {
       label: 'Link Configuration',
       component: renderConfigStep(),
@@ -227,8 +231,13 @@ export function LinkTeamToResource({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...form}>
-        <Steppers<TeamToResourceFormData>
-          useFormMethods={form}
+        <MultiStepForm<TeamToResourceFormData>
+          getValues={form.getValues}
+          trigger={form.trigger}
+          setError={form.setError}
+          errors={form.formState.errors}
+          clearErrors={form.clearErrors}
+          handleSubmit={form.handleSubmit}
           steppersData={steps}
           onSubmit={handleSubmit}
           onCancel={navigateToSuccess}

@@ -3,8 +3,7 @@ import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { Container } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
+import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { useProjectAPIToken } from 'src/services/hooks/projectsAPITokens'
 
@@ -63,7 +62,7 @@ function ApiTokenForm({ projectId }: { projectId: number }) {
     })
   }
 
-  const steppers: StepperDataProps<ApiTokenFormProps>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Token',
       component: <FormStep projectId={projectId} />,
@@ -80,8 +79,13 @@ function ApiTokenForm({ projectId }: { projectId: number }) {
         />
       ) : (
         <FormProvider {...useFormMethods}>
-          <Steppers<ApiTokenFormProps>
-            useFormMethods={useFormMethods}
+          <MultiStepForm<ApiTokenFormProps>
+            getValues={useFormMethods.getValues}
+            trigger={useFormMethods.trigger}
+            setError={useFormMethods.setError}
+            errors={useFormMethods.formState.errors}
+            clearErrors={useFormMethods.clearErrors}
+            handleSubmit={useFormMethods.handleSubmit}
             steppersData={steppers}
             onSubmit={onSubmit}
             onCancel={navigateToTokens}

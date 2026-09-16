@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useStaticCredential } from '@hooks/static'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import { useCredential } from 'src/services/hooks/credentials'
@@ -271,7 +273,7 @@ function CredentialForm({
     ? credentialFields
     : []
 
-  const steppersData: StepperDataProps<MutateCredentialFormData>[] = [
+  const steppersData: StepperDataProps[] = [
     {
       label: 'Provider',
       component: (
@@ -499,8 +501,13 @@ function CredentialForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
-          useFormMethods={useFormMethods}
+        <MultiStepForm<MutateCredentialFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppersData}
           onSubmit={onSubmit}
           onCancel={onCancel}

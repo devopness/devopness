@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { Container, type OptionProps } from '@devopness/ui-react'
+import {
+  Container,
+  type OptionProps,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -139,7 +142,7 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
   const onCancel = () => returnToSubnets()
 
   const buildSteps = () => {
-    const steps: StepperDataProps<FormData>[] = [
+    const steps: StepperDataProps[] = [
       {
         label: label.network,
         component: (
@@ -170,7 +173,7 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
     return steps
   }
 
-  const steppers: StepperDataProps<FormData>[] = buildSteps()
+  const steppers: StepperDataProps[] = buildSteps()
 
   useEffect(() => {
     setValue(
@@ -182,8 +185,13 @@ function SubnetForm({ projectId, environmentId }: SubnetFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
-        <Steppers<FormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

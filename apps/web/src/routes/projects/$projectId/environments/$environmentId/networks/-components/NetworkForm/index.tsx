@@ -1,13 +1,15 @@
 import { useCallback, useState } from 'react'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -246,7 +248,7 @@ function NetworkForm({
     }
   }
 
-  const steppers: StepperDataProps<FormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: label.credential,
       component: (
@@ -300,8 +302,13 @@ function NetworkForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
-        <Steppers<FormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import useProject from 'src/services/hooks/project'
@@ -79,7 +81,7 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
     })
   }
 
-  const steppers: StepperDataProps<ProjectFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Project',
       component: <FormStep />,
@@ -90,8 +92,13 @@ function ProjectForm({ urlSlug }: ProjectFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<ProjectFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<ProjectFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={navigateToProjects}

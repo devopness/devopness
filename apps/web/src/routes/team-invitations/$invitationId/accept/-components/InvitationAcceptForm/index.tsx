@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react'
 import { Alert, Container } from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import { useTeam } from 'src/services/hooks/team'
 import { useTeamInvitation } from 'src/services/hooks/userTeamInvitations/userTeamInvitation'
@@ -65,7 +64,7 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
     }
   }
 
-  const steppers: StepperDataProps<AcceptInviteFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Accept',
       component: (
@@ -87,8 +86,13 @@ function InvitationAcceptForm({ invitationId }: InvitationAcceptFormProps) {
         />
       )}
       <FormProvider {...useFormMethods}>
-        <Steppers<AcceptInviteFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<AcceptInviteFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={() =>

@@ -5,8 +5,7 @@ import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
+import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import useCronJob from 'src/services/hooks/cronJob'
 import useProject from 'src/services/hooks/project'
@@ -166,7 +165,7 @@ function CronJobForm({
     }
   }
 
-  const steppers: StepperDataProps<CronJobsFormProps>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Building',
       component: (
@@ -184,8 +183,13 @@ function CronJobForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<CronJobsFormProps>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<CronJobsFormProps>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

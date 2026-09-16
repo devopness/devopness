@@ -5,8 +5,11 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
+import {
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { getSuccessMessage } from 'src/components/Forms/ConfigurationFiles'
 import { isConfigFileSymlink } from 'src/components/Forms/ConfigurationFiles/helpers'
 import {
@@ -14,7 +17,6 @@ import {
   WARNING_SHOW_FILE_CONTENT,
 } from 'src/components/Forms/ConfigurationFiles/MutateStep'
 import type { MutateStepFormData } from 'src/components/Forms/ConfigurationFiles/MutateStep'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { formatResourceTypePluralToSingular } from 'src/constants/resourceTypes'
 import type { ResourceTypePlural } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
@@ -155,7 +157,7 @@ function FileForm({
     navigate(navigateProps)
   }
 
-  const steppers: StepperDataProps<FormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: '',
       component: (
@@ -171,8 +173,13 @@ function FileForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<FormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

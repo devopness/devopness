@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useUserToken } from 'src/services/hooks/user'
 
@@ -59,7 +61,7 @@ function NewTokenForm() {
     navigate({ to: '/profile/personal-access-tokens' })
   }
 
-  const steppers: StepperDataProps<NewTokenFormProps>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Token',
       component: <FormStep />,
@@ -76,8 +78,13 @@ function NewTokenForm() {
         />
       ) : (
         <FormProvider {...useFormMethods}>
-          <Steppers<NewTokenFormProps>
-            useFormMethods={useFormMethods}
+          <MultiStepForm<NewTokenFormProps>
+            getValues={useFormMethods.getValues}
+            trigger={useFormMethods.trigger}
+            setError={useFormMethods.setError}
+            errors={useFormMethods.formState.errors}
+            clearErrors={useFormMethods.clearErrors}
+            handleSubmit={useFormMethods.handleSubmit}
             steppersData={steppers}
             onSubmit={onSubmit}
             onCancel={navigateToTokens}

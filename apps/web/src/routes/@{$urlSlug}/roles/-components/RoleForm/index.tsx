@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Container, FormLoading } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useStaticPermissions } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import isEmpty from 'lodash/isEmpty'
 import queryString from 'query-string'
 import type { SubmitHandler, UnpackNestedValue } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   clearNestedPermissionError,
@@ -217,7 +220,7 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
     )
   }
 
-  const steppers: StepperDataProps<FormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Details',
       component: (
@@ -314,8 +317,13 @@ function RoleForm({ urlSlug, roleId, mode }: RoleFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
-        <Steppers<FormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={submitForm}
           error={formError}

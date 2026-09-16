@@ -1,12 +1,14 @@
 import React, { useMemo, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -265,9 +267,7 @@ function ApplicationForm({
       environmentId,
     })
 
-  const addCustomSteppers = useMemo<
-    StepperDataProps<MutateApplicationFormData>[]
-  >(
+  const addCustomSteppers = useMemo<StepperDataProps[]>(
     () => [
       {
         label: 'Source',
@@ -304,9 +304,7 @@ function ApplicationForm({
     [application, environmentId, project?.organization?.url_slug, projectId]
   )
 
-  const templateSteppers = useMemo<
-    StepperDataProps<MutateApplicationFormData>[]
-  >(
+  const templateSteppers = useMemo<StepperDataProps[]>(
     () => [
       {
         label: 'Source',
@@ -345,7 +343,7 @@ function ApplicationForm({
     ]
   )
 
-  const editSteppers = useMemo<StepperDataProps<MutateApplicationFormData>[]>(
+  const editSteppers = useMemo<StepperDataProps[]>(
     () => [
       {
         label: 'Stack',
@@ -422,8 +420,13 @@ function ApplicationForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<MutateApplicationFormData> {...useFormMethods}>
-        <Steppers<MutateApplicationFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<MutateApplicationFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={activeSteppers}
           onSubmit={submitForm}
           onCancel={onCancel}

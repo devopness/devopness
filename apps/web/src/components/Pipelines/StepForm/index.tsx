@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions } from '@devopness/sdk-js'
 import { SdkModels } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import { useNotifications } from 'src/hooks/notification'
 import { usePipelineStep } from 'src/services/hooks/pipelineSteps'
@@ -72,7 +74,7 @@ function PipelineStepForm({
     )
   }
 
-  const steppersData: StepperDataProps<MutatePipelineStepFormData>[] = [
+  const steppersData: StepperDataProps[] = [
     {
       label: 'Details',
       component: <DetailsStep pipelineStep={pipelineStep} />,
@@ -127,8 +129,13 @@ function PipelineStepForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
-          useFormMethods={useFormMethods}
+        <MultiStepForm
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppersData}
           onSubmit={onSubmit}
           onCancel={onCancel}

@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { useNotifications } from 'src/hooks/notification'
 import { useNetworkRule } from 'src/services/hooks/networkRule'
 import int from 'src/utils/int'
@@ -123,7 +125,7 @@ function NetworkRuleForm({
     }
   }
 
-  const steppers: StepperDataProps<NetworkRuleFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Details',
       component: <DetailsStep networkRule={networkRule} />,
@@ -142,8 +144,13 @@ function NetworkRuleForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<NetworkRuleFormData> {...useFormMethods}>
-        <Steppers<NetworkRuleFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<NetworkRuleFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

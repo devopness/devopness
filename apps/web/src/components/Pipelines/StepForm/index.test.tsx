@@ -104,12 +104,12 @@ describe('PipelineStepForm', () => {
       />
     )
 
-    await user.click(screen.getByRole('button', { name: 'cancel' }))
+    await user.click(screen.getByText('Cancel'))
     expect(navigate).toHaveBeenLastCalledWith({
       to: `${pipelineDetailsUrl}#steps`,
     })
 
-    await user.click(screen.getByRole('button', { name: 'submit' }))
+    await user.click(screen.getByText('Confirm'))
     expect(navigate).toHaveBeenLastCalledWith({
       to: `${pipelineDetailsUrl}#steps`,
     })
@@ -130,12 +130,12 @@ describe('PipelineStepForm', () => {
       />
     )
 
-    await user.click(screen.getByRole('button', { name: 'cancel' }))
+    await user.click(screen.getByText('Cancel'))
     expect(navigate).toHaveBeenLastCalledWith({
       to: `${pipelineDetailsUrl}/steps/143856`,
     })
 
-    await user.click(screen.getByRole('button', { name: 'submit' }))
+    await user.click(screen.getByText('Confirm'))
     expect(navigate).toHaveBeenLastCalledWith({
       to: `${pipelineDetailsUrl}/steps/143856`,
     })

@@ -5,9 +5,11 @@ import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import {
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   formatResourceTypePluralToSingular,
@@ -168,7 +170,7 @@ function UnlinkForm({
 
   const onCancel = () => navigate({ to: pathToRedirect })
 
-  const steppers: StepperDataProps<UnlinkResourceFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Unlink',
       component: (
@@ -184,8 +186,13 @@ function UnlinkForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<UnlinkResourceFormData> {...useFormMethods}>
-        <Steppers<UnlinkResourceFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<UnlinkResourceFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={submitForm}
           submitting={isSubmitting}

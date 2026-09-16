@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SdkExceptions } from '@devopness/sdk-js'
-import { Container, FormLoading } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import queryString from 'query-string'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { useNotifications } from 'src/hooks/notification'
 import { useRoles } from 'src/services/hooks/roles'
@@ -260,7 +263,7 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
     )
   }
 
-  const steppers: StepperDataProps<TeamFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Team',
       component: (
@@ -292,8 +295,13 @@ function TeamForm({ urlSlug, teamId, mode }: TeamFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers<TeamFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<TeamFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Steppers } from '@components/Forms'
-import type { StepperDataProps } from '@components/Forms/Steppers'
+import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import {
   Alert,
@@ -79,7 +78,7 @@ function ApiTokenRotateForm() {
     })
   }
 
-  const steppers: StepperDataProps<TokenFormProps>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Token',
       component: (
@@ -157,8 +156,13 @@ function ApiTokenRotateForm() {
         </>
       ) : (
         <FormProvider {...useFormMethods}>
-          <Steppers<TokenFormProps>
-            useFormMethods={useFormMethods}
+          <MultiStepForm<TokenFormProps>
+            getValues={useFormMethods.getValues}
+            trigger={useFormMethods.trigger}
+            setError={useFormMethods.setError}
+            errors={useFormMethods.formState.errors}
+            clearErrors={useFormMethods.clearErrors}
+            handleSubmit={useFormMethods.handleSubmit}
             steppersData={steppers}
             onSubmit={onSubmit}
             onCancel={navigateToTokens}

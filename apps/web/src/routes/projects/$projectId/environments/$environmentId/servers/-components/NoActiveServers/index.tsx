@@ -1,7 +1,11 @@
 import { useNavigate } from '@tanstack/react-router'
-import { FormText as Text, Illustration, Container } from '@devopness/ui-react'
+import {
+  FormText as Text,
+  Illustration,
+  Container,
+  FormActionButton,
+} from '@devopness/ui-react'
 import EMPTY_SERVER_IMAGE from 'src/assets/images/empty-server-image.png'
-import { Button } from 'src/components/Forms'
 import { Analytics } from 'src/helpers/Analytics'
 
 import { ButtonGroup, Img } from './styled'
@@ -46,15 +50,15 @@ function NoActiveServers({
       </Illustration>
       <ButtonGroup showServerList={showServerList}>
         {showServerList && (
-          <Button
+          <FormActionButton
             type="button"
             buttonType="outlinedSecondary"
             onClick={navigateToServerList}
           >
             SERVERS LIST
-          </Button>
+          </FormActionButton>
         )}
-        <Button
+        <FormActionButton
           type="button"
           onClick={() => {
             Analytics.trackActionEvent('Server Add Button Clicked', {})
@@ -62,7 +66,7 @@ function NoActiveServers({
           }}
         >
           ADD SERVER
-        </Button>
+        </FormActionButton>
       </ButtonGroup>
     </Container>
   )

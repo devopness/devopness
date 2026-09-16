@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ErrorBanner, Container } from '@devopness/ui-react'
+import {
+  ErrorBanner,
+  Container,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { useAuth } from 'src/services/clerk/auth'
 
 import { RedirectStep } from './RedirectStep'
@@ -113,7 +116,7 @@ function AuthorizeForm() {
     }
   }, [searchParams])
 
-  const steppersData: StepperDataProps<OauthAuthorizeFormData>[] = [
+  const steppersData: StepperDataProps[] = [
     {
       label: 'Authentication',
       component: <RedirectStep clientName={params?.client_name as string} />,
@@ -213,8 +216,13 @@ function AuthorizeForm() {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
-          useFormMethods={useFormMethods}
+        <MultiStepForm
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppersData}
           onSubmit={onSubmit}
           onCancel={onCancel}

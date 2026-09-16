@@ -1,5 +1,10 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import type { SdkExceptions, SdkModels } from '@devopness/sdk-js'
 import { useStaticResourceType } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
@@ -7,9 +12,6 @@ import camelCase from 'lodash/camelCase'
 import startCase from 'lodash/startCase'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import type { ResourceType } from 'src/constants/resourceTypes'
 import {
   ALLOWED_TARGET_RESOURCE_TYPES,
@@ -49,7 +51,7 @@ type RunPipelineFormData = SourceStepFormData &
     trigger_comment?: string
   }
 
-type FormStepsData<T extends {}> = StepperDataProps<T>[]
+type FormStepsData<T extends {}> = StepperDataProps[]
 
 interface RunPipelineFormProps {
   projectId?: number
@@ -436,8 +438,13 @@ function RunPipelineForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<RunPipelineFormData> {...useFormMethods}>
-        <Steppers<RunPipelineFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<RunPipelineFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={formSteps}
           onSubmit={onFormSubmit}
           onCancel={onFormCancel}

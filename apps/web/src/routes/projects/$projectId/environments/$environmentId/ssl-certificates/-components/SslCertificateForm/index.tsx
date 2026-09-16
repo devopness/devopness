@@ -5,9 +5,11 @@ import type { SdkExceptions } from '@devopness/sdk-js'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Steppers } from 'src/components/Forms'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
+import {
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNotifications } from 'src/hooks/notification'
 import type { Permission } from 'src/hooks/useUserPermissions'
 import { useUserPermissions } from 'src/hooks/useUserPermissions'
@@ -112,7 +114,7 @@ function SslCertificateForm({
     )
   }
 
-  const steppers: StepperDataProps<SslCertificateFormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Details',
       component: (
@@ -128,8 +130,13 @@ function SslCertificateForm({
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<SslCertificateFormData> {...useFormMethods}>
-        <Steppers<SslCertificateFormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<SslCertificateFormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={submitForm}
           submitting={isSubmitting}

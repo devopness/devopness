@@ -6,8 +6,7 @@ import { useStaticCredential } from '@hooks/static'
 import { useNavigate } from '@tanstack/react-router'
 import type { SubmitHandler } from 'react-hook-form'
 import { FormProvider, useForm } from 'react-hook-form'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
+import { MultiStepForm, type StepperDataProps } from '@devopness/ui-react'
 import { resourceTypeHumanReadable as label } from 'src/constants/resourceTypes'
 import { Analytics } from 'src/helpers/Analytics'
 import { useProject } from 'src/services/hooks/project'
@@ -26,8 +25,8 @@ import ReviewStep from './ReviewStep'
 import { ServerOsStep } from './ServerOsStep'
 import { ProviderSettingsOrSelfHostedConnectStep } from './SettingsOrConnectStep'
 
-type StepDetails = Omit<StepperDataProps<any>, 'component' | 'validateFields'> &
-  Partial<Pick<StepperDataProps<any>, 'validateFields'>>
+type StepDetails = Omit<StepperDataProps, 'component' | 'validateFields'> &
+  Partial<Pick<StepperDataProps, 'validateFields'>>
 
 type FormData = CredentialStepFormData &
   Partial<ProvisionSettingsStepFormData> &
@@ -162,7 +161,7 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
     } as const
   }, [credentialProvider, staticCredentialData])
 
-  const steppers: StepperDataProps<FormData>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: label.credential,
       component: (
@@ -199,8 +198,13 @@ function ServerForm({ projectId, environmentId }: ServerFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider<FormData> {...useFormMethods}>
-        <Steppers<FormData>
-          useFormMethods={useFormMethods}
+        <MultiStepForm<FormData>
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           steppersData={steppers}
           onSubmit={onSubmit}
           onCancel={onCancel}

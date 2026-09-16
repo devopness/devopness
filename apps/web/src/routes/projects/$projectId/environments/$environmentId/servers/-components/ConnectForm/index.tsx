@@ -1,10 +1,12 @@
 import React from 'react'
-import { Container } from '@devopness/ui-react'
+import {
+  Container,
+  FormLoading,
+  MultiStepForm,
+  type StepperDataProps,
+} from '@devopness/ui-react'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useForm } from 'react-hook-form'
-import { FormLoading } from '@devopness/ui-react'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
-import Steppers from 'src/components/Forms/Steppers'
 import { Analytics } from 'src/helpers/Analytics'
 import useServer, { useServerCommands } from 'src/services/hooks/server'
 import { int } from 'src/utils/int'
@@ -47,7 +49,7 @@ function ConnectForm({ projectId, environmentId, serverId }: ConnectFormProps) {
     return <Redirect to={`/actions/${server.last_action.id}`} />
   }
 
-  const steppers: StepperDataProps<{}>[] = [
+  const steppers: StepperDataProps[] = [
     {
       label: 'Connect',
       component: (
@@ -73,10 +75,15 @@ function ConnectForm({ projectId, environmentId, serverId }: ConnectFormProps) {
   return (
     <Container shouldRemoveTopMargin>
       <FormProvider {...useFormMethods}>
-        <Steppers
+        <MultiStepForm
+          getValues={useFormMethods.getValues}
+          trigger={useFormMethods.trigger}
+          setError={useFormMethods.setError}
+          errors={useFormMethods.formState.errors}
+          clearErrors={useFormMethods.clearErrors}
+          handleSubmit={useFormMethods.handleSubmit}
           onCancel={onCancel}
           steppersData={steppers}
-          useFormMethods={useFormMethods}
           waitingMode
         />
       </FormProvider>

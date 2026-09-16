@@ -1,6 +1,6 @@
 import { SdkModels } from '@devopness/sdk-js'
+import { type StepperDataProps } from '@devopness/ui-react'
 import { useStaticCloudProviderServices } from '@hooks/static'
-import type { StepperDataProps } from 'src/components/Forms/Steppers'
 import { RemoveResourceForm } from 'src/components/Resources/Remove/RemoveResourceForm'
 import useServer from 'src/services/hooks/server'
 import int from 'src/utils/int'
@@ -77,7 +77,7 @@ function ServerRemoveWithDiskOptions({
     },
   }
 
-  const additionalSteppers: StepperDataProps<any>[] = [
+  const additionalSteppers: StepperDataProps[] = [
     {
       label: 'Disk Volumes',
       component: (
