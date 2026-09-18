@@ -1,7 +1,11 @@
 import type React from 'react'
-import type { ButtonProps, Icon, Table } from '@devopness/ui-react'
+import type {
+  ButtonProps,
+  Icon,
+  Table,
+  TableWrapperProps,
+} from '@devopness/ui-react'
 import type { Column } from 'react-table'
-import type TableWrapper from 'src/common/TableWrapper'
 import type { ActionButtons } from 'src/components/SubMenu'
 import type usePagination from 'src/hooks/usePagination'
 
@@ -134,7 +138,7 @@ type ResourceSummaryTableProps = {
   emptyTableImage?: string
   emptyTableMessage?: string
   disabledDeployTooltipMessage?: string
-  tableWrapperProps?: React.ComponentPropsWithoutRef<typeof TableWrapper>
+  tableWrapperProps?: TableWrapperProps
   tableProps?: React.ComponentPropsWithoutRef<typeof Table>
   resourceTypeHumanReadable?: string
   onAdd?: () => void

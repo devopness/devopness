@@ -1,6 +1,5 @@
 import type { UnpackNestedValue } from 'react-hook-form'
 import { FormText as Text, ReviewBox, Review, Table } from '@devopness/ui-react'
-import TableWrapper from 'src/common/TableWrapper'
 import {
   resourceTypeHumanReadable as label,
   resourceTypeToColor,
@@ -33,37 +32,35 @@ function ReviewStep() {
         />
       </ReviewBox>
 
-      <TableWrapper>
-        <Table
-          columns={[
-            {
-              accessor: 'human_readable',
-              Header: 'Resource Type',
-            },
-            {
-              accessor: 'operations',
-              Header: 'Permissions',
-              Cell: ({ value }: { value?: any[] }) =>
-                value
-                  ?.map(
-                    ({ human_readable }: { human_readable: any }) =>
-                      human_readable
-                  )
-                  .toSorted()
-                  .join(', ') ?? '',
-            },
-          ]}
-          data={
-            (Object.keys(formValues.permissions ?? {})
-              .toSorted()
-              .map(
-                (resourceType) => formValues.permissions?.[resourceType] ?? {}
-              ) ?? []) as UnpackNestedValue<FormData['permissions']>[number][]
-          }
-          hoverColor={getColor('indigo.10')}
-          alignEndLastColumn={false}
-        />
-      </TableWrapper>
+      <Table
+        columns={[
+          {
+            accessor: 'human_readable',
+            Header: 'Resource Type',
+          },
+          {
+            accessor: 'operations',
+            Header: 'Permissions',
+            Cell: ({ value }: { value?: any[] }) =>
+              value
+                ?.map(
+                  ({ human_readable }: { human_readable: any }) =>
+                    human_readable
+                )
+                .toSorted()
+                .join(', ') ?? '',
+          },
+        ]}
+        data={
+          (Object.keys(formValues.permissions ?? {})
+            .toSorted()
+            .map(
+              (resourceType) => formValues.permissions?.[resourceType] ?? {}
+            ) ?? []) as UnpackNestedValue<FormData['permissions']>[number][]
+        }
+        hoverColor={getColor('indigo.10')}
+        alignEndLastColumn={false}
+      />
     </>
   )
 }

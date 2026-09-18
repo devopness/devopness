@@ -9,7 +9,6 @@ import {
   TableCellWrapper,
 } from '@devopness/ui-react'
 import type { Column, Row, RowOriginalProps } from 'react-table'
-import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import { EMPTY_CONTENT } from 'src/constants/content'
 import loadingTableCells from 'src/constants/loadingTableCells'
@@ -635,7 +634,7 @@ function ProgressViewerTable({
   return (
     <FlexContainer>
       <DrawerContainer $active={hasRelatedActions}>
-        <TableWrapper
+        <Table<ProgressViewerTableData>
           isLoading={!openedAction}
           loadingTableCells={loadingTableCells.progress_viewer_table}
           isEmpty={!progressViewerTableData?.length}
@@ -643,15 +642,12 @@ function ProgressViewerTable({
             image: EMPTY_ACTIONS,
             message: 'You have no action at this time.',
           }}
-        >
-          <Table<ProgressViewerTableData>
-            columns={columns}
-            data={progressViewerTableData || []}
-            hoverColor={currentRoute().background}
-            layout={layout}
-            customSubRowInjection={customSubRowInjection}
-          />
-        </TableWrapper>
+          columns={columns}
+          data={progressViewerTableData || []}
+          hoverColor={currentRoute().background}
+          layout={layout}
+          customSubRowInjection={customSubRowInjection}
+        />
       </DrawerContainer>
       <ProgressViewerDrawer
         active={hasRelatedActions}

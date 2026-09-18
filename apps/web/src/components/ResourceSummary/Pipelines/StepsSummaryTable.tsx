@@ -9,7 +9,6 @@ import {
 import { useStaticResourceType } from '@hooks/static'
 import { useMediaQuery } from '@mui/material'
 import type { Column } from 'react-table'
-import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import { ResourceName } from 'src/components/ResourcesSummary/utils'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -311,21 +310,18 @@ function PipelineSteps() {
 
   return (
     <StyledDiv>
-      <TableWrapper
+      <TableRowDragDrop<StepData>
         isLoading={isLoading}
         loadingTableCells={loadingTableCells.pipeline_steps}
         isEmpty={!pipeline?.steps?.length}
         emptyData={{
           image: EMPTY_APPLICATIONS,
         }}
-      >
-        <TableRowDragDrop<StepData>
-          columns={columns}
-          data={stepsData}
-          onDrop={orderData}
-          onDrag={setIsDragging}
-        />
-      </TableWrapper>
+        columns={columns}
+        data={stepsData}
+        onDrop={orderData}
+        onDrag={setIsDragging}
+      />
     </StyledDiv>
   )
 }

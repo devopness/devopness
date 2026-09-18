@@ -14,11 +14,6 @@ jest.mock('@mui/material', () => ({
   useMediaQuery: jest.fn(),
 }))
 
-jest.mock('src/common/TableWrapper', () => ({
-  __esModule: true,
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
-}))
-
 jest.mock('src/components/NavigationLink', () => ({
   __esModule: true,
   default: ({ to, children }: { to: string; children: ReactNode }) => (

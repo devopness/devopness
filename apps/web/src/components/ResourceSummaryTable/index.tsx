@@ -5,10 +5,9 @@ import {
   Tooltip,
   Table,
   TableLoading,
-  TableRowVariation,
+  TableLoadingRowVariation,
 } from '@devopness/ui-react'
 import type { Column } from 'react-table'
-import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import { ActionButtons } from 'src/components/SubMenu'
 import { EMPTY_CONTENT } from 'src/constants/content'
@@ -44,10 +43,10 @@ function generateLoadingSkeleton({
         name: typeof Header === 'function' ? '' : getTextContent(Header),
         rowVariation:
           accessor !== 'actions'
-            ? TableRowVariation.BAR_EFFECT
+            ? TableLoadingRowVariation.BAR_EFFECT
             : Object.keys(actions ?? {}).length > 1
-              ? TableRowVariation.TWO_BUTTONS_EFFECT
-              : TableRowVariation.ONE_BUTTON_EFFECT,
+              ? TableLoadingRowVariation.TWO_BUTTONS_EFFECT
+              : TableLoadingRowVariation.ONE_BUTTON_EFFECT,
         alignEnd: accessor === 'actions',
       }) satisfies Parameters<typeof TableLoading>[0]['cells'][number]
   )
@@ -424,7 +423,11 @@ function ResourceSummaryTable({
   )
 
   return (
-    <TableWrapper
+    <Table<TableData>
+      data={data}
+      columns={uniqueColumns}
+      hoverColor={getColor('purple.50')}
+      alignEndLastColumn={Object.keys(actions ?? {}).length > 0}
       isLoading={isLoading}
       loadingTableCells={loadingSkeleton}
       isEmpty={!data.length}
@@ -437,15 +440,8 @@ function ResourceSummaryTable({
         paginationProps: pagination,
       }}
       {...tableWrapperProps}
-    >
-      <Table<TableData>
-        data={data}
-        columns={uniqueColumns}
-        hoverColor={getColor('purple.50')}
-        alignEndLastColumn={Object.keys(actions ?? {}).length > 0}
-        {...tableProps}
-      />
-    </TableWrapper>
+      {...tableProps}
+    />
   )
 }
 

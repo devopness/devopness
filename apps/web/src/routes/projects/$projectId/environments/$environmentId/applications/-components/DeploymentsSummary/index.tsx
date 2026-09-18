@@ -13,7 +13,6 @@ import {
 } from '@devopness/ui-react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import type { CellProps, Column } from 'react-table'
-import TableWrapper from 'src/common/TableWrapper'
 import NavigationLink from 'src/components/NavigationLink'
 import loadingTableCells from 'src/constants/loadingTableCells'
 import { getImageAssetURLFor } from 'src/helpers/assets'
@@ -175,7 +174,10 @@ function DeploymentsSummary() {
   )
 
   return (
-    <TableWrapper
+    <Table<DeploymentData>
+      columns={columns}
+      data={tableData}
+      hoverColor={getColor('purple.250')}
       isLoading={isLoading}
       loadingTableCells={loadingTableCells.application_deployments}
       isEmpty={!deployments?.length}
@@ -186,13 +188,7 @@ function DeploymentsSummary() {
         pageCount: pageCount ?? 0,
         paginationProps: pagination,
       }}
-    >
-      <Table<DeploymentData>
-        columns={columns}
-        data={tableData}
-        hoverColor={getColor('purple.250')}
-      />
-    </TableWrapper>
+    />
   )
 }
 

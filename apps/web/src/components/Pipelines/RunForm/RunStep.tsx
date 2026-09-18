@@ -15,7 +15,6 @@ import {
 import { useMediaQuery } from '@mui/material'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { UnpackNestedValue } from 'react-hook-form'
-import TableWrapper from 'src/common/TableWrapper'
 import {
   ResourceName,
   ResourceProvider,
@@ -264,23 +263,21 @@ function RunStep({
             cards={data as ResourceDataCardListItem[]}
           />
         ) : (
-          <TableWrapper>
-            <Table
-              columns={[
-                {
-                  accessor: 'name',
-                  Header: label.server,
-                },
-                {
-                  accessor: 'provider',
-                  Header: 'Provider',
-                },
-              ]}
-              data={data}
-              hoverColor={getColor('indigo.10')}
-              alignEndLastColumn={false}
-            />
-          </TableWrapper>
+          <Table
+            columns={[
+              {
+                accessor: 'name',
+                Header: label.server,
+              },
+              {
+                accessor: 'provider',
+                Header: 'Provider',
+              },
+            ]}
+            data={data}
+            hoverColor={getColor('indigo.10')}
+            alignEndLastColumn={false}
+          />
         ))}
     </>
   )
