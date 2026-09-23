@@ -41,14 +41,11 @@
       "Bash(lsof:*)",
       "Bash(node:*)",
       "Bash(npm view:*)",
-      "Bash(npx storybook@10.2.6 --version)",
-      "Bash(npx storybook@10.2.6 automigrate:*)",
       "Bash(pkill:*)",
       "Bash(tee:*)",
       "Bash(tsc:*)",
       "Bash(xargs cat:*)",
       "WebFetch(domain:github.com)",
-      "WebFetch(domain:storybook.js.org)",
       "WebFetch(domain:vite.dev)",
       "WebFetch(domain:vitejs.dev)"
     ]

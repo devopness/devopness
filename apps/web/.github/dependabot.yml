@@ -15,11 +15,6 @@ updates:
     schedule:
       interval: "daily"
     groups:
-      storybook:
-        patterns:
-          - "storybook"
-          - "@storybook/*"
-          - "eslint-plugin-storybook"
       tanstack:
         patterns:
           - "@tanstack/*"

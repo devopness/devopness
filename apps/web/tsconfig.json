@@ -34,17 +34,7 @@
     "types": ["vite/client"],
     "noEmit": true
   },
-  "exclude": [
-    "node_modules",
-    ".next/",
-    "build/",
-    "out/",
-    "public/",
-    "src/components/**/*.stories.tsx",
-    "src/app/**/*.stories.tsx",
-    "src/hooks/**/*.stories.tsx",
-    ".storybook"
-  ],
+  "exclude": ["node_modules", ".next/", "build/", "out/", "public/"],
   "include": [
     "src/**/*",
     "tests/**/*",

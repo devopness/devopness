@@ -118,8 +118,7 @@ public
 .yarn/install-state.gz
 .pnp.*
 
-# files storybook-static
-storybook-static
+# files
 node_modules
 
 # Misc
